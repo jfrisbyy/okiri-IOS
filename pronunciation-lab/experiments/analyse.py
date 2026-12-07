@@ -38,6 +38,7 @@ def get(d, *path):
 
 
 rows = []
+ops = []
 
 
 def add(lang, group, measure, good, bad, note=""):
@@ -59,6 +60,19 @@ for path in sys.argv[1:]:
         add(L, f"text:{k}", "GOP-SF word min (paired)", [e["good_sf_min"] for e in es], [e["bad_sf_min"] for e in es])
         add(L, f"text:{k}", "GOP-SF word min (vs all native words)", native_words, [e["bad_sf_min"] for e in es])
         add(L, f"text:{k}", "LPR word mean (paired)", [e["good_lpr"] for e in es], [e["bad_lpr"] for e in es])
+        # clean subset: the original word appears verbatim in MMS's free decode of the native audio
+        # (a proxy for "the transcript's spelling and tone marks match what was said"; it also
+        # favours words the model finds easy, so read it as an upper bound)
+        clean = [e for s in S for e in s["text_errors"] if e["kind"] == k
+                 and s["gop_native"][e["word"]]["w"] in set(s.get("greedy", "").split())] if all(
+            len(s["gop_native"]) > max([e["word"] for e in s["text_errors"]] + [0]) for s in S) else []
+        if clean:
+            add(L, f"text:{k}", "GOP-SF word min (paired, clean-transcript words)",
+                [e["good_sf_min"] for e in clean], [e["bad_sf_min"] for e in clean])
+        bad = np.array([e["bad_sf_min"] for e in es])
+        for thr in (-0.7, -3.0):
+            ops.append(dict(lang=L, error=k, threshold=thr, detection=float((bad < thr).mean()),
+                            native_false_alarm=float((np.array(native_words) < thr).mean())))
     # ---- TTS near-misses
     tp = r.get("tts_pairs", [])
     for k in sorted({p["kind"] for p in tp}):
@@ -121,4 +135,9 @@ print("| lang | " + " | ".join(next(iter(extra.values())).keys()) + " |")
 print("|---|" + "---|" * len(next(iter(extra.values()))))
 for L, e in extra.items():
     print(f"| {L} | " + " | ".join(f"{v:.3f}" if isinstance(v, float) else str(v) for v in e.values()) + " |")
-json.dump(dict(rows=rows, extra=extra), open(sys.argv[1].rsplit("/", 1)[0] + "/summary.json", "w"), indent=1)
+print()
+print("| lang | error | threshold (GOP-SF) | detection | native words flagged |")
+print("|---|---|---|---|---|")
+for o in ops:
+    print(f"| {o['lang']} | {o['error']} | {o['threshold']} | {o['detection']:.2f} | {o['native_false_alarm']:.2f} |")
+json.dump(dict(rows=rows, extra=extra, operating_points=ops), open(sys.argv[1].rsplit("/", 1)[0] + "/summary.json", "w"), indent=1)

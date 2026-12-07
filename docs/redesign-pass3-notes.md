@@ -279,3 +279,52 @@ YouTube key as a Supabase secret.
   - don't cover YouTube's own controls.
 - **Before launch:** apply for YouTube's API Compliance Audit, which is needed for a quota
   increase anyway. Describe the paid tier honestly in the application.
+
+## Decided (7 December 2026, evening)
+
+**Core words track and more kinds of micro lesson.** A micro lesson is no longer only one
+grammar concept. It can also be:
+- a **word pack**: a few new high-frequency words with quick practice;
+- a **phrase pack**: useful set phrases;
+- a **scenario pack**: "A day at the beach", "At the doctor's", with words, phrases and a short
+  practice.
+
+These packs pop up in For you like any other learning card. They teach useful words before the
+learner has met them in a clip. Early levels lean on them most, and they remain a minority of
+the feed. The core words track orders the packs by word frequency
+(`docs/vocabulary-frequency-plan.md`).
+
+**The word-rank list stays off the app.**
+- Learners never see the frequency list.
+- The rank data lives on the server, and the app receives only what it needs (for example a
+  word's frequency band).
+- This keeps the share-alike licence question limited to the server.
+
+**Levelling up includes vocabulary, with no formal lesson required.**
+- A level needs its concepts mastered and enough of the level's high-frequency words proven.
+- Words count as proven by graded answers from any path: feed cards, word packs, reviews or
+  lessons.
+- A learner can level up through the feed alone.
+- The vocabulary part switches on only once the word-knowledge estimate is reliable.
+
+**Other answers to the curriculum and vocabulary questions:**
+- A1 grows to 52 concepts.
+- Mediation tasks may use English source texts, which learners pass on in French.
+- C2's regional-accents lessons may use regional audio. The feed stays standard French.
+
+**News tailored to the learner, in the target language.** The learner chooses the mix:
+- international news;
+- news about their own country (for example US news, covered in French);
+- topics they care about.
+
+All of it comes from target-language outlets, and these preferences feed the recommender.
+
+**The recommendation engine is the product.** It has to be complete before beta. It balances:
+- taste: topics, creators and formats;
+- comprehensibility: known-word coverage and difficulty;
+- mastery: concepts close to mastery, concepts being learned, weak concepts and missing kinds
+  of evidence;
+- vocabulary: core words not yet proven;
+- the learner's profile: level, goals, news preferences and Kiri's memory.
+
+Feed, backend and measurement are built and tested together.

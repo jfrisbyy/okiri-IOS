@@ -256,3 +256,26 @@ binding cost becomes subtitle fetching and processing, done only for shortlisted
 **Backend approved.** Build the clip pool, user-search caching and measurement on the app's
 Supabase project. The owner sees the schema and functions before deployment, and adds the
 YouTube key as a Supabase secret.
+
+## Monetization and YouTube (owner direction, 7 December 2026)
+
+- **Model:** a 7-day free trial with everything open. After it, a learner who doesn't pay can
+  still watch the whole For you feed, YouTube videos included. Okiri's own learning layer is
+  paid: lessons, translations, tap-to-learn, Kiri, Talk and Text scenes, reviews and level
+  checks.
+- **YouTube's rules this follows (Developer Policies III.F.3 and III.G):**
+  - never charge to watch, or gate, a video in the embedded player;
+  - never require any action other than pressing play to watch;
+  - never charge for something YouTube offers free;
+  - selling the app itself is allowed when it adds independent value.
+- **Design consequences:**
+  - YouTube's own captions stay free, because YouTube offers them free.
+  - The paywall appears only when a learner taps a paid feature. It never appears before or
+    over a video, and it never blocks playback.
+- **Player overlay:** the owner has decided to overlay Okiri's controls and subtitles on the
+  player, as the previous version did. To stay as close to the policy guide's allowance as
+  possible (overlays for playback controls that don't conflict with the player's own UI):
+  - keep the YouTube logo and attribution visible;
+  - don't cover YouTube's own controls.
+- **Before launch:** apply for YouTube's API Compliance Audit, which is needed for a quota
+  increase anyway. Describe the paid tier honestly in the application.

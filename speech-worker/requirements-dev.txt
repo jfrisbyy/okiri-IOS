@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+httpx>=0.27
+# optional: Whisper as the learner's-language pass in code-switch detection
+# faster-whisper>=1.1

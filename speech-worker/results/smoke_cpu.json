@@ -1,0 +1,351 @@
+{
+ "config": {
+  "asr": "facebook/mms-1b-all (local copy)",
+  "device": "cpu",
+  "threads": 4
+ },
+ "n": 10,
+ "audio_s": 205.0,
+ "cpu_count": 4,
+ "model_load_s": 3.7,
+ "caption": {
+  "wer": 0.1234,
+  "cer": 0.0421,
+  "compute_s": 73.2,
+  "real_time_factor": 0.357,
+  "rows": [
+   {
+    "sid": "1931",
+    "ref": "Basalelaka mosala wana mbala mingi na masuwa, ata pe na masuwa ya bisengo, oyo eza na biloko pe mingongo na mosika",
+    "hyp": "basalelaka mosala wana mbala mingi na masuwa ata pe na masuwa ya bisengo oyo eza na biloko pe mingongo na mosika",
+    "segments": 4,
+    "rtf": 0.322
+   },
+   {
+    "sid": "1836",
+    "ref": "Bato bayebi biloko ya ntina ya chimie na ndakisa wolo, arza, pe palata banda kala, mpe bato bakoki komona biloko oyo na bisika bafandaka, ezalaka mpe pete na kotimola yango ata na bisaleli ya bongobongo.",
+    "hyp": "bato bayebi biloko ya ntina ya chimi na ndakisa alo arza pe palata banda kala pe bato bakoki komona biloko oyo na bisika bafandaka ezalaka pe pete na kotimola yango ata na bisaleli ya bongobongo",
+    "segments": 9,
+    "rtf": 0.418
+   },
+   {
+    "sid": "1787",
+    "ref": "Bablog eza bisaleli epusaka na kosala elongo, pe elendisaka bana-kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi.",
+    "hyp": "babloge eza bisaleli epusaka na kosala elongo pe elendisaka bana-kelasi na kosalisa na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi",
+    "segments": 6,
+    "rtf": 0.335
+   },
+   {
+    "sid": "1672",
+    "ref": "Kotika te elamba ekoma moto makasi (ekoki kokomisa elamba moto, to na bandakisa ya mabe, ekoki kozikisa yango).",
+    "hyp": "kotika te elamba ekoma moto makasiporentase ekoki kokomisa elamba moto to na bandakisa ya mabe ekoki kozikisa yango",
+    "segments": 6,
+    "rtf": 0.349
+   },
+   {
+    "sid": "1940",
+    "ref": "Soki totaleli makambo nyonso, tokoki kokamwa te soki bakoko na biso babongisaki \"makambo na bango ya vitamine\" ndenge makaku esalaka yango sikoyo na esobe.",
+    "hyp": "soki totaleli makambo nyonso tokoki kokamwa te soki bakokoa na biso babongisaki makambo ya bango ya vitamine ndenge makaku esalaka yango sikoyo na esobe",
+    "segments": 8,
+    "rtf": 0.36
+   },
+   {
+    "sid": "1848",
+    "ref": "Motuka moko oyo ezalaki na bombi epanzanaki na biro ya bapolisi na Gaziantep, na Turquie, lobi na ntongo, ebomaki bapolisi mibale pe ezokisaki bato mosusu koleka tuku mibale.",
+    "hyp": "motuka moko oyo ezalaki na ndombi epanzanaki na mabiro ya bapolise na dasinte na turquie lobi na ntongo ebomaki bapolisi mibale pe ezokisaki bato mosusu koleka tuku mibale",
+    "segments": 9,
+    "rtf": 0.361
+   },
+   {
+    "sid": "1980",
+    "ref": "Eza mawa, mpo koyekola ndenge nzela ezali eza mpasi mpo okoki koyeba te malamumalamu na liboso makambo oyo mokumbi akosala.",
+    "hyp": "eza maa mpo koyekola ndenge nzela ezali eza mpasi mpo okoki koyeba te malamu malamu na liboso makambo oyo mokumbi ya kosala",
+    "segments": 7,
+    "rtf": 0.359
+   },
+   {
+    "sid": "1815",
+    "ref": "Bombe ya fission esalaki na likanisi ete esengaka kozala na nguya to energie mpona kosangisa noyau moko na baproton mpe na baneutron ebele.",
+    "hyp": "bambe ya fusion esalaki na likanisi ete esengaki kozala na nguya to energie mpona kosangisa noaya moko na baproton pe na banetron ebele",
+    "segments": 3,
+    "rtf": 0.35
+   },
+   {
+    "sid": "1956",
+    "ref": "Kosalela bamasuwa mpona komema biloko eza lolenge ya malamu koleka ya kokatisa bato ebele mpenza na bilko mingi na mbu.",
+    "hyp": "kosalela bamasuwa mpona komema biloko eza lolenge ya malamu koleka ya kokatisa bato ebele mpenza na biloko mingi na mombu",
+    "segments": 5,
+    "rtf": 0.299
+   },
+   {
+    "sid": "1739",
+    "ref": "Libulu wana ezalaka na songe moko ya bangomba ya nordi ya Mecque; libulu yango ezalaka mpenza mosika na mokili mobimba.",
+    "hyp": "libulu wana ezalaka na song moko ya bangomba ya nordi ya mek libulu yango ezalaka mpenza mosika na mokili mobimba",
+    "segments": 8,
+    "rtf": 0.37
+   }
+  ]
+ },
+ "timestamps": {
+  "words_compared": 209,
+  "mean_abs_boundary_diff_s": 0.007,
+  "p90_abs_boundary_diff_s": 0.0
+ },
+ "streaming": {
+  "chunk_s": 0.5,
+  "utterances": 4,
+  "wer": 0.15,
+  "cer": 0.0853,
+  "batch_wer_same_utts": 0.08,
+  "compute_per_chunk_mean_s": 1.402,
+  "compute_per_chunk_p90_s": 1.929,
+  "word_final_after_end_mean_s": 1.35,
+  "commit_lag_s": 0.8,
+  "max_buffer_s": 12.0
+ },
+ "tts": {
+  "model": "khof312/mms-tts-lin (local copy)",
+  "licence": "unstated; base CC-BY-NC-4.0",
+  "real_time_factor": 0.245,
+  "asr_roundtrip_wer": 0.9758,
+  "asr_roundtrip_cer": 0.6793,
+  "rows": [
+   {
+    "sid": "1931",
+    "text": "basalelaka mosala wana mbala mingi na masuwa ata pe na masuwa ya bisengo oyo eza na biloko pe mingongo na mosika",
+    "audio_s": 11.04,
+    "compute_s": 2.34,
+    "asr_back": "akaepoasao mongea bomekana peope olimomo bosia"
+   },
+   {
+    "sid": "1836",
+    "text": "bato bayebi biloko ya ntina ya chimie na ndakisa wolo arza pe palata banda kala mpe bato bakoki komona biloko oyo na bisika bafandaka ezalaka mpe pete na kotimola yango ata na bisaleli ya bongobongo",
+    "audio_s": 22.08,
+    "compute_s": 5.72,
+    "asr_back": "poyape okoaenawake bebadatawana na eretan ato ya areno babaaki koka logoplo na piktappobate aofe ba pe oatapp arengo besale eaua"
+   },
+   {
+    "sid": "1787",
+    "text": "bablog eza bisaleli epusaka na kosala elongo pe elendisaka bana kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi",
+    "audio_s": 15.12,
+    "compute_s": 3.52,
+    "asr_back": "inabe sange be aaao hala halaman e same nae uaaa be aibode samme abo tappe bai apkole e bana ma tampene a alpena"
+   },
+   {
+    "sid": "1672",
+    "text": "kotika te elamba ekoma moto makasi ekoki kokomisa elamba moto to na bandakisa ya mabe ekoki kozikisa yango",
+    "audio_s": 11.34,
+    "compute_s": 2.8,
+    "asr_back": "eeaosi banaaapoyaabaaaera beeokie maekisaa"
+   },
+   {
+    "sid": "1940",
+    "text": "soki totaleli makambo nyonso tokoki kokamwa te soki bakoko na biso babongisaki makambo na bango ya vitamine ndenge makaku esalaka yango sikoyo na esobe",
+    "audio_s": 18.74,
+    "compute_s": 4.81,
+    "asr_back": "aay odikaaisia ekora yana peliso apesa ekaaaao ya emeapeene or asanaaea bala zipeyebaso"
+   }
+  ]
+ },
+ "codeswitch": {
+  "native_recognizer": "mms",
+  "lid": "scores",
+  "mixed": [
+   {
+    "case": "ln+fr+ln",
+    "native_span": [
+     14.64,
+     16.27
+    ],
+    "native_text": "je ne sais pas comment dire",
+    "runs": [
+     [
+      "target",
+      1.96,
+      12.92,
+      "basalelaka mosala wana mbala mingi na masuwa ata pe na masuw"
+     ],
+     [
+      "native",
+      14.94,
+      16.0,
+      "je ne sais pas comment dire"
+     ],
+     [
+      "target",
+      17.26,
+      23.1,
+      "bato bayebi biloko ya ntina ya chimi na ndakisa wolo"
+     ],
+     [
+      "unsure",
+      23.9,
+      24.22,
+      "arzaa"
+     ],
+     [
+      "target",
+      24.94,
+      25.98,
+      "arza mpe"
+     ],
+     [
+      "unsure",
+      26.22,
+      26.72,
+      "palatan"
+     ],
+     [
+      "target",
+      26.84,
+      42.78,
+      "banda kala pe bato bokoki komona biloko oyo na na bisika baf"
+     ]
+    ],
+    "recall": 0.65,
+    "precision": 1.0,
+    "false_native_s": 0.0,
+    "compute_s": 31.957,
+    "audio_s": 43.632
+   },
+   {
+    "case": "ln+fr+ln",
+    "native_span": [
+     20.34,
+     21.96
+    ],
+    "native_text": "le marché du samedi",
+    "runs": [
+     [
+      "target",
+      0.96,
+      18.76,
+      "babloge eza bisaleli epusaka na kosala elongo pe elendisaka "
+     ],
+     [
+      "native",
+      20.66,
+      21.16,
+      "lsaa"
+     ],
+     [
+      "target",
+      21.24,
+      39.53,
+      "samedikotika te elamba ekoma moto makasi ekoki kokomisa elam"
+     ]
+    ],
+    "recall": 0.309,
+    "precision": 1.0,
+    "false_native_s": 0.0,
+    "compute_s": 27.643,
+    "audio_s": 40.496
+   },
+   {
+    "case": "ln+en+ln",
+    "native_span": [
+     22.44,
+     24.28
+    ],
+    "native_text": "i want to go to the market",
+    "runs": [
+     [
+      "target",
+      1.24,
+      7.88,
+      "soki totaleli makambo nyonso tokoki kokamwa te soki"
+     ],
+     [
+      "native",
+      8.14,
+      8.78,
+      "i"
+     ],
+     [
+      "target",
+      8.86,
+      19.96,
+      "bakoko na biso babongisaki makambo ya bango ya vitamine nden"
+     ],
+     [
+      "native",
+      22.76,
+      23.88,
+      "i want to go to the market"
+     ],
+     [
+      "target",
+      27.52,
+      36.74,
+      "amotupa moko oyo ezalaki na ndombi epan znakinana biro ya ba"
+     ],
+     [
+      "unsure",
+      37.54,
+      38.1,
+      "dazint"
+     ],
+     [
+      "target",
+      39.98,
+      52.9,
+      "na turquie lobi na ntongo ebomaki bapolisi mibale pe ezokisa"
+     ]
+    ],
+    "recall": 0.609,
+    "precision": 0.636,
+    "false_native_s": 0.64,
+    "compute_s": 36.32,
+    "audio_s": 53.74
+   }
+  ],
+  "mean_recall": 0.523,
+  "controls": [
+   {
+    "sid": "1739",
+    "native_lang": "fr",
+    "audio_s": 20.76,
+    "false_native_s": 0,
+    "native_runs": []
+   },
+   {
+    "sid": "1739",
+    "native_lang": "en",
+    "audio_s": 20.76,
+    "false_native_s": 0,
+    "native_runs": []
+   },
+   {
+    "sid": "1956",
+    "native_lang": "fr",
+    "audio_s": 16.32,
+    "false_native_s": 0,
+    "native_runs": []
+   },
+   {
+    "sid": "1956",
+    "native_lang": "en",
+    "audio_s": 16.32,
+    "false_native_s": 0,
+    "native_runs": []
+   },
+   {
+    "sid": "1815",
+    "native_lang": "fr",
+    "audio_s": 15.96,
+    "false_native_s": 0,
+    "native_runs": []
+   },
+   {
+    "sid": "1815",
+    "native_lang": "en",
+    "audio_s": 15.96,
+    "false_native_s": 0.66,
+    "native_runs": [
+     "p na"
+    ]
+   }
+  ],
+  "control_false_native_share": 0.0062
+ }
+}

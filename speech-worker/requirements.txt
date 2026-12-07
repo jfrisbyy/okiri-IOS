@@ -1,0 +1,13 @@
+# Runtime (CPU or GPU). Install torch first from the right index for your
+# hardware, e.g. --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
+torchaudio>=2.4
+transformers>=4.46,<5
+safetensors>=0.4
+huggingface_hub>=0.26
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+numpy>=1.26
+soundfile>=0.12

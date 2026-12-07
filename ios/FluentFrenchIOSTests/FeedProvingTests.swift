@@ -3,7 +3,7 @@
 //  FluentFrenchIOSTests
 //
 //  The For you feed as a full path (D6): concept-tagged recall in micro lessons
-//  and quick checks, Say-it lines that book a productive use, proving cards
+//  and quick checks, Say-it lines as unscored practice (pass 3), proving cards
 //  preferred among the learning cards that are due (the feed stays mostly
 //  media), and — headless, through the real `FeedModel` — a learner who only
 //  scrolls the feed levels up, while one who only watches never masters
@@ -242,35 +242,34 @@ struct FeedProvingTests {
         #expect(!SayItGrader.containsRun([], in: ["a"]))
     }
 
-    @Test func aSayItCardBooksOneProductiveUseOnlyWhenSaidFromTheEnglish() async throws {
+    @Test func aSayItCardIsPracticeAndBooksNothingTowardMastery() async throws {
+        // Pass 3, "Say it is practice, not scoring": the learner hears the line and
+        // says it; nothing is scored and nothing counts toward mastery or level.
         let s = store(["present-er-verbs"])
         s.recordConceptAnswer(conceptId: "present-er-verbs", correct: true, evidence: [.recognition], now: now)
         let cards = s.feedSayItCards(targets: s.feedProvingTargets(now: now), now: now)
         let card = try #require(cards.first)
         let sayIt = try #require(card.sayIt)
-        #expect(card.kind == .speakPrompt && card.proving?.requirement == .productive)
+        #expect(card.kind == .speakPrompt && card.proving == nil, "a Say-it card proves nothing")
+        #expect(card.why == FeedReason.speaking.line(language: .french, kind: .speakPrompt))
         let model = FeedModel(store: s, sources: stubSources(prefix: "s"), seed: 9)
+        let before = try #require(s.concept("present-er-verbs"))
+        let tomorrow = now.addingTimeInterval(day)
 
-        // Revealed first: practice, not proof.
-        let other = FeedProving.sayItItem(sayIt, level: .A1, dayKey: "other", tag: nil, language: .french)
-        model.revealSayIt(other)
-        let practice = try #require(model.recordSayItAttempt(other, transcript: sayIt.line, now: now))
-        #expect(practice.isMatch && !model.isSayItCounted(other))
-        #expect(s.concept("present-er-verbs")?.proof.has(.productive) == false)
+        #expect(model.recordSayItAttempt(card, transcript: "   ", now: tomorrow) == nil, "nothing heard")
+        #expect(!s.practisedOn(tomorrow), "nothing heard counts nothing")
+        let miss = try #require(model.recordSayItAttempt(card, transcript: "zzz", now: tomorrow))
+        #expect(!miss.isMatch)
+        #expect(FeedSayItFlow.resultLine(miss) == "Close, but the key words weren't there. Listen to the line and try again.")
+        let hit = try #require(model.recordSayItAttempt(card, transcript: sayIt.line, now: tomorrow))
+        #expect(hit.isMatch && FeedSayItFlow.resultLine(hit) == "Well said.", "light feedback, no score")
+        #expect(model.sayItResult(for: card) == hit)
 
-        // From the English: a productive use, once.
-        #expect(model.recordSayItAttempt(card, transcript: "   ", now: now) == nil, "nothing heard")
-        let miss = try #require(model.recordSayItAttempt(card, transcript: "zzz", now: now))
-        #expect(!miss.isMatch && !model.isSayItCounted(card))
-        let fresh = FeedProving.sayItItem(sayIt, level: .A1, dayKey: "fresh", tag: card.proving, language: .french)
-        let hit = try #require(model.recordSayItAttempt(fresh, transcript: sayIt.line, now: now))
-        #expect(hit.isMatch && model.isSayItCounted(fresh))
-        let concept = try #require(s.concept("present-er-verbs"))
-        #expect(concept.proof.has(.productive))
-        let observed = concept.observationCount
-        _ = model.recordSayItAttempt(fresh, transcript: sayIt.line, now: now)
-        #expect(s.concept("present-er-verbs")?.observationCount == observed, "once per card")
-        #expect(FeedSayItFlow.resultLine(hit, counted: true).contains("counts"))
+        let after = try #require(s.concept("present-er-verbs"))
+        #expect(after.observationCount == before.observationCount && after.alpha == before.alpha
+                && after.beta == before.beta, "no concept evidence")
+        #expect(after.proof == before.proof && !after.proof.has(.productive), "no proof of any kind")
+        #expect(s.practisedOn(tomorrow), "a heard attempt still counts the day toward the streak")
         #expect(model.isSayItRevealed(card), "after an attempt the French has been heard")
     }
 

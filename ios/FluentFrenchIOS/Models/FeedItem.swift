@@ -37,6 +37,12 @@ nonisolated enum FeedKind: String, Codable, CaseIterable, Hashable, Sendable, Id
     case microLesson
     /// A progress moment: a concept mastered, the week's words, a level-up (pass 2).
     case progress
+    /// A short spoken scene: a situation, a character's opening line, "Answer out
+    /// loud" (pass 3, `FeedScenes`).
+    case talkScene
+    /// An incoming message thread the learner answers by typing or with a
+    /// suggested reply (pass 3, `FeedScenes`).
+    case textScene
 
     var id: String { rawValue }
 
@@ -51,6 +57,8 @@ nonisolated enum FeedKind: String, Codable, CaseIterable, Hashable, Sendable, Id
         case .today: return "Today"
         case .microLesson: return "Mini lessons"
         case .progress: return "Progress"
+        case .talkScene: return "Talk scenes"
+        case .textScene: return "Text scenes"
         }
     }
 
@@ -65,6 +73,8 @@ nonisolated enum FeedKind: String, Codable, CaseIterable, Hashable, Sendable, Id
         case .today: return "sun.max"
         case .microLesson: return "graduationcap"
         case .progress: return "chart.line.uptrend.xyaxis"
+        case .talkScene: return "waveform"
+        case .textScene: return "message"
         }
     }
 
@@ -73,7 +83,7 @@ nonisolated enum FeedKind: String, Codable, CaseIterable, Hashable, Sendable, Id
     var isContent: Bool {
         switch self {
         case .short, .clip, .news: return true
-        case .quickCheck, .speakPrompt, .today, .microLesson, .progress: return false
+        case .quickCheck, .speakPrompt, .today, .microLesson, .progress, .talkScene, .textScene: return false
         }
     }
 
@@ -290,9 +300,9 @@ nonisolated struct FeedTypedPrompt: Hashable, Sendable {
 // MARK: - Say it (a concept line, said from the English)
 
 /// One of a concept's authored example sentences to SAY: the card shows the English,
-/// the learner says it in French, and the transcript is matched with the authored
-/// line (`SayItGrader`). Said without revealing the French, a match is a productive
-/// use of the concept (D6). No French is authored: the line, its English and its
+/// the learner says it in French, and the transcript is compared with the authored
+/// line (`SayItGrader`) for light feedback. Practice, not scoring (pass 3): nothing
+/// counts toward mastery or the level. No French is authored: the line, its English and its
 /// target forms (the item's blank and accepted alternatives) are the content's own.
 nonisolated struct FeedSayIt: Hashable, Sendable {
     let conceptId: String
@@ -519,6 +529,8 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     var progress: FeedProgress? = nil
     /// A concept line to say from the English (`.speakPrompt` only, instead of a catalog prompt).
     var sayIt: FeedSayIt? = nil
+    /// A Talk or Text scene (`.talkScene` / `.textScene` only).
+    var scene: FeedScene? = nil
     /// Set when the card is there to prove a concept under the mastery rule (D6):
     /// the ranker prefers it among the learning cards that are due.
     var proving: FeedProvingTag? = nil

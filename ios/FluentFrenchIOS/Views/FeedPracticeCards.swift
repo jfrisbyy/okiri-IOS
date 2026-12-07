@@ -8,10 +8,10 @@
 //     verdict, ending on a warm sign-off (no score);
 //   • the progress card: a concept mastered, the week's words, a level-up —
 //     celebratory but calm;
-//   • the proving cards (D6): a typed recall item inside a micro lesson, a
-//     typed recall check, and a Say-it card (a concept line said from the
-//     English). They draw `FeedTypedPrompt` / `FeedSayIt` and report the text
-//     typed or the tap; `FeedModel` grades and records.
+//   • the proving cards (D6): a typed recall item inside a micro lesson and a
+//     typed recall check; and the Say-it practice card (a concept line said
+//     from the English, unscored). They draw `FeedTypedPrompt` / `FeedSayIt`
+//     and report the text typed or the tap; `FeedModel` grades and records.
 //
 //  Cards only draw and report. Which item shows and what a verdict says come
 //  from `FeedMicroLessonFlow` (`FeedCardFlows.swift`); answers are recorded by
@@ -460,15 +460,15 @@ struct FeedRecallCheckCard: View {
     }
 }
 
-/// A Say-it card (D6): one of a concept's authored sentences in English, to say in
-/// French. The French stays hidden until the learner asks for it or tries; the mic
-/// opens the "Say it" sheet, which compares the attempt with the line.
+/// A Say-it card: one of a concept's authored sentences in English, to say in
+/// French, as practice (pass 3: nothing is scored toward mastery or level). The
+/// French stays hidden until the learner asks for it or tries; the mic opens the
+/// "Say it" sheet, which compares the attempt with the line for light feedback.
 struct FeedSayItCard: View {
     let item: FeedItem
     let sayIt: FeedSayIt
     let result: FeedSayItResult?
     let isRevealed: Bool
-    let isCounted: Bool
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
     let onReveal: () -> Void
@@ -508,7 +508,7 @@ struct FeedSayItCard: View {
                     .buttonStyle(.okiriGlass)
                 }
                 if let result {
-                    Text(FeedSayItFlow.resultLine(result, counted: isCounted))
+                    Text(FeedSayItFlow.resultLine(result))
                         .scaledFont(15, weight: .bold)
                         .foregroundStyle(result.isMatch ? Theme.successText : Theme.warningText)
                         .fixedSize(horizontal: false, vertical: true)

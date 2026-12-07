@@ -59,6 +59,11 @@ nonisolated enum FeedReason: Hashable, Sendable {
     case progress
     /// A learning card that proves a concept under the mastery rule (D6).
     case proving
+    /// A Talk or Text scene (pass 3).
+    case scene
+    /// A skill proven before that slipped: back as a refresher, never as a loss
+    /// (pass 3, "Mastery can go backwards; the level can't").
+    case refresher
 
     /// The "Why you're seeing this" line (English UI copy).
     func line(language: FeedLanguage, kind: FeedKind) -> String {
@@ -91,6 +96,10 @@ nonisolated enum FeedReason: Hashable, Sendable {
             return "A look at how far you've come"
         case .proving:
             return "A skill you're close to mastering: show you've got it"
+        case .scene:
+            return "A short scene to use what you're learning"
+        case .refresher:
+            return "A skill you've learned before, back for a quick refresh"
         }
     }
 }
@@ -126,6 +135,8 @@ nonisolated struct FeedCadence: Hashable, Sendable {
     var insertCards: Int = 0
     /// The Today card has been placed in this feed.
     var todayPlaced: Bool = false
+    /// Content cards since the last Talk or Text scene (pass 3).
+    var sinceScene: Int = 0
 }
 
 nonisolated struct FeedScore: Hashable, Sendable {
@@ -232,7 +243,8 @@ nonisolated struct FeedRanker {
                           excluding: Set<String> = [],
                           today: FeedItem? = nil,
                           microLessons: [FeedItem] = [],
-                          progress: [FeedItem] = []) -> FeedComposition {
+                          progress: [FeedItem] = [],
+                          scenes: [FeedItem] = []) -> FeedComposition {
         let taste = context.taste
         var unique = Set<String>()
         let pool = candidates
@@ -255,6 +267,9 @@ nonisolated struct FeedRanker {
         var microPool = Self.insertPool(microLessons, kind: .microLesson, taste: taste, excluding: excluding)
         var progressPool = Self.insertPool(progress, kind: .progress, taste: taste, excluding: excluding)
             .filter { !taste.hasSeen($0.id) }
+        // Talk and Text scenes share one slot (pass 3), each kind hideable on its own.
+        var scenePool = Self.interleave(Self.insertPool(scenes, kind: .talkScene, taste: taste, excluding: excluding),
+                                        Self.insertPool(scenes, kind: .textScene, taste: taste, excluding: excluding))
 
         var state = cadence
         var out: [FeedItem] = []
@@ -285,6 +300,7 @@ nonisolated struct FeedRanker {
             state.sinceSpeakPrompt += 1
             state.sinceMicroLesson += 1
             state.sinceProgress += 1
+            state.sinceScene += 1
             state.contentCards += 1
             guard insertAllowed() else { return }
             // Of the inserts that are due (and have a card), the most overdue
@@ -305,6 +321,8 @@ nonisolated struct FeedRanker {
             consider(.speakPrompt, since: state.sinceSpeakPrompt, every: Tuning.feedSpeakPromptEvery, next: speakPool.first)
             consider(.microLesson, since: state.sinceMicroLesson, every: Tuning.feedMicroLessonEvery, next: microPool.first)
             consider(.progress, since: state.sinceProgress, every: Tuning.feedProgressEvery, next: progressPool.first)
+            consider(scenePool.first?.kind ?? .talkScene, since: state.sinceScene, every: Tuning.feedSceneEvery,
+                     next: scenePool.first)
             var chosen: (kind: FeedKind, overdue: Double, proving: Bool)? = nil
             for entry in due {
                 guard let best = chosen else { chosen = entry; continue }
@@ -327,6 +345,9 @@ nonisolated struct FeedRanker {
             case .progress?:
                 out.append(progressPool.removeFirst())
                 state.sinceProgress = 0
+            case .talkScene?, .textScene?:
+                out.append(scenePool.removeFirst())
+                state.sinceScene = 0
             default:
                 return
             }
@@ -355,6 +376,16 @@ nonisolated struct FeedRanker {
         let stale = allowed.filter { taste.hasSeen($0.id) }
             .sorted { (seenOrder[$0.id] ?? 0) < (seenOrder[$1.id] ?? 0) }
         return fresh + stale
+    }
+
+    /// Two pools taken in turn, a first (Talk and Text scenes alternate).
+    private static func interleave(_ a: [FeedItem], _ b: [FeedItem]) -> [FeedItem] {
+        var out: [FeedItem] = []
+        for index in 0..<max(a.count, b.count) {
+            if index < a.count { out.append(a[index]) }
+            if index < b.count { out.append(b[index]) }
+        }
+        return out
     }
 
     /// The best-ranked candidate that keeps creator spacing and the kind-run

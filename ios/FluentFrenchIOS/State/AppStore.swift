@@ -864,7 +864,7 @@ final class AppStore {
     /// evidence with no kinds (a swipe, a watched clip) proves nothing. When the
     /// concept crosses into mastery under the rule its `provenAt` is stamped, and a
     /// level the rule now grants raises `pendingLevelUp` — whichever path the answer
-    /// came from (lesson, feed card, Say-it, scene).
+    /// came from (lesson, feed card, scene).
     func recordConceptAnswer(conceptId: String?, correct: Bool, weight: Double = 1,
                              isCheckIn: Bool = false, untested: Bool = false,
                              evidence: Set<MasteryEvidenceKind> = [], now: Date = Date()) {
@@ -4156,8 +4156,8 @@ extension AppStore {
         save()
     }
 
-    /// A productive use of a concept: a Say-it line said from the English and matched
-    /// by its transcript, or a Talk/Text scene reply the judge credited (D7). A use
+    /// A productive use of a concept: a Talk/Text scene reply the judge credited (D7).
+    /// Say it is practice and never comes here (pass 3). A use
     /// books `.productive` proof at `weight` (at or above
     /// `Tuning.masteryReachableWeightFloor` — trust is spent on counting, never on the
     /// weight); a misuse the judge caught is a tested miss. Never a check-in (Speak and

@@ -375,7 +375,7 @@ nonisolated enum TelemetryEvents {
     static func defaultSlot(for kind: FeedKind) -> TelemetrySlot? {
         switch kind {
         case .short, .clip, .news: return .content
-        case .quickCheck, .speakPrompt, .microLesson: return .learning
+        case .quickCheck, .speakPrompt, .microLesson, .talkScene, .textScene: return .learning
         case .today, .progress: return nil
         }
     }

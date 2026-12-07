@@ -8,8 +8,9 @@
 //  has PROVEN it:
 //   • correct answers on at least `Tuning.masteryProofMinDays` different days;
 //   • both recognition (picking the right answer) and recall (producing it);
-//   • for a grammar concept, at least one productive use: a typed answer, a
-//     Say-it line said from the English, or correct use in a Talk/Text scene.
+//   • for a grammar concept, at least one productive use: a typed answer, or
+//     correct use in a Talk/Text scene (`SceneJudge`). Say it is practice, not
+//     scoring (pass 3): it proves nothing.
 //  Watching never counts: only graded answers write proof.
 //
 //  This is the ONE place the rule lives. Both paths — full lessons and the
@@ -34,8 +35,7 @@ nonisolated enum MasteryEvidenceKind: String, Codable, CaseIterable, Hashable, S
     case recognition
     /// The learner produced the answer (typed, arranged).
     case recall
-    /// The learner USED the form: a typed answer, a Say-it line said from the English,
-    /// or correct use in a Talk/Text scene.
+    /// The learner USED the form: a typed answer, or correct use in a Talk/Text scene.
     case productive
 }
 

@@ -103,6 +103,11 @@ Its links to FE-1, FE-6, FE-12, FE-13, FE-14 and FE-17 are in §7.2.
    although "Say it is practice, not scoring" removed that credit. The build workflow
    probably has this in hand. This design does not rely on Say-it evidence.
 
+*Status (integration of the parallel branches, December 2026): both are resolved on the main
+branch. The key-proxies merge replaced `gemini-live-token` with one that mints Gemini ephemeral
+tokens for signed-in users (`docs/backend-key-proxies.md`; the owner has rotated the key),
+and the scene-cards merge removed `Tuning.sayItEvidenceWeight` and the Say-it productive credit.*
+
 ---
 
 ## 1. Real-time pipeline

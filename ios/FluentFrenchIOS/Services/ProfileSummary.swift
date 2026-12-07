@@ -150,7 +150,7 @@ extension SavedFeedItem {
         case .quickCheck: return "checkmark.circle.fill"
         case .speakPrompt: return "mic.fill"
         // Pass 2 practice cards are never saved (`FeedChromeRules.allowsSave`); a symbol for completeness.
-        case .today, .microLesson, .progress: return "sparkles"
+        case .today, .microLesson, .progress, .talkScene, .textScene: return "sparkles"
         }
     }
 }

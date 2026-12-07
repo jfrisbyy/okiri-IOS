@@ -145,7 +145,7 @@ struct FeedCardPage: View {
         case .speakPrompt:
             if let sayIt = item.sayIt {
                 FeedSayItCard(item: item, sayIt: sayIt, result: model.sayItResult(for: item),
-                              isRevealed: model.isSayItRevealed(item), isCounted: model.isSayItCounted(item),
+                              isRevealed: model.isSayItRevealed(item),
                               insets: insets, onDoubleTap: doubleTap,
                               onReveal: { actions.revealSayIt(item) }, onSay: { actions.sayIt(item) })
             } else {
@@ -158,6 +158,15 @@ struct FeedCardPage: View {
                                 onAnswerTyped: { itemIndex, text in actions.answerTyped(item, itemIndex, text) })
         case .progress:
             FeedProgressCard(item: item, insets: insets, onDoubleTap: doubleTap, onOpenPath: actions.openLearn)
+        case .talkScene, .textScene:
+            if let scene = item.scene, scene.mode == .talk {
+                FeedTalkSceneCard(item: item, scene: scene, scenes: model.scenes, insets: insets, onDoubleTap: doubleTap)
+            } else if let scene = item.scene {
+                FeedTextSceneCard(item: item, scene: scene, scenes: model.scenes, language: model.language, insets: insets,
+                                  onDoubleTap: doubleTap)
+            } else {
+                AuraBackground()
+            }
         case .today:
             // The feed screen draws the Today card itself (`TodayCardPage`); this
             // page is never asked for it.

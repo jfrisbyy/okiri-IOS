@@ -477,9 +477,11 @@ news, so a learner who skips news can still get them.
   Spanish, Portuguese, Italian, German, Swahili, Lingala, Yoruba and so on.
 - **Languages in other scripts are deferred** (Japanese, Chinese, Korean, Greek, Arabic, Hindi
   and the like). Teaching a new writing system and its sounds is its own product.
-- **Learners' own languages: 5 at launch,** with the architecture kept open for more (owner
+- **Learners' own languages: 6 at launch,** with the architecture kept open for more (owner
   decision, 8 December 2026, revised).
-  - The 5 are English, Spanish, Mandarin Chinese (Simplified), Hindi and Portuguese (Brazilian).
+  - The 6 are English, Spanish, Mandarin Chinese (Simplified), Hindi, Portuguese (Brazilian) and
+    French. French was added the same day; French speakers matter for Lingala, because Kinshasa
+    Lingala borrows heavily from French.
   - The app follows the phone's language automatically, falling back to English.
   - Translations are made by AI with no paid human review. There is no human engineering team:
     Claude builds it.
@@ -534,3 +536,15 @@ articles. A server agent:
   stories).
 
 Originals are cached and shared, then tailored per learner.
+
+**Lingala: build on Meta's MMS now (owner decision, 8 December 2026).**
+- Okiri uses Meta's MMS speech models (MMS-1b-all with the Lingala adapter for recognition, and
+  MMS-TTS for Lingala voice) while it is pre-commercial. Okiri fine-tunes and improves them for
+  its own use.
+- **Licence:** MMS is CC-BY-NC 4.0. Development, testing and adaptation are allowed. Any
+  commercial use, including a paid or public release, needs either a licence from Meta or a
+  swap to a model Okiri trained on a commercially usable base (XLS-R or Whisper).
+- **To keep that swap cheap,** the lasting asset is the data, not the MMS weights. Every
+  Lingala clip's audio, captions and corrections are kept as Okiri's own training set.
+- **Recognition runs in a separate speech worker** (a Python service), not in Supabase Edge
+  Functions. Captioning runs as a batch job; live use runs in chunks.

@@ -1,0 +1,501 @@
+rank	stem	count	per_million	fr_loan	n_forms	top_forms	cefr	cefr_concept
+1	ya	53086	97806		1	ya:53086	A1	connective-ya
+2	na	52954	97562		1	na:52954	A1	subject-markers
+3	zala	39763	73259		47	eza:22479 ezali:8102 baza:1854 aza:1575 tozali:1148 bazali:912	A1	copula-to-be
+4	mona	18585	34241		54	namoni:5745 nazomona:3135 komona:2596 moni:2431 tomoni:1669 mona:1227	A1	common-verbs
+5	oyo	12818	23616		1	oyo:12818	A1	demonstratives-lingala
+6	ba	12468	22971		1	ba:12468		
+7	langi	10999	20265		7	langi:9623 balangi:539 molangi:416 milangi:377 bamilangi:40 bamolangi:3	A1	colors-vocab
+8	yango	10850	19990		2	yango:10849 bayango:1	A1	demonstratives-lingala
+9	mpe	9786	18030		2	pe:8571 mpe:1215	A2	everyday-connectors
+10	awa	7908	14570		1	awa:7908	A1	demonstratives-lingala
+11	moko	6845	12611		2	moko:6837 bamoko:8	A1	numbers-time
+12	moto	5274	9717		7	bato:2456 moto:1015 batu:730 motu:564 mutu:493 bamoto:14		
+13	pembe	4514	8317		1	pembe:4514	A1	colors-vocab
+14	kati	4443	8186		1	kati:4443		
+15	lata	4359	8031		24	alati:2416 balati:1255 lati:244 balataka:159 kolata:135 elati:81		
+16	kasi	4346	8007		2	kasi:4343 bakasi:3	A2	everyday-connectors
+17	ndako	4265	7858		4	ndako:3370 ndaku:634 bandako:245 bandaku:16	A1	places-transport-vocab
+18	liboso	4104	7561		1	liboso:4104		
+19	mwana	4035	7434		5	bana:2410 mwana:1588 muana:35 bamwana:1 babana:1	A1	family-vocab
+20	eloko	3901	7187		2	biloko:2820 eloko:1081		
+21	lakisa	3660	6743		36	balakisi:977 lakisa:466 kolakisa:444 lakisi:438 bazolakisa:396 elakisi:357		
+22	mwasi	3543	6528		4	mwasi:2082 basi:1456 babasi:4 bamwasi:1	A1	family-vocab
+23	kitoko	3534	6511		2	kitoko:3532 bakitoko:2	A1	quality-words
+24	likolo	3342	6157		3	likolo:3034 makolo:307 bamakolo:1		
+25	motuka	2899	5341		6	motuka:1480 mutuka:705 mituka:587 bamituka:97 bamutuka:19 bamotuka:11	A1	places-transport-vocab
+26	mosusu	2719	5009		6	mosusu:2058 misusu:484 bamosusu:82 bamisusu:59 basusu:35 babasusu:1	A1	adjectives-after-noun
+27	ye	2709	4991		1	ye:2709	A1	independent-pronouns
+28	esika	2668	4916		3	esika:2431 bisika:236 baesika:1	A1	places-transport-vocab
+29	wana	2659	4899		2	wana:2658 bawana:1	A1	demonstratives-lingala
+30	telema	2658	4897		20	batelemi:787 atelemi:743 etelemi:682 telemi:331 kotelema:45 telema:32		
+31	biso	2650	4882		1	biso:2650	A1	independent-pronouns
+32	bango	2610	4809		2	bango:2609 babango:1	A1	independent-pronouns
+33	mobali	2599	4788		4	mobali:1549 mibali:1006 bamibali:37 bamobali:7	A1	family-vocab
+34	mibale	2416	4451		2	mibale:2403 bamibale:13	A1	numbers-time
+35	ebele	2381	4387		2	ebele:2380 baebele:1		
+36	boye	2223	4096		1	boye:2223	A2	everyday-connectors
+37	sala	2206	4064		43	kosala:461 basalaka:294 basali:289 bazosala:220 esalaka:170 sala:167	A1	common-verbs
+38	te	2165	3989		1	te:2165	A1	negation-te
+39	elamba	2121	3908		3	bilamba:1186 elamba:929 baelamba:6		
+40	pembeni	2000	3685		2	pembeni:1996 bapembeni:4		
+41	mwa	1994	3674		1	mwa:1994	A2	degree-words
+42	neti	1917	3532		2	neti:1916 baneti:1	B1	spoken-fillers
+43	nde	1813	3340		1	nde:1813	B1	focus-nde
+44	monene	1812	3338		2	monene:1522 minene:290	A1	quality-words
+45	elili	1804	3324		4	elili:942 bilili:857 babilili:3 baelili:2		
+46	nzete	1777	3274		2	nzete:1351 banzete:426		
+47	balabala	1747	3219		2	balabala:1739 babalabala:8	A1	places-transport-vocab
+48	sapato	1723	3174		4	sapato:979 sapatu:640 basapato:67 basapatu:37		
+49	mingi	1695	3123		2	mingi:1689 bamingi:6	A1	adjectives-after-noun
+50	pondu	1653	3045		2	pondu:1652 bapondu:1		
+51	tia	1646	3033		31	batie:827 batiaka:173 atie:158 kotia:143 batia:121 tia:53		
+52	bongo	1553	2861		1	bongo:1553	A2	everyday-connectors
+53	loboko	1544	2845		3	maboko:855 loboko:687 bamaboko:2		
+54	mosaka	1449	2670		1	mosaka:1449		
+55	motane	1439	2651		2	motane:1432 mitane:7	A1	colors-vocab
+56	koma	1431	2636		33	bakomi:527 komi:245 kokoma:111 tokomi:75 ekomi:73 ekoma:64		
+57	ndenge	1394	2568		2	ndenge:1392 bandenge:2		
+58	mayi	1383	2548		3	mayi:699 mai:683 bamayi:1		
+59	se	1379	2541		1	se:1379	B1	spoken-fillers
+60	bozinga	1349	2485		1	bozinga:1349		
+61	buku	1342	2472		2	buku:1238 babuku:104		
+62	kisi	1290	2377		1	kisi:1290		
+63	soki	1278	2355		1	soki:1278	B1	if-clauses
+64	ko	1277	2353		1	ko:1277	A1	infinitive-ko
+65	benga	1267	2334		27	babengaka:545 babengi:358 bengi:161 tobengaka:43 babenga:43 benga:33		
+66	mesa	1245	2294		2	mesa:1213 bamesa:32		
+67	ngai	1172	2159		1	ngai:1172	A1	independent-pronouns
+68	bazo	1139	2098		1	bazo:1139		
+69	foto	1118	2060		2	foto:1072 bafoto:46		
+70	kanga	1102	2030		32	bakangi:375 akangi:182 kangi:110 kokanga:98 kanga:88 bazokanga:55		
+71	mpona	1091	2010		1	mpona:1091		
+72	kiti	1090	2008		2	kiti:715 bakiti:375		
+73	tala	1063	1958		31	tala:243 kotala:235 totali:169 azotala:105 bazotala:99 etali:64	A1	common-verbs
+74	suki	1043	1922		1	suki:1043		
+75	nga	1033	1903		1	nga:1033	A1	independent-pronouns
+76	to	1023	1885		1	to:1023		
+77	mwindu	1006	1853		1	mwindu:1006	A1	colors-vocab
+78	lia	970	1787		23	kolia:777 lia:67 baliaka:50 azolia:17 bazolia:12 balia:9	A1	common-verbs
+79	fanda	967	1782		21	bafandi:420 afandi:274 fandi:85 kofanda:72 efandi:35 bafandaka:30		
+80	kelasi	918	1691		2	kelasi:910 bakelasi:8		
+81	molai	913	1682		4	molai:450 molayi:300 milayi:152 mulai:11		
+82	lititi	912	1680		3	matiti:806 bamatiti:86 lititi:20		
+83	lopango	885	1631		3	lopango:879 mapango:3 balopango:3		
+84	mpenza	881	1623		1	mpenza:881		
+85	nsima	877	1616		2	nsima:876 bansima:1		
+86	makasi	873	1608		1	makasi:873		
+87	simba	858	1581		18	asimbi:489 esimbi:158 basimbi:116 simbi:56 simba:10 esimba:9		
+88	mboka	856	1577		2	mboka:806 bamboka:50		
+89	ndeko	844	1555		3	ndeko:523 bandeko:319 babandeko:2	A1	family-vocab
+90	lange	842	1551		1	lange:842		
+91	moke	816	1503		1	moke:816		
+92	mafuta	808	1489		2	mafuta:779 bamafuta:29		
+93	moyindo	804	1481		2	moyindo:801 miyindo:3		
+94	a	799	1472		1	a:799		
+95	elenge	774	1426		4	elenge:452 bilenge:312 babilenge:7 baelenge:3		
+96	kuna	770	1419		1	kuna:770		
+97	nazo	759	1398		1	nazo:759		
+98	nyonso	742	1367		2	nyonso:728 nionso:14	A1	adjectives-after-noun
+99	po	732	1349		1	po:732		
+100	photo	706	1301	fr-loan	1	photo:706		
+101	nango	698	1286		1	nango:698		
+102	tambola	686	1264		24	kotambola:193 tambola:170 ezotambola:105 azotambola:82 bazotambola:77 etambolaka:20		
+103	mela	676	1245		27	komela:403 mela:57 ekomeli:36 bamelaka:36 omeli:27 azomela:18		
+104	sani	665	1225		1	sani:665		
+105	bendele	655	1207		2	bendele:644 babendele:11		
+106	moindo	653	1203		3	moindo:646 miindo:5 bamoindo:2	A1	colors-vocab
+107	motani	640	1179		1	motani:640		
+108	naye	637	1174		1	naye:637		
+109	mama	634	1168		2	mama:541 bamama:93	A1	family-vocab
+110	yeba	626	1153		32	koyeba:152 toyebi:143 nayebi:104 bayeba:44 yebi:32 oyeba:29	A1	common-verbs
+111	nakati	620	1142		1	nakati:620		
+112	mosala	606	1116		4	mosala:503 misala:100 bamosala:2 bamisala:1		
+113	nzela	600	1105		2	nzela:548 banzela:52		
+114	leka	597	1100		25	koleka:255 ezoleka:85 eleki:75 leka:44 bazoleka:27 azoleka:20		
+115	vanda	587	1081		10	bavandi:292 avandi:174 vandi:43 kovanda:28 evandi:15 bavandaka:14		
+116	malamu	587	1081		1	malamu:587	A1	quality-words
+117	azo	582	1072		1	azo:582		
+118	monana	578	1065		24	emonani:212 ezomonana:153 monana:62 komonana:25 monani:24 azomonana:18		
+119	bala	571	1052		1	bala:571		
+120	lisanga	562	1035		3	masanga:421 lisanga:129 bamasanga:12		
+121	koka	555	1023		23	ekoki:208 okoki:108 bakoki:106 akoki:37 koka:15 nakoki:14		
+122	teka	554	1021		15	koteka:150 batekaka:135 bazoteka:131 teka:86 azoteka:24 bateka:10		
+123	kaka	551	1015		1	kaka:551		
+124	salisa	551	1015		19	esalisaka:194 basalisaka:187 kosalisa:89 salisa:15 esalisa:14 ekosalisa:12		
+125	beta	550	1013		26	kobeta:121 bazobeta:84 babetaka:75 beta:74 babeti:67 beti:34		
+126	mike	549	1011		1	mike:549		
+127	logo	547	1008		2	logo:546 balogo:1		
+128	tekisa	542	999		14	batekisaka:183 tekisa:104 bazotekisa:99 kotekisa:91 azotekisa:22 botekisi:18		
+129	loba	542	999		29	koloba:151 alobaki:78 balobaka:60 azoloba:47 loba:38 balobi:37	A1	common-verbs
+130	linga	540	995		34	balingi:117 elingi:79 alingi:69 balingaka:59 olingi:56 bazolinga:26	A1	common-verbs
+131	nyama	538	991		2	nyama:423 banyama:115		
+132	zamba	531	978		2	zamba:518 bazamba:13		
+133	pesa	529	975		27	kopesa:113 epesaka:66 pesa:45 apesi:40 ezopesa:37 bapesi:37	A1	common-verbs
+134	lilala	527	971		4	lilala:451 malala:71 bamalala:3 balilala:2		
+135	mbwe	515	949		1	mbwe:515		
+136	monoko	511	941		3	monoko:497 minoko:13 bamonoko:1		
+137	mema	507	934		25	ememaka:139 amemi:99 ememi:80 komema:64 mema:24 bamemi:21		
+138	lopoto	505	930		1	lopoto:505		
+139	sima	505	930		2	sima:504 basima:1		
+140	misato	495	912		2	misato:494 bamisato:1	A1	numbers-time
+141	libanda	491	905		2	libanda:490 balibanda:1		
+142	nzoto	486	895		2	nzoto:485 banzoto:1		
+143	mbuma	476	877		2	mbuma:361 bambuma:115		
+144	likambo	457	842		3	makambo:393 likambo:63 bamakambo:1		
+145	lokola	451	831		1	lokola:451		
+146	mokonzi	451	831		5	mokonzi:280 bakonzi:112 mikonzi:43 bamikonzi:11 bamokonzi:5		
+147	pakola	447	824		20	kopakola:256 pakola:77 bapakoli:25 bapakolaka:21 pakoli:17 opakoli:10		
+148	bela	446	822		23	obele:293 ebeli:31 abeli:24 kobela:18 obeli:14 beli:8		
+149	katikati	446	822		2	katikati:441 bakatikati:5		
+150	ete	441	812		1	ete:441		
+151	tanga	440	811		23	kotanga:213 tanga:65 bazotanga:62 batangaka:32 azotanga:23 batanga:7		
+152	mbisi	437	805		2	mbisi:397 bambisi:40		
+153	zwa	437	805		27	kozwa:142 azwi:52 bazwi:45 bazwa:20 azwaki:18 bazwaki:17	A1	common-verbs
+154	tonga	434	800		17	kotonga:114 tonga:78 batongi:63 batonga:36 bazotonga:35 tongi:26		
+155	libaya	426	785		3	mabaya:257 libaya:164 bamabaya:5		
+156	libende	408	752		4	mabende:224 libende:170 bamabende:10 balibende:4		
+157	kota	406	748		27	ekoti:140 kokota:57 kota:42 bakota:32 koti:23 akota:15	A1	common-verbs
+158	mabele	404	744		2	mabele:400 bamabele:4		
+159	tata	401	739		2	tata:308 batata:93		
+160	fololo	396	730		2	fololo:282 bafololo:114		
+161	e	383	706		1	e:383		
+162	kende	376	693		17	kende:142 ezokende:70 bazokende:51 azokende:32 bakende:20 bakei:12	A1	common-verbs
+163	nini	374	689		2	nini:372 banini:2	A1	questions-lingala
+164	naba	362	667		1	naba:362		
+165	kata	360	663		21	bakati:162 kata:52 kokata:51 bakata:22 akati:18 ekataka:14		
+166	papa	360	663		2	papa:311 bapapa:49	A1	family-vocab
+167	mokolo	354	652		5	mokolo:203 mikolo:131 bakolo:15 bamikolo:4 bamokolo:1		
+168	singa	353	650		2	singa:261 basinga:92		
+169	carton	348	641	fr-loan	2	carton:342 bacarton:6		
+170	etage	347	639	fr-loan	2	etage:345 baetage:2		
+171	mopanzi	347	639		2	mopanzi:331 mipanzi:16		
+172	mwindo	347	639		2	mwindo:344 bamwindo:3		
+173	ndembo	346	637		2	ndembo:345 bandembo:1		
+174	ezo	344	634		1	ezo:344		
+175	tiya	324	597		20	batiye:178 batiyaka:40 atiye:37 kotiya:16 tiya:11 batiya:10		
+176	couleur	324	597	fr-loan	2	couleur:319 bacouleur:5		
+177	ndeke	323	595		2	ndeke:278 bandeke:45		
+178	ndunda	322	593		3	ndunda:281 bandunda:40 babandunda:1		
+179	place	320	590	fr-loan	2	place:318 baplace:2		
+180	kala	314	579		2	kala:313 bakala:1		
+181	liputa	310	571		4	liputa:178 maputa:122 bamaputa:5 baliputa:5		
+182	soda	309	569	fr-loan	2	soda:171 basoda:138		
+183	bongisa	309	569		20	kobongisa:111 bongisa:50 babongisi:41 bongisi:21 babongisaka:17 bazobongisa:15		
+184	ntango	307	566		2	ntango:304 bantango:3		
+185	lipapa	300	553		4	lipapa:193 mapapa:102 balipapa:3 bamapapa:2		
+186	sika	300	553		2	sika:298 basika:2		
+187	pene	295	544		2	pene:293 bapene:2		
+188	bengaka	294	542		1	bengaka:294		
+189	eleko	294	542		3	eleko:279 bileko:12 baeleko:3		
+190	lokolo	291	536		1	lokolo:291		
+191	pilipili	291	536		2	pilipili:277 bapilipili:14		
+192	chokola	291	536		2	chokola:290 bachokola:1		
+193	kingo	290	534		1	kingo:290		
+194	me	289	532		1	me:289		
+195	salela	287	529		30	basalelaka:96 kosalela:83 esaleli:17 esalelaka:17 basalelaki:11 basaleli:9		
+196	lamba	283	521		17	balambi:110 kolamba:69 lamba:31 balambaka:22 lambi:16 balamba:12		
+197	mbala	280	516		2	mbala:269 bambala:11		
+198	de	279	514		1	de:279		
+199	kesena	278	512		9	ekeseni:192 bokeseni:62 keseni:11 kokesena:6 ekokesena:2 bakeseni:2		
+200	mondele	275	507		5	mondele:143 mindele:104 bamindele:18 bandele:9 bamondele:1		
+201	lisusu	273	503		1	lisusu:273		
+202	nanga	271	499		1	nanga:271		
+203	kopo	270	497		2	kopo:220 bakopo:50		
+204	misatu	269	496		1	misatu:269		
+205	sangana	266	490		16	esangani:165 basangani:37 sangani:26 kosangana:12 esanganaka:7 basanganaka:3		
+206	penza	249	459		1	penza:249		
+207	ngo	248	457		1	ngo:248		
+208	yako	247	455		1	yako:247		
+209	suka	245	451		13	basuki:88 suka:86 esuki:49 nasuki:10 esukaki:4 osuki:1		
+210	kombo	245	451		2	kombo:242 bakombo:3		
+211	munene	244	450		1	munene:244		
+212	ango	244	450		1	ango:244		
+213	bilei	244	450		2	bilei:238 babilei:6		
+214	pona	241	444		9	pona:219 kopona:8 baponaki:6 poni:2 epone:2 oponi:1		
+215	balakisinga	238	438		1	balakisinga:238		
+216	elanga	237	437		3	bilanga:211 elanga:25 babilanga:1		
+217	seka	233	429		12	seka:75 azoseka:55 koseka:50 bazoseka:39 aseki:4 zoseka:2		
+218	nase	232	427		1	nase:232		
+219	koza	228	420		1	koza:228		
+220	congo	227	418		1	congo:227		
+221	banda	226	416		21	banda:66 ebandi:34 kobanda:21 babandi:18 ebandaki:16 babandaki:14		
+222	camion	219	403	fr-loan	2	camion:218 bacamion:1		
+223	ebale	218	402		2	ebale:214 bibale:4		
+224	yo	216	398		1	yo:216	A1	independent-pronouns
+225	bamwa	215	396		1	bamwa:215		
+226	nangai	213	392		1	nangai:213		
+227	lokasa	209	385		3	makasa:158 lokasa:48 bamakasa:3		
+228	musuni	208	383		4	misuni:151 musuni:48 bamisuni:7 bamusuni:2		
+229	ekeko	208	383		4	ekeko:171 bikeko:33 baekeko:2 babikeko:2		
+230	eh	207	381		1	eh:207		
+231	bien	205	378		1	bien:205		
+232	sport	200	368	fr-loan	1	sport:200		
+233	sepela	199	367		21	basepeli:54 sepela:30 kosepela:30 asepeli:25 sepeli:18 basepela:10		
+234	pondo	199	367		1	pondo:199		
+235	salema	199	367		10	esalemi:104 esalemaka:30 esalemaki:23 kosalema:16 esalema:10 ekosalema:7		
+236	esi	198	365		1	esi:198		
+237	ma	198	365		1	ma:198		
+238	longondo	197	363		1	longondo:197		
+239	sila	196	361		14	esili:117 basili:24 esila:21 asili:6 sili:5 kosila:5		
+240	mpo	196	361		1	mpo:196	A2	everyday-connectors
+241	uta	193	356		15	bauti:76 euti:41 eutaka:17 auti:17 euta:12 eutaki:5		
+242	sikoyo	192	354		1	sikoyo:192		
+243	bendela	191	352		2	bendela:189 babendela:2		
+244	lala	188	346		13	kolala:73 elali:31 alali:31 lala:15 balali:11 balala:10		
+245	miso	187	345		1	miso:187		
+246	bonzinga	183	337		1	bonzinga:183		
+247	yekola	183	337		15	koyekola:84 bazoyekola:41 yekola:18 bayekola:8 azoyekola:8 bayekolaka:7		
+248	misu	182	335		2	misu:181 bamisu:1		
+249	mata	181	333		29	tomati:42 komata:31 mata:16 mati:10 amati:10 ezomata:8		
+250	liya	180	332		14	koliya:132 liya:16 baliyaka:9 bazoliya:5 baliya:5 azoliya:3		
+251	bati	179	330		2	bati:178 babati:1		
+252	sakana	178	328		11	sakana:48 bazosakana:41 kosakana:38 basakanaka:30 basakani:9 bosakani:4		
+253	robe	175	322	fr-loan	2	robe:170 barobe:5		
+254	solola	173	319		15	solola:57 kosolola:52 bazosolola:39 basolola:8 azosolola:7 zosolola:1		
+255	somba	173	319		19	kosomba:80 basomba:30 somba:13 osombi:11 basombaka:9 asomba:8		
+256	shokola	173	319		2	shokola:172 bashokola:1		
+257	kazaka	173	319		2	kazaka:134 bakazaka:39		
+258	bale	172	317		1	bale:172		
+259	soso	171	315		2	soso:164 basoso:7		
+260	milai	171	315		2	milai:170 bamilai:1		
+261	tandi	171	315		2	batandi:141 tandi:30		
+262	songolo	170	313		1	songolo:170		
+263	litoyi	170	313		2	matoyi:152 litoyi:18		
+264	nkombo	168	310		2	nkombo:160 bankombo:8		
+265	ekolo	168	310		2	ekolo:138 bikolo:30		
+266	loso	167	308		2	loso:162 baloso:5		
+267	kalinga	165	304		9	kokalinga:73 kalinga:48 bakalingi:23 kalingi:11 bakalinga:5 akokalinga:2		
+268	sango	164	302		2	sango:120 basango:44		
+269	mokili	164	302		2	mokili:106 mikili:58		
+270	ngomba	164	302		2	ngomba:122 bangomba:42		
+271	nangayi	163	300		1	nangayi:163		
+272	epai	162	298		1	epai:162		
+273	libanga	162	298		3	mabanga:122 libanga:32 bamabanga:8		
+274	tela	160	295		20	kotela:67 eteli:43 etela:8 ekateli:8 tela:6 ekoteli:6		
+275	bozenga	159	293		1	bozenga:159		
+276	landa	157	289		17	kolanda:51 bazolanda:46 landa:14 elandi:10 balandaka:9 alandi:5		
+277	bima	157	289		24	kobima:33 ebimaka:18 ebimi:16 ebima:12 bima:11 ebimaki:10	A1	common-verbs
+278	tonda	157	289		9	etondi:105 batondi:20 tondi:10 etonda:8 kotonda:6 etondaki:3		
+279	stade	154	284	fr-loan	1	stade:154		
+280	elongi	154	284		1	elongi:154		
+281	tozo	153	282		1	tozo:153		
+282	makemba	153	282		2	makemba:149 bamakemba:4		
+283	mashine	153	282		2	mashine:140 bamashine:13		
+284	mususu	152	280		2	mususu:149 bamususu:3		
+285	mosika	152	280		1	mosika:152		
+286	mwinda	151	278		2	mwinda:135 bamwinda:16		
+287	mokuse	150	276		3	mokuse:76 mikuse:66 bakuse:8		
+288	modele	150	276	fr-loan	4	modele:124 midele:18 bamodele:5 bamidele:3		
+289	mokongo	150	276		2	mokongo:147 mikongo:3		
+290	matungulu	148	273		2	matungulu:138 bamatungulu:10		
+291	bimisa	148	273		20	kobimisa:32 ebimisi:19 ebimisaka:14 ezobimisa:10 babimisi:10 babimisaki:10		
+292	ata	147	271		1	ata:147		
+293	wenze	146	269		2	wenze:145 bawenze:1		
+294	kamwa	145	267		7	kamwa:130 kokamwa:9 kamwi:2 nakamwa:1 ekamwa:1 bakamwi:1		
+295	mais	145	267	fr-loan	1	mais:145		
+296	ekuke	145	267		2	ekuke:143 baekuke:2		
+297	pete	145	267		2	pete:139 bapete:6		
+298	kokende	144	265		1	kokende:144		
+299	nanu	144	265		1	nanu:144		
+300	salon	144	265	fr-loan	1	salon:144		
+301	silisa	144	265		15	basilisi:62 silisi:21 kosilisa:15 asilisaki:10 asilisi:9 esilisi:6		
+302	fufu	141	260		1	fufu:141		
+303	muke	139	256		1	muke:139		
+304	kwanga	139	256		2	kwanga:137 bakwanga:2		
+305	he	139	256		1	he:139		
+306	ntina	138	254		5	ntina:121 bantina:8 bakantine:4 kontina:3 bakontina:2		
+307	porte	137	252	fr-loan	2	porte:129 baporte:8		
+308	mbula	137	252		3	mbula:102 bambula:34 babambula:1		
+309	nzambe	137	252		2	nzambe:132 banzambe:5		
+310	sokola	137	252		13	kosokola:58 sokola:43 basokolaka:11 esokolaka:6 bazosokola:3 basokola:3		
+311	molongo	136	251		3	molongo:103 milongo:32 bamilongo:1		
+312	zando	134	247		2	zando:129 bazando:5		
+313	pili	133	245		1	pili:133		
+314	mbele	133	245		1	mbele:133		
+315	classe	133	245	fr-loan	1	classe:133		
+316	rouge	132	243	fr-loan	1	rouge:132		
+317	lona	131	241		16	baloni:44 kolona:28 loni:11 lona:9 balonaka:9 balona:9		
+318	rose	131	241	fr-loan	1	rose:131		
+319	poto	131	241		2	poto:128 bapoto:3		
+320	machine	131	241	fr-loan	2	machine:130 bamachine:1		
+321	bileyi	130	240		1	bileyi:130		
+322	tangisa	129	238		15	kotangisa:42 azotangisa:22 tangisa:21 batangisaka:14 etangisaka:10 bazotangisa:4		
+323	ngambo	129	238		2	ngambo:126 bangambo:3		
+324	mbati	128	236		2	mbati:121 bambati:7		
+325	la	128	236		1	la:128		
+326	mine	127	234	fr-loan	2	mine:126 bamine:1		
+327	kangama	127	234		9	ekangami:64 kokangama:22 kangama:16 akangami:9 ekangama:6 kangami:4		
+328	lisano	127	234		2	masano:80 lisano:47		
+329	bus	125	230	fr-loan	1	bus:125		
+330	bleu	125	230	fr-loan	1	bleu:125		
+331	ka	125	230		1	ka:125		
+332	kokana	124	228		10	ekokani:47 kokokana:30 ekokana:21 kokana:14 bakokani:5 kokani:3		
+333	ekomami	124	228		1	ekomami:124		
+334	mbila	124	228		2	mbila:118 bambila:6		
+335	liboko	122	225		1	liboko:122		
+336	bisi	121	223		2	bisi:107 babisi:14		
+337	tomate	121	223		2	tomate:105 batomate:16		
+338	linzanza	120	221		3	manzanza:100 linzanza:18 bamanzanza:2		
+339	bikisa	120	221		12	kobikisa:51 ebikisaka:40 bikisa:10 ebikisa:6 ekobikisa:3 ebikisi:3		
+340	lolenge	119	219		2	lolenge:113 balolenge:6		
+341	elengi	119	219		2	elengi:109 bilengi:10		
+342	saka	119	219		14	saki:54 basaki:24 bazosaka:14 kosaka:8 basake:5 saka:4		
+343	kitambala	119	219		1	kitambala:119		
+344	mabe	119	219		1	mabe:119	A1	quality-words
+345	bakisa	118	217		14	bakisi:85 kobakisa:6 ebakisa:6 babakisi:4 babakisaki:3 abakisi:3		
+346	mpasi	117	216		2	mpasi:114 bampasi:3		
+347	ekomeli	116	214		3	bikomeli:111 baekomeli:4 babikomeli:1		
+348	kola	116	214		17	ekola:24 kola:18 kokola:15 ekole:10 ezokola:9 bakoli:9		
+349	pena	116	214		1	pena:116		
+350	talela	116	214		16	etaleli:70 kotalela:24 etalelaka:4 etalele:3 botaleli:2 bazotalela:2		
+351	telefone	115	212		2	telefone:99 batelefone:16		
+352	molakisi	115	212		2	molakisi:111 bamolakisi:4		
+353	mokanda	115	212		3	mikanda:62 mokanda:52 bamikanda:1		
+354	tie	114	210		1	tie:114		
+355	biloko	114	210		1	babiloko:114		
+356	kanisa	114	210		29	kokanisa:25 nakanisi:19 bakanisi:12 bakanisaka:10 kanisi:6 tokokanisi:5		
+357	monisa	114	210		17	emonisi:26 bazomonisa:24 komonisa:21 ezomonisa:12 monisa:7 emonisaki:4		
+358	mosani	113	208		2	basani:107 mosani:6		
+359	elembo	112	206		2	elembo:94 bilembo:18		
+360	pantalon	112	206	fr-loan	2	pantalon:111 bapantalon:1		
+361	mitano	110	203		1	mitano:110	A1	numbers-time
+362	epi	110	203		1	epi:110		
+363	sahani	109	201		2	sahani:106 basahani:3		
+364	masuwa	109	201		2	masuwa:100 bamasuwa:9		
+365	nano	109	201		1	nano:109		
+366	manga	108	199		2	manga:95 bamanga:13		
+367	moninga	108	199		2	moninga:72 baninga:36		
+368	safu	108	199		2	safu:99 basafu:9		
+369	sanza	108	199		2	sanza:100 basanza:8		
+370	kita	106	195		18	kokita:22 kita:17 ekiti:14 ezokita:11 nakiti:10 ekita:7		
+371	yaka	106	195		15	bayaka:49 bayaki:15 yaka:11 eyaki:6 eyaka:5 yaki:4		
+372	mbongo	106	195		1	mbongo:106		
+373	yaba	105	193		1	yaba:105		
+374	taxi	105	193	fr-loan	2	taxi:100 bataxi:5		
+375	mopepe	104	192		2	mopepe:73 mipepe:31		
+376	o	103	190		1	o:103		
+377	naomona	103	190		1	naomona:103		
+378	maladi	103	190		1	maladi:103		
+379	matoi	102	188		1	matoi:102		
+380	jardin	101	186	fr-loan	2	jardin:100 bajardin:1		
+381	mobimba	101	186		1	mobimba:101		
+382	senga	101	186		17	esengaka:31 kosenga:15 ezosenga:9 esengaki:9 ekosenga:9 basengaka:5		
+383	lupango	100	184		2	lupango:95 balupango:5		
+384	elongo	100	184		1	elongo:100		
+385	kufa	100	184		16	ekufi:24 akufi:14 kokufa:13 akufaki:11 kufa:7 bakufaki:7		
+386	madesu	100	184		2	madesu:99 bamadesu:1		
+387	chocolat	98	181	fr-loan	1	chocolat:98		
+388	longola	98	181		17	kolongola:24 longola:18 balongoli:10 balongolaki:9 elongolaka:8 longoli:5		
+389	sangisa	97	179		17	basangisi:35 kosangisa:18 sangisi:12 esangisaka:9 basangisa:6 basangisaka:3		
+390	lobela	97	179		18	kolobela:28 lobela:15 elobeli:11 ezolobela:6 balobelaka:6 elobelaka:5		
+391	kote	96	177		1	kote:96		
+392	kauka	96	177		6	kauka:48 kokauka:30 ekauki:9 ekauka:6 okauka:2 kauki:1		
+393	vert	96	177	fr-loan	1	vert:96		
+394	poso	96	177		2	poso:86 baposo:10		
+395	nayango	94	173		1	nayango:94		
+396	bota	94	173		10	eboti:46 kobota:13 baboti:10 ebotaka:6 bota:5 babote:5		
+397	bomba	93	171		18	kobomba:25 babombaka:22 bomba:14 bombi:4 babombe:4 babomba:4		
+398	chemise	93	171	fr-loan	1	chemise:93		
+399	zela	93	171		14	bazozela:26 zela:21 kozela:16 ezozela:11 azozela:5 bazelaka:4		
+400	polisi	93	171		2	polisi:68 bapolisi:25		
+401	nabango	93	171		1	nabango:93		
+402	mayele	93	171		1	mayele:93		
+403	luka	93	171		12	koluka:45 luka:19 ezoluka:7 azoluka:6 bazoluka:5 baluka:4	A1	common-verbs
+404	terrain	92	170	fr-loan	1	terrain:92		
+405	nalangi	91	168		2	nalangi:90 banalangi:1		
+406	polele	91	168		1	polele:91		
+407	saani	91	168		2	saani:83 basaani:8		
+408	sac	91	168	fr-loan	1	sac:91		
+409	tumba	91	168		11	kotumba:54 tumba:12 batumbi:7 batumbaka:6 bazotumba:3 tumbi:2		
+410	mopaya	91	168		3	bapaya:55 mopaya:33 mipaya:3		
+411	karton	90	166		2	karton:76 bakarton:14		
+412	oya	90	166		1	oya:90		
+413	bika	89	164		18	biki:16 bika:12 obiki:9 babika:8 obika:7 babiki:7		
+414	nzungu	89	164		2	nzungu:81 banzungu:8		
+415	ngayi	88	162		1	ngayi:88		
+416	kasa	88	162		2	bakasa:66 kasa:22		
+417	talo	88	162		2	talo:74 batalo:14		
+418	tongama	87	160		5	etongami:58 kotongama:17 ezotongama:7 etongama:3 tongama:2		
+419	pancarte	86	158	fr-loan	1	pancarte:86		
+420	yoka	86	158		18	koyoka:29 bazoyoka:12 yoka:11 azoyoka:8 ozoyoka:5 okoyoka:4	A1	common-verbs
+421	jaune	86	158	fr-loan	1	jaune:86		
+422	bitumba	86	158		1	bitumba:86		
+423	eteni	86	158		4	biteni:46 eteni:37 babiteni:2 baeteni:1		
+424	zanga	86	158		11	kozanga:51 ezangi:12 ezanga:9 bazangi:4 zangi:2 ozangi:2		
+425	coulere	84	155		2	coulere:82 bacoulere:2		
+426	sambela	84	155		6	sambela:33 basambelaka:20 kosambela:18 bazosambela:9 bakosambela:3 azosambela:1		
+427	mbeto	83	153		2	mbeto:76 bambeto:7		
+428	nyoso	83	153		1	nyoso:83		
+429	supu	83	153		2	supu:81 basupu:2		
+430	mobembo	83	153		2	mobembo:61 mibembo:22		
+431	plastique	82	151	fr-loan	2	plastique:81 baplastique:1		
+432	sabuni	82	151		2	sabuni:70 basabuni:12		
+433	mobeko	82	151		2	mibeko:60 mobeko:22		
+434	makomami	81	149		1	makomami:81		
+435	fruit	81	149	fr-loan	2	fruit:72 bafruit:9		
+436	bao	81	149		1	bao:81		
+437	mosapi	80	147		3	misapi:52 mosapi:27 bamisapi:1		
+438	ozo	80	147		1	ozo:80		
+439	beba	80	147		9	ebebi:24 kobeba:21 ebeba:21 babebe:5 ebebaki:3 beba:3		
+440	dessin	79	146	fr-loan	2	dessin:72 badessin:7		
+441	kaki	79	146		1	kaki:79		
+442	mire	79	146		2	mire:78 bamire:1		
+443	batiango	79	146		1	batiango:79		
+444	solo	79	146		1	solo:79		
+445	salama	79	146		11	esalami:44 esalama:11 kosalama:6 esalamaka:5 esalamaki:3 ekosalama:3		
+446	mposa	79	146		2	mposa:70 bamposa:9		
+447	mobale	79	146		3	mobale:70 babale:7 bamobale:2		
+448	fungola	79	146		18	bafungoli:16 fungola:11 fungoli:10 afungoli:9 kofungola:8 bafungola:5		
+449	liloba	79	146		2	maloba:53 liloba:26		
+450	ondire	78	144		1	ondire:78		
+451	brazzaville	78	144		1	brazzaville:78		
+452	uniforme	78	144	fr-loan	2	uniforme:77 bauniforme:1		
+453	basket	77	142	fr-loan	1	basket:77		
+454	ali	77	142		1	ali:77		
+455	bina	77	142		13	kobina:25 bina:23 bazobina:15 babinaka:3 ebinaka:2 azobina:2		
+456	yakitoko	77	142		1	yakitoko:77		
+457	tika	77	142		16	batiki:15 kotika:11 batika:10 batike:8 tiki:5 etika:5		
+458	yebana	77	142		12	eyebana:33 eyebani:17 ayebana:6 bayebana:4 ayebani:4 koyebana:3		
+459	butu	76	140		2	butu:75 babutu:1		
+460	fenetre	76	140	fr-loan	2	fenetre:59 bafenetre:17		
+461	y	76	140		1	y:76		
+462	molange	76	140		3	balange:61 molange:11 milange:4		
+463	kutana	75	138		17	bakutani:20 bokutani:15 bakutanaka:7 kokutana:6 kutani:5 bakutana:4		
+464	on	74	136		1	on:74		
+465	mayaka	74	136		2	mayaka:68 bamayaka:6		
+466	pasi	74	136		2	pasi:67 bapasi:7		
+467	meche	74	136	fr-loan	2	meche:67 bameche:7		
+468	bo	73	134		1	bo:73		
+469	salite	73	134		2	salite:68 basalite:5		
+470	portail	73	134	fr-loan	1	portail:73		
+471	lopete	73	134		2	lopete:65 balopete:8		
+472	bwato	73	134		2	bwato:61 babwato:12		
+473	armoire	72	133	fr-loan	2	armoire:71 baarmoire:1		
+474	longa	72	133		18	kolonga:21 alongaki:11 balongaki:7 bolongi:6 alongi:6 balongi:4		
+475	pundu	71	131		2	pundu:70 bapundu:1		
+476	spore	71	131	fr-loan	1	spore:71		
+477	zelo	71	131		2	zelo:52 bazelo:19		
+478	voiture	71	131	fr-loan	1	voiture:71		
+479	moi	71	131	fr-loan	1	moi:71		
+480	publicite	71	131	fr-loan	1	publicite:71		
+481	benda	71	131		15	ebendaka:20 ebende:15 kobenda:12 benda:8 babende:3 babendaka:3		
+482	bwe	70	129		1	bwe:70		
+483	kima	70	129		11	kokima:24 kima:12 bazokima:12 bakima:6 ekimaka:4 azokima:4		
+484	bokono	70	129		2	bokono:68 babokono:2		
+485	tapi	68	125		1	tapi:68		
+486	tapis	68	125	fr-loan	1	tapis:68		
+487	transport	68	125	fr-loan	1	transport:68		
+488	lutu	68	125		2	lutu:62 balutu:6		
+489	kitunga	67	123		2	kitunga:65 bakitunga:2		
+490	penepene	67	123		1	penepene:67		
+491	minei	67	123		1	minei:67	A1	numbers-time
+492	eya	66	122		1	eya:66		
+493	bunda	66	122		9	kobunda:18 bunda:15 bazobunda:12 babundaka:9 babunda:4 azobunda:3		
+494	orange	66	122	fr-loan	1	orange:66		
+495	latisi	66	122		2	balatisi:51 latisi:15		
+496	ndakisa	66	122		2	ndakisa:59 bandakisa:7		
+497	bonga	66	122		10	ebongi:33 ebonga:15 babongi:5 kobonga:4 okobonga:2 babongaka:2		
+498	munoko	65	120		1	munoko:65		
+499	et	64	118		1	et:64		
+500	president	64	118	fr-loan	1	president:64		

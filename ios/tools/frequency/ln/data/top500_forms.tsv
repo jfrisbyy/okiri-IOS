@@ -1,0 +1,501 @@
+rank	form	stem	count	per_million	stem_count	fr_loan	waxal_count	fleurs_count	web_count	balanced_rank	flag	cefr	cefr_concept	stem_rule
+1	ya	ya	53086	97806	53086		48379	4707	191352	2		A1	connective-ya	
+2	na	na	52954	97562	52954		48660	4294	293064	1		A1	subject-markers	
+3	eza	zala	22479	41415	39763		21739	740	8424	3		A1	copula-to-be	irreg
+4	oyo	oyo	12818	23616	12818		11630	1188	40754	5		A1	demonstratives-lingala	
+5	ba	ba	12468	22971	12468		12328	140	64919	4				
+6	yango	yango	10849	19988	10850		10294	555	21447	6		A1	demonstratives-lingala	
+7	langi	langi	9623	17729	10999		9618	5	149	8	prompt-skew	A1	colors-vocab	noun
+8	pe	mpe	8571	15791	9786		8090	481	13132	7		A2	everyday-connectors	
+9	ezali	zala	8102	14927	39763		8051	51	17186	9		A1	copula-to-be	verb
+10	awa	awa	7908	14570	7908		7899	9	3449	11	prompt-skew	A1	demonstratives-lingala	
+11	moko	moko	6837	12596	6845		6361	476	16447	10		A1	numbers-time	
+12	namoni	mona	5745	10585	18585		5745	0	259	12	prompt-skew	A1	common-verbs	verb
+13	pembe	pembe	4514	8317	4514		4513	1	187	17	prompt-skew	A1	colors-vocab	
+14	kati	kati	4443	8186	4443		4313	130	9314	13				
+15	kasi	kasi	4343	8002	4346		4154	189	9118	14		A2	everyday-connectors	
+16	liboso	liboso	4104	7561	4104		3942	162	4579	18				
+17	kitoko	kitoko	3532	6507	3534		3446	86	1323	20		A1	quality-words	
+18	ndako	ndako	3370	6209	4265		3331	39	2594	23		A1	places-transport-vocab	
+19	nazomona	mona	3135	5776	18585		3135	0	3	28	prompt-skew	A1	common-verbs	verb
+20	likolo	likolo	3034	5590	3342		2952	82	4893	25				
+21	biloko	eloko	2820	5196	3901		2643	177	2883	27				noun
+22	ye	ye	2709	4991	2709		2543	166	32795	16		A1	independent-pronouns	
+23	wana	wana	2658	4897	2659		2281	377	8963	24		A1	demonstratives-lingala	
+24	biso	biso	2650	4882	2650		2601	49	11684	26		A1	independent-pronouns	
+25	bango	bango	2609	4807	2610		2344	265	13371	22		A1	independent-pronouns	
+26	komona	mona	2596	4783	18585		2548	48	1050	34		A1	common-verbs	verb
+27	bato	moto	2456	4525	5274		1849	607	11053	21				noun
+28	esika	esika	2431	4479	2668		2190	241	3915	29		A1	places-transport-vocab	
+29	moni	mona	2431	4479	18585		2431	0	257	40	prompt-skew	A1	common-verbs	verb
+30	alati	lata	2416	4451	4359		2416	0	88	41	prompt-skew			verb
+31	bana	mwana	2410	4440	4035		2339	71	6069	31		A1	family-vocab	noun
+32	mibale	mibale	2403	4427	2416		2274	129	3612	33		A1	numbers-time	
+33	ebele	ebele	2380	4385	2381		2323	57	2356	37				
+34	boye	boye	2223	4096	2223		2203	20	4675	39		A2	everyday-connectors	
+35	te	te	2165	3989	2165		1647	518	41300	15		A1	negation-te	
+36	mwasi	mwasi	2082	3836	3543		2061	21	2367	46		A1	family-vocab	
+37	mosusu	mosusu	2058	3792	2719		1768	290	3382	38		A1	adjectives-after-noun	
+38	pembeni	pembeni	1996	3677	2000		1987	9	809	52	prompt-skew			
+39	mwa	mwa	1994	3674	1994		1910	84	3005	44		A2	degree-words	
+40	neti	neti	1916	3530	1917		1850	66	1372	51		B1	spoken-fillers	
+41	baza	zala	1854	3416	39763		1798	56	862	53		A1	copula-to-be	irreg
+42	nde	nde	1813	3340	1813		1783	30	8977	42		B1	focus-nde	
+43	balabala	balabala	1739	3204	1747		1734	5	175	59	prompt-skew	A1	places-transport-vocab	
+44	mingi	mingi	1689	3112	1695		975	714	7485	32		A1	adjectives-after-noun	
+45	tomoni	mona	1669	3075	18585		1669	0	176	62	prompt-skew	A1	common-verbs	verb
+46	pondu	pondu	1652	3044	1653		1652	0	41	63	prompt-skew			
+47	mwana	mwana	1588	2926	4035		1568	20	3504	56		A1	family-vocab	
+48	aza	zala	1575	2902	39763		1540	35	2598	58		A1	copula-to-be	irreg
+49	bongo	bongo	1553	2861	1553		1526	27	4204	54		A2	everyday-connectors	
+50	mobali	mobali	1549	2854	2599		1538	11	2315	60		A1	family-vocab	
+51	monene	monene	1522	2804	1812		1414	108	2378	57		A1	quality-words	
+52	motuka	motuka	1480	2727	2899		1444	36	210	65		A1	places-transport-vocab	
+53	basi	mwasi	1456	2683	3543		1411	45	1578	64		A1	family-vocab	noun
+54	mosaka	mosaka	1449	2670	1449		1449	0	238	69	prompt-skew			
+55	motane	motane	1432	2638	1439		1426	6	120	70	prompt-skew	A1	colors-vocab	
+56	ndenge	ndenge	1392	2565	1394		1172	220	8346	50				
+57	se	se	1379	2541	1379		1341	38	4858	61		B1	spoken-fillers	
+58	nzete	nzete	1351	2489	1777		1343	8	744	71				
+59	bozinga	bozinga	1349	2485	1349		1349	0	5	72	prompt-skew			
+60	kisi	kisi	1290	2377	1290		1287	3	394	74	prompt-skew			
+61	soki	soki	1278	2355	1278		1068	210	11600	49		B1	if-clauses	
+62	ko	ko	1277	2353	1277		1274	3	15728	47		A1	infinitive-ko	
+63	balati	lata	1255	2312	4359		1255	0	18	81	prompt-skew			verb
+64	buku	buku	1238	2281	1342		1231	7	642	78	prompt-skew			
+65	mona	mona	1227	2261	18585		1226	1	785	79		A1	common-verbs	verb
+66	mpe	mpe	1215	2239	9786		581	634	36909	19		A2	everyday-connectors	
+67	mesa	mesa	1213	2235	1245		1212	1	200	83	prompt-skew			
+68	bilamba	elamba	1186	2185	2121		1179	7	729	82				noun
+69	ngai	ngai	1172	2159	1172		1158	14	25766	35		A1	independent-pronouns	
+70	tozali	zala	1148	2115	39763		1147	1	2114	80		A1	copula-to-be	verb
+71	bazo	bazo	1139	2098	1139		1139	0	992	85				
+72	mpona	mpona	1091	2010	1091		658	433	421	67				
+73	eloko	eloko	1081	1992	3901		1008	73	3176	73				noun
+74	foto	foto	1072	1975	1118		1059	13	56	88				
+75	suki	suki	1043	1922	1043		1041	2	226	93	prompt-skew			
+76	nga	nga	1033	1903	1033		1033	0	19404	48		A1	independent-pronouns	
+77	to	to	1023	1885	1023		756	267	18501	43				
+78	moto	moto	1015	1870	5274		812	203	10735	55				
+79	mibali	mobali	1006	1853	2599		991	15	765	91		A1	family-vocab	noun
+80	mwindu	mwindu	1006	1853	1006		1006	0	29	98	prompt-skew	A1	colors-vocab	
+81	sapato	sapato	979	1804	1723		979	0	26	102	prompt-skew			
+82	balakisi	lakisa	977	1800	3660		975	2	295	99	prompt-skew			verb
+83	elili	elili	942	1736	1804		940	2	83	106	prompt-skew			
+84	elamba	elamba	929	1712	2121		925	4	220	107	prompt-skew			noun
+85	bazali	zala	912	1680	39763		906	6	4907	84		A1	copula-to-be	verb
+86	kelasi	kelasi	910	1677	918		874	36	772	101				
+87	mpenza	mpenza	881	1623	881		735	146	1175	89				
+88	lopango	lopango	879	1619	885		871	8	417	112				
+89	nsima	nsima	876	1614	877		728	148	2678	87				
+90	makasi	makasi	873	1608	873		694	179	4868	75				
+91	bilili	elili	857	1579	1804		852	5	345	116				noun
+92	maboko	loboko	855	1575	1544		822	33	3055	92				noun
+93	lange	lange	842	1551	842		842	0	7	120	prompt-skew			
+94	batie	tia	827	1524	1646		824	3	283	119	prompt-skew			verb
+95	moke	moke	816	1503	816		726	90	1576	100				
+96	matiti	lititi	806	1485	912		798	8	184	123				noun
+97	mboka	mboka	806	1485	856		662	144	6508	76				
+98	moyindo	moyindo	801	1476	804		800	1	101	125	prompt-skew			
+99	a	a	799	1472	799		797	2	35616	30				
+100	batelemi	telema	787	1450	2658		787	0	145	127	prompt-skew			verb
+101	mafuta	mafuta	779	1435	808		777	2	261	126	prompt-skew			
+102	kolia	lia	777	1432	970		767	10	542	124		A1	common-verbs	verb
+103	kuna	kuna	770	1419	770		740	30	1833	113				
+104	nazo	nazo	759	1398	759		759	0	589	128				
+105	atelemi	telema	743	1369	2658		743	0	42	135	prompt-skew			verb
+106	po	po	732	1349	732		642	90	8358	77				
+107	batu	moto	730	1345	5274		730	0	4103	105				noun
+108	nyonso	nyonso	728	1341	742		529	199	4914	86		A1	adjectives-after-noun	
+109	kiti	kiti	715	1317	1090		712	3	722	132				noun
+110	photo	photo	706	1301	706	fr-loan	706	0	314	136	prompt-skew			
+111	mutuka	motuka	705	1299	2899		705	0	54	140	prompt-skew	A1	places-transport-vocab	
+112	mayi	mayi	699	1288	1383		699	0	2254	122				
+113	nango	nango	698	1286	698		698	0	1189	130				
+114	loboko	loboko	687	1266	1544		678	9	1412	129				
+115	mai	mayi	683	1258	1383		588	95	3694	103				
+116	etelemi	telema	682	1257	2658		682	0	49	147	prompt-skew			verb
+117	sani	sani	665	1225	665		665	0	57	151	prompt-skew			
+118	moindo	moindo	646	1190	653		635	11	119	152		A1	colors-vocab	
+119	bendele	bendele	644	1187	655		643	1	139	155	prompt-skew			
+120	motani	motani	640	1179	640		640	0	1	157	prompt-skew			
+121	sapatu	sapato	640	1179	1723		640	0	10	156	prompt-skew			
+122	naye	naye	637	1174	637		637	0	3738	118				
+123	ndaku	ndako	634	1168	4265		634	0	1071	144		A1	places-transport-vocab	
+124	nakati	nakati	620	1142	620		620	0	192	159	prompt-skew			
+125	tozomona	mona	612	1128	18585		612	0	9	162	prompt-skew	A1	common-verbs	verb
+126	mituka	motuka	587	1081	2899		565	22	201	161		A1	places-transport-vocab	noun
+127	malamu	malamu	587	1081	587		389	198	4673	96		A1	quality-words	
+128	azo	azo	582	1072	582		582	0	2277	138				
+129	azali	zala	578	1065	39763		574	4	6888	104		A1	copula-to-be	verb
+130	bala	bala	571	1052	571		571	0	447	167				
+131	motu	moto	564	1039	5274		563	1	419	170				
+132	kaka	kaka	551	1015	551		428	123	6812	94				
+133	mike	mike	549	1011	549		490	59	5101	114				
+134	nzela	nzela	548	1010	600		446	102	5227	108				
+135	logo	logo	546	1006	547		546	0	12	180	prompt-skew			
+136	babengaka	benga	545	1004	1267		509	36	180	171				verb
+137	mama	mama	541	997	634		539	2	2865	141		A1	family-vocab	
+138	balangi	langi	539	993	10999		539	0	15	181	prompt-skew	A1	colors-vocab	noun
+139	bakomi	koma	527	971	1431		516	11	379	178				verb
+140	ndeko	ndeko	523	964	844		521	2	2700	150		A1	family-vocab	
+141	zamba	zamba	518	954	531		495	23	714	173				
+142	mbwe	mbwe	515	949	515		515	0	14	187	prompt-skew			
+143	nazali	zala	514	947	39763		514	0	1674	163		A1	copula-to-be	verb
+144	lopoto	lopoto	505	930	505		505	0	44	189	prompt-skew			
+145	sima	sima	504	929	505		504	0	3170	146				
+146	mosala	mosala	503	927	606		421	82	3035	134				
+147	monoko	monoko	497	916	511		494	3	1099	177				
+148	misato	misato	494	910	495		436	58	1453	160		A1	numbers-time	
+149	mutu	moto	493	908	5274		493	0	3295	149				
+150	libanda	libanda	490	903	491		466	24	1119	176				
+151	asimbi	simba	489	901	858		489	0	52	192	prompt-skew			verb
+152	nzoto	nzoto	485	894	486		445	40	3280	139				
+153	misusu	mosusu	484	892	2719		466	18	1571	168		A1	adjectives-after-noun	noun
+154	lakisa	lakisa	466	859	3660		466	0	404	195				verb
+155	ezalaka	zala	463	853	39763		258	205	1963	131		A1	copula-to-be	verb
+156	kosala	sala	461	849	2206		283	178	5104	111		A1	common-verbs	verb
+157	elenge	elenge	452	833	774		450	2	227	201	prompt-skew			
+158	lokola	lokola	451	831	451		400	51	7356	110				
+159	lilala	lilala	451	831	527		451	0	15	207	prompt-skew			
+160	molai	molai	450	829	913		415	35	137	194				
+161	kolakisa	lakisa	444	818	3660		438	6	752	191				verb
+162	katikati	katikati	441	812	446		423	18	122	204				
+163	ete	ete	441	812	441		67	374	12718	68				
+164	lakisi	lakisa	438	807	3660		438	0	65	211	prompt-skew			verb
+165	banzete	nzete	426	785	1777		402	24	115	206				noun
+166	nali	zala	426	785	39763		426	0	1	219	prompt-skew	A1	copula-to-be	verb
+167	nyama	nyama	423	779	538		417	6	643	202				
+168	masanga	lisanga	421	776	562		400	21	351	205				noun
+169	bafandi	fanda	420	774	967		416	4	107	217				verb
+170	molangi	langi	416	766	10999		415	1	55	221	prompt-skew	A1	colors-vocab	noun
+171	komela	mela	403	742	676		393	10	387	214				verb
+172	mabele	mabele	400	737	404		336	64	1611	179				
+173	mbisi	mbisi	397	731	437		392	5	411	220				
+174	bazolakisa	lakisa	396	730	3660		393	3	2	227				verb
+175	makambo	likambo	393	724	457		157	236	5586	109				noun
+176	e	e	383	706	383		377	6	11215	97				
+177	milangi	langi	377	695	10999		373	4	27	235		A1	colors-vocab	noun
+178	bakiti	kiti	375	691	1090		368	7	41	234				noun
+179	bakangi	kanga	375	691	1102		369	6	266	230				verb
+180	nini	nini	372	685	374		347	25	8560	115		A1	questions-lingala	
+181	naba	naba	362	667	362		362	0	1446	209				
+182	mbuma	mbuma	361	665	476		360	1	599	229				
+183	babengi	benga	358	660	1267		330	28	236	228				verb
+184	elakisi	lakisa	357	658	3660		355	2	381	236				verb
+185	etage	etage	345	636	347	fr-loan	345	0	21	254	prompt-skew			
+186	ndembo	ndembo	345	636	346		340	5	209	244				
+187	ezo	ezo	344	634	344		344	0	2113	203				
+188	mwindo	mwindo	344	634	347		344	0	194	249	prompt-skew			
+189	carton	carton	342	630	348	fr-loan	342	0	91	253	prompt-skew			
+190	toza	zala	332	612	39763		329	3	394	246		A1	copula-to-be	irreg
+191	mopanzi	mopanzi	331	610	347		327	4	172	255				
+192	telemi	telema	331	610	2658		331	0	36	261	prompt-skew			verb
+193	bandeko	ndeko	319	588	844		313	6	881	238		A1	family-vocab	noun
+194	couleur	couleur	319	588	324	fr-loan	317	2	127	264				
+195	place	place	318	586	320	fr-loan	318	0	659	248				
+196	kala	kala	313	577	314		212	101	2369	182				
+197	bilenge	elenge	312	575	774		307	5	450	256				noun
+198	papa	papa	311	573	360		309	2	5106	166		A1	family-vocab	
+199	tata	tata	308	567	401		308	0	1735	224				
+200	makolo	likolo	307	566	3342		295	12	668	247				noun
+201	ntango	ntango	304	560	307		70	234	3015	145				
+202	molayi	molai	300	553	913		300	0	457	265				
+203	sika	sika	298	549	300		223	75	2745	186				
+204	bengaka	bengaka	294	542	294		294	0	38	288	prompt-skew			
+205	basalaka	sala	294	542	2206		247	47	440	243		A1	common-verbs	verb
+206	obele	bela	293	540	446		293	0	28	290	prompt-skew			verb
+207	pene	pene	293	540	295		175	118	1842	190				
+208	bavandi	vanda	292	538	587		292	0	296	278				verb
+209	lokolo	lokolo	291	536	291		288	3	219	282				
+210	kingo	kingo	290	534	290		290	0	107	289	prompt-skew			
+211	chokola	chokola	290	534	291		290	0	0	296	prompt-skew			
+212	minene	monene	290	534	1812		248	42	761	239		A1	quality-words	noun
+213	basali	sala	289	532	2206		272	17	1397	233		A1	common-verbs	verb
+214	me	me	289	532	289		289	0	2465	216				
+215	fololo	fololo	282	520	396		279	3	129	293				
+216	ndunda	ndunda	281	518	322		281	0	68	301	prompt-skew			
+217	mokonzi	mokonzi	280	516	451		226	54	6209	148				
+218	eleko	eleko	279	514	294		217	62	538	240				
+219	de	de	279	514	279		268	11	40733	36				
+220	ndeke	ndeke	278	512	323		277	1	321	286				
+221	pilipili	pilipili	277	510	291		277	0	17	307	prompt-skew			
+222	afandi	fanda	274	505	967		274	0	85	305	prompt-skew			verb
+223	lisusu	lisusu	273	503	273		213	60	5442	158				
+224	nanga	nanga	271	499	271		271	0	1399	251				
+225	misatu	misatu	269	496	269		269	0	239	303				
+226	mbala	mbala	269	496	280		65	204	2187	174				
+227	ozomona	mona	263	485	18585		262	1	7	322	prompt-skew	A1	common-verbs	verb
+228	singa	singa	261	481	353		261	0	323	304				
+229	mabaya	libaya	257	473	426		252	5	117	317				noun
+230	kopakola	pakola	256	472	447		256	0	18	327	prompt-skew			verb
+231	koleka	leka	255	470	597		117	138	2588	185				verb
+232	penza	penza	249	459	249		249	0	1563	258				
+233	ngo	ngo	248	457	248		247	1	1030	280				
+234	yako	yako	247	455	247		247	0	866	287				
+235	bandako	ndako	245	451	4265		212	33	165	302		A1	places-transport-vocab	noun
+236	komi	koma	245	451	1431		245	0	1153	277				verb
+237	munene	munene	244	450	244		244	0	361	321				
+238	lati	lata	244	450	4359		244	0	39	336	prompt-skew			verb
+239	ango	ango	244	450	244		243	1	476	314				
+240	tala	tala	243	448	1063		236	7	2545	231		A1	common-verbs	verb
+241	kombo	kombo	242	446	245		242	0	3434	212				
+242	ezalaki	zala	240	442	39763		28	212	3980	153		A1	copula-to-be	verb
+243	balakisinga	balakisinga	238	438	238		238	0	0	346	prompt-skew			
+244	bilei	bilei	238	438	244		190	48	403	283				
+245	bisika	esika	236	435	2668		66	170	1558	199		A1	places-transport-vocab	noun
+246	kotala	tala	235	433	1063		163	72	938	250		A1	common-verbs	verb
+247	nase	nase	232	427	232		232	0	139	343				
+248	koza	koza	228	420	228		227	1	4	365	prompt-skew			
+249	congo	congo	227	418	227		226	1	6090	175				
+250	mabende	libende	224	413	408		218	6	22	364				noun
+251	kopo	kopo	220	405	270		219	1	124	366	prompt-skew			
+252	bazosala	sala	220	405	2206		206	14	8	357		A1	common-verbs	verb
+253	pona	pona	219	403	241		219	0	8446	142				verb
+254	camion	camion	218	402	219	fr-loan	218	0	49	375	prompt-skew			
+255	yo	yo	216	398	216		115	101	33764	45		A1	independent-pronouns	
+256	bamwa	bamwa	215	396	215		215	0	1	387	prompt-skew			
+257	ebale	ebale	214	394	218		193	21	631	316				
+258	nangai	nangai	213	392	213		213	0	133	376				
+259	kotanga	tanga	213	392	440		200	13	794	315				verb
+260	emonani	monana	212	391	578		203	9	206	362				verb
+261	bilanga	elanga	211	389	237		201	10	318	345				noun
+262	ekoki	koka	208	383	555		75	133	2660	197				verb
+263	eh	eh	207	381	207		207	0	11015	121				
+264	bien	bien	205	378	205		205	0	1774	281				
+265	mokolo	mokolo	203	374	354		112	91	4333	184				
+266	sport	sport	200	368	200	fr-loan	200	0	139	394				
+267	pondo	pondo	199	367	199		199	0	0	411	prompt-skew			
+268	esi	esi	198	365	198		182	16	459	344				
+269	ma	ma	198	365	198		194	4	5438	188				
+270	longondo	longondo	197	363	197		197	0	48	408	prompt-skew			
+271	mpo	mpo	196	361	196		98	98	21507	66		A2	everyday-connectors	
+272	esalisaka	salisa	194	357	551		162	32	52	369				verb
+273	kotambola	tambola	193	356	686		154	39	548	324				verb
+274	lipapa	lipapa	193	356	300		193	0	12	420	prompt-skew			
+275	ekeseni	kesena	192	354	278		146	46	201	339				verb
+276	sikoyo	sikoyo	192	354	192		161	31	459	335				
+277	bendela	bendela	189	348	191		189	0	3	426	prompt-skew			
+278	miso	miso	187	345	187		174	13	1799	285				
+279	zali	zala	187	345	39763		187	0	822	355		A1	copula-to-be	verb
+280	basalisaka	salisa	187	345	551		185	2	14	425				verb
+281	batekisaka	tekisa	183	337	542		183	0	0	437	prompt-skew			verb
+282	bonzinga	bonzinga	183	337	183		183	0	0	436	prompt-skew			
+283	akangi	kanga	182	335	1102		182	0	85	429	prompt-skew			verb
+284	misu	misu	181	333	182		181	0	319	410				
+285	batiye	tiya	178	328	324		178	0	6	449	prompt-skew			verb
+286	bati	bati	178	328	179		178	0	24	447	prompt-skew			
+287	liputa	liputa	178	328	310		178	0	617	390				
+288	avandi	vanda	174	321	587		174	0	48	453	prompt-skew			verb
+289	batiaka	tia	173	319	1646		163	10	187	421				verb
+290	bale	bale	172	317	172		172	0	42	457	prompt-skew			
+291	shokola	shokola	172	317	173		172	0	5	467	prompt-skew			
+292	kozala	zala	172	317	39763		80	92	2097	237		A1	copula-to-be	verb
+293	ekeko	ekeko	171	315	208		171	0	47	462	prompt-skew			
+294	soda	soda	171	315	309	fr-loan	167	4	338	419				
+295	tambola	tambola	170	313	686		170	0	220	438				verb
+296	songolo	songolo	170	313	170		170	0	172	443				
+297	libende	libende	170	313	408		168	2	55	456				
+298	milai	milai	170	313	171		162	8	16	451				
+299	esalaka	sala	170	313	2206		127	43	472	349		A1	common-verbs	verb
+300	robe	robe	170	313	175	fr-loan	170	0	6	476	prompt-skew			
+301	totali	tala	169	311	1063		168	1	69	460		A1	common-verbs	verb
+302	sala	sala	167	308	2206		164	3	2550	275		A1	common-verbs	verb
+303	esangani	sangana	165	304	266		165	0	29	483	prompt-skew			verb
+304	libaya	libaya	164	302	426		161	3	33	480				
+305	soso	soso	164	302	171		164	0	307	440				
+306	nangayi	nangayi	163	300	163		163	0	18	488	prompt-skew			
+307	epai	epai	162	298	162		156	6	1921	308				
+308	bakati	kata	162	298	360		161	1	184	463				verb
+309	loso	loso	162	298	167		161	1	149	474				
+310	bengi	benga	161	297	1267		161	0	140	478				verb
+311	nkombo	nkombo	160	295	168		125	35	1016	332				
+312	bozenga	bozenga	159	293	159		159	0	3	503	prompt-skew			
+313	balataka	lata	159	293	4359		159	0	14	501	prompt-skew			verb
+314	atie	tia	158	291	1646		158	0	378	444				verb
+315	esimbi	simba	158	291	858		157	1	769	404				verb
+316	makasa	lokasa	158	291	209		157	1	57	494				noun
+317	azomona	mona	155	286	18585		155	0	25	510	prompt-skew	A1	common-verbs	verb
+318	stade	stade	154	284	154	fr-loan	153	1	429	446				
+319	elongi	elongi	154	284	154		150	4	638	418				
+320	tozo	tozo	153	282	153		153	0	794	413				
+321	ezomonana	monana	153	282	578		143	10	7	492				verb
+322	milayi	molai	152	280	913		152	0	61	515	prompt-skew			noun
+323	mosika	mosika	152	280	152		127	25	1158	341				
+324	koyeba	yeba	152	280	626		83	69	1121	306		A1	common-verbs	verb
+325	matoyi	litoyi	152	280	170		152	0	269	481				noun
+326	misuni	musuni	151	278	208		149	2	84	509				noun
+327	koloba	loba	151	278	542		116	35	2346	273		A1	common-verbs	verb
+328	koteka	teka	150	276	554		139	11	356	442				verb
+329	mususu	mususu	149	275	152		149	0	510	450				
+330	makemba	makemba	149	275	153		149	0	21	527	prompt-skew			
+331	mokongo	mokongo	147	271	150		146	1	194	505				
+332	ata	ata	147	271	147		45	102	6436	165				
+333	mais	mais	145	267	145	fr-loan	145	0	3014	272				
+334	wenze	wenze	145	267	146		145	0	165	517				
+335	kokende	kokende	144	265	144		67	77	1037	312				
+336	nanu	nanu	144	265	144		144	0	1298	382				
+337	salon	salon	144	265	144	fr-loan	144	0	150	519				
+338	toyebi	yeba	143	263	626		137	6	432	464		A1	common-verbs	verb
+339	mondele	mondele	143	263	275		143	0	147	524				
+340	kotia	tia	143	263	1646		122	21	678	407				verb
+341	ekuke	ekuke	143	263	145		143	0	139	526				
+342	kende	kende	142	262	376		139	3	934	414		A1	common-verbs	
+343	kozwa	zwa	142	262	437		68	74	1384	299		A1	common-verbs	verb
+344	fufu	fufu	141	260	141		141	0	36	566	prompt-skew			
+345	batandi	tandi	141	260	171		141	0	6	576	prompt-skew			noun
+346	ekoti	kota	140	258	406		140	0	613	455		A1	common-verbs	verb
+347	ezala	zala	140	258	39763		108	32	1416	331		A1	copula-to-be	verb
+348	mashine	mashine	140	258	153		136	4	0	560				
+349	ememaka	mema	139	256	507		132	7	154	518				verb
+350	muke	muke	139	256	139		139	0	302	512				
+351	he	he	139	256	139		139	0	1199	397				
+352	pete	pete	139	256	145		101	38	364	417				
+353	matungulu	matungulu	138	254	148		138	0	46	580	prompt-skew			
+354	ekolo	ekolo	138	254	168		114	24	2859	267				
+355	basoda	soda	138	254	309		92	46	630	384				noun
+356	kwanga	kwanga	137	252	139		137	0	72	578	prompt-skew			
+357	bolakisi	lakisa	136	251	3660		136	0	34	589	prompt-skew			verb
+358	kolata	lata	135	249	4359		131	4	170	531				verb
+359	batekaka	teka	135	249	554		129	6	30	574				verb
+360	mwinda	mwinda	135	249	151		133	2	327	514				
+361	kazaka	kazaka	134	247	173		133	1	23	594				
+362	pili	pili	133	245	133		133	0	145	577				
+363	mbele	mbele	133	245	133		133	0	225	544				
+364	classe	classe	133	245	133	fr-loan	133	0	147	575				
+365	koliya	liya	132	243	180		132	0	79	591				verb
+366	rouge	rouge	132	243	132	fr-loan	132	0	587	485				
+367	nzambe	nzambe	132	243	137		118	14	12511	117				
+368	rose	rose	131	241	131	fr-loan	131	0	972	431				
+369	mikolo	mokolo	131	241	354		93	38	2227	292				noun
+370	bazoteka	teka	131	241	554		129	2	0	603				verb
+371	kamwa	kamwa	130	240	145		130	0	96	595				verb
+372	machine	machine	130	240	131	fr-loan	130	0	56	601	prompt-skew			
+373	bileyi	bileyi	130	240	130		130	0	243	557				
+374	zando	zando	129	238	134		128	1	321	533				
+375	porte	porte	129	238	137	fr-loan	129	0	748	469				
+376	lisanga	lisanga	129	238	562		77	52	1070	347				
+377	la	la	128	236	128		121	7	16305	90				
+378	poto	poto	128	236	131		123	5	2071	330				
+379	mine	mine	126	232	127	fr-loan	126	0	107	605				
+380	ngambo	ngambo	126	232	129		120	6	1249	405				
+381	bus	bus	125	230	125	fr-loan	125	0	133	604				
+382	bleu	bleu	125	230	125	fr-loan	125	0	53	628	prompt-skew			
+383	ekolakisa	lakisa	125	230	3660		125	0	44	629	prompt-skew			verb
+384	ka	ka	125	230	125		125	0	672	489				
+385	ekomami	ekomami	124	228	124		124	0	136	606				
+386	modele	modele	124	228	150	fr-loan	116	8	219	559				
+387	liboko	liboko	122	225	122		119	3	19	635				
+388	maputa	liputa	122	225	310		122	0	20	649	prompt-skew			noun
+389	mabanga	libanga	122	225	162		106	16	426	499				noun
+390	ngomba	ngomba	122	225	164		113	9	300	538				
+391	batia	tia	121	223	1646		116	5	90	614				verb
+392	mbati	mbati	121	223	128		121	0	97	632				
+393	kobeta	beta	121	223	550		103	18	598	472				verb
+394	ntina	ntina	121	223	138		7	114	1730	268				verb
+395	sango	sango	120	221	164		112	8	2405	320				
+396	kitambala	kitambala	119	219	119		119	0	93	642				
+397	mabe	mabe	119	219	119		47	72	4296	218		A1	quality-words	
+398	mbila	mbila	118	217	124		116	2	146	626				
+399	esili	sila	117	216	196		116	1	772	496				verb
+400	balingi	linga	117	216	540		111	6	525	521		A1	common-verbs	verb
+401	bazalaki	zala	117	216	39763		13	104	2403	252		A1	copula-to-be	verb
+402	basimbi	simba	116	214	858		116	0	36	673	prompt-skew			verb
+403	pena	pena	116	214	116		116	0	30	676	prompt-skew			
+404	bambuma	mbuma	115	212	476		109	6	86	636				noun
+405	banyama	nyama	115	212	538		52	63	170	439				noun
+406	kotonga	tonga	114	210	434		99	15	372	529				verb
+407	mpasi	mpasi	114	210	117		52	62	888	374				
+408	tie	tie	114	210	114		114	0	139	655				
+409	babiloko	biloko	114	210	114		114	0	0	701	prompt-skew			noun
+410	bafololo	fololo	114	210	396		110	4	5	674				noun
+411	lolenge	lolenge	113	208	119		43	70	2450	274				
+412	kopesa	pesa	113	208	529		76	37	2041	323		A1	common-verbs	verb
+413	bakonzi	mokonzi	112	206	451		71	41	1330	371				noun
+414	kokoma	koma	111	205	1431		72	39	1300	377				verb
+415	bikomeli	ekomeli	111	205	116		111	0	7	714	prompt-skew			noun
+416	kobongisa	bongisa	111	205	309		75	36	1055	401				verb
+417	pantalon	pantalon	111	205	112	fr-loan	111	0	33	707	prompt-skew			
+418	molakisi	molakisi	111	205	115		105	6	213	622				
+419	balambi	lamba	110	203	283		110	0	4	719	prompt-skew			verb
+420	mitano	mitano	110	203	110		86	24	964	430		A1	numbers-time	
+421	kangi	kanga	110	203	1102		110	0	267	637				verb
+422	epi	epi	110	203	110		110	0	2	720	prompt-skew			
+423	elengi	elengi	109	201	119		108	1	1099	465				
+424	nano	nano	109	201	109		109	0	35	716	prompt-skew			
+425	azolakisa	lakisa	108	199	3660		108	0	1	728	prompt-skew			verb
+426	okoki	koka	108	199	555		59	49	1301	368				verb
+427	bisi	bisi	107	197	121		100	7	12	700				
+428	basani	mosani	107	197	113		97	10	127	648				noun
+429	sahani	sahani	106	195	109		106	0	0	738	prompt-skew			
+430	mbongo	mbongo	106	195	106		55	51	3139	263				
+431	mokili	mokili	106	195	164		31	75	4243	223				
+432	bakoki	koka	106	195	555		41	65	683	402				verb
+433	ezotambola	tambola	105	193	686		99	6	1	718				verb
+434	yaba	yaba	105	193	105		105	0	1498	423				
+435	azotala	tala	105	193	1063		105	0	1	744	prompt-skew	A1	common-verbs	verb
+436	etondi	tonda	105	193	157		102	3	320	634				verb
+437	tomate	tomate	105	193	121		105	0	4	743	prompt-skew			
+438	babuku	buku	104	192	1342		99	5	52	713				noun
+439	mindele	mondele	104	192	275		103	1	408	625				noun
+440	tekisa	tekisa	104	192	542		104	0	3	751	prompt-skew			verb
+441	nayebi	yeba	104	192	626		103	1	722	543		A1	common-verbs	verb
+442	esalemi	salema	104	192	199		95	9	384	597				verb
+443	o	o	103	190	103		98	5	11260	133				
+444	naomona	naomona	103	190	103		103	0	1	761	prompt-skew			
+445	maladi	maladi	103	190	103		51	52	263	487				
+446	molongo	molongo	103	190	136		93	10	1039	473				
+447	matoi	matoi	102	188	102		102	0	25	757	prompt-skew			
+448	mbula	mbula	102	188	137		65	37	1370	389				
+449	mapapa	lipapa	102	188	300		102	0	2	767	prompt-skew			noun
+450	mobimba	mobimba	101	186	101		28	73	2183	295				
+451	manzanza	linzanza	100	184	120		99	1	52	754				noun
+452	jardin	jardin	100	184	101	fr-loan	99	1	67	746				
+453	taxi	taxi	100	184	105	fr-loan	97	3	46	741				
+454	elongo	elongo	100	184	100		74	26	2484	319				
+455	masuwa	masuwa	100	184	109		49	51	228	504				
+456	misala	mosala	100	184	606		51	49	3419	257				noun
+457	sanza	sanza	100	184	108		13	87	2494	270				
+458	bazotekisa	tekisa	99	182	542		99	0	0	787	prompt-skew			verb
+459	bazotala	tala	99	182	1063		99	0	1	785	prompt-skew	A1	common-verbs	verb
+460	telefone	telefone	99	182	115		82	17	20	691				
+461	safu	safu	99	182	108		99	0	123	737				
+462	amemi	mema	99	182	507		97	2	202	710				verb
+463	madesu	madesu	99	182	100		99	0	56	766	prompt-skew			
+464	kokanga	kanga	98	181	1102		57	41	621	475				verb
+465	chocolat	chocolat	98	181	98	fr-loan	98	0	18	786	prompt-skew			
+466	bamituka	motuka	97	179	2899		97	0	2	799	prompt-skew	A1	places-transport-vocab	noun
+467	basalelaka	salela	96	177	287		64	32	100	616				verb
+468	kote	kote	96	177	96		96	0	7	804	prompt-skew			
+469	vert	vert	96	177	96	fr-loan	93	3	79	759				
+470	lupango	lupango	95	175	100		95	0	2	812	prompt-skew			
+471	manga	manga	95	175	108		95	0	38	798	prompt-skew			
+472	omona	mona	95	175	18585		95	0	189	740		A1	common-verbs	verb
+473	azosala	sala	94	173	2206		88	6	20	776		A1	common-verbs	verb
+474	nayango	nayango	94	173	94		94	0	72	794				
+475	elembo	elembo	94	173	112		87	7	466	631				
+476	batata	tata	93	171	401		92	1	74	793				noun
+477	bamama	mama	93	171	634		93	0	62	803		A1	family-vocab	noun
+478	chemise	chemise	93	171	93	fr-loan	93	0	41	809	prompt-skew			
+479	nabango	nabango	93	171	93		93	0	78	795				
+480	mayele	mayele	93	171	93		22	71	1580	334				
+481	basinga	singa	92	170	353		92	0	31	821	prompt-skew			noun
+482	terrain	terrain	92	170	92	fr-loan	92	0	163	771				
+483	kotekisa	tekisa	91	168	542		91	0	15	831	prompt-skew			verb
+484	polele	polele	91	168	91		74	17	1189	458				
+485	sac	sac	91	168	91	fr-loan	91	0	41	824	prompt-skew			
+486	nalangi	nalangi	90	166	91		90	0	0	842	prompt-skew			
+487	oya	oya	90	166	90		89	1	293	730				
+488	kosalisa	salisa	89	164	551		60	29	558	539				verb
+489	basala	sala	88	162	2206		62	26	381	600		A1	common-verbs	verb
+490	basuki	suka	88	162	245		88	0	10	858	prompt-skew			verb
+491	ngayi	ngayi	88	162	88		88	0	1424	477				
+492	kanga	kanga	88	162	1102		87	1	468	688				verb
+493	ezomona	mona	86	158	18585		86	0	0	883	prompt-skew	A1	common-verbs	verb
+494	pancarte	pancarte	86	158	86	fr-loan	86	0	0	885	prompt-skew			
+495	jaune	jaune	86	158	86	fr-loan	86	0	78	838				
+496	teka	teka	86	158	554		86	0	115	828				verb
+497	bitumba	bitumba	86	158	86		24	62	3158	269				
+498	poso	poso	86	158	96		69	17	300	670				
+499	suka	suka	86	158	245		54	32	2394	329				verb
+500	bamatiti	lititi	86	158	912		86	0	0	884	prompt-skew			noun

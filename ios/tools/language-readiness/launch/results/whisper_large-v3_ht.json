@@ -1,0 +1,214 @@
+{
+ "model": "large-v3",
+ "lang": "ht",
+ "n": 40,
+ "wer": 0.48364153627311524,
+ "cer": 0.12457600986740672,
+ "seconds": 547.8046009540558,
+ "detected_language_first10": {
+  "ht": 9,
+  "fr": 1
+ },
+ "rows": [
+  {
+   "id": "BHFW_JJ09",
+   "ref": "Lè yo rive Salamin yo tanmen anonse pawòl Bondye a nan sinagòg jwif yo.",
+   "hyp": "Le yo rive salamin, yo tame anonsi pawol bondyea nan sinagogue juif yo."
+  },
+  {
+   "id": "EKMN_4L14",
+   "ref": "Gwoup zenglendo Figawo a an relasyon ak lòt gwoup zenglendo k ap feraye nan Gonayiv.",
+   "hyp": "Goup zengen do figa wwa an relasyon ak lout goup zengen do kap figa e nan gwen aiv."
+  },
+  {
+   "id": "ERMW_4U04",
+   "ref": "Lè n ap ranmase rekòt ble nan jaden nou epi nou bliye ranmase kèk grap ki tonbe atè, pa tounen al pran yo.",
+   "hyp": "Len ap ramase rekot ble nan jaden nou epi nou blye ramase kek grap ki tombe a te patou ne al pran yo."
+  },
+  {
+   "id": "DCFW_2M13",
+   "ref": "Pwovèb sa a pa di moun k ap kouri deyè lajan va mouri, men li di l ap bay fanmi l traka.",
+   "hyp": "Proveb sa pa di moun kap koure de la jan va mouri men li dil ap bay fomil draka."
+  },
+  {
+   "id": "ERMN_2I06",
+   "ref": "Se konsa, yo kouri sòti nan tout bouk yo, yo gen tan rive kote Jezi taprale avèk disip li yo anvan an.",
+   "hyp": "Se konsan yo kouri soti nan tout bouk yo, yo gen tan rive kote je zita prale avek disipl yo anvan."
+  },
+  {
+   "id": "EOMW_4X17",
+   "ref": "Antan m ap gade konsa, yo touye katriyèm bèt la, yo pran kadav li, yo voye l nan dife a, li boule nèt.",
+   "hyp": "Antan map gade kon sa, yo touye katriye mbet la. Yo pren kadav li, yo voyel nan di feya li bole net."
+  },
+  {
+   "id": "ETFW_2Y21",
+   "ref": "Mwen pa pèdi tan m chita ak moun k ap bay blag pou m pran plezi m ak yo.",
+   "hyp": "Mwen pa pedi tam chita ak moun kap bay blag pou mpren plezi mak yo."
+  },
+  {
+   "id": "CKMW_2R03",
+   "ref": "Poukisa nou pa t kapab chase lespri sa a?",
+   "hyp": "Pou ki sa nou pat kapab chase l'espri sa?"
+  },
+  {
+   "id": "CSMW_3P14",
+   "ref": "Se pou li viv ti rès tan li gen pou l viv sou tè a daprè egzijans volonte Bondye, pa daprè egzijans lachè.",
+   "hyp": "vip ti restan li gen pou l vip sou tèyè, dapre egzijans volontè bon di, pa dapre egzijans lâche."
+  },
+  {
+   "id": "ENMW_4Y10",
+   "ref": "Bon, nou pat nan menm prizon paske mwen te Miyami e Patrick Eli Wachinntonn.",
+   "hyp": "Bon, nou pat nan menm prizon paske mwen te Miami e Patrick Eli Washington."
+  },
+  {
+   "id": "BGFW_MM02",
+   "ref": "Farawon an mete Jozèf chèf pou l gouvènen tout peyi Lejip la ansanm ak kay wa a tou.",
+   "hyp": "Faraon mette Josef chef pou l gouvenen tout peyi lejib la ansan makay wa atou."
+  },
+  {
+   "id": "EXFS_4D03",
+   "ref": "Monche a ban m yon grenn palavire ki voye m vin chita ekri ti manti sa a sou papye pou nou sa li l.",
+   "hyp": "Monsheya, bam yon gren pala vire ki voyem vin chita ekri timan tisa sou papye pou nou salil."
+  },
+  {
+   "id": "EPMS_4W04",
+   "ref": "Men, Abraram te mete nan tèt li Bondye te gen pouvwa pou l te fè Izarak leve vivan ankò sòti nan lanmò.",
+   "hyp": "Men, Abraham te mette nan tet li, bondye te gen pouvoa pou te fe Izarak leve vivan ankor soti nan lanmo."
+  },
+  {
+   "id": "ECMN_3A21",
+   "ref": "Se konsa moun yo enpoze yo touye Jonatan.",
+   "hyp": "Se konsa, moun yo empose yo touye Jonathan."
+  },
+  {
+   "id": "DBMW_3L24",
+   "ref": "Lè sa a menm, gwo bondye moun ap adore nan tout pwovens Lazi ak toupatou sou latè a pral pase pou anyen.",
+   "hyp": "Le sa amem, gwo bondye moun apadori nan tout provins lazi ak tout patou sou la teya pal pasi pou anye."
+  },
+  {
+   "id": "BIFW_4G17",
+   "ref": "Marye pitit gason nou yo, marye pitit fi nou yo pou yo ka fè pitit.",
+   "hyp": "Marye pitit gason nou yo, marye pitit fi nou yo pou yo ka fe pitit."
+  },
+  {
+   "id": "EDFW_2O06",
+   "ref": "Mirabo te fè konnen sou yon bèf ki kapab koute 600 a 700 dola se sèlman 60 dola ki vini pou li.",
+   "hyp": "Mi rabote fe konen sou yon bef ki kapab koute 600 a 700 dola, se selman 60 dola ki vini pou li."
+  },
+  {
+   "id": "BNFW_4V18",
+   "ref": "Mwen bese tèt mwen pou mwen lapriyè pou yo, menm jan mwen ta lapriyè pou yon zanmi osinon pou yon frè.",
+   "hyp": "Mwen bese tet mwen pou mwen la priye pou yo, menm jan mwen ta la priye pou yon zami ou sinon pou yon fre."
+  },
+  {
+   "id": "CRMW_2E14",
+   "ref": "Pa kite moun lòt nasyon yo pase moun pa ou yo nan betiz pou fè yo wont, pou yo ta di Kote Bondye yo a?",
+   "hyp": "Pakite moun lot nasyon yo, pase moun pa ou yo nan betiz pou fe yo wont pou yo ta di kote bondye yo wa."
+  },
+  {
+   "id": "CJFW_4T24",
+   "ref": "Fènwa pral kouvri lavil Tapanès gwo jounen, lè ma kraze otorite pouvwa peyi Lejip la.",
+   "hyp": "Fenwa pral kouvri la vil tapanes Gojune, le makaze otorite pou vwa peyi lejipla."
+  },
+  {
+   "id": "ESFN_4P17",
+   "ref": "Wi, men sa Seyè sèl Mèt la voye di yo: Mwen pral fè yon van soufle sou nou pou nou ka tounen vivan ankò.",
+   "hyp": "Oui, men sa se ye sel met la voe di yo. Mon pral fe yon van soufle sou nou pou nou katounen vivan anko."
+  },
+  {
+   "id": "BUMN_2J09",
+   "ref": "Lè yo rive Salamin yo tanmen anonse pawòl Bondye a nan sinagòg jwif yo.",
+   "hyp": "Le yo rive salamin, yo tanme anonsi parol bon jea nan sinagog juif yo."
+  },
+  {
+   "id": "EQMW_4V20",
+   "ref": "Pou chak fèt nouvèl lalin, pou chak jou repo, moun tout peyi va vin fè sèvis pou mwen isit lavil Jerizalèm.",
+   "hyp": "Pou chak fèt nouvel la lin, pou chak jou repou, moun tout peyi va vin fè servis pou mwen isit la vil Jerizalem."
+  },
+  {
+   "id": "EPFW_3J24",
+   "ref": "Li t ap gade mouton ak kabrit ansanm ak frè l yo, pitit gason Bila ak Zilpa, fanm kay papa l yo.",
+   "hyp": "Li tap gade mouton ak kabrit ansan mak frel yo, pitit gason bi la ak zil pa, fam kay papal yo."
+  },
+  {
+   "id": "DUMW_2L05",
+   "ref": "Men se pa mwen menm ki pral konvenk yo paske lè ou fin pran yon bagay w al transmèt li, li gen dwa defòme.",
+   "hyp": "Men se pa mwen menm ki pral konvenk yo paske le ou fin pran yon bagay Walters met li di gen dwa deforme."
+  },
+  {
+   "id": "CDMW_4A22",
+   "ref": "Se Gyèlno Lobatonn ak Lwis Depapwennte ki fòme Mouvman Revolisyonè Toupak Amawou a.",
+   "hyp": "Se gel nou la batom ak Louise Depapointe ki formi mouvman revolisyonè Tupac Amaroua."
+  },
+  {
+   "id": "EWMW_2R22",
+   "ref": "Mande yo pou yo fè anpil byen, pou yo ka rich devan Bondye.",
+   "hyp": "Mande yo pou yo fe empil bin pou yo karij devan bondi."
+  },
+  {
+   "id": "CCFN_4K11",
+   "ref": "Mwen pran desizyon pou m swiv verite a.",
+   "hyp": "Mwen pran desisyon pou msui veritea."
+  },
+  {
+   "id": "EIMW_3I08",
+   "ref": "Se konsa, chèf gouvènman yo pa t rete travay la.",
+   "hyp": "Se konsa chef gouvenman yo, patrite travay la."
+  },
+  {
+   "id": "BMMS_4C06",
+   "ref": "Monchè, kouman w fè tiye madanm mwen?",
+   "hyp": "Mon chè, kouman fè tiye madèm mwen?"
+  },
+  {
+   "id": "BPMW_3Y08",
+   "ref": "Oubyen ankò Jan sòt ak Jan lespri a.",
+   "hyp": "ou byen ankor jan sot ak jan lespouya."
+  },
+  {
+   "id": "ESMW_4T20",
+   "ref": "N ap raple se Bastyen ki te gwo pwopagandis ministè Enfòmasyon sou Divalye.",
+   "hyp": "nan pou aple Sebastien ki te go pou pa gandis Ministre Informasyon Soudi Valier."
+  },
+  {
+   "id": "BGFN_4i10",
+   "ref": "Pa prese wete kò ou devan li, pa pèsiste nan move pant lan, paske li ka fè ou sa li vle.",
+   "hyp": "Pa prese ou ete ko ou devan li, pa pesiste nan mouve pant lan, paske li ka fe ou salive li."
+  },
+  {
+   "id": "DAFW_2K12",
+   "ref": "Yo te mande revokasyon jij kouplàn pou Plezans ak revokasyon jij Gaston Obas pou Obòy.",
+   "hyp": "Yo temwa de revokasyon jij kou plan pou plezans ak revokasyon jij gaston ou bas pou ou boy."
+  },
+  {
+   "id": "ELMN_3P06",
+   "ref": "Mèt jaden an kapab deside angaje travayè pou yon jounen oubyen li fè yon kontra avèl pou tout jaden an.",
+   "hyp": "Met jaden an kapab deside angaje travaye pou yon jounen ou bien li fe yon kontra avel pou tout jaden an."
+  },
+  {
+   "id": "DHFW_2Y01",
+   "ref": "Mwen wete tout moun ki gen lògèy nan mitan nou, tout moun k ap gonfle lestonmak yo sou moun.",
+   "hyp": "Mwen wete tout moun ki gen lor gey nan mitan nou Tout moun kap gonfle le stomak yo sou moun"
+  },
+  {
+   "id": "ESFW_2K09",
+   "ref": "Se pa fou swadizan jounalis la fou, okontrè manèv sa a se yon tantativ pou simen konfizyon.",
+   "hyp": "Se pa fou swa dizan jounalist la fou Ou kontre, manev sa se yon tentative pou si me konfizyon"
+  },
+  {
+   "id": "CZFW_2J25",
+   "ref": "Yon lòt zanj vin kanpe touprè lotèl la, li te gen yon lansan swa an lò nan men li.",
+   "hyp": "Yon lot zanj vin kampe tou pre lotel la, li te gen yon lan san swa an lo nan men li."
+  },
+  {
+   "id": "BSFW_3V13",
+   "ref": "Men, sa ki pi rèd ankò, kay Atemis, gwo bondye fanm lan, pral pèdi repitasyon li.",
+   "hyp": "Men, sa ki pire danko kay atemis gro bondye fom lan pral pedi repitasyon li."
+  },
+  {
+   "id": "BZMW_3M16",
+   "ref": "Etranje sa ki Kanadyen ak Ameriken te di nou yo te sezi wè kòman menm moun ki te konn al vote lontan yo.",
+   "hyp": "Etranje sa ki Kanadyen ak Ameriken te dinou yo te sezi we komon men moun ki te konal vote lontan yo."
+  }
+ ]
+}

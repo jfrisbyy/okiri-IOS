@@ -1,0 +1,210 @@
+{
+ "model": "mms-1b-all",
+ "lang": "sw",
+ "n": 40,
+ "wer": 0.12668463611859837,
+ "cer": 0.03304567459482214,
+ "seconds": 1976.0135054588318,
+ "rows": [
+  {
+   "id": "1931",
+   "ref": "Huduma hutumika mara kwa mara na usafirishaji, vikiwemo vyombo vya anasa, vilevile safari zilizo na mahitaji ya data na sauti ya mbali.",
+   "hyp": "huduma hutumika mara kwa mara na usafirishaji vikuemo vyombo vya anasa vilevile safari zilizo na mahitaji ya data na sauti ya mbali"
+  },
+  {
+   "id": "1836",
+   "ref": "Watu wameshajua kuhusu elementi za kimsingi za kemikali kama vile dhahabu, fedha, na shaba kutoka zamani, kwani hizi zote zinaweza kugunduliwa kwa maumbile katika hali ya asili na ni rahisi kuchimbuliwa kwa kutumia zana za zamani.",
+   "hyp": "watu wameshaajua kuhusu elementi za kimsingi za kemikali kama vile dhahabu fedha na shaba kutoka zamani kwani hizi zote zinaweza kubunduliwa kwa maumbile katika hali ya asili na nirahisi kuchimbuliwa kwa kutumia zana za zamani"
+  },
+  {
+   "id": "1787",
+   "ref": "Uandishi blogi ni kifaa kinachochochea ushirikiano, na kuhimiza wanafunzi kupanua usomaji zaidi ya siku ya kawaida ya masomo shuleni.",
+   "hyp": "uandishi blogi ni kifaa kinachochochea ushirikiano na kuimiza wanafunzi kupanua usomaji zaidi ya siku ya kawaida ya masomo shuleni"
+  },
+  {
+   "id": "1672",
+   "ref": "Uwe mwangalifu kitambaa kisiwe moto sana (kwani inaweza kusababisha urukaji, au katika hali mbaya zaidi, kuchoma).",
+   "hyp": "uwe mwangalifu kitambaa kisiwe moto sana kwani inaweza kusababisha urukaji au katika hali mbaya zaidi kuchoma"
+  },
+  {
+   "id": "1940",
+   "ref": "Mambo yote yakizingatiwa, hatupaswi kushangaa kama wahenga wetu walitatua “shida yao ya protini” kwa njia sawa na zile nyani wa savanna hufanya leo.",
+   "hyp": "mambo yote yakizingatiwa hatupaswi kushangaa kama wahenga wetu walitatua shida yao ni protini kwa njia sawa na zile nyani za savana hufanya leo"
+  },
+  {
+   "id": "1980",
+   "ref": "Kwa bahati mbaya, kutafiti mtiririko wa trafiki ni vigumu kwa sababu tabia ya dereva haiwezi kutabiriwa kwa uhakika wa asilimia mia moja.",
+   "hyp": "kwa bahati mbaya kutafiti mtiririko wa trafiki ni vigumu kwa sababu tabia ya madereva haiwezi kutabiriwa kwa huhakika wa asilimia 100"
+  },
+  {
+   "id": "1815",
+   "ref": "Bomu hii gawanyiki hufanya kazi kwa kanuni kwamba nguvu huhitajika katika uundaji wa viini vyenye protoni na nutroni nyingi.",
+   "hyp": "bomu hii gawanyiki hufanya kazi kwa kanuni kwamba nguvu huhitajika katika uundaji wa viini vyenye protoni nutroni nyingi"
+  },
+  {
+   "id": "1956",
+   "ref": "Kutumia meli kusafirisha bidhaa kwa kiasi kikubwa ilikuwa njia bora zaidi ya kusafirisha halaiki ya watu na bidhaa nyingi baharini.",
+   "hyp": "kutumia meli kusafirisha bidhaa kwa kiasi kikubwa ilikuwa njia bora zaidi ya kusafirisha halaiki ya watu na bidhaa nyingi baharini"
+  },
+  {
+   "id": "1739",
+   "ref": "Likiwa juu ya mojawapo ya milima kaskazini mwa Mecca, pango hilo limetengwa kabisa na ulimwengu.",
+   "hyp": "likiwa juu mojawapo ya mlima kaskazini mwa mecka pango hilo limetengwa kabisa na ulimwengu"
+  },
+  {
+   "id": "1817",
+   "ref": "Eneo la Schengen, hata hivyo, hufanya kazi kiasi kama nchi moja kuhusiana na jambo hili.",
+   "hyp": "eleo la schengen hata hivyo hufanya kazi kiasi kama nchi moja kuhusiana na jambo hili"
+  },
+  {
+   "id": "1844",
+   "ref": "Uso wa mwezi umeundwa kwa mawe na vumbi. Safu ya nje ya mwezi hujulikana kama ganda.",
+   "hyp": "uso wa mwezi umeundwa kwa mawe na vumbi safu ya nje ya mwezi hujulikana kama ganda"
+  },
+  {
+   "id": "1696",
+   "ref": "Kampaundi hizo mbili humenyuka pamojakutengeneza fuwele ambazo zinaweza kuzuia kazi za figo, watafiti chuoni walisema.",
+   "hyp": "kamponi hizo mbili humenyekuwa pamoja kutengeneza fuele ambazo zinaweza kuzuia kazi ya figo watafiti chuoni walisema"
+  },
+  {
+   "id": "1746",
+   "ref": "Mimea hupata chakula chao kutoka kwa jua kupitia usanisinuru. Pia hupatia kuvuli",
+   "hyp": "mimea hupata chakula chao kutoka kwa jua kupitia usanisinuru pia hupatia kivuli"
+  },
+  {
+   "id": "1770",
+   "ref": "Hii inaonekana kuwa busara, kwa sababu Dunia haionekani kana kwamba inasonga, au sivyo?",
+   "hyp": "hii inaonekana kuwa busara kwa sababu dunia hayionekrani kwamba inasonga au sivyo"
+  },
+  {
+   "id": "1810",
+   "ref": "Gavana wa California Arnold Schwarzenegger alisaini kuwa sheria mswada unaopiga marufuku uuzwaji au ukodishwaji wa michezo ya video yenye vurugu kwa wasiofikia utu uzima.",
+   "hyp": "gavana wa californi ya arnol shg alisahini kuwa sheria a msuada unaopiga marufuku uzuaji au ukodishiwaji wa michezo ya video yenye vurugu kuwa wasiofikia utu uzima"
+  },
+  {
+   "id": "1879",
+   "ref": "Mtu anaweza kujiuliza kibodi itakuwa nini wakati kitu kipya kitakapokuja.",
+   "hyp": "mtu anaweza kujiuliza kibodi itakuwa nini wakati kitu kipya kitakapo kuwa jani"
+  },
+  {
+   "id": "1977",
+   "ref": "Makundi ya simba yanatengenezwa na waume kati ya mmoja na watatu wazima wanaohusiana, pamoja na wengi wa kike kama thelathini na mashibli.",
+   "hyp": "makundi ya simba yanatengenezwa na wanaume kati ya mmoja na watatu wazima wanaohusiana pamoja na wengi wa kike kama 30 na mashibli"
+  },
+  {
+   "id": "1744",
+   "ref": "Jinsi idadi ya Rossby inavyokuwa ndogo, ndivyo nyota zinapungua kuwa wa utendaji kwa kuzingatia mabadiliko ya sumaku.",
+   "hyp": "jinsi idadi ya rossbay inavyokuwa ndogo ndivyo nyota zinavyopungua kuwa na tendaji kwa kuzingatia mabadiliko ya sumaku"
+  },
+  {
+   "id": "1803",
+   "ref": "Unyevu kwenye mikono yako utaguswa na tabaka za nje, ambayo utahisi ikiwa tofauti na kuunda ganda aina fulani.",
+   "hyp": "unyevu kwenye mikono yako utagusa na tabaka za nje ambayo utahisi ikiwa tofauti na kuunda ganda aina fulani"
+  },
+  {
+   "id": "1706",
+   "ref": "Makanisa zaidi ya jadi huwa na Mkesha wa Pasaka usiku wa Jumamosi wakati wa wikendi ya Pasaka, waumini wakisherehekea saa sita kamili za usiku kuadhimisha ufufuo wa Kristo.",
+   "hyp": "makanisa zaidi ya jadi hua na mkesha wa pasaka usiku wa juamusi wakati wa wikendia pasaka waumini wakisherekea saa sita kamili za usiku kuadhirisha ufufua wa kristo"
+  },
+  {
+   "id": "1944",
+   "ref": "Hizi ni pwani za kifamilia ambazo wakati mwingine hujaa watu, zilizo na masafa ya maduka katika ufuo. Uogeleaji ni salama.",
+   "hyp": "hizi ni pwani za kifamilia ambazo wakati mwingine hujaa watu zilizo na masafa ya maduka katika ufuo uegeleaji ni salama"
+  },
+  {
+   "id": "2006",
+   "ref": "Elementi kama Kalsiamu na Potasiamu huwa zinachukuliwa kama vyuma. kwa kweli kuna vyuma vingine kama fedha na dhahabu .",
+   "hyp": "elementi kama kaisiamu na potasiamu huwa zinachukuliwa kama vyuma kwa kweli kuna vyuma vingine kama fedha na dhahabu"
+  },
+  {
+   "id": "1983",
+   "ref": "Neno ustaarabu hutoka katika civilis la Kilatini, ambalo linamaanisha ya kiraia, linalohusiana na civis la Kilatini, linalomaanisha raia, na civitas, linalomaanisha mji au jimbo la mji, na ambalo kwa namna fulani linaelezea ukubwa wa jamii.",
+   "hyp": "neno ustaarabu hutoka katika civilis la kilatini ambalo humaanisha kiraia linalohusiana na sivis la kilatini linalomaanisha raia na civiturs linalomaanisha mji au jimbo la mji na ambalo kwa namna fulani linaelezea ukubwa wa jamii"
+  },
+  {
+   "id": "1700",
+   "ref": "Chini ya maria huwa nyembamba lakini nzito chini ya nyanda za juu.",
+   "hyp": "chini ya maria huwenye mbamba lakini nzito chini za nyanda za juu"
+  },
+  {
+   "id": "1865",
+   "ref": "Safari za baharini za Mtakatifu Petersburge hujumuisha muda wa mjini. Abiria hawa wameepushwa na mahitaji ya visa (angalia masharti).",
+   "hyp": "safari za baharini za mtakatifu petersburg hujumuishi muda wa mjini abirio hawa wameepishwa na mahitaji ya viza angalia masharti"
+  },
+  {
+   "id": "1941",
+   "ref": "Wanandoa hawa wanaweza kuchagua kutengeneza mpango wa ulezi wa mtoto wao.",
+   "hyp": "wanamdoa hawa wanaweza kujagua kutengeneza mpango wa ulisi wa mtoto wao"
+  },
+  {
+   "id": "1882",
+   "ref": "Wanasayansi wanatumai kuelewa jinsi sayari huundwa, hasa jinsi Dunia ilivyoundwa, kwani nyotamkia ziligongana na Dunia kitambo.",
+   "hyp": "wanasayansi wanatumaini kuelewa jinsi sayari huundwa hasa jinsi dunia ilivyoundwa kwani nyotamkia ziligongana na dunia kitambo"
+  },
+  {
+   "id": "2005",
+   "ref": "Lakini kuna mambo mengi juu ya ndege ambao bado wanaonekana kama dinosau.",
+   "hyp": "lakini kuna mambo mengi juu ya ndege ambao bado wanaonekana kama dinosau"
+  },
+  {
+   "id": "1797",
+   "ref": "Kila mtu hushiriki katika jamii na kutumia mifumo ya uchukuzi. Karibu kila mtu hulalamika kuhusu mifumo ya uchukuzi.",
+   "hyp": "kila mtu hushiriki katika jamii na kutumia mifumo ya uchukuzi karibu kila mtu hulalamika kuhusu mifumo ya uchukuzi"
+  },
+  {
+   "id": "1671",
+   "ref": "Bunge lilianza kufadhili kikundi chenye nia chafu katika mwaka wa kifedha wa 2005 na kuaini kuwa FBI lazima itoe makachero kumi kwa ponografia ya watu wazima.",
+   "hyp": "bungi lilianza kufadhili kikondi cha nyenia chafu katika mwaka wa kifedha wa 2005 la kuaini kuwa fbi lazima itoe makachero kumi kwa ponografia ya watu wazima"
+  },
+  {
+   "id": "1727",
+   "ref": "Huenda watoto wasiotagusana walipitia unyanyasaji mkuu au kiwewe utotoni mwao kabla ya kuachiliwa au kutoroka.",
+   "hyp": "huenda watoto wasiotagusana walipitia unyanyasaji mkuu au kiwewe utotoni mwao kabla ya kuachiliwa au kutoroka"
+  },
+  {
+   "id": "1900",
+   "ref": "Kwa kweli, si rahisi kupata kamwe hata kama mtu alijua ipo. Ukishaingia kwenye pango, umetengwa kabisa.",
+   "hyp": "kwa kweli si raisi kupata kamwe hata kama mtu alijua hipo ukishaingia kwenye pango umetengwa kabisa"
+  },
+  {
+   "id": "1866",
+   "ref": "Kwanza, waendeshaji wengi huvaa kiatu cha buti kilicho juu na laini, chembamba kabisa, soli.",
+   "hyp": "kwanza waendeshaji wengi huvaa kiatu cha boti kilicho juu na laini chembamba kabisa soli"
+  },
+  {
+   "id": "1680",
+   "ref": "Mwanariadha wa mambo anuwai, simbamarara anaweza kupanda (ingawa si vizuri), kuogelea, kuruka mbali sana na kuvuta kwa nguvu mara tano ya zile za mwanamume mwenye nguvu.",
+   "hyp": "mwanariadha wa mambo anuahi simba marara anaweza kupanda ingawa si vizuri kuogelea kuruka mbali sana na kuvuta kwa nguvu mara tano ya zile za mwanaume mwenye nguvu"
+  },
+  {
+   "id": "1993",
+   "ref": "Dhoruba ya kumi iliyopewa jina ya msimu wa Kimbunga cha Atlantiki, Dhoruba ya Nusutropiki ya Jerry, iliundwa katika Bahari ya Atlantiki leo.",
+   "hyp": "dhoruba ya kumi iliyopewa jina ya msimu wa kibunga cha atlantiki dhoruba ya nusutropiki ya jelli iliundwa katika bahari ya atlantiki leo"
+  },
+  {
+   "id": "1749",
+   "ref": "Ilitawaliwa na Wafaransa wa “Vichy”. Hawa walikuwa watu wa Ufaransa ambao walikuwa wamefanya amani na Wajerumani mnamo 1940 na kufanya kazi na washambulizi badala ya kupigana nao.",
+   "hyp": "ilitawaliwa na wafaransa wa vichi hawa walikuwa watu wa ufaransa ambao walikuwa wamefanya amani na wajerumani mnamo mw1940 na kufanya kazi na washambulizi badala ya kupigana nao"
+  },
+  {
+   "id": "1930",
+   "ref": "Mateka sita, wakiwemo watoto na wazee, waliachiliwa mapema kama vile wapiga picha wa Ufilipino.",
+   "hyp": "mateka sita wakiwemo watoto na wazee waliachiliwa mapema kama vile wapigwa picha wa ufilipino"
+  },
+  {
+   "id": "1747",
+   "ref": "Mabondia wenzake pia walimuombeleza Luna.",
+   "hyp": "mabondia wenzake pia walimwombeleza luna"
+  },
+  {
+   "id": "1907",
+   "ref": "Baada tu ya kuzuka kwa uhasama, Uingereza ilianzisha kizuizi cha kinevi dhidi ya Ujerumani.",
+   "hyp": "baada tu ya kuzuuka kwa uhasma uingereza ulianzisha kiziizi cha kinevi dhidi ya ujerumani"
+  },
+  {
+   "id": "1691",
+   "ref": "Katika baadhi ya njia, kampuni kubwa zina ndege zao wenyewe, lakini kwa njia nyingine na kampuni ndogo kulikuwa na shida.",
+   "hyp": "katika baadhi ya njia kampuni kubwa zina ndege zao wenyewe lakini kwa njia nyingine na kampuni ndogo kulikuwa na shida"
+  }
+ ]
+}

@@ -671,3 +671,35 @@ Meta's MMS voices stay as an offline fallback and a research baseline, not the p
     same need.
   - Engagement and outcomes rank the variants, so the best ones rise.
   - Audio for library items is cached the same way.
+
+## Decided (8 December 2026): live Talk and calls behave like a real person, analysed afterwards
+
+The owner tested a live Kiri demo (ElevenLabs Agents with v4 Turbo) and approved the direction.
+It applies to Kiri calls and to every Talk-scene character.
+
+- **Target language only.** The character never speaks the learner's own language.
+  - Asked "how do I say…", or hearing a phrase in the learner's own language, the character
+    helps inside the target language: it gives the words, rephrases simply, or gives a short
+    example, then carries on.
+- **Reacts like a real person:**
+  - "Quoi ? Je ne comprends pas…" when it doesn't understand;
+  - "Tu veux dire… ?" when something doesn't fit;
+  - pushes back and re-asks when the answer misses the question.
+- **No corrections during the call.**
+- **After every call, the same analysis as the speaking engine** (docs/speaking-engine-design.md):
+  - grammar errors by concept;
+  - better phrases and idioms;
+  - vocabulary gaps, including every "how do I say" moment;
+  - pronunciation notes.
+
+  It produces a recap card and feeds mastery, core words and the speaking-style model.
+  Transcripts and audio come from the call. Agent platforms provide post-call transcripts and
+  webhooks.
+- **Voices.** v4 Turbo for anything live or generated per learner on demand (about 100 ms,
+  half price). Full v4 for content generated once and cached (words, sentences, lessons,
+  read-aloud of shared originals), where quality matters most and the cost is paid once. The
+  owner compares the two by ear and can switch everything to Turbo.
+- **Platform choice to evaluate.** ElevenLabs Agents (recognition + LLM + voice in one, with
+  turn-taking) versus Okiri's own pipeline from the speaking-engine design (Deepgram and an
+  LLM). The agents platform does not accept Lingala as a conversation language today, so
+  under-served languages need Okiri's own recogniser (MMS) in the loop.

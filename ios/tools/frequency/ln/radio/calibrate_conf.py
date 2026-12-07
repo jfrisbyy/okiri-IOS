@@ -33,7 +33,10 @@ for x in rows[:a.n]:
     except Exception as e:
         print("skip", e); continue
     if audio.ndim > 1: audio = audio.mean(1)
-    if sr != 16000: continue
+    if sr != 16000:
+        from scipy.signal import resample_poly
+        from math import gcd
+        g = gcd(sr, 16000); audio = resample_poly(audio, 16000 // g, sr // g).astype('float32')
     inp = proc(audio, sampling_rate=16000, return_tensors="pt")
     with torch.inference_mode(): lg = model(**inp).logits[0]
     mx, ids = torch.softmax(lg, -1).max(-1); nb = ids != blank; m = mx[nb].numpy()

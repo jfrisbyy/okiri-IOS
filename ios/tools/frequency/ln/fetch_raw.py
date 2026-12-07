@@ -50,5 +50,5 @@ for s in ("train", "dev", "test"):
 pages("HuggingFaceFW/fineweb-2", "lin_Latn", "fw")
 z = zipfile.ZipFile(io.BytesIO(get("https://www.lexique.org/databases/Lexique/Lexique415.zip")))
 for n in z.namelist():
-    if n.lower().endswith((".tsv", ".txt")) and "lexique" in n.lower() and "/" not in n.strip("/"):
-        open(os.path.join(lexdir, os.path.basename(n)), "wb").write(z.read(n)); print("lexique", n)
+    if n.endswith("Lexique4.15.txt") and not n.startswith("__MACOSX"):
+        open(os.path.join(lexdir, "Lexique4.15.txt"), "wb").write(z.read(n)); print("lexique", n)

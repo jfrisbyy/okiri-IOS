@@ -7,6 +7,9 @@ Inputs are all arguments; nothing is read from the working directory:
                   optionally, fw_<split>_<offset>.json (HuggingFaceFW/fineweb-2 lin_Latn)
   --lexique FILE  Lexique 4.15 text file (French word forms; CC BY-SA 4.0)
   --out DIR       output folder (small TSV/JSON files)
+  --radio DIR     optional: folder with radio_transcripts*.jsonl.gz (ASR transcripts of Lingala radio,
+                  see ios/tools/frequency/ln/radio/); adds radio_*.tsv, balanced_v2 and a "radio"
+                  block in summary.json. Without it the outputs are unchanged.
 
 Run with:  python3 -I ios/tools/frequency/ln/build_ln_frequency.py --raw R --lexique L --out O
 The downloads are untrusted data: this script only parses them as JSON/TSV text.
@@ -272,6 +275,8 @@ def main():
     ap.add_argument("--raw", required=True)
     ap.add_argument("--lexique", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--radio", help="folder with radio_transcripts*.jsonl.gz (optional; adds the radio source)")
+    ap.add_argument("--radio-min-conf", type=float, default=0.0, help="drop radio chunks below this conf_mean")
     ap.add_argument("--fr-min", type=float, default=0.3, help="min Lexique FreqOrtho per million")
     ap.add_argument("--fr-open-min", type=float, default=5.0,
                     help="min Lexique frequency for forms that look like Lingala (open syllables)")
@@ -579,6 +584,10 @@ def main():
     frl = [(i + 1, w, c, "%.0f" % (1e6 * c / N_sp), "%.1f" % lex[w]) for i, (w, c) in
            enumerate([(w, c) for w, c in ranked_forms if w in fr_forms][:300])]
     write_tsv(os.path.join(a.out, "fr_loans_top300.tsv"), ["rank", "form", "count", "per_million", "lexique_freq_per_million"], frl)
+
+    if a.radio:
+        import radio_freq
+        radio_freq.run(a.radio, a.radio_min_conf, a.out, cw, cf, cweb, stem_of, fr_forms, summary, curves)
 
     summary["curves"] = {k: {str(n): round(v, 4) for n, v in d.items()} for k, d in curves.items()}
     summary["tokens_in_top500_forms"] = sum(c for _, c in ranked_forms[:500]) / N_sp

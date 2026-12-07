@@ -908,3 +908,219 @@ nonisolated extension Tuning {
     /// Seconds the preferences cover waits after it becomes due (a lesson or a Home sheet/cover just closed) so it never presents while another presentation is still animating away.
     static let preferencesPresentDelay: TimeInterval = 0.6
 }
+
+nonisolated extension Tuning {
+    // MARK: Feed — the For You engine (redesign)
+    /// Owner decision: the feed is open from day one (it is the hook); until Watching unlocks it leans on level-appropriate content.
+    static let feedOpenBeforeWatchingUnlock: Bool = true
+
+    // Sources (YouTube quota: ~10,000 units a day across every user)
+    /// Longest video, in seconds, that counts as a Short (played whole, vertical).
+    static let feedShortMaxSeconds: Int = 180
+    /// Shortest video, in seconds, the feed cuts a clip from (videos between this and a Short are skipped).
+    static let feedClipSourceMinSeconds: Int = 240
+    /// Videos asked for per trending-chart call (videos.list chart=mostPopular costs 1 unit).
+    static let feedChartPageSize: Int = 20
+    /// Results asked for per Shorts search (search.list costs 100 units).
+    static let feedShortsSearchPageSize: Int = 25
+    /// Most Shorts searches one page load may spend.
+    static let feedShortsSearchesPerLoad: Int = 1
+    /// Most Shorts searches one app session may spend.
+    static let feedShortsSearchSessionCap: Int = 3
+
+    // Paging
+    /// Content cards (Shorts, clips, news) composed per page; practice cards come on top.
+    static let feedPageSize: Int = 12
+    /// Cards from the end at which the next page is composed (and fetched when the pool runs low).
+    static let feedLoadMoreThreshold: Int = 4
+    /// Fewest content cards a page aims for before cards the learner already saw may come back (a key-less feed is never empty).
+    static let feedMinimumContentCards: Int = 6
+    /// Video cards ahead of the one on screen whose transcript and clip window are prepared.
+    static let feedPrepareAhead: Int = 2
+    /// Most quick checks built per page from the learner's words.
+    static let feedQuickCheckPoolSize: Int = 12
+
+    // Composition
+    /// Content cards within which a creator may not repeat (relaxed only when nothing else is left).
+    static let feedCreatorSpacing: Int = 4
+    /// Most content cards of one kind in a row (relaxed only when nothing else is left).
+    static let feedMaxKindRun: Int = 3
+    /// Content cards between quick checks.
+    static let feedQuickCheckEvery: Int = 5
+    /// Content cards between speaking prompts.
+    static let feedSpeakPromptEvery: Int = 8
+
+    // Ranking
+    /// Weight of the learner's topic affinity (−1…1) in a card's score.
+    static let feedRankAffinityWeight: Double = 1.0
+    /// Weight of level fit (0…1) in a card's score.
+    static let feedRankLevelWeight: Double = 0.8
+    /// Weight of freshness (0…1) in a card's score.
+    static let feedRankFreshnessWeight: Double = 0.4
+    /// Level fit lost per CEFR band between a card and the learner's target band.
+    static let feedLevelFitFalloff: Double = 0.5
+    /// Bands above the learner's level that "Stretch me" aims at.
+    static let feedStretchLevelOffset: Int = 1
+    /// Level fit of a card with no stated level (YouTube) once Watching is unlocked.
+    static let feedUnknownLevelFit: Double = 0.5
+    /// Level fit of a card with no stated level before Watching unlocks (lean on level-appropriate content).
+    static let feedUnknownLevelFitBeforeUnlock: Double = 0.2
+    /// Level weight multiplier before Watching unlocks.
+    static let feedPreUnlockLevelWeightMultiplier: Double = 1.5
+    /// Hours after publication at which a card's freshness reaches 0.
+    static let feedFreshnessHorizonHours: Double = 72
+    /// Freshness of a card with no publication date.
+    static let feedUnknownFreshness: Double = 0.25
+    /// Score bonus for a video whose audio is in the feed language.
+    static let feedTargetAudioBonus: Double = 0.3
+    /// Share of candidates (0…1) that get the exploration bonus, so the feed keeps learning.
+    static let feedExplorationShare: Double = 0.15
+    /// Score bonus an exploring candidate gets.
+    static let feedExplorationBonus: Double = 0.6
+    /// Largest random jitter added to a score, so equal scores do not always land in the same order.
+    static let feedRankJitter: Double = 0.05
+    /// Topic affinity from which the "why" line names the topic.
+    static let feedWhyAffinityThreshold: Double = 0.2
+    /// Freshness from which the "why" line calls a card fresh.
+    static let feedWhyFreshThreshold: Double = 0.5
+
+    // Taste
+    /// Range a topic affinity is clamped to.
+    static let feedTasteAffinityRange: ClosedRange<Double> = -1...1
+    /// Affinity change per unit of watched fraction away from the neutral fraction.
+    static let feedTasteWatchedWeight: Double = 0.3
+    /// Watched fraction that leaves affinity unchanged (above it rises, below it falls).
+    static let feedTasteWatchedNeutralFraction: Double = 0.4
+    /// Affinity change for a fast skip.
+    static let feedTasteSkipDelta: Double = -0.1
+    /// Affinity change for a like (an unlike reverses it).
+    static let feedTasteLikeDelta: Double = 0.3
+    /// Affinity change for a save (an unsave reverses it).
+    static let feedTasteSaveDelta: Double = 0.25
+    /// Affinity change for "Not interested".
+    static let feedTasteNotInterestedDelta: Double = -0.5
+    /// Affinity change for opening the full video or article.
+    static let feedTasteOpenedFullDelta: Double = 0.2
+    /// Affinity change for looking up a subtitle word.
+    static let feedTasteLookupDelta: Double = 0.05
+    /// Affinity at or below which "Not interested" mutes the topic.
+    static let feedTasteTopicMuteThreshold: Double = -0.9
+    /// Recently seen card ids remembered.
+    static let feedSeenCap: Int = 400
+    /// Liked card ids remembered (so the heart stays filled).
+    static let feedLikedCap: Int = 500
+    /// Saved cards kept for the Profile grid.
+    static let feedSavedCap: Int = 300
+    /// Seconds on a content card under which leaving it counts as a fast skip.
+    static let feedFastSkipSeconds: TimeInterval = 2
+
+    // Clip finder
+    /// Shortest clip window, in seconds.
+    static let feedClipMinSeconds: Double = 20
+    /// Longest clip window, in seconds.
+    static let feedClipMaxSeconds: Double = 60
+    /// Clip length the scorer prefers, in seconds (also the fallback window's length).
+    static let feedClipTargetSeconds: Double = 40
+    /// Seconds at the start of a video a clip never starts in (the intro).
+    static let feedClipIntroSkipSeconds: Double = 30
+    /// Fraction of a video's length a clip never starts in, when larger than the intro seconds.
+    static let feedClipIntroSkipFraction: Double = 0.05
+    /// Seconds at the end of a video a clip never reaches (the outro).
+    static let feedClipOutroSkipSeconds: Double = 20
+    /// Slowest readable speech in a clip, in words per second.
+    static let feedClipMinWordsPerSecond: Double = 1.2
+    /// Fastest readable speech in a clip, in words per second.
+    static let feedClipMaxWordsPerSecond: Double = 3.5
+    /// Score lost per half-band of distance from the middle of the readable band.
+    static let feedClipDensityWeight: Double = 0.5
+    /// Score lost per target-length of distance from the preferred clip length.
+    static let feedClipLengthWeight: Double = 0.5
+    /// Score bonus per "?" or "!" in a window (a reaction proxy).
+    static let feedClipReactionBonus: Double = 0.1
+    /// Most reaction bonus one window can earn.
+    static let feedClipReactionBonusCap: Double = 0.4
+    /// Fraction into the video the fallback window starts at, when there is no usable transcript.
+    static let feedClipFallbackStartFraction: Double = 0.3
+    /// Seconds before a clip's start the player may sit before it is sent back to the start.
+    static let feedClipSeekTolerance: Double = 1
+    /// Seconds a subtitle line stays up after it ends, when no next line has started.
+    static let feedSubtitleHoldSeconds: Double = 1.5
+
+    // MARK: Feed UI — the For You screen (redesign)
+    /// Cards either side of the one on screen that keep a live player (1 = the next one preloads).
+    static let feedPlayerKeepDistance: Int = 1
+    /// Largest forward step, in seconds, between two playback samples counted as watching (longer is a seek or stall).
+    static let feedWatchMaxStepSeconds: Double = 2
+    /// Seconds before the player's own end a Short or clip loops back, so it never stops on the end screen.
+    static let feedLoopEndMarginSeconds: Double = 0.4
+}
+
+nonisolated extension Tuning {
+    // MARK: My words & Profile — the two tabs (redesign)
+    /// Saved feed cards the Profile grid shows before it offers "See all N".
+    static let profileSavedClipsPreview: Int = 9
+}
+
+nonisolated extension Tuning {
+    // MARK: Pass 2 rules — no hearts, no unlocks, no daily goals, level-up by lessons
+    /// Whether ordinary lessons run on hearts (pass 2: they do not — a mistake never ends or blocks a lesson).
+    static let lessonsHaveHearts: Bool = false
+    /// Whether every practice module (Reading, Listening, Speaking, Watching) is open from day one (pass 2: yes, no minute or coverage gates).
+    static let modulesOpenFromStart: Bool = true
+    /// Lowest first-attempt accuracy at which a completed full lesson counts as a pass for its concept's level.
+    static let fullLessonPassAccuracy: Double = 0.8
+    /// Days a newly mastered concept stays the Today card's highlight.
+    static let todayHighlightDays: Int = 2
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed — pass 2 engine additions (Today, micro lessons, progress, safety, cache, shadowing)
+    /// YouTube `safeSearch` for every search the app makes ("strict" or "moderate"; owner decision: strict).
+    static let feedSafeSearch: String = "strict"
+    /// Content cards between two micro lessons (one concept's rule and 3–4 items).
+    static let feedMicroLessonEvery: Int = 6
+    /// Concepts the feed prepares micro lessons for per load (from the selector's ranking).
+    static let feedMicroLessonPoolSize: Int = 3
+    /// Fewest items a micro lesson needs; a concept with fewer usable authored items is skipped.
+    static let feedMicroLessonMinItems: Int = 3
+    /// Most items a micro lesson asks (about a minute).
+    static let feedMicroLessonMaxItems: Int = 4
+    /// Content cards between two progress cards.
+    static let feedProgressEvery: Int = 10
+    /// Days back a concept mastered through practice still earns a progress card.
+    static let feedProgressMasteredDays: Int = 7
+    /// Fewest words saved plus learned in seven days before "Your week" earns a card.
+    static let feedProgressWeekMinWords: Int = 5
+    /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
+    static let feedMaxInsertShare: Double = 0.4
+    /// Most content cards the on-device cache keeps from the last ranked page.
+    static let feedCacheMaxCards: Int = 16
+    /// Hours a cached page stays usable at launch; older caches are ignored.
+    static let feedCacheMaxAgeHours: Double = 48
+    /// Most words of a line (and of an attempt) the shadowing scorer aligns.
+    static let shadowingMaxWords: Int = 80
+    /// Score from which a "Say it" attempt reads as a match (green).
+    static let shadowingGoodScore: Double = 0.8
+    /// Score from which a "Say it" attempt reads as close (amber); below is "try again".
+    static let shadowingFairScore: Double = 0.5
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed cards — micro lessons, progress, copy the subtitle (pass 2 UI)
+    /// Longest "Say it" recording of one subtitle line, in seconds (the recorder stops itself there).
+    static let feedShadowingRecordingSeconds: Int = 15
+}
+
+nonisolated extension Tuning {
+    // MARK: Library and swipe review (pass 2)
+    /// Fewest words a saved card needs to sit under Phrases rather than Words.
+    static let libraryPhraseMinWords: Int = 2
+    /// Most cards one swipe review asks (due first, weakest first).
+    static let swipeReviewSessionSize: Int = 20
+    /// The FSRS grade a right swipe ("knew it") books; a left swipe books `.again`.
+    static let swipeReviewKnewGrade: ReviewGrade = .good
+    /// Concept-evidence weight of a self-judged swipe, lighter than an answered question.
+    static let swipeReviewEvidenceWeight: Double = 0.5
+    /// Points a released card must travel (or be flung) sideways to commit a verdict.
+    static let swipeReviewCommitDistance: Double = 110
+}

@@ -7,6 +7,13 @@
 
 import SwiftUI
 
+/// Drawing values for Idioms (design tokens, not engine constants).
+private enum IdiomsLayout {
+    static let cardRadius: CGFloat = 22
+    static let tileRadius: CGFloat = 14
+    static let chipFillOpacity: Double = 0.08
+}
+
 struct IdiomsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AppStore.self) private var store
@@ -32,8 +39,7 @@ struct IdiomsView: View {
             categoryChips
             list
         }
-        .background(Theme.background)
-        .ignoresSafeArea(edges: .top)
+        .background { AuraBackground() }
         .sheet(item: $captureDraft) { draft in
             CaptureSheet(draft: draft, accent: accent)
         }
@@ -59,16 +65,18 @@ struct IdiomsView: View {
     }
 
     private var header: some View {
-        ResourceHeader(
-            gradient: LinearGradient(colors: [Color(hex: "6D28D9"), Color(hex: "8B5CF6")],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing),
+        GlassHeader(
             title: "French Idioms",
             subtitle: "\(IdiomData.all.count) expressions to master",
-            onBack: { dismiss() }
+            glow: LinearGradient(colors: [Color(hex: "6D28D9"), Color(hex: "8B5CF6")],
+                                 startPoint: .topLeading, endPoint: .bottomTrailing),
+            onLeading: { dismiss() }
         )
     }
 
     private var accent: Color { Color(hex: "7C3AED") }
+    /// The violet as TEXT on the dark ground (the fill is too deep to read there).
+    private var accentText: Color { Theme.readableOnTint(accent) }
 
     private var searchBar: some View {
         HStack(spacing: 8) {
@@ -87,12 +95,9 @@ struct IdiomsView: View {
                 .accessibilityLabel("Clear search")
             }
         }
-        .padding(.horizontal, 14).padding(.vertical, 12)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.chip))
-        .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
-        .softLift(radius: 8, y: 2, strength: 0.6)
-        .padding(.horizontal, 18).padding(.top, 16)
+        .padding(.horizontal, 16).frame(minHeight: 48)
+        .glassSurface(in: Capsule())
+        .padding(.horizontal, 18).padding(.top, 2)
     }
 
     private var categoryChips: some View {
@@ -120,11 +125,11 @@ struct IdiomsView: View {
                 if let emoji { Text(emoji).scaledFont(13).accessibilityHidden(true) }
                 Text(label).scaledFont(13, weight: .medium)
             }
-            .foregroundStyle(active ? .white : Theme.text)
-            .padding(.horizontal, 14).padding(.vertical, 8)
-            .background(active ? accent : Theme.card)
+            .foregroundStyle(active ? .white : Theme.textSecondary)
+            .padding(.horizontal, 14).padding(.vertical, 9)
+            .background(active ? accent : Color.white.opacity(IdiomsLayout.chipFillOpacity))
             .clipShape(.capsule)
-            .overlay(Capsule().stroke(active ? Color.clear : Theme.border.opacity(0.7), lineWidth: 0.5))
+            .overlay(Capsule().stroke(active ? Color.clear : Theme.border, lineWidth: 0.5))
             // The chip keeps its drawn size; only the tappable area grows to 44 pt.
             .minimumHitTarget()
         }
@@ -172,12 +177,12 @@ struct IdiomsView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Text(idiom.category.emoji).scaledFont(22)
                         .frame(width: Theme.minimumHitTarget * typeScale, height: Theme.minimumHitTarget * typeScale)
-                        .background(accent.opacity(0.1)).clipShape(.rect(cornerRadius: 12))
+                        .background(accent.opacity(0.22)).clipShape(.rect(cornerRadius: IdiomsLayout.tileRadius, style: .continuous))
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(idiom.french).scaledFont(16, weight: .semibold).foregroundStyle(Theme.text)
+                        Text(idiom.french).scaledSerifDisplay(18, weight: .semibold).foregroundStyle(Theme.text)
                             .multilineTextAlignment(.leading)
-                        Text(idiom.meaning).scaledFont(14).foregroundStyle(Theme.textSecondary)
+                        Text(idiom.meaning).scaledFont(15).foregroundStyle(Theme.textSecondary)
                             .multilineTextAlignment(.leading)
                     }
                     Spacer(minLength: 8)
@@ -192,17 +197,17 @@ struct IdiomsView: View {
 
             if expanded {
                 VStack(alignment: .leading, spacing: 14) {
-                    Divider().background(Theme.borderLight)
+                    Rectangle().fill(Theme.border).frame(height: 0.5)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("LITERAL").scaledFont(10, weight: .bold).foregroundStyle(accent).tracking(0.8)
+                        Text("Literally").scaledFont(13, weight: .bold).foregroundStyle(accentText)
                         Text(idiom.literal).scaledFont(15).italic().foregroundStyle(Theme.text)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityElement(children: .combine)
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("EXAMPLE").scaledFont(10, weight: .bold).foregroundStyle(accent).tracking(0.8)
+                        Text("Example").scaledFont(13, weight: .bold).foregroundStyle(accentText)
                         HStack(alignment: .top, spacing: 8) {
-                            Text(idiom.example).scaledFont(15, weight: .medium).foregroundStyle(accent)
+                            Text(idiom.example).scaledFont(16, weight: .medium).foregroundStyle(Theme.text)
                                 .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 4)
                             SpeakButton(text: idiom.example, size: 30)
@@ -210,21 +215,21 @@ struct IdiomsView: View {
                         Text(idiom.exampleTranslation).scaledFont(14).foregroundStyle(Theme.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(12)
+                    .padding(14)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.backgroundSecondary)
-                    .clipShape(.rect(cornerRadius: Radius.chip))
+                    .background(accent.opacity(0.12))
+                    .clipShape(.rect(cornerRadius: 16, style: .continuous))
                     saveRow(for: idiom)
                 }
                 .padding(.top, 14)
                 .transition(reduceMotion ? AnyTransition.opacity : .opacity.combined(with: .move(edge: .top)))
             }
         }
-        .padding(18)
+        .padding(16)
         .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(expanded ? accent.opacity(0.4) : Theme.border.opacity(0.5), lineWidth: expanded ? 1 : 0.5))
-        .softLift(radius: expanded ? 18 : 12, y: expanded ? 8 : 4, strength: 0.8)
+        .clipShape(.rect(cornerRadius: IdiomsLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: IdiomsLayout.cardRadius, style: .continuous)
+            .stroke(expanded ? accent.opacity(0.6) : Theme.border, lineWidth: expanded ? 1 : 0.5))
     }
 
     /// Save-to-deck affordance (E25): opens the shared capture card, or shows
@@ -243,10 +248,9 @@ struct IdiomsView: View {
         } label: {
             Label(title, systemImage: symbol)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(saved ? Theme.successText : accent)
+                .foregroundStyle(saved ? Theme.successText : .white)
                 .frame(maxWidth: .infinity).frame(minHeight: Theme.minimumHitTarget)
-                .background(saved ? Theme.successLight : accent.opacity(0.1))
-                .clipShape(.rect(cornerRadius: Radius.chip))
+                .background(saved ? Theme.successLight : accent.opacity(0.5), in: Capsule())
                 .opacity(capturable ? 1 : 0.55)
         }
         .buttonStyle(.plain)

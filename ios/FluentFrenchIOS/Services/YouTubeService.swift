@@ -43,7 +43,7 @@ nonisolated enum YouTubeService {
     static func search(_ query: String) async -> VideoSearchResult {
         guard hasKey else { return .unavailable(.noKey) }
         guard let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "\(base)/search?part=snippet&q=\(encoded)&type=video&maxResults=\(Tuning.videoSearchPageSize)&relevanceLanguage=fr&regionCode=FR&key=\(apiKey)")
+              let url = URL(string: "\(base)/search?part=snippet&q=\(encoded)&type=video&maxResults=\(Tuning.videoSearchPageSize)&relevanceLanguage=fr&regionCode=FR&safeSearch=\(safeSearch)&key=\(apiKey)")
         else { return .unavailable(.serviceError) }
         let request = makeRequest(url)
         do {
@@ -59,6 +59,131 @@ nonisolated enum YouTubeService {
         } catch {
             return .unavailable(MediaServiceFailure.classify(error))
         }
+    }
+
+    // MARK: - Safe content (pass 2)
+
+    /// The `safeSearch` level every search asks for (`Tuning.feedSafeSearch`:
+    /// "strict" or "moderate"; anything else reads as strict).
+    static var safeSearch: String {
+        let level = Tuning.feedSafeSearch.trimmingCharacters(in: .whitespaces).lowercased()
+        return level == "moderate" ? "moderate" : "strict"
+    }
+
+    /// YouTube's rating for an age-restricted video (`contentDetails.contentRating.ytRating`).
+    static let ageRestrictedRating = "ytAgeRestricted"
+
+    // MARK: - For You feed (cheap first)
+
+    /// Parts the feed asks for: `status` says whether a video may be embedded.
+    private static let feedParts = "snippet,contentDetails,statistics,status"
+
+    /// One page of a trending chart (`videos.list chart=mostPopular`, 1 quota
+    /// unit). `categoryId` nil asks for the general chart. Unlike `trending`, no
+    /// curated substitute: the feed decides its own fallback.
+    static func chart(categoryId: String?, regionCode: String, maxResults: Int,
+                      pageToken: String? = nil) async -> Result<YTPage, MediaServiceFailure> {
+        guard hasKey else { return .failure(.noKey) }
+        guard let url = chartURL(categoryId: categoryId, regionCode: regionCode, maxResults: maxResults,
+                                 pageToken: pageToken, key: apiKey) else { return .failure(.serviceError) }
+        let request = makeRequest(url)
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let failure = statusFailure(response) { return .failure(failure) }
+            return .success(try decodePage(data))
+        } catch {
+            return .failure(MediaServiceFailure.classify(error))
+        }
+    }
+
+    /// `search.list type=video` with the feed's filters (100 quota units), then
+    /// `videos.list` for the hits' details (1 unit). `videoDuration` "short" is
+    /// YouTube's under-four-minutes bucket.
+    static func searchVideos(query: String?, videoDuration: String?, regionCode: String?,
+                             relevanceLanguage: String?, maxResults: Int) async -> Result<[YTVideo], MediaServiceFailure> {
+        guard hasKey else { return .failure(.noKey) }
+        guard let url = searchURL(query: query, videoDuration: videoDuration, regionCode: regionCode,
+                                  relevanceLanguage: relevanceLanguage, maxResults: maxResults, key: apiKey)
+        else { return .failure(.serviceError) }
+        let request = makeRequest(url)
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let failure = statusFailure(response) { return .failure(failure) }
+            let ids = try decodeSearchIds(data)
+            guard !ids.isEmpty else { return .success([]) }
+            guard let detailsURL = detailsURL(ids: ids, key: apiKey) else { return .failure(.serviceError) }
+            return await list(detailsURL)
+        } catch {
+            return .failure(MediaServiceFailure.classify(error))
+        }
+    }
+
+    /// The chart request URL (pure, for tests).
+    static func chartURL(categoryId: String?, regionCode: String, maxResults: Int,
+                         pageToken: String?, key: String) -> URL? {
+        var items = [
+            URLQueryItem(name: "part", value: feedParts),
+            URLQueryItem(name: "chart", value: "mostPopular"),
+            URLQueryItem(name: "regionCode", value: regionCode),
+            URLQueryItem(name: "maxResults", value: String(maxResults)),
+        ]
+        if let categoryId, !categoryId.isEmpty { items.append(URLQueryItem(name: "videoCategoryId", value: categoryId)) }
+        if let pageToken, !pageToken.isEmpty { items.append(URLQueryItem(name: "pageToken", value: pageToken)) }
+        items.append(URLQueryItem(name: "key", value: key))
+        return url(path: "videos", items: items)
+    }
+
+    /// The search request URL (pure, for tests).
+    static func searchURL(query: String?, videoDuration: String?, regionCode: String?,
+                          relevanceLanguage: String?, maxResults: Int, key: String) -> URL? {
+        var items = [
+            URLQueryItem(name: "part", value: "snippet"),
+            URLQueryItem(name: "type", value: "video"),
+            URLQueryItem(name: "maxResults", value: String(maxResults)),
+        ]
+        if let query, !query.isEmpty { items.append(URLQueryItem(name: "q", value: query)) }
+        if let videoDuration, !videoDuration.isEmpty { items.append(URLQueryItem(name: "videoDuration", value: videoDuration)) }
+        if let regionCode, !regionCode.isEmpty { items.append(URLQueryItem(name: "regionCode", value: regionCode)) }
+        if let relevanceLanguage, !relevanceLanguage.isEmpty {
+            items.append(URLQueryItem(name: "relevanceLanguage", value: relevanceLanguage))
+        }
+        items.append(URLQueryItem(name: "safeSearch", value: safeSearch))
+        items.append(URLQueryItem(name: "key", value: key))
+        return url(path: "search", items: items)
+    }
+
+    /// The details request URL for a list of ids (pure, for tests).
+    static func detailsURL(ids: [String], key: String) -> URL? {
+        url(path: "videos", items: [
+            URLQueryItem(name: "part", value: feedParts),
+            URLQueryItem(name: "id", value: ids.joined(separator: ",")),
+            URLQueryItem(name: "key", value: key),
+        ])
+    }
+
+    private static func url(path: String, items: [URLQueryItem]) -> URL? {
+        var components = URLComponents(string: "\(base)/\(path)")
+        components?.queryItems = items
+        return components?.url
+    }
+
+    /// Decode a `videos.list` answer: the well-formed videos that are not
+    /// age-restricted, and the next page token.
+    static func decodePage(_ data: Data) throws -> YTPage {
+        let decoded = try JSONDecoder().decode(YTListResponse.self, from: data)
+        return YTPage(videos: safeVideos(decoded.items), nextPageToken: decoded.nextPageToken)
+    }
+
+    /// The items that become videos: well-formed and not age-restricted. Every
+    /// `videos.list` answer the app reads (feed, Watch trending, search details)
+    /// goes through here, so an age-restricted video never reaches a screen.
+    static func safeVideos(_ items: [YTItem]) -> [YTVideo] {
+        items.filter { !$0.isAgeRestricted }.compactMap { $0.toVideo() }
+    }
+
+    /// Decode a `search.list` answer into its video ids.
+    static func decodeSearchIds(_ data: Data) throws -> [String] {
+        try JSONDecoder().decode(YTSearchResponse.self, from: data).items.compactMap { $0.id.videoId }
     }
 
     // MARK: - Transport
@@ -78,7 +203,7 @@ nonisolated enum YouTubeService {
             let (data, response) = try await URLSession.shared.data(for: request)
             if let failure = statusFailure(response) { return .failure(failure) }
             let decoded = try JSONDecoder().decode(YTListResponse.self, from: data)
-            return .success(decoded.items.compactMap { $0.toVideo() })
+            return .success(safeVideos(decoded.items))
         } catch {
             return .failure(MediaServiceFailure.classify(error))
         }
@@ -104,6 +229,25 @@ nonisolated enum YouTubeService {
 
 nonisolated struct YTListResponse: Decodable {
     let items: [YTItem]
+    let nextPageToken: String?
+}
+
+/// One page of videos and the token for the next (nil on the last page).
+nonisolated struct YTPage: Equatable, Sendable {
+    let videos: [YTVideo]
+    let nextPageToken: String?
+}
+
+/// YouTube's ISO-8601 timestamps ("2026-12-01T09:30:00Z", fractions optional).
+nonisolated enum YouTubeDate {
+    static func parse(_ raw: String?) -> Date? {
+        guard let raw, !raw.isEmpty else { return nil }
+        let plain = ISO8601DateFormatter()
+        if let date = plain.date(from: raw) { return date }
+        let fractional = ISO8601DateFormatter()
+        fractional.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return fractional.date(from: raw)
+    }
 }
 nonisolated struct YTSearchResponse: Decodable {
     let items: [YTSearchItem]
@@ -119,13 +263,29 @@ nonisolated struct YTItem: Decodable {
         struct Thumb: Decodable { let url: String? }
         struct Thumbs: Decodable { let medium: Thumb?; let `default`: Thumb? }
         let thumbnails: Thumbs?
+        let categoryId: String?
+        let defaultAudioLanguage: String?
+        let defaultLanguage: String?
+        let publishedAt: String?
     }
-    struct Content: Decodable { let duration: String? }
+    struct Content: Decodable {
+        /// `contentDetails.contentRating`: only YouTube's own rating is read.
+        struct Rating: Decodable { let ytRating: String? }
+        let duration: String?
+        let contentRating: Rating?
+    }
     struct Stats: Decodable { let viewCount: String? }
+    struct Status: Decodable { let embeddable: Bool? }
     let id: String?
     let snippet: Snippet?
     let contentDetails: Content?
     let statistics: Stats?
+    let status: Status?
+
+    /// YouTube rated the video age-restricted (`contentRating.ytRating`).
+    var isAgeRestricted: Bool {
+        contentDetails?.contentRating?.ytRating == YouTubeService.ageRestrictedRating
+    }
 
     /// A live item becomes a video only when its id is well formed.
     func toVideo() -> YTVideo? {
@@ -137,7 +297,12 @@ nonisolated struct YTItem: Decodable {
             channel: snippet.channelTitle ?? "Unknown channel",
             thumbnailUrl: thumb,
             durationSeconds: YouTubeDuration.seconds(fromISO: contentDetails?.duration),
-            views: Int(statistics?.viewCount ?? "0") ?? 0
+            views: Int(statistics?.viewCount ?? "0") ?? 0,
+            categoryId: snippet.categoryId,
+            defaultAudioLanguage: snippet.defaultAudioLanguage,
+            defaultLanguage: snippet.defaultLanguage,
+            publishedAt: YouTubeDate.parse(snippet.publishedAt),
+            isEmbeddable: status?.embeddable
         )
     }
 }

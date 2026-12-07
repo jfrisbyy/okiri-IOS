@@ -9,10 +9,12 @@
 //  harness can drive whole lessons.
 //
 //  Rules (all knobs from `Tuning` through `LessonSessionConfig`):
-//    • Hearts are real (C5): an ordinary lesson starts with `hearts`; a miss costs
-//      one; at zero the lesson ends (`end == .outOfHearts`). Capstones run without.
-//      A missed REMEDIAL is free: the miss it came from already cost the heart, and
-//      charging the retry too ends the lesson on the second look it exists to give.
+//    • No hearts (redesign pass 2): mistakes never end or block a lesson. The
+//      default config carries no hearts (`Tuning.lessonsHaveHearts`), so `hearts`
+//      is nil, nothing is ever lost and `.outOfHearts` never happens in the app.
+//      The counting below is dormant: it runs only for a config that sets `hearts`.
+//      With hearts, a miss costs one and zero ends the lesson; a missed REMEDIAL is
+//      free, and a capstone never runs on hearts.
 //    • A "Show me" reveal (C12) is a miss recorded with `firstTry: false`, never
 //      logged as an error, and — an admitted "I don't know" — costs no heart.
 //    • A missed blind-spot probe is a diagnosis: evidence, no heart, not "missed".
@@ -35,8 +37,9 @@ import Foundation
 // MARK: - Config
 
 nonisolated struct LessonSessionConfig {
-    /// Hearts an ordinary lesson starts with; a miss costs one (C5).
-    var hearts: Int = Tuning.lessonHearts
+    /// Hearts an ordinary lesson starts with, or nil for none. Pass 2 removed hearts:
+    /// the default is nil, so a miss never costs anything and never ends a lesson.
+    var hearts: Int? = Tuning.lessonsHaveHearts ? Tuning.lessonHearts : nil
     /// Whether a capstone runs on hearts at all (it does not: a milestone quiz is never cut short).
     var capstoneHasHearts: Bool = Tuning.capstoneHasHearts
     /// "Show me" reveals allowed per lesson (C12).
@@ -211,7 +214,7 @@ nonisolated struct LessonSession {
 
     private(set) var schedule: [LessonQuestion] = []
     private(set) var position = 0
-    /// Nil when the lesson runs without hearts (capstone).
+    /// Nil when the lesson runs without hearts: every lesson since pass 2, and a capstone always.
     private(set) var hearts: Int?
     private(set) var xp = 0
     private(set) var combo = 0

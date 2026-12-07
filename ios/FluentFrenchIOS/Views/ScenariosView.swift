@@ -10,6 +10,14 @@
 import Foundation
 import SwiftUI
 
+/// Drawing values for Scenarios (design tokens, not engine constants).
+private enum ScenariosLayout {
+    static let cardRadius: CGFloat = 20
+    static let panelRadius: CGFloat = 22
+    static let coverHeight: CGFloat = 104
+    static let fieldHeight: CGFloat = 52
+}
+
 struct ScenariosView: View {
     /// Saved guides are persisted through the store (never straight to
     /// `UserDefaults`) so they are backed up with the rest of the record and a
@@ -70,6 +78,9 @@ struct ScenariosView: View {
 
     private var isCurrentSaved: Bool { ScenarioLibrary.contains(currentSavedId, in: saved) }
 
+    /// Teal as TEXT on the dark ground.
+    private var tealText: Color { Theme.readableOnTint(Theme.secondary) }
+
     var body: some View {
         VStack(spacing: 0) {
             header
@@ -83,13 +94,12 @@ struct ScenariosView: View {
                         searchView
                     }
                 }
-                .padding(.horizontal, 18).padding(.top, 20).padding(.bottom, 48)
+                .padding(.horizontal, 18).padding(.top, 8).padding(.bottom, 48)
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
         }
-        .background(Theme.background)
-        .ignoresSafeArea(edges: .top)
+        .background { AuraBackground() }
         .onAppear { saved = ScenarioStore.load() }
         .onChange(of: voice.isBusy) { _, busy in
             if !busy { playingId = nil }
@@ -112,15 +122,15 @@ struct ScenariosView: View {
             }
         }
         .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.warningLight).clipShape(.rect(cornerRadius: Radius.card))
+        .background(Theme.warningLight).clipShape(.rect(cornerRadius: ScenariosLayout.cardRadius, style: .continuous))
     }
 
     private var header: some View {
-        ResourceHeader(
-            gradient: Theme.tealGradient,
+        GlassHeader(
             title: "Scenarios",
             subtitle: "Quick help for real-life situations",
-            onBack: { dismiss() }
+            glow: Theme.tealGradient,
+            onLeading: { dismiss() }
         )
     }
 
@@ -140,18 +150,16 @@ struct ScenariosView: View {
                         .onSubmit { generate(query) }
                         .disabled(!serviceAvailable)
                 }
-                .padding(.horizontal, 14).padding(.vertical, 14)
-                .background(Theme.card)
-                .clipShape(.rect(cornerRadius: Radius.chip))
-                .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.border, lineWidth: 0.5))
+                .padding(.horizontal, 16).frame(minHeight: ScenariosLayout.fieldHeight)
+                .glassSurface(in: Capsule())
 
                 Button {
                     generate(query)
                 } label: {
                     Image(systemName: "sparkles").font(.system(.headline, weight: .semibold)).foregroundStyle(.white)
-                        .frame(width: 50, height: 50)
-                        .background(Theme.secondary).clipShape(.rect(cornerRadius: Radius.chip))
-                        .softLift(radius: 10, y: 4, strength: 0.7)
+                        .frame(width: ScenariosLayout.fieldHeight, height: ScenariosLayout.fieldHeight)
+                        .background(Theme.primary, in: Circle())
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .disabled(!serviceAvailable || query.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -161,25 +169,17 @@ struct ScenariosView: View {
             .opacity(serviceAvailable ? 1 : 0.6)
 
             VStack(alignment: .leading, spacing: 12) {
-                Text("QUICK SCENARIOS").font(.system(.caption, weight: .semibold)).foregroundStyle(Theme.textSecondary).tracking(0.5)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
+                SectionHeader(title: "Quick scenarios")
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
                     ForEach(quickPicks) { pick in
                         Button {
                             Haptics.select()
                             query = pick.label
                             generate(pick.label)
                         } label: {
-                            HStack(spacing: 8) {
-                                Image(systemName: pick.icon).font(.system(.callout)).foregroundStyle(pick.color)
-                                    .frame(width: 30, height: 30).background(pick.color.opacity(0.12)).clipShape(.rect(cornerRadius: 8))
-                                Text(pick.label).font(.system(.footnote, weight: .medium)).foregroundStyle(Theme.text)
-                                    .multilineTextAlignment(.leading)
-                                Spacer(minLength: 0)
-                            }
-                            .padding(8)
-                            .background(Theme.card)
-                            .clipShape(.rect(cornerRadius: 12))
-                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
+                            CoverCard(title: pick.label, systemImage: pick.icon,
+                                      colors: [pick.color, pick.color.opacity(0.55)])
+                                .frame(height: ScenariosLayout.coverHeight)
                         }
                         .buttonStyle(.plain)
                         .pressable()
@@ -197,24 +197,23 @@ struct ScenariosView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if failure.isRetryable {
                         Button { generate(currentQuery.isEmpty ? query : currentQuery) } label: {
-                            Text("Retry").font(.system(.subheadline, weight: .semibold)).foregroundStyle(.white)
-                                .padding(.horizontal, 20).frame(minHeight: 44)
-                                .background(Theme.error).clipShape(.capsule)
+                            Text("Retry")
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(18).background(Theme.errorLight).clipShape(.rect(cornerRadius: Radius.card))
+                .padding(18)
+                .glassSurface(in: RoundedRectangle(cornerRadius: ScenariosLayout.panelRadius, style: .continuous), tint: Theme.error.opacity(0.5))
             }
 
             if !saved.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Label("Saved Scenarios", systemImage: "clock.fill")
-                            .font(.system(.subheadline, weight: .semibold)).foregroundStyle(Theme.text)
+                        Text("Saved scenarios").scaledFont(20, weight: .semibold).foregroundStyle(Theme.text)
+                            .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        Text("\(saved.count)").font(.system(.caption, weight: .semibold)).foregroundStyle(Theme.textSecondary)
+                        GlassPill { Text("\(saved.count)") }
                     }
                     ForEach(saved) { item in
                         Button { openSaved(item) } label: {
@@ -235,10 +234,8 @@ struct ScenariosView: View {
                                 Image(systemName: "chevron.right").font(.system(.footnote)).foregroundStyle(Theme.textMuted)
                                     .accessibilityHidden(true)
                             }
-                            .padding(14)
-                            .background(Theme.card)
-                            .clipShape(.rect(cornerRadius: 12))
-                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
+                            .padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 6)
+                            .glassSurface(in: RoundedRectangle(cornerRadius: ScenariosLayout.cardRadius, style: .continuous))
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("\(item.guide.title), \(item.guide.titleFrench)")
@@ -258,7 +255,7 @@ struct ScenariosView: View {
         }
         .accessibilityElement(children: .combine)
         .frame(maxWidth: .infinity).padding(.vertical, 48)
-        .background(Theme.card).clipShape(.rect(cornerRadius: Radius.hero)).softLift()
+        .glassSurface(in: RoundedRectangle(cornerRadius: Radius.hero, style: .continuous))
         .padding(.top, 40)
     }
 
@@ -269,18 +266,18 @@ struct ScenariosView: View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(guide.title).scaledSerifDisplay(24, weight: .bold).foregroundStyle(Theme.text)
-                    Text(guide.titleFrench).font(.system(.callout, weight: .medium)).foregroundStyle(Theme.secondary)
+                    Text(guide.title).scaledFont(28, weight: .bold).foregroundStyle(Theme.text)
+                    Text(guide.titleFrench).scaledSerifDisplay(18, weight: .medium).foregroundStyle(tealText)
                 }
                 Spacer()
                 Button {
                     toggleSave(guide)
                 } label: {
                     Image(systemName: isCurrentSaved ? "bookmark.fill" : "bookmark")
-                        .font(.system(.body)).foregroundStyle(isCurrentSaved ? Theme.secondary : Theme.textSecondary)
+                        .font(.system(.body)).foregroundStyle(.white)
                         .frame(width: 44, height: 44)
-                        .background(isCurrentSaved ? Theme.secondaryLight : Theme.backgroundSecondary)
-                        .clipShape(.rect(cornerRadius: 12))
+                        .glassSurface(in: Circle(), tint: isCurrentSaved ? Theme.secondary : nil, interactive: true)
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(isCurrentSaved ? "Remove from saved guides" : "Save this guide")
@@ -305,11 +302,8 @@ struct ScenariosView: View {
                 withAnimation(Theme.motion(.spring(response: 0.35, dampingFraction: 0.85), reduceMotion: reduceMotion)) { resetToSearch() }
             } label: {
                 Label("New Scenario", systemImage: "magnifyingglass")
-                    .font(.system(.callout, weight: .semibold)).foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity).padding(.vertical, 14)
-                    .background(Theme.secondaryLight).clipShape(.rect(cornerRadius: Radius.chip))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
         }
     }
 
@@ -322,20 +316,18 @@ struct ScenariosView: View {
                     withAnimation(Theme.motion(.spring(response: 0.3, dampingFraction: 0.85), reduceMotion: reduceMotion)) { activeTab = tab }
                 } label: {
                     Text(tab.rawValue).font(.system(.footnote, weight: .semibold))
-                        .foregroundStyle(active ? Theme.secondary : Theme.textSecondary)
+                        .foregroundStyle(active ? .white : Theme.textSecondary)
                         .frame(maxWidth: .infinity).padding(.vertical, 10)
                         .frame(minHeight: Theme.minimumHitTarget)
-                        .background(active ? Theme.card : .clear)
-                        .clipShape(.rect(cornerRadius: 9))
-                        .softLift(radius: active ? 6 : 0, y: active ? 2 : 0, strength: active ? 0.7 : 0)
+                        .background(active ? Theme.secondary : .clear, in: Capsule())
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(active ? [.isSelected] : [])
             }
         }
         .padding(4)
-        .background(Theme.backgroundSecondary)
-        .clipShape(.rect(cornerRadius: Radius.chip))
+        .glassSurface(in: Capsule())
     }
 
     private func phrasesTab(_ guide: ScenarioGuide) -> some View {
@@ -346,13 +338,13 @@ struct ScenariosView: View {
             if !customPhrases.isEmpty {
                 dividerLabel("Your Phrases", icon: "plus", color: Theme.primary)
                 ForEach(customPhrases) { phrase in
-                    phraseCard(phrase, index: nil, accent: Theme.primary, bg: Color(hex: "FFF8F3"))
+                    phraseCard(phrase, index: nil, accent: Theme.primary, bg: Theme.primaryLight)
                 }
             }
             if !guide.nativeExpressions.isEmpty {
-                dividerLabel("Sound Like a Native", icon: "sparkles", color: Color(hex: "D97706"))
+                dividerLabel("Sound Like a Native", icon: "sparkles", color: Theme.warning)
                 ForEach(guide.nativeExpressions) { expr in
-                    phraseCard(expr, index: nil, accent: Color(hex: "D97706"), bg: Color(hex: "FFFBEB"))
+                    phraseCard(expr, index: nil, accent: Theme.warning, bg: Theme.warningLight)
                 }
             }
         }
@@ -365,12 +357,12 @@ struct ScenariosView: View {
         } label: {
             HStack(alignment: .top, spacing: 12) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 8).fill(accent.opacity(0.14)).frame(width: 28, height: 28)
-                    if let index { Text("\(index)").font(.system(.caption, weight: .bold)).foregroundStyle(accent) }
-                    else { Image(systemName: "sparkle").font(.system(.caption2)).foregroundStyle(accent) }
+                    Circle().fill(accent.opacity(0.24)).frame(width: 30, height: 30)
+                    if let index { Text("\(index)").font(.system(.caption, weight: .bold)).foregroundStyle(Theme.readableOnTint(accent)) }
+                    else { Image(systemName: "sparkle").font(.system(.caption2)).foregroundStyle(Theme.readableOnTint(accent)) }
                 }
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(phrase.french).font(.system(.callout, weight: .semibold)).foregroundStyle(Theme.text)
+                    Text(phrase.french).scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
                     Text(phrase.english).font(.system(.footnote)).foregroundStyle(Theme.textSecondary)
                     if !phrase.context.isEmpty {
                         HStack(alignment: .top, spacing: 6) {
@@ -381,17 +373,17 @@ struct ScenariosView: View {
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "speaker.wave.2.fill").font(.system(.footnote))
-                    .foregroundStyle(playingId == pid ? accent : Theme.textMuted)
-                    .frame(width: 30, height: 30)
-                    .background(playingId == pid ? accent.opacity(0.14) : Theme.backgroundSecondary)
+                    .foregroundStyle(playingId == pid ? .white : Theme.textSecondary)
+                    .frame(width: 32, height: 32)
+                    .background(playingId == pid ? accent : Color.white.opacity(0.08))
                     .clipShape(.circle)
                     .accessibilityHidden(true)
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(bg)
-            .clipShape(.rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(accent.opacity(0.18), lineWidth: 0.5))
+            .clipShape(.rect(cornerRadius: ScenariosLayout.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: ScenariosLayout.cardRadius, style: .continuous).stroke(accent.opacity(0.3), lineWidth: 0.5))
         }
         .buttonStyle(.plain)
         .pressable()
@@ -410,8 +402,8 @@ struct ScenariosView: View {
                     qaSection(badge: "You say", badgeColor: Theme.success, french: qa.answer, english: qa.answerEnglish, id: "qaa-\(qa.id)")
                 }
                 .background(Theme.card)
-                .clipShape(.rect(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
+                .clipShape(.rect(cornerRadius: ScenariosLayout.cardRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: ScenariosLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
             }
         }
     }
@@ -422,15 +414,15 @@ struct ScenariosView: View {
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text(badge).font(.system(.caption2, weight: .bold)).foregroundStyle(badgeColor)
+                    Text(badge).font(.system(.caption2, weight: .bold)).foregroundStyle(Theme.readableOnTint(badgeColor))
                         .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(badgeColor.opacity(0.12)).clipShape(.capsule)
+                        .background(badgeColor.opacity(0.16)).clipShape(.capsule)
                     Spacer()
                     Image(systemName: "speaker.wave.2.fill").font(.system(.caption2))
-                        .foregroundStyle(playingId == id ? badgeColor : Theme.textMuted)
+                        .foregroundStyle(playingId == id ? Theme.readableOnTint(badgeColor) : Theme.textMuted)
                         .accessibilityHidden(true)
                 }
-                Text(french).font(.system(.callout, weight: .semibold)).foregroundStyle(Theme.text)
+                Text(french).scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
                 Text(english).font(.system(.footnote)).foregroundStyle(Theme.textSecondary)
             }
             .padding(14)
@@ -446,16 +438,16 @@ struct ScenariosView: View {
             ForEach(guide.tips) { tip in
                 let style = tipStyle(tip.category)
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(style.label).font(.system(.caption2, weight: .bold)).foregroundStyle(style.color)
+                    Text(style.label).font(.system(.caption2, weight: .bold)).foregroundStyle(Theme.readableOnTint(style.color))
                         .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(style.color.opacity(0.12)).clipShape(.capsule)
+                        .background(style.color.opacity(0.16)).clipShape(.capsule)
                     Text(tip.tip).font(.system(.subheadline)).foregroundStyle(Theme.text).lineSpacing(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(14)
                 .background(Theme.card)
-                .clipShape(.rect(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
+                .clipShape(.rect(cornerRadius: ScenariosLayout.cardRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: ScenariosLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
             }
         }
     }
@@ -473,8 +465,8 @@ struct ScenariosView: View {
         HStack(spacing: 10) {
             Rectangle().fill(color.opacity(0.3)).frame(height: 1)
             HStack(spacing: 5) {
-                Image(systemName: icon).font(.system(.caption2)).foregroundStyle(color)
-                Text(text).font(.system(.caption2, weight: .semibold)).foregroundStyle(color)
+                Image(systemName: icon).font(.system(.caption2)).foregroundStyle(Theme.readableOnTint(color))
+                Text(text).font(.system(.caption2, weight: .semibold)).foregroundStyle(Theme.readableOnTint(color))
             }
             .padding(.horizontal, 10).padding(.vertical, 4)
             .background(color.opacity(0.12)).clipShape(.capsule)
@@ -490,7 +482,7 @@ struct ScenariosView: View {
         if translatorOpen {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Label("Quick Translator", systemImage: "character.bubble").font(.system(.subheadline, weight: .semibold)).foregroundStyle(Theme.secondary)
+                    Label("Quick Translator", systemImage: "character.bubble").font(.system(.subheadline, weight: .semibold)).foregroundStyle(tealText)
                     Spacer()
                     Button {
                         withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { translatorOpen = false; translateInput = ""; translateResult = nil; translateNotice = nil }
@@ -508,10 +500,9 @@ struct ScenariosView: View {
                 HStack(spacing: 10) {
                     TextField("Type in English…", text: $translateInput)
                         .font(.system(.callout)).foregroundStyle(Theme.text)
-                        .padding(.horizontal, 12).padding(.vertical, 12)
-                        .background(Theme.background)
-                        .clipShape(.rect(cornerRadius: Radius.chip))
-                        .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.border, lineWidth: 0.5))
+                        .padding(.horizontal, 14).frame(minHeight: 46)
+                        .background(Theme.backgroundTertiary, in: Capsule())
+                        .overlay(Capsule().stroke(Theme.border, lineWidth: 0.5))
                         .submitLabel(.go)
                         .onSubmit { Task { await runTranslate() } }
                     Button {
@@ -521,7 +512,7 @@ struct ScenariosView: View {
                             if isTranslating { ProgressView().tint(.white) }
                             else { Image(systemName: "character.bubble").font(.system(.callout)).foregroundStyle(.white) }
                         }
-                        .frame(width: 46, height: 46).background(Theme.secondary).clipShape(.rect(cornerRadius: Radius.chip))
+                        .frame(width: 46, height: 46).background(Theme.secondary, in: Circle())
                     }
                     .buttonStyle(.plain)
                     .disabled(translateInput.trimmingCharacters(in: .whitespaces).isEmpty || isTranslating)
@@ -540,7 +531,7 @@ struct ScenariosView: View {
                                     Image(systemName: "speaker.wave.2.fill").font(.system(.caption2))
                                     Text("Tap to hear").font(.system(.caption2))
                                 }
-                                .foregroundStyle(playingId == "translate-result" ? Theme.secondary : Theme.textMuted)
+                                .foregroundStyle(playingId == "translate-result" ? tealText : Theme.textMuted)
                                 .padding(.top, 2)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -556,26 +547,22 @@ struct ScenariosView: View {
                         .buttonStyle(.plain)
                     }
                     .padding(12)
-                    .background(Theme.secondaryLight.opacity(0.5))
-                    .clipShape(.rect(cornerRadius: 12))
+                    .background(Theme.secondaryLight)
+                    .clipShape(.rect(cornerRadius: 16, style: .continuous))
                 }
             }
             .padding(16)
             .background(Theme.card)
-            .clipShape(.rect(cornerRadius: Radius.card))
-            .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.secondary.opacity(0.2), lineWidth: 1))
+            .clipShape(.rect(cornerRadius: ScenariosLayout.panelRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: ScenariosLayout.panelRadius, style: .continuous).stroke(Theme.secondary.opacity(0.35), lineWidth: 1))
         } else {
             Button {
                 Haptics.tap()
                 withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { translatorOpen = true }
             } label: {
                 Label("Translate & Add Phrase", systemImage: "character.bubble")
-                    .font(.system(.subheadline, weight: .semibold)).foregroundStyle(Theme.secondary)
-                    .frame(maxWidth: .infinity).padding(.vertical, 14)
-                    .background(Theme.card).clipShape(.rect(cornerRadius: Radius.chip))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.secondary.opacity(0.3), lineWidth: 1))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlassCapsuleButtonStyle(tint: Theme.secondary, fullWidth: true))
         }
     }
 

@@ -335,9 +335,7 @@ struct Pass3EngineTests {
         #expect(s.isGovernorActive)
         #expect(s.readiness(for: .reading) == .foundation, "not yet opened → held in the bridge while consolidating")
         #expect(s.isInFoundation)
-        let plan = DailyPlanEngine(store: s).makePlan(now: now)
-        #expect(plan.rationale == "Review what you've learned before Reading opens — today's lessons focus on that.")
-        #expect(plan.isLessonPaced)
+        #expect(s.canOpen(.reading), "held in the bridge, but open (pass 2: no module is ever shut)")
 
         // Governor releases, the unlock is recorded at a bookkeeping point, and a
         // later governor cannot take it back.
@@ -348,7 +346,7 @@ struct Pass3EngineTests {
         s.checkInHistory = [false, false, false, false, true, true]
         #expect(s.isGovernorActive)
         #expect(s.readiness(for: .reading) == .unlocked, "never re-locked")
-        #expect(s.readiness(for: .speaking) == .locked, "still gated: it was never open")
+        #expect(s.readiness(for: .speaking) == .unlocked, "pass 2: every module is open from day one")
 
         // recordCheckIn records what is open BEFORE the outcome can flip the governor.
         let t = EngineFixtures.store()
@@ -645,7 +643,7 @@ struct Pass3EngineTests {
         s.applyPlacement(result, isFirstRun: true, now: now)
         #expect(s.concepts.filter { $0.isProvisional }.count == base.count)
         #expect(s.baseCoverage == 0 && s.foundationMastered == 0)
-        #expect(s.readiness(for: .reading) == .locked && s.isInFoundation)
+        #expect(s.readiness(for: .reading) != .unlocked && s.isInFoundation)
         #expect(s.unlockedModalities.isEmpty, "no bookkeeping point has recorded an unlock")
         s.refreshUnlocks()
         #expect(s.unlockedModalities.isEmpty, "provisional seeds cannot open anything")
@@ -702,7 +700,8 @@ struct Pass3EngineTests {
         #expect(s.readiness(for: .reading) == .unlocked, "not evaluated live")
         s.completeLesson(targetConceptId: nil, isCapstone: false, now: now)
         #expect(s.readiness(for: .reading) != .unlocked, "re-locked at the bookkeeping point")
-        #expect(s.unlockedModalities.isEmpty, "everything gated behind reading closed with it")
+        #expect(s.unlockedModalities.isEmpty, "reading's record closed")
+        #expect(s.canOpen(.reading) && s.canOpen(.listening), "pass 2: back to short pieces, never shut")
     }
 
     @Test func placementFromTheEngineSeedsOnlyFullyProbedConceptsAsMastered() {
@@ -735,30 +734,21 @@ struct Pass3EngineTests {
         #expect(s.readiness(for: .reading) != .unlocked && s.unlockedModalities.isEmpty)
     }
 
-    // MARK: B10 — lesson-paced Foundation days
+    // MARK: B10 → pass 2 — no lesson-paced Foundation days
 
-    @Test func lockedLearnersGetALessonPacedPlan() {
-        let s = EngineFixtures.store()   // real taxonomy, nothing mastered → reading locked
+    /// The owner removed daily goals: a learner in Foundation gets no "3 short
+    /// lessons today" either. Lessons still count per day (stats), and an old
+    /// lessons item still reads its progress.
+    @Test func lockedLearnersGetNoLessonPacedPlan() {
+        let s = EngineFixtures.store()   // real taxonomy, nothing mastered → Foundation
         s.preferences = UserPreferences(modalities: [.reading], timeBudget: .standard, daysPerWeekGoal: nil)
+        #expect(s.isInFoundation)
         let plan = DailyPlanEngine(store: s).makePlan(now: now)
-        #expect(plan.items.count == 1)
-        let item = plan.items[0]
-        #expect(item.kind == .lessons && item.target == Tuning.foundationLessonsPerDay && item.modality == nil)
-        #expect(item.id == "lessons" && item.targetMinutes == 0)
-        #expect(plan.totalMinutes == 0 && plan.isLessonPaced && plan.lessonItem == item)
-        #expect(!plan.isColdStart)
-        #expect(plan.rationale == "\(Tuning.foundationLessonsPerDay) short lessons today — each one builds toward unlocking reading.")
-        #expect(s.planProgress(for: item, now: now) == 0)
+        #expect(plan.items.isEmpty && !plan.isLessonPaced && plan.totalMinutes == 0)
+        let legacy = DailyPlanItem.lessons(Tuning.foundationLessonsPerDay)
+        #expect(s.planProgress(for: legacy, now: now) == 0)
         s.completeLesson(targetConceptId: nil, isCapstone: false, now: now)
-        #expect(s.planProgress(for: item, now: now) == 1 && s.lessonsCompleted(on: now) == 1)
-        #expect(s.planProgress(for: DailyPlanItem(modality: .reading, targetMinutes: 10), now: now) == s.minutesToday(.reading))
-
-        // The plan of record round-trips a lessons item.
-        let scratch = ScratchDefaults()
-        let p = AppStore(persistence: scratch.defaults)
-        _ = p.planForToday(now: now) { plan }
-        p.flush()
-        #expect(AppStore(persistence: scratch.defaults).dailyPlanOfRecord == plan)
+        #expect(s.planProgress(for: legacy, now: now) == 1 && s.lessonsCompleted(on: now) == 1)
     }
 
     // MARK: B11 — the release-streak hint

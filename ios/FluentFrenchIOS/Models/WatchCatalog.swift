@@ -22,6 +22,16 @@ nonisolated struct YTVideo: Identifiable, Hashable, Sendable {
     let thumbnailUrl: String
     let durationSeconds: Int
     let views: Int
+    /// YouTube category id from the snippet (feed topic), when the answer carried one.
+    var categoryId: String? = nil
+    /// The audio language YouTube reports ("fr", "fr-FR"), when the channel set one.
+    var defaultAudioLanguage: String? = nil
+    /// The title/description language YouTube reports, when the channel set one.
+    var defaultLanguage: String? = nil
+    /// When the video was published, when the answer carried it.
+    var publishedAt: Date? = nil
+    /// Whether the video may be embedded (nil when the request did not ask).
+    var isEmbeddable: Bool? = nil
     var id: String { videoId }
 
     var durationLabel: String {

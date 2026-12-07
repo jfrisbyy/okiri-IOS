@@ -12,6 +12,12 @@ import Foundation
 import SwiftUI
 import UIKit
 
+/// Drawing values for the Translator (design tokens, not engine constants).
+private enum TranslatorLayout {
+    static let cardRadius: CGFloat = 24
+    static let buttonHeight: CGFloat = 54
+}
+
 struct TranslatorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -34,6 +40,8 @@ struct TranslatorView: View {
     @FocusState private var inputFocused: Bool
 
     private var target: TranslationLanguage { source.opposite }
+    /// Teal as TEXT and glyphs on the dark teal wells.
+    private var tealText: Color { Theme.readableOnTint(Theme.secondary) }
     private var isTranslating: Bool { phase == .translating }
     private var outputText: String? {
         if case .translated(let t) = phase { return t }
@@ -58,13 +66,12 @@ struct TranslatorView: View {
                         LookupUnavailableView(failure: failure, accent: Theme.secondary, onRetry: { Task { await translate() } })
                     }
                 }
-                .padding(.horizontal, 18).padding(.top, 20).padding(.bottom, 48)
+                .padding(.horizontal, 18).padding(.top, 8).padding(.bottom, 48)
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
         }
-        .background(Theme.background)
-        .ignoresSafeArea(edges: .top)
+        .background { AuraBackground() }
         // A translation belongs to the text it was asked for. Once that text is
         // edited it is not this box's translation: shown on, it was read, copied
         // or swapped back as if it were (read-11-8). A swap rewrites the input
@@ -78,11 +85,11 @@ struct TranslatorView: View {
     }
 
     private var header: some View {
-        ResourceHeader(
-            gradient: Theme.tealGradient,
+        GlassHeader(
             title: "Translator",
             subtitle: "English ↔ French",
-            onBack: { dismiss() }
+            glow: Theme.tealGradient,
+            onLeading: { dismiss() }
         )
     }
 
@@ -101,10 +108,10 @@ struct TranslatorView: View {
                 }
             } label: {
                 Image(systemName: "arrow.left.arrow.right")
-                    .scaledFont(17, weight: .semibold).foregroundStyle(Theme.secondary)
+                    .scaledFont(17, weight: .semibold).foregroundStyle(.white)
                     .frame(width: Theme.minimumHitTarget * typeScale, height: Theme.minimumHitTarget * typeScale)
-                    .background(Theme.secondaryLight).clipShape(.circle)
-                    .overlay(Circle().stroke(Theme.secondary.opacity(0.15), lineWidth: 0.5))
+                    .glassSurface(in: Circle(), tint: Theme.secondary, interactive: true)
+                    .contentShape(Circle())
             }
             .buttonStyle(.plain)
             // No swap while a request is out: its answer is in the OLD target
@@ -120,11 +127,8 @@ struct TranslatorView: View {
     private func languageBox(_ name: String) -> some View {
         Text(name)
             .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
-            .frame(maxWidth: .infinity).padding(.vertical, 14)
-            .background(Theme.card)
-            .clipShape(.rect(cornerRadius: Radius.chip))
-            .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
-            .softLift(radius: 10, y: 3, strength: 0.7)
+            .frame(maxWidth: .infinity).frame(minHeight: Theme.minimumHitTarget)
+            .glassSurface(in: Capsule())
     }
 
     private var inputCard: some View {
@@ -134,7 +138,7 @@ struct TranslatorView: View {
                 Spacer()
                 if !inputText.isEmpty {
                     Button { NaturalVoice.shared.speak(inputText, fallbackLanguage: source.bcp47) } label: {
-                        Image(systemName: "speaker.wave.2.fill").scaledFont(14).foregroundStyle(Theme.secondary)
+                        Image(systemName: "speaker.wave.2.fill").scaledFont(14).foregroundStyle(tealText)
                             .frame(width: 30 * Theme.chromeScale(typeScale), height: 30 * Theme.chromeScale(typeScale))
                             .background(Theme.secondaryLight).clipShape(.circle)
                             .minimumHitTarget()
@@ -163,9 +167,8 @@ struct TranslatorView: View {
         .padding(16)
         .frame(maxWidth: .infinity, minHeight: 180, alignment: .top)
         .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-        .softLift()
+        .clipShape(.rect(cornerRadius: TranslatorLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: TranslatorLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
     }
 
     private var canTranslate: Bool {
@@ -182,16 +185,15 @@ struct TranslatorView: View {
                 if isTranslating {
                     HStack(spacing: 8) {
                         ProgressView().tint(.white)
-                        Text("Translating…").font(.body.weight(.semibold)).foregroundStyle(.white)
+                        Text("Translating…").font(.body.weight(.bold)).foregroundStyle(.white)
                     }
                 } else {
-                    Text("Translate").font(.body.weight(.semibold)).foregroundStyle(.white)
+                    Text("Translate").font(.body.weight(.bold)).foregroundStyle(.white)
                 }
             }
-            .frame(maxWidth: .infinity).frame(minHeight: 52)
-            .background(Theme.secondary)
-            .clipShape(.rect(cornerRadius: Radius.chip))
-            .softLift(radius: 12, y: 5, strength: 0.8)
+            .frame(maxWidth: .infinity).frame(minHeight: TranslatorLayout.buttonHeight)
+            .background(Theme.primary, in: Capsule())
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .disabled(!canTranslate)
@@ -202,12 +204,12 @@ struct TranslatorView: View {
     private func outputCard(_ text: String) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(target.displayName).font(.footnote.weight(.semibold)).foregroundStyle(Theme.secondary)
+                Text(target.displayName).font(.footnote.weight(.semibold)).foregroundStyle(tealText)
                     .tracking(0.3).textCase(.uppercase)
                 Spacer()
                 HStack(spacing: 8) {
                     Button { NaturalVoice.shared.speak(text, fallbackLanguage: target.bcp47) } label: {
-                        Image(systemName: "speaker.wave.2.fill").scaledFont(14).foregroundStyle(Theme.secondary)
+                        Image(systemName: "speaker.wave.2.fill").scaledFont(14).foregroundStyle(tealText)
                             .frame(width: 30 * Theme.chromeScale(typeScale), height: 30 * Theme.chromeScale(typeScale))
                             .background(Theme.secondaryLight).clipShape(.circle)
                             .minimumHitTarget()
@@ -223,7 +225,7 @@ struct TranslatorView: View {
                             withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { didCopy = false }
                         }
                     } label: {
-                        Image(systemName: didCopy ? "checkmark" : "doc.on.doc").scaledFont(14).foregroundStyle(Theme.secondary)
+                        Image(systemName: didCopy ? "checkmark" : "doc.on.doc").scaledFont(14).foregroundStyle(tealText)
                             .frame(width: 30 * Theme.chromeScale(typeScale), height: 30 * Theme.chromeScale(typeScale))
                             .background(Theme.secondaryLight).clipShape(.circle)
                             .minimumHitTarget()
@@ -232,7 +234,7 @@ struct TranslatorView: View {
                     .accessibilityLabel(didCopy ? "Copied" : "Copy the translation")
                 }
             }
-            Text(text).font(.title3.weight(.medium)).foregroundStyle(Theme.text)
+            Text(text).scaledSerifDisplay(22, weight: .medium).foregroundStyle(Theme.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
@@ -240,9 +242,9 @@ struct TranslatorView: View {
                 .accessibilityValue(text)
         }
         .padding(18)
-        .background(Theme.secondaryLight.opacity(0.6))
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.secondary.opacity(0.2), lineWidth: 1))
+        .background(Theme.secondaryLight)
+        .clipShape(.rect(cornerRadius: TranslatorLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: TranslatorLayout.cardRadius, style: .continuous).stroke(Theme.secondary.opacity(0.4), lineWidth: 1))
         .transition(reduceMotion ? AnyTransition.opacity : .opacity.combined(with: .move(edge: .bottom)))
     }
 

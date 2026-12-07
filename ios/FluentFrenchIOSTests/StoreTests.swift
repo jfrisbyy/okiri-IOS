@@ -329,11 +329,18 @@ struct StoreTests {
         #expect(AppStore(persistence: scratch.defaults).gaps.isEmpty)
     }
 
-    @Test func firstRunPlacementStartsTheRecordFromZero() {
+    /// Pass 2 (guest-first): the learner uses the app as a guest before placing, so
+    /// what is on a never-placed record is theirs. The first placement keeps it —
+    /// words, mistakes, the streak, XP and the lesson counters — and only adds the
+    /// placement's own cards. (It used to start the record from zero, when nothing
+    /// could happen before placement.)
+    @Test func firstRunPlacementKeepsEverythingTheGuestDid() {
         let store = EngineFixtures.store()
         fillEverything(store)
-        // Pre-placement leftovers on a device that has never been placed.
+        // What a guest did on a device that has never been placed.
         store.hasCompletedAssessment = false
+        let days = store.masteryDays, minutes = store.activityProgress, xp = store.xp
+        let sessions = store.sessionIndex, sinceCapstone = store.lessonsSinceCapstone
         let result = PlacementResult(vocabBand: 3, grammarBand: 3, estimatedLevel: .B1, isTrueBeginner: false,
                                      masteredConceptIds: Array(ConceptTaxonomy.baseConceptIds),
                                      missedGaps: [EngineFixtures.gap("missed", concept: nil)], askedCount: 8,
@@ -341,18 +348,16 @@ struct StoreTests {
         store.applyPlacement(result, isFirstRun: true)
         #expect(store.hasCompletedAssessment)
         #expect(store.assessedLevel == .B1)
-        #expect(store.masteryDays.isEmpty)
-        #expect(store.activityProgress.isEmpty)
-        #expect(store.xp == 0)
-        #expect(store.sessionIndex == 0)
-        #expect(store.lessonsSinceCapstone == 0)
+        #expect(store.masteryDays == days && store.activityProgress == minutes && store.xp == xp)
+        #expect(store.sessionIndex == sessions && store.lessonsSinceCapstone == sinceCapstone)
         // Every base concept was seeded, but seeds are provisional and never count
-        // toward coverage (B8): the learner starts in Foundation, so the missed gap
-        // leads and the Foundation slice follows it.
+        // toward coverage (B8): the learner starts in Foundation. The guest's card
+        // keeps its place, the missed gap follows it, then the Foundation slice.
         #expect(store.isInFoundation && store.unlockedModalities.isEmpty)
-        #expect(store.gaps.first?.id == "missed")
+        #expect(store.gaps.first?.id == "g", "the guest's own card is kept")
         #expect(store.gaps.filter { $0.id == "missed" }.count == 1)
-        #expect(store.errors.isEmpty)
+        #expect(store.gaps.count > 2, "the Foundation slice was seeded too")
+        #expect(store.errors.count == 1, "the guest's mistake history is kept")
     }
 
     // MARK: A7 — a "first run" placement never wipes an already-placed record

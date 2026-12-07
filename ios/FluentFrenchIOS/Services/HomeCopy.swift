@@ -4,7 +4,7 @@
 //
 //  Home-screen wording and Kiri's mood, decided from REAL learner data (D12/D19):
 //  a zero streak is never celebrated, "Not placed" shows before placement, and
-//  the Foundation pace line reads "Lesson 2 of 3 today". Kept out of the view so
+//  (pass 2) nothing is measured against a daily goal. Kept out of the view so
 //  the rules are testable and the view stays presentation-only.
 //
 
@@ -125,23 +125,21 @@ nonisolated enum HomeCopy {
     }
 
     /// The line under the greeting. Reads the streak honestly: nothing is
-    /// "amazing" at zero, and a real streak is named by its length. `lessonTarget`
-    /// is the day's prescribed number of lessons (the plan's `lessonItem`): the day
-    /// is only "done" once that many are finished, otherwise the greeting would
-    /// wave the learner off after the first of three while the card right below it
-    /// still reads "Lesson 2 of 3 today".
+    /// "amazing" at zero, and a real streak is named by its length.
+    ///
+    /// Pass 2 removed daily goals, so the line never counts lessons against a
+    /// target and never says the day is "done": `lessonTarget` is ignored (kept so
+    /// callers compile) and `lessonsToday` only says whether today already counts.
     ///
     /// `firstLessonPending` (no lesson ever played, UX-15): the day-one queue is the
     /// freshly seeded Foundation batch, so "20 due now" named a backlog the learner
     /// never took on. The line names the one thing to do instead.
     static func subtitle(streak: Int, dueNow: Int, lessonsToday: Int,
-                         lessonTarget: Int, placed: Bool, firstLessonPending: Bool = false) -> String {
+                         lessonTarget: Int = 0, placed: Bool, firstLessonPending: Bool = false) -> String {
         guard placed else { return "Take the short placement to start your plan." }
         if firstLessonPending {
             return "Your first lesson is ready — about \(Tuning.lessonEstimateMinutes) minutes."
         }
-        let target = max(1, lessonTarget)
-        let dayComplete = lessonsToday >= target
         if streak >= Tuning.streakStrongDays {
             return "\(streak)-day streak — keep it going!"
         }
@@ -149,40 +147,35 @@ nonisolated enum HomeCopy {
             return "\(streak) days in a row — nice momentum."
         }
         if streak >= 1 {
-            if dayComplete { return "Day \(streak) done\(stillDue(dueNow))" }
-            if lessonsToday > 0 { return "Day \(streak) — \(lessonsLeft(target - lessonsToday)) to go today." }
-            return "Day \(streak) — a lesson today keeps it going."
+            if lessonsToday > 0 { return "Day \(streak) — nice work today." }
+            return "Day \(streak) — a lesson or a review today keeps it going."
         }
         if lessonsToday > 0 {
-            return dayComplete
-                ? "Today's lessons are done\(stillDue(dueNow, otherwise: "tomorrow makes it a streak."))"
-                : "Good start today — tomorrow makes it a streak."
+            return "Good start today — tomorrow makes it a streak."
         }
         if dueNow > 0 {
-            // One lesson is `Tuning.lessonSize` items, so it only clears a queue
-            // that small. On day one the staggered Foundation seed leaves far more
-            // than that due and the card below reads "Lesson 1 of 3 today" — the
-            // greeting points at the day's lessons, not at one of them.
-            return dueNow <= Tuning.lessonSize
-                ? "\(dueNow) due now — a short lesson clears them."
-                : "\(dueNow) due now — today's lessons work through them."
+            return "\(dueNow) due now — a few minutes of review keeps them fresh."
         }
         return "No streak yet — one lesson starts it."
     }
 
-    /// The tail of a "day done" line. The day's lessons being finished is not the
-    /// same as the queue being empty: the staggered Foundation seed and every
-    /// rescheduled miss leave cards due on the same screen that shows this
-    /// greeting, so "see you tomorrow" contradicted the "N due now" chip right
-    /// under it (firstrun-8-3). With nothing due the day really is done.
-    static func stillDue(_ dueNow: Int, otherwise: String = "see you tomorrow.") -> String {
+    /// The tail of a line that mentions what is still due (no "see you tomorrow":
+    /// pass 2 has no end to the day).
+    static func stillDue(_ dueNow: Int, otherwise: String = "keep going whenever you like.") -> String {
         dueNow > 0 ? " — \(dueNow) still due if you want more." : " — \(otherwise)"
     }
 
-    /// "1 more lesson" / "2 more lessons" — the remainder of the day's plan.
-    static func lessonsLeft(_ count: Int) -> String {
-        let count = max(1, count)
-        return "\(count) more lesson\(count == 1 ? "" : "s")"
+    // MARK: Pass 2 — no daily goals
+
+    /// The plan of record's one line now that it sets no targets.
+    static let planRationale = "No daily targets — learn at your own pace."
+
+    /// The lesson-complete day line without a goal (replaces "Lesson 1 of 3 done"):
+    /// how many lessons today, never measured against a target.
+    static func lessonDayLine(lessonsToday: Int, counted: Bool) -> String {
+        guard lessonsToday > 0 else { return counted ? "Lesson done" : "Progress saved" }
+        if counted && lessonsToday == 1 { return "First lesson today — done" }
+        return "\(lessonsToday) lesson\(lessonsToday == 1 ? "" : "s") today"
     }
 
     /// Kiri's pose from real data: celebrating only on a long streak, happy on
@@ -226,14 +219,11 @@ nonisolated enum HomeCopy {
         placed && !inFoundation ? level : nil
     }
 
-    /// Foundation pace (B10): "Lesson 2 of 3 today", or the done state.
-    static func lessonPace(done: Int, target: Int) -> String {
-        let target = max(1, target)
-        if done >= target {
-            return target == 1 ? "Today's lesson is done — extra practice is welcome."
-                               : "All \(target) lessons done today — extra practice is welcome."
-        }
-        return "Lesson \(done + 1) of \(target) today"
+    /// The lessons line (pass 2: no daily goal, so never "Lesson 2 of 3" and never
+    /// "done"): what today already holds. `target` is ignored, kept so callers compile.
+    static func lessonPace(done: Int, target: Int = 0) -> String {
+        guard done > 0 else { return "Your next lesson is ready" }
+        return "\(done) lesson\(done == 1 ? "" : "s") today — keep going whenever you like."
     }
 
     /// The Foundation card's call to action (UX-15): "Start: Greetings" for a
@@ -388,6 +378,77 @@ nonisolated enum HomeCopy {
             return "A balanced foundation. We'll build the basics first and come back to what you missed."
         }
     }
+}
+
+// MARK: - My words and Profile tabs (redesign)
+//
+// English UI copy only. Words, levels and readings come from the store.
+
+nonisolated extension HomeCopy {
+    /// The My words hero's headline: "4 to review", or — before any card has been
+    /// reviewed (UX-15, `AppStore.showsDueCount`) — "20 ready to start", never "due".
+    static func deckHeroTitle(due: Int, showsDueCount: Bool) -> String {
+        guard due > 0 else { return "All caught up" }
+        return showsDueCount ? "\(due) to review" : "\(due) ready to start"
+    }
+
+    /// A word tile's source line: "from Reading".
+    static func wordSource(_ label: String) -> String {
+        "from \(label)"
+    }
+
+    /// The count pill beside the My words title, spoken: "143 words".
+    static func wordCount(_ count: Int) -> String {
+        "\(count) word\(count == 1 ? "" : "s")"
+    }
+
+    /// The Profile line under the name: "Learning French · A2", with "· Foundation"
+    /// while Reading is still locked (the badge rule, firstrun-10-3).
+    static func profileLearningLine(language: String, placed: Bool, level: CEFRLevel,
+                                    inFoundation: Bool) -> String {
+        guard placed else { return "Learning \(language) · Not placed" }
+        return inFoundation ? "Learning \(language) · \(level.rawValue) · Foundation"
+                            : "Learning \(language) · \(level.rawValue)"
+    }
+
+    /// The level ring's line before placement.
+    static let profileNotPlacedLine = "Take the placement check to set your starting point"
+
+    /// The level ring's line after the Foundation: "62% of the way to B1".
+    static func profileLevelProgress(percent: Int, next: CEFRLevel?) -> String {
+        guard let next else { return "Top level — keep it sharp" }
+        return "\(min(max(0, percent), 100))% of the way to \(next.rawValue)"
+    }
+
+    /// The time stat tile's value: "45 min", "3h 20m", "12h".
+    static func profileTime(minutes: Int) -> String {
+        let minutes = max(0, minutes)
+        guard minutes >= 60 else { return "\(minutes) min" }
+        let hours = minutes / 60, rest = minutes % 60
+        return rest > 0 && hours < 10 ? "\(hours)h \(rest)m" : "\(hours)h"
+    }
+
+    /// `profileTime` spelled out for VoiceOver.
+    static func profileTimeSpoken(minutes: Int) -> String {
+        let minutes = max(0, minutes)
+        let hours = minutes / 60, rest = minutes % 60
+        func unit(_ n: Int, _ word: String) -> String { "\(n) \(word)\(n == 1 ? "" : "s")" }
+        if hours == 0 { return unit(rest, "minute") }
+        if rest == 0 || hours >= 10 { return unit(hours, "hour") }
+        return "\(unit(hours, "hour")) \(unit(rest, "minute"))"
+    }
+
+    /// An unlocks-row tile's short status.
+    static func profileUnlockStatus(_ readiness: ModalityReadiness) -> String {
+        switch readiness {
+        case .unlocked: return "Unlocked"
+        case .foundation: return "Short pieces"
+        case .locked: return ReadinessCopy.lockedLabel
+        }
+    }
+
+    /// The saved-clips grid with nothing saved yet.
+    static let profileNoSavedClips = "Save a clip in For you and it lands here."
 }
 
 // MARK: - Deck health tone (firstrun-11-7)

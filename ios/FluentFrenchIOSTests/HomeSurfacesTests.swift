@@ -34,78 +34,48 @@ struct HomeSurfacesTests {
         return s
     }
 
-    // MARK: UX-07 — one "Next unlock" line instead of a wall of padlocks
+    // MARK: UX-07 → pass 2 — no padlocks at all, and no "Next unlock" line
 
-    @Test func aFoundationLearnerSeesNoLockedEntryPoints() {
+    /// The owner removed time-based unlocks: a brand-new learner's Home shows every
+    /// entry point, Reading at their level (short pieces), and names no unlock.
+    @Test func aFoundationLearnerSeesEveryEntryPointAndNoUnlockLine() {
         let s = EngineFixtures.store()
-        #expect(s.readiness(for: .reading) == .locked)
+        #expect(s.readiness(for: .reading) == .foundation, "open at the learner's level, never locked")
         let surfaces = s.homeSurfaces
         for m in LearningModality.allCases {
-            #expect(!surfaces.shows(m), "\(m) is closed, so it is not on Home")
+            #expect(surfaces.shows(m), "\(m) is open from day one")
         }
-        #expect(surfaces.shows(nil), "ungated entries (Learn, My words, the translator) always show")
-        let (done, target) = s.foundationProgress()
-        #expect(surfaces.nextUnlock == "Next unlock: Reading — \(done) of \(target) skills")
+        #expect(surfaces.shows(nil))
+        #expect(surfaces.lockedModalities.isEmpty && surfaces.nextUnlock == nil)
     }
 
-    @Test func theBridgeShowsReadingAndNamesTheRestOfReadingAsNext() {
+    @Test func theBridgeShowsEverythingAndNamesNoUnlock() {
         let s = store(coverage: config.readingBridge)
         #expect(s.readiness(for: .reading) == .foundation && s.isInFoundation)
         let surfaces = s.homeSurfaces
-        #expect(surfaces.shows(.reading), "the bridge is open: short pieces")
-        #expect(!surfaces.shows(.listening) && !surfaces.shows(.speaking) && !surfaces.shows(.watching))
-        let (done, target) = s.foundationProgress()
-        #expect(surfaces.nextUnlock == "Next unlock: the rest of Reading — \(done) of \(target) skills")
+        #expect(LearningModality.allCases.allSatisfy { surfaces.shows($0) })
+        #expect(surfaces.nextUnlock == nil)
     }
 
-    /// Reading opening must not bring back a row of padlocks (four locked carousel
-    /// cards and a locked Scenarios at once): what is still locked stays off Home,
-    /// and ONE line names it, as in Foundation.
-    @Test func afterFoundationLockedEntriesStayHiddenBehindOneLine() {
+    @Test func afterFoundationEverythingIsOpenWithNoMinutesToRead() {
         let s = EngineFixtures.store()
         s.unlockedModalities = [LearningModality.reading.rawValue]
         #expect(!s.isInFoundation)
-        #expect(s.preferences == nil, "the default preferences choose Reading, so the plan has open work")
-        let surfaces = s.homeSurfaces
-        #expect(surfaces.shows(.reading))
-        for m in [LearningModality.listening, .speaking, .watching] {
-            #expect(!s.canOpen(m))
-            #expect(!surfaces.shows(m), "\(m) is still locked, so it stays off Home")
-        }
-        #expect(surfaces.nextUnlock
-                == "Next unlock: Watching, Speaking & Listening — 0 of \(config.higherDemonstratedMinutes) min of Reading")
-        #expect(surfaces.foundationFocusNote == nil, "the governor note belongs to the Foundation card")
-
-        // Everything open: nothing to name.
-        s.unlockedModalities = Set(LearningModality.allCases.map { $0.rawValue })
+        for m in LearningModality.allCases { #expect(s.canOpen(m) && s.homeSurfaces.shows(m)) }
         #expect(s.homeSurfaces.nextUnlock == nil)
-        #expect(LearningModality.allCases.allSatisfy { s.homeSurfaces.shows($0) })
+        #expect(s.homeSurfaces.foundationFocusNote == nil, "the governor note belongs to the Foundation card")
     }
 
-    /// The plan already names the way in when every chosen activity is locked (its
-    /// "Start with Reading … opens X" row) or when the governor holds a chosen one
-    /// (its rationale): a second line would say it twice.
-    @Test func theNextUnlockLineStandsDownWhenThePlanAlreadyNamesIt() {
+    /// The governor still steers lessons toward review, but it names no unlock and
+    /// shuts nothing.
+    @Test func theGovernorNamesNoUnlockAndShutsNothing() {
         let s = EngineFixtures.store()
         s.unlockedModalities = [LearningModality.reading.rawValue]
-        s.setPreferences(UserPreferences(modalities: [.listening], timeBudget: .standard, daysPerWeekGoal: nil))
-        #expect(DailyPlanEngine(store: s).makePlan(now: now).unlockItem != nil)
-        #expect(s.homeSurfaces.nextUnlock == nil, "the plan's unlock row names it")
-
         s.setPreferences(UserPreferences(modalities: [.reading, .listening], timeBudget: .standard, daysPerWeekGoal: nil))
-        #expect(s.homeSurfaces.nextUnlock != nil)
         s.checkInHistory = [false, false, false, false, true, true]
         #expect(s.isGovernorActive)
-        #expect(DailyPlanEngine(store: s).makePlan(now: now).rationale
-                == ReadinessCopy.governorHeadline(for: [.listening]))
-        #expect(s.homeSurfaces.nextUnlock == nil, "the plan's governor headline names it")
-
-        // Nothing locked was chosen: the plan names nothing, so the line does.
-        s.setPreferences(UserPreferences(modalities: [.reading], timeBudget: .standard, daysPerWeekGoal: nil))
-        let line = s.homeSurfaces.nextUnlock ?? ""
-        #expect(line.hasPrefix("Next unlock: "))
-        #expect(line.hasSuffix("review what you've learned before they open."))
-        #expect(!line.contains("to open"), "review is required, not always enough")
+        #expect(s.homeSurfaces.nextUnlock == nil && s.lockedChosenModalities.isEmpty)
+        #expect(LearningModality.allCases.allSatisfy { s.canOpen($0) })
     }
 
     @Test func theAfterReadingLineCountsMinutesAndAgreesInNumber() {
@@ -189,7 +159,7 @@ struct HomeSurfacesTests {
                 == "Take the short placement to start your plan.")
         #expect(HomeCopy.subtitle(streak: 0, dueNow: 4, lessonsToday: 0, lessonTarget: target,
                                   placed: true, firstLessonPending: false)
-                == "4 due now — a short lesson clears them.")
+                == "4 due now — a few minutes of review keeps them fresh.")
         #expect(HomeCopy.masteredThisWeekUnit.contains("mastered"), "the chip names what it counts")
     }
 
@@ -251,7 +221,7 @@ struct HomeSurfacesTests {
         s.hasCompletedAssessment = true
         #expect(s.isInFoundation)
         #expect(!s.shouldAskPreferences, "Foundation keeps the defaults: the choices change nothing yet")
-        #expect(DailyPlanEngine(store: s).makePlan(now: now).isLessonPaced, "the Foundation day runs on defaults")
+        #expect(DailyPlanEngine(store: s).makePlan(now: now).items.isEmpty, "pass 2: no goals to shape a day")
 
         s.unlockedModalities = [LearningModality.reading.rawValue]
         #expect(s.shouldAskPreferences, "Reading opened: ask now")
@@ -327,17 +297,14 @@ struct HomeSurfacesTests {
         #expect(!ReadinessCopy.governorBridgeCondition.contains("Consolidating"))
     }
 
-    /// The governor holds Listening even while the Reading minutes are not in: the
-    /// line must not read as if reviewing alone opened it.
-    @Test func theGovernorLineStaysTrueWhenTheMinutesAlsoHoldTheGate() {
+    /// Pass 2: the governor no longer holds Listening, so it has no gate line at all.
+    @Test func theGovernorHoldsNoModuleSoListeningHasNoGateLine() {
         let s = EngineFixtures.store()
         s.unlockedModalities = [LearningModality.reading.rawValue]
         s.checkInHistory = [false, false, false, false, true, true]
         #expect(s.isGovernorActive)
         #expect(s.totalMinutes(.reading) < config.higherDemonstratedMinutes)
-        let line = s.unlockCondition(for: .listening) ?? ""
-        #expect(line.contains("before Listening opens"))
-        #expect(!line.contains("to open"))
+        #expect(s.unlockCondition(for: .listening) == nil && s.canOpen(.listening))
     }
 
     /// UX-26: Profile's foot names the version and build from the bundle, and

@@ -6,6 +6,8 @@
 //  This file only switches stages, hosts the quit confirmation and relays the
 //  scene phase; the state machine is `LessonSession` (Services), the glue is
 //  `LessonViewModel`, and each stage renders in its own file under Views/Lesson.
+//  Since the redesign every stage is story-style on `AuraBackground`: segments
+//  across the top, a glass close button, one glass card at a time.
 //
 
 import SwiftUI
@@ -33,7 +35,9 @@ struct LessonView: View {
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            // The redesign's full-bleed ground: dark with soft orange and teal
+            // glows, so the glass cards and controls have something to refract.
+            AuraBackground()
             switch model.stage {
             case .intro:
                 LessonIntroStage(model: model, onClose: close)

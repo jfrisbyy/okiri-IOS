@@ -69,22 +69,134 @@ struct GradientHeader<Trailing: View, Bottom: View>: View {
     }
 }
 
+// MARK: - Glass screen header
+
+/// Drawing values for `GlassHeader` (design tokens, not engine constants).
+enum GlassHeaderLayout {
+    /// Space above the button row when the host respects the top safe area.
+    static let topPadding: CGFloat = 6
+    /// Space above the button row when the host draws under the status bar
+    /// (`.ignoresSafeArea(edges: .top)`), the convention `ResourceHeader` keeps.
+    static let underStatusBarTop: CGFloat = 54
+    static let horizontalPadding: CGFloat = 20
+    static let bottomPadding: CGFloat = 14
+    static let titleSize: CGFloat = 32
+    static let titleTracking: CGFloat = -0.6
+    static let subtitleSize: CGFloat = 15
+    /// How strongly the screen's own gradient tints the top of the screen.
+    static let glowOpacity: Double = 0.5
+}
+
+/// The redesign's screen header (docs/redesign-spec.md): a glass circle to leave
+/// (back or close), optional trailing controls, and a large bold title with a
+/// one-line subtitle, sitting on the screen's aura. `glow` washes the top of the
+/// screen in the section's own colour and fades into the ground, so every
+/// section keeps its identity without a hard coloured band.
+struct GlassHeader<Trailing: View>: View {
+    let title: String
+    let subtitle: String?
+    let glow: LinearGradient?
+    let leadingSymbol: String
+    let leadingLabel: String
+    let leadingHint: String
+    let titleSize: CGFloat
+    let topPadding: CGFloat
+    let onLeading: () -> Void
+    let trailing: Trailing
+
+    init(
+        title: String,
+        subtitle: String? = nil,
+        glow: LinearGradient? = nil,
+        leadingSymbol: String = "chevron.left",
+        leadingLabel: String = "Back",
+        leadingHint: String = "Returns to the previous screen",
+        titleSize: CGFloat = GlassHeaderLayout.titleSize,
+        topPadding: CGFloat = GlassHeaderLayout.topPadding,
+        onLeading: @escaping () -> Void,
+        @ViewBuilder trailing: () -> Trailing = { EmptyView() }
+    ) {
+        self.title = title
+        self.subtitle = subtitle
+        self.glow = glow
+        self.leadingSymbol = leadingSymbol
+        self.leadingLabel = leadingLabel
+        self.leadingHint = leadingHint
+        self.titleSize = titleSize
+        self.topPadding = topPadding
+        self.onLeading = onLeading
+        self.trailing = trailing()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            controlRow
+            titleBlock
+        }
+        .padding(.horizontal, GlassHeaderLayout.horizontalPadding)
+        .padding(.top, topPadding)
+        .padding(.bottom, GlassHeaderLayout.bottomPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(alignment: .top) { glowLayer }
+    }
+
+    private var controlRow: some View {
+        HStack(spacing: 10) {
+            GlassCircleButton(systemImage: leadingSymbol, accessibilityLabel: leadingLabel) {
+                Haptics.tap()
+                onLeading()
+            }
+            .accessibilityHint(leadingHint)
+            Spacer(minLength: 0)
+            trailing
+        }
+    }
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .tracking(GlassHeaderLayout.titleTracking)
+                .scaledFont(titleSize, weight: .bold)
+                .foregroundStyle(Theme.text)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            if let subtitle {
+                Text(subtitle)
+                    .scaledFont(GlassHeaderLayout.subtitleSize)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var glowLayer: some View {
+        if let glow {
+            glow
+                .opacity(GlassHeaderLayout.glowOpacity)
+                .mask {
+                    LinearGradient(colors: [.black, .black.opacity(0.4), .clear],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+                .ignoresSafeArea(edges: .top)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
 // MARK: - Resource page header
 
-/// A slimmer, more premium header used across the resource pages. Replaces the
-/// bright floating circle with a soft radial corner glow and adds a subtle
-/// bottom scrim so titles stay crisp over any gradient. Includes a refined
-/// back button and an optional trailing control.
+/// The header of the resource pages hosted under the status bar
+/// (`.ignoresSafeArea(edges: .top)`). Since the redesign it is a `GlassHeader`:
+/// a glass back button, a large bold title, and the page's gradient as a soft
+/// glow fading into the ground rather than a hard coloured band.
 struct ResourceHeader<Trailing: View>: View {
     let gradient: LinearGradient
     let title: String
     let subtitle: String
     var onBack: () -> Void
     var trailing: Trailing
-
-    /// The circular back-button chrome grows with the learner's text size so the
-    /// chevron never spills out of it (1 pt scaled = the current type ratio).
-    @ScaledMetric(relativeTo: .headline) private var typeScale: CGFloat = 1
 
     init(
         gradient: LinearGradient,
@@ -101,41 +213,14 @@ struct ResourceHeader<Trailing: View>: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            gradient
-            RadialGradient(
-                colors: [Color.white.opacity(0.22), .clear],
-                center: .topTrailing, startRadius: 6, endRadius: 240
-            )
-            LinearGradient(
-                colors: [.clear, Color.black.opacity(0.12)],
-                startPoint: .center, endPoint: .bottom
-            )
-            VStack(alignment: .leading, spacing: 14) {
-                HStack {
-                    Button { Haptics.tap(); onBack() } label: {
-                        Image(systemName: "chevron.left")
-                            .scaledFont(16, weight: .semibold, relativeTo: .headline).foregroundStyle(.white)
-                            .frame(width: 36 * Theme.chromeScale(typeScale), height: 36 * Theme.chromeScale(typeScale))
-                            .background(.white.opacity(0.16), in: Circle())
-                            .overlay(Circle().stroke(.white.opacity(0.22), lineWidth: 0.5))
-                            .minimumHitTarget()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Back")
-                    .accessibilityHint("Returns to the previous screen")
-                    Spacer()
-                    trailing
-                }
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).scaledSerifDisplay(28, weight: .bold).foregroundStyle(.white)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(subtitle).scaledFont(14).foregroundStyle(.white.opacity(0.82))
-                }
-            }
-            .padding(.horizontal, 22).padding(.top, 54).padding(.bottom, 18)
-        }
-        .clipped()
+        GlassHeader(
+            title: title,
+            subtitle: subtitle,
+            glow: gradient,
+            topPadding: GlassHeaderLayout.underStatusBarTop,
+            onLeading: onBack,
+            trailing: { trailing }
+        )
     }
 }
 
@@ -169,7 +254,7 @@ struct SectionHeader: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
-                .scaledSerifDisplay(20, weight: .semibold)
+                .scaledFont(20, weight: .semibold)
                 .foregroundStyle(Theme.text)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
@@ -228,10 +313,10 @@ struct SpeakButton: View {
         } label: {
             Image(systemName: isPlaying ? "stop.fill" : "speaker.wave.2.fill")
                 .scaledFont(size * 0.5, relativeTo: .body)
-                .foregroundStyle(Theme.primary)
+                .foregroundStyle(.white)
                 .frame(width: size * Theme.chromeScale(typeScale), height: size * Theme.chromeScale(typeScale))
-                .background(Theme.primaryLight)
-                .clipShape(.circle)
+                .glassSurface(in: Circle(), tint: Theme.primary, interactive: true)
+                .contentShape(Circle())
                 .minimumHitTarget()
         }
         .buttonStyle(.plain)
@@ -699,9 +784,9 @@ struct SaveToDeckButton: View {
         } label: {
             Label(title, systemImage: symbol)
                 .font(.body.weight(.bold)).foregroundStyle(.white)
-                .frame(maxWidth: .infinity).frame(minHeight: 50)
-                .background(isDone ? Theme.success : accent)
-                .clipShape(.rect(cornerRadius: 14))
+                .frame(maxWidth: .infinity).frame(minHeight: 52)
+                .background(isDone ? Theme.success : accent, in: Capsule())
+                .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .disabled(isDisabled)
@@ -785,9 +870,9 @@ struct CaptureSheet: View {
                         .font(.body)
                         .lineLimit(1...3)
                         .padding(12)
-                        .background(Theme.card)
-                        .clipShape(.rect(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border, lineWidth: 1))
+                        .background(Theme.backgroundTertiary)
+                        .clipShape(.rect(cornerRadius: 16))
+                        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.border, lineWidth: 1))
                 }
                 Color.clear.frame(height: 8)
             }
@@ -895,7 +980,8 @@ extension View {
     func shimmer(tint: Color = .white) -> some View { modifier(Shimmer(tint: tint)) }
 }
 
-/// A single rounded placeholder block. Use `dark` on dark backgrounds (Watch).
+/// A single rounded placeholder block. `dark` draws it as a white wash for
+/// placeholders over imagery or the player (Watch); otherwise a tertiary well.
 struct SkeletonBlock: View {
     var width: CGFloat? = nil
     var height: CGFloat = 14
@@ -903,10 +989,11 @@ struct SkeletonBlock: View {
     var dark: Bool = false
     var body: some View {
         RoundedRectangle(cornerRadius: cornerRadius)
-            .fill(dark ? Color.white.opacity(0.08) : Theme.backgroundTertiary.opacity(0.7))
+            .fill(dark ? Color.white.opacity(0.08) : Theme.backgroundTertiary)
             .frame(width: width, height: height)
             .frame(maxWidth: width == nil ? .infinity : nil)
-            .shimmer(tint: dark ? .white.opacity(0.12) : .white)
+            // The whole app is dark since the redesign: a bright sweep would flash.
+            .shimmer(tint: .white.opacity(0.12))
             .accessibilityHidden(true)
     }
 }

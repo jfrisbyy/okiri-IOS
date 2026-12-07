@@ -134,11 +134,13 @@ struct TalkSurfaceTests {
         #expect(ConverseLockReason.aboveLevel(.B1).message.contains("B1"))
     }
 
-    @Test func storeReadinessLocksScenariosForAFreshLearner() {
+    /// Pass 2: Speaking is open from day one, so a fresh learner's scenarios are
+    /// gated by level only, never by "speaking not ready".
+    @Test func storeReadinessOpensSpeakingScenariosForAFreshLearner() {
         let store = EngineFixtures.store()
         let readiness = store.readiness(for: .speaking)
-        #expect(readiness == .locked)
-        #expect(ConverseScenarioGate.lockReason(required: .A1, learner: store.learnerLevel, readiness: readiness) == .speakingNotReady)
+        #expect(readiness == .unlocked)
+        #expect(ConverseScenarioGate.lockReason(required: .A1, learner: store.learnerLevel, readiness: readiness) == nil)
     }
 
     // MARK: E13 — feedback → gaps

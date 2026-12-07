@@ -10,6 +10,20 @@
 
 import SwiftUI
 
+/// Drawing values for Accent (design tokens, not engine constants).
+private enum AccentLayout {
+    static let cardRadius: CGFloat = 22
+    static let heroRadius: CGFloat = 28
+    static let tileRadius: CGFloat = 18
+    static let tileSize: CGFloat = 60
+    static let badgeSize: CGFloat = 64
+    static let speakSize: CGFloat = 60
+}
+
+/// The pink-to-violet wash of the Accent section.
+private let accentGradient = LinearGradient(colors: [Color(hex: "EC4899"), Color(hex: "8B5CF6")],
+                                            startPoint: .topLeading, endPoint: .bottomTrailing)
+
 struct AccentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -30,8 +44,7 @@ struct AccentView: View {
                 catalog
             }
         }
-        .background(Theme.background)
-        .ignoresSafeArea(edges: .top)
+        .background { AuraBackground() }
     }
 
     private var catalog: some View {
@@ -55,31 +68,32 @@ struct AccentView: View {
                         .accessibilityHint("Opens practice for this sound")
                     }
                 }
-                .padding(.horizontal, 18).padding(.top, 18).padding(.bottom, 44)
+                .padding(.horizontal, 18).padding(.top, 8).padding(.bottom, 44)
             }
             .scrollIndicators(.hidden)
         }
     }
 
     private var header: some View {
-        ResourceHeader(
-            gradient: LinearGradient(colors: [Color(hex: "EC4899"), Color(hex: "8B5CF6")],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing),
+        GlassHeader(
             title: "Accent",
             subtitle: "Master French sounds, one at a time",
-            onBack: { dismiss() }
+            glow: accentGradient,
+            onLeading: { dismiss() }
         )
     }
 
     private func categoryCard(_ cat: PronunciationCategory) -> some View {
         HStack(spacing: 14) {
-            Text(cat.emoji).scaledFont(28)
-                .frame(width: 56 * Theme.chromeScale(typeScale), height: 56 * Theme.chromeScale(typeScale))
-                .background(cat.color.opacity(0.12)).clipShape(.rect(cornerRadius: 16))
-                .overlay(RoundedRectangle(cornerRadius: 16).stroke(cat.color.opacity(0.18), lineWidth: 0.5))
+            Text(cat.emoji).scaledFont(30)
+                .frame(width: AccentLayout.tileSize * Theme.chromeScale(typeScale),
+                       height: AccentLayout.tileSize * Theme.chromeScale(typeScale))
+                .background(LinearGradient(colors: [cat.color, cat.color.opacity(0.5)],
+                                           startPoint: .topLeading, endPoint: .bottomTrailing))
+                .clipShape(.rect(cornerRadius: AccentLayout.tileRadius, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                Text(cat.name).scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
+                Text(cat.name).scaledFont(18, weight: .bold).foregroundStyle(Theme.text)
                 Text(cat.detail).scaledFont(13).foregroundStyle(Theme.textSecondary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -93,12 +107,11 @@ struct AccentView: View {
             Image(systemName: "chevron.right").scaledFont(14, weight: .semibold).foregroundStyle(Theme.textSecondary)
                 .accessibilityHidden(true)
         }
-        .padding(18)
+        .padding(14)
         .frame(maxWidth: .infinity)
         .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-        .softLift(radius: 14, y: 5, strength: 0.85)
+        .clipShape(.rect(cornerRadius: AccentLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: AccentLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
     }
 }
 
@@ -120,6 +133,8 @@ private struct AccentPracticeView: View {
     @State private var captureDraft: CaptureDraft? = nil
 
     private var word: PronunciationWord { category.words[index] }
+    /// The category's colour as TEXT on the dark ground.
+    private var categoryText: Color { Theme.readableOnTint(category.color) }
     private var progress: Double { Double(index + 1) / Double(category.words.count) }
 
     /// The taxonomy concept this sound category is evidence of (nil when none
@@ -168,55 +183,54 @@ private struct AccentPracticeView: View {
     }
 
     private var header: some View {
-        ZStack(alignment: .bottomLeading) {
-            LinearGradient(colors: [category.color, category.color.opacity(0.7)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Button { Haptics.tap(); onBack() } label: {
-                        Image(systemName: "chevron.left").scaledFont(17, weight: .bold).foregroundStyle(.white)
-                            .frame(width: 38 * Theme.chromeScale(typeScale), height: 38 * Theme.chromeScale(typeScale))
-                            .background(Color.white.opacity(0.2), in: Circle())
-                            .minimumHitTarget()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Back to sound categories")
-                    Spacer()
-                    Button {
-                        Haptics.tap()
-                        withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { showTips.toggle() }
-                    } label: {
-                        Image(systemName: "lightbulb.fill").scaledFont(15).foregroundStyle(.white)
-                            .frame(width: 38 * Theme.chromeScale(typeScale), height: 38 * Theme.chromeScale(typeScale))
-                            .background(Color.white.opacity(0.2), in: Circle())
-                            .minimumHitTarget()
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(showTips ? "Hide tips" : "Show tips")
-                    .accessibilityHint("Tips for making this sound")
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back to sound categories") {
+                    Haptics.tap(); onBack()
                 }
-                Text(category.name).scaledSerifDisplay(26, weight: .bold).foregroundStyle(.white)
-                    .accessibilityAddTraits(.isHeader)
-                HStack(spacing: 8) {
-                    Text("\(index + 1) / \(category.words.count)").scaledFont(13, weight: .medium).foregroundStyle(.white.opacity(0.9))
-                        .accessibilityLabel("Word \(index + 1) of \(category.words.count)")
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(Color.white.opacity(0.25)).frame(height: 5)
-                            Capsule().fill(.white).frame(width: geo.size.width * progress, height: 5)
-                        }
-                    }
-                    .frame(height: 5)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Progress through this sound")
-                    .accessibilityValue("\(Int((progress * 100).rounded())) percent")
-                    Text("\(mastered.count) ✓").scaledFont(13, weight: .semibold).foregroundStyle(.white)
-                        .accessibilityLabel("\(mastered.count) practiced")
+                Spacer()
+                GlassCircleButton(systemImage: "lightbulb.fill",
+                                  accessibilityLabel: showTips ? "Hide tips" : "Show tips",
+                                  tint: showTips ? category.color : nil) {
+                    Haptics.tap()
+                    withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { showTips.toggle() }
+                }
+                .accessibilityHint("Tips for making this sound")
+            }
+            Text(category.name).scaledFont(30, weight: .bold).foregroundStyle(Theme.text)
+                .accessibilityAddTraits(.isHeader)
+            progressRow
+        }
+        .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 12)
+        .background(alignment: .top) {
+            LinearGradient(colors: [category.color.opacity(0.45), .clear], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea(edges: .top)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var progressRow: some View {
+        HStack(spacing: 10) {
+            Text("\(index + 1) / \(category.words.count)").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                .accessibilityLabel("Word \(index + 1) of \(category.words.count)")
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.16)).frame(height: 5)
+                    Capsule().fill(category.color).frame(width: geo.size.width * progress, height: 5)
                 }
             }
-            .padding(.horizontal, 24).padding(.top, 56).padding(.bottom, 18)
+            .frame(height: 5)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Progress through this sound")
+            .accessibilityValue("\(Int((progress * 100).rounded())) percent")
+            GlassPill {
+                Image(systemName: "checkmark").accessibilityHidden(true)
+                Text("\(mastered.count)")
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(mastered.count) practiced")
         }
-        .clipped()
     }
 
     private var wordCard: some View {
@@ -229,36 +243,33 @@ private struct AccentPracticeView: View {
                 .foregroundStyle(Theme.successText)
                 .accessibilityElement(children: .combine)
             }
-            Text(word.word).scaledSerifDisplay(44, weight: .bold).foregroundStyle(Theme.text)
+            Text(word.word).scaledSerifDisplay(48, weight: .bold).foregroundStyle(Theme.text)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(word.ipa).scaledFont(20, weight: .medium, design: .monospaced).foregroundStyle(category.color)
+            Text(word.ipa).scaledFont(20, weight: .medium, design: .monospaced).foregroundStyle(categoryText)
                 .accessibilityLabel("Phonetic spelling")
                 .accessibilityValue(word.ipa)
-            Text(word.translation).scaledFont(16).foregroundStyle(Theme.textSecondary)
+            Text(word.translation).scaledFont(18).foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            SpeakButton(text: word.word, size: 52).padding(.top, 6)
+            SpeakButton(text: word.word, size: AccentLayout.speakSize).padding(.top, 6)
             HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "info.circle.fill").scaledFont(13).foregroundStyle(category.color)
+                Image(systemName: "info.circle.fill").scaledFont(13).foregroundStyle(categoryText)
                     .accessibilityHidden(true)
                 Text(word.audioHint).scaledFont(14).foregroundStyle(Theme.textSecondary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
-            .padding(12)
+            .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(category.color.opacity(0.08))
-            .clipShape(.rect(cornerRadius: Radius.chip))
+            .background(category.color.opacity(0.14))
+            .clipShape(.rect(cornerRadius: 16, style: .continuous))
             .padding(.top, 8)
         }
-        .padding(20)
+        .padding(.horizontal, 20).padding(.vertical, 26)
         .frame(maxWidth: .infinity)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.hero))
-        .overlay(RoundedRectangle(cornerRadius: Radius.hero).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-        .softLift(radius: 22, y: 10)
+        .glassSurface(in: RoundedRectangle(cornerRadius: AccentLayout.heroRadius, style: .continuous))
         .id(word.id)
         // Reduce Motion: cards cross-fade instead of sliding in from the side.
         .transition(reduceMotion
@@ -270,16 +281,16 @@ private struct AccentPracticeView: View {
     private var tipsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Image(systemName: "lightbulb.fill").scaledFont(13).foregroundStyle(category.color)
+                Image(systemName: "lightbulb.fill").scaledFont(13).foregroundStyle(categoryText)
                     .accessibilityHidden(true)
-                Text("Tips").scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
+                Text("Tips").scaledFont(17, weight: .bold).foregroundStyle(Theme.text)
                     .accessibilityAddTraits(.isHeader)
             }
             ForEach(Array(category.tips.enumerated()), id: \.offset) { _, tip in
                 HStack(alignment: .top, spacing: 8) {
                     Circle().fill(category.color).frame(width: 5, height: 5).padding(.top, 7)
                         .accessibilityHidden(true)
-                    Text(tip).scaledFont(14).foregroundStyle(Theme.textSecondary)
+                    Text(tip).scaledFont(15).foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -287,9 +298,8 @@ private struct AccentPracticeView: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-        .softLift()
+        .clipShape(.rect(cornerRadius: AccentLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: AccentLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
         .transition(reduceMotion ? AnyTransition.opacity : .opacity.combined(with: .move(edge: .top)))
     }
 
@@ -311,10 +321,12 @@ private struct AccentPracticeView: View {
         // the store refuses a card whose meaning is its own headword, so the page
         // says so here instead of opening a sheet that cannot save (read-8-2).
         let selfGlossed = !saved && draft(for: word).isSelfGlossed
+        let saveTint: Color? = saved ? Theme.success : (selfGlossed ? nil : category.color)
         return VStack(spacing: 12) {
-            Image(systemName: "waveform").scaledFont(26).foregroundStyle(category.color)
-                .frame(width: 64 * Theme.chromeScale(typeScale), height: 64 * Theme.chromeScale(typeScale))
-                .background(category.color.opacity(0.12)).clipShape(.circle)
+            Image(systemName: "waveform").scaledFont(26).foregroundStyle(categoryText)
+                .frame(width: AccentLayout.badgeSize * Theme.chromeScale(typeScale),
+                       height: AccentLayout.badgeSize * Theme.chromeScale(typeScale))
+                .background(category.color.opacity(0.2)).clipShape(.circle)
                 .accessibilityHidden(true)
             Text("Say it out loud").font(.headline).foregroundStyle(Theme.text)
                 .multilineTextAlignment(.center)
@@ -323,11 +335,9 @@ private struct AccentPracticeView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Button { Haptics.success(); markMastered() } label: {
-                Text("Mark as practiced").font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).frame(minHeight: 46)
-                    .background(category.color).clipShape(.rect(cornerRadius: Radius.chip))
+                Text("Mark as practiced")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.okiriPrimary)
             .accessibilityHint("Marks this word as practiced and moves to the next one")
             .padding(.top, 4)
             Button {
@@ -338,10 +348,10 @@ private struct AccentPracticeView: View {
                 Label(saveTitle(saved: saved, selfGlossed: selfGlossed),
                       systemImage: saveSymbol(saved: saved, selfGlossed: selfGlossed))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(saved ? Theme.successText : (selfGlossed ? Theme.textSecondary : category.color))
+                    .foregroundStyle(saved ? Theme.successText : (selfGlossed ? Theme.textSecondary : .white))
                     .frame(maxWidth: .infinity).frame(minHeight: Theme.minimumHitTarget)
-                    .background(saved ? Theme.successLight : (selfGlossed ? Theme.borderLight : category.color.opacity(0.1)))
-                    .clipShape(.rect(cornerRadius: Radius.chip))
+                    .padding(.vertical, 2)
+                    .glassSurface(in: Capsule(), tint: saveTint)
             }
             .buttonStyle(.plain)
             .disabled(saved || selfGlossed)
@@ -355,9 +365,8 @@ private struct AccentPracticeView: View {
         .padding(20)
         .frame(maxWidth: .infinity)
         .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-        .softLift()
+        .clipShape(.rect(cornerRadius: AccentLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: AccentLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
     }
 
     private var navBar: some View {
@@ -369,8 +378,7 @@ private struct AccentPracticeView: View {
                 withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) { index += 1 }
             }
         }
-        .padding(.horizontal, 16).padding(.top, 10).padding(.bottom, 24)
-        .background(Theme.background)
+        .padding(.horizontal, 16).padding(.top, 10).padding(.bottom, 16)
     }
 
     private func navButton(icon: String, label: String, enabled: Bool, trailing: Bool = false, action: @escaping () -> Void) -> some View {
@@ -380,13 +388,8 @@ private struct AccentPracticeView: View {
                 Text(label).scaledFont(15, weight: .semibold)
                 if trailing { Image(systemName: icon).scaledFont(13, weight: .bold).accessibilityHidden(true) }
             }
-            .foregroundStyle(enabled ? Theme.text : Theme.textMuted.opacity(0.5))
-            .frame(maxWidth: .infinity).padding(.vertical, 13).frame(minHeight: Theme.minimumHitTarget)
-            .background(Theme.card)
-            .clipShape(.rect(cornerRadius: Radius.chip))
-            .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.border, lineWidth: 0.5))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
         .disabled(!enabled)
     }
 

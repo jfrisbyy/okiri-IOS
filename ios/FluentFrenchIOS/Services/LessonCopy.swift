@@ -192,6 +192,90 @@ nonisolated enum LessonCopy {
     static func spokenSummary(_ offer: NextLessonOffer) -> String {
         [dayLine(offer), streakLine(offer)].compactMap { $0 }.joined(separator: ", ")
     }
+
+    // MARK: Filling the question card (redesign)
+
+    /// The label over the skill's one-line rule on the question card.
+    static let ruleFooterLabel = "The rule"
+
+    /// The label over the item's example sentence once the answer is on screen.
+    static let contextFooterLabel = "In context"
+
+    /// What the question card shows under the prompt, so the middle of the screen
+    /// teaches instead of sitting empty (docs/redesign-spec.md, "Fix the blank
+    /// space"). Only what the lesson already holds:
+    ///
+    /// - Once the answer is on screen: the item's own example sentence, unless the
+    ///   question already printed it (a fill-blank or an arrange IS the sentence,
+    ///   and a translation may ask for it).
+    /// - Otherwise: the first sentence of the rule of the skill card this lesson
+    ///   taught for the question's concept. Never beside an open quick check, probe
+    ///   or capstone item: a check is a check, so the rule waits for the answer.
+    /// - Nothing for a match round, which spans several items.
+    static func cardFooter(for q: LessonQuestion, revealed: Bool, blocks: [ConceptBlock],
+                           explanations: [String: String] = [:]) -> LessonCardFooter? {
+        guard q.kind != .match else { return nil }
+        if revealed, let context = contextFooter(for: q) { return context }
+        if !revealed && (q.isProbe || q.isCheckIn || q.isCapstone) { return nil }
+        guard let conceptId = q.conceptId, let block = blocks.first(where: { $0.id == conceptId }) else { return nil }
+        // The same text the teaching stage's skill card printed: the content rule,
+        // else the AI summary, else the stored description.
+        let source = block.teaching?.rule ?? explanations[block.id] ?? block.explanation
+        let rule = firstSentence(of: source)
+        guard !rule.isEmpty else { return nil }
+        return .rule(skill: block.concept.name, rule: rule)
+    }
+
+    /// The item's example sentence for the revealed card, or nil when the question
+    /// itself already put that sentence on screen.
+    static func contextFooter(for q: LessonQuestion) -> LessonCardFooter? {
+        switch q.kind {
+        case .multipleChoice, .trueFalse, .translation: break
+        case .fillBlank, .arrange, .match: return nil
+        }
+        let sentence = q.gap.exampleSentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !sentence.isEmpty, !AnswerGrader.isCloze(sentence) else { return nil }
+        let onScreen = Set([q.prompt, q.statement, q.correctAnswer].map { footerKey($0) })
+        guard !onScreen.contains(footerKey(sentence)) else { return nil }
+        let translation = q.gap.exampleTranslation.trimmingCharacters(in: .whitespacesAndNewlines)
+        return .context(sentence: sentence, translation: translation)
+    }
+
+    /// The first sentence of a rule paragraph: up to the first `.`, `!` or `?`
+    /// followed by a space and a capital, or the first line break. An ellipsis
+    /// ("ne... pas") and a lower-case continuation do not end a sentence.
+    static func firstSentence(of text: String) -> String {
+        let chars = Array(text.trimmingCharacters(in: .whitespacesAndNewlines))
+        var i = 0
+        while i < chars.count {
+            let c = chars[i]
+            if c == "\n" {
+                return String(chars[..<i]).trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            if (c == "." || c == "!" || c == "?"), i + 2 < chars.count, chars[i + 1] == " ",
+               chars[i + 2].isUppercase, !(c == "." && i > 0 && chars[i - 1] == ".") {
+                return String(chars[...i])
+            }
+            i += 1
+        }
+        return String(chars)
+    }
+
+    /// Compares on-screen strings loosely: case, surrounding space and a final
+    /// full stop do not make two sentences different.
+    private static func footerKey(_ s: String) -> String {
+        var key = s.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        while key.hasSuffix(".") { key.removeLast() }
+        return key
+    }
+}
+
+/// The footer of the practice question card (`LessonCopy.cardFooter`).
+nonisolated enum LessonCardFooter: Equatable {
+    /// The skill the question practises and the first sentence of its rule.
+    case rule(skill: String, rule: String)
+    /// The item's own example sentence and its translation (may be empty).
+    case context(sentence: String, translation: String)
 }
 
 

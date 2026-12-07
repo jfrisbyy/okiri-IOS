@@ -80,6 +80,21 @@ private struct GlossTarget: Identifiable {
     let context: String
 }
 
+// MARK: - Reader layout
+
+/// Drawing values for the reader (design tokens, not engine constants).
+private enum ReaderLayout {
+    static let heroHeight: CGFloat = 320
+    /// Serif body and heading sizes: the reader is set like a book page.
+    static let bodySize: CGFloat = 19
+    static let headingSize: CGFloat = 23
+    static let wordSpacing: CGFloat = 5
+    static let lineSpacing: CGFloat = 10
+    static let blockSpacing: CGFloat = 20
+    static let cardRadius: CGFloat = 22
+    static let bulletTopInset: CGFloat = 11
+}
+
 // MARK: - Word-tappable reader core
 
 struct WordReader: View {
@@ -135,6 +150,10 @@ struct WordReader: View {
     /// engine (`KeyVocabulary`): elisions split off, names dropped — a chip is
     /// one tap from a deck card, so it has to be a headword (read-4-1).
     private var keyVocab: [String] { KeyVocabulary.words(in: text) }
+
+    /// The story's tint as TEXT on the dark ground: a deep category colour is
+    /// walked toward white until it reads (labels, chips, the source link).
+    private var tintText: Color { Theme.readableOnTint(tint) }
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -195,7 +214,7 @@ struct WordReader: View {
 
     private var hero: some View {
         Theme.backgroundTertiary
-            .frame(height: 300 * heroScale)
+            .frame(height: ReaderLayout.heroHeight * heroScale)
             .overlay {
                 if let imageUrl, let url = URL(string: imageUrl) {
                     AsyncImage(url: url) { img in
@@ -218,7 +237,7 @@ struct WordReader: View {
                 }
             }
             .overlay {
-                LinearGradient(colors: [.black.opacity(0.35), .clear, .black.opacity(0.45), .black.opacity(0.82)],
+                LinearGradient(colors: [.black.opacity(0.4), .clear, Theme.background.opacity(0.6), Theme.background],
                                startPoint: .top, endPoint: .bottom)
                 .allowsHitTesting(false)
             }
@@ -234,19 +253,19 @@ struct WordReader: View {
                         Text(levelLabel ?? level.rawValue)
                             .scaledFont(10, weight: .bold).foregroundStyle(.white)
                             .padding(.horizontal, 8).padding(.vertical, 4)
-                            .background(.white.opacity(0.22)).clipShape(.capsule)
+                            .glassSurface(in: Capsule())
                         if let regionLabel {
                             HStack(spacing: 3) {
                                 if let regionEmoji { Text(regionEmoji).scaledFont(10) }
                                 Text(regionLabel).scaledFont(10, weight: .semibold).foregroundStyle(.white)
                             }
                             .padding(.horizontal, 8).padding(.vertical, 4)
-                            .background(.black.opacity(0.3)).clipShape(.capsule)
+                            .glassSurface(in: Capsule())
                         }
                     }
                     .accessibilityElement(children: .combine)
                     Text(title)
-                        .scaledSerifDisplay(27, weight: .bold).foregroundStyle(.white)
+                        .scaledSerifDisplay(30, weight: .bold).foregroundStyle(.white)
                         .fixedSize(horizontal: false, vertical: true)
                         .shadow(color: .black.opacity(0.4), radius: 8, y: 2)
                         .accessibilityAddTraits(.isHeader)
@@ -262,25 +281,15 @@ struct WordReader: View {
 
     private var backButton: some View {
         HStack {
-            Button {
+            GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back") {
                 Haptics.tap()
                 dismiss()
-            } label: {
-                Image(systemName: "chevron.left")
-                    .scaledFont(17, weight: .bold).foregroundStyle(.white)
-                    .frame(width: 38 * Theme.chromeScale(typeScale), height: 38 * Theme.chromeScale(typeScale))
-                    .background(.black.opacity(0.32)).clipShape(.circle)
-                    .overlay(Circle().stroke(.white.opacity(0.18), lineWidth: 0.5))
-                    .minimumHitTarget()
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Back")
             .accessibilityHint("Returns to the previous screen")
             Spacer()
             // Nothing to read aloud when the story arrived without text.
             if !blocks.isEmpty {
-                SpeakButton(text: text, size: 38)
-                    .background(.black.opacity(0.32), in: .circle)
+                SpeakButton(text: text, size: 44)
             }
         }
         .padding(.horizontal, Space.lg)
@@ -300,15 +309,15 @@ struct WordReader: View {
     private func contextBox(_ text: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label("Context", systemImage: "text.alignleft")
-                .scaledFont(12, weight: .bold).foregroundStyle(tint)
+                .scaledFont(12, weight: .bold).foregroundStyle(tintText)
             Text(text).scaledFont(15, weight: .medium).foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.lg)
-        .background(tint.opacity(0.07))
-        .clipShape(.rect(cornerRadius: Radius.card))
+        .background(tint.opacity(0.1))
+        .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
         .overlay(alignment: .leading) {
             Rectangle().fill(tint).frame(width: 3).clipShape(.rect(cornerRadius: 2))
         }
@@ -316,7 +325,7 @@ struct WordReader: View {
 
     private var hintRow: some View {
         HStack(spacing: 6) {
-            Image(systemName: "hand.tap.fill").scaledFont(11).foregroundStyle(tint)
+            Image(systemName: "hand.tap.fill").scaledFont(11).foregroundStyle(tintText)
                 .accessibilityHidden(true)
             Text("Tap any word to translate · Drag across up to \(Tuning.maxCaptureWords) words for a phrase")
                 .scaledFont(12, weight: .medium).foregroundStyle(Theme.textSecondary)
@@ -338,11 +347,10 @@ struct WordReader: View {
                     Image(systemName: "arrow.up.right").scaledFont(11, weight: .bold)
                         .accessibilityHidden(true)
                 }
-                .foregroundStyle(tint)
+                .foregroundStyle(.white)
                 .padding(.horizontal, Space.lg)
                 .frame(minHeight: Theme.minimumHitTarget)
-                .background(tint.opacity(0.1))
-                .clipShape(.capsule)
+                .glassSurface(in: Capsule(), tint: tint, interactive: true)
             }
             .accessibilityLabel(sourceName.map { "Read the full story at \($0)" } ?? "Read the full story")
             .accessibilityHint("Opens the original article outside the app")
@@ -363,8 +371,9 @@ struct WordReader: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.lg)
-        .background(Theme.backgroundSecondary)
-        .clipShape(.rect(cornerRadius: Radius.card))
+        .background(Theme.card)
+        .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
+        .overlay(RoundedRectangle(cornerRadius: ReaderLayout.cardRadius).stroke(Theme.border, lineWidth: 0.5))
     }
 
     /// A story whose text never arrived. Rare — the feed drops textless
@@ -381,8 +390,9 @@ struct WordReader: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.lg)
-        .background(Theme.backgroundSecondary)
-        .clipShape(.rect(cornerRadius: Radius.card))
+        .background(Theme.card)
+        .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
+        .overlay(RoundedRectangle(cornerRadius: ReaderLayout.cardRadius).stroke(Theme.border, lineWidth: 0.5))
     }
 
     // MARK: Body
@@ -392,7 +402,7 @@ struct WordReader: View {
         // earlier session is underlined the first time this story is opened, and
         // the per-word test stays a set lookup (read-6-3).
         let savedKeys = store.savedHeadwordKeys()
-        return VStack(alignment: .leading, spacing: Space.lg) {
+        return VStack(alignment: .leading, spacing: ReaderLayout.blockSpacing) {
             ForEach(blocks) { block in
                 blockView(block, savedKeys: savedKeys)
             }
@@ -410,29 +420,29 @@ struct WordReader: View {
         case .heading:
             HStack(alignment: .top, spacing: 10) {
                 RoundedRectangle(cornerRadius: 2).fill(tint).frame(width: 4)
-                tokenFlow(block, size: 20, weight: .bold, color: Theme.text, savedKeys: savedKeys)
+                tokenFlow(block, size: ReaderLayout.headingSize, weight: .bold, color: Theme.text, savedKeys: savedKeys)
             }
             .padding(.top, 4)
         case .bullet:
             HStack(alignment: .top, spacing: 10) {
-                Circle().fill(tint).frame(width: 6, height: 6).padding(.top, 9)
-                tokenFlow(block, size: 17, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+                Circle().fill(tint).frame(width: 6, height: 6).padding(.top, ReaderLayout.bulletTopInset)
+                tokenFlow(block, size: ReaderLayout.bodySize, weight: .regular, color: Theme.text, savedKeys: savedKeys)
             }
         case .numbered:
             HStack(alignment: .top, spacing: 10) {
                 Text("\(block.number ?? 1)")
                     .scaledFont(13, weight: .bold).foregroundStyle(.white)
                     .frame(width: 22 * Theme.chromeScale(typeScale), height: 22 * Theme.chromeScale(typeScale)).background(tint).clipShape(.circle)
-                tokenFlow(block, size: 17, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+                tokenFlow(block, size: ReaderLayout.bodySize, weight: .regular, color: Theme.text, savedKeys: savedKeys)
             }
         case .paragraph:
-            tokenFlow(block, size: 17, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+            tokenFlow(block, size: ReaderLayout.bodySize, weight: .regular, color: Theme.text, savedKeys: savedKeys)
         }
     }
 
     private func tokenFlow(_ block: ContentBlock, size: CGFloat, weight: Font.Weight, color: Color,
                            savedKeys: Set<String>) -> some View {
-        FlowLayout(spacing: 5, lineSpacing: 7) {
+        FlowLayout(spacing: ReaderLayout.wordSpacing, lineSpacing: ReaderLayout.lineSpacing) {
             ForEach(block.tokens) { token in
                 tokenView(token, blockId: block.id, size: size, weight: weight, color: color,
                           savedKeys: savedKeys)
@@ -460,7 +470,7 @@ struct WordReader: View {
                                    || KeyVocabulary.isSaved(headword, in: savedKeys))
         let bg: Color = highlighted ? tint.opacity(0.3) : (saved ? Theme.primaryLight : .clear)
         let wordView = Text(token.text)
-            .font(Theme.scaledFontValue(size, weight: weight, for: sizeCategory))
+            .font(Theme.scaledFontValue(size, weight: weight, design: .serif, for: sizeCategory))
             .foregroundStyle(highlighted ? Theme.text : color)
             .padding(.horizontal, 2.5).padding(.vertical, 1)
             .background(bg)
@@ -523,10 +533,11 @@ struct WordReader: View {
                                     .scaledFont(12)
                                     .accessibilityHidden(true)
                             }
-                            .foregroundStyle(saved ? Theme.success : tint)
+                            .foregroundStyle(saved ? Theme.successText : tintText)
                             .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(saved ? Theme.successLight : tint.opacity(0.1))
+                            .background(saved ? Theme.successLight : tint.opacity(0.14))
                             .clipShape(.capsule)
+                            .overlay(Capsule().stroke(saved ? Theme.success.opacity(0.3) : tint.opacity(0.3), lineWidth: 0.5))
                             .frame(minHeight: Theme.minimumHitTarget)
                         }
                         .buttonStyle(.plain)
@@ -543,7 +554,7 @@ struct WordReader: View {
     private var savedFooter: some View {
         Label("\(savedTerms.count) word\(savedTerms.count == 1 ? "" : "s") added to \(HomeCopy.myWordsTitle)",
               systemImage: "checkmark.seal.fill")
-            .scaledFont(13, weight: .semibold).foregroundStyle(Theme.success)
+            .scaledFont(13, weight: .semibold).foregroundStyle(Theme.successText)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
             .background(Theme.successLight).clipShape(.capsule)
@@ -563,7 +574,7 @@ struct WordReader: View {
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 16).padding(.vertical, 11)
-            .background(Theme.text.opacity(0.92)).clipShape(.capsule)
+            .glassSurface(in: Capsule(), tint: Theme.primary)
             .softLift(radius: 12, y: 4, strength: 2)
             .padding(.bottom, 36)
             // Reduce Motion: the hint fades in instead of sliding up.
@@ -938,7 +949,7 @@ struct GlossSheet: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(term)
                     .scaledSerifDisplay(term.count > 22 ? 22 : 28, weight: .bold)
-                    .foregroundStyle(Theme.primary)
+                    .foregroundStyle(Theme.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 if let g = lookup.gloss, !g.pronunciation.isEmpty {
@@ -974,7 +985,7 @@ struct GlossSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Space.lg)
                 .background(Theme.secondaryLight)
-                .clipShape(.rect(cornerRadius: Radius.card))
+                .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
             }
             if !context.isEmpty, g.example != context { contextBlock }
         }
@@ -997,9 +1008,9 @@ struct GlossSheet: View {
                 .font(.body)
                 .lineLimit(1...3)
                 .padding(12)
-                .background(Theme.card)
-                .clipShape(.rect(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border, lineWidth: 1))
+                .background(Theme.backgroundTertiary)
+                .clipShape(.rect(cornerRadius: 16))
+                .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.border, lineWidth: 1))
         }
     }
 
@@ -1051,8 +1062,9 @@ struct CameraNotice: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.backgroundSecondary)
-        .clipShape(.rect(cornerRadius: 12))
+        .background(Theme.card)
+        .clipShape(.rect(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.border, lineWidth: 0.5))
         .accessibilityElement(children: .combine)
     }
 }

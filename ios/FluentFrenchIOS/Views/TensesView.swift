@@ -10,6 +10,14 @@
 import Foundation
 import SwiftUI
 
+/// Drawing values for Tenses (design tokens, not engine constants).
+private enum TensesLayout {
+    static let cardRadius: CGFloat = 22
+    static let heroRadius: CGFloat = 26
+    static let chipFillOpacity: Double = 0.08
+    static let rowButtonSize: CGFloat = 32
+}
+
 struct TensesView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AppStore.self) private var store
@@ -25,6 +33,10 @@ struct TensesView: View {
     @State private var selectedTense: String = "Present"
     /// The conjugated form being saved to the deck (E25).
     @State private var captureDraft: CaptureDraft? = nil
+
+    /// Indigo as TEXT and glyphs on the dark ground: the fill colour itself is
+    /// too deep to read there, so it is walked toward white until it does.
+    private var indigoText: Color { Theme.readableOnTint(Theme.indigo) }
 
     private var currentTense: FrenchTense? {
         TensesData.tenses.first { $0.name == selectedTense }
@@ -50,8 +62,7 @@ struct TensesView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .background(Theme.background)
-        .ignoresSafeArea(edges: .top)
+        .background { AuraBackground() }
         .sheet(item: $captureDraft) { draft in
             CaptureSheet(draft: draft, accent: Theme.indigo)
         }
@@ -139,11 +150,11 @@ struct TensesView: View {
     }
 
     private var header: some View {
-        ResourceHeader(
-            gradient: Theme.indigoGradient,
+        GlassHeader(
             title: "Verb Tenses",
             subtitle: "Conjugate with confidence",
-            onBack: { dismiss() }
+            glow: Theme.indigoGradient,
+            onLeading: { dismiss() }
         )
     }
 
@@ -158,12 +169,12 @@ struct TensesView: View {
                             selectedTense = tense.name
                         }
                     } label: {
-                        Text(tense.name).scaledFont(13, weight: .medium)
-                            .foregroundStyle(active ? .white : Theme.text)
-                            .padding(.horizontal, 14).frame(minHeight: Theme.minimumHitTarget)
-                            .background(active ? Theme.indigo : Theme.card)
+                        Text(tense.name).scaledFont(14, weight: .semibold)
+                            .foregroundStyle(active ? .white : Theme.textSecondary)
+                            .padding(.horizontal, 16).frame(minHeight: Theme.minimumHitTarget)
+                            .background(active ? Theme.indigo : Color.white.opacity(TensesLayout.chipFillOpacity))
                             .clipShape(.capsule)
-                            .overlay(Capsule().stroke(active ? Color.clear : Theme.border.opacity(0.7), lineWidth: 0.5))
+                            .overlay(Capsule().stroke(active ? Color.clear : Theme.border, lineWidth: 0.5))
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint("Shows this tense for every verb below")
@@ -173,41 +184,41 @@ struct TensesView: View {
         }
         .contentMargins(.horizontal, 16, for: .scrollContent)
         .scrollIndicators(.hidden)
-        .padding(.top, 14)
+        .padding(.top, 2)
     }
 
+    /// The tense as a hero card: its French name, what it does, when to use it
+    /// and an example, on the indigo gradient.
     private func infoCard(_ tense: FrenchTense) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(tense.frenchName).scaledSerifDisplay(22, weight: .bold).foregroundStyle(Theme.indigo)
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(tense.frenchName).scaledSerifDisplay(28, weight: .bold).foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
-                Text(tense.detail).scaledFont(15).foregroundStyle(Theme.text)
+                Text(tense.detail).scaledFont(16).foregroundStyle(.white.opacity(0.92))
                     .fixedSize(horizontal: false, vertical: true)
             }
-            VStack(alignment: .leading, spacing: 3) {
-                Text("WHEN TO USE").scaledFont(10, weight: .bold).foregroundStyle(Theme.textSecondary).tracking(0.8)
-                Text(tense.usage).scaledFont(14).foregroundStyle(Theme.textSecondary)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("When to use").scaledFont(13, weight: .bold).foregroundStyle(.white.opacity(0.75))
+                Text(tense.usage).scaledFont(15).foregroundStyle(.white.opacity(0.9))
                     .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .combine)
             HStack(alignment: .top, spacing: 8) {
-                Image(systemName: "text.quote").scaledFont(13).foregroundStyle(Theme.indigo)
+                Image(systemName: "text.quote").scaledFont(13).foregroundStyle(.white.opacity(0.8))
                     .accessibilityHidden(true)
-                Text(tense.example).scaledFont(14, weight: .medium).italic().foregroundStyle(Theme.text)
+                Text(tense.example).scaledSerifDisplay(16, weight: .medium).italic().foregroundStyle(.white)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 4)
             }
-            .padding(12)
+            .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.indigo.opacity(0.06))
-            .clipShape(.rect(cornerRadius: Radius.chip))
+            .glassSurface(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
-        .padding(18)
+        .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.indigo.opacity(0.15), lineWidth: 0.5))
-        .softLift(radius: 14, y: 5, strength: 0.85)
+        .background(Theme.indigoGradient)
+        .clipShape(.rect(cornerRadius: TensesLayout.heroRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: TensesLayout.heroRadius, style: .continuous).stroke(.white.opacity(0.14), lineWidth: 1))
     }
 
     private func verbCard(_ verb: FrenchVerb, saved: [String: String]) -> some View {
@@ -215,27 +226,28 @@ struct TensesView: View {
         return VStack(alignment: .leading, spacing: 14) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(verb.infinitive).scaledSerifDisplay(19, weight: .bold).foregroundStyle(Theme.text)
+                    Text(verb.infinitive).scaledSerifDisplay(22, weight: .bold).foregroundStyle(Theme.text)
                         .accessibilityAddTraits(.isHeader)
                     Text(verb.meaning).scaledFont(13).foregroundStyle(Theme.textSecondary)
                 }
                 .accessibilityElement(children: .combine)
                 Spacer()
-                Pill(text: "-\(verb.group)", color: Theme.indigo)
+                Pill(text: "-\(verb.group)", color: indigoText)
             }
             if let conj {
                 VStack(spacing: 0) {
                     ForEach(Array(conj.forms().enumerated()), id: \.offset) { i, item in
                         HStack {
-                            Text(item.pronoun).scaledFont(14).foregroundStyle(Theme.textSecondary)
+                            Text(item.pronoun).scaledFont(15).foregroundStyle(Theme.textSecondary)
                                 .frame(width: 92 * columnScale, alignment: .leading)
-                            Text(item.form).scaledFont(15, weight: .semibold).foregroundStyle(Theme.text)
+                            Text(item.form).scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
                                 .fixedSize(horizontal: false, vertical: true)
                             Spacer()
                             Button { NaturalVoice.shared.speak(verbPhrase(pronoun: item.pronoun, form: item.form)) } label: {
-                                Image(systemName: "speaker.wave.2.fill").scaledFont(12).foregroundStyle(Theme.indigo)
-                                    .frame(width: 28 * Theme.chromeScale(typeScale), height: 28 * Theme.chromeScale(typeScale))
-                                    .background(Theme.indigo.opacity(0.1)).clipShape(.circle)
+                                Image(systemName: "speaker.wave.2.fill").scaledFont(12).foregroundStyle(indigoText)
+                                    .frame(width: TensesLayout.rowButtonSize * Theme.chromeScale(typeScale),
+                                           height: TensesLayout.rowButtonSize * Theme.chromeScale(typeScale))
+                                    .background(Theme.indigo.opacity(0.22)).clipShape(.circle)
                                     .minimumHitTarget()
                             }
                             .buttonStyle(.plain)
@@ -257,9 +269,8 @@ struct TensesView: View {
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-        .softLift(radius: 14, y: 5, strength: 0.85)
+        .clipShape(.rect(cornerRadius: TensesLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: TensesLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
     }
 
     /// Save-to-deck affordance (E25) for ONE conjugated form.
@@ -273,9 +284,10 @@ struct TensesView: View {
         } label: {
             Image(systemName: alreadySaved ? "checkmark.circle.fill" : "plus.circle")
                 .scaledFont(13)
-                .foregroundStyle(alreadySaved ? Theme.success : Theme.indigo)
-                .frame(width: 28 * Theme.chromeScale(typeScale), height: 28 * Theme.chromeScale(typeScale))
-                .background(alreadySaved ? Theme.successLight : Theme.indigo.opacity(0.1)).clipShape(.circle)
+                .foregroundStyle(alreadySaved ? Theme.successText : indigoText)
+                .frame(width: TensesLayout.rowButtonSize * Theme.chromeScale(typeScale),
+                       height: TensesLayout.rowButtonSize * Theme.chromeScale(typeScale))
+                .background(alreadySaved ? Theme.successLight : Theme.indigo.opacity(0.22)).clipShape(.circle)
                 .minimumHitTarget()
         }
         .buttonStyle(.plain)

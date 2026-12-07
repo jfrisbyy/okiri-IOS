@@ -2,10 +2,11 @@
 //  HomeGateTests.swift
 //  FluentFrenchIOSTests
 //
-//  Package D-home: the readiness gate as Home consumes it (D1/D5 — locked,
-//  bridge, unlocked, single-source unlock copy), foreground-only activity credit
-//  with the per-session cap (D9), and the Home copy rules (D12/D19: "Not placed"
-//  before placement, a zero streak is never celebrated, "Lesson 2 of 3 today").
+//  Package D-home: the readiness gate as Home consumes it (pass 2: every module
+//  open from day one; Reading's bridge is a content level, not a lock),
+//  foreground-only activity credit with the per-session cap (D9), and the Home
+//  copy rules (D12/D19: "Not placed" before placement, a zero streak is never
+//  celebrated; pass 2: no daily goal in any line).
 //
 
 import Foundation
@@ -31,23 +32,28 @@ struct HomeGateTests {
         return s
     }
 
-    // MARK: D1 — locked entry points carry the ONE unlock condition
+    // MARK: D1 → pass 2 — every module is open from day one
 
-    @Test func lockedReadingClosesEveryEntryPointWithTheFoundationCopy() {
+    /// The owner removed time-based unlocks: with nothing mastered and no minutes,
+    /// every entry point opens. Reading is matched to the level (the bridge's short
+    /// pieces), not locked, and nothing else carries an unlock condition.
+    @Test func aBeginnerCanOpenEveryModuleOnDayOne() {
         let s = EngineFixtures.store()   // nothing mastered → coverage 0
-        #expect(s.readiness(for: .reading) == .locked)
+        #expect(s.baseCoverage == 0)
+        #expect(s.readiness(for: .reading) == .foundation, "short pieces at the learner's level, never locked")
         for m in LearningModality.allCases {
-            #expect(!s.canOpen(m), "\(m) is closed while reading is locked")
-            #expect(s.unlockCondition(for: m) != nil)
+            #expect(s.canOpen(m), "\(m) opens on day one")
         }
-        #expect(s.unlockCondition(for: .reading) == "Unlocks as you build the basics — keep going with your Foundation lessons.")
-        #expect(s.unlockCondition(for: .listening) == "Unlocks after Reading — build the basics first.")
-        #expect(s.lockedChosenModalities == [.reading, .speaking, .listening], "default preferences, allCases order")
+        #expect(s.unlockCondition(for: .reading) == ReadinessCopy.bridgeCondition)
+        for m in [LearningModality.listening, .speaking, .watching] {
+            #expect(s.unlockCondition(for: m) == nil)
+        }
+        #expect(s.lockedChosenModalities.isEmpty)
     }
 
-    // MARK: D5 — the bridge opens Reading only
+    // MARK: D5 — the bridge is Reading at the learner's level
 
-    @Test func bridgeStateOpensReadingAndNothingElse() {
+    @Test func bridgeStateIsReadingAtTheLearnersLevel() {
         let s = store(coverage: config.readingBridge)
         #expect(s.baseCoverage >= config.readingBridge && s.baseCoverage < config.readingUnlock,
                 "precondition: coverage sits inside the bridge band")
@@ -56,8 +62,7 @@ struct HomeGateTests {
         #expect(s.canOpen(.reading), "Read opens in the bridge state (level-capped pieces)")
         #expect(s.unlockCondition(for: .reading) == ReadinessCopy.bridgeCondition)
         for m in [LearningModality.listening, .speaking, .watching] {
-            #expect(!s.canOpen(m))
-            #expect(s.unlockCondition(for: m) == "Unlocks after Reading — build the basics first.")
+            #expect(s.canOpen(m) && s.unlockCondition(for: m) == nil)
         }
     }
 
@@ -79,57 +84,45 @@ struct HomeGateTests {
         #expect(open.unlockCondition(for: .reading) == nil, "nothing left to explain once news is real")
     }
 
-    @Test func unlockedReadingOpensAndTheHigherBarShowsProgress() {
+    /// Reading minutes used to open Listening ("15 min of Reading unlocks
+    /// Listening"). Nothing is shut now, so minutes open nothing and no line asks
+    /// for them.
+    @Test func readingMinutesAreNoLongerABar() {
         let s = store(coverage: config.readingUnlock)
         #expect(s.readiness(for: .reading) == .unlocked)
         #expect(s.canOpen(.reading) && s.unlockCondition(for: .reading) == nil)
-
-        let bar = config.higherDemonstratedMinutes
-        #expect(s.unlockCondition(for: .listening) == "\(bar) min of Reading unlocks Listening.")
-        s.recordActivityMinutes(.reading, minutes: 8, now: now)
-        #expect(s.unlockCondition(for: .listening) == "8 of \(bar) min of Reading so far — \(bar - 8) more unlocks Listening.")
-        #expect(!s.canOpen(.listening))
-
-        s.recordActivityMinutes(.reading, minutes: bar - 8, now: now)
+        #expect(s.totalMinutes(.reading) == 0)
         #expect(s.canOpen(.listening) && s.unlockCondition(for: .listening) == nil)
-        #expect(s.lockedChosenModalities.isEmpty, "reading, listening, speaking all open")
+        s.recordActivityMinutes(.reading, minutes: 8, now: now)
+        #expect(s.canOpen(.listening) && s.unlockCondition(for: .listening) == nil)
+        #expect(s.lockedChosenModalities.isEmpty)
     }
 
-    @Test func governorHoldsTheGateWithItsOwnCopy() {
+    /// The governor still holds Reading's authentic pieces back (it reads the
+    /// bridge while consolidating), but it no longer holds any module shut.
+    @Test func governorHoldsReadingInTheBridgeButShutsNoModule() {
         let s = store(coverage: config.readingUnlock)
-        s.recordActivityMinutes(.reading, minutes: config.higherDemonstratedMinutes, now: now)
         s.checkInHistory = [false, false, false, false, true, true]
         #expect(s.isGovernorActive)
-        // Held one step below unlocked, never below what coverage already earned:
-        // reading falls back to the bridge, so the surface stays open.
         #expect(s.readiness(for: .reading) == .foundation, "never recorded open → held in the bridge")
         #expect(s.canOpen(.reading))
         #expect(s.unlockCondition(for: .reading) == ReadinessCopy.governorBridgeCondition)
-        #expect(s.isInFoundation, "Home still paces the day in lessons")
+        #expect(s.isInFoundation)
+        #expect(s.canOpen(.listening) && s.unlockCondition(for: .listening) == nil)
 
-        // Reading recorded open before the governor engaged stays open; listening
-        // (never opened) is held with the governor line, not the minutes line.
+        // Reading recorded open before the governor engaged stays open.
         s.unlockedModalities = [LearningModality.reading.rawValue]
-        #expect(s.canOpen(.reading))
-        #expect(s.unlockCondition(for: .reading) == nil)
-        #expect(!s.canOpen(.listening))
-        #expect(s.unlockCondition(for: .listening)
-                == "Review what you've learned before Listening opens — today's lessons focus on that.")
+        #expect(s.canOpen(.reading) && s.unlockCondition(for: .reading) == nil)
     }
 
-    /// A `.locked` Reading verdict can only ever come from coverage below the
-    /// bridge — the governor holds Reading at `.foundation`, never lower — so the
-    /// unlock note must not blame the governor and imply the basics are already
-    /// built (firstrun-4-4).
-    @Test func lockedReadingKeepsTheCoverageSentenceEvenUnderTheGovernor() {
+    /// Reading is never `.locked`, governor or not: below the bridge it is still
+    /// open at the learner's level.
+    @Test func readingIsNeverLockedEvenUnderTheGovernor() {
         let s = store(coverage: 0)
         s.checkInHistory = Array(repeating: false, count: Tuning.governorMinSamples)
         #expect(s.isGovernorActive)
-        #expect(s.readiness(for: .reading) == .locked, "the governor never locks reading; coverage did")
-        #expect(s.unlockCondition(for: .reading) == "Unlocks as you build the basics — keep going with your Foundation lessons.")
-        #expect(s.unlockCondition(for: .reading) != ReadinessCopy.governorCondition(for: .reading))
-        // The governor line is still the right one for a modality it really holds.
-        #expect(s.unlockCondition(for: .listening) == "Unlocks after Reading — build the basics first.")
+        #expect(s.readiness(for: .reading) == .foundation && s.canOpen(.reading))
+        #expect(s.unlockCondition(for: .listening) == nil)
     }
 
     /// A governed learner who is ALREADY reading in the bridge must not lose that
@@ -152,7 +145,7 @@ struct HomeGateTests {
         #expect(s.baseCoverage >= config.readingUnlock)
         #expect(s.readiness(for: .reading) == .foundation, "getting better never closes the bridge")
         #expect(s.canOpen(.reading), "the Read surface the learner had stays open")
-        #expect(!s.canOpen(.listening), "higher modalities have no bridge — still held")
+        #expect(s.canOpen(.listening), "pass 2: the governor holds no module")
 
         // Once the governor releases, the bridge becomes a real unlock.
         s.checkInHistory = []
@@ -160,40 +153,30 @@ struct HomeGateTests {
     }
 
     /// A learner at full base coverage whose Reading is held ONLY by the retention
-    /// governor must not be told to build the basics: they finished them, and Home
-    /// would be naming a task they cannot make progress on (firstrun-9-2).
-    @Test func governorHeldReadingGivesTheHigherModalitiesTheGovernorSentence() {
+    /// governor: the store still knows why (`isReadingHeldByGovernor`), but no
+    /// module carries a gate sentence and Home names no unlock (pass 2).
+    @Test func governorHeldReadingLeavesEveryOtherModuleOpen() {
         let s = store(coverage: config.readingUnlock)
         s.checkInHistory = [false, false, false, false, true, true]
         #expect(s.isGovernorActive)
         #expect(s.isReadingHeldByGovernor, "coverage cleared the bar — only the governor holds it")
         #expect(s.readiness(for: .reading) == .foundation && s.canOpen(.reading))
         for m in [LearningModality.watching, .speaking, .listening] {
-            #expect(s.unlockCondition(for: m) == ReadinessCopy.governorCondition(for: m))
-            #expect(s.unlockCondition(for: m) != "Unlocks after Reading — build the basics first.")
+            #expect(s.canOpen(m) && s.unlockCondition(for: m) == nil)
         }
-        // Home's one "Next unlock" line (UX-07): the skills are done, so it names
-        // the review that opens Reading, not a skill count to build.
-        #expect(s.homeSurfaces.nextUnlock == "Next unlock: the rest of Reading — review what you've learned to open it.")
-
-        // Release the governor and Reading is really open: the higher gates go back
-        // to the demonstrated-minutes sentence they actually depend on.
+        #expect(s.homeSurfaces.nextUnlock == nil)
         s.checkInHistory = []
-        #expect(!s.isReadingHeldByGovernor)
-        #expect(s.unlockCondition(for: .listening)
-                == "\(config.higherDemonstratedMinutes) min of Reading unlocks Listening.")
+        #expect(!s.isReadingHeldByGovernor && s.readiness(for: .reading) == .unlocked)
     }
 
-    /// The coverage bridge is the other reason Reading can be closed, and there the
-    /// basics really are unfinished — governor or not, the sentence stays.
-    @Test func coverageHeldReadingKeepsTheBuildTheBasicsSentence() {
+    /// The coverage bridge is the other reason Reading reads the bridge; then the
+    /// governor is not what holds it.
+    @Test func coverageHeldReadingIsNotBlamedOnTheGovernor() {
         let s = store(coverage: config.readingBridge)
         s.checkInHistory = [false, false, false, false, true, true]
         #expect(s.isGovernorActive)
         #expect(!s.isReadingHeldByGovernor, "coverage is below the unlock bar — coverage holds it")
-        #expect(s.unlockCondition(for: .listening) == "Unlocks after Reading — build the basics first.")
-        let (done, target) = s.foundationProgress()
-        #expect(s.homeSurfaces.nextUnlock == "Next unlock: the rest of Reading — \(done) of \(target) skills")
+        #expect(s.unlockCondition(for: .listening) == nil && s.homeSurfaces.nextUnlock == nil)
 
         // Reading recorded open is never "held by the governor" — nothing is holding it.
         s.unlockedModalities = [LearningModality.reading.rawValue]
@@ -285,34 +268,30 @@ struct HomeGateTests {
         #expect(noTarget.minutes == 0 && noTarget.carrySeconds == 12, "no target → no credit")
     }
 
-    /// firstrun-11-4: fifteen 20-second visits to Read (5 real minutes) used to be
-    /// credited 15 minutes and open Listening; they now credit the 5 minutes spent,
-    /// and only 15 real minutes open the higher modalities.
+    /// firstrun-11-4: short visits credit only the time really spent (floored, the
+    /// remainder carried). Pass 2: the minutes open nothing — Listening was open
+    /// all along.
     @Test func shortReadVisitsCreditOnlyTheTimeReallySpent() {
         let s = store(coverage: config.readingUnlock)
         s.preferences = UserPreferences(modalities: [.reading, .listening], timeBudget: .standard, daysPerWeekGoal: nil)
         s.refreshUnlocks(now: now)
         let bar = config.higherDemonstratedMinutes
         let visit = Tuning.minActivitySeconds
-        let visits = Int((Double(bar * 60) / visit).rounded(.up)) - 1   // just short of the real bar
+        #expect(s.canOpen(.listening), "open before any reading time")
         var credited = 0
         for _ in 0..<bar { credited += s.creditActivity(.reading, activeSeconds: visit, now: now) }
         #expect(credited == Int(Double(bar) * visit / 60), "\(bar) visits of \(Int(visit)) s are \(Int(Double(bar) * visit / 60)) real minutes")
         #expect(s.totalMinutes(.reading) == credited)
-        #expect(!s.canOpen(.listening), "the higher bar is real reading time, not a count of visits")
-
-        for _ in bar..<visits { s.creditActivity(.reading, activeSeconds: visit, now: now) }
-        #expect(s.totalMinutes(.reading) == bar - 1 && !s.canOpen(.listening))
-        s.creditActivity(.reading, activeSeconds: visit, now: now)
-        #expect(s.totalMinutes(.reading) == bar, "\(bar) real minutes in short visits do meet the bar")
         #expect(s.canOpen(.listening))
     }
 
-    @Test func storeCapsOneSessionAtThePlanTargetTimesTheMultiplier() {
+    /// One session is capped at its target × the multiplier. With no daily goals
+    /// the target is the learner's time budget.
+    @Test func storeCapsOneSessionAtTheBudgetTimesTheMultiplier() {
         let s = store(coverage: config.readingUnlock)
         s.preferences = UserPreferences(modalities: [.reading], timeBudget: .standard, daysPerWeekGoal: nil)
-        let plan = s.todaysPlan(now: now)
-        let target = plan.minuteItems.first { $0.modality == .reading }!.target
+        let target = TimeBudget.standard.minutes
+        #expect(s.todaysPlan(now: now).minuteItems.isEmpty, "no minute targets")
         #expect(s.planTargetMinutes(for: .reading, now: now) == target)
         let cap = ActivityCredit.capMinutes(planTargetMinutes: target)
         #expect(cap == Int((Double(target) * Tuning.activityCreditCapMultiplier).rounded(.up)))
@@ -332,69 +311,11 @@ struct HomeGateTests {
         let s = store(coverage: config.readingUnlock)
         s.preferences = UserPreferences(modalities: [.reading], timeBudget: .light, daysPerWeekGoal: nil)
         s.recordActivityMinutes(.reading, minutes: config.higherDemonstratedMinutes, now: now)
-        #expect(s.canOpen(.watching), "minutes opened the higher modalities")
+        #expect(s.canOpen(.watching), "open from day one (pass 2)")
         // Watching is open but not in the plan: the budget is its target.
         #expect(s.planTargetMinutes(for: .watching, now: now) == TimeBudget.light.minutes)
         let cap = ActivityCredit.capMinutes(planTargetMinutes: TimeBudget.light.minutes)
         #expect(s.creditActivity(.watching, activeSeconds: 7200, now: now) == cap)
-    }
-
-    @Test func unlockItemIsTheTargetForTheReadingSession() {
-        let s = store(coverage: config.readingUnlock)
-        s.preferences = UserPreferences(modalities: [.listening], timeBudget: .standard, daysPerWeekGoal: nil)
-        let plan = s.todaysPlan(now: now)
-        #expect(plan.unlockItem?.modality == .reading)
-        #expect(s.planTargetMinutes(for: .reading, now: now) == config.higherDemonstratedMinutes)
-    }
-
-    @Test func meetingTheUnlockItemReplansTheDayAtOnce() {
-        let s = store(coverage: config.readingUnlock)
-        s.preferences = UserPreferences(modalities: [.listening], timeBudget: .standard, daysPerWeekGoal: nil)
-        let bar = config.higherDemonstratedMinutes
-        #expect(s.todaysPlan(now: now).unlockItem == .unlock(via: .reading, minutes: bar))
-
-        // Short of the bar the plan of record keeps its unlock item.
-        #expect(s.creditActivity(.reading, activeSeconds: TimeInterval((bar - 1) * 60), now: now) == bar - 1)
-        #expect(s.dailyPlanOfRecord?.unlockItem != nil)
-        #expect(!s.unlockedModalities.contains(LearningModality.listening.rawValue))
-
-        // The session that crosses it re-plans the day: the unlock row is gone, the
-        // chosen activity has its minutes row, and the open modality is recorded.
-        #expect(s.creditActivity(.reading, activeSeconds: 60, now: now) == 1)
-        #expect(s.totalMinutes(.reading) == bar)
-        #expect(s.dailyPlanOfRecord?.unlockItem == nil)
-        #expect(s.dailyPlanOfRecord?.minuteItems.map { $0.modality } == [.listening])
-        #expect(s.unlockedModalities.contains(LearningModality.listening.rawValue))
-        #expect(s.lockedChosenModalities.isEmpty)
-    }
-
-    /// Round 8 (firstrun-8-4): crossing the demonstrated-minutes bar opens the gate
-    /// at the moment it is crossed even when the day's plan carries no `.unlock`
-    /// row — the common shape once Reading is itself one of the chosen activities
-    /// (a lessons spine + a Reading minutes row, with Listening only a locked row).
-    @Test func crossingTheMinutesBarOpensTheGateWithNoUnlockItemInThePlan() {
-        let s = store(coverage: config.readingUnlock)
-        s.preferences = UserPreferences(modalities: [.reading, .listening], timeBudget: .standard,
-                                        daysPerWeekGoal: nil)
-        s.refreshUnlocks(now: now)   // reading recorded open, as a lesson end does
-        #expect(s.unlockedModalities == [LearningModality.reading.rawValue])
-
-        let plan = s.todaysPlan(now: now)
-        #expect(plan.unlockItem == nil, "reading is chosen and open, so the day is a minutes row, not an unlock row")
-        #expect(plan.minuteItems.contains { $0.modality == .reading })
-        #expect(s.lockedChosenModalities == [.listening], "the promise is a locked row, not a plan item")
-
-        let bar = config.higherDemonstratedMinutes
-        s.recordActivityMinutes(.reading, minutes: bar - 1, now: now)
-        #expect(!s.unlockedModalities.contains(LearningModality.listening.rawValue))
-
-        // The session that crosses the bar records the unlock and re-plans the day,
-        // so Listening becomes an activity of today's plan right away.
-        #expect(s.creditActivity(.reading, activeSeconds: 60, now: now) == 1)
-        #expect(s.totalMinutes(.reading) == bar)
-        #expect(s.unlockedModalities.contains(LearningModality.listening.rawValue))
-        #expect(s.lockedChosenModalities.isEmpty)
-        #expect(s.dailyPlanOfRecord?.minuteItems.contains { $0.modality == .listening } == true)
     }
 
     /// …and an ordinary session that opens nothing leaves the plan of record alone.
@@ -521,92 +442,50 @@ struct HomeGateTests {
         #expect(spoken == "0 to learn, 0 mastered")
     }
 
-    @Test func subtitleNeverCelebratesAZeroStreak() {
-        let target = Tuning.foundationLessonsPerDay
-        let zero = HomeCopy.subtitle(streak: 0, dueNow: 0, lessonsToday: 0, lessonTarget: target, placed: true)
+    /// Pass 2: no daily goals. The greeting reads the streak honestly, never counts
+    /// lessons against a target and never calls the day "done".
+    @Test func subtitleNeverCelebratesAZeroStreakAndNeverCallsTheDayDone() {
+        let zero = HomeCopy.subtitle(streak: 0, dueNow: 0, lessonsToday: 0, placed: true)
         #expect(zero == "No streak yet — one lesson starts it.")
         #expect(!zero.contains("0-day") && !zero.lowercased().contains("amazing"))
-        #expect(HomeCopy.subtitle(streak: 0, dueNow: 4, lessonsToday: 0, lessonTarget: target, placed: true)
-                == "4 due now — a short lesson clears them.")
-        // More due than one lesson holds → the day's lessons, not "a short lesson"
-        // (the Foundation card right below reads "Lesson 1 of 3 today").
-        #expect(HomeCopy.subtitle(streak: 0, dueNow: Tuning.lessonSize, lessonsToday: 0, lessonTarget: target, placed: true)
-                == "\(Tuning.lessonSize) due now — a short lesson clears them.")
-        #expect(HomeCopy.subtitle(streak: 0, dueNow: Tuning.lessonSize + 1, lessonsToday: 0, lessonTarget: target, placed: true)
-                == "\(Tuning.lessonSize + 1) due now — today's lessons work through them.")
-        #expect(!HomeCopy.subtitle(streak: 0, dueNow: 24, lessonsToday: 0, lessonTarget: target, placed: true)
-                .contains("a short lesson clears"))
-        #expect(HomeCopy.subtitle(streak: 0, dueNow: 4, lessonsToday: 1, lessonTarget: target, placed: true)
+        #expect(HomeCopy.subtitle(streak: 0, dueNow: 4, lessonsToday: 0, placed: true)
+                == "4 due now — a few minutes of review keeps them fresh.")
+        #expect(HomeCopy.subtitle(streak: 0, dueNow: 4, lessonsToday: 1, placed: true)
                 == "Good start today — tomorrow makes it a streak.")
-        #expect(HomeCopy.subtitle(streak: 0, dueNow: 9, lessonsToday: 0, lessonTarget: target, placed: false)
+        #expect(HomeCopy.subtitle(streak: 0, dueNow: 9, lessonsToday: 0, placed: false)
                 == "Take the short placement to start your plan.")
-        #expect(HomeCopy.subtitle(streak: 1, dueNow: 0, lessonsToday: 0, lessonTarget: target, placed: true)
-                == "Day 1 — a lesson today keeps it going.")
-        #expect(HomeCopy.subtitle(streak: 2, dueNow: 0, lessonsToday: 2, lessonTarget: 2, placed: true)
-                == "Day 2 done — see you tomorrow.")
-        #expect(HomeCopy.subtitle(streak: Tuning.streakMomentumDays, dueNow: 0, lessonsToday: 0, lessonTarget: target, placed: true)
+        #expect(HomeCopy.subtitle(streak: 1, dueNow: 0, lessonsToday: 0, placed: true)
+                == "Day 1 — a lesson or a review today keeps it going.")
+        #expect(HomeCopy.subtitle(streak: Tuning.streakMomentumDays, dueNow: 0, lessonsToday: 0, placed: true)
                 == "\(Tuning.streakMomentumDays) days in a row — nice momentum.")
-        #expect(HomeCopy.subtitle(streak: Tuning.streakStrongDays, dueNow: 0, lessonsToday: 0, lessonTarget: target, placed: true)
+        #expect(HomeCopy.subtitle(streak: Tuning.streakStrongDays, dueNow: 0, lessonsToday: 0, placed: true)
                 == "\(Tuning.streakStrongDays)-day streak — keep it going!")
+        // However many lessons, whatever an old caller passes as the target: never "done".
+        for lessons in 0...(Tuning.foundationLessonsPerDay + 2) {
+            for streak in [0, 1, 2] {
+                let line = HomeCopy.subtitle(streak: streak, dueNow: 3, lessonsToday: lessons,
+                                             lessonTarget: Tuning.foundationLessonsPerDay, placed: true)
+                #expect(!line.contains("done") && !line.contains("tomorrow.") && !line.contains("to go"),
+                        "\(line)")
+            }
+        }
+        #expect(HomeCopy.subtitle(streak: 2, dueNow: 0, lessonsToday: 2, placed: true) == "Day 2 — nice work today.")
+        #expect(HomeCopy.stillDue(1) == " — 1 still due if you want more.")
+        #expect(!HomeCopy.stillDue(0).contains("tomorrow"))
     }
 
-    /// Round 6 (firstrun-6-2): the greeting may not wave the learner off after one
-    /// of the day's three lessons while the Foundation card below still reads
-    /// "Lesson 2 of 3 today". The two lines read the SAME target.
-    @Test func subtitleOnlyCallsTheDayDoneWhenTheDaysLessonsAreDone() {
-        let target = Tuning.foundationLessonsPerDay
-        #expect(target > 1, "the contradiction only exists with a multi-lesson day")
-
-        // Day one, first lesson of three: a correct answer already makes the streak 1.
-        let afterOne = HomeCopy.subtitle(streak: 1, dueNow: 20, lessonsToday: 1, lessonTarget: target, placed: true)
-        #expect(!afterOne.contains("see you tomorrow"))
-        #expect(afterOne == "Day 1 — \(HomeCopy.lessonsLeft(target - 1)) to go today.")
-        #expect(HomeCopy.lessonPace(done: 1, target: target) == "Lesson 2 of \(target) today")
-
-        // The last one left reads singular.
-        #expect(HomeCopy.subtitle(streak: 1, dueNow: 6, lessonsToday: target - 1, lessonTarget: target, placed: true)
-                == "Day 1 — 1 more lesson to go today.")
-
-        // All three done → the day really is over.
-        #expect(HomeCopy.subtitle(streak: 1, dueNow: 0, lessonsToday: target, lessonTarget: target, placed: true)
-                == "Day 1 done — see you tomorrow.")
-        // More than the target (extra practice) still reads done.
-        #expect(Tuning.streakMomentumDays > 2, "streak 2 is still in the day-N branch")
-        #expect(HomeCopy.subtitle(streak: 2, dueNow: 0, lessonsToday: target + 2, lessonTarget: target, placed: true)
-                == "Day 2 done — see you tomorrow.")
-        // A nonsense target never divides by zero or promises negative lessons.
-        #expect(HomeCopy.subtitle(streak: 1, dueNow: 0, lessonsToday: 1, lessonTarget: 0, placed: true)
-                == "Day 1 done — see you tomorrow.")
-        #expect(HomeCopy.lessonsLeft(0) == "1 more lesson" && HomeCopy.lessonsLeft(2) == "2 more lessons")
-    }
-
-    /// Round 8 (firstrun-8-3): the day's lessons being done is not the queue being
-    /// empty. The staggered Foundation seed and every rescheduled miss leave cards
-    /// due on the same screen, so "see you tomorrow" may not sit above a "N due
-    /// now" chip.
-    @Test func subtitleNamesWhatIsStillDueWhenTheDayIsDone() {
-        let target = Tuning.foundationLessonsPerDay
-
-        // Day one: three lessons of `Tuning.lessonSize` cannot clear a ~24-item seed.
-        let dayOne = HomeCopy.subtitle(streak: 1, dueNow: 5, lessonsToday: target,
-                                       lessonTarget: target, placed: true)
-        #expect(dayOne == "Day 1 done — 5 still due if you want more.")
-        #expect(!dayOne.contains("see you tomorrow"), "not while cards are due on the same screen")
-
-        // Streak-less learner who finished the day's lessons: same rule, and the
-        // "tomorrow makes it a streak" nudge survives when nothing is left.
-        #expect(HomeCopy.subtitle(streak: 0, dueNow: 3, lessonsToday: target,
-                                  lessonTarget: target, placed: true)
-                == "Today's lessons are done — 3 still due if you want more.")
-        #expect(HomeCopy.subtitle(streak: 0, dueNow: 0, lessonsToday: target,
-                                  lessonTarget: target, placed: true)
-                == "Today's lessons are done — tomorrow makes it a streak.")
-
-        // An empty queue is the only case that really is "see you tomorrow".
-        #expect(HomeCopy.subtitle(streak: 1, dueNow: 0, lessonsToday: target,
-                                  lessonTarget: target, placed: true)
-                == "Day 1 done — see you tomorrow.")
-        #expect(HomeCopy.stillDue(0) == " — see you tomorrow." && HomeCopy.stillDue(1) == " — 1 still due if you want more.")
+    @Test func theLessonLinesNameNoGoal() {
+        #expect(HomeCopy.planRationale == "No daily targets — learn at your own pace.")
+        #expect(HomeCopy.lessonPace(done: 0) == "Your next lesson is ready")
+        #expect(HomeCopy.lessonPace(done: 1, target: 3) == "1 lesson today — keep going whenever you like.")
+        #expect(HomeCopy.lessonPace(done: 4, target: 3) == "4 lessons today — keep going whenever you like.")
+        #expect(HomeCopy.lessonDayLine(lessonsToday: 1, counted: true) == "First lesson today — done")
+        #expect(HomeCopy.lessonDayLine(lessonsToday: 3, counted: true) == "3 lessons today")
+        #expect(HomeCopy.lessonDayLine(lessonsToday: 0, counted: false) == "Progress saved")
+        for n in 0...5 {
+            #expect(!HomeCopy.lessonPace(done: n, target: 3).contains(" of "))
+            #expect(!HomeCopy.lessonDayLine(lessonsToday: n, counted: true).contains(" of "))
+        }
     }
 
     @Test func kiriMoodComesFromRealData() {
@@ -618,11 +497,7 @@ struct HomeGateTests {
         #expect(Tuning.kiriCelebrationStreak >= 1 && Tuning.kiriHappyStreak >= 1, "never celebrate a zero streak")
     }
 
-    @Test func lessonPaceReadsLessonNOfM() {
-        #expect(HomeCopy.lessonPace(done: 0, target: 3) == "Lesson 1 of 3 today")
-        #expect(HomeCopy.lessonPace(done: 1, target: 3) == "Lesson 2 of 3 today")
-        #expect(HomeCopy.lessonPace(done: 3, target: 3) == "All 3 lessons done today — extra practice is welcome.")
-        #expect(HomeCopy.lessonPace(done: 2, target: 1) == "Today's lesson is done — extra practice is welcome.")
+    @Test func reviewAndCaptureLabels() {
         #expect(HomeCopy.gapsToReview(1, practised: 1) == "1 to review")
         #expect(HomeCopy.gapsToReview(3, practised: 3) == "3 to review")
         #expect(HomeCopy.captured(1) == "Saved 1 thing you didn't know")

@@ -2,13 +2,23 @@
 //  ContentView.swift
 //  FluentFrenchIOS
 //
-//  Auth gate + cloud-sync coordinator. Nothing opens until the learner is signed
-//  in; once they are, their progress is reconciled with the cloud BEFORE any
-//  screen that reads it (RootView, onboarding) appears — or, when the device
-//  already holds their record, until the launch budget runs out and the
-//  reconcile finishes in the background (UX-09, decided in CloudSync) — and
-//  continuously backed up as they use the app. Also owns the app lifecycle
-//  hooks: flush + upload on background, reconcile again on foreground.
+//  The app's root and cloud-sync coordinator.
+//
+//  Redesign pass 2 made the app guest-first: a first launch picks the two
+//  languages and opens the app on this device with no account (`AppEntry`
+//  decides every root screen; this view gathers the inputs and renders the
+//  route). A guest never syncs — nothing is uploaded and no reconcile runs —
+//  and is asked for an account the first time they save something
+//  (`RootView`), or signs in from Profile.
+//
+//  Once an account is signed in, its progress is reconciled with the cloud
+//  BEFORE any screen that reads it appears — or, when the device already holds
+//  their record (a guest's record migrating up at first sign-in included), until
+//  the launch budget runs out and the reconcile finishes in the background
+//  (UX-09, decided in CloudSync) — and continuously backed up as they use the
+//  app. A learner who has not placed is then offered the placement choice. This
+//  view also owns the app lifecycle hooks: flush + upload on background,
+//  reconcile again on foreground (signed in only).
 //
 
 import SwiftUI
@@ -17,6 +27,7 @@ struct ContentView: View {
     @Environment(AuthManager.self) private var auth
     @Environment(AppStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var cloud = CloudSync()
     /// Tracks whether a session was live, so we only act on a real sign-out —
     /// never on the first-launch (pre-login) screen, which must keep any existing
@@ -30,47 +41,104 @@ struct ContentView: View {
     /// `AppStore.beginSession` would make is held until the learner chooses
     /// (store-10-2). Holds the id of the account that just signed in.
     @State private var pendingAccountSwitch: String?
+    /// The account the placement choice is on screen for: a reconcile that starts
+    /// mid-choice does not pull the app in underneath the learner (UX-14).
+    @State private var placementChoiceShownFor: String?
 
     var body: some View {
-        Group {
-            if auth.isLoading {
-                LaunchLoadingView()
-            } else if let user = auth.user {
-                signedIn(user)
-            } else if sessionEnded {
-                SessionEndedView { sessionEnded = false }
+        routeView
+            .animation(Theme.motion(.easeInOut(duration: 0.25), reduceMotion: reduceMotion), value: route)
+            .environment(cloud)
+            .task(id: auth.user?.id) {
+                await reconcileForCurrentUser()
+            }
+            .onAppear {
+                auth.beforeSignOut = { [cloud, store] in
+                    store.flush()
+                    return await cloud.pushForSignOut(store: store)
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                handleScenePhase(phase)
+            }
+            .onChange(of: store.isLessonInProgress) { _, inLesson in
+                // A reconcile skipped because a lesson was running happens now.
+                if !inLesson { reconcileOnForegroundIfDue() }
+            }
+            .onChange(of: route, initial: true) { _, newRoute in
+                if newRoute == .placementChoice { placementChoiceShownFor = auth.user?.id }
+            }
+    }
+
+    // MARK: - Route
+
+    /// Everything `AppEntry` decides the root from.
+    private var entryState: AppEntryState {
+        let uid = auth.user?.id
+        return AppEntryState(
+            isRestoringSession: auth.isLoading,
+            signedInUserId: uid,
+            sessionEnded: sessionEnded,
+            pendingAccountSwitchUserId: pendingAccountSwitch,
+            hasLoadError: store.loadError != nil,
+            launchGate: uid.map { cloud.launchGate(for: $0) } ?? .ready,
+            isGuest: store.isGuest,
+            hasChosenLanguages: store.hasChosenLanguages,
+            needsPlacementChoice: store.needsPlacementChoice,
+            isReconciling: cloud.isReconciling,
+            placementChoiceShownForUserId: placementChoiceShownFor
+        )
+    }
+
+    private var route: AppEntryRoute { AppEntry.route(for: entryState) }
+
+    @ViewBuilder
+    private var routeView: some View {
+        switch route {
+        case .launching:
+            LaunchLoadingView()
+        case .sessionEnded:
+            SessionEndedView { sessionEnded = false }
+        case .signIn:
+            WelcomeView()
+        case .chooseLanguages:
+            LanguagePickView(offersSignIn: AppEntry.languagePickOffersSignIn(entryState))
+        case .guestRecovery:
+            GuestRecoveryView()
+        case .accountSwitch, .localDataRecovery, .launchGate:
+            if let user = auth.user {
+                accountScreen(route, user: user)
             } else {
-                WelcomeView()
+                LaunchLoadingView()
             }
-        }
-        .environment(cloud)
-        .task(id: auth.user?.id) {
-            await reconcileForCurrentUser()
-        }
-        .onAppear {
-            auth.beforeSignOut = { [cloud, store] in
-                store.flush()
-                return await cloud.pushForSignOut(store: store)
-            }
-        }
-        .onChange(of: scenePhase) { _, phase in
-            handleScenePhase(phase)
-        }
-        .onChange(of: store.isLessonInProgress) { _, inLesson in
-            // A reconcile skipped because a lesson was running happens now.
-            if !inLesson { reconcileOnForegroundIfDue() }
+        case .placementChoice:
+            PlacementChoiceView()
+        case .app:
+            app
         }
     }
 
-    /// Signed-in gate: corrupt local data → recovery; otherwise whatever
-    /// `CloudSync.launchGate` decides — loading (with "Continue offline" once the
-    /// wait runs long), the retry screen when the account is unreachable with
-    /// nothing local, or the app.
+    /// The app, for a guest or a signed-in learner.
+    private var app: some View {
+        RootView()
+            .safeAreaInset(edge: .top, spacing: 0) {
+                // A low-stakes blob (preferences / practice history) could not be
+                // read: the app runs on defaults for it and says so, rather than
+                // blocking the learner behind a cloud restore (store-1-5).
+                if let notice = store.loadNoticeMessage {
+                    LoadNoticeBanner(message: notice) { store.acknowledgeLoadNotices() }
+                }
+            }
+    }
+
+    /// The signed-in screens ahead of the app: the account-switch question,
+    /// corrupt local data → recovery, and whatever `CloudSync.launchGate` decides
+    /// — loading (with "Continue offline" once the wait runs long), or the retry
+    /// screen when the account is unreachable with nothing local.
     @ViewBuilder
-    private func signedIn(_ user: AuthManager.AppUser) -> some View {
-        if pendingAccountSwitch == user.id {
-            // Asked before anything else: whose record this device holds decides
-            // what every later screen reads (store-10-2).
+    private func accountScreen(_ route: AppEntryRoute, user: AuthManager.AppUser) -> some View {
+        switch route {
+        case .accountSwitch:
             AccountSwitchView(
                 signedInAs: user.email ?? user.name,
                 eraseAndContinue: {
@@ -78,7 +146,7 @@ struct ContentView: View {
                     await startSession(userId: user.id)
                 }
             )
-        } else if store.loadError != nil {
+        case .localDataRecovery:
             LocalDataRecoveryView(
                 restore: { discardUnreadableCopy in
                     await cloud.restoreFromAccount(
@@ -91,36 +159,23 @@ struct ContentView: View {
                     await cloud.continueWithLocalCopy(store: store, userId: user.id)
                 }
             )
-        } else {
-            switch cloud.launchGate(for: user.id) {
-            case .loading:
-                LaunchLoadingView()
-            case .stillSyncing:
-                LaunchLoadingView(continueOffline: {
-                    cloud.continueOfflineAtLaunch(store: store, userId: user.id)
-                })
-            case .accountUnreachable:
-                // An offline read on an empty device offers the same "Continue
-                // offline" as a slow one (store-11-5).
-                AccountUnreachableView(
-                    message: syncFailureMessage,
-                    continueOffline: cloud.offersOfflineContinue
-                        ? { cloud.continueOfflineAtLaunch(store: store, userId: user.id) }
-                        : nil
-                ) {
-                    await cloud.reconcileAtLaunch(store: store, userId: user.id)
-                }
-            case .ready:
-                RootView()
-                    .safeAreaInset(edge: .top, spacing: 0) {
-                        // A low-stakes blob (preferences / practice history) could not
-                        // be read: the app runs on defaults for it and says so, rather
-                        // than blocking the learner behind a cloud restore (store-1-5).
-                        if let notice = store.loadNoticeMessage {
-                            LoadNoticeBanner(message: notice) { store.acknowledgeLoadNotices() }
-                        }
-                    }
+        case .launchGate(.stillSyncing):
+            LaunchLoadingView(continueOffline: {
+                cloud.continueOfflineAtLaunch(store: store, userId: user.id)
+            })
+        case .launchGate(.accountUnreachable):
+            // An offline read on an empty device offers the same "Continue
+            // offline" as a slow one (store-11-5).
+            AccountUnreachableView(
+                message: syncFailureMessage,
+                continueOffline: cloud.offersOfflineContinue
+                    ? { cloud.continueOfflineAtLaunch(store: store, userId: user.id) }
+                    : nil
+            ) {
+                await cloud.reconcileAtLaunch(store: store, userId: user.id)
             }
+        default:
+            LaunchLoadingView()
         }
     }
 
@@ -230,7 +285,7 @@ struct LaunchLoadingView: View {
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            AuraBackground()
             VStack(spacing: 18) {
                 VStack(spacing: 18) {
                     ZStack {
@@ -259,12 +314,8 @@ struct LaunchLoadingView: View {
                         continueOffline()
                     } label: {
                         Text("Continue offline")
-                            .scaledFont(15, weight: .medium)
-                            .frame(minHeight: Theme.minimumHitTarget)
-                            .padding(.horizontal, 20)
                     }
-                    .buttonStyle(.bordered)
-                    .tint(Theme.primary)
+                    .buttonStyle(.okiriGlass)
                     .accessibilityHint("Opens the app without waiting for your account")
                 }
             }
@@ -306,7 +357,7 @@ struct LocalDataRecoveryView: View {
             if lastAttemptFailed {
                 Text(failureMessage)
                     .scaledFont(14)
-                    .foregroundStyle(Theme.error)
+                    .foregroundStyle(Theme.errorText)
                     .multilineTextAlignment(.center)
                     .padding(.bottom, 4)
             }
@@ -320,10 +371,8 @@ struct LocalDataRecoveryView: View {
                 }
                 .scaledFont(16, weight: .semibold)
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: 52)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.primary)
+            .buttonStyle(.okiriPrimary)
             .disabled(isBusy)
             .accessibilityHint("Replaces the unreadable copy on this device with your account backup")
 
@@ -333,10 +382,8 @@ struct LocalDataRecoveryView: View {
                 Text("Restore, but keep the unreadable copy")
                     .scaledFont(15, weight: .medium)
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: Theme.minimumHitTarget)
             }
-            .buttonStyle(.bordered)
-            .tint(Theme.textSecondary)
+            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
             .disabled(isBusy)
             .accessibilityHint("Restores from your account and keeps the unreadable copy on this device for support")
 
@@ -349,10 +396,8 @@ struct LocalDataRecoveryView: View {
                 }
                 .scaledFont(15, weight: .medium)
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: Theme.minimumHitTarget)
             }
-            .buttonStyle(.bordered)
-            .tint(Theme.textSecondary)
+            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
             .disabled(isBusy)
             .accessibilityHint("Carries on with the part that was readable. Nothing is uploaded, and your account backup replaces this copy as soon as it can be reached.")
 
@@ -425,10 +470,8 @@ struct SessionEndedView: View {
                 Text("Sign back in")
                     .scaledFont(16, weight: .semibold)
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: 52)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.primary)
+            .buttonStyle(.okiriPrimary)
         }
     }
 }
@@ -465,10 +508,8 @@ struct AccountSwitchView: View {
                 Text("Sign out")
                     .scaledFont(16, weight: .semibold)
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: 52)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.primary)
+            .buttonStyle(.okiriPrimary)
             .disabled(isBusy)
             .accessibilityHint("Keeps the progress on this device so you can sign back in with the account it belongs to")
 
@@ -481,10 +522,8 @@ struct AccountSwitchView: View {
                 }
                 .scaledFont(15, weight: .medium)
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: Theme.minimumHitTarget)
             }
-            .buttonStyle(.bordered)
-            .tint(Theme.textSecondary)
+            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
             .disabled(isBusy)
             .accessibilityHint("Erases the progress on this device that hasn't been backed up. Asks you to confirm first.")
         }
@@ -536,9 +575,9 @@ struct LoadNoticeBanner: View {
         }
         .padding(.leading, 14)
         .padding(.vertical, 10)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .glassSurface(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .stroke(Theme.warning.opacity(0.4), lineWidth: 1)
         )
         .padding(.horizontal, 16)
@@ -579,10 +618,8 @@ struct AccountUnreachableView: View {
                 }
                 .scaledFont(16, weight: .semibold)
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: 52)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.primary)
+            .buttonStyle(.okiriPrimary)
             .disabled(isRetrying)
             .accessibilityHint("Tries to load your progress from your account again")
 
@@ -593,10 +630,8 @@ struct AccountUnreachableView: View {
                     Text("Continue offline")
                         .scaledFont(15, weight: .medium)
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: Theme.minimumHitTarget)
                 }
-                .buttonStyle(.bordered)
-                .tint(Theme.primary)
+                .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
                 .disabled(isRetrying)
                 .accessibilityHint("Opens the app without waiting for your account")
             }
@@ -611,6 +646,47 @@ struct AccountUnreachableView: View {
     }
 }
 
+/// A GUEST's on-device record could not be read (redesign pass 2). There is no
+/// account to restore from unless the progress was backed up before a sign-out,
+/// so the ways forward are to carry on with the part that could be read (the
+/// unreadable copy stays on the device, as on the signed-in recovery screen) or
+/// to sign in, which leads to that screen's restore. Never a dead end.
+struct GuestRecoveryView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(AuthManager.self) private var auth
+    @State private var showSignIn = false
+
+    var body: some View {
+        StatusScreen(
+            icon: "exclamationmark.triangle.fill",
+            tint: Theme.warning,
+            title: OnboardingCopy.guestRecoveryTitle,
+            message: OnboardingCopy.guestRecoveryMessage
+        ) {
+            Button {
+                store.acknowledgeLoadError(discard: false)
+            } label: {
+                Text("Continue on this device")
+            }
+            .buttonStyle(.okiriPrimary)
+            .accessibilityHint("Carries on with the part that could be read and keeps the unreadable copy on this device")
+
+            Button {
+                showSignIn = true
+            } label: {
+                Text("Sign in to restore")
+            }
+            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
+            .accessibilityHint("Sign in to restore progress backed up to your account")
+        }
+        .sheet(isPresented: $showSignIn) {
+            AccountPromptSheet(ask: .signIn)
+                .environment(auth)
+                .presentationDragIndicator(.visible)
+        }
+    }
+}
+
 /// Shared layout for the full-screen status states above.
 private struct StatusScreen<Actions: View>: View {
     let icon: String
@@ -621,7 +697,7 @@ private struct StatusScreen<Actions: View>: View {
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            AuraBackground()
             VStack(spacing: 0) {
                 Spacer()
                 Image(systemName: icon)
@@ -629,7 +705,8 @@ private struct StatusScreen<Actions: View>: View {
                     .foregroundStyle(tint)
                     .accessibilityHidden(true)
                 Text(title)
-                    .scaledFont(22, weight: .bold)
+                    .scaledFont(26, weight: .heavy)
+                    .tracking(-0.3)
                     .foregroundStyle(Theme.text)
                     .multilineTextAlignment(.center)
                     .padding(.top, 18)

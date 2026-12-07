@@ -5,10 +5,15 @@
 //  Visual weakness map: learning gaps broken down by category with retention
 //  health and counts. Tapping a category launches a focused lesson on it.
 //  Counts read learner-visible gaps only (probes excluded, A13); the due number
-//  is `store.dueNow` (D13); an empty category explains itself (C23).
+//  is `store.dueNow` (D13); an empty category explains itself (C23). Since the
+//  redesign it sits on the aura with a glass overview and per-category covers.
 //
 
 import SwiftUI
+
+private enum Layout {
+    static let cardRadius: CGFloat = 24
+}
 
 struct GapsView: View {
     @Environment(\.dismiss) private var dismiss
@@ -71,7 +76,7 @@ struct GapsView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .background(Theme.background)
+        .background(AuraBackground())
         .ignoresSafeArea(edges: .top)
         .fullScreenCover(item: $scopedLesson) { lesson in
             LessonView(gaps: lesson.gaps, assembled: lesson)
@@ -118,18 +123,15 @@ struct GapsView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-        .softLift(radius: 14, y: 5, strength: 0.85)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
     }
 
     private func overviewStat(value: String, label: String, tint: Color, icon: String) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: icon).scaledFont(15).foregroundStyle(tint).accessibilityHidden(true)
-            Text(value).scaledFont(20, weight: .heavy).foregroundStyle(Theme.text)
+            Image(systemName: icon).scaledFont(16).foregroundStyle(tint).accessibilityHidden(true)
+            Text(value).scaledFont(26, weight: .heavy).foregroundStyle(Theme.text)
                 .minimumScaleFactor(0.6).lineLimit(1)
-            Text(label).font(.caption2).foregroundStyle(Theme.textSecondary)
+            Text(label).scaledFont(12, weight: .medium).foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -174,15 +176,15 @@ struct GapsView: View {
         } label: {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
-                    Image(systemName: icon(stat.category)).scaledFont(18).foregroundStyle(stat.category.color)
-                        .frame(width: Theme.minimumHitTarget * typeScale, height: Theme.minimumHitTarget * typeScale)
-                        .background(stat.category.color.opacity(0.1)).clipShape(.rect(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(stat.category.color.opacity(0.16), lineWidth: 0.5))
+                    Image(systemName: icon(stat.category)).scaledFont(18).foregroundStyle(.white)
+                        .frame(width: Theme.minimumHitTarget * Theme.chromeScale(typeScale),
+                               height: Theme.minimumHitTarget * Theme.chromeScale(typeScale))
+                        .glassSurface(in: Circle(), tint: stat.category.color)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(stat.category.label).scaledFont(16, weight: .semibold).foregroundStyle(Theme.text)
+                        Text(stat.category.label).scaledFont(18, weight: .semibold).foregroundStyle(Theme.text)
                         Text(HomeCopy.categoryCounts(toLearn: stat.active, mastered: stat.mastered))
-                            .scaledFont(12).foregroundStyle(Theme.textSecondary)
+                            .scaledFont(13).foregroundStyle(Theme.textSecondary)
                     }
                     Spacer()
                     Pill(text: healthLabel, color: healthColor)
@@ -190,11 +192,11 @@ struct GapsView: View {
 
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(Theme.border.opacity(0.6)).frame(height: 5)
-                        Capsule().fill(stat.category.color).frame(width: geo.size.width * masteryProgress, height: 5)
+                        Capsule().fill(Color.white.opacity(0.14)).frame(height: 6)
+                        Capsule().fill(stat.category.color).frame(width: geo.size.width * masteryProgress, height: 6)
                     }
                 }
-                .frame(height: 5)
+                .frame(height: 6)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(stat.category.label) mastery")
                 .accessibilityValue("\(stat.mastered) of \(stat.active + stat.mastered) mastered")
@@ -205,29 +207,37 @@ struct GapsView: View {
                     if stat.due > 0 && showsDue {
                         HStack(spacing: 4) {
                             Image(systemName: "clock.fill").scaledFont(10).accessibilityHidden(true)
-                            Text("\(stat.due) due now").font(.caption.weight(.medium))
+                            Text("\(stat.due) due now").scaledFont(13, weight: .semibold)
                         }
-                        .foregroundStyle(Theme.warning)
+                        .foregroundStyle(Theme.warningText)
                     } else {
                         Text(stat.reviewed == 0 ? "No reviews yet" : "\(stat.retention)% retention")
-                            .scaledFont(12).foregroundStyle(Theme.textSecondary)
+                            .scaledFont(13).foregroundStyle(Theme.textSecondary)
                     }
                     Spacer()
                     if stat.active > 0 || stat.due > 0 {
                         HStack(spacing: 4) {
-                            Text(stat.active > 0 ? "Practice" : "Review").scaledFont(12, weight: .semibold)
-                            Image(systemName: "arrow.right").scaledFont(10, weight: .bold).accessibilityHidden(true)
+                            Text(stat.active > 0 ? "Practice" : "Review").scaledFont(13, weight: .bold)
+                            Image(systemName: "arrow.right").scaledFont(11, weight: .bold).accessibilityHidden(true)
                         }
-                        .foregroundStyle(stat.category.color)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 30)
+                        .glassSurface(in: Capsule(), tint: stat.category.color)
                     }
                 }
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.card)
-            .clipShape(.rect(cornerRadius: Radius.card))
-            .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
-            .softLift(radius: 14, y: 5, strength: 0.85)
+            .background {
+                // The category's own colour as a soft wash from the corner, so each
+                // card keeps its identity on the dark ground.
+                LinearGradient(colors: [stat.category.color.opacity(0.22), Theme.card],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous)
+                .stroke(Theme.border, lineWidth: 0.5))
         }
         .buttonStyle(.plain)
         .pressable()

@@ -27,10 +27,17 @@ final class YouTubePlayerController {
     var duration: Double = 0
 
     let videoId: String
+    /// Whether the embed starts playing as soon as it loads. The For You feed
+    /// preloads the next card with this off and plays it when it comes on screen.
+    let autoplay: Bool
+    /// Seconds into the video the embed opens at (nil = the start).
+    let startAt: Double?
     private(set) var webView: WKWebView!
 
-    init(videoId: String) {
+    init(videoId: String, autoplay: Bool = true, startAt: Double? = nil) {
         self.videoId = videoId
+        self.autoplay = autoplay
+        self.startAt = startAt
         setupWebView()
     }
 
@@ -42,6 +49,29 @@ final class YouTubePlayerController {
     }
     func setRate(_ rate: Double) { evaluate("if(p&&p.setPlaybackRate) p.setPlaybackRate(\(rate));") }
     func togglePlay() { isPlaying ? pause() : play() }
+
+    /// Keep playback inside `window` (a feed clip, or a Short's whole length):
+    /// once the player is ready, seek to the window's start when it is before
+    /// it, and loop back when it reaches the end (`FeedPlayerPolicy.seekTarget`).
+    /// Returns true when it sought.
+    @discardableResult
+    func hold(within window: ClipWindow) -> Bool {
+        guard isReady, let target = FeedPlayerPolicy.seekTarget(window: window, time: currentTime, playerDuration: duration) else {
+            return false
+        }
+        seek(to: target)
+        return true
+    }
+
+    /// Stop and release the page: the feed tears down players more than one
+    /// card away. The controller is not reused afterwards.
+    func tearDown() {
+        pause()
+        isPlaying = false
+        webView?.stopLoading()
+        webView?.configuration.userContentController.removeScriptMessageHandler(forName: "bridge")
+        webView?.removeFromSuperview()
+    }
 
     private func setupWebView() {
         let config = WKWebViewConfiguration()
@@ -65,7 +95,7 @@ final class YouTubePlayerController {
         wv.customUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
         self.webView = wv
 
-        if let url = URL(string: Self.embedURL(videoId)) {
+        if let url = URL(string: Self.embedURL(videoId, autoplay: autoplay, startAt: startAt)) {
             wv.load(URLRequest(url: url))
         }
     }
@@ -75,10 +105,11 @@ final class YouTubePlayerController {
         webView?.evaluateJavaScript(js, completionHandler: nil)
     }
 
-    private static func embedURL(_ id: String) -> String {
+    private static func embedURL(_ id: String, autoplay: Bool = true, startAt: Double? = nil) -> String {
         // controls=0 + fs=0 + disablekb=1 hides YouTube's own chrome; we render
         // our own native controls on top in SwiftUI.
-        "https://www.youtube.com/embed/\(id)?enablejsapi=1&playsinline=1&autoplay=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&origin=https://www.youtube.com"
+        let start = startAt.map { $0.isFinite ? "&start=\(Int(max(0, $0)))" : "" } ?? ""
+        return "https://www.youtube.com/embed/\(id)?enablejsapi=1&playsinline=1&autoplay=\(autoplay ? 1 : 0)&controls=0&modestbranding=1&rel=0&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&origin=https://www.youtube.com\(start)"
     }
 
     private static let bridgeJS = """

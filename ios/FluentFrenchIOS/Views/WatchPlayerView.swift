@@ -22,6 +22,15 @@ import Foundation
 import SwiftUI
 import UIKit
 
+/// Drawing values for the player (design tokens, not engine constants).
+private enum PlayerLayout {
+    static let panelRadius: CGFloat = 28
+    static let rowRadius: CGFloat = 16
+    static let noteRadius: CGFloat = 14
+    static let portraitPlaySize: CGFloat = 60
+    static let fullscreenPlaySize: CGFloat = 56
+}
+
 struct WatchPlayerView: View {
     let video: YTVideo
 
@@ -59,9 +68,11 @@ struct WatchPlayerView: View {
 
     private let speeds: [Double] = Tuning.watchPlaybackSpeeds
 
-    init(video: YTVideo) {
+    /// `startAt`: seconds into the video it opens at (the For You feed's "Full
+    /// episode" opens where the clip ended); nil starts at the beginning.
+    init(video: YTVideo, startAt: Double? = nil) {
         self.video = video
-        _controller = State(initialValue: YouTubePlayerController(videoId: video.videoId))
+        _controller = State(initialValue: YouTubePlayerController(videoId: video.videoId, startAt: startAt))
     }
 
     struct SelectedWord: Identifiable {
@@ -119,7 +130,7 @@ struct WatchPlayerView: View {
             videoArea
             transcriptArea
         }
-        .background(Color(hex: "0E0805"))
+        .background { Theme.background.ignoresSafeArea() }
         .ignoresSafeArea(edges: .bottom)
         .task(id: attempt) { await loadTranscript() }
         .task(id: translationAttempt) { await translateRemainingLines() }
@@ -161,15 +172,12 @@ struct WatchPlayerView: View {
 
     private var topBar: some View {
         HStack(spacing: 12) {
-            Button { Haptics.tap(); dismiss() } label: {
-                Image(systemName: "chevron.left").font(.callout.weight(.semibold)).foregroundStyle(.white)
-                    .frame(width: 44, height: 44).background(.white.opacity(0.12), in: Circle())
+            GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back") {
+                Haptics.tap(); dismiss()
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Back")
-            VStack(alignment: .leading, spacing: 1) {
-                Text(video.title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(2)
-                Text(video.channel).font(.caption2).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(video.title).scaledFont(15, weight: .semibold).foregroundStyle(.white).lineLimit(2)
+                Text(video.channel).font(.caption).foregroundStyle(Theme.textSecondary).lineLimit(1)
             }
             Spacer()
         }
@@ -201,14 +209,11 @@ struct WatchPlayerView: View {
                 }
             }
             .overlay(alignment: .topTrailing) {
-                Button { enterFullscreen() } label: {
-                    Image(systemName: "arrow.up.left.and.arrow.down.right")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                        .frame(width: 44, height: 44).background(.black.opacity(0.45), in: Circle())
+                GlassCircleButton(systemImage: "arrow.up.left.and.arrow.down.right",
+                                  accessibilityLabel: "Enter fullscreen", size: 40) {
+                    enterFullscreen()
                 }
-                .buttonStyle(.plain)
-                .padding(6)
-                .accessibilityLabel("Enter fullscreen")
+                .padding(8)
             }
             .reducedMotionAnimation(.easeInOut(duration: 0.2), value: activeIndex)
             transportControls
@@ -219,22 +224,19 @@ struct WatchPlayerView: View {
         VStack(spacing: 12) {
             PlayerScrubber(controller: controller, tint: Theme.primary)
             HStack {
-                Text(timeLabel(controller.currentTime)).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.55))
+                Text(timeLabel(controller.currentTime)).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
                 Spacer()
                 Text(timeLabel(controller.duration)).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
             }
             .accessibilityElement(children: .combine)
             .accessibilityLabel("\(timeLabel(controller.currentTime)) of \(timeLabel(controller.duration))")
-            PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.primary, playSize: 58)
+            PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.primary,
+                          playSize: PlayerLayout.portraitPlaySize)
                 .padding(.top, 2)
         }
-        .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 16)
-        .background(
-            LinearGradient(colors: [Color(hex: "160C07"), Color(hex: "0E0805")], startPoint: .top, endPoint: .bottom)
-        )
-        .overlay(alignment: .top) {
-            Rectangle().fill(.white.opacity(0.05)).frame(height: 0.5)
-        }
+        .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 14)
+        .glassSurface(in: RoundedRectangle(cornerRadius: PlayerLayout.panelRadius, style: .continuous))
+        .padding(.horizontal, 10).padding(.top, 10)
     }
 
     // MARK: - Transcript
@@ -265,7 +267,8 @@ struct WatchPlayerView: View {
                     Label("Follow along", systemImage: "arrow.down.to.line")
                         .font(.footnote.weight(.semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 16).frame(minHeight: 44)
-                        .background(Theme.primary).clipShape(.capsule)
+                        .glassSurface(in: Capsule(), tint: Theme.primary, interactive: true)
+                        .contentShape(Capsule())
                         .shadow(color: .black.opacity(0.3), radius: 8, y: 3)
                 }
                 .buttonStyle(.plain)
@@ -314,15 +317,15 @@ struct WatchPlayerView: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 9) {
                 Image(systemName: "text.alignleft").font(.footnote.weight(.semibold)).foregroundStyle(Theme.primary).accessibilityHidden(true)
-                Text("Transcript").scaledSerifDisplay(19, weight: .semibold).foregroundStyle(.white)
+                Text("Transcript").scaledFont(20, weight: .semibold).foregroundStyle(.white)
                 Spacer()
                 HStack(spacing: 4) {
                     Image(systemName: "hand.tap.fill").font(.caption2).accessibilityHidden(true)
                     Text(coverage.isFrench ? TranscriptCopy.tapHint : TranscriptCopy.frenchOnlyTapHint).font(.caption2.weight(.medium))
                 }
-                .foregroundStyle(.white.opacity(0.7))
-                .padding(.horizontal, 9).padding(.vertical, 5)
-                .background(.white.opacity(0.05), in: .capsule)
+                .foregroundStyle(.white.opacity(0.75))
+                .padding(.horizontal, 10).padding(.vertical, 6)
+                .glassSurface(in: Capsule())
             }
             if let footnote = TranscriptCopy.coverageFootnote(coverage) {
                 coverageFootnote(footnote, coverage: coverage)
@@ -359,7 +362,7 @@ struct WatchPlayerView: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(.white.opacity(0.05), in: .rect(cornerRadius: 10))
+        .background(.white.opacity(0.06), in: .rect(cornerRadius: PlayerLayout.noteRadius))
     }
 
     /// Where the French came from, for anything but the video's own French
@@ -374,7 +377,7 @@ struct WatchPlayerView: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(.white.opacity(0.05), in: .rect(cornerRadius: 10))
+        .background(.white.opacity(0.06), in: .rect(cornerRadius: PlayerLayout.noteRadius))
         .accessibilityElement(children: .combine)
     }
 
@@ -401,14 +404,14 @@ struct WatchPlayerView: View {
                 onWordTap: { word in openWord(word, context: seg.text) }
             )
         }
-        .padding(.vertical, 10).padding(.horizontal, 12)
-        .background(isActive ? Theme.primary.opacity(0.12) : Color.clear)
+        .padding(.vertical, 12).padding(.horizontal, 12)
+        .background(isActive ? Theme.primary.opacity(0.16) : Color.clear)
         .overlay(alignment: .leading) {
             if isActive {
-                Capsule().fill(Theme.primary).frame(width: 3).padding(.vertical, 6)
+                Capsule().fill(Theme.primary).frame(width: 3).padding(.vertical, 8)
             }
         }
-        .clipShape(.rect(cornerRadius: 12))
+        .clipShape(.rect(cornerRadius: PlayerLayout.rowRadius, style: .continuous))
         .contentShape(Rectangle())
         .onTapGesture { jumpTo(seg, index: index) }
         .reducedMotionAnimation(.easeInOut(duration: 0.25), value: isActive)
@@ -451,13 +454,12 @@ struct WatchPlayerView: View {
     /// and a retry only when a retry could help.
     private func transcriptNotice(title: String, message: String, icon: String, retry: (() -> Void)?) -> some View {
         VStack(spacing: 16) {
-            ZStack {
-                Circle().fill(Theme.primary.opacity(0.12)).frame(width: 74, height: 74)
-                Image(systemName: icon).font(.title.weight(.medium)).foregroundStyle(Theme.primary.opacity(0.8))
-            }
+            Image(systemName: icon).font(.title.weight(.medium)).foregroundStyle(Theme.primaryText)
+                .frame(width: 76, height: 76)
+                .glassSurface(in: Circle(), tint: Theme.primary)
             .accessibilityHidden(true)
             VStack(spacing: 6) {
-                Text(title).scaledSerifDisplay(19, weight: .semibold).foregroundStyle(.white)
+                Text(title).scaledFont(20, weight: .semibold).foregroundStyle(.white)
                     .multilineTextAlignment(.center)
                 Text(message)
                     .font(.footnote).foregroundStyle(.white.opacity(0.75))
@@ -469,12 +471,8 @@ struct WatchPlayerView: View {
                     retry()
                 } label: {
                     Label("Try again", systemImage: "arrow.clockwise")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                        .padding(.horizontal, 24).frame(minHeight: 44)
-                        .background(Theme.primary, in: .capsule)
-                        .shadow(color: Theme.primary.opacity(0.35), radius: 10, y: 4)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
                 .padding(.top, 4)
             }
         }
@@ -783,13 +781,10 @@ private struct FullscreenPlayerView: View {
         VStack(spacing: 0) {
             // Top bar
             HStack(spacing: 12) {
-                Button { onExit() } label: {
-                    Image(systemName: "arrow.down.right.and.arrow.up.left")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                        .frame(width: 44, height: 44).background(.black.opacity(0.45), in: Circle())
+                GlassCircleButton(systemImage: "arrow.down.right.and.arrow.up.left",
+                                  accessibilityLabel: "Exit fullscreen") {
+                    onExit()
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Exit fullscreen")
                 Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
@@ -808,7 +803,8 @@ private struct FullscreenPlayerView: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("\(timeLabel(controller.currentTime)) of \(timeLabel(controller.duration))")
-                PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.primary, playSize: 56)
+                PlayerButtons(controller: controller, speedIndex: $speedIndex, speeds: speeds, tint: Theme.primary,
+                              playSize: PlayerLayout.fullscreenPlaySize)
             }
             .padding(.horizontal, 40).padding(.bottom, 18)
             .background(
@@ -950,7 +946,8 @@ private struct PlayerButtons: View {
             Button { cycleSpeed() } label: {
                 Text(speedLabel).font(.footnote.weight(.bold)).foregroundStyle(.white)
                     .minimumScaleFactor(0.7)
-                    .frame(width: 46, height: 30).background(.white.opacity(0.12)).clipShape(.capsule)
+                    .frame(width: 50, height: 32)
+                    .glassSurface(in: Capsule(), interactive: true)
                     .frame(minWidth: 44, minHeight: 44)
             }
             .buttonStyle(.plain)
@@ -996,13 +993,7 @@ private struct FloatingSubtitle: View {
         )
         .shadow(color: .black.opacity(0.85), radius: 6, y: 1)
         .padding(.horizontal, 18).padding(.vertical, 11)
-        .background(
-            Capsule(style: .continuous)
-                .fill(.ultraThinMaterial)
-                .environment(\.colorScheme, .dark)
-                .opacity(0.92)
-        )
-        .overlay(Capsule(style: .continuous).stroke(.white.opacity(0.1), lineWidth: 0.5))
+        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .frame(maxWidth: 660)
     }
 }
@@ -1060,8 +1051,9 @@ private struct FlowWords: View {
 
 /// A word tapped in the transcript: its gloss (loading is bounded, failures are
 /// explicit) and the shared Save-to-deck button, which asks the store to build
-/// and dedupe the gap (E7 / E26). Related words push further cards.
-private struct WordCaptureSheet: View {
+/// and dedupe the gap (E7 / E26). Related words push further cards. Shared
+/// with the For You feed's subtitles.
+struct WordCaptureSheet: View {
     let word: String
     let context: String
     /// Where the transcript line came from — only the video's own French may be
@@ -1118,23 +1110,18 @@ private struct WordCaptureSheet: View {
                         Text(word).scaledSerifDisplay(26, weight: .bold).foregroundStyle(Theme.text)
                         if case .loaded(let g) = lookup {
                             if !g.pronunciation.isEmpty { PhoneticLine(text: g.pronunciation) }
-                            Text(g.translation).font(.subheadline.weight(.medium)).foregroundStyle(accent)
+                            Text(g.translation).font(.subheadline.weight(.medium)).foregroundStyle(Theme.readableOnTint(accent))
                         }
                     }
                     Spacer()
                     HStack(spacing: 8) {
-                        Button { Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate) } label: {
-                            Image(systemName: "tortoise.fill").font(.subheadline).foregroundStyle(accent)
-                                .frame(width: 44, height: 44).background(accent.opacity(0.10)).clipShape(.circle)
+                        GlassCircleButton(systemImage: "tortoise.fill", accessibilityLabel: "Listen slowly") {
+                            Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Listen slowly")
-                        Button { Haptics.tap(); NaturalVoice.shared.speak(word) } label: {
-                            Image(systemName: "speaker.wave.2.fill").font(.title3).foregroundStyle(accent)
-                                .frame(width: 46, height: 46).background(accent.opacity(0.12)).clipShape(.circle)
+                        GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Listen", size: 48,
+                                          tint: accent) {
+                            Haptics.tap(); NaturalVoice.shared.speak(word)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Listen")
                     }
                 }
 
@@ -1208,7 +1195,7 @@ private struct WordCaptureSheet: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(accent.opacity(0.07)).clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(accent.opacity(0.18), lineWidth: 1))
+        .background(accent.opacity(0.1)).clipShape(.rect(cornerRadius: PlayerLayout.rowRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: PlayerLayout.rowRadius, style: .continuous).stroke(accent.opacity(0.22), lineWidth: 1))
     }
 }

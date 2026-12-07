@@ -115,16 +115,16 @@ struct LessonCopyTests {
         s.completeLesson(targetConceptId: nil, isCapstone: false, now: now)
 
         let o = s.nextLessonOffer(counted: true, practisedBeforeLesson: practisedBefore, now: now)
-        // Home's greeting and Foundation card read the plan of record's lesson item.
-        #expect(o.target == (s.todaysPlan(now: now).lessonItem?.target ?? Tuning.foundationLessonsPerDay))
-        #expect(o.target == s.todaysLessonTarget(now: now))
+        // Pass 2: no daily goal — the target is gone everywhere.
+        #expect(o.target == 0 && s.todaysLessonTarget(now: now) == 0)
+        #expect(s.todaysPlan(now: now).lessonItem == nil)
         #expect(o.lessonsToday == s.lessonsCompleted(on: now))
         #expect(o.lessonsToday == 1)
         #expect(o.streak == s.currentStreak(now: now))
         #expect(o.streak == 1)
         #expect(o.streakTickedThisLesson && o.celebrates)
-        #expect(o.nextAvailable, "the day has lessons to go and the selector has something to teach")
-        #expect(LessonCopy.dayLine(o) == "Lesson 1 of \(o.target) done")
+        #expect(o.nextAvailable, "the selector has something to teach")
+        #expect(HomeCopy.lessonDayLine(lessonsToday: o.lessonsToday, counted: o.counted) == "First lesson today — done")
         #expect(LessonCopy.streakLine(o) == "Day 1 streak started")
 
         // A second lesson the same day: the streak did not tick again.
@@ -132,19 +132,22 @@ struct LessonCopyTests {
         #expect(!again.streakTickedThisLesson && !again.celebrates)
     }
 
-    @Test func offerContinuesAnExistingStreakAndStopsAtTheTarget() {
+    /// Pass 2: no daily target, so the old "stops at the target" rule is gone —
+    /// after the old day's worth of lessons the next one is still offered.
+    @Test func offerContinuesAnExistingStreakAndNeverStopsAtATarget() {
         let s = EngineFixtures.smallGraph().store
         s.masteryDays = [s.dayKey(now.addingTimeInterval(-day)), s.dayKey(now.addingTimeInterval(-2 * day))]
         s.recordReview(gapId: "frontier-0", correct: true, now: now)
-        let target = s.todaysLessonTarget(now: now)
-        for _ in 0..<target {
+        let oldTarget = Tuning.foundationLessonsPerDay
+        for _ in 0..<oldTarget {
             s.completeLesson(targetConceptId: nil, isCapstone: false, now: now)
         }
         let o = s.nextLessonOffer(counted: true, practisedBeforeLesson: false, now: now)
         #expect(o.streak == 3)
         #expect(LessonCopy.streakLine(o) == "Day 3 streak")
-        #expect(o.lessonsToday == target)
-        #expect(!o.nextAvailable, "the day's target is met: Done leads")
+        #expect(o.lessonsToday == oldTarget)
+        #expect(o.nextAvailable == !LessonPipeline(store: s).preview(.smart(now: now)).isEmpty,
+                "only the selector decides whether there is a next lesson")
     }
 
     @Test func noNextLessonWhenTheSelectorHasNothing() {

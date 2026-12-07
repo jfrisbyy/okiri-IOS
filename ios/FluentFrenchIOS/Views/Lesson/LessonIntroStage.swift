@@ -2,8 +2,10 @@
 //  LessonIntroStage.swift
 //  FluentFrenchIOS
 //
-//  The lesson's first screen (what you'll practice, why, your best so far, the
-//  hearts rule) and the cancellable "crafting your lesson" wait (C9).
+//  The lesson's first screen (what you'll practice, why, your best so far, what
+//  passing it means) and the cancellable "crafting your lesson" wait (C9). Story
+//  style since the redesign: the title anchored high, the word preview as the
+//  glass card in the middle, the orange "Start" capsule at the bottom.
 //
 
 import SwiftUI
@@ -12,60 +14,28 @@ struct LessonIntroStage: View {
     let model: LessonViewModel
     let onClose: () -> Void
     @Environment(AppStore.self) private var store
-    /// The small initial discs grow with the type ratio so the initials keep
-    /// their proportions at large text sizes (G1).
-    @ScaledMetric(relativeTo: .body) private var typeScale: CGFloat = 1
-    /// The hero disc follows the large-title curve its glyph uses, clamped so it
-    /// never outgrows the narrowest phone.
-    @ScaledMetric(relativeTo: .largeTitle) private var heroDiscSize: CGFloat = 96
-    private var heroDisc: CGFloat { min(heroDiscSize, 150) }
 
-    private let previewCount = 4
+    private enum Layout {
+        /// Words listed in the preview card before "+ N more".
+        static let previewCount = 5
+        /// The glass badge beside the title.
+        static let badge: CGFloat = 56
+    }
 
     var body: some View {
-        VStack(spacing: Space.lg) {
-            HStack {
-                Spacer()
-                LessonCloseButton(action: onClose)
-            }
+        VStack(spacing: 0) {
+            LessonTopBar(onClose: onClose)
             ScrollView {
-                VStack(spacing: Space.lg) {
-                    ZStack {
-                        Circle().fill(Theme.primaryGradient)
-                            .frame(width: heroDisc, height: heroDisc)
-                            .softLift(radius: 18, y: 8, strength: 2)
-                        Image(systemName: model.isCapstone ? "flag.checkered" : "graduationcap.fill")
-                            .font(.largeTitle).foregroundStyle(.white)
-                    }
-                    .accessibilityHidden(true)
-
-                    Text(model.isCapstone ? "Capstone check" : "Ready to practice?")
-                        .font(LessonFont.hero).foregroundStyle(Theme.text)
-                        .multilineTextAlignment(.center)
-                    Text(subtitle)
-                        .font(.subheadline).foregroundStyle(Theme.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    if !model.lesson.headline.isEmpty {
-                        HStack(alignment: .top, spacing: 8) {
-                            Image(systemName: "sparkles").font(.footnote.weight(.bold)).foregroundStyle(Theme.secondary)
-                                .accessibilityHidden(true)
-                            Text(model.lesson.headline).font(.footnote.weight(.semibold)).foregroundStyle(Theme.text)
-                                .multilineTextAlignment(.leading)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Spacer(minLength: 0)
-                        }
-                        .padding(Space.md)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Theme.secondaryLight).clipShape(.rect(cornerRadius: Radius.card))
-                    }
-
+                VStack(alignment: .leading, spacing: Space.lg) {
+                    titleBlock
+                    headlineChip
                     categoryPills
                     wordPreview
-                    heartsNote
+                    passNote
                     bestCard
                 }
+                .padding(.horizontal, LessonLayout.gutter)
+                .padding(.top, Space.lg)
                 .padding(.bottom, Space.lg)
             }
             .scrollIndicators(.hidden)
@@ -75,8 +45,10 @@ struct LessonIntroStage: View {
                 Haptics.select()
                 model.begin(store: store)
             }
+            .padding(.horizontal, LessonLayout.gutter)
+            .padding(.bottom, Space.lg)
+            .padding(.top, Space.sm)
         }
-        .padding(Space.xl)
     }
 
     private var subtitle: String {
@@ -88,6 +60,51 @@ struct LessonIntroStage: View {
         return model.isCapstone ? "Begin capstone" : "Start"
     }
 
+    // MARK: Pieces
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            Image(systemName: model.isCapstone ? "flag.checkered" : "graduationcap.fill")
+                .scaledFont(24, weight: .semibold)
+                .foregroundStyle(Theme.primaryText)
+                .frame(width: Layout.badge, height: Layout.badge)
+                .glassSurface(in: Circle(), tint: Theme.primary.opacity(0.35))
+                .accessibilityHidden(true)
+            Text(model.isCapstone ? "Capstone check" : "Ready to practice?")
+                .scaledFont(LessonLayout.title, weight: .bold)
+                .tracking(-0.5)
+                .foregroundStyle(Theme.text)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(subtitle)
+                .scaledFont(16)
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder
+    private var headlineChip: some View {
+        if !model.lesson.headline.isEmpty {
+            HStack(alignment: .top, spacing: Space.sm) {
+                Image(systemName: "sparkles")
+                    .scaledFont(15, weight: .bold)
+                    .foregroundStyle(Theme.secondary)
+                    .accessibilityHidden(true)
+                Text(model.lesson.headline)
+                    .scaledFont(15, weight: .semibold)
+                    .foregroundStyle(Theme.text)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(Space.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassSurface(in: RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous),
+                          tint: Theme.secondary.opacity(0.4))
+        }
+    }
+
     private var categoryPills: some View {
         let categories = Array(Set(model.gaps.map { $0.category })).sorted { $0.label < $1.label }
         return FlowLayout(spacing: 8, lineSpacing: 8) {
@@ -97,73 +114,103 @@ struct LessonIntroStage: View {
         }
     }
 
+    private var previewGaps: [GapItem] { model.gaps.filter { !$0.isProbe } }
+
     private var wordPreview: some View {
-        let shown = model.gaps.filter { !$0.isProbe }
-        return VStack(spacing: 8) {
-            ForEach(shown.prefix(previewCount)) { gap in
-                HStack(spacing: 10) {
-                    Circle().fill(gap.category.color.opacity(0.15))
-                        .frame(width: 34 * Theme.chromeScale(typeScale), height: 34 * Theme.chromeScale(typeScale))
-                        .overlay {
-                            Text(String(gap.frenchWord.prefix(1)).uppercased())
-                                .font(.subheadline.weight(.bold)).foregroundStyle(gap.category.color)
-                        }
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(gap.frenchWord).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
-                        // The meaning only for items this lesson may TEACH. A check-in
-                        // or an interleaved review is asked on its meaning minutes
-                        // later, so printing it here hands over the answer — the same
-                        // rule the word cards and the concept blocks follow.
-                        if model.mayShowMeaning(for: gap) {
-                            Text(gap.englishTranslation).font(.caption).foregroundStyle(Theme.textSecondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    Spacer()
-                }
-                .accessibilityElement(children: .combine)
+        let shown = previewGaps
+        return VStack(alignment: .leading, spacing: Space.md) {
+            LessonSectionLabel(text: "In this lesson")
+            ForEach(shown.prefix(Layout.previewCount)) { gap in
+                previewRow(gap)
             }
-            if shown.count > previewCount {
-                Text("+ \(shown.count - previewCount) more").font(.footnote.weight(.medium)).foregroundStyle(Theme.textSecondary)
+            if shown.count > Layout.previewCount {
+                Text("+ \(shown.count - Layout.previewCount) more")
+                    .scaledFont(14, weight: .medium)
+                    .foregroundStyle(Theme.textSecondary)
             }
         }
-        .padding(Space.lg)
-        .frame(maxWidth: .infinity)
-        .background(Theme.card).clipShape(.rect(cornerRadius: Radius.card)).softLift()
+        .lessonCard()
     }
 
-    private var heartsNote: some View {
-        HStack(spacing: 10) {
-            Image(systemName: model.isCapstone ? "flag.checkered" : "heart.fill")
-                .font(.body).foregroundStyle(model.isCapstone ? Theme.secondary : Theme.error)
+    private func previewRow(_ gap: GapItem) -> some View {
+        HStack(alignment: .center, spacing: Space.md) {
+            Capsule()
+                .fill(gap.category.color)
+                .frame(width: 4)
+                .frame(minHeight: 28)
                 .accessibilityHidden(true)
-            Text(model.isCapstone ? LessonCopy.capstoneHeartsNote : LessonCopy.heartsNote(hearts: Tuning.lessonHearts))
-                .font(.footnote).foregroundStyle(Theme.textSecondary)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(gap.frenchWord)
+                    .scaledFont(LessonLayout.frenchLine, weight: .bold)
+                    .foregroundStyle(Theme.text)
+                    .fixedSize(horizontal: false, vertical: true)
+                // The meaning only for items this lesson may TEACH. A check-in
+                // or an interleaved review is asked on its meaning minutes
+                // later, so printing it here hands over the answer — the same
+                // rule the word cards and the concept blocks follow.
+                if model.mayShowMeaning(for: gap) {
+                    Text(gap.englishTranslation)
+                        .scaledFont(14)
+                        .foregroundStyle(Theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Pass 2: no hearts. Where the hearts rule was, the note says what passing
+    /// this lesson means for the level (`LessonLevelMoment.introNote`).
+    private var passNoteText: String {
+        let target = model.session.targetConceptId
+        return LessonLevelMoment.introNote(isCapstone: model.isCapstone,
+                                           targetName: store.concept(target)?.name,
+                                           alreadyPassed: target.map { store.hasPassedFullLesson($0) } ?? false)
+    }
+
+    private var passNote: some View {
+        HStack(spacing: Space.md) {
+            Image(systemName: model.isCapstone ? "flag.checkered" : "arrow.up.circle.fill")
+                .scaledFont(17)
+                .foregroundStyle(model.isCapstone ? Theme.secondary : Theme.primaryText)
+                .accessibilityHidden(true)
+            Text(passNoteText)
+                .scaledFont(14)
+                .foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(Space.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.backgroundSecondary).clipShape(.rect(cornerRadius: Radius.card))
+        .glassSurface(in: RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
     private var bestCard: some View {
         if let best = store.personalBest(for: model.bestKind) {
-            HStack(spacing: 12) {
-                Image(systemName: "trophy.fill").font(.title3).foregroundStyle(Theme.warning).accessibilityHidden(true)
+            HStack(spacing: Space.md) {
+                Image(systemName: "trophy.fill")
+                    .scaledFont(20)
+                    .foregroundStyle(Theme.warningText)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Beat your best").font(.subheadline.weight(.bold)).foregroundStyle(Theme.text)
+                    Text("Beat your best")
+                        .scaledFont(15, weight: .bold)
+                        .foregroundStyle(Theme.text)
                     Text(LessonCopy.personalBestLine(accuracyPercent: Int((best.accuracy * 100).rounded()), bestRun: best.streak))
-                        .font(.caption).foregroundStyle(Theme.textSecondary)
+                        .scaledFont(13)
+                        .foregroundStyle(Theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer()
+                Spacer(minLength: 0)
             }
             .padding(Space.lg)
-            .frame(maxWidth: .infinity)
-            .background(Theme.warningLight).clipShape(.rect(cornerRadius: Radius.card))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassSurface(in: RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous),
+                          tint: Theme.warning.opacity(0.3))
             .accessibilityElement(children: .combine)
         }
     }
@@ -176,39 +223,51 @@ struct LessonGeneratingStage: View {
     let onClose: () -> Void
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The hero disc follows the large-title curve its glyph uses, clamped so it
-    /// never outgrows the narrowest phone.
-    @ScaledMetric(relativeTo: .largeTitle) private var heroDiscSize: CGFloat = 92
-    private var heroDisc: CGFloat { min(heroDiscSize, 150) }
+
+    private enum Layout {
+        /// The glass disc holding the sparkles.
+        static let disc: CGFloat = 92
+    }
 
     var body: some View {
-        VStack(spacing: Space.lg) {
-            HStack {
-                Spacer()
-                LessonCloseButton(action: onClose)
-            }
-            Spacer()
-            ZStack {
-                Circle().fill(Theme.primaryGradient)
-                    .frame(width: heroDisc, height: heroDisc)
-                    .softLift(radius: 18, y: 8, strength: 2)
-                Image(systemName: "sparkles").font(.largeTitle).foregroundStyle(.white)
-                    .symbolEffect(.variableColor.iterative, options: .repeating, isActive: !reduceMotion)
-            }
-            .accessibilityHidden(true)
-            Text("Crafting your lesson…").font(LessonFont.display).foregroundStyle(Theme.text)
-            Text("Writing fresh questions for your \(model.gaps.count) item\(model.gaps.count == 1 ? "" : "s") at level \(store.learnerLevel.rawValue). This takes a few seconds at most.")
-                .font(.subheadline).foregroundStyle(Theme.textSecondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-            ProgressView().tint(Theme.primary).padding(.top, 4)
-                .accessibilityLabel("Generating questions")
-            Spacer()
+        VStack(spacing: 0) {
+            LessonTopBar(onClose: onClose)
+            Spacer(minLength: Space.lg)
+            card
+                .padding(.horizontal, LessonLayout.gutter)
+            Spacer(minLength: Space.lg)
             LessonSecondaryButton(title: "Start with the built-in questions", systemImage: "forward.fill") {
                 Haptics.select()
                 model.skipGeneration(store: store)
             }
+            .padding(.horizontal, LessonLayout.gutter)
+            .padding(.bottom, Space.lg)
         }
-        .padding(Space.xl)
+    }
+
+    private var card: some View {
+        VStack(spacing: Space.lg) {
+            Image(systemName: "sparkles")
+                .scaledFont(34, weight: .semibold)
+                .foregroundStyle(.white)
+                .symbolEffect(.variableColor.iterative, options: .repeating, isActive: !reduceMotion)
+                .frame(width: Layout.disc, height: Layout.disc)
+                .glassSurface(in: Circle(), tint: Theme.primary.opacity(0.5))
+                .accessibilityHidden(true)
+            Text("Crafting your lesson…")
+                .scaledFont(28, weight: .bold)
+                .foregroundStyle(Theme.text)
+                .multilineTextAlignment(.center)
+            Text("Writing fresh questions for your \(model.gaps.count) item\(model.gaps.count == 1 ? "" : "s") at level \(store.learnerLevel.rawValue). This takes a few seconds at most.")
+                .scaledFont(16)
+                .foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            ProgressView()
+                .tint(Theme.primary)
+                .accessibilityLabel("Generating questions")
+        }
+        .frame(maxWidth: .infinity)
+        .lessonCard(padding: Space.xxl)
     }
 }

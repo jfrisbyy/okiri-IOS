@@ -6,11 +6,21 @@
 //  Mastered. Buckets come from `store.retention` (probes excluded); "New" lists
 //  never-reviewed gaps (B4) — nothing to review, they are taught in lessons;
 //  "Mastered" keeps its due-check button (B3). An empty review shows the
-//  selector's headline instead of a dead tap (C23).
+//  selector's headline instead of a dead tap (C23). Review itself is the
+//  existing scoped lesson (`LessonPipeline` → `LessonView`), which runs
+//  story-style; this screen is restyled in place to the dark glass system.
 //
 
 import Foundation
 import SwiftUI
+
+private enum Layout {
+    static let gutter: CGFloat = 20
+    static let rowRadius: CGFloat = 18
+    static let cardRadius: CGFloat = 22
+    static let chipHorizontal: CGFloat = 16
+    static let dot: CGFloat = 10
+}
 
 struct RetentionView: View {
     @Environment(AppStore.self) private var store
@@ -46,12 +56,24 @@ struct RetentionView: View {
         }
     }
 
+    /// The tab's colour for fills and dots.
     private var tint: Color {
         switch tab {
         case .atRisk: return Theme.error
         case .fading: return Theme.warning
         case .fresh: return Theme.success
         case .new: return Theme.primary
+        case .mastered: return Theme.secondary
+        }
+    }
+
+    /// The tab's colour for text on the dark ground (AA-safe).
+    private var tintText: Color {
+        switch tab {
+        case .atRisk: return Theme.errorText
+        case .fading: return Theme.warningText
+        case .fresh: return Theme.successText
+        case .new: return Theme.primaryText
         case .mastered: return Theme.secondary
         }
     }
@@ -73,81 +95,26 @@ struct RetentionView: View {
         let buckets = store.retention
         let items = bucketItems(tab, in: buckets)
         return ScrollView {
-            VStack(spacing: 16) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(Tab.allCases) { t in
-                            let count = bucketItems(t, in: buckets).count
-                            Button {
-                                withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { tab = t }
-                            } label: {
-                                Text("\(t.rawValue) \(count)")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(tab == t ? .white : Theme.textSecondary)
-                                    .padding(.horizontal, 14).padding(.vertical, 9)
-                                    .frame(minHeight: Theme.minimumHitTarget)
-                                    .background(tab == t ? Theme.primary : Theme.card)
-                                    .clipShape(.capsule)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("\(t.rawValue), \(count) word\(count == 1 ? "" : "s")")
-                            .accessibilityHint("Shows the words in this group")
-                            .accessibilityAddTraits(tab == t ? [.isSelected, .isButton] : .isButton)
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                }
-
+            VStack(spacing: Space.lg) {
+                tabChips(buckets)
                 if items.isEmpty {
-                    Text(emptyCopy).font(.subheadline).foregroundStyle(Theme.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 32).padding(.vertical, 40)
+                    emptyState
                 } else {
                     // Lazy: on day one "New" is every seeded Foundation card, and a
                     // plain VStack would build all of them before the screen appears.
-                    LazyVStack(spacing: 10) {
+                    LazyVStack(spacing: Space.sm) {
                         ForEach(items) { gap in
                             retentionRow(gap)
                         }
                     }
-                    .padding(.horizontal, 20)
-                    switch tab {
-                    case .atRisk, .fading:
-                        reviewNowButton
-                    case .new:
-                        // Never-reviewed cards are taught by lessons, not drilled here (B4).
-                        Text("New cards are taught in your lessons — the first \(Tuning.foundationSeedBatch) or so come due each day.")
-                            .font(.footnote).foregroundStyle(Theme.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.horizontal, 20)
-                    case .mastered:
-                        // Mastery is a badge, not retirement (B3): the schedule can
-                        // still want a check, and only those items are reviewed.
-                        let dueCount = store.dueMasteredGaps(at: Date()).count
-                        if dueCount > 0 {
-                            Text("\(dueCount) due for a check — mastered words stay on the schedule.")
-                                .font(.footnote).foregroundStyle(Theme.textSecondary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .padding(.horizontal, 20)
-                            reviewNowButton
-                        } else {
-                            Text("None due for a check right now — mastered words stay on the schedule.")
-                                .font(.footnote).foregroundStyle(Theme.textSecondary)
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .padding(.horizontal, 20)
-                        }
-                    case .fresh:
-                        EmptyView()
-                    }
+                    .padding(.horizontal, Layout.gutter)
+                    tabFooter
                 }
             }
-            .padding(.vertical, 16)
+            .padding(.vertical, Space.lg)
         }
-        .background(Theme.background)
+        .scrollIndicators(.hidden)
+        .background(AuraBackground())
         .navigationTitle("Retention").navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(item: $scopedLesson) { lesson in
             LessonView(gaps: lesson.gaps, assembled: lesson)
@@ -162,6 +129,99 @@ struct RetentionView: View {
         }
     }
 
+    // MARK: Tabs
+
+    private func tabChips(_ buckets: AppStore.RetentionBuckets) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: Space.sm) {
+                ForEach(Tab.allCases) { t in
+                    tabChip(t, count: bucketItems(t, in: buckets).count)
+                }
+            }
+            .padding(.horizontal, Layout.gutter)
+            .padding(.vertical, 2)
+        }
+    }
+
+    @ViewBuilder
+    private func tabChipLabel(_ t: Tab, count: Int) -> some View {
+        let active = tab == t
+        let label = HStack(spacing: 6) {
+            Text(t.rawValue).scaledFont(15, weight: .semibold)
+            Text("\(count)").scaledFont(13, weight: .bold)
+                .foregroundStyle(active ? .white.opacity(0.85) : Theme.textSecondary)
+        }
+        .foregroundStyle(active ? .white : Theme.text)
+        .padding(.horizontal, Layout.chipHorizontal)
+        .frame(minHeight: Theme.minimumHitTarget)
+        if active {
+            label.background(Capsule().fill(Theme.primary))
+        } else {
+            label.glassSurface(in: Capsule(), interactive: true)
+        }
+    }
+
+    private func tabChip(_ t: Tab, count: Int) -> some View {
+        Button {
+            withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { tab = t }
+        } label: {
+            tabChipLabel(t, count: count)
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(t.rawValue), \(count) word\(count == 1 ? "" : "s")")
+        .accessibilityHint("Shows the words in this group")
+        .accessibilityAddTraits(tab == t ? [.isSelected, .isButton] : .isButton)
+    }
+
+    // MARK: Empty + footer
+
+    private var emptyState: some View {
+        VStack(spacing: Space.md) {
+            Image(systemName: "checkmark.seal")
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(tintText)
+                .frame(width: 60, height: 60)
+                .glassSurface(in: Circle())
+                .accessibilityHidden(true)
+            Text(emptyCopy).scaledFont(16).foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 32).padding(.vertical, 40)
+    }
+
+    @ViewBuilder
+    private var tabFooter: some View {
+        switch tab {
+        case .atRisk, .fading:
+            reviewNowButton
+        case .new:
+            // Never-reviewed cards are taught by lessons, not drilled here (B4).
+            footnote("New cards are taught in your lessons — the first \(Tuning.foundationSeedBatch) or so come due each day.")
+        case .mastered:
+            // Mastery is a badge, not retirement (B3): the schedule can
+            // still want a check, and only those items are reviewed.
+            let dueCount = store.dueMasteredGaps(at: Date()).count
+            if dueCount > 0 {
+                footnote("\(dueCount) due for a check — mastered words stay on the schedule.")
+                reviewNowButton
+            } else {
+                footnote("None due for a check right now — mastered words stay on the schedule.")
+            }
+        case .fresh:
+            EmptyView()
+        }
+    }
+
+    private func footnote(_ text: String) -> some View {
+        Text(text)
+            .scaledFont(14).foregroundStyle(Theme.textSecondary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, Layout.gutter)
+    }
+
     private var reviewNowButton: some View {
         Button {
             Haptics.select()
@@ -170,45 +230,52 @@ struct RetentionView: View {
             case .empty(let headline): emptyHeadline = headline
             }
         } label: {
-            Text("Review these now").scaledFont(16, weight: .bold).foregroundStyle(.white)
-                .frame(maxWidth: .infinity).padding(.vertical, 15)
-                .frame(minHeight: Theme.minimumHitTarget)
-                .background(tint).clipShape(.rect(cornerRadius: 14))
+            Label("Review these now", systemImage: "play.fill")
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.okiriPrimary)
         .accessibilityHint("Starts a review of the \(tab.rawValue.lowercased()) words")
-        .padding(.horizontal, 20)
+        .padding(.horizontal, Layout.gutter)
     }
+
+    // MARK: Rows
 
     private func retentionRow(_ gap: GapItem) -> some View {
         let r = Int((gap.retrievability * 100).rounded())
-        return HStack(spacing: 12) {
-            Circle().fill(gap.category.color).frame(width: 8, height: 8)
+        let pending = gap.needsTranslation || gap.englishTranslation.isEmpty
+        return HStack(spacing: Space.md) {
+            Circle().fill(gap.category.color).frame(width: Layout.dot, height: Layout.dot)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(gap.frenchWord).scaledFont(15, weight: .semibold).foregroundStyle(Theme.text)
+                Text(gap.frenchWord).scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
                 // A capture whose meaning has not arrived yet shows the same
                 // pending pill as the deck rather than an empty line.
-                if gap.needsTranslation || gap.englishTranslation.isEmpty {
+                if pending {
                     Pill(text: "Translation pending", color: Theme.warning)
                 } else {
-                    Text(gap.englishTranslation).scaledFont(13).foregroundStyle(Theme.textSecondary)
+                    Text(gap.englishTranslation).scaledFont(14).foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer()
             if tab == .new {
-                Text("new").font(.footnote.weight(.semibold)).foregroundStyle(tint)
+                Text("new").scaledFont(13, weight: .semibold).foregroundStyle(tintText)
             } else {
-                Text("\(r)%").scaledFont(15, weight: .bold).foregroundStyle(tint)
-                    .accessibilityHidden(true)
+                ProgressRing(fraction: gap.retrievability, lineWidth: 4, color: tint) {
+                    Text("\(r)").scaledFont(12, weight: .bold).foregroundStyle(Theme.text)
+                }
+                .frame(width: 40, height: 40)
+                .accessibilityHidden(true)
             }
         }
-        .cardStyle(padding: 14)
+        .padding(.horizontal, Space.lg)
+        .padding(.vertical, Space.md)
+        .background(Theme.card)
+        .clipShape(RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous)
+            .stroke(Theme.border, lineWidth: 0.5))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(gap.needsTranslation || gap.englishTranslation.isEmpty
-                            ? "\(gap.frenchWord), translation pending"
-                            : "\(gap.frenchWord), \(gap.englishTranslation)")
+        .accessibilityLabel(pending ? "\(gap.frenchWord), translation pending"
+                                    : "\(gap.frenchWord), \(gap.englishTranslation)")
         .accessibilityValue(tab == .new ? "Not reviewed yet" : "\(r) percent recall")
     }
 }
@@ -220,9 +287,9 @@ struct ErrorPatternsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: Space.md) {
                 if store.errorPatterns.isEmpty {
-                    Text("No mistake patterns yet.").scaledFont(14).foregroundStyle(Theme.textSecondary)
+                    Text("No mistake patterns yet.").scaledFont(16).foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 40)
                 } else {
@@ -234,9 +301,10 @@ struct ErrorPatternsView: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Layout.gutter)
         }
-        .background(Theme.background)
+        .scrollIndicators(.hidden)
+        .background(AuraBackground())
         .navigationTitle("Error patterns").navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -261,82 +329,17 @@ struct ErrorPatternDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Pill(text: pattern.category.label, color: pattern.category.color)
-                    Text(pattern.headline).scaledFont(22, weight: .bold).foregroundStyle(Theme.text)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                }
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("WHAT WE'VE SEEN").scaledFont(11, weight: .semibold).foregroundStyle(Theme.textSecondary).tracking(0.4)
-                    Text(summary).scaledFont(15).foregroundStyle(Theme.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let commonMistake {
-                        Text("A COMMON MISTAKE WITH THIS SKILL").scaledFont(11, weight: .semibold)
-                            .foregroundStyle(Theme.textSecondary).tracking(0.4)
-                            .padding(.top, 6)
-                        Text(commonMistake).scaledFont(15).foregroundStyle(Theme.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .cardStyle(padding: 16)
-                .accessibilityElement(children: .combine)
-
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("YOUR MISTAKES").scaledFont(11, weight: .semibold).foregroundStyle(Theme.textSecondary).tracking(0.4)
-                    ForEach(pattern.records) { record in
-                        let spoken: String = record.frenchWord.isEmpty
-                            ? "You wrote \(record.userAnswer). The answer is \(record.correctAnswer)."
-                            : "\(record.frenchWord). You wrote \(record.userAnswer). The answer is \(record.correctAnswer)."
-                        HStack(spacing: 10) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                // Without the word itself a row is unreadable: two
-                                // meanings with nothing to attach them to.
-                                if !record.frenchWord.isEmpty {
-                                    Text(record.frenchWord).scaledFont(14, weight: .bold).foregroundStyle(Theme.text)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                }
-                                Text(record.userAnswer).scaledFont(14).strikethrough().foregroundStyle(Theme.errorText)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                Text(record.correctAnswer).scaledFont(14, weight: .semibold).foregroundStyle(Theme.successText)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            Spacer()
-                            Text(relativeDate(record.occurredAt)).scaledFont(11).foregroundStyle(Theme.textSecondary)
-                        }
-                        .cardStyle(padding: 12)
-                        // Struck-through red vs green is the only visual cue for
-                        // which answer was wrong, so VoiceOver gets it in words.
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(spoken)
-                        .accessibilityValue(relativeDate(record.occurredAt))
-                    }
-                }
+            VStack(alignment: .leading, spacing: Space.xl) {
+                headline
+                seenCard
+                mistakesList
             }
-            .padding(20)
+            .padding(Layout.gutter)
         }
-        .background(Theme.background)
+        .scrollIndicators(.hidden)
+        .background(AuraBackground())
         .navigationTitle("Pattern").navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom) {
-            Button {
-                Haptics.select()
-                switch LessonPipeline(store: store).outcome(for: .errorPattern(id: pattern.id)) {
-                case .lesson(let lesson): scopedLesson = lesson
-                case .empty(let headline): emptyHeadline = headline
-                }
-            } label: {
-                Text("Practice this pattern").scaledFont(17, weight: .bold).foregroundStyle(.white)
-                    .frame(maxWidth: .infinity).padding(.vertical, 16)
-                    .frame(minHeight: Theme.minimumHitTarget)
-                    .background(Theme.primary).clipShape(.rect(cornerRadius: 14))
-            }
-            .buttonStyle(.plain)
-            .padding(20)
-            .background(.ultraThinMaterial)
-        }
+        .safeAreaInset(edge: .bottom) { practiceButton }
         .fullScreenCover(item: $scopedLesson) { lesson in
             LessonView(gaps: lesson.gaps, assembled: lesson)
         }
@@ -347,6 +350,97 @@ struct ErrorPatternDetailView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(emptyHeadline ?? "")
+        }
+    }
+
+    private var headline: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Pill(text: pattern.category.label, color: pattern.category.color)
+            Text(pattern.headline)
+                .tracking(-0.4)
+                .scaledFont(26, weight: .bold).foregroundStyle(Theme.text)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    private var seenCard: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("What we've seen").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            Text(summary).scaledFont(16).foregroundStyle(Theme.text)
+                .fixedSize(horizontal: false, vertical: true)
+            if let commonMistake {
+                Text("A common mistake with this skill").scaledFont(13, weight: .semibold)
+                    .foregroundStyle(Theme.textSecondary)
+                    .padding(.top, Space.sm)
+                Text(commonMistake).scaledFont(16).foregroundStyle(Theme.text)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Space.lg)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var mistakesList: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            SectionHeader(title: "Your mistakes")
+            ForEach(pattern.records) { record in
+                mistakeRow(record)
+            }
+        }
+    }
+
+    private func mistakeRow(_ record: ErrorRecord) -> some View {
+        let spoken: String = record.frenchWord.isEmpty
+            ? "You wrote \(record.userAnswer). The answer is \(record.correctAnswer)."
+            : "\(record.frenchWord). You wrote \(record.userAnswer). The answer is \(record.correctAnswer)."
+        return HStack(spacing: Space.md) {
+            VStack(alignment: .leading, spacing: 3) {
+                // Without the word itself a row is unreadable: two
+                // meanings with nothing to attach them to.
+                if !record.frenchWord.isEmpty {
+                    Text(record.frenchWord).scaledFont(16, weight: .bold).foregroundStyle(Theme.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text(record.userAnswer).scaledFont(15).strikethrough().foregroundStyle(Theme.errorText)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(record.correctAnswer).scaledFont(15, weight: .semibold).foregroundStyle(Theme.successText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+            Text(relativeDate(record.occurredAt)).scaledFont(12).foregroundStyle(Theme.textSecondary)
+        }
+        .padding(Space.md)
+        .background(Theme.card)
+        .clipShape(RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous)
+            .stroke(Theme.border, lineWidth: 0.5))
+        // Struck-through red vs green is the only visual cue for
+        // which answer was wrong, so VoiceOver gets it in words.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken)
+        .accessibilityValue(relativeDate(record.occurredAt))
+    }
+
+    private var practiceButton: some View {
+        Button {
+            Haptics.select()
+            switch LessonPipeline(store: store).outcome(for: .errorPattern(id: pattern.id)) {
+            case .lesson(let lesson): scopedLesson = lesson
+            case .empty(let headline): emptyHeadline = headline
+            }
+        } label: {
+            Label("Practice this pattern", systemImage: "play.fill")
+        }
+        .buttonStyle(.okiriPrimary)
+        .padding(.horizontal, Layout.gutter)
+        .padding(.vertical, Space.md)
+        .background {
+            LinearGradient(colors: [Theme.background.opacity(0), Theme.background],
+                           startPoint: .top, endPoint: .center)
+                .ignoresSafeArea(edges: .bottom)
         }
     }
 

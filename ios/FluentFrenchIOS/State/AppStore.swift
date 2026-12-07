@@ -78,7 +78,8 @@ final class AppStore {
     /// band edge — from one answer to the next or from one launch to the next
     /// (engine-10-2). Read it through `learnerLevel`.
     private(set) var latchedLevel: CEFRLevel = ConceptSelector.level(forTheta: Tuning.defaultAbilityTheta)
-    /// ISO "yyyy-MM-dd" days the learner answered at least one item correctly — a
+    /// ISO "yyyy-MM-dd" days the learner did a learning action (pass 2: any answer,
+    /// lesson, quick check, micro lesson or speaking prompt) — a
     /// PRACTICE record, not a mastery one (a gap is mastered by `Tuning.gapMasteryStreak`
     /// correct answers in a row, which this never checks). The streak surfaces say so.
     /// The stored key and the cloud field keep the historical `masteryDays` name.
@@ -237,6 +238,34 @@ final class AppStore {
     // MARK: - Package E-media stored state (edit only inside this block)
     // (listening / watching stored properties go here)
 
+    // MARK: - Feed stored state (For You — local only, not in the cloud snapshot yet)
+    /// What the For You feed has learned (topics, hidden kinds, stretch, seen and
+    /// liked cards). Persisted locally; an unreadable blob starts over.
+    var feedTaste = FeedTaste()
+    /// Cards saved from the feed, newest first, for the Profile grid.
+    var savedFeedItems: [SavedFeedItem] = []
+    /// The last ranked feed page, on this device (`FeedCache`, pass 2 speed). Lives
+    /// in the store's own defaults domain; an in-memory store caches nothing.
+    var feedCache: FeedCache { FeedCache(defaults: persistence) }
+
+    // MARK: - Pass 2 rules stored state (languages, guest, level-up)
+    /// The learner's own language and the one they learn; nil until onboarding asks.
+    /// A device choice, not progress: a sign-out or reset keeps it (pass 2).
+    var languagePair: LanguagePair? = nil
+    /// Concepts with a passed full lesson → when first passed. The displayed level
+    /// and the level-up moment read this (`certifiedLevel`, pass 2). Local; an old
+    /// save without it decodes as no passes.
+    var fullLessonPasses: [String: Date] = [:]
+    /// The guest was already asked to create an account after their first save, so
+    /// `needsAccount` is raised only once per guest record (pass 2).
+    private(set) var hasAskedForAccount: Bool = false
+    /// Raised the first time a guest saves a word, clip or phrase: the UI asks them
+    /// to create an account, then calls `acknowledgeAccountPrompt()`. The save itself
+    /// is already kept locally. Transient.
+    private(set) var needsAccount: Bool = false
+    /// A level-up the UI has not celebrated yet (`acknowledgeLevelUp()` clears it). Transient.
+    private(set) var pendingLevelUp: LevelUpEvent? = nil
+
     /// Calendar used for every day key (streaks, activity buckets). Injectable so
     /// tests can pin a time zone and walk a DST transition.
     var calendar: Calendar = .current
@@ -271,6 +300,13 @@ final class AppStore {
     private let metricsLogKey = "ff.metricsLog.v1"
     private let journeyStartedAtKey = "ff.journeyStartedAt.v1"
     private let lastSignedInUserKey = "ff.lastSignedInUserId.v1"
+    /// For You feed taste and saved cards (local only).
+    private let feedTasteKey = "ff.feedTaste.v1"
+    private let savedFeedItemsKey = "ff.savedFeedItems.v1"
+    /// Pass 2 rules: language pair, full-lesson passes, the guest's account ask (local only).
+    private let languagePairKey = "ff.languagePair.v1"
+    private let fullLessonPassesKey = "ff.fullLessonPasses.v1"
+    private let accountAskedKey = "ff.accountAsked.v1"
     /// Suffix under which an unreadable blob is preserved (never overwritten).
     private let corruptSuffix = ".corrupt"
 
@@ -593,10 +629,21 @@ final class AppStore {
     /// today and does not advance the capstone cadence; abandoned with nothing
     /// answered is a no-op. The lesson trigger (`markLessonOffered`) is reset here,
     /// and the write is flushed immediately.
+    ///
+    /// `accuracy` (pass 2) is the lesson's first-attempt accuracy (`LessonSummary.accuracy`).
+    /// A completed, non-capstone lesson on a target concept at or above
+    /// `Tuning.fullLessonPassAccuracy` is that concept's full-lesson pass, which is
+    /// what moves the displayed level (`certifiedLevel`). Nil records no pass.
+    /// Any lesson with an answer counts the day toward the streak.
     @discardableResult
     func completeLesson(targetConceptId: String?, isCapstone: Bool, abandoned: Bool = false,
-                        answered: Int = 0, now: Date = Date()) -> [String] {
+                        answered: Int = 0, accuracy: Double? = nil, now: Date = Date()) -> [String] {
         if abandoned && answered <= 0 { return [] }
+        masteryDays.insert(dayKey(now))
+        if let accuracy, let targetConceptId,
+           LevelProgress.isPass(accuracy: accuracy, completed: !abandoned, isCapstone: isCapstone) {
+            noteFullLessonPass(conceptId: targetConceptId, now: now)
+        }
         sessionIndex += 1
         if journeyStartedAt == nil { journeyStartedAt = now }
         if let targetConceptId,
@@ -1008,7 +1055,14 @@ final class AppStore {
     /// state its coverage passed through on the way up, so getting better at the
     /// base can never close a surface that was open a moment ago. Every other
     /// modality has no bridge state, so it is held `.locked`.
+    ///
+    /// Pass 2 (`Tuning.modulesOpenFromStart`): every module is open from day one.
+    /// Listening, Speaking and Watching read `.unlocked` whatever the coverage, the
+    /// Reading minutes or the governor say; Reading is never `.locked` — below its
+    /// coverage bar it is open in the bridge state (`.foundation`, short pieces at
+    /// the learner's level), so its content is matched by level, not gated.
     func readiness(for modality: LearningModality, config: ReadinessConfig = .tuning) -> ModalityReadiness {
+        if Tuning.modulesOpenFromStart && modality != .reading { return .unlocked }
         if unlockedModalities.contains(modality.rawValue) { return .unlocked }
         let verdict = baseReadiness(for: modality, config: config)
         guard verdict == .unlocked, isGovernorActive else { return verdict }
@@ -1038,7 +1092,7 @@ final class AppStore {
         switch modality {
         case .reading:
             if cov >= config.readingUnlock { return .unlocked }
-            if cov >= config.readingBridge { return .foundation }
+            if cov >= config.readingBridge || Tuning.modulesOpenFromStart { return .foundation }
             return .locked
         default:
             // Reading as the learner actually has it — recorded open counts (hysteresis,
@@ -1064,7 +1118,10 @@ final class AppStore {
             unlockedModalities.removeAll()   // reading closes, and everything gated behind it
         }
         let readingWasOpen = unlockedModalities.contains(LearningModality.reading.rawValue)
+        // Pass 2: the other modules are open from day one (`readiness(for:)`), so
+        // only Reading — whose content level still follows coverage — is recorded.
         for modality in LearningModality.allCases where readiness(for: modality, config: config) == .unlocked {
+            if Tuning.modulesOpenFromStart && modality != .reading { continue }
             unlockedModalities.insert(modality.rawValue)
         }
         // The unlock path (D3): the moment Reading is first recorded open, the A2
@@ -1283,8 +1340,8 @@ final class AppStore {
 
     var currentStreak: Int { currentStreak(now: Date()) }
 
-    /// Consecutive days with a correct review ending today or yesterday (today may
-    /// still be empty). Walks calendar days, so DST changes never skip or double a day.
+    /// Consecutive days with a learning action (pass 2: any answer, lesson, check or
+    /// prompt) ending today or yesterday (today may still be empty). Walks calendar days, so DST changes never skip or double a day.
     func currentStreak(now: Date) -> Int {
         var streak = 0
         var cursor = now
@@ -1312,9 +1369,22 @@ final class AppStore {
         return longest
     }
 
-    /// Did the learner answer anything correctly on the given day (the 7-day grid)?
+    /// Did the learner do any learning action on the given day (the 7-day grid)?
     func practisedOn(_ date: Date) -> Bool {
         masteryDays.contains(dayKey(date))
+    }
+
+    /// Pass 2 streak rule: a day counts when the learner did anything that teaches
+    /// French — a quick check, a micro lesson, a lesson, a speaking prompt or a
+    /// review. Graded answers already count through `recordReview`; the feed and
+    /// any surface without a graded item (a micro lesson's teaching card, a speaking
+    /// prompt) call this. Idempotent per day; writes only when the day is new.
+    func recordLearningActivity(now: Date = Date()) {
+        let key = dayKey(now)
+        guard !masteryDays.contains(key) else { return }
+        masteryDays.insert(key)
+        if journeyStartedAt == nil { journeyStartedAt = now }
+        save()
     }
 
     // MARK: - Error patterns
@@ -1391,10 +1461,12 @@ final class AppStore {
         gap.lastReviewedAt = now
         gap.nextReviewAt = gap.fsrs?.dueAt ?? now.addingTimeInterval(86_400)
         gap.reviewCount += 1
+        // Pass 2: any answered item is a learning action, so the day counts toward
+        // the streak whether or not the answer was right (`recordLearningActivity`).
+        masteryDays.insert(dayKey(now))
 
         if correct {
             gap.consecutiveCorrect += 1
-            masteryDays.insert(dayKey(now))
             // Update learner ability (IRT-style nudge), bounded by the EVIDENCE: an
             // item at difficulty b says nothing about ability far above b, so the
             // gain stops at `b + Tuning.thetaEvidenceCeiling`. Without this the
@@ -1966,6 +2038,25 @@ final class AppStore {
             journeyStartedAt = Date(timeIntervalSince1970: ts)
         }
         lastSignedInUserId = defaults.string(forKey: lastSignedInUserKey)
+        // For You feed (low stakes: an unreadable blob just starts over; every field decodes optionally).
+        if let data = defaults.data(forKey: feedTasteKey),
+           let taste = try? decoder.decode(FeedTaste.self, from: data) {
+            feedTaste = taste
+        }
+        if let data = defaults.data(forKey: savedFeedItemsKey),
+           let saved = try? decoder.decode([SavedFeedItem].self, from: data) {
+            savedFeedItems = saved
+        }
+        // Pass 2 rules (low stakes, decoded optionally: an old save has none of them).
+        if let data = defaults.data(forKey: languagePairKey),
+           let pair = try? decoder.decode(LanguagePair.self, from: data) {
+            languagePair = pair
+        }
+        if let data = defaults.data(forKey: fullLessonPassesKey),
+           let passes = try? decoder.decode([String: Date].self, from: data) {
+            fullLessonPasses = passes
+        }
+        hasAskedForAccount = defaults.bool(forKey: accountAskedKey)
 
         reconcileLifetimeMinutes()
         pruneHistory()
@@ -2193,12 +2284,20 @@ final class AppStore {
         unlockedModalities = []
         metricsLog = MetricsLog()
         journeyStartedAt = nil
+        feedTaste = FeedTaste()
+        savedFeedItems = []
+        // `languagePair` stays: it is the device's choice, not the learner's record.
+        fullLessonPasses = [:]
+        hasAskedForAccount = false
+        needsAccount = false
+        pendingLevelUp = nil
         localUpdatedAt = nil
         isLessonInProgress = false
         // Saved scenario guides live outside the store's own blobs but are just as
         // personal (they include the learner's free-text queries), so they go too
         // (store-1-4).
         persistence?.removeObject(forKey: ScenarioStorage.defaultsKey)
+        persistence?.removeObject(forKey: FeedCache.defaultsKey)
         if discardCorruptBlobs { removeCorruptBlobs() }
         loadError = nil
         loadNotices = []
@@ -2235,6 +2334,7 @@ final class AppStore {
         defer {
             lastSignedInUserId = userId
             persistence?.set(userId, forKey: lastSignedInUserKey)
+            needsAccount = false        // pass 2: the account the guest was asked for now exists
         }
         guard let previous = lastSignedInUserId, previous != userId else { return false }
         // A different learner is taking over the device: nothing of the previous
@@ -2367,40 +2467,33 @@ final class AppStore {
         }
 
         if isFirstRun {
-            var seeded = result.missedGaps
+            // Pass 2 guest-first: the learner reaches placement only after using the
+            // app as a guest, so everything already on the record — saved words and
+            // phrases, answered cards, mistakes, the streak, XP, lesson counters — is
+            // theirs and is kept (it used to be wiped, when placement came first and
+            // nothing could exist before it). Placement only adds to it.
+            let kept = gaps
+            let keptHeadwords = Set(kept.map { FoundationSeeder.headwordKey($0.frenchWord) })
+            var seeded = result.missedGaps.filter {
+                !keptHeadwords.contains(FoundationSeeder.headwordKey($0.frenchWord))
+            }
             // Below the reading bar → seed the Foundation slice (D3): the BASE
             // concepts only, plus the gaps of every concept placement seeded as
             // provisional mastery (the vehicles for its verification check-ins and
             // what gets taught if the seed fails — B7). Staggered in concept order so
             // day one shows `Tuning.foundationSeedBatch` items as due, not the whole
-            // curriculum. An item the placement already captured as missed is not
-            // seeded a second time.
+            // curriculum. An item the placement already captured as missed, or the
+            // guest already holds, is not seeded a second time.
             if isInFoundation {
                 seeded.append(contentsOf: foundationSlice(
                     conceptIds: FoundationSeeder.firstRunConceptIds(seededMastered: seeds),
-                    excludedHeadwords: Set(seeded.map { FoundationSeeder.headwordKey($0.frenchWord) }),
-                    existingIds: Set(seeded.map { $0.id }), now: now))
+                    excludedHeadwords: keptHeadwords.union(seeded.map { FoundationSeeder.headwordKey($0.frenchWord) }),
+                    existingIds: Set(kept.map { $0.id } + seeded.map { $0.id }), now: now))
             }
-            gaps = seeded
-            journeyStartedAt = now
-            checkInHistory = []
+            gaps = kept + seeded
+            journeyStartedAt = min(journeyStartedAt ?? now, now)
+            // Derived bookkeeping is recomputed from the placed record.
             unlockedModalities = []
-            metricsLog = MetricsLog()
-            errors = []
-            // A first placement starts the learner's record from zero: no streak,
-            // minutes, XP or lesson counters carried over from before placement.
-            masteryDays = []
-            activityProgress = [:]
-            lifetimeMinutes = [:]
-            activityCreditCarrySeconds = [:]
-            lessonMinutes = [:]
-            totalLessonMinutes = 0
-            lessonsCompletedByDay = [:]
-            xp = 0
-            personalBests = [:]
-            sessionIndex = 0
-            lessonsSinceCapstone = 0
-            gapsSinceLastLesson = 0
             dailyPlanOfRecord = nil
             dailyPlanDayKey = nil
         } else {
@@ -2588,6 +2681,15 @@ final class AppStore {
         } else {
             defaults.removeObject(forKey: journeyStartedAtKey)
         }
+        if let data = try? encoder.encode(feedTaste) { defaults.set(data, forKey: feedTasteKey) }
+        if let data = try? encoder.encode(savedFeedItems) { defaults.set(data, forKey: savedFeedItemsKey) }
+        if let languagePair, let data = try? encoder.encode(languagePair) {
+            defaults.set(data, forKey: languagePairKey)
+        } else {
+            defaults.removeObject(forKey: languagePairKey)
+        }
+        if let data = try? encoder.encode(fullLessonPasses) { defaults.set(data, forKey: fullLessonPassesKey) }
+        defaults.set(hasAskedForAccount, forKey: accountAskedKey)
         // The three big blobs last, either here or off the MainActor (store-5-1).
         if encodeBlobsInline {
             cancelPendingBlobWrite()
@@ -2724,8 +2826,18 @@ extension AppStore {
     /// Today's plan of record: the plan engine runs at most once per calendar day
     /// (`planForToday`), so Home never re-rolls the plan mid-day. Progress toward
     /// each item is read live through `planProgress(for:)`.
+    ///
+    /// Pass 2: the plan sets no goals. A plan cached by an older build (lesson
+    /// counts, minute rows, an unlock row) is replaced on first read.
     func todaysPlan(now: Date = Date()) -> DailyPlan {
-        planForToday(now: now) { DailyPlanEngine(store: self).makePlan(now: now) }
+        let plan = planForToday(now: now) { DailyPlanEngine(store: self).makePlan(now: now) }
+        return plan.items.isEmpty ? plan : recomputePlan(now: now)
+    }
+
+    /// What the Today card and Learn offer next (pass 2): the next lesson, the
+    /// reviews due, the level ring and the day's highlight.
+    func whatsNext(now: Date = Date()) -> WhatsNext {
+        DailyPlanEngine(store: self).whatsNext(now: now)
     }
 
     /// Recompute today's plan right now — for a preference change or an unlock,
@@ -2783,7 +2895,9 @@ extension AppStore {
     /// lists them as disabled plan rows with their unlock condition (D1/D2).
     var lockedChosenModalities: [LearningModality] {
         let prefs = preferences ?? .default
-        return LearningModality.allCases.filter { prefs.modalities.contains($0) && readiness(for: $0) != .unlocked }
+        // Pass 2: "locked" means the entry point cannot open (`canOpen`); Reading's
+        // bridge is open at the learner's level, so nothing is listed any more.
+        return LearningModality.allCases.filter { prefs.modalities.contains($0) && !canOpen($0) }
     }
 
     // MARK: Activity credit (D9)
@@ -3192,6 +3306,7 @@ extension AppStore {
         guard captureGap(gap) else {
             return existingGap(forWord: word).map { .duplicate($0) } ?? .rejected
         }
+        noteLearnerSave()
         return .saved(gaps.first { $0.id == gap.id } ?? gap)
     }
 
@@ -3428,6 +3543,8 @@ extension AppStore {
         }
         lastSpeakFeedbackKey = key
         lastSpeakFeedbackAt = now
+        // A speaking prompt answered is a learning action: the day counts (pass 2).
+        recordLearningActivity(now: now)
         // The plan links a card to a concept only when the feedback named exactly
         // one, so it reads the concepts the taxonomy knows (talkmedia-10-2).
         var known = feedback
@@ -3559,6 +3676,7 @@ extension AppStore {
         )
         gap.needsTranslation = translation.isEmpty
         guard captureGap(gap) else { return false }
+        noteLearnerSave()
         save()
         return true
     }
@@ -3613,6 +3731,7 @@ extension AppStore {
         guard captureGap(gap) else {
             return existingGap(forWord: french).map { .duplicate($0) } ?? .rejected
         }
+        noteLearnerSave()
         return .saved(gaps.first { $0.id == gap.id } ?? gap)
     }
 
@@ -3641,8 +3760,8 @@ extension AppStore {
 nonisolated struct NextLessonOffer: Hashable {
     /// Lessons completed (not abandoned) today — Home's `lessonsCompletedToday`.
     var lessonsToday: Int
-    /// Today's prescribed lessons — the plan of record's `lessonItem`, the number
-    /// Home's greeting and Foundation pace line read.
+    /// Pass 2: there is no daily lesson target, so this is always 0. Kept so the
+    /// completion screen compiles until it reads `HomeCopy.lessonDayLine` instead.
     var target: Int
     /// Whether the lesson that just ended counted toward today.
     var counted: Bool
@@ -3652,8 +3771,8 @@ nonisolated struct NextLessonOffer: Hashable {
     var practisedToday: Bool
     /// Today joined the streak during this lesson: the one celebratory beat.
     var streakTickedThisLesson: Bool
-    /// A "Next lesson" button is offered: the day's target is not met yet and the
-    /// selector has something to teach.
+    /// A "Next lesson" button is offered: the selector has something to teach (pass 2:
+    /// never held back by a daily target).
     var nextAvailable: Bool
 
     /// The completion screen celebrates exactly when the streak ticked.
@@ -3661,22 +3780,17 @@ nonisolated struct NextLessonOffer: Hashable {
 }
 
 extension AppStore {
-    /// Today's lesson target, exactly as Home reads it: the plan of record's pacing
-    /// item, falling back to the Foundation pace.
-    func todaysLessonTarget(now: Date = Date()) -> Int {
-        todaysPlan(now: now).lessonItem?.target ?? Tuning.foundationLessonsPerDay
-    }
+    /// Today's lesson target. Pass 2 removed daily goals: always 0.
+    func todaysLessonTarget(now: Date = Date()) -> Int { 0 }
 
     /// The completion screen's day line, streak line and "Next lesson" decision.
     /// `practisedBeforeLesson` is `practisedOn(now)` read when the lesson started,
     /// so the streak beat fires only for the lesson that actually added today.
     func nextLessonOffer(counted: Bool, practisedBeforeLesson: Bool, now: Date = Date()) -> NextLessonOffer {
         let done = lessonsCompleted(on: now)
-        let target = max(1, todaysLessonTarget(now: now))
         let practised = practisedOn(now)
-        let hasMore = done < target
-            && !LessonPipeline(store: self).preview(.smart(now: now)).isEmpty
-        return NextLessonOffer(lessonsToday: done, target: target, counted: counted,
+        let hasMore = !LessonPipeline(store: self).preview(.smart(now: now)).isEmpty
+        return NextLessonOffer(lessonsToday: done, target: todaysLessonTarget(now: now), counted: counted,
                                streak: currentStreak(now: now), practisedToday: practised,
                                streakTickedThisLesson: practised && !practisedBeforeLesson,
                                nextAvailable: hasMore)
@@ -3743,7 +3857,9 @@ extension AppStore {
     var homeSurfaces: HomeSurfaces {
         let inFoundation = isInFoundation
         let nextUnlock: String?
-        if inFoundation {
+        if Tuning.modulesOpenFromStart {
+            nextUnlock = nil            // pass 2: nothing is locked, so there is no "next unlock"
+        } else if inFoundation {
             let progress = foundationProgress()
             nextUnlock = ReadinessCopy.nextUnlockLine(readingReadiness: readiness(for: .reading),
                                                       done: progress.done, target: progress.target,
@@ -3808,5 +3924,134 @@ extension AppStore {
     func showsFirstRunPlacement(reconciling: Bool, alreadyShowing: Bool) -> Bool {
         guard !hasCompletedAssessment, loadError == nil else { return false }
         return alreadyShowing || !reconciling
+    }
+}
+
+// MARK: - Pass 2 rules: languages, guest, placement choice, level-up (redesign pass 2)
+
+extension AppStore {
+    // MARK: Languages
+
+    /// The pair the app runs on: the chosen one, or English → French before any choice.
+    var currentLanguagePair: LanguagePair { languagePair ?? .default }
+
+    /// Onboarding has the two languages. A learner placed before pass 2 had no
+    /// language step and only one pair ever existed, so a placed record counts.
+    var hasChosenLanguages: Bool { languagePair != nil || hasCompletedAssessment }
+
+    /// Store the onboarding choice. Returns false (and stores nothing) for a pair
+    /// that is not on offer — a "Coming soon" language can never be saved.
+    @discardableResult
+    func chooseLanguages(native: AppLanguage, target: AppLanguage) -> Bool {
+        guard let pair = LanguagePair.resolve(native: native, target: target) else { return false }
+        languagePair = pair
+        // A device choice, not learner progress: it never bumps the sync clock.
+        save(pushToCloud: false)
+        return true
+    }
+
+    // MARK: Guest
+
+    /// No account on this device: never signed in, or signed out on purpose. A
+    /// session that ended on its own keeps its account (`lastSignedInUserId`), so
+    /// that learner is never treated as a guest.
+    var isGuest: Bool { lastSignedInUserId == nil }
+
+    /// A deliberate save (a word, a clip, a phrase) happened. The first one a guest
+    /// makes raises `needsAccount` so the UI can ask them to create an account; the
+    /// save itself is already on the device, and first sign-in migrates it. Raised
+    /// once per guest record. The store's own capture entry points call this; the
+    /// feed calls it when a clip is saved.
+    func noteLearnerSave() {
+        guard isGuest, !hasAskedForAccount else { return }
+        hasAskedForAccount = true
+        needsAccount = true
+        save(pushToCloud: false)
+    }
+
+    /// The UI showed (or dismissed) the account ask.
+    func acknowledgeAccountPrompt() {
+        needsAccount = false
+    }
+
+    // MARK: Placement choice (after the account)
+
+    /// Offer "Take a placement test" or "Let Okiri figure it out": the learner has
+    /// an account and has not placed yet.
+    var needsPlacementChoice: Bool {
+        !isGuest && !hasCompletedAssessment && loadError == nil
+    }
+
+    /// "Take a placement test": the existing adaptive placement on the bundled
+    /// probes — the same bank `AssessmentView` builds. Feed it answers, then hand
+    /// its `result()` to `applyPlacementTest(_:)`.
+    func makePlacementTest(seed: UInt64? = nil) -> PlacementEngine {
+        PlacementEngine(bank: AssessmentService.placementBank(concepts: concepts, probes: probeContent), seed: seed)
+    }
+
+    /// Apply a finished placement test: a first placement, or a retake that only
+    /// adds evidence (`applyPlacement`).
+    func applyPlacementTest(_ result: PlacementResult, now: Date = Date()) {
+        applyPlacement(result, isFirstRun: !hasCompletedAssessment, now: now)
+    }
+
+    /// "Let Okiri figure it out": the existing declared-beginner placement. The
+    /// learner starts in Foundation at A1 and the level then adapts from feed and
+    /// lesson answers. A learner already placed keeps their placement.
+    func placeAsDeclaredBeginner(now: Date = Date()) {
+        guard !hasCompletedAssessment else { return }
+        var engine = PlacementEngine(bank: [])
+        engine.declareBeginner()
+        applyPlacement(engine.result(), isFirstRun: true, now: now)
+    }
+
+    // MARK: Level-up by full lessons
+
+    /// The band the displayed level starts from: where placement put the learner
+    /// (A1 for a beginner, and before placement).
+    var levelFloor: CEFRLevel { hasCompletedAssessment ? assessedLevel : .A1 }
+
+    /// The concepts the content can teach, grouped by band.
+    var authoredConceptsByBand: [CEFRLevel: Set<String>] {
+        var levels: [String: CEFRLevel] = [:]
+        for concept in concepts where levels[concept.id] == nil { levels[concept.id] = concept.cefrLevel }
+        return LevelProgress.authoredByBand(teachable: teachableConceptIds(), levels: levels)
+    }
+
+    /// Concepts whose full lesson has been passed.
+    var passedConceptIds: Set<String> { Set(fullLessonPasses.keys) }
+
+    /// The DISPLAYED level (pass 2): the floor, moved up past every band whose full
+    /// lessons are all passed. Selection keeps reading `learnerLevel` / θ.
+    var certifiedLevel: CEFRLevel {
+        LevelProgress.certifiedLevel(floor: levelFloor, authoredByBand: authoredConceptsByBand,
+                                     passed: passedConceptIds)
+    }
+
+    /// Progress through the displayed level's full lessons (the level ring).
+    var levelProgress: BandProgress {
+        LevelProgress.progress(in: certifiedLevel, authoredByBand: authoredConceptsByBand,
+                               passed: passedConceptIds)
+    }
+
+    /// Whether `conceptId` has a passed full lesson.
+    func hasPassedFullLesson(_ conceptId: String) -> Bool { fullLessonPasses[conceptId] != nil }
+
+    /// Record a full-lesson pass (`completeLesson` calls this for a completed lesson
+    /// at or above `Tuning.fullLessonPassAccuracy`). The first pass is kept; when it
+    /// moves the displayed level up, `pendingLevelUp` is raised for the UI.
+    func noteFullLessonPass(conceptId: String, now: Date = Date()) {
+        guard fullLessonPasses[conceptId] == nil else { return }
+        let before = certifiedLevel
+        fullLessonPasses[conceptId] = now
+        if let event = LevelProgress.levelUp(from: before, to: certifiedLevel, at: now) {
+            pendingLevelUp = event
+        }
+        save()
+    }
+
+    /// The UI celebrated the level-up.
+    func acknowledgeLevelUp() {
+        pendingLevelUp = nil
     }
 }

@@ -48,6 +48,18 @@ final class WatchModel {
     }
 }
 
+/// Drawing values for Watch (design tokens, not engine constants).
+private enum WatchLayout {
+    static let cardWidth: CGFloat = 264
+    static let cardHeight: CGFloat = 150
+    static let rowThumbWidth: CGFloat = 132
+    static let rowThumbHeight: CGFloat = 76
+    static let thumbRadius: CGFloat = 20
+    static let panelRadius: CGFloat = 22
+    static let tileRadius: CGFloat = 18
+    static let playGlyphSize: CGFloat = 40
+}
+
 struct WatchView: View {
     /// Closes Watch back to Home (UX-03), drawn in Watch's own header beside the
     /// title: the section's one way out, as in Read and My words.
@@ -59,9 +71,6 @@ struct WatchView: View {
 
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The header carries the screen title and the search field, so it grows
-    /// with the learner's text size instead of clipping them.
-    @ScaledMetric(relativeTo: .largeTitle) private var headerHeight: CGFloat = 152
     @State private var model = WatchModel()
     @State private var reachability = NetworkReachability.shared
     @State private var searching = false
@@ -88,6 +97,7 @@ struct WatchView: View {
             // re-review).
             VStack(spacing: 0) {
                 header
+                searchToggle
                 ScrollView {
                     VStack(spacing: 0) {
                         if searching {
@@ -100,8 +110,7 @@ struct WatchView: View {
                 .scrollIndicators(.hidden)
                 .refreshable { await model.load() }
             }
-            .background(Color(hex: "120A07"))
-            .ignoresSafeArea(edges: .top)
+            .background { AuraBackground() }
             .navigationBarHidden(true)
         }
         .fullScreenCover(item: $playingVideo) { video in
@@ -116,46 +125,43 @@ struct WatchView: View {
 
     // MARK: - Header
 
+    /// A glass header on the screen's aura: the close circle is Watch's one way
+    /// out (UX-03), pinned above the scroll view with the search toggle.
     private var header: some View {
-        LinearGradient(colors: [Color(hex: "1A0F0A"), Color(hex: "2D1810"), Color(hex: "1A0F0A")], startPoint: .top, endPoint: .bottom)
-            .frame(height: searching ? headerHeight + 10 : headerHeight)
-            .overlay(alignment: .bottom) {
-                VStack(spacing: 14) {
-                    HStack(alignment: .center, spacing: 12) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Watch & Learn").scaledSerifDisplay(28, weight: .bold).foregroundStyle(.white)
-                            Text("Immerse yourself in French video").font(.footnote).foregroundStyle(.white.opacity(0.6))
-                        }
-                        Spacer()
-                        // The close button takes the decorative TV tile's place: two
-                        // round shapes in the corner read as two controls (UX-03).
-                        SectionCloseButton(action: onClose)
-                    }
+        GlassHeader(
+            title: "Watch & Learn",
+            subtitle: "Immerse yourself in French video",
+            glow: Theme.primaryGradient,
+            leadingSymbol: "xmark",
+            leadingLabel: "Close",
+            leadingHint: "Returns to Home",
+            onLeading: onClose
+        )
+    }
 
-                    Button {
-                        Haptics.tap()
-                        withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { searching.toggle() }
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "magnifyingglass").font(.callout).foregroundStyle(.white.opacity(0.55))
-                                .accessibilityHidden(true)
-                            Text(searching ? "Close search" : "Search YouTube in French…")
-                                .font(.subheadline).foregroundStyle(.white.opacity(0.55))
-                            Spacer()
-                            // Not an "xmark": the header's close button right above it is
-                            // the one "xmark", and it leaves Watch (UX-03).
-                            Image(systemName: searching ? "chevron.up" : "chevron.right").font(.footnote).foregroundStyle(.white.opacity(0.45))
-                                .accessibilityHidden(true)
-                        }
-                        .padding(.horizontal, 16).frame(minHeight: 46)
-                        .background(Color.white.opacity(0.1)).clipShape(.rect(cornerRadius: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.08), lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(searching ? "Close search" : "Search YouTube in French")
-                }
-                .padding(.horizontal, 20).padding(.bottom, 16)
+    private var searchToggle: some View {
+        Button {
+            Haptics.tap()
+            withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { searching.toggle() }
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass").font(.callout).foregroundStyle(Theme.textSecondary)
+                    .accessibilityHidden(true)
+                Text(searching ? "Close search" : "Search YouTube in French…")
+                    .font(.subheadline).foregroundStyle(Theme.textSecondary)
+                Spacer()
+                // Not an "xmark": the header's close button is the one "xmark",
+                // and it leaves Watch (UX-03).
+                Image(systemName: searching ? "chevron.up" : "chevron.right").font(.footnote).foregroundStyle(Theme.textMuted)
+                    .accessibilityHidden(true)
             }
+            .padding(.horizontal, 16).frame(minHeight: 48)
+            .glassSurface(in: Capsule(), interactive: true)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 20).padding(.bottom, 6)
+        .accessibilityLabel(searching ? "Close search" : "Search YouTube in French")
     }
 
     // MARK: - Search
@@ -169,9 +175,10 @@ struct WatchView: View {
                 .onSubmit { Task { await runSearch() } }
                 .accessibilityLabel("Search YouTube in French")
         }
-        .padding(.horizontal, 14).frame(minHeight: 46)
-        .background(Color.white.opacity(0.1)).clipShape(.rect(cornerRadius: 12))
-        .padding(.horizontal, 20).padding(.top, 16)
+        .padding(.horizontal, 16).frame(minHeight: 48)
+        .background(Theme.backgroundTertiary, in: Capsule())
+        .overlay(Capsule().stroke(Theme.border, lineWidth: 1))
+        .padding(.horizontal, 20).padding(.top, 12)
     }
 
     /// Search runs only when it can; otherwise the state says why (E26).
@@ -241,17 +248,17 @@ struct WatchView: View {
     private func listRow(_ video: YTVideo) -> some View {
         Button { open(video) } label: {
             HStack(spacing: 12) {
-                thumbnail(video, width: 130, height: 74)
+                thumbnail(video, width: WatchLayout.rowThumbWidth, height: WatchLayout.rowThumbHeight)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(video.title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(2).multilineTextAlignment(.leading)
-                    Text(video.channel).font(.caption).foregroundStyle(.white.opacity(0.5))
+                    Text(video.channel).font(.caption).foregroundStyle(Theme.textSecondary)
                     if !video.viewsLabel.isEmpty {
                         Text(video.viewsLabel).font(.caption2).foregroundStyle(.white.opacity(0.7))
                     }
                 }
                 Spacer()
             }
-            .frame(minHeight: 74)
+            .frame(minHeight: WatchLayout.rowThumbHeight)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(video.title), \(video.channel)\(video.durationLabel.isEmpty ? "" : ", \(video.durationLabel)")")
@@ -275,7 +282,7 @@ struct WatchView: View {
             }
             suggestedSection
         }
-        .padding(.top, 20).padding(.bottom, 40)
+        .padding(.top, 12).padding(.bottom, 40)
     }
 
     private var feedSkeleton: some View {
@@ -295,7 +302,8 @@ struct WatchView: View {
                         HStack(spacing: 12) {
                             ForEach(0..<3, id: \.self) { _ in
                                 VStack(alignment: .leading, spacing: 8) {
-                                    SkeletonBlock(width: 250, height: 140, cornerRadius: 12, dark: true)
+                                    SkeletonBlock(width: WatchLayout.cardWidth, height: WatchLayout.cardHeight,
+                                                  cornerRadius: WatchLayout.thumbRadius, dark: true)
                                     SkeletonBlock(width: 200, height: 12, dark: true)
                                     SkeletonBlock(width: 120, height: 10, dark: true)
                                 }
@@ -318,20 +326,20 @@ struct WatchView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 10) {
                 Text(category.emoji).font(.title3).minimumScaleFactor(0.6)
-                    .frame(width: 36, height: 36).background(Color.white.opacity(0.08)).clipShape(.rect(cornerRadius: 10))
+                    .frame(width: 40, height: 40)
+                    .glassSurface(in: Circle())
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(section.isCurated ? category.name : "Trending \(category.name)").scaledSerifDisplay(20, weight: .semibold).foregroundStyle(.white)
+                    Text(section.isCurated ? category.name : "Trending \(category.name)").scaledFont(20, weight: .semibold).foregroundStyle(.white)
                     Text(section.isCurated ? (videos.isEmpty ? VideoFeedCopy.unavailableLabel : VideoFeedCopy.curatedLabel) : "Popular in France")
-                        .font(.caption).foregroundStyle(.white.opacity(0.5))
+                        .font(.caption).foregroundStyle(Theme.textSecondary)
                 }
                 Spacer()
                 if !videos.isEmpty && !section.isCurated {
-                    HStack(spacing: 4) {
-                        Image(systemName: "flame.fill").font(.caption2).foregroundStyle(Theme.primary).accessibilityHidden(true)
-                        Text("\(videos.count)").font(.caption2.weight(.bold)).foregroundStyle(Theme.primary)
+                    GlassPill {
+                        Image(systemName: "flame.fill").foregroundStyle(Theme.primaryText).accessibilityHidden(true)
+                        Text("\(videos.count)")
                     }
-                    .padding(.horizontal, 8).padding(.vertical, 4).background(Theme.primary.opacity(0.15)).clipShape(.capsule)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(videos.count) videos")
                 }
@@ -356,17 +364,17 @@ struct WatchView: View {
     private func carouselCard(_ video: YTVideo) -> some View {
         Button { open(video) } label: {
             VStack(alignment: .leading, spacing: 8) {
-                thumbnail(video, width: 250, height: 140)
-                Text(video.title).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                    .lineLimit(2).multilineTextAlignment(.leading).frame(width: 250, alignment: .leading)
+                thumbnail(video, width: WatchLayout.cardWidth, height: WatchLayout.cardHeight)
+                Text(video.title).scaledFont(15, weight: .semibold).foregroundStyle(.white)
+                    .lineLimit(2).multilineTextAlignment(.leading).frame(width: WatchLayout.cardWidth, alignment: .leading)
                 HStack(spacing: 6) {
-                    Text(video.channel).font(.caption).foregroundStyle(.white.opacity(0.55)).lineLimit(1)
+                    Text(video.channel).font(.caption).foregroundStyle(Theme.textSecondary).lineLimit(1)
                     if !video.viewsLabel.isEmpty {
                         Circle().fill(.white.opacity(0.4)).frame(width: 3, height: 3)
                         Text(video.viewsLabel).font(.caption2).foregroundStyle(.white.opacity(0.7))
                     }
                 }
-                .frame(width: 250, alignment: .leading)
+                .frame(width: WatchLayout.cardWidth, alignment: .leading)
             }
         }
         .buttonStyle(.plain)
@@ -387,24 +395,26 @@ struct WatchView: View {
             }
             .overlay(alignment: .center) {
                 Image(systemName: "play.fill").font(.callout).foregroundStyle(.white)
-                    .frame(width: 36, height: 36).background(Color.black.opacity(0.5)).clipShape(.circle)
+                    .frame(width: WatchLayout.playGlyphSize, height: WatchLayout.playGlyphSize)
+                    .glassSurface(in: Circle())
             }
             .overlay(alignment: .bottomTrailing) {
                 if !video.durationLabel.isEmpty {
                     Text(video.durationLabel).font(.caption2.weight(.semibold)).foregroundStyle(.white)
-                        .padding(.horizontal, 6).padding(.vertical, 2).background(Color.black.opacity(0.7)).clipShape(.rect(cornerRadius: 4))
-                        .padding(6)
+                        .padding(.horizontal, 7).padding(.vertical, 3).background(Color.black.opacity(0.7), in: Capsule())
+                        .padding(8)
                 }
             }
-            .clipShape(.rect(cornerRadius: 12))
+            .clipShape(.rect(cornerRadius: WatchLayout.thumbRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: WatchLayout.thumbRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
             .accessibilityHidden(true)
     }
 
     private var suggestedSection: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                Image(systemName: "chart.line.uptrend.xyaxis").font(.subheadline).foregroundStyle(Theme.primary).accessibilityHidden(true)
-                Text("Suggested Searches").scaledSerifDisplay(20, weight: .semibold).foregroundStyle(.white)
+                Image(systemName: "chart.line.uptrend.xyaxis").font(.subheadline).foregroundStyle(Theme.primaryText).accessibilityHidden(true)
+                Text("Suggested Searches").scaledFont(20, weight: .semibold).foregroundStyle(.white)
             }
             .padding(.horizontal, 20)
             if YouTubeService.hasKey {
@@ -426,13 +436,13 @@ struct WatchView: View {
                     Task { await runSearch() }
                 } label: {
                     HStack(spacing: 8) {
-                        Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(Theme.primary).accessibilityHidden(true)
+                        Image(systemName: "magnifyingglass").font(.caption).foregroundStyle(Theme.primaryText).accessibilityHidden(true)
                         Text(s.label).font(.footnote.weight(.medium)).foregroundStyle(.white)
                         Spacer()
                     }
-                    .padding(.horizontal, 14).frame(minHeight: 44)
-                    .background(Color.white.opacity(0.06)).clipShape(.rect(cornerRadius: 12))
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.white.opacity(0.08), lineWidth: 1))
+                    .padding(.horizontal, 14).frame(minHeight: 48)
+                    .glassSurface(in: RoundedRectangle(cornerRadius: WatchLayout.tileRadius, style: .continuous), interactive: true)
+                    .contentShape(RoundedRectangle(cornerRadius: WatchLayout.tileRadius, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Search \(s.label)")
@@ -454,16 +464,15 @@ struct WatchView: View {
             if let retry {
                 Button { Haptics.tap(); retry() } label: {
                     Label("Try again", systemImage: "arrow.clockwise")
-                        .font(.footnote.weight(.semibold)).foregroundStyle(Theme.primary)
+                        .font(.footnote.weight(.semibold)).foregroundStyle(Theme.primaryText)
                         .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(Color.white.opacity(0.06)).clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.warning.opacity(0.25), lineWidth: 1))
+        .padding(16)
+        .glassSurface(in: RoundedRectangle(cornerRadius: WatchLayout.panelRadius, style: .continuous), tint: Theme.warning.opacity(0.4))
         .padding(.horizontal, 20)
     }
 

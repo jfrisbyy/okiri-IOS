@@ -6,6 +6,11 @@
 //  probes), the typed field with keyboard focus and submit (C22), the
 //  arrange-the-words bank, and the match round keyed by gap id (C4).
 //
+//  Redesign: every answer is glass — rounded glass rows for options and match
+//  pairs, glass capsules for the arrange chips, a glass field for typing — and
+//  each state reads at a glance: orange for picked, green for right, red for
+//  wrong, teal for the answer a stepped-down retry shows first.
+//
 
 import SwiftUI
 
@@ -16,7 +21,7 @@ struct LessonQuestionBody: View {
     var body: some View {
         switch question.kind {
         case .multipleChoice:
-            VStack(spacing: 10) {
+            VStack(spacing: Space.md) {
                 ForEach(Array(question.options.enumerated()), id: \.offset) { _, option in
                     LessonOptionRow(option: option, state: state(for: option), speaksFrench: question.isReversed) {
                         model.select(option)
@@ -24,9 +29,9 @@ struct LessonQuestionBody: View {
                 }
             }
         case .trueFalse:
-            HStack(spacing: 12) {
-                LessonOptionRow(option: "True", state: state(for: "True")) { model.select("True") }
-                LessonOptionRow(option: "False", state: state(for: "False")) { model.select("False") }
+            HStack(spacing: Space.md) {
+                LessonOptionRow(option: "True", state: state(for: "True"), centered: true) { model.select("True") }
+                LessonOptionRow(option: "False", state: state(for: "False"), centered: true) { model.select("False") }
             }
         case .fillBlank, .translation:
             LessonTypedAnswer(model: model, question: question)
@@ -52,30 +57,27 @@ struct LessonQuestionBody: View {
     }
 }
 
-// MARK: - Option rows
+// MARK: - Answer states
 
 enum LessonOptionState { case idle, selected, hinted, correct, wrong }
 
-struct LessonOptionRow: View {
-    let option: String
-    let state: LessonOptionState
-    /// Reversed multiple choice: the options are French, so each row can be heard.
-    var speaksFrench: Bool = false
-    let action: () -> Void
-
-    private var background: Color {
+/// How an answer surface is drawn in each state: the glass tint and the edge.
+enum LessonAnswerStyle {
+    /// Glass tint per state; nil is plain glass.
+    static func tint(_ state: LessonOptionState) -> Color? {
         switch state {
-        case .idle: return Theme.card
-        case .selected: return Theme.primaryLight
-        case .hinted: return Theme.secondaryLight
-        case .correct: return Theme.successLight
-        case .wrong: return Theme.errorLight
+        case .idle: return nil
+        case .selected: return Theme.primary.opacity(0.55)
+        case .hinted: return Theme.secondary.opacity(0.55)
+        case .correct: return Theme.success.opacity(0.55)
+        case .wrong: return Theme.error.opacity(0.55)
         }
     }
 
-    private var stroke: Color {
+    /// The edge per state, so the state never rests on the tint alone.
+    static func stroke(_ state: LessonOptionState) -> Color {
         switch state {
-        case .idle: return Theme.border
+        case .idle: return Color.clear
         case .selected: return Theme.primary
         case .hinted: return Theme.secondary
         case .correct: return Theme.success
@@ -83,28 +85,30 @@ struct LessonOptionRow: View {
         }
     }
 
+    static var rowShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: LessonLayout.rowRadius, style: .continuous)
+    }
+}
+
+// MARK: - Option rows
+
+struct LessonOptionRow: View {
+    let option: String
+    let state: LessonOptionState
+    /// Reversed multiple choice: the options are French, so each row can be heard.
+    var speaksFrench: Bool = false
+    /// True / false sit side by side, their labels centred.
+    var centered: Bool = false
+    let action: () -> Void
+
+    private enum Layout {
+        static let minHeight: CGFloat = 60
+    }
+
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Space.sm) {
             Button(action: action) {
-                HStack {
-                    Text(option).font(.body.weight(.medium)).foregroundStyle(Theme.text)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    switch state {
-                    case .correct:
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.success).accessibilityHidden(true)
-                    case .wrong:
-                        Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.error).accessibilityHidden(true)
-                    case .hinted:
-                        Text("This one").font(.caption.weight(.bold)).foregroundStyle(Theme.secondary)
-                    case .idle, .selected:
-                        EmptyView()
-                    }
-                }
-                .padding(Space.lg).background(background).clipShape(.rect(cornerRadius: Radius.card))
-                .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(stroke, lineWidth: 1.5))
-                .frame(minHeight: Theme.minimumHitTarget)
-                .contentShape(Rectangle())
+                label
             }
             .buttonStyle(.plain)
             .disabled(state == .correct || state == .wrong)
@@ -112,8 +116,47 @@ struct LessonOptionRow: View {
             .accessibilityValue(accessibilityValue)
             .accessibilityAddTraits(state == .selected ? .isSelected : [])
             if speaksFrench {
-                SpeakButton(text: option, size: 28)
+                SpeakButton(text: option, size: 30)
             }
+        }
+    }
+
+    private var label: some View {
+        HStack(spacing: Space.sm) {
+            Text(option)
+                .scaledFont(18, weight: .semibold)
+                .foregroundStyle(Theme.text)
+                .multilineTextAlignment(centered ? .center : .leading)
+                .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
+            badge
+        }
+        .padding(.horizontal, Space.lg)
+        .padding(.vertical, Space.md)
+        .frame(maxWidth: .infinity, minHeight: Layout.minHeight)
+        .glassSurface(in: LessonAnswerStyle.rowShape, tint: LessonAnswerStyle.tint(state), interactive: true)
+        .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(state), lineWidth: 2))
+        .contentShape(LessonAnswerStyle.rowShape)
+    }
+
+    @ViewBuilder
+    private var badge: some View {
+        switch state {
+        case .correct:
+            Image(systemName: "checkmark.circle.fill")
+                .scaledFont(20, weight: .bold)
+                .foregroundStyle(Theme.successText)
+                .accessibilityHidden(true)
+        case .wrong:
+            Image(systemName: "xmark.circle.fill")
+                .scaledFont(20, weight: .bold)
+                .foregroundStyle(Theme.errorText)
+                .accessibilityHidden(true)
+        case .hinted:
+            Text("This one")
+                .scaledFont(13, weight: .bold)
+                .foregroundStyle(.white)
+        case .idle, .selected:
+            EmptyView()
         }
     }
 
@@ -136,9 +179,10 @@ struct LessonTypedAnswer: View {
     @Environment(AppStore.self) private var store
     @FocusState private var typing: Bool
 
-    private var stroke: Color {
-        guard model.revealed else { return typing ? Theme.primary : Theme.border }
-        return (model.feedback?.isCorrect ?? false) ? Theme.success : Theme.error
+    /// The field's state: plain while typing, green or red once checked.
+    private var fieldState: LessonOptionState {
+        guard model.revealed else { return typing ? .selected : .idle }
+        return (model.feedback?.isCorrect ?? false) ? .correct : .wrong
     }
 
     private var placeholder: String {
@@ -146,34 +190,40 @@ struct LessonTypedAnswer: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            TextField(placeholder, text: $model.textAnswer, selection: $model.textSelection)
-                .font(.title3)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .submitLabel(.done)
-                .focused($typing)
-                .onSubmit {
-                    if model.canSubmit { model.check(store: store) }
-                }
-                .disabled(model.revealed)
-                .padding(Space.lg)
-                .background(Theme.card)
-                .clipShape(.rect(cornerRadius: Radius.card))
-                .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(stroke, lineWidth: 1.5))
-                .accessibilityLabel(question.kind == .fillBlank ? "Missing word" : "French translation")
+        VStack(alignment: .leading, spacing: Space.md) {
+            field
             if !model.revealed {
                 accentKeys
             }
             if let hint = question.hint, !hint.isEmpty, !model.revealed {
-                Text(hint).font(.footnote).italic().foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                LessonTipChip(text: hint)
             }
         }
         .onAppear { typing = !model.revealed }
         .onChange(of: model.revealed) { _, revealed in
             if revealed { typing = false }
         }
+    }
+
+    private var field: some View {
+        TextField(placeholder, text: $model.textAnswer, selection: $model.textSelection)
+            .scaledFont(20, weight: .semibold)
+            .foregroundStyle(Theme.text)
+            .tint(Theme.primary)
+            .autocorrectionDisabled()
+            .textInputAutocapitalization(.never)
+            .submitLabel(.done)
+            .focused($typing)
+            .onSubmit {
+                if model.canSubmit { model.check(store: store) }
+            }
+            .disabled(model.revealed)
+            .padding(.horizontal, Space.lg)
+            .padding(.vertical, Space.lg)
+            .glassSurface(in: LessonAnswerStyle.rowShape,
+                          tint: model.revealed ? LessonAnswerStyle.tint(fieldState) : nil)
+            .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(fieldState), lineWidth: 2))
+            .accessibilityLabel(question.kind == .fillBlank ? "Missing word" : "French translation")
     }
 
     /// The accent key row (UX-21). Drawn right under the field, so it sits above
@@ -187,11 +237,13 @@ struct LessonTypedAnswer: View {
                     model.insertAccent(key)
                     typing = true
                 } label: {
-                    Text(key).font(.title3.weight(.medium)).foregroundStyle(Theme.text)
+                    Text(key)
+                        .scaledFont(20, weight: .medium)
+                        .foregroundStyle(Theme.text)
                         .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
-                        .background(Theme.backgroundSecondary).clipShape(.rect(cornerRadius: Radius.chip))
-                        .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.border, lineWidth: 1))
-                        .contentShape(Rectangle())
+                        .background(LessonLayout.panelFill, in: Capsule())
+                        .overlay(Capsule().strokeBorder(Theme.border, lineWidth: 1))
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(key)
@@ -209,68 +261,81 @@ struct LessonArrangeArea: View {
     let model: LessonViewModel
     let question: LessonQuestion
 
-    private var stroke: Color {
-        guard model.revealed else { return Theme.border }
-        return (model.feedback?.isCorrect ?? false) ? Theme.success : Theme.error
+    private enum Layout {
+        static let trayMinHeight: CGFloat = 72
+    }
+
+    /// The tray's state once checked.
+    private var trayState: LessonOptionState {
+        guard model.revealed else { return .idle }
+        return (model.feedback?.isCorrect ?? false) ? .correct : .wrong
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            FlowLayout(spacing: 8, lineSpacing: 8) {
-                ForEach(Array(model.arranged.enumerated()), id: \.offset) { index, word in
-                    Button {
-                        model.removeArranged(at: index)
-                    } label: {
-                        LessonWordChip(word: word, filled: true)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(model.revealed)
-                    .accessibilityLabel(word)
-                    .accessibilityHint("Removes the word from your sentence")
-                }
-            }
-            .frame(maxWidth: .infinity, minHeight: 50, alignment: .topLeading)
-            .padding(Space.md)
-            .background(Theme.backgroundSecondary).clipShape(.rect(cornerRadius: Radius.card))
-            .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(stroke, lineWidth: 1.5))
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel("Your sentence")
-            .accessibilityValue(model.arranged.isEmpty ? "empty" : model.arranged.joined(separator: " "))
-
-            FlowLayout(spacing: 8, lineSpacing: 8) {
-                ForEach(Array(question.tokens.enumerated()), id: \.offset) { _, word in
-                    let used = model.isTokenUsed(word)
-                    Button {
-                        model.appendToken(word)
-                    } label: {
-                        LessonWordChip(word: word, filled: false).opacity(used ? 0.3 : 1)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(used || model.revealed)
-                    .accessibilityLabel(word)
-                    .accessibilityHint("Adds the word to your sentence")
-                }
-            }
+        VStack(alignment: .leading, spacing: Space.lg) {
+            tray
+            bank
             if let hint = question.hint, !hint.isEmpty, !model.revealed {
-                Text(hint).font(.footnote).italic().foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                LessonTipChip(text: hint)
+            }
+        }
+    }
+
+    private var tray: some View {
+        FlowLayout(spacing: 8, lineSpacing: 8) {
+            ForEach(Array(model.arranged.enumerated()), id: \.offset) { index, word in
+                Button {
+                    model.removeArranged(at: index)
+                } label: {
+                    LessonWordChip(word: word, filled: true)
+                }
+                .buttonStyle(.plain)
+                .disabled(model.revealed)
+                .accessibilityLabel(word)
+                .accessibilityHint("Removes the word from your sentence")
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: Layout.trayMinHeight, alignment: .topLeading)
+        .padding(Space.md)
+        .glassSurface(in: LessonAnswerStyle.rowShape, tint: LessonAnswerStyle.tint(trayState))
+        .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(trayState), lineWidth: 2))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Your sentence")
+        .accessibilityValue(model.arranged.isEmpty ? "empty" : model.arranged.joined(separator: " "))
+    }
+
+    private var bank: some View {
+        FlowLayout(spacing: 8, lineSpacing: 8) {
+            ForEach(Array(question.tokens.enumerated()), id: \.offset) { _, word in
+                let used = model.isTokenUsed(word)
+                Button {
+                    model.appendToken(word)
+                } label: {
+                    LessonWordChip(word: word, filled: false).opacity(used ? 0.3 : 1)
+                }
+                .buttonStyle(.plain)
+                .disabled(used || model.revealed)
+                .accessibilityLabel(word)
+                .accessibilityHint("Adds the word to your sentence")
             }
         }
     }
 }
 
+/// A word in the arrange round: a glass capsule, orange-tinted once placed.
 struct LessonWordChip: View {
     let word: String
     let filled: Bool
 
     var body: some View {
-        Text(word).font(.body.weight(.semibold))
-            .foregroundStyle(filled ? .white : Theme.text)
-            .padding(.horizontal, 14).padding(.vertical, 10)
-            .background(filled ? Theme.primary : Theme.card).clipShape(.rect(cornerRadius: 10))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(filled ? .clear : Theme.border, lineWidth: 1))
+        Text(word)
+            .scaledFont(18, weight: .semibold)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
             .frame(minHeight: Theme.minimumHitTarget)
-            .contentShape(Rectangle())
+            .glassSurface(in: Capsule(), tint: filled ? Theme.primary.opacity(0.7) : nil, interactive: true)
+            .contentShape(Capsule())
     }
 }
 
@@ -281,19 +346,23 @@ struct LessonMatchArea: View {
     let question: LessonQuestion
     @Environment(AppStore.self) private var store
 
+    private enum Layout {
+        static let rowMinHeight: CGFloat = 56
+    }
+
     /// The left column comes first. Until a French word is picked the meanings are
     /// dimmed, and tapping one flashes the words rather than doing nothing at all.
     private var awaitsLeft: Bool { model.matchAwaitsLeft }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 12) {
+        VStack(alignment: .leading, spacing: Space.md) {
+            HStack(alignment: .top, spacing: Space.md) {
                 leftColumn
                 rightColumn
             }
             if model.matchNeedsLeft {
                 Text("Pick a French word on the left first.")
-                    .font(.footnote.weight(.semibold))
+                    .scaledFont(14, weight: .semibold)
                     .foregroundStyle(Theme.primaryText)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -301,59 +370,68 @@ struct LessonMatchArea: View {
     }
 
     private var leftColumn: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Space.md) {
             ForEach(question.matchGaps) { gap in
-                let done = model.isMatched(gap.id)
-                let selected = model.matchSelectedLeft == gap.id
-                // The whole column asks for a pick when a meaning was tapped too early.
-                let asking = model.matchNeedsLeft && !done
-                Button {
-                    model.selectMatchLeft(gap.id)
-                } label: {
-                    Text(gap.frenchWord).font(.subheadline.weight(.semibold))
-                        .foregroundStyle(done ? .white : Theme.text)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity).frame(minHeight: Theme.minimumHitTarget).padding(.vertical, 6)
-                        .background(done ? Theme.success : (selected || asking ? Theme.primaryLight : Theme.card))
-                        .clipShape(.rect(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12)
-                            .stroke(selected || asking ? Theme.primary : Theme.border,
-                                    lineWidth: selected || asking ? 2 : 1.5))
-                }
-                .buttonStyle(.plain)
-                .disabled(done || model.revealed)
-                .accessibilityLabel(gap.frenchWord)
-                .accessibilityValue(done ? "matched" : (selected ? "selected" : ""))
-                .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityHint("Pick a French word, then its meaning on the right")
+                leftButton(gap)
             }
         }
     }
 
+    private func leftButton(_ gap: GapItem) -> some View {
+        let done = model.isMatched(gap.id)
+        let selected = model.matchSelectedLeft == gap.id
+        // The whole column asks for a pick when a meaning was tapped too early.
+        let asking = model.matchNeedsLeft && !done
+        let state: LessonOptionState = done ? .correct : (selected || asking ? .selected : .idle)
+        return Button {
+            model.selectMatchLeft(gap.id)
+        } label: {
+            matchLabel(gap.frenchWord, weight: .bold, state: state)
+        }
+        .buttonStyle(.plain)
+        .disabled(done || model.revealed)
+        .accessibilityLabel(gap.frenchWord)
+        .accessibilityValue(done ? "matched" : (selected ? "selected" : ""))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityHint("Pick a French word, then its meaning on the right")
+    }
+
     private var rightColumn: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Space.md) {
             ForEach(model.matchRights) { gap in
-                let done = model.isMatched(gap.id)
-                let wrong = model.matchWrongRight == gap.id
-                Button {
-                    model.selectMatchRight(gap.id, store: store)
-                } label: {
-                    Text(gap.englishTranslation).font(.subheadline.weight(.medium))
-                        .foregroundStyle(done ? .white : Theme.text)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity).frame(minHeight: Theme.minimumHitTarget).padding(.vertical, 6)
-                        .background(done ? Theme.success : (wrong ? Theme.errorLight : Theme.card))
-                        .clipShape(.rect(cornerRadius: 12))
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(wrong ? Theme.error : Theme.border, lineWidth: 1.5))
-                }
-                .buttonStyle(.plain)
-                // Dimmed, not disabled: the tap still needs to say why nothing happened.
-                .opacity(done || !awaitsLeft ? 1 : 0.45)
-                .disabled(done || model.revealed)
-                .accessibilityLabel(gap.englishTranslation)
-                .accessibilityValue(done ? "matched" : (wrong ? "wrong pair" : (awaitsLeft ? "pick a French word first" : "")))
-                .accessibilityHint("Pairs this meaning with the French word you picked")
+                rightButton(gap)
             }
         }
+    }
+
+    private func rightButton(_ gap: GapItem) -> some View {
+        let done = model.isMatched(gap.id)
+        let wrong = model.matchWrongRight == gap.id
+        let state: LessonOptionState = done ? .correct : (wrong ? .wrong : .idle)
+        return Button {
+            model.selectMatchRight(gap.id, store: store)
+        } label: {
+            matchLabel(gap.englishTranslation, weight: .medium, state: state)
+        }
+        .buttonStyle(.plain)
+        // Dimmed, not disabled: the tap still needs to say why nothing happened.
+        .opacity(done || !awaitsLeft ? 1 : 0.45)
+        .disabled(done || model.revealed)
+        .accessibilityLabel(gap.englishTranslation)
+        .accessibilityValue(done ? "matched" : (wrong ? "wrong pair" : (awaitsLeft ? "pick a French word first" : "")))
+        .accessibilityHint("Pairs this meaning with the French word you picked")
+    }
+
+    private func matchLabel(_ text: String, weight: Font.Weight, state: LessonOptionState) -> some View {
+        Text(text)
+            .scaledFont(16, weight: weight)
+            .foregroundStyle(Theme.text)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, Space.sm)
+            .padding(.vertical, Space.sm)
+            .frame(maxWidth: .infinity, minHeight: Layout.rowMinHeight)
+            .glassSurface(in: LessonAnswerStyle.rowShape, tint: LessonAnswerStyle.tint(state), interactive: true)
+            .overlay(LessonAnswerStyle.rowShape.strokeBorder(LessonAnswerStyle.stroke(state), lineWidth: 2))
+            .contentShape(LessonAnswerStyle.rowShape)
     }
 }

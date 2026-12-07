@@ -2,7 +2,7 @@
 //  LessonSessionTests.swift
 //  FluentFrenchIOSTests
 //
-//  Package C part 2 — the lesson state machine: real hearts (C5), the schedule
+//  Package C part 2 — the lesson state machine: no hearts (pass 2), the schedule
 //  cursor, stepped-down remedials (C6), "Show me" (C12), the accent slip (C3),
 //  match rounds (C4 / B6), in-session release (B11), probes (C19), check-in
 //  roles (B6), capstone rules (C16), the foreground timer (C14) and what the
@@ -26,10 +26,9 @@ struct LessonSessionTests {
         return LessonScheduler(config: config)
     }
 
-    private func config(hearts: Int? = nil, masteryTarget: Int? = nil) -> LessonSessionConfig {
+    private func config(masteryTarget: Int? = nil) -> LessonSessionConfig {
         var config = LessonSessionConfig.tuning
         config.scheduler = scheduler
-        if let hearts { config.hearts = hearts }
         if let masteryTarget { config.masteryTarget = masteryTarget }
         return config
     }
@@ -108,114 +107,53 @@ struct LessonSessionTests {
         return try #require(outcome)
     }
 
-    // MARK: C5 — hearts are real
+    // MARK: Pass 2 — no hearts: a mistake never costs anything or ends a lesson
 
-    @Test func heartsFallOnMissesAndEndTheLesson() throws {
+    /// The owner removed hearts: an ordinary lesson starts without them, a miss —
+    /// scheduled or remedial — loses nothing, and a learner who misses every single
+    /// question still plays the lesson to its end.
+    @Test func missesNeverCostHeartsOrEndTheLesson() throws {
+        #expect(!Tuning.lessonsHaveHearts)
+        #expect(LessonSessionConfig.tuning.hearts == nil)
         let gaps = (1...4).map { gap("g\($0)") }
         var s = session(for: lesson(gaps))
-        #expect(s.hasHearts && s.hearts == Tuning.lessonHearts)
-        var lost = 0
+        #expect(!s.hasHearts && s.hearts == nil)
         var answers = 0
-        var lastOutcome: LessonAnswerOutcome? = nil
-        while s.end == nil, let q = s.current {
-            let wasRemedial = q.isRemedial
+        var misses = 0
+        var steps = 0
+        repeat {
             let out = try answerWrongly(&s)
-            // C-R5: a scheduled miss costs a heart; a remedial retry — the second look
-            // at a miss already paid for — does not.
-            #expect(out.heartLost == !wasRemedial && !out.correct)
-            if out.heartLost { lost += 1 }
-            // A match round only counts as answered once every pair is placed; the
-            // wrong pair that ends it here never completes the round.
+            #expect(!out.heartLost && !out.endedByHearts)
+            #expect(s.end == nil, "a miss never ends the lesson")
+            if !out.correct { misses += 1 }
             if out.roundComplete { answers += 1 }
-            lastOutcome = out
-            if s.end == nil {
-                let advanced = s.advance()
-                #expect(advanced)
-            }
-        }
-        #expect(lost == Tuning.lessonHearts)
-        #expect(answers > lost, "remedials were answered wrongly without ending the lesson")
-        #expect(s.end == .outOfHearts && s.hearts == 0)
-        #expect(lastOutcome?.endedByHearts == true)
-        #expect(lastOutcome?.remedialQueued == false, "no remedial once the lesson is over")
-        let lateSubmit = s.submit(.option("x"))
-        let lateReveal = s.reveal()
-        let lateAdvance = s.advance()
-        #expect(lateSubmit == nil && lateReveal == nil && !lateAdvance)
+            steps += 1
+        } while s.advance() && steps < 200
+        #expect(misses > Tuning.lessonHearts, "more misses than the old heart count, and the lesson went on")
+        #expect(s.end == .finished)
         let summary = s.summary
-        #expect(summary.end == .outOfHearts)
-        #expect(!summary.missed.isEmpty && summary.missed.count <= answers)
-        #expect(summary.answered == answers)
+        #expect(summary.end == .finished && summary.isCompleted, "a lesson played to the end always counts")
         #expect(summary.missedGapIds.contains("g1"))
+        #expect(summary.answered >= answers)
     }
 
-    /// Hearts-out EARLY is a recap, not a finished lesson (C-R2): the store keeps the
-    /// evidence and the per-answer XP but neither counts the day nor pays the
-    /// finishing bonus; a lesson played to the end does both.
-    @Test func outOfHeartsEarlyIsNotBookedAsACompletedLesson() throws {
+    /// With no hearts the only ways out are finishing and quitting: a finished lesson
+    /// counts and pays the bonus however many misses it held; a quit stays a quit.
+    @Test func aLessonFullOfMissesIsBookedLikeAnyFinishedLesson() throws {
         let gaps = (1...6).map { gap("g\($0)") }
         let store = EngineFixtures.store(concepts: [], gaps: gaps)
-        var s = session(for: lesson(gaps), config: config(hearts: 1))
-        var answerXP = 0
-        let first = try answerCorrectly(&s)
-        answerXP += first.xp
-        store.awardXP(first.xp)
-        #expect(first.xp > 0)
-        while s.end == nil, s.advance() {
-            let out = try answerWrongly(&s)
-            answerXP += out.xp
-            store.awardXP(out.xp)
-        }
+        var s = session(for: lesson(gaps))
+        repeat { _ = try answerWrongly(&s) } while s.advance()
         let summary = s.summary
-        #expect(summary.end == .outOfHearts && !summary.isCompleted)
-        #expect(summary.answered == 2)
-        #expect(Double(summary.plannedAnswered) / Double(summary.planned) < Tuning.heartsOutCompletionFraction)
-        let xpBefore = store.xp
-        let unlocked = store.completeLesson(targetConceptId: nil, isCapstone: false,
-                                            abandoned: !summary.isCompleted, answered: summary.answered, now: now)
-        #expect(unlocked.isEmpty)
-        #expect(store.lessonsCompleted(on: now) == 0, "hearts-out never counts toward the day's lessons")
-        #expect(store.xp == xpBefore && store.xp == answerXP, "only the per-answer XP, no finishing bonus")
-        #expect(store.sessionIndex == 1, "…but the session itself is still recorded")
-        #expect(store.lessonsSinceCapstone == 0, "a hearts-out lesson never advances the capstone cadence")
-
-        // The same bookkeeping for a quit; a finished lesson counts and pays the bonus.
-        var quit = session(for: lesson(gaps))
-        quit.quit()
-        #expect(!quit.summary.isCompleted)
-        var done = session(for: lesson(gaps))
-        repeat { _ = try answerCorrectly(&done) } while done.advance()
-        let finished = done.summary
-        #expect(finished.end == .finished && finished.isCompleted)
-        _ = store.completeLesson(targetConceptId: nil, isCapstone: false,
-                                 abandoned: !finished.isCompleted, answered: finished.answered, now: now)
-        #expect(store.lessonsCompleted(on: now) == 1)
-        #expect(store.xp == answerXP + Tuning.xpPerLessonComplete)
-    }
-
-    /// C-R5: a lesson the learner worked through to the end and then lost the last
-    /// heart on is not "nothing done today" — it counts toward the day's lesson
-    /// count (Home, the daily plan and the weekly goal all read that count).
-    @Test func heartsOutAfterMostOfTheScheduleStillCountsTowardTheDay() throws {
-        let gaps = (1...4).map { gap("g\($0)") }
-        let store = EngineFixtures.store(concepts: [], gaps: gaps)
-        var s = session(for: lesson(gaps), config: config(hearts: 1))
-        while s.end == nil {
-            if s.isLast {
-                _ = try answerWrongly(&s)
-            } else {
-                _ = try answerCorrectly(&s)
-                _ = s.advance()
-            }
-        }
-        let summary = s.summary
-        #expect(summary.end == .outOfHearts)
-        #expect(summary.planned > 0 && summary.plannedAnswered == summary.planned)
-        #expect(summary.isCompleted, "the whole schedule was answered — the last heart went on the last question")
+        #expect(summary.end == .finished && summary.isCompleted)
         _ = store.completeLesson(targetConceptId: nil, isCapstone: false,
                                  abandoned: !summary.isCompleted, answered: summary.answered, now: now)
         #expect(store.lessonsCompleted(on: now) == 1)
-        #expect(store.xp == Tuning.xpPerLessonComplete, "and it pays the finishing XP")
+        #expect(store.xp == Tuning.xpPerLessonComplete, "misses earn no answer XP; finishing still pays")
+
+        var quit = session(for: lesson(gaps))
+        quit.quit()
+        #expect(quit.summary.end == .quit && !quit.summary.isCompleted)
     }
 
     /// lesson-7-2. A remedial shows the correct answer before the learner picks, so
@@ -329,7 +267,7 @@ struct LessonSessionTests {
 
     @Test func remedialsAreSteppedDownSpacedAndCapped() throws {
         let gaps = (1...5).map { gap("g\($0)", reviewCount: 3, consecutiveCorrect: 1) }   // recall → fill-blank first
-        var s = session(for: lesson(gaps), config: config(hearts: 20))
+        var s = session(for: lesson(gaps), config: config())
         let q = try #require(s.current)
         #expect(q.kind == .fillBlank && q.gap.id == "g1")
         let before = s.schedule.count
@@ -360,7 +298,7 @@ struct LessonSessionTests {
         probe.isProbe = true
         probe.probeOptions = ["a", "b", "c"]
         let l = lesson([gap("g1"), gap("g2"), probe], roles: ["p": .probe])
-        var s = session(for: l, config: config(hearts: 20))
+        var s = session(for: l, config: config())
         #expect(s.schedule.last?.isProbe == true)
         while s.end == nil, let cur = s.current, !cur.isProbe {
             _ = s.submit(wrongAnswer(for: cur))
@@ -475,7 +413,7 @@ struct LessonSessionTests {
         var roles: [String: SelectedItemRole] = [:]
         for t in targets { roles[t.id] = .target }
         for r in reviews { roles[r.id] = .review }
-        var s = session(for: lesson(targets + reviews, roles: roles, target: "T"), config: config(hearts: 20))
+        var s = session(for: lesson(targets + reviews, roles: roles, target: "T"), config: config())
         #expect(targets.allSatisfy { s.mayTeach($0) }, "the targets are new: the lesson teaches them")
 
         var targetAnswers = 0
@@ -516,7 +454,7 @@ struct LessonSessionTests {
         for t in targets { roles[t.id] = .target }
         for r in reviews { roles[r.id] = .review }
         var s = session(for: lesson(targets + reviews + [check], roles: roles, target: "T"),
-                        config: config(hearts: 20))
+                        config: config())
 
         #expect(!s.masterableGapIds.contains("chk"), "a check-in is asked once, so it can never be mastered")
         #expect(s.masterableGapIds.count < s.lesson.gaps.filter { !$0.isProbe }.count)
@@ -543,13 +481,13 @@ struct LessonSessionTests {
         probe.isProbe = true
         probe.probeOptions = ["d1", "d2", "d3"]
         let l = lesson([probe] + (0..<3).map { gap("f\($0)") }, roles: ["p": .checkIn])
-        var s = session(for: l, config: config(hearts: 5))
+        var s = session(for: l, config: config())
 
         let q = try #require(s.current)
         #expect(q.gap.id == "p" && q.isCheckIn && !q.isProbe)
         let submitted = s.submit(.option("d1"))
         let out = try #require(submitted)
-        #expect(!out.correct && out.heartLost, "a missed check-in costs a heart")
+        #expect(!out.correct && !out.heartLost, "a missed check-in is a miss, and costs nothing (no hearts)")
         #expect(s.scored == 1 && s.scoredCorrect == 0, "it counts in the honest accuracy base")
         #expect(out.evidence.first?.isCheckIn == true && out.evidence.first?.format != .probe)
         #expect(s.summary.missed.contains { $0.gap.id == "p" }, "it reaches the recap")
@@ -567,7 +505,7 @@ struct LessonSessionTests {
     @Test func aMissedCheckInIsNeverRemediatedIntoASecondCheckIn() throws {
         let checkIn = gap("c1", concept: "M", reviewCount: 4, consecutiveCorrect: 2)
         let l = lesson([checkIn] + (1...3).map { gap("g\($0)", concept: "G") }, roles: ["c1": .checkIn])
-        var s = session(for: l, config: config(hearts: 20))
+        var s = session(for: l, config: config())
 
         let q = try #require(s.current)
         #expect(q.gap.id == "c1" && q.isCheckIn)
@@ -624,7 +562,7 @@ struct LessonSessionTests {
         let assembled = try #require(LessonPipeline(store: store).lesson(for: .smart(now: now)))
         #expect(assembled.selection.items.first { $0.gapId == "done-0" }?.role == .checkIn)
 
-        var s = session(for: assembled, config: config(hearts: 20))
+        var s = session(for: assembled, config: config())
         var asked = 0
         while s.end == nil, asked < 60 {
             asked += 1
@@ -663,7 +601,7 @@ struct LessonSessionTests {
     /// places a confused pair side by side. Without the partner both are dead code.
     @Test func aWrongPickNamesTheLessonItemItBelongsTo() throws {
         let gaps = (1...4).map { gap("g\($0)") }
-        var s = session(for: lesson(gaps), config: config(hearts: 20))
+        var s = session(for: lesson(gaps), config: config())
 
         #expect(s.confusedGapId(for: "g2-en", excluding: "g1") == "g2", "another item's meaning")
         #expect(s.confusedGapId(for: "g2-fr", excluding: "g1") == "g2", "or its French form")
@@ -683,7 +621,7 @@ struct LessonSessionTests {
     /// the meaning tapped. A right pair names nobody.
     @Test func aWrongMatchPairCarriesTheConfusedPartner() throws {
         let gaps = (1...4).map { gap("g\($0)") }
-        var s = session(for: lesson(gaps), config: config(hearts: 20))
+        var s = session(for: lesson(gaps), config: config())
         var q = try #require(s.current)
         var steps = 0
         while q.kind != .match, steps < 40 {
@@ -733,7 +671,7 @@ struct LessonSessionTests {
         s.start(with: [q])
         let submitted = s.submit(.option("the (feminine singular)"))
         let out = try #require(submitted)
-        #expect(!out.correct && out.xp == 0 && out.heartLost)
+        #expect(!out.correct && out.xp == 0 && !out.heartLost)
         #expect(out.evidence.first?.loggedAnswer == "the (feminine singular)")
     }
 
@@ -742,7 +680,7 @@ struct LessonSessionTests {
     /// A remedial shows the answer before the pick (C6), so it can never be the
     /// evidence that flashes "Mastered!".
     @Test func remedialCorrectDoesNotCountTowardMastery() throws {
-        var s = session(for: lesson([gap("g1"), gap("g2")]), config: config(hearts: 20, masteryTarget: 2))
+        var s = session(for: lesson([gap("g1"), gap("g2")]), config: config(masteryTarget: 2))
         let first = try #require(s.current)
         _ = try answerWrongly(&s)
         #expect(s.masteredGapIds.isEmpty)
@@ -765,7 +703,7 @@ struct LessonSessionTests {
     /// row per round, and a pair already tried does nothing at all.
     @Test func repeatedWrongPairsRecordOneMissPerRow() throws {
         let gaps = (1...4).map { gap("g\($0)") }
-        var s = LessonSession(lesson: lesson(gaps), isCapstone: false, config: config(hearts: 20))
+        var s = LessonSession(lesson: lesson(gaps), isCapstone: false, config: config())
         s.start(with: [scheduler.matchQuestion(for: gaps)])
 
         let first = s.matchPair(left: "g1", right: "g2")
@@ -781,7 +719,7 @@ struct LessonSessionTests {
         #expect(!second.correct, "still wrong, so the row still flashes")
         #expect(second.evidence.isEmpty, "one miss per left row per round")
         #expect(!second.remedialQueued && s.schedule.filter { $0.isRemedial }.count == remedialsAfterFirst)
-        #expect(!second.heartLost && s.hearts == 19, "the round's one heart was already spent")
+        #expect(!second.heartLost && s.hearts == nil, "no hearts to spend")
 
         var last: LessonAnswerOutcome? = nil
         for g in gaps { last = s.matchPair(left: g.id, right: g.id) }
@@ -797,14 +735,14 @@ struct LessonSessionTests {
 
         let crossed = s.matchPair(left: "g1", right: "g2")
         let wrong = try #require(crossed)
-        #expect(!wrong.correct && !wrong.roundComplete && wrong.heartLost && s.hearts == Tuning.lessonHearts - 1)
+        #expect(!wrong.correct && !wrong.roundComplete && !wrong.heartLost && s.hearts == nil)
         let e = try #require(wrong.evidence.first)
         #expect(e.gapId == "g1" && !e.correct && e.format == .match && e.firstTry && e.loggedAnswer == "g2-en")
         #expect(wrong.remedialQueued && s.schedule.count == 2 && s.schedule[1].gap.id == "g1" && s.schedule[1].isRemedial)
 
         let crossedAgain = s.matchPair(left: "g2", right: "g3")
         let wrongAgain = try #require(crossedAgain)
-        #expect(!wrongAgain.heartLost && s.hearts == Tuning.lessonHearts - 1, "one heart per round")
+        #expect(!wrongAgain.heartLost && s.hearts == nil, "never a heart")
         let unknown = s.matchPair(left: "zz", right: "g1")
         #expect(unknown == nil, "unknown rows are ignored")
 
@@ -839,7 +777,7 @@ struct LessonSessionTests {
     /// a success put a word missed seconds earlier back on a streak.
     @Test func onlyAMatchRowsUnforcedFirstAttemptIsEvidence() throws {
         let gaps = (1...4).map { gap("g\($0)") }
-        var s = LessonSession(lesson: lesson(gaps), isCapstone: false, config: config(hearts: 20))
+        var s = LessonSession(lesson: lesson(gaps), isCapstone: false, config: config())
         s.start(with: [scheduler.matchQuestion(for: gaps)])
         var booked: [LessonEvidence] = []
         for g in gaps {
@@ -849,7 +787,7 @@ struct LessonSessionTests {
         #expect(booked.map { $0.gapId } == ["g1", "g2", "g3"], "the forced last pair books nothing")
         #expect(booked.allSatisfy { $0.correct && $0.firstTry })
 
-        var t = LessonSession(lesson: lesson(gaps), isCapstone: false, config: config(hearts: 20))
+        var t = LessonSession(lesson: lesson(gaps), isCapstone: false, config: config())
         t.start(with: [scheduler.matchQuestion(for: gaps)])
         let missed = t.matchPair(left: "g1", right: "g2")
         let miss = try #require(missed)
@@ -868,24 +806,14 @@ struct LessonSessionTests {
         let done = try answerCorrectly(&s)
         #expect(done.roundComplete && done.correct && done.xp == LessonScoring.xp(forCombo: 1))
         #expect(done.feedback?.tone == .correct)
-        #expect(s.hearts == Tuning.lessonHearts && s.summary.scoredCorrect == 1 && s.summary.xp == done.xp)
+        #expect(s.hearts == nil && s.summary.scoredCorrect == 1 && s.summary.xp == done.xp)
         #expect(s.progress == 1)
-    }
-
-    @Test func outOfHeartsMidRoundEndsTheLesson() throws {
-        let gaps = (1...3).map { gap("g\($0)") }
-        var s = LessonSession(lesson: lesson(gaps), isCapstone: false, config: config(hearts: 1))
-        s.start(with: [scheduler.matchQuestion(for: gaps)])
-        let wrong = try answerWrongly(&s)
-        #expect(wrong.endedByHearts && s.end == .outOfHearts && !wrong.remedialQueued)
-        let late = s.matchPair(left: "g1", right: "g1")
-        #expect(late == nil)
     }
 
     // MARK: firstTry, probes, roles
 
     @Test func firstTryFollowsEarlierMisses() throws {
-        var s = session(for: lesson((1...3).map { gap("g\($0)") }), config: config(hearts: 20))
+        var s = session(for: lesson((1...3).map { gap("g\($0)") }), config: config())
         let first = try #require(s.current)
         #expect(s.firstTry(for: first))
         _ = try answerWrongly(&s)
@@ -928,7 +856,7 @@ struct LessonSessionTests {
         #expect(q.isProbe && q.answerFormat == .probe)
         let scoredBefore = s.summary.scored
         let out = try answerWrongly(&s)
-        #expect(!out.heartLost && s.hearts == Tuning.lessonHearts && !out.remedialQueued)
+        #expect(!out.heartLost && s.hearts == nil && !out.remedialQueued)
         #expect(out.evidence.first?.format == .probe && out.evidence.first?.correct == false)
         #expect(out.evidence.first?.loggedAnswer == nil, "a probe miss is a diagnosis, not a mistake to log")
         #expect(!s.summary.missedGapIds.contains("p") && s.summary.scored == scoredBefore)
@@ -1139,7 +1067,7 @@ struct LessonSessionTests {
     @Test func aMissedTrueFalseRecapsTheMeaning() throws {
         var g = gap("g1", reviewCount: 3, consecutiveCorrect: 1)
         g.exampleSentence = "g1 example"   // the blank form does not occur: not blankable
-        var s = session(for: lesson([g]), config: config(hearts: 99))
+        var s = session(for: lesson([g]), config: config())
         let q = try #require(s.current)
         #expect(q.kind == .trueFalse)
         _ = try answerWrongly(&s)
@@ -1262,30 +1190,5 @@ struct LessonSessionTests {
                                  abandoned: !summary.isCompleted, answered: summary.answered, now: now)
         #expect(store.lessonsCompleted(on: now) == 1)
         #expect(store.xp == Tuning.xpPerLessonComplete)
-    }
-
-    /// A hearts-out lesson worked past `heartsOutCompletionFraction` counts toward the
-    /// day whichever control ends it: `quit()` leaves the hearts-out reason alone, so
-    /// the X on the recap books exactly what "See recap" books.
-    @Test func quittingAHeartsOutRecapBooksItAsTheRecapWould() throws {
-        let gaps = (1...4).map { gap("g\($0)") }
-        let store = EngineFixtures.store(concepts: [], gaps: gaps)
-        var s = session(for: lesson(gaps), config: config(hearts: 1))
-        while s.end == nil {
-            if s.isLast {
-                _ = try answerWrongly(&s)
-            } else {
-                _ = try answerCorrectly(&s)
-                _ = s.advance()
-            }
-        }
-        #expect(s.end == .outOfHearts && s.summary.isCompleted)
-        s.quit()
-        let summary = s.summary
-        #expect(summary.end == .outOfHearts, "quitting an ended lesson never rewrites its reason")
-        #expect(summary.isCompleted, "…so the X does not turn a counted lesson into an abandoned one")
-        _ = store.completeLesson(targetConceptId: nil, isCapstone: false,
-                                 abandoned: !summary.isCompleted, answered: summary.answered, now: now)
-        #expect(store.lessonsCompleted(on: now) == 1)
     }
 }

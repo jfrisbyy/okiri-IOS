@@ -8,6 +8,10 @@
 //  grammar separately. The results screen shows both scores and where the learner
 //  is headed: straight to content, or Foundation first. Re-runnable from Profile.
 //
+//  Since redesign pass 2 the first run is reached from the placement choice
+//  (`PlacementChoiceView`, "Take a placement test"), which passes `onLeave` so
+//  the learner can go back to that choice. Dark glass styling; logic unchanged.
+//
 
 import SwiftUI
 
@@ -28,13 +32,13 @@ struct AssessmentView: View {
     @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 130
     private var introDisc: CGFloat { min(introDiscSize, 160) }
     private var ring: CGFloat { min(ringSize, 200) }
-    /// The close disc stops at the 44 pt hit target: past that it only eats the
-    /// row it sits in.
-    private var closeDisc: CGFloat { min(32 * Theme.chromeScale(typeScale), Theme.minimumHitTarget) }
 
     /// True on first launch (starts the record from zero); false when re-taking
     /// ("Recalibrate": the result blends with existing evidence, D8).
     let isFirstRun: Bool
+    /// Leaves the check without placing. Set by the placement choice so a first
+    /// run can go back to it; nil leaves through `dismiss` (a retake from Profile).
+    var onLeave: (() -> Void)? = nil
 
     private enum Stage { case intro, quiz, results }
 
@@ -50,15 +54,24 @@ struct AssessmentView: View {
     /// the reason for the result is heard instead of having to be hunted for.
     @AccessibilityFocusState private var explanationFocused: Bool
 
-    private static let indigo = LinearGradient(
-        colors: [Color(hex: "6366F1"), Color(hex: "4338CA")],
-        startPoint: .topLeading, endPoint: .bottomTrailing
-    )
-    private static let accent = Color(hex: "4F46E5")
+    /// The check's fills (disc, ring, progress) and its accent: Okiri orange on
+    /// the dark glass system; `accentText` is the AA-safe orange for text.
+    private static let indigo = Theme.primaryGradient
+    private static let accent = Theme.primary
+    private static let accentText = Theme.primaryText
+
+    private enum Layout {
+        static let cardRadius: CGFloat = 24
+        static let optionRadius: CGFloat = 22
+    }
+
+    /// Whether the learner can leave: always on a retake, and on a first run
+    /// reached from the placement choice.
+    private var canLeave: Bool { !isFirstRun || onLeave != nil }
 
     var body: some View {
         ZStack {
-            Theme.background.ignoresSafeArea()
+            AuraBackground()
             switch stage {
             case .intro: introStage
             case .quiz: quizStage
@@ -71,19 +84,20 @@ struct AssessmentView: View {
 
     private var introStage: some View {
         VStack(spacing: Space.lg) {
-            if !isFirstRun { topClose }
+            if canLeave { topClose }
             Spacer()
             ZStack {
                 Circle().fill(Self.indigo)
                     .frame(width: introDisc, height: introDisc)
-                    .softLift(radius: 20, y: 10, strength: 2)
+                    .shadow(color: Theme.primary.opacity(0.4), radius: 24, y: 8)
                 Image(systemName: "graduationcap.fill").scaledFont(44).foregroundStyle(.white)
             }
             .accessibilityHidden(true)
             Text(isFirstRun ? "Welcome! Let's find your level" : "Retake the level check")
-                .scaledSerifDisplay(28, weight: .bold).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+                .scaledFont(30, weight: .heavy).tracking(-0.5).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
             Text(HomeCopy.placementIntro(isFirstRun: isFirstRun))   // firstrun-11-2
-                .font(.callout).foregroundStyle(Theme.textSecondary).multilineTextAlignment(.center)
+                .scaledFont(16).foregroundStyle(Theme.textSecondary).multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
             VStack(spacing: 10) {
                 infoRow("dial.medium.fill", "Adapts as you answer — up to \(engineMax) questions, fewer if we can tell sooner")
@@ -98,13 +112,13 @@ struct AssessmentView: View {
             }
             .padding(Space.lg)
             .frame(maxWidth: .infinity)
-            .background(Theme.card).clipShape(.rect(cornerRadius: Radius.card)).softLift()
+            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
             Spacer()
             primaryButton("Start") { beginQuiz() }
             if isFirstRun {
                 Button { declareBeginner() } label: {
                     Text("I'm a complete beginner")
-                        .scaledFont(14, weight: .semibold).foregroundStyle(Self.accent)
+                        .scaledFont(14, weight: .semibold).foregroundStyle(Self.accentText)
                         .minimumHitTarget()
                 }
                 .accessibilityHint("Skips the questions and starts you from the very first words")
@@ -115,10 +129,10 @@ struct AssessmentView: View {
 
     private func infoRow(_ icon: String, _ text: String) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: icon).scaledFont(18).foregroundStyle(Self.accent)
+            Image(systemName: icon).scaledFont(18).foregroundStyle(Self.accentText)
                 .frame(width: 28 * Theme.chromeScale(typeScale))
                 .accessibilityHidden(true)
-            Text(text).font(.callout).foregroundStyle(Theme.text)
+            Text(text).scaledFont(16).foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer()
         }
@@ -178,13 +192,9 @@ struct AssessmentView: View {
 
     private var quizBar: some View {
         HStack(spacing: 12) {
-            if !isFirstRun {
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark").scaledFont(16, weight: .semibold).foregroundStyle(Theme.textSecondary)
-                        .minimumHitTarget()
-                }
-                .accessibilityLabel("Close")
-                .accessibilityHint("Leaves the placement check")
+            if canLeave {
+                GlassCircleButton(systemImage: "xmark", accessibilityLabel: "Close") { leave() }
+                    .accessibilityHint("Leaves the placement check")
             }
             // The adaptive test has no fixed length: the bar fills toward the engine's
             // maximum as evidence accumulates, with a tick at its minimum (D17). Once
@@ -196,12 +206,12 @@ struct AssessmentView: View {
                 let fraction = min(1, Double(engine.asked.count) / Double(max(engineMax, 1)))
                 let minFraction = Double(engineMin) / Double(max(engineMax, 1))
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.border).frame(height: 10)
+                    Capsule().fill(Color.white.opacity(0.14)).frame(height: 10)
                     Capsule().fill(Self.indigo)
                         .frame(width: max(10, geo.size.width * fraction), height: 10)
                         .reducedMotionAnimation(.spring(response: 0.5, dampingFraction: 0.8), value: engine.asked.count)
                     if minimumStillApplies {
-                        Rectangle().fill(Theme.card.opacity(0.9))
+                        Rectangle().fill(Theme.background.opacity(0.9))
                             .frame(width: 2, height: 10)
                             .offset(x: geo.size.width * minFraction)
                     }
@@ -214,7 +224,7 @@ struct AssessmentView: View {
             .accessibilityValue(minimumStillApplies
                                 ? "Question \(questionNumber) of at most \(engineMax); at least \(engineMin)"
                                 : "Question \(questionNumber) of at most \(engineMax)")
-            Text("Q\(questionNumber)").font(.footnote.weight(.semibold)).foregroundStyle(Theme.textSecondary)
+            Text("Q\(questionNumber)").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, Space.xl).padding(.top, 16).padding(.bottom, 8)
@@ -241,17 +251,18 @@ struct AssessmentView: View {
         let isSelected = selected == option
         let isCorrect = option == q.correctAnswer
         let bg: Color = {
-            guard revealed else { return isSelected ? Self.accent.opacity(0.12) : Theme.card }
-            if isCorrect { return Theme.successLight }
-            if isSelected { return Theme.errorLight }
-            return Theme.card
+            guard revealed else { return isSelected ? Self.accent.opacity(0.18) : .clear }
+            if isCorrect { return Theme.success.opacity(0.18) }
+            if isSelected { return Theme.error.opacity(0.18) }
+            return .clear
         }()
         let stroke: Color = {
-            guard revealed else { return isSelected ? Self.accent : Theme.border }
+            guard revealed else { return isSelected ? Self.accent : .clear }
             if isCorrect { return Theme.success }
             if isSelected { return Theme.error }
-            return Theme.border
+            return .clear
         }()
+        let shape = RoundedRectangle(cornerRadius: Layout.optionRadius, style: .continuous)
         return Button {
             guard !revealed else { return }
             Haptics.tap(); selected = option
@@ -266,10 +277,12 @@ struct AssessmentView: View {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.error).accessibilityHidden(true)
                 }
             }
-            .padding(Space.lg).background(bg).clipShape(.rect(cornerRadius: Radius.card))
-            .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(stroke, lineWidth: 1.5))
+            .padding(Space.lg)
+            .background(shape.fill(bg))
+            .glassSurface(in: shape, interactive: !revealed)
+            .overlay(shape.stroke(stroke, lineWidth: 1.5))
             .frame(minHeight: Theme.minimumHitTarget)
-            .contentShape(Rectangle())
+            .contentShape(shape)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(option)
@@ -281,7 +294,7 @@ struct AssessmentView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 Image(systemName: selected == q.correctAnswer ? "checkmark.circle.fill" : "info.circle.fill")
-                    .foregroundStyle(selected == q.correctAnswer ? Theme.success : Self.accent)
+                    .foregroundStyle(selected == q.correctAnswer ? Theme.success : Self.accentText)
                     .accessibilityHidden(true)
                 Text(selected == q.correctAnswer ? "Correct!" : "Answer: \(q.correctAnswer)")
                     .scaledFont(15, weight: .semibold)
@@ -310,8 +323,8 @@ struct AssessmentView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.lg)
-        .background(selected == q.correctAnswer ? Theme.successLight : Self.accent.opacity(0.08))
-        .clipShape(.rect(cornerRadius: Radius.card))
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous),
+                      tint: selected == q.correctAnswer ? Theme.success : Self.accent)
         .accessibilityElement(children: .combine)
         .accessibilityFocused($explanationFocused)
         .transition(feedbackTransition)
@@ -336,11 +349,11 @@ struct AssessmentView: View {
                     ZStack {
                         Circle().fill(Self.indigo)
                             .frame(width: ring, height: ring)
-                            .softLift(radius: 20, y: 10, strength: 2)
+                            .shadow(color: Theme.primary.opacity(0.4), radius: 24, y: 8)
                         VStack(spacing: 0) {
                             Text(displayedLevel(result).rawValue).scaledFont(40, weight: .heavy).foregroundStyle(.white)
                                 .lineLimit(1).minimumScaleFactor(0.6)
-                            Text("placed at").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
+                            Text("placed at").scaledFont(13, weight: .semibold).foregroundStyle(.white.opacity(0.85))
                                 .lineLimit(1).minimumScaleFactor(0.6)
                         }
                         .padding(.horizontal, 12)
@@ -348,7 +361,7 @@ struct AssessmentView: View {
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Placed at \(displayedLevel(result).rawValue)")
-                    Text(headline(result)).scaledSerifDisplay(26, weight: .bold).foregroundStyle(Theme.text)
+                    Text(headline(result)).scaledFont(28, weight: .heavy).tracking(-0.4).foregroundStyle(Theme.text)
                         .multilineTextAlignment(.center)
                     Text(blurb(result)).scaledFont(15).foregroundStyle(Theme.textSecondary).multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
@@ -368,8 +381,9 @@ struct AssessmentView: View {
     /// The two separate estimates — vocabulary coverage and grammar control.
     private func scoreCard(_ result: PlacementResult) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("YOUR PROFILE").scaledFont(11, weight: .bold).foregroundStyle(Theme.textSecondary).tracking(0.5)
-            scoreRow("textformat", "Vocabulary", result.vocabBand, Self.accent)
+            Text("Your profile").scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
+                .accessibilityAddTraits(.isHeader)
+            scoreRow("textformat", "Vocabulary", result.vocabBand, Self.accentText)
             scoreRow("curlybraces", "Grammar", result.grammarBand, Theme.secondary)
             // Nothing was asked (the "I'm a complete beginner" shortcut), so there
             // is no score to report — an invented "0/1" would read as a failed test.
@@ -389,7 +403,7 @@ struct AssessmentView: View {
             }
         }
         .padding(Space.lg).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card).clipShape(.rect(cornerRadius: Radius.card)).softLift()
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
     }
 
     private func scoreRow(_ icon: String, _ label: String, _ band: Int, _ tint: Color) -> some View {
@@ -405,7 +419,7 @@ struct AssessmentView: View {
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.border).frame(height: 8)
+                    Capsule().fill(Color.white.opacity(0.14)).frame(height: 8)
                     Capsule().fill(tint)
                         .frame(width: geo.size.width * CGFloat(Double(band) / 4.0), height: 8)
                 }
@@ -456,16 +470,15 @@ struct AssessmentView: View {
                     .scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(foundation
-                     ? "We'll build the core basics first, then unlock real content as you go."
-                     : "You're ready for real articles. More activities open as you practice.")
+                     ? "We'll build the core basics first, alongside real French matched to your level."
+                     : "You're ready for real articles and videos at your level.")
                     .scaledFont(12).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
         }
         .padding(Space.lg).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.backgroundSecondary).clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.5), lineWidth: 0.5))
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -555,27 +568,21 @@ struct AssessmentView: View {
     private var topClose: some View {
         HStack {
             Spacer()
-            Button { dismiss() } label: {
-                Image(systemName: "xmark").scaledFont(16, weight: .semibold).foregroundStyle(Theme.textSecondary)
-                    .frame(width: closeDisc, height: closeDisc)
-                    .background(Theme.card).clipShape(.circle).softLift(strength: 0.5)
-                    .minimumHitTarget()
-            }
-            .accessibilityLabel("Close")
-            .accessibilityHint("Leaves the placement check")
+            GlassCircleButton(systemImage: "xmark", accessibilityLabel: "Close") { leave() }
+                .accessibilityHint(onLeave != nil ? "Goes back to the placement choice" : "Leaves the placement check")
         }
+    }
+
+    /// Leave without placing: back to the placement choice, or dismiss a retake.
+    private func leave() {
+        if let onLeave { onLeave() } else { dismiss() }
     }
 
     private func primaryButton(_ title: String, enabled: Bool = true, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(title).scaledFont(17, weight: .bold).foregroundStyle(.white)
-                .frame(maxWidth: .infinity).padding(.vertical, 16)
-                .frame(minHeight: Theme.minimumHitTarget)
-                .background(enabled ? Self.accent : Theme.textMuted)
-                .clipShape(.rect(cornerRadius: 14))
-                .contentShape(Rectangle())
+            Text(title)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.okiriPrimary)
         .disabled(!enabled)
     }
 }

@@ -2,9 +2,11 @@
 //  ActivityCredit.swift
 //  FluentFrenchIOS
 //
-//  Activity-minute crediting for the daily plan (D9). Time in an activity surface
-//  only counts while the app is in the foreground, and one session can never
-//  earn more than the plan asked for times `Tuning.activityCreditCapMultiplier`.
+//  Activity-minute crediting (D9). Time in an activity surface only counts while
+//  the app is in the foreground, and one session can never earn more than its
+//  ceiling times `Tuning.activityCreditCapMultiplier`. Pass 2 removed daily goals
+//  and minute-based unlocks: the minutes no longer open anything or fill a daily
+//  target, they feed the learner's stats (time practised, minutes this week).
 //  Pure value types: the view feeds in scene-phase transitions and a clock, and
 //  the store records what this decides.
 //
@@ -63,8 +65,8 @@ nonisolated enum ActivityCredit {
         return min(rounded, capMinutes)
     }
 
-    /// Whole minutes an activity session earns toward the plan AND the lifetime
-    /// totals the unlock gate reads, plus the unspent seconds to carry into the
+    /// Whole minutes an activity session earns toward the lifetime totals the
+    /// stats read (before pass 2, also the minute-based unlock gate), plus the unspent seconds to carry into the
     /// modality's next session (firstrun-11-4). `minutes(activeSeconds:capMinutes:)`
     /// rounds a 20-second visit up to a whole minute, so fifteen glances at Read met
     /// the 15-minute bar that opens Listening and Speaking: activity time is floored

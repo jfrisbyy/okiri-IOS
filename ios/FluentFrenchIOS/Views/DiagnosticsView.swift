@@ -29,16 +29,21 @@ struct DiagnosticsView: View {
                     .scaledFont(14)
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .listRowBackground(Theme.card)
             } else {
                 Section {
                     ForEach(Array(entries.enumerated()), id: \.offset) { _, metrics in
                         DiagnosticsRow(metrics: metrics)
+                            .listRowBackground(Theme.card)
                     }
                 } header: {
                     Text("\(entries.count) snapshot\(entries.count == 1 ? "" : "s") · capacity \(Tuning.metricsLogCapacity)")
                 }
             }
         }
+        // The redesign's dark ground instead of the system's grouped grey.
+        .scrollContentBackground(.hidden)
+        .background { AuraBackground() }
         .navigationTitle("Engine diagnostics")
         .navigationBarTitleDisplayMode(.inline)
     }

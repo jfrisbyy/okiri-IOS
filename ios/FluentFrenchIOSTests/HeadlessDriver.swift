@@ -222,10 +222,11 @@ struct SimulatedRun {
         let day: Int
         /// Lessons that actually ran this day.
         let lessons: Int
-        /// What the app's own day plan asked for at the start of the day: the
-        /// `.lessons` spine of `DailyPlanEngine.makePlan`. While reading is locked
-        /// this is the number the run obeys (Foundation pacing); after unlock the
-        /// scenarios fix throughput themselves, so it is recorded, not obeyed.
+        /// The lessons the simulated learner meant to do that day. Pass 2 removed
+        /// daily goals, so the app no longer asks for a number: with Foundation
+        /// pacing the simulated learner keeps the old Foundation habit
+        /// (`Tuning.foundationLessonsPerDay`) while reading is locked; after unlock
+        /// the scenarios fix throughput themselves, so it is recorded, not obeyed.
         let plannedLessons: Int
         let targetConceptId: String?
         let lessonSize: Int
@@ -382,13 +383,11 @@ struct SimulatedRun {
                                      inferredConceptIds: result.inferredConceptIds)
     }
 
-    /// `days` days of lessons. With `foundationPacing` the day runs as many lessons
-    /// as the APP's own day plan asks for while reading is locked — the sim reads
-    /// `DailyPlanEngine.makePlan(now:)` and takes its lessons spine, exactly as Home
-    /// does — and `lessonsPerDay` once reading unlocks, because the capacity
-    /// scenarios deliberately vary post-unlock throughput. Driving the locked day
-    /// from the engine is what makes the pacing assertion a test of B10 rather than
-    /// a restatement of a number the harness picked itself (engine-7-4).
+    /// `days` days of lessons. With `foundationPacing` the day runs the simulated
+    /// learner's Foundation habit (`Tuning.foundationLessonsPerDay`) while reading
+    /// is locked — pass 2 removed the app's own daily lesson target, so the habit
+    /// is the learner's, not the plan's — and `lessonsPerDay` once reading unlocks,
+    /// because the capacity scenarios deliberately vary post-unlock throughput.
     /// The learner is taught the target (concept-card exposure), answers every item
     /// from its true mastery, and forgets overnight. Evidence flows through the real
     /// `recordReview`, with the selected role passed through as the lesson passes it.
@@ -403,10 +402,8 @@ struct SimulatedRun {
             var checkIns = 0, checkInMisses = 0
             let unlockedAtStart = store.readiness(for: .reading) == .unlocked
             let masteredAtStart = Set(store.concepts.filter { $0.state == .mastered }.map { $0.id })
-            // The lessons spine the app would show on this day's card. `makePlan`
-            // previews the selection, so asking for it neither logs a selection nor
-            // moves any scheduling state.
-            let planned = DailyPlanEngine(store: store).makePlan(now: driver.now).lessonItem?.target ?? 0
+            // The simulated learner's own habit (pass 2: the app sets no daily target).
+            let planned = unlockedAtStart ? lessonsPerDay : Tuning.foundationLessonsPerDay
             let count = (foundationPacing && !unlockedAtStart) ? planned : lessonsPerDay
             for _ in 0..<count {
                 if store.readiness(for: .reading) == .unlocked { readingEverOpened = true }

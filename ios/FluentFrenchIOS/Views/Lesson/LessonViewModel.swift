@@ -51,6 +51,9 @@ final class LessonViewModel {
     private(set) var summary: LessonSummary? = nil
     private(set) var unlockedConcepts: [String] = []
     private(set) var isNewBest = false
+    /// What the completion screen says about the level (pass 2): a level-up, a
+    /// full lesson passed, or how far it fell short. Nil for a review or a capstone.
+    private(set) var levelMoment: LessonLevelMoment? = nil
     /// The pipeline's headline when "Practice these now" had nothing to offer (C23).
     private(set) var followUpNotice: String? = nil
     /// The day so far and whether a next lesson is on offer (UX-05). Set when a
@@ -87,12 +90,10 @@ final class LessonViewModel {
 
     var gaps: [GapItem] { lesson.gaps }
     var current: LessonQuestion? { session.current }
-    var hearts: Int? { session.hearts }
     var answeredCount: Int { session.answered }
     var revealsLeft: Int { session.revealsLeft }
     var reasons: [String: String] { lesson.reasons }
     var conceptBlocks: [ConceptBlock] { lesson.conceptBlocks }
-    var isOutOfHearts: Bool { session.end == .outOfHearts }
     var bestKind: LessonBestKind { isCapstone ? .capstone : (lesson.isScoped ? .scoped : .smart) }
     /// A quit from practice (or while generating) asks first (C13); earlier stages just close.
     var needsQuitConfirmation: Bool { stage == .practice || stage == .generating }
@@ -130,8 +131,7 @@ final class LessonViewModel {
     var primaryButtonTitle: String {
         guard let q = current else { return "Continue" }
         if revealed {
-            if isOutOfHearts { return "See recap" }
-            return session.isLast ? "Finish" : "Continue"
+            return session.isLast || session.isOver ? "Finish" : "Continue"
         }
         return q.kind == .match ? "Match all to continue" : "Check"
     }
@@ -347,10 +347,6 @@ final class LessonViewModel {
     /// After the feedback: the next question, or the completion / recap screen.
     func advance(store: AppStore) {
         guard revealed else { return }
-        if isOutOfHearts {
-            finish(store: store)
-            return
-        }
         if session.advance() {
             withAnimation(motion(.spring(response: 0.4, dampingFraction: 0.85))) { loadQuestion() }
         } else {
@@ -369,11 +365,10 @@ final class LessonViewModel {
         } else {
             UINotificationFeedbackGenerator().notificationOccurred(.error)
         }
+        // Pass 2: lessons run without hearts, so a round never ends early; the
+        // engine's dormant hearts end still reveals rather than stalling.
         if outcome.roundComplete || outcome.endedByHearts {
             feedback = outcome.feedback
-                ?? (outcome.endedByHearts
-                    ? LessonFeedback(tone: .incorrect, title: "Out of hearts", detail: "Let's look at what slipped.")
-                    : nil)
             withAnimation(motion(.spring(response: 0.35, dampingFraction: 0.8))) { revealed = true }
         }
         if let word = outcome.masteredWord { showMastery(word) }
@@ -415,7 +410,10 @@ final class LessonViewModel {
         timer.pause(at: now)
         cancelPending()
         let result = session.summary
+        let target = session.targetConceptId
+        let wasPassed = target.map { store.hasPassedFullLesson($0) } ?? false
         unlockedConcepts = book(result, store: store, now: now)
+        if result.answered > 0 { noteLevelMoment(result, target: target, wasPassed: wasPassed, store: store) }
         if result.answered > 0 {
             let offer = store.nextLessonOffer(counted: result.isCompleted,
                                               practisedBeforeLesson: practisedBeforeLesson, now: now)
@@ -430,7 +428,7 @@ final class LessonViewModel {
     /// The learner confirmed a quit (C13). Same bookkeeping as `finish`: which
     /// control ended the lesson does not decide whether it counts — `session.quit()`
     /// settles the end reason and `LessonSummary.isCompleted` the completion rule, so
-    /// a hearts-out recap closed with the X counts exactly as "See recap" would.
+    /// the X counts exactly as finishing the last question would.
     func confirmQuit(store: AppStore) {
         let now = Date()
         timer.pause(at: now)
@@ -446,8 +444,12 @@ final class LessonViewModel {
     private func book(_ result: LessonSummary, store: AppStore, now: Date) -> [String] {
         guard result.answered > 0 else { return [] }
         store.recordLessonMinutes(timer.creditedMinutes(at: now), now: now)
+        // The accuracy lets a full lesson count toward the level (pass 2): only a
+        // lesson with a target concept, played to the end at or above
+        // `Tuning.fullLessonPassAccuracy`, is a pass (`LevelProgress.isPass`).
         let unlocked = store.completeLesson(targetConceptId: session.targetConceptId, isCapstone: isCapstone,
-                                            abandoned: !result.isCompleted, answered: result.answered, now: now)
+                                            abandoned: !result.isCompleted, answered: result.answered,
+                                            accuracy: result.accuracy, now: now)
         if result.end == .finished {
             isNewBest = store.recordLessonBest(kind: bestKind, accuracy: result.accuracy,
                                                streak: result.bestCombo, now: now)
@@ -455,9 +457,22 @@ final class LessonViewModel {
         return unlocked
     }
 
+    /// The level moment for a lesson that just finished. The completion screen is
+    /// where a level-up is celebrated, so it is acknowledged here and the feed
+    /// does not celebrate it a second time.
+    private func noteLevelMoment(_ result: LessonSummary, target: String?, wasPassed: Bool, store: AppStore) {
+        let levelUp = store.pendingLevelUp
+        let badge = LevelRingBadge.make(level: store.certifiedLevel, progress: store.levelProgress)
+        levelMoment = LessonLevelMoment.make(levelUp: levelUp, targetName: store.concept(target)?.name,
+                                             wasPassed: wasPassed,
+                                             isPassed: target.map { store.hasPassedFullLesson($0) } ?? false,
+                                             completed: result.isCompleted, isCapstone: isCapstone, badge: badge)
+        if levelUp != nil { store.acknowledgeLevelUp() }
+    }
+
     /// What the quit confirmation promises about today's count. The lesson is booked
     /// by `LessonSummary.isCompleted`, so the dialog reads the same rule instead of
-    /// telling a learner who is 80 % through a hearts-out lesson that it will not count.
+    /// promising the learner something the booking will not do.
     var quitMessage: String {
         guard answeredCount > 0 else { return "Nothing has been answered yet." }
         return session.summary.isCompleted
@@ -548,6 +563,7 @@ final class LessonViewModel {
         summary = nil
         unlockedConcepts = []
         isNewBest = false
+        levelMoment = nil
         followUpNotice = nil
         nextLessonOffer = nil
         nextLessonExhausted = false

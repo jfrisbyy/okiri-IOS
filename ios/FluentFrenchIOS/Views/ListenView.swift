@@ -12,6 +12,19 @@ import AVFoundation
 import Foundation
 import SwiftUI
 
+/// Drawing values for Listen (design tokens, not engine constants).
+private enum ListenLayout {
+    static let cardRadius: CGFloat = 22
+    static let coverSize: CGFloat = 64
+    static let coverRadius: CGFloat = 18
+    static let artworkSize: CGFloat = 168
+    static let artworkRadius: CGFloat = 40
+    static let lineRadius: CGFloat = 18
+    static let playSize: CGFloat = 70
+    static let skipSize: CGFloat = 52
+    static let panelRadius: CGFloat = 30
+}
+
 struct ListenView: View {
     /// Closes Listen back to Home (UX-03), drawn in Listen's own header beside the
     /// title: the section's one way out, as in Read and My words.
@@ -23,9 +36,6 @@ struct ListenView: View {
 
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The header holds the largest text on the screen, so its height grows with
-    /// the learner's text size instead of clipping the title.
-    @ScaledMetric(relativeTo: .largeTitle) private var headerHeight: CGFloat = 175
 
     @State private var typeFilter: TypeFilter = .all
     @State private var levelFilter: LevelFilter = .forYou
@@ -100,37 +110,29 @@ struct ListenView: View {
                         }
                     }
                 }
-                .padding(.horizontal, 18).padding(.top, 16).padding(.bottom, 48)
+                .padding(.horizontal, 18).padding(.top, 4).padding(.bottom, 48)
             }
             .scrollIndicators(.hidden)
         }
-        .background(Theme.background)
-        .ignoresSafeArea(edges: .top)
+        .background { AuraBackground() }
         .fullScreenCover(item: $selected) { item in
             ListenPlayerView(item: item, accent: Self.violet, gradient: Self.violetGradient)
                 .environment(store)
         }
     }
 
+    /// A glass header on the screen's aura, washed in Listen's violet: the close
+    /// circle is the section's one way out (UX-03).
     private var header: some View {
-        ZStack(alignment: .bottomLeading) {
-            Self.violetGradient
-            Circle()
-                .fill(RadialGradient(colors: [.white.opacity(0.18), .clear], center: .center, startRadius: 0, endRadius: 150))
-                .frame(width: 240, height: 240).offset(x: 130, y: -30)
-                .accessibilityHidden(true)
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Listen").scaledSerifDisplay(34, weight: .bold).foregroundStyle(.white)
-                    Text("Train your ear with French dialogues and stories").font(.subheadline).foregroundStyle(.white.opacity(0.85))
-                }
-                Spacer()
-                SectionCloseButton(action: onClose)
-            }
-            .padding(.horizontal, 20).padding(.bottom, 18)
-        }
-        .frame(height: headerHeight)
-        .clipped()
+        GlassHeader(
+            title: "Listen",
+            subtitle: "Train your ear with French dialogues and stories",
+            glow: Self.violetGradient,
+            leadingSymbol: "xmark",
+            leadingLabel: "Close",
+            leadingHint: "Returns to Home",
+            onLeading: onClose
+        )
     }
 
     private var filterBar: some View {
@@ -151,17 +153,15 @@ struct ListenView: View {
                     Text(label(option)).font(.footnote.weight(.semibold))
                         .foregroundStyle(active ? .white : Theme.textSecondary)
                         .frame(maxWidth: .infinity).frame(minHeight: Theme.minimumHitTarget)
-                        .background(active ? Self.violet : .clear)
-                        .clipShape(.rect(cornerRadius: 9))
+                        .background(active ? Self.violet : .clear, in: Capsule())
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(active ? [.isSelected] : [])
             }
         }
         .padding(4)
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.chip))
-        .overlay(RoundedRectangle(cornerRadius: Radius.chip).stroke(Theme.border, lineWidth: 0.5))
+        .glassSurface(in: Capsule())
     }
 
     private var emptyShelf: some View {
@@ -181,12 +181,13 @@ struct ListenView: View {
             selected = item
         } label: {
             HStack(spacing: 14) {
-                Text(item.emoji).scaledFont(30).minimumScaleFactor(0.6)
-                    .frame(width: 54, height: 54)
-                    .background(Self.violet.opacity(0.1)).clipShape(.rect(cornerRadius: 14))
+                Text(item.emoji).scaledFont(32).minimumScaleFactor(0.6)
+                    .frame(width: ListenLayout.coverSize, height: ListenLayout.coverSize)
+                    .background(Self.violetGradient)
+                    .clipShape(.rect(cornerRadius: ListenLayout.coverRadius, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(item.title).font(.callout.weight(.semibold)).foregroundStyle(Theme.text)
+                    Text(item.title).scaledFont(17, weight: .bold).foregroundStyle(Theme.text)
                         .multilineTextAlignment(.leading)
                     Text(item.titleEnglish).font(.footnote).foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.leading)
@@ -202,14 +203,15 @@ struct ListenView: View {
                     .padding(.top, 2)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(Self.violet)
+                Image(systemName: "play.fill").scaledFont(15, weight: .bold).foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .glassSurface(in: Circle(), tint: Self.violet)
                     .accessibilityHidden(true)
             }
-            .padding(14)
+            .padding(12)
             .background(Theme.card)
-            .clipShape(.rect(cornerRadius: Radius.card))
-            .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
-            .softLift()
+            .clipShape(.rect(cornerRadius: ListenLayout.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: ListenLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
         }
         .buttonStyle(.plain)
         .pressable()
@@ -277,8 +279,7 @@ private struct ListenPlayerView: View {
             .scrollIndicators(.hidden)
             controls
         }
-        .background(Theme.background)
-        .ignoresSafeArea(edges: .top)
+        .background { AuraBackground() }
         .onAppear { player.load(item) }
         // The dialogue AND anything the capture sheet spoke through the natural
         // voice — two independent players, both have to stop when the surface
@@ -300,31 +301,26 @@ private struct ListenPlayerView: View {
     }
 
     private var header: some View {
-        ZStack(alignment: .bottomLeading) {
-            gradient
-            VStack(alignment: .leading, spacing: 12) {
-                Button { Haptics.tap(); dismiss() } label: {
-                    Image(systemName: "chevron.down").font(.callout.weight(.semibold)).foregroundStyle(.white)
-                        .frame(width: 44, height: 44).background(.white.opacity(0.16), in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Close player")
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(item.title).scaledSerifDisplay(24, weight: .bold).foregroundStyle(.white)
-                    Text(item.titleEnglish).font(.subheadline).foregroundStyle(.white.opacity(0.85))
-                }
-            }
-            .padding(.horizontal, 22).padding(.top, 54).padding(.bottom, 18)
-        }
-        .clipped()
+        GlassHeader(
+            title: item.title,
+            subtitle: item.titleEnglish,
+            glow: gradient,
+            leadingSymbol: "chevron.down",
+            leadingLabel: "Close player",
+            leadingHint: "Returns to the list",
+            titleSize: 26,
+            onLeading: { dismiss() }
+        )
     }
 
     private var artwork: some View {
         VStack(spacing: 14) {
-            Text(item.emoji).scaledFont(72).minimumScaleFactor(0.5)
-                .frame(width: 140, height: 140)
-                .background(accent.opacity(0.1)).clipShape(.rect(cornerRadius: 30))
-                .overlay(RoundedRectangle(cornerRadius: 30).stroke(accent.opacity(0.2), lineWidth: 1))
+            Text(item.emoji).scaledFont(76).minimumScaleFactor(0.5)
+                .frame(width: ListenLayout.artworkSize, height: ListenLayout.artworkSize)
+                .background(gradient)
+                .clipShape(.rect(cornerRadius: ListenLayout.artworkRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: ListenLayout.artworkRadius, style: .continuous).stroke(.white.opacity(0.18), lineWidth: 1))
+                .shadow(color: accent.opacity(0.45), radius: 30, y: 12)
                 .scaleEffect(player.isPlaying ? 1.04 : 1)
                 .reducedMotionAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: player.isPlaying)
                 .accessibilityHidden(true)
@@ -346,20 +342,22 @@ private struct ListenPlayerView: View {
                             .frame(width: 24, height: 24)
                             .background(turn.speaker == "B" ? Theme.secondary : accent).clipShape(.circle)
                     } else {
-                        Image(systemName: "text.quote").font(.caption).foregroundStyle(accent)
-                            .frame(width: 24, height: 24).background(accent.opacity(0.12)).clipShape(.circle)
+                        Image(systemName: "text.quote").font(.caption).foregroundStyle(.white)
+                            .frame(width: 24, height: 24).background(accent.opacity(0.45)).clipShape(.circle)
                     }
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(turn.french).font(.subheadline.weight(isCurrent ? .semibold : .regular))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(turn.french).scaledFont(17, weight: isCurrent ? .semibold : .regular)
                             .foregroundStyle(isCurrent ? Theme.text : Theme.textSecondary)
-                        Text(turn.english).font(.caption).foregroundStyle(Theme.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(turn.english).scaledFont(14).foregroundStyle(Theme.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 0)
                 }
-                .padding(12)
-                .background(isCurrent ? accent.opacity(0.08) : Color.clear)
-                .clipShape(.rect(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(isCurrent ? accent.opacity(0.3) : .clear, lineWidth: 1))
+                .padding(14)
+                .background(isCurrent ? accent.opacity(0.18) : Color.white.opacity(0.04))
+                .clipShape(.rect(cornerRadius: ListenLayout.lineRadius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: ListenLayout.lineRadius, style: .continuous).stroke(isCurrent ? accent.opacity(0.5) : .clear, lineWidth: 1))
                 .contentShape(Rectangle())
                 .onTapGesture { player.jumpAndPlay(to: idx) }
                 .accessibilityElement(children: .combine)
@@ -376,7 +374,7 @@ private struct ListenPlayerView: View {
             VStack(spacing: 6) {
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(Theme.border).frame(height: 5)
+                        Capsule().fill(Color.white.opacity(0.16)).frame(height: 5)
                         Capsule().fill(accent).frame(width: geo.size.width * player.progress, height: 5)
                             .reducedMotionAnimation(.linear(duration: 0.2), value: player.progress)
                     }
@@ -397,17 +395,15 @@ private struct ListenPlayerView: View {
 
             // Transport
             HStack(spacing: 28) {
-                Button { Haptics.tap(); player.skipBackward() } label: {
-                    Image(systemName: "backward.fill").font(.title3).foregroundStyle(Theme.text)
-                        .frame(width: 44, height: 44)
+                GlassCircleButton(systemImage: "backward.fill", accessibilityLabel: "Previous line",
+                                  size: ListenLayout.skipSize) {
+                    Haptics.tap(); player.skipBackward()
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Previous line")
                 Button {
                     Haptics.select(); player.togglePlay()
                 } label: {
                     ZStack {
-                        Circle().fill(accent).frame(width: 64, height: 64)
+                        Circle().fill(accent).frame(width: ListenLayout.playSize, height: ListenLayout.playSize)
                         if player.isBuffering {
                             ProgressView().tint(.white).accessibilityHidden(true)
                         } else {
@@ -419,12 +415,10 @@ private struct ListenPlayerView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(player.isBuffering ? "Loading voice, tap to pause" : (player.isPlaying ? "Pause" : "Play"))
-                Button { Haptics.tap(); player.skipForward() } label: {
-                    Image(systemName: "forward.fill").font(.title3).foregroundStyle(Theme.text)
-                        .frame(width: 44, height: 44)
+                GlassCircleButton(systemImage: "forward.fill", accessibilityLabel: "Next line",
+                                  size: ListenLayout.skipSize) {
+                    Haptics.tap(); player.skipForward()
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Next line")
             }
 
             voiceStatus
@@ -438,11 +432,8 @@ private struct ListenPlayerView: View {
                     if player.isPlaying { player.replayCurrent() }
                 } label: {
                     Label(speeds[speedIndex].label, systemImage: "speedometer")
-                        .font(.footnote.weight(.semibold)).foregroundStyle(Theme.text)
-                        .padding(.horizontal, 12).frame(minHeight: 44)
-                        .background(Theme.backgroundSecondary).clipShape(.capsule)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.okiriGlass)
                 .accessibilityLabel("Playback speed \(speeds[speedIndex].label)")
                 .accessibilityHint("Cycles to the next speed")
                 Button {
@@ -450,20 +441,16 @@ private struct ListenPlayerView: View {
                     withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { showSubtitles.toggle() }
                 } label: {
                     Label("Subtitles", systemImage: showSubtitles ? "captions.bubble.fill" : "captions.bubble")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(showSubtitles ? accent : Theme.textSecondary)
-                        .padding(.horizontal, 12).frame(minHeight: 44)
-                        .background(showSubtitles ? accent.opacity(0.12) : Theme.backgroundSecondary).clipShape(.capsule)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(GlassCapsuleButtonStyle(tint: showSubtitles ? accent : nil))
                 .accessibilityLabel(showSubtitles ? "Hide subtitles" : "Show subtitles")
             }
 
             captureButton
         }
-        .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 24)
-        .background(Theme.card)
-        .overlay(alignment: .top) { Rectangle().fill(Theme.border).frame(height: 0.5) }
+        .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 18)
+        .glassSurface(in: RoundedRectangle(cornerRadius: ListenLayout.panelRadius, style: .continuous))
+        .padding(.horizontal, 10).padding(.bottom, 6)
     }
 
     /// Which voice is speaking, and — while a natural clip buffers — a way out
@@ -475,11 +462,9 @@ private struct ListenPlayerView: View {
                 Text("Loading the natural voice…").font(.footnote).foregroundStyle(Theme.textSecondary)
                 Spacer(minLength: 0)
                 Button { Haptics.tap(); player.skipBuffering() } label: {
-                    Text("Skip the wait").font(.footnote.weight(.semibold)).foregroundStyle(accent)
-                        .padding(.horizontal, 12).frame(minHeight: 44)
-                        .background(accent.opacity(0.12)).clipShape(.capsule)
+                    Text("Skip the wait")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(GlassCapsuleButtonStyle(tint: accent))
                 .accessibilityHint("Plays this dialogue with the built-in voice instead")
             }
         } else if let notice = player.voiceSource.notice {
@@ -502,14 +487,16 @@ private struct ListenPlayerView: View {
 
     private var captureButton: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: Radius.chip)
-                .fill(capturing ? accent : accent.opacity(0.12))
+            Capsule()
+                .fill(capturing ? accent : accent.opacity(0.22))
+            Capsule()
+                .stroke(accent.opacity(capturing ? 0 : 0.5), lineWidth: 1)
             HStack(spacing: 8) {
                 Image(systemName: capturing ? "waveform" : "hand.tap.fill").font(.subheadline)
                 Text(capturing ? "Release to capture…" : "Hold to capture lines")
                     .font(.subheadline.weight(.semibold))
             }
-            .foregroundStyle(capturing ? .white : accent)
+            .foregroundStyle(capturing ? .white : Theme.readableOnTint(accent))
         }
         .frame(maxWidth: .infinity).frame(height: captureBarHeight)
         .gesture(
@@ -588,12 +575,7 @@ private struct ListeningCaptureSheet: View {
                 Label(specs.count == 1 ? "Captured line" : "Captured \(specs.count) lines", systemImage: "scissors")
                     .font(.callout.weight(.bold)).foregroundStyle(Theme.text)
                 Spacer()
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(Theme.textSecondary)
-                        .frame(width: 44, height: 44).background(Theme.backgroundSecondary, in: Circle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Close")
+                GlassCircleButton(systemImage: "xmark", accessibilityLabel: "Close") { dismiss() }
             }
             .padding(.top, 8)
             Text(savable.count == specs.count
@@ -624,11 +606,8 @@ private struct ListeningCaptureSheet: View {
                     if outcome.savedCount > 0 { Haptics.success() } else { Haptics.tap() }
                 } label: {
                     Label("Save all \(pending.count) lines", systemImage: "plus.circle.fill")
-                        .font(.body.weight(.bold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).frame(minHeight: 50)
-                        .background(accent).clipShape(.rect(cornerRadius: 14))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PrimaryCapsuleButtonStyle(fill: accent))
             }
         }
         .padding(.horizontal, 20).padding(.bottom, 16)
@@ -662,8 +641,8 @@ private struct ListeningCaptureSheet: View {
             HStack(spacing: 10) {
                 Button { Haptics.tap(); NaturalVoice.shared.speak(spec.french, voice: NaturalVoiceID.forSpeaker(spec.speaker)) } label: {
                     Label("Replay", systemImage: "speaker.wave.2.fill").font(.footnote.weight(.semibold))
-                        .foregroundStyle(accent).padding(.horizontal, 12).frame(minHeight: 44)
-                        .background(accent.opacity(0.12)).clipShape(.capsule)
+                        .foregroundStyle(.white).padding(.horizontal, 12).frame(minHeight: 44)
+                        .glassSurface(in: Capsule(), tint: accent, interactive: true)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Replay this line")
@@ -697,7 +676,7 @@ private struct ListeningCaptureSheet: View {
         }
         .padding(14)
         .background(Theme.card)
-        .clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(accent.opacity(0.2), lineWidth: 1))
+        .clipShape(.rect(cornerRadius: ListenLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: ListenLayout.cardRadius, style: .continuous).stroke(accent.opacity(0.3), lineWidth: 1))
     }
 }

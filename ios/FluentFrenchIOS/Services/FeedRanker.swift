@@ -1,0 +1,474 @@
+//
+//  FeedRanker.swift
+//  FluentFrenchIOS
+//
+//  Scores and composes the For You feed. Pure and seeded: candidates, the
+//  learner's taste and level in; an ordered page of cards out.
+//
+//  Score = topic affinity + level fit (or stretch) + freshness + a target-audio
+//  bonus, plus an exploration bonus for a `Tuning.feedExplorationShare` of
+//  candidates so the feed keeps learning. Composition then
+//   • drops hidden kinds, muted topics and creators, and cards already seen
+//     (seen cards come back, oldest first, only when the page would otherwise
+//     hold fewer than `Tuning.feedMinimumContentCards` — a key-less feed is
+//     never empty);
+//   • never repeats a creator within `Tuning.feedCreatorSpacing` content cards
+//     and never runs more than `Tuning.feedMaxKindRun` of one kind, relaxing
+//     only when every remaining candidate would break the rule;
+//   • inserts a quick check every `Tuning.feedQuickCheckEvery` content cards
+//     (when the learner has eligible words) and a speaking prompt every
+//     `Tuning.feedSpeakPromptEvery`;
+//   • pins the Today card first, once per feed (pass 2), and inserts a micro
+//     lesson every `Tuning.feedMicroLessonEvery` and a progress card every
+//     `Tuning.feedProgressEvery` content cards. At most one insert follows a
+//     content card (the most overdue of those due), and inserts never exceed
+//     `Tuning.feedMaxInsertShare` of the content shown: For you stays mostly
+//     media at every level, beginners included.
+//  Each card gets a one-line English "why" from the reason that won its score.
+//
+
+import Foundation
+
+// MARK: - Gate
+
+/// Whether the feed is open. Owner decision (`Tuning.feedOpenBeforeWatchingUnlock`):
+/// open from day one, leaning on level-appropriate content until Watching unlocks.
+nonisolated enum FeedGate {
+    static func isOpen(watchingUnlocked: Bool) -> Bool {
+        Tuning.feedOpenBeforeWatchingUnlock || watchingUnlocked
+    }
+}
+
+// MARK: - Reason
+
+/// Why a card is in the feed.
+nonisolated enum FeedReason: Hashable, Sendable {
+    case topic(FeedTopic)
+    case atLevel(CEFRLevel)
+    case stretch(CEFRLevel)
+    case fresh
+    case trending
+    case news
+    case exploring
+    case savedWord
+    case metWord
+    case speaking
+    case today
+    case microLesson
+    case progress
+
+    /// The "Why you're seeing this" line (English UI copy).
+    func line(language: FeedLanguage, kind: FeedKind) -> String {
+        switch self {
+        case .topic(let topic):
+            return "You've been enjoying \(topic.label.lowercased()) lately"
+        case .atLevel(let level):
+            return "Pitched at your level (\(level.rawValue))"
+        case .stretch(let level):
+            return "A step above your level (\(level.rawValue)), because you asked to be stretched"
+        case .fresh:
+            return kind == .news ? "Fresh in \(language.displayName) news" : "New from \(language.regionName)"
+        case .trending:
+            return "Trending in \(language.regionName) right now"
+        case .news:
+            return "\(language.displayName) news to read in a minute"
+        case .exploring:
+            return "Something new, to see if you like it"
+        case .savedWord:
+            return "A word you saved, to keep it fresh"
+        case .metWord:
+            return "A word from your lessons, to keep it fresh"
+        case .speaking:
+            return "Say it out loud: speaking makes words stick"
+        case .today:
+            return "Your day at a glance"
+        case .microLesson:
+            return "A one-minute lesson on a skill you're working on"
+        case .progress:
+            return "A look at how far you've come"
+        }
+    }
+}
+
+// MARK: - Context and state
+
+nonisolated struct FeedRankContext: Sendable {
+    var level: CEFRLevel
+    var taste: FeedTaste
+    var now: Date
+    var watchingUnlocked: Bool
+    var language: FeedLanguage
+}
+
+/// What composition carries from one page to the next, so spacing and insert
+/// cadence hold across page boundaries.
+nonisolated struct FeedCadence: Hashable, Sendable {
+    /// Content cards since the last quick check.
+    var sinceQuickCheck: Int = 0
+    /// Content cards since the last speaking prompt.
+    var sinceSpeakPrompt: Int = 0
+    /// Creator keys of the most recent content cards, oldest first.
+    var recentCreators: [String] = []
+    /// Kinds of the most recent content cards, oldest first.
+    var recentKinds: [FeedKind] = []
+    /// Content cards since the last micro lesson.
+    var sinceMicroLesson: Int = 0
+    /// Content cards since the last progress card.
+    var sinceProgress: Int = 0
+    /// Content cards composed so far (the insert-share cap counts against it).
+    var contentCards: Int = 0
+    /// Inserted cards composed so far (Today excluded).
+    var insertCards: Int = 0
+    /// The Today card has been placed in this feed.
+    var todayPlaced: Bool = false
+}
+
+nonisolated struct FeedScore: Hashable, Sendable {
+    let total: Double
+    let reason: FeedReason
+}
+
+nonisolated struct FeedComposition: Sendable {
+    /// The page, content and inserts in display order, each with its `why`.
+    let items: [FeedItem]
+    let cadence: FeedCadence
+}
+
+// MARK: - Ranker
+
+nonisolated struct FeedRanker {
+    private var rng: LessonRandom
+
+    /// A seed makes every roll reproducible (tests); nil uses the system generator.
+    init(seed: UInt64?) {
+        rng = LessonRandom(seed: seed)
+    }
+
+    // MARK: Scoring
+
+    private static func levelIndex(_ level: CEFRLevel) -> Int {
+        CEFRLevel.allCases.firstIndex(of: level) ?? 0
+    }
+
+    /// 0…1: how well a card's level fits the learner (one level above when stretching).
+    static func levelFit(_ level: CEFRLevel?, context: FeedRankContext) -> Double {
+        guard let level else {
+            return context.watchingUnlocked ? Tuning.feedUnknownLevelFit : Tuning.feedUnknownLevelFitBeforeUnlock
+        }
+        let target = levelIndex(context.level) + (context.taste.stretch ? Tuning.feedStretchLevelOffset : 0)
+        let distance = abs(levelIndex(level) - target)
+        return max(0, 1 - Double(distance) * Tuning.feedLevelFitFalloff)
+    }
+
+    /// 0…1: how recent a card is (unknown dates get `feedUnknownFreshness`).
+    static func freshness(_ publishedAt: Date?, now: Date) -> Double {
+        guard let publishedAt else { return Tuning.feedUnknownFreshness }
+        let hours = max(0, now.timeIntervalSince(publishedAt)) / 3600
+        guard Tuning.feedFreshnessHorizonHours > 0 else { return 0 }
+        return max(0, 1 - hours / Tuning.feedFreshnessHorizonHours)
+    }
+
+    /// The deterministic part of a card's score and the reason that won it.
+    static func baseScore(_ item: FeedItem, context: FeedRankContext) -> FeedScore {
+        let affinity = context.taste.affinity(for: item.topic)
+        let affinityPart = affinity * Tuning.feedRankAffinityWeight
+        let fit = levelFit(item.level, context: context)
+        let levelWeight = Tuning.feedRankLevelWeight
+            * (context.watchingUnlocked ? 1 : Tuning.feedPreUnlockLevelWeightMultiplier)
+        let levelPart = fit * levelWeight
+        let fresh = freshness(item.publishedAt, now: context.now)
+        let freshPart = fresh * Tuning.feedRankFreshnessWeight
+        let audioPart = (item.video?.isTargetLanguageAudio ?? false) ? Tuning.feedTargetAudioBonus : 0
+        let total = affinityPart + levelPart + freshPart + audioPart
+
+        var reason: FeedReason = item.kind == .news ? .news : .trending
+        var strongest = 0.0
+        if affinity >= Tuning.feedWhyAffinityThreshold && affinityPart > strongest {
+            reason = .topic(item.topic)
+            strongest = affinityPart
+        }
+        if let level = item.level, fit >= 1, levelPart > strongest {
+            let above = levelIndex(level) > levelIndex(context.level)
+            reason = (context.taste.stretch && above) ? .stretch(level) : .atLevel(level)
+            strongest = levelPart
+        }
+        if item.publishedAt != nil, fresh >= Tuning.feedWhyFreshThreshold, freshPart > strongest {
+            reason = .fresh
+        }
+        return FeedScore(total: total, reason: reason)
+    }
+
+    /// The full score: the base plus a seeded exploration roll and jitter.
+    mutating func score(_ item: FeedItem, context: FeedRankContext) -> FeedScore {
+        let base = Self.baseScore(item, context: context)
+        let explore = Double.random(in: 0..<1, using: &rng) < Tuning.feedExplorationShare
+        let jitter = Double.random(in: 0..<1, using: &rng) * Tuning.feedRankJitter
+        let total = base.total + jitter + (explore ? Tuning.feedExplorationBonus : 0)
+        return FeedScore(total: total, reason: explore ? .exploring : base.reason)
+    }
+
+    // MARK: Composition
+
+    private struct Ranked {
+        let item: FeedItem
+        let score: FeedScore
+    }
+
+    /// Compose one page of at most `maxContent` content cards plus inserts.
+    /// `excluding` holds ids already in the feed this session. `today` is pinned
+    /// first unless the cadence says it was already placed; progress cards the
+    /// learner has seen never come back.
+    mutating func compose(candidates: [FeedItem],
+                          quickChecks: [FeedItem],
+                          speakPrompts: [FeedItem],
+                          context: FeedRankContext,
+                          cadence: FeedCadence = FeedCadence(),
+                          maxContent: Int = Tuning.feedPageSize,
+                          excluding: Set<String> = [],
+                          today: FeedItem? = nil,
+                          microLessons: [FeedItem] = [],
+                          progress: [FeedItem] = []) -> FeedComposition {
+        let taste = context.taste
+        var unique = Set<String>()
+        let pool = candidates
+            .filter { $0.kind.isContent && taste.allows($0) && !excluding.contains($0.id) && unique.insert($0.id).inserted }
+            .sorted { $0.id < $1.id }
+
+        var unseen: [Ranked] = []
+        var seen: [Ranked] = []
+        for item in pool {
+            let ranked = Ranked(item: item, score: score(item, context: context))
+            if taste.hasSeen(item.id) { seen.append(ranked) } else { unseen.append(ranked) }
+        }
+        unseen.sort { $0.score.total != $1.score.total ? $0.score.total > $1.score.total : $0.item.id < $1.item.id }
+        // Seen cards come back least-recently seen first.
+        let seenOrder = Dictionary(taste.recentlySeen.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
+        seen.sort { (seenOrder[$0.item.id] ?? 0) < (seenOrder[$1.item.id] ?? 0) }
+
+        var quickPool = Self.insertPool(quickChecks, kind: .quickCheck, taste: taste, excluding: excluding)
+        var speakPool = Self.insertPool(speakPrompts, kind: .speakPrompt, taste: taste, excluding: excluding)
+        var microPool = Self.insertPool(microLessons, kind: .microLesson, taste: taste, excluding: excluding)
+        var progressPool = Self.insertPool(progress, kind: .progress, taste: taste, excluding: excluding)
+            .filter { !taste.hasSeen($0.id) }
+
+        var state = cadence
+        var out: [FeedItem] = []
+        var contentCount = 0
+        let limit = max(0, maxContent)
+
+        if !state.todayPlaced, let today, today.kind == .today, !excluding.contains(today.id) {
+            out.append(today)
+            state.todayPlaced = true
+        }
+
+        /// One insert may follow a content card while inserts stay under the share cap.
+        func insertAllowed() -> Bool {
+            Double(state.insertCards + 1) <= Tuning.feedMaxInsertShare * Double(state.contentCards)
+        }
+
+        func append(_ ranked: Ranked) {
+            var item = ranked.item
+            item.why = ranked.score.reason.line(language: context.language, kind: item.kind)
+            out.append(item)
+            contentCount += 1
+            state.recentCreators.append(item.source.creatorKey)
+            state.recentKinds.append(item.kind)
+            let keep = max(Tuning.feedCreatorSpacing, Tuning.feedMaxKindRun)
+            if state.recentCreators.count > keep { state.recentCreators.removeFirst(state.recentCreators.count - keep) }
+            if state.recentKinds.count > keep { state.recentKinds.removeFirst(state.recentKinds.count - keep) }
+            state.sinceQuickCheck += 1
+            state.sinceSpeakPrompt += 1
+            state.sinceMicroLesson += 1
+            state.sinceProgress += 1
+            state.contentCards += 1
+            guard insertAllowed() else { return }
+            // Of the inserts that are due (and have a card), the most overdue
+            // relative to its own cadence goes first, so none starves while the
+            // share cap holds the others back; ties go to quick check, speaking
+            // prompt, micro lesson, progress, in that order.
+            var due: [(kind: FeedKind, overdue: Double)] = []
+            func consider(_ kind: FeedKind, since: Int, every: Int, available: Bool) {
+                guard every > 0, available, since >= every else { return }
+                due.append((kind, Double(since) / Double(every)))
+            }
+            consider(.quickCheck, since: state.sinceQuickCheck, every: Tuning.feedQuickCheckEvery, available: !quickPool.isEmpty)
+            consider(.speakPrompt, since: state.sinceSpeakPrompt, every: Tuning.feedSpeakPromptEvery, available: !speakPool.isEmpty)
+            consider(.microLesson, since: state.sinceMicroLesson, every: Tuning.feedMicroLessonEvery, available: !microPool.isEmpty)
+            consider(.progress, since: state.sinceProgress, every: Tuning.feedProgressEvery, available: !progressPool.isEmpty)
+            var chosen: (kind: FeedKind, overdue: Double)? = nil
+            for entry in due where chosen == nil || entry.overdue > (chosen?.overdue ?? 0) { chosen = entry }
+            switch chosen?.kind {
+            case .quickCheck?:
+                out.append(quickPool.removeFirst())
+                state.sinceQuickCheck = 0
+            case .speakPrompt?:
+                out.append(speakPool.removeFirst())
+                state.sinceSpeakPrompt = 0
+            case .microLesson?:
+                out.append(microPool.removeFirst())
+                state.sinceMicroLesson = 0
+            case .progress?:
+                out.append(progressPool.removeFirst())
+                state.sinceProgress = 0
+            default:
+                return
+            }
+            state.insertCards += 1
+        }
+
+        while contentCount < limit, let index = Self.nextIndex(in: unseen, state: state) {
+            append(unseen.remove(at: index))
+        }
+        let floor = min(limit, Tuning.feedMinimumContentCards)
+        while contentCount < floor, let index = Self.nextIndex(in: seen, state: state) {
+            append(seen.remove(at: index))
+        }
+        return FeedComposition(items: out, cadence: state)
+    }
+
+    /// Inserts not hidden, not already in the feed, unseen first (in the given
+    /// order), then seen ones least-recently seen first.
+    private static func insertPool(_ inserts: [FeedItem], kind: FeedKind, taste: FeedTaste,
+                                   excluding: Set<String>) -> [FeedItem] {
+        guard !taste.isHidden(kind) else { return [] }
+        var unique = Set<String>()
+        let allowed = inserts.filter { $0.kind == kind && !excluding.contains($0.id) && unique.insert($0.id).inserted }
+        let fresh = allowed.filter { !taste.hasSeen($0.id) }
+        let seenOrder = Dictionary(taste.recentlySeen.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
+        let stale = allowed.filter { taste.hasSeen($0.id) }
+            .sorted { (seenOrder[$0.id] ?? 0) < (seenOrder[$1.id] ?? 0) }
+        return fresh + stale
+    }
+
+    /// The best-ranked candidate that keeps creator spacing and the kind-run
+    /// limit; failing that, one that keeps creator spacing; failing that, the
+    /// best-ranked one (only when every candidate would break the rules).
+    private static func nextIndex(in ranked: [Ranked], state: FeedCadence) -> Int? {
+        guard !ranked.isEmpty else { return nil }
+        let recentCreators = Set(state.recentCreators.suffix(max(0, Tuning.feedCreatorSpacing - 1)))
+        let runKind = trailingRunKind(state.recentKinds)
+        func spaced(_ r: Ranked) -> Bool { !recentCreators.contains(r.item.source.creatorKey) }
+        func varied(_ r: Ranked) -> Bool { runKind == nil || r.item.kind != runKind }
+        if let i = ranked.firstIndex(where: { spaced($0) && varied($0) }) { return i }
+        if let i = ranked.firstIndex(where: { spaced($0) }) { return i }
+        return 0
+    }
+
+    /// The kind that has run `Tuning.feedMaxKindRun` times at the tail, if any.
+    private static func trailingRunKind(_ kinds: [FeedKind]) -> FeedKind? {
+        guard Tuning.feedMaxKindRun > 0, kinds.count >= Tuning.feedMaxKindRun, let last = kinds.last else { return nil }
+        return kinds.suffix(Tuning.feedMaxKindRun).allSatisfy { $0 == last } ? last : nil
+    }
+}
+
+// MARK: - Inserts
+
+/// Builds the practice cards the ranker inserts: quick checks from the learner's
+/// words and speaking prompts from the bundled catalogue. No French is authored:
+/// the word, its meaning and both distractors are existing saved translations,
+/// and prompts are `SpeakingData`'s own.
+nonisolated enum FeedInserts {
+    /// The creator a practice card shows (English UI copy).
+    static let practiceCreator = "Okiri"
+
+    private static func normalized(_ text: String) -> String {
+        text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    /// Whether a gap can be asked as a quick check: a learner-facing, testable
+    /// word with a resolved meaning that the learner saved or has already met.
+    static func isEligible(_ gap: GapItem) -> Bool {
+        guard !gap.isProbe, !gap.isMastered, gap.isTestable, !gap.needsTranslation else { return false }
+        guard !normalized(gap.frenchWord).isEmpty, !normalized(gap.englishTranslation).isEmpty else { return false }
+        return gap.sourceType != .foundation || gap.reviewCount > 0
+    }
+
+    /// Quick-check cards, saved words first then words met in lessons (each tier
+    /// shuffled), at most `limit`. A word with fewer than two usable distractors
+    /// is skipped.
+    static func quickChecks(from gaps: [GapItem], language: FeedLanguage, limit: Int,
+                            rng: inout LessonRandom) -> [FeedItem] {
+        let eligible = gaps.filter(isEligible)
+        var saved = eligible.filter { $0.sourceType != .foundation }
+        var met = eligible.filter { $0.sourceType == .foundation }
+        saved.sort { $0.id < $1.id }
+        met.sort { $0.id < $1.id }
+        saved.shuffle(using: &rng)
+        met.shuffle(using: &rng)
+        // Distractor meanings come from every learner-facing word with a resolved meaning.
+        let meaningPool = gaps.filter { !$0.isProbe && !$0.needsTranslation && !normalized($0.englishTranslation).isEmpty }
+            .sorted { $0.id < $1.id }
+
+        var out: [FeedItem] = []
+        for gap in saved + met {
+            guard out.count < limit else { break }
+            guard let check = quickCheck(for: gap, meaningPool: meaningPool, rng: &rng) else { continue }
+            let reason: FeedReason = gap.sourceType == .foundation ? .metWord : .savedWord
+            out.append(FeedItem(
+                id: "check:\(gap.id)",
+                kind: .quickCheck,
+                topic: .learning,
+                level: gap.cefrLevel,
+                title: gap.frenchWord,
+                source: FeedSource(creator: practiceCreator, platform: .okiri, url: nil),
+                quickCheck: check,
+                why: reason.line(language: language, kind: .quickCheck)
+            ))
+        }
+        return out
+    }
+
+    /// One quick check: the gap's meaning plus two distractors from other words
+    /// whose French and meaning both differ from it (so no distractor is also right).
+    static func quickCheck(for gap: GapItem, meaningPool: [GapItem], rng: inout LessonRandom) -> FeedQuickCheck? {
+        let correct = gap.englishTranslation.trimmingCharacters(in: .whitespacesAndNewlines)
+        let correctKey = normalized(correct)
+        let wordKey = normalized(gap.frenchWord)
+        var used: Set<String> = [correctKey]
+        var candidates: [String] = []
+        for other in meaningPool where other.id != gap.id && normalized(other.frenchWord) != wordKey {
+            let meaning = other.englishTranslation.trimmingCharacters(in: .whitespacesAndNewlines)
+            let key = normalized(meaning)
+            guard !key.isEmpty, used.insert(key).inserted else { continue }
+            candidates.append(meaning)
+        }
+        guard candidates.count >= 2 else { return nil }
+        candidates.shuffle(using: &rng)
+        var options = [correct] + candidates.prefix(2)
+        options.shuffle(using: &rng)
+        guard let correctIndex = options.firstIndex(of: correct) else { return nil }
+        return FeedQuickCheck(gapId: gap.id, french: gap.frenchWord, options: options, correctIndex: correctIndex)
+    }
+
+    /// Speaking-prompt cards from categories at or below the learner's level (one
+    /// above when stretching); the lowest-level categories when none qualify.
+    static func speakPrompts(categories: [PromptCategory] = SpeakingData.categories, level: CEFRLevel,
+                             stretch: Bool, language: FeedLanguage, rng: inout LessonRandom) -> [FeedItem] {
+        let levels = CEFRLevel.allCases
+        func index(_ category: PromptCategory) -> Int? {
+            CEFRLevel(rawValue: category.cefr).flatMap { levels.firstIndex(of: $0) }
+        }
+        let ceiling = (levels.firstIndex(of: level) ?? 0) + (stretch ? Tuning.feedStretchLevelOffset : 0)
+        var chosen = categories.filter { (index($0) ?? Int.max) <= ceiling }
+        if chosen.isEmpty, let lowest = categories.compactMap(index).min() {
+            chosen = categories.filter { index($0) == lowest }
+        }
+        var items: [FeedItem] = []
+        for category in chosen {
+            for prompt in category.prompts {
+                items.append(FeedItem(
+                    id: "speak:\(prompt.id)",
+                    kind: .speakPrompt,
+                    topic: .learning,
+                    level: CEFRLevel(rawValue: category.cefr),
+                    title: prompt.text,
+                    source: FeedSource(creator: practiceCreator, platform: .okiri, url: nil),
+                    speakPrompt: prompt,
+                    why: FeedReason.speaking.line(language: language, kind: .speakPrompt)
+                ))
+            }
+        }
+        items.shuffle(using: &rng)
+        return items
+    }
+}

@@ -127,6 +127,18 @@ enum ReadSearchState: Equatable {
     case failed(NewsFailure)
 }
 
+/// Drawing values for Read (design tokens, not engine constants).
+private enum ReadLayout {
+    static let heroCardHeight: CGFloat = 260
+    static let cardHeight: CGFloat = 168
+    static let cardRadius: CGFloat = 24
+    static let panelRadius: CGFloat = 22
+    static let chipFillOpacity: Double = 0.08
+    static let libraryCoverWidth: CGFloat = 74
+    static let libraryCoverHeight: CGFloat = 96
+    static let libraryCoverRadius: CGFloat = 18
+}
+
 struct ReadView: View {
     /// Closes Read back to Home (UX-03). Drawn in Read's own header, so a story
     /// pushed onto this stack shows only the reader's own back button.
@@ -174,8 +186,7 @@ struct ReadView: View {
                     content
                 }
             }
-            .background(Theme.background)
-            .ignoresSafeArea(edges: .top)
+            .background { AuraBackground() }
             .navigationBarHidden(true)
             .navigationDestination(for: NewsArticle.self) { ArticleReaderView(article: $0) }
             .navigationDestination(for: ReadingPiece.self) { ReaderView(piece: $0) }
@@ -202,52 +213,33 @@ struct ReadView: View {
         }
     }
 
-    /// The gradient moved from a ZStack layer to a background so the band's
-    /// height follows the (now scalable) title and subtitle instead of pinning
-    /// them inside 150 pt. At the default text size the layout is unchanged.
+    /// A glass header on the screen's aura: the close circle (Read's one way out
+    /// of the section, UX-03), the title, and — once Reading is open — a
+    /// labelled Search capsule. While search is open the capsule steps aside and
+    /// the search row carries its own Cancel, so dismissing search can never be
+    /// mistaken for leaving Read.
     private var header: some View {
-        HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Read").scaledSerifDisplay(34, weight: .bold).foregroundStyle(.white)
-                    .accessibilityAddTraits(.isHeader)
-                Text(headerSubtitle)
-                    .font(.subheadline).foregroundStyle(.white.opacity(0.85))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-            // Search only OPENS from here, and it is a labelled capsule, not a
-            // second round icon beside the close button: the round "xmark" is the
-            // header's one way out of Read (UX-03). While search is open this
-            // button steps aside and the search row carries its own Cancel, so
-            // dismissing search can never be mistaken for leaving Read.
+        GlassHeader(
+            title: "Read",
+            subtitle: headerSubtitle,
+            glow: Theme.primaryGradient,
+            leadingSymbol: "xmark",
+            leadingLabel: "Close",
+            leadingHint: "Returns to Home",
+            onLeading: onClose
+        ) {
             if readiness == .unlocked, !searching {
                 Button {
                     Haptics.tap()
                     withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { searching = true }
                 } label: {
                     Label("Search", systemImage: "magnifyingglass")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 36 * Theme.chromeScale(typeScale))
-                        .background(Color.white.opacity(0.2), in: Capsule())
-                        .minimumHitTarget()
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.okiriGlass)
                 .accessibilityLabel("Search stories")
                 .accessibilityHint("Finds French stories on any topic")
             }
-            SectionCloseButton(action: onClose)
         }
-        .padding(.horizontal, 20).padding(.top, 60).padding(.bottom, 18)
-        .frame(maxWidth: .infinity, minHeight: 150, alignment: .bottomLeading)
-        .background {
-            ZStack(alignment: .bottomLeading) {
-                Theme.primaryGradient
-                Circle().fill(Color.white.opacity(0.1)).frame(width: 150, height: 150).offset(x: -40, y: 50)
-            }
-        }
-        .clipped()
     }
 
     // MARK: - Gate states
@@ -266,7 +258,7 @@ struct ReadView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity).padding(.vertical, 50).padding(.horizontal, 24)
-            .background(Theme.card).clipShape(.rect(cornerRadius: 16))
+            .glassSurface(in: RoundedRectangle(cornerRadius: ReadLayout.panelRadius, style: .continuous))
             .padding(16)
         }
     }
@@ -274,7 +266,7 @@ struct ReadView: View {
     /// The honest bridge banner (D5/E20): short curated pieces only, no live feed.
     private var bridgeBanner: some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "figure.walk").font(.subheadline.weight(.bold)).foregroundStyle(Theme.primary)
+            Image(systemName: "figure.walk").font(.subheadline.weight(.bold)).foregroundStyle(Theme.primaryText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 // Coverage and the retention governor both hold Reading in the
@@ -295,9 +287,8 @@ struct ReadView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Theme.primaryLight)
-        .clipShape(.rect(cornerRadius: 12))
-        .padding(.horizontal, 16).padding(.top, 12)
+        .glassSurface(in: RoundedRectangle(cornerRadius: ReadLayout.panelRadius, style: .continuous), tint: Theme.primary)
+        .padding(.horizontal, 16).padding(.top, 4)
         .accessibilityElement(children: .combine)
     }
 
@@ -320,10 +311,8 @@ struct ReadView: View {
                     .accessibilityLabel("Clear search")
                 }
             }
-            .padding(.horizontal, 14).padding(.vertical, 6)
-            .background(Theme.card)
-            .clipShape(.rect(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border, lineWidth: 1))
+            .padding(.horizontal, 14).frame(minHeight: Theme.minimumHitTarget)
+            .glassSurface(in: Capsule())
             // Search's own way out, in the search row and in words: it returns to
             // the feed and never leaves Read (the header's "xmark" does that).
             Button("Cancel") { closeSearch() }
@@ -332,7 +321,7 @@ struct ReadView: View {
                 .buttonStyle(.plain)
                 .accessibilityHint("Closes search and returns to the feed")
         }
-        .padding(.horizontal, 16).padding(.top, 12)
+        .padding(.horizontal, 16).padding(.top, 4)
     }
 
     /// Leaves search for the Feed/Library switch. Closing clears the query too,
@@ -350,9 +339,8 @@ struct ReadView: View {
             segmentButton("Library", .library, "books.vertical.fill")
         }
         .padding(4)
-        .background(Theme.backgroundSecondary)
-        .clipShape(.rect(cornerRadius: 12))
-        .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 8)
+        .glassSurface(in: Capsule())
+        .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 8)
     }
 
     private func segmentButton(_ title: String, _ tab: ReadTab, _ icon: String) -> some View {
@@ -369,8 +357,8 @@ struct ReadView: View {
             }
             .foregroundStyle(active ? .white : Theme.textSecondary)
             .frame(maxWidth: .infinity).frame(minHeight: Theme.minimumHitTarget)
-            .background(active ? Theme.primary : .clear)
-            .clipShape(.rect(cornerRadius: 9))
+            .background(active ? Theme.primary : .clear, in: Capsule())
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(active ? .isSelected : [])
@@ -417,11 +405,8 @@ struct ReadView: View {
                                 model.displayLimit += Tuning.newsFeedPageSize
                             } label: {
                                 Label("Load more", systemImage: "arrow.down.circle")
-                                    .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
-                                    .frame(maxWidth: .infinity).frame(minHeight: 48)
-                                    .background(Theme.primary).clipShape(.rect(cornerRadius: 12))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
                         }
                     }
                 }
@@ -434,9 +419,9 @@ struct ReadView: View {
 
     private var feedSkeleton: some View {
         VStack(spacing: 14) {
-            SkeletonBlock(height: 230 * cardScale, cornerRadius: 16)
+            SkeletonBlock(height: ReadLayout.heroCardHeight * cardScale, cornerRadius: ReadLayout.cardRadius)
             ForEach(0..<3, id: \.self) { _ in
-                SkeletonBlock(height: 150 * cardScale, cornerRadius: 16)
+                SkeletonBlock(height: ReadLayout.cardHeight * cardScale, cornerRadius: ReadLayout.cardRadius)
             }
         }
         .padding(.top, 4)
@@ -468,10 +453,10 @@ struct ReadView: View {
             }
             .padding(.horizontal, 12).padding(.vertical, 6)
             .background(Theme.warningLight)
-            .clipShape(.rect(cornerRadius: 10))
+            .clipShape(.rect(cornerRadius: 16))
         } else {
             HStack(spacing: 6) {
-                Image(systemName: "bolt.fill").scaledFont(12).foregroundStyle(Theme.primary)
+                Image(systemName: "bolt.fill").scaledFont(12).foregroundStyle(Theme.primaryText)
                     .accessibilityHidden(true)
                 Text("Live headlines · closest to your level (\(level.rawValue)) first · levels are estimates")
                     .font(.footnote).foregroundStyle(Theme.textSecondary)
@@ -498,9 +483,9 @@ struct ReadView: View {
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(active ? .white : Theme.textSecondary)
                             .padding(.horizontal, 14).frame(minHeight: 44)
-                            .background(active ? Color(hex: cat.hex) : Theme.card)
+                            .background(active ? Color(hex: cat.hex) : Color.white.opacity(ReadLayout.chipFillOpacity))
                             .clipShape(.capsule)
-                            .overlay(Capsule().stroke(active ? .clear : Theme.border, lineWidth: 1))
+                            .overlay(Capsule().stroke(active ? .clear : Theme.border, lineWidth: 0.5))
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(active ? .isSelected : [])
@@ -532,9 +517,9 @@ struct ReadView: View {
                             Text(group.emoji).scaledFont(12)
                             Text(group.label).font(.footnote.weight(.medium))
                         }
-                        .foregroundStyle(active ? Theme.primaryDark : Theme.textSecondary)
+                        .foregroundStyle(active ? Theme.primaryText : Theme.textSecondary)
                         .padding(.horizontal, 12).frame(minHeight: Theme.minimumHitTarget)
-                        .background(active ? Theme.primaryLight : Theme.backgroundSecondary)
+                        .background(active ? Theme.primaryLight : Color.white.opacity(ReadLayout.chipFillOpacity))
                         .clipShape(.capsule)
                     }
                     .buttonStyle(.plain)
@@ -556,7 +541,7 @@ struct ReadView: View {
     }
 
     private func feedCard(_ article: NewsArticle, hero: Bool) -> some View {
-        let height: CGFloat = (hero ? 230 : 150) * cardScale
+        let height: CGFloat = (hero ? ReadLayout.heroCardHeight : ReadLayout.cardHeight) * cardScale
         let tint = cardTint(article)
         return Theme.backgroundTertiary
             .frame(height: height)
@@ -590,7 +575,7 @@ struct ReadView: View {
                     Text(article.levelLabel)
                         .scaledFont(10, weight: .bold).foregroundStyle(.white)
                         .padding(.horizontal, 8).padding(.vertical, 4)
-                        .background(Color.white.opacity(0.22)).clipShape(.capsule)
+                        .glassSurface(in: Capsule())
                     Spacer()
                     // Only when the source actually says where the story is from.
                     if let region = article.region {
@@ -599,7 +584,7 @@ struct ReadView: View {
                             Text(region.label).scaledFont(10, weight: .semibold).foregroundStyle(.white)
                         }
                         .padding(.horizontal, 8).padding(.vertical, 4)
-                        .background(Color.black.opacity(0.3)).clipShape(.capsule)
+                        .glassSurface(in: Capsule())
                     }
                 }
                 .padding(12)
@@ -607,7 +592,7 @@ struct ReadView: View {
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(article.title)
-                        .scaledFont(hero ? 19 : 15, weight: .bold).foregroundStyle(.white)
+                        .scaledFont(hero ? 22 : 17, weight: .bold).foregroundStyle(.white)
                         .lineLimit(hero ? 3 : 2).multilineTextAlignment(.leading)
                     if hero && !article.summary.isEmpty {
                         Text(article.summary).font(.footnote).foregroundStyle(.white.opacity(0.85)).lineLimit(2)
@@ -621,9 +606,10 @@ struct ReadView: View {
                         }
                     }
                 }
-                .padding(14)
+                .padding(16)
             }
-            .clipShape(.rect(cornerRadius: 16))
+            .clipShape(.rect(cornerRadius: ReadLayout.cardRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: ReadLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
             .accessibilityElement(children: .combine)
             .accessibilityLabel("\(article.title), \(article.source), level \(article.levelLabel)")
     }
@@ -639,13 +625,13 @@ struct ReadView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Button { Haptics.tap(); Task { await model.load(level: level) } } label: {
-                Label("Refresh", systemImage: "arrow.clockwise").font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: Theme.minimumHitTarget)
-                    .background(Theme.primary).clipShape(.capsule)
-            }.buttonStyle(.plain)
+                Label("Refresh", systemImage: "arrow.clockwise")
+            }
+            .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
         }
         .frame(maxWidth: .infinity).padding(.vertical, 50).padding(.horizontal, 24)
-        .background(Theme.card).clipShape(.rect(cornerRadius: 16)).padding(.top, 20)
+        .glassSurface(in: RoundedRectangle(cornerRadius: ReadLayout.panelRadius, style: .continuous))
+        .padding(.top, 20)
     }
 
     // MARK: - Search results
@@ -668,10 +654,9 @@ struct ReadView: View {
                                       title: failure.searchTitle, message: failure.searchMessage)
                         if failure.isRetryable {
                             Button { Haptics.tap(); Task { await model.runSearch(searchText) } } label: {
-                                Label("Try again", systemImage: "arrow.clockwise").font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: Theme.minimumHitTarget)
-                                    .background(Theme.primary).clipShape(.capsule)
-                            }.buttonStyle(.plain)
+                                Label("Try again", systemImage: "arrow.clockwise")
+                            }
+                            .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
                         }
                     }
                 case .results(let articles):
@@ -773,7 +758,7 @@ private struct LibraryView: View {
 
     private var orderNote: some View {
         HStack(spacing: 6) {
-            Image(systemName: "arrow.up.arrow.down").scaledFont(11).foregroundStyle(Theme.primary)
+            Image(systemName: "arrow.up.arrow.down").scaledFont(11).foregroundStyle(Theme.primaryText)
                 .accessibilityHidden(true)
             Text("Closest to your level (\(level.rawValue)) first")
                 .font(.footnote).foregroundStyle(Theme.textSecondary)
@@ -798,9 +783,9 @@ private struct LibraryView: View {
                                 Text(group.emoji).scaledFont(12)
                                 Text(group.label).font(.footnote.weight(.medium))
                             }
-                            .foregroundStyle(active ? Theme.primaryDark : Theme.textSecondary)
+                            .foregroundStyle(active ? Theme.primaryText : Theme.textSecondary)
                             .padding(.horizontal, 12).frame(minHeight: Theme.minimumHitTarget)
-                            .background(active ? Theme.primaryLight : Theme.backgroundSecondary)
+                            .background(active ? Theme.primaryLight : Color.white.opacity(ReadLayout.chipFillOpacity))
                             .clipShape(.capsule)
                         }
                         .buttonStyle(.plain)
@@ -849,11 +834,11 @@ private struct LibraryView: View {
             Text(text).font(.footnote.weight(.semibold))
             Image(systemName: "chevron.down").scaledFont(9, weight: .bold)
         }
-        .foregroundStyle(active ? Theme.primary : Theme.textSecondary)
+        .foregroundStyle(active ? Theme.primaryText : Theme.textSecondary)
         .padding(.horizontal, 12).frame(minHeight: Theme.minimumHitTarget)
-        .background(active ? Theme.primaryLight : Theme.card)
+        .background(active ? Theme.primaryLight : Color.white.opacity(ReadLayout.chipFillOpacity))
         .clipShape(.capsule)
-        .overlay(Capsule().stroke(active ? .clear : Theme.border, lineWidth: 1))
+        .overlay(Capsule().stroke(active ? .clear : Theme.border, lineWidth: 0.5))
     }
 
     private func fitLabel(_ piece: ReadingPiece) -> (String, Color) {
@@ -864,28 +849,54 @@ private struct LibraryView: View {
         }
     }
 
+    /// A cover-card row: a gradient cover in the piece's tint with its level,
+    /// then the title, subtitle and facts.
     private func libraryCard(_ piece: ReadingPiece) -> some View {
         let fit = fitLabel(piece)
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Pill(text: piece.level.rawValue, color: piece.tint, filled: true)
-                Pill(text: piece.category.label, color: piece.tint)
-                if readiness == .unlocked { Pill(text: fit.0, color: fit.1) }
-                Spacer()
-                Label("\(piece.minutes) min", systemImage: "clock").font(.caption).foregroundStyle(Theme.textSecondary)
-            }
-            Text(piece.title).font(.headline).foregroundStyle(Theme.text)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(piece.subtitle).font(.subheadline).foregroundStyle(Theme.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 5) {
-                Text(piece.region.flag).scaledFont(12)
-                Text(piece.region.label).font(.caption).foregroundStyle(Theme.textSecondary)
+        return HStack(alignment: .top, spacing: 14) {
+            libraryCover(piece)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Pill(text: piece.category.label, color: piece.tint)
+                    if readiness == .unlocked { Pill(text: fit.0, color: fit.1) }
+                    Spacer(minLength: 0)
+                }
+                Text(piece.title).scaledFont(17, weight: .bold).foregroundStyle(Theme.text)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(piece.subtitle).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 5) {
+                    Text(piece.region.flag).scaledFont(12)
+                    Text(piece.region.label).font(.caption).foregroundStyle(Theme.textSecondary)
+                    Text("·").font(.caption).foregroundStyle(Theme.textMuted)
+                    Label("\(piece.minutes) min", systemImage: "clock").font(.caption).foregroundStyle(Theme.textSecondary)
+                }
             }
         }
+        .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle(padding: 16)
+        .background(Theme.card)
+        .clipShape(.rect(cornerRadius: ReadLayout.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: ReadLayout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 0.5))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(piece.title), \(piece.category.label), level \(piece.level.rawValue), \(readiness == .unlocked ? fit.0 + ", " : "")\(piece.minutes) minutes, \(piece.region.label)")
+    }
+
+    private func libraryCover(_ piece: ReadingPiece) -> some View {
+        LinearGradient(colors: [piece.tint, piece.tint.opacity(0.55)],
+                       startPoint: .topLeading, endPoint: .bottomTrailing)
+            .frame(width: ReadLayout.libraryCoverWidth, height: ReadLayout.libraryCoverHeight)
+            .overlay(alignment: .bottomLeading) {
+                Text(piece.level.rawValue)
+                    .scaledFont(20, weight: .heavy).foregroundStyle(.white)
+                    .padding(10)
+            }
+            .overlay(alignment: .topTrailing) {
+                Image(systemName: "book.pages.fill")
+                    .scaledFont(12, weight: .semibold).foregroundStyle(.white.opacity(0.8))
+                    .padding(8)
+            }
+            .clipShape(.rect(cornerRadius: ReadLayout.libraryCoverRadius, style: .continuous))
+            .accessibilityHidden(true)
     }
 }

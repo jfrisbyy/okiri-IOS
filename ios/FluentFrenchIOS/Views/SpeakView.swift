@@ -9,6 +9,13 @@
 //  exactly why it can't be used (permission / no speech key / no input
 //  device) and every AI call has an explicit no-key / offline / error state.
 //
+//  Redesign (docs/redesign-spec.md, "Speak"): a prompt-first full screen on the
+//  aura background. The French prompt is large with its English challenge and
+//  helpful words below; a big glass mic sits at the bottom, wrapped in a
+//  countdown ring with a waveform while recording, and the round ends on a
+//  review screen: what we heard, the fixes, the tip and the words saved. Which
+//  screen is up is `SpeakScreen.stage` (view-free, harness-tested).
+//
 
 import Foundation
 import SwiftUI
@@ -19,8 +26,15 @@ struct SpeakView: View {
     /// title: the section's one way out, as in Read and My words.
     let onClose: () -> Void
 
-    init(onClose: @escaping () -> Void) {
+    /// `initialPrompt` opens Speak straight into that prompt in Guided mode (the
+    /// feed's speak card); without one Speak opens in Free mode as before.
+    init(onClose: @escaping () -> Void, initialPrompt: SpeakingPrompt? = nil) {
         self.onClose = onClose
+        let entry = SpeakScreen.entry(for: initialPrompt)
+        _mode = State(initialValue: entry.guided ? Mode.guided : Mode.free)
+        _categoryIndex = State(initialValue: entry.categoryIndex)
+        _promptIndex = State(initialValue: entry.promptIndex)
+        _customPrompt = State(initialValue: entry.customPrompt)
     }
 
     @Environment(AppStore.self) private var store
@@ -29,13 +43,15 @@ struct SpeakView: View {
     /// The app leaving the foreground stops microphone capture (no background
     /// audio mode), so the recording has to stop with it (talkmedia-4-3).
     @Environment(\.scenePhase) private var scenePhase
-    /// The header holds the largest text on the screen, so its height grows with
-    /// the learner's text size instead of clipping the title and the stat row.
-    @ScaledMetric(relativeTo: .largeTitle) private var headerHeight: CGFloat = 195
-    @State private var mode: Mode = .free
+    /// The mic and its ring are chrome: they grow with the text size, capped.
+    @ScaledMetric(relativeTo: .title) private var chromeScaleRaw: CGFloat = 1
+    @State private var mode: Mode
     @State private var selectedDuration = Tuning.speakDefaultDurationMinutes
-    @State private var categoryIndex = 0
-    @State private var promptIndex = 0
+    @State private var categoryIndex: Int
+    @State private var promptIndex: Int
+    /// A handed-in prompt the catalog does not hold, shown as given until the
+    /// learner moves to another prompt.
+    @State private var customPrompt: SpeakingPrompt?
     @State private var recorder = VoiceRecorder()
     @State private var spokenText = ""
     @State private var micNotice: String? = nil
@@ -60,29 +76,53 @@ struct SpeakView: View {
 
     enum Mode { case free, guided, write }
 
+    /// Design values for this screen (not engine constants).
+    private enum Layout {
+        static let gutter: CGFloat = 20
+        static let titleSize: CGFloat = 32
+        static let promptSize: CGFloat = 30
+        static let heroRadius: CGFloat = 28
+        static let cardRadius: CGFloat = 22
+        static let micSize: CGFloat = 84
+        static let ringSize: CGFloat = 108
+        static let ringLine: CGFloat = 6
+        static let scoreRing: CGFloat = 64
+        static let dotSize: CGFloat = 7
+    }
+
+    private var chromeScale: CGFloat { Theme.chromeScale(chromeScaleRaw) }
     private var category: PromptCategory { SpeakingData.categories[categoryIndex] }
-    private var prompt: SpeakingPrompt { category.prompts[min(promptIndex, category.prompts.count - 1)] }
+    private var prompt: SpeakingPrompt {
+        customPrompt ?? category.prompts[min(promptIndex, category.prompts.count - 1)]
+    }
     private var micState: MicAvailability { recorder.availability }
     private var feedbackAvailable: Bool { SpeakFeedbackService.hasKey }
+    private var stage: SpeakScreen.Stage {
+        SpeakScreen.stage(isRecording: recorder.isRecording, isTranscribing: recorder.isTranscribing,
+                          feedbackLoading: feedbackLoading, hasSpokenText: !spokenText.isEmpty,
+                          hasFeedback: feedback != nil, hasFailure: feedbackFailure != nil)
+    }
+    private static let typedAlternative = "use Write to get feedback on typed French"
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                header
-                modeToggle
-                ScrollView {
-                    switch mode {
-                    case .free: freeSection
-                    case .guided: guidedSection
-                    case .write: writeSection
+            ZStack {
+                AuraBackground()
+                VStack(spacing: 0) {
+                    topBar
+                    modePicker
+                    ScrollView {
+                        modeContent
+                            .padding(.horizontal, Layout.gutter)
+                            .padding(.top, Space.lg)
+                            .padding(.bottom, Space.xxl)
                     }
+                    .scrollIndicators(.hidden)
+                    .scrollDismissesKeyboard(.interactively)
+                    if mode != .write { micDock }
                 }
-                .scrollIndicators(.hidden)
-                if mode != .write { startBar }
             }
-            .background(Theme.background)
-            .ignoresSafeArea(edges: .top)
-            .navigationBarHidden(true)
+            .toolbar(.hidden, for: .navigationBar)
         }
         .onDisappear {
             NaturalVoice.shared.stop()
@@ -118,17 +158,19 @@ struct SpeakView: View {
         // never stays under it, nor lands under it later (talkmedia-10-6).
         .onChange(of: promptIndex) { _, _ in
             if recorder.isRecording { recorder.cancel() }
+            customPrompt = nil
             clearRound()
         }
         .onChange(of: categoryIndex) { _, _ in
             if recorder.isRecording { recorder.cancel() }
+            customPrompt = nil
             clearRound()
         }
         .alert(MicAvailability.permissionDenied.title, isPresented: $showSettingsAlert) {
             Button("Open Settings") { openSettings() }
             Button("Not now", role: .cancel) {}
         } message: {
-            Text(MicAvailability.permissionDenied.message(typedAlternative: "use Write to get feedback on typed French"))
+            Text(MicAvailability.permissionDenied.message(typedAlternative: Self.typedAlternative))
         }
     }
 
@@ -158,150 +200,457 @@ struct SpeakView: View {
         micNotice = nil
     }
 
-    // MARK: - Header (stats bound to the store — E16)
+    // MARK: - Top bar (stats bound to the store — E16)
 
-    private var header: some View {
-        ZStack(alignment: .bottomLeading) {
-            LinearGradient(colors: [Color(hex: "334155"), Color(hex: "1E293B")], startPoint: .topLeading, endPoint: .bottomTrailing)
-            Circle()
-                .fill(RadialGradient(colors: [Color.white.opacity(0.10), Color.white.opacity(0.0)],
-                                     center: .center, startRadius: 0, endRadius: 120))
-                .frame(width: 220, height: 220).offset(x: 120, y: -20)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Speak").scaledSerifDisplay(34, weight: .bold).foregroundStyle(.white)
-                        Text("Practice speaking and build fluency").font(.system(.callout)).foregroundStyle(.white.opacity(0.8))
-                    }
-                    Spacer()
-                    SectionCloseButton(action: onClose)
-                }
-                HStack(spacing: 16) {
-                    statChip("chart.line.uptrend.xyaxis", "\(store.totalMinutes(.speaking))", "total min")
-                    Rectangle().fill(.white.opacity(0.25)).frame(width: 1, height: 20)
-                    statChip("clock", "\(store.minutesThisWeek(.speaking))", "this week")
-                    Rectangle().fill(.white.opacity(0.25)).frame(width: 1, height: 20)
-                    statChip("text.book.closed", "\(store.speechGaps.count)", "saved")
-                }
-                .padding(.horizontal, 16).padding(.vertical, 10)
-                .background(Color.white.opacity(0.15)).clipShape(.rect(cornerRadius: 12))
+    private var topBar: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            HStack(alignment: .center) {
+                Text("Speak")
+                    .tracking(-0.5)
+                    .scaledFont(Layout.titleSize, weight: .heavy)
+                    .foregroundStyle(Theme.text)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                SectionCloseButton(action: onClose)
             }
-            .padding(.horizontal, 20).padding(.bottom, 18)
+            ScrollView(.horizontal) {
+                HStack(spacing: Space.sm) {
+                    statPill("chart.line.uptrend.xyaxis", "\(store.totalMinutes(.speaking))", "total min")
+                    statPill("clock", "\(store.minutesThisWeek(.speaking))", "this week")
+                    statPill("text.book.closed", "\(store.speechGaps.count)", "saved")
+                }
+            }
+            .scrollIndicators(.hidden)
         }
-        .frame(height: headerHeight)
-        .clipped()
+        .padding(.horizontal, Layout.gutter)
+        .padding(.top, Space.sm)
     }
 
-    private func statChip(_ icon: String, _ value: String, _ label: String) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(.footnote)).foregroundStyle(.white).accessibilityHidden(true)
-            Text(value).font(.system(.body, weight: .bold)).foregroundStyle(.white)
-            Text(label).font(.system(.caption)).foregroundStyle(.white.opacity(0.8))
+    private func statPill(_ icon: String, _ value: String, _ label: String) -> some View {
+        GlassPill {
+            Image(systemName: icon).foregroundStyle(Theme.primaryText).accessibilityHidden(true)
+            Text(value)
+            Text(label).foregroundStyle(Theme.textSecondary)
         }
         .accessibilityElement(children: .combine)
     }
 
-    private var modeToggle: some View {
-        HStack(spacing: 4) {
-            toggleButton("Free", .free, "mic.fill")
-            toggleButton("Guided", .guided, "lightbulb.fill")
-            toggleButton("Write", .write, "pencil.line")
+    private var modePicker: some View {
+        HStack(spacing: Space.xs) {
+            modeButton("Free", .free, "mic.fill")
+            modeButton("Guided", .guided, "lightbulb.fill")
+            modeButton("Write", .write, "pencil.line")
         }
-        .padding(4)
-        .background(Theme.backgroundSecondary)
-        .clipShape(.rect(cornerRadius: 12))
-        .padding(.horizontal, 20).padding(.top, 16)
+        .padding(Space.xs)
+        .glassSurface(in: Capsule())
+        .padding(.horizontal, Layout.gutter)
+        .padding(.top, Space.md)
     }
 
-    private func toggleButton(_ title: String, _ m: Mode, _ icon: String) -> some View {
+    private func modeButton(_ title: String, _ m: Mode, _ icon: String) -> some View {
         let active = mode == m
         return Button {
             Haptics.tap()
             withAnimation(Theme.motion(.spring(response: 0.3, dampingFraction: 0.8), reduceMotion: reduceMotion)) { mode = m }
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(.footnote)).accessibilityHidden(true)
-                Text(title).font(.system(.subheadline, weight: .semibold))
+                Image(systemName: icon).scaledFont(13, weight: .semibold).accessibilityHidden(true)
+                Text(title).scaledFont(15, weight: .semibold)
             }
-            .foregroundStyle(active ? .white : Theme.text)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(active ? Theme.primary : .clear)
-            .clipShape(.rect(cornerRadius: 9))
+            .foregroundStyle(active ? Color.white : Theme.textSecondary)
+            .frame(maxWidth: .infinity, minHeight: Theme.minimumHitTarget)
+            .background(Capsule().fill(active ? Theme.primary : Color.clear))
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(title) mode")
         .accessibilityAddTraits(active ? .isSelected : [])
     }
 
+    @ViewBuilder
+    private var modeContent: some View {
+        switch mode {
+        case .free: speakContent(guided: false)
+        case .guided: speakContent(guided: true)
+        case .write: writeSection
+        }
+    }
+
+    // MARK: - Free / Guided (prompt → recording → review)
+
+    @ViewBuilder
+    private func speakContent(guided: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.xl) {
+            switch stage {
+            case .prompt, .recording:
+                if guided { guidedPrompt } else { freeBrief }
+                if !feedbackAvailable { unavailableCard }
+                micNoticeCard
+            case .review:
+                promptSummary(guided: guided)
+                reviewSection
+                if guided { nextPromptButton }
+            }
+        }
+    }
+
+    // MARK: Free
+
+    private var freeBrief: some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            VStack(alignment: .leading, spacing: Space.sm) {
+                Text("Speak freely")
+                    .tracking(-0.4)
+                    .scaledFont(Layout.promptSize, weight: .bold)
+                    .foregroundStyle(Theme.text)
+                Text("Talk about anything in French. Recording stops automatically at the length you pick.")
+                    .scaledFont(16)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            durationPicker
+            ideasCard
+        }
+    }
+
+    /// The session length is a hard recording cap (E16): a glass segmented
+    /// control over `SpeakingData.freeDurations` (minutes from `Tuning`).
+    private var durationPicker: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("Session length").scaledFont(20, weight: .semibold).foregroundStyle(Theme.text)
+            HStack(spacing: Space.xs) {
+                ForEach(SpeakingData.freeDurations, id: \.value) { d in
+                    durationButton(value: d.value, label: d.label, description: d.description)
+                }
+            }
+            .padding(Space.xs)
+            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        }
+    }
+
+    private func durationButton(value: Int, label: String, description: String) -> some View {
+        let active = selectedDuration == value
+        return Button {
+            Haptics.tap(); selectedDuration = value
+        } label: {
+            VStack(spacing: 2) {
+                Text(label).scaledFont(16, weight: .bold)
+                    .foregroundStyle(active ? Color.white : Theme.text)
+                Text(description).scaledFont(11, weight: .medium)
+                    .foregroundStyle(active ? Color.white.opacity(0.85) : Theme.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity, minHeight: Theme.minimumHitTarget)
+            .padding(.vertical, Space.sm)
+            .background(RoundedRectangle(cornerRadius: Layout.cardRadius - Space.xs, style: .continuous)
+                .fill(active ? Theme.primary : Color.clear))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(recorder.isRecording)
+        .accessibilityLabel("\(label), \(description)")
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
+    private var ideasCard: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            Label("Ideas to get you going", systemImage: "sparkles")
+                .scaledFont(15, weight: .semibold)
+                .foregroundStyle(Theme.primaryText)
+            ForEach(SpeakingData.tips, id: \.self) { tip in
+                HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
+                    Circle().fill(Theme.primary).frame(width: 6, height: 6).accessibilityHidden(true)
+                    Text(tip).scaledFont(16).foregroundStyle(Theme.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+    }
+
+    // MARK: Guided
+
+    private var guidedPrompt: some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            if !recorder.isRecording { categoryChips }
+            promptHero
+            if !recorder.isRecording, customPrompt == nil { promptNav }
+            guidedCapPill
+        }
+    }
+
+    private var categoryChips: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: Space.sm) {
+                ForEach(Array(SpeakingData.categories.enumerated()), id: \.element.id) { idx, cat in
+                    categoryChip(idx, cat)
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private func categoryChip(_ idx: Int, _ cat: PromptCategory) -> some View {
+        let active = categoryIndex == idx && customPrompt == nil
+        return Button {
+            Haptics.tap()
+            customPrompt = nil
+            categoryIndex = idx; promptIndex = 0
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: cat.icon).scaledFont(13, weight: .semibold)
+                    .foregroundStyle(active ? Color.white : cat.color)
+                    .accessibilityHidden(true)
+                Text(cat.name).scaledFont(14, weight: .semibold).foregroundStyle(Color.white)
+                Text(cat.cefr + "+").scaledFont(11, weight: .bold)
+                    .foregroundStyle(Color.white.opacity(0.8))
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .glassSurface(in: Capsule(), tint: active ? cat.color : nil, interactive: true)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
+    /// The prompt itself, given the middle of the screen: the French large,
+    /// the English challenge under it, then the helpful words.
+    private var promptHero: some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            HStack(spacing: Space.sm) {
+                Image(systemName: category.icon).scaledFont(13, weight: .semibold)
+                    .foregroundStyle(category.color).accessibilityHidden(true)
+                Text(customPrompt == nil ? category.name : "Speaking prompt")
+                    .scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                Spacer()
+                if customPrompt == nil {
+                    Text("\(promptIndex + 1) of \(category.prompts.count)")
+                        .scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                }
+            }
+            Text(prompt.text)
+                .tracking(-0.3)
+                .scaledFont(Layout.promptSize, weight: .bold)
+                .foregroundStyle(Theme.text)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+            if !prompt.challenge.isEmpty {
+                HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
+                    Image(systemName: "target").scaledFont(14).foregroundStyle(Theme.primaryText)
+                        .accessibilityHidden(true)
+                    Text(prompt.challenge).scaledFont(17, weight: .medium).foregroundStyle(Theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            if !prompt.vocabularyFocus.isEmpty {
+                VStack(alignment: .leading, spacing: Space.sm) {
+                    Text("Helpful words").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                    FlowChips(items: prompt.vocabularyFocus, color: category.color)
+                }
+            }
+        }
+        .padding(Space.xl)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            LinearGradient(colors: [category.color.opacity(0.28), Color.clear],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+                .clipShape(RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous))
+        )
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.heroRadius, style: .continuous))
+    }
+
+    private var promptNav: some View {
+        HStack {
+            GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Previous prompt",
+                              foreground: promptIndex == 0 ? Theme.textMuted : Color.white) {
+                Haptics.tap()
+                if promptIndex > 0 { withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex -= 1 } }
+            }
+            .disabled(promptIndex == 0)
+            Spacer()
+            HStack(spacing: 6) {
+                ForEach(0..<category.prompts.count, id: \.self) { i in
+                    Circle().fill(i == promptIndex ? category.color : Color.white.opacity(0.22))
+                        .frame(width: Layout.dotSize, height: Layout.dotSize)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Prompt \(promptIndex + 1) of \(category.prompts.count)")
+            Spacer()
+            GlassCircleButton(systemImage: "chevron.right", accessibilityLabel: "Next prompt",
+                              foreground: promptIndex == category.prompts.count - 1 ? Theme.textMuted : Color.white) {
+                Haptics.tap()
+                if promptIndex < category.prompts.count - 1 { withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex += 1 } }
+            }
+            .disabled(promptIndex == category.prompts.count - 1)
+        }
+    }
+
+    /// Guided answers have one fixed cap (`Tuning.speakGuidedRecordingSeconds`).
+    private var guidedCapPill: some View {
+        GlassPill {
+            Image(systemName: "timer").accessibilityHidden(true)
+            Text("Up to \(SpeakRecordingCap.countdown(secondsLeft: Tuning.speakGuidedRecordingSeconds)) per answer")
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Review (what we heard, fixes, tip, words saved)
+
+    /// The prompt the answer belongs to, kept small above the review.
+    private func promptSummary(guided: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            Text(guided ? "You answered" : "Free speech")
+                .scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            Text(guided ? prompt.text : "\(selectedDuration) min session")
+                .scaledFont(20, weight: .semibold).foregroundStyle(Theme.text)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var reviewSection: some View {
+        VStack(alignment: .leading, spacing: Space.lg) {
+            micNoticeCard
+            if recorder.isTranscribing { progressRow("Transcribing your speech…") }
+            if !spokenText.isEmpty { heardCard }
+            if feedbackLoading { progressRow("Getting feedback…") }
+            if !feedbackAvailable, feedbackFailure != .noKey { unavailableCard }
+            feedbackResults
+        }
+    }
+
+    /// After a guided answer, the way on to the next prompt in the category.
+    @ViewBuilder
+    private var nextPromptButton: some View {
+        if customPrompt == nil, !recorder.isTranscribing, !feedbackLoading,
+           promptIndex < category.prompts.count - 1 {
+            Button {
+                Haptics.tap()
+                withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex += 1 }
+            } label: {
+                Label("Next prompt", systemImage: "arrow.right")
+            }
+            .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
+        }
+    }
+
+    private func progressRow(_ text: String) -> some View {
+        HStack(spacing: Space.md) {
+            ProgressView().tint(Theme.primary).accessibilityHidden(true)
+            Text(text).scaledFont(15).foregroundStyle(Theme.textSecondary)
+        }
+        .padding(.horizontal, Space.lg)
+        .frame(minHeight: Theme.minimumHitTarget)
+        .glassSurface(in: Capsule())
+        .accessibilityElement(children: .combine)
+    }
+
+    private var heardCard: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Label("What we heard", systemImage: "ear")
+                .scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            Text(spokenText).scaledFont(19, weight: .medium).foregroundStyle(Theme.text)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+    }
+
     // MARK: - Write & get feedback
 
     private var writeSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Write & Get Feedback").scaledSerifDisplay(20, weight: .semibold).foregroundStyle(Theme.text)
+        VStack(alignment: .leading, spacing: Space.lg) {
+            VStack(alignment: .leading, spacing: Space.sm) {
+                Text("Write it")
+                    .tracking(-0.4)
+                    .scaledFont(Layout.promptSize, weight: .bold)
+                    .foregroundStyle(Theme.text)
                 Text("Respond in French and get corrections, a fluency note, and a more natural phrasing.")
-                    .font(.system(.subheadline)).foregroundStyle(Theme.textSecondary)
+                    .scaledFont(16).foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
-            if !feedbackAvailable { unavailableCard(TalkServiceFailure.noKey) }
+            if !feedbackAvailable { unavailableCard }
 
-            // Prompt to respond to
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("RESPOND TO THIS").font(.system(.caption2, weight: .bold)).foregroundStyle(Theme.textSecondary).tracking(0.5)
-                    Spacer()
-                    Button {
-                        Haptics.tap()
-                        promptIndex = (promptIndex + 1) % category.prompts.count
-                    } label: {
-                        Label("New prompt", systemImage: "shuffle").font(.system(.caption, weight: .semibold)).foregroundStyle(category.color)
-                            .frame(minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                }
-                Text(prompt.text).font(.system(.body, weight: .medium)).foregroundStyle(Theme.text).lineSpacing(2)
-            }
-            .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-            .background(category.color.opacity(0.08)).clipShape(.rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(category.color.opacity(0.3), lineWidth: 1))
-
-            // Text editor
-            ZStack(alignment: .topLeading) {
-                if writeText.isEmpty {
-                    Text("Write your answer in French…")
-                        .font(.system(.body)).foregroundStyle(Theme.textSecondary)
-                        .padding(.horizontal, 14).padding(.vertical, 14)
-                        .accessibilityHidden(true)
-                }
-                TextEditor(text: $writeText)
-                    .font(.system(.body)).foregroundStyle(Theme.text)
-                    .scrollContentBackground(.hidden)
-                    .frame(minHeight: 120)
-                    .padding(.horizontal, 10).padding(.vertical, 6)
-                    .focused($writeFocused)
-                    .autocorrectionDisabled()
-                    .accessibilityLabel("Your answer in French")
-            }
-            .background(Theme.card).clipShape(.rect(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border, lineWidth: 1))
+            writePromptCard
+            writeEditor
 
             Button {
                 runFeedback(for: writeText, prompt: prompt.text)
             } label: {
                 HStack(spacing: 10) {
                     if feedbackLoading { ProgressView().tint(.white).accessibilityHidden(true) }
-                    else { Image(systemName: "sparkles").font(.system(.body)).accessibilityHidden(true) }
-                    Text(feedbackLoading ? "Checking your French…" : "Get feedback").font(.system(.body, weight: .bold))
+                    else { Image(systemName: "sparkles").accessibilityHidden(true) }
+                    Text(feedbackLoading ? "Checking your French…" : "Get feedback")
                 }
-                .foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, 15)
-                .background(canGetFeedback ? Theme.primary : Theme.textMuted).clipShape(.rect(cornerRadius: 14))
             }
-            .buttonStyle(.plain).disabled(!canGetFeedback)
+            .buttonStyle(.okiriPrimary)
+            .disabled(!canGetFeedback)
 
             feedbackResults
         }
-        .padding(20)
+    }
+
+    private var writePromptCard: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            HStack {
+                Text("Respond to this").scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+                Spacer()
+                Button {
+                    Haptics.tap()
+                    promptIndex = (promptIndex + 1) % category.prompts.count
+                } label: {
+                    Label("New prompt", systemImage: "shuffle")
+                        .scaledFont(13, weight: .semibold).foregroundStyle(Theme.primaryText)
+                        .frame(minHeight: Theme.minimumHitTarget)
+                }
+                .buttonStyle(.plain)
+            }
+            Text(prompt.text).scaledFont(22, weight: .semibold).foregroundStyle(Theme.text)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+            if !prompt.challenge.isEmpty {
+                Text(prompt.challenge).scaledFont(15).foregroundStyle(Theme.textSecondary)
+            }
+        }
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            LinearGradient(colors: [category.color.opacity(0.24), Color.clear],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+                .clipShape(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        )
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+    }
+
+    private var writeEditor: some View {
+        ZStack(alignment: .topLeading) {
+            if writeText.isEmpty {
+                Text("Write your answer in French…")
+                    .scaledFont(17).foregroundStyle(Theme.textMuted)
+                    .padding(.horizontal, 14).padding(.vertical, 14)
+                    .accessibilityHidden(true)
+            }
+            TextEditor(text: $writeText)
+                .scaledFont(17)
+                .foregroundStyle(Theme.text)
+                .scrollContentBackground(.hidden)
+                .frame(minHeight: 140)
+                .padding(.horizontal, 10).padding(.vertical, 6)
+                .focused($writeFocused)
+                .autocorrectionDisabled()
+                .accessibilityLabel("Your answer in French")
+        }
+        .background(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).fill(Theme.backgroundTertiary.opacity(0.85)))
+        .overlay(RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous).stroke(Theme.border, lineWidth: 1))
     }
 
     private var canGetFeedback: Bool {
@@ -379,53 +728,54 @@ struct SpeakView: View {
     }
 
     private func failureCard(_ failure: TalkServiceFailure) -> some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: Space.md) {
             Image(systemName: failure == .offline ? "wifi.slash" : "exclamationmark.triangle.fill")
-                .font(.system(.subheadline)).foregroundStyle(Theme.error).accessibilityHidden(true)
+                .scaledFont(15).foregroundStyle(Theme.errorText).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(failure.title).font(.system(.subheadline, weight: .bold)).foregroundStyle(Theme.text)
-                Text(failure.message).font(.system(.footnote)).foregroundStyle(Theme.textSecondary)
+                Text(failure.title).scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
+                Text(failure.message).scaledFont(13).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if failure.isRetryable, lastRequest != nil {
-                Button { Haptics.tap(); retryFeedback() } label: {
-                    Text("Retry").font(.system(.footnote, weight: .bold)).foregroundStyle(.white)
-                        .padding(.horizontal, 14).frame(minHeight: 44)
-                        .background(Theme.error).clipShape(.capsule)
-                }
-                .buttonStyle(.plain)
+                Button("Retry") { Haptics.tap(); retryFeedback() }
+                    .buttonStyle(GlassCapsuleButtonStyle(tint: Theme.error))
             }
         }
-        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.errorLight).clipShape(.rect(cornerRadius: 14))
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.error.opacity(0.35))
     }
 
     /// The build has no AI key: say so once, plainly, instead of a dead button.
-    private func unavailableCard(_ failure: TalkServiceFailure) -> some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "bolt.slash.fill").font(.system(.subheadline)).foregroundStyle(Theme.warning).accessibilityHidden(true)
+    private var unavailableCard: some View {
+        HStack(alignment: .top, spacing: Space.md) {
+            Image(systemName: "bolt.slash.fill").scaledFont(15).foregroundStyle(Theme.warningText).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text("Feedback isn't available in this build").font(.system(.subheadline, weight: .bold)).foregroundStyle(Theme.text)
+                Text("Feedback isn't available in this build").scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
                 Text("AI feedback needs the tutor service, which isn't included here. You can still practice out loud and review your saved phrases.")
-                    .font(.system(.footnote)).foregroundStyle(Theme.textSecondary)
+                    .scaledFont(13).foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.warningLight).clipShape(.rect(cornerRadius: 14))
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.warning.opacity(0.3))
     }
 
     /// What the feedback left behind: saved phrases and concept evidence (E13).
     private func outcomeCard(_ outcome: AppStore.SpeakFeedbackOutcome) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Label("Words saved", systemImage: "tray.and.arrow.down")
+                .scaledFont(13, weight: .semibold).foregroundStyle(Theme.textSecondary)
+            HStack(alignment: .top, spacing: Space.sm) {
                 Image(systemName: outcome.tooLongToSave ? "text.alignleft"
                         : (outcome.savedCount > 0 ? "tray.and.arrow.down.fill" : "checkmark.circle"))
-                    .font(.system(.footnote))
-                    .foregroundStyle(outcome.tooLongToSave ? Theme.textSecondary : Theme.success)
+                    .scaledFont(15)
+                    .foregroundStyle(outcome.tooLongToSave ? Theme.textSecondary : Theme.successText)
                     .accessibilityHidden(true)
-                Text(outcomeHeadline(outcome)).font(.system(.footnote, weight: .semibold)).foregroundStyle(Theme.text)
+                Text(outcomeHeadline(outcome)).scaledFont(15, weight: .semibold).foregroundStyle(Theme.text)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             // Only concepts with material behind them are named, the strengths
             // as much as the misses (store-6-3, talkmedia-10-7).
@@ -435,8 +785,9 @@ struct SpeakView: View {
                           color: Theme.secondary)
             }
         }
-        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.successLight).clipShape(.rect(cornerRadius: 12))
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.success.opacity(0.22))
     }
 
     /// What the round left in the deck, in the learner's terms — including the
@@ -455,6 +806,74 @@ struct SpeakView: View {
         }
     }
 
+    private func feedbackCard(_ f: SpeakFeedback) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            scoreHeader(f.score)
+            Text("Fixes").scaledFont(20, weight: .semibold).foregroundStyle(Theme.text)
+                .accessibilityAddTraits(.isHeader)
+            feedbackRow("checkmark.circle.fill", Theme.successText, "Corrected", f.corrected, speakable: true)
+            if !f.natural.isEmpty {
+                feedbackRow("sparkles", Theme.primaryText, "More natural", f.natural, speakable: true)
+            }
+            if !f.note.isEmpty {
+                feedbackRow("lightbulb.fill", Theme.warningText, "Tip", f.note, speakable: false)
+            }
+        }
+        .reducedMotionTransition(AnyTransition.move(edge: .bottom).combined(with: .opacity))
+    }
+
+    private func scoreHeader(_ score: Int) -> some View {
+        HStack(spacing: Space.lg) {
+            ProgressRing(fraction: Double(score) / 100, lineWidth: Layout.ringLine, color: scoreColor(score)) {
+                Text("\(score)").scaledFont(20, weight: .heavy).foregroundStyle(Theme.text)
+            }
+            .frame(width: Layout.scoreRing * chromeScale, height: Layout.scoreRing * chromeScale)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Fluency").scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
+                Text("out of 100").scaledFont(13).foregroundStyle(Theme.textSecondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Fluency")
+        .accessibilityValue("\(score) out of 100")
+    }
+
+    private func feedbackRow(_ icon: String, _ color: Color, _ label: String, _ text: String, speakable: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            HStack(spacing: 6) {
+                Image(systemName: icon).scaledFont(13).foregroundStyle(color).accessibilityHidden(true)
+                Text(label).scaledFont(13, weight: .bold).foregroundStyle(color)
+                Spacer()
+                if speakable {
+                    Button { Haptics.tap(); NaturalVoice.shared.speak(text) } label: {
+                        Image(systemName: "speaker.wave.2.fill").scaledFont(13).foregroundStyle(color)
+                            .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Hear \(label.lowercased()) phrasing")
+                }
+            }
+            Text(text).scaledFont(18, weight: .medium).foregroundStyle(Theme.text)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, Space.lg)
+        .padding(.vertical, Space.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+    }
+
+    private func scoreColor(_ score: Int) -> Color {
+        if score >= Tuning.speakScoreStrongFloor { return Theme.success }
+        if score >= Tuning.speakScoreFairFloor { return Theme.warning }
+        return Theme.error
+    }
+
     // MARK: - Microphone (speech-to-text)
 
     private var currentPromptText: String {
@@ -470,7 +889,7 @@ struct SpeakView: View {
         let state = micState
         guard state.isReady || state == .permissionDenied else {
             Haptics.tap()
-            micNotice = state.message(typedAlternative: "use Write to get feedback on typed French")
+            micNotice = state.message(typedAlternative: Self.typedAlternative)
             return
         }
         Haptics.tap()
@@ -486,7 +905,7 @@ struct SpeakView: View {
             if case .failure(let failure) = result {
                 switch failure {
                 case .unavailable(.permissionDenied): showSettingsAlert = true
-                case .unavailable(let other): micNotice = other.message(typedAlternative: "use Write to get feedback on typed French")
+                case .unavailable(let other): micNotice = other.message(typedAlternative: Self.typedAlternative)
                 case .audioSessionFailed: micNotice = "The microphone couldn't start. Try again, or use Write."
                 case .alreadyRecording: break
                 }
@@ -541,338 +960,174 @@ struct SpeakView: View {
     private var micNoticeCard: some View {
         let state = micState
         if !state.isReady {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "mic.slash.fill").font(.system(.subheadline)).foregroundStyle(Theme.textMuted).accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(state.title).font(.system(.subheadline, weight: .bold)).foregroundStyle(Theme.text)
-                    Text(state.message(typedAlternative: "use Write to get feedback on typed French"))
-                        .font(.system(.footnote)).foregroundStyle(Theme.textSecondary)
+            HStack(alignment: .top, spacing: Space.md) {
+                Image(systemName: "mic.slash.fill").scaledFont(15).foregroundStyle(Theme.textSecondary).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text(state.title).scaledFont(15, weight: .bold).foregroundStyle(Theme.text)
+                    Text(state.message(typedAlternative: Self.typedAlternative))
+                        .scaledFont(13).foregroundStyle(Theme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if state.canOpenSettings {
                         Button { Haptics.tap(); openSettings() } label: {
-                            Text("Open Settings").font(.system(.footnote, weight: .bold)).foregroundStyle(Theme.primaryText)
+                            Text("Open Settings").scaledFont(13, weight: .bold).foregroundStyle(Theme.primaryText)
                                 .minimumHitTarget()
                         }
                         .buttonStyle(.plain)
                     }
                 }
             }
-            .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.backgroundSecondary).clipShape(.rect(cornerRadius: 14))
+            .padding(Space.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
         } else if let micNotice {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "exclamationmark.circle").font(.system(.subheadline)).foregroundStyle(Theme.error).accessibilityHidden(true)
-                Text(micNotice).font(.system(.footnote)).foregroundStyle(Theme.textSecondary)
+            HStack(alignment: .top, spacing: Space.md) {
+                Image(systemName: "exclamationmark.circle").scaledFont(15).foregroundStyle(Theme.errorText).accessibilityHidden(true)
+                Text(micNotice).scaledFont(13).foregroundStyle(Theme.text)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.errorLight).clipShape(.rect(cornerRadius: 14))
+            .padding(Space.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous), tint: Theme.error.opacity(0.3))
         }
     }
 
-    private var spokenResultSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            micNoticeCard
-            if recorder.isTranscribing {
-                HStack(spacing: 10) {
-                    ProgressView().tint(Theme.primary).accessibilityHidden(true)
-                    Text("Transcribing your speech…").font(.system(.subheadline)).foregroundStyle(Theme.textSecondary)
-                }
-                .accessibilityElement(children: .combine)
-            }
-            if !spokenText.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("YOU SAID").font(.system(.caption2, weight: .bold)).foregroundStyle(Theme.textSecondary).tracking(0.5)
-                    Text(spokenText).font(.system(.body, weight: .medium)).foregroundStyle(Theme.text)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(14)
-                .background(Theme.backgroundSecondary).clipShape(.rect(cornerRadius: 14))
-            }
-            if feedbackLoading {
-                HStack(spacing: 10) {
-                    ProgressView().tint(Theme.primary).accessibilityHidden(true)
-                    Text("Getting feedback…").font(.system(.subheadline)).foregroundStyle(Theme.textSecondary)
-                }
-                .accessibilityElement(children: .combine)
-            }
-            feedbackResults
+    // MARK: - Mic dock (real recording state, capped — E15 / E16)
+
+    /// What the mic says right now: the countdown while recording, the work in
+    /// flight, why it can't be used, or what tapping it starts.
+    private var micTitle: String {
+        let state = micState
+        let usable = state.isReady || state == .permissionDenied
+        if recorder.isRecording {
+            return "Listening… \(SpeakRecordingCap.countdown(secondsLeft: recorder.secondsLeft)) left · tap to stop"
+        } else if recorder.isTranscribing || feedbackLoading {
+            return recorder.isTranscribing ? "Transcribing…" : "Getting feedback…"
+        } else if !usable {
+            return state.title
+        } else if state == .permissionDenied {
+            return "Allow microphone access"
+        } else if stage == .review {
+            return "Record again"
+        } else {
+            return mode == .free ? "Start Free Speech" : "Start with This Prompt"
         }
     }
 
-    private func feedbackCard(_ f: SpeakFeedback) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text("FEEDBACK").font(.system(.caption2, weight: .bold)).foregroundStyle(Theme.textSecondary).tracking(0.5)
-                Spacer()
-                HStack(spacing: 6) {
-                    Image(systemName: "gauge.with.dots.needle.50percent").font(.system(.footnote)).foregroundStyle(scoreColor(f.score))
-                        .accessibilityHidden(true)
-                    Text("\(f.score)").font(.system(.callout, weight: .heavy)).foregroundStyle(scoreColor(f.score))
-                    Text("fluency").font(.system(.caption)).foregroundStyle(Theme.textSecondary)
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Fluency")
-                .accessibilityValue("\(f.score) out of 100")
+    private var micDock: some View {
+        let recording = recorder.isRecording
+        return VStack(spacing: Space.md) {
+            if recording {
+                SpeakWaveform(color: Theme.errorText)
+                    .padding(.horizontal, Layout.gutter * 2)
             }
-            feedbackRow("checkmark.circle.fill", Theme.success, "Corrected", f.corrected, speakable: true)
-            if !f.natural.isEmpty {
-                feedbackRow("sparkles", Theme.secondary, "More natural", f.natural, speakable: true)
-            }
-            if !f.note.isEmpty {
-                feedbackRow("lightbulb.fill", Theme.warning, "Tip", f.note, speakable: false)
-            }
+            micButton
+            Text(micTitle)
+                .scaledFont(15, weight: .semibold)
+                .foregroundStyle(recording ? Theme.errorText : Theme.textSecondary)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, Layout.gutter)
+                .accessibilityHidden(true)
         }
-        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card).clipShape(.rect(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).stroke(Theme.border.opacity(0.6), lineWidth: 0.5))
-        .transition(reduceMotion
-                    ? AnyTransition.opacity
-                    : AnyTransition.move(edge: .bottom).combined(with: .opacity))
+        .padding(.top, Space.md)
+        .padding(.bottom, Space.lg)
+        .frame(maxWidth: .infinity)
     }
 
-    private func feedbackRow(_ icon: String, _ color: Color, _ label: String, _ text: String, speakable: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(.footnote)).foregroundStyle(color).accessibilityHidden(true)
-                Text(label).font(.system(.caption, weight: .bold)).foregroundStyle(color)
-                Spacer()
-                if speakable {
-                    Button { Haptics.tap(); NaturalVoice.shared.speak(text) } label: {
-                        Image(systemName: "speaker.wave.2.fill").font(.system(.caption)).foregroundStyle(color)
-                            .frame(width: 44, height: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Hear \(label.lowercased()) phrasing")
-                }
-            }
-            Text(text).font(.system(.callout)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(color.opacity(0.08)).clipShape(.rect(cornerRadius: 12))
-    }
-
-    private func scoreColor(_ score: Int) -> Color {
-        if score >= Tuning.speakScoreStrongFloor { return Theme.success }
-        if score >= Tuning.speakScoreFairFloor { return Theme.warning }
-        return Theme.error
-    }
-
-    // MARK: - Free
-
-    private var freeSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Session Length").scaledSerifDisplay(20, weight: .semibold).foregroundStyle(Theme.text)
-                Text("Speak freely about anything — recording stops automatically at the length you pick.")
-                    .font(.system(.subheadline)).foregroundStyle(Theme.textSecondary)
-            }
-            HStack(spacing: 10) {
-                ForEach(SpeakingData.freeDurations, id: \.value) { d in
-                    let active = selectedDuration == d.value
-                    Button {
-                        Haptics.tap(); selectedDuration = d.value
-                    } label: {
-                        VStack(spacing: 4) {
-                            Text(d.label).font(.system(.headline, weight: .bold)).foregroundStyle(active ? Theme.primaryText : Theme.text)
-                            Text(d.description).font(.system(.caption2)).foregroundStyle(active ? Theme.primaryText : Theme.textSecondary).multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 44).padding(.vertical, 14)
-                        .background(active ? Theme.primaryLight : Theme.card)
-                        .clipShape(.rect(cornerRadius: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(active ? Theme.primary : Theme.border, lineWidth: 1.5))
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(recorder.isRecording)
-                    .accessibilityLabel("\(d.label), \(d.description)")
-                    .accessibilityAddTraits(active ? .isSelected : [])
-                }
-            }
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Tips for Free Speech").font(.system(.subheadline, weight: .semibold)).foregroundStyle(Theme.text)
-                ForEach(SpeakingData.tips, id: \.self) { tip in
-                    HStack(spacing: 8) {
-                        Circle().fill(Theme.primary).frame(width: 5, height: 5).accessibilityHidden(true)
-                        Text(tip).font(.system(.subheadline)).foregroundStyle(Theme.textSecondary)
-                    }
-                }
-            }
-            .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.backgroundSecondary).clipShape(.rect(cornerRadius: 14))
-
-            if !feedbackAvailable { unavailableCard(.noKey) }
-            spokenResultSection
-        }
-        .padding(20)
-    }
-
-    // MARK: - Guided
-
-    private var guidedSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Choose a Category").scaledSerifDisplay(20, weight: .semibold).foregroundStyle(Theme.text)
-                Text("Targeted prompts to expand your vocabulary").font(.system(.subheadline)).foregroundStyle(Theme.textSecondary)
-            }
-
-            ScrollView(.horizontal) {
-                HStack(spacing: 10) {
-                    ForEach(Array(SpeakingData.categories.enumerated()), id: \.element.id) { idx, cat in
-                        let active = categoryIndex == idx
-                        Button {
-                            Haptics.tap()
-                            categoryIndex = idx; promptIndex = 0
-                        } label: {
-                            HStack(spacing: 8) {
-                                Image(systemName: cat.icon).font(.system(.subheadline))
-                                    .foregroundStyle(active ? .white : cat.color)
-                                    .accessibilityHidden(true)
-                                Text(cat.name).font(.system(.subheadline, weight: .semibold)).foregroundStyle(active ? .white : Theme.text)
-                                Text(cat.cefr + "+").font(.system(.caption2, weight: .bold))
-                                    .foregroundStyle(active ? .white : Theme.textSecondary)
-                                    .padding(.horizontal, 6).padding(.vertical, 2)
-                                    .background(active ? Color.white.opacity(0.25) : Theme.backgroundSecondary)
-                                    .clipShape(.capsule)
-                            }
-                            .padding(.horizontal, 14).frame(minHeight: 44)
-                            .background(active ? cat.color : Theme.card)
-                            .clipShape(.rect(cornerRadius: 12))
-                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(active ? .clear : Theme.border, lineWidth: 1))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(active ? .isSelected : [])
-                    }
-                }
-            }
-            .contentMargins(.horizontal, 0, for: .scrollContent)
-            .scrollIndicators(.hidden)
-
-            promptCard
-            promptNav
-            if !feedbackAvailable { unavailableCard(.noKey) }
-            spokenResultSection
-        }
-        .padding(20)
-    }
-
-    private var promptCard: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text("\(promptIndex + 1) of \(category.prompts.count)").font(.system(.caption, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
-                Spacer()
-                Text(prompt.challenge).font(.system(.caption, weight: .medium)).foregroundStyle(.white)
-            }
-            .padding(.horizontal, 14).padding(.vertical, 11)
-            .background(category.color)
-
-            VStack(alignment: .leading, spacing: 14) {
-                Text(prompt.text).font(.system(.title3, weight: .semibold)).foregroundStyle(Theme.text).lineSpacing(3)
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("KEY VOCABULARY").font(.system(.caption2, weight: .semibold)).foregroundStyle(Theme.textSecondary).tracking(0.5)
-                    FlowChips(items: prompt.vocabularyFocus, color: category.color)
-                }
-            }
-            .padding(14)
-        }
-        .background(Theme.card)
-        .clipShape(.rect(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(category.color, lineWidth: 2))
-    }
-
-    private var promptNav: some View {
-        HStack {
-            Button {
-                Haptics.tap()
-                if promptIndex > 0 { withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex -= 1 } }
-            } label: {
-                Image(systemName: "chevron.left").font(.system(.title2, weight: .semibold))
-                    .foregroundStyle(promptIndex == 0 ? Theme.textMuted : Theme.text)
-                    .frame(width: 44, height: 44)
-            }
-            .buttonStyle(.plain).disabled(promptIndex == 0)
-            .accessibilityLabel("Previous prompt")
-            Spacer()
-            HStack(spacing: 6) {
-                ForEach(0..<category.prompts.count, id: \.self) { i in
-                    Circle().fill(i == promptIndex ? category.color : Theme.border).frame(width: 8, height: 8)
-                }
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Prompt \(promptIndex + 1) of \(category.prompts.count)")
-            Spacer()
-            Button {
-                Haptics.tap()
-                if promptIndex < category.prompts.count - 1 { withAnimation(Theme.motion(.default, reduceMotion: reduceMotion)) { promptIndex += 1 } }
-            } label: {
-                Image(systemName: "chevron.right").font(.system(.title2, weight: .semibold))
-                    .foregroundStyle(promptIndex == category.prompts.count - 1 ? Theme.textMuted : Theme.text)
-                    .frame(width: 44, height: 44)
-            }
-            .buttonStyle(.plain).disabled(promptIndex == category.prompts.count - 1)
-            .accessibilityLabel("Next prompt")
-        }
-        .padding(.horizontal, 8).padding(.top, 4)
-    }
-
-    // MARK: - Start bar (real recording state, capped — E15 / E16)
-
-    private var startBar: some View {
+    private var micButton: some View {
         let state = micState
         let recording = recorder.isRecording
         let busy = recorder.isTranscribing || feedbackLoading
         let usable = state.isReady || state == .permissionDenied
-        let title: String
-        if recording {
-            title = "Listening… \(SpeakRecordingCap.countdown(secondsLeft: recorder.secondsLeft)) left · tap to stop"
-        } else if busy {
-            title = recorder.isTranscribing ? "Transcribing…" : "Getting feedback…"
-        } else if !usable {
-            title = state.title
-        } else if state == .permissionDenied {
-            title = "Allow microphone access"
-        } else {
-            title = mode == .free ? "Start Free Speech" : "Start with This Prompt"
-        }
-        return VStack(spacing: 0) {
-            Button {
-                toggleRecording()
-            } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: recording ? "stop.fill" : (usable ? "mic.fill" : "mic.slash.fill")).font(.system(.body)).foregroundStyle(.white)
-                        .frame(width: 32, height: 32).background(Color.white.opacity(0.2)).clipShape(.circle)
-                        .accessibilityHidden(true)
-                    Text(title)
-                        .font(.system(.headline, weight: .semibold)).foregroundStyle(.white)
-                        .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.center)
+        let tint: Color? = recording ? Theme.error : (usable ? Theme.primary : nil)
+        return Button {
+            toggleRecording()
+        } label: {
+            ZStack {
+                if recording {
+                    ProgressRing(fraction: SpeakScreen.remainingFraction(secondsLeft: recorder.secondsLeft,
+                                                                         capSeconds: recorder.capSeconds),
+                                 lineWidth: Layout.ringLine, color: Theme.error)
+                        .frame(width: Layout.ringSize * chromeScale, height: Layout.ringSize * chromeScale)
                 }
-                .frame(maxWidth: .infinity, minHeight: 44).padding(.vertical, 8)
-                .background(recording ? Theme.error : (!usable ? Theme.textMuted : (mode == .guided ? category.color : Theme.primary)))
-                .clipShape(.rect(cornerRadius: Radius.card))
+                Group {
+                    if busy {
+                        ProgressView().tint(.white)
+                    } else {
+                        Image(systemName: recording ? "stop.fill" : (usable ? "mic.fill" : "mic.slash.fill"))
+                            .font(.system(size: Layout.micSize * chromeScale * 0.36, weight: .semibold))
+                            .foregroundStyle(usable ? Color.white : Theme.textMuted)
+                    }
+                }
+                .frame(width: Layout.micSize * chromeScale, height: Layout.micSize * chromeScale)
+                .glassSurface(in: Circle(), tint: tint, interactive: true)
             }
-            .buttonStyle(.plain)
-            .disabled(!usable || busy)
-            .pressable()
-            .accessibilityHint(usable ? "" : state.message(typedAlternative: "use Write to get feedback on typed French"))
+            .frame(width: Layout.ringSize * chromeScale, height: Layout.ringSize * chromeScale)
+            .contentShape(Circle())
         }
-        .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 20)
-        .background(Theme.background)
-        .overlay(alignment: .top) { Rectangle().fill(Theme.border).frame(height: 1) }
+        .buttonStyle(.plain)
+        .disabled(!usable || busy)
+        .pressable()
+        .accessibilityLabel(micTitle)
+        .accessibilityHint(usable ? "" : state.message(typedAlternative: Self.typedAlternative))
     }
 }
 
-/// Simple wrapping chips row for vocabulary tags.
+/// The waveform under the recording mic. The recorder exposes no input level,
+/// so this is motion that says "listening", not a meter; Reduce Motion holds it
+/// still.
+private struct SpeakWaveform: View {
+    let color: Color
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private enum Layout {
+        static let bars = 28
+        static let barWidth: CGFloat = 3
+        static let spacing: CGFloat = 3
+        static let minHeight: CGFloat = 4
+        static let maxHeight: CGFloat = 34
+        static let speed: Double = 6
+        static let barPhase: Double = 0.55
+    }
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
+            let t = context.date.timeIntervalSinceReferenceDate
+            HStack(alignment: .center, spacing: Layout.spacing) {
+                ForEach(0..<Layout.bars, id: \.self) { i in
+                    Capsule()
+                        .fill(color)
+                        .frame(width: Layout.barWidth, height: barHeight(i, t))
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .frame(height: Layout.maxHeight)
+        .accessibilityHidden(true)
+    }
+
+    private func barHeight(_ index: Int, _ time: TimeInterval) -> CGFloat {
+        let phase = (reduceMotion ? 0 : time * Layout.speed) + Double(index) * Layout.barPhase
+        let wave = (sin(phase) + sin(phase * 0.47 + Double(index))) / 2
+        return Layout.minHeight + (Layout.maxHeight - Layout.minHeight) * CGFloat((wave + 1) / 2)
+    }
+}
+
+/// Simple wrapping chips row for vocabulary tags: glass capsules.
 struct FlowChips: View {
     let items: [String]
     var color: Color = Theme.primary
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8, alignment: .leading)], alignment: .leading, spacing: 8) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8, alignment: .leading)], alignment: .leading, spacing: 8) {
             ForEach(items, id: \.self) { word in
-                Text(word).font(.system(.caption, weight: .medium)).italic()
-                    .foregroundStyle(color)
-                    .padding(.horizontal, 8).padding(.vertical, 4)
-                    .background(color.opacity(0.12)).clipShape(.rect(cornerRadius: 6))
+                Text(word)
+                    .scaledFont(14, weight: .semibold)
+                    .italic()
+                    .foregroundStyle(Theme.readableOnTint(color))
+                    .lineLimit(2)
+                    .padding(.horizontal, 12).padding(.vertical, 7)
+                    .glassSurface(in: Capsule(), tint: color.opacity(0.5))
             }
         }
     }

@@ -196,3 +196,63 @@ YouTube quota math for the pool:
 
 So the free 10,000 units a day cover about 40 searches plus 1,000+ curated channels. The
 binding cost becomes subtitle fetching and processing, done only for shortlisted videos.
+
+## Decided (7 December 2026, latest)
+
+**Clip pool scale.**
+- Most volume comes from thousands of curated channels across every level (1 unit per 50
+  videos).
+- Searches rotate through a large topic × level query bank (1,000+ queries, each refreshed
+  every couple of weeks).
+- Learners' own searches feed the shared pool.
+- The pool keeps what it collects: fresh content gets a boost, evergreen content stays, and
+  metadata is refreshed about monthly, as YouTube's terms require.
+- Every clip gets a difficulty rating from its transcript: speech rate, word frequency and
+  sentence length.
+- Apply for a YouTube quota increase early.
+
+**Mastery must be proven.** Watching never counts. Mastery needs:
+- correct answers on at least two different days;
+- both recognition and recall;
+- for grammar concepts, at least one productive use: a typed answer, Say it, or correct use
+  in a Talk or Text scene.
+
+**Levelling up and the two paths.**
+- A level goes up automatically when every concept of the band is mastered under that rule.
+- Lessons and the feed are both full paths that progress a learner equally. The feed carries
+  the proving cards: micro lessons, quick checks, Say it, scenes.
+- A level check is available at any time.
+
+**Tap to learn, with no "save" button.**
+- Tapping a word pauses the content and opens a card: meaning, pronunciation, Say it,
+  example, and Practice (a 3-item drill).
+- The word joins "Learning" automatically and comes back in reviews.
+- "I knew it" removes it. Items answered right on their first review drop out on their own.
+- Save to My words / Library / deck buttons go away. Bookmarking a clip stays.
+
+**Kiri vs scenes.**
+- Kiri is the coach: persistent, with memory, and reached in two places only. One is the
+  Today card (Kiri's latest message; tap it to open the Kiri thread, text or voice). The
+  other is notifications.
+- Talk and Text scenes are practice: many characters, short situations, in the feed and in
+  Learn.
+- Kiri can start a scene for the learner. Kiri does not appear in Search or in the Learn
+  layout.
+
+**Curriculum from beginner to fluency, worked backwards.**
+- Define A1 → C1 (C1 counts as fluent; C2 later):
+  - can-do goals for each skill;
+  - grammar concepts;
+  - vocabulary targets per level;
+- drawn from the CEFR scales, the per-level French reference books, and frequency lists, with
+  native review.
+- Then:
+  - check the 181-concept map against it;
+  - make sure every concept has proving content on both paths;
+  - tag feed content by level;
+  - author level by level.
+- First deliverable: `docs/curriculum-map.md`.
+
+**Backend approved.** Build the clip pool, user-search caching and measurement on the app's
+Supabase project. The owner sees the schema and functions before deployment, and adds the
+YouTube key as a Supabase secret.

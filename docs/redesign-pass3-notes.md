@@ -969,3 +969,26 @@ direction).**
   - measure its coverage curve;
   - make the top ~500 words and phrases, French loans included, the core-words track from
     day one.
+
+**Frequency-first is the standard for every language (owner decision, 8 December 2026).**
+- Each language's high-frequency core of words and phrases is the backbone of what is taught,
+  alongside the core concepts and comprehension. Rare vocabulary only comes in where the
+  learner's interests or content call for it.
+- Proven gaps are still noted and woven in, but lessons, packs and selection make sure the
+  core is nailed first.
+- Each language gets a spoken-frequency list (French already has one; Lingala is being built),
+  and the core-words track and the planner use it.
+
+**Speed controls everywhere (owner direction).**
+- **Videos: scrub anywhere to change speed.**
+  - A horizontal drag anywhere on a playing video changes its playback speed. Left is slower,
+    right is faster, in steps from 0.5× to 1.5× (the player's supported rates).
+  - It snaps to 1×, shows a clear speed indicator and gives haptic ticks.
+  - Vertical swipes still move between cards.
+  - Seeking stays on the progress bar only.
+  - Speed is remembered per learner and can be set per language level.
+- **Read-aloud and generated audio:** clear speed controls (chips or a slider, for example
+  0.75× / 1× / 1.25×) in the article reader and on every audio player.
+  - Speed is applied on the device with pitch kept natural, so cached audio is reused rather
+    than regenerated.
+- **Kiri and scenes:** a "speak slower" control, which uses the voice's speed setting.

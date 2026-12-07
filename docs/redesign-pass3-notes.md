@@ -781,3 +781,148 @@ It applies to Kiri calls and to every Talk-scene character.
 - **Grading is lenient, with a note.** Answers that are close enough (for example "Vas-y" typed
   whole into a "___-y" blank) are accepted, and the learner sees the exact expected form
   alongside.
+
+## Decided (8 December 2026): free means "not committed yet", and launch broad
+
+**Free and guest learners get shared level versions, never per-learner rewrites.**
+- Every article and story has one version per level (A1, A2, …), made once and shared by
+  all free and guest learners.
+- The discover-agent branch's "8 anonymous rewrites per install per day" allowance is
+  dropped.
+- Per-learner rewrites are a paid feature.
+- Free is the pre-commitment stage: no paywall at download, then pick a language, take
+  placement or let Okiri figure it out, and start. The goal is that anyone using the app for
+  more than about two weeks is on a paid plan. The trial and conversion design follow this.
+
+**Launch with many languages.** Features are switched on per language by readiness, instead of
+holding languages back.
+- Every language whose core works ships at launch: feed, captions, Kiri text, scenes, packs
+  and grading.
+- Any feature that isn't ready or is too costly for a language is simply off for it and
+  doesn't appear in the feed. Examples: live calls in Lingala before it has learners;
+  pronunciation scoring before it's calibrated.
+- This uses the per-language capability flags from FE-21 (`LanguageReadiness`).
+- Authored lessons arrive per language as they are written. AI-driven features (Kiri,
+  scenes, packs, rewrites) carry a language until then.
+- **Code-switch detection for any language,** for example Swahili with English mixed in, does
+  not need a vendor with per-word language tags. A multilingual recogniser writes English
+  words as English, and a language-ID / LLM pass over the transcript marks the spans. This is
+  days of work, not weeks.
+
+**Lessons are generated, not hand-built per language (owner direction, 8 December 2026).**
+- **The concept map is the only fixed backbone per language.** It lists what to learn per
+  level, with descriptions and prerequisites, and is written by agents in days per language,
+  in parallel.
+- **Full lessons, micro lessons, word packs, phrase packs and scenario packs are generated on
+  demand** from:
+  - the concept and level;
+  - the learner's unknown words;
+  - their recurring errors;
+  - their interests;
+  - their native language, for explanations.
+
+  A word pack built from the words a learner keeps tapping is a lesson in itself.
+- **Every generated item passes automatic checks before anyone sees it:**
+  - an LLM judge for correct, natural target language;
+  - rule checks that every question is gradable, with accepted alternatives, so mastery proof
+    stays trustworthy;
+  - learner "this looks wrong" reports.
+- **Every passing item is saved to the shared lesson library and reused** for the next learner
+  with the same need. New items are generated only when nothing fits.
+- **A small starter set per concept is generated up front for each language,** so day one is
+  not empty and test probes stay consistent.
+- **Existing hand-authored French content stays** as starter sets and quality anchors.
+- **Quality bar by language tier:** major languages are high from day one. Low-resource
+  languages lean harder on the judge, native feedback and the improvement loop.
+
+**Reuse or regenerate: an explicit library-fit decision (owner direction, 8 December 2026).**
+- **Item types reuse differently:**
+  - concept lessons (for example passé composé) are highly reusable;
+  - word and phrase packs are reused when their word or phrase set matches the learner's
+    targets closely enough;
+  - niche items tied to one learner's specific phrase or error are mostly personal.
+- **For each need, the engine scores the best library candidate on:**
+  - concept or target match;
+  - level;
+  - the learner's native language;
+  - comprehensibility for this learner (known-word coverage);
+  - interest or theme match;
+  - not already seen;
+  - the item's quality and outcome score.
+
+  Above a threshold set per item type in Tuning, the item is reused. Below it, a new item is
+  generated, checked and added to the library.
+- **Outcomes promote or retire variants:** completion, accuracy and later retention. Thresholds
+  are tuned from measured outcomes in the FE-1 simulation and the beta.
+
+**The engine leads the learner along the map; it doesn't wait for them to fail (owner
+direction).**
+- Level implies what the learner doesn't know yet. An A1 learner is assumed not to know the
+  passé composé, B1 vocabulary and so on, without having to show it first.
+- The engine proactively introduces the next concepts, words and phrases on the learner's path,
+  through every channel:
+  - videos and news, chosen partly because their content contains the next targets;
+  - micro lessons and word packs;
+  - scenes and Kiri.
+- Proven gaps (errors, lapses, "how do I say") are a second, additive signal, not the only
+  driver.
+- The result is a guide through the fluency map, delivered through content the learner likes.
+
+**Balance: entertainment first, learning woven in (owner direction, 8 December 2026).**
+- **Comprehension zones per learner**, from known-word coverage of each item:
+  - **comfort** (about 95%+ understood): pure enjoyment and still practice;
+  - **stretch** (about 85–95%): the gist plus 1–3 path targets, highlighted;
+  - **learning cards**: micro lessons, packs, checks.
+
+  Research basis: readers need about 95–98% word coverage for comfortable comprehension, and
+  extensive easy input builds vocabulary.
+- **Default session mix,** which is then learned per learner from finishes and skips:
+  - about 55–60% comfort and pure taste picks (liked content even with little learning value,
+    for example a favourite show's clip);
+  - about 25–30% stretch;
+  - about 15–20% learning cards (more at A1, fewer later).
+
+  Every number lives in Tuning.
+- **Flow control:** a target of about 85% success within a session, the "85% rule" for
+  optimal learning (Wilson et al., 2019).
+  - After a hard card, a missed check or a fast skip of a hard clip, the next few cards ease
+    off.
+  - When the learner is cruising, a stretch card is slipped in.
+  - It must never feel like an exam.
+- **Visible wins:**
+  - "You understood 92% of this clip";
+  - weekly "words you now recognise in videos";
+  - Kiri celebrating milestones;
+  - re-watching an early clip to feel the difference.
+- **Context and control:** context signals tilt toward comfort (work, late night, just after
+  a lesson). An optional Chill ↔ Push me setting is available.
+
+**Comprehension checks on media (owner direction, 8 December 2026).**
+- **On demand:** any video, clip, article or story has a "Check my understanding" action. It
+  gives 2–3 quick questions generated from that item's transcript or text: gist, one detail,
+  and one word or phrase in context.
+- **Sometimes automatic:** the next card after a watched clip or a read article is that item's
+  comprehension check.
+  - It is rare. It counts toward the learning-card share and the flow controller (about 85%
+  success).
+  - It never follows a fast skip.
+  - It favours stretch items over comfort items.
+- **Questions are mostly tap answers** (multiple choice, true/false).
+  - At low levels, questions and options are in the learner's own language, testing
+    understanding of the target-language content.
+  - At higher levels they move into the target language.
+- **What the results feed:**
+  - listening and reading comprehension estimates;
+  - recognition evidence for the words and concepts the questions target (only recognition
+    evidence, per the mastery rule);
+  - the visible wins ("you understood this clip").
+- **Checks are generated once per clip window or article version and level,** then saved to the
+  shared library and reused, with the same fit-and-quality checks as other generated items.
+
+**Owner decisions (8 December 2026, late):**
+- **No volunteer native reviewers for now.** Quality comes from automatic checks, learner
+  reports and the improvement loop.
+- **Lingala is in the first launch group** (wave A), alongside French, Spanish, English and
+  Swahili. Its full A1–C2 concept map is docs/curriculum/ln.md.
+- **The default feed mix is approved:** about 55–60% comfort, 25–30% stretch and 15–20%
+  learning cards.

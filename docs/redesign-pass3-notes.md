@@ -548,3 +548,25 @@ Originals are cached and shared, then tailored per learner.
   Lingala clip's audio, captions and corrections are kept as Okiri's own training set.
 - **Recognition runs in a separate speech worker** (a Python service), not in Supabase Edge
   Functions. Captioning runs as a batch job; live use runs in chunks.
+
+## Decided (8 December 2026): under-served languages first, pronunciation for every language
+
+**Mission.** Okiri was started for languages the big apps don't serve well. African languages
+are a priority, alongside the easy mainstream ones.
+- **Easy mainstream adds:** Dutch, Polish, Czech, Vietnamese, Turkish, Indonesian, Swedish,
+  Norwegian and others.
+- **African languages:** each is added when it can be supported with measured confidence. Meta's
+  MMS (recognition and TTS) is the base; our own data and fine-tuning build on it. Each
+  language's readiness is measured, not assumed.
+
+**Pronunciation and cadence are taught in every language.**
+- **A distinct pronunciation card,** separate from Say it, which stays unscored practice. It
+  teaches:
+  - the language's sounds;
+  - tones, where the language has them;
+  - rhythm and intonation (cadence).
+- **It gives feedback:** sound by sound, plus a "your pitch and rhythm against a native" view.
+- **It does not count toward level** until its scoring is calibrated (D8).
+- **Scoring must work for languages that commercial pronunciation APIs don't cover,** using
+  MMS-based alignment, native reference audio cut from captioned native clips, and MMS-TTS
+  references.

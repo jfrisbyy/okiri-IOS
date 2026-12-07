@@ -240,7 +240,7 @@ binding cost becomes subtitle fetching and processing, done only for shortlisted
   layout.
 
 **Curriculum from beginner to fluency, worked backwards.**
-- Define A1 → C1 (C1 counts as fluent; C2 later):
+- Define A1 → C2 (C2 is in scope and fully mapped; owner decision, 7 December 2026, later):
   - can-do goals for each skill;
   - grammar concepts;
   - vocabulary targets per level;

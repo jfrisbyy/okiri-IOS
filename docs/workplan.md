@@ -27,9 +27,10 @@ The binding rules for work on this app, and the owner decisions that settle scop
 - **New French goes through the authoring pipeline:** a specialist author writes it, a
   simulated beginner student tries it, a specialist re-reviews it, and only then is it
   final. Every band must pass `validate_foundation_content.py --full` before it lands.
-- **B2 and C1 content ships labelled "preview"** until a human native speaker has
-  reviewed it, because register, idiom and nuance are where an agent pipeline is least
-  reliable.
+- **No native-review gate** (owner decision, 7 December 2026). B2, C1 and C2 content goes
+  through the same authoring pipeline and audits as every other band and ships without a
+  "preview" label. Register, idiom and nuance are where an agent pipeline is least
+  reliable, so the specialist review is stricter at those levels.
 - **Classifying an existing word into a concept is not inventing French.** It is
   allowed.
 
@@ -52,6 +53,8 @@ The binding rules for work on this app, and the owner decisions that settle scop
   `ConverseView.swift` for this reason).
 - **Existing concept ids are immutable.** Persisted learner state, `baseConceptIds` and
   the content's skill ids all reference them. Add concepts; never rename or remove one.
+  A concept's level may change when it is misplaced (owner decision, 7 December 2026):
+  the id stays, only its band moves.
 - **Cite the finding id in a comment** wherever a rule exists because of a specific
   defect, for example `(store-6-1)`. Later audits rely on these citations.
 - **Shared files have per-package `MARK` blocks** (`Tuning.swift`, parts of

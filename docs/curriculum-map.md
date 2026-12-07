@@ -120,23 +120,26 @@ concepts, of which 82 are authored, with 998 items.
 6. **B2,** in prerequisite order, labelled "preview" until native review.
 7. **C1,** the same way. C2 is not planned.
 
-## 4. Decisions the owner must make
+## 4. Owner decisions (7 December 2026)
 
-| # | Decision | Options | Recommendation |
-|---|---|---|---|
-| D1 | End point | Confirm C1 as "fluent", with C2 as a later stretch | Confirm, as already decided |
-| D2 | Misplaced concepts (section 5 and appendix A flags M1–M13). Ids are immutable and "never re-level" is a workplan rule | (a) Leave the level and teach the early slice as a fixed chunk inside a lower concept's content. (b) Add a new lower-level "basic" concept and keep the full one where it is. (c) Re-level, which breaks the rule and needs a migration of persisted state | (a) for most flags. (b) for `imparfait` (M9) and `object-pronouns` (M10). Never (c) |
-| D3 | New concepts (appendix B), and whether they apply to learners who have already certified the band | Add all, some or none. For bands already certified: grandfather existing certificates, or reopen the band | Add those marked High. Grandfather existing certificates, and show new concepts as "new in A1" |
-| D4 | Frequency resource for word lists (section 7) | Lexique (CC BY-SA 4.0), FLELex (CC BY-NC-SA 4.0, so commercial use needs permission), OpenSubtitles lists (CC BY-SA 4.0, with subtitle provenance unclear), Lonsdale & Le Bras (copyright book: internal reference only) | Lexique as the primary source, which also gives syllable counts for speech rate. Ask the FLELex authors (CENTAL, UCLouvain) for a commercial licence. Get a legal view on share-alike |
-| D5 | Vocabulary targets, and whether a level-up also needs a vocabulary check | Use Milton's measured figures or the proposed targets. The level check either does or does not sample the level's frequency band | Use the proposed targets for planning. The level check samples the band, but this is not a gate on concept mastery |
-| D6 | Feed path proving | Approve the engine work in step 0, or accept that the feed path cannot level anyone up | Approve. The two-path decision depends on it |
-| D7 | How "correct use in a scene" is judged, and its evidence weight | An LLM judge, a pattern match on target forms, or both | Pattern match first, with an LLM check on top. Keep the weight at or above `masteryReachableWeightFloor`, and spend trust on counting, not on weight |
-| D8 | Proof for pronunciation concepts | (a) Accept a transcript match. (b) Add phoneme-level scoring. (c) Leave pronunciation out of the level-up requirement until (b) exists | (c) for the beta. Plan (b) |
-| D9 | Mediation and online interaction (new scales in the 2020 Companion Volume) | Add concepts or leave them out of scope | Out of scope for now, except `informal-messages` (A2) and `synthesis-of-sources` (C1) |
-| D10 | Native review | B2 and C1 only (the current rule), or also a sample of B1 for the beta | Add a B1 sample review, since the beta depends on B1 |
-| D11 | Clip-difficulty thresholds (section 8) | Accept them as starting values, or set your own | Accept them, then recalibrate from beta signals after about 4 weeks |
-| D12 | French varieties in the feed at A1–B1 | Standard European French only, or include tagged Québec, Belgian, Swiss and African French | Mostly standard at A1–A2, with tagged varieties from B1 |
-| D13 | Buy the Beacco *Niveau … pour le français* référentiels | Buy them so the specialist can check the concept list against them, or rely on general syllabus knowledge | Buy them. This draft could not consult them |
+The owner answered D1–D13 on 7 December 2026. These answers replace the recommendations in
+the earlier draft wherever they differ.
+
+| # | Decision | Owner's answer |
+|---|---|---|
+| D1 | End point | **C2 is in scope and must be fully mapped.** C2 is reachable, and the map defines C2 as its own level (the C1→C2 difference). C1 is no longer the end point. |
+| D2 | Misplaced concepts | **Fix them.** Move each misplaced concept to the level where it belongs. The concept id stays the same (ids are still never renamed or removed); only its band changes. Where only an early slice belongs lower, split it into a new lower concept. There is no beta yet, so no learner certificates need migrating. |
+| D3 | New concepts | **Add all of them**, at whatever level they belong, so the whole map is aligned. No grandfathering is needed before beta. |
+| D4 | Frequency resource | **Frequency matters: the most-used words must surface first**, so learners get the words they need as early as possible. Research the resource and its licence, and plan frequency-first vocabulary across lessons and the feed (`docs/vocabulary-frequency-plan.md`). |
+| D5 | Vocabulary targets | **Accept the proposed targets** (about 1k, 2k, 3k, 5k and 8k+ lemmas, plus a C2 figure). |
+| D6 | Feed path proving | **Approved.** Both paths must be able to level a learner up. |
+| D7 | Correct use in a scene | **As recommended:** pattern match on target forms first, with an LLM check on top. |
+| D8 | Pronunciation | **Transcript match is accepted for practice now. Build phoneme-level scoring.** Pronunciation stays out of the level-up requirement until phoneme scoring exists. |
+| D9 | Mediation and online interaction | **In scope.** Add the concepts. |
+| D10 | Native review | **No native review.** B2, C1 and C2 content goes through the authoring pipeline and the audits like every other band, with no "preview" label. |
+| D11 | Clip-difficulty thresholds | **Accepted** as starting values, recalibrated from beta signals. |
+| D12 | French varieties in the feed | **Standard European French only**, at every level, for now. |
+| D13 | Beacco référentiels | The owner is finding the books. Work goes ahead meanwhile; the concept list is checked against them when they arrive. |
 
 ---
 

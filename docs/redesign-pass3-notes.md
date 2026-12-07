@@ -46,6 +46,34 @@ Tabs under the top answer: **Top · Videos · Web · News · Books · Lessons**.
 
 **Privacy.** Search history stays on the device and can be cleared.
 
+## Decided: Learn is a launchpad, not a dashboard
+
+The order of the Learn page:
+1. Level as one line with a ring, and the streak.
+2. **Continue** (next full lesson) and **Mix it up**, side by side.
+3. **Practice** tiles, always visible: Speak, Talk, Text, Read, Listen, Review.
+4. **Tools** row: Translate, Tenses, Accent, Idioms, Scenarios.
+5. Library as one row.
+6. **"See your path"** behind a single link (units and full lessons in a sheet), not on the
+   page.
+
+Drop the data the learner doesn't need in the moment.
+
+## Decided: Talk and Text cards in For you
+
+Both are optional cards: scroll past, or tap in.
+- **Talk scene:** a short situation ("You're at a bar. Someone says: « Salut ! Tu viens
+  souvent ici ? »") and "Answer out loud". It starts a short voice conversation on that
+  scene, using the existing conversation service (`ConverseService`) and the existing
+  scenarios library (`ScenariosService`).
+- **Text:** an incoming message thread. The learner replies with suggested answers or by
+  typing, and the thread continues. It's the same conversation service with typed input.
+  Scrolling away ends it.
+- Both count as learning activity for the streak. They stay a minority of the feed, like
+  every learning card.
+
+Mockup: https://claude.ai/artifact/DJtW9rQ8sDy6va8bQSksqA
+
 ## Proposed (awaiting owner go-ahead): beginners
 
 These follow from the rule that For you is always mostly media:

@@ -1,0 +1,151 @@
+# Okiri speech worker configuration.
+#
+# Every model, language and threshold lives here. Override the file with
+# OKIRI_SPEECH_CONFIG=/path/to/other.toml, and single values with environment
+# variables named OKIRI_SPEECH__SECTION__KEY (for example
+# OKIRI_SPEECH__ASR__DEVICE=cuda). See okiri_speech/config.py.
+#
+# LICENCE: the MMS models below are CC-BY-NC 4.0. Development and testing only.
+# A paid or public release needs a licence from Meta or the commercial swap in
+# docs/speech-worker.md ("Commercial swap").
+
+[service]
+# Bearer token the app's Edge Functions send. Read from the environment
+# variable named here; never put the token itself in this file.
+auth_token_env = "OKIRI_SPEECH_TOKEN"
+# Largest upload or downloaded file, in megabytes.
+max_audio_mb = 200
+# Longest audio accepted by the batch captioning job, in seconds (3 hours).
+max_audio_seconds = 10800
+# Only these URL schemes may be fetched by the captioning job.
+allowed_url_schemes = ["https"]
+# Hosts the captioning job may fetch from. Empty list = any public host.
+allowed_url_hosts = []
+download_timeout_s = 120
+# Worker threads for batch captioning jobs.
+job_workers = 1
+
+[asr]
+# Base model shared by every language; adapters are swapped per language.
+base_model = "facebook/mms-1b-all"
+# "cpu", "cuda" or "auto".
+device = "auto"
+# float32 on CPU; float16 on GPU halves memory.
+dtype_cpu = "float32"
+dtype_gpu = "float16"
+torch_threads = 4
+# How many language adapters to keep in memory at once (each is ~9 MB).
+adapter_cache_size = 8
+# Audio sample rate the model expects.
+sample_rate = 16000
+
+[asr.languages]
+# Okiri language code -> MMS adapter (ISO 639-3). Any language MMS-1b-all
+# has an adapter for can be added here. "adapter_path" may point to our own
+# fine-tuned adapter file (training/finetune_adapter.py writes one).
+ln = { adapter = "lin", adapter_path = "" }
+fr = { adapter = "fra", adapter_path = "" }
+en = { adapter = "eng", adapter_path = "" }
+sw = { adapter = "swh", adapter_path = "" }
+
+[segmenting]
+# Long audio is cut at silences into windows no longer than this.
+max_window_s = 30.0
+min_window_s = 2.0
+# A frame is "silent" when its RMS is below this fraction of the clip's
+# 95th-percentile RMS.
+silence_rel_threshold = 0.08
+silence_frame_ms = 20
+# A silence must last this long to be a cut point.
+min_silence_ms = 300
+# Caption segments.
+caption_max_s = 6.0
+caption_max_chars = 84
+caption_pause_split_s = 0.6
+
+[alignment]
+# Wav2vec2 / MMS frame stride: 320 samples at 16 kHz.
+frame_s = 0.02
+# Words below this confidence are flagged "low_confidence" in captions.
+low_confidence = 0.55
+
+[streaming]
+# Near-real-time chunked recognition for the speaking engine.
+# Words ending more than this before the buffer's end are committed (final).
+commit_lag_s = 0.8
+# The buffer is force-committed when it grows past this.
+max_buffer_s = 12.0
+# Already-committed audio re-fed to each decode as left context (MMS
+# hallucinates on very short inputs).
+left_context_s = 2.0
+# A word is final only when two consecutive decodes agree on it.
+require_agreement = true
+agreement_tolerance_s = 0.2
+# Sessions idle for longer than this are dropped.
+session_ttl_s = 120
+max_sessions = 64
+
+[correction]
+# "none" or "llm". The LLM corrector is a stub until a provider is wired.
+mode = "none"
+# Model id the corrector would use; the provider reads its key from the env.
+llm_model = ""
+llm_api_key_env = "OKIRI_SPEECH_LLM_KEY"
+# Only segments whose mean confidence is below this are sent for correction.
+max_confidence_to_correct = 0.85
+max_edit_ratio = 0.35
+
+[tts]
+sample_rate_out = 16000
+
+[tts.languages]
+# Okiri language code -> TTS model. Meta has NO MMS-TTS checkpoint for
+# Lingala: facebook/mms-tts-lin does not exist on the Hub, and Meta's
+# original MMS-TTS release has no "lin" archive (checked 7 Dec 2026).
+# khof312/mms-tts-lin is a third-party fine-tune of facebook/mms-tts-swh on
+# FLEURS Lingala; its card states no licence and its base is CC-BY-NC, so it
+# is development-only, like MMS itself. Replace with Okiri's own voice
+# (docs/speech-worker.md, "TTS for Lingala").
+ln = { model = "khof312/mms-tts-lin", licence = "unstated; base CC-BY-NC-4.0", dev_only = true }
+fr = { model = "facebook/mms-tts-fra", licence = "CC-BY-NC-4.0", dev_only = true }
+en = { model = "facebook/mms-tts-eng", licence = "CC-BY-NC-4.0", dev_only = true }
+sw = { model = "facebook/mms-tts-swh", licence = "CC-BY-NC-4.0", dev_only = true }
+
+[codeswitch]
+# The learner's own-language recogniser: "mms" reuses MMS-1b-all with the
+# native language's adapter (no extra model in memory); "whisper" uses the
+# model below; "provider" calls an external service through the interface in
+# okiri_speech/asr/provider.py.
+native_recognizer = "mms"
+# faster-whisper model name or path (gives per-word probabilities).
+whisper_model = "small"
+whisper_compute_type = "int8"
+# Span-level language ID: "scores" compares the two passes' confidences per
+# time span (plus lexicons); "mms-lid" adds facebook/mms-lid-126 per span.
+lid = "scores"
+lid_model = "facebook/mms-lid-126"
+# A native span must beat the target pass by this margin (confidence points).
+native_margin = 0.12
+# A one-word island of the other language between two runs of at least this
+# many words is "unsure", not a switch (matches CodeSwitchSegmenter rule 1).
+island_min_neighbours = 2
+min_native_span_s = 0.25
+# Per-language word lists "<lang>.txt" (word<TAB>count), from
+# scripts/build_lexicon.py. They drive the text evidence, which is the main
+# signal: MMS confidences alone do not separate languages (measured).
+lexicon_dir = "data/lexicons"
+# Bonus for an exact word-list hit (simple membership, both passes).
+lexicon_weight = 0.15
+# Weight of the text evidence (mean log-prob per character), and the extra
+# log-prob per character for in-lexicon words.
+text_weight = 1.0
+text_lexicon_bonus = 0.5
+
+[store]
+# "sqlite" for local use; the Supabase SQL in sql/ is the hosted shape.
+backend = "sqlite"
+sqlite_path = "data/speech.sqlite3"
+# Audio blobs are stored by SHA-256 under this folder (or object storage).
+audio_dir = "data/audio"
+# Share of clips held out for evaluation, assigned by a hash of the clip id.
+heldout_fraction = 0.1

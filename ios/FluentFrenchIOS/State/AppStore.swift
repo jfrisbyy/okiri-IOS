@@ -459,9 +459,9 @@ final class AppStore {
 
     /// The concepts the app can actually TEACH: those the content file has items
     /// for, since an item is what becomes a gap and then a question. The concept
-    /// map spans A1-C1 (D6.1) while content is authored band by band (D6.5), so
-    /// 132 of the 181 concepts have no items today. Announcing one of those as
-    /// unlocked, promising it as a reward, or diagnosing it tells the learner
+    /// map spans A1-C2 (D6.1, curriculum-map.md) while content is authored band by
+    /// band (D6.5), so 152 of the 234 concepts have no items today. Announcing one
+    /// of those as unlocked, promising it as a reward, or diagnosing it tells the learner
     /// about a skill the app cannot deliver (store-6-2 / engine-6-1 / engine-6-2).
     /// Read from the same injected content the seeder uses, so there is one
     /// definition of teachable and tests can move it.
@@ -1963,7 +1963,8 @@ final class AppStore {
             // Content corrections reach gaps already seeded from the bundled
             // curriculum (engine-10-6). Only against the real content file: the
             // inline fallback must never overwrite what the learner was seeded with.
-            gaps = refreshedSeededGaps(items)
+            // Seeded cards also follow a re-levelled concept to its new band.
+            gaps = FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(items))
         case .corrupt: gaps = []; fail(.corruptGaps)
         }
 
@@ -1972,7 +1973,7 @@ final class AppStore {
         case .decoded(let items): concepts = items
         case .corrupt: concepts = ConceptTaxonomy.seed(); fail(.corruptConcepts)
         }
-        appendMissingSeedConcepts()
+        syncConceptsWithTaxonomy()
         sessionIndex = defaults.integer(forKey: sessionKey)
 
         switch decodeArray(ErrorRecord.self, key: errorsKey, defaults: defaults, decoder: decoder) {
@@ -2070,11 +2071,13 @@ final class AppStore {
         return try decoder.decode([String: Int].self, from: data)
     }
 
-    /// Ensure any seed concepts added in app updates are present.
-    private func appendMissingSeedConcepts() {
-        let existingIds = Set(concepts.map { $0.id })
-        let missing = ConceptTaxonomy.seed().filter { !existingIds.contains($0.id) }
-        if !missing.isEmpty { concepts.append(contentsOf: missing) }
+    /// Bring the stored concepts in line with the taxonomy shipped in this build:
+    /// concepts added in an update are appended, and every taxonomy concept's
+    /// name, category, level, prerequisites and description are refreshed while its
+    /// learner evidence is kept (`ConceptTaxonomy.refreshed`). Appending alone left a
+    /// re-levelled concept at its old band on every device that had saved it.
+    private func syncConceptsWithTaxonomy() {
+        concepts = ConceptTaxonomy.refreshed(concepts)
     }
 
     /// Clear a launch-time load error so writes resume. `discard: true` deletes the
@@ -2193,7 +2196,7 @@ final class AppStore {
         // older build, or by a device that had not saved since its content update,
         // otherwise put the pre-correction headword, example and blank back on
         // this device until the next cold launch (engine-10-6).
-        gaps = refreshedSeededGaps(snapshot.gaps)
+        gaps = FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(snapshot.gaps))
         concepts = snapshot.concepts
         errors = snapshot.errors
         if errors.count > Tuning.errorHistoryCap {
@@ -2228,7 +2231,9 @@ final class AppStore {
         if let unlocked = snapshot.unlockedModalities { unlockedModalities = Set(unlocked) }
         if let started = snapshot.journeyStartedAt { journeyStartedAt = started }
         if let scenarios = snapshot.savedScenarios { savedScenariosData = scenarios }
-        appendMissingSeedConcepts()
+        // A row written before a taxonomy change carries the old levels: the
+        // taxonomy wins for every id it defines, the learner's evidence is the row's.
+        syncConceptsWithTaxonomy()
         reconcileLifetimeMinutes()
         pruneHistory()
         // The plan of record is device-local; a new snapshot invalidates it.

@@ -105,7 +105,7 @@ estimator silently.
 | A1 reading shelf | Adapt Vikidia down |
 | Reading content | Real text adapted to level, not created content |
 | Social features | Deferred to v2 |
-| Concept map scope | Full A1–C1 map, authored to real depth |
+| Concept map scope | Full A1–C2 map, authored to real depth (C2 added by D1, 7 December 2026; `curriculum-map.md`) |
 | Mastery and level | Mastery credit only inside the learner's band |
 | Electing a lesson | Offer the prerequisite path, and allow an override |
 | Progress display | Two dials per concept: mastery and freshness |

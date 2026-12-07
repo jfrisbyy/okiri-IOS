@@ -1321,23 +1321,25 @@ struct ConceptSelectorTests {
         store.abilityTheta = 0.0
         #expect(store.learnerLevel == .A2)
         #expect(store.isInFoundation)
-        let nearFuture = try #require(store.concept("near-future"))
-        #expect(nearFuture.cefrLevel == .A2 && store.arePrerequisitesMet(nearFuture) && store.isTeachable(nearFuture.id))
+        // An A2 skill whose prerequisites are all A1 basics. This was near-future until
+        // the owner moved it to A1 (curriculum-map.md §5, M4).
+        let reflexive = try #require(store.concept("reflexive-verbs"))
+        #expect(reflexive.cefrLevel == .A2 && store.arePrerequisitesMet(reflexive) && store.isTeachable(reflexive.id))
         let selector = ConceptSelector(store: store)
-        #expect(!selector.canOfferNow(nearFuture))
-        #expect(selector.probeConcept()?.id != nearFuture.id, "no probe can open it inside Foundation")
+        #expect(!selector.canOfferNow(reflexive))
+        #expect(selector.probeConcept()?.id != reflexive.id, "no probe can open it inside Foundation")
 
         let announced = store.expandFrontier()
         let byName = Dictionary(store.concepts.map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
-        #expect(!announced.contains(nearFuture.name), "\(announced)")
+        #expect(!announced.contains(reflexive.name), "\(announced)")
         #expect(announced.allSatisfy { (byName[$0]?.cefrLevel.order ?? 99) <= Tuning.foundationProbeMaxLevel.order },
                 "only skills a lesson can offer now: \(announced)")
 
         // The moment it has a card (the bridge, a capture), it is announced, once.
-        #expect(store.seedConceptContentIfNeeded(nearFuture.id, now: EngineFixtures.now) > 0)
-        #expect(ConceptSelector(store: store).canOfferNow(nearFuture))
-        #expect(store.expandFrontier().contains(nearFuture.name))
-        #expect(!store.expandFrontier().contains(nearFuture.name))
+        #expect(store.seedConceptContentIfNeeded(reflexive.id, now: EngineFixtures.now) > 0)
+        #expect(ConceptSelector(store: store).canOfferNow(reflexive))
+        #expect(store.expandFrontier().contains(reflexive.name))
+        #expect(!store.expandFrontier().contains(reflexive.name))
 
         // Outside Foundation the band check is the whole rule again.
         #expect(ConceptSelector.canOfferNow(level: .A2, hasOwnCard: false, isInFoundation: false))

@@ -507,14 +507,19 @@ nonisolated struct PlacementEngine {
 // MARK: - Service (bank + seeding helpers)
 
 nonisolated enum AssessmentService {
-    /// Band → CEFR mapping. Frequency rank IS the difficulty.
+    /// Band → CEFR mapping. Frequency rank IS the difficulty. One band per CEFR
+    /// level, the inverse of `bandForLevel`. The staircase itself only runs
+    /// `Tuning.placementMinBand`…`Tuning.placementMaxBand` (A1–B2): a text placement
+    /// never places above B2, and C1 and C2 are reached by passing full lessons
+    /// (`LevelProgress`).
     static func level(forBand band: Int) -> CEFRLevel {
         switch band {
-        case ..<1: return .A1
-        case 1: return .A1
+        case ..<2: return .A1
         case 2: return .A2
         case 3: return .B1
-        default: return .B2
+        case 4: return .B2
+        case 5: return .C1
+        default: return .C2
         }
     }
 
@@ -541,12 +546,18 @@ nonisolated enum AssessmentService {
         }
     }
 
+    /// CEFR → band, one band per level. C1 and C2 used to share B2's band 4, so a
+    /// C1 or C2 concept's probes would have joined the top of the staircase and a
+    /// cleared B2 band would have seeded C1/C2 concepts as mastered, above the level
+    /// the placement can report (D6 §3: mastery credit only inside the learner's band).
     static func bandForLevel(_ level: CEFRLevel) -> Int {
         switch level {
         case .A1: return 1
         case .A2: return 2
         case .B1: return 3
-        default: return 4
+        case .B2: return 4
+        case .C1: return 5
+        case .C2: return 6
         }
     }
 
@@ -563,6 +574,9 @@ nonisolated enum AssessmentService {
     static func questions(fromProbes probes: [FoundationProbeContent], for concept: Concept) -> [AssessmentQuestion] {
         guard concept.category == .grammar || concept.category == .vocabulary else { return [] }
         let band = bandForLevel(concept.cefrLevel)
+        // Above the staircase's top band (a C1 or C2 concept) an answer can never
+        // clear a band or seed mastery, so the item would only spend the test.
+        guard band <= Tuning.placementMaxBand else { return [] }
         return probes.compactMap { probe in
             guard !probe.fr.isEmpty, !probe.en.isEmpty, !probe.options.isEmpty else { return nil }
             // A probe whose answer is a claim about the French (a pronunciation, a

@@ -114,7 +114,7 @@ def main():
         print(f'INVALID: {len(errs)} problem(s)'); sys.exit(1)
     print(f'OK: {len(skills)} skills, {sum(len(s.get("items", [])) for s in skills)} items')
     if full and unauthored:
-        # Not a failure. The concept map spans A1-C1 (D6.1) while content is authored
+        # Not a failure. The concept map spans A1-C2 (D6.1, D1) while content is authored
         # band by band (D6.5); a concept with no skill block shows on the map with its
         # real state and seeds no gaps. Reported so the remaining work stays visible.
         print(f'{len(unauthored)} taxonomy concept(s) not yet authored:')

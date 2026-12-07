@@ -965,7 +965,7 @@ struct ConceptSelector {
         // Only a dependent the learner has NOT mastered is still "unlocked" by this
         // item (engine-5-3) — late in a run nearly every dependent is already
         // mastered, and promising to unlock a finished skill reads as noise.
-        // ...and only a dependent the app can actually teach. The map reaches C1
+        // ...and only a dependent the app can actually teach. The map reaches C2
         // while content stops at B1, so most dependents of a frontier concept have
         // no items behind them, and promising one is a reward that never arrives
         // (engine-6-1). ...and only one a lesson could offer now: inside Foundation an

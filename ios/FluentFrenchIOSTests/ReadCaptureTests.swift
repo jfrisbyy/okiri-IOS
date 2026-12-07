@@ -1658,7 +1658,9 @@ struct ReadCaptureTests {
         #expect(ConjugationCard.level(tense: "Present", verbGroup: "ir", passeComposeJe: nil) == .A2)
         #expect(ConjugationCard.level(tense: "Present", verbGroup: "er", passeComposeJe: nil) == .A1)
         #expect(ConjugationCard.level(tense: "Passé Composé", verbGroup: "er", passeComposeJe: "ai parlé") == .A2)
-        #expect(ConjugationCard.level(tense: "Imparfait", verbGroup: "er", passeComposeJe: nil) == .B1)
+        // The imparfait moved from B1 to A2 (owner decision, curriculum-map.md M9); the
+        // card follows its concept's level.
+        #expect(ConjugationCard.level(tense: "Imparfait", verbGroup: "er", passeComposeJe: nil) == .A2)
         #expect(ConjugationCard.level(tense: "Conditionnel", verbGroup: "er", passeComposeJe: nil) == .B1)
         // Every verb in the tables lands on a real concept for these tenses.
         let ids = ConceptTaxonomy.ids

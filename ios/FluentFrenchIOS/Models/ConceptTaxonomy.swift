@@ -2,15 +2,18 @@
 //  ConceptTaxonomy.swift
 //  FluentFrenchIOS
 //
-//  The full A1–C1 map of what an English speaker has to master to go from
-//  absolute beginner to fluent French. Prerequisites are wired so foundational
-//  skills (articles, noun gender, present tense) are listed as prerequisites of
-//  the skills that build on them — forming a dependency graph the selection
-//  engine walks when deciding what's reachable next.
+//  The full A1–C2 map of what an English speaker has to master to go from
+//  absolute beginner to mastery (docs/curriculum-map.md). Prerequisites are wired
+//  so foundational skills (articles, noun gender, present tense) are listed as
+//  prerequisites of the skills that build on them — forming a dependency graph
+//  the selection engine walks when deciding what's reachable next.
 //
 //  Ids are permanent: they are referenced by persisted learner state, by
 //  `baseConceptIds` and by the skill ids in Resources/FoundationContent.json.
-//  Add concepts freely; never rename, remove or re-level one.
+//  Add concepts freely; never rename or remove one. A misplaced concept may be
+//  re-levelled with its id unchanged (owner decision, 7 December 2026): the
+//  store refreshes every stored concept's taxonomy-owned fields on load
+//  (`refreshed(_:)`), so a device that saved the old level picks up the new one.
 //
 
 import Foundation
@@ -19,7 +22,7 @@ nonisolated enum ConceptTaxonomy {
     /// Seed concepts. Ids are stable slugs referenced by `prerequisites` and by
     /// gaps' `conceptId`, so do not rename existing ids. Built ONCE (`all`) and
     /// handed back by value: the store loads it, the seeder sorts by it and the
-    /// content loader indexes CEFR levels from it, so constructing 181 structs per
+    /// content loader indexes CEFR levels from it, so constructing 234 structs per
     /// call showed up in lesson-start latency (store-7-3). Callers get their own
     /// copy of the array and its value-type elements, so mutating the result is
     /// still safe.
@@ -111,17 +114,51 @@ nonisolated enum ConceptTaxonomy {
             c("avoir-expressions", "Expressions with avoir", .grammar, .A1, ["present-irregular"],
               "Using avoir where English uses 'to be': j'ai faim, j'ai vingt ans."),
 
-            // MARK: A1/A2 — first dependents
+            // MARK: A1 — first dependents
             c("tu-vs-vous", "Tu vs vous", .register, .A1, ["subject-pronouns"],
               "Choosing informal tu or formal vous for the listener."),
-            c("adjective-agreement", "Adjective agreement", .grammar, .A2, ["noun-gender", "definite-articles"],
+
+            // MARK: A1 — moved here (D2, owner decision 7 December 2026)
+            c("adjective-agreement", "Adjective agreement", .grammar, .A1, ["noun-gender", "definite-articles"],
               "Matching adjectives to a noun's gender and number."),
+            c("partitive-articles", "Partitive articles (du, de la)", .grammar, .A1, ["indefinite-articles"],
+              "Expressing 'some' of an uncountable noun."),
+            c("near-future", "Near future (aller + infinitive)", .grammar, .A1, ["present-irregular"],
+              "Talking about what's about to happen with aller."),
+            c("liaison", "Liaison in connected speech", .pronunciation, .A1, ["nasal-vowels"],
+              "Linking final consonants to following vowels."),
+            c("modal-verbs", "Pouvoir, vouloir, devoir", .grammar, .A1, ["present-irregular"],
+              "The three verbs of ability, wanting and obligation, each followed by an infinitive."),
+            c("on-pronoun", "On (we, people, someone)", .grammar, .A1, ["subject-pronouns"],
+              "On stands in for nous in speech and for 'people' or 'someone' in general statements."),
+            c("stressed-pronouns", "Stressed pronouns (moi, toi, eux)", .grammar, .A1, ["subject-pronouns"],
+              "The forms used after a preposition, for emphasis, or standing on their own."),
+            c("contractions-au-du", "Contractions (au, aux, du, des)", .grammar, .A1, ["definite-articles", "basic-prepositions"],
+              "à + le becomes au and de + le becomes du — the merged form is compulsory."),
+            c("countries-prepositions", "Prepositions with countries & cities", .grammar, .A1, ["basic-prepositions", "places-town-vocab"],
+              "en France, au Japon, aux États-Unis, à Paris — the choice follows the place's gender."),
+            c("everyday-transactions", "Getting served", .phrasing, .A1, ["greetings-politeness", "numbers-time"],
+              "The fixed lines of a café, a shop or a ticket window."),
+
+            // MARK: A1 — added for the A1–C2 map (curriculum-map.md, D2, D3, D9)
+            c("introducing-yourself", "Introducing yourself", .phrasing, .A1, ["present-irregular", "avoir-expressions", "countries-prepositions", "greetings-politeness"],
+              "Name, age, nationality, where you live and the languages you speak: the central A1 exchange."),
+            c("likes-and-dislikes", "Likes & dislikes", .phrasing, .A1, ["present-er-verbs", "definite-articles"],
+              "Saying what you like, love or hate, with the definite article these verbs take."),
+            c("alphabet-and-spelling-aloud", "Spelling aloud", .pronunciation, .A1, ["accent-marks"],
+              "The letters, accents and symbols needed to spell a name or an email address aloud."),
+            c("sound-spelling-patterns", "Reading letter groups aloud", .pronunciation, .A1, ["silent-final-consonants", "nasal-vowels"],
+              "How common letter groups are pronounced, and the silent third-person plural verb ending."),
+            c("question-intonation", "Question intonation", .pronunciation, .A1, ["questions"],
+              "The rising melody that turns a statement into a yes/no question."),
+            c("simple-online-posts", "Simple posts & online forms", .phrasing, .A1, ["introducing-yourself", "likes-and-dislikes"],
+              "Posting a short message about what you did or liked, reacting to a post, and filling in an online form with personal details."),
+            c("relaying-simple-information", "Passing on simple information", .phrasing, .A1, ["numbers-time", "c-est-il-y-a"],
+              "Passing on a name, time, price or place taken from a sign, a notice or another person."),
+
+            // MARK: A2 — first dependents
             c("adjective-placement", "Adjective placement", .grammar, .A2, ["adjective-agreement"],
               "Knowing which adjectives go before or after the noun."),
-            c("partitive-articles", "Partitive articles (du, de la)", .grammar, .A2, ["indefinite-articles"],
-              "Expressing 'some' of an uncountable noun."),
-            c("near-future", "Near future (aller + infinitive)", .grammar, .A2, ["present-irregular"],
-              "Talking about what's about to happen with aller."),
             c("reflexive-verbs", "Reflexive verbs", .grammar, .A2, ["present-er-verbs"],
               "Using se laver, se lever and other reflexive verbs."),
             c("passe-compose-avoir", "Passé composé with avoir", .grammar, .A2, ["present-irregular"],
@@ -130,8 +167,6 @@ nonisolated enum ConceptTaxonomy {
               "The movement/state verbs that take être and agree."),
             c("prepositions-place-time", "Prepositions of place & time", .grammar, .A2, ["everyday-vocab"],
               "Using à, de, en, dans, chez and time prepositions."),
-            c("liaison", "Liaison in connected speech", .pronunciation, .A2, ["nasal-vowels"],
-              "Linking final consonants to following vowels."),
             c("everyday-connectors", "Everyday connectors", .phrasing, .A2, ["greetings-politeness"],
               "Joining ideas with mais, donc, parce que, alors."),
 
@@ -141,8 +176,6 @@ nonisolated enum ConceptTaxonomy {
               "Conjugating finir, choisir, vendre and attendre in the present."),
             c("imperative", "The imperative", .grammar, .A2, ["present-er-verbs", "subject-pronouns"],
               "Telling someone what to do: Regarde ! Allons-y ! N'oublie pas."),
-            c("modal-verbs", "Pouvoir, vouloir, devoir", .grammar, .A2, ["present-irregular"],
-              "The three verbs of ability, wanting and obligation, each followed by an infinitive."),
             c("il-faut-necessity", "Il faut (what has to happen)", .grammar, .A2, ["present-irregular"],
               "Saying something is necessary with il faut plus a noun or an infinitive."),
             c("futur-simple", "Simple future", .grammar, .A2, ["near-future"],
@@ -151,14 +184,8 @@ nonisolated enum ConceptTaxonomy {
               "Je viens de manger — the immediate past, with no past tense involved."),
             c("etre-en-train-de", "Ongoing action (être en train de)", .grammar, .A2, ["present-er-verbs"],
               "French has no -ing tense: the present covers it, or être en train de insists on it."),
-            c("on-pronoun", "On (we, people, someone)", .grammar, .A2, ["subject-pronouns"],
-              "On stands in for nous in speech and for 'people' or 'someone' in general statements."),
-            c("stressed-pronouns", "Stressed pronouns (moi, toi, eux)", .grammar, .A2, ["subject-pronouns"],
-              "The forms used after a preposition, for emphasis, or standing on their own."),
 
             // MARK: A2 — determiners, comparison and description
-            c("contractions-au-du", "Contractions (au, aux, du, des)", .grammar, .A2, ["definite-articles", "basic-prepositions"],
-              "à + le becomes au and de + le becomes du — the merged form is compulsory."),
             c("de-after-negation", "De after a negative", .grammar, .A2, ["negation", "partitive-articles"],
               "Un, une, du and des all collapse to de after a negative: je n'ai pas de voiture."),
             c("quantity-expressions", "Expressions of quantity", .grammar, .A2, ["partitive-articles"],
@@ -171,8 +198,6 @@ nonisolated enum ConceptTaxonomy {
               "Building an adverb from an adjective, and knowing where the adverb then goes."),
 
             // MARK: A2 — place and time
-            c("countries-prepositions", "Prepositions with countries & cities", .grammar, .A2, ["basic-prepositions", "places-town-vocab"],
-              "en France, au Japon, aux États-Unis, à Paris — the choice follows the place's gender."),
             c("depuis-pendant-il-y-a", "Depuis, pendant, il y a", .grammar, .A2, ["numbers-time", "present-er-verbs"],
               "How long something has gone on — depuis takes the present where English takes 'have been'."),
 
@@ -199,22 +224,40 @@ nonisolated enum ConceptTaxonomy {
               "Hearing and making the pairs English doesn't have: tu / tout, les / lait."),
             c("rhythm-and-stress", "Rhythm & stress", .pronunciation, .A2, ["liaison"],
               "French leans on the end of a phrase, not on one syllable inside a word."),
-            c("everyday-transactions", "Getting served", .phrasing, .A2, ["greetings-politeness", "numbers-time"],
-              "The fixed lines of a café, a shop or a ticket window."),
             c("polite-requests", "Polite requests", .register, .A2, ["tu-vs-vous", "greetings-politeness"],
               "Softening an ask with je voudrais, pourriez-vous and s'il vous plaît."),
 
-            // MARK: B1 — higher dependents
-            c("imparfait", "Imparfait", .grammar, .B1, ["passe-compose-avoir"],
+            // MARK: A2 — moved here (D2, owner decision 7 December 2026)
+            c("imparfait", "Imparfait", .grammar, .A2, ["passe-compose-avoir"],
               "Describing ongoing or habitual past situations."),
+            c("object-pronouns", "Object pronouns (le, la, lui, leur)", .grammar, .A2, ["subject-pronouns", "passe-compose-avoir"],
+              "Replacing direct and indirect objects with pronouns."),
+            c("savoir-vs-connaitre", "Savoir vs connaître", .vocabulary, .A2, ["present-irregular"],
+              "Knowing a fact / how-to vs being familiar with something."),
+            c("relative-qui-que", "Relative pronouns qui & que", .grammar, .A2, ["object-pronouns"],
+              "Joining two clauses: qui when it's the subject, que when it's the object."),
+
+            // MARK: A2 — added for the A1–C2 map (curriculum-map.md, D2, D3, D9)
+            c("invitations-and-arrangements", "Invitations & arrangements", .phrasing, .A2, ["modal-verbs", "near-future", "days-months-seasons"],
+              "Suggesting, accepting, declining, fixing a time and place, and apologising."),
+            c("informal-messages", "Text messages & informal emails", .register, .A2, ["greetings-politeness", "tu-vs-vous"],
+              "How informal messages open and close, and the common abbreviations of texting."),
+            c("nature-and-animals-vocab", "Nature & animals", .vocabulary, .A2, ["weather-vocab"],
+              "Animals, the countryside and the natural world."),
+            c("dropped-ne-in-speech", "Negatives without ne in speech", .register, .A2, ["negation"],
+              "Recognising that everyday speech often drops the ne of a negative, and knowing not to copy it in writing."),
+            c("online-transactions", "Ordering & booking online", .phrasing, .A2, ["everyday-transactions", "shopping-money-vocab"],
+              "Ordering goods, making a booking and following a website's simple instructions."),
+            c("relaying-the-main-point", "Passing on the main point", .phrasing, .A2, ["relaying-simple-information", "everyday-connectors"],
+              "Telling someone the main point of a short, simple text, message or announcement."),
+            c("group-task-language", "Working on a task together", .phrasing, .A2, ["invitations-and-arrangements"],
+              "Asking what others think, making suggestions and finding agreement in a simple shared task."),
+
+            // MARK: B1 — higher dependents
             c("imparfait-vs-pc", "Imparfait vs passé composé", .grammar, .B1, ["imparfait", "passe-compose-etre"],
               "Choosing the right past tense for description vs events."),
-            c("object-pronouns", "Object pronouns (le, la, lui, leur)", .grammar, .B1, ["subject-pronouns", "passe-compose-avoir"],
-              "Replacing direct and indirect objects with pronouns."),
             c("subjunctive-intro", "Subjunctive after il faut que", .grammar, .B1, ["present-irregular"],
               "Triggering the subjunctive with expressions of necessity."),
-            c("savoir-vs-connaitre", "Savoir vs connaître", .vocabulary, .B1, ["present-irregular"],
-              "Knowing a fact / how-to vs being familiar with something."),
             c("spoken-fillers", "Spoken fillers (du coup, quoi)", .phrasing, .B1, ["everyday-connectors"],
               "Natural spoken connectors and discourse markers."),
             c("idioms", "Common idioms", .phrasing, .B1, ["everyday-vocab"],
@@ -237,8 +280,6 @@ nonisolated enum ConceptTaxonomy {
               "Tu me manques means I miss you — French swaps the subject and the object round."),
 
             // MARK: B1 — joining clauses and asking properly
-            c("relative-qui-que", "Relative pronouns qui & que", .grammar, .B1, ["object-pronouns"],
-              "Joining two clauses: qui when it's the subject, que when it's the object."),
             c("relative-dont-ou", "Relative pronouns dont & où", .grammar, .B1, ["relative-qui-que"],
               "dont for verbs and nouns built with de, où for place and for time."),
             c("interrogative-pronouns", "Question pronouns (qui, que, lequel)", .grammar, .B1, ["questions", "relative-qui-que"],
@@ -289,14 +330,36 @@ nonisolated enum ConceptTaxonomy {
             // MARK: B1 — sounding like the sentence you mean
             c("liaison-rules", "Liaison: compulsory, forbidden, optional", .pronunciation, .B1, ["liaison"],
               "Which links you must make, which you must never make, and which are a matter of style."),
-            c("intonation", "Intonation", .pronunciation, .B1, ["rhythm-and-stress"],
+            c("intonation", "Intonation", .pronunciation, .B1, ["rhythm-and-stress", "question-intonation"],
               "The melody that turns a statement into a question, or a request into an order."),
             c("sequencing-a-story", "Telling something in order", .phrasing, .B1, ["everyday-connectors", "imparfait-vs-pc"],
               "d'abord, ensuite, puis, enfin — holding a sequence of events together."),
             c("expressing-opinion", "Giving an opinion", .phrasing, .B1, ["everyday-connectors"],
               "je pense que, à mon avis, je trouve que — and what has to follow each one."),
-            c("spoken-vs-written-french", "Spoken vs written French", .register, .B1, ["formal-register"],
+            c("spoken-vs-written-french", "Spoken vs written French", .register, .B1, ["formal-register", "dropped-ne-in-speech"],
               "The dropped ne, on for nous, and questions asked by intonation alone."),
+
+            // MARK: B1 — added for the A1–C2 map (curriculum-map.md, D2, D3, D9)
+            c("cause-and-consequence", "Cause & consequence", .phrasing, .B1, ["everyday-connectors"],
+              "Giving reasons and results beyond the basic connectors."),
+            c("complaints-and-problems", "Complaints & problems", .phrasing, .B1, ["polite-requests", "passe-compose-avoir"],
+              "Explaining what is wrong, complaining and asking for it to be put right."),
+            c("hopes-plans-ambitions", "Hopes, plans & ambitions", .phrasing, .B1, ["conditionnel-present", "futur-simple"],
+              "Talking about wishes, intentions and plans."),
+            c("reported-speech-present", "Reporting without a tense change", .grammar, .B1, ["questions", "possessive-adjectives"],
+              "Reporting what someone says or asks with a present reporting verb, shifting pronouns but not tenses; relaying a message."),
+            c("housing-vocab", "Housing", .vocabulary, .B1, ["home-vocab"],
+              "Renting, moving and problems with a flat."),
+            c("everyday-admin-vocab", "Everyday admin", .vocabulary, .B1, ["numbers-time", "polite-requests"],
+              "Bank, post office, appointments and simple forms."),
+            c("online-comments-and-replies", "Comments & replies online", .phrasing, .B1, ["expressing-opinion", "informal-messages"],
+              "Commenting on posts about experiences and opinions, replying in some detail, and asking for clarification in a thread."),
+            c("summarising-a-short-text", "Summarising a short text", .phrasing, .B1, ["relaying-the-main-point", "reported-speech-present"],
+              "Passing on the information in a clear, well-structured text on a familiar subject."),
+            c("checking-understanding", "Checking understanding", .phrasing, .B1, ["questions", "group-task-language"],
+              "Repeating back, asking for clarification and confirming that everyone has understood."),
+            c("informal-go-between", "Helping two people understand each other", .phrasing, .B1, ["reported-speech-present"],
+              "Passing on in French the main sense of what someone said, for a person who could not follow it."),
 
             // MARK: B2 — the subjunctive completed
             c("subjunctive-after-conjunctions", "Subjunctive after conjunctions", .grammar, .B2, ["subjunctive-after-emotion"],
@@ -311,7 +374,7 @@ nonisolated enum ConceptTaxonomy {
               "J'aurais dû — what would have happened, and regret about what didn't."),
             c("si-clauses-past", "Si clauses: the past you can't change", .grammar, .B2, ["si-clauses-imperfect", "conditionnel-passe"],
               "Si + plus-que-parfait → past conditional: if I had known, I would have come."),
-            c("reported-speech", "Reported speech", .grammar, .B2, ["plus-que-parfait", "conditionnel-present"],
+            c("reported-speech", "Reported speech", .grammar, .B2, ["plus-que-parfait", "conditionnel-present", "reported-speech-present"],
               "Il a dit qu'il viendrait — shifting the tense, the pronouns and the time words."),
             c("reported-questions", "Reported questions & orders", .grammar, .B2, ["reported-speech", "interrogative-pronouns"],
               "Il m'a demandé ce que je faisais, il m'a dit de partir."),
@@ -384,9 +447,29 @@ nonisolated enum ConceptTaxonomy {
             c("professional-writing-register", "Professional email & letters", .register, .B2, ["formal-register", "polite-requests"],
               "How a work email opens, closes and keeps its distance."),
 
-            // MARK: C1 — the literary and formal system
-            c("passe-simple", "Passé simple", .grammar, .C1, ["imparfait-vs-pc", "stylistic-inversion"],
+            // MARK: B2 — moved here (D2, owner decision 7 December 2026)
+            c("passe-simple", "Passé simple", .grammar, .B2, ["imparfait-vs-pc", "stylistic-inversion"],
               "The written narrative past — il alla, ils furent — which you read but never speak."),
+            c("conditional-of-report", "Conditional for unverified news", .grammar, .B2, ["conditionnel-present", "news-and-media-vocab"],
+              "Le ministre aurait démissionné — the conditional that means 'reportedly'."),
+
+            // MARK: B2 — added for the A1–C2 map (curriculum-map.md, D2, D3, D9)
+            c("concession-and-opposition", "Conceding & contrasting", .phrasing, .B2, ["argument-connectors", "subjunctive-after-conjunctions"],
+              "Conceding a point and contrasting two ideas, beyond what argument-connectors covers."),
+            c("hypothesis-beyond-si", "Hypotheses without si", .grammar, .B2, ["si-clauses-past", "subjunctive-after-conjunctions"],
+              "Conditions and hypotheses expressed with other conjunctions, the conditional or a gerund instead of si."),
+            c("present-participle", "Present participle & verbal adjective", .grammar, .B2, ["gerund-en-participle"],
+              "The present participle, as distinct from the gerund and from the verbal adjective that agrees."),
+            c("nominalisation", "Nominalisation", .vocabulary, .B2, ["word-building"],
+              "Turning verbs and adjectives into nouns, as written argument does."),
+            c("online-collaboration", "Collaborating online", .phrasing, .B2, ["online-comments-and-replies", "polite-disagreement"],
+              "Coordinating a group task in a thread or shared document: linking to others' contributions and sorting out misunderstandings."),
+            c("relaying-detailed-arguments", "Relaying a text's arguments", .phrasing, .B2, ["summarising-a-short-text", "reformulating", "reported-speech"],
+              "Passing on the detailed information and arguments of a complex text in your own field."),
+            c("facilitating-a-discussion", "Facilitating a discussion", .phrasing, .B2, ["checking-understanding", "polite-disagreement"],
+              "Inviting reactions, asking people to expand, building on their ideas and keeping a disagreement civil."),
+
+            // MARK: C1 — the literary and formal system
             c("literary-tenses", "The other literary tenses", .grammar, .C1, ["passe-simple", "subjunctive-past"],
               "Passé antérieur and the imperfect subjunctive, recognised in older or formal writing."),
             c("subjunctive-in-relative-clauses", "Subjunctive in relative clauses", .grammar, .C1, ["subjunctive-vs-indicative"],
@@ -395,8 +478,6 @@ nonisolated enum ConceptTaxonomy {
               "le seul livre qui vaille — superlatives, le premier and le dernier take the subjunctive."),
             c("sequence-of-tenses", "Concordance des temps", .grammar, .C1, ["reported-speech", "subjunctive-past"],
               "Keeping every tense in step across a long, layered sentence."),
-            c("conditional-of-report", "Conditional for unverified news", .grammar, .C1, ["conditionnel-present", "news-and-media-vocab"],
-              "Le ministre aurait démissionné — the conditional that means 'reportedly'."),
             c("ne-expletif", "The expletive ne", .grammar, .C1, ["subjunctive-after-conjunctions"],
               "The ne in avant qu'il ne parte that negates nothing at all."),
             c("soutenu-negation", "Ne on its own", .grammar, .C1, ["negation-beyond-pas", "soutenu-courant-familier"],
@@ -413,7 +494,7 @@ nonisolated enum ConceptTaxonomy {
             // MARK: C1 — a lexicon with edges
             c("academic-lexicon", "Academic & formal vocabulary", .vocabulary, .C1, ["word-building"],
               "The words essays, reports and serious articles are actually built from."),
-            c("administrative-french", "Administrative French", .vocabulary, .C1, ["professional-writing-register"],
+            c("administrative-french", "Administrative French", .vocabulary, .C1, ["professional-writing-register", "everyday-admin-vocab"],
               "The vocabulary of forms, contracts, la préfecture and la sécu."),
             c("proverbs-and-references", "Proverbs & cultural references", .vocabulary, .C1, ["idioms", "verb-noun-collocations"],
               "The sayings, films and history a French adult expects you to catch."),
@@ -425,8 +506,6 @@ nonisolated enum ConceptTaxonomy {
               "Where two French words translate one English word and only one of them fits."),
 
             // MARK: C1 — hearing everything
-            c("regional-accents", "Understanding accents", .pronunciation, .C1, ["intonation", "linking-and-enchainement"],
-              "Marseille, Québec, Brussels — following French that doesn't come from the news."),
             c("expressive-intonation", "Intonation for attitude", .pronunciation, .C1, ["intonation", "spoken-reductions"],
               "The melody that carries irony, doubt, irritation or delight."),
 
@@ -453,11 +532,101 @@ nonisolated enum ConceptTaxonomy {
               "What the taboo words really mean, and why recognising beats using them."),
             c("literary-and-journalistic-register", "Literary & journalistic style", .register, .C1, ["literary-tenses"],
               "The conventions of a novel, an editorial and a news report."),
+
+            // MARK: C1 — added for the A1–C2 map (curriculum-map.md, D2, D3, D9)
+            c("absolute-participial-clauses", "Absolute participle clauses", .grammar, .C1, ["present-participle", "past-participle-agreement"],
+              "Participle clauses with their own subject, as in formal written narrative."),
+            c("wordplay-and-humour", "Wordplay & humour", .phrasing, .C1, ["idiomatic-fluency", "written-homophones"],
+              "Recognising and making puns and plays on words."),
+            c("synthesis-of-sources", "Synthesising sources", .phrasing, .C1, ["relaying-detailed-arguments", "written-cohesion"],
+              "Summarising and combining several documents into one coherent account."),
+            c("online-tone-and-register", "Tone & register online", .register, .C1, ["online-collaboration", "register-switching"],
+              "Reading the intent and implication behind online messages, and matching register to the platform and the reader."),
+            c("steering-a-discussion", "Steering a discussion", .phrasing, .C1, ["facilitating-a-discussion", "debate-and-persuasion"],
+              "Weighing up viewpoints, summarising what has been said and tactfully steering a group towards a conclusion."),
+            c("explaining-cultural-references", "Explaining cultural references", .phrasing, .C1, ["proverbs-and-references", "facilitating-a-discussion"],
+              "Explaining a cultural reference or an implicit meaning, and heading off a misunderstanding before it happens."),
+
+            // MARK: C2 — moved here (D2, owner decision 7 December 2026)
+            c("regional-accents", "Understanding accents", .pronunciation, .C2, ["intonation", "linking-and-enchainement"],
+              "Marseille, Québec, Brussels — following French that doesn't come from the news."),
+
+            // MARK: C2 — added for the A1–C2 map (curriculum-map.md, D1, D3, D9)
+            c("written-narrative-tenses", "Writing in the literary tenses", .grammar, .C2, ["literary-tenses"],
+              "Using the passé simple and passé antérieur actively and consistently in a written narrative."),
+            c("literary-concession-and-hypothesis", "Formal concession & hypothesis", .grammar, .C2, ["concession-and-opposition", "hypothesis-beyond-si", "stylistic-inversion", "literary-tenses"],
+              "The rarer concessive patterns (quelque… que, quoi que and their kin) and the inverted hypotheticals of formal writing."),
+            c("nominal-style", "Nominal & verbless sentences", .grammar, .C2, ["nominalisation", "literary-and-journalistic-register"],
+              "The noun-heavy style of headlines, notes and formal reports, and the verbless sentence used for effect."),
+            c("connotation-and-nuance", "Connotation", .vocabulary, .C2, ["synonym-precision"],
+              "The social and emotional charge of near-synonyms: pejorative, appreciative, dated or ironic."),
+            c("rare-and-literary-lexicon", "Rare & literary words", .vocabulary, .C2, ["academic-lexicon"],
+              "Low-frequency and literary vocabulary met in demanding reading, recognised rather than produced."),
+            c("prosody-for-precision", "Prosody for precision", .pronunciation, .C2, ["expressive-intonation"],
+              "Using stress, rhythm and intonation to make finer points of meaning clear."),
+            c("fine-modification", "Finer shades of meaning", .phrasing, .C2, ["hedging-and-nuance", "synonym-precision"],
+              "Degree adverbs, limiting clauses and modal nuance that pin a claim down exactly."),
+            c("genre-conventions", "Genres & their structure", .phrasing, .C2, ["written-cohesion", "literary-and-journalistic-register"],
+              "How a review, critique, report, formal letter and essay are organised, and writing each to its conventions."),
+            c("self-repair-and-restructuring", "Restructuring mid-sentence", .phrasing, .C2, ["reformulating", "spoken-fillers"],
+              "Backtracking and rebuilding a sentence around a difficulty so smoothly that the listener hardly notices."),
+            c("allusion-and-wordplay", "Allusion & play with language", .phrasing, .C2, ["wordplay-and-humour", "proverbs-and-references"],
+              "Catching and making allusions, twisted set phrases and jokes that rely on shared references."),
+            c("social-meaning-of-variation", "What speech says about the speaker", .register, .C2, ["register-switching", "argot-and-familiar-speech"],
+              "What word choice, grammar and pronunciation signal about a speaker's age, background and attitude."),
+            c("institutional-and-diplomatic-register", "Institutional & diplomatic language", .register, .C2, ["administrative-french", "impersonal-soutenu"],
+              "The language of official speeches, institutional statements and diplomatic letters, euphemism included."),
+            c("explaining-how-a-text-works", "Explaining how a text works", .phrasing, .C2, ["synthesis-of-sources", "irony-and-understatement"],
+              "Explaining how a text presents its facts and arguments: its evaluative slant, register, understatement and irony."),
+            c("building-consensus", "Building consensus", .phrasing, .C2, ["steering-a-discussion"],
+              "Guiding a discussion of complex, abstract topics: drawing out reasoning, then summarising, evaluating and linking contributions towards agreement."),
+            c("cross-cultural-mediation", "Mediating between cultures", .register, .C2, ["explaining-cultural-references", "social-meaning-of-variation"],
+              "Mediating between French speakers and people from another community, allowing for sociocultural and sociolinguistic differences."),
+            c("managing-online-friction", "Handling friction online", .phrasing, .C2, ["online-tone-and-register"],
+              "Anticipating and defusing misunderstandings, friction and emotional reactions online, and guiding a group's redrafting."),
         ]
     }()
 
     /// Quick lookup helper used by the offline heuristic tagger fallback.
     static let ids: Set<String> = Set(all.map { $0.id })
+
+    /// The taxonomy by id (first wins, as everywhere else ids are indexed).
+    private static let byId: [String: Concept] = Dictionary(all.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+
+    /// The taxonomy's level for a concept id, nil for an id it does not define.
+    static func level(of id: String) -> CEFRLevel? { byId[id]?.cefrLevel }
+
+    // MARK: Refreshing stored concepts
+
+    /// Stored concepts brought in line with this taxonomy, for `AppStore` to run on
+    /// every load and every applied cloud snapshot.
+    ///
+    /// A stored concept is a copy of its taxonomy entry plus the learner's evidence,
+    /// so a device that saved it before a change keeps the old name, band and
+    /// prerequisites until something replaces them: appending only the missing ids
+    /// left the 17 concepts re-levelled on 7 December 2026 at their old band on
+    /// every existing install, and on every device that restored an older cloud
+    /// snapshot. Here the taxonomy-owned fields (name, category, CEFR level,
+    /// prerequisites, description) are refreshed for every id the taxonomy defines,
+    /// including an id the on-device tagger proposed before the taxonomy adopted it;
+    /// everything else on the stored concept is learner state and is kept exactly as
+    /// it was. Concepts the taxonomy does not define (tagger-proposed) are untouched,
+    /// stored order is kept, and taxonomy concepts the record lacks are appended.
+    static func refreshed(_ stored: [Concept]) -> [Concept] {
+        var result = stored.map { concept -> Concept in
+            guard let entry = byId[concept.id] else { return concept }
+            var updated = concept
+            updated.name = entry.name
+            updated.category = entry.category
+            updated.cefrLevel = entry.cefrLevel
+            updated.prerequisites = entry.prerequisites
+            updated.description = entry.description
+            return updated
+        }
+        let present = Set(stored.map { $0.id })
+        result.append(contentsOf: all.filter { !present.contains($0.id) })
+        return result
+    }
 
     /// The A1 base concepts that define "the basics" — used as the coverage proxy
     /// for the readiness gate and as the Foundation track's spine. Only vocabulary,
@@ -465,6 +634,9 @@ nonisolated enum ConceptTaxonomy {
     /// text placement test can't fairly judge them. This now spans the full A1 set
     /// (vocabulary themes + core grammar), so reading unlocks only once a learner has
     /// genuinely built the basics — not just the original 9-skill sliver.
+    /// Deliberately NOT widened to the concepts re-levelled to A1 on 7 December 2026:
+    /// it is the reading-unlock gate, and that is an open owner question
+    /// (curriculum-map.md, companion change 5).
     static let baseConceptIds: Set<String> = [
         // Core A1 grammar
         "definite-articles", "indefinite-articles", "noun-gender", "subject-pronouns",

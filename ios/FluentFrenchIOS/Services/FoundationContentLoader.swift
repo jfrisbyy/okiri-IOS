@@ -451,6 +451,27 @@ nonisolated enum FoundationContentLoader {
         return result
     }
 
+    /// Seeded Foundation gaps re-banded to their concept's CURRENT taxonomy level.
+    /// A Foundation gap takes its band, and the IRT difficulty built from it, from
+    /// its concept's level at seeding time (`gaps(from:now:)`, and a placement miss
+    /// in `AssessmentService`), so a concept re-levelled after the learner was seeded
+    /// (7 December 2026: 17 of them) left its cards at the old band. Only those two
+    /// fields change, recomputed exactly as seeding computes them from the gap's own
+    /// difficulty tag; schedule and evidence are untouched. Captured gaps keep the
+    /// level of the text they came from, and a gap whose concept the taxonomy does
+    /// not define is left alone. `levelOf` is the taxonomy lookup (injectable for tests).
+    static func relevelledSeeded(_ gaps: [GapItem],
+                                 levelOf: (String) -> CEFRLevel? = { ConceptTaxonomy.level(of: $0) }) -> [GapItem] {
+        gaps.map { gap in
+            guard gap.sourceType == .foundation, let cid = gap.conceptId,
+                  let level = levelOf(cid), gap.cefrLevel != level else { return gap }
+            var updated = gap
+            updated.cefrLevel = level
+            updated.irtDifficulty = irtDifficulty(level: level, difficulty: gap.difficulty)
+            return updated
+        }
+    }
+
     /// Map a skill's level + an item's difficulty tag onto an IRT difficulty. Every
     /// number lives in Tuning, and each band has its own base: the old literal
     /// mapping gave every non-A1 skill the "early-A2 bridge" value, so B1 grammar

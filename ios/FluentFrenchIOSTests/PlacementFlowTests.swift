@@ -273,27 +273,28 @@ struct PlacementFlowTests {
 
     /// The band cap reads the concept's TAXONOMY level, not the band its items were
     /// filed at: three clean answers on items a band below a concept's level prove
-    /// that band only. imparfait is B1; asked at band 2 it is evidence, not a seed.
-    /// Asked at its own band it is a seed, and one miss takes it out again.
+    /// that band only. imparfait-vs-pc is B1; asked at band 2 it is evidence, not a
+    /// seed. Asked at its own band it is a seed, and one miss takes it out again.
+    /// (This used imparfait until the owner moved it to A2, curriculum-map.md M9.)
     @Test func aConceptVerifiedBelowItsOwnLevelIsEvidenceNotASeed() {
-        let low = (0..<3).map { question(2, .grammar, "imparfait", $0) } + (0..<3).map { question(2, .grammar, "negation", $0) }
+        let low = (0..<3).map { question(2, .grammar, "imparfait-vs-pc", $0) } + (0..<3).map { question(2, .grammar, "negation", $0) }
         var below = PlacementEngine(bank: low, seed: 1)
         for q in low { below.record(q, correct: true) }
         let r = below.result()
         #expect(r.grammarBand == 2)
-        #expect(r.fullyProbedConceptIds == ["imparfait", "negation"])
-        #expect(r.masteredConceptIds == ["negation"], "imparfait (B1) was verified only at band 2: \(r.masteredConceptIds)")
+        #expect(r.fullyProbedConceptIds == ["imparfait-vs-pc", "negation"])
+        #expect(r.masteredConceptIds == ["negation"], "imparfait-vs-pc (B1) was verified only at band 2: \(r.masteredConceptIds)")
 
-        let atLevel = (0..<3).map { question(3, .grammar, "imparfait", $0) }
+        let atLevel = (0..<3).map { question(3, .grammar, "imparfait-vs-pc", $0) }
         var own = PlacementEngine(bank: atLevel, seed: 1)
         for q in atLevel { own.record(q, correct: true) }
         #expect(own.result().grammarBand == 3)
-        #expect(own.result().masteredConceptIds == ["imparfait"], "a B1 concept verified at B1 is a seed for a B1 placement")
+        #expect(own.result().masteredConceptIds == ["imparfait-vs-pc"], "a B1 concept verified at B1 is a seed for a B1 placement")
 
         var slipped = PlacementEngine(bank: atLevel, seed: 1)
         for (i, q) in atLevel.enumerated() { slipped.record(q, correct: i != 1) }
         #expect(slipped.result().masteredConceptIds.isEmpty, "a concept with a miss is never seeded")
-        #expect(slipped.result().missedConceptIds == ["imparfait"])
+        #expect(slipped.result().missedConceptIds == ["imparfait-vs-pc"])
     }
 
     /// A seed above the base set is still a guess (workplan: "a placement seed is a
@@ -571,7 +572,7 @@ struct PlacementFlowTests {
         let levels = Dictionary(ConceptTaxonomy.seed().map { ($0.id, $0.cefrLevel) }, uniquingKeysWith: { a, _ in a })
         #expect(bridge.allSatisfy { levels[$0] == .A1 || levels[$0] == .A2 })
         #expect(bridge.contains("adjective-agreement") && bridge.contains("nasal-vowels"))
-        #expect(!bridge.contains("imparfait"), "B1 is not bridge material")
+        #expect(!bridge.contains("imparfait-vs-pc"), "B1 is not bridge material")
 
         let ids = FoundationSeeder.firstRunConceptIds(seededMastered: ["negation", "not-a-concept"])
         #expect(Set(ids) == ConceptTaxonomy.baseConceptIds.union(["not-a-concept"]))

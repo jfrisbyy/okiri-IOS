@@ -1,0 +1,22 @@
+[project]
+name = "okiri-pron"
+version = "0.1.0"
+description = "Language-independent pronunciation, tone and rhythm scoring on CTC speech models (Meta MMS)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+model = ["torch>=2.1", "transformers>=4.40", "librosa>=0.10", "soundfile"]
+sim = ["pyworld>=0.3"]
+eval = ["scikit-learn", "soundfile"]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["okiri_pron"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

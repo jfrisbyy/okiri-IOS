@@ -365,13 +365,13 @@ fetching.
   - source and link shown clearly.
 - **No image:** use a licensed generic image for the story's topic (for example from a stock
   library whose licence allows commercial use).
-- **Full text is pulled from the article.** Rewriting and showing a full article and its photos
-  is a different legal position from a short summary. So every outlet carries a mode:
-  - **full**: full article, images included, used where the outlet's terms or a licence allow
-    it;
-  - **summary**: headline, one-liner, lead image and our own summary, used everywhere else.
-
-  The owner confirms full-text rights per outlet before launch. The engine supports both modes.
+- **Full text is pulled from the article, and Okiri always rewrites it** at the learner's level.
+  - It is never shown word for word, so every version is Okiri's own adaptation.
+  - At lower levels, a note says some details are simplified for the level.
+  - There is no per-outlet full/summary switch (owner decision). The rewrite must never
+    reproduce the original's sentences; at C1/C2 a check compares the rewrite with the source
+    for overlap.
+  - Source and link are always shown.
 
 **Mastery can go backwards; the level can't.**
 - A concept that was mastered goes back to "learning" when the learner keeps making errors with
@@ -389,3 +389,56 @@ rule above.
 **Fresh start.** There are no real users yet. The overhaul starts with fresh data, pipelines and
 engine. There is no obligation to migrate or keep old learner state, old mastery or legacy save
 formats. Legacy compatibility code may be removed where it gets in the way.
+
+## Decided (7 December 2026, late night): the speaking engine, feed order, and true personalisation
+
+**The speaking engine is a core feature.** The learner speaks freely in the target language on
+a prompt, for example a 5-minute journal: "Tell me about your day".
+- **No stop button.** They start talking and swipe up when they are done.
+- **Live help when they switch language:**
+  - If the learner falls back to English mid-sentence, Okiri shows, in real time, how to say
+    that in French.
+  - If they say it in French, Okiri shows the English meaning.
+  - This way they learn to say what they couldn't say before.
+- **They can write instead of speaking.** A written entry works the same way and can mix
+  English and French.
+- **What Okiri notes while they speak:**
+  - vocabulary misses (every English fallback is one);
+  - grammar errors;
+  - wrong word choices;
+  - better or more natural ways to say something, including idioms and phrases.
+- **The next swipe is a recap card.** It is short and selective:
+  - what went well;
+  - the main errors, with corrections;
+  - phrases they could have used.
+- **Audio is saved,** so learners can hear themselves improve over time. It is reached from
+  Profile.
+- **Everything feeds the engine:**
+  - errors count as concept evidence and can unmaster a concept;
+  - English fallbacks become core-word and phrase targets;
+  - the learner's speaking style is learned (idioms or literal, their topics, their usual
+    sentence shapes).
+
+  The engine then teaches phrases and idioms that fit how this person speaks.
+
+**The learner can set the order of their feed.** By the end of phased onboarding, a learner can
+choose their daily sequence. Examples: start every day with the 5-minute journal, then news,
+then a lesson, then media. Media-first is only the default.
+
+**One A1 is not every A1. Everything is tailored to the individual.** Two learners at the same
+level who like the same content still get different versions of it.
+- **Rewritten content** (news, stories) is rewritten per learner, not per level. It targets:
+  - this learner's weak concepts and words they are close to knowing;
+  - their core-word gaps;
+  - their speaking style.
+- **Video clips** are chosen per learner. From a long video, the window is:
+  1. self-contained and understandable on its own;
+  2. entertaining enough to watch;
+  3. holding the transcript moments that teach this learner what they need, for example a
+     form they keep missing.
+
+  It is not simply the viral moment.
+- **Videos can't be rewritten.** So the engine chooses which video, which window and which
+  support to give, so that liked content also pushes the learner's own gaps.
+
+It should be almost impossible for two learners to have the same feed.

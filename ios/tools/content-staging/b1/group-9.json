@@ -1,0 +1,802 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "false-friends",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Some French words look like English words but mean something else. They are called 'faux amis' (false friends). The most common: actuellement means 'currently' (not 'actually', which is 'en fait'); éventuellement means 'possibly, if need be' (not 'eventually', which is 'finalement'); sensible means 'sensitive' (not 'sensible', which is 'raisonnable'); une librairie is a bookshop (a library is 'une bibliothèque'); rester means 'to stay' (to rest is 'se reposer'); assister à means 'to attend' (to assist is 'aider'). When a French word looks too English to be true, check it.",
+        "examples": [
+          {
+            "fr": "Il est actuellement en réunion.",
+            "en": "He's in a meeting at the moment.",
+            "note": "Actuellement = right now, these days."
+          },
+          {
+            "fr": "Je reste à la maison ce soir.",
+            "en": "I'm staying at home tonight.",
+            "note": "Rester = to stay; nothing to do with resting."
+          },
+          {
+            "fr": "On pourra éventuellement en reparler demain.",
+            "en": "We could possibly talk about it again tomorrow.",
+            "note": "Éventuellement = possibly, if it turns out to be needed."
+          },
+          {
+            "fr": "Elle a acheté un roman à la librairie.",
+            "en": "She bought a novel at the bookshop.",
+            "note": "In a librairie you buy books; in a bibliothèque you borrow them."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "En fait, je ne suis pas libre.",
+            "en": "Actually, I'm not free.",
+            "note": "'Actually' (in fact) is 'en fait', never 'actuellement'."
+          },
+          {
+            "fr": "Finalement, il est venu.",
+            "en": "He eventually came.",
+            "note": "'Eventually' (in the end) is 'finalement' or 'à la fin', never 'éventuellement'."
+          },
+          {
+            "fr": "Je vais à la bibliothèque.",
+            "en": "I'm going to the library.",
+            "note": "A library where you borrow books is 'la bibliothèque'."
+          }
+        ],
+        "commonMistake": "English speakers use actuellement for 'actually' and éventuellement for 'eventually'; in French they mean 'currently' and 'possibly', so say 'en fait' and 'finalement' instead."
+      },
+      "probes": [
+        {
+          "id": "false-friends.p1",
+          "fr": "Il travaille actuellement à Londres.",
+          "en": "He's currently working in London.",
+          "ex": "Il travaille actuellement à Londres, dans une banque.",
+          "exEn": "He's currently working in London, at a bank.",
+          "options": [
+            "He's actually working in London.",
+            "He eventually worked in London.",
+            "He used to work in London."
+          ]
+        },
+        {
+          "id": "false-friends.p2",
+          "fr": "Elle est restée à l'hôtel.",
+          "en": "She stayed at the hotel.",
+          "ex": "Elle est restée à l'hôtel tout l'après-midi.",
+          "exEn": "She stayed at the hotel all afternoon.",
+          "options": [
+            "She rested at the hotel.",
+            "She left the hotel.",
+            "She worked at the hotel."
+          ]
+        },
+        {
+          "id": "false-friends.p3",
+          "fr": "Elle est très sensible.",
+          "en": "She's very sensitive.",
+          "ex": "Elle est très sensible, ne te moque pas d'elle.",
+          "exEn": "She's very sensitive, don't make fun of her.",
+          "options": [
+            "She's very sensible.",
+            "She's very reasonable.",
+            "She's very calm."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "false-friends.1",
+          "fr": "actuellement",
+          "en": "currently, at the moment",
+          "note": "Not 'actually' (that's 'en fait'): actuellement is about the present time.",
+          "ex": "Mon frère cherche actuellement du travail.",
+          "exEn": "My brother is looking for work at the moment.",
+          "diff": "easy",
+          "blank": "actuellement",
+          "alts": [
+            "actuellement",
+            "en ce moment"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.2",
+          "fr": "éventuellement",
+          "en": "possibly, if need be",
+          "note": "Not 'eventually' (that's 'finalement'): it means something may happen if it turns out to be useful.",
+          "ex": "Je pourrais éventuellement venir samedi.",
+          "exEn": "I could possibly come on Saturday.",
+          "diff": "okay",
+          "blank": "éventuellement",
+          "alts": [
+            "éventuellement",
+            "peut-être"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.3",
+          "fr": "sensible",
+          "en": "sensitive",
+          "note": "Not 'sensible' (that's 'raisonnable'): une personne sensible is easily hurt or moved, and skin or teeth can be sensible too.",
+          "ex": "Ma sœur est très sensible, elle pleure facilement.",
+          "exEn": "My sister is very sensitive; she cries easily.",
+          "diff": "okay",
+          "blank": "sensible",
+          "alts": [
+            "sensible"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.4",
+          "fr": "la librairie",
+          "en": "bookshop",
+          "note": "Not a 'library' (that's 'la bibliothèque'): in a librairie you buy books, you don't borrow them.",
+          "ex": "J'ai acheté ce livre dans une petite librairie.",
+          "exEn": "I bought this book in a small bookshop.",
+          "diff": "easy",
+          "blank": "librairie",
+          "alts": [
+            "librairie"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.5",
+          "fr": "assister à",
+          "en": "to attend (an event)",
+          "note": "Not 'to assist' (that's 'aider'): assister à une réunion means being present at it. Don't forget the 'à'. Participer à (to take part in) is close.",
+          "ex": "Demain, nous assistons à une réunion importante.",
+          "exEn": "Tomorrow we're attending an important meeting.",
+          "diff": "hard",
+          "blank": "assistons",
+          "alts": [
+            "assistons",
+            "participons"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.6",
+          "fr": "rester",
+          "en": "to stay",
+          "note": "Not 'to rest' (that's 'se reposer'): rester means to remain somewhere, and it takes être in the passé composé.",
+          "ex": "Nous sommes restés trois jours à Paris.",
+          "exEn": "We stayed in Paris for three days.",
+          "diff": "okay",
+          "blank": "restés",
+          "alts": [
+            "restés"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.7",
+          "fr": "la location",
+          "en": "renting, rental",
+          "note": "Not a 'location' (that's 'un endroit' or 'un lieu'): la location is the act of renting a flat, a car or a bike.",
+          "ex": "La location d'une voiture coûte cher en été.",
+          "exEn": "Renting a car is expensive in summer.",
+          "diff": "hard",
+          "blank": "location",
+          "alts": [
+            "location"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.8",
+          "fr": "la déception",
+          "en": "disappointment",
+          "note": "Not 'deception' (that's 'la tromperie'): une déception is the feeling when something is not as good as you hoped; the verb is 'décevoir'.",
+          "ex": "Ce film a été une grosse déception.",
+          "exEn": "That film was a big disappointment.",
+          "diff": "okay",
+          "blank": "déception",
+          "alts": [
+            "déception"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.9",
+          "fr": "la journée",
+          "en": "day (the whole day, as time you live through)",
+          "note": "Not a 'journey' (that's 'un voyage' or 'un trajet'): une journée is a day seen from morning to evening, as in 'Bonne journée !'.",
+          "ex": "J'ai passé une très bonne journée.",
+          "exEn": "I had a really good day.",
+          "diff": "easy",
+          "blank": "journée",
+          "alts": [
+            "journée"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.10",
+          "fr": "le collège",
+          "en": "secondary school (ages 11 to 15)",
+          "note": "Not 'college' or university (that's 'l'université' or 'la fac'): in France the collège comes before the lycée.",
+          "ex": "Mon fils entre au collège en septembre.",
+          "exEn": "My son starts secondary school in September.",
+          "diff": "okay",
+          "blank": "collège",
+          "alts": [
+            "collège"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.11",
+          "fr": "blesser",
+          "en": "to injure, to hurt",
+          "note": "Not 'to bless' (that's 'bénir'): se blesser means to injure yourself (se faire mal is the everyday 'to hurt yourself'), and blesser can also mean to hurt someone's feelings.",
+          "ex": "Il s'est blessé au genou en jouant au foot.",
+          "exEn": "He injured his knee playing football.",
+          "diff": "hard",
+          "blank": "blessé",
+          "alts": [
+            "blessé",
+            "fait mal"
+          ],
+          "testable": true
+        },
+        {
+          "id": "false-friends.12",
+          "fr": "la chance",
+          "en": "luck",
+          "note": "Usually 'luck': avoir de la chance means to be lucky, and 'Bonne chance !' means 'Good luck!'. Une chance can still mean 'a chance' (ta dernière chance, une chance sur deux), but an opportunity is more often 'une occasion'.",
+          "ex": "On a eu de la chance, il a fait beau tout le week-end.",
+          "exEn": "We were lucky, the weather was nice all weekend.",
+          "diff": "okay",
+          "blank": "chance",
+          "alts": [
+            "chance"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "leaving-verbs",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "English 'to leave' has five common French equivalents. Partir = to leave, go away, set off, with no direct object (je pars ; partir de Lyon ; partir en vacances). Quitter = to leave a place or a person, always with a direct object (quitter la maison, quitter son copain), apart from the phone phrase 'Ne quittez pas'. Sortir = to go out, to get out of somewhere (sortir ce soir, sortir de la pièce). Laisser = to leave something or someone somewhere, behind you (laisser ses clés sur la table, laisser un message). S'en aller = to go away, be off (je m'en vais). In the passé composé, partir and sortir take être (elle est partie, ils sont sortis), while quitter and laisser take avoir (elle a quitté Paris). Exception: sortir with a direct object means 'to take out' and takes avoir (j'ai sorti la poubelle).",
+        "examples": [
+          {
+            "fr": "Elle est partie à huit heures.",
+            "en": "She left at eight.",
+            "note": "Partir has no object here and takes être: partie agrees with elle."
+          },
+          {
+            "fr": "Elle a quitté Paris en 2020.",
+            "en": "She left Paris in 2020.",
+            "note": "Quitter needs a direct object (Paris) and takes avoir."
+          },
+          {
+            "fr": "Il a laissé son sac dans la voiture.",
+            "en": "He left his bag in the car.",
+            "note": "Laisser = leave something behind somewhere."
+          },
+          {
+            "fr": "Nous sommes sortis du cinéma à minuit.",
+            "en": "We came out of the cinema at midnight.",
+            "note": "Sortir de = get out of a place, with être."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Je quitte.",
+            "en": "(wrong) I'm leaving.",
+            "note": "Quitter needs an object: say 'Je pars' or 'Je quitte le bureau'."
+          },
+          {
+            "fr": "Je pars de chez moi à sept heures.",
+            "en": "I leave home at seven.",
+            "note": "Partir needs 'de' before the place; 'Je quitte la maison' says much the same with a direct object."
+          },
+          {
+            "fr": "J'ai sorti la poubelle.",
+            "en": "I took the bin out.",
+            "note": "With a direct object, sortir means 'take out' and switches to avoir."
+          }
+        ],
+        "commonMistake": "English speakers use quitter without an object ('je quitte' for 'I'm leaving') or partir with a direct object ('je pars Paris'); say 'je pars', 'je pars de Paris' or 'je quitte Paris'."
+      },
+      "probes": [
+        {
+          "id": "leaving-verbs.p1",
+          "fr": "Je ___ Paris demain matin. (I'm leaving Paris)",
+          "en": "quitte",
+          "ask": "Which verb completes the sentence?",
+          "ex": "Je quitte Paris demain matin.",
+          "exEn": "I'm leaving Paris tomorrow morning.",
+          "options": [
+            "pars",
+            "sors",
+            "laisse"
+          ]
+        },
+        {
+          "id": "leaving-verbs.p2",
+          "fr": "Elle est ___ sans dire au revoir. (she left)",
+          "en": "partie",
+          "ask": "Which form completes the sentence?",
+          "ex": "Elle est partie sans dire au revoir.",
+          "exEn": "She left without saying goodbye.",
+          "options": [
+            "quittée",
+            "laissée",
+            "partir"
+          ]
+        },
+        {
+          "id": "leaving-verbs.p3",
+          "fr": "J'ai ___ mon parapluie au restaurant. (I left it behind)",
+          "en": "laissé",
+          "ask": "Which verb completes the sentence?",
+          "ex": "J'ai laissé mon parapluie au restaurant.",
+          "exEn": "I left my umbrella at the restaurant.",
+          "options": [
+            "quitté",
+            "parti",
+            "allé"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "leaving-verbs.1",
+          "fr": "partir en vacances",
+          "en": "to go on holiday",
+          "note": "Partir is the verb for setting off on a trip; no direct object follows it.",
+          "ex": "Nous partons en vacances samedi.",
+          "exEn": "We're off on holiday on Saturday.",
+          "diff": "easy",
+          "blank": "partons",
+          "alts": [
+            "partons"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.2",
+          "fr": "je pars à Rome",
+          "en": "I'm leaving for Rome",
+          "note": "Partir à / pour + a place = to leave for it; the -t- of partir drops in je pars and tu pars.",
+          "ex": "Demain, je pars à Rome pour le travail.",
+          "exEn": "Tomorrow I'm leaving for Rome for work.",
+          "diff": "easy",
+          "blank": "pars",
+          "alts": [
+            "pars"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.3",
+          "fr": "partir de",
+          "en": "to set off from (a town, a station)",
+          "note": "Partir needs 'de' before the place you leave; with a direct object you need quitter instead.",
+          "ex": "Le train part de Lyon à huit heures.",
+          "exEn": "The train leaves Lyon at eight.",
+          "diff": "okay",
+          "blank": "part",
+          "alts": [
+            "part"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.4",
+          "fr": "quitter la maison",
+          "en": "to leave the house",
+          "note": "Quitter always takes a direct object: the place you leave comes straight after it, with no 'de'.",
+          "ex": "Je quitte la maison tous les matins à sept heures et demie.",
+          "exEn": "I leave the house at half past seven every morning.",
+          "diff": "okay",
+          "blank": "quitte",
+          "alts": [
+            "quitte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.5",
+          "fr": "quitter quelqu'un",
+          "en": "to leave someone, to break up with",
+          "note": "Quitter + a person means ending the relationship; it takes avoir in the passé composé. Laisser son copain would mean leaving him somewhere, not breaking up.",
+          "ex": "Elle a quitté son copain après trois ans.",
+          "exEn": "She left her boyfriend after three years.",
+          "diff": "okay",
+          "blank": "quitté",
+          "alts": [
+            "quitté"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.6",
+          "fr": "Ne quittez pas.",
+          "en": "Hold the line.",
+          "note": "A fixed phone phrase: literally 'don't leave', it asks the caller to wait. 'Ne raccrochez pas' (don't hang up) is also said.",
+          "ex": "Ne quittez pas, je vous passe le directeur.",
+          "exEn": "Hold the line, I'll put you through to the manager.",
+          "diff": "hard",
+          "blank": "quittez",
+          "alts": [
+            "quittez",
+            "raccrochez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.7",
+          "fr": "sortir ce soir",
+          "en": "to go out tonight",
+          "note": "Sortir alone means going out for fun (cinema, bar, friends); it takes être in the passé composé.",
+          "ex": "On sort ce soir ? Il y a un concert.",
+          "exEn": "Shall we go out tonight? There's a concert.",
+          "diff": "easy",
+          "blank": "sort",
+          "alts": [
+            "sort"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.8",
+          "fr": "sortir de la pièce",
+          "en": "to walk out of the room",
+          "note": "Sortir de + place = to get out of it; with être, the participle agrees: elle est sortie.",
+          "ex": "Elle est sortie de la pièce sans rien dire.",
+          "exEn": "She walked out of the room without a word.",
+          "diff": "okay",
+          "blank": "sortie",
+          "alts": [
+            "sortie"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.9",
+          "fr": "sortir les poubelles",
+          "en": "to take the bins out",
+          "note": "With a direct object, sortir means 'take out' and its passé composé uses avoir, not être.",
+          "ex": "Tu as sorti les poubelles ?",
+          "exEn": "Did you take the bins out?",
+          "diff": "hard",
+          "blank": "sorti",
+          "alts": [
+            "sorti",
+            "descendu"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.10",
+          "fr": "laisser la voiture",
+          "en": "to leave the car somewhere",
+          "note": "Laisser = leave something in a place; it takes avoir: j'ai laissé.",
+          "ex": "J'ai laissé la voiture devant la gare.",
+          "exEn": "I left the car outside the station.",
+          "diff": "easy",
+          "blank": "laissé",
+          "alts": [
+            "laissé"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.11",
+          "fr": "laisser un message",
+          "en": "to leave a message",
+          "note": "Laisser is the verb for leaving a note, a message or a tip for someone.",
+          "ex": "Vous pouvez laisser un message après le bip.",
+          "exEn": "You can leave a message after the beep.",
+          "diff": "easy",
+          "blank": "laisser",
+          "alts": [
+            "laisser"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.12",
+          "fr": "laisser tranquille",
+          "en": "to leave alone",
+          "note": "Laisser quelqu'un tranquille = stop bothering someone; laisser can also mean 'to let' (laisse-moi parler).",
+          "ex": "Tu peux laisser ton frère tranquille ?",
+          "exEn": "Can you leave your brother alone?",
+          "diff": "okay",
+          "blank": "laisser",
+          "alts": [
+            "laisser"
+          ],
+          "testable": true
+        },
+        {
+          "id": "leaving-verbs.13",
+          "fr": "je m'en vais",
+          "en": "I'm off, I'm going (away)",
+          "note": "S'en aller = to go away; it is a little more spoken than partir, and 'Va-t'en !' means 'Go away!'.",
+          "ex": "Il est tard, je m'en vais.",
+          "exEn": "It's late, I'm off.",
+          "diff": "hard",
+          "blank": "m'en vais",
+          "alts": [
+            "m'en vais",
+            "pars"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "bringing-taking-verbs",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "French asks two questions where English just says 'bring' or 'take'. First: a thing, or a person or animal? Verbs in -porter (from porter, to carry) are for things; verbs in -mener (from mener, to lead) are for people and animals, who move on their own. Second: which direction? A- = bring here, to where you or the listener will be (apporter un gâteau, amener un ami); em- = take away with you (emporter un parapluie, emmener les enfants au parc); re- = back (rapporter un livre, ramener quelqu'un chez lui). All six take a direct object and use avoir in the passé composé (j'ai emmené, nous avons apporté). In everyday speech many people also use amener and ramener for things (j'amène le dessert, j'ai ramené des souvenirs); it is very common, but apporter and rapporter remain the standard choice, especially in writing, and they are the forms this course expects for things.",
+        "examples": [
+          {
+            "fr": "J'apporte une bouteille de vin.",
+            "en": "I'm bringing a bottle of wine.",
+            "note": "A thing, brought to where the party is: apporter."
+          },
+          {
+            "fr": "Je peux amener mon copain ?",
+            "en": "Can I bring my boyfriend?",
+            "note": "A person, brought to where the host is: amener."
+          },
+          {
+            "fr": "N'oublie pas d'emporter ton passeport.",
+            "en": "Don't forget to take your passport.",
+            "note": "A thing you take with you as you go: emporter."
+          },
+          {
+            "fr": "Il a emmené sa fille au zoo.",
+            "en": "He took his daughter to the zoo.",
+            "note": "A person taken somewhere; avoir in the passé composé."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "J'amène des fleurs.",
+            "en": "I'm bringing flowers. (casual)",
+            "note": "Very common in speech; the standard form, and the one this course expects, is 'J'apporte des fleurs'."
+          },
+          {
+            "fr": "Elle est emmenée les enfants.",
+            "en": "(wrong) She took the children.",
+            "note": "These verbs take avoir: 'Elle a emmené les enfants'."
+          },
+          {
+            "fr": "J'ai rapporté le livre à la bibliothèque.",
+            "en": "I took the book back to the library.",
+            "note": "Re- adds 'back'; rapporter for a thing, ramener for a person."
+          }
+        ],
+        "commonMistake": "English speakers use prendre for every 'take' and apporter for every 'bring'; for a person you need amener / emmener, and for something you take with you, emporter."
+      },
+      "probes": [
+        {
+          "id": "bringing-taking-verbs.p1",
+          "fr": "Tu peux ___ ta sœur chez moi samedi ? (bring)",
+          "en": "amener",
+          "ask": "Which verb completes the sentence?",
+          "ex": "Tu peux amener ta sœur chez moi samedi ?",
+          "exEn": "Can you bring your sister to my place on Saturday?",
+          "options": [
+            "apporter",
+            "emporter",
+            "rapporter"
+          ]
+        },
+        {
+          "id": "bringing-taking-verbs.p2",
+          "fr": "J'emporte mon ordinateur.",
+          "en": "I'm taking my computer with me.",
+          "ex": "Je travaille dans le train, alors j'emporte mon ordinateur.",
+          "exEn": "I work on the train, so I'm taking my computer with me.",
+          "options": [
+            "I'm bringing my computer back.",
+            "I'm lending my computer.",
+            "I'm leaving my computer at home."
+          ]
+        },
+        {
+          "id": "bringing-taking-verbs.p3",
+          "fr": "Hier, nous ___ les enfants à la plage. (emmener)",
+          "en": "avons emmené",
+          "ask": "Which form completes the sentence?",
+          "ex": "Hier, nous avons emmené les enfants à la plage.",
+          "exEn": "Yesterday we took the children to the beach.",
+          "options": [
+            "sommes emmenés",
+            "sommes emmené",
+            "avons emmenée"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "bringing-taking-verbs.1",
+          "fr": "apporter le dessert",
+          "en": "to bring the dessert",
+          "note": "A thing brought to where the others are: apporter. You will also hear 'j'amène le dessert' in casual speech, but this course expects apporter for things.",
+          "ex": "Ce soir, c'est moi qui apporte le dessert.",
+          "exEn": "Tonight I'm the one bringing dessert.",
+          "diff": "easy",
+          "blank": "apporte",
+          "alts": [
+            "apporte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.2",
+          "fr": "j'ai apporté",
+          "en": "I brought (a thing)",
+          "note": "Apporter takes avoir in the passé composé; the thing follows directly.",
+          "ex": "J'ai apporté des fleurs pour ta mère.",
+          "exEn": "I brought some flowers for your mum.",
+          "diff": "easy",
+          "blank": "apporté",
+          "alts": [
+            "apporté"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.3",
+          "fr": "amener un ami",
+          "en": "to bring a friend along",
+          "note": "A person brought to where the listener will be: amener. Emmener (taking the friend along with you) is also heard here; mener (to lead) is for people and animals.",
+          "ex": "Je peux amener un ami à ta fête ?",
+          "exEn": "Can I bring a friend to your party?",
+          "diff": "okay",
+          "blank": "amener",
+          "alts": [
+            "amener",
+            "emmener"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.4",
+          "fr": "Qu'est-ce qui vous amène ?",
+          "en": "What brings you here?",
+          "note": "A polite set phrase from a doctor, shopkeeper or official, asking why you came.",
+          "ex": "Bonjour, qu'est-ce qui vous amène aujourd'hui ?",
+          "exEn": "Hello, what brings you here today?",
+          "diff": "hard",
+          "blank": "amène",
+          "alts": [
+            "amène"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.5",
+          "fr": "emporter un parapluie",
+          "en": "to take an umbrella (with you)",
+          "note": "A thing you carry away with you as you leave: emporter. Prendre also works in everyday speech.",
+          "ex": "Il va pleuvoir, emporte un parapluie.",
+          "exEn": "It's going to rain, take an umbrella.",
+          "diff": "okay",
+          "blank": "emporte",
+          "alts": [
+            "emporte",
+            "prends"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.6",
+          "fr": "une pizza à emporter",
+          "en": "a takeaway pizza",
+          "note": "'À emporter' marks food you take away rather than eat in the restaurant ('sur place').",
+          "ex": "Je voudrais une pizza à emporter, s'il vous plaît.",
+          "exEn": "I'd like a pizza to take away, please.",
+          "diff": "easy",
+          "blank": "emporter",
+          "alts": [
+            "emporter"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.7",
+          "fr": "emmener quelqu'un au restaurant",
+          "en": "to take someone out to a restaurant",
+          "note": "A person you take with you somewhere: emmener. Note the accent: j'emmène, nous emmenons.",
+          "ex": "Ce week-end, on emmène ma mère au restaurant.",
+          "exEn": "This weekend we're taking my mother out for a meal.",
+          "diff": "okay",
+          "blank": "emmène",
+          "alts": [
+            "emmène",
+            "invite"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.8",
+          "fr": "elle a emmené",
+          "en": "she took (someone) with her",
+          "note": "Emmener takes avoir in the passé composé, even though the person or animal moves too.",
+          "ex": "Quand elle a déménagé, elle a emmené son chat avec elle.",
+          "exEn": "When she moved house, she took her cat with her.",
+          "diff": "okay",
+          "blank": "emmené",
+          "alts": [
+            "emmené"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.9",
+          "fr": "emmener le chien",
+          "en": "to take the dog along",
+          "note": "Animals walk on their own, so they take the -mener verbs, like people.",
+          "ex": "On emmène le chien en vacances avec nous.",
+          "exEn": "We're taking the dog on holiday with us.",
+          "diff": "okay",
+          "blank": "emmène",
+          "alts": [
+            "emmène"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.10",
+          "fr": "ramener quelqu'un",
+          "en": "to take someone back (home)",
+          "note": "Re- + amener: bring or take a person back. Raccompagner (to see someone home) and déposer (to drop off) also work here.",
+          "ex": "Tu peux me ramener chez moi après la fête ?",
+          "exEn": "Can you take me home after the party?",
+          "diff": "hard",
+          "blank": "ramener",
+          "alts": [
+            "ramener",
+            "raccompagner",
+            "déposer"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.11",
+          "fr": "rapporter un livre",
+          "en": "to return a borrowed thing",
+          "note": "Re- + apporter: take a thing back where it belongs. Rendre (to give back) also works; ramener is common in speech, but this course expects rapporter for things.",
+          "ex": "Je dois rapporter ces livres à la bibliothèque.",
+          "exEn": "I have to take these books back to the library.",
+          "diff": "okay",
+          "blank": "rapporter",
+          "alts": [
+            "rapporter",
+            "rendre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "bringing-taking-verbs.12",
+          "fr": "rapporter un souvenir",
+          "en": "to bring a thing back from a trip",
+          "note": "Rapporter is the standard verb; in conversation you will often hear 'j'ai ramené des souvenirs', but this course expects rapporter for things.",
+          "ex": "J'ai rapporté des chocolats de Belgique.",
+          "exEn": "I brought back some chocolates from Belgium.",
+          "diff": "hard",
+          "blank": "rapporté",
+          "alts": [
+            "rapporté"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

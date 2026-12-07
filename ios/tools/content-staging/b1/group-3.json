@@ -1,0 +1,1291 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "plus-que-parfait",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The plus-que-parfait is the 'had done' tense: it puts one past action before another past moment. Build it exactly like the passé composé, but with avoir or être in the imparfait: j'avais mangé (I had eaten), elle était partie (she had left). The verbs that take être in the passé composé (aller, venir, partir, arriver, rester, tomber... and all reflexive verbs) take être here too, and their participle still agrees with the subject: elles étaient arrivées, il s'était levé. Words like déjà, jamais, avant and parce que often go with it. French is stricter than English: where English often drops 'had' (I lost the book you lent me), French keeps the earlier action in the plus-que-parfait (le livre que tu m'avais prêté).",
+        "examples": [
+          {
+            "fr": "Quand il est arrivé, j'avais déjà mangé.",
+            "en": "When he arrived, I had already eaten.",
+            "note": "Two past moments: the eating came first, so it takes avais + participle."
+          },
+          {
+            "fr": "J'ai perdu le livre que tu m'avais prêté.",
+            "en": "I lost the book you lent me.",
+            "note": "English can say 'lent', but the lending happened before the losing, so French uses the plus-que-parfait."
+          },
+          {
+            "fr": "Nous étions rentrés avant minuit.",
+            "en": "We had come home before midnight.",
+            "note": "Rentrer takes être, so the plus-que-parfait uses étions, and the participle agrees: rentrés."
+          },
+          {
+            "fr": "Il était fatigué parce qu'il s'était couché tard.",
+            "en": "He was tired because he had gone to bed late.",
+            "note": "Reflexive verbs use être: il s'était couché."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quand il est arrivé, j'ai mangé.",
+            "en": "When he arrived, I ate.",
+            "note": "Passé composé: first he arrived, then I ate. The order of events changes."
+          },
+          {
+            "fr": "Quand il est arrivé, je mangeais.",
+            "en": "When he arrived, I was eating.",
+            "note": "Imparfait: the meal was in progress when he came in."
+          },
+          {
+            "fr": "Elle avait parti.",
+            "en": "(wrong) She had left.",
+            "note": "Partir takes être, in this tense too: elle était partie."
+          }
+        ],
+        "commonMistake": "English speakers often use the passé composé for the earlier action because English drops 'had', or use avoir with être verbs (il avait parti instead of il était parti)."
+      },
+      "probes": [
+        {
+          "id": "plus-que-parfait.p1",
+          "fr": "Il était fatigué parce qu'il ___ (travailler) toute la nuit.",
+          "en": "avait travaillé",
+          "ex": "Il était fatigué parce qu'il avait travaillé toute la nuit.",
+          "exEn": "He was tired because he had worked all night.",
+          "options": [
+            "était travaillé",
+            "aura travaillé",
+            "travaillera"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "plus-que-parfait.p2",
+          "fr": "Elle était déjà partie.",
+          "en": "She had already left.",
+          "ex": "Quand je suis arrivé, elle était déjà partie.",
+          "exEn": "When I arrived, she had already left.",
+          "options": [
+            "She was already leaving.",
+            "She will already have left.",
+            "She has just left."
+          ]
+        },
+        {
+          "id": "plus-que-parfait.p3",
+          "fr": "Quand je suis rentré, ma sœur ___ déjà partie.",
+          "en": "était",
+          "ex": "Quand je suis rentré, ma sœur était déjà partie.",
+          "exEn": "When I got home, my sister had already left.",
+          "options": [
+            "avait",
+            "est",
+            "a"
+          ],
+          "ask": "Which auxiliary completes the sentence?"
+        }
+      ],
+      "items": [
+        {
+          "id": "plus-que-parfait.1",
+          "fr": "il avait déjà mangé",
+          "en": "he had already eaten",
+          "note": "Avait is avoir in the imparfait; with the participle it places the meal before another past moment.",
+          "ex": "Quand je suis arrivé, il avait déjà mangé.",
+          "exEn": "When I arrived, he had already eaten.",
+          "diff": "easy",
+          "blank": "avait",
+          "alts": [
+            "avait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.2",
+          "fr": "ma mère était sortie",
+          "en": "my mother had gone out",
+          "note": "Sortir takes être, so the plus-que-parfait uses était, and the participle agrees with a woman: sortie.",
+          "ex": "Quand j'ai téléphoné, ma mère était sortie.",
+          "exEn": "When I phoned, my mother had gone out.",
+          "diff": "okay",
+          "blank": "était",
+          "alts": [
+            "était"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.3",
+          "fr": "j'avais oublié",
+          "en": "I had forgotten",
+          "note": "With je, avais becomes j'avais. The forgetting came before the moment of not getting in.",
+          "ex": "Je n'ai pas pu entrer : j'avais oublié mes clés.",
+          "exEn": "I couldn't get in; I had forgotten my keys.",
+          "diff": "easy",
+          "blank": "j'avais",
+          "alts": [
+            "j'avais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.4",
+          "fr": "nous avions réservé",
+          "en": "we had booked",
+          "note": "Nous avions: the imparfait of avoir for nous, plus the participle réservé.",
+          "ex": "Heureusement, nous avions réservé une table.",
+          "exEn": "Luckily, we had booked a table.",
+          "diff": "okay",
+          "blank": "avions",
+          "alts": [
+            "avions"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.5",
+          "fr": "tu avais promis",
+          "en": "you had promised (informal)",
+          "note": "Tu avais + participle. Useful for reminding someone of something they said earlier.",
+          "ex": "Mais tu avais promis de venir !",
+          "exEn": "But you had promised to come!",
+          "diff": "okay",
+          "blank": "avais",
+          "alts": [
+            "avais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.6",
+          "fr": "les invités étaient arrivés",
+          "en": "the guests had arrived",
+          "note": "Arriver takes être; with a plural subject the participle takes -s: arrivés.",
+          "ex": "Les invités étaient arrivés avant nous.",
+          "exEn": "The guests had got there before us.",
+          "diff": "okay",
+          "blank": "étaient",
+          "alts": [
+            "étaient"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.7",
+          "fr": "je n'avais jamais vu",
+          "en": "I had never seen",
+          "note": "The negation wraps around the auxiliary: je n'avais jamais vu, just as in je n'ai jamais vu.",
+          "ex": "Avant ce voyage, je n'avais jamais vu la mer.",
+          "exEn": "Before that trip, I had never seen the sea.",
+          "diff": "hard",
+          "blank": "n'avais",
+          "alts": [
+            "n'avais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.8",
+          "fr": "elle s'était trompée",
+          "en": "she had got it wrong",
+          "note": "Reflexive verbs take être; se tromper de jour means to get the day wrong. The participle agrees: trompée.",
+          "ex": "Elle est venue lundi, mais elle s'était trompée de jour.",
+          "exEn": "She came on Monday, but she had got the wrong day.",
+          "diff": "hard",
+          "blank": "s'était",
+          "alts": [
+            "s'était"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.9",
+          "fr": "on avait fini",
+          "en": "we had finished",
+          "note": "On takes the il form: on avait. With à midi, déjà marks what was done before that time.",
+          "ex": "À midi, on avait déjà fini le travail.",
+          "exEn": "By noon, we had already finished the work.",
+          "diff": "okay",
+          "blank": "avait",
+          "alts": [
+            "avait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.10",
+          "fr": "il avait plu",
+          "en": "it had rained",
+          "note": "Pleuvoir uses avoir: il a plu, il avait plu. The rain came before the moment described.",
+          "ex": "La route était mouillée : il avait plu pendant la nuit.",
+          "exEn": "The road was wet; it had rained during the night.",
+          "diff": "okay",
+          "blank": "plu",
+          "alts": [
+            "plu"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.11",
+          "fr": "vous aviez lu",
+          "en": "you had read (formal or plural)",
+          "note": "Vous aviez + participle. Lu is the past participle of lire.",
+          "ex": "Vous aviez déjà lu ce livre ?",
+          "exEn": "Had you already read this book?",
+          "diff": "okay",
+          "blank": "aviez",
+          "alts": [
+            "aviez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "plus-que-parfait.12",
+          "fr": "mes parents avaient vendu",
+          "en": "my parents had sold",
+          "note": "Ils/elles form: avaient. Avant ma naissance shows the sale came first.",
+          "ex": "Mes parents avaient vendu la maison avant ma naissance.",
+          "exEn": "My parents had sold the house before I was born.",
+          "diff": "hard",
+          "blank": "avaient",
+          "alts": [
+            "avaient"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "past-participle-agreement",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A past participle sometimes takes -e (feminine), -s (plural) or -es (feminine plural). Three cases. 1) With être, it agrees with the subject: elle est partie, ils sont venus. 2) With reflexive verbs (also être) it agrees with the subject too: elle s'est levée, nous nous sommes amusés; but not when a direct object follows the verb: elle s'est lavé les mains. 3) With avoir it NEVER agrees with the subject (elle a mangé), but it agrees with a direct object placed BEFORE the verb: a pronoun (je les ai vues), or que in a relative clause (la lettre que j'ai écrite). If the object comes after the verb, there is no agreement: j'ai écrit une lettre. There is no agreement with en or with indirect objects like lui and leur either. Most of the time you cannot hear it (vu, vue, vus, vues all sound the same), but you can when the participle ends in a consonant: écrit/écrite, pris/prise, fait/faite, mis/mise, ouvert/ouverte. Then the final consonant is pronounced.",
+        "examples": [
+          {
+            "fr": "Elle est partie à huit heures.",
+            "en": "She left at eight o'clock.",
+            "note": "Être verb: partie agrees with elle. The -e is silent."
+          },
+          {
+            "fr": "Ma sœur s'est réveillée tard.",
+            "en": "My sister woke up late.",
+            "note": "Reflexive verb: réveillée agrees with ma sœur."
+          },
+          {
+            "fr": "Voici la lettre que j'ai écrite.",
+            "en": "Here is the letter I wrote.",
+            "note": "Que stands for la lettre and comes before the verb, so écrite agrees, and you hear the t."
+          },
+          {
+            "fr": "Tes lunettes ? Je les ai mises dans ton sac.",
+            "en": "Your glasses? I put them in your bag.",
+            "note": "Les means les lunettes (feminine plural), placed before ai, so mis becomes mises, with an audible z sound."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "J'ai écrit une lettre.",
+            "en": "I wrote a letter.",
+            "note": "The object comes after the verb, so écrit stays as it is."
+          },
+          {
+            "fr": "Elle a mangé.",
+            "en": "She ate.",
+            "note": "With avoir, the participle never agrees with the subject, even a feminine one."
+          },
+          {
+            "fr": "La lettre que j'ai écrit.",
+            "en": "(wrong) The letter I wrote.",
+            "note": "Que (la lettre) comes before the verb, so standard French needs écrite."
+          }
+        ],
+        "commonMistake": "English speakers make avoir agree with the subject (elle a mangée) or forget the agreement when the object comes first (la lettre que j'ai écrit)."
+      },
+      "probes": [
+        {
+          "id": "past-participle-agreement.p1",
+          "fr": "Les clés ? Je les ai ___ (prendre).",
+          "en": "prises",
+          "ex": "Les clés ? Je les ai prises.",
+          "exEn": "The keys? I took them.",
+          "options": [
+            "pris",
+            "prise",
+            "prendre"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "past-participle-agreement.p2",
+          "fr": "Elle a ___ (écrire) une lettre à son père.",
+          "en": "écrit",
+          "ex": "Elle a écrit une lettre à son père.",
+          "exEn": "She wrote a letter to her father.",
+          "options": [
+            "écrite",
+            "écrits",
+            "écrites"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "past-participle-agreement.p3",
+          "fr": "Ma sœur est ___ (partir) hier.",
+          "en": "partie",
+          "ex": "Ma sœur est partie hier.",
+          "exEn": "My sister left yesterday.",
+          "options": [
+            "parti",
+            "partis",
+            "parties"
+          ],
+          "ask": "Which form completes the sentence?"
+        }
+      ],
+      "items": [
+        {
+          "id": "past-participle-agreement.1",
+          "fr": "la lettre que j'ai écrite",
+          "en": "the letter I wrote",
+          "note": "Que stands for la lettre and comes before the verb, so the participle agrees: écrite, with the t pronounced.",
+          "ex": "Tu as lu la lettre que j'ai écrite ?",
+          "exEn": "Did you read the letter I wrote?",
+          "diff": "okay",
+          "blank": "écrite",
+          "alts": [
+            "écrite"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.2",
+          "fr": "je les ai vues",
+          "en": "I saw them (feminine)",
+          "note": "Les stands for tes sœurs, a feminine plural placed before ai, so vu becomes vues. You cannot hear the difference.",
+          "ex": "Tes sœurs ? Je les ai vues ce matin.",
+          "exEn": "Your sisters? I saw them this morning.",
+          "diff": "okay",
+          "blank": "vues",
+          "alts": [
+            "vues"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.3",
+          "fr": "je l'ai prise",
+          "en": "I took it (feminine)",
+          "note": "L' stands for la voiture, placed before the verb, so pris becomes prise and the s is now pronounced like a z.",
+          "ex": "Ta voiture ? Je l'ai prise pour aller au travail.",
+          "exEn": "Your car? I took it to go to work.",
+          "diff": "hard",
+          "blank": "prise",
+          "alts": [
+            "prise"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.4",
+          "fr": "elle s'est levée",
+          "en": "she got up",
+          "note": "Reflexive verbs use être and agree with the subject: levée.",
+          "ex": "Ce matin, elle s'est levée à six heures.",
+          "exEn": "This morning, she got up at six.",
+          "diff": "easy",
+          "blank": "levée",
+          "alts": [
+            "levée"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.5",
+          "fr": "mes cousines sont venues",
+          "en": "my (female) cousins came",
+          "note": "Être verb with a feminine plural subject: venu + es.",
+          "ex": "Mes cousines sont venues dimanche.",
+          "exEn": "My (female) cousins came over on Sunday.",
+          "diff": "easy",
+          "blank": "venues",
+          "alts": [
+            "venues"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.6",
+          "fr": "la robe que tu as mise",
+          "en": "the dress you wore",
+          "note": "Mettre gives mis; que (la robe) comes first, so mise, with a z sound.",
+          "ex": "J'aime beaucoup la robe que tu as mise hier.",
+          "exEn": "I really like the dress you wore yesterday.",
+          "diff": "hard",
+          "blank": "mise",
+          "alts": [
+            "mise"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.7",
+          "fr": "les photos que j'ai prises",
+          "en": "the photos I took",
+          "note": "Que stands for les photos (feminine plural) before the verb: prises.",
+          "ex": "Regarde les photos que j'ai prises en Italie.",
+          "exEn": "Look at the pictures I took in Italy.",
+          "diff": "okay",
+          "blank": "prises",
+          "alts": [
+            "prises"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.8",
+          "fr": "la soupe que tu as faite",
+          "en": "the soup you made",
+          "note": "Fait becomes faite because que (la soupe) comes first; the t is pronounced.",
+          "ex": "Elle est délicieuse, la soupe que tu as faite !",
+          "exEn": "The soup you made is delicious!",
+          "diff": "hard",
+          "blank": "faite",
+          "alts": [
+            "faite"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.9",
+          "fr": "elle a écrit",
+          "en": "she wrote",
+          "note": "Avoir and an object after the verb: no agreement, even with a feminine subject.",
+          "ex": "Hier, elle a écrit une longue lettre à sa mère.",
+          "exEn": "Yesterday, she wrote a long letter to her mother.",
+          "diff": "okay",
+          "blank": "écrit",
+          "alts": [
+            "écrit"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.10",
+          "fr": "qui l'a ouverte ?",
+          "en": "who opened it?",
+          "note": "L' stands for la porte before the verb, so ouvert becomes ouverte and the t is heard.",
+          "ex": "La porte était fermée. Qui l'a ouverte ?",
+          "exEn": "The door was shut. Who opened it?",
+          "diff": "hard",
+          "blank": "ouverte",
+          "alts": [
+            "ouverte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.11",
+          "fr": "je les ai achetées",
+          "en": "I bought them (feminine)",
+          "note": "Les stands for ces chaussures (feminine plural) before ai: achetées. The ending is silent.",
+          "ex": "Ces chaussures ? Je les ai achetées en solde.",
+          "exEn": "These shoes? I bought them on sale.",
+          "diff": "okay",
+          "blank": "achetées",
+          "alts": [
+            "achetées"
+          ],
+          "testable": true
+        },
+        {
+          "id": "past-participle-agreement.12",
+          "fr": "nous nous sommes amusés",
+          "en": "we had fun",
+          "note": "Reflexive verb: the participle agrees with nous. Use amusées if everyone is female.",
+          "ex": "Merci pour la soirée, nous nous sommes bien amusés !",
+          "exEn": "Thanks for the evening, we had a great time!",
+          "diff": "okay",
+          "blank": "amusés",
+          "alts": [
+            "amusés",
+            "amusées"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "conditionnel-present",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The conditional means 'would'. Take the future stem (usually the infinitive, minus the final e for -re verbs) and add the imparfait endings -ais, -ais, -ait, -ions, -iez, -aient: parler gives je parlerais, nous parlerions. The irregular stems are the same as in the future: être → ser- (je serais), avoir → aur- (j'aurais), aller → ir- (j'irais), faire → fer- (je ferais), pouvoir → pourr-, vouloir → voudr-, devoir → devr-, venir → viendr-, falloir → faudr- (il faudrait). Use it to be polite (je voudrais, tu pourrais m'aider ?), to express wishes (j'aimerais partir), to give advice (tu devrais, à ta place je...), and to imagine things that aren't real. Careful: je parlerai (future) and je parlerais (conditional) sound almost the same; only the written s tells them apart.",
+        "examples": [
+          {
+            "fr": "Je voudrais un café, s'il vous plaît.",
+            "en": "I'd like a coffee, please.",
+            "note": "Vouloir in the conditional softens a request; it is the normal way to order."
+          },
+          {
+            "fr": "J'aimerais vivre à la campagne.",
+            "en": "I'd like to live in the countryside.",
+            "note": "Aimer in the conditional expresses a wish."
+          },
+          {
+            "fr": "Tu devrais dormir un peu.",
+            "en": "You should get some sleep.",
+            "note": "Devoir in the conditional gives advice: should."
+          },
+          {
+            "fr": "On pourrait se voir demain ?",
+            "en": "Could we meet tomorrow?",
+            "note": "Pouvoir in the conditional makes a gentle suggestion."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Je veux un café.",
+            "en": "I want a coffee.",
+            "note": "The present is blunt; to a waiter or stranger, je voudrais sounds more polite."
+          },
+          {
+            "fr": "Je parlerai au directeur.",
+            "en": "I will speak to the manager.",
+            "note": "Without the s it is the future, not the conditional: je parlerais = I would speak."
+          },
+          {
+            "fr": "Je voulerais un café.",
+            "en": "(wrong) I would like a coffee.",
+            "note": "The conditional uses the future stem: voudr-, so je voudrais."
+          }
+        ],
+        "commonMistake": "English speakers build the conditional on the infinitive of irregular verbs (je voulerais, j'allerais) instead of the future stem, or write -ai (future) for -ais."
+      },
+      "probes": [
+        {
+          "id": "conditionnel-present.p1",
+          "fr": "Nous ___ (aimer) parler au directeur, s'il vous plaît.",
+          "en": "aimerions",
+          "ex": "Nous aimerions parler au directeur, s'il vous plaît.",
+          "exEn": "We would like to speak to the manager, please.",
+          "options": [
+            "aimerons",
+            "aimions",
+            "aimons"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "conditionnel-present.p2",
+          "fr": "Tu devrais l'appeler.",
+          "en": "You should call him.",
+          "ex": "Tu devrais l'appeler ce soir.",
+          "exEn": "You should call him tonight.",
+          "options": [
+            "You called him.",
+            "You will call him.",
+            "You were calling him."
+          ]
+        },
+        {
+          "id": "conditionnel-present.p3",
+          "fr": "À ta place, je ___ (faire) attention.",
+          "en": "ferais",
+          "ex": "À ta place, je ferais attention.",
+          "exEn": "If I were you, I'd be careful.",
+          "options": [
+            "ferai",
+            "faisais",
+            "fais"
+          ],
+          "ask": "Which form completes the sentence?"
+        }
+      ],
+      "items": [
+        {
+          "id": "conditionnel-present.1",
+          "fr": "j'aimerais",
+          "en": "I'd like / I wish",
+          "note": "Aimer in the conditional is the softest way to say what you want or wish for.",
+          "ex": "J'aimerais voyager au Japon un jour.",
+          "exEn": "I'd like to travel to Japan one day.",
+          "diff": "easy",
+          "blank": "J'aimerais",
+          "alts": [
+            "J'aimerais",
+            "Je voudrais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.2",
+          "fr": "tu devrais",
+          "en": "you should (informal)",
+          "note": "Devoir in the conditional gives friendly advice.",
+          "ex": "Tu as l'air fatigué, tu devrais te reposer.",
+          "exEn": "You look tired; you should rest.",
+          "diff": "easy",
+          "blank": "devrais",
+          "alts": [
+            "devrais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.3",
+          "fr": "vous devriez",
+          "en": "you should (formal or plural)",
+          "note": "The vous form of devrais: devriez. Polite advice or a recommendation.",
+          "ex": "Vous devriez essayer ce restaurant.",
+          "exEn": "You ought to try this restaurant.",
+          "diff": "okay",
+          "blank": "devriez",
+          "alts": [
+            "devriez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.4",
+          "fr": "ce serait bien",
+          "en": "it would be nice",
+          "note": "Être in the conditional: serait. Handy for suggesting a plan.",
+          "ex": "Ce serait bien de partir en vacances ensemble.",
+          "exEn": "It would be nice to go on holiday together.",
+          "diff": "easy",
+          "blank": "serait",
+          "alts": [
+            "serait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.5",
+          "fr": "il faudrait",
+          "en": "we ought to / it would be necessary",
+          "note": "Falloir only exists in the il form: il faut becomes il faudrait, a softer 'we need to'.",
+          "ex": "Il faudrait appeler le médecin.",
+          "exEn": "We ought to call the doctor.",
+          "diff": "okay",
+          "blank": "faudrait",
+          "alts": [
+            "faudrait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.6",
+          "fr": "ça vous dérangerait de",
+          "en": "would you mind (formal)",
+          "note": "A very polite way to ask a favour; déranger means to bother.",
+          "ex": "Ça vous dérangerait de fermer la fenêtre ?",
+          "exEn": "Would you mind closing the window?",
+          "diff": "hard",
+          "blank": "dérangerait",
+          "alts": [
+            "dérangerait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.7",
+          "fr": "tu pourrais",
+          "en": "could you (informal)",
+          "note": "Pouvoir in the conditional turns an order into a polite request.",
+          "ex": "Tu pourrais m'aider à porter ce sac ?",
+          "exEn": "Could you help me carry this bag?",
+          "diff": "easy",
+          "blank": "pourrais",
+          "alts": [
+            "pourrais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.8",
+          "fr": "à ta place, je prendrais",
+          "en": "if I were you, I'd take",
+          "note": "À ta place (in your place) + conditional is the most common way to give advice.",
+          "ex": "À ta place, je prendrais le train.",
+          "exEn": "If I were you, I'd take the train.",
+          "diff": "okay",
+          "blank": "prendrais",
+          "alts": [
+            "prendrais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.9",
+          "fr": "j'irais bien",
+          "en": "I'd quite like to go",
+          "note": "Aller has the stem ir-; adding bien makes it a relaxed wish or suggestion.",
+          "ex": "Moi, j'irais bien au cinéma ce soir.",
+          "exEn": "I'd quite like to go to the cinema tonight.",
+          "diff": "hard",
+          "blank": "j'irais",
+          "alts": [
+            "j'irais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.10",
+          "fr": "nous voudrions",
+          "en": "we would like",
+          "note": "Vouloir has the stem voudr-; the nous ending is -ions.",
+          "ex": "Nous voudrions réserver une table pour quatre.",
+          "exEn": "We'd like to book a table for four.",
+          "diff": "okay",
+          "blank": "voudrions",
+          "alts": [
+            "voudrions"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.11",
+          "fr": "on pourrait",
+          "en": "we could",
+          "note": "On + pourrait is the everyday way to suggest doing something together.",
+          "ex": "On pourrait aller au restaurant ce soir.",
+          "exEn": "We could go out for dinner tonight.",
+          "diff": "easy",
+          "blank": "pourrait",
+          "alts": [
+            "pourrait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "conditionnel-present.12",
+          "fr": "je serais ravi",
+          "en": "I'd be delighted",
+          "note": "Être in the conditional: serais. A woman writes ravie; serais does not change.",
+          "ex": "Je serais ravi de vous aider.",
+          "exEn": "I'd be delighted to help you.",
+          "diff": "okay",
+          "blank": "serais",
+          "alts": [
+            "serais"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "si-clauses-present",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To talk about a real possibility (if it rains, if you come), French uses si + present tense, and the other half of the sentence goes in the future: Si tu viens, je serai content. The other half can also be the present, aller + infinitive, or an order: S'il fait beau, on mange dehors. Si tu as faim, mange ! The key rule: never put the future (or the conditional) right after si when it means 'if' (after si meaning 'whether' it is fine: je ne sais pas s'il viendra). Si shortens to s' only before il and ils (s'il pleut, s'ils viennent), never before elle or on (si elle veut, si on part).",
+        "examples": [
+          {
+            "fr": "Si tu viens, je serai content.",
+            "en": "If you come, I'll be happy.",
+            "note": "Si + present, then the future in the other half."
+          },
+          {
+            "fr": "S'il fait beau, on mange dehors.",
+            "en": "If the weather's nice, we eat outside.",
+            "note": "Present + present for something that usually happens."
+          },
+          {
+            "fr": "Si tu es fatigué, va te coucher.",
+            "en": "If you're tired, go to bed.",
+            "note": "Si + present, then an order (imperative)."
+          },
+          {
+            "fr": "Si on part maintenant, on va arriver à l'heure.",
+            "en": "If we leave now, we'll be on time.",
+            "note": "Aller + infinitive works in the other half too, especially in speech."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Si tu viendras, je serai content.",
+            "en": "(wrong) If you come, I'll be happy.",
+            "note": "No future after si: si tu viens."
+          },
+          {
+            "fr": "Quand tu viendras, je serai content.",
+            "en": "When you come, I'll be happy.",
+            "note": "Quand is different: it does take the future in French."
+          },
+          {
+            "fr": "Si il pleut, on reste ici.",
+            "en": "(wrong) If it rains, we'll stay here.",
+            "note": "Si becomes s' before il: s'il pleut."
+          }
+        ],
+        "commonMistake": "English speakers put the future after si because it feels logical (si tu viendras); French, like English 'if you come', keeps the present there."
+      },
+      "probes": [
+        {
+          "id": "si-clauses-present.p1",
+          "fr": "Si tu ___ (venir) ce soir, on regardera un film.",
+          "en": "viens",
+          "ex": "Si tu viens ce soir, on regardera un film.",
+          "exEn": "If you come tonight, we'll watch a film.",
+          "options": [
+            "viendras",
+            "viendrais",
+            "venais"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "si-clauses-present.p2",
+          "fr": "S'il fait beau, nous ___ (aller) au parc.",
+          "en": "irons",
+          "ex": "S'il fait beau, nous irons au parc.",
+          "exEn": "If the weather's nice, we'll go to the park.",
+          "options": [
+            "irions",
+            "allions",
+            "sommes allés"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "si-clauses-present.p3",
+          "fr": "Si je gagne, je t'inviterai au restaurant.",
+          "en": "If I win, I'll take you out to a restaurant.",
+          "ex": "Si je gagne, je t'inviterai au restaurant.",
+          "exEn": "If I win, I'll take you out to a restaurant.",
+          "options": [
+            "If I won, I'd take you out to a restaurant.",
+            "If I had won, I would have taken you out to a restaurant.",
+            "When I won, I took you out to a restaurant."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "si-clauses-present.1",
+          "fr": "s'il pleut",
+          "en": "if it rains",
+          "note": "Si + il becomes s'il. The verb stays in the present even though the rain is in the future.",
+          "ex": "S'il pleut demain, on restera à la maison.",
+          "exEn": "If it rains tomorrow, we'll stay at home.",
+          "diff": "easy",
+          "blank": "pleut",
+          "alts": [
+            "pleut"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.2",
+          "fr": "si tu veux",
+          "en": "if you like",
+          "note": "A very common phrase for offering something; the other half is often in the present.",
+          "ex": "Si tu veux, je t'accompagne.",
+          "exEn": "If you like, I'll come with you.",
+          "diff": "easy",
+          "blank": "veux",
+          "alts": [
+            "veux"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.3",
+          "fr": "si j'ai le temps",
+          "en": "if I have time",
+          "note": "With je, si j'ai. The other half goes in the future: je passerai.",
+          "ex": "Si j'ai le temps, je passerai te voir.",
+          "exEn": "If I have time, I'll drop by to see you.",
+          "diff": "easy",
+          "blank": "j'ai",
+          "alts": [
+            "j'ai"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.4",
+          "fr": "si on part tôt",
+          "en": "if we leave early",
+          "note": "Si does not shorten before on: si on, not s'on.",
+          "ex": "Si on part tôt, on arrivera avant midi.",
+          "exEn": "If we leave early, we'll get there before noon.",
+          "diff": "okay",
+          "blank": "part",
+          "alts": [
+            "part"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.5",
+          "fr": "on ira à la plage",
+          "en": "we'll go to the beach",
+          "note": "The result half usually goes in the future: aller becomes ira for on. In speech the present (on va à la plage) is also fine.",
+          "ex": "S'il fait beau samedi, on ira à la plage.",
+          "exEn": "If the weather's nice on Saturday, we'll go to the beach.",
+          "diff": "okay",
+          "blank": "ira",
+          "alts": [
+            "ira",
+            "va"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.6",
+          "fr": "si vous avez besoin",
+          "en": "if you need (formal)",
+          "note": "Avoir besoin de = to need. Here the other half is an order.",
+          "ex": "Si vous avez besoin d'aide, appelez-moi.",
+          "exEn": "If you need help, call me.",
+          "diff": "okay",
+          "blank": "avez",
+          "alts": [
+            "avez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.7",
+          "fr": "je serai fier de toi",
+          "en": "I'll be proud of you",
+          "note": "Être in the future: serai. Si tu réussis keeps the present.",
+          "ex": "Si tu réussis ton examen, je serai fier de toi.",
+          "exEn": "If you pass your exam, I'll be proud of you.",
+          "diff": "okay",
+          "blank": "serai",
+          "alts": [
+            "serai"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.8",
+          "fr": "si elle est d'accord",
+          "en": "if she agrees",
+          "note": "Si never shortens before elle: si elle, not s'elle.",
+          "ex": "Si elle est d'accord, nous partirons en juillet.",
+          "exEn": "If she agrees, we'll leave in July.",
+          "diff": "okay",
+          "blank": "est",
+          "alts": [
+            "est"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.9",
+          "fr": "si tu ne te dépêches pas",
+          "en": "if you don't hurry",
+          "note": "The negative goes around the present tense verb; the other half here uses aller + infinitive.",
+          "ex": "Si tu ne te dépêches pas, tu vas rater le train.",
+          "exEn": "If you don't hurry, you're going to miss the train.",
+          "diff": "hard",
+          "blank": "dépêches",
+          "alts": [
+            "dépêches"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.10",
+          "fr": "si je trouve un appartement",
+          "en": "if I find a flat",
+          "note": "Si + present for a real possibility in the future.",
+          "ex": "Si je trouve un appartement, je déménagerai en mars.",
+          "exEn": "If I find a flat, I'll move in March.",
+          "diff": "okay",
+          "blank": "trouve",
+          "alts": [
+            "trouve"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.11",
+          "fr": "on reviendra demain",
+          "en": "we'll come back tomorrow",
+          "note": "Revenir has the future stem reviendr-. Il y a stays in the present after si. In speech, on revient demain is also fine.",
+          "ex": "S'il y a trop de monde, on reviendra demain.",
+          "exEn": "If it's too crowded, we'll come back tomorrow.",
+          "diff": "hard",
+          "blank": "reviendra",
+          "alts": [
+            "reviendra",
+            "revient"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-present.12",
+          "fr": "si tu as faim",
+          "en": "if you're hungry",
+          "note": "Avoir faim = to be hungry. The other half here is a simple present statement.",
+          "ex": "Si tu as faim, il y a du pain dans la cuisine.",
+          "exEn": "If you're hungry, there's bread in the kitchen.",
+          "diff": "easy",
+          "blank": "as",
+          "alts": [
+            "as"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "si-clauses-imperfect",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To imagine something that isn't true or probably won't happen (if I were rich, if you came with us), French uses si + imparfait, and the other half in the conditional: Si j'étais riche, j'achèterais une maison. English does the same with 'if I had... I would...'. The key rule: never put the conditional right after si when it means 'if' (not si j'aurais); only si meaning 'whether' can take it (je me demande s'il viendrait). The two halves can swap places: J'achèterais une maison si j'étais riche. 'If I were you' is si j'étais toi (or à ta place). Si + imparfait on its own, as a question, is also a friendly suggestion: Si on allait au cinéma ?",
+        "examples": [
+          {
+            "fr": "Si j'étais en vacances, je dormirais jusqu'à midi.",
+            "en": "If I were on holiday, I'd sleep until noon.",
+            "note": "Si + imparfait (étais), then the conditional (dormirais)."
+          },
+          {
+            "fr": "Si tu travaillais moins, tu serais moins fatigué.",
+            "en": "If you worked less, you'd be less tired.",
+            "note": "Something that isn't true now: you do work a lot."
+          },
+          {
+            "fr": "Je t'aiderais si je pouvais.",
+            "en": "I'd help you if I could.",
+            "note": "The si half can come second; the tenses stay the same."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Si j'aurais le temps, je viendrais.",
+            "en": "(wrong) If I had time, I'd come.",
+            "note": "Never the conditional after si: si j'avais le temps."
+          },
+          {
+            "fr": "Si j'ai le temps, je viendrai.",
+            "en": "If I have time, I'll come.",
+            "note": "Si + present: a real possibility, not an imagined one."
+          },
+          {
+            "fr": "Si on allait au cinéma ?",
+            "en": "How about going to the cinema?",
+            "note": "Si + imparfait alone, as a question, is a suggestion."
+          }
+        ],
+        "commonMistake": "English speakers copy 'would' into both halves (si j'aurais), but the conditional only ever goes in the half without si."
+      },
+      "probes": [
+        {
+          "id": "si-clauses-imperfect.p1",
+          "fr": "Si nous ___ (avoir) plus d'argent, nous achèterions une maison.",
+          "en": "avions",
+          "ex": "Si nous avions plus d'argent, nous achèterions une maison.",
+          "exEn": "If we had more money, we'd buy a house.",
+          "options": [
+            "aurions",
+            "avons",
+            "aurons"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "si-clauses-imperfect.p2",
+          "fr": "S'il pleuvait, je ___ (prendre) un taxi.",
+          "en": "prendrais",
+          "ex": "S'il pleuvait, je prendrais un taxi.",
+          "exEn": "If it rained, I'd take a taxi.",
+          "options": [
+            "prendrai",
+            "prends",
+            "aurais pris"
+          ],
+          "ask": "Which form completes the sentence?"
+        },
+        {
+          "id": "si-clauses-imperfect.p3",
+          "fr": "Si j'avais une voiture, je viendrais te chercher.",
+          "en": "If I had a car, I'd come and pick you up.",
+          "ex": "Si j'avais une voiture, je viendrais te chercher.",
+          "exEn": "If I had a car, I'd come and pick you up.",
+          "options": [
+            "If I have a car, I'll come and pick you up.",
+            "When I had a car, I used to come and pick you up.",
+            "If I had had a car, I would have come to pick you up."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "si-clauses-imperfect.1",
+          "fr": "si j'étais riche, j'achèterais",
+          "en": "if I were rich, I'd buy",
+          "note": "Si + imparfait (j'étais), then the conditional (j'achèterais).",
+          "ex": "Si j'étais riche, j'achèterais une maison au bord de la mer.",
+          "exEn": "If I were rich, I'd buy a house by the sea.",
+          "diff": "easy",
+          "blank": "j'étais",
+          "alts": [
+            "j'étais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.2",
+          "fr": "si j'avais le temps, je lirais",
+          "en": "if I had time, I'd read",
+          "note": "Lire has the conditional je lirais (stem lir-).",
+          "ex": "Si j'avais le temps, je lirais plus de livres.",
+          "exEn": "If I had the time, I'd read more books.",
+          "diff": "okay",
+          "blank": "lirais",
+          "alts": [
+            "lirais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.3",
+          "fr": "si tu venais, on irait",
+          "en": "if you came, we'd go",
+          "note": "Venir in the imparfait: tu venais. Aller in the conditional: on irait.",
+          "ex": "Si tu venais avec nous, on irait au musée.",
+          "exEn": "If you came with us, we'd go to the museum.",
+          "diff": "okay",
+          "blank": "venais",
+          "alts": [
+            "venais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.4",
+          "fr": "s'il faisait beau, on mangerait dehors",
+          "en": "if the weather were nice, we'd eat outside",
+          "note": "Si + il still becomes s'il. Faire beau in the imparfait: il faisait beau; manger in the conditional: on mangerait.",
+          "ex": "S'il faisait beau, on mangerait dehors ce soir.",
+          "exEn": "If the weather were nice, we'd eat outside tonight.",
+          "diff": "okay",
+          "blank": "mangerait",
+          "alts": [
+            "mangerait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.5",
+          "fr": "si j'étais toi, j'accepterais",
+          "en": "if I were you, I'd accept",
+          "note": "Si j'étais toi is a common way to give advice, like à ta place.",
+          "ex": "Si j'étais toi, j'accepterais cette offre.",
+          "exEn": "If I were you, I'd accept this offer.",
+          "diff": "okay",
+          "blank": "j'accepterais",
+          "alts": [
+            "j'accepterais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.6",
+          "fr": "si on avait une voiture, on pourrait",
+          "en": "if we had a car, we could",
+          "note": "On takes the il form: on avait, on pourrait.",
+          "ex": "Si on avait une voiture, on pourrait partir ce week-end.",
+          "exEn": "If we had a car, we could go away this weekend.",
+          "diff": "easy",
+          "blank": "avait",
+          "alts": [
+            "avait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.7",
+          "fr": "si je parlais mieux français, je trouverais",
+          "en": "if I spoke better French, I'd find",
+          "note": "Si + imparfait (parlais) for something that isn't true now.",
+          "ex": "Si je parlais mieux français, je trouverais du travail à Paris.",
+          "exEn": "If I spoke better French, I'd find work in Paris.",
+          "diff": "okay",
+          "blank": "parlais",
+          "alts": [
+            "parlais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.8",
+          "fr": "si tu pouvais, où irais-tu ?",
+          "en": "if you could, where would you go?",
+          "note": "A popular way to ask someone to imagine; pouvoir in the imparfait: tu pouvais. In casual speech you also hear tu irais où ?",
+          "ex": "Si tu pouvais partir demain, où irais-tu ?",
+          "exEn": "If you could leave tomorrow, where would you go?",
+          "diff": "okay",
+          "blank": "pouvais",
+          "alts": [
+            "pouvais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.9",
+          "fr": "si c'était possible, je resterais",
+          "en": "if it were possible, I'd stay",
+          "note": "C'est becomes c'était in the imparfait; rester in the conditional: je resterais.",
+          "ex": "Si c'était possible, je resterais une semaine de plus.",
+          "exEn": "If it were possible, I'd stay one more week.",
+          "diff": "okay",
+          "blank": "resterais",
+          "alts": [
+            "resterais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.10",
+          "fr": "si nous habitions plus près, nous viendrions",
+          "en": "if we lived closer, we'd come",
+          "note": "Nous + imparfait ends in -ions; nous + conditional ends in -rions: habitions, viendrions.",
+          "ex": "Si nous habitions plus près, nous viendrions plus souvent.",
+          "exEn": "If we lived closer, we'd come more often.",
+          "diff": "hard",
+          "blank": "habitions",
+          "alts": [
+            "habitions",
+            "vivions"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.11",
+          "fr": "si mes parents savaient ça, ils seraient furieux",
+          "en": "if my parents knew that, they'd be furious",
+          "note": "Savoir in the imparfait: ils savaient. Être in the conditional: ils seraient.",
+          "ex": "Si mes parents savaient ça, ils seraient furieux.",
+          "exEn": "If my parents knew that, they'd be furious.",
+          "diff": "hard",
+          "blank": "savaient",
+          "alts": [
+            "savaient"
+          ],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-imperfect.12",
+          "fr": "si je gagnais au loto, je ne travaillerais plus",
+          "en": "if I won the lottery, I wouldn't work any more",
+          "note": "Travailler in the conditional: je travaillerais. Ne... plus wraps around the verb, just as in the present.",
+          "ex": "Si je gagnais au loto, je ne travaillerais plus.",
+          "exEn": "If I won the lottery, I wouldn't work any more.",
+          "diff": "okay",
+          "blank": "travaillerais",
+          "alts": [
+            "travaillerais"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

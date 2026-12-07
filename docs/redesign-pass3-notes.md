@@ -601,3 +601,27 @@ prompts and provider choice.
 - **Community native signal:** native speakers who use Okiri to learn another language are
   invited to rate snippets in their own language ("sounds natural / sounds off"). This gives
   ongoing native judgment at no cost.
+
+## Decided (8 December 2026): the feed knows the learner's context
+
+Like the big social apps, the recommender uses context, so the feed fits the moment.
+- **Signals:**
+  - time of day and day of week;
+  - place type (home, work, commuting or other), with the learner's permission;
+  - motion (still, walking, in a vehicle), with motion permission.
+- **What it learns per learner,** for example:
+  - speaking prompts get done at home;
+  - at work only media gets watched;
+  - in the car the learner likes audio.
+
+  The card mix and order then tilt toward what this learner does in that context. They are
+  never restricted to it.
+- **Privacy:**
+  - Permissions are optional, and the feed works without them.
+  - Raw location never leaves the phone. The phone works out place types itself (home and
+    work as clusters) and sends only coarse context labels, if anything.
+  - Everything can be turned off in Settings.
+- **Driving safety:** when the phone is moving in a vehicle, the app offers only hands-free,
+  audio-only activities, such as listening and voice prompts read aloud and answered by
+  voice. It never offers cards that need eyes or taps. The aim is a hands-free "car mode",
+  with the safety and App Store rules for in-motion use observed.

@@ -86,8 +86,13 @@ def sound_message(sound: str, sf: float, heard_as: str | None, confidence: Confi
     return SoundFeedback(band, msg + (f" {tip}" if tip else ""), heard_as)
 
 
-def tone_message(agree_fraction: float, pairs: int, confidence: Confidence) -> str:
-    """Wording for the reference-free tone check (tonal languages)."""
+def tone_message(agree_fraction: float, pairs: int, confidence: Confidence,
+                 pitch_sd: float | None = None) -> str:
+    """Wording for the reference-free tone check (tonal languages).
+
+    "Level" is said only when the pitch range really was small (pitch_sd < 0.8 semitones);
+    otherwise low agreement means tones moved the wrong way, which is a different tip.
+    """
     if confidence == Confidence.NO_JUDGEMENT or pairs < 3:
         return "Compare your pitch line with the native one."
     if confidence == Confidence.PRACTICE:
@@ -97,7 +102,9 @@ def tone_message(agree_fraction: float, pairs: int, confidence: Confidence) -> s
             "Your tones seemed to move the right way."
     if agree_fraction >= 0.6:
         return "Most of your tones moved the right way; the marked syllables are worth another try."
-    return "Your pitch stayed quite level. Exaggerate the highs and lows, like the native line."
+    if pitch_sd is not None and pitch_sd < 0.8:
+        return "Your pitch stayed quite level. Exaggerate the highs and lows, like the native line."
+    return "Some tones moved the other way. Listen to the marked syllables and try again."
 
 
 def contour_message(corr: float, range_ratio: float, confidence: Confidence) -> str:

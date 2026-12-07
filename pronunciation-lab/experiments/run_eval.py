@@ -147,8 +147,16 @@ def prosody_self(a):
 
 results = {"lang": lang_code, "mms": lang.mms, "n_sentences": len(sents), "sentences": [],
            "tts_pairs": [], "corpus": "FLEURS " + split}
+if os.path.exists(out_path) and os.environ.get("RESUME"):
+    results = json.load(open(out_path))
+    results["n_sentences"] = len(sents)
+done_ids = {s["sid"] for s in results["sentences"]}
 t0 = time.time()
 for si, recs in enumerate(sents):
+    if recs[0][0] in done_ids:
+        continue
+    rng = random.Random(int(recs[0][0]))          # per-sentence seeds: resumable and reproducible
+    nrng = np.random.default_rng(int(recs[0][0]))
     txt = recs[0][2]
     A, B = load(recs[0]), load(recs[1])
     item = {"sid": recs[0][0], "text": txt, "a": recs[0][1], "b": recs[1][1]}
@@ -249,7 +257,8 @@ for si, recs in enumerate(sents):
     json.dump(results, open(out_path, "w"), ensure_ascii=False, default=float)
 
 # ---------------------------------------------------------------- TTS minimal pairs (isolated words)
-if tts is not None:
+if tts is not None and not results.get("tts_pairs"):
+    rng = random.Random(7)
     words = [w for w in corpus_words if 4 <= len(w) <= 9]
     rng.shuffle(words)
     kinds = ["char", "vowel"] + (["tone"] if lang.tonal and lang.tone_marked_in_everyday_text else [])

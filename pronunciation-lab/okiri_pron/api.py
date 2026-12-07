@@ -134,7 +134,8 @@ class PronunciationScorer:
             tc = prosody.tone_target_check(sp, tones, lang.tone_levels)
             res.tone = {"pairs": tc.pairs, "agree": tc.agree, "score": tc.score,
                         "per_syllable": tc.per_syllable}
-            res.messages.append(tone_message(tc.agree / tc.pairs if tc.pairs else 0.0, tc.pairs, conf))
+            sd = float(np.nanstd(sp)) if np.isfinite(sp).sum() > 2 else None
+            res.messages.append(tone_message(tc.agree / tc.pairs if tc.pairs else 0.0, tc.pairs, conf, sd))
         if reference_audio is not None and conf != Confidence.NO_JUDGEMENT:
             try:
                 _, _, _, rsy, rst, rsp = self._analyse(reference_audio, expected_text, lang)

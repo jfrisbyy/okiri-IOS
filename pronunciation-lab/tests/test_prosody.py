@@ -71,3 +71,9 @@ def test_syllable_timings_and_pitch():
     st = np.concatenate([np.full(20, 0.0), np.full(30, 3.0)])     # 10 ms hop
     pitch = prosody.syllable_pitch(st, sy)
     assert pitch[1] > pitch[0]
+
+
+def test_octave_jumps_removed():
+    st = np.array([0.0, 1.0, -1.0, 12.5, 0.5, np.nan])
+    out = prosody.remove_octave_jumps(st)
+    assert np.isnan(out[3]) and out[1] == 1.0

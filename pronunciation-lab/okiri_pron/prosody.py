@@ -21,6 +21,17 @@ def speaker_normalize(st: np.ndarray) -> np.ndarray:
     return st - (np.median(v) if len(v) else 0.0)
 
 
+def remove_octave_jumps(st: np.ndarray, max_dev: float = 9.0) -> np.ndarray:
+    """Drop pitch points more than max_dev semitones from the speaker median (octave errors
+    of the tracker are ±12 st; real speech rarely strays 9 st from its median)."""
+    out = st.copy()
+    v = ~np.isnan(out)
+    if v.sum():
+        med = np.median(out[v])
+        out[v & (np.abs(out - med) > max_dev)] = np.nan
+    return out
+
+
 def interpolate_unvoiced(st: np.ndarray) -> np.ndarray:
     out = st.copy()
     idx = np.arange(len(st))
@@ -32,19 +43,21 @@ def interpolate_unvoiced(st: np.ndarray) -> np.ndarray:
 
 
 def dtw_path(a: np.ndarray, b: np.ndarray) -> tuple[list[tuple[int, int]], float]:
-    """Plain DTW with Euclidean frame distance. a: (N, D), b: (M, D). Returns path and mean cost."""
+    """Plain DTW with Euclidean frame distance. a: (N, D), b: (M, D). Returns path and mean cost.
+
+    Vectorised over anti-diagonals (every cell on diagonal i+j depends only on earlier diagonals).
+    """
     a = a.reshape(len(a), -1)
     b = b.reshape(len(b), -1)
     d = np.sqrt(((a[:, None, :] - b[None, :, :]) ** 2).sum(-1))
     N, M = d.shape
     acc = np.full((N + 1, M + 1), np.inf)
     acc[0, 0] = 0.0
-    for i in range(1, N + 1):
-        row = d[i - 1]
-        prev = acc[i - 1]
-        cur = acc[i]
-        for j in range(1, M + 1):
-            cur[j] = row[j - 1] + min(prev[j], prev[j - 1], cur[j - 1])
+    for s in range(2, N + M + 1):
+        i = np.arange(max(1, s - M), min(N, s - 1) + 1)
+        j = s - i
+        best = np.minimum(np.minimum(acc[i - 1, j], acc[i, j - 1]), acc[i - 1, j - 1])
+        acc[i, j] = d[i - 1, j - 1] + best
     i, j = N, M
     path = [(N - 1, M - 1)]
     while i > 1 or j > 1:
@@ -122,7 +135,7 @@ def syllable_pitch(st: np.ndarray, sylls: list[SyllableTiming], hop_sec: float =
     The nucleus window is widened by pad_sec and extended to the syllable's onset-to-onset
     span's second half, because CTC places a vowel's spike early and briefly.
     """
-    norm = speaker_normalize(st)
+    norm = speaker_normalize(remove_octave_jumps(st))
     out = np.full(len(sylls), np.nan)
     for k, s in enumerate(sylls):
         a = min(s.nucleus_start, (s.start + s.end) / 2) - pad_sec

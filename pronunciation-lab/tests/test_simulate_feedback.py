@@ -84,3 +84,8 @@ def test_audio_gate():
 def test_tone_and_contour_messages_exist(conf):
     assert feedback.tone_message(0.9, 5, conf)
     assert feedback.contour_message(0.7, 1.0, conf)
+
+
+def test_tone_message_only_says_level_when_flat():
+    assert "level" in feedback.tone_message(0.3, 6, Confidence.INDICATIVE, pitch_sd=0.2)
+    assert "level" not in feedback.tone_message(0.3, 6, Confidence.INDICATIVE, pitch_sd=2.0)

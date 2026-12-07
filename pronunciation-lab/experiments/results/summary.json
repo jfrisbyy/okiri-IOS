@@ -1,0 +1,718 @@
+{
+ "rows": [
+  {
+   "lang": "yo",
+   "group": "text:char",
+   "measure": "GOP-SF word min (paired)",
+   "auc": 0.9895833333333334,
+   "lo": 0.9652777777777778,
+   "hi": 1.0,
+   "n_good": 24,
+   "n_bad": 24,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:char",
+   "measure": "GOP-SF word min (vs all native words)",
+   "auc": 0.955,
+   "lo": 0.924875,
+   "hi": 0.9832202380952381,
+   "n_good": 175,
+   "n_bad": 24,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:char",
+   "measure": "LPR word mean (paired)",
+   "auc": 0.9461805555555556,
+   "lo": 0.8706163194444444,
+   "hi": 0.9965277777777778,
+   "n_good": 24,
+   "n_bad": 24,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:char",
+   "measure": "GOP-SF word min (paired, clean-transcript words)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 15,
+   "n_bad": 15,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:tone",
+   "measure": "GOP-SF word min (paired)",
+   "auc": 0.8697916666666667,
+   "lo": 0.7664496527777778,
+   "hi": 0.9575086805555555,
+   "n_good": 24,
+   "n_bad": 24,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:tone",
+   "measure": "GOP-SF word min (vs all native words)",
+   "auc": 0.8177380952380952,
+   "lo": 0.7178749999999999,
+   "hi": 0.8930505952380952,
+   "n_good": 175,
+   "n_bad": 24,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:tone",
+   "measure": "LPR word mean (paired)",
+   "auc": 0.6927083333333334,
+   "lo": 0.5494357638888889,
+   "hi": 0.8307725694444444,
+   "n_good": 24,
+   "n_bad": 24,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:tone",
+   "measure": "GOP-SF word min (paired, clean-transcript words)",
+   "auc": 0.9489795918367347,
+   "lo": 0.8367346938775511,
+   "hi": 1.0,
+   "n_good": 14,
+   "n_bad": 14,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:vowel",
+   "measure": "GOP-SF word min (paired)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:vowel",
+   "measure": "GOP-SF word min (vs all native words)",
+   "auc": 0.979047619047619,
+   "lo": 0.9573690476190476,
+   "hi": 0.9940595238095238,
+   "n_good": 175,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:vowel",
+   "measure": "LPR word mean (paired)",
+   "auc": 0.9375,
+   "lo": 0.8263888888888888,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:vowel",
+   "measure": "GOP-SF word min (paired, clean-transcript words)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 6,
+   "n_bad": 6,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:word",
+   "measure": "GOP-SF word min (paired)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:word",
+   "measure": "GOP-SF word min (vs all native words)",
+   "auc": 0.9942857142857143,
+   "lo": 0.9849880952380953,
+   "hi": 1.0,
+   "n_good": 175,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:word",
+   "measure": "LPR word mean (paired)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "text:word",
+   "measure": "GOP-SF word min (paired, clean-transcript words)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 4,
+   "n_bad": 4,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "tts-sent:char",
+   "measure": "GOP-SF word min",
+   "auc": 0.8680555555555556,
+   "lo": 0.6944444444444444,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": "TTS sentence with one changed letter"
+  },
+  {
+   "lang": "yo",
+   "group": "tts-sent:tone",
+   "measure": "GOP-SF word min",
+   "auc": 0.5833333333333334,
+   "lo": 0.33298611111111115,
+   "hi": 0.8125,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": "TTS sentence with one changed letter"
+  },
+  {
+   "lang": "yo",
+   "group": "tts-sent:vowel",
+   "measure": "GOP-SF word min",
+   "auc": 0.8402777777777778,
+   "lo": 0.6560763888888889,
+   "hi": 0.9791666666666666,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": "TTS sentence with one changed letter"
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "GOP utterance mean",
+   "auc": 0.8611111111111112,
+   "lo": 0.6805555555555556,
+   "hi": 0.9828124999999999,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "pitch SD (no reference)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "tone-target check (no reference)",
+   "auc": 0.9166666666666666,
+   "lo": 0.75,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "syllable pitch corr (native ref)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "DTW pitch corr (native ref)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "pitch range match (native ref)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "rhythm corr (native ref)",
+   "auc": 0.5138888888888888,
+   "lo": 0.28437500000000004,
+   "hi": 0.7361111111111112,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "nPVI match (native ref)",
+   "auc": 0.5,
+   "lo": 0.2708333333333333,
+   "hi": 0.7222222222222222,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "syllable pitch corr (TTS ref)",
+   "auc": 0.9652777777777778,
+   "lo": 0.8958333333333334,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "DTW pitch corr (TTS ref)",
+   "auc": 0.8958333333333334,
+   "lo": 0.7430555555555556,
+   "hi": 0.9930555555555556,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "pitch range match (TTS ref)",
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "rhythm corr (TTS ref)",
+   "auc": 0.4305555555555556,
+   "lo": 0.21163194444444447,
+   "hi": 0.6772569444444443,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:flat",
+   "measure": "nPVI match (TTS ref)",
+   "auc": 0.5416666666666666,
+   "lo": 0.2847222222222222,
+   "hi": 0.75,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "GOP utterance mean",
+   "auc": 0.5208333333333334,
+   "lo": 0.2777777777777778,
+   "hi": 0.7638888888888888,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "pitch SD (no reference)",
+   "auc": 0.9791666666666666,
+   "lo": 0.9166666666666666,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "tone-target check (no reference)",
+   "auc": 0.8402777777777778,
+   "lo": 0.6352430555555555,
+   "hi": 0.9861111111111112,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "syllable pitch corr (native ref)",
+   "auc": 0.4583333333333333,
+   "lo": 0.22916666666666666,
+   "hi": 0.6944444444444444,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "DTW pitch corr (native ref)",
+   "auc": 0.5902777777777778,
+   "lo": 0.33663194444444444,
+   "hi": 0.8092013888888887,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "pitch range match (native ref)",
+   "auc": 0.9583333333333334,
+   "lo": 0.8713541666666667,
+   "hi": 1.0,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "rhythm corr (native ref)",
+   "auc": 0.5277777777777778,
+   "lo": 0.27413194444444444,
+   "hi": 0.7503472222222219,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "nPVI match (native ref)",
+   "auc": 0.3611111111111111,
+   "lo": 0.1597222222222222,
+   "hi": 0.5939236111111109,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "syllable pitch corr (TTS ref)",
+   "auc": 0.4861111111111111,
+   "lo": 0.27048611111111115,
+   "hi": 0.7222222222222222,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "DTW pitch corr (TTS ref)",
+   "auc": 0.5277777777777778,
+   "lo": 0.2949652777777778,
+   "hi": 0.7675347222222221,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "pitch range match (TTS ref)",
+   "auc": 0.8402777777777778,
+   "lo": 0.6388888888888888,
+   "hi": 0.9791666666666666,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "rhythm corr (TTS ref)",
+   "auc": 0.5208333333333334,
+   "lo": 0.2949652777777778,
+   "hi": 0.75,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:compress",
+   "measure": "nPVI match (TTS ref)",
+   "auc": 0.4861111111111111,
+   "lo": 0.23940972222222223,
+   "hi": 0.7083333333333334,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "GOP utterance mean",
+   "auc": 0.5763888888888888,
+   "lo": 0.3263888888888889,
+   "hi": 0.8092013888888887,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "pitch SD (no reference)",
+   "auc": 0.5277777777777778,
+   "lo": 0.27743055555555557,
+   "hi": 0.7536458333333331,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "tone-target check (no reference)",
+   "auc": 0.4236111111111111,
+   "lo": 0.19079861111111113,
+   "hi": 0.6494791666666665,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "syllable pitch corr (native ref)",
+   "auc": 0.4861111111111111,
+   "lo": 0.2708333333333333,
+   "hi": 0.7361111111111112,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "DTW pitch corr (native ref)",
+   "auc": 0.4861111111111111,
+   "lo": 0.24305555555555555,
+   "hi": 0.7083333333333334,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "pitch range match (native ref)",
+   "auc": 0.5208333333333334,
+   "lo": 0.2916666666666667,
+   "hi": 0.7605902777777775,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "rhythm corr (native ref)",
+   "auc": 0.5625,
+   "lo": 0.3333333333333333,
+   "hi": 0.7916666666666666,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "nPVI match (native ref)",
+   "auc": 0.7777777777777778,
+   "lo": 0.5694444444444444,
+   "hi": 0.9375,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "syllable pitch corr (TTS ref)",
+   "auc": 0.5,
+   "lo": 0.27413194444444444,
+   "hi": 0.7361111111111112,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "DTW pitch corr (TTS ref)",
+   "auc": 0.4652777777777778,
+   "lo": 0.2361111111111111,
+   "hi": 0.7083333333333334,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "pitch range match (TTS ref)",
+   "auc": 0.5208333333333334,
+   "lo": 0.2916666666666667,
+   "hi": 0.7638888888888888,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "rhythm corr (TTS ref)",
+   "auc": 0.6180555555555556,
+   "lo": 0.38524305555555555,
+   "hi": 0.8333333333333334,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  },
+  {
+   "lang": "yo",
+   "group": "audio:rhythm",
+   "measure": "nPVI match (TTS ref)",
+   "auc": 0.5833333333333334,
+   "lo": 0.3333333333333333,
+   "hi": 0.8055555555555556,
+   "n_good": 12,
+   "n_bad": 12,
+   "note": ""
+  }
+ ],
+ "extra": {
+  "yo": {
+   "sentences": 12,
+   "cer_native": 0.14766677763425984,
+   "cer_tts": 0.24728730767941287,
+   "native_word_sf_median": -0.3677087019422673,
+   "native_words_below_minus3": 0.17142857142857143,
+   "good_vs_native_syl_corr": 0.7706897461392032,
+   "good_vs_tts_syl_corr": 0.525877636873474,
+   "good_vs_native_dtw_corr": 0.6513958370408289,
+   "good_vs_native_rhythm_corr": 0.652086133013361,
+   "good_vs_tts_rhythm_corr": 0.57050197667699,
+   "native_vs_tts_syl_corr": 0.5776025939834465,
+   "tone_agree_native": 0.789405854971815,
+   "tone_agree_tts": 0.751978920416618,
+   "seconds": null
+  }
+ },
+ "operating_points": [
+  {
+   "lang": "yo",
+   "error": "char",
+   "threshold": -0.7,
+   "detection": 1.0,
+   "native_false_alarm": 0.3485714285714286
+  },
+  {
+   "lang": "yo",
+   "error": "char",
+   "threshold": -3.0,
+   "detection": 0.875,
+   "native_false_alarm": 0.17142857142857143
+  },
+  {
+   "lang": "yo",
+   "error": "tone",
+   "threshold": -0.7,
+   "detection": 0.875,
+   "native_false_alarm": 0.3485714285714286
+  },
+  {
+   "lang": "yo",
+   "error": "tone",
+   "threshold": -3.0,
+   "detection": 0.7083333333333334,
+   "native_false_alarm": 0.17142857142857143
+  },
+  {
+   "lang": "yo",
+   "error": "vowel",
+   "threshold": -0.7,
+   "detection": 1.0,
+   "native_false_alarm": 0.3485714285714286
+  },
+  {
+   "lang": "yo",
+   "error": "vowel",
+   "threshold": -3.0,
+   "detection": 1.0,
+   "native_false_alarm": 0.17142857142857143
+  },
+  {
+   "lang": "yo",
+   "error": "word",
+   "threshold": -0.7,
+   "detection": 1.0,
+   "native_false_alarm": 0.3485714285714286
+  },
+  {
+   "lang": "yo",
+   "error": "word",
+   "threshold": -3.0,
+   "detection": 1.0,
+   "native_false_alarm": 0.17142857142857143
+  }
+ ]
+}

@@ -74,6 +74,25 @@ Both are optional cards: scroll past, or tap in.
 
 Mockup: https://claude.ai/artifact/DJtW9rQ8sDy6va8bQSksqA
 
+## Decided: Profile is your progress, not a settings list
+
+From top to bottom:
+1. **Header:** avatar ring with a level badge, name, "Learning French since …".
+2. **This week:** a seven-day flame strip with a streak pill, then three stat tiles (time in
+   French, new words, conversations).
+3. **Road to the next level:** the bar from band to band, "N of M lessons", and "Next: <full
+   lesson>".
+4. **Your skills:** vocabulary, listening, reading, grammar and speaking as bars, from the
+   engine's category mastery, plus one line naming the weakest skill and what the feed will
+   do about it.
+5. **Recently mastered:** concept chips.
+6. **Saved:** a clip grid preview with a Library link.
+
+**Settings move behind a gear button** (a sheet): feed preferences, languages, notifications,
+account, sign out.
+
+Mockup (Profile and search): https://claude.ai/artifact/DJtW9rQ8sDy6va8bQSksqA
+
 ## Proposed (awaiting owner go-ahead): beginners
 
 These follow from the rule that For you is always mostly media:

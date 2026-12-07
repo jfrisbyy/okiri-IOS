@@ -730,3 +730,23 @@ It applies to Kiri calls and to every Talk-scene character.
 - Past a threshold, Kiri switches to the target language only and tells the learner so.
 - The mix is set from the learner's level and evidence, never a fixed schedule.
 - Scenarios are target-language only and unlock at their level.
+
+## Decided (8 December 2026): voice models and live-call routing
+
+- **Voices:** ElevenLabs v4 is the standard for all generated audio. v4 Turbo is used for live
+  calls only.
+- **Live calls are routed by language:**
+  - **Every language the ElevenLabs Agents platform accepts as a conversation language:**
+    ElevenLabs Agents, embedded in Okiri through its iOS SDK. Okiri's own LLM endpoint
+    supplies Kiri's brain, memory, scenarios and the language ramp.
+  - **Languages it does not accept:** Okiri's own pipeline, with MMS-based recognition, the LLM
+    and ElevenLabs v4 Turbo voice.
+- **Checked 8 December 2026 by creating test agents:**
+  - **Accepted:** French, Spanish, Portuguese, Italian, German, Dutch, Polish, Czech,
+    Vietnamese, Turkish, Indonesian, Swedish, Norwegian, Danish, Finnish, Romanian, Tagalog,
+    Hungarian, Catalan, Hausa, Swahili, Yoruba, Zulu, Somali and Wolof.
+  - **Rejected:** Lingala (ln), Haitian Creole (ht) and Igbo (ig).
+  - **"Accepted" is not quality.** Recognition accuracy for Yoruba, Wolof, Somali and Zulu
+    must be measured before relying on it (see docs/african-languages.md).
+- **The speaking journal always uses Okiri's own pipeline,** because it needs code-switch
+  detection.

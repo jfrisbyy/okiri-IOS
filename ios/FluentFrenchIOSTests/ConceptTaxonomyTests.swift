@@ -538,16 +538,16 @@ struct C2LevelSupportTests {
         #expect(bank.allSatisfy { $0.band <= Tuning.placementMaxBand })
     }
 
-    /// The displayed level climbs into C2 once C1's full lessons are passed, and stays
-    /// at C2 (the top) when C2's are passed too.
-    @Test func c2IsReachableByPassingFullLessons() {
+    /// The displayed level climbs into C2 once every C1 concept is proven mastered, and
+    /// stays at C2 (the top) when C2's are mastered too (either path supplies the proof).
+    @Test func c2IsReachableByMasteringTheBandsBelow() {
         var authored: [CEFRLevel: Set<String>] = [:]
         for level in CEFRLevel.allCases { authored[level] = ["\(level.rawValue)-concept"] }
         let throughC1 = Set(CEFRLevel.allCases.filter { $0 != .C2 }.map { "\($0.rawValue)-concept" })
-        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, passed: throughC1) == .C2)
+        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: throughC1) == .C2)
         let everything = throughC1.union(["C2-concept"])
-        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, passed: everything) == .C2)
-        #expect(LevelProgress.progress(in: .C2, authoredByBand: authored, passed: everything).isPassed)
+        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: everything) == .C2)
+        #expect(LevelProgress.progress(in: .C2, authoredByBand: authored, mastered: everything).isPassed)
         #expect(LevelProgress.next(after: .C2) == nil)
         #expect(LevelProgress.levelUp(from: .C1, to: .C2, at: EngineFixtures.now)?.to == .C2)
     }
@@ -561,7 +561,13 @@ struct C2LevelSupportTests {
         let teachable = store.teachableConceptIds()
         #expect(teachable == EngineFixtures.authoredConceptIds)
         let byBand = store.authoredConceptsByBand
-        #expect(byBand.values.reduce(0) { $0 + $1.count } == teachable.count)
+        // Pronunciation is authored but does not count toward a level yet (D8).
+        let countable = teachable.filter { id in
+            store.concept(id).map { Tuning.countsTowardLevel($0.category) } ?? false
+        }
+        #expect(countable.count < teachable.count, "some authored pronunciation is left out")
+        #expect(byBand.values.reduce(0) { $0 + $1.count } == countable.count)
+        #expect(Set(byBand.values.flatMap { $0 }) == countable)
         let unauthored = ConceptTaxonomy.ids.subtracting(teachable)
         for (_, ids) in byBand { #expect(ids.isDisjoint(with: unauthored)) }
         // The moved concepts' content now counts toward A1 / A2.

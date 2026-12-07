@@ -2,8 +2,9 @@
 //  YouTubeService.swift
 //  FluentFrenchIOS
 //
-//  Live French YouTube data via the YouTube Data API v3 (public client key from
-//  Config). Every call answers with a typed result the Watch screen renders
+//  Live French YouTube data via the YouTube Data API v3, called through the
+//  `youtube-proxy` Edge Function (the key stays on the server; none ships in the
+//  app). Every call answers with a typed result the Watch screen renders
 //  honestly: live videos, or — for the trending feed only — the curated
 //  catalogue together with the reason live results are missing (no key,
 //  offline, service error). A search never substitutes curated content, and
@@ -16,10 +17,8 @@ nonisolated enum YouTubeService {
     static var categories: [YTCategory] { WatchCatalog.categories }
     static var suggestedSearches: [(query: String, label: String)] { WatchCatalog.suggestedSearches }
 
-    private static let base = "https://www.googleapis.com/youtube/v3"
-    private static var apiKey: String { Config.EXPO_PUBLIC_YOUTUBE_API_KEY }
-
-    static var hasKey: Bool { !apiKey.isEmpty }
+    /// Live YouTube needs the key proxy (the Data API key lives on the server).
+    static var hasKey: Bool { ProxyClient.isAvailable }
 
     /// Trending videos in France for a category. Falls back to the curated list
     /// (possibly empty) with the reason, never silently. A successful answer
@@ -27,8 +26,13 @@ nonisolated enum YouTubeService {
     /// empty — not an error to retry (EM-6).
     static func trending(categoryId: String) async -> VideoFeedResult {
         guard hasKey else { return .curated(WatchCatalog.curated(for: categoryId), reason: .noKey) }
-        let urlStr = "\(base)/videos?part=snippet,contentDetails,statistics&chart=mostPopular&regionCode=FR&maxResults=\(Tuning.trendingFeedPageSize)&videoCategoryId=\(categoryId)&key=\(apiKey)"
-        guard let url = URL(string: urlStr) else {
+        guard let url = url(path: "videos", items: [
+            URLQueryItem(name: "part", value: "snippet,contentDetails,statistics"),
+            URLQueryItem(name: "chart", value: "mostPopular"),
+            URLQueryItem(name: "regionCode", value: "FR"),
+            URLQueryItem(name: "maxResults", value: String(Tuning.trendingFeedPageSize)),
+            URLQueryItem(name: "videoCategoryId", value: categoryId),
+        ]) else {
             return .curated(WatchCatalog.curated(for: categoryId), reason: .serviceError)
         }
         switch await list(url) {
@@ -42,10 +46,16 @@ nonisolated enum YouTubeService {
     /// Search French-language videos. An empty result list is a real answer.
     static func search(_ query: String) async -> VideoSearchResult {
         guard hasKey else { return .unavailable(.noKey) }
-        guard let encoded = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "\(base)/search?part=snippet&q=\(encoded)&type=video&maxResults=\(Tuning.videoSearchPageSize)&relevanceLanguage=fr&regionCode=FR&safeSearch=\(safeSearch)&key=\(apiKey)")
-        else { return .unavailable(.serviceError) }
-        let request = makeRequest(url)
+        guard let url = url(path: "search", items: [
+            URLQueryItem(name: "part", value: "snippet"),
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "type", value: "video"),
+            URLQueryItem(name: "maxResults", value: String(Tuning.videoSearchPageSize)),
+            URLQueryItem(name: "relevanceLanguage", value: "fr"),
+            URLQueryItem(name: "regionCode", value: "FR"),
+            URLQueryItem(name: "safeSearch", value: safeSearch),
+        ]) else { return .unavailable(.serviceError) }
+        guard let request = await makeRequest(url) else { return .unavailable(.noKey) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             if let failure = statusFailure(response) { return .unavailable(failure) }
@@ -85,8 +95,8 @@ nonisolated enum YouTubeService {
                       pageToken: String? = nil) async -> Result<YTPage, MediaServiceFailure> {
         guard hasKey else { return .failure(.noKey) }
         guard let url = chartURL(categoryId: categoryId, regionCode: regionCode, maxResults: maxResults,
-                                 pageToken: pageToken, key: apiKey) else { return .failure(.serviceError) }
-        let request = makeRequest(url)
+                                 pageToken: pageToken) else { return .failure(.serviceError) }
+        guard let request = await makeRequest(url) else { return .failure(.noKey) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             if let failure = statusFailure(response) { return .failure(failure) }
@@ -103,15 +113,15 @@ nonisolated enum YouTubeService {
                              relevanceLanguage: String?, maxResults: Int) async -> Result<[YTVideo], MediaServiceFailure> {
         guard hasKey else { return .failure(.noKey) }
         guard let url = searchURL(query: query, videoDuration: videoDuration, regionCode: regionCode,
-                                  relevanceLanguage: relevanceLanguage, maxResults: maxResults, key: apiKey)
+                                  relevanceLanguage: relevanceLanguage, maxResults: maxResults)
         else { return .failure(.serviceError) }
-        let request = makeRequest(url)
+        guard let request = await makeRequest(url) else { return .failure(.noKey) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             if let failure = statusFailure(response) { return .failure(failure) }
             let ids = try decodeSearchIds(data)
             guard !ids.isEmpty else { return .success([]) }
-            guard let detailsURL = detailsURL(ids: ids, key: apiKey) else { return .failure(.serviceError) }
+            guard let detailsURL = detailsURL(ids: ids) else { return .failure(.serviceError) }
             return await list(detailsURL)
         } catch {
             return .failure(MediaServiceFailure.classify(error))
@@ -120,7 +130,7 @@ nonisolated enum YouTubeService {
 
     /// The chart request URL (pure, for tests).
     static func chartURL(categoryId: String?, regionCode: String, maxResults: Int,
-                         pageToken: String?, key: String) -> URL? {
+                         pageToken: String?) -> URL? {
         var items = [
             URLQueryItem(name: "part", value: feedParts),
             URLQueryItem(name: "chart", value: "mostPopular"),
@@ -129,13 +139,12 @@ nonisolated enum YouTubeService {
         ]
         if let categoryId, !categoryId.isEmpty { items.append(URLQueryItem(name: "videoCategoryId", value: categoryId)) }
         if let pageToken, !pageToken.isEmpty { items.append(URLQueryItem(name: "pageToken", value: pageToken)) }
-        items.append(URLQueryItem(name: "key", value: key))
         return url(path: "videos", items: items)
     }
 
     /// The search request URL (pure, for tests).
     static func searchURL(query: String?, videoDuration: String?, regionCode: String?,
-                          relevanceLanguage: String?, maxResults: Int, key: String) -> URL? {
+                          relevanceLanguage: String?, maxResults: Int) -> URL? {
         var items = [
             URLQueryItem(name: "part", value: "snippet"),
             URLQueryItem(name: "type", value: "video"),
@@ -148,23 +157,21 @@ nonisolated enum YouTubeService {
             items.append(URLQueryItem(name: "relevanceLanguage", value: relevanceLanguage))
         }
         items.append(URLQueryItem(name: "safeSearch", value: safeSearch))
-        items.append(URLQueryItem(name: "key", value: key))
         return url(path: "search", items: items)
     }
 
     /// The details request URL for a list of ids (pure, for tests).
-    static func detailsURL(ids: [String], key: String) -> URL? {
+    static func detailsURL(ids: [String]) -> URL? {
         url(path: "videos", items: [
             URLQueryItem(name: "part", value: feedParts),
             URLQueryItem(name: "id", value: ids.joined(separator: ",")),
-            URLQueryItem(name: "key", value: key),
         ])
     }
 
+    /// The `youtube-proxy` request URL for a Data API endpoint (`videos` / `search`). The
+    /// proxy adds the key and allow-lists the endpoint and its parameters.
     private static func url(path: String, items: [URLQueryItem]) -> URL? {
-        var components = URLComponents(string: "\(base)/\(path)")
-        components?.queryItems = items
-        return components?.url
+        ProxyClient.functionURL(Tuning.proxyYouTubeFunction, query: [URLQueryItem(name: "endpoint", value: path)] + items)
     }
 
     /// Decode a `videos.list` answer: the well-formed videos that are not
@@ -191,14 +198,17 @@ nonisolated enum YouTubeService {
     private static func details(for ids: [String]) async -> Result<[YTVideo], MediaServiceFailure> {
         guard !ids.isEmpty else { return .success([]) }
         let idStr = ids.joined(separator: ",")
-        guard let url = URL(string: "\(base)/videos?part=snippet,contentDetails,statistics&id=\(idStr)&key=\(apiKey)") else {
+        guard let url = url(path: "videos", items: [
+            URLQueryItem(name: "part", value: "snippet,contentDetails,statistics"),
+            URLQueryItem(name: "id", value: idStr),
+        ]) else {
             return .failure(.serviceError)
         }
         return await list(url)
     }
 
     private static func list(_ url: URL) async -> Result<[YTVideo], MediaServiceFailure> {
-        let request = makeRequest(url)
+        guard let request = await makeRequest(url) else { return .failure(.noKey) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             if let failure = statusFailure(response) { return .failure(failure) }
@@ -209,10 +219,11 @@ nonisolated enum YouTubeService {
         }
     }
 
-    private static func makeRequest(_ url: URL) -> URLRequest {
+    /// The proxy request with the learner's session attached; nil when signed out.
+    private static func makeRequest(_ url: URL) async -> URLRequest? {
         var request = URLRequest(url: url)
         request.timeoutInterval = Tuning.videoFeedTimeout
-        return request
+        return await ProxyClient.authorized(request)
     }
 
     private static func statusFailure(_ response: URLResponse) -> MediaServiceFailure? {

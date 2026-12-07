@@ -549,16 +549,16 @@ struct FeedEngineTests {
     }
 
     @Test func requestURLsCarryTheFeedParameters() throws {
-        let chart = try #require(YouTubeService.chartURL(categoryId: "10", regionCode: "FR", maxResults: 20, pageToken: "T", key: "k"))
+        let chart = try #require(YouTubeService.chartURL(categoryId: "10", regionCode: "FR", maxResults: 20, pageToken: "T"))
         let chartQuery = try #require(URLComponents(url: chart, resolvingAgainstBaseURL: false)?.queryItems)
         let c = Dictionary(uniqueKeysWithValues: chartQuery.map { ($0.name, $0.value ?? "") })
         #expect(c["chart"] == "mostPopular" && c["regionCode"] == "FR" && c["videoCategoryId"] == "10")
         #expect(c["pageToken"] == "T" && c["maxResults"] == "20" && c["part"]?.contains("status") == true)
-        let general = try #require(YouTubeService.chartURL(categoryId: nil, regionCode: "FR", maxResults: 20, pageToken: nil, key: "k"))
+        let general = try #require(YouTubeService.chartURL(categoryId: nil, regionCode: "FR", maxResults: 20, pageToken: nil))
         #expect(!general.absoluteString.contains("videoCategoryId") && !general.absoluteString.contains("pageToken"))
 
         let search = try #require(YouTubeService.searchURL(query: "a b", videoDuration: "short", regionCode: "FR",
-                                                           relevanceLanguage: "fr", maxResults: 25, key: "k"))
+                                                           relevanceLanguage: "fr", maxResults: 25))
         let s = Dictionary(uniqueKeysWithValues: (URLComponents(url: search, resolvingAgainstBaseURL: false)?.queryItems ?? [])
             .map { ($0.name, $0.value ?? "") })
         #expect(s["type"] == "video" && s["videoDuration"] == "short" && s["relevanceLanguage"] == "fr")

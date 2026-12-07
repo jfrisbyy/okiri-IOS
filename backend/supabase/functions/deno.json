@@ -1,7 +1,7 @@
 {
   "tasks": {
     "test": "deno test --allow-read tests/",
-    "check": "deno check ingest/index.ts enrich/index.ts refresh/index.ts feed/index.ts search/index.ts events/index.ts lexicon/index.ts news_ingest/index.ts discover_agent/index.ts rewrite/index.ts originals/index.ts tests/*.ts"
+    "check": "deno check ingest/index.ts enrich/index.ts refresh/index.ts feed/index.ts search/index.ts events/index.ts lexicon/index.ts news_ingest/index.ts discover_agent/index.ts rewrite/index.ts originals/index.ts llm-proxy/index.ts tts-proxy/index.ts stt-proxy/index.ts youtube-proxy/index.ts news-proxy/index.ts transcript-proxy/index.ts gemini-live-token/index.ts tests/*.ts"
   },
   "fmt": { "lineWidth": 140 },
   "lint": { "rules": { "exclude": ["no-explicit-any"] } }

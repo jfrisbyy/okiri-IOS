@@ -737,6 +737,92 @@ export const CONFIG = {
     /** Genre rotation memory: a genre/topic pair is not repeated within this many days. */
     repeatWindowDays: 30,
   },
+
+  // MARK: Key proxies — the Edge Functions that hold third-party keys for the iOS app.
+  // Each limit is { windowSeconds, max } per signed-in user per service; a request must fit every window.
+  proxy: {
+    /** Chat completions (OpenRouter). */
+    llm: {
+      limits: [{ windowSeconds: 60, max: 20 }, { windowSeconds: 86_400, max: 600 }] as { windowSeconds: number; max: number }[],
+      /** The only models a caller may ask for. */
+      allowedModels: ["openai/gpt-4o-mini"] as string[],
+      /** Messages per request. */
+      maxMessages: 60,
+      /** Characters over all messages. */
+      maxTotalChars: 60_000,
+      /** Upper bound a caller may set for max_tokens (also the default). */
+      maxOutputTokens: 4_000,
+      /** Upstream timeout, ms. */
+      timeoutMs: 45_000,
+      url: "https://openrouter.ai/api/v1/chat/completions",
+    },
+    /** Text-to-speech (ElevenLabs). */
+    tts: {
+      limits: [{ windowSeconds: 60, max: 30 }, { windowSeconds: 86_400, max: 800 }] as { windowSeconds: number; max: number }[],
+      /** Voice ids the app uses (NaturalVoiceID). */
+      allowedVoices: ["21m00Tcm4TlvDq8ikWAM", "pNInz6obpgDQGcFmaJgB", "EXAVITQu4vr4xnSDxMaL"] as string[],
+      allowedModels: ["eleven_multilingual_v2"] as string[],
+      /** Characters per clip. */
+      maxTextChars: 2_500,
+      timeoutMs: 30_000,
+      baseUrl: "https://api.elevenlabs.io/v1/text-to-speech",
+    },
+    /** Speech-to-text (ElevenLabs Scribe; scribe_v1 is deprecated, scribe_v2 is its successor). */
+    stt: {
+      limits: [{ windowSeconds: 60, max: 12 }, { windowSeconds: 86_400, max: 300 }] as { windowSeconds: number; max: number }[],
+      allowedModels: ["scribe_v2"] as string[],
+      /** Model the proxy asks for (the client never chooses). */
+      model: "scribe_v2",
+      /** Largest upload, bytes. */
+      maxAudioBytes: 10_000_000,
+      timeoutMs: 45_000,
+      url: "https://api.elevenlabs.io/v1/speech-to-text",
+    },
+    /** YouTube Data API: list calls are cheap (1 unit), search.list costs 100 units, so it has a tighter cap. */
+    youtube: {
+      listLimits: [{ windowSeconds: 60, max: 30 }, { windowSeconds: 86_400, max: 1_000 }] as { windowSeconds: number; max: number }[],
+      searchLimits: [{ windowSeconds: 60, max: 6 }, { windowSeconds: 86_400, max: 60 }] as { windowSeconds: number; max: number }[],
+      allowedEndpoints: ["videos", "search"] as string[],
+      allowedParts: ["snippet", "contentDetails", "statistics", "status", "topicDetails"] as string[],
+      allowedSafeSearch: ["strict", "moderate"] as string[],
+      allowedDurations: ["short", "medium", "long", "any"] as string[],
+      /** Largest maxResults (the API's own cap). */
+      maxResults: 50,
+      /** Most ids in one videos.list call. */
+      maxIds: 50,
+      timeoutMs: 15_000,
+      baseUrl: "https://www.googleapis.com/youtube/v3",
+    },
+    /** News search (NewsAPI). */
+    news: {
+      limits: [{ windowSeconds: 60, max: 10 }, { windowSeconds: 86_400, max: 200 }] as { windowSeconds: number; max: number }[],
+      allowedLanguages: ["fr", "en", "es", "de", "it", "pt"] as string[],
+      allowedSortBy: ["publishedAt", "relevancy"] as string[],
+      maxPageSize: 20,
+      maxQueryChars: 300,
+      timeoutMs: 15_000,
+      url: "https://newsapi.org/v2/everything",
+    },
+    /** Transcripts (Supadata). */
+    transcript: {
+      limits: [{ windowSeconds: 60, max: 12 }, { windowSeconds: 86_400, max: 300 }] as { windowSeconds: number; max: number }[],
+      allowedEndpoints: ["transcript", "transcript/translate"] as string[],
+      timeoutMs: 30_000,
+      baseUrl: "https://api.supadata.ai/v1/youtube",
+    },
+    /** Gemini Live ephemeral tokens. */
+    geminiLive: {
+      limits: [{ windowSeconds: 60, max: 3 }, { windowSeconds: 3_600, max: 20 }, { windowSeconds: 86_400, max: 60 }] as { windowSeconds: number; max: number }[],
+      /** Models a token may be locked to (first is the default). Override list: GEMINI_LIVE_MODELS secret. */
+      allowedModels: ["gemini-2.5-flash-native-audio-preview-12-2025"] as string[],
+      /** Seconds the token lives once a session has started (Google's default is 30 minutes). */
+      expireSeconds: 1_800,
+      /** Seconds the client has to open its first session with the token. */
+      newSessionSeconds: 60,
+      timeoutMs: 15_000,
+      url: "https://generativelanguage.googleapis.com/v1beta/auth_tokens",
+    },
+  },
 } as const;
 
 export type Config = typeof CONFIG;

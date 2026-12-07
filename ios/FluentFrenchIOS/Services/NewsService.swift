@@ -2,7 +2,8 @@
 //  NewsService.swift
 //  FluentFrenchIOS
 //
-//  Live French headlines via NewsAPI.org (public client key from Config). Every
+//  Live headlines in the target language via NewsAPI.org, through the Supabase
+//  `news-proxy` function (the key stays on the server). Every
 //  call answers with a typed result so the feed can tell "live", "curated because
 //  there is no key / no network / the service failed" and "search found nothing"
 //  apart and render each honestly (E22, E26). Live articles get an ESTIMATED
@@ -166,19 +167,21 @@ nonisolated enum NewsSearchResult: Hashable {
 // MARK: - Service
 
 nonisolated enum NewsService {
-    private static var apiKey: String { Config.EXPO_PUBLIC_NEWSAPI_KEY }
-    static var hasKey: Bool { !apiKey.isEmpty }
+    /// Live news needs the key proxy (the NewsAPI key lives on the server).
+    static var hasKey: Bool { ProxyClient.isAvailable }
 
     /// Live stories for a category, in `language` (its NewsAPI terms and language
     /// parameter, FE-21); the curated samples when there is no key or no answer.
     static func fetch(category: NewsCategory, language: TargetLanguageConfig = .default) async -> NewsFeedResult {
         guard hasKey else { return .curated(curated(for: category), reason: .notConfigured) }
-        guard let terms = language.newsQueries[category], let newsLanguage = language.newsApiLanguage,
-              let encoded = terms.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "https://newsapi.org/v2/everything?q=\(encoded)&language=\(newsLanguage)&sortBy=publishedAt&pageSize=20&apiKey=\(apiKey)")
-        else { return .curated(curated(for: category), reason: .serviceError) }
+        guard let terms = language.newsQueries[category], let newsLanguage = language.newsApiLanguage else {
+            return .curated(curated(for: category), reason: .serviceError)
+        }
+        guard let request = await request(query: terms, language: newsLanguage, sortBy: "publishedAt") else {
+            return .curated(curated(for: category), reason: .notConfigured)
+        }
         do {
-            let (data, response) = try await URLSession.shared.data(for: request(url))
+            let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
                 return .curated(curated(for: category), reason: .serviceError)
             }
@@ -200,12 +203,10 @@ nonisolated enum NewsService {
             let local = curated(for: .all).filter { $0.title.localizedCaseInsensitiveContains(q) || $0.summary.localizedCaseInsensitiveContains(q) }
             return local.isEmpty ? .failed(.notConfigured) : .results(local)
         }
-        guard let newsLanguage = language.newsApiLanguage,
-              let encoded = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "https://newsapi.org/v2/everything?q=\(encoded)&language=\(newsLanguage)&sortBy=relevancy&pageSize=20&apiKey=\(apiKey)")
-        else { return .failed(.serviceError) }
+        guard let newsLanguage = language.newsApiLanguage else { return .failed(.serviceError) }
+        guard let request = await request(query: q, language: newsLanguage, sortBy: "relevancy") else { return .failed(.notConfigured) }
         do {
-            let (data, response) = try await URLSession.shared.data(for: request(url))
+            let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return .failed(.serviceError) }
             let decoded = try JSONDecoder().decode(NewsAPIResponse.self, from: data)
             let results = decoded.articles.compactMap { $0.toArticle(category: .all) }
@@ -215,10 +216,17 @@ nonisolated enum NewsService {
         }
     }
 
-    private static func request(_ url: URL) -> URLRequest {
-        var request = URLRequest(url: url)
-        request.timeoutInterval = Tuning.newsTimeoutSeconds
-        return request
+    /// The signed request to the `news-proxy` function; nil when the build has no
+    /// Supabase project or nobody is signed in (the key never leaves the server).
+    /// `language` is the target language's NewsAPI code (`TargetLanguageConfig
+    /// .newsApiLanguage`, FE-21); the proxy accepts only codes in its config.
+    private static func request(query: String, language: String, sortBy: String) async -> URLRequest? {
+        await ProxyClient.get(Tuning.proxyNewsFunction, query: [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "language", value: language),
+            URLQueryItem(name: "sortBy", value: sortBy),
+            URLQueryItem(name: "pageSize", value: String(Tuning.newsPageSize)),
+        ], timeout: Tuning.newsTimeoutSeconds)
     }
 
     // MARK: - Curated fallback headlines

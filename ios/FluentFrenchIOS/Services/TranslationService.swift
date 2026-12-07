@@ -2,8 +2,8 @@
 //  TranslationService.swift
 //  FluentFrenchIOS
 //
-//  Live French→English word/phrase lookups and sentence translation via
-//  OpenRouter (public client key from Config). Every call answers with a typed
+//  Live French→English word/phrase lookups and sentence translation through
+//  the `llm-proxy` function (no key in the app). Every call answers with a typed
 //  result: a real gloss/translation, or an explicit `TranslationFailure`
 //  (no key, offline, service error) the surface renders honestly. There is no
 //  placeholder text any more — a failed lookup never looks like a meaning.
@@ -16,10 +16,9 @@
 import Foundation
 
 nonisolated enum TranslationService {
-    private static var apiKey: String { Config.EXPO_PUBLIC_OPENROUTER_API_KEY }
-    static var hasKey: Bool { !apiKey.isEmpty }
+    /// Live lookups need the key proxy (the model key lives on the server).
+    static var hasKey: Bool { ProxyClient.isAvailable }
 
-    private static let endpoint = "https://openrouter.ai/api/v1/chat/completions"
     private static let glossDirection = "fr-en"
 
     // MARK: - Word / phrase lookup
@@ -37,7 +36,6 @@ nonisolated enum TranslationService {
         }
 
         guard hasKey else { return .unavailable(.notConfigured) }
-        guard let url = URL(string: endpoint) else { return .unavailable(.serviceError) }
 
         let system = """
         You are a precise French dictionary for English speakers. Given a French word or phrase (and optional surrounding sentence), reply ONLY with minified JSON using exactly these keys:
@@ -59,8 +57,10 @@ nonisolated enum TranslationService {
         """
         let user = context.isEmpty ? "Term: \(clean)" : "Term: \(clean)\nSentence: \(context)"
 
-        let request = makeRequest(url: url, system: system, user: user, temperature: 0.3,
-                                  timeout: Tuning.glossTimeoutSeconds)
+        guard let request = await ProxyClient.chat(system: system, user: user, temperature: 0.3,
+                                                   timeout: Tuning.glossTimeoutSeconds) else {
+            return .unavailable(.notConfigured)
+        }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
@@ -105,11 +105,11 @@ nonisolated enum TranslationService {
         }
 
         guard hasKey else { return .unavailable(.notConfigured) }
-        guard let url = URL(string: endpoint) else { return .unavailable(.serviceError) }
-
         let system = "You are a professional \(source.englishName)→\(target.englishName) translator. Translate the user's text naturally and idiomatically into \(target.englishName). Reply with ONLY the translation — no quotes, no notes, no extra text."
-        let request = makeRequest(url: url, system: system, user: clean, temperature: 0.3,
-                                  timeout: Tuning.translateTimeoutSeconds)
+        guard let request = await ProxyClient.chat(system: system, user: clean, temperature: 0.3,
+                                                   timeout: Tuning.translateTimeoutSeconds) else {
+            return .unavailable(.notConfigured)
+        }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
@@ -139,25 +139,6 @@ nonisolated enum TranslationService {
     }
 
     // MARK: - Request / payload helpers
-
-    private static func makeRequest(url: URL, system: String, user: String, temperature: Double,
-                                    timeout: TimeInterval) -> URLRequest {
-        let payload: [String: Any] = [
-            "model": "openai/gpt-4o-mini",
-            "messages": [
-                ["role": "system", "content": system],
-                ["role": "user", "content": user],
-            ],
-            "temperature": temperature,
-        ]
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.timeoutInterval = timeout
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
-        return request
-    }
 
     /// Lists are stored in the [String:String] cache as newline-joined strings.
     private static let listSeparator = "\n"

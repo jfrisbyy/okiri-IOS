@@ -385,11 +385,11 @@ struct FeedPassTwoTests {
     @Test func searchesAreSafeAndAgeRestrictedVideosNeverDecode() throws {
         #expect(YouTubeService.safeSearch == Tuning.feedSafeSearch)
         let url = try #require(YouTubeService.searchURL(query: "q", videoDuration: "short", regionCode: "FR",
-                                                       relevanceLanguage: "fr", maxResults: 5, key: "k"))
+                                                       relevanceLanguage: "fr", maxResults: 5))
         let query = Dictionary(uniqueKeysWithValues: (URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? [])
             .map { ($0.name, $0.value ?? "") })
         #expect(query["safeSearch"] == "strict")
-        let chart = try #require(YouTubeService.chartURL(categoryId: nil, regionCode: "FR", maxResults: 5, pageToken: nil, key: "k"))
+        let chart = try #require(YouTubeService.chartURL(categoryId: nil, regionCode: "FR", maxResults: 5, pageToken: nil))
         #expect(chart.absoluteString.contains("contentDetails"), "the rating comes with contentDetails")
 
         let data = Data("""

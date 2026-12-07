@@ -56,22 +56,15 @@ final class NetworkReachability {
 /// One place the talk surfaces call the chat model. Returns the raw assistant
 /// text or the learner-facing failure it maps to; never throws, never nil.
 nonisolated enum TalkModelClient {
-    private static var apiKey: String { Config.EXPO_PUBLIC_OPENROUTER_API_KEY }
-    static var hasKey: Bool { !apiKey.isEmpty }
-    private static let model = "openai/gpt-4o-mini"
+    /// The chat model is reached through the `llm-proxy` function (the key lives on the server).
+    static var hasKey: Bool { ProxyClient.isAvailable }
 
     static func complete(messages: [[String: String]], temperature: Double, timeout: TimeInterval) async -> Result<String, TalkServiceFailure> {
         guard hasKey else { return .failure(.noKey) }
-        guard let url = URL(string: "https://openrouter.ai/api/v1/chat/completions") else { return .failure(.serviceUnavailable) }
-        let payload: [String: Any] = ["model": model, "messages": messages, "temperature": temperature]
-        guard let body = try? JSONSerialization.data(withJSONObject: payload) else { return .failure(.badResponse) }
-
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.timeoutInterval = timeout
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = body
+        // Signed out reads as "no key": the learner has no session to call the proxy with.
+        guard let request = await ProxyClient.chat(messages: messages, temperature: temperature, timeout: timeout) else {
+            return .failure(.noKey)
+        }
 
         let data: Data
         let response: URLResponse

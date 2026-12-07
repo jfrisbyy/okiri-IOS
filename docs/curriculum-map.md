@@ -125,6 +125,15 @@ A1, 8 at A2, 42 at B1, 45 at B2, 33 at C1 and 17 at C2.
    - (f) The taxonomy change in the "Implementation list", including the refresh of
      persisted concept levels.
    - (g) A mediation task format: a source text or thread plus a free response (gap 5).
+
+   *Status (engine, December 2026):* (a), (b) and the judge for (c) are built, and the
+   mastery rule is enforced in one place (`MasteryRule`, used by both paths; the level
+   follows it, pronunciation excluded per D8). They reuse the authored items as their
+   source — a typed fill-blank or translation for recall, an item's example sentence said
+   from its English for Say it, and the items' blanks, alternatives and framed headwords
+   as the scene judge's target forms — so no new French was needed to make A1 and A2
+   provable from the feed. Talk and Text scene cards themselves are not built yet; the
+   judge (`SceneJudge.swift`) is ready for them.
 1. **A1 and A2 completion.** Author the 7 new A1 concepts, then the 8 unauthored A2
    concepts (`relative-qui-que` and the 7 new ones), and run the 7 level-fit reviews from
    section 5. This makes A1 and A2 certifiable again.

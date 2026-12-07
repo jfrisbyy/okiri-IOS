@@ -330,10 +330,18 @@ struct FeedSettingsSheet: View {
 /// A subtitle line on its way to the "Say it" sheet.
 struct FeedShadowingRequest: Identifiable {
     let id = UUID()
-    /// The line exactly as the subtitle showed it (the video's own French).
+    /// The line exactly as the subtitle showed it (the video's own French), or a
+    /// Say-it card's authored line.
     let line: String
     /// The card's title, for context.
     let title: String
+    /// A Say-it card (D6): the English shown INSTEAD of the line until the attempt
+    /// or "Show the French", so saying it is producing, not reading. Nil shows the line.
+    var englishPrompt: String? = nil
+    /// The learner asked to see the French (a Say-it card).
+    var onReveal: (() -> Void)? = nil
+    /// What was heard, for the feed model to grade and record (a Say-it card).
+    var onHeard: ((String) -> Void)? = nil
 }
 
 /// "Say it": the line the learner chose, a mic, and how their attempt compares
@@ -352,6 +360,13 @@ struct FeedShadowingSheet: View {
     @State private var stage: FeedShadowingStage = .ready
     @State private var showSettingsAlert = false
     @State private var transcribeTask: Task<Void, Never>?
+    /// A Say-it card's French was shown in this sheet.
+    @State private var revealed = false
+
+    /// The English stands in for the line until an attempt or a reveal (Say-it cards).
+    private var hidesLine: Bool {
+        request.englishPrompt != nil && !revealed && result(of: shown) == nil
+    }
 
     /// What the sheet shows now: the recorder's live state, else the last step.
     private var shown: FeedShadowingStage {
@@ -363,8 +378,17 @@ struct FeedShadowingSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 header
-                FeedShadowingLineCard(line: request.line, result: result(of: shown),
-                                      canListen: !recorder.isRecording)
+                FeedShadowingLineCard(line: hidesLine ? (request.englishPrompt ?? request.line) : request.line,
+                                      result: result(of: shown),
+                                      canListen: !recorder.isRecording && !hidesLine)
+                if hidesLine {
+                    Button(FeedSayItFlow.revealLabel) {
+                        Haptics.tap()
+                        revealed = true
+                        request.onReveal?()
+                    }
+                    .buttonStyle(.okiriGlass)
+                }
                 micAvailabilityCard
                 stageContent
                 micRow
@@ -442,7 +466,7 @@ struct FeedShadowingSheet: View {
     private var stageContent: some View {
         switch shown {
         case .ready:
-            Text("Listen to the line in your head, then tap the mic and say it.")
+            Text(hidesLine ? FeedSayItFlow.readyHint : "Listen to the line in your head, then tap the mic and say it.")
                 .scaledFont(15)
                 .foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -547,7 +571,11 @@ struct FeedShadowingSheet: View {
             let outcome = await recorder.stopAndTranscribe(language: "fra")
             guard !Task.isCancelled else { return }
             transcribeTask = nil
-            if FeedShadowing.countsAsLearning(outcome) { store.recordLearningActivity() }
+            if let heard = outcome.text, let onHeard = request.onHeard {
+                onHeard(heard)
+            } else if FeedShadowing.countsAsLearning(outcome) {
+                store.recordLearningActivity()
+            }
             let next = FeedShadowing.stage(after: outcome, line: line)
             withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) {
                 stage = next

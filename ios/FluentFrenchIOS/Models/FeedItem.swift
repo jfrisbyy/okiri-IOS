@@ -253,8 +253,64 @@ nonisolated struct FeedQuickCheck: Hashable, Sendable {
     let options: [String]
     /// Index of the gap's own meaning in `options`.
     let correctIndex: Int
+    /// The concept the word belongs to, when it is linked (authored content, a
+    /// placement, or a confident tag): its answer is then concept evidence (D6).
+    var conceptId: String? = nil
+    /// A typed RECALL check instead of a meaning pick: the learner produces the
+    /// form from one of a concept's authored items (`options` is then empty).
+    var recall: FeedTypedPrompt? = nil
 
     func isCorrect(_ index: Int) -> Bool { index == correctIndex }
+    /// True for a typed recall check.
+    var isRecall: Bool { recall != nil }
+}
+
+// MARK: - Typed recall
+
+/// A typed recall question built by `LessonScheduler` from one of a concept's
+/// authored items: a fill-blank on its example sentence, or a translation of its
+/// meaning into French. Graded by `AnswerGrader`, exactly as in a lesson.
+nonisolated struct FeedTypedPrompt: Hashable, Sendable {
+    let gapId: String
+    let conceptId: String?
+    /// `.fillBlank` or `.translation`.
+    let kind: QuestionKind
+    /// The blanked example sentence, or "Translate to French:".
+    let prompt: String
+    /// Translation only: the English to put into French; empty for a fill-blank.
+    let statement: String
+    /// The example's English for a fill-blank, when it does not give the answer away.
+    let hint: String?
+    /// The answer as the content prints it.
+    let answer: String
+    /// What the learner reads once answered (the completed sentence, the note).
+    let explanation: String?
+}
+
+// MARK: - Say it (a concept line, said from the English)
+
+/// One of a concept's authored example sentences to SAY: the card shows the English,
+/// the learner says it in French, and the transcript is matched with the authored
+/// line (`SayItGrader`). Said without revealing the French, a match is a productive
+/// use of the concept (D6). No French is authored: the line, its English and its
+/// target forms (the item's blank and accepted alternatives) are the content's own.
+nonisolated struct FeedSayIt: Hashable, Sendable {
+    let conceptId: String
+    let conceptName: String
+    let gapId: String
+    /// The English the learner puts into French (the authored example's translation).
+    let english: String
+    /// The authored French line, shown after the attempt or on request.
+    let line: String
+    /// The concept's form inside the line (the item's blank) and its accepted alternatives.
+    let targetForms: [String]
+}
+
+/// Why a learning card is in the feed when it is there to PROVE a concept: the
+/// concept and the requirement of the mastery rule it serves (`MasteryRule`).
+nonisolated struct FeedProvingTag: Hashable, Sendable {
+    let conceptId: String
+    let requirement: MasteryRequirement
 }
 
 // MARK: - Today
@@ -328,10 +384,11 @@ nonisolated struct FeedToday: Hashable, Sendable {
 // MARK: - Micro lesson
 
 /// One question of a micro lesson: a tap format (multiple choice or true/false)
-/// built by `LessonScheduler` from one of the concept's authored items.
+/// or a typed recall format (fill-blank or translation), built by `LessonScheduler`
+/// from one of the concept's authored items.
 nonisolated struct FeedMicroItem: Hashable, Sendable, Identifiable {
     let gapId: String
-    /// `.multipleChoice` or `.trueFalse`.
+    /// `.multipleChoice` or `.trueFalse`; `.fillBlank` or `.translation` when typed.
     let kind: QuestionKind
     /// The question line ("What does “…” mean?", "True or false?").
     let prompt: String
@@ -345,10 +402,15 @@ nonisolated struct FeedMicroItem: Hashable, Sendable, Identifiable {
     let explanation: String?
     /// True/false only: the meaning the statement claims (for the mistake log).
     let claimedMeaning: String?
+    /// A typed recall item (`.fillBlank` / `.translation`): the learner types the
+    /// answer instead of tapping (`options` is then empty). Nil for a tap item.
+    var typed: FeedTypedPrompt? = nil
 
     var id: String { gapId }
 
-    func isCorrect(_ index: Int) -> Bool { index == correctIndex }
+    func isCorrect(_ index: Int) -> Bool { typed == nil && index == correctIndex }
+    /// True for a typed recall item.
+    var isTyped: Bool { typed != nil }
 }
 
 /// A one-minute lesson: one concept, its one-line rule, one worked example and
@@ -455,6 +517,11 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     var microLesson: FeedMicroLesson? = nil
     /// The progress moment (`.progress` only).
     var progress: FeedProgress? = nil
+    /// A concept line to say from the English (`.speakPrompt` only, instead of a catalog prompt).
+    var sayIt: FeedSayIt? = nil
+    /// Set when the card is there to prove a concept under the mastery rule (D6):
+    /// the ranker prefers it among the learning cards that are due.
+    var proving: FeedProvingTag? = nil
 
     /// The time window the card plays: a clip's window, a Short's whole length.
     var playWindow: ClipWindow? {

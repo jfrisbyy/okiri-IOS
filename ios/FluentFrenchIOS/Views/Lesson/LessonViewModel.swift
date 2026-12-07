@@ -444,9 +444,11 @@ final class LessonViewModel {
     private func book(_ result: LessonSummary, store: AppStore, now: Date) -> [String] {
         guard result.answered > 0 else { return [] }
         store.recordLessonMinutes(timer.creditedMinutes(at: now), now: now)
-        // The accuracy lets a full lesson count toward the level (pass 2): only a
-        // lesson with a target concept, played to the end at or above
-        // `Tuning.fullLessonPassAccuracy`, is a pass (`LevelProgress.isPass`).
+        // The accuracy marks the full lesson passed on the Learn path: only a lesson
+        // with a target concept, played to the end at or above
+        // `Tuning.fullLessonPassAccuracy`, is a pass (`LevelProgress.isPass`). The
+        // level itself follows proven mastery (`MasteryRule`, D6), which the
+        // lesson's answers have already booked.
         let unlocked = store.completeLesson(targetConceptId: session.targetConceptId, isCapstone: isCapstone,
                                             abandoned: !result.isCompleted, answered: result.answered,
                                             accuracy: result.accuracy, now: now)

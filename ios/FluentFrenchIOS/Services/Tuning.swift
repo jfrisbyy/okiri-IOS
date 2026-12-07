@@ -1067,7 +1067,8 @@ nonisolated extension Tuning {
     static let lessonsHaveHearts: Bool = false
     /// Whether every practice module (Reading, Listening, Speaking, Watching) is open from day one (pass 2: yes, no minute or coverage gates).
     static let modulesOpenFromStart: Bool = true
-    /// Lowest first-attempt accuracy at which a completed full lesson counts as a pass for its concept's level.
+    /// Lowest first-attempt accuracy at which a completed full lesson counts as passed on the Learn path
+    /// (the level itself now follows proven mastery — `MasteryRule`, D6).
     static let fullLessonPassAccuracy: Double = 0.8
     /// Days a newly mastered concept stays the Today card's highlight.
     static let todayHighlightDays: Int = 2
@@ -1123,4 +1124,77 @@ nonisolated extension Tuning {
     static let swipeReviewEvidenceWeight: Double = 0.5
     /// Points a released card must travel (or be flung) sideways to commit a verdict.
     static let swipeReviewCommitDistance: Double = 110
+}
+
+nonisolated extension Tuning {
+    // MARK: Mastery rule and the feed's proving cards (D6 / D7 / D8 — "Mastery must be proven")
+    /// Different days with a correct answer a concept needs before the rule counts it mastered.
+    static let masteryProofMinDays: Int = 2
+    /// Most day keys the proof ledger keeps per evidence kind (the newest ones).
+    static let masteryProofDaysKept: Int = 4
+
+    /// The kinds of proof a CORRECT answer in this format shows (`MasteryRule`).
+    /// Picking among options — true/false included, which judges a shown pairing
+    /// rather than retrieving anything — is recognition; arranging is recall; a typed
+    /// answer is recall AND a productive use. Free speech and conversation prove
+    /// nothing through this door: a Say-it line and a scene reply book their
+    /// productive use through `AppStore.recordProductiveUse`, after a transcript
+    /// match or the scene judge (D7). Listed exhaustively so a new format has to
+    /// make this choice on purpose.
+    static func masteryEvidence(for format: AnswerFormat) -> Set<MasteryEvidenceKind> {
+        switch format {
+        case .multipleChoice, .trueFalse, .match, .probe: return [.recognition]
+        case .arrange: return [.recall]
+        case .fillBlank, .translation: return [.recall, .productive]
+        case .speaking, .converse: return []
+        }
+    }
+
+    /// Whether the rule asks this category for a productive use (owner rule: grammar).
+    static func masteryRequiresProductiveUse(_ category: GapCategory) -> Bool {
+        switch category {
+        case .grammar: return true
+        case .vocabulary, .pronunciation, .phrasing, .register: return false
+        }
+    }
+
+    /// Whether concepts of this category must be mastered to level up. Pronunciation
+    /// stays out until phoneme-level scoring exists (D8): a transcript cannot judge articulation.
+    static func countsTowardLevel(_ category: GapCategory) -> Bool {
+        switch category {
+        case .pronunciation: return false
+        case .vocabulary, .grammar, .phrasing, .register: return true
+        }
+    }
+
+    /// Concept evidence weight of a Say-it line said from the English and matched by transcript.
+    static let sayItEvidenceWeight: Double = 1.0
+    /// Concept evidence weight of a Talk/Text scene reply the judge credits (or rejects).
+    static let sceneUseEvidenceWeight: Double = 0.8
+
+    /// Concepts the feed treats as proving targets per load (closest to mastery first).
+    static let feedProvingTargetsPerLoad: Int = 4
+    /// Typed recall items a micro lesson asks (the last of its items; the rest stay tap formats).
+    static let feedMicroLessonRecallItems: Int = 1
+    /// Most typed recall quick checks built per page from the proving targets' authored items.
+    static let feedRecallCheckPoolSize: Int = 4
+    /// Most Say-it cards built per page from the proving targets' authored items.
+    static let feedSayItPoolSize: Int = 3
+    /// Longest authored example sentence, in words, a Say-it card asks the learner to say.
+    static let feedSayItMaxWords: Int = 10
+    /// Lowest tagger confidence at which a learner's own word links its quick check to a concept
+    /// (content and placement tags carry no confidence and always link).
+    static let feedQuickCheckConceptTagFloor: Double = 0.8
+
+    /// Fewest letters a ONE-word target form needs before the scene judge counts it on its
+    /// own ("le" or "la" said in passing is not a use of the definite articles).
+    static let sceneJudgeMinSingleWordLetters: Int = 4
+    /// Fewest words a scene reply needs before the judge looks at it.
+    static let sceneJudgeMinReplyWords: Int = 2
+    /// Most words a framed form ("ne... pas") may wrap between its parts in a scene reply.
+    static let sceneJudgeMaxFrameGapWords: Int = 3
+    /// Seconds the optional LLM check on a scene reply may take before the pattern match stands alone.
+    static let sceneJudgeCheckTimeout: TimeInterval = 12
+    /// Sampling temperature of the LLM check on a scene reply (a yes/no judgement, kept cold).
+    static let sceneJudgeCheckTemperature: Double = 0
 }

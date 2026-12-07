@@ -122,13 +122,17 @@ struct DailyPlanEngineTests {
         #expect(next.highlightConceptName == nil)
     }
 
-    @Test func todayHighlightsARecentFullLessonPassThenMovesOn() throws {
+    @Test func todayHighlightsARecentlyMasteredConceptThenMovesOn() throws {
         let s = EngineFixtures.store()
         let concept = try #require(s.concept("negation"))
         s.noteFullLessonPass(conceptId: concept.id, now: now)
         let engine = DailyPlanEngine(store: s)
-        #expect(engine.whatsNext(now: now.addingTimeInterval(3600)).highlightConceptName == concept.name)
-        let later = now.addingTimeInterval(Double(Tuning.todayHighlightDays + 1) * EngineFixtures.day)
+        #expect(engine.whatsNext(now: now.addingTimeInterval(3600)).highlightConceptName == nil,
+                "one lesson passed is not mastery (D6)")
+        EngineFixtures.prove(s, concept.id, from: now)
+        let proven = now.addingTimeInterval(EngineFixtures.day)
+        #expect(engine.whatsNext(now: proven.addingTimeInterval(3600)).highlightConceptName == concept.name)
+        let later = proven.addingTimeInterval(Double(Tuning.todayHighlightDays + 1) * EngineFixtures.day)
         #expect(engine.whatsNext(now: later).highlightConceptName == nil, "the highlight changes from day to day")
     }
 }

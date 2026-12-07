@@ -24,6 +24,18 @@ enum EngineFixtures {
         return s
     }
 
+    /// Prove a concept under the mastery rule (D6) through the store's evidence entry
+    /// point: on `start` and the next day, one correct recognition answer and one
+    /// correct typed answer (recall and a productive use) — four tested answers at
+    /// weight 1, which is also enough for the estimate.
+    static func prove(_ s: AppStore, _ conceptId: String, from start: Date) {
+        for offset in 0..<2 {
+            let when = start.addingTimeInterval(Double(offset) * day)
+            s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recognition], now: when)
+            s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recall, .productive], now: when)
+        }
+    }
+
     /// An in-memory store holding exactly these concepts and gaps.
     static func store(concepts: [Concept], gaps: [GapItem], theta: Double = 0.2) -> AppStore {
         let s = store()

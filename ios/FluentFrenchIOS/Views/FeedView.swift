@@ -522,7 +522,28 @@ private struct FeedScreen: View {
                 Haptics.tap()
                 shadowingRequest = FeedShadowingRequest(line: line.text, title: item.title)
             },
-            openLearn: openLearnAction
+            openLearn: openLearnAction,
+            answerTyped: { item, itemIndex, text in
+                let verdict: AnswerVerdict?
+                if let itemIndex {
+                    verdict = model.answerMicroLessonTyped(item, itemIndex: itemIndex, typed: text)
+                } else {
+                    verdict = model.answerRecallCheck(item, typed: text)
+                }
+                guard let verdict else { return }
+                if verdict.countsAsCorrect { Haptics.success() } else { Haptics.error() }
+            },
+            sayIt: { item in
+                guard let sayIt = item.sayIt else { return }
+                Haptics.tap()
+                let hidden = !model.isSayItRevealed(item)
+                shadowingRequest = FeedShadowingRequest(
+                    line: sayIt.line, title: sayIt.conceptName,
+                    englishPrompt: hidden ? sayIt.english : nil,
+                    onReveal: { model.revealSayIt(item) },
+                    onHeard: { transcript in model.recordSayItAttempt(item, transcript: transcript) })
+            },
+            revealSayIt: { item in model.revealSayIt(item) }
         )
     }
 

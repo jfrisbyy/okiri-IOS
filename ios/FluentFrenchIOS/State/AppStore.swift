@@ -845,8 +845,17 @@ final class AppStore {
     /// `untested` evidence (a model's opinion, not an answer the app graded) moves
     /// the estimate but is booked as `Concept.inferredObservations`, so it can never
     /// pay for the `Tuning.minObservations` floor (talkmedia-11-3, the engine-9-3 rule).
+    ///
+    /// `evidence` (D6, `MasteryRule`): the kinds of proof a CORRECT, tested answer
+    /// shows — recognition, recall, a productive use — booked on today's day key in
+    /// the concept's proof ledger. Untested evidence and misses never write proof, and
+    /// evidence with no kinds (a swipe, a watched clip) proves nothing. When the
+    /// concept crosses into mastery under the rule its `provenAt` is stamped, and a
+    /// level the rule now grants raises `pendingLevelUp` — whichever path the answer
+    /// came from (lesson, feed card, Say-it, scene).
     func recordConceptAnswer(conceptId: String?, correct: Bool, weight: Double = 1,
-                             isCheckIn: Bool = false, untested: Bool = false, now: Date = Date()) {
+                             isCheckIn: Bool = false, untested: Bool = false,
+                             evidence: Set<MasteryEvidenceKind> = [], now: Date = Date()) {
         guard let conceptId, weight > 0,
               let idx = concepts.firstIndex(where: { $0.id == conceptId }) else { return }
         var concept = concepts[idx]
@@ -881,7 +890,10 @@ final class AppStore {
             concept.nextCheckInAt = nil
             concept.checkInIntervalDays = nil
         }
-        concepts[idx] = concept
+        if correct && !untested && !evidence.isEmpty {
+            concept.proof.record(evidence, dayKey: dayKey(now))
+        }
+        commitConcept(concept, at: idx, now: now)
         // Whatever surface produced this evidence (lesson, probe, placement retake,
         // Speak, Converse), the concept is now observed — so it leaves the frontier
         // and can never be probed again. If nothing has ever seeded its curriculum,
@@ -889,6 +901,26 @@ final class AppStore {
         // the plan forever with an empty spine and could never become a lesson target
         // (engine-5-1). The first evidence therefore opens the skill's material too.
         seedConceptContentIfNeeded(conceptId, now: now)
+    }
+
+    /// Store an updated concept. The first time the rule counts it mastered
+    /// (`MasteryRule`), stamp `provenAt` and let the displayed level follow: a level
+    /// the rule now grants raises `pendingLevelUp` once. The stamp is kept if the
+    /// skill later slips — the level is earned, as a passed lesson was, and never
+    /// goes down; the slip itself sends the concept back to the selector (lapsed)
+    /// and to the feed's proving cards, since it no longer reads as mastered.
+    private func commitConcept(_ updated: Concept, at idx: Int, now: Date) {
+        var concept = updated
+        guard concept.provenAt == nil, concept.isProvenMastered else {
+            concepts[idx] = concept
+            return
+        }
+        let levelBefore = certifiedLevel
+        concept.provenAt = now
+        concepts[idx] = concept
+        if let event = LevelProgress.levelUp(from: levelBefore, to: certifiedLevel, at: now) {
+            pendingLevelUp = event
+        }
     }
 
     // MARK: - Check-ins and the retention governor (Pass 3 F4/F6)
@@ -931,7 +963,8 @@ final class AppStore {
             }
             concept.checkInIntervalDays = next
             concept.nextCheckInAt = now.addingTimeInterval(next * 86_400)
-            concepts[idx] = concept
+            // A verified seed may complete the rule here (it stops being provisional).
+            commitConcept(concept, at: idx, now: now)
         }
         checkInHistory.append(passed)
         if checkInHistory.count > Tuning.governorWindow {
@@ -1450,8 +1483,12 @@ final class AppStore {
     /// derives it from the concept's state right now (mastered → check-in) — which is
     /// only ever right for a GRADED item: the format-aware entry points pin Speak and
     /// Converse evidence to `false` first (`checkInRole`, talkmedia-6-2).
+    ///
+    /// `format` is how the item was asked: it decides the proof the answer shows
+    /// (`Tuning.masteryEvidence`, D6). Nil — a self-judged swipe, or a caller that
+    /// does not know — books concept evidence but proves nothing.
     func recordReview(gapId: String, correct: Bool, grade: ReviewGrade? = nil, conceptWeight: Double = 1,
-                      isCheckIn: Bool? = nil, now: Date = Date()) {
+                      isCheckIn: Bool? = nil, format: AnswerFormat? = nil, now: Date = Date()) {
         guard let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return }
         var gap = gaps[idx]
         let g = grade ?? (correct ? .good : .again)
@@ -1501,7 +1538,7 @@ final class AppStore {
         case .okay: weight = 1.0
         }
         recordConceptAnswer(conceptId: gap.conceptId, correct: correct, weight: weight * conceptWeight,
-                            isCheckIn: checkIn, now: now)
+                            isCheckIn: checkIn, evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now)
         if checkIn, let cid = gap.conceptId {
             recordCheckIn(conceptId: cid, passed: correct, now: now)
         }
@@ -1518,7 +1555,7 @@ final class AppStore {
         let grade = Tuning.gradeMapping(format: format, correct: correct, firstTry: firstTry)
         let weight = Tuning.formatEvidenceWeight(format) * conceptWeight
         recordReview(gapId: gapId, correct: correct, grade: grade, conceptWeight: weight,
-                     isCheckIn: Self.checkInRole(isCheckIn, format: format), now: now)
+                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now)
     }
 
     /// The check-in role an answer in this format is allowed to carry. A format that
@@ -2819,7 +2856,7 @@ extension AppStore {
                             conceptWeight: Double = 1, isCheckIn: Bool? = nil, now: Date = Date()) {
         let weight = Tuning.formatEvidenceWeight(format) * conceptWeight
         recordReview(gapId: gapId, correct: grade != .again, grade: grade, conceptWeight: weight,
-                     isCheckIn: Self.checkInRole(isCheckIn, format: format), now: now)
+                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now)
     }
 }
 
@@ -4010,53 +4047,100 @@ extension AppStore {
         applyPlacement(engine.result(), isFirstRun: true, now: now)
     }
 
-    // MARK: Level-up by full lessons
+    // MARK: Level-up by proven mastery (D6 — both paths)
 
     /// The band the displayed level starts from: where placement put the learner
     /// (A1 for a beginner, and before placement).
     var levelFloor: CEFRLevel { hasCompletedAssessment ? assessedLevel : .A1 }
 
-    /// The concepts the content can teach, grouped by band.
+    /// The concepts the content can teach, grouped by band — only those whose
+    /// category counts toward the level (`Tuning.countsTowardLevel`: pronunciation
+    /// stays out until phoneme scoring exists, D8).
     var authoredConceptsByBand: [CEFRLevel: Set<String>] {
         var levels: [String: CEFRLevel] = [:]
-        for concept in concepts where levels[concept.id] == nil { levels[concept.id] = concept.cefrLevel }
-        return LevelProgress.authoredByBand(teachable: teachableConceptIds(), levels: levels)
+        var categories: [String: GapCategory] = [:]
+        for concept in concepts where levels[concept.id] == nil {
+            levels[concept.id] = concept.cefrLevel
+            categories[concept.id] = concept.category
+        }
+        return LevelProgress.authoredByBand(teachable: teachableConceptIds(), levels: levels, categories: categories)
     }
 
-    /// Concepts whose full lesson has been passed.
+    /// Concepts the rule has counted mastered (`MasteryRule.isMastered`), whichever
+    /// path proved them: stamped `provenAt` the first time. A later slip does not
+    /// take the level back (see `commitConcept`).
+    var provenConceptIds: Set<String> {
+        Set(concepts.filter { $0.provenAt != nil }.map { $0.id })
+    }
+
+    /// Concepts whose full lesson has been passed (the Learn path's "Passed").
     var passedConceptIds: Set<String> { Set(fullLessonPasses.keys) }
 
-    /// The DISPLAYED level (pass 2): the floor, moved up past every band whose full
-    /// lessons are all passed. Selection keeps reading `learnerLevel` / θ.
+    /// The DISPLAYED level: the floor, moved up past every band whose counted
+    /// concepts are all mastered under the rule. Selection keeps reading
+    /// `learnerLevel` / θ.
     var certifiedLevel: CEFRLevel {
         LevelProgress.certifiedLevel(floor: levelFloor, authoredByBand: authoredConceptsByBand,
-                                     passed: passedConceptIds)
+                                     mastered: provenConceptIds)
     }
 
-    /// Progress through the displayed level's full lessons (the level ring).
+    /// Progress through the displayed level's skills (the level ring).
     var levelProgress: BandProgress {
         LevelProgress.progress(in: certifiedLevel, authoredByBand: authoredConceptsByBand,
-                               passed: passedConceptIds)
+                               mastered: provenConceptIds)
+    }
+
+    /// What a concept still needs before the rule counts it mastered (empty once it is).
+    func masteryNeeds(_ conceptId: String) -> [MasteryRequirement] {
+        concept(conceptId).map(MasteryRule.needs) ?? [.estimate]
     }
 
     /// Whether `conceptId` has a passed full lesson.
     func hasPassedFullLesson(_ conceptId: String) -> Bool { fullLessonPasses[conceptId] != nil }
 
     /// Record a full-lesson pass (`completeLesson` calls this for a completed lesson
-    /// at or above `Tuning.fullLessonPassAccuracy`). The first pass is kept; when it
-    /// moves the displayed level up, `pendingLevelUp` is raised for the UI.
+    /// at or above `Tuning.fullLessonPassAccuracy`). The first pass is kept, for the
+    /// Learn path. A pass no longer moves the level by itself: the lesson's answers
+    /// already booked their evidence and proof, and the level follows the rule.
     func noteFullLessonPass(conceptId: String, now: Date = Date()) {
         guard fullLessonPasses[conceptId] == nil else { return }
-        let before = certifiedLevel
         fullLessonPasses[conceptId] = now
-        if let event = LevelProgress.levelUp(from: before, to: certifiedLevel, at: now) {
-            pendingLevelUp = event
-        }
         save()
     }
 
     /// The UI celebrated the level-up.
     func acknowledgeLevelUp() {
         pendingLevelUp = nil
+    }
+}
+
+// MARK: - Mastery rule: evidence from the feed's proving cards and scenes (D6 / D7)
+
+extension AppStore {
+    /// Concept evidence from a feed quick check: the answer lands on the concept at
+    /// the format's weight with the proof the format shows (`Tuning.masteryEvidence`),
+    /// exactly as a lesson answer does — but no review is written, so a word that is
+    /// not due keeps its FSRS schedule (quick checks never stretch intervals). Never
+    /// a check-in. Counts the day toward the streak.
+    func recordConceptCheck(conceptId: String, format: AnswerFormat, correct: Bool, now: Date = Date()) {
+        recordLearningActivity(now: now)
+        guard concept(conceptId) != nil else { return }
+        recordConceptAnswer(conceptId: conceptId, correct: correct, weight: Tuning.formatEvidenceWeight(format),
+                            evidence: Tuning.masteryEvidence(for: format), now: now)
+        save()
+    }
+
+    /// A productive use of a concept: a Say-it line said from the English and matched
+    /// by its transcript, or a Talk/Text scene reply the judge credited (D7). A use
+    /// books `.productive` proof at `weight` (at or above
+    /// `Tuning.masteryReachableWeightFloor` — trust is spent on counting, never on the
+    /// weight); a misuse the judge caught is a tested miss. Never a check-in (Speak and
+    /// Converse slips are too noisy to carry one, talkmedia-6-2), and no schedule moves.
+    func recordProductiveUse(conceptId: String, correct: Bool, weight: Double, now: Date = Date()) {
+        recordLearningActivity(now: now)
+        guard concept(conceptId) != nil else { return }
+        recordConceptAnswer(conceptId: conceptId, correct: correct, weight: weight,
+                            evidence: correct ? [.productive] : [], now: now)
+        save()
     }
 }

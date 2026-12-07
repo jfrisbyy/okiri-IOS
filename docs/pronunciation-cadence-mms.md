@@ -32,7 +32,77 @@ on branch `claude/pronunciation-lab`. Raw results are in
 
 ## 0. Summary
 
-RESULTS_SUMMARY
+**The system can be built on MMS for languages no commercial API covers, and it measurably
+works for sounds and for flat melody. It does not yet work for subtle pitch or rhythm errors
+against a single reference.**
+
+Measured on FLEURS native speech with simulated errors, on CPU (§5) [M]:
+
+| Error (simulated) | Yoruba | Swahili | Lingala | French | Measure |
+|---|---|---|---|---|---|
+| Wrong letter (consonant or vowel) | **0.95** | **0.99** | **0.97** | **1.00** | AUC, word GOP-SF |
+| Wrong vowel | **0.99** | **0.98** | **0.94** | **1.00** | AUC, word GOP-SF |
+| Wrong tone mark (Yoruba H/M/L) | **0.84** (0.98 on clean-transcript words) | — | — | — | AUC, word GOP-SF |
+| Wrong word | **1.00** | **1.00** | **1.00** | **1.00** | AUC, word GOP-SF |
+| Monotone (pitch flattened) | **0.99** | **0.97** | 0.70 | **0.92** | AUC, syllable pitch correlation with a native reference |
+| Monotone, no reference at all | **0.96** | — | — | — | AUC, Yoruba tone-target check |
+| Pitch range halved | **0.87** | **0.91** | 0.56 | **0.87** | AUC, pitch-range match with a native reference |
+| Uneven syllable timing | 0.60 | 0.67 | 0.65 | 0.81 | AUC, rhythm correlation with a native reference |
+| Native words flagged at GOP-SF < −3 | 23% | 7% | 5% | 4% | False alarms (mostly transcript errors in Yoruba) |
+
+AUC: 1.0 = perfect separation, 0.5 = chance. Each cell has 19–60 bad items against as many
+good ones; confidence intervals are in §5.2.
+
+What this says:
+
+1. **Segment GOP on MMS characters works for near-phonemic languages.** The windowed CTC
+   forward GOP (GOP-SF) beats the frame-posterior ratio (LPR) on every language (e.g. Yoruba
+   tone 0.84 vs 0.68; Lingala vowels 0.94 vs 0.74).
+   - **MMS hears Yoruba tone.** Changing one written tone mark is caught with AUC 0.84 (0.98
+     where the transcript itself is right).
+   - Flattening the pitch of native Yoruba lowers GOP (AUC 0.78). The free decode of flattened
+     audio **loses every tone mark and under-dot** ("ìwádìí pẹ̀lú ṣíṣe" → "niwadi pelu
+     sise") [M].
+   - Swahili, French and Lingala GOP ignore pitch flattening (AUC 0.52–0.59), as they should.
+2. **Monotone and narrow-range speech are detected; fine melody and rhythm are not.**
+   - Flattened pitch: 0.92–1.00 against a native reference (Lingala 0.70: its FLEURS audio
+     gives fewer voiced syllables).
+   - Halved range: 0.87–0.91 by range ratio. But correlation of the melody shape does not see
+     it (≈0.5), because the shape is unchanged.
+   - Random per-syllable timing changes are barely detected (0.60–0.81): one native speaker
+     against another already differ that much (rate-normalised rhythm correlation between 2
+     natives ≈0.6).
+   - **So the pitch-line overlay is honest as a picture, and only "flatter than the native" is
+     a defensible verdict today.**
+3. **Native reference audio beats MMS-TTS as a prosody reference.**
+   - Native-to-native syllable pitch correlation: 0.53–0.69 (sw, yo, fr).
+   - Native-to-TTS: 0.27–0.54.
+   - MMS-TTS single words are poorly intelligible: near-miss AUC 0.50–0.73, against 0.76–0.91
+     for TTS sentences.
+   - The community Lingala voice is unusable: MMS reads its output back with 69% character
+     errors.
+4. **Transcripts are part of the scorer.** FLEURS Yoruba diacritics are inconsistent: 23% of
+   native Yoruba words score below −3 against their own transcript, against 4–7% elsewhere.
+   Authored lesson lines with verified tone marks are a requirement, not a nicety.
+5. **French needs the phone path for diagnosis.**
+   - MMS characters catch every audible spelling change (1.00), but they score spelling, not
+     sound: silent spelling changes are flagged too.
+   - eSpeak phones with the Apache-2.0 phone model diagnose y/u (0.98–1.00) and /ʁ/ (0.93),
+     but are weak on nasal vowels (0.54–0.64) and e/ɛ (0.65–0.88).
+   - They have a 21% native false-alarm rate (G2P vs real pronunciation).
+
+**Recommended system:**
+- **MMS-1b-all character GOP-SF** for sound feedback in near-phonemic languages (Swahili,
+  Yoruba, Lingala, Haitian Creole, then Igbo, Hausa, Indonesian …).
+- The **phone path** for French and English diagnosis.
+- **Pitch** via pYIN:
+  - a reference-free **tone check** where the line carries tone marks;
+  - **range and melody against a native clip** from a "native says it" library cut by MMS
+    forced alignment;
+  - MMS-TTS only as fallback.
+- Every verdict passes through confidence levels (§3.5).
+- Everything stays at **Practice** level, counting nothing toward level, until §6
+  calibration on real learner audio.
 
 ---
 
@@ -315,7 +385,38 @@ Always:
 
 ### 4.2 Measured differences
 
-TTS_MEASURES
+Same 30 sentences per language (19 for Lingala). "Good" is a native speaker; the reference is
+either a second native speaker or MMS-TTS of the same text [M]:
+
+| | Yoruba | Swahili | Lingala | French |
+|---|---|---|---|---|
+| MMS free-decode character error rate, native speaker | 0.17 | 0.04 | 0.03 | 0.03 |
+| Same, MMS-TTS of the sentence | 0.23 | 0.04 | **0.69** (community voice) | 0.05 |
+| Syllable pitch correlation, native learner vs **native** reference | 0.69 | 0.62 | 0.28 | 0.53 |
+| Same vs **TTS** reference | 0.49 | 0.48 | 0.06 | 0.30 |
+| Native reference vs TTS reference | 0.54 | 0.41 | 0.04 | 0.27 |
+| Monotone detection AUC, native reference (syllable correlation) | 0.99 | 0.97 | 0.70 | 0.92 |
+| Same, TTS reference | 0.94 | 0.94 | 0.50 | 0.85 |
+| Half-range detection AUC, native reference (range ratio) | 0.87 | 0.91 | 0.56 | 0.87 |
+| Same, TTS reference | 0.74 | 0.99 | 0.31 | 0.85 |
+| Yoruba tone-check agreement with written tones | native 0.76, TTS 0.73 | | | |
+| Near-miss AUC, TTS **isolated words** (char / vowel) | 0.60 / 0.60 | 0.73 / 0.73 | 0.50 / 0.55 | 0.51 / 0.60 |
+| Near-miss AUC, TTS **sentences** (char / vowel / tone) | 0.79 / 0.80 / 0.62 | 0.90 / 0.91 | 0.51 / 0.61 | 0.76 / 0.85 |
+
+Reading:
+- **For segments**, MMS-TTS is intelligible in Swahili and French (CER 0.04–0.05, as good as
+  natives), less so in Yoruba (0.23).
+- **Isolated TTS words are poor**: even the correct word often decodes as something else
+  (Yoruba "oríṣi" → "e"). TTS references and foils should be **sentences or carrier
+  phrases**, never bare words.
+- **For prosody**, TTS melody tracks native melody only loosely (correlation 0.27–0.54). A
+  native speaker matches another native speaker better than TTS does, and monotone is
+  detected better against native references.
+- TTS still flags monotone well (0.85–0.94) where the voice is good, so it is a workable
+  fallback, not the reference of record.
+- **Lingala** has no usable TTS reference yet. The Hugging Face community voice is
+  unintelligible to MMS (CER 0.69). Native clips are the only option, which fits the decision
+  to build on native audio.
 
 ### 4.3 The "native says it" library (recommended as the reference of record)
 
@@ -384,15 +485,139 @@ same word in the original against the changed text.
 
 ### 5.2 Results
 
-AUC_TABLES
+Main measures. Full table with all measures, including nPVI and the TTS-reference variants:
+`pronunciation-lab/experiments/results/summary.md`.
+
+**Segments (GOP-SF, word minimum; paired: the same word against the original and the changed
+text):**
+
+| Error | Yoruba | Swahili | Lingala | French |
+|---|---|---|---|---|
+| Wrong letter | 0.95 (0.91–0.98), n=60 | 0.99 (0.99–1.00), n=60 | 0.97 (0.94–1.00), n=38 | 1.00, n=60 |
+| … clean-transcript words only | 1.00, n=31 | 1.00, n=51 | 1.00, n=32 | 1.00, n=54 |
+| Wrong vowel | 0.99 (0.97–1.00), n=30 | 0.98 (0.93–1.00), n=30 | 0.94 (0.83–1.00), n=19 | 1.00, n=30 |
+| Wrong tone | 0.84 (0.76–0.91), n=60 | — | — | — |
+| … clean-transcript words only | 0.98 (0.92–1.00), n=35 | — | — | — |
+| Wrong word | 1.00, n=30 | 1.00, n=30 | 1.00, n=19 | 1.00, n=30 |
+| *LPR (frame ratio), wrong letter, for comparison* | 0.87 | 0.91 | 0.83 | 0.94 |
+| *LPR, wrong tone* | 0.68 | — | — | — |
+| TTS sentence near-miss, letter / vowel / tone | 0.79 / 0.80 / 0.62 | 0.90 / 0.91 | 0.51 / 0.61 | 0.76 / 0.85 |
+| TTS isolated-word near-miss, letter / vowel / tone | 0.60 / 0.60 / 0.52 | 0.73 / 0.73 | 0.50 / 0.55 | 0.51 / 0.60 |
+
+**Operating points** (fraction of simulated errors caught, and fraction of all native words
+flagged):
+
+| | Yoruba | Swahili | Lingala | French |
+|---|---|---|---|---|
+| GOP-SF < −0.7: letter errors caught / natives flagged | 1.00 / 0.40 | 1.00 / 0.09 | 0.89 / 0.10 | 1.00 / 0.07 |
+| GOP-SF < −3: letter errors caught / natives flagged | 0.93 / 0.23 | 1.00 / 0.07 | 0.84 / 0.05 | 1.00 / 0.03 |
+| GOP-SF < −3: tone errors caught (Yoruba) | 0.70 | | | |
+
+**Prosody (good = WORLD resynthesis of the native audio; bad = same with the modification):**
+
+| Error → measure | Yoruba | Swahili | Lingala | French |
+|---|---|---|---|---|
+| Monotone → pitch SD, no reference | 1.00 | 1.00 | 1.00 | 1.00 |
+| Monotone → tone-target check, no reference | 0.96 (0.88–1.00) | — | — | — |
+| Monotone → syllable pitch correlation, native reference | 0.99 | 0.97 | 0.70 | 0.92 |
+| Monotone → DTW pitch correlation, native reference | 1.00 | 0.87 | 0.71 | 0.93 |
+| Monotone → GOP (utterance) | 0.78 | 0.55 | 0.52 | 0.59 |
+| Half range → pitch SD, no reference | 0.97 | 1.00 | 0.78 | 0.95 |
+| Half range → range ratio, native reference | 0.87 | 0.91 | 0.56 | 0.87 |
+| Half range → tone-target check | 0.73 | — | — | — |
+| Half range → syllable pitch correlation | 0.46 | 0.52 | 0.49 | 0.46 |
+| Uneven timing → rhythm correlation, native reference | 0.60 | 0.67 | 0.65 | 0.81 |
+| Uneven timing → rhythm correlation, TTS reference | 0.65 | 0.63 | 0.53 | 0.83 |
+| Uneven timing → nPVI match, native reference | 0.61 | 0.63 | 0.58 | 0.67 |
+
+Lingala has 19 usable sentences (FLEURS ln_cd has fewer multi-speaker sentences without
+digits under 14 s), and pitch was trackable in 15 of them.
+
+"Pitch SD, no reference" is perfect for monotone because WORLD flattening is total. Real
+learners are never exactly flat, so this AUC overstates what a fixed SD threshold would do on
+learner audio [I].
 
 ### 5.3 Reading the results
 
-READING
+1. **Characters are a good phone proxy where spelling is phonemic.** Every letter, vowel and
+   word substitution is caught at AUC ≥ 0.94 in all 4 languages, and at 1.00 on words whose
+   transcript is right.
+
+   The scorer measures exactly what was intended: the same audio scores high against the text
+   that was said and low against a one-letter change. It also names what it heard (in the
+   Yoruba example payload, the expected *ó* of *tótọ́* was "closer to *ò*").
+2. **GOP-SF > LPR.** The windowed forward-sum score beats the frame-average ratio everywhere,
+   by 0.02–0.20 AUC. The biggest gain is on tone (0.84 vs 0.68) and on Lingala vowels. This
+   matches the peaky-CTC argument (§2.1) and the published direction (Cao et al.).
+3. **Yoruba tone lives in MMS's letters.** Three independent signs:
+   - wrong written tone → low GOP (0.84; 0.98 on clean words);
+   - flat audio → low GOP (0.78);
+   - the free decode of flat audio drops all tone marks.
+
+   **Tone-marked GOP is a second, independent tone measure next to the pitch check,
+   available in any language whose MMS training text marked tone.** The Vietnamese
+   vocabulary has the tone letters too; Lingala, Hausa and Igbo vocabularies are untested and
+   probably lack them.
+4. **The native false-alarm rate decides usability, not the AUC.**
+   - At GOP-SF < −3, Swahili, Lingala and French flag 3–7% of native words. That is close to
+     the 10% bar of `pronunciation-scoring-design.md` §5.3, even before any learner
+     calibration.
+   - Yoruba flags 23%, almost all from transcripts whose marks differ from the speech. With
+     authored, verified lesson lines this should fall to the others' level [I]. **WP7 is the
+     cheapest accuracy gain available.**
+5. **Prosody verdicts that are honest today:**
+   - "flatter than the native" (range ratio);
+   - for tone-marked lines, "your tones moved the right way" in aggregate (tone check: 0.96
+     for monotone, 0.73 for half range).
+
+   What is **not** honest yet:
+   - per-syllable tone verdicts (natives agree with their own written tones on only 76% of
+     syllable steps, partly transcript noise, partly coarticulation and downstep);
+   - melody-shape scores;
+   - rhythm scores.
+
+   Show those as pictures (the pitch line and rhythm blocks), not grades. Rhythm against one
+   reference is near chance because natives already differ that much. Several native
+   references per line and a learned native range are the fix (WP2, WP4).
+6. **Lingala prosody is weak in this data.** Its FLEURS recordings gave fewer voiced
+   syllables, and native–native melody correlation is only 0.28. It is unclear whether this is
+   the recordings or real speaker variation [I]. It needs a cleaner native set (WP2) before
+   any Lingala melody feedback beyond the picture.
+7. **Cost.** Each sentence ran 10–13 MMS forward passes plus 6 pitch tracks: 26–38 s per
+   sentence on 4 CPU threads, including all simulations. A real attempt (1 forward pass, 1
+   pitch track, reference precomputed) is about 1–2 s on CPU [M].
 
 ### 5.4 French: characters against phones
 
-FRENCH
+The same 30 FLEURS French utterances, scored two ways on identical simulated errors
+(`experiments/run_phone_fr.py`, `results/summary_phone_fr.md`):
+
+| French error | n | Characters, MMS-1b-all (CC-BY-NC) | Phones, xlsr-53-espeak-cv-ft (Apache-2.0) + eSpeak G2P |
+|---|---|---|---|
+| Letter change that changes the sound | 54 | 1.00 | 0.90 (0.84–0.96) |
+| Vowel-letter change that changes the sound | 57 | 1.00 | 0.93 (0.87–0.98) |
+| Word change | 30 | 1.00 | 0.93 (0.85–0.99) |
+| **Spelling change that is silent** (same eSpeak phones) | 9 | 1.00 (flags it) | 0.50 (ignores it, correctly) |
+| Phone swap /y/→/u/ and /u/→/y/ (*tu*/*tout*) | 13 | n/a | 0.98–1.00 |
+| /ʁ/→/ɹ/ (English r) | 27 | n/a | 0.93 |
+| /e/↔/ɛ/ | 26 | n/a | 0.65–0.88 |
+| Nasal vowel swaps (ɑ̃↔ɛ̃, ɔ̃→o) | 20 | n/a | 0.54–0.64 |
+| Native words flagged at < −3 | | 3.6% | 20.6% |
+
+Conclusions:
+- **MMS characters are excellent at "did you say this line"** but measure spelling, not
+  sound. They react to silent spelling changes and can't express sound-level errors that have
+  no spelling (an oral *o* for nasal *on* shows only as an unlikely spelling).
+- **The open phone model diagnoses the contrasts that matter most to English speakers** (y/u,
+  r), but is weak on nasal vowels and noisy on natives (20.6% flagged). That comes partly from
+  the G2P (eSpeak's canonical pronunciation vs real connected speech: schwa deletion,
+  liaison) and partly from the model [I].
+- **Recommendation for French:**
+  - MMS characters for the word-level "did you say it" band;
+  - the phone path for the named-sound tip, **only for contrasts that pass** (y/u and ʁ now;
+    nasals and e/ɛ stay in Practice until ZIPA or a fine-tuned model clears them, WP3).
+
+  This also answers the Azure question in the earlier design (decision 2 below).
 
 ### 5.5 Simulated errors are not learner errors
 
@@ -497,6 +722,17 @@ It comes in four forms, chosen by the engine from the learner's gaps.
 
 ### 7.3 Shadowing with a pitch line
 
+![Pitch-line overlay, Yoruba](img/pronunciation-pitch-overlay-yo.png)
+
+*Real data, through `PronunciationScorer`.*
+- *Top:* a second FLEURS native speaker as the "learner" against the native reference. Tone
+  letters above are green where the step matched the written tone.
+- *Bottom:* the same audio flattened.
+
+The messages are the ones the API returned at the Indicative level. A sentence with
+transcript errors gives a much worse picture for a perfectly native speaker
+(`img/pronunciation-pitch-overlay-yo-noisy-transcript.png`): authored text matters.
+
 - The native line plays; the **native pitch line** draws as the audio plays (smoothed,
   speaker-normalised, syllable text under it).
 - The learner speaks along or right after. **Their line draws over the native one** in a
@@ -580,7 +816,45 @@ return result.to_dict()
 
 ## 10. Decisions for the owner
 
-DECISIONS
+1. **Adopt the recommended system** (§0) for the pronunciation card in every in-scope Latin-script
+   language:
+   - MMS character GOP-SF;
+   - pitch tone check, range and melody against native clips;
+   - all at the Practice confidence level;
+   - `counts_toward_level=false`.
+
+   Recommended.
+2. **French: drop the Azure beta?** The earlier design proposed Azure (about $1.11 per 1,000
+   attempts). These measurements show MMS characters plus the phone path cover French well
+   enough for Practice-level feedback without spending money, while the y/u and r contrasts
+   are already strong.
+   - Recommended: no Azure for now.
+   - Revisit if learner calibration (§6) shows French nasals need it.
+3. **Reference of record = native clips**, cut from captioned native video by forced alignment,
+   with MMS-TTS only as fallback. Recommended (§4.2 numbers).
+
+   Decide the **rights basis** for cutting words from third-party video:
+   - partner content;
+   - CC-licensed corpora only;
+   - or a fair-use teaching position.
+
+   And whether cuts may be stored and replayed.
+4. **Tone-marked lesson lines** for Lingala, Igbo and Hausa: drafted by Claude, checked by native
+   speakers.
+   - Who are the reviewers (community volunteers, paid micro-tasks later)?
+   - Until reviewed, tonal feedback in these languages stays picture-only.
+5. **Calibration without raters (§6):**
+   - approve the in-app, opt-in **native-speaker volunteer** task;
+   - approve **storing scores (not audio) for every pronunciation attempt** by default, with
+     audio only under the existing opt-in.
+6. **Verdicts allowed before calibration:** only "flatter than the native" and aggregate tone
+   direction for tone-marked lines; everything else as pictures. Approve the wording table in
+   §3.5.
+7. **PHOIBLE**: use the CLDF release (CC BY 4.0, attribution in the app's credits) as the
+   source for sound inventories. The authored teaching lists are Okiri's own. Recommended.
+8. **Lingala TTS**: don't use the community voice. Fetch Meta's original MMS-TTS Lingala
+   checkpoint (CC-BY-NC, from the fairseq release) when the network allows, and otherwise rely
+   on native clips. Recommended.
 
 ---
 

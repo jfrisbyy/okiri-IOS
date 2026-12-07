@@ -46,3 +46,19 @@ MMS-1b-all and MMS-TTS weights are CC-BY-NC 4.0: development and measurement onl
 has a licence or swaps to a commercially usable base. This package's code depends on numpy;
 the optional extras are torch (BSD), transformers (Apache-2.0), librosa (ISC) and pyworld
 (MIT; WORLD is BSD-3). No GPL code is imported.
+
+## Reproduce the measurements (CPU, about 75 minutes)
+
+Download into a scratch folder (never commit data or weights; run with `python3 -I`):
+FLEURS `dev.tsv` and `audio/dev.tar.gz` for `sw_ke`, `yo_ng`, `ln_cd` and `fr_fr`;
+`facebook/mms-1b-all` (`model.safetensors` plus the needed `adapter.<iso3>.safetensors`);
+`facebook/mms-tts-{swh,yor,fra}` and `khof312/mms-tts-lin`; and, for the French phone
+comparison, `facebook/wav2vec2-xlsr-53-espeak-cv-ft` plus `espeak-ng` on PATH.
+
+```
+python3 -I experiments/run_eval.py yo FLEURS/yo_ng MODELS 30 experiments/results/eval_yo.json   # likewise sw, ln, fr
+python3 -I experiments/run_phone_fr.py FLEURS/fr_fr MODELS 30 experiments/results/phone_fr.json
+python3 experiments/analyse.py experiments/results/eval_{yo,sw,ln,fr}.json > experiments/results/summary.md
+python3 experiments/analyse_phone_fr.py experiments/results/phone_fr.json > experiments/results/summary_phone_fr.md
+python3 -I experiments/plot_overlay.py FLEURS/yo_ng MODELS yo 1517 ../docs/img/pronunciation-pitch-overlay-yo.png experiments/results/example_payload_yo.json
+```

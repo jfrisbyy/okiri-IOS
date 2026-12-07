@@ -22,7 +22,10 @@
  },
  "Igbo": {
   "code": "ig",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 49363,
+  "pages": 67553,
+  "edits": 488674,
+  "active_users": 84
  },
  "Zulu": {
   "code": "zu",
@@ -68,7 +71,10 @@
  },
  "Nyanja": {
   "code": "ny",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 1168,
+  "pages": 5504,
+  "edits": 48853,
+  "active_users": 23
  },
  "Shona": {
   "code": "sn",
@@ -125,7 +131,10 @@
  },
  "Kinyarwanda": {
   "code": "rw",
-  "error": "HTTP Error 429: Too many requests (f061ab2)"
+  "articles": 11418,
+  "pages": 21091,
+  "edits": 155179,
+  "active_users": 54
  },
  "Kikuyu": {
   "code": "ki",

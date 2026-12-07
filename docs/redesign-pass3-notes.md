@@ -214,8 +214,8 @@ binding cost becomes subtitle fetching and processing, done only for shortlisted
 **Mastery must be proven.** Watching never counts. Mastery needs:
 - correct answers on at least two different days;
 - both recognition and recall;
-- for grammar concepts, at least one productive use: a typed answer, Say it, or correct use
-  in a Talk or Text scene.
+- for grammar concepts, at least one productive use: a typed answer, or correct use in a
+  Talk or Text scene. (Say it is practice only; see "Decided (7 December 2026, night)".)
 
 **Levelling up and the two paths.**
 - A level goes up automatically when every concept of the band is mastered under that rule.

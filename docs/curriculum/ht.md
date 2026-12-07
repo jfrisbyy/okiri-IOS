@@ -1,0 +1,857 @@
+# Haitian Creole (ht, Kreyòl ayisyen): concept map, A1 to C2
+
+**Status:** proposal for owner review, 7 December 2026. Documents only; nothing here changes
+code. It follows the structure of `docs/curriculum/can-do.md` §3 and cites only the can-do
+ids of its §1. Like `lingala-pilot.md` §2, it is drafted by Claude from reference
+descriptions and general knowledge, not reviewed by a native speaker or a Kreyòl linguist,
+and it says so concept by concept.
+
+**No CEFR reference description for Haitian Creole exists.** There is no *Plan curricular*,
+*Profile* or Beacco-style référentiel for Kreyòl, and I know of no published CEFR-levelled
+syllabus. The concept *content* rests on descriptive grammars and course materials (Valdman,
+Lefebvre, DeGraff, APiCS, the Indiana University Creole Institute courses, the FSI course);
+the *placement* of concepts on levels rests on the CEFR can-do scales, on the order in which
+the US university courses (taught to ACTFL guidelines) introduce forms [I], and on my
+judgement. From B2 up, where Kreyòl morphology has little left to teach, the map rests on
+register and media descriptions and on judgement, and it says so. Fine-grained claims stop
+where the sources I could check stop; those places are tagged (verify).
+
+**Variety taught.** Port-au-Prince (central) Kreyòl, the variety of national radio and
+television and of most published teaching material [I]. **Accepted for recognition:**
+northern (Cap-Haïtien) and southern features, in listening from A1 and as a named concept at
+B1 (`regional-variety-recognition`); the grader accepts common regional forms of anything
+that differs (see judgement call 4). Diaspora speech (Miami, New York, Boston, Montreal)
+with English or French insertions is recognised at B1 (`code-switching-awareness`).
+
+**Orthography policy.** The **official 1979 orthography** devised at the Institut
+Pédagogique National (IPN) and given legal status in 1979–1980 [V that the IPN spelling was
+made official in 1979, secondary source; the exact legal instrument (verify)]: one letter or
+digraph per sound, no silent letters, accented *è* and *ò*, the nasal-vowel digraphs *an*,
+*en*, *on*, and *en* (nasal) distinct from *èn* (oral vowel plus *n*). Everything Okiri
+writes uses it, and the grader accepts only it for production from A2 (with a lenient
+policy at A1 for accents; judgement call 6). The **Akademi Kreyòl Ayisyen** (AKA), formed
+in December 2014 under a 2014 law, is the current standardising body [V, secondary]; it put
+forward spelling adjustments in 2017 [V, secondary], which most writers have not adopted
+[V, secondary]. Okiri follows the 1979 norm and tracks AKA decisions (judgement call 7).
+Learners will meet French-influenced and ad-hoc spellings online; these are taught for
+recognition (`informal-messages`), never produced.
+
+**Native languages served:** en, es, zh-Hans, hi, pt-BR, fr. **French natives are
+central.** Kreyòl's vocabulary is overwhelmingly French-derived, so a French speaker
+recognises much of it at once, but its grammar is not French: no conjugation, no gender,
+postposed determiners, tense-aspect markers. For fr natives the work is false friends,
+shifted meanings, diglossia (French is the prestige language in Haiti) and the constant pull
+towards French spelling. **Haitian diaspora heritage learners** (most of them English-
+dominant, in the US and Canada, some French-dominant in Quebec and France) are a likely
+large audience: they often understand a great deal and speak some, but have gaps in the
+TMA system, the official spelling and formal register. They should place in through a
+level check rather than start at A1 (judgement call 9); contrast notes for them sit under
+en.
+
+**Reference descriptions used** (full entries in Sources):
+- Valdman 2015 (**V15**) and Valdman et al. 2007 dictionary (**VD07**): the main
+  description; grammar topics cited by subject, not by page. [I]: not re-read for this
+  draft.
+- Lefebvre 1998 (**L98**): determiner, TMA, serial verbs, predicate cleft. [I].
+- DeGraff (**DeGraff**): copula *se*/*ye*, predicate cleft, Kreyòl in education. [I].
+- Spears & Joseph 2010 (**S&J10**): grammar and sociolinguistics chapters. [I].
+- **APiCS 49**: the Haitian Creole dataset of the *Atlas of Pidgin and Creole Language
+  Structures* (contributor Dominique Fattier) [V that the dataset exists and is by Fattier,
+  and its nasal-vowel value "present in a limited way"]; other features cited from it are
+  [I] and need checking against the feature pages.
+- **APK**: *Ann pale kreyòl* and other Indiana University Creole Institute materials [I].
+- **FSI**: *Haitian Creole Basic Course* [I].
+- **MIT-HI**: the MIT–Haiti Initiative's Kreyòl STEM materials, the main model of academic
+  Kreyòl [I].
+- **ACTFL**: the proficiency guidelines used by US university Kreyòl programs, for ordering
+  only [I].
+- **Const. 1987** (Kreyòl co-official, article 5) and **ORT79** (the 1979 orthography) [I,
+  except as stated above].
+- **AKA**: the Akademi Kreyòl Ayisyen [V, secondary].
+- **CEFR**: a communicative target taken from `can-do.md` §2, as in the French map.
+
+**Evidence tags.** [V] checked in this drafting session (the source is named, and "secondary"
+means checked in a secondary summary, not the primary text); [I] from my own knowledge, not
+checked here; (verify) a content claim that must be checked before content is written on
+it; *(judgement)* a placement or design decision that is mine.
+
+---
+
+## Summary across levels
+
+| | A1 | A2 | B1 | B2 | C1 | C2 |
+|---|---|---|---|---|---|---|
+| **In one line** | Greets, introduces self, buys at the market and takes a tap-tap, with help; reads very short texts in the official spelling | Talks about the past, habits and plans with the TMA markers; handles routine exchanges | Independent on familiar topics: tells stories, gives opinions, follows talk radio, recognises regional and formal speech | Follows the news and argues a case; controls focus (clefts) and the full TMA system | Practical fluency: proverbs, *pwen*, register switching, academic Kreyòl | Understands everything; mediates between Haiti, the diaspora and outsiders |
+| **Concepts** | 45 | 36 | 34 | 29 | 24 | 15 |
+| Grammar | 18 | 16 | 12 | 9 | 3 | 1 |
+| Vocabulary | 13 | 10 | 6 | 6 | 4 | 2 |
+| Pronunciation | 7 | 2 | 2 | 1 | 1 | 2 |
+| Phrasing | 5 | 5 | 11 | 10 | 9 | 7 |
+| Register | 2 | 3 | 3 | 3 | 7 | 3 |
+| **Counted for level-up** (pronunciation excluded, D8) | 38 | 34 | 32 | 28 | 23 | 13 |
+| **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,000+ | ~10,000+ |
+| **Feed media** | Learner-directed Kreyòl, children's songs and stories, slow vlogs with visuals | Cooking and family vlogs, simple interviews, church and community announcements | Talk radio, interviews, *teyat* and comedy sketches, slow news | Radio and TV news, political talk shows, most films and series | Fast, overlapping speech, *pwen* in songs, satire, *konpa* and *rasin* lyrics | Anything: literary readings, dense debate, wordplay-heavy comedy, rural and northern speech |
+
+**Total:** 183 concepts. Morphology is light, so grammar shrinks fast above B1 and
+phrasing and register carry the upper levels (as in the Lingala draft) *(judgement)*.
+
+**Shared ids not used, and why.** All of `can-do.md` §2's shared ids are used. Two move:
+`weather-vocab` and `clothing-vocab` go from A1 to A2 to keep A1 near 45 while the TMA and
+determiner system, which French natives cannot transfer, gets the room it needs
+*(judgement)*. `question-intonation` is kept because intonation alone marks yes/no
+questions when *èske* is dropped.
+
+---
+
+## Level by level
+
+### A1: Breakthrough
+
+Can-do statements: `can-do.md` §1, A1 (`cando.a1.*`). **Setting adaptation:** the market,
+a *tap-tap* or moto-taxi, the *lakou*, church; prices quoted in gourdes or in the informal
+"Haitian dollar".
+
+- Grammar (18): `invariant-verbs`, `pronouns-and-short-forms`, `bare-verb-reading`, `zero-copula`, `se-identity`, `postposed-determiner-la`, `determiner-allomorphs`, `plural-yo`, `indefinite-yon`, `possession-postposed-pronoun`, `negation-pa`, `progressive-ap`, `near-future-pral`, `questions-eske-and-question-words`, `gen-have-and-there-is`, `modals-vle-ka-dwe`, `imperative-and-ann`, `prepositions-nan-sou-ak`.
+- Vocabulary (13): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
+- Pronunciation (7): `oral-vowels-ht`, `nasal-vowels-ht`, `no-front-rounded-vowels`, `r-w-y-glides`, `official-1979-spelling`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
+- Register (2): `greetings-politeness`, `kreyol-french-diglossia`.
+
+| Id | Category | What it covers | Prerequisites | Source |
+|---|---|---|---|---|
+| `invariant-verbs` | grammar | Verbs, nouns and adjectives have no endings: no conjugation for person or tense, no grammatical gender, no agreement; time, aspect, number and definiteness are separate words in a fixed order | — | V15 ch. on morphology; APiCS 49 [I] |
+| `pronouns-and-short-forms` | grammar | The five personal pronouns, one form each for subject, object and possessor, and their short forms *m*, *w*, *l*, *n*, *y*; one pronoun covers both "we" and plural "you"; no gender in the third person | — | V15; APK; FSI [I] |
+| `bare-verb-reading` | grammar | With no marker, a verb of state reads as present and an action verb usually as completed past; context and time words settle the rest. The key to reading unmarked sentences | `invariant-verbs` | V15; L98 [I]; APiCS 49 (verify feature) |
+| `zero-copula` | grammar | Adjectives and place phrases follow the subject directly with no "to be"; adjectives behave like verbs of state and take the same markers | `pronouns-and-short-forms` | V15; APiCS 49 [I] |
+| `se-identity` | grammar | *se* before a noun predicate (name, job, nationality, what something is) and as the "it is / this is" presentative; left out where an adjective or a place phrase follows | `zero-copula` | V15; DeGraff [I] |
+| `postposed-determiner-la` | grammar | The definite determiner follows the noun and closes the whole noun phrase, after adjectives and possessors; a bare noun is generic or non-specific | `invariant-verbs` | V15; L98 [I] |
+| `determiner-allomorphs` | grammar | *la*, *a*, *an*, *lan* and *nan*, chosen by whether the preceding word ends in a vowel or a consonant and whether that sound is oral or nasal; written as a separate word in the official spelling | `postposed-determiner-la`, `nasal-vowels-ht` | V15; VD07 [I]; exact rule table (verify) |
+| `plural-yo` | grammar | Plural definite noun phrases take postposed *yo* in place of the singular determiner; the noun itself never changes; bare nouns are number-neutral | `postposed-determiner-la` | V15; APiCS 49 [I] |
+| `indefinite-yon` | grammar | *yon* ("a", "one") and numerals come before the noun while the definite determiner comes after it; there is no plural indefinite article | `invariant-verbs` | V15 [I] |
+| `possession-postposed-pronoun` | grammar | The possessor follows the thing possessed, whether a pronoun or a noun, with no "of" word; the determiner can close the whole phrase for a specific item | `pronouns-and-short-forms`, `postposed-determiner-la` | V15; APiCS 49 [I] |
+| `negation-pa` | grammar | *pa* goes before the predicate and before any tense-aspect marker, and shortens before *ap*; one negator for verbs, adjectives, places and nouns | `pronouns-and-short-forms` | V15; FSI [I] |
+| `progressive-ap` | grammar | *ap* (with *ape* and *pe*) before the verb for an action in progress, and with a time word for a planned future; rare with verbs of state | `invariant-verbs` | V15; APiCS 49 [I] |
+| `near-future-pral` | grammar | *pral* (with *prale*, *apral*, *pra*) for what is about to happen or is planned; how it differs from *ap* with a time word | `progressive-ap` | V15; FSI [I] |
+| `questions-eske-and-question-words` | grammar | Yes/no questions with initial *èske* or with intonation alone, and the question words for what, who, where, when, how, how much and why, placed first with no inversion | `invariant-verbs` | V15; APK [I] |
+| `gen-have-and-there-is` | grammar | *gen* (long form *genyen*) for possession and, with no subject, for what exists; the long form at the end of a clause | `pronouns-and-short-forms`, `negation-pa` | V15 [I] |
+| `modals-vle-ka-dwe` | grammar | *vle*, *ka* and *dwe* followed directly by the bare verb; the short and long forms of "can" (*ka*, *kab*, *kapab*) | `invariant-verbs` | V15; FSI [I] |
+| `imperative-and-ann` | grammar | The bare verb as a command, *ann* for "let's", *pa* for "don't", and softening with "please"; used to follow and pass on simple instructions | `invariant-verbs`, `negation-pa` | FSI; APK [I] |
+| `prepositions-nan-sou-ak` | grammar | Location and accompaniment: *nan* (in, at, to), *sou* (on), *ak* or *avèk* (with, and), *pou* (for), and the frequent place words for at home and beside; *nan* is both a preposition and a determiner shape | `invariant-verbs` | V15 [I] |
+| `everyday-vocab` | vocabulary | Core words for people, things and daily life; most are recognisably French-derived in form but not always in meaning | — | CEFR; frequency list [I] |
+| `numbers-time` | vocabulary | Numbers, prices, clock times and dates; the gourde and the informal "Haitian dollar" (five gourdes) used when quoting prices; numbers that fuse with the following word for "year" and "hour" | — | CEFR; VD07 [I]; dollar convention (verify current use) |
+| `family-vocab` | vocabulary | Family and extended-kin terms, including kin words used as respectful address to elders | — | CEFR; [I] |
+| `food-drink-vocab` | vocabulary | Everyday Haitian foods, drinks, meals and the market | — | CEFR; [I] |
+| `home-vocab` | vocabulary | The house, the yard and everyday objects | — | CEFR |
+| `colors-vocab` | vocabulary | The basic colour terms, invariable like all adjectives | — | CEFR |
+| `body-vocab` | vocabulary | Body parts and saying where it hurts | — | CEFR |
+| `places-town-vocab` | vocabulary | Places in town and in the countryside: market, church, school, clinic, bus station | — | CEFR; [I] |
+| `directions-vocab` | vocabulary | Asking and giving simple directions, left, right, up, down, near and far | `prepositions-nan-sou-ak` | CEFR |
+| `jobs-vocab` | vocabulary | Naming common jobs (with *se*) | — | CEFR |
+| `days-months-seasons` | vocabulary | Days, months, dates, and the rainy and dry seasons in place of four seasons | `numbers-time` | CEFR; [I] |
+| `common-adjectives` | vocabulary | The most frequent describing words, used as predicates with no linking verb | `zero-copula` | CEFR; frequency list |
+| `common-verbs` | vocabulary | The most frequent verbs, each with one invariable form (some with short and long variants) | `invariant-verbs` | CEFR; frequency list |
+| `oral-vowels-ht` | pronunciation | *i*, *e*, *è*, *a*, *ò*, *o*, *ou*: the open and closed mid vowels are distinct sounds and distinct letters, and each letter has one value | — | V15; APiCS 49 [I] |
+| `nasal-vowels-ht` | pronunciation | The three nasal vowels written *an*, *en*, *on*, the marginal fourth ones, and the nasal colouring that oral vowels take next to a nasal consonant | `oral-vowels-ht` | V15; APiCS 49 ("present in a limited way") [V]; marginal vowels (verify) |
+| `no-front-rounded-vowels` | pronunciation | The French front rounded vowels correspond to unrounded *i*, *e*, *è* in everyday Kreyòl; rounded pronunciations are a Frenchified, socially marked variant (C2) | `oral-vowels-ht` | V15 [I] |
+| `r-w-y-glides` | pronunciation | *r* as a light velar or uvular glide, never trilled, which becomes *w* before rounded vowels; *w* and *y* glides; no final *r* after vowels in Port-au-Prince speech (verify) | `oral-vowels-ht` | V15; VD07 [I] |
+| `official-1979-spelling` | pronunciation | The 1979 spelling: one letter or digraph per sound, no silent letters, accented *è* and *ò*, *ch* and *j*, *ou*; *en* (nasal) against *èn* (oral vowel plus *n*), the grave accent on *à* before *n* for an oral vowel; no French spellings | `oral-vowels-ht`, `nasal-vowels-ht` | ORT79; V15 [I] |
+| `alphabet-and-spelling-aloud` | pronunciation | Letter names, accents and digraphs needed to spell a name or an address aloud, including foreign names | `official-1979-spelling` | CEFR; [I] |
+| `question-intonation` | pronunciation | The final rise that makes a statement a yes/no question when *èske* is left out | `questions-eske-and-question-words` | V15 [I] |
+| `introducing-yourself` | phrasing | Name, age, origin, where you live, what you do and the languages you speak | `se-identity`, `pronouns-and-short-forms`, `greetings-politeness` | CEFR (as French D3) |
+| `likes-and-dislikes` | phrasing | Saying what you like, love or dislike, with or without the determiner on the thing liked | `negation-pa`, `postposed-determiner-la` | CEFR; [I] |
+| `everyday-transactions` | phrasing | Buying at the market or a shop, asking a price and bargaining politely, and taking a tap-tap or moto-taxi | `numbers-time`, `questions-eske-and-question-words`, `modals-vle-ka-dwe` | CEFR; [I] |
+| `simple-online-posts` | phrasing | A short post, greeting or reaction in a group chat, and a simple form with personal details | `introducing-yourself`, `likes-and-dislikes` | CEFR (as French D9) |
+| `relaying-simple-information` | phrasing | Passing on a name, time, price or place from a sign, a notice or another person | `numbers-time`, `imperative-and-ann` | CEFR (as French D9) |
+| `greetings-politeness` | register | Greetings by time of day, asking after health and family, thanks, leave-taking, and greeting everyone present on arrival | — | FSI; APK [I]; time-of-day switch (verify) |
+| `kreyol-french-diglossia` | register | Kreyòl is spoken by virtually all Haitians and French by a minority; both are official (1987 Constitution); signs, forms and official writing are often in French; Kreyòl writing in the official spelling is growing | — | Const. 1987; V15 [I] |
+
+**Placement.** *(judgement)* The core of Kreyòl grammar is front-loaded: the bare-verb
+reading, zero copula against *se*, the postposed determiner and its five shapes, plural
+*yo*, short pronouns and possession by a following pronoun are all needed for the first
+A1 exchanges and are what every course teaches in its first units [I, APK and FSI order].
+Progressive *ap* and near-future *pral* come in at A1 as French *aller* + infinitive does;
+anterior *te* waits for A2 with the past, as the French *passé composé* does, because the
+bare verb already gives the past of action verbs. `determiner-allomorphs` depends on
+`nasal-vowels-ht` so that the rule is taught on sounds the learner can hear. Pronunciation
+is 7 of 45; it stays outside level-up (D8).
+
+### A2: Waystage
+
+Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
+
+- Grammar (16): `anterior-te`, `tma-combinations`, `future-va`, `negation-with-tma`, `negative-words-ht`, `ye-clause-final`, `demonstrative-sa`, `object-pronoun-position`, `reflexive-tet-ko`, `comparatives-pase`, `adjective-placement`, `serial-verbs-motion`, `completive-fin-sot`, `habitual-konn`, `time-clauses-le`, `quantifiers-ht`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `weather-vocab`, `clothing-vocab`.
+- Pronunciation (2): `final-stress-and-rhythm`, `short-forms-in-speech`.
+- Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
+- Register (3): `polite-requests`, `informal-messages`, `address-and-respect-terms`.
+
+| Id | Category | What it covers | Prerequisites | Source |
+|---|---|---|---|---|
+| `anterior-te` | grammar | *te* (short form *t*) for past with verbs of state and adjectives, and for a past before another past with action verbs | `bare-verb-reading` | V15; L98 [I] |
+| `tma-combinations` | grammar | The fixed order of markers (anterior, then mood or future, then progressive) and the past progressive and "was going to" readings of the combinations | `anterior-te`, `progressive-ap`, `near-future-pral` | V15; APiCS 49 [I] |
+| `future-va` | grammar | *va* (with *av* and *a*) for a less immediate or more certain future; *va* against *pral*; *va* in promises | `near-future-pral` | V15 [I] |
+| `negation-with-tma` | grammar | *pa* before all markers, the contracted forms heard in speech, and the negative of "can" and "want" | `negation-pa`, `anterior-te`, `progressive-ap` | V15 [I] |
+| `negative-words-ht` | grammar | *pa* with nothing, nobody, never, not yet and no more; negative words keep *pa* (double negation is the norm) | `negation-with-tma` | V15 [I] |
+| `ye-clause-final` | grammar | The form of "be" that appears only at the end of a clause, when the predicate has been moved to the front in questions and some focus structures | `se-identity`, `questions-eske-and-question-words` | V15; DeGraff [I] |
+| `demonstrative-sa` | grammar | *sa* after the noun, often with the determiner, for "this" and "that"; *sa* alone as a pronoun; no near-far contrast in the basic form | `postposed-determiner-la` | V15 [I] |
+| `object-pronoun-position` | grammar | Object pronouns follow the verb in the same forms as subjects; short forms attach to the verb in speech; the order of two objects | `pronouns-and-short-forms` | V15 [I] |
+| `reflexive-tet-ko` | grammar | Reflexive meaning with "head" or "body" plus a possessive pronoun; which verbs take which, and plain pronouns used reflexively (verify distribution) | `possession-postposed-pronoun`, `object-pronoun-position` | V15; APiCS 49 [I]; distribution (verify) |
+| `comparatives-pase` | grammar | *pi* plus adjective with *pase* ("than"), less-than and as-as comparisons, and the superlative with *pi* plus determiner | `common-adjectives` | V15 [I] |
+| `adjective-placement` | grammar | Most adjectives follow the noun; a short set of frequent ones (big, small, good, beautiful, old) comes before it | `common-adjectives`, `postposed-determiner-la` | V15 [I] |
+| `serial-verbs-motion` | grammar | Two or more bare verbs in a row with one subject for motion and direction (go, come, leave, bring), with no linking word | `invariant-verbs` | L98; V15 [I] |
+| `completive-fin-sot` | grammar | *fin* for completion, *sot* and *fèk* for something just done; how they combine with *te* | `anterior-te` | V15 [I] |
+| `habitual-konn` | grammar | The bare verb for routine, *konn* for habit and experience, and *te konn* for "used to" | `bare-verb-reading`, `anterior-te` | V15 [I] |
+| `time-clauses-le` | grammar | Clauses with when, before, after, since and while, with markers carried in each clause | `anterior-te` | V15 [I] |
+| `quantifiers-ht` | grammar | Each, all, some, several, a lot, many and none; which ones go before the noun and which after | `plural-yo`, `indefinite-yon` | V15 [I] |
+| `shopping-money-vocab` | vocabulary | Shops, markets, prices, gourdes and US dollars, mobile money and change | `numbers-time` | CEFR; [I] |
+| `travel-transport-vocab` | vocabulary | Tap-taps, buses, moto-taxis, roads, tickets and travel between towns | `directions-vocab` | CEFR; [I] |
+| `health-vocab` | vocabulary | Symptoms, the clinic and the pharmacy, and traditional remedies | `body-vocab` | CEFR; [I] |
+| `daily-routine-vocab` | vocabulary | Daily activities, chores and the order of the day | `common-verbs` | CEFR |
+| `leisure-sports-vocab` | vocabulary | Football, music, dance, games and church and community events | — | CEFR; [I] |
+| `describing-people` | vocabulary | Appearance and character | `common-adjectives` | CEFR |
+| `feelings-vocab` | vocabulary | Emotions and states, and how to ask how someone feels | — | CEFR |
+| `nature-and-animals-vocab` | vocabulary | Countryside, mountains, sea, crops and farm animals | — | CEFR; [I] |
+| `weather-vocab` | vocabulary | Rain, heat, wind, storms and hurricane season | `days-months-seasons` | CEFR; moved from A1 [I] |
+| `clothing-vocab` | vocabulary | Clothes, shoes and colours of clothes | — | CEFR; moved from A1 [I] |
+| `final-stress-and-rhythm` | pronunciation | Stress on the last syllable of a word or phrase, with no lexical tone and no reduced vowels | `oral-vowels-ht` | V15 [I] |
+| `short-forms-in-speech` | pronunciation | How pronouns, markers and the negator shorten and fuse with neighbouring words at normal speed, and how the official spelling writes them | `pronouns-and-short-forms`, `negation-with-tma` | V15 [I] |
+| `everyday-connectors` | phrasing | And, but, or, because, so, then and also, to join simple sentences | — | CEFR |
+| `invitations-and-arrangements` | phrasing | Inviting, accepting, declining and fixing a time and place | `near-future-pral`, `modals-vle-ka-dwe` | CEFR |
+| `online-transactions` | phrasing | Ordering, paying with mobile money and booking online; forms that may be in French | `shopping-money-vocab` | CEFR; [I] |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short notice, message or announcement | `everyday-connectors` | CEFR |
+| `group-task-language` | phrasing | Asking what others think and making suggestions in a simple shared task | `modals-vle-ka-dwe` | CEFR |
+| `polite-requests` | register | Asking politely with "please", "can you" and the softening forms of "want"; asking permission | `modals-vle-ka-dwe`, `greetings-politeness` | V15; FSI [I] |
+| `informal-messages` | register | Text and chat Kreyòl: abbreviations, non-standard and French-influenced spellings learners will meet, and when the official spelling matters | `everyday-connectors` | [I] |
+| `address-and-respect-terms` | register | Titles for adults and strangers, kin words for elders, and how age and status shape address, since the pronouns carry no politeness distinction | `greetings-politeness`, `family-vocab` | V15; APK [I] |
+
+**Placement.** *(judgement)* The TMA system is A2's spine: *te*, its combinations, *va*
+against *pral*, completive *fin*/*sot*/*fèk* and habitual *konn*. Negation with the
+markers and the negative words follow. `ye-clause-final` is placed here because A2
+questions (where is, who is) need it. Serial verbs of motion appear here for directions
+and travel; serial verbs that add a participant wait for B1. `address-and-respect-terms`
+is a register concept because Kreyòl pronouns carry no tu/vous distinction, so politeness
+lives in titles and kin terms.
+
+### B1: Threshold
+
+Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`). **Setting adaptation:** talk radio,
+a community meeting, a call between Haiti and the diaspora.
+
+- Grammar (12): `conditional-ta`, `si-clauses`, `relative-clauses-ki-zero`, `se-ki-cleft`, `causative-fe`, `serial-verbs-arguments`, `complement-clauses`, `pou-purpose-obligation`, `reported-speech-ht`, `impersonal-yo`, `reduplication-ht`, `modal-nuance`.
+- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `community-and-belief-vocab`.
+- Pronunciation (2): `connected-speech-reductions`, `nasal-assimilation`.
+- Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
+- Register (3): `formal-register`, `regional-variety-recognition`, `code-switching-awareness`.
+
+| Id | Category | What it covers | Prerequisites | Source |
+|---|---|---|---|---|
+| `conditional-ta` | grammar | *ta* (from anterior plus future) for "would", for polite wishes, and *te ta* for "would have" | `future-va`, `tma-combinations` | V15; L98 [I] |
+| `si-clauses` | grammar | Real and unreal conditions, with *te* in the *si* clause for the unreal | `conditional-ta` | V15 [I] |
+| `relative-clauses-ki-zero` | grammar | *ki* for subject relatives, no relative word for object relatives, and the determiner placed at the end of the whole relative clause | `postposed-determiner-la`, `object-pronoun-position` | V15; L98 [I] |
+| `se-ki-cleft` | grammar | Fronting a noun phrase or question word with *se* to focus it, with *ki* after a focused subject | `se-identity`, `relative-clauses-ki-zero` | V15; DeGraff [I] |
+| `causative-fe` | grammar | *fè* plus a verb for "make" or "have someone do", and *fè* in many fixed verb phrases | `serial-verbs-motion` | V15; L98 [I] |
+| `serial-verbs-arguments` | grammar | Serial *bay* for the person who benefits, *pran* for the thing handled, and similar verbs doing the work of prepositions | `serial-verbs-motion` | L98; V15 [I] |
+| `complement-clauses` | grammar | Clauses after say, think, believe and know, with the optional *ke* or none | `anterior-te` | V15 [I] |
+| `pou-purpose-obligation` | grammar | *pou* plus verb for purpose, and *pou* after the subject for what must or is supposed to happen | `prepositions-nan-sou-ak`, `modals-vle-ka-dwe` | V15 [I] |
+| `reported-speech-ht` | grammar | Reporting statements and questions with say, ask and *si* for "whether", with markers chosen from the speaker's viewpoint (no forced backshift) (verify) | `complement-clauses` | V15 [I] |
+| `impersonal-yo` | grammar | Third-person plural *yo* for "people" or "they" in general, the everyday equivalent of a passive with an unnamed agent | `pronouns-and-short-forms` | V15; APiCS 49 [I] |
+| `reduplication-ht` | grammar | Repeating an adjective, adverb or verb for intensity, distribution or a lesser degree | `common-adjectives` | V15; APiCS 49 [I] |
+| `modal-nuance` | grammar | *dwe* for probability as well as obligation, *ka* for possibility and permission, "seems" and "must have" | `modals-vle-ka-dwe`, `conditional-ta` | V15 [I] |
+| `work-and-study-vocab` | vocabulary | Work, school, exams and the vocabulary of a job search | `jobs-vocab` | CEFR |
+| `technology-internet-vocab` | vocabulary | Phones, apps, social media and mobile money, with many English loans | — | CEFR; [I] |
+| `housing-vocab` | vocabulary | Renting, rooms, water, electricity and repairs | `home-vocab` | CEFR; [I] |
+| `everyday-admin-vocab` | vocabulary | Documents, offices and forms, often met in French, with their Kreyòl equivalents | `kreyol-french-diglossia` | CEFR; [I] |
+| `false-friends` | vocabulary | French-derived words whose meaning or use has shifted, and lookalikes with English, Spanish and Portuguese; contents keyed by native language | `everyday-vocab` | VD07; V15 [I] |
+| `community-and-belief-vocab` | vocabulary | Church, the *lakou* (family compound), community work, festivals and the vocabulary of Vodou, treated factually and respectfully | — | V15 [I] |
+| `connected-speech-reductions` | pronunciation | Fast-speech reductions of markers, pronouns and frequent words, and how the determiner fuses in rapid speech | `short-forms-in-speech` | V15 [I] |
+| `nasal-assimilation` | pronunciation | How nasality spreads from a nasal consonant or vowel to neighbouring sounds, and why the determiner changes shape | `nasal-vowels-ht`, `determiner-allomorphs` | V15 [I] |
+| `spoken-fillers` | phrasing | Fillers, hesitation words and back-channel responses | — | CEFR; [I] |
+| `idioms` | phrasing | Frequent fixed expressions, many built on body parts and everyday verbs | — | CEFR; [I] |
+| `sequencing-a-story` | phrasing | Narrating with time markers, *te* for background and the bare verb for events | `anterior-te`, `time-clauses-le` | CEFR; [I] |
+| `expressing-opinion` | phrasing | Giving and asking for opinions, with simple reasons | `complement-clauses` | CEFR |
+| `cause-and-consequence` | phrasing | Because, since, so and that is why | `everyday-connectors` | CEFR |
+| `complaints-and-problems` | phrasing | Explaining a problem and asking for it to be fixed | `polite-requests` | CEFR |
+| `hopes-plans-ambitions` | phrasing | Talking about wishes, plans and what you would like to do | `future-va`, `conditional-ta` | CEFR |
+| `online-comments-and-replies` | phrasing | Commenting on posts and replying, and asking for clarification online | `expressing-opinion` | CEFR |
+| `summarising-a-short-text` | phrasing | Summarising a short article or message in Kreyòl, including one read in French or English | `relaying-the-main-point` | CEFR; [I] |
+| `checking-understanding` | phrasing | Repeating back, asking for confirmation and checking a detail | `questions-eske-and-question-words` | CEFR |
+| `informal-go-between` | phrasing | Relaying between two people, such as a relative in Haiti and a diaspora visitor | `reported-speech-ht` | CEFR; [I] |
+| `formal-register` | register | The careful, French-influenced Kreyòl of meetings, sermons and offices, against plain everyday Kreyòl; recognising both and using the first politely | `address-and-respect-terms` | V15 [I] |
+| `regional-variety-recognition` | register | Recognising common Cap-Haïtien (northern) and southern features in pronouns, possessives, markers and words, accepted in answers | `possession-postposed-pronoun`, `progressive-ap` | V15; APiCS 49 (verify features) |
+| `code-switching-awareness` | register | French insertions in formal and educated speech, and English insertions in diaspora and online speech | `kreyol-french-diglossia` | V15 [I] |
+
+**Placement.** *(judgement)* Conditional *ta*, *si* clauses, relative clauses (with the
+determiner closing the clause, the point most learners miss) and focus with *se* … *ki*
+are B1 because stories, opinions and complaints need them. Predicate cleft with verb
+doubling is recognised from B1 in listening but taught at B2. Regional and formal varieties
+enter as recognition concepts here, as in the Lingala draft. `false-friends` sits here as
+in the French map, but its fr content starts in A1 contrast notes, because French natives
+meet false friends from the first lesson.
+
+### B2: Vantage
+
+Can-do statements: `can-do.md` §1, B2 (`cando.b2.*`).
+
+- Grammar (9): `predicate-cleft`, `patient-subjects`, `tma-full-system`, `topic-and-dislocation`, `concessive-clauses`, `advanced-relatives`, `degree-and-intensifiers`, `aspectual-verbs`, `comparison-advanced`.
+- Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
+- Pronunciation (1): `focus-and-emphasis-prosody`.
+- Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
+- Register (3): `professional-writing-register`, `standard-orthography-in-writing`, `media-kreyol-register`.
+
+| Id | Category | What it covers | Prerequisites | Source |
+|---|---|---|---|---|
+| `predicate-cleft` | grammar | Focusing the verb or adjective by fronting it with *se* and repeating it in place, for emphasis, cause or "really" readings | `se-ki-cleft` | L98; DeGraff; V15 [I] |
+| `patient-subjects` | grammar | No passive form: patient subjects with ordinary verbs, impersonal *yo*, and the rarer agent phrase met in written Kreyòl | `impersonal-yo` | V15; L98 [I] |
+| `tma-full-system` | grammar | All marker combinations, their order and their readings, including in narrative and hypotheticals | `tma-combinations`, `conditional-ta`, `completive-fin-sot` | V15; APiCS 49 [I] |
+| `topic-and-dislocation` | grammar | Moving a phrase to the front or end with a resumptive pronoun, and emphatic *menm* | `se-ki-cleft` | V15 [I] |
+| `concessive-clauses` | grammar | Even if, although and despite, and their markers | `si-clauses` | V15 [I] |
+| `advanced-relatives` | grammar | Relatives on prepositions and possessors, with a resumptive pronoun or a stranded preposition | `relative-clauses-ki-zero` | V15; L98 [I] |
+| `degree-and-intensifiers` | grammar | Too, enough, so much that and very, and result clauses | `comparatives-pase` | V15 [I] |
+| `aspectual-verbs` | grammar | Begin, stop, continue, manage to and keep on, in serial position before the main verb | `tma-combinations` | V15 [I] |
+| `comparison-advanced` | grammar | The more … the more, more and more, and comparisons of actions | `comparatives-pase` | V15 [I] |
+| `news-and-media-vocab` | vocabulary | Radio, press and online news vocabulary | — | CEFR |
+| `society-politics-vocab` | vocabulary | Government, elections, rights, migration and security | — | CEFR; [I] |
+| `business-and-economy-vocab` | vocabulary | Trade, prices, remittances and small business | — | CEFR; [I] |
+| `science-environment-vocab` | vocabulary | Environment, deforestation, disasters and health science, with the MIT-Haiti Initiative's Kreyòl terms | — | CEFR; MIT-HI [I] |
+| `arts-culture-vocab` | vocabulary | Music genres, painting, literature and carnival | — | CEFR; [I] |
+| `word-building` | vocabulary | Productive suffixes and prefixes, compounding and agglutinated French articles in nouns | `everyday-vocab` | V15; VD07 [I] |
+| `focus-and-emphasis-prosody` | pronunciation | Pitch and stress on focused words, alongside clefts and doubling | `final-stress-and-rhythm` | V15 [I] |
+| `argument-connectors` | phrasing | Moreover, however, therefore and on the other hand, many of them French-derived | `cause-and-consequence` | CEFR |
+| `concession-and-opposition` | phrasing | Conceding a point and opposing it | `concessive-clauses` | CEFR |
+| `facilitating-a-discussion` | phrasing | Inviting reactions, giving the floor and developing others' ideas | `checking-understanding` | CEFR |
+| `hedging-and-nuance` | phrasing | Softening claims and marking uncertainty | `modal-nuance` | CEFR |
+| `online-collaboration` | phrasing | Linking to others' contributions and handling misunderstandings in group chats | `online-comments-and-replies` | CEFR |
+| `polite-disagreement` | phrasing | Disagreeing without giving offence, as Haitian norms of indirectness expect | `expressing-opinion` | CEFR; [I] |
+| `reformulating` | phrasing | Saying it another way and clarifying | — | CEFR |
+| `relaying-detailed-arguments` | phrasing | Passing on detailed arguments from texts in Kreyòl, French or English | `summarising-a-short-text` | CEFR |
+| `structuring-an-argument` | phrasing | Introducing, developing and concluding an argument | `argument-connectors` | CEFR |
+| `verb-noun-collocations` | phrasing | Fixed verb plus noun combinations, many with *fè*, *bay*, *pran* and *mete* | `causative-fe` | CEFR; [I] |
+| `professional-writing-register` | register | Letters, reports and emails in Kreyòl, and when the reader expects French | `formal-register` | CEFR; [I] |
+| `standard-orthography-in-writing` | register | Word division, hyphenation and the determiner in careful writing; the 1979 spelling as the norm and the AKA's 2017 proposals | `official-1979-spelling`, `determiner-allomorphs` | ORT79; AKA [V for 2017 proposal, secondary] |
+| `media-kreyol-register` | register | The Kreyòl of radio news and the press, with French-derived terms and calques | `code-switching-awareness` | V15 [I] |
+
+**Placement.** *(judgement)* Grammar at B2 is consolidation and focus: the predicate cleft,
+the full TMA system, passive equivalents, dislocation and advanced relatives. There is no
+reference description to confirm that these belong at B2 rather than B1; I placed them by
+the B2 can-dos (argue, describe in detail) and because US programs treat them as advanced
+[I]. `standard-orthography-in-writing` is B2 because careful writing to the norm (word
+division, the AKA's proposals) is what B2 writing can-dos ask for.
+
+### C1: Effective operational proficiency (Okiri's "fluent")
+
+Can-do statements: `can-do.md` §1, C1 (`cando.c1.*`).
+
+- Grammar (3): `sentence-final-particles`, `counterfactual-and-irrealis`, `complex-noun-phrases`.
+- Vocabulary (4): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `ideophones-and-expressives`.
+- Pronunciation (1): `expressive-intonation`.
+- Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
+- Register (7): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `indirectness-and-pwen`, `academic-kreyol-register`, `diglossia-in-practice`.
+
+| Id | Category | What it covers | Prerequisites | Source |
+|---|---|---|---|---|
+| `sentence-final-particles` | grammar | Sentence-final and discourse particles for insistence, softening, surprise and shared knowledge | `spoken-fillers` | V15 [I] |
+| `counterfactual-and-irrealis` | grammar | Fine readings of *te ta*, *ta* and *te* in wishes, regrets and unreal reasoning | `tma-full-system`, `si-clauses` | V15; L98 [I] |
+| `complex-noun-phrases` | grammar | Long noun phrases with stacked modifiers and relatives, and where the determiner and plural marker go | `advanced-relatives` | V15; L98 [I] |
+| `academic-lexicon` | vocabulary | Academic and technical terms in Kreyòl, as developed in the MIT-Haiti Initiative's STEM materials | `word-building` | MIT-HI [I] |
+| `proverbs-and-references` | vocabulary | The *pwovèb* tradition, which carries much argument and humour, and cultural and historical references | `idioms` | V15 [I] |
+| `synonym-precision` | vocabulary | Choosing between near synonyms, French-derived and older Kreyòl words | — | CEFR; [I] |
+| `ideophones-and-expressives` | vocabulary | Sound-symbolic and expressive words used in speech and storytelling | `reduplication-ht` | V15 [I] |
+| `expressive-intonation` | pronunciation | Intonation for irony, surprise and emotion | `focus-and-emphasis-prosody` | CEFR |
+| `debate-and-persuasion` | phrasing | Persuading and rebutting in an extended debate | `structuring-an-argument` | CEFR |
+| `explaining-cultural-references` | phrasing | Explaining Haitian references and proverbs to outsiders, and outside references to Haitians | `proverbs-and-references` | CEFR |
+| `idiomatic-fluency` | phrasing | Using idioms and colloquial language naturally | `idioms` | CEFR |
+| `irony-and-understatement` | phrasing | Recognising and using irony and understatement | — | CEFR |
+| `steering-a-discussion` | phrasing | Guiding a group with open questions, summarising and weighing views | `facilitating-a-discussion` | CEFR |
+| `storytelling-and-anecdote` | phrasing | Telling a story well, including the call-and-response of the *krik krak* tradition | `sequencing-a-story` | CEFR; [I] |
+| `synthesis-of-sources` | phrasing | Combining sources, often in French and English, into a Kreyòl text | `relaying-detailed-arguments` | CEFR; [I] |
+| `wordplay-and-humour` | phrasing | Puns, teasing and humour | — | CEFR |
+| `written-cohesion` | phrasing | Cohesion across paragraphs in long written Kreyòl | `argument-connectors` | CEFR |
+| `register-switching` | register | Moving between plain, formal and Frenchified Kreyòl as the situation demands | `formal-register` | CEFR; V15 [I] |
+| `online-tone-and-register` | register | Adapting tone and register in online exchanges | `informal-messages` | CEFR |
+| `strong-language-awareness` | register | Recognising insults, swearing and their force, without having to use them | — | CEFR |
+| `literary-and-journalistic-register` | register | The style of Kreyòl literature, columns and editorials | `media-kreyol-register` | CEFR; [I] |
+| `indirectness-and-pwen` | register | Veiled criticism and "pointed" remarks aimed at someone without naming them, in speech, song and online | `proverbs-and-references` | V15 [I] |
+| `academic-kreyol-register` | register | Writing and reading academic Kreyòl, as in MIT-Haiti materials and Kreyòl-medium education | `academic-lexicon` | MIT-HI [I] |
+| `diglossia-in-practice` | register | When Kreyòl, French or English is expected or marked, and what a switch signals | `code-switching-awareness`, `register-switching` | V15 [I] |
+
+**Placement.** *(judgement)* C1 is mostly register and phrasing. `indirectness-and-pwen`
+and `proverbs-and-references` are where Kreyòl differs most from the French C1 map: a great
+deal of Haitian argument, humour and criticism is carried by proverbs and *pwen* [I].
+`academic-kreyol-register` rests on the MIT–Haiti Initiative's materials, the best model of
+Kreyòl academic prose; the register is young and still being standardised, so content will
+lean on those materials *(judgement)*.
+
+### C2: Mastery
+
+Can-do statements: `can-do.md` §1, C2 (`cando.c2.*`).
+
+- Grammar (1): `stylistic-syntax`.
+- Vocabulary (2): `connotation-and-nuance`, `rare-and-literary-lexicon`.
+- Pronunciation (2): `prosody-for-precision`, `regional-accents`.
+- Phrasing (7): `allusion-and-wordplay`, `building-consensus`, `explaining-how-a-text-works`, `fine-modification`, `genre-conventions`, `managing-online-friction`, `self-repair-and-restructuring`.
+- Register (3): `social-meaning-of-variation`, `institutional-and-diplomatic-register`, `cross-cultural-mediation`.
+
+| Id | Category | What it covers | Prerequisites | Source |
+|---|---|---|---|---|
+| `stylistic-syntax` | grammar | Fronting, doubling and extended clefts used for rhetorical effect in literature and oratory | `predicate-cleft`, `topic-and-dislocation` | V15; L98 [I] |
+| `connotation-and-nuance` | vocabulary | The connotations of near synonyms and of French-derived against older words | `synonym-precision` | CEFR |
+| `rare-and-literary-lexicon` | vocabulary | Literary vocabulary of writers such as Frankétienne and Félix Morisseau-Leroy, and archaic and rural words | `academic-lexicon` | CEFR; [I] |
+| `prosody-for-precision` | pronunciation | Full prosodic control for fine shades of meaning | `expressive-intonation` | CEFR |
+| `regional-accents` | pronunciation | Understanding northern, southern, rural and diaspora accents at speed | `regional-variety-recognition` | CEFR; [I] |
+| `allusion-and-wordplay` | phrasing | Allusion and wordplay in literature, songs and political satire | `wordplay-and-humour` | CEFR |
+| `building-consensus` | phrasing | Guiding a discussion towards agreement | `steering-a-discussion` | CEFR |
+| `explaining-how-a-text-works` | phrasing | Explaining slant, register, irony and understatement in a text | `literary-and-journalistic-register` | CEFR |
+| `fine-modification` | phrasing | Precise modification of claims | `hedging-and-nuance` | CEFR |
+| `genre-conventions` | phrasing | Conventions of Kreyòl genres: reports, reviews, sermons, speeches | `written-cohesion` | CEFR; [I] |
+| `managing-online-friction` | phrasing | Handling heated online exchanges with tact | `online-tone-and-register` | CEFR |
+| `self-repair-and-restructuring` | phrasing | Restructuring smoothly around a difficulty | — | CEFR |
+| `social-meaning-of-variation` | register | What Frenchified pronunciation, regional forms and diaspora English signal socially | `diglossia-in-practice`, `no-front-rounded-vowels` | V15 [I] |
+| `institutional-and-diplomatic-register` | register | Institutional and diplomatic language in Kreyòl, a register still being built | `professional-writing-register` | CEFR; [I] |
+| `cross-cultural-mediation` | register | Mediating between Haitians in Haiti, the diaspora and outsiders | `explaining-cultural-references` | CEFR; [I] |
+
+**Placement.** *(judgement)* All but one C2 concept reuse the shared ids. `stylistic-syntax`
+is the one grammar concept: the rhetorical use of fronting and doubling in oratory and
+literature. `social-meaning-of-variation` includes the Frenchified pronunciation with front
+rounded vowels, which signals education and class [I] and which a C2 learner should hear
+and understand but need not adopt. `institutional-and-diplomatic-register` is placed at C2
+with the caveat that much institutional writing in Haiti is still in French, so Kreyòl
+models are fewer [I].
+
+---
+
+## Vocabulary targets per level
+
+**No measured per-level vocabulary figures for Haitian Creole exist that I found.** The
+targets adopt the French planning numbers (`curriculum-map.md` §9) for A1–B2 (about 1,000,
+2,000, 3,000 and 5,000 receptive lemmas, cumulative) and set lower upper targets (about
+7,000+ at C1 and 10,000+ at C2) because written Kreyòl draws much of its rare and technical
+vocabulary from French on demand, and frequency lists will thin out sooner *(judgement)*.
+They are planning numbers, not research findings.
+
+- **Word forms are almost lemmas.** No inflection: the only folds are pronoun short forms,
+  determiner shapes and verb short/long pairs (`launch-languages.md` §4.2).
+- **French-cognate effect.** For fr natives, and to a lesser degree es and pt-BR natives,
+  a large share of receptive vocabulary is recognisable on sight or by ear once the sound
+  changes are known (no front rounded vowels, *r* to *w*, agglutinated French articles in
+  nouns). Okiri should track receptive and productive mastery separately for them: they
+  recognise far more than they can produce correctly, and recognition inflates level
+  estimates *(judgement)*. False friends (`false-friends`) are the counterweight.
+- **Corpora for the frequency list** (licences must be checked before any list ships):
+  - the clip pool's corrected captions (spoken, Okiri's own);
+  - **CMU Haitian Creole** speech and text data (permissive licence, `launch-languages.md`
+    §4.2) [V there];
+  - **FineWeb-2** `hat_Latn` and NLLB-mined text (ODC-By; web text, noisy) [V there];
+  - **Haitian news**: Radio Kiskeya, Le Nouvelliste's Kreyòl pages, Vant Bèf Info, Loop
+    Haiti (copyrighted; use for counting only, never ship text) [I];
+  - **MIT–Haiti Initiative** materials for academic vocabulary (licence to check) [I];
+  - **Wikipedia ht** (CC BY-SA; many short stubs, low weight) [V there];
+  - **the Bible** (excluded from ranking and register, as for Lingala; archaic and
+    religious skew).
+- Spelling in web text is inconsistent (French-influenced and pre-1979 spellings), so the
+  list needs normalising to the 1979 spelling before counting *(judgement)*.
+
+---
+
+## Pronunciation inventory notes (for the pronunciation card)
+
+- **Seven oral vowels** (`oral-vowels-ht`): *i*, *e*, *è*, *a*, *ò*, *o*, *ou*. Closed and
+  open mid vowels are separate phonemes and separate letters [I, V15].
+- **Nasal vowels** (`nasal-vowels-ht`): three written *an*, *en*, *on*, plus marginal ones
+  (verify); APiCS codes nasal vowels as "present in a limited way" [V]. Vowels next to a
+  nasal consonant take nasal colouring (`nasal-assimilation`), which drives the determiner
+  shapes.
+- **No French front rounded vowels** (`no-front-rounded-vowels`): French [y], [ø], [œ]
+  correspond to *i*, *e*, *è*. Rounded pronunciations occur in Frenchified speech and carry
+  social meaning (`social-meaning-of-variation`).
+- ***r***: a light velar or uvular glide or approximant, never trilled or tapped; before
+  rounded vowels it is realised (and written) as *w* (`r-w-y-glides`). Glides *w* and *y*
+  are frequent [I].
+- **No tone.** Kreyòl is not tonal; stress falls on the final syllable of the word or
+  phrase (`final-stress-and-rhythm`). Focus and emotion are carried by pitch and stress
+  (`focus-and-emphasis-prosody`, `expressive-intonation`).
+- **The 1979 spelling fits the sounds closely** (`official-1979-spelling`): one letter or
+  digraph per phoneme and no silent letters, so reading aloud is reliable from A1 and
+  spelling can be taught by sound.
+- **What can be scored.** From a transcript: none of the above directly. With forced
+  alignment (MMS `hat`, `launch-languages.md` §4.2): vowel identity for the seven oral
+  vowels, oral against nasal vowels, the *en*/*èn* contrast, front rounded vowels produced
+  where Kreyòl has unrounded ones (a frequent fr-native error), and trilled or French uvular
+  *r* (detectable as a mismatch but not reliably). Stress and intonation: only coarse
+  checks (final rise for `question-intonation`) *(judgement)*. Pronunciation concepts stay
+  outside level-up (D8).
+
+---
+
+## Contrast notes per native language
+
+Notes on concepts, not new concepts; keyed to ids.
+
+### en (English), including heritage learners
+
+- `postposed-determiner-la`, `determiner-allomorphs`: the article after the noun, and after
+  a relative clause (`relative-clauses-ki-zero`), is the most persistent error.
+- `zero-copula`, `se-identity`: English "be" everywhere; learners insert *se* before
+  adjectives.
+- `bare-verb-reading`: an unmarked action verb is past, not present.
+- `pronouns-and-short-forms`: one pronoun for "we" and plural "you"; no he/she.
+- `oral-vowels-ht`, `nasal-vowels-ht`: nasal vowels are new; English diphthongises *e* and
+  *o*.
+- `official-1979-spelling`: no silent letters; English spelling habits (*ou* for /u/ is
+  shared, but double letters and final *e* are not).
+- **Heritage learners** (English-dominant): strong `bare-verb-reading`, `progressive-ap`,
+  `greetings-politeness` and listening; gaps in `anterior-te` and `tma-combinations`, in
+  `official-1979-spelling` (they often write by English or French intuition), in
+  `formal-register` and `address-and-respect-terms` beyond the family, and in `academic-lexicon`.
+  Place by level check; offer spelling and register tracks early *(judgement)*.
+
+### es (Spanish)
+
+- `false-friends`: many Kreyòl words look Spanish-like through shared Romance roots;
+  meanings follow French, not Spanish.
+- `invariant-verbs`: no conjugation, no gender, no agreement; Spanish natives over-mark.
+- `postposed-determiner-la`: the article goes after the noun.
+- `oral-vowels-ht`: Spanish has five vowels; *è*/*e* and *ò*/*o* are new contrasts.
+- `r-w-y-glides`: no tapped or trilled *r*.
+- `nasal-vowels-ht`: Spanish has no nasal vowels; learners pronounce *n* after the vowel.
+
+### zh-Hans (Mandarin)
+
+- `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and
+  aspect are separate words, and the bare action verb reads as completed; a real transfer
+  advantage.
+- `zero-copula`: Mandarin also uses no copula with adjectives; positive transfer.
+- `postposed-determiner-la`, `plural-yo`: no articles in Mandarin; the determiner is new.
+- `serial-verbs-motion`, `serial-verbs-arguments`: Mandarin serial verbs transfer well.
+- `final-stress-and-rhythm`: no tone; learners must not assign tones.
+- `oral-vowels-ht`, `r-w-y-glides`: the *è*/*e* contrast and the glide *r*.
+
+### hi (Hindi)
+
+- `postposed-determiner-la`: no articles in Hindi; the determiner and its shapes are new.
+- `invariant-verbs`: no gender or agreement, unlike Hindi verbs.
+- word order: Kreyòl is SVO with prepositions; Hindi is SOV with postpositions
+  (`prepositions-nan-sou-ak`, `object-pronoun-position`).
+- `nasal-vowels-ht`: Hindi has nasal vowels; positive transfer.
+- `serial-verbs-motion`: Hindi compound verbs give some intuition for verb sequences.
+- `address-and-respect-terms`: Hindi's three-way pronoun politeness does not exist; respect
+  comes from titles.
+
+### pt-BR (Brazilian Portuguese)
+
+- `nasal-vowels-ht`: positive transfer, but Kreyòl nasal vowels are not diphthongs.
+- `oral-vowels-ht`: the open/closed *e* and *o* contrast transfers well.
+- `invariant-verbs`, `postposed-determiner-la`: no conjugation; the article after the noun.
+- `false-friends`: Romance-root lookalikes whose meaning follows French.
+- `r-w-y-glides`: the Brazilian guttural *r* is close in place but must not be strong.
+
+### fr (French) — central
+
+- `false-friends`: the core list. Words that look French but have shifted meaning or use,
+  from the first lesson (contents keyed by native language; (verify) each item against
+  VD07).
+- `official-1979-spelling`, `standard-orthography-in-writing`: the main production risk.
+  French natives write French spellings (silent letters, *u* for /i/, *qu*, *c*, *é*) and
+  French word divisions; the grader must flag these, not silently accept them
+  *(judgement)*.
+- `no-front-rounded-vowels`: French natives keep [y], [ø], [œ]; in Kreyòl this sounds
+  Frenchified and socially marked (`social-meaning-of-variation`).
+- `postposed-determiner-la`, `determiner-allomorphs`, `plural-yo`: the French article
+  before the noun is the strongest interference; agglutinated French articles in Kreyòl
+  nouns (`word-building`) are part of the noun, not an article.
+- `invariant-verbs`, `bare-verb-reading`, `anterior-te`, `tma-combinations`: no
+  conjugation; French natives look for tense in the verb and misread unmarked action verbs.
+- `zero-copula`, `se-identity`, `ye-clause-final`: *se* is not French *c'est* in all uses.
+- `pronouns-and-short-forms`, `address-and-respect-terms`: no tu/vous; using French
+  politeness formulas sounds stiff.
+- `kreyol-french-diglossia`, `diglossia-in-practice`, `formal-register`: French is the
+  prestige language in Haiti; a French speaker who switches to French can be taken as
+  claiming status, and one who speaks Frenchified Kreyòl can sound distant *(judgement,
+  verify with native reviewers)*.
+- `r-w-y-glides`: French uvular *r* is close but heavier; *r* before rounded vowels is *w*.
+
+---
+
+## Judgement calls to verify
+
+1. **Level placement as a whole.** With no CEFR reference description, every placement is
+   *(judgement)*, guided by course order [I]. Check against the US university syllabi
+   (Indiana, Florida, Kansas, Duke) and *Ann pale kreyòl* unit order.
+2. **Determiner rule table** (`determiner-allomorphs`): the exact conditioning of *la*, *a*,
+   *an*, *lan*, *nan* and the northern pattern (verify against V15 and VD07).
+3. **Bare-verb reading** (`bare-verb-reading`): the stative/eventive rule and its
+   exceptions (verify against V15, L98 and APiCS 49).
+4. **Regional forms the grader accepts** (`regional-variety-recognition`): which northern
+   and southern forms (possessive, pronoun, marker variants) are accepted in production
+   (verify against V15 and APiCS 49).
+5. **Reflexives** (`reflexive-tet-ko`): the distribution of *tèt* against *kò* (verify).
+6. **Accent leniency at A1.** I propose accepting a missing grave accent at A1 with a
+   correction, and requiring it from A2 *(judgement)*.
+7. **AKA spelling proposals** (`standard-orthography-in-writing`): whether any of the 2017
+   proposals has been adopted by schools or the press; if so, accept both forms.
+8. **Upper levels** (B2–C2): placements of `predicate-cleft`, `tma-full-system`,
+   `indirectness-and-pwen` and `academic-kreyol-register` rest on judgement and on register
+   descriptions, not on a reference description.
+9. **Heritage learners**: whether they need their own entry path (a level check plus
+   spelling and register tracks) rather than the A1 sequence *(judgement)*.
+10. **Vocabulary targets above B2** (about 7,000 and 10,000): lower than French by design;
+    revisit once the frequency list exists.
+11. **Greeting time switch** (`greetings-politeness`) and the "Haitian dollar" price
+    convention (`numbers-time`): current usage (verify).
+
+---
+
+## Sources
+
+- Valdman, Albert. *Haitian Creole: Structure, Variation, Status, Translation,
+  Instruction.* Bloomington: Indiana University Press, 2015. [I]
+- Valdman, Albert, et al. *Haitian Creole–English Bilingual Dictionary.* Bloomington:
+  Indiana University Creole Institute, 2007. [I]
+- Valdman, Albert, et al. *Ann pale kreyòl: An Introductory Course in Haitian Creole.*
+  Bloomington: Indiana University Creole Institute (several editions). [I]
+- Lefebvre, Claire. *Creole Genesis and the Acquisition of Grammar: The Case of Haitian
+  Creole.* Cambridge: Cambridge University Press, 1998. [I]
+- DeGraff, Michel. Articles on Haitian Creole syntax (the copula, predicate cleft) and on
+  Kreyòl in education; and the MIT–Haiti Initiative (Massachusetts Institute of
+  Technology), Kreyòl-medium STEM materials. [I]
+- Spears, Arthur K., and Carole M. Berotte Joseph (eds.). *The Haitian Creole Language:
+  History, Structure, Use, and Education.* Lanham: Lexington Books, 2010. [I]
+- Fattier, Dominique. "Haitian Creole structure dataset." In Michaelis, Susanne Maria,
+  Philippe Maurer, Martin Haspelmath and Magnus Huber (eds.), *Atlas of Pidgin and Creole
+  Language Structures Online* (APiCS Online), language 49. apics-online.info. CC BY 4.0.
+  [V: dataset, contributor and the nasal-vowel value]
+- Foreign Service Institute. *Haitian Creole Basic Course.* Washington, DC. [I]
+- ACTFL. *ACTFL Proficiency Guidelines 2012* (and 2024 revision), as used by US
+  university Haitian Creole programs. [I]
+- Constitution of the Republic of Haiti, 1987, article 5 (Kreyòl and French official
+  languages). [I]
+- The 1979 IPN orthography and its legal recognition (1979–1980). [V that the IPN spelling
+  became official in 1979, from a secondary summary; instrument (verify)]
+- Akademi Kreyòl Ayisyen (AKA): founding in December 2014 and the 2017 spelling proposals.
+  [V, secondary: Wikipedia, "Akademi Kreyòl Ayisyen"]
+- Council of Europe. *Common European Framework of Reference for Languages: Companion
+  Volume.* Strasbourg, 2020 (via `can-do.md`).
+- Corpora: CMU Haitian Creole speech and text data; FineWeb-2 `hat_Latn`; Wikipedia ht;
+  Radio Kiskeya, Le Nouvelliste, Vant Bèf Info, Loop Haiti (see `launch-languages.md` §4.2
+  for what was verified there).
+
+---
+
+## Implementation list
+
+One ```concepts block per level, in the seven-field format of `can-do.md` §4. Ids are
+permanent once content uses them. Shared communicative ids follow `can-do.md` §2; all
+grammar and pronunciation ids are Kreyòl-specific. This map is a per-language bundle loaded
+by language code, not part of the French `ConceptTaxonomy.swift`.
+
+### A1 (45 concepts)
+
+```concepts
+invariant-verbs | Words that never change form | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | Verbs, nouns and adjectives have no endings: no conjugation for person or tense, no grammatical gender, no agreement; time, aspect, number and definiteness are separate words in a fixed order
+pronouns-and-short-forms | Pronouns and their short forms | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking, cando.a1.interaction | The five personal pronouns, one form each for subject, object and possessor, and their short forms m, w, l, n, y; one pronoun covers both "we" and plural "you"; no gender in the third person
+bare-verb-reading | The bare verb: present or past by verb type | grammar | A1 | invariant-verbs | cando.a1.grammar, cando.a1.listening | With no marker, a verb of state reads as present and an action verb usually as completed past; context and time words settle the rest. The key to reading unmarked sentences
+zero-copula | No linking verb before adjectives and places | grammar | A1 | pronouns-and-short-forms | cando.a1.grammar, cando.a1.speaking | Adjectives and place phrases follow the subject directly with no "to be"; adjectives behave like verbs of state and take the same markers
+se-identity | se for identity, naming and "it is" | grammar | A1 | zero-copula | cando.a1.grammar, cando.a1.speaking, cando.a1.writing | se before a noun predicate (name, job, nationality, what something is) and as the "it is / this is" presentative; left out where an adjective or a place phrase follows
+postposed-determiner-la | The determiner after the noun | grammar | A1 | invariant-verbs | cando.a1.grammar, cando.a1.reading | The definite determiner follows the noun and closes the whole noun phrase, after adjectives and possessors; a bare noun is generic or non-specific
+determiner-allomorphs | The five shapes of the determiner | grammar | A1 | postposed-determiner-la, nasal-vowels-ht | cando.a1.grammar, cando.a1.writing | la, a, an, lan and nan, chosen by whether the preceding word ends in a vowel or a consonant and whether that sound is oral or nasal; written as a separate word in the official spelling
+plural-yo | Plural marker yo | grammar | A1 | postposed-determiner-la | cando.a1.grammar, cando.a1.reading | Plural definite noun phrases take postposed yo in place of the singular determiner; the noun itself never changes; bare nouns are number-neutral
+indefinite-yon | Indefinite yon and numbers before the noun | grammar | A1 | invariant-verbs | cando.a1.grammar, cando.a1.speaking | yon ("a", "one") and numerals come before the noun while the definite determiner comes after it; there is no plural indefinite article
+possession-postposed-pronoun | Possession by a following pronoun or noun | grammar | A1 | pronouns-and-short-forms, postposed-determiner-la | cando.a1.grammar, cando.a1.speaking, cando.a1.writing | The possessor follows the thing possessed, whether a pronoun or a noun, with no "of" word; the determiner can close the whole phrase for a specific item
+negation-pa | Negation with pa | grammar | A1 | pronouns-and-short-forms | cando.a1.grammar, cando.a1.speaking, cando.a1.interaction | pa goes before the predicate and before any tense-aspect marker, and shortens before ap; one negator for verbs, adjectives, places and nouns
+progressive-ap | Progressive marker ap | grammar | A1 | invariant-verbs | cando.a1.grammar, cando.a1.speaking | ap (with ape and pe) before the verb for an action in progress, and with a time word for a planned future; rare with verbs of state
+near-future-pral | Near future with pral | grammar | A1 | progressive-ap | cando.a1.grammar, cando.a1.speaking | pral (with prale, apral, pra) for what is about to happen or is planned; how it differs from ap with a time word
+questions-eske-and-question-words | Questions: èske and question words | grammar | A1 | invariant-verbs | cando.a1.grammar, cando.a1.interaction | Yes/no questions with initial èske or with intonation alone, and the question words for what, who, where, when, how, how much and why, placed first with no inversion
+gen-have-and-there-is | gen for "have" and "there is" | grammar | A1 | pronouns-and-short-forms, negation-pa | cando.a1.grammar, cando.a1.speaking | gen (long form genyen) for possession and, with no subject, for what exists; the long form at the end of a clause
+modals-vle-ka-dwe | Want, can and must | grammar | A1 | invariant-verbs | cando.a1.grammar, cando.a1.interaction | vle, ka and dwe followed directly by the bare verb; the short and long forms of "can" (ka, kab, kapab)
+imperative-and-ann | Commands and "let's" | grammar | A1 | invariant-verbs, negation-pa | cando.a1.grammar, cando.a1.listening, cando.a1.mediation | The bare verb as a command, ann for "let's", pa for "don't", and softening with "please"; used to follow and pass on simple instructions
+prepositions-nan-sou-ak | Basic prepositions | grammar | A1 | invariant-verbs | cando.a1.grammar, cando.a1.speaking | Location and accompaniment: nan (in, at, to), sou (on), ak or avèk (with, and), pou (for), and the frequent place words for at home and beside; nan is both a preposition and a determiner shape
+everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Core words for people, things and daily life; most are recognisably French-derived in form but not always in meaning
+numbers-time | Numbers, prices and time | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening, cando.a1.mediation | Numbers, prices, clock times and dates; the gourde and the informal "Haitian dollar" (five gourdes) used when quoting prices; numbers that fuse with the following word for "year" and "hour"
+family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.speaking | Family and extended-kin terms, including kin words used as respectful address to elders
+food-drink-vocab | Food and drink | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Everyday Haitian foods, drinks, meals and the market
+home-vocab | Home | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.speaking | The house, the yard and everyday objects
+colors-vocab | Colours | vocabulary | A1 | - | cando.a1.vocabulary | The basic colour terms, invariable like all adjectives
+body-vocab | The body | vocabulary | A1 | - | cando.a1.vocabulary | Body parts and saying where it hurts
+places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Places in town and in the countryside: market, church, school, clinic, bus station
+directions-vocab | Directions | vocabulary | A1 | prepositions-nan-sou-ak | cando.a1.vocabulary, cando.a1.listening | Asking and giving simple directions, left, right, up, down, near and far
+jobs-vocab | Jobs | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.speaking | Naming common jobs (with se)
+days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary, cando.a1.writing | Days, months, dates, and the rainy and dry seasons in place of four seasons
+common-adjectives | Common adjectives | vocabulary | A1 | zero-copula | cando.a1.vocabulary, cando.a1.speaking | The most frequent describing words, used as predicates with no linking verb
+common-verbs | Common verbs | vocabulary | A1 | invariant-verbs | cando.a1.vocabulary, cando.a1.speaking | The most frequent verbs, each with one invariable form (some with short and long variants)
+oral-vowels-ht | The seven oral vowels | pronunciation | A1 | - | cando.a1.phonology | i, e, è, a, ò, o, ou: the open and closed mid vowels are distinct sounds and distinct letters, and each letter has one value
+nasal-vowels-ht | Nasal vowels and nasalisation | pronunciation | A1 | oral-vowels-ht | cando.a1.phonology, cando.a1.reading | The three nasal vowels written an, en, on, the marginal fourth ones, and the nasal colouring that oral vowels take next to a nasal consonant
+no-front-rounded-vowels | No French front rounded vowels | pronunciation | A1 | oral-vowels-ht | cando.a1.phonology | The French front rounded vowels correspond to unrounded i, e, è in everyday Kreyòl; rounded pronunciations are a Frenchified, socially marked variant (C2)
+r-w-y-glides | r, w and y | pronunciation | A1 | oral-vowels-ht | cando.a1.phonology | r as a light velar or uvular glide, never trilled, which becomes w before rounded vowels; w and y glides; no final r after vowels in Port-au-Prince speech (verify)
+official-1979-spelling | The official spelling and its sounds | pronunciation | A1 | oral-vowels-ht, nasal-vowels-ht | cando.a1.phonology, cando.a1.writing, cando.a1.reading | The 1979 spelling: one letter or digraph per sound, no silent letters, accented è and ò, ch and j, ou; en (nasal) against èn (oral vowel plus n), the grave accent on à before n for an oral vowel; no French spellings
+alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | official-1979-spelling | cando.a1.phonology, cando.a1.writing | Letter names, accents and digraphs needed to spell a name or an address aloud, including foreign names
+question-intonation | Question intonation | pronunciation | A1 | questions-eske-and-question-words | cando.a1.phonology, cando.a1.interaction | The final rise that makes a statement a yes/no question when èske is left out
+introducing-yourself | Introducing yourself | phrasing | A1 | se-identity, pronouns-and-short-forms, greetings-politeness | cando.a1.speaking, cando.a1.interaction, cando.a1.writing | Name, age, origin, where you live, what you do and the languages you speak
+likes-and-dislikes | Likes and dislikes | phrasing | A1 | negation-pa, postposed-determiner-la | cando.a1.speaking, cando.a1.online | Saying what you like, love or dislike, with or without the determiner on the thing liked
+everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, questions-eske-and-question-words, modals-vle-ka-dwe | cando.a1.interaction, cando.a1.listening | Buying at the market or a shop, asking a price and bargaining politely, and taking a tap-tap or moto-taxi
+simple-online-posts | Simple posts and online forms | phrasing | A1 | introducing-yourself, likes-and-dislikes | cando.a1.online, cando.a1.writing | A short post, greeting or reaction in a group chat, and a simple form with personal details
+relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, imperative-and-ann | cando.a1.mediation, cando.a1.listening | Passing on a name, time, price or place from a sign, a notice or another person
+greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening, cando.a1.speaking | Greetings by time of day, asking after health and family, thanks, leave-taking, and greeting everyone present on arrival
+kreyol-french-diglossia | Kreyòl, French and who uses which | register | A1 | - | cando.a1.mediation, cando.a1.reading | Kreyòl is spoken by virtually all Haitians and French by a minority; both are official (1987 Constitution); signs, forms and official writing are often in French; Kreyòl writing in the official spelling is growing
+```
+
+### A2 (36 concepts)
+
+```concepts
+anterior-te | Anterior marker te | grammar | A2 | bare-verb-reading | cando.a2.grammar, cando.a2.speaking | te (short form t) for past with verbs of state and adjectives, and for a past before another past with action verbs
+tma-combinations | Combining te with ap and pral | grammar | A2 | anterior-te, progressive-ap, near-future-pral | cando.a2.grammar, cando.a2.speaking | The fixed order of markers (anterior, then mood or future, then progressive) and the past progressive and "was going to" readings of the combinations
+future-va | Future marker va | grammar | A2 | near-future-pral | cando.a2.grammar, cando.a2.writing | va (with av and a) for a less immediate or more certain future; va against pral; va in promises
+negation-with-tma | Negation with the tense markers | grammar | A2 | negation-pa, anterior-te, progressive-ap | cando.a2.grammar, cando.a2.speaking | pa before all markers, the contracted forms heard in speech, and the negative of "can" and "want"
+negative-words-ht | Negative words | grammar | A2 | negation-with-tma | cando.a2.grammar, cando.a2.speaking | pa with nothing, nobody, never, not yet and no more; negative words keep pa (double negation is the norm)
+ye-clause-final | Clause-final ye | grammar | A2 | se-identity, questions-eske-and-question-words | cando.a2.grammar, cando.a2.interaction | The form of "be" that appears only at the end of a clause, when the predicate has been moved to the front in questions and some focus structures
+demonstrative-sa | Demonstrative sa | grammar | A2 | postposed-determiner-la | cando.a2.grammar, cando.a2.speaking | sa after the noun, often with the determiner, for "this" and "that"; sa alone as a pronoun; no near-far contrast in the basic form
+object-pronoun-position | Object pronouns after the verb | grammar | A2 | pronouns-and-short-forms | cando.a2.grammar, cando.a2.speaking | Object pronouns follow the verb in the same forms as subjects; short forms attach to the verb in speech; the order of two objects
+reflexive-tet-ko | Reflexives with tèt and kò | grammar | A2 | possession-postposed-pronoun, object-pronoun-position | cando.a2.grammar, cando.a2.speaking | Reflexive meaning with "head" or "body" plus a possessive pronoun; which verbs take which, and plain pronouns used reflexively (verify distribution)
+comparatives-pase | Comparatives with pase | grammar | A2 | common-adjectives | cando.a2.grammar, cando.a2.speaking | pi plus adjective with pase ("than"), less-than and as-as comparisons, and the superlative with pi plus determiner
+adjective-placement | Where adjectives go | grammar | A2 | common-adjectives, postposed-determiner-la | cando.a2.grammar, cando.a2.writing | Most adjectives follow the noun; a short set of frequent ones (big, small, good, beautiful, old) comes before it
+serial-verbs-motion | Serial verbs of motion and direction | grammar | A2 | invariant-verbs | cando.a2.grammar, cando.a2.listening | Two or more bare verbs in a row with one subject for motion and direction (go, come, leave, bring), with no linking word
+completive-fin-sot | fin, sot and fèk: just done and finished | grammar | A2 | anterior-te | cando.a2.grammar, cando.a2.speaking | fin for completion, sot and fèk for something just done; how they combine with te
+habitual-konn | Habit with konn and the bare verb | grammar | A2 | bare-verb-reading, anterior-te | cando.a2.grammar, cando.a2.speaking | The bare verb for routine, konn for habit and experience, and te konn for "used to"
+time-clauses-le | Time clauses | grammar | A2 | anterior-te | cando.a2.grammar, cando.a2.writing | Clauses with when, before, after, since and while, with markers carried in each clause
+quantifiers-ht | Quantifiers | grammar | A2 | plural-yo, indefinite-yon | cando.a2.grammar, cando.a2.speaking | Each, all, some, several, a lot, many and none; which ones go before the noun and which after
+shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.interaction | Shops, markets, prices, gourdes and US dollars, mobile money and change
+travel-transport-vocab | Travel and transport | vocabulary | A2 | directions-vocab | cando.a2.vocabulary, cando.a2.listening | Tap-taps, buses, moto-taxis, roads, tickets and travel between towns
+health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary, cando.a2.speaking | Symptoms, the clinic and the pharmacy, and traditional remedies
+daily-routine-vocab | Daily routine | vocabulary | A2 | common-verbs | cando.a2.vocabulary, cando.a2.speaking | Daily activities, chores and the order of the day
+leisure-sports-vocab | Leisure and sport | vocabulary | A2 | - | cando.a2.vocabulary | Football, music, dance, games and church and community events
+describing-people | Describing people | vocabulary | A2 | common-adjectives | cando.a2.vocabulary, cando.a2.speaking | Appearance and character
+feelings-vocab | Feelings | vocabulary | A2 | - | cando.a2.vocabulary, cando.a2.online | Emotions and states, and how to ask how someone feels
+nature-and-animals-vocab | Nature and animals | vocabulary | A2 | - | cando.a2.vocabulary, cando.a2.reading | Countryside, mountains, sea, crops and farm animals
+weather-vocab | Weather | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary, cando.a2.listening | Rain, heat, wind, storms and hurricane season
+clothing-vocab | Clothing | vocabulary | A2 | - | cando.a2.vocabulary | Clothes, shoes and colours of clothes
+final-stress-and-rhythm | Final stress and rhythm | pronunciation | A2 | oral-vowels-ht | cando.a2.phonology | Stress on the last syllable of a word or phrase, with no lexical tone and no reduced vowels
+short-forms-in-speech | Short forms in connected speech | pronunciation | A2 | pronouns-and-short-forms, negation-with-tma | cando.a2.phonology, cando.a2.listening | How pronouns, markers and the negator shorten and fuse with neighbouring words at normal speed, and how the official spelling writes them
+everyday-connectors | Everyday connectors | phrasing | A2 | - | cando.a2.writing, cando.a2.speaking | And, but, or, because, so, then and also, to join simple sentences
+invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | near-future-pral, modals-vle-ka-dwe | cando.a2.interaction, cando.a2.online | Inviting, accepting, declining and fixing a time and place
+online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Ordering, paying with mobile money and booking online; forms that may be in French
+relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors | cando.a2.mediation, cando.a2.reading | Passing on the main point of a short notice, message or announcement
+group-task-language | Group task language | phrasing | A2 | modals-vle-ka-dwe | cando.a2.mediation, cando.a2.online | Asking what others think and making suggestions in a simple shared task
+polite-requests | Polite requests | register | A2 | modals-vle-ka-dwe, greetings-politeness | cando.a2.interaction, cando.a2.writing | Asking politely with "please", "can you" and the softening forms of "want"; asking permission
+informal-messages | Informal messages | register | A2 | everyday-connectors | cando.a2.writing, cando.a2.online | Text and chat Kreyòl: abbreviations, non-standard and French-influenced spellings learners will meet, and when the official spelling matters
+address-and-respect-terms | Terms of address and respect | register | A2 | greetings-politeness, family-vocab | cando.a2.interaction, cando.a2.speaking | Titles for adults and strangers, kin words for elders, and how age and status shape address, since the pronouns carry no politeness distinction
+```
+
+### B1 (34 concepts)
+
+```concepts
+conditional-ta | Conditional ta | grammar | B1 | future-va, tma-combinations | cando.b1.grammar, cando.b1.speaking | ta (from anterior plus future) for "would", for polite wishes, and te ta for "would have"
+si-clauses | Conditional clauses with si | grammar | B1 | conditional-ta | cando.b1.grammar, cando.b1.writing | Real and unreal conditions, with te in the si clause for the unreal
+relative-clauses-ki-zero | Relative clauses | grammar | B1 | postposed-determiner-la, object-pronoun-position | cando.b1.grammar, cando.b1.reading, cando.b1.writing | ki for subject relatives, no relative word for object relatives, and the determiner placed at the end of the whole relative clause
+se-ki-cleft | Focus with se … ki | grammar | B1 | se-identity, relative-clauses-ki-zero | cando.b1.grammar, cando.b1.speaking | Fronting a noun phrase or question word with se to focus it, with ki after a focused subject
+causative-fe | Causative fè | grammar | B1 | serial-verbs-motion | cando.b1.grammar, cando.b1.speaking | fè plus a verb for "make" or "have someone do", and fè in many fixed verb phrases
+serial-verbs-arguments | Serial verbs that add a participant | grammar | B1 | serial-verbs-motion | cando.b1.grammar, cando.b1.writing | Serial bay for the person who benefits, pran for the thing handled, and similar verbs doing the work of prepositions
+complement-clauses | "That" clauses | grammar | B1 | anterior-te | cando.b1.grammar, cando.b1.reading | Clauses after say, think, believe and know, with the optional ke or none
+pou-purpose-obligation | pou: purpose and obligation | grammar | B1 | prepositions-nan-sou-ak, modals-vle-ka-dwe | cando.b1.grammar, cando.b1.speaking | pou plus verb for purpose, and pou after the subject for what must or is supposed to happen
+reported-speech-ht | Reported speech | grammar | B1 | complement-clauses | cando.b1.grammar, cando.b1.mediation | Reporting statements and questions with say, ask and si for "whether", with markers chosen from the speaker's viewpoint (no forced backshift) (verify)
+impersonal-yo | Impersonal yo | grammar | B1 | pronouns-and-short-forms | cando.b1.grammar, cando.b1.reading | Third-person plural yo for "people" or "they" in general, the everyday equivalent of a passive with an unnamed agent
+reduplication-ht | Reduplication | grammar | B1 | common-adjectives | cando.b1.grammar, cando.b1.listening | Repeating an adjective, adverb or verb for intensity, distribution or a lesser degree
+modal-nuance | Modal nuances | grammar | B1 | modals-vle-ka-dwe, conditional-ta | cando.b1.grammar, cando.b1.interaction | dwe for probability as well as obligation, ka for possibility and permission, "seems" and "must have"
+work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.writing | Work, school, exams and the vocabulary of a job search
+technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.online | Phones, apps, social media and mobile money, with many English loans
+housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.interaction | Renting, rooms, water, electricity and repairs
+everyday-admin-vocab | Everyday administration | vocabulary | B1 | kreyol-french-diglossia | cando.b1.vocabulary, cando.b1.reading, cando.b1.mediation | Documents, offices and forms, often met in French, with their Kreyòl equivalents
+false-friends | False friends and shifted meanings | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | French-derived words whose meaning or use has shifted, and lookalikes with English, Spanish and Portuguese; contents keyed by native language
+community-and-belief-vocab | Community, church and belief | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.listening | Church, the lakou (family compound), community work, festivals and the vocabulary of Vodou, treated factually and respectfully
+connected-speech-reductions | Reductions at normal speed | pronunciation | B1 | short-forms-in-speech | cando.b1.phonology, cando.b1.listening | Fast-speech reductions of markers, pronouns and frequent words, and how the determiner fuses in rapid speech
+nasal-assimilation | Nasal spreading across words | pronunciation | B1 | nasal-vowels-ht, determiner-allomorphs | cando.b1.phonology | How nasality spreads from a nasal consonant or vowel to neighbouring sounds, and why the determiner changes shape
+spoken-fillers | Spoken fillers | phrasing | B1 | - | cando.b1.interaction, cando.b1.listening | Fillers, hesitation words and back-channel responses
+idioms | Common idioms | phrasing | B1 | - | cando.b1.vocabulary, cando.b1.listening | Frequent fixed expressions, many built on body parts and everyday verbs
+sequencing-a-story | Telling a story in order | phrasing | B1 | anterior-te, time-clauses-le | cando.b1.speaking, cando.b1.writing | Narrating with time markers, te for background and the bare verb for events
+expressing-opinion | Expressing an opinion | phrasing | B1 | complement-clauses | cando.b1.speaking, cando.b1.online | Giving and asking for opinions, with simple reasons
+cause-and-consequence | Cause and consequence | phrasing | B1 | everyday-connectors | cando.b1.speaking, cando.b1.writing | Because, since, so and that is why
+complaints-and-problems | Complaints and problems | phrasing | B1 | polite-requests | cando.b1.interaction | Explaining a problem and asking for it to be fixed
+hopes-plans-ambitions | Hopes, plans and ambitions | phrasing | B1 | future-va, conditional-ta | cando.b1.speaking | Talking about wishes, plans and what you would like to do
+online-comments-and-replies | Online comments and replies | phrasing | B1 | expressing-opinion | cando.b1.online | Commenting on posts and replying, and asking for clarification online
+summarising-a-short-text | Summarising a short text | phrasing | B1 | relaying-the-main-point | cando.b1.mediation, cando.b1.reading | Summarising a short article or message in Kreyòl, including one read in French or English
+checking-understanding | Checking understanding | phrasing | B1 | questions-eske-and-question-words | cando.b1.interaction, cando.b1.mediation | Repeating back, asking for confirmation and checking a detail
+informal-go-between | Informal go-between | phrasing | B1 | reported-speech-ht | cando.b1.mediation | Relaying between two people, such as a relative in Haiti and a diaspora visitor
+formal-register | Formal Kreyòl | register | B1 | address-and-respect-terms | cando.b1.interaction, cando.b1.writing | The careful, French-influenced Kreyòl of meetings, sermons and offices, against plain everyday Kreyòl; recognising both and using the first politely
+regional-variety-recognition | Northern and southern features | register | B1 | possession-postposed-pronoun, progressive-ap | cando.b1.listening | Recognising common Cap-Haïtien (northern) and southern features in pronouns, possessives, markers and words, accepted in answers
+code-switching-awareness | French and English inside Kreyòl | register | B1 | kreyol-french-diglossia | cando.b1.listening, cando.b1.reading | French insertions in formal and educated speech, and English insertions in diaspora and online speech
+```
+
+### B2 (29 concepts)
+
+```concepts
+predicate-cleft | Predicate cleft and verb doubling | grammar | B2 | se-ki-cleft | cando.b2.grammar, cando.b2.speaking | Focusing the verb or adjective by fronting it with se and repeating it in place, for emphasis, cause or "really" readings
+patient-subjects | Passive equivalents | grammar | B2 | impersonal-yo | cando.b2.grammar, cando.b2.reading | No passive form: patient subjects with ordinary verbs, impersonal yo, and the rarer agent phrase met in written Kreyòl
+tma-full-system | The full tense, mood and aspect system | grammar | B2 | tma-combinations, conditional-ta, completive-fin-sot | cando.b2.grammar, cando.b2.writing | All marker combinations, their order and their readings, including in narrative and hypotheticals
+topic-and-dislocation | Topic and dislocation | grammar | B2 | se-ki-cleft | cando.b2.grammar, cando.b2.speaking | Moving a phrase to the front or end with a resumptive pronoun, and emphatic menm
+concessive-clauses | Concessive clauses | grammar | B2 | si-clauses | cando.b2.grammar, cando.b2.writing | Even if, although and despite, and their markers
+advanced-relatives | Advanced relative clauses | grammar | B2 | relative-clauses-ki-zero | cando.b2.grammar, cando.b2.reading | Relatives on prepositions and possessors, with a resumptive pronoun or a stranded preposition
+degree-and-intensifiers | Degree and intensifiers | grammar | B2 | comparatives-pase | cando.b2.grammar, cando.b2.speaking | Too, enough, so much that and very, and result clauses
+aspectual-verbs | Aspectual verbs | grammar | B2 | tma-combinations | cando.b2.grammar, cando.b2.listening | Begin, stop, continue, manage to and keep on, in serial position before the main verb
+comparison-advanced | Advanced comparison | grammar | B2 | comparatives-pase | cando.b2.grammar, cando.b2.writing | The more … the more, more and more, and comparisons of actions
+news-and-media-vocab | News and media | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.listening | Radio, press and online news vocabulary
+society-politics-vocab | Society and politics | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.reading | Government, elections, rights, migration and security
+business-and-economy-vocab | Business and economy | vocabulary | B2 | - | cando.b2.vocabulary | Trade, prices, remittances and small business
+science-environment-vocab | Science and the environment | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.reading | Environment, deforestation, disasters and health science, with the MIT-Haiti Initiative's Kreyòl terms
+arts-culture-vocab | Arts and culture | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.listening | Music genres, painting, literature and carnival
+word-building | Word building | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.writing | Productive suffixes and prefixes, compounding and agglutinated French articles in nouns
+focus-and-emphasis-prosody | Prosody for focus and emphasis | pronunciation | B2 | final-stress-and-rhythm | cando.b2.phonology | Pitch and stress on focused words, alongside clefts and doubling
+argument-connectors | Argument connectors | phrasing | B2 | cause-and-consequence | cando.b2.writing, cando.b2.speaking | Moreover, however, therefore and on the other hand, many of them French-derived
+concession-and-opposition | Concession and opposition | phrasing | B2 | concessive-clauses | cando.b2.speaking, cando.b2.writing | Conceding a point and opposing it
+facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | checking-understanding | cando.b2.mediation, cando.b2.interaction | Inviting reactions, giving the floor and developing others' ideas
+hedging-and-nuance | Hedging and nuance | phrasing | B2 | modal-nuance | cando.b2.speaking, cando.b2.interaction | Softening claims and marking uncertainty
+online-collaboration | Online collaboration | phrasing | B2 | online-comments-and-replies | cando.b2.online | Linking to others' contributions and handling misunderstandings in group chats
+polite-disagreement | Polite disagreement | phrasing | B2 | expressing-opinion | cando.b2.interaction, cando.b2.online | Disagreeing without giving offence, as Haitian norms of indirectness expect
+reformulating | Reformulating | phrasing | B2 | - | cando.b2.speaking, cando.b2.mediation | Saying it another way and clarifying
+relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | summarising-a-short-text | cando.b2.mediation | Passing on detailed arguments from texts in Kreyòl, French or English
+structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing, cando.b2.speaking | Introducing, developing and concluding an argument
+verb-noun-collocations | Collocations | phrasing | B2 | causative-fe | cando.b2.vocabulary, cando.b2.writing | Fixed verb plus noun combinations, many with fè, bay, pran and mete
+professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing | Letters, reports and emails in Kreyòl, and when the reader expects French
+standard-orthography-in-writing | Writing to the standard | register | B2 | official-1979-spelling, determiner-allomorphs | cando.b2.writing, cando.b2.reading | Word division, hyphenation and the determiner in careful writing; the 1979 spelling as the norm and the AKA's 2017 proposals
+media-kreyol-register | Media Kreyòl | register | B2 | code-switching-awareness | cando.b2.listening, cando.b2.reading | The Kreyòl of radio news and the press, with French-derived terms and calques
+```
+
+### C1 (24 concepts)
+
+```concepts
+sentence-final-particles | Discourse particles | grammar | C1 | spoken-fillers | cando.c1.grammar, cando.c1.interaction | Sentence-final and discourse particles for insistence, softening, surprise and shared knowledge
+counterfactual-and-irrealis | Counterfactual and irrealis | grammar | C1 | tma-full-system, si-clauses | cando.c1.grammar, cando.c1.writing | Fine readings of te ta, ta and te in wishes, regrets and unreal reasoning
+complex-noun-phrases | Complex noun phrases | grammar | C1 | advanced-relatives | cando.c1.grammar, cando.c1.reading | Long noun phrases with stacked modifiers and relatives, and where the determiner and plural marker go
+academic-lexicon | Academic vocabulary | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | Academic and technical terms in Kreyòl, as developed in the MIT-Haiti Initiative's STEM materials
+proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | cando.c1.vocabulary, cando.c1.listening, cando.c1.mediation | The pwovèb tradition, which carries much argument and humour, and cultural and historical references
+synonym-precision | Synonym precision | vocabulary | C1 | - | cando.c1.vocabulary, cando.c1.writing | Choosing between near synonyms, French-derived and older Kreyòl words
+ideophones-and-expressives | Ideophones and expressive words | vocabulary | C1 | reduplication-ht | cando.c1.vocabulary, cando.c1.listening | Sound-symbolic and expressive words used in speech and storytelling
+expressive-intonation | Expressive intonation | pronunciation | C1 | focus-and-emphasis-prosody | cando.c1.phonology | Intonation for irony, surprise and emotion
+debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument | cando.c1.speaking, cando.c1.interaction | Persuading and rebutting in an extended debate
+explaining-cultural-references | Explaining cultural references | phrasing | C1 | proverbs-and-references | cando.c1.mediation | Explaining Haitian references and proverbs to outsiders, and outside references to Haitians
+idiomatic-fluency | Idiomatic fluency | phrasing | C1 | idioms | cando.c1.interaction, cando.c1.vocabulary | Using idioms and colloquial language naturally
+irony-and-understatement | Irony and understatement | phrasing | C1 | - | cando.c1.listening, cando.c1.online | Recognising and using irony and understatement
+steering-a-discussion | Steering a discussion | phrasing | C1 | facilitating-a-discussion | cando.c1.mediation | Guiding a group with open questions, summarising and weighing views
+storytelling-and-anecdote | Storytelling and anecdote | phrasing | C1 | sequencing-a-story | cando.c1.speaking | Telling a story well, including the call-and-response of the krik krak tradition
+synthesis-of-sources | Synthesis of sources | phrasing | C1 | relaying-detailed-arguments | cando.c1.writing, cando.c1.mediation | Combining sources, often in French and English, into a Kreyòl text
+wordplay-and-humour | Wordplay and humour | phrasing | C1 | - | cando.c1.listening, cando.c1.interaction | Puns, teasing and humour
+written-cohesion | Written cohesion | phrasing | C1 | argument-connectors | cando.c1.writing | Cohesion across paragraphs in long written Kreyòl
+register-switching | Register switching | register | C1 | formal-register | cando.c1.speaking, cando.c1.interaction | Moving between plain, formal and Frenchified Kreyòl as the situation demands
+online-tone-and-register | Online tone and register | register | C1 | informal-messages | cando.c1.online | Adapting tone and register in online exchanges
+strong-language-awareness | Strong language | register | C1 | - | cando.c1.listening | Recognising insults, swearing and their force, without having to use them
+literary-and-journalistic-register | Literary and journalistic register | register | C1 | media-kreyol-register | cando.c1.reading | The style of Kreyòl literature, columns and editorials
+indirectness-and-pwen | Indirect speech and pwen | register | C1 | proverbs-and-references | cando.c1.listening, cando.c1.online, cando.c1.mediation | Veiled criticism and "pointed" remarks aimed at someone without naming them, in speech, song and online
+academic-kreyol-register | Academic Kreyòl | register | C1 | academic-lexicon | cando.c1.writing, cando.c1.reading | Writing and reading academic Kreyòl, as in MIT-Haiti materials and Kreyòl-medium education
+diglossia-in-practice | Diglossia in practice | register | C1 | code-switching-awareness, register-switching | cando.c1.mediation, cando.c1.interaction | When Kreyòl, French or English is expected or marked, and what a switch signals
+```
+
+### C2 (15 concepts)
+
+```concepts
+stylistic-syntax | Stylistic syntax | grammar | C2 | predicate-cleft, topic-and-dislocation | cando.c2.grammar, cando.c2.writing | Fronting, doubling and extended clefts used for rhetorical effect in literature and oratory
+connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | The connotations of near synonyms and of French-derived against older words
+rare-and-literary-lexicon | Rare and literary vocabulary | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Literary vocabulary of writers such as Frankétienne and Félix Morisseau-Leroy, and archaic and rural words
+prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Full prosodic control for fine shades of meaning
+regional-accents | Regional accents | pronunciation | C2 | regional-variety-recognition | cando.c2.phonology, cando.c2.listening | Understanding northern, southern, rural and diaspora accents at speed
+allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.reading, cando.c2.listening | Allusion and wordplay in literature, songs and political satire
+building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation, cando.c2.interaction | Guiding a discussion towards agreement
+explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | literary-and-journalistic-register | cando.c2.mediation, cando.c2.reading | Explaining slant, register, irony and understatement in a text
+fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance | cando.c2.speaking, cando.c2.interaction | Precise modification of claims
+genre-conventions | Genre conventions | phrasing | C2 | written-cohesion | cando.c2.writing | Conventions of Kreyòl genres: reports, reviews, sermons, speeches
+managing-online-friction | Managing online friction | phrasing | C2 | online-tone-and-register | cando.c2.online | Handling heated online exchanges with tact
+self-repair-and-restructuring | Self-repair and restructuring | phrasing | C2 | - | cando.c2.interaction, cando.c2.speaking | Restructuring smoothly around a difficulty
+social-meaning-of-variation | Social meaning of variation | register | C2 | diglossia-in-practice, no-front-rounded-vowels | cando.c2.mediation, cando.c2.phonology | What Frenchified pronunciation, regional forms and diaspora English signal socially
+institutional-and-diplomatic-register | Institutional register | register | C2 | professional-writing-register | cando.c2.writing, cando.c2.online | Institutional and diplomatic language in Kreyòl, a register still being built
+cross-cultural-mediation | Cross-cultural mediation | register | C2 | explaining-cultural-references | cando.c2.mediation | Mediating between Haitians in Haiti, the diaspora and outsiders
+```

@@ -703,3 +703,30 @@ It applies to Kiri calls and to every Talk-scene character.
   turn-taking) versus Okiri's own pipeline from the speaking-engine design (Deepgram and an
   LLM). The agents platform does not accept Lingala as a conversation language today, so
   under-served languages need Okiri's own recogniser (MMS) in the loop.
+
+## Decided (8 December 2026): two speaking modes, and a language ramp for beginners
+
+**Two different speaking modes.**
+- **Kiri conversation (coach).**
+  - Kiri is a friend who coaches.
+  - Small slips pass. When the learner is clearly way off, Kiri nudges lightly in the moment:
+    "Tu veux dire… ?", "On dit plutôt…". This is not sensitive to every error.
+  - Kiri helps when asked.
+- **Scenarios and missions (in character).**
+  - A goal to accomplish, for example "order a chicken sandwich at a restaurant".
+  - The character behaves like the real person in that situation and does not teach or help.
+    The learner must get it done, and the mission is judged on whether they did.
+  - Scenarios unlock by level.
+- **Both modes get the full analysis afterwards:** grammar, better phrases, vocabulary gaps,
+  pronunciation and the recap.
+- The speaking journal stays uninterrupted, with the quiet English-span aid only.
+
+**Kiri ramps from the learner's own language to the target language.**
+- A learner who starts from zero can't benefit from a target-language-only conversation.
+- At the start, Kiri speaks mostly the learner's own language and coaches them into the
+  target language one phrase at a time.
+- As the learner's level and proven phrases grow, Kiri uses more target language and less of
+  theirs.
+- Past a threshold, Kiri switches to the target language only and tells the learner so.
+- The mix is set from the learner's level and evidence, never a fixed schedule.
+- Scenarios are target-language only and unlock at their level.

@@ -469,3 +469,62 @@ They come from web search on the learner's interests (Perplexity through OpenRou
 sources like Wikipedia, with attribution. They are rewritten at the learner's level like news,
 lead with an image, and open into the same article reader. They are a separate card type from
 news, so a learner who skips news can still get them.
+
+## Decided (8 December 2026): language scope, switches, discover agent
+
+**Language scope.**
+- **Languages to learn:** every language written in the Latin alphabet is in scope now: French,
+  Spanish, Portuguese, Italian, German, Swahili, Lingala, Yoruba and so on.
+- **Languages in other scripts are deferred** (Japanese, Chinese, Korean, Greek, Arabic, Hindi
+  and the like). Teaching a new writing system and its sounds is its own product.
+- **Learners' own languages: any language, every script, from the start.** Someone whose language
+  is Hindi, Spanish or Arabic gets the full app:
+  - the interface in their language;
+  - explanations, glosses, translations, Kiri and recaps in their language;
+  - right-to-left layout where needed.
+
+  English is not a pivot. Every pair (Spanish → French, Hindi → Swahili, and so on) is a
+  first-class pair.
+- **Every capability must work for every in-scope language**, not just the big ones:
+  - live help, captions, the speaking engine, rewriting and TTS;
+  - each one is routed per language to the best provider, or to our own fine-tuned model where
+    none exists (`docs/language-expansion.md`).
+
+  Deepgram is one provider among several, not the design. The code-switch detection must work
+  where no provider tags languages per word, for example with two recognisers or LLM span
+  detection.
+
+**Language switches in speaking are flexible targets, not just words.** A switch to the
+learner's own language can be:
+- a word;
+- a phrase or chunk;
+- a conjugation or tense;
+- a whole structure.
+
+The learner may even say what they're missing: "I forget how to say *I didn't want to go to the
+store* in the past tense." Okiri classifies each switch:
+- **vocabulary** becomes a word target;
+- **phrase** becomes a phrase or pack target;
+- **grammar** becomes a concept signal, for example the passé composé. It is not counted as an
+  error, but tells the engine this concept is needed.
+
+The bridge Okiri shows live fits what was meant.
+
+**Kiri remembers journals only if the learner opts in.** The learner is asked; with a yes, Kiri
+may use facts from journals.
+
+**Shared originals on the server, personal versions at delivery.**
+- Source material is stored and cached on the server and shared by everyone: article text and
+  images, discover research, transcripts.
+- The rewritten, per-learner version is made when it reaches the learner. It is not stored on
+  the server as shared content.
+
+**The discover agent: a personal discovery engine.** Discover cards don't have to be existing
+articles. A server agent:
+- researches topics each learner is likely to find interesting;
+- finds images;
+- writes Okiri's own short pieces from the sources, credited;
+- can also write original stories in genres the learner likes (for example sci-fi mini
+  stories).
+
+Originals are cached and shared, then tailored per learner.

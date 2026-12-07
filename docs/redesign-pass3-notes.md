@@ -146,3 +146,53 @@ These follow from the rule that For you is always mostly media:
   - An occasional "Too hard? · Easier / Fine" chip after a fast skip.
   - "Too hard" and "Too easy" in the ⋯ sheet.
   - Not left/right swipes, which read as like/dislike.
+
+## Decided by the owner (7 December 2026, later)
+
+- **Video backend:** a shared clip pool is built server-side for everyone. Phones stop calling
+  YouTube for the feed. A search the learner types still goes to YouTube live: pool results
+  first, then live results, with a per-user cap and caching.
+- **Measurement** needs to be built out fully.
+- **First session** needs to be designed.
+- **Speed control** (0.75× / 1×) on videos.
+- **A shareable weekly recap.**
+- **Words lighting up in subtitles is dropped.** Every word met would light up, which is noise.
+- **Kiri is the companion.** Kiri is the existing fox mascot in `KiriView`, and works for any
+  language. Kiri is one persistent character who:
+  - remembers;
+  - texts the learner as real notifications, in the target language at their level with
+    English help;
+  - recaps the day and week;
+  - suggests what to learn next;
+  - appears on the Today card.
+
+  Kiri is separate from the many characters in Talk and Text scenes. The learner controls
+  how often Kiri sends notifications.
+- **Running costs and paid tiers:** later.
+- **App Store requirements:** later.
+
+## Proposed (awaiting owner go-ahead)
+
+- **Levelling up:** a level goes up when every concept in the band is mastered. A full lesson
+  is the main way to master a concept, but proven mastery elsewhere counts too (placement,
+  reviews, quick checks, micro lessons). There is an optional "level check" to jump ahead.
+  B1 lessons must be written before B1 learners can level up.
+- **The Library folds into Profile as "Your French":**
+  - Learning: met or saved, being reviewed;
+  - Known: mastered, "graduated", with a growing count;
+  - concepts under Skills and the road to the next level;
+  - saved clips as bookmarks.
+- **Backend on the app's existing Supabase project.** Every schema change and function is
+  shown to the owner before anything is deployed.
+- **Measurement stored on the same Supabase** (no new vendor), with a dashboard for:
+  - first-session completion;
+  - day-1 and day-7 return;
+  - cards per session;
+  - learning-card engagement.
+
+YouTube quota math for the pool:
+- search costs 100 units for up to 50 videos;
+- channel uploads, charts and details cost 1 unit per 50.
+
+So the free 10,000 units a day cover about 40 searches plus 1,000+ curated channels. The
+binding cost becomes subtitle fetching and processing, done only for shortlisted videos.

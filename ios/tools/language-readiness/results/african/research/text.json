@@ -1,0 +1,2535 @@
+{
+ "sources": [
+  {
+   "url": "https://tinyurl.com/nllb200moe54bmetrics -> https://dl.fbaipublicfiles.com/large_objects/nllb/models/nllb_200_moe_54b/metrics.csv",
+   "date": "2026-12-07",
+   "what": "NLLB-200 54.5B MoE FLORES-200 metrics (chrF++, spBLEU spm-200), all directions; linked from fairseq nllb README"
+  },
+  {
+   "url": "https://dl.fbaipublicfiles.com/large_objects/nllb/models/nllb_200_dense_3b/metrics.csv",
+   "date": "2026-12-07",
+   "what": "NLLB-200 dense 3.3B metrics (X-eng and eng-X only, chrF++ only)"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2309.07423",
+   "date": "2026-12-07",
+   "what": "Robinson et al 2023, Table 11 (eng->X only; chrF2++ and spBLEU200; ChatGPT gpt-3.5-turbo 0/5-shot, GPT-4 gpt-4-0613 5-shot on 20 langs, NLLB-MoE, Google Translate on 115 langs)"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2404.13813",
+   "date": "2026-12-07",
+   "what": "Enis & Hopkins 2024 (Claude 3 Opus vs Google vs NLLB-54B), FLORES-200 Tables 5/6, both directions; contamination warning"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2311.07978",
+   "date": "2026-12-07",
+   "what": "AfroBench: only aggregate MT chrF (Table 4, 9, 8); per-language results only in figures"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2507.16809",
+   "date": "2026-12-07",
+   "what": "LingBench++ App. G Table 9: Gemini-2.5-Flash FLORES-200 chrF (NOT chrF++), <=10 sentences per language/direction"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2610.27269",
+   "date": "2026-12-07",
+   "what": "African Languages AI Safety Readiness Report Table 2: AfroBench-Lite aggregates for Gemini 2.0 Flash, GPT-4.1 (from AfroBench)"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/huggingface/fineweb-2/main/fineweb2-language-distribution.csv",
+   "date": "2026-12-07",
+   "what": "FineWeb2 per-subset words/documents/utf8_bytes (train split, filtered)"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2309.04662",
+   "date": "2026-12-07",
+   "what": "MADLAD-400 Table 9 (docs/sents/chars, noisy and clean)"
+  },
+  {
+   "url": "https://data.statmt.org/cc-100/",
+   "date": "2026-12-07",
+   "what": "CC-100 listing; sizes shown are xz-compressed download sizes, not tokens"
+  }
+ ],
+ "languages": {
+  "Swahili": {
+   "set": "measured",
+   "flores_code": "swh_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 58.6,
+    "spBLEU": 36.8,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 66.1,
+    "spBLEU": 48.7,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 60.0,
+    "x_eng": 65.0,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 64.4,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 60.1,
+    "gpt35_5shot": 60.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 75.19,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 77.87,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Claude 3 Opus (Google/NLLB-54B in same table)",
+     "direction": "both",
+     "metric": "chrF++",
+     "value": {
+      "x_eng": {
+       "google": 70.34,
+       "claude": 70.77,
+       "nllb": 67.8
+      },
+      "eng_x": {
+       "google": 63.87,
+       "claude": 61.14,
+       "nllb": 58.24
+      }
+     },
+     "source": "Enis&Hopkins 2404.13813 Tbl6 (contamination warning)",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 569542024,
+   "fineweb2_detail": {
+    "subset": "swh_Latn",
+    "name": "Swahili (individual language)",
+    "documents": 1206300,
+    "utf8_bytes": "3.08GB",
+    "bible_ratio": "-",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Swahili",
+    "script": "Latn",
+    "docs_noisy": "1.3M",
+    "docs_clean": "537.8K",
+    "sents_noisy": "1.3M",
+    "sents_clean": "9.5M",
+    "chars_noisy": "4.6B",
+    "chars_clean": "2.4B",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "332M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null,
+   "google_x_eng": {
+    "value": 70.34,
+    "tag": "VERIFIED",
+    "src": "2404.13813 Tbl6"
+   }
+  },
+  "Yoruba": {
+   "set": "measured",
+   "flores_code": "yor_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 25.5,
+    "spBLEU": 10.5,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 46.3,
+    "spBLEU": 26.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 24.9,
+    "x_eng": 44.5,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 20.0,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 11.4,
+    "gpt35_5shot": 13.7,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 25.9,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 50.06,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Claude 3 Opus (Google/NLLB-54B in same table)",
+     "direction": "both",
+     "metric": "chrF++",
+     "value": {
+      "x_eng": {
+       "google": 45.99,
+       "claude": 49.23,
+       "nllb": 46.57
+      },
+      "eng_x": {
+       "google": 38.27,
+       "claude": 30.19,
+       "nllb": 38.25
+      }
+     },
+     "source": "Enis&Hopkins 2404.13813 Tbl6 (contamination warning)",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 58861990,
+   "fineweb2_detail": {
+    "subset": "yor_Latn",
+    "name": "Yoruba",
+    "documents": 79999,
+    "utf8_bytes": "292.52MB",
+    "bible_ratio": "0.045",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Yoruba",
+    "script": "Latn",
+    "docs_noisy": "115K",
+    "docs_clean": "52.1K",
+    "sents_noisy": "2M",
+    "sents_clean": "1.2M",
+    "chars_noisy": "415.6M",
+    "chars_clean": "239M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "1.1M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null,
+   "google_x_eng": {
+    "value": 45.99,
+    "tag": "VERIFIED",
+    "src": "2404.13813 Tbl6"
+   }
+  },
+  "Hausa": {
+   "set": "measured",
+   "flores_code": "hau_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 53.5,
+    "spBLEU": 31.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 57.3,
+    "spBLEU": 39.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 52.5,
+    "x_eng": 56.2,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 53.2,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 22.2,
+    "gpt35_5shot": 22.4,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": 40.3,
+    "tag": "VERIFIED",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 61.93,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 67.27,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Claude 3 Opus (Google/NLLB-54B in same table)",
+     "direction": "both",
+     "metric": "chrF++",
+     "value": {
+      "x_eng": {
+       "google": 59.55,
+       "claude": 56.97,
+       "nllb": 57.64
+      },
+      "eng_x": {
+       "google": 52.56,
+       "claude": 45.67,
+       "nllb": 52.1
+      }
+     },
+     "source": "Enis&Hopkins 2404.13813 Tbl6 (contamination warning)",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 273435030,
+   "fineweb2_detail": {
+    "subset": "hau_Latn",
+    "name": "Hausa",
+    "documents": 570004,
+    "utf8_bytes": "1.29GB",
+    "bible_ratio": "-",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Hausa",
+    "script": "Latn",
+    "docs_noisy": "443.9K",
+    "docs_clean": "173.5K",
+    "sents_noisy": "4.5M",
+    "sents_clean": "2.4M",
+    "chars_noisy": "1.3B",
+    "chars_clean": "630.2M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "61M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null,
+   "google_x_eng": {
+    "value": 59.55,
+    "tag": "VERIFIED",
+    "src": "2404.13813 Tbl6"
+   }
+  },
+  "Igbo": {
+   "set": "measured",
+   "flores_code": "ibo_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 41.4,
+    "spBLEU": 20.6,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 54.4,
+    "spBLEU": 36.0,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 41.1,
+    "x_eng": 53.0,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 43.5,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 14.7,
+    "gpt35_5shot": 16.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": 27.7,
+    "tag": "VERIFIED",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 50.62,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 64.71,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Claude 3 Opus (Google/NLLB-54B in same table)",
+     "direction": "both",
+     "metric": "chrF++",
+     "value": {
+      "x_eng": {
+       "google": 57.36,
+       "claude": 53.62,
+       "nllb": 56.04
+      },
+      "eng_x": {
+       "google": 44.8,
+       "claude": 39.78,
+       "nllb": 42.06
+      }
+     },
+     "source": "Enis&Hopkins 2404.13813 Tbl6 (contamination warning)",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 75573291,
+   "fineweb2_detail": {
+    "subset": "ibo_Latn",
+    "name": "Igbo",
+    "documents": 98785,
+    "utf8_bytes": "378.08MB",
+    "bible_ratio": "0.034",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Igbo",
+    "script": "Latn",
+    "docs_noisy": "130.4K",
+    "docs_clean": "54.4K",
+    "sents_noisy": "2.1M",
+    "sents_clean": "1.4M",
+    "chars_noisy": "846.1M",
+    "chars_clean": "251.4M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "6.6M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null,
+   "google_x_eng": {
+    "value": 57.36,
+    "tag": "VERIFIED",
+    "src": "2404.13813 Tbl6"
+   }
+  },
+  "Zulu": {
+   "set": "measured",
+   "flores_code": "zul_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 53.3,
+    "spBLEU": 31.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 61.5,
+    "spBLEU": 44.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 53.5,
+    "x_eng": 60.9,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 53.9,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 25.2,
+    "gpt35_5shot": 26.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 58.61,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 74.58,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 71666844,
+   "fineweb2_detail": {
+    "subset": "zul_Latn",
+    "name": "Zulu",
+    "documents": 127335,
+    "utf8_bytes": "487.38MB",
+    "bible_ratio": "0.023",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Zulu",
+    "script": "Latn",
+    "docs_noisy": "372.3K",
+    "docs_clean": "53.8K",
+    "sents_noisy": "3.8M",
+    "sents_clean": "1.2M",
+    "chars_noisy": "1.2B",
+    "chars_clean": "257.4M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "4.3M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Xhosa": {
+   "set": "measured",
+   "flores_code": "xho_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 48.6,
+    "spBLEU": 25.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 59.9,
+    "spBLEU": 42.3,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 48.6,
+    "x_eng": 59.2,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 52.2,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 21.9,
+    "gpt35_5shot": 23.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 51.6,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 64.15,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 115932287,
+   "fineweb2_detail": {
+    "subset": "xho_Latn",
+    "name": "Xhosa",
+    "documents": 254164,
+    "utf8_bytes": "760.04MB",
+    "bible_ratio": "0.011",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Xhosa",
+    "script": "Latn",
+    "docs_noisy": "310.9K",
+    "docs_clean": "53.7K",
+    "sents_noisy": "2.9M",
+    "sents_clean": "1.4M",
+    "chars_noisy": "749.5M",
+    "chars_clean": "287.3M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "25M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Somali": {
+   "set": "measured",
+   "flores_code": "som_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 43.0,
+    "spBLEU": 18.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 52.8,
+    "spBLEU": 32.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 42.8,
+    "x_eng": 52.2,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 43.7,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 29.4,
+    "gpt35_5shot": 29.7,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 48.8,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 62.48,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Claude 3 Opus (Google/NLLB-54B in same table)",
+     "direction": "both",
+     "metric": "chrF++",
+     "value": {
+      "x_eng": {
+       "google": 57.35,
+       "claude": 57.43,
+       "nllb": 53.61
+      },
+      "eng_x": {
+       "google": 43.62,
+       "claude": 42.0,
+       "nllb": 43.09
+      }
+     },
+     "source": "Enis&Hopkins 2404.13813 Tbl6 (contamination warning)",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 368770065,
+   "fineweb2_detail": {
+    "subset": "som_Latn",
+    "name": "Somali",
+    "documents": 1070384,
+    "utf8_bytes": "2.05GB",
+    "bible_ratio": "-",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Somali",
+    "script": "Latn",
+    "docs_noisy": "729.2K",
+    "docs_clean": "293.2K",
+    "sents_noisy": "729.2K",
+    "sents_clean": "3.1M",
+    "chars_noisy": "2.1B",
+    "chars_clean": "992.4M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "78M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null,
+   "google_x_eng": {
+    "value": 57.35,
+    "tag": "VERIFIED",
+    "src": "2404.13813 Tbl6"
+   }
+  },
+  "Wolof": {
+   "set": "measured",
+   "flores_code": "wol_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 29.7,
+    "spBLEU": 9.6,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 41.2,
+    "spBLEU": 22.7,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 28.1,
+    "x_eng": 39.8,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 10.6,
+    "gpt35_5shot": 8.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 27.23,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 52.05,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 3821770,
+   "fineweb2_detail": {
+    "subset": "wol_Latn",
+    "name": "Wolof",
+    "documents": 6621,
+    "utf8_bytes": "18.14MB",
+    "bible_ratio": "0.062",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Wolof",
+    "script": "Latn",
+    "docs_noisy": "36.4K",
+    "docs_clean": "871",
+    "sents_noisy": "303.4K",
+    "sents_clean": "25.4K",
+    "chars_noisy": "213.4M",
+    "chars_clean": "4.5M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "3.6M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Lingala": {
+   "set": "measured",
+   "flores_code": "lin_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 48.0,
+    "spBLEU": 21.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 50.6,
+    "spBLEU": 31.8,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 48.0,
+    "x_eng": 50.3,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 48.4,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 14.8,
+    "gpt35_5shot": 14.7,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [],
+   "fineweb2_words": 11233848,
+   "fineweb2_detail": {
+    "subset": "lin_Latn",
+    "name": "Lingala",
+    "documents": 21473,
+    "utf8_bytes": "57.93MB",
+    "bible_ratio": "0.169",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Lingala",
+    "script": "Latn",
+    "docs_noisy": "94.7K",
+    "docs_clean": "3.3K",
+    "sents_noisy": "718.7K",
+    "sents_clean": "139K",
+    "chars_noisy": "291.8M",
+    "chars_clean": "21.5M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "2.3M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Luganda": {
+   "set": "measured",
+   "flores_code": "lug_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 39.8,
+    "spBLEU": 14.0,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 46.7,
+    "spBLEU": 27.8,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 38.5,
+    "x_eng": 44.9,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 41.3,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 11.6,
+    "gpt35_5shot": 10.6,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 42.86,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 56.15,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 12318633,
+   "fineweb2_detail": {
+    "subset": "lug_Latn",
+    "name": "Ganda",
+    "documents": 35503,
+    "utf8_bytes": "79.06MB",
+    "bible_ratio": "0.081",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Luganda",
+    "script": "Latn",
+    "docs_noisy": "61.1K",
+    "docs_clean": "13K",
+    "sents_noisy": "510.9K",
+    "sents_clean": "166.1K",
+    "chars_noisy": "160.7M",
+    "chars_clean": "48M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "7.3M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Nyanja": {
+   "set": "measured",
+   "flores_code": "nya_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 44.0,
+    "spBLEU": 17.7,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 51.3,
+    "spBLEU": 32.7,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 45.3,
+    "x_eng": 50.8,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 48.0,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 20.6,
+    "gpt35_5shot": 22.6,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 57.28,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 64.36,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 62633421,
+   "fineweb2_detail": {
+    "subset": "nya_Latn",
+    "name": "Nyanja",
+    "documents": 103045,
+    "utf8_bytes": "398.60MB",
+    "bible_ratio": "0.083",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Chichewa",
+    "script": "Latn",
+    "docs_noisy": "181.6K",
+    "docs_clean": "52.2K",
+    "sents_noisy": "181.6K",
+    "sents_clean": "1.5M",
+    "chars_noisy": "611.2M",
+    "chars_clean": "277.5M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Shona": {
+   "set": "measured",
+   "flores_code": "sna_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 43.4,
+    "spBLEU": 19.7,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 50.5,
+    "spBLEU": 32.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 42.8,
+    "x_eng": 50.4,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 44.4,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 15.3,
+    "gpt35_5shot": 16.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": 29.2,
+    "tag": "VERIFIED",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 50.02,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 53.16,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 51957005,
+   "fineweb2_detail": {
+    "subset": "sna_Latn",
+    "name": "Shona",
+    "documents": 84381,
+    "utf8_bytes": "343.68MB",
+    "bible_ratio": "0.049",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Shona",
+    "script": "Latn",
+    "docs_noisy": "3.1M",
+    "docs_clean": "60.2K",
+    "sents_noisy": "3.1M",
+    "sents_clean": "1.2M",
+    "chars_noisy": "10.6B",
+    "chars_clean": "266M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Northern Sotho": {
+   "set": "measured",
+   "flores_code": "nso_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 50.8,
+    "spBLEU": 26.5,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 62.0,
+    "spBLEU": 44.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 50.3,
+    "x_eng": 60.9,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 54.0,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 16.7,
+    "gpt35_5shot": 19.0,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 58.9,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 72.17,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 6428696,
+   "fineweb2_detail": {
+    "subset": "nso_Latn",
+    "name": "Pedi",
+    "documents": 6444,
+    "utf8_bytes": "28.87MB",
+    "bible_ratio": "0.667",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Sepedi",
+    "script": "Latn",
+    "docs_noisy": "376.2K",
+    "docs_clean": "4.4K",
+    "sents_noisy": "376.2K",
+    "sents_clean": "188.4K",
+    "chars_noisy": "2B",
+    "chars_clean": "28.2M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Oromo": {
+   "set": "measured",
+   "flores_code": "gaz_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 37.5,
+    "spBLEU": 12.6,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 50.2,
+    "spBLEU": 30.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 35.7,
+    "x_eng": 48.5,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 40.3,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 8.0,
+    "gpt35_5shot": 7.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 43.92,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 58.33,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Claude 3 Opus (Google/NLLB-54B in same table)",
+     "direction": "both",
+     "metric": "chrF++",
+     "value": {
+      "x_eng": {
+       "google": 52.73,
+       "claude": 49.46,
+       "nllb": 50.41
+      },
+      "eng_x": {
+       "google": 39.86,
+       "claude": 34.91,
+       "nllb": 37.28
+      }
+     },
+     "source": "Enis&Hopkins 2404.13813 Tbl6 (contamination warning)",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 19241747,
+   "fineweb2_detail": {
+    "subset": "gaz_Latn",
+    "name": "West Central Oromo",
+    "documents": 47883,
+    "utf8_bytes": "128.13MB",
+    "bible_ratio": "0.000",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Oromo",
+    "script": "Latn",
+    "docs_noisy": "846.1K",
+    "docs_clean": "18.9K",
+    "sents_noisy": "846.1K",
+    "sents_clean": "469.8K",
+    "chars_noisy": "1.9B",
+    "chars_clean": "88.5M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "11M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null,
+   "google_x_eng": {
+    "value": 52.73,
+    "tag": "VERIFIED",
+    "src": "2404.13813 Tbl6"
+   }
+  },
+  "Fula": {
+   "set": "measured",
+   "flores_code": "fuv_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 23.9,
+    "spBLEU": 6.0,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 33.5,
+    "spBLEU": 15.8,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 23.2,
+    "x_eng": 32.4,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 8.5,
+    "gpt35_5shot": 5.8,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 23.36,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 34.24,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 507948,
+   "fineweb2_detail": {
+    "subset": "fuv_Latn",
+    "name": "Nigerian Fulfulde",
+    "documents": 956,
+    "utf8_bytes": "2.73MB",
+    "bible_ratio": "0.007",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Fulfulde",
+    "script": "Latn",
+    "docs_noisy": "13.6K",
+    "docs_clean": "26",
+    "sents_noisy": "150K",
+    "sents_clean": "5K",
+    "chars_noisy": "22.8M",
+    "chars_clean": "277.6K",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "3.1M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Kamba": {
+   "set": "measured",
+   "flores_code": "kam_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 25.9,
+    "spBLEU": 6.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 34.0,
+    "spBLEU": 16.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 23.6,
+    "x_eng": 34.7,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 8.9,
+    "gpt35_5shot": 9.0,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 24.93,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 47.68,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 695653,
+   "fineweb2_detail": {
+    "subset": "kam_Latn",
+    "name": "Kamba (Kenya)",
+    "documents": 1438,
+    "utf8_bytes": "3.90MB",
+    "bible_ratio": "0.499",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": null,
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Luo": {
+   "set": "measured",
+   "flores_code": "luo_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 38.5,
+    "spBLEU": 15.2,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 43.7,
+    "spBLEU": 24.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 39.0,
+    "x_eng": 45.8,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 7.0,
+    "gpt35_5shot": 5.0,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 37.9,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 47.98,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 1969599,
+   "fineweb2_detail": {
+    "subset": "luo_Latn",
+    "name": "Luo (Kenya and Tanzania)",
+    "documents": 2698,
+    "utf8_bytes": "9.25MB",
+    "bible_ratio": "0.490",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": null,
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Umbundu": {
+   "set": "measured",
+   "flores_code": "umb_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 26.6,
+    "spBLEU": 4.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 31.5,
+    "spBLEU": 13.7,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 23.6,
+    "x_eng": 30.0,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 5.3,
+    "gpt35_5shot": 4.9,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 19.95,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 44.89,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 1090820,
+   "fineweb2_detail": {
+    "subset": "umb_Latn",
+    "name": "Umbundu",
+    "documents": 1315,
+    "utf8_bytes": "5.35MB",
+    "bible_ratio": "0.958",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": null,
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Afrikaans": {
+   "set": "measured",
+   "flores_code": "afr_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 64.3,
+    "spBLEU": 44.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 76.0,
+    "spBLEU": 62.2,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 64.7,
+    "x_eng": 75.8,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 67.8,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 67.0,
+    "gpt35_5shot": 66.7,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 73.91,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 83.15,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 1598352868,
+   "fineweb2_detail": {
+    "subset": "afr_Latn",
+    "name": "Afrikaans",
+    "documents": 1992040,
+    "utf8_bytes": "7.69GB",
+    "bible_ratio": "-",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Afrikaans",
+    "script": "Latn",
+    "docs_noisy": "2.9M",
+    "docs_clean": "868.7K",
+    "sents_noisy": "51.9M",
+    "sents_clean": "30M",
+    "chars_noisy": "11.8B",
+    "chars_clean": "4.8B",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "305M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Kabuverdianu": {
+   "set": "measured",
+   "flores_code": "kea_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 42.8,
+    "spBLEU": 22.5,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 68.4,
+    "spBLEU": 51.8,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 47.9,
+    "x_eng": 68.0,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 37.6,
+    "gpt35_5shot": 43.0,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 58.01,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 75.68,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 2448309,
+   "fineweb2_detail": {
+    "subset": "kea_Latn",
+    "name": "Kabuverdianu",
+    "documents": 2880,
+    "utf8_bytes": "10.50MB",
+    "bible_ratio": "0.175",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": null,
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Twi/Akan": {
+   "set": "docs",
+   "flores_code": "twi_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 37.9,
+    "spBLEU": 15.2,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 47.6,
+    "spBLEU": 29.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 38.3,
+    "x_eng": 46.0,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 40.9,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 13.4,
+    "gpt35_5shot": 14.2,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 40.08,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 54.68,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 5881761,
+   "fineweb2_detail": {
+    "subset": "twi_Latn",
+    "name": "Twi",
+    "documents": 6023,
+    "utf8_bytes": "31.47MB",
+    "bible_ratio": "0.833",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Twi",
+    "script": "Latn",
+    "docs_noisy": "19.5K",
+    "docs_clean": "4.8K",
+    "sents_noisy": "341.7K",
+    "sents_clean": "210.2K",
+    "chars_noisy": "74.5M",
+    "chars_clean": "24.8M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Kinyarwanda": {
+   "set": "docs",
+   "flores_code": "kin_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 49.7,
+    "spBLEU": 27.2,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 56.0,
+    "spBLEU": 37.3,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 48.4,
+    "x_eng": 55.5,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 56.1,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 18.7,
+    "gpt35_5shot": 18.0,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 59.06,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 65.75,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Claude 3 Opus (Google/NLLB-54B in same table)",
+     "direction": "both",
+     "metric": "chrF++",
+     "value": {
+      "x_eng": {
+       "google": 59.74,
+       "claude": 60.07,
+       "nllb": 58.46
+      },
+      "eng_x": {
+       "google": 56.82,
+       "claude": 45.87,
+       "nllb": 49.79
+      }
+     },
+     "source": "Enis&Hopkins 2404.13813 Tbl6 (contamination warning)",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 127575978,
+   "fineweb2_detail": {
+    "subset": "kin_Latn",
+    "name": "Kinyarwanda",
+    "documents": 326120,
+    "utf8_bytes": "793.30MB",
+    "bible_ratio": "0.008",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Kinyarwanda",
+    "script": "Latn",
+    "docs_noisy": "681.8K",
+    "docs_clean": "226.5K",
+    "sents_noisy": "681.8K",
+    "sents_clean": "1.9M",
+    "chars_noisy": "1.7B",
+    "chars_clean": "749.1M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null,
+   "google_x_eng": {
+    "value": 59.74,
+    "tag": "VERIFIED",
+    "src": "2404.13813 Tbl6"
+   }
+  },
+  "Kikuyu": {
+   "set": "docs",
+   "flores_code": "kik_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 37.1,
+    "spBLEU": 15.4,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 47.8,
+    "spBLEU": 29.0,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 37.3,
+    "x_eng": 45.9,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 8.8,
+    "gpt35_5shot": 11.6,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 5.62,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 53.15,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 722464,
+   "fineweb2_detail": {
+    "subset": "kik_Latn",
+    "name": "Kikuyu",
+    "documents": 7292,
+    "utf8_bytes": "4.18MB",
+    "bible_ratio": "0.000",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": null,
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Ewe": {
+   "set": "docs",
+   "flores_code": "ewe_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 39.0,
+    "spBLEU": 17.2,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 40.1,
+    "spBLEU": 20.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 38.2,
+    "x_eng": 39.2,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 39.9,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 6.0,
+    "gpt35_5shot": 6.1,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 36.73,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 49.73,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 8152713,
+   "fineweb2_detail": {
+    "subset": "ewe_Latn",
+    "name": "Ewe",
+    "documents": 6973,
+    "utf8_bytes": "37.73MB",
+    "bible_ratio": "0.888",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Ewe",
+    "script": "Latn",
+    "docs_noisy": "14.1K",
+    "docs_clean": "4.5K",
+    "sents_noisy": "353.6K",
+    "sents_clean": "246.7K",
+    "chars_noisy": "67.9M",
+    "chars_clean": "32.8M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Bambara": {
+   "set": "docs",
+   "flores_code": "bam_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 30.5,
+    "spBLEU": 9.3,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 40.7,
+    "spBLEU": 21.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 31.4,
+    "x_eng": 38.9,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 32.6,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 6.1,
+    "gpt35_5shot": 6.9,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 2.12,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 41.72,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 901084,
+   "fineweb2_detail": {
+    "subset": "bam_Latn",
+    "name": "Bambara",
+    "documents": 2573,
+    "utf8_bytes": "4.40MB",
+    "bible_ratio": "0.003",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Bambara",
+    "script": "Latn",
+    "docs_noisy": "21.9K",
+    "docs_clean": "702",
+    "sents_noisy": "172.3K",
+    "sents_clean": "24.5K",
+    "chars_noisy": "48.4M",
+    "chars_clean": "3M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Kongo": {
+   "set": "docs",
+   "flores_code": "kon_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 45.3,
+    "spBLEU": 18.9,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 42.9,
+    "spBLEU": 24.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 45.9,
+    "x_eng": 43.8,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 8.5,
+    "gpt35_5shot": 10.5,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 24.58,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 49.15,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 2565524,
+   "fineweb2_detail": {
+    "subset": "kng_Latn",
+    "name": "Koongo",
+    "documents": 2198,
+    "utf8_bytes": "11.78MB",
+    "bible_ratio": "0.944",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Kongo",
+    "script": "Latn",
+    "docs_noisy": "4.7K",
+    "docs_clean": "365",
+    "sents_noisy": "85.5K",
+    "sents_clean": "21.7K",
+    "chars_noisy": "16.6M",
+    "chars_clean": "2.6M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Tshiluba (Luba-Lulua)": {
+   "set": "docs",
+   "flores_code": "lua_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 35.2,
+    "spBLEU": 9.8,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 41.3,
+    "spBLEU": 23.0,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 35.2,
+    "x_eng": 41.1,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 8.1,
+    "gpt35_5shot": 9.3,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 29.97,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 52.74,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 2702483,
+   "fineweb2_detail": {
+    "subset": "lua_Latn",
+    "name": "Luba-Lulua",
+    "documents": 2332,
+    "utf8_bytes": "14.20MB",
+    "bible_ratio": "0.835",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": null,
+   "cc100_gb": null,
+   "glot500": null
+  },
+  "Malagasy": {
+   "set": "docs",
+   "flores_code": "plt_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 50.0,
+    "spBLEU": 25.3,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 57.5,
+    "spBLEU": 38.2,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 50.2,
+    "x_eng": 56.1,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 51.2,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 31.4,
+    "gpt35_5shot": 30.9,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 54.33,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 66.3,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 164135353,
+   "fineweb2_detail": {
+    "subset": "plt_Latn",
+    "name": "Plateau Malagasy",
+    "documents": 272871,
+    "utf8_bytes": "919.26MB",
+    "bible_ratio": "0.025",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Malagasy",
+    "script": "Latn",
+    "docs_noisy": "295.2K",
+    "docs_clean": "115.4K",
+    "sents_noisy": "4.5M",
+    "sents_clean": "2.6M",
+    "chars_noisy": "1.3B",
+    "chars_clean": "548.5M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "29M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Tswana": {
+   "set": "docs",
+   "flores_code": "tsn_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 48.5,
+    "spBLEU": 25.6,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 51.8,
+    "spBLEU": 32.8,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 48.6,
+    "x_eng": 51.1,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": null,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "not evaluated"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 17.0,
+    "gpt35_5shot": 18.6,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 45.34,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 62.99,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 6164289,
+   "fineweb2_detail": {
+    "subset": "tsn_Latn",
+    "name": "Tswana",
+    "documents": 6129,
+    "utf8_bytes": "27.36MB",
+    "bible_ratio": "0.577",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Tswana",
+    "script": "Latn",
+    "docs_noisy": "138.2K",
+    "docs_clean": "4.8K",
+    "sents_noisy": "138.2K",
+    "sents_clean": "174.4K",
+    "chars_noisy": "302.3M",
+    "chars_clean": "29.2M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": {
+    "listing_size_xz_compressed": "8.0M",
+    "tag": "VERIFIED (compressed size, NOT GB tokens)"
+   },
+   "glot500": null
+  },
+  "Sesotho": {
+   "set": "docs",
+   "flores_code": "sot_Latn",
+   "nllb_eng_x_chrfpp": {
+    "value": 46.1,
+    "spBLEU": 20.7,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_x_eng_chrfpp": {
+    "value": 61.6,
+    "spBLEU": 44.1,
+    "model": "NLLB-200 MoE 54.5B",
+    "tag": "VERIFIED"
+   },
+   "nllb_3.3B": {
+    "eng_x": 46.5,
+    "x_eng": 61.1,
+    "tag": "VERIFIED"
+   },
+   "google_eng_x": {
+    "value": 47.8,
+    "src": "Robinson 2023 Tbl11 chrF2++",
+    "tag": "VERIFIED"
+   },
+   "chatgpt_eng_x": {
+    "gpt35_0shot": 20.7,
+    "gpt35_5shot": 20.9,
+    "tag": "VERIFIED",
+    "src": "Robinson 2023 Tbl11 chrF2++, gpt-3.5-turbo"
+   },
+   "gpt4_eng_x": {
+    "value": null,
+    "tag": "not evaluated",
+    "src": "gpt-4-0613 5-shot"
+   },
+   "newer_llm": [
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "eng->X",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 55.44,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    },
+    {
+     "model": "Gemini-2.5-Flash",
+     "direction": "X->eng",
+     "metric": "chrF (not ++), n<=10 sents",
+     "value": 75.96,
+     "source": "LingBench++ 2507.16809 Tbl9",
+     "tag": "VERIFIED"
+    }
+   ],
+   "fineweb2_words": 79270815,
+   "fineweb2_detail": {
+    "subset": "sot_Latn",
+    "name": "Southern Sotho",
+    "documents": 92492,
+    "utf8_bytes": "368.11MB",
+    "bible_ratio": "0.058",
+    "tag": "VERIFIED"
+   },
+   "madlad_docs_or_tokens": {
+    "name": "Sesotho",
+    "script": "Latn",
+    "docs_noisy": "96.8K",
+    "docs_clean": "40.4K",
+    "sents_noisy": "96.8K",
+    "sents_clean": "1.1M",
+    "chars_noisy": "381.5M",
+    "chars_clean": "226.9M",
+    "unit": "docs (K/M), sents, chars (clean = after filtering)",
+    "tag": "VERIFIED"
+   },
+   "cc100_gb": null,
+   "glot500": null
+  }
+ },
+ "aggregate_notes": {
+  "AfroBench_Lite_MT(14 langs,en/fr->xx chrF avg)": {
+   "Gemini 1.5 Pro": 37.6,
+   "GPT-4o (Aug)": 34.4,
+   "Gemini 2.0 Flash(Africa,MT col)": 49.6,
+   "GPT-4.1 (Africa,MT col)": 47.3,
+   "src": "AfroBench 2311.07978 Tbl9/Tbl8; xx-en avg Gemini1.5=41.7, GPT-4o=40.5; NLLB 3.3B FT baseline 40.4 (en->xx) / 47.8 (xx->en) over full benchmark"
+  }
+ }
+}

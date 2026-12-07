@@ -1,0 +1,135 @@
+{
+ "Swahili": {
+  "code": "sw",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Yoruba": {
+  "code": "yo",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Hausa": {
+  "code": "ha",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Igbo": {
+  "code": "ig",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Zulu": {
+  "code": "zu",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Xhosa": {
+  "code": "xh",
+  "error": "HTTP Error 429: Too many requests (f061ab2)"
+ },
+ "Somali": {
+  "code": "so",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Wolof": {
+  "code": "wo",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Lingala": {
+  "code": "ln",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Luganda": {
+  "code": "lg",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Nyanja": {
+  "code": "ny",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Shona": {
+  "code": "sn",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Northern Sotho": {
+  "code": "nso",
+  "error": "HTTP Error 429: Too many requests (f061ab2)"
+ },
+ "Oromo": {
+  "code": "om",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Fula": {
+  "code": "ff",
+  "error": "HTTP Error 429: Too many requests (f061ab2)"
+ },
+ "Kamba": null,
+ "Luo": null,
+ "Umbundu": null,
+ "Afrikaans": {
+  "code": "af",
+  "error": "HTTP Error 429: Too many requests (f061ab2)"
+ },
+ "Kabuverdianu": null,
+ "Twi": {
+  "code": "tw",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Akan": {
+  "code": "ak",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Kinyarwanda": {
+  "code": "rw",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Kikuyu": {
+  "code": "ki",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Ewe": {
+  "code": "ee",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Bambara": {
+  "code": "bm",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Kongo": {
+  "code": "kg",
+  "error": "HTTP Error 429: Too many requests (f061ab2)"
+ },
+ "Tshiluba": {
+  "code": "lu",
+  "error": "<urlopen error Tunnel connection failed: 502 Bad Gateway>"
+ },
+ "Malagasy": {
+  "code": "mg",
+  "error": "HTTP Error 429: Too many requests (f061ab2)"
+ },
+ "Tswana": {
+  "code": "tn",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Sesotho": {
+  "code": "st",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Tsonga": {
+  "code": "ts",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Venda": {
+  "code": "ve",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Swati": {
+  "code": "ss",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Sango": {
+  "code": "sg",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Kirundi": {
+  "code": "rn",
+  "error": "HTTP Error 429: Too Many Requests"
+ },
+ "Chiga": null
+}

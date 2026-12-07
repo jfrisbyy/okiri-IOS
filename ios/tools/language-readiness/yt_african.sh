@@ -1,0 +1,37 @@
+#!/bin/bash
+# YouTube search-page sampling for the African-language study (same method as the Lingala study: yt_search.py).
+# Queries are native-language topic phrases: news, stories, learn-the-language, comedy/drama, music.
+# Usage: bash yt_african.sh <out_dir>
+O=$1; mkdir -p $O; cd "$(dirname "$0")"
+run() { n=$1; shift; python3 -I yt_search.py $O/$n.json "$@" > $O/$n.log 2>&1; }
+run swahili "habari za leo kiswahili" "hadithi kwa kiswahili" "jifunze kiswahili" "vichekesho kiswahili" "tamthilia kiswahili"
+run yoruba "iroyin Yoruba loni" "itan Yoruba" "kọ Yoruba" "Yoruba comedy skit" "Yoruba drama"
+run hausa "labaran hausa na yau" "labarin hausa" "koyon hausa" "barkwanci hausa" "shirin fim hausa"
+run igbo "akụkọ Igbo ụbọchị a" "akụkọ ifo Igbo" "ịmụ asụsụ Igbo" "Igbo comedy skit" "Igbo drama"
+run zulu "izindaba zesiZulu" "indaba yesiZulu" "funda isiZulu" "amahlaya esiZulu" "isiZulu drama"
+run xhosa "iindaba zesiXhosa" "ibali lesiXhosa" "funda isiXhosa" "amahlaya esiXhosa" "isiXhosa drama"
+run somali "wararka maanta af soomaali" "sheeko af soomaali" "baro af soomaali" "majaajilo soomaali" "riwaayad soomaali"
+run wolof "xibaar yi wolof" "léeb wolof" "jàng wolof" "wolof sketch" "wolof série"
+run lingala "nsango na lingala" "lisolo na lingala" "koyekola lingala" "lingala comedie" "theatre congolais na lingala"
+run luganda "amawulire luganda" "emboozi luganda" "yiga luganda" "luganda comedy" "luganda drama"
+run nyanja "nkhani chichewa" "nkhani zachikale chichewa" "phunzira chichewa" "chichewa comedy" "chichewa drama"
+run shona "nhau chiShona" "ngano chiShona" "dzidza chiShona" "chiShona comedy" "chiShona drama"
+run nso "ditaba Sepedi" "dikanegelo Sepedi" "ithute Sepedi" "Sepedi comedy" "Sepedi drama"
+run oromo "oduu afaan oromoo" "seenaa afaan oromoo" "afaan oromoo barachuu" "afaan oromoo comedy" "diraamaa afaan oromoo"
+run fula "labaaru fulfulde" "taaniraade fulfulde" "learn fulfulde" "fulfulde comedy" "pulaar sénégal"
+run kamba "kikamba news" "kikamba stories" "learn kikamba" "kikamba comedy" "kikamba drama"
+run luo "dholuo news" "dholuo stories" "puonj dholuo" "dholuo comedy" "dholuo drama"
+run umbundu "umbundu notícias" "umbundu histórias" "aprender umbundu" "umbundu comedy" "umbundu drama"
+run afrikaans "Afrikaans nuus vandag" "Afrikaans stories" "leer Afrikaans" "Afrikaans komedie" "Afrikaans drama"
+run kea "notísia kriolu kabuverdianu" "stória kriolu" "aprende kriolu" "komédia kriolu" "funaná cabo verde"
+run twi "twi news" "twi stories" "learn twi" "twi comedy" "twi drama"
+run kinyarwanda "amakuru y'uyu munsi kinyarwanda" "inkuru kinyarwanda" "kwiga ikinyarwanda" "urwenya kinyarwanda" "filime nyarwanda"
+run kikuyu "kikuyu news" "kikuyu stories" "learn kikuyu" "kikuyu comedy" "kikuyu drama"
+run ewe "eʋegbe nyadzɔdzɔ" "eʋegbe ŋutinya" "learn ewe language" "ewe comedy" "ewe drama"
+run bambara "bamanankan lakɔli" "bamanankan kibaru" "learn bambara" "bambara comedy" "bambara drama"
+run kongo "kikongo nsangu" "kikongo masolo" "learn kikongo" "kikongo comedy" "kikongo drama"
+run tshiluba "tshiluba nsangu" "tshiluba mêyi" "learn tshiluba" "tshiluba comedy" "tshiluba drama"
+run malagasy "vaovao malagasy androany" "tantara malagasy" "mianara malagasy" "hatsikana malagasy" "tantara an-tsary malagasy"
+run tswana "ditaba Setswana" "dikgang Setswana" "ithute Setswana" "Setswana comedy" "Setswana drama"
+run sesotho "litaba Sesotho" "pale Sesotho" "ithute Sesotho" "Sesotho comedy" "Sesotho drama"
+echo done > $O/DONE

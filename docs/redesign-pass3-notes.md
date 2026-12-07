@@ -347,3 +347,45 @@ feed.
 - the learner's profile: level, goals, follows, news preferences and Kiri's memory.
 
 Feed, backend and measurement are built and tested together.
+
+## Decided (7 December 2026, night)
+
+**Transcripts are stored on the server.** The owner checked this with a representative and it
+is allowed. The clip pool keeps transcripts server-side. That enables clip-finding, lexical
+profiles, difficulty, tap-to-learn data and our own caption training, with no per-device
+fetching.
+
+**News: full articles that look like articles.**
+- **On the feed:** a news card leads with the article's head image, then the headline (in the
+  target language, at the learner's level) and a one-line summary.
+- **Tap to expand:** the full article opens in a reader that looks like the real article:
+  - the lead image first;
+  - the images in their places within the text;
+  - the text rewritten at the learner's level, with tap-to-learn on every word;
+  - source and link shown clearly.
+- **No image:** use a licensed generic image for the story's topic (for example from a stock
+  library whose licence allows commercial use).
+- **Full text is pulled from the article.** Rewriting and showing a full article and its photos
+  is a different legal position from a short summary. So every outlet carries a mode:
+  - **full**: full article, images included, used where the outlet's terms or a licence allow
+    it;
+  - **summary**: headline, one-liner, lead image and our own summary, used everywhere else.
+
+  The owner confirms full-text rights per outlet before launch. The engine supports both modes.
+
+**Mastery can go backwards; the level can't.**
+- A concept that was mastered goes back to "learning" when the learner keeps making errors with
+  it: in Talk and Text scenes, typed answers, reviews or check-ins. The engine then brings it
+  back as a refresher.
+- The learner is never told "you're getting worse", and their displayed level never drops.
+- Mastered means proven so far, not finished for ever. Speaking and scene sessions are where
+  slipping concepts surface.
+
+**Say it is practice, not scoring.** The learner hears the line and says it. Nothing is scored
+and nothing counts toward mastery or level. Productive proof of grammar comes from typed
+answers and from correct use in Talk and Text scenes. This replaces "Say it" in the mastery
+rule above.
+
+**Fresh start.** There are no real users yet. The overhaul starts with fresh data, pipelines and
+engine. There is no obligation to migrate or keep old learner state, old mastery or legacy save
+formats. Legacy compatibility code may be removed where it gets in the way.

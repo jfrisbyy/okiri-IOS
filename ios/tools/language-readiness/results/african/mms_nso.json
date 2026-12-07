@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Northern Sotho",
+ "adapter": "nso",
+ "fleurs": "nso_za",
+ "n": 40,
+ "wer": 0.2840531561461794,
+ "cer": 0.07786499215070644,
+ "audio_seconds": 822.4200000000001,
+ "seconds": 282.7690305709839,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Ngk. Malar Balasubramanian, 29, o hweditšwe ka Blue Ash, Ohio, toropo yeo e lego di mile tše 15 lebowa la Cincinnati a robetše fase ka theko ga tsela ka sekhipa le dikobo tša ka gare seemong seo a nwelego mereana kudu.",
+   "hyp": "ngwakamalapa la subramanian 29 o hweditšwe ka blush ohio tropo yeo e lego di maele tše 15 leboa la sinsenati a robetše fase ka tekogatsela ka sekhipa lekobo tša ka gare semo seo anolego miriana kulu"
+  },
+  {
+   "sid": "1931",
+   "ref": "Tirelo e šomišwa gantši ka go romela, go akaretša dingwalwat tša boitabišo, gape le nyaki bao ba nago le tsebišo le dihloko tša lentšu.",
+   "hyp": "tirelo e šomišwa gantši ka go romela go akaretša dingwalatše tša boitabišo gapelenyake bao ba nago letsebišo le dihlogo tša lentsho"
+  },
+  {
+   "sid": "1889",
+   "ref": "E re tlišeditše setimela, safatanaga, le di dirišwa tše dingwe tše dintši tša dinamelwa.",
+   "hyp": "diridišedi tše setimela sefatanaga le di irišwa tše dingwe tše dintši tša dinamelwa"
+  },
+  {
+   "sid": "1836",
+   "ref": "Batho ba tsebile ka dielemente tša motheo tša khemikhale tše bjalo ka gauta, sibere, le koporo go tšwa kgalekgale, ka ge tše di ka hwetšwa tlhagong kamoka mokgweng wa tlhago gape di bonolo go epša ka didirišwa tše dikgolo.",
+   "hyp": "batho ba ba tsebile ka dielemente tša motheo tša khemikhale tše bjalo ka gauta seperi le koporo go tšwaga legale ka ga tše di ka hwetšatlagong ka moka mokweng wa tlago gape di bonolo go ipša ka di dirišwa tše dikgolo"
+  },
+  {
+   "sid": "1913",
+   "ref": "Go bopa ga lepogo ga go tswane le ga lentšu la go felelela ga tau, efela kudu bjalo ka lefoko la go popoduma, la mantšu a mašata.",
+   "hyp": "go bopa ga lepogo ga go tswane le ga lentšo la go felelela gatau efela kudu kyalo ka lefoko ka go popoduma e a mantso a a mašata"
+  },
+  {
+   "sid": "1791",
+   "ref": "O se ke wa senya lefelo ka go swaya goba go kgobola diswantšho ka gare ga dibopego.",
+   "hyp": "o seke wa senya lefelo ka go swaya goba go kgopola ditswantšho ka gare ga dibopego"
+  },
+  {
+   "sid": "1909",
+   "ref": "Dihlopa di tswarwa go ya ka maemo a go lekana a bokgoni bjalo ka sehlopa sa go kopanela, efela go na le diphapano tšeo di sa bolelwego.",
+   "hyp": "dihlopha di tswagwa go ya ka maemo bekana a bogone bjalo ka sehlopa sa go obanela efela go na le dipapano tšeo di sa bolelwego"
+  },
+  {
+   "sid": "1787",
+   "ref": "Mekero ya inthanete ke sedirišwa seo se hlohleletšago go šoma mmogo, gomme se kgothaletša baithuti go tšwetša go ithuta kudu go ya ka morago ga letšatši la tlwaelo la sekolo.",
+   "hyp": "mekero ya inthanete ke se dirišwa seo se hlohloletšago go šoma mmogo gomme se go thaletša baithuti go tšwetša go ithuta kudu go ya ka morago ga letšatši la tlwaelo la sekolo"
+  },
+  {
+   "sid": "1672",
+   "ref": "Hlokomela go se dumelele lešela gore le se fiše kudu (seo se ka dira gore le boele, goba ka makga a go tsenelela, la kgeiga).",
+   "hyp": "hlokomelle go šedumelela lešela gore le sefiše kudu seo se ka dira gore leoele goba ka makga a go tsenelela ga kgega"
+  },
+  {
+   "sid": "1940",
+   "ref": "Dilo ka moka ge di nagannwe, re se ke ra makala ge badimo ba rena na rarolla \"bothata ba bona bja proteine\" ka tsela yengwe ya go tswana le yeo dichimps godimo ga savanna di dirago lehono.",
+   "hyp": "dilokamoka ga dina gaanwe re sekera makala ge badimo ba rena ba rarolla bothatha bja bona bja prote ka tsela yeongwe ya go swana le yeo di james godimo ga savana di dirago le houn"
+  },
+  {
+   "sid": "1848",
+   "ref": "Sethuthupi sa safatanaga seo se thuthupilego dikantorongkgolo tša sephodisa go la Gaziantep, Turkey maabane mesong se bolaile maphodisa a mabedi gomme sa gobatša batho ba bangwe ba go feta masomepedi.",
+   "hyp": "seethuthupi sa safatanaga seo se thutupilego dikantorong golo tša sephodiša go lara gazian tep turkey mabane mesong se boleile maphodiša a mabedi gomme sa go batša batho ba bangwe ba go feta masom20"
+  },
+  {
+   "sid": "1980",
+   "ref": "Ka go hloka mahlatse, go ithuta ka boelo bja sephetephete go boima ka lebaka la gore maitshwaro a moetledi a ka se ke a naganelwa pele ka bonnete bja diperesente tše lekgolo.",
+   "hyp": "ka go hloka mahlatse go ithuta ka boelo bja sephetephete go iboima ka lebaka la gore maitswaro a moetleledi a ka seke a naganelwa pele ka bonneti bja dipresedente tše legolo"
+  },
+  {
+   "sid": "1815",
+   "ref": "Sethuthupi sa fission se šoma ka motheo wa gore e tšeye maatla go kgomagantšha nucleus le di protons tše dintši le di neutrons.",
+   "hyp": "sethuthupi sa fision se šoma ka motheo wa gore e tšea matlagog kgomagantšha nucleus le di protons tše dintši le di neutrons"
+  },
+  {
+   "sid": "1939",
+   "ref": "Gape ka morago ga dikgoba tša Phetogo di buletše bakgopedi ka moka ba banna go dumelela ba go ba le dikganyogo tša godimo le katlego go atlega.",
+   "hyp": "gape ka morago ga dikgoba tša phetogo di boletše bakgopedi ka moka ba banna go dumelela ba go ba le dikganyogo tša godin le ka tlego go atlega"
+  },
+  {
+   "sid": "1681",
+   "ref": "Efela ga se wona o le tee, boitekelo, gammogo le tekelo ke teko yeo e šomišwago go tloša kgonagalo ye tee goba go feta ya go dikgopolo tša go hloka bohlatse, go botšiša dipotšišo, le go dira ditemogo e le go hlahla dinyakišišo tša boithutamahlale.",
+   "hyp": "efela ga se wona o le tee boitekolo gammogo le tekelo ke teko yeo e šomišwago go tloša kgonagalo yae tee goba go feta ya go dikgopolo tša go hloka bohlatsi go botšiša dipotšišo le go dira ditemogo e le go hlahla dinyakišišo tša boithutamahlale"
+  },
+  {
+   "sid": "1743",
+   "ref": "Bontši bja dipolelo tša boikemišetšo bja thekinolotši bo na le dikgopolo tše pedi tša kakaretšo: tša gore kaonafatšo ya thekinolotši ka boyona go latela tsela yeo e lego pele ga khuetšo ya setšo goba polotiki kudu, gape thekinolotši yeo e na le \"ditlamorago\" go ditšhaba tšeo di abelago, di se tša leago.",
+   "hyp": "bontši bja dipolelo tša boikemišetšo bja teknološi bo na le dikgopolo tše pedi tša kakaretšo tša gore kaonafatšo ya teknologi ka boyona go latela tsela yeo e legopele gakwetšo ya setšo goba polotiki kudu gape teknološi yeo e na le ditlamorago go ditšhaba tšeo di abelago di se tša legago"
+  },
+  {
+   "sid": "1733",
+   "ref": "Pele gare ga dikgohtaletšo tša yona tše 78 ke gore mogato wa pele wo moswa wa botseta o swanetše go tšeiwa pele ga ge ngwaga o fela go šireletša magora a Iraq kgahlanong le ditsenelwa tša bonaba le go aga leswa boamane bja botseta le baagišane ba yona.",
+   "hyp": "pelegare ga dikgothaletšo tša tšona tše 78 ke gore magato wa pele o moswa wa botseta o swanetše go tšeiwa pele ga ge magao fela go širiletša magora a irak khahlanong le ditsenela tša bonaba le go abaliswa boamane bja botseta le bagišane ba bona"
+  },
+  {
+   "sid": "1956",
+   "ref": "Go šomiša dikepe go tsamaiša dithoto ke tsela ye kaone go fihla ga bjale ya go sepetša batho ba bantši le merwalo go tselaganya lewatle.",
+   "hyp": "go šomša dikepego tša maiša dithoto ke tsela ya go kaone go fihla ga bjalo ya go sepetša batho ba bantši le merwalo go tselaganyana watle"
+  },
+  {
+   "sid": "1739",
+   "ref": "Le ipeile godimo ga ye tee ya ditaba tša leboa la Mecca, lewa le tloga le ipeetše ka thoko le lefase ka moka.",
+   "hyp": "le epeile godimo ga ye tee ya ditaba tša leboa la mecca lewa le tlwa leipetše kathoko le lefase ka moka"
+  },
+  {
+   "sid": "1817",
+   "ref": "Selete sa Schengen, efela, se šoma ka tsela yengwe go tšwana le naga yengwe ka mokgwa wo.",
+   "hyp": "seleti sa schengen efela se šoma ka tsela yengwe go swana le naga yengwe ka mokgwa wo"
+  },
+  {
+   "sid": "1844",
+   "ref": "Bogodimo bja Ngwedi bo dirilwe ka maswika le lerole. Lemanoga la ka ntlentle la Ngwedi le bišwa legogo.",
+   "hyp": "bogodimo bja ngwedi bo dirilwe ka maswika le legole lemanoga la ka ntlentle la ngwedi le bišwa legogo"
+  },
+  {
+   "sid": "1696",
+   "ref": "Diripa tše di arabelana mmogo go dira di crystal tšeo di ka thibelago go šoma ga dipšhio, banyakišiši go la yunibesithi ba boletši.",
+   "hyp": "diripa tše di a rabalela mmoor go dirina di christ kala tšeo di ka thibelago go homa ga dipseo banyekišiše go la yunibesity ba boletše"
+  },
+  {
+   "sid": "1804",
+   "ref": "Haitian Institute for Justice and Democracy e šupile go dithuto tša go ikema tšeo di šišinyago gore sehlopa sa mašole go hlokomela khutšo ya UN sa ma-Nepal ka go se tsebe se tlišitše bolwetši go Haiti.",
+   "hyp": "haitian institute for justice and democracy e šupilego dithuto tša go ikema tšeo di šišinyago gore sehlopa sa mašole go hlokomela khutšo ya un sa manepale ka go see se tlišitšwe boletše go haiti"
+  },
+  {
+   "sid": "1746",
+   "ref": "Dimela di dira dijo tša tšona go tšwa letšatšing ka photosynthesis. gape di fana ka morithi.",
+   "hyp": "dimela di dira dio tša tšona go tšwaletša šing ka photosynthesis a pe di fana ka moreti"
+  },
+  {
+   "sid": "1770",
+   "ref": "Se se bonagala e le sa go ba le kgopolo, ka lebaka la gore Lefase ga le kwagale ikego le a šuta, go go bjalo?",
+   "hyp": "se se bonagala e le sa go bale kgopolo ka lebaka la gore lefase ga le kwagale e kego le ašuka go jwalo"
+  },
+  {
+   "sid": "1810",
+   "ref": "Molekgotlaphethiši wa California Arnold Schwarzenegger o saenile molaokakanywa go molao woo o thibelago thekišo goba tefelo ya dipapadi tša di-video go bana.",
+   "hyp": "molokgotla phetisi wa california a nolth swazenek o saenile molao ka kanywa go molao wo o thibelago turkish goba tefelo ya papadi tša divideo gobana"
+  },
+  {
+   "sid": "1896",
+   "ref": "Dijimenastiki tša USA le USOC di na le nepo ye tee — go dira thaloko ya di jimenastiki, le tše dingwe, go ya ka moo go ka kgonegago dibapadi go latela ditoro tša bona lefelong leo le bolokegilego, le le botse le matlafatšo.",
+   "hyp": "di-gymnastici tša usa le usoc di na le nepoete go dirathaloko ya di-gymnastic le tše dingwe go ya ka moogo ka kgonegago dipapadi go latelea ditoro tša bona lefelong leo le bolokegilego le le botse le matlafatšo"
+  },
+  {
+   "sid": "1879",
+   "ref": "Motho a ka ipotšiša gore khiipoto e tla ba eng ge se sengwe se seswa se etla.",
+   "hyp": "mothoa ka e putšiša gore chypote tla ba eng ge se sengwe se seswa se tla"
+  },
+  {
+   "sid": "1977",
+   "ref": "Mekgobo ya ditau e dirilwe tau ka monna o tee goba tša banna ba bararo ba go tswalana, ga mmogo le bonši ba go lekana masometharo a ditau tša basadi le ditawana.",
+   "hyp": "mekgobo ya ditao e dirilwe tau ka monna o 1e goba tša banna ba bararo ba go tswalana ga moo le bontši ba go lek3 a ditao tša basadi le ditawana"
+  },
+  {
+   "sid": "1744",
+   "ref": "Bonnyane bja nomoro ya Rossby, bonnyane bja naledi ya go ba le bophelo go le ka poetšomorago ya makenete.",
+   "hyp": "bonnyanebja namore ya rossby bonnyane bja naledi ya go ba le ophelo go le ka poetšomrago ya magnete"
+  },
+  {
+   "sid": "1803",
+   "ref": "Go thapa mo matsogong a gago go tlile go dira ka llaga la ka ntle, leo le tla kwagalago le le segiša  gomme la dira mohuta wa legapi.",
+   "hyp": "go thapa momatsogon a ga go kotlile go dira la kantle le lwe tla kwagalago le le segiša gomme  la dira mohuta wa legapi"
+  },
+  {
+   "sid": "1706",
+   "ref": "Dikereke tše dintši tša setšo gantši di swara Moletelo wa Paseka bošegong bja Mokibelo mafelelong a beke ya Paseka, le phuthego e keteka gantši gare ga bošego go keteka go tsoga ga Kriste.",
+   "hyp": "dikireke tše dintši tša setso gantši di swera moletelo wa paseka bosego bja mokibelo mafelelong a beke ya paseka le phutego e keteka gantši gare ga bošego go keteka go tšoga ga kret"
+  },
+  {
+   "sid": "1944",
+   "ref": "A ke mabopo a malapa ao nako tše dingwe a tlalago a go ba le mabenkele a mabotse a go fapafapana a latelana lebopo. Go rutha go bolokegile.",
+   "hyp": "a ke mabopoa malapa  nako tše dingwe a tlalago a go ba le mabenkele a mabotse a go fapana papana a latanana lebopo go rutha go bolokegile"
+  },
+  {
+   "sid": "2006",
+   "ref": "Dielemente tše bjalo ka khalisiyamo le phothesiyamo di bonwa bjalo ka methale. Ge re e ya nneteng, go na le methale ye mengwe ye bjalo ka silibere le gauta.",
+   "hyp": "dielemente tše jwalo ka kaleseamo le photeseamo di bona djalo ka methale ge re ya nnete go na le methale ye mengwe ye jwalo ka silivere le gautah"
+  },
+  {
+   "sid": "1983",
+   "ref": "Lentšu le hlabologo le tšwa go ma-Latin civilis, go ra gore go phedišana, go amana le Latin civis, go ra gore badudi, le civitas, go ra gore motse goba motse-semmušo, gomme seo ka tsela yengwe go hlaloša bogolo bja setšhaba.",
+   "hyp": "lentšu le hlabologo le tšwa go ma latin civilis gora gore go phedišana go amana le latin sirvise gora gore badudi le cirviturs gora gore motse go ba motse tsemmušo gomme sebo ka tsela yengwe go hlaloša bogoli bja setšhapo"
+  },
+  {
+   "sid": "1847",
+   "ref": "O dumedišwetše ke Motlatša Tonakgolo Wong Kan Seng gomme a sekaseka ditaba tša go gwebišana le botšhošetše le Tona-kgolo ya Singapore lee Hsien Loong.",
+   "hyp": "o dumediše tšweke motlatša tonakgolong ka nseng gomme a se ka seka ditaba tša go kgwebišana le go le botšošetši le tonakgolo ya singapore le hnsenlong"
+  },
+  {
+   "sid": "1937",
+   "ref": "Le ge go le bjalo, dipeakanyo tše di ile tša se sa šomišwa ka bošego bjo tee, ge mašole a go feta 800,000 go tšwa Soviet Union Red Army a tsena gomme a dira bokapele bja Belarussian le Ukrainian ka morago ga go hlasela ditikologo tša bohlabela bja Poland ge ba senya Kwano ya Khutšo ya Riga, Hlakano ya Soviet-Polish Non-Aggression, le dikwano tše dingwe tša ditšhaba, ka bobedi bja mamanoga a mabedi le mamanoga ma mantši.",
+   "hyp": "le ge go le bjalo dipeakanyo tše di iletše tša se sa šomišwa ka bošego bjo tee ge masele a go feta 800,000 go tšwa soviet union red army a tsena gomme a dira bokapele bjaba belarusian le ukrainean ka morago ga go hlasela ditikologo tša bohlabela bja poland ge ba senyakwano ya kutšo ya rika hlakano ya soviet polish non aggression le dikwano tše dingwe tša ditšhaba ka bobedi bja mamanoga a mabedi le mamanoga a mamantši"
+  },
+  {
+   "sid": "1700",
+   "ref": "Ke ye sese kudu ka fase ga maria gomme ye kotwana ka fase ga meboto.",
+   "hyp": "ke e se se kudu ka fase ga maria gomme ye kotwana ka fase ga meboto"
+  },
+  {
+   "sid": "1924",
+   "ref": "Bao ba fofago lehlweng ba bane ka gare ga sehlopa sa go dula sa basadi ba paletšwe ke go fetša lebelo la bona, gomme 45 ya 117 ya palomoka ya bao ba fofago lehlweng go la Giant Slalom ba paletšwe ke go fihlelela ka gare ga lebelo.",
+   "hyp": "bao ba fofago lehlweng ba bane ka gare ga sehlopha sa go dula sa basadi ba ba paletšego ke go fetša lebelo la bona gomme 45 ya 117 ya palomoka ya bao ba fofago lehlweng go la jiant slalom ba paletšwe ke go fihlelela ka gare ga lebelo"
+  },
+  {
+   "sid": "1865",
+   "ref": "Maeto a dikepe a Saint Petersburg a akaretša nako ka toropong. Banamedi ba dikepe ga ba hloke dinyakwa tša visa (lebelela melawana).",
+   "hyp": "maeto a dikepe a sat petersburg a karetša nako ka tropo banamedi ba dikepe ga ba hlokedinyakwa tša visa lebelela melawana"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Kamba",
+ "adapter": "kam",
+ "fleurs": "kam_ke",
+ "n": 40,
+ "wer": 0.4050367261280168,
+ "cer": 0.09557618787547788,
+ "audio_seconds": 680.76,
+ "seconds": 240.4549376964569,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Dr. Malar Balasubramanian, 29, eethiiwe nthini wa Blue Ash, ohio, kisaki kita maili 15 iulu wa Cincinnati akomete nthi utee wa lelu ekiite T-shirt na ngua sya nthini syi na ndawa mbingi muno.",
+   "hyp": "dr. maller balasubramanian m29 ethiiwe nthini wa blue ash ohio kisaki kitaa maili 15 iulu wa sincinati akomete nthi utee wa lelu ekite tishat na ngua sya nthini syina ndawa mbingi mũno"
+  },
+  {
+   "sid": "1931",
+   "ref": "Ũtethyo ũsũ nũtũmĩawa mũno ũkuinĩ, o vamwe na ndeke sya kwitanĩthya, o ũndũ ũmwe na syalo ĩla ĩtena ũvoo wĩanĩte na mawasya mena mathĩna.",
+   "hyp": "ũtethyo ũsũ nũtũmĩawa mũno ũkũĩnĩ o vamwe na ndege sya kwĩtanĩthya o ũndũ ũmwe na syalo ila itena ũvoo wĩanĩte na mawasya mena mathĩna"
+  },
+  {
+   "sid": "1889",
+   "ref": "Nĩ ĩtũetee ngalĩ ya mwaki, ngali nini, na syĩndũ ingĩ mbingĩ sya ũkua andũ na mĩio kyalonĩ.",
+   "hyp": "niutwete ngali ya mwaki ngali nini ni syindu ingi mbingi sya ukoa andu na miao khaloni"
+  },
+  {
+   "sid": "1836",
+   "ref": "Andu nimesi iulu wa syindu syakemikoo ila itee muo ta thaavu, vetha, na kĩaa kuma tene vyu, tondu ii syonthe no sikwatikane nthini wa syindu mbumbe sya kila muthenya syi sya ntheu vyu na ni mbuthangu kuseuvithya na miio itai myongele maundu maingi.",
+   "hyp": "andũ nimesi ĩũlũ wa syĩndũ sya kemikoo ila itee mũo ta thaavu vetha na kiaa kuma tene vyũ tondũ ii syonthe no sikwatanĩkane nthĩnĩ wa syindũ mbũmbe sya kila mũthenya syisya ntheu vyũ na mũthangũ kuseuvithya na mio itaĩ mĩongele maũndũ maingi"
+  },
+  {
+   "sid": "1913",
+   "ref": "Kũluma kwa kĩkoyo tĩ undũ umwe na kũluma kwa mũnyambũ indĩ ufwanene na ndeto sya wasya wĩ ĩũlu.",
+   "hyp": "kuluma kwa kikoyo ti undu umwe na kuluma kwa munyambu indi uvwanene na ndeto sya wasya wii ulu"
+  },
+  {
+   "sid": "1791",
+   "ref": "Ndukanange vandu vau kwa kumaka kana kukuluta grafiti itwike syindu.",
+   "hyp": "ndukanangi vandu vau kwa kumaka kana kukulouta grafit itwike syindu"
+  },
+  {
+   "sid": "1909",
+   "ref": "Timu ila itethwaa syaw'o ikuawa undumwe na timu ila ingi kwa nzia nzeo, ateo ve kiwathukany'o kila kya kawaita.",
+   "hyp": "timu ila itethaasya w'o ikuawa undumwe na timu ila ingi kwa nzia nzeo ateove kivathukany'o kila kya kawaita"
+  },
+  {
+   "sid": "1787",
+   "ref": "Kumbolngu ni undu uthuthasya ngwatanio, na ikanenga amanyiw'a wendi wa kuendeea kusoma kuvita mithe ya ya kawaita ya sukulu.",
+   "hyp": "kumbolgu ni undu utethasye ngwatanio na ikanengaa manyiwa wendi wa kuendea kusoma kuvita mitheya ya kawaita ya sukulu"
+  },
+  {
+   "sid": "1672",
+   "ref": "Sisya mũno ndũkaeke ngũa sivyũve mũno (kĩla kĩtonya kũete kwĩkusĩĩsya kwa ngũa, o na kana kwĩ kũthũku mũno, kũvya).",
+   "hyp": "sisya mũno ndũkaeke ngũa syivyũve mũno kĩla kitonya kuete kwĩkũsĩĩsya kwa ngũa ona kana kwĩ kũthũkũ mũno kũvya"
+  },
+  {
+   "sid": "1940",
+   "ref": "Twĩkĩĩte syĩndũ syonthe maananĩ tũyaĩlĩtwe nĩ kũseng'a kana asyaĩ aĩtũ matene nĩma mĩnĩe nthĩna wa leũ ysa ũseũvya mwĩĩ oũndũ ngũlĩ ĩla syĩ weũnĩ syĩkaa ũmũnthĩ.",
+   "hyp": "twĩkĩte syĩndũ syonthe maananĩe tũyailĩtwe nĩ kũsenga kana asyeĩ aitũ ma tene nĩmaminie thĩna wa leũ sya ũseũvya mwĩĩ o ũndũ ngũlĩ ila sya weonĩ syĩkaa ũmũnthĩ"
+  },
+  {
+   "sid": "1848",
+   "ref": "Bomu ila ituikiw'e kituoni kinene kya askali ku Gaziantep, turkey iyoo kwakya yuwaie askali eli na yaũmisya andu mbee wa wa miongo ili.",
+   "hyp": "bomu ila ituikiwe kitwini kinene kya asikali ku gardiantap turkey ioo kwakya yuwaie asikali eli na yaumisya andu mbee wa miongo ili"
+  },
+  {
+   "sid": "1980",
+   "ref": "Vaati muthuku, kusoma undu lelu siutumiwa ni kumu nundu tavia sya mateleva iyamba umanyikana mbeeni na uw'o wa iana kwa iana.",
+   "hyp": "vaati mũthũku kusoma ũndũ lelo syutumiwa ni kũmu nũndũ ta via sya mateleva iyamba ũmanyikana mbeeni na w'o waiana kwa ĩana"
+  },
+  {
+   "sid": "1815",
+   "ref": "Mbomu ya Fission uthukumaa na nzia ya vinya wa nucleus vamwe na protons na neutrons syakwatanw'a.",
+   "hyp": "mbomu ya fishon uthukumaa na nzia ya vinywa wa nucleus vamwe na protons na neutrons syakwatana"
+  },
+  {
+   "sid": "1939",
+   "ref": "Ingi itina wa mangeusi asu mawia maingi nimavingukiie kwa aume makitonyethya o ala mena vitii na mena ilovia kivitukiwa.",
+   "hyp": "ingi itina wa mangeusi asu mawia maingi nimavingukie kwa aume makitonyithya o ala mena vitii na mena ilovia kuvitukiwa"
+  },
+  {
+   "sid": "1681",
+   "ref": "Ndi yoka, kuexperiment, experiment ni undu withwaa uiminana na kutatithya, kukulya makulyo, na kulyaiilye na kwony'a ukunikili nzia.",
+   "hyp": "ndi yoka kwa experiment experiment nundu withwa uiminana na kutatithya kukulya makulyo na kulyaiilye na kuonia ukunikili nzia"
+  },
+  {
+   "sid": "1743",
+   "ref": "Mawalukanyo maingi ma teknolojia methiawa na masuanio ele mavw'anene: kana kuendea mbee kwa tekinolonjiia yoka kuatiia nzia nene kwi utonyi wa syithio na siasa, na ingi teknolojia ngaliko ingi niyithiawa na mathala mayo eka ala maetawe ni andu.",
+   "hyp": "maalukany'o maingi ma teknolonjia methawa na mausianoele ela mavwanene kana kwenda mbee kwa teknolonjia yoka kutaia nzia nene kwi utonyi wa syinthio na siasa na ingi teknolonjia ngaliko ingi niyithawa na mathala mayo eka ala maetawe ni andu"
+  },
+  {
+   "sid": "1733",
+   "ref": "Kundu kya mbee kati ya mitalala ila malanitye ni kana mupango mweu wa ngwatanio ya nthi syi kivathukany'o ni waile kwikiwa mwaka utanamba kuthela kusiia uvuthukii wa mivaka ya Iraq na kutungiania unyanya na atui make.",
+   "hyp": "kindu kya mbee kati ya mitalala ila malanitye ni kana muvango mweu wa ngwatanio ya nthisyi kivathukany'o niwailie kwikiwa mwaka utanamba kuthela kusia uvuthuki wa mivaka ya iraqi na kutungia na unyanya na atui make"
+  },
+  {
+   "sid": "1956",
+   "ref": "Uitumia masiwa kukua miio nundu museo na mwailu kwa ukua andu aingi na miio kukilanily'a ukanga.",
+   "hyp": "uitumia masiwa kukua myoo nundu museo na mwailu kwoukua andu aingi na mioo kukilanya ukanga"
+  },
+  {
+   "sid": "1739",
+   "ref": "Kuthyumua iulu wa kiima kimwe kya ngaliko ya iulu wa Mecca, ngunga isu yikalaa yi nthei na itiitwe ni nthi yonthe.",
+   "hyp": "kuthyũmwa iulu wa kima kimwe kya ngaliko ya ĩulu wa mecca ngunga isu yikala yi nthei na itiitwe ni nthi yonthe"
+  },
+  {
+   "sid": "1817",
+   "ref": "Ndua ya Schengen, o na vamwe na uu, ithukumaa ta imwe ya nthi ii syi vaa.",
+   "hyp": "ndua ya schegen o vamwe na uu ithukumaa ta imwe ya nthi ii syivaa"
+  },
+  {
+   "sid": "1844",
+   "ref": "Ũthyũ wa mwei ũseũvĩtw'e na mavia na kĩtoo. Ngalĩko ya ĩũlũ ya mwei ĩĩtawa crust.",
+   "hyp": "uthyi wa mwei useuvitw'e na mavia na kitoo ngaliko ya yiulu ya mwei yitawa crast"
+  },
+  {
+   "sid": "1696",
+   "ref": "Kompaundi isu ili syakwatana iseuvasya tuvila tula tusiiaa uthukumi wa mbio, uu unawetiwe ni akunikili kuma kimanyisyoni kyu.",
+   "hyp": "kombaundĩ isu ilĩ syakwatana iseva sya tuvila tũla tusyĩaa uthukumi wa mbio uu unawetiwe ni ukunikĩli kũma kĩmanyisyonĩ kyũ"
+  },
+  {
+   "sid": "1804",
+   "ref": "Muvia wa Haiti wa miao na uthasyo wa mawoni niutumiie usomi wa wa kwiyungamia ula unonanisye jeshi ya Nepalese ya kuete muuo ikwatanite na Ngwatanio ya Nthi inaetie uwau usu Haiti iteumanya.",
+   "hyp": "muvea wa aiti wa miao wa uthasyo wa mawooni niutumie usomi wa kwiyungamia ula unonanisye jeshi ya nepallis yakuete muuo ikwatanite na ngwatanio ya nthi inaitie uwou usu aiti iteumanya"
+  },
+  {
+   "sid": "1746",
+   "ref": "Miti iseuvasya liu wayo kumana na sua kwisila votosinthesisi. Na ingi nitunengae muunyi.",
+   "hyp": "miti iseuvasya liu wayo kumana na supur kuisila photosynthesis na ingi nitunengae munyi"
+  },
+  {
+   "sid": "1770",
+   "ref": "Uu woneka wisililw'e, nundu nthi ndyonekaa ta yiendete, niyiendaa indi?",
+   "hyp": "wo woneka wĩsililwe nũndũ nthi ndyonekaa ta nĩ yĩendaa ĩndĩ"
+  },
+  {
+   "sid": "1810",
+   "ref": "Ngavana wa California Arnold Schwarzenegger niwekie sahii mwiao ula ukunite maluvuku kuta na kukomboethya kwa itau ya vitio yina kithokoo na kau kwa kyana nini.",
+   "hyp": "ngavana wa california anald suazneger niweekie saimi wa ula ukunite maluvuku kuta na kukomboethya kwa itau ya vitio yina kithokoo na kau kwa kyana nini"
+  },
+  {
+   "sid": "1896",
+   "ref": "Mathau ma ngyimu ma Amelika na USOC mena wendi o umwe - kutw'ikithya ithau ya ngyimu, na ala angi, kwithiwa mena miisyo minini undu vatonyeka na kuatiia ndoto syoo me kundu kusuuviku, mawithyululukoni maseo na ma kuthuthya.",
+   "hyp": "mathau ma gimu ma amelika na usoc mena uendiwo umwe kutwikithya ithau ya gimu na ala ngi kwithiwa menamisyo minini undu vatonya kana kuatia ndoto syoome kundu kusuviku mawithyi ululukoni maseo na ma kuthuthya"
+  },
+  {
+   "sid": "1879",
+   "ref": "Mũndũ no aseng'e kĩla kĩkeekĩna na kiimboti ũndũ mweũ wasindũlĩwa.",
+   "hyp": "mundu niwaseng'e kila kikee kina na ki mboti undu mwou wasinduliwa"
+  },
+  {
+   "sid": "1977",
+   "ref": "Nguthu ya minyambu yithiawa na munyambu umwe kuvika itatu miume, vamwe na minyambu mika o ta miongo itatu na twana twayo.",
+   "hyp": "nguthu ya minyambo yĩthĩawa na mũnyambo ũmwe kũvika itatũ mĩũme vamwe na mĩnyambo myeka ota mĩongo itatũ na twana twayo"
+  },
+  {
+   "sid": "1744",
+   "ref": "O undu Rossby namba ininivite, now'o ndata yithwaa itakwatene o undumwe na kutungwa kwa mangineti.",
+   "hyp": "oundu rossby namba ininivite now'o ndata yithwaa ita kwatene oundu umwe na kutungwa kwa mangineti"
+  },
+  {
+   "sid": "1803",
+   "ref": "Kimeu kila ki mokoni maku nukiukitana na kikonde kya nza, ula uutuma wiw'a kyama na kuseuvya kindu ta ílúngúsa.",
+   "hyp": "kimeu kila ki mokoni maku nikiukitane na kikonde kya nza ula utuma wiwa cyama na kuseuvya kindu ta ilungusa"
+  },
+  {
+   "sid": "1706",
+   "ref": "Makanisa maingi ma tene nimethiawa na kesha ya pasaka wathanthatu wioo ila kwina wikendi ya pasaka, makomano maingi maikuna ngemi syaungama saa sita sya utuku kutania kuthayuuka kwa yesu.",
+   "hyp": "makanĩsa maĩngĩ ma tene nĩmethĩawa na kesha ya pasaka watha nthatũ wĩyoo ĩla kwĩna wĩkendi wa pasaka makomano maingĩ maikũna ngemi sya ũngama saa sita sya ũtũkũ kũtanĩa kũthayũka kwa yesu"
+  },
+  {
+   "sid": "1944",
+   "ref": "Ii nimwe wa mbikyi syithwaa kyusie na andu ma musyi umwe yina nduka sya mithema mingi utee wa kiw'u. Kutuva ni kusuviiku.",
+   "hyp": "ii nimwe wa mbici syithwaa kyusie na andu ma musyi umwe nn yina nduka sya mithemba mingi utee wa kiwu kutuva nikusuviiku"
+  },
+  {
+   "sid": "2006",
+   "ref": "Syindu muvai wa calcium na potassium italikanaa ta syuma. Kwa uw'o, ve o syuma ingi ta vetha na thaavu.",
+   "hyp": "syindo muvai wa calsium na potasium italikanaa ta syuma kwa uwo veo syuma ingi ta vetha na thaavu"
+  },
+  {
+   "sid": "1983",
+   "ref": "Ndeto civilisation yumite kwa Latin civilis, ilaa yiminiaa civil, ivyanene na Latin civis, iminiaa andu ma nthi, na civitas, ila iminiaa musyi munene kana musyi munene wa nthi, na uu nota yonanasya saisi ya ngyamii.",
+   "hyp": "ndeto civilization yumite kwa latin serviles ila yiminia cervil ivyanie na latin serveyes i iminia andu ma nthi na cervitals ila iminia musyi munene kana musyi munene wa nthi na uu nota yonanasya saisi wa njamii"
+  },
+  {
+   "sid": "1847",
+   "ref": "Akethisw'e ni munini wa munene wa selikali wa Singapore Wong Kan Seng na manenea iulu wa viasala na amaitha ma kau mena munene wa selikali wa Singapore Lee Hsien Loong.",
+   "hyp": "akethiswe ni munini wa selikali wa singapore wang khanseng na maneenea iulu wa viasala na maitha ma kaumena munene wa selikali wa singapore lisienlum"
+  },
+  {
+   "sid": "1937",
+   "ref": "Ona vamwe na ũu, mĩvango ii niyanaangiwe vakuvi kiwiyooni kimwe, ila asikali mbee wa 800,000 kuma jeshi ndune ya Soviet Union malikile na maseuvya kundu kwa kuukitia kwa Belarussia na Ukrain itina wa ulika na vinya ilungu sya ngaliko ya utee wa Poland na kutula mukatava wa muuo wa Riga, mukatava waumina kau wa Soviet-Polish, na mikatava ingi ya nthi yonthe, sya kati wa nthi ili o na nthi mbingi.",
+   "hyp": "o na vamwe na uu mivango ii niyanangiwe vakuvi kiwiyooni kimwe ila asikali mbee wa 28 kuma jesi nduni ya soviet union malikile na maseuvya kundu kwa kuukitia kwa belarussia na ukraine itina wa ulikana vinya ilungu sya ngaliko ya ũteo wa poland na kutũla mukatava wa mũuo wa rega mukatava wa uminakau wa soviet polish na mikatava ingi ya nthi yonthe sya kati sya nthi ili ona nthi mbingi"
+  },
+  {
+   "sid": "1700",
+   "ref": "Ni mosu ndiĩnĩ na syikathanthaa iĩmanĩ.",
+   "hyp": "nimusu ndiini na sikathanthaa iimani"
+  },
+  {
+   "sid": "1924",
+   "ref": "Asembĩ ana ma mbalavuni ma kĩkũndĩ kya ĩvetĩ nĩmaemĩwe nĩ kũmĩna masemba moo, na 45 ĩũlũ wa 117 ma asembĩ onthe kũũ Giant Slalom nĩmaemĩe kũsĩndana mathaũnĩ.",
+   "hyp": "asembiana ma mbalavũnĩ ma kĩkũndĩ kya iveti nĩmaemĩwe nĩkũmĩĩna masemba moo na 450 ĩũlũ wa 417 ma asembĩ yonthe kũ gyan slalom nĩmaemie kũsinda na mathaũnĩ"
+  },
+  {
+   "sid": "1865",
+   "ref": "ũtembeĩ na meli ya Saint Petersburg yĩthaa italĩte kũnewa saa kũtembea mĩsyĩnĩ mĩnene. Atembeĩ mayendekanaa meanaasye maũndũ othe ala methaa mayendekana nĩ Visa (sisya mĩao yoo).",
+   "hyp": "ũtembei nameli ya st petersburg yithaa italite kũnewa saa kutembea misyini minene matembei mayendekanaa maanisya maũndu onthe ala methaa mayendekana ni visa syisya miao yoo"
+  }
+ ]
+}

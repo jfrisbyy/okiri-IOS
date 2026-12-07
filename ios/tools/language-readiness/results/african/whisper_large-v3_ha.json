@@ -1,0 +1,212 @@
+{
+ "model": "whisper-large-v3",
+ "language": "Hausa",
+ "whisper_code": "ha",
+ "fleurs": "ha_ng",
+ "n": 40,
+ "wer": 0.8130755064456722,
+ "cer": 0.296448087431694,
+ "seconds": 645.3473818302155,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "An gano Dokta Malar Balasubramanian, 29, a cikin Blue Ash, Ohio, wani yanki kusa da kilomita 15 arewacin Cincinnati kwance a ƙasa kusa da hanya a cikin T-shirt da tufafi a cikin halain tsananin daukan magani.",
+   "hyp": "ʐɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨɨ� T-shirt de tufafi achikin halin sanini dikam, daukam magana. Angano Doktor Mala Balasum Ramania Ishirin Datara Achukim Blue Ash Ohayo Wanyenki Kusada Kilomita Goma Shabiar Ariwa Chin Chin Chinati Wanchi Akasa Kusada Hanya A chikin t-shirt, dito fafi, a chikin halin, sanani, dikam, magani, lauka magani."
+  },
+  {
+   "sid": "1889",
+   "ref": "Lamarin ne ya kawo mana jirgin kasa, mota da hanyoyin sufuri da dama.",
+   "hyp": "Lama rin neye kawo mana jirgin kasa mota da hangyo in sufiri da dama."
+  },
+  {
+   "sid": "1836",
+   "ref": "Mutane sun san abubuwan da keɓaɓɓun sinadarai kamar su zinariya, azir, da jan ƙarfe daga tsufa, yadda waɗannan za su iya gano su duka a yanayin halitta kuma sun fi sauƙi ga nawa tare da kayan aikin farko.",
+   "hyp": "Mutaniye sunsan abu buwan da kiye bopung sanadarai kamarsu zinariya azir. De jeng karifi, de gazufa, yadda wadda nang zasu, iya ganozu, deka ayene yin halita kuma sunfi sauki ga nawa tariye da kayang aiki mfarku. Thank you for watching!"
+  },
+  {
+   "sid": "1913",
+   "ref": "Rurin damisa bai yi kama da cikeke ƙarfin murya zaki ba, amma ya fi kama da gurnani na jimlar kalmomin da aka faɗa da ƙarfi.",
+   "hyp": "Rurin daimisa bayi kamada chikakin qalpin muri razaikiba. Amma, yapi kamada gurnani, na jimna dgan mumin d'aka fa'a na qalpi."
+  },
+  {
+   "sid": "1791",
+   "ref": "Kada ku lalata wurin ginin ta hanyar sa alamar ko kuma nuna alamar rubutu a cikin ginin.",
+   "hyp": "Kada kulala ata wurin gini, tahanya risa alamar kukuma nuna alamar ugutu achkin gini."
+  },
+  {
+   "sid": "1909",
+   "ref": "Tawagogin da bana ainihi ba ana ganinsu daidai da yadda tawagogi na gaske suke, amma dai akwai wasu ‘yan banbance-banbancen da ba za a rasa ba.",
+   "hyp": "Tawa gwojin daba na ayni hiba anagan nsu dede da yadda tawa gwojin naga siyesuki amadei akwa iwasu yam bambanche bambanche da baza arasaba."
+  },
+  {
+   "sid": "1672",
+   "ref": "Yi hankali da ƙin barin masana'anta suyi zafi sosai (wanda zai iya haifar da raguwa, ko kuma a mawuyacin yanayi, zafi).",
+   "hyp": "Yeng hang kalida kem berng masana anta swingi zafi susay, wenda, ze ia haifarda rogoa kokuma ama wiachin jenayi zafi."
+  },
+  {
+   "sid": "1940",
+   "ref": "In an yi la’akari da dukkan abubuwa, bai kamata mu yi mamaki ba idan magabatanmu suka magance “matsalar kayan gina jiki” ta irin hanyar da goggon biri a yankin savanna suke yi a yau.",
+   "hyp": "In a nyi la a karida duka nga abuwa, me kamata mi ima maikiba, idam maga batamu sikamaganche, matalarka njina jikin. Ta ira hanyar, da gu gombiri, a yankin savana, siki a yi ayo."
+  },
+  {
+   "sid": "1848",
+   "ref": "Jiya da safe a ƙasar Turkiyya, wani bom na cikin mota da aka tayar a hedikwatar ‘yansanda da ke Gaziantep, ya yi sanadiyyar mutuwar jami’an ‘yan sanda biyu tare da raunata wasu mutane sama da ashirin.",
+   "hyp": "Jia da safi a kasar Turkia, wanibom na chikim mota da aka tayer ahadi kotar, ahadi kotar, en san da da ki gazamtab. Ya'i sanadiyar mutuar jami'in ensan dagyu tarida raunata wa sumatani sama da'ashirun."
+  },
+  {
+   "sid": "1980",
+   "ref": "Abin takaici, bincikawar zirga-zirga ababen hawa abu ne mai wahala saboda ba’a iya yin hasashen hakikanci halin direba dari bisa dari.",
+   "hyp": "Abin takaychi, bin chikar zirga zirgan ababan hawa abunimay wahala saboda ba ia yin hasashan haki kanchin halindireba dari bisadan."
+  },
+  {
+   "sid": "1815",
+   "ref": "Bam mai tarwatsewa yana aiki ne akan ƙa’idar cewa yana zukar kuzari domin ya dunkule yayan kwayar zarra na protons da neutrons a tsakiyar kwayar zarrar.",
+   "hyp": "Wammay tarrati wayana aikiniya akan qaidarchi wayana zukarkuzali. Domiya dun kuleyayan qaya, zirrana protons dan neutrons atakir qaya rizirra."
+  },
+  {
+   "sid": "1939",
+   "ref": "Hakanan bayan juyin halin an bude ayyuka ga duk maza masu neman aiki inda hakan ya bada dama ga masu buri da kokari su sami cigaba.",
+   "hyp": "Hakan nambayan ju yin halin ambute ayuken gamaduk maza ma suneman aiki inda hakan yapa dada ma gamasuburi da kokaju susamichi daba."
+  },
+  {
+   "sid": "1681",
+   "ref": "Ba shi kaɗai bane dai, yin gwaji, kuma gwaji wata hanya ce ta jarrabawa da ake amfani da ita domin kawar da ɗaya ko fiye daga cikin harsashe da za a samu. yin tambayoyi, da fadin ra’ayi su ma suna yin jagora ga binciken kimiyya.",
+   "hyp": "Mbashi katayi bani, dayi yin gwaji kuma gwaji wata kanyache tajarabawa da aki amfani da ita duman kawar da daya kufie da gachikin harsashe da za asamu. Yin tamboyoi dafading ra'i suma sunayin jagora gabinchicheng kimia."
+  },
+  {
+   "sid": "1743",
+   "ref": "Yawancin fassarar tabbatuwar fasahar zamani sun kunshi ra’ayi mafiya yaduwa guda biyu: cewa na fasaha ita kanta na bin tafarki wacce ta sha bamban da tasirin al’ada ko siyasa da kuma cewa fasaha nada “tasiri” ga al’umma masu asali, fiye da na tsarin yanayin zamantakewa.",
+   "hyp": "Ya wanchen fasahar tabatuar fasahar zamani sunkunshi ra'ayi mafi ya'adua gudabiu chewa na fasaha itakanta Na bim tefarikyo ngu wachi texia bomban detasirin alada kuhu siyasa dokuma chiwa fasaha na detasiri galuma masu asali fieda na sarin jenei zamante kiwa."
+  },
+  {
+   "sid": "1733",
+   "ref": "Na farko daga cikin shawarwarin da ta ba su guda 78 shi ne cewa ya kamata a dauki wani sabon shiri na diflomasiyya kafin karshen wannan shekarar don kiyaye iyakokin Iraki kan tsoma bakin da ake yi da kuma sake kulla alakar diflomasiyya da makwabtanta.",
+   "hyp": "Nafarko da gachkin shawar warin da tabas u gudad sabain da tabas. Shini achewa ya kumata u kiwani sabun shiri na diflomasiya ka fankafshan wanan shikara. Tanki ya iya kukin iraki. Kantu u mabakin da akii da kuma saiki kula alakar diflomasiya da mokwa ptanta."
+  },
+  {
+   "sid": "1956",
+   "ref": "Amfani da jirgin ruwa domin kwasan kayayyaki shine mafi inganci wajen kwasan mutane da yawa da kayayyaki ta teku.",
+   "hyp": "Amfani da jurgi nruwa domo nkwasa ka yeki. Shini mafi inganchi boja nkwasa motani da yawa da ka yeki tatiku."
+  },
+  {
+   "sid": "1739",
+   "ref": "Kasancewa a saman ɗayan duwatsun arewacin Makka, kogon ya zama ya keɓe daga sauran duniya.",
+   "hyp": "Kasanchi wa asamandayang, duwa zong ari wachin maka, kogwang ya zama ya kebi daga sawrandunya."
+  },
+  {
+   "sid": "1817",
+   "ref": "Yankin Schengen, duk da haka, yana aiki kamar ƙasa ɗaya ta wannan.",
+   "hyp": "Yenkin shenjen, dik da haka, yena aiki kamarkasa daya tawenna."
+  },
+  {
+   "sid": "1844",
+   "ref": "Farfajiyan wata yana da duwatsu da kura. Ana kiran shimfidar wajen wata crust.",
+   "hyp": "Farufajia mwata, yena adaduwa su dukura, ana kiram shinfidar wajam wata krost."
+  },
+  {
+   "sid": "1696",
+   "ref": "Magungunan biyu suna aiki tare da juna don samar da lu'ulu'u wanda zai iya toshe aikin koda, masu bincike a jami'ar sun ce.",
+   "hyp": "Ma gungunam biu suna aiki taria da juna don samarada lu'u lu'u watanda ze iya toshi aiki mkoda. Ma subin chike ajami arsunche."
+  },
+  {
+   "sid": "1804",
+   "ref": "Cibiyar Tabbatar da Adalci da Demokradiyya ta ƙasar Haiti ta nakalto waɗansu ayyukan nazari masu zaman kansu waɗanda ke tsammanin bataliyar kiyaye zaman lafiya ta Majalisar Ɗinkin Duniya da ke Nepal ce ta kawo cutar Haiti bisa rashin sani.",
+   "hyp": "Chibir tapater da adalchi da demokradiya ta qasar iti ta naka bitu wadan su ayu kan nazari masu u zaman kansu wadan da ki zaman bataliya rikiya ya zaman lafia ta majali sar inkin dunya da ki napalichi ta qawchu tarahiti bisara shansani."
+  },
+  {
+   "sid": "1770",
+   "ref": "Wannan ya dace da hankali, saboda bai yi kaman duniya tana motsi ba, ko tana yi?",
+   "hyp": "Wana yaa tachida hankan, tshabu-tabayi kaman duniya tshanaa motzi ba, ku tshanaayi."
+  },
+  {
+   "sid": "1810",
+   "ref": "Gwamnan California Arnold Schwarzenegger ya sanya hannu a cikin wata doka da ta hana sayarwa ko hayar wasannin bidiyo mai tashin hankali ga ƙananan yara.",
+   "hyp": "Gwamna n'California anod shwa zenenga yasa n'ya hannu achikin wataduka datahana sayerwa kohayar wasanim bidiu maitashan hankali gawkanana nyara."
+  },
+  {
+   "sid": "1896",
+   "ref": "Gidan motsa jiki na Amurka da USOC suna da manufa ɗaya - sa wasan motsa jiki, da sauransu, ya zama mai aminci yadda zai yiwu 'yan wasa su bi mafarkinsu cikin aminci, tabbatacce kuma mai ba da ƙarfi.",
+   "hyp": "Kitamot sajiki na Amerika de U.S.O.C. suna da manufat aya. Suwasam mo sajiki de Sauron su. Yazama mai aminchi. Yada, zei uu yanwasa subi mafarkin su chikin aminchi. Tabatachankuma mai badakarfi."
+  },
+  {
+   "sid": "1879",
+   "ref": "Mutum zai iya yin mamakin abin da keyboard zai zama idan wani sabon abu ya ɓullo.",
+   "hyp": "Mutun ze iye ima machin abinda keyboard ze zama. Idong mani sabon abu ya bulu."
+  },
+  {
+   "sid": "1977",
+   "ref": "Garken zaki sun kunshi maza manya daya zuwa uku masu dangantaka, tare da mata da dama har zuwa talatin tare da ‘ya’ya.",
+   "hyp": "Garika nzaki sunku nshimaza manya leya zuwa upu masu dangantaka. Tare da mata da dama haru zuwa talatin tare reyara, deyaya, tare reyaya."
+  },
+  {
+   "sid": "1744",
+   "ref": "Karantar lambar Rossby, karancin mai aiki da tauraruwar dangane da sauyawar mayan karfe.",
+   "hyp": "Karantar lombar rospi, karanchinme aiki da tawrar war dangani da sawya war mayen karpi."
+  },
+  {
+   "sid": "1803",
+   "ref": "Laimar da ke hannayenka za ta haɗe da fatar waje, inda zai zama abin nishaɗi kuma zai haifar da wani rin kwanso.",
+   "hyp": "Leymar deke hanna yanka zata aida fatir waji. Inda ze zama abun nisha'i, kuma ze haifar da wani irin kwansu."
+  },
+  {
+   "sid": "1706",
+   "ref": "Churchesarin majami'u na gargajiya sau da yawa suna yin Vigil na Easter a daren Asabar a lokacin karshen mako na Ista, tare da ikilisiyoyin galibi suna shiga cikin murna a tsakar dare don bikin tashin Almasihu.",
+   "hyp": "Chochchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchchch"
+  },
+  {
+   "sid": "1944",
+   "ref": "Wani lokaci akwai gabobin bakin ruwa da ke cunkushe da iyalai da kuma jerin kantuna. Yin ninkaya a wajen ba shi da hadari.",
+   "hyp": "ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ ʷɨ �"
+  },
+  {
+   "sid": "2006",
+   "ref": "Ana alaƙanta sinadarai kamar calcium da kanwa a zaman ƙarafa. Tabbas, akwai kuma ƙarafa kamar azurfa da zinare.",
+   "hyp": "Ana alaqan jasnadaray kamar kakshamda kamwa azamay karrapa, jabas akukuma karrapa kamar azafah da zinari."
+  },
+  {
+   "sid": "1983",
+   "ref": "Kalmar civilization ta zo ne daga kalmar latin civilis, ma’ana farar hula, mai dangantaka da civis na Latin, ma’ana yan kasa, da cavitas, ma’ana birni ko birnin-jiha, kuma yana ba da adadin yawan jama’a.",
+   "hyp": "Kalmar civilization tazwuni da kalmar latin civilis, ma'ana farhuna, me'dangan taka, da civis, da latin, ma'ana enkasa, da cavitas, ma'ana birni, ko birnin jihar, kumayana bada, ada dinyawan jama'a."
+  },
+  {
+   "sid": "1847",
+   "ref": "Mataimakin Firayi Ministan Singapore Wong Kan Sang ne ya tarbe shi, sannan su ka tattauna al’amuran kasuwanci da ta’addanci tare da Firayi Ministan Singapore Lee Hsien Loong.",
+   "hyp": "Mati ya maki ng fray minister Singapo, wung kan sang ne ya karibishi, sen nang suka tatowna al amurang kaswenchi, da taadenshi, taare da fray minister Singapo, Ling Sen Long."
+  },
+  {
+   "sid": "1937",
+   "ref": "Koda yake wannan shiri ya tashi daga aiki dare ɗaya, yayin da sama da sojoji 800,000 na tarayyar Soviet su ka shiga Belarus da Ukraine inda su ka shata fagen daga bayan mamayar kasar Poland wanda ya karya yarjejeniyar sulhu da aka yi a Riga, sulhu zaman lafiya na kasashen Soviet da Poland da ma wasu yarjeniyoyin na kasashen duniya tsakanin kasarshe biyu ko fiye da haka.",
+   "hyp": "Hoda aike wan nan shiri yata shi daga aiki daridaya. Ya inda samaa da sojoji dubut lari takwas na atari ya soviets suka shiga Belarus da Ukrin. Inda suka shata afagen daga bayamama yaru kaksar polan, wanda ya karia yarjejen yarsun hu da akayi arga. Tsuluhu zaman laifiyana kasashin sovyat da pulan, da mawasu yawje niwayin da katna kasashin dunya, atakanyan asashebyu kufiyeda haka."
+  },
+  {
+   "sid": "1700",
+   "ref": "Yana da sirinta a ƙarƙashin maria kuma ya fi kauri a ƙarƙashin tsaunuka.",
+   "hyp": "Yuna da sirinta, akarukashim maria, kumaya ifi gauri, akarukashim tsaunuka."
+  },
+  {
+   "sid": "1865",
+   "ref": "Yawon jirgin ruwa a Saint Petersburg ya haɗa da lokaci a cikin gari. An cire fasinjojin jirgin ruwa daga buƙatun visa (duba sharuɗɗan).",
+   "hyp": "Ya wan jirgin rwa asen Petersburg ya hada de loo kachi achigengari. Anchire fasi njoji jirgin rwa daga bukatun visa duba sharudang."
+  },
+  {
+   "sid": "1941",
+   "ref": "Waɗannan ma'aurata na iya zaɓar yin shirin tallafi ga jaririn.",
+   "hyp": "Wadan na ma orata na ia za'abim yin shiri talafi gajaririm."
+  },
+  {
+   "sid": "1959",
+   "ref": "Har yanzu, nemi shawara daga hukumomi, yin biyayya ga dukkan alamu, da kuma kula sosai game da gargadin lafiya.",
+   "hyp": "Hau yanzung, ni misha wara daga huku mumi yin biaya ga dukan alamu, do kuma kulo suse gami daga begat enlapia."
+  },
+  {
+   "sid": "1996",
+   "ref": "Mitchell Gourley na Ostiraliya ya gama na goma sha ɗaya a cikin tsayuwar Super-G na maza. Ɗan gasar Czech Oldrich Jelinek ya gama na goma sha shida a cikin Super-G na zaunen maza.",
+   "hyp": "Micheal Godley na Australia yagama nagoma shataya achkint aywar supachi namazan. Nanga Sarshek Audreyk Jemnek yagama nagoma shashida achkint supachi nazo namazan."
+  },
+  {
+   "sid": "1882",
+   "ref": "Masana kimiyya suna fatan fahimtar yadda taurari suke samuwa, musamman yadda Duniya ta samu, tunda taurari masu wutsiya suka yi karo da duniya lokaci mai tsawo da ya gabata.",
+   "hyp": "Masana kimia asna a fatang fahimtar yat da taurari sikit samwa, musama yat da dunya tasam, tanda taurari maa sutia sika yikaro da dunya loka chimet au da yagabata."
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Shona",
+ "adapter": "sna",
+ "fleurs": "sn_zw",
+ "n": 40,
+ "wer": 0.2246065808297568,
+ "cer": 0.042113955408753095,
+ "audio_seconds": 577.2600000000001,
+ "seconds": 192.41265273094177,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Dr. Malar Balasubramanian, vemakore 29, vakawanikwa muBlue Ash, Ohio, ruwa runenge mamaira 15 kumaodzanyemba kweCincinnati varere pasi padivi penzira vakapfeka sikipa nehembe dzemukati achiratidzika seaive anwa mushonga wakawandisa.",
+   "hyp": "dr mala balasubramanian vemakore 29 vakawanikwa mublue ash ohio rua runenge mamaira 15 kumaodzanyemba kwesinsinati varere pasi padivi penzira vakapfeka sikipa nehembe dzemukati achiratidzika seaive anwa mushonga wakawandisa"
+  },
+  {
+   "sid": "1931",
+   "ref": "Nzira iyi inowanzoshandiswa nengarava dzinotumira zvinhu, kusanganisira dzinoshandiswa nevanhu vachitandara kana kuti vachienda kunoongorora dzimwe nzvimbo asi vasina mafoni neInternet.",
+   "hyp": "nzira iyi inowanzoshandiswa nengarava dzinotumira zvinhu kusanganisa dzinoshandiswa nevanhu vachitandara kana kuti vachienda kunoongorora dzimwe nzvimbo asi vasina mafoni neindaneti"
+  },
+  {
+   "sid": "1889",
+   "ref": "Zvatipa chitima, motokari, nezvimwe zvekufambisa zvakawanda wanda.",
+   "hyp": "zvatipa chitima motokari nezvimwe zvekufambisa zvakawanda wanda"
+  },
+  {
+   "sid": "1836",
+   "ref": "Vanhu vakaziva pamusoro pehukoshwa hwezvicherwa zvakaita segoridhe, siriveri nemhangura kubva kune zvekare, sezvo izvi zvichigona kuwanikwa pazvisikwa zvakare zviri nyore kuchera pachishandiswa zvishandiso zvepasichigare.",
+   "hyp": "vanhu vakaziva pamusoro pekukoshwa kezvicherwa zvakaita segure de cirive nemhangura kubva kune zvekare sezvo izvi zvichigona kuwanika pazvisikwa kana zviri nhore kuchera pachishandiswa zvishandiso zvepasichikare"
+  },
+  {
+   "sid": "1913",
+   "ref": "Kudzvova kweingwe kwakati siyanei nekudzvova kweshumba, nekuti ingwe inodzvova semunhu ari kutaura mashoko nehasha.",
+   "hyp": "kudzvova kweingwe kwakati siyanei nekudzova kweshumba nekuti ingwe inodzvova semunhu ari kutaura mashoko nehashe"
+  },
+  {
+   "sid": "1791",
+   "ref": "Musaparadza nzvimbo nekunyora kana kupara girafiti pazvinhu pamadziro akavakwa.",
+   "hyp": "musaparadza nzvimbo nekunyora kana kuparagirafiti pazvinhu pamadziro akavakwa"
+  },
+  {
+   "sid": "1909",
+   "ref": "Zvikwata zvepamhepo zvinobatwa nezviyero zvehunyanzvi zvakaenzana sezvikwata zvakajairika, asi kune kamusiyanokadiki karipo.",
+   "hyp": "zvikwata zvepamhepo zvinobatwa nezviyero zvehunyanzvi zvakaenzana nezvikwata zvakajairika asi kune kamusiyano kadike karepo"
+  },
+  {
+   "sid": "1787",
+   "ref": "Kunyora nyora maitiro anokurudzira kushandira pamwe, uye kunobatsiridza vadzidzi kuti vadzidze zvakadarika zvezuva rakajairika rechikoro.",
+   "hyp": "kunyoranyora maitiro anokurudzira kushandira pamwe uye kunobatsiridza vadzidzi kuti vadzidzi zvakadarika zvezuva rakajairika rechikoro"
+  },
+  {
+   "sid": "1672",
+   "ref": "Ngwarira kuregedza jira richinyanyisa kupisa (zvinogona kukonzera kudzoka, kana kuti zvatonyanyisa, kutsva).",
+   "hyp": "ngwari rakurekedza jira richinyanyisa kupisa zvinogona kondeira kudzoka kana kuti zvatonyanyisa kutsva"
+  },
+  {
+   "sid": "1940",
+   "ref": "Patinotarisa zvese zvinobatanidzwa, hazvingatishamisi kuti vana sekuru vedu vakagadzirisa dambudziko remapuroteini sezvinongoitwa nezvimupanzi mazuva ano.",
+   "hyp": "patinotarisa zvese zvinobatanidzwa hazvingatishamisi kuti vana sekuri vedu vakagadzirisa dambudziko remaprotein zvezvinongoitwa nezvimupanzi amazuva ano"
+  },
+  {
+   "sid": "1848",
+   "ref": "Nezuro mangwanani, bhomba rakaputikira pamahofisi makuru emapurisa muGaziantep, kuTurkey, rakauraya mapurisa maviri uye rikakuvadza vamwe vanhu vanopfuura 20.",
+   "hyp": "nezuro mhangwanani bhumba rakabhutikira pamahofisi makuru emapurisa mugaziantep kuturkey rakauraya mapurisa maviri uye rikakuvadza vamwe vanhu vanopfuura 20"
+  },
+  {
+   "sid": "1980",
+   "ref": "Irombo rakaipa, kudzidza nezvemafambiro edzimotokari hakusi nyore nekuti hunhu hwevatyairi haugone kufungidzirwa zvine chokwadi chakakwana zana kubva muzana.",
+   "hyp": "irombo rakaipa kudzidza nezvemafambiro edzimotokare hakusi nyore nekuti hunhu hwevatyairi haugone kufungidzirwa zvine chokwadi chakakwana zana kubva muzana"
+  },
+  {
+   "sid": "1815",
+   "ref": "Bhomba refission rinosevenza nechiga chekuti rinotora simba kubatanidza nucleus ine ma proton nemaneutron akawanda.",
+   "hyp": "bhomba refizheni rinosikenza nechiga chekuti rinotora simba kubatanidza nucleus ine maproton nemanyutron akawanda"
+  },
+  {
+   "sid": "1939",
+   "ref": "Zvakare mushure meRupinduko mabasa aive avhurika kune vose vanhurume vaitsvaka basa zvakabvumira vaiva nehushingi nevakabudirira kuti vabudirire.",
+   "hyp": "zvakare mushure merupinduko mabasa aive avhurika kune vose vanhurume vaitsvaka basa zvakabvumira vaiva ne hushingi nevakabudirira kuti vabudirire"
+  },
+  {
+   "sid": "1681",
+   "ref": "Kunyange zvakadaro haisi yega, tsvakurudzo iongororo inoshandiswa kubvisa pfungwa imwe chete kana zhinji dzezvaifungidzirwa, kubvunza mibvunzo, uye kuongororesa kunobatsira patsvakurudzo dzinoitwa nevezvesayenzi.",
+   "hyp": "kunyange zvakadaro haisiyega tsvakurudzo iyunguroro inoshandiswa kubvisa pfungwa imwe chete kana zhinji dzezvaifungidzirwa kubvunza mibvunzo uyo uye kuongororesa kunobatsira patsvakurudzo dzinoitwa nheve zvesayenzi"
+  },
+  {
+   "sid": "1743",
+   "ref": "Kakawanda zvinowanzobudiswa nevanhu vanoona nezvekugadzirwa kwezvinhu zvinobva papfungwa idzi mbiri: chekutanga ndechekuti tsika uye zvematongerwo enyika handizvo zvega zvinoteverwa nevanogadzira zvinhu, kwozotiwo kugadzirwa kwezvinhu kune zvakunochinja pamagariro evanhu.",
+   "hyp": "kakawanda zvinovanzobudiswa nevamwe vanoona zvekugadzirirwa kwezvinhu zvinobva mapfungwa idzimbiri chekutanga nechekuti tsika uye zvematungirwo enyika handizvozvega zvinoteverwa nevaanogadzira zvinhu kwozotiwo kugadzirwa kwezvinhu kune zvakunochinja pamagadziriro evanhu"
+  },
+  {
+   "sid": "1733",
+   "ref": "Chekutanga pazvinhu 78 zvakanzi neripoti yacho zviitwe ndechekuti pave nekukurukura kutsva pakati pevatungamiriri venyika yeUnited States neIraq kwekuti miganhu yeIraq idzivirirwe kumhandu dzingangopindira gore rino risati rapera uye kuti Iraq iumbe ushamwari nenyika dzayakavakidzana nayo.",
+   "hyp": "chekutanga pazvinhu 78 zvakanzi neripoti yacho zviitwe ndichekuti pave nekukurukura kutsva pakati pavatungamiriro venyika yeunited states neiraq kwekuti miganhu yeiraq idzivirirwe kumhandu dzingangopindira gore riinosatirapira uye kuti iraq iumbe hushamwari nenyika dzayakavakidzana nayo"
+  },
+  {
+   "sid": "1956",
+   "ref": "Kushandiswa kwengarava kutakura zvinhu ndiyo nzira inonyanya kushanda kufambisa vanhu vakawanda nenhumbi kudarka makungwa.",
+   "hyp": "kushandiswa kwengarava kutakura zvinhu ndiyo nzira inonyanya kushanda kufambisa vanhu vakawanda nenhumbi kudarika makungwa"
+  },
+  {
+   "sid": "1739",
+   "ref": "Rakagara pamusoro perimwe remakomo kumaodzanyemba kweMecca, bako iri rakapatsanurwa kunyika yese.",
+   "hyp": "rakagara pamusoro perimwe remakoma kumaodzanyemba kwemecka bako iri rakapatsanurwa kunyika yese"
+  },
+  {
+   "sid": "1817",
+   "ref": "Nharaunda yeSchengen, zvisinei, inoshanda senyika imwe chete mune izvi.",
+   "hyp": "nharaunda yeshenjeni zvizinei inoshanda senyika imwe chete kune izvi"
+  },
+  {
+   "sid": "1844",
+   "ref": "Pamusoro pemwedzi pakagadzirwa nematombo nehuruva. Kunze kwacho kwemwedzi kunonzi goko.",
+   "hyp": "pamusoro pemwedzi pakagadzirwa nematombo nehuruva kunze kwacho kwemwedzi kunonzigoko"
+  },
+  {
+   "sid": "1696",
+   "ref": "Zvinhu zviviri zvacho zvinoshanda pamwe chete zvogadzira matombo anogona kukanganisa kushanda kweitsvo, vakadaro vaongorori vepayunivhesiti.",
+   "hyp": "zvinhu zviviri zvacho zvinoshandisa pamwe chete zvogadzira matombo anogona kukanganisa kushanda kweitsvo vakadaro vaongorori vepayunivhesity"
+  },
+  {
+   "sid": "1804",
+   "ref": "Chikoro cheHaiti Institute for Justice nedemocracy chataura pamusoro pezvidzidzo zvakazvimiririra zvirikuratidza sekuti mauto ekuchengetedza eNepalese UN ndiwo akaunza asingazive, chirwere muHaiti.",
+   "hyp": "chikoro chehaiti institute for justice nedemocracy chataura pamusoro pezvidzidzo zvakamirira zviri kuratidza semauto ekuchengetedza neparise un ndiwu wakaunza asingazive chirwere muhaiti"
+  },
+  {
+   "sid": "1746",
+   "ref": "Zvinomera zvinozviitira zvekudya zvazvo zvichishandisa zuva mumashizha. Zvinogoverawo bvute.",
+   "hyp": "zvinomera zvinozwitira zvekudya zvazvo zvichishandisa zuva mumashizha zvinogoverawo bvute"
+  },
+  {
+   "sid": "1770",
+   "ref": "Izvi zvinoita sezvine mufungo, pakuti Nyika hainzwike seiri kufamba, inonzwika here?",
+   "hyp": "izvi zvinoita sezvine mufungo pakuti nyika hainzwike seiri kufamba inonzwika here"
+  },
+  {
+   "sid": "1810",
+   "ref": "Gavhuna weCarlifonia Arnold Schwarzenegger akasaina bhiri remutemo rinodzivirira kutengesewa kana kukweretesa kwemitambo yemavhidhiyo kune vana.",
+   "hyp": "gavhuna wecalifornia anotishuwa tsenegal akasaina bhiri remutemo rinodzivirira kutengesa kana kukweretesa kwemitambo yemavhidhiyo kune vana"
+  },
+  {
+   "sid": "1896",
+   "ref": "Vemitambo yemiviri vekuUSA uye ve USOC vane chinangwa chimwe chete -- kugadzira mutambo wemiviri, neimwe, ichengetedzeke sezvinobvira kune vatambi kuti vatevedzere zvishuvo zvavo munzvimbo yakachengeteta, yakanaka uye yavanosimudzirwa.",
+   "hyp": "vemitambo yemiviri vekuusa uye veusok vane chinangwa chimwe chete kugadzira mutambo vemiviri neimwe ichengetedzeke sezvinobvira kune vatambi kuti vatevedzere zvishuho zvavo munzvimbo yakachengeteta yakanaka uye yavanosimudzirwa"
+  },
+  {
+   "sid": "1879",
+   "ref": "Hameno kuti keyboard ichasara yava kushandei kana pakava nechimwe chinhu chitsva.",
+   "hyp": "hamene kuti keybo dichesara yava kushandii kana pakava nechimwe chinhu chitsva"
+  },
+  {
+   "sid": "1977",
+   "ref": "Mapoka eshumba anenge ane kubva imwe kusvika tatu rume, zvichibatana ne hadzi nezvimbwanana zvinosvika makumi matatu.",
+   "hyp": "mapoka eshumba anenge ane kubvuma kusvika tatu rume zvichibatana nehadzi nezvimvanana zvinosvika makumi matatu"
+  },
+  {
+   "sid": "1744",
+   "ref": "Kana nhamba yeRossby ichiwedzera kuva duku, simba renyeredzi rinowedzerawo kuderera zvichienderana nekuchinjana kwesimba remagineti.",
+   "hyp": "kana nhamba yerossby ichiwedzera kuva duku simba renyeredzi rinowedzerawo kuderera zvichienderana nekuchinjana kwesimba remagineti"
+  },
+  {
+   "sid": "1803",
+   "ref": "Kunyorovera kwepamaoko kuchasangana neganda repamusoro, unogona kuva nemanzwiro akasiyana zvakare zvogadzira rakaita goko.",
+   "hyp": "kunyorovera kwemapako kuchasangana neganda rapamusoro unogona kuva nemanzwiro akasiyana zvakare zvogadzira rakaita goko"
+  },
+  {
+   "sid": "1706",
+   "ref": "Mamwe makereke echinyakare anowanzoita gungano repaChirayiro neMugovera manheru muvhiki reChirayiro, pamwe gungano rinosiwanzo kumbemberera panochaya pakati pehusiku kupemberera kumuka kwaKritsu.",
+   "hyp": "mamwe makereke echinyakare anowanzoita gungano repachirayiro nemugovera manheru muvhikire chirayiro pamwe gungano yachinosiwanzo kupemberera panochaya pakati peusiku kupemberera kumhuka kwakristu"
+  },
+  {
+   "sid": "1944",
+   "ref": "Nzvimbo idzi dzeparutivi pegungwa dzinozara mhuri dziine zvitoro zvemhando dzepamusoro zvakakomberedza mahombekombe. Kutuhwina hakuna njodzi.",
+   "hyp": "nzvimbo idzi dzeparutivhi pegungwa dzinozara mhuri dziine zvitoro zvemhando dzepamusoro zvakakomberedzwa mahombekombe kuti hwina hakuna njodzi"
+  },
+  {
+   "sid": "2006",
+   "ref": "Zvicherwa zvakaita secalcium nepotassium zvinoonekwa sesimbi. Ichokwadi, panewo simbi dzakaita sesirivha negoridhe.",
+   "hyp": "zvicherwa zvakaita secalcium nepotacium zvinoonekwa sesimbi ichokwadi panewo simbi dzakaita sesiriva negoridhe"
+  },
+  {
+   "sid": "1983",
+   "ref": "Shoko rekuti budiriro rinobva pane rechiLatin rekuti civilis, rinoreva mugari, rakada kufanana nerechi Latin rokuti civis, rinoreva mugari, uye civitas, rinoreva guta kana kuti guta riri nyika, uye izvi zvinobva zvatsanangura kuwanda kwevagari vemo.",
+   "hyp": "shoko rekuti budiriro rinobva pane rechilatin rekuti civilis rinoreva mugari rakada kufananana rechilatin rokuti civice rinoreva mugari uye civiturs rinoreva guta kana kuti guta riri nyika uye izvi zvinobva zvatsanangura kuwanda kwevagari vemo"
+  },
+  {
+   "sid": "1847",
+   "ref": "Akakwaziswa nemutevedzeri wegurukota reSingapore Wong Kan Seng uye vakakurukura zvekutengeserana nedzehungandanga nemutungamiriri weSingapore Lee Hsien Loong.",
+   "hyp": "akakwadziswa nemutevedzeri wegurukuta resingapore woung kansing ye vakakurukura zvekutengeserana nedzehungandanga nemutungamirire wesingapore li zienglong"
+  },
+  {
+   "sid": "1937",
+   "ref": "Zvisinei, marongero aya akazoshaya chirevo munguva yehusiku, apo varwi vanopfuura 800,000 kubva kuRed Army yeSoviet Union vakapinda ndokugadzira zvimiso zvechiBelarussian neUkraine mushure mekupamba matunhu ekumabvazuva ePoland vachityora chibvumirano cheRiga Peace, chibvumirano che Soviet -Polish Non-Aggression nezvimwe zvibvumirano zvepasirese, zvinosanganisira nyika mbiri pamwe nenyika zhinji.",
+   "hyp": "zvisinei marongero aya akazoshanda chirevo nguva yeusiku apa varwi vanopfuura 80 000 kubva kured army yesoviet union vakapinda ndokugadzira zvisimu zvimiso zvechibelarussian neukraine mumashure mekupamba matunhu ekumabvazuva epoland vachityora chibvumirano cheriga pice chibvumirano chesoviet polish nanagretion nezvimwe chibvumirano zvepasi rese zvinosanganisira nyika mberi pamwe nenyika zhinji"
+  },
+  {
+   "sid": "1700",
+   "ref": "Wakatetepa kune rimwe divi asiwo wakafara kune rimwe divi.",
+   "hyp": "wakatetepa kune rimwe divi asiwo wakafara kune rimwe divi"
+  },
+  {
+   "sid": "1924",
+   "ref": "Vatambi vana vaiva muchikwata chevakadzi vakatadza kupedza uye vatambi 45 pa117 vaikwikwidza muGiant Slalom vakatadza kuwana chinzvimbo mumakwikwi acho.",
+   "hyp": "vatambi vana vaiva muchikwata chevakadzi vakatadza kupedza uye vatambi 45 pa117 vaikwikwidza mugines lolom vakatadza kuwana chenzvembo mumakwipwi acho"
+  },
+  {
+   "sid": "1865",
+   "ref": "Ngarava dzinotakura vanhu vachishanya dzeSaint Petersburg dzinopa vanhu mukana wekupinda mumaguta. Vanenge vari mungarava dzacho havafaniri kuva nemavisa (asi tangai mavanzwa kuti vanozvifambisa sei).",
+   "hyp": "ngarava dzinotakura vanhu vachishanya dzesit petersburg dzinopa vanhu mukana wekupinda mumaguta vanenge vari mungarava dzacho havafanire kuva nemavhiza asi tangaimavanzwa kuti vanozvifambisa sei"
+  }
+ ]
+}

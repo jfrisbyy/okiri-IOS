@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Umbundu",
+ "adapter": "umb",
+ "fleurs": "umb_ao",
+ "n": 40,
+ "wer": 0.43087248322147653,
+ "cer": 0.12994903959231674,
+ "audio_seconds": 1033.6799999999996,
+ "seconds": 399.14924454689026,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Sekulo Malar Balasubram la nyamo lye 29 wansagiwa ko Blue Ash, okusangiwa kesinya ya cincinnati wapekela posi ke tapalo lombija imwe, kwenda ombikini likasi lavi.",
+   "hyp": "sekulu malar balasubran yanyamo ye 29 wasangiwa ko blus okusangiwa k'esinya ya sisinat wapekela posi k'etapalo l'ombinja imwe kwenda ombikini likasi lãvi"
+  },
+  {
+   "sid": "1931",
+   "ref": "Upange waco ukwamĩwa calwa lavana vasole okupanga ungende wokukulĩhisa ovina vikwavo l’olombaluku vyokupapala, ndeci-vo okukulĩha ungende usukila ekonomwiso k’ocipãla.",
+   "hyp": "upange vaco ukwamĩwa calwa lavana vasole okupanga ungende wokukulisa ovina viwavo lolomaluku vyokupala okuliya ndege usukila ekonowiso ocipala"
+  },
+  {
+   "sid": "1889",
+   "ref": "Watunena omboyo, ekãlu, kwenda ovyendelo vyosi.",
+   "hyp": "watunena omboyo ekãlu kwenda ovyendelo vosi"
+  },
+  {
+   "sid": "1836",
+   "ref": "Omanu vakulĩha ciwa etepiso lyokimika lilongisiwa k’efetikilo ndeci onduvala, opalata vyokosimbu, pole vyosi evi citava okuvisanga k’olwali k’efiniso lyaco kwenda okuvifẽla kaciyongola ongusu yalwa.",
+   "hyp": "omanu vakulĩya ciwã etepiso lyekumika lilongisiwa k'efetikilo ndeci onduvala opalata vyo kosimbro pole vyosi evi citava okuvisanga k'olwali k'efeniso lyaco kwenda k'ovifẽla kaciyongola ongusu yalwa"
+  },
+  {
+   "sid": "1913",
+   "ref": "Elitetelo lyongwe lyaliteca calwa l’elitetelo lyohosi, pole nda tuvanja nd’esombiso lyolondaka vyuhoyo kwenda vyelitetelo.",
+   "hyp": "elitetelo lyongiwe lyalitekã calwa l'elitokeko lyohosi pole ndatuvanja nd'esombiso lyolondaka vyooyo kwenda vyelitekeko"
+  },
+  {
+   "sid": "1791",
+   "ref": "Okanyolẽhe ocitumãlo twa likuminya ale okusoneha ke mano.",
+   "hyp": "ukanoli ocitumalo twa likumĩha ale kokusoneya emanu"
+  },
+  {
+   "sid": "1909",
+   "ref": "Ovisoko vikala kolonele vyavo vwa kakuli lacimwe caltepa lovisoko vikwavo.",
+   "hyp": "ovisoko vikala k'olonẽle vyavo wakakuli lacimwe calitepa l'ovisoko vikwãvo"
+  },
+  {
+   "sid": "1787",
+   "ref": "Blogging oferramenta imwe ilinga ciwa, noke ivilikiya olondonge oco valilongise po ciwa ko sikola.",
+   "hyp": "brongi ituet ofaramenta imwe ilinga ciwa noke ilinga olondonge oco valingisevo p'okati ciwa cocikola"
+  },
+  {
+   "sid": "1672",
+   "ref": "Kwata ekalo liwa oco k’okatave okuti uwalo usanya calwa (cina cipinga vikwavo ale vikwavo kikãla calwa, viyoka).",
+   "hyp": "noke okwata ekãlo liwa oco casesamẽla okuti uwalo wasapwiwa calwa vo-china ocipanga mwẽl ciwa ale ikwavo k'owiñgi citawa mokuti vupangiwa onjila omo"
+  },
+  {
+   "sid": "1940",
+   "ref": "Cosi cimõlisa okuti, katukasaluki ndomo akũlu vetu k’osimbu vtetulula ovitangi vyavo vyokulya, okweca uhayele v’etimba, cimosi ndomo olosima valitekula olotembo vilo k’ovisenge.",
+   "hyp": "cosi cimõlisa okuti katukasaluki ndomo akuluye vetu kosimbu vatetulula ovitangi vyavo vyokulya okweca uhayele v'etimba cimosi ndomo olosima valitekula olotembo vilo k'ovisenge"
+  },
+  {
+   "sid": "1848",
+   "ref": "Ekãlu lyayukiwa l’olombomba lyaciwa k’onjo inene yasongwi velombe ko Gaziantep, ko Turquia, hẽla k’omẽle, yaponda alombe vavali kenda yalemẽha akwĩ avali k’omanu.",
+   "hyp": "ekãlu yayukiwa l'ombomba yatiwa konjo inene yasongwi velombe ko zanzyatep ko turquia ela komẽle yaponda alombe vavali kenda yalemẽha akwĩ avali k'omanu"
+  },
+  {
+   "sid": "1980",
+   "ref": "L’esumwo lyalwa, okutanga endiso lyasapulo civala calwa momo ocituwa cundisi kaymõlwa k’efetikilo ndeci valwa vayongwale.",
+   "hyp": "lesumo lyalwa citanga endiso yasapulo citava ciwa momo citundiwa-vo kotisikoutusika camõliiwavo k'efetikilo ndeci vakwata vakwavo"
+  },
+  {
+   "sid": "1815",
+   "ref": "Ombomba yo fissão italavaya no lo cinyi oco tu kape vimwe oloprotões kwenda oloneutrões.",
+   "hyp": "olombomba vyovisam vitava yañgo l'ozinyi oco tukape cimwe l'olo protons kwenda oloneu tronch"
+  },
+  {
+   "sid": "1939",
+   "ref": "Kwenda aswalãli vayaka eyulo lyofeka, ava vakasi k’ofeka kwenda valikuminya okuvyala nda vanõliwa oco vandise ofeka k’eyovo lyomanu vosi.",
+   "hyp": "kana acivali vayeka eyulo lyofeka ava vakisi kofeka kwenda kaligumĩya koliviya nda vayoliwa oco wandise ofeka yvlyomanu vosi"
+  },
+  {
+   "sid": "1681",
+   "ref": "Pole acoko-ñgo, eseteko lyapangiwa ilekisa ndomo citava okusula umwe ale asapulo alwa vitaviwa, okupanga apulilo, kwenda okupanga ovisonẽho vikwatisa okukwama elilongiso.",
+   "hyp": "pole hatokoñgo eseteko lyapangiwa lilekisa ndomo citava okusula umwe ale asapulo alwa vitaviwa okupanga apulilo kwenda okupanga ovisonẽho vikwatisa okukwama elisongiso"
+  },
+  {
+   "sid": "1743",
+   "ref": "Elumbululo lyavelapo lyambata kukulĩhiso wo tekinolojiya okutokeka olwali lwosi l’okwambatiwa k’ovisimĩlo vivali: okuti eyulo lyaco lyotekinolojiya lisange onjila lyambata ukulĩhiso k’omanu oco yikolĩse vali ovisila kwenda ovituwa vyomanu, kwenda noke kuli vali evi vikwavo viya eci omanu vali konomwisa p’okati kavo.",
+   "hyp": "elumbululo yavelapo lyambata kukulĩhiso wo tekinolojiya okutokeka olwali lwosi l'okwambatiwa k'ovisimĩlo vivali okuti eyulo lyaco lyotekinolojiya lisange onjila yambata ukulĩhiso k'omanu oco ikõlĩse vali ovisila kwenda ovituwa vyomanu kwenda noke kulivali evi vikwavo viya eci omanu vali k'onomwisa p'okati kavo"
+  },
+  {
+   "sid": "1733",
+   "ref": "Onjanja yatete yãhe wakwata 78 kakonomwiso oco vakwate efetikilo lyokaliye lyukulῖhiso k’esulilo lyulima ulo oco citave okuteywila etokeko lyo Iraque oco kakukwate unyãli uvῖ kwenda oco citave-vo okukwata ekamba liwa languvulu vikwavo. .",
+   "hyp": "onjanja yatete yãhe wakwata 78 kakonomwiso oco vakwete efetikilo lyokaliye lyukulĩhiso k'esulilo lyulima ulo oco citave okutewila etokeko lyo-iraq oco kakukwate enywãli uvĩ kwenda oco citavevo okukwata ekamba liwa languvulu vikwava"
+  },
+  {
+   "sid": "1739",
+   "ref": "Okupuyuka komunda yesinha ya Meca eleva lya tekava ko lwali lwosi.",
+   "hyp": "okupuyuka k'omunda yesinya yameka eleva lyatekava k'olwali lwosi"
+  },
+  {
+   "sid": "1817",
+   "ref": "Onepa Schengen italavaya, oco kaliye, cimwe nd’ofeka ndiyisumbila.",
+   "hyp": "onepa chengen italavaya oco kaliye cimwe ndofeka ndisumbila cimwe ndofeka ndsumbila"
+  },
+  {
+   "sid": "1844",
+   "ref": "Ilu lyoluwa yapangiwa l’ovawe vyoneketela. Onepa yokilu yoluwa ikwete onduko yo krosta.",
+   "hyp": "ilu lyoluwa yapangiwa l'ovawe vyoneketela onepa yokilu yoluwa ikwete onduko yo crosta"
+  },
+  {
+   "sid": "1696",
+   "ref": "Ovihemba vivali vitava okulikwata pokati oco vitave oku kaisa o renal, oco va sapula olo ndotolo.",
+   "hyp": "ovihemba vivali vitava okulikwata p'okati oco vitave okukayisa o renal oco vasapula olondotolo"
+  },
+  {
+   "sid": "1746",
+   "ref": "Oviti vilinga ciwa okulya kwavo okupisa kutanya mekonda lyofotosintese. Lavovo vaca ulembo.",
+   "hyp": "oviti vilinga ciwa okulya kwavo okupisa kutanya mekonda lyo fotosinthes lavovo vaca ulembo"
+  },
+  {
+   "sid": "1770",
+   "ref": "Eci cilomboloka, momo osi kayimõleha okuti ikasi l’okulisenga, hacoko?",
+   "hyp": "oci cilomboloka momo osi kayimõleya okuti ikasi l'okolisenga lyakoko"
+  },
+  {
+   "sid": "1810",
+   "ref": "Usongwi wo Calfórnia, Arnold Schwarzenegger, wasonẽha ocihandeleko citalamisa elandiso lyolomapalo vimõlisa uyaki ulingisa usumba kayeci omãla okutala.",
+   "hyp": "usongwi woca wo califórnia omond omo wacavo kongego wamõlehisa vo eci ocindekiso citalmisa elandiso yolomapalo vimõlisa uyaki ulingisa usumba kovekayeci omãla okutãla"
+  },
+  {
+   "sid": "1896",
+   "ref": "Ekongelo lyo ginastika lyo EUA kwenda CO lyo EUA vikwete esulilo limosi – lyokupongolola oginastika, kwenda olomapalo vikwavo, vikakwata ongusu yokutẽlisa olonjongole vyavo mwẽle l’olondingupange vyaco, vakakwata etumãlo.",
+   "hyp": "ekongelo lyo-ginástica lyo-euua kwenda klyo eua vikwete esulilo limosi lyokupongolola o-ginástica kwenda olomapalo vikwavo vikwatakwata ongusu yokutẽlisa olonjongole vyavo mwẽle l'olondingupange vyaco vakakwata etumãlo"
+  },
+  {
+   "sid": "1879",
+   "ref": "Citava lika okupula kupi ukakala oteklandu eci vasima okusovola cimwe c’okaliye.",
+   "hyp": "citava lika okupula kupi ukakala otekalandu eci vasima okusovola cimwe cokaliye"
+  },
+  {
+   "sid": "1977",
+   "ref": "Tukwata Alkateya eci tusanga ovinyama vitatu akũlu vikasi ciwa, kwenda tusanga ovinyama akãyi kwenda omãla vyaco.",
+   "hyp": "tukwata alkateya eci tusanga ovinyama vitatu akulu vikasi ciwa kwenda tusanga ovinyama akãyi kwenda omãla vyaco"
+  },
+  {
+   "sid": "1744",
+   "ref": "Nda atendelo ya Rossby litito, olombungululo vifa, nda twa lisoka lo kwala ko magnetica.",
+   "hyp": "nda atendelo ya ros bili titu olongungululu wifa nda twalisoka l'okwãla ko magnética"
+  },
+  {
+   "sid": "1803",
+   "ref": "Okukala kuwa peka lyove vivotoka, cikala cimwe ce sanju konyima imwe yo mbilikiti.",
+   "hyp": "okukala kuwa peka yove vivotoka cikala cimwe cesanju k'onyima imwe yombilikiti"
+  },
+  {
+   "sid": "1706",
+   "ref": "Atavo vikwama ovisila vyosimbu vilinga, olonjanja vimwe, ovijiliya kuteke wesambata k’asulilo wolosemana, l’olonembele olonjanja valwa, okufetika l’efendelo eci kuyevala esiko p’okati kuteke oco citave okufendela epinduko lya Kristu.",
+   "hyp": "atavo vikwama ovisila vyosimbu vilinga olonjanja vimwe ovigiliya luteke lwesambata k'asulilo wolosemana l'olonembele olonjanja vyalwa okufetika l'efendelo eci kuyevala esiko p'okati kuteke oco citave okufendela epinduko lya kristu"
+  },
+  {
+   "sid": "1944",
+   "ref": "Ava olokalunga vye pata olonjanja vimwe viyuka lovina vimwe onjo yo venda yo cu nunguma. Lacimwe cikasi ciwa.",
+   "hyp": "ava olokalunga vyepata olonjanja vimwe viyuka l'ovina vimwe ojoyo venda yokununguma lacimwe cikasi ciwa"
+  },
+  {
+   "sid": "2006",
+   "ref": "Ovimata ndo kalsiyu kwenda opotasiyu vyakulĩhiwa nd’ometal. Ocili okuti kuli olometal vikasi nd’opalata kwenda oholu.",
+   "hyp": "ovimata ndo cálcio kwenda opotacio vyakulĩhiwa ndometale ocili okuti kuli olometale vikasi nd'opalata kwenda oulu"
+  },
+  {
+   "sid": "1983",
+   "ref": "Ondaka yeyovo lvyeya vo Latim Civilis. Cilomboloka civil, litunda ko Latim civis, cilomboloka omunu, kwenda civitas, cilomboloka olupale, kwenda likwete etungo limwe liwa calwa likwamisa ovituwa vyowiñgi.",
+   "hyp": "ondaka yeyovo iweya vo latin civils cilomboloka civil litunda ko latin sivils cilomboloka omunu kwenda civitas cilomboloka olupale kwenda likwete etungu limwe liwa calwa likwamisa ovituwa vyowiñgi"
+  },
+  {
+   "sid": "1847",
+   "ref": "Watambulwiwa lusongwi wavali wofeka wo Singapura, Wong Kan Seng, kwenda vasapela oviholo vyolovenda kwenda uyaki lusongwi watete wofeka wo-Singapura, Lee Hsien Loong.",
+   "hyp": "vatambiwila volusungwi wavali wofeka wosingapura wakusiwa okuti kwenda vasapwila ova vowigi wolongenda  kwenda uuyaki okusongiwila vatendelo wofeka wo singapura kwenje oyo ofeka vatukula ndoti yokovaso"
+  },
+  {
+   "sid": "1700",
+   "ref": "Waliyula po momo cacolele doto ndosi vina vyalepa.",
+   "hyp": "valiyula pomomo cacolele ndoto ndosi vina vyalepa"
+  },
+  {
+   "sid": "1924",
+   "ref": "Olo-esquiadore vikwãla visangiwak’owiñgi wakãyi kavatẽlele okusula alupuko avo, kenda 45 k’omanu p’okati kolo 117 esquiadore vyo Slalom Inene kavatẽlele okulonda k’ekalasoko.",
+   "hyp": "olo esquiadors vikwãla visangiwa k'owiñgi wakãyi kavatẽlẽle okusula alupukwavo kenda 45 k'omanu p'okati kolo 117 squiador vyo slalom inene kaatẽlẽle okulonda k'ekalasoko"
+  },
+  {
+   "sid": "1941",
+   "ref": "Apata ava ndeti citava okuti vakakwata ocisimĩlo cimwe cokweca k’oñgañga yãhe.",
+   "hyp": "apatava ndeti citava okuti vakwatawavo ocisimĩlo cikwete kokweca konganga nye"
+  },
+  {
+   "sid": "1959",
+   "ref": "ojo mwele, yuyeveleli alungwilo volo vyali, tukwami ovyandeleko.",
+   "hyp": "onjo imwe yavelapo yalongulo volonjo vivali itukuwaitalamisa ale isandeka vo ondaka"
+  },
+  {
+   "sid": "1996",
+   "ref": "Australiano Mitchell Gourley wasulila k’onjanja yekwĩ lamosi k’eliseyo Super-G vyalume. Osole calwa okwimba Oldrich Jelinek wasulila k’onjanja yekwĩ l’epandu k’eliseyo Super-G.",
+   "hyp": "australiano michael gooley wasulila k'onjanja yekwĩ lamosi keliseyo super-g vyalume osolecalwa okwimba oldris genelik wasulila konjanja yekwĩ l'epandu k'eliseyo super-g"
+  },
+  {
+   "sid": "1882",
+   "ref": "Alongisi vatalamẽle elombolwilo ndomo citava okutunga oloplaneta vyosi c’avelapo vali osi ilo etu tusangiwa yalitunga eci olumbungululu imwe yaliveta p’osi kwenda osi yalitunga.",
+   "hyp": "alongisi vatalamẽle elombulwilo ndomo citava okutunga oloplaneta vyosi cavelapo vali osi ilo etu tusangiwa yalitunga eci olombungululu imwe yaliveta p'osi kwenda osiyalitunga"
+  }
+ ]
+}

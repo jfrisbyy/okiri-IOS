@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Nyanja",
+ "adapter": "nya",
+ "fleurs": "ny_mw",
+ "n": 40,
+ "wer": 0.31850961538461536,
+ "cer": 0.06336178594878529,
+ "audio_seconds": 706.7400000000001,
+ "seconds": 235.99751019477844,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "DR. Malar Balasubramanian, azaka 29, adapezeka ku Blue Ash, Ohio, pafupifupi mamayilosi 15 kumpoto kwa Cincinnati atagona pambali pa mseu atavala T-shirt ndi zamkati atamwa mankhwala kwambiri.",
+   "hyp": "dr. maloa barosobramar unian azaka 29 adapezeka ku blues ohil pafupipifupi mamaliros 15 kumpoto kwa sincenati atagwana pambale pa ansewu watavalatishet ndi zankati atamwa mankhwala kwambiri"
+  },
+  {
+   "sid": "1931",
+   "ref": "Njira iyi imagwilitsidwa ntchito potumiza, kuonjezera zosangalatsa zina, kuonjezera ma ulendo ena amene ali ndi chidziwitso kale ndi zosowa mawu.",
+   "hyp": "njira iyi imagwiritsidwa tchito kutumiza zosangalatsa zinakuwonjezera ma ulendo ena amene ali ndi chidziwitso kale ndi zosowa mawu"
+  },
+  {
+   "sid": "1889",
+   "ref": "Zimenezi zidatibweretsera sitima yapa mtunda, galimoto, komaso zida zina zochulika zogwiritsira ntchito paulendo zoyendera.",
+   "hyp": "zimenezi zidatibweretsera sitima ya pamtunda galimoto komanso zida zina zochuluka zogwiritsire ntchito paulendo zoyendera"
+  },
+  {
+   "sid": "1836",
+   "ref": "Anthu adadziwa zinthu monga golide, siliva, komaso kopala kuyambira kale, poti izi ndizachilengedwe ndipo zimakhala m'mene zilili komaso ndizosavuta kukumba pogwiritsa ntchito zida zachabechabe.",
+   "hyp": "anthu adadziwa zinthu monga golide siliver komanso kopala kuyambira kale poti izi ndizachilengedwe ndipo zimakhala m'mene zilili komanso ndizosavuta ukumba pogwiritsa ntchito zida za chabechabe"
+  },
+  {
+   "sid": "1913",
+   "ref": "Kubangula kwa nyalugwe sikuli ngati ku bangula mwamphanvu kwa nkango koma kuli ngati kulankhula mokalipa.",
+   "hyp": "kubangula kwa nyalugwe sikuli ngati kubangula mwamphamvu kwa mkango koma kuli ngati kulankhula mokalipa"
+  },
+  {
+   "sid": "1791",
+   "ref": "Osaononga zolembazo polembapo zina kapena kukhulapo kuti zikhale zinthu zina.",
+   "hyp": "osaononga zolembazo polemba zina kapena kukhulapo kuti zikhale zinthu zina"
+  },
+  {
+   "sid": "1909",
+   "ref": "Magulu amene amalumikizana kudzela pa makina a intaneti amayezedwa pa mulingo wofanana ndi matimu wamba, koma pali kusiyana kovuta kumvetsa.",
+   "hyp": "magulu amene amalumikizana kudzera pa makina a indaneti amayesedwa pa mulingo wofanana ndi matimu wamba koma pali kusiyana kuvuta komvetsa"
+  },
+  {
+   "sid": "1787",
+   "ref": "Kulemba ma Blog ndichida chomwe chimalimbikitsa kugwilira ntchito limodzi, komaso kulimbikitsa wophunzira kuwonjezera zophunzira kupitilira zomwe amaphunzira m'makalasi awo masiku onse.",
+   "hyp": "kulemba ma blog ndi chida chomwe chimalimbikitsa kugwira ntchito limodzi komanso kulimbikitsa kuphunzira kuonjezera zophunzira kupitilira zomwe amaphunzira makalasi awo masiku onse"
+  },
+  {
+   "sid": "1672",
+   "ref": "Samalani kuti musalole chovala kutentha kwambiri (zimenezi zitha kuyambisa kuti izichepa, kapenaso mnjira zina kuyaka).",
+   "hyp": "samalani kuti musalole chovala kutentha kwambiri zimene zitha kuyambitsa kuti izichepa kapena mnjira zina kuyakha"
+  },
+  {
+   "sid": "1940",
+   "ref": "Tikati tione zonse, tisakhare wodabwa ngati makolo anthu adathana ndi “vuto lakusowa zakudya zomanga thupi”, momwemo monga chimpazee waku savanna amapangira.",
+   "hyp": "dikatitione zonse tisakhale odabwa ngati makolo athu adathana ndi vuto lakusowa zakudya zomanga thupi momwemo monga chimbazi waku savana mapangira"
+  },
+  {
+   "sid": "1848",
+   "ref": "Bomba la galimoto linaphulika pa likulu la apolisi ku Gaziantep, mudziko la Turkey dzulo m'mawa ndipo lapha anthu awiri apolisi ndi kuvulaza anthu ena opitilira makumi awiri.",
+   "hyp": "bomba la galimoto linaphulika palikulu la apolisi ku garseantip mudziko la turkey dzulo m'mawa ndipo lapha anthu awiri apolisi ndikuvulaza anthu ena opitilira makumi awiri"
+  },
+  {
+   "sid": "1980",
+   "ref": "Mwatsoka, ndizovuta kudziwa m'mene magalimoto amayendera chifukwa khalidwe lawoyendetsa magalimoto silopanganika kwathunthu.",
+   "hyp": "mwatsoka ndi zovuta kudziwa m'mene magalimoto amayendera chifukwa khalidwe la oyendetsa mmagalimoto silopanganika ku athunthu"
+  },
+  {
+   "sid": "1815",
+   "ref": "Bomba la fission limagwira ntchito pamene limafuna mphamvu kuti liyike pamodzi ma nucleus wokhala ndima proton ambiri ndi ma nuetron.",
+   "hyp": "bomba la vision limagwira ntchito pamene limafuna mphamvu kuti liyike pamodzi muma nucleus okhala ndi ma proton ambiri ndi ma neutron"
+  },
+  {
+   "sid": "1939",
+   "ref": "Komanso kutabwera kusintha ntchito zinali zotseguka kwa amuna onse anafunsira kulora onse ofuna kutchuka ndi kuchita bwino.",
+   "hyp": "komanso kutabwera kusintha ntchito zinali zotseguka kwa amuna onse anafunsira kulola onse ofuna kutchuka ndi kuchita bwino"
+  },
+  {
+   "sid": "1681",
+   "ref": "Ngakhale sizili zokha, kuyesayesa, kuyesera ndi njira yothetsera chimodzi kapena zingapo zokhuza hypotheses, kufunsa mafunso, ndikuwona zochitika zimatsogoleraso makafukufuku asayansi.",
+   "hyp": "ngakhale sizili zokha kuyesera ndi njira yothetsera chimodzi kapena zingapo zokhuza hypothesis kufunsa mafunso ndi kuona zochitika zimatsogoleranso makafukufuku asayansi"
+  },
+  {
+   "sid": "1743",
+   "ref": "Matanthauzidwe ambiri amalingaliro azamaukadaulo amagawana malingaliro awiri: kuti chitukuko chaukadaulo chizitsatira njira yopitilira chikhalidwe kapena ndale, ukadaulo umenewo umakhala ndi “zotulukapo” m'magulu abwinobwino, komano ophunzitsika bwino pagulu.",
+   "hyp": "matanthauzidwe ambiri amalingaliro azama ukadaulo amagawana malingaliro awiri kuti chituku cha ukadaulo chizitsatira njira yophitilira chikhalidwe kapena ndale ukadaulo umenewo umakhala ndi zotulukapo m'magulu abwino abwino komano ophunzitsika bwino pagulu"
+  },
+  {
+   "sid": "1733",
+   "ref": "Choyamba pa malangizo 78 ndi mfundo yoyambitsa ubale wa ukazembe chaka chisanathe kuti malire a dziko la Iraq akhale otetezedwa kwa magulu aupandu komanso kubwenzeletsa ma ubale a ukazembe ndi maiko ozungulira nao.",
+   "hyp": "choyamba palangizo 78 ndi mfundo yoyambitsa ubale waukazembe chakachisanathe kuti malire adziko la iraq akhale otetezedwa kwamagulu aupanu komaso kubwezeletsa maubale aukazembe ndi mayiko ozungulira nawo"
+  },
+  {
+   "sid": "1956",
+   "ref": "Kutenga sitima za m'madzi kunyamulira katundu ndi njira yoyenera zedi yonyamulira anthu wochuluka komanso katundu kuwoloka pa nyanja.",
+   "hyp": "kutenga sitima zam'madzi kunyamulira katundu ndi njira yoyenera zedi yonyamulira anthu ochuluka komanso katundu kuwoloka pa nyanja"
+  },
+  {
+   "sid": "1739",
+   "ref": "Kupuma pa mwamba pa phiri la ku mpoto kwa Mecca, mphanga lake lili kwa lokhalokha posiyana ndi dziko lonse lapansi.",
+   "hyp": "kukuma pangwamba kwaphirila kumpoto kwa mecca mphanga lake lili walokha lokha posiyana ndi dziko lonse lapansi"
+  },
+  {
+   "sid": "1817",
+   "ref": "Schengen ndi mbali yomwe imakhala ngati dziko palokha pa nkhani zoterezi.",
+   "hyp": "scengen ndi mbali yomwe makhala ngati dziko palokhapankhani zoterezi"
+  },
+  {
+   "sid": "1844",
+   "ref": "Pamwamba pa Mwezi panapangidwa ndi miyala komaso fumbi. Chakunja kwa Mwezi chimatchedwa kilasiti.",
+   "hyp": "pamwamba pamwezi panapangidwa ndi miyala komaso fumbe changunja kwamwezi chimatchedwa kilasiti"
+  },
+  {
+   "sid": "1696",
+   "ref": "Ofufuza pa sukulu ya univesiteyo anati, “Zinthu ziwirizi zikalumikizana, zimapanga timibulu timene tingalepheretse impso kugwira ntchito.",
+   "hyp": "ofufuza pa sukulu ya university anati zinthu ziwirizi zikalumikizana zimapangati mibulu timene tingalepheretse empo fubwira ntchito"
+  },
+  {
+   "sid": "1804",
+   "ref": "Bungwe la Haitian Institute for Justice and Democracy lafotokoza malinga ndikafukufuku womwe adapanga woyima payekha yemwe akuganizira kuti asilikali a UN osungisa bata ochokera ku Nepal ndiwomwe adabweletsa matenda ku Haiti koma asakudziwa.",
+   "hyp": "bungwe la hita ndin strute for justice a democracy la fotokoza malinga ndiku kafukufuku womwe adapanga woyima payekha yemwe akuganizira kuti asilikali a un osungisa bata wochokera ku nepal ndi womwe anabweretsa matenda a ku haiti koma asakudziwa"
+  },
+  {
+   "sid": "1746",
+   "ref": "Zomera zimapanga zakudya zawo kuchokera kudzuwa pogwiritsa njira yotchedwa photosynthesis. Komaso zimapereka mthuzi.",
+   "hyp": "zomena zimapanga zakudyeza kuchokera ku dzuwa kumbwiritsa ntchitownjira yotchedwa photosynthesis komaso zimapezera nthuimnzizi"
+  },
+  {
+   "sid": "1770",
+   "ref": "Zimenezi zikukhala ngati ndi zanzeru, kamba kakuti Dziko lapansi silidzimva kuti likuyenda, simomwemo?",
+   "hyp": "zimene zikukhala ngati dinzeru kambakakuti dziko lapansi silizimva kuti ndikuyenda simomwemo"
+  },
+  {
+   "sid": "1810",
+   "ref": "Kazembe woyang'anira mzinda wa California Arnold Schwarzenegger anasayinira lamulo lomwe likuretsa kugulitsa kapena kubwereketsa masewero a makanema ankhaza kwa ana.",
+   "hyp": "kazembe woyang'anira mzinda wa california alnoswrs neker adasayinira lamulo lomwe likkugulitsa kapena kubwereketsa masewero a makanema ankha zakwa ana"
+  },
+  {
+   "sid": "1896",
+   "ref": "USA Gymnastics ndi USOC ali ndi cholinga chofanana- kupanga masewera olimbitsa thupi, komanso ena, kukhala otetezedwa mwanjira ina ili yonse kuti othamanga atsatire maloto awo motetezedwa, mwaubwino komanso kupatsidwa mphamvu.",
+   "hyp": "us gymnastics ndi usoc ali ndi cholinga chofanana kupanga masewera olimbitsa thupi komanso ena kukhala otetezedwa mwa njira ina iliyonse kuti othamangatsatete maloto awo motetezedwa mwaubwino komanso kupatsidwa mphamvu"
+  },
+  {
+   "sid": "1879",
+   "ref": "Wina atha kudabwa kuti kibodi ingakhale chani patabwera zina zatsopono.",
+   "hyp": "wina atha kubadwa kuti kiy-bord ingakhale chani patabwera zina zatsopano"
+  },
+  {
+   "sid": "1977",
+   "ref": "Gulu la mikango limapangidwa ndi mkango umodzi kapena itatu yayimuna yayikuluyikulu yapachibale, kuphatikiza mikango yayikazi yokwana makumi atatu ndi ana.",
+   "hyp": "gulu la mikango limapangidwa ndi mtango umodzi kapena itatu yayimuna yayikuluikulu yapachibale kuphatikiza mikango yayikazi yokwana makumi atatu ndi ana"
+  },
+  {
+   "sid": "1744",
+   "ref": "Nambala ya Rossby ikamachepa, nyenyezi simakhala ndi mphamvu potengela kusintha kwa mbali yamaginito.",
+   "hyp": "nambala ya lowspy ikachepa nyenyezi simakhala ndi mphamvu potengera kusintha kwambali yamaginito"
+  },
+  {
+   "sid": "1803",
+   "ref": "Chinyezi chomwe chili m'manja mwanu chimakomana ndi zigawo zinazakunja , zomwe zimamveka mosangalatsa ndi kupanga chinthu cholimba.",
+   "hyp": "chinyezo chomwe chili m'manja mwanu chimakumana ndi zigawo zina zakunja zomwe zimamveka mosangalatsa ndikupanga chinthu cholimba"
+  },
+  {
+   "sid": "1706",
+   "ref": "Mipingo yambiri yachikhalidwe nthawi zambiri imakhala ndi Vigil ya Isitala tsiku loweluka usiku mkatikati mwa sabata la Isitala, pomwe anthu amumpingo nthawi zambiri amakonda kuchita zikondwelero pakati pa usiku kukondwelera kuuka kwa Khirisitu.",
+   "hyp": "mipingo yambiri yachikhalidwe nthawi zambiri imakhala ndi video ya isitala tsiku loweruka usiku mkatikati mwa sabata la isital pomwe anthu amumpingo nthawi zambiri amakonda kuchita zikondwelero pakati pa usiku kukakondwelera kuka kwa khirisitu"
+  },
+  {
+   "sid": "1944",
+   "ref": "Nthawi zina awa amakhala magombe amabanja ochuluka kwambiri magombe omwe ali ndi masitolo abwino wokhala mumzere. Mutha kusambira ndithu chifukwa ndikotetezedwa.",
+   "hyp": "nthawi zina awa amakhala magombe amabanja ochuluka kwambiri magombe omwe ali ndi masitolo abwino okhala munzere mutha kusambira ndithu chifukwa ndikotetezedwa"
+  },
+  {
+   "sid": "2006",
+   "ref": "Zinthu ngati calcium ndi potaziyamu zimatengedwa ngati zitsulo.Motero, palinso zitsulo zina ngati siliva ndi golide.",
+   "hyp": "zinthu ngati caucium ndi potasium zimatengedwa ngati zitsulo motero paliso zitsulo zina ngati silive ndi koride"
+  },
+  {
+   "sid": "1983",
+   "ref": "Mawu oti chitukuko akuchokera ku Chilatini civilis, kutanthauza kuti civil, wogwirizana ndi Chilatini civis, kutanthauza kuti nzika, ndi civitas, kutanthauza kuti mzinda kapena dziko lomweso ndi mumzinda, komaso nthawi zina zimaonetsa kuchuluka kwa anthu mderalo.",
+   "hyp": "mawu oti chitukuka kuchokera ku chi latin cevils kutanthauza kuti cevil wogwirizana ndi chi latin cevies ukutmzika ndi sevidus kutanthauza kuti mzinda kapena dziko lomwenso ndi mumzinda komanso nthawi zina zimaonetsa kuchuluka kwa anthu nderalo"
+  },
+  {
+   "sid": "1847",
+   "ref": "Adalandiridwa ndi wachiwiri kwa Nduna Yaikulu yaku Singapore a Wong Kan Seng, adakambirana zamalonda komanso zauchifwamba ndi Nduna Yaikulu yaku Singapore a Lee Hsien Loong.",
+   "hyp": "adalandilidwa ndi wachiwiri kwa nduna yayikulu yaku singapore a wong kang seng adakambirana zamalonda komanso zauchifwamba ndi nduna yayikulu yaku singapore a li  sen long"
+  },
+  {
+   "sid": "1937",
+   "ref": "Choncho, madongosolowa adakhala opanda ntchito pafupifupi tsiku lomwelo pamene asilikali opitilira zikwi mazana asanu ndi zitatu ochokera ku Soviet Union Red Army adalowa ndikupanga malinga a Belarus ndi Ukraine atagonjetsa zigawo zakum'mawa za Poland mophwanya mapangano a mtendere a Riga Peace Treaty, Soviet-Polish Non-Agression Pact, ndi mapangano ena akunja omwe ena anali okhuza mayiko awiri ndiponso mayiko ambiri.",
+   "hyp": "choncho madungusolowa adakhala opanda ntchito pafupifupi tsiku lomwe pamene asilikali lopitilira zikwimazana asanu ndi zitatu ochokera ku soviet union rad army adalowa ndikupanga malinga a belarus ndi uklaine atagonjetsa zigawo zakum'mawa za poland mophwanya mapangano amtendere a lakepase treety soviet polish non agrestion parct ndi mapangano ena akunja omwe anali okhuza maiko awiri ndiponso maiko ambiri"
+  },
+  {
+   "sid": "1924",
+   "ref": "Ena mwa azimayi adalephera kumaliza nawo kuthamangako ndipo 45 mwa 117 a Giant slalom adakanika mu mpikisanuwo.",
+   "hyp": "ena mwa zimayi adalephera kumaliza nawo kuthamangapo ndipo 45 mwa 117 a giant slarom adakanika mumpikisanowo"
+  },
+  {
+   "sid": "1865",
+   "ref": "Kuyenda ku Saint Petersburg kumafunika nthawi.Woyendawa amatheka kuyenda wopanda chitupa choyendera cha visa (wonani zofunikira).",
+   "hyp": "kuyenda ku st petersburg kumafunika nthawi woyendawa amatheka kuyenda kupanda chitopa choyendera cha lisa konandizofunikira"
+  },
+  {
+   "sid": "1941",
+   "ref": "Ngati banja atha kugwilizana kuti mwana wawo azisungidwa ndi ena.",
+   "hyp": "ngati banja atha kugwirizana kuti mwana wawo azisungidwa ndi ena"
+  }
+ ]
+}

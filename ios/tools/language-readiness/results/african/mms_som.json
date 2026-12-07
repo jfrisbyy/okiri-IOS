@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Somali",
+ "adapter": "som",
+ "fleurs": "so_so",
+ "n": 40,
+ "wer": 0.42357642357642356,
+ "cer": 0.12334320910650241,
+ "audio_seconds": 595.8600000000002,
+ "seconds": 209.15025997161865,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Dr. Malar Balasubramanian, 29, waxaa laga heley magaalada Blue Ash, Ohio meel u jirta 15 maylis qeybta waqooyiga ee Cincinnati isago ku yaala dhulka dhinaca wada isago gashan keliya funanad/garan iyo buumo/shoorti keliya isago marka aad loogu daroogeyey gobolka.",
+   "hyp": "dr mailor b saprana 29 waxa laga helay magaalada bulu sh ahayo meed u jirta 15 miles qaybta waqooyiga ee sincinati isagoo ku yaala dhulka dhinaca wadda isgooyska gashan kaliya funaanad garan ama buumo ama shoorti kaliya isagoo marka aad lagu daroogeeya gobolka"
+  },
+  {
+   "sid": "1931",
+   "ref": "Adeegan waxaa si joogta u isticmaala maraakiibta oo ay ka mid yihiin kuwa raaxada iyo waliba kuwa sahminta oo leh baahida xog iyo cod tabin.",
+   "hyp": "adeegan waxa si joogta uu isticmaala maraakiibta oo ay ka mid yihiin kuwa raaxada iyo waliba kuwa saaminta oo leh baahida xoog iyo cotaabin"
+  },
+  {
+   "sid": "1889",
+   "ref": "Waxay inoo keentay, tareenka, gaariga iyo aalado kale oo gaadiid oo fara badan.",
+   "hyp": "waxay noo keentay sareynka gaadhiga iyo aalado kale oo gaadiid oo faro badan"
+  },
+  {
+   "sid": "1836",
+   "ref": "Dadka ayaa ogaayeen curiyeyaalka kiimikadda aasaasiga sida dahabka, qalinka, naxaaska waqti badan, maxaa yeelay kuwan ayaa dabiiciga lag heli karaa iyagoo saafi ah wayna fududahay in lagu sifeeyo qalab aan casri ahayn.",
+   "hyp": "dadka ayaa ogaayeen curiyaal kiimika da asaasiga sida dahabka qaliinka naxaaska waqti badan maxaa yeelay kuwan ayaa dabiiciga la heli karaa iyagoo saafi ah wayna fududahayn in lagu sifayo qalab aan casrihayn"
+  },
+  {
+   "sid": "1913",
+   "ref": "Cida shabeelku uma eeka cida libaaxa, balse waxay aad ugu dhawdahay kalmado loogu dhawaaqay si cadho leh.",
+   "hyp": "ciddo shabeylku meeka cidda libaaxa balse waxay aad ugu dhowdahay kalmado loogu dhawaaqay si cadho leh"
+  },
+  {
+   "sid": "1791",
+   "ref": "Waxba haka badelin goobta calamadeen ama xoqid ku sawirid qaab wax.",
+   "hyp": "waxbaha ka badanin goobta calaamadeen ama qooxidku sawirid qaab wax"
+  },
+  {
+   "sid": "1909",
+   "ref": "Kooxaha onleynka ayaa loo qabta isla heerka wanaagsan ee kooxaha caadiga, laakin waxaa jiro farqi qorsheyn.",
+   "hyp": "kooxaha onlynka ayaa loo qabtaa isla heerka wanaagsan ee koohaha caadiga laakiin waxaa jano farqa qorshayn"
+  },
+  {
+   "sid": "1787",
+   "ref": "Qoraalka intarnetka lagu daabaco ayaa qalab ah oo wada shaqayn ku abuuro ardayda oo na hadana ku dhiiri geliyo inay waxbarashada ka fidiyaan maalin dugsiga caadiga.",
+   "hyp": "qoraalka intarneetka lagu daawaco ayaa qalab ah oo wada shaqayn ka ku abuuro ardayda oo na hadana  ku dhiiri geliyo inay waxbarashada ka fidiyaan maalin dugsiga caadiga"
+  },
+  {
+   "sid": "1672",
+   "ref": "Ka taxaddar inaad marada aad u kululayso ( taasoo sababi karta uruuritaan, ama xaaladaha daran oo ay diirmi karto).",
+   "hyp": "ka taxdar inaad marada aad u kulaylayso taasoo sababi karta uruuritaan ama xaaladaha daran oo ay diirmi karto"
+  },
+  {
+   "sid": "1940",
+   "ref": "Marka dhan kasta laga eego, inaynu la yaabno maaha hadii awoowayaasheen ay xallisteen “ mushkiladoodii booratiin” isla qaabka ay u xallisteen daayeerka safaanaha jooga maanta.",
+   "hyp": "marka dhan kasta laga eego inaynu la yaabno ma ah hadii awooyaashen ay xlasteen mushkuladoodi booritiin isla qaabka aynu u xalasteen diyaar safaha jooga maanta"
+  },
+  {
+   "sid": "1848",
+   "ref": "Bam gaari lagu soo xiray ayaa ku qarxay xarunta booliiska ee Gaziantep, Turkey shalaytoole subaxnimadii wuxuuna dilay laba askari in ka badan labaatan qof oo kalena waa dhaawacay.",
+   "hyp": "bam gaari lagu soo xoro ayaa ku qarxay harunta booliiska gazetop turki shalytoola subaxnimada wuxuuna dilay laba askari in ka badan 20 qofna kalena waa dhaawacay"
+  },
+  {
+   "sid": "1980",
+   "ref": "Nasiib darro, barashada kala hagista baabuurtu ma fududa sababtoo ah hab dhaqanka dirawalka ayaan la saadaalin Karin boqolkiiba boqol.",
+   "hyp": "nasiib dara barashada kalahagista baabuurta ma fudada sabato aan hab dhaqanka darabalka ayaana saadaalin karin 10k100"
+  },
+  {
+   "sid": "1815",
+   "ref": "Kala qayb samida bu'da bambadu waxay ku shaqaysaa xeer ah inay qaadato tamar si ay isugu keento bu'da borotoono iyo niyuutaroono badan.",
+   "hyp": "kala qayb samida buuda baambuudu waxay ku shaqeysaa xeer ah inay qaadato tamar si ay isugu keento buuda borotono iyo nayutorono badan"
+  },
+  {
+   "sid": "1939",
+   "ref": "Sidoo kalena Kacdoonka ka dib shaqooyinka ayaa u furnaayeen dhamaan ragga soo codsaday taasi oo u ogolaatay in kuwa ogu hammiga badan oo na ogu guusha badan inay ku guuleystaan.",
+   "hyp": "sidoo kalena kacdoonka ka dib shaqooyin ayaa furnaayeen dhammaan ragga soo codsaday taasi oo ay ugolaatay in kuwo ugu hamiga badan oo na ugu guusha badan inay ku guulaystaan"
+  },
+  {
+   "sid": "1681",
+   "ref": "Kaligiis maaha inkastoo khibradayn iyo tijaabo khibradeedba ay yihiin tijaabo loo isticmaalo in lagu tirtiro mid kamida fikrad-qaadashada ugu macquulsan,sualo waydiin, iyo indho indhaynta ayaa sidoo kale ah hagaha cilmi baadhis aqoon ku dhisan.",
+   "hyp": "kaligiis maaha in kastoo qibradayn iyo tijaabo qibradeedba ay yihiin tijaabo loo isticmaalo in lagu tirtiro mid kamida fikrad qaadayaasha ugu macqulsan su'aala waydiin iyo indhaindhayn ayaa sidoo kale ah hagaha cilmi baadhis aqoon ku dhisan"
+  },
+  {
+   "sid": "1743",
+   "ref": "Turjumisyada la saaro go’aanada tiknoooliyadda badankoodu waxay wadaagaan laba aragtiyood oo guud: In koboca tiknoolajiyadda ruuxeedu raacdo dariiq ka baxsan saameynta dhaqamda iyo siyaasadda, iyo in tiknoolajiyaddu taas beddelkeed ku leedahay “saameyn” bulshooyinka taas oo ah mid dhaxala, halkii ay ka noqon lahayd mid bulsheed.",
+   "hyp": "turajumisyada la saaro go'aanada tignolojiyada badankooda waxay wadaagaan laba aragtirood oo guud in kobacah tiknolojiyada ruuxeeda racda dariiq ka baxsan saameynta dhaqamada iyo siyaasada iyo in tiknolojiyadu taas badalkeed ku leedahay saameyn bulshooyinka taas oo ah mid dhaxala halki ay ku noqon lahayd mid bulsheed"
+  },
+  {
+   "sid": "1733",
+   "ref": "Iyadoo ugu horeyso talooyinka 78 ayaa ah in hindisi diblomaasiyeed la qaado sanadkan intuu dhamaanin ka hor si loga ilaalliyo xuduudaha Iraq soo galgalka cadow iyo in dib loola abaabulo xiriirada diblomaasiyeed ay la leedahay dersikeeda.",
+   "hyp": "iyada ugu horay talooyinka toata nsdeed ayaa ah in hindi diblomaasiyeed loo qaado sanadkii intuu dhammaan kahor si loo ilaaliyo xuduudaha ciraaq soo galka cadaw iyo inay dib loo abaabulo xiriirada diblomaasiyeed ee la leedahay dariskeeda"
+  },
+  {
+   "sid": "1956",
+   "ref": "U isticmaalida maraakibta lagu gudbiyo badeeda kuwaas oo aad ugu haboon in lagu kala gudbiyo dad fara badaniyo badeeco fara badan badaha.",
+   "hyp": "uu isticmaalida maraakiibta lagu guddiyo badeeda kuwaas oo aad ugu habboon in logu kala guddiyo dad fara badaniyo badeeco fara badan badaah"
+  },
+  {
+   "sid": "1739",
+   "ref": "Korka mid kamida waqooyiga buuraha Makka, waxaa aduunka intiisa kale ka xadidan godka.",
+   "hyp": "korka mid kamida buuraha waqooyiga maka waxa aduunka intiisa kara xaka xadidaan godka"
+  },
+  {
+   "sid": "1817",
+   "ref": "Aagga loo yaqaan 'Schengen zone', si kastaba ha ahaatee, wuxuu u shaqeeyaa xoogaa sidii waddan keliya marka loo eego arrintan.",
+   "hyp": "aaga loo yaqaan skhangen zon si kastaba ahaate wuxu u shaqeeya xog sida wadan kale marka loo eego arintaan"
+  },
+  {
+   "sid": "1844",
+   "ref": "Dhinacyada Dayaxa waxaa lagu sameeyey dhagaxyo iyo boor/siigo. lakabka Dayaxaa waxaa loo yaqaanaa qeybta adag,",
+   "hyp": "dhinacyada dayax waxa looga sameeyay dhagax iyo iyo boor ama siigo lakabka dayax waxa lagu yaqaanaa qaybta adag"
+  },
+  {
+   "sid": "1696",
+   "ref": "Labada maado ayaa isu falceliyo iyagoo samaynaayo nooc cusbo ah oo joojin karo shaqaynta kilida, ayee cilmi baareyaasha jaamacada sheegeen.",
+   "hyp": "labada maada ayaa issuc falcelee iyagoo samaynaya no cosbo ah oo joojin kara shaqaynta kalida ayay cilmi baarista jaamacada sheegeen"
+  },
+  {
+   "sid": "1804",
+   "ref": "Machadka Caddaaladda iyo Dimuquraadiyada ee Haiti waxa u tixraacay cilmi baadhisyo madax bannaan oo soo jeedinaya in Ciidamada Nabad Ammaanka ee QM ay iyagoom ka war hayn keeneen cudurka.",
+   "hyp": "majadka cadaalada iyo dimokraadiyada ahayd waxa u te racay cilmi baadhisyo madax bannaan oo soo jedinayaa in ciidamada nabad amaanka ee qaramada madawway a iyo gom ka war ahayn keenan cudurka"
+  },
+  {
+   "sid": "1746",
+   "ref": "Dhirtu waxay cuntada ka samaysaa qoraxda iyadoo isticmaalaysa habka footosintasiska. Sidoo kale waxaa laga helaa hadh.",
+   "hyp": "dhirtu waxay cuntadu ka samaysaa qorraxda iyadoo istiimaalaysa habka fotocintska sidoo kale waxa laga helaa haq"
+  },
+  {
+   "sid": "1770",
+   "ref": "Tani waxay u muuqataa macquul sababtoo ah Dhulku uma muuqdo inuu socdo, miyuu u muuqdaa?",
+   "hyp": "tani waxay u muuqataa macquul sababto ah dhulku uma muuqdo inuu socdo miyu u muuqda"
+  },
+  {
+   "sid": "1810",
+   "ref": "Gudoomiyaha Kaliforniya Armold schwarzenegger ayaa saxeexay sharci ku saabsan biilka kaasi oo mamnuucaya iibinta amma kiraysiga muuqaal buuq dhalinkara ama giimamka ku shaqeeya murayadaha.",
+   "hyp": "gudoomyaha california armund swanger zinga ayaa saxeexa shaci ku saabsan biil kas kaas oo manuucay iibinta ama kareysiga muuqaal buuq dhalin kara ama gimanka ku shaqeeya murayadaha"
+  },
+  {
+   "sid": "1896",
+   "ref": "Jimnaastikada USA iyo USOC waxay leeyihiin hadaf isku mid ah - ka yeelidda isboortiga jimnaastikada, iyo kuwa kaleba, sida ugu macquulsan ee badbaada leh ee cayaartooydu ugu raaci karaan riyadooda jawi aamin ah, wanaagsan oo awood siin leh.",
+   "hyp": "jimnaastikada usa iyo yozok waxay leeyihiin xadaf isku mid ah ka yeelida sboortiga jimnaastikada iyo kuwa kalaba sida ugu macqulsan ee badbaada leh ee ciyaaltoyba ugu raaci karaan riyadooda jawi amin ah wanaagsan uo awoosiin leh"
+  },
+  {
+   "sid": "1879",
+   "ref": "Qofku wuxu keliya ka fekeri karaa waxa kiiboodhku noqon doono hadii wax cusubi soo baxo.",
+   "hyp": "qofka wuxuu kali uu ka fakiri karaa waxa kii boorku noqon doono haduu wax cusubi soo baxo"
+  },
+  {
+   "sid": "1977",
+   "ref": "Malxiisaduhu waxaa laga dhiga mid ilaa sadex rag qangaadh ah, iyago lagu daray sadex dumar o kale iyagana.",
+   "hyp": "marriysaduhu waxa laga dhigaa mid ilaa 3 rag kangada iyagoo lagu daray 3 dumar oo kale ayagana"
+  },
+  {
+   "sid": "1744",
+   "ref": "Tirada ugu yar ee Rossby, inta ugu yar ay xidiguhu la fal galaan marka loo eego magnetka ay soo muujiso.",
+   "hyp": "tirada ugu yar ee rossby inta ugu yar ay xidawuhu la fal galaan marka loo eego magnedka ay soo muujiso"
+  },
+  {
+   "sid": "1803",
+   "ref": "Qoyaanka gacmahaada ayaa falcelin ku samayn daboolaha dibadda, kuwaasoo dareen nooc kale aad ka dareemi ka dib na samayn nooc qolof.",
+   "hyp": "qoyaanka gacmaha ayaa falcelin ku samayn dawoolaha dibada kuwaasoo dare nooc kale oo aad dareemi kar dib u samaynta nooc a qolof"
+  },
+  {
+   "sid": "1706",
+   "ref": "Kaniisadooyin dhaqan oo badan ayaa ku qabsada Bariga Vigil habeenka sabtida ee isbuuca Easter-ka, ayadoo jameecadu aay saqda dhexe ay u dabaal dagayaan dib usoo saarka Ciise masiixi.",
+   "hyp": "kanisadooyin dhaqan oo badan ayaa ku qabsado bariga fijil haweenka sabtida ee isbuuca istarka iyadoo jaamacaddu ay shaqhda dhexe ay u dabaal degayaan dibutosaarka ciise masiixi"
+  },
+  {
+   "sid": "1944",
+   "ref": "Meelahaasi mararka qaar waa xeebo qoyseed buuq badan oo tiro badan dukaamo xeebta saaran leh. Dabaashu waa nabdoon tahay.",
+   "hyp": "nelahaasii maraka qaab waa xeebo qoyseed buuq badan cotiro badan dukaamo xeeb saaran leh dabaasha waana badoonta"
+  },
+  {
+   "sid": "2006",
+   "ref": "Curiyayaasha sida kaalshiyamta iyo botaasiyamta waxaa loo aqoonsan yahay bir. Dabcan, waxa sidoo kale jira biro kale sida qalinka iyo dahabka.",
+   "hyp": "curayayaasha sida kaliamata butasiamka waxa loo aqoonsan yahay bir dabca waxaa sidoo kala jira bir kale sida qalinka iyo dahabka"
+  },
+  {
+   "sid": "1983",
+   "ref": "Ereyga ilbaxnimada wuxuu ka soo jeeda erayga Latiniga ah ee sifilis micnahiisuna waa shacab, kaas oo la xiriiro Latiniga sifis, micnahiisuna yahay muwadin, iyo sifitas, micnahiisuna waa magalo ama maamul-magalo, taas oo sidoo kale marmarka qaar loo qeexo xajmiga bulshada.",
+   "hyp": "areega ilbaxnimada wuxuu ka soo jeedaay areega laatiinka ee sivilis macnihiisu waa shacab kaasoo la xirirho laatiiniga sivis macnihiisuna yahay muadin iyo sifitus macnihiisu waa magaalo ama maamul magaalo taasoo sidoo kale marmarka qaar loo qeexo xajmiga bulshada"
+  },
+  {
+   "sid": "1847",
+   "ref": "Waxaa salamay ku Xigeenka Resul Wasaaraha Singapore ee Wong Kan Seng iyo waxay ka wada hadleen ganacsiga iyo arimaha argagixisa Resal Wasaraha Singapore ee Lee Hsien Loong.",
+   "hyp": "waxaa salaamayn ku xogeen kara saluzaaraha singapuri wol kansing iyo waxa ka wada hadleen ganaacsiga ee arimaha argagaxisa resalusaaraha singapuri ee lhzinlong"
+  },
+  {
+   "sid": "1937",
+   "ref": "Si kasto ay ahaato, qorshayaasha waxaa lagu gudbiyey ugu dhawaan ilaa, 800,000 askarta Casanka/Gaduudka oo ka soo jeeda Midow Sofiyeetka ayaa galaay kana sameeyey Belarussian iyo Ukrainian jiida hore ka bacdi marka ay galeen gobolada bariga ee Poland rabshado heshiiska Riga Peace Treaty, heshiiska Soviet-Polish Non-Aggression Pact iyo kuwa kale dhaqama kale calami ah, mid labadaba gesood iyo mid dhinacyo badan.",
+   "hyp": "si kastoo ee ahato qorshayaasha waxa lagu gudbiyay uu dhawaan ilaa 800 askarta casaanka ama guduudka oo ka soo jeeda midowga sofiyeetka ayaa galee kana sameeyay balarusian ukrainian jeida hore ka bacda marka ay galeen gobolada barigae boland rabsho do isiiska riga pstrit ishiiska soviet bolish nanigretion pargt iyo kuwo kale dhaqamo kale caalami ah mid laba geesood iyo mid dhinacyo badan"
+  },
+  {
+   "sid": "1700",
+   "ref": "Waxay ka dhuuban tahay maria-ga hoostiisa waxay na ka balaaran tahay dhulka sare.",
+   "hyp": "waxay ka dhuuban tahay mariga hoostiisa waxayna ka ballaaran tahay dhulka sare"
+  },
+  {
+   "sid": "1924",
+   "ref": "Afar kamida baraf-simbirixleyaasha doonyaha lugta oo kamid ahaa kooxda haweenka ayaa ku guuldaraystay inay dhamaystiraan orodkooda, 45 kamida 117 ka wadarka guud ee baraf-simbirixleyaasha ku sugnaa Giant Slalom ayaa ku guuldaraystay inay kaalin ka galaan tartarka.",
+   "hyp": "afarka mida baraf simbirrexlayaasha doonyaha lugta oo kamidaha kooxda haweynka ayaa ku guul dareystay inay dhammaystiraan oradkooda 45 k mid 11 ka wadarka guud ee baraf simbirirexlayaasha ku sugnaa jan slalom ayaa ku guul dareystay inay kaalinka galaan tartanka"
+  },
+  {
+   "sid": "1865",
+   "ref": "Maraakiibta dalxiiska Saint Petersburg waxay leeyihiin waqti aad ku joogayso tuulada. Rakaabka markabka dalxiiska lagama rabo fiise (eeg shuruudaha)",
+   "hyp": "maraakiibta dalxiiska saint petersburg waxay leeyihiin wakhti aad ku joowayso tuulada markabka dalxiiska lagama rabo fiise dheeg shuruudaha"
+  }
+ ]
+}

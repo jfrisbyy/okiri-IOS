@@ -1,0 +1,193 @@
+{
+ "model": "mms-1b-all",
+ "language": "Oromo",
+ "adapter": "orm",
+ "fleurs": "om_et",
+ "n": 36,
+ "wer": 0.6469565217391304,
+ "cer": 0.17568517217146873,
+ "audio_seconds": 435.24,
+ "seconds": 145.18172669410706,
+ "rows": [
+  {
+   "sid": "1889",
+   "ref": "Wantichi baabura , konkolaataa fi meeshaalee geejjibaa biroo hedduu nuuf fideera.",
+   "hyp": "wantichi barbura qonqolataa fi meeshale geejiba biroo hinduu nuuf fideera"
+  },
+  {
+   "sid": "1909",
+   "ref": "Gartuuleen qaamaan walbira hin jirre akkuma gartuulee baratamoon gulantaa madaallii walfakkaataa irratti godhamu, garuu garaagarummaan muraasni jiru.",
+   "hyp": "galtulleen qamaana wal bira hin jirre akkuma gaatullee baratamoon gulaata maadaliilii walfakkaata irratti goddamuu garuu garagaruman mursanii jiru"
+  },
+  {
+   "sid": "1787",
+   "ref": "Maxxansi marsariitiirraa meeshaa ittin nama waliin hojachuu hawwataniidha, akkasumas akka barattootni barnootasaanii sirriitti babal’isuun karaa guyyaa mana barnoota duraanii caalaa baratan jajjabeessa.",
+   "hyp": "masansii marsaritinni meesha itti nama waliin hojjechu hawataniidiin akkasumaas akka barootinni barnoosatanii siritti balbaliisuu karaa guyyama barnoota duranni caalaan baratan jajjabeessa"
+  },
+  {
+   "sid": "1672",
+   "ref": "Akka Omiishni baayee ho’aa hin tanneef of eegannoo godhaa (akka shuntuuru kan godhuu, ykn haala hamma keessatti, dhiita’uu).",
+   "hyp": "akka hoomishni baayee ho'a in tanii f eegannoo goddaa ykaan hala hamma keessatti diyaata'u"
+  },
+  {
+   "sid": "1848",
+   "ref": "Boombiin konkolaata Waajjira Olaanaa Poolisii Gaaziyaanteeppii, Turkiitti kaleessa ganama dhuka’e poolisoota lama ajjeese, akkasumas namoota digdamaa caalan biroo madeesee.",
+   "hyp": "boombiin qonqolataawwaa jira olanaa boolisii gazitephiin turkitii kalessa ganama duka'e poolisootaa lama ajeesse akkasumaas namoota digdaman calanii biroo madeessa"
+  },
+  {
+   "sid": "1879",
+   "ref": "Namni tokko kiboordiin yeroo wantii haaraan dhufu maal akka ta’u ajaa’ibsiiffatuu qofa danda’a.",
+   "hyp": "namni tokko kibordini yeroo wanti haraana dhuufu mal akka ta'u aja ibsifa qofa danda’a"
+  },
+  {
+   "sid": "1700",
+   "ref": "Bakkee ol ka’aa diriiraa jalatti haphii, garreen jalatti immoo furdaadha.",
+   "hyp": "bake ol khaay diriir jaalatii haf gaareen jaalatii immoo furdaadha"
+  },
+  {
+   "sid": "1941",
+   "ref": "Warri wal fuudhan kunniin daa'ima isaaniitiif karoora guddifachaa filuu ni malu.",
+   "hyp": "warri walfuudhanii kunin daa'ima isaanitti fi karoora guddifacha filuu ni malu"
+  },
+  {
+   "sid": "2005",
+   "ref": "Garuu wantoota bayyeetu jira waa’ee simbirroota dayinosarii fakkatanii irratti.",
+   "hyp": "garuu wantoota ba'eetu jira waa'ee sinbiroota dayinosarii fakkaatanii irratti"
+  },
+  {
+   "sid": "1952",
+   "ref": "Namnii kamillee kan bakka latiitiyudii ol aanaatti konkolaachisuu danda’u yookan tabba ba’uu danda’u kan yaaduu qabu cabbii, baraado, yookan tempireecharaa qabaneessituu dha.",
+   "hyp": "namni qaamilee kan baqqaa latdud ol anaate qonqolaachisuu dandahu yokaani tababa'u dandahu kayyada'uu qabuu cabicha baradoo ykaani teempirechaare qabaneessitu dha'a"
+  },
+  {
+   "sid": "1957",
+   "ref": "Inni olola sana “siyaasa qaaqaafi sephaa” tiin akeekeera.",
+   "hyp": "inni olola sa siyaasa qaqqafi seefatiin akeekera"
+  },
+  {
+   "sid": "1887",
+   "ref": "Osuma mana yaalaa keessa hojjetuu Liggiin yeroo boqonnaa isaatti qorannoo humna ga’umsaan duraa gaggeessuu jalqabe.",
+   "hyp": "osummaman yaala keessatti hojjetuu liigii yeroo boqonnaan isatti qoraananoo humnaa gaasumnaa dura gagee'esuu jalqabe"
+  },
+  {
+   "sid": "1949",
+   "ref": "Jechi baag jedhu Intomolojistootaan akka maqaa seera qabeessa garee ilbiisota kanaatti fayyadamameera.",
+   "hyp": "jechii baag jedhu intomolojistoota akka maqaa seera qabees garri ibsoota kanatti fayya damameera"
+  },
+  {
+   "sid": "1964",
+   "ref": "Kofaballoon Dunlaap 25 har’as akka jiru beekaman koppii galmee dheeraa jiraatan isa hundarra tureedha. Koppiin inni jalqaba harkaan barreeffame hafee hin jiru.",
+   "hyp": "kofa baluun dulab 25 haasakka jiru beekamaa kopii galma'e diira jiraatan isaan hundara tureedha kophii inni jalqaba harkaan bareeffama hafe hin jiru"
+  },
+  {
+   "sid": "1880",
+   "ref": "Kanaaf, yeroo ba'etti irsaasichi hiriyaa gaarii namoota hedduu ture.",
+   "hyp": "kanaaf yeroo baayitee irsaasichii hirriyya gaarii namoota edhuu ture"
+  },
+  {
+   "sid": "1784",
+   "ref": "Giriinlaand kan isheen teesse bifa addatiini. Kaaba Sagasiti Eriik inni diimaan akka inni Ayiisland keessa ajjeeffamuuf baafame dubbatu, fi yeroo caaladhumaati garaa dhiyaati deeman, Giriinlandiin argatani Giriinland jechuun waaman.",
+   "hyp": "giriinlaand kan ishee teesse bifa addaate qaba 9tti eerikii inni deeman akka inni aayislaandi keessatti ajjeeffamuufi baafame dubbatu fi yeroo caldumatti gara dhiyaata deeman giriinlaand argatanii giriinlaand jechuu waamaan"
+  },
+  {
+   "sid": "1809",
+   "ref": "Maqaaniin dura haala gaariin kan barsiifaman karaa bakkatti qabuuf ture. Haa ta’u malee boodarra suuta suuta yoo sibiila bixxilmaa aayiranii irratti daballe karaan gahumsa garii akka qabaatu beekame.",
+   "hyp": "maqaanii dura ala gariin ka barsiifamaan qarabakkatti qabuu fi ture haa ta'u malee bodarii suta yoo sibiila bislimaa ayiran irratti dabalee karaan gamusa gaarii akka qabatu beekame"
+  },
+  {
+   "sid": "1898",
+   "ref": "\"Inni [Weels] jalqabarraa nuun sobe. Jalqaba, akka waan kun sababa seeraatiif turee ta’uudhaan. Lammaffaa, waan nu dhageeffataa ture nutti fakkeessuudhaan, hamma dandeettiin isaa haqamutti.\"",
+   "hyp": "inni jalqabara nuun sobee jalqabaan akka waan kun sababa seerati ture ta'uudan lamaffa wannu dhageeffama ture nuti fakeessuaa hamma dandeetti isa haqqamua"
+  },
+  {
+   "sid": "1994",
+   "ref": "Jechuu hin barbaachisu, yoo afaan Roomaa beekte, afaan Poorchugaal barachuuf sitti salphata.",
+   "hyp": "jechuu hin barbaachisu yoo afaan roomaa beekte afaan pocha goolii barachuuf sitti salphata"
+  },
+  {
+   "sid": "1740",
+   "ref": "Sagaleen piraamidii fi agarsiisni ifaa naannoo sanatti ijoolleedhaaf wantoota gammachiisan keessaa isa tokkoodha.",
+   "hyp": "sagaleen piramidii fi argasiisii ifaan naanoo sanatti ijooledafa wantoota gammachiisa keessa isaa tokkoodha"
+  },
+  {
+   "sid": "1871",
+   "ref": "Haala qillensaa Giddugala Bahaa keessatti, manni baay’ee barbaachisaa hinturre.",
+   "hyp": "alaa qilleensaa giddugala ba'aa keessatti manni baayyee barbaachisa hin ture"
+  },
+  {
+   "sid": "1899",
+   "ref": "Mohammed dhimmoota kan biyya lafaa garasitti jiraniitiin baay’ee harkifamee ture. Holqa maqaan isaa “Hiiraa” jedhamee beekamu, kan gaara “Nuur” (ifaa) irratti argamutti deddeebi’aa ture.",
+   "hyp": "mohamme dimoota kan biyya lafa garaasitii jiraanita bayee harkifaame ture holqa maqaan isaan hirra jidaame beekamuu kan garaa nuur irratti argamuti deedebe ture"
+  },
+  {
+   "sid": "1953",
+   "ref": "Inni dhumarratti gara Hospitaala Adeenbiruuk isa Kaambriij keessaatti jijjirame.",
+   "hyp": "inni dumarata gaara hospitaala adembiruki isaan kaambiriji keessatti jijjiirame"
+  },
+  {
+   "sid": "1799",
+   "ref": "Agarsiisa Roobii darbee, Kaarpanedon dorgommiiwwan dhuunfaa lamaa shaampiyoonaa sana irratti xumure.",
+   "hyp": "agarsiisaa robbi darbee qarbadoaa dogoomiwwan duunfaa lamma shaampiyoonaa saana irratti sumure"
+  },
+  {
+   "sid": "1755",
+   "ref": "Boombiin tokko waajjira jeneraala bulchaa alatti dhuka’e.",
+   "hyp": "boombin tokkoo wajira jenaraalii bulchaa allatti dukka'e"
+  },
+  {
+   "sid": "1925",
+   "ref": "Hojiin hojjatame caalaatti kan tiyooriiti, garuu sagantichi kan barreeffame qorannoo gaalaaksii Saagitaariyaas fakkeessuuf.",
+   "hyp": "hojiin hojjamate caalaalti kan itiyyoorti gaaruu saganchii kan baraaffame qoraanuu galkasi sagateersii fakkeessufu"
+  },
+  {
+   "sid": "1897",
+   "ref": "Karaa Kaabaa naannichi Sahelin daangeffamaa, fi karaa KIbbaa fi Dhihaa garbaa Atilaantikiin.",
+   "hyp": "karaan kaaba naannichi saaheliin dhageeffama fiqaraan kibaba fidaha garba atilaantiki"
+  },
+  {
+   "sid": "1707",
+   "ref": "Hawwattoota beekamoo Afrika Kibbaa keessaa isa tokkodha akkasumas akka alaabaa paarkii biyyoolessaa Afrikaa kibbaatti (SAANPaarkis) fudhatama.",
+   "hyp": "hawwantooti beekammoo afriqaa kibaa keessatti isaan tokkoodha akkasakkasumaas akka alaba bakki biyyoolessa afriikaa kibaatii saan paakis fudhatama"
+  },
+  {
+   "sid": "1876",
+   "ref": "Waajjirri hoggansa balaa hatattamaa Kaaba Mariyaanaas akka jedhanitti biyyicha keessatti miidhaan gabaafame hin turre.",
+   "hyp": "waajiroogansan balaan hatata0a kaaba maryansa akka jedhanitti biyyichaa keessatti midaanan gabaafame hin turre"
+  },
+  {
+   "sid": "1686",
+   "ref": "Kanarraa kan ka’e, rakkoo mo’achuudhaaf adeemsi dhaabbati tokko walitti dhufee hojjechuu, fedha maamilaa guutuuf gara adeemsa waan haaraa uumuu haarawatti geessuu danda’a.",
+   "hyp": "kanaarra ka'e rakkoo mo'achuudhaaf adeemsii dabatti tokko walitti dufe hojechu fedha maamila guutuuf gara adeemsa waan haraa uumuu arawwatti geessu danda'a"
+  },
+  {
+   "sid": "1920",
+   "ref": "Keessummoota miira gaarii keessa tursuufi iddoo sanatti isaan eeguuf, isaan yeroo baayyee nyaata addaa, dhugaatii fi affeerraa bashannanaa qabu.",
+   "hyp": "keessumoot miira gaarii keessa tursuu fi idoo sanaatti isaan eeguu isa yeroo baayyee nyaataa idhaa gudaafi fi afeera bashannana qabu"
+  },
+  {
+   "sid": "1838",
+   "ref": "Piraamiidiin Guddichi Giizaatti argamu hojiiwwan ajaayibsiisoo torban keessaa isa hanga har’aatti dhaabbatee jirudha.",
+   "hyp": "piramidi guddichii gizatti argamuu hojiiwwan ajaaibsoo torba keessa isa hangal haraatti dabate jiruudha"
+  },
+  {
+   "sid": "1802",
+   "ref": "Inteernetiin eleementi laman kan hangaa fi hariiroo waliini qaban wal qabsiise.",
+   "hyp": "intanetii elementi lamaan kan hanga fi hariiroo waliin qabata waliin qabsiise"
+  },
+  {
+   "sid": "1895",
+   "ref": "Akka beekumsi Giriikii gadi bu’een, warri Dhihaa hundeewwan falaasamaafi saayinsii Giriik irraa citanii of argan.",
+   "hyp": "akka beekumsi giriikii gadi bu'eni warri dhi'aa hundeewaanii falaasamaa fi saayansii giriikii irraachitanii of argan"
+  },
+  {
+   "sid": "1906",
+   "ref": "“Kun nagaan turaa ta’uuf hinjiru. Kun boqonnaa tokko cufuu fi kan biraa haaraa banuu dha.”",
+   "hyp": "kun naga tura ta'uufu hin jiru kun boqonnaa tokko cufuu fi kan birra hara baanudha"
+  },
+  {
+   "sid": "1828",
+   "ref": "Barbaachi interneetaa 'koorsii naannoo dhibaa/rakkisaa”’f godhamu teessoo kaampaanii naannoo jiru agarsiisuu mala.",
+   "hyp": "barbaachiti iarneetaa korsii naannoo dhiba rakkisaaf goddaamuu teessoo kaampaanii naannoo jiruu argasiisuuf mala"
+  }
+ ]
+}

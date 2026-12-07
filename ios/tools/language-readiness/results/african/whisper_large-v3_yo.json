@@ -1,0 +1,212 @@
+{
+ "model": "whisper-large-v3",
+ "language": "Yoruba",
+ "whisper_code": "yo",
+ "fleurs": "yo_ng",
+ "n": 40,
+ "wer": 0.9885260370697264,
+ "cer": 0.4912032355915066,
+ "seconds": 533.5772111415863,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Dr. Malar Balasubramanian, ẹni ọdún mọ́kàndínlọ́gbọ̀n ní wọ́n rí ní Blue Ash, Ohio, agbègbè tó dàbí máìlì márùndínlógún sí àríwá Cincinnati, tó sùn sí ẹ̀gbẹ́ ojú ọ̀nà nínú aṣọ T-shirt àti àwọ̀tẹ́lẹ̀ nípò tó sàfihàn pé ó ń lo òògùn.",
+   "hyp": "Dr. Mala Balasubramania e ni Odumokon di Logon ni wanreni Blue Ash Ohio agwe weto dabi maile maru di Logon si ariwa asisinati. Tosun si e gwe ujono nino asho tishet ati awotele e nipo to safi nio kwe un Logon."
+  },
+  {
+   "sid": "1931",
+   "ref": "Ìgbọ́jàlọ ló ma ń lo ìpèsè náà dáadáá, pẹ̀lú pleasure craft, àti ìrín àjò tó ní détà àti ohùn.",
+   "hyp": "I gboja lo luman lo i kwe se nan e dada be lo o Pleasure Craft ati ene ajo, toni dita ati ong."
+  },
+  {
+   "sid": "1889",
+   "ref": "Ó ti mún ọkọ̀ ojú irin, ọkọ̀ ilẹ̀ àtàwọn ohun èlò ìrìnnà míràn wá.",
+   "hyp": "O timu oko ujune oko ile ata wan o ilo mena wa."
+  },
+  {
+   "sid": "1836",
+   "ref": "Àwọn èyàn ti mọ̀ nípa àwọn kemika pepe bí wúrà, fàdákà àti kọ́pa àtijọ́, torípé a lè rí wọn ní ìṣẹ̀dá ní ipò àdáyéba wọn, kò dẹ̀ le jù láti wú wọn jáda láti inú ilẹ̀ pẹ̀lú irinṣẹ́ àtilẹ̀bá.",
+   "hyp": "Awo inyoti moni pa awo kemika, pwe pwe bi i wura fadaka ati kopa ati jo, tori pwe aleri woni, ishe dani ipo adayiba, ayi adayiba wakode li, ju lati wu, wajad, jata, lati nu i le kwe lu, ini she ati le ba."
+  },
+  {
+   "sid": "1913",
+   "ref": "Kikun ekun ko dabi ti kinikun to kun, sugbon o dabi gbolohun aso, oro onigbe.",
+   "hyp": "Ki kon e kon kodabi ti kene on, to kon suban odabi bolo un aso oro unigbe."
+  },
+  {
+   "sid": "1791",
+   "ref": "Máṣe bá ojú òpó náà jẹ́ nípa ṣíṣà mí si tàbí àwòrán tó wà ní ogiri.",
+   "hyp": "Masiba ojokbo nanjeni pa sisa misi tabi awo nan to wani ogiri."
+  },
+  {
+   "sid": "1909",
+   "ref": "Àwọn ẹgbẹ́ àfojúrí ní a gbé papọ̀ bí ẹgbẹ́ tí a kan ní ìgbàgba nínú rẹ̀, ṣùgbọ́n ìyàtọ̀ díẹ̀ wà nínú rẹ̀.",
+   "hyp": "Awa ekbe afu juri ni, akbe pakpo, bi ekbe, ti akani, i bagbo ni nure shuban e yato dje wa ni nure."
+  },
+  {
+   "sid": "1787",
+   "ref": "Búlọ́gìn jẹ́ ohun èlò tó ń ṣe ìwúrí fún àjọṣepọ̀, tí ó sì ń ṣe ìrànwọ́ fún àwọn akẹ́kọ̀ọ́ láti mú ìmọ̀ ẹ̀kọ́ kọjá ilé ẹ̀kọ́.",
+   "hyp": "Pula binje unwe loto she i wuli fun a joshi po. Tio sin she ino wafun a wake kolatimu imo eko koja inle eko."
+  },
+  {
+   "sid": "1672",
+   "ref": "Sọ́ra kí o ma se jẹ́kí aṣọ náà gbóná jù, (èyi tó lè fa ìsúnkì tàbí kó jó tó bá ti pọ̀jù).",
+   "hyp": "Sora, ki oma ba jeki aso nan gona ju, e yi tio le fai suki, tabi ki ojo, tio bati oju."
+  },
+  {
+   "sid": "1940",
+   "ref": "Láì fi nkankan sílẹ̀, kò yẹ kó jẹ́ ìyàlénu tí àwọn babanla wa wá èsì fún “ìṣòro ounje ìdàgbàsókè” lọ́nà tó fẹ́ jọ bíi ti àwọn ọ̀bọ sàfánà ṣe n ṣe tiwọn.",
+   "hyp": "La ifi in kakasi le, kuyeko jayi alenu ti awan ba ban la wa wa isi fun isuru on jayi dagba soke, lana tofe jobi ti awan obo safana asense ti wan."
+  },
+  {
+   "sid": "1848",
+   "ref": "Àdó olóró tí wọ́n so mọ ọkọ̀ tí wọ́n wa lọ sí àgọ́ àwọn ọlọ́pàá ní Gaziantep, lórílẹ̀èdèTurkey, láàárọ̀ àná pa ọlọ́pàá méjì, tí ó sì ṣe àwọn tó tó ogún léṣe.",
+   "hyp": "A tu luru ti wan sumo oko ti wan walo siya guwa wan olokba ni. Ganzi ate dorine di toki. La ro anokba olokba meji. Tio si shiwa wan tu oguli shi."
+  },
+  {
+   "sid": "1980",
+   "ref": "Ó seniláànú wípé, kíkọ nípa lílọ bíbọ̀ ọkọ̀ nira nítori ìhùwàsí awakọ̀ kò se é sọ sílẹ̀ pẹ̀lú ìdájú ìdá ọgọ́rùn ún.",
+   "hyp": "Ushe nila anu ipe, kiko nipa lilo bibo, oko nila nitori yo wasia wako, kushi esot sile kwe du, ita ju, ita ogoro."
+  },
+  {
+   "sid": "1815",
+   "ref": "Bọ́ọ̀mù ṣiṣẹ́ lóri pé ó gba agbára láti jẹ́ kó wà paps pẹ̀lú nucleus àti ọ̀pọ̀lọpọ̀ protons àti neutrons.",
+   "hyp": "ਸੀਸੇਸੇਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋਸੋ�"
+  },
+  {
+   "sid": "1939",
+   "ref": "Síwáájú si lẹ́yìn ìsọ̀tẹ̀ náà àyè láti sisé si´ sílè fún gbogbo àwọn òlùbèwò okùnrin èyí tó fi àyè gba àwọn to ní ìtalára àti pẹgẹdẹ́ jùlọ láti sẹ àsèyor.",
+   "hyp": "Siwa ju si, lenye sote na, a ye lati si se si si le fungu go a wo ulibe wo wakuni, e ito fi a ye gba a wo toni ita lara ati pe gede julo, lati se ati yori."
+  },
+  {
+   "sid": "1681",
+   "ref": "Kò dá nìkan wà, ìṣèdánwò, ṣíṣe ìdánwó jẹ́ ìdárawò tí a lò láti pa ìkan tàbí méjì rk nínu àwọn àlàyé ìdáwọ́lé, nípa bibèrè ìbéèrè,ṣíṣe àwọn àkíyèsí tún ṣe ìtọ́sọ́nà ìwádìí.",
+   "hyp": "Koda nikawa, nishi itanwo, shishi itanwo je, itarawo, tia lulati pa, ikantabi meji nino awo alayi, itawole, nikwapi beri beri, shishi awo akiyesi, tunshi itosono iwadi."
+  },
+  {
+   "sid": "1743",
+   "ref": "Ọ̀pọ̀lọpọ̀ àwọn ìtunmọ̀ ìpinu ìmọ̀ ẹ̀rọ pín àbá méjì, pé ìdágbàsóké ìms ẹ̀rọ fún rarẹ̀ fàyègba ọ̀nà tó jù àṣà àti òṣèlù lọ, ìms ẹ̀rọ nà ní “ipa” lóri àwùjọ tí a jogúnbá, jú àwùjọ ìlóniníyè lọ.",
+   "hyp": "Okpo loko awan ituma ipeno ima ero pun abamejipe idagba soke ima ero fun rade fa igba ona tojo asa ati o selulo ima erone ipa lori A ujo ti a jogumba ju a ujo ilo nile ilo."
+  },
+  {
+   "sid": "1733",
+   "ref": "Ọ̀kan lára àwọn àlàkalẹ̀ méjìdínlọ́gọ́rin ni wípé wọ́n gbọ́dọ̀ gbé ìgbésẹ̀ ìlànà òsèlú kó tó di òpin odún yìí láti le gba ibodè Iraq tako ìdásí tó le, àti sísàtúngbékalẹ̀ àjọsepọ̀ tó dánmọ́rán pẹ̀láwọn alájọgbé.",
+   "hyp": "Okonlara anwa alakane meji dinlogoni niwebe wan podokbe ibe se ilana okshedu koto di okunyodunji latin iba ibu de Irak tako sine idasi tuli ati shisha tunbe kane ajo shipo tu ndonwono wela anwa ala jogwe."
+  },
+  {
+   "sid": "1956",
+   "ref": "Lílo ọkọ̀ ojú omi láti kó ọjà ni ọ̀nà tí ò sì dára jùlọ láti ko ènìyàn tàbí ẹrù tí ó pọ̀ kọjá ní orí òku.",
+   "hyp": "Li lo o koujoumi la tiku o janionu, tiosi darajilu la tiku ini o tabi yeru, tiu kou koujani pori oku."
+  },
+  {
+   "sid": "1739",
+   "ref": "Ìsinmi lórí ọ̀kan lára àwọn òkè àríwá Mecca, ihò àpáta náà ni a yàsọ́tọ̀ sí ìyókù lágbàáyé.",
+   "hyp": "I similuri okonlana amu oke ariwa meka iwa pata noni a yasotosi i yoku laba i."
+  },
+  {
+   "sid": "1817",
+   "ref": "Agbegbe Sengeni, sugbon o n sise bii ilu oto ni owo yi.",
+   "hyp": "Akbebe Sengeni, sukban on sisebi iluato ni awoyi."
+  },
+  {
+   "sid": "1844",
+   "ref": "Àpáta àti eruku ni wọ́n fi se pẹpẹ òṣùpá. Ìpele ìta òṣùpá ni wọ́n ń pè ní èèpa.",
+   "hyp": "A pata ati i ruku ni wafin shi kwe kwe ushukwa. I kwili ita ushupani wan kweni, i paha."
+  },
+  {
+   "sid": "1696",
+   "ref": "Àwọn ìsopọ̀ méjì náà siṣẹ́pọ̀ pẹ̀lú ara wọn láti di àwọn kìrísítà tí ó lè dí iṣẹ́ kídìnrín lọ́wọ́ gẹ́gẹ́ bí àwọn olùsàyẹ̀wò ilẹ́ẹ̀kọ́ fásitì ti wí.",
+   "hyp": "A wan yusok po meji nan si sekpo beliwa ra wan, la ti di a wan kiri sita ti o le di i she e kidin e logo, ge gebi a wan o lu saye wo i le e ko fasiti ti wi."
+  },
+  {
+   "sid": "1804",
+   "ref": "Ilẹ́-ẹ̀kọ́ fún òdodo àti ìjọba tiwantiwan ti Haiti ti tọ́ka sí àwọn ìwádìí olómìnira tí ó dá àbá pẹ́ ikọ́ ọmọ ogun ti Nepal fún àlàáfíà ní UN pẹ̀lú àìmọ̀ kó àrùn náà wọ Haiti.",
+   "hyp": "I le eko, fun ududu ati i joba ati wan tiwa ati Haiti iti tok kasi ya mwen i wadi olu minera ti obda bakbe i ko mogon ti Nepal fun alafia ni UN. Belu wa ema, ko anonan wo Haiti."
+  },
+  {
+   "sid": "1746",
+   "ref": "Fotosintesisi ni ọ̀nà tí àwọn ewé ma n gbà gi ṣe ounje wọn láti orun. Wọ́n dẹ̀ ma n pèsè àbò.",
+   "hyp": "Fotosintesisi niyonoti anwe wiman bagi she unjewo latiyo unwande man kwe si abu."
+  },
+  {
+   "sid": "1770",
+   "ref": "Ẹ̀yí mú ọpọlọ wá, torí wípé kò dà bí ẹni wípé pé ayé ń yí, àbí ó dàábẹ̀?",
+   "hyp": "E imu o konowa, tori uwe kodabe ene uwe pe ajenji abiodabe."
+  },
+  {
+   "sid": "1810",
+   "ref": "Gomina Kalifonia Arnold Schwarzenegger fowosi ofin titun ti o pa leewo lati ya tabi ta ere fidio to ni ijakadi, si awon omo kekere..",
+   "hyp": "Gominor, California, alot, swazeniga, fawosi ofintitun, tiyok pale wo lati ya tabita, ire video toni i jaka di si, amwo mwake kire."
+  },
+  {
+   "sid": "1896",
+   "ref": "Àwọn Asángun ilẹ̀ USA ati USOC ní àfojúsùn kanáà — èyí tó mún kí ààbò eré ìdárayá ìsangun àtawọn míran wà fáwọn eléréje láti le ma siṣẹ́ tọ àlá wọn ní àyíká tó láàbò, tó dára tó sì seégbé.",
+   "hyp": "A wan asangun i le USC ati USOC ni afojusun kena, i jitomu ki a bu ire i daraya isangun ata wan miwna wa fa wan ilire i je lati lima asiseto ala wan, ni a i ka to labu, to dara, to sisihigbi."
+  },
+  {
+   "sid": "1879",
+   "ref": "Èèyàn a kàn máa rokàn pé kí ni yóò gbẹ̀yìn dùrù nígbàtí kò bá si nǹkan kan.",
+   "hyp": "E nya kama rukampe ki ni yo bwenye duru ningu ati kubwa sin kakam."
+  },
+  {
+   "sid": "1977",
+   "ref": "Àkójọpọ̀ kínìú jẹ́ akọ métà, pẹ̀lú ọgbọ̀n abo àti àwọn ọmọ wọn.",
+   "hyp": "Ako jokbo kini unje ako meta, belu ogmabo ati awo manwa."
+  },
+  {
+   "sid": "1744",
+   "ref": "Bí nọ́ḿbà Rossby bá se kéré tó, bẹ́ẹ̀ náà ni iye ìràwọ̀ kò se ní lágbára sí ní ìtọ́ka sí ìdápadà sẹ́yìn agbérin.",
+   "hyp": "Bi nom barus bi basi kiritu, bene ni ye rawo kusi ni lagba rasi ni ito kasi idak pada sengi akbir ni."
+  },
+  {
+   "sid": "1803",
+   "ref": "Ọ̀rinrin ọwọ́ rẹ yíò dáhùn kíákíá sì ìpele tó wà níta, èyí tí yíò rí bákan tàbí se àkójọ ìkaraun.",
+   "hyp": "Orin re, owore, yo dan kia kia si peleti owa ne ta ejiti yo yori bakan tabise akujo ikaron."
+  },
+  {
+   "sid": "1706",
+   "ref": "Ọ̀pọ̀lọpọ̀ ṣọ́ọ̀ọì ni wọn má a ń ṣe ìṣọ́-òru ọdún àjíǹde ni alẹ́ ọjọ́ Àbámẹ̀ta òpin ọ̀sẹ̀ àjíǹde. Ní ọ̀gànjọ́ òru, àwọn ọmọ ìjọ a má a fò fún ayọ̀ nítorí àjíǹde Krístì.",
+   "hyp": "Okbo lakbo sosi, ni waman se iso uru odwa jinde ni ale ojwa ba meta okmi ose ajinde, ni ogojo uru awo mwen ijwa ma fufu ayo neto di ajinde kristi."
+  },
+  {
+   "sid": "1944",
+   "ref": "Awon etiosa yi je ti elebi ti ere maa n po si nigba miin, won ni orisirisi oja ni eti oda. Omi wiwe o lewu.",
+   "hyp": "Awa e ti osayi je ti elebi ti erere ma unpo si niba mi, wani orisi risi oja ni ebiti oda omi uwe ulewu."
+  },
+  {
+   "sid": "2006",
+   "ref": "Awọn ohun elo bii kasiọmu ati potasiọmu jẹ gẹgẹ bi irin, bẹẹ ni irin bii wura ati fadaka naa wa.",
+   "hyp": "Awan, onwe lobi, kasyomu ati potasyomu, jegegebirin, benirin, biwura ati fadaka nanwa."
+  },
+  {
+   "sid": "1983",
+   "ref": "Ọ̀rọ̀ tí à ń pè ní ọ̀làjú wá látí inú èdè ìlú Latin, èyí tó túmọ̀ sí ọ̀làjú ilẹ̀ Latin, civitas túmọ̀ sí ìlú tàbí ìpínlẹp àti pé wọ́n tún fi í se àlàyé bí àwùjọ se tóbi tó.",
+   "hyp": "Oroti ampe ni o laju wa latinu e de latin. E iti o tumasi o laju i de latin sivita tumasi ilu tabi i kwenle ati kwe wan tumafin se alayebi a ujo se to bito."
+  },
+  {
+   "sid": "1847",
+   "ref": "Igbákejì Olórí Singapo Wongi Kani Sengi ló kíi o dẹ̀ sọ̀rọ̀ ní ba isòwò àti ọ̀rọ̀ ìhàlẹ̀ pẹ̀lú Olórí Singapo Lee Hsien Loongi.",
+   "hyp": "Iba keji uluri Singapo wangika ni sengi lo kiyo de soroni ba yisowo ati ore hale meru uluri Singapoli sien lungi."
+  },
+  {
+   "sid": "1937",
+   "ref": "Amóò, àwọn ètò wọ̀nyí kúròláṣà mọ́jú nígbàtí bíi ajagun 800,000 láti Egbe Ajagun Pupa tì Ìgbìmọ̀ Sofieti wọlé, wọ́n díbọ́n Belarusi àti Yukireni léhin tí wọ́n ṣẹ́gun apá ila òórùn Polandi, ní ìlòdì sí Àdéhùn Àláfíà Riga, Àdéhùn Má-Jàkadì Sofieti-Polandi, pẹ̀lú gbogbo àwọn Àdéhùn ìlúsílù, àti t’oníìlú méjì ati t’oníìlú púpọ̀ si.",
+   "hyp": "Ama, anwen eto wan yi kuro lasa, moju nigba ti bi ajagun 800,000, la ti ege ajagun kupa ti i bima Sofieti. Wole, wan jiban Belarusi ati yi kureni lenyi, ti wan segun apayi la ho oron Polandi. Ni ilo di si ade un alafi a riga, ade un ma jakadi, sofieti polandi, welu bugu awan ade un ilesulu ati tonilu meji, ati tonilu kupo si."
+  },
+  {
+   "sid": "1700",
+   "ref": "Ó tínrín lábé òsùpá lójú òfuruufú o si nípọn lábé ní àwọn èbá óké ipó òsùpá.",
+   "hyp": "O tin re la be o shupa, lo jo u fulufu o si ni kwa la be ni anwa i ba o ki i po o shupa."
+  },
+  {
+   "sid": "1924",
+   "ref": "Àwọn afòlókè mẹ́rin nínú ẹgbẹ́ àwọn obìnrin kùnà láti parí àwọn iṣẹ́ wọn, àti márùndínláàdọ́ta nínú mẹ́tàdínlọ́gọ́fà àwọn olùfò nínú ikọ̀ Giant Slalom ló kùnà láti rípò nínú ìdíje.",
+   "hyp": "Awan afo loke meri nino ekbe awan obi rin kuna lati kpari awan ishe awan. A ti maru din la adota nino meta din logofa awan olufo. Nino iko Giant Slalom. Lo kuna lati rikbo, nino i DJ."
+  },
+  {
+   "sid": "1865",
+   "ref": "Lára ìrìnkiri Petersburg ni mímọ́ fi àkókó kún ìlú. Àwọn èrò Cruise ni ìyọ̀ǹda àlàkalẹ̀ ìwé ìrìnnà (yẹ̀ẹ́wò).",
+   "hyp": "La ra e re kiri pita zvogi ni mi mwafi akoko kumwilu. Awa e rukruz mi in yoda alakale iwe e rino. Ye u."
+  }
+ ]
+}

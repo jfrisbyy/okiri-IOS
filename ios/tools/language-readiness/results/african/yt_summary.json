@@ -1,0 +1,902 @@
+{
+ "Swahili": {
+  "queries": {
+   "habari za leo kiswahili": {
+    "all": 1846893,
+    "cc": 828
+   },
+   "hadithi kwa kiswahili": {
+    "all": 1444100,
+    "cc": 1507
+   },
+   "jifunze kiswahili": {
+    "all": 374985,
+    "cc": 696
+   },
+   "vichekesho kiswahili": {
+    "all": 753692,
+    "cc": 285
+   },
+   "tamthilia kiswahili": {
+    "all": 1263084,
+    "cc": 500
+   }
+  },
+  "median_est": 1263084,
+  "cc_share": 0.0007,
+  "unique_videos": 83,
+  "channels": 44,
+  "median_views": 324002,
+  "cc_badged": 0
+ },
+ "Yoruba": {
+  "queries": {
+   "iroyin Yoruba loni": {
+    "all": 1042,
+    "cc": 1
+   },
+   "itan Yoruba": {
+    "all": 136174,
+    "cc": 646
+   },
+   "kọ Yoruba": {
+    "all": 7371,
+    "cc": 75
+   },
+   "Yoruba comedy skit": {
+    "all": 3616588,
+    "cc": 52206
+   },
+   "Yoruba drama": {
+    "all": 3671670,
+    "cc": 7195
+   }
+  },
+  "median_est": 136174,
+  "cc_share": 0.0081,
+  "unique_videos": 90,
+  "channels": 51,
+  "median_views": 4151,
+  "cc_badged": 0
+ },
+ "Hausa": {
+  "queries": {
+   "labaran hausa na yau": {
+    "all": 366655,
+    "cc": 167
+   },
+   "labarin hausa": {
+    "all": 555702,
+    "cc": 978
+   },
+   "koyon hausa": {
+    "all": 56471,
+    "cc": 185
+   },
+   "barkwanci hausa": {
+    "all": 24977,
+    "cc": 60
+   },
+   "shirin fim hausa": {
+    "all": 199181,
+    "cc": 3586
+   }
+  },
+  "median_est": 199181,
+  "cc_share": 0.0041,
+  "unique_videos": 67,
+  "channels": 28,
+  "median_views": 5389,
+  "cc_badged": 0
+ },
+ "Igbo": {
+  "queries": {
+   "akụkọ Igbo ụbọchị a": {
+    "all": 2541,
+    "cc": 530
+   },
+   "akụkọ ifo Igbo": {
+    "all": 1029,
+    "cc": 33
+   },
+   "ịmụ asụsụ Igbo": {
+    "all": 427,
+    "cc": 13
+   },
+   "Igbo comedy skit": {
+    "all": 1800514,
+    "cc": 2160
+   },
+   "Igbo drama": {
+    "all": 1977832,
+    "cc": 8030
+   }
+  },
+  "median_est": 2541,
+  "cc_share": 0.0028,
+  "unique_videos": 75,
+  "channels": 53,
+  "median_views": 7425,
+  "cc_badged": 1
+ },
+ "Zulu": {
+  "queries": {
+   "izindaba zesiZulu": {
+    "all": 27356,
+    "cc": 234
+   },
+   "indaba yesiZulu": {
+    "all": 816,
+    "cc": 16
+   },
+   "funda isiZulu": {
+    "all": 2640,
+    "cc": 1228
+   },
+   "amahlaya esiZulu": {
+    "all": 1404,
+    "cc": 2
+   },
+   "isiZulu drama": {
+    "all": 161548,
+    "cc": 739
+   }
+  },
+  "median_est": 2640,
+  "cc_share": 0.0115,
+  "unique_videos": 88,
+  "channels": 54,
+  "median_views": 72744,
+  "cc_badged": 1
+ },
+ "Xhosa": {
+  "queries": {
+   "iindaba zesiXhosa": {
+    "all": 22717,
+    "cc": 158
+   },
+   "ibali lesiXhosa": {
+    "all": 774,
+    "cc": 6
+   },
+   "funda isiXhosa": {
+    "all": 1951,
+    "cc": 84
+   },
+   "amahlaya esiXhosa": {
+    "all": 485,
+    "cc": 0
+   },
+   "isiXhosa drama": {
+    "all": 534976,
+    "cc": 803
+   }
+  },
+  "median_est": 1951,
+  "cc_share": 0.0019,
+  "unique_videos": 66,
+  "channels": 37,
+  "median_views": 58717,
+  "cc_badged": 1
+ },
+ "Somali": {
+  "queries": {
+   "wararka maanta af soomaali": {
+    "all": 144749,
+    "cc": 206
+   },
+   "sheeko af soomaali": {
+    "all": 568359,
+    "cc": 289
+   },
+   "baro af soomaali": {
+    "all": 189156,
+    "cc": 651
+   },
+   "majaajilo soomaali": {
+    "all": 37470,
+    "cc": 32
+   },
+   "riwaayad soomaali": {
+    "all": 151879,
+    "cc": 135
+   }
+  },
+  "median_est": 151879,
+  "cc_share": 0.0012,
+  "unique_videos": 76,
+  "channels": 39,
+  "median_views": 156508,
+  "cc_badged": 2
+ },
+ "Wolof": {
+  "queries": {
+   "xibaar yi wolof": {
+    "all": 252603,
+    "cc": 14245
+   },
+   "léeb wolof": {
+    "all": 15580,
+    "cc": 45
+   },
+   "jàng wolof": {
+    "all": 50916,
+    "cc": 354
+   },
+   "wolof sketch": {
+    "all": 797073,
+    "cc": 523
+   },
+   "wolof série": {
+    "all": 1089721,
+    "cc": 771103
+   }
+  },
+  "median_est": 252603,
+  "cc_share": 0.3564,
+  "unique_videos": 76,
+  "channels": 38,
+  "median_views": 28845,
+  "cc_badged": 1
+ },
+ "Lingala": {
+  "queries": {
+   "nsango na lingala": {
+    "all": 635573,
+    "cc": 121
+   },
+   "lisolo na lingala": {
+    "all": 154485,
+    "cc": 121
+   },
+   "koyekola lingala": {
+    "all": 2245,
+    "cc": 21
+   },
+   "lingala comedie": {
+    "all": 702899,
+    "cc": 395
+   },
+   "theatre congolais na lingala": {
+    "all": 571135,
+    "cc": 99
+   }
+  },
+  "median_est": 571135,
+  "cc_share": 0.0004,
+  "unique_videos": 68,
+  "channels": 36,
+  "median_views": 19432,
+  "cc_badged": 2
+ },
+ "Luganda": {
+  "queries": {
+   "amawulire luganda": {
+    "all": 91685,
+    "cc": 216
+   },
+   "emboozi luganda": {
+    "all": 78855,
+    "cc": 59
+   },
+   "yiga luganda": {
+    "all": 327086,
+    "cc": 218
+   },
+   "luganda comedy": {
+    "all": 660530,
+    "cc": 484122
+   },
+   "luganda drama": {
+    "all": 660718,
+    "cc": 660376
+   }
+  },
+  "median_est": 327086,
+  "cc_share": 0.6295,
+  "unique_videos": 88,
+  "channels": 50,
+  "median_views": 8129,
+  "cc_badged": 1
+ },
+ "Nyanja": {
+  "queries": {
+   "nkhani chichewa": {
+    "all": 26865,
+    "cc": 232
+   },
+   "nkhani zachikale chichewa": {
+    "all": 489,
+    "cc": 0
+   },
+   "phunzira chichewa": {
+    "all": 451,
+    "cc": 0
+   },
+   "chichewa comedy": {
+    "all": 145872,
+    "cc": 1039
+   },
+   "chichewa drama": {
+    "all": 145729,
+    "cc": 30576
+   }
+  },
+  "median_est": 26865,
+  "cc_share": 0.0997,
+  "unique_videos": 69,
+  "channels": 42,
+  "median_views": 8869,
+  "cc_badged": 2
+ },
+ "Shona": {
+  "queries": {
+   "nhau chiShona": {
+    "all": 613,
+    "cc": 4
+   },
+   "ngano chiShona": {
+    "all": 1213,
+    "cc": 45
+   },
+   "dzidza chiShona": {
+    "all": 608,
+    "cc": 1
+   },
+   "chiShona comedy": {
+    "all": 14715,
+    "cc": 61
+   },
+   "chiShona drama": {
+    "all": 3877,
+    "cc": 80
+   }
+  },
+  "median_est": 1213,
+  "cc_share": 0.0091,
+  "unique_videos": 72,
+  "channels": 50,
+  "median_views": 11431,
+  "cc_badged": 1
+ },
+ "Northern Sotho": {
+  "queries": {
+   "ditaba Sepedi": {
+    "all": 27422,
+    "cc": 37
+   },
+   "dikanegelo Sepedi": {
+    "all": 459,
+    "cc": 10
+   },
+   "ithute Sepedi": {
+    "all": 1325,
+    "cc": 18
+   },
+   "Sepedi comedy": {
+    "all": 68110,
+    "cc": 141
+   },
+   "Sepedi drama": {
+    "all": 67876,
+    "cc": 399
+   }
+  },
+  "median_est": 27422,
+  "cc_share": 0.0037,
+  "unique_videos": 83,
+  "channels": 48,
+  "median_views": 19638,
+  "cc_badged": 2
+ },
+ "Oromo": {
+  "queries": {
+   "oduu afaan oromoo": {
+    "all": 240662,
+    "cc": 843
+   },
+   "seenaa afaan oromoo": {
+    "all": 182941,
+    "cc": 1008
+   },
+   "afaan oromoo barachuu": {
+    "all": 9033,
+    "cc": 220
+   },
+   "afaan oromoo comedy": {
+    "all": 553573,
+    "cc": 886
+   },
+   "diraamaa afaan oromoo": {
+    "all": 64856,
+    "cc": 338
+   }
+  },
+  "median_est": 182941,
+  "cc_share": 0.0031,
+  "unique_videos": 78,
+  "channels": 52,
+  "median_views": 26813,
+  "cc_badged": 0
+ },
+ "Fula": {
+  "queries": {
+   "labaaru fulfulde": {
+    "all": 0,
+    "cc": 0
+   },
+   "taaniraade fulfulde": {
+    "all": 436,
+    "cc": 0
+   },
+   "learn fulfulde": {
+    "all": 7676,
+    "cc": 81
+   },
+   "fulfulde comedy": {
+    "all": 22953,
+    "cc": 42
+   },
+   "pulaar sénégal": {
+    "all": 255944,
+    "cc": 1225
+   }
+  },
+  "median_est": 7676,
+  "cc_share": 0.0047,
+  "unique_videos": 35,
+  "channels": 29,
+  "median_views": 3009,
+  "cc_badged": 0
+ },
+ "Kamba": {
+  "queries": {
+   "kikamba news": {
+    "all": 28360,
+    "cc": 41
+   },
+   "kikamba stories": {
+    "all": 822168,
+    "cc": 4041
+   },
+   "learn kikamba": {
+    "all": 821933,
+    "cc": 824
+   },
+   "kikamba comedy": {
+    "all": 821955,
+    "cc": 914
+   },
+   "kikamba drama": {
+    "all": 822011,
+    "cc": 644
+   }
+  },
+  "median_est": 821955,
+  "cc_share": 0.0019,
+  "unique_videos": 76,
+  "channels": 57,
+  "median_views": 8486,
+  "cc_badged": 2
+ },
+ "Luo": {
+  "queries": {
+   "dholuo news": {
+    "all": 27835,
+    "cc": 60
+   },
+   "dholuo stories": {
+    "all": 30911,
+    "cc": 87
+   },
+   "puonj dholuo": {
+    "all": 716,
+    "cc": 0
+   },
+   "dholuo comedy": {
+    "all": 22103,
+    "cc": 29
+   },
+   "dholuo drama": {
+    "all": 4278,
+    "cc": 42
+   }
+  },
+  "median_est": 22103,
+  "cc_share": 0.0025,
+  "unique_videos": 71,
+  "channels": 52,
+  "median_views": 3190,
+  "cc_badged": 1
+ },
+ "Umbundu": {
+  "queries": {
+   "umbundu notícias": {
+    "all": 3988,
+    "cc": 27
+   },
+   "umbundu histórias": {
+    "all": 4908,
+    "cc": 75
+   },
+   "aprender umbundu": {
+    "all": 1596,
+    "cc": 29
+   },
+   "umbundu comedy": {
+    "all": 1845,
+    "cc": 7
+   },
+   "umbundu drama": {
+    "all": 739,
+    "cc": 6
+   }
+  },
+  "median_est": 1845,
+  "cc_share": 0.011,
+  "unique_videos": 48,
+  "channels": 32,
+  "median_views": 2106,
+  "cc_badged": 0
+ },
+ "Afrikaans": {
+  "queries": {
+   "Afrikaans nuus vandag": {
+    "all": 494308,
+    "cc": 851
+   },
+   "Afrikaans stories": {
+    "all": 1263282,
+    "cc": 466228
+   },
+   "leer Afrikaans": {
+    "all": 1066760,
+    "cc": 1660
+   },
+   "Afrikaans komedie": {
+    "all": 9211398,
+    "cc": 3323391
+   },
+   "Afrikaans drama": {
+    "all": 1263170,
+    "cc": 532084
+   }
+  },
+  "median_est": 1263170,
+  "cc_share": 0.3252,
+  "unique_videos": 77,
+  "channels": 40,
+  "median_views": 84218,
+  "cc_badged": 4
+ },
+ "Kabuverdianu": {
+  "queries": {
+   "notísia kriolu kabuverdianu": {
+    "all": 1753,
+    "cc": 0
+   },
+   "stória kriolu": {
+    "all": 2269,
+    "cc": 45
+   },
+   "aprende kriolu": {
+    "all": 1474,
+    "cc": 5
+   },
+   "komédia kriolu": {
+    "all": 807,
+    "cc": 1
+   },
+   "funaná cabo verde": {
+    "all": 216468,
+    "cc": 335
+   }
+  },
+  "median_est": 1753,
+  "cc_share": 0.0017,
+  "unique_videos": 73,
+  "channels": 37,
+  "median_views": 4040,
+  "cc_badged": 3
+ },
+ "Twi/Akan": {
+  "queries": {
+   "twi news": {
+    "all": 1429852,
+    "cc": 170273
+   },
+   "twi stories": {
+    "all": 1447856,
+    "cc": 1440926
+   },
+   "learn twi": {
+    "all": 1450313,
+    "cc": 569659
+   },
+   "twi comedy": {
+    "all": 1429730,
+    "cc": 70656
+   },
+   "twi drama": {
+    "all": 1429573,
+    "cc": 915135
+   }
+  },
+  "median_est": 1429852,
+  "cc_share": 0.4406,
+  "unique_videos": 83,
+  "channels": 54,
+  "median_views": 34263,
+  "cc_badged": 3
+ },
+ "Kinyarwanda": {
+  "queries": {
+   "amakuru y'uyu munsi kinyarwanda": {
+    "all": 5120,
+    "cc": 1
+   },
+   "inkuru kinyarwanda": {
+    "all": 288408,
+    "cc": 303
+   },
+   "kwiga ikinyarwanda": {
+    "all": 44865,
+    "cc": 66
+   },
+   "urwenya kinyarwanda": {
+    "all": 3759,
+    "cc": 16
+   },
+   "filime nyarwanda": {
+    "all": 195710,
+    "cc": 1039
+   }
+  },
+  "median_est": 44865,
+  "cc_share": 0.0026,
+  "unique_videos": 49,
+  "channels": 41,
+  "median_views": 11187,
+  "cc_badged": 0
+ },
+ "Kikuyu": {
+  "queries": {
+   "kikuyu news": {
+    "all": 1359058,
+    "cc": 2194
+   },
+   "kikuyu stories": {
+    "all": 1370448,
+    "cc": 20698
+   },
+   "learn kikuyu": {
+    "all": 1083310,
+    "cc": 1020
+   },
+   "kikuyu comedy": {
+    "all": 1379656,
+    "cc": 711
+   },
+   "kikuyu drama": {
+    "all": 1361428,
+    "cc": 1035
+   }
+  },
+  "median_est": 1361428,
+  "cc_share": 0.0039,
+  "unique_videos": 80,
+  "channels": 52,
+  "median_views": 37328,
+  "cc_badged": 1
+ },
+ "Ewe": {
+  "queries": {
+   "eʋegbe nyadzɔdzɔ": {
+    "all": 1373,
+    "cc": 1
+   },
+   "eʋegbe ŋutinya": {
+    "all": 523,
+    "cc": 23
+   },
+   "learn ewe language": {
+    "all": 721742,
+    "cc": 881
+   },
+   "ewe comedy": {
+    "all": 1236349,
+    "cc": 1787
+   },
+   "ewe drama": {
+    "all": 1236544,
+    "cc": 2509
+   }
+  },
+  "median_est": 721742,
+  "cc_share": 0.0016,
+  "unique_videos": 85,
+  "channels": 34,
+  "median_views": 15159,
+  "cc_badged": 0
+ },
+ "Bambara": {
+  "queries": {
+   "bamanankan lakɔli": {
+    "all": 449,
+    "cc": 18
+   },
+   "bamanankan kibaru": {
+    "all": 4430,
+    "cc": 13
+   },
+   "learn bambara": {
+    "all": 88620,
+    "cc": 861
+   },
+   "bambara comedy": {
+    "all": 516331,
+    "cc": 2689
+   },
+   "bambara drama": {
+    "all": 516344,
+    "cc": 253343
+   }
+  },
+  "median_est": 88620,
+  "cc_share": 0.2281,
+  "unique_videos": 83,
+  "channels": 46,
+  "median_views": 28907,
+  "cc_badged": 3
+ },
+ "Kongo": {
+  "queries": {
+   "kikongo nsangu": {
+    "all": 1638,
+    "cc": 5
+   },
+   "kikongo masolo": {
+    "all": 1589,
+    "cc": 4
+   },
+   "learn kikongo": {
+    "all": 8890,
+    "cc": 116
+   },
+   "kikongo comedy": {
+    "all": 42013,
+    "cc": 97
+   },
+   "kikongo drama": {
+    "all": 2247,
+    "cc": 101
+   }
+  },
+  "median_est": 2247,
+  "cc_share": 0.0057,
+  "unique_videos": 65,
+  "channels": 49,
+  "median_views": 3233,
+  "cc_badged": 2
+ },
+ "Tshiluba": {
+  "queries": {
+   "tshiluba nsangu": {
+    "all": 1799,
+    "cc": 0
+   },
+   "tshiluba mêyi": {
+    "all": 442,
+    "cc": 0
+   },
+   "learn tshiluba": {
+    "all": 1891,
+    "cc": 33
+   },
+   "tshiluba comedy": {
+    "all": 6932,
+    "cc": 14
+   },
+   "tshiluba drama": {
+    "all": 1252,
+    "cc": 11
+   }
+  },
+  "median_est": 1799,
+  "cc_share": 0.0047,
+  "unique_videos": 49,
+  "channels": 30,
+  "median_views": 3190,
+  "cc_badged": 0
+ },
+ "Malagasy": {
+  "queries": {
+   "vaovao malagasy androany": {
+    "all": 10330,
+    "cc": 91
+   },
+   "tantara malagasy": {
+    "all": 120479,
+    "cc": 352
+   },
+   "mianara malagasy": {
+    "all": 3467,
+    "cc": 9
+   },
+   "hatsikana malagasy": {
+    "all": 1269,
+    "cc": 6
+   },
+   "tantara an-tsary malagasy": {
+    "all": 20112,
+    "cc": 212
+   }
+  },
+  "median_est": 10330,
+  "cc_share": 0.0043,
+  "unique_videos": 74,
+  "channels": 40,
+  "median_views": 11684,
+  "cc_badged": 0
+ },
+ "Tswana": {
+  "queries": {
+   "ditaba Setswana": {
+    "all": 11421,
+    "cc": 17
+   },
+   "dikgang Setswana": {
+    "all": 15265,
+    "cc": 52
+   },
+   "ithute Setswana": {
+    "all": 1821,
+    "cc": 12
+   },
+   "Setswana comedy": {
+    "all": 82782,
+    "cc": 168
+   },
+   "Setswana drama": {
+    "all": 82765,
+    "cc": 449
+   }
+  },
+  "median_est": 15265,
+  "cc_share": 0.0036,
+  "unique_videos": 73,
+  "channels": 34,
+  "median_views": 17711,
+  "cc_badged": 2
+ },
+ "Sesotho": {
+  "queries": {
+   "litaba Sesotho": {
+    "all": 2659,
+    "cc": 2
+   },
+   "pale Sesotho": {
+    "all": 1500,
+    "cc": 60
+   },
+   "ithute Sesotho": {
+    "all": 2945,
+    "cc": 11
+   },
+   "Sesotho comedy": {
+    "all": 76352,
+    "cc": 143
+   },
+   "Sesotho drama": {
+    "all": 143689,
+    "cc": 468
+   }
+  },
+  "median_est": 2945,
+  "cc_share": 0.003,
+  "unique_videos": 76,
+  "channels": 37,
+  "median_views": 51934,
+  "cc_badged": 0
+ }
+}

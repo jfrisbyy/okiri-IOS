@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Luo",
+ "adapter": "luo",
+ "fleurs": "luo_ke",
+ "n": 40,
+ "wer": 0.2660642570281124,
+ "cer": 0.05396290050590219,
+ "audio_seconds": 552.4800000000001,
+ "seconds": 185.19088912010193,
+ "rows": [
+  {
+   "sid": "1931",
+   "ref": "Ong'we yamo mar setlait itiyogo e seche mag timo wuodhi mag kowo mwandu gi meli, moriwo nyaka gi yie mar pleasure craft, kaachiel kod wuodhi mag jo grup manitiere kod duaro mar gir kano weche miwuotho go to kod gig kowo dwonde.",
+   "hyp": "ong'we yamo mar setllait itiyogo e seche mag timo wuodhi mag kowo mwandu gi meli moriwo nyaka gi yie mar plachercraft kaachiel kod wuodhi mag jo-grup manitiere kod duaro mar gir kano weche miwuothogo to kod gigo duonde"
+  },
+  {
+   "sid": "1913",
+   "ref": "Ruto mar ondieg taiga okchal gi ruto mar dwol maduong' mar sibuor, to ochalo mana gi koko mar weche miwacho arudha.",
+   "hyp": "ruto mar ondieg taiga okchal gi ruto mar duol maduong' mar sibuor to ochalo mana gi koko mar weche niwacho arudha"
+  },
+  {
+   "sid": "1791",
+   "ref": "Kik iketh such kanyo kod buko kata goro grafiti e ute makanyo.",
+   "hyp": "kik iketh such kanyo kod buko kata goro grafiti e ute makanyo"
+  },
+  {
+   "sid": "1787",
+   "ref": "Fwambo gi keyo weche embui en gino makelo riwruok, kendo keto jopunjre machor somo moloyo kaka ndalo mapile.",
+   "hyp": "fwambo gi keyo weche e mbui en gino makeloriwruok kendo keto jopuonjre machon somo moloyo kaka ndalo mapile"
+  },
+  {
+   "sid": "1672",
+   "ref": "Bed motang' kik iwe law mond obed maliet haa(manyalo miye ong'wony matin, kata kodhi ahinya, owang')",
+   "hyp": "bed motangiki iwe law mondo obed maliet a manyalo miye ong'uony matin kata kodhi ahinya owang"
+  },
+  {
+   "sid": "1848",
+   "ref": "Mbom mitweyo e bwo mtoka mane omwoji e tesend obila maduong' manitiere ei Gaziantep, Turkey nyoro gokinyi ne onego obila ariyo kendo nohinyo marach mokalo jomoko bende ma kwan gi loyo piero ariyo.",
+   "hyp": "mbom mitweyo e bwom tokamane omuoji e sendo bila maduong' mantiere e gaziantep turkey nyorogo kinyine onego abila ariyo kendo nohinye marach mokale ji moko bende makwan giloyo pier ariyo"
+  },
+  {
+   "sid": "1815",
+   "ref": "Bomb mar fision tiyo nii, okaw teko mar keto nyuklia kanyakla, man kod protons gi neutrons mathoth.",
+   "hyp": "bom mar fishon tiyo ni okaw teko mar keto nyuklia kanyakla man kod protons gi neutrons mathoth"
+  },
+  {
+   "sid": "1681",
+   "ref": "Ok en kende kata kamano, timo pim mag nonro, to pim mar nonro en pim mitiyo go kuom tieko paro achiel kata modhuro, penjo penjo, to gi chiwo paro bende tayo nonro mag sayans.",
+   "hyp": "ok en kende kata kamano timo pim mag nonro to pim mar nonro en pim mitiyogo kuom tieko paro achiel kata modhuro penjo penjo to gichiwo paro kendo tayo nonro mag sayans"
+  },
+  {
+   "sid": "1733",
+   "ref": "Mokuongo e kind paro mage 78 en ni chenro manyien mar diplomasia onego chaki ka pok higa ni orumo mondo ogeng' tong' mag Iraq ne donjruoge mager kendo mondo olos tudruoge mag diplomasia kod jirende meke duto.",
+   "hyp": "mokwongo e kind paro mago 20 en ni chenro manyien mar diplomasia onego chaki kapok higani orumo mondo ogeng' tong' mar iraq ne donjruoge mager kendo mondo olos dongruoge mag diplomasia kod ji rende meke duto"
+  },
+  {
+   "sid": "1956",
+   "ref": "Tiyo kod Meli esombo misigo berie mokalo esombo gik mathoth kod jii, kitero loka machielo kokadho wii nam.",
+   "hyp": "tiyo kod meli e sombo misigo berie mokalo e sombo gik mathoth kod ji kitero loka machielo kokadho wi nam"
+  },
+  {
+   "sid": "1739",
+   "ref": "Bugo moko nikarkende kendo bor kod piny kabisa, en mana ewi got moro man nyandwat mar Mecca.",
+   "hyp": "uo moko nikar kende kendo bor kod piny kabisa en mana ewi got moro mar nyandwat mar meka"
+  },
+  {
+   "sid": "1696",
+   "ref": "Kwiri ariyo go nywandore gi nyawadgi kaeto giloso kite moko manyalo tamo nyarogno tiyo, jotim nonro manitiere e mbalarianyno nowacho.",
+   "hyp": "kwiri ariyogo nywandore gi nywandgi kaeto giloso kite moko manyalo tamo nyarogno tiyo jotim nonro manitiere e mbalarianyno nowacho"
+  },
+  {
+   "sid": "1804",
+   "ref": "Kar tiegruok man piny Haiti mar adiera kod demokrasia, notimo nonro kod somo mare kende ma wachoni jolweny Nepal ma jokelo kwe ebwo UN, ne okelo tuono e piny Haiti ka gikia.",
+   "hyp": "kar twegruok mar piny haiti mar adieri kod demokrasia notimo nonro kod somo mare kende ma wachoni jolweny nepal ma jokelo kwe e bwo un ne okelo tuono e piny haiti kagikia"
+  },
+  {
+   "sid": "1770",
+   "ref": "Ma chalo ka gima en paro mariek, nikech Piny ok chal ka gima osudo, donge?",
+   "hyp": "machalo ka gima en paro mariek nikech piny ok chal ka gima oseyudo donge"
+  },
+  {
+   "sid": "1896",
+   "ref": "USA Gymnastics kod USOC nikod duaro achiel - loso tuke mag ting'o chumbe mapek, kod mamoko, obed malong'o kaka nyalore ne jotuke mondo giluu lek mekgi e yo makare, mowinjore to kod aluora ma nikod teko mogundho.",
+   "hyp": "yusa gymnastics kod usoc nikod dwaro achiel loso tuke mag ting'o chumbe matek kod mamoko obed malong'o kaka nyalore ne jotuke mondo giluw lek mekgi e yo makare mawinjore to kod aluora manikod teko mogundho"
+  },
+  {
+   "sid": "1744",
+   "ref": "Ka namba mar Rossby thwis, tobende ekaka suluwe bende bedo mayomyom kaluwore kod lokruok mar spak.",
+   "hyp": "kanaba ma rossbyth wise to bede e kaka sulwe bende bedo mayom yom kaluwore kod kaka mar suna"
+  },
+  {
+   "sid": "2006",
+   "ref": "Element machalo kaka kalsiam kod potasiam ikwano kaka chumbe. En adier ni, nitiere chumbe mamoko bende kaka fedha kod dhahabu.",
+   "hyp": "element machalo kakaka lsiam kod potasium ikwano kaka chumbe en adier ni nitiere chumbe mamoko bende kaka fedha kod dhahabu"
+  },
+  {
+   "sid": "1983",
+   "ref": "Wach miluongo ni dongruok e kido gi timbe kata civilization wuok e Dho-Latin civis, manyiso ni bedo ja kanyo no, kod civitas, manyiso boma kata piny ma boma, kendo mano bende e yo machielo lero kwom thoth mar oganda.",
+   "hyp": "wach miluongo ni dongruok ei kido gi timbe kata civilisation wok e dho-latin servies manyiso ni bedo jakanyono kod sevitus manyiso boma kata piny ma boma kendo mano bende e yo machielo lero kuom thoth mar oganda"
+  },
+  {
+   "sid": "1937",
+   "ref": "Kata kamano, chenrogi ne owit oko gotienono, ka jolueny 800,000 mag Soviet Union Red Army nodonjo ma oloso ohinga mag piny Belarus kod piny Ukrain bang' monjo gwenge mag Ugwe mag piny Poland, kagiketho chik mar kwe maneokal maen Riga Peace Treaty, Soviet-Polish Non-Aggression Pact, gi iwinjruok mathoth mag pinje, mamoko gin ekind pinje ariyo to moko ekind pinje mathoth.",
+   "hyp": "kata kamano chenrogi ne owit okogotieno no ka jolweny 200 mag soviet union reid army nodonjo ma oloso ohinga mag phing' belarus kod piny ukrain bang' monjo gwenge mag ugwe mag piny poland ka giketho chik mar kwe mane okel ma en riga pctrt soviet polish non agration parct gi winjruok mathoth mag pinje mamoko gin e kind pinje ariyo to moko e kind pinje mathoth"
+  },
+  {
+   "sid": "1924",
+   "ref": "Jokier e baraf ang'wen e grup mar mon ne oweyo ma ok otieko piem mag-gi, kendo jokier 45 kwom 117 mag jokier duto mag Giant Slalom ne orem yudo loch e piem no.",
+   "hyp": "jokier e baraf ang'wen e grup mar mon ne oweyo ma ok otieko piem maggi kendo joriek 4 kuom 3 mag joka tugo mag jaiant slalon ne oremi yudo loch e piem no"
+  },
+  {
+   "sid": "1941",
+   "ref": "Jokeny ariyo go nyalo yiero mondo gilos chenro mar kao nyathi ng'ato obed margi.",
+   "hyp": "jokeny ariyo go nyalo yiero mondo gilos chenro mar kaonyathiny ng'ato obed margi"
+  },
+  {
+   "sid": "1858",
+   "ref": "Danielle Lantagne, jalony mar UN ewi tuo no, ne owacho ni landruogno nyaka bed ni nokel gi jolos kwe go.",
+   "hyp": "danielle latane jalony mar un e wi tuono ne owacho ni landruogno nyaka bed ni nokelgi jolos kwego"
+  },
+  {
+   "sid": "2005",
+   "ref": "Pod nitie gik mang'eny kuom winy, mapod chalo gi mek dinosa.",
+   "hyp": "pod nitie gik mang'eny kuom winy ma pod chalo gi mek adinos"
+  },
+  {
+   "sid": "1727",
+   "ref": "Nyithindo ma jendeke nyalo bedo ni nodongo e lwedo mane tiyo kodgi marach kata ne gikalo e thagruok marach ka nepok ojwang' gi kata ka ne pok gipondo gilal.",
+   "hyp": "nyithindo ma je ndeke nyalo bedo ni nodongo e lwedo manitiyo kod gi marach kata ne gikalo e thagruok marach ka ne pok ojwang'-gi kata ka ne pok gi pondo gi lal"
+  },
+  {
+   "sid": "1900",
+   "ref": "Kwom adier, tek mondo mi ng'ato oyud kama rogo no nitiere kata kong'eyo ni tie to entie. To kapo ni isedonjo ei rogo no, ibiro yudo ka en kama ji okdhiye oyuma.",
+   "hyp": "kuom adier tek mondo ming'ato oyud kama rogo no nitiere kata kong'iyo nitie to en tie to kapo ni isedonjo ei rogo no ibiro yudo ka en kama ji ok dhie oyuma"
+  },
+  {
+   "sid": "1822",
+   "ref": "Sultan mar Morocco nogero bomano kendo kaka Daru I-Badya kendo nomiye nying mar Casablanca gi jo ohala ma Jo-Spain mane ofwenyo kwonde loko ohala kuno.",
+   "hyp": "sultan mar morocco ne ogero bomano kendo kaka daru i abder kendo nomiye nying mar casablanca gi jo-ohala majo-spain mane ofwenyo kuonde loko ohala kuno"
+  },
+  {
+   "sid": "1680",
+   "ref": "Jang'wech maber, ondiek mar tiger nyalo idho yien (ok maber ahinya) onyalo go abal, onyalo chikore mabor kendo onyalo ywayo gimoro kod teko marom gi mar dhano man kod teko mathoth.",
+   "hyp": "jang'wech maber ondiek mar tiga nyalo idho yien ok maber ahinya onyalo go abal onyalo chikore mabor kendo onyalo yuayo gimoro kod teko maromgi mar dhano man kod teko mathoth"
+  },
+  {
+   "sid": "1749",
+   "ref": "Notelne kod piny “Vichy” France. Magi negin jo france mane oseloso ng'uono kod jo Jerman ehiga mar 1940, kendo negi tiyo kod jomane donjo kargi maonge dhaw.",
+   "hyp": "notalne kod piny viki france maginegin jo-france mane oseloso ng'uono kod jo-jermany ehiga mar 199 kendo ne gitiyo kod jo mane odonjo kargi maonge dhaw"
+  },
+  {
+   "sid": "1930",
+   "ref": "Joma nomak auchiel, koting'o nyithindo gi jo ma oti, ne ogony chon, ka oriwre gi jogo picha mawuok piny Filipino.",
+   "hyp": "jo mano ma kauchiel koting'o nyithindo gi joma oti ne ogonchon ka oriwre gi jogo picha mawuok piny filipino"
+  },
+  {
+   "sid": "1747",
+   "ref": "Jongum mamoko bende ne ochiwo luor ne mosenindo Luna.",
+   "hyp": "jongum mamoko bende ne ochiwo luorne mosenindo luna"
+  },
+  {
+   "sid": "1907",
+   "ref": "Bang'e katulo nosewuok, piny Britain nogeng'o ne piny Jerman kagitiyo kod jolwenj nam.",
+   "hyp": "bang'e ka tulo nosewuok piny britain nogeng'o ne piny jerman kagitiyo kod jolweny nam"
+  },
+  {
+   "sid": "1691",
+   "ref": "E yore moko, kembe madongo nitiere kod ndekegi giwegi, to ne yore mamoko to gi kembe matindo ne nitiere chandruok.",
+   "hyp": "e yore moko kembe madongo nichiere kod ndekegi gi wegi to ne yore mamoko to gi kembe matindo ne nitiere chandruok"
+  },
+  {
+   "sid": "1997",
+   "ref": "Kata kamano, atamalo mar XDR-TB ei oganda duto ma nitiere kod tuo mar kahera nenore ka gima pod nitiere piny; 6,000 kuom ji duto 330,000 ema nitiere kode e saa moro amora e Afrika ma Milambo.",
+   "hyp": "kata kamano atamalo mar xdrtb ei oganda duto manitiere kod tuo mar kahera nenore ga ka gima pod nitiere piny 2000 kuom ji duto 000 ema nitiere kode e saa moro amora e afrika ma milam"
+  },
+  {
+   "sid": "1952",
+   "ref": "Ng'ato ang'ata madhi riembo mtoka e kwonde moting'ore gi malo kata e yore mokadho e got onego opar ni nitiere nyalruok mar rodhno kod ong'weng'u, baraf, kata koyo malich miwuoro.",
+   "hyp": "ng'ato ang'ata madhi riembo mtoka e kwende moting'ore gi malo kata eyore mokadho e got onego opar ni nitiere nyalruok mar kurodhno kod ong'weng'o baraf kata koyo malich miwuoro"
+  },
+  {
+   "sid": "1867",
+   "ref": "Yiende loso muya mar oxygen ma dhano yueyo, to gin gikao muya mar carbon-dioxide ma dhano golo (tiende ni, yueyo muya oko).",
+   "hyp": "yiende loso muya mar oksijent madhano yueyo to gin gikao muya mar carbon dioxide madhano golo tiende ni yueyo muya oko"
+  },
+  {
+   "sid": "2002",
+   "ref": "Mae biro yie ne jotugo mondo ota timruoge kog sweko e tuke mag vidio ka gifwayo masindno e kor yamo.",
+   "hyp": "ma ebiro yie ne jotugo mondo otar timruok kod sweko e tuke mag vidio ka gifwayo masindno e kor yamo"
+  },
+  {
+   "sid": "1709",
+   "ref": "ripodno ng'iyo yore duto mag chik mar jotelo kaluore kod kaka omenyo Iraq kendo ukwayo ni mondo olok chikego mapiyo kaka nyalore",
+   "hyp": "ripodno ni oyore duto mag chik mar jotelo kaluwore kod kaka omenyo iraq kendo uruayo ni mondo olok chikego mapiyo kaka nyalore"
+  },
+  {
+   "sid": "1957",
+   "ref": "Ne owuoyo ewi wechego ka owachoni mago gin “weche mag siasa gi fuwo”.",
+   "hyp": "ne owuoyo e wi wechego ka owacho ni mago gin weche mag tiasa gi fuo"
+  },
+  {
+   "sid": "1756",
+   "ref": "Jumapili godhiambo, kir ma Amerka Donald Trump kokalo kuom jawuoyo mare, nowacho ni jolweny mag Amerika biro wuok piny Syria.",
+   "hyp": "ju mapili go dhiambo kir mar amerka donald trump kokalo kwom jawuoyo mare nowacho ni jolweny mag amerika biro wuok piny syria"
+  },
+  {
+   "sid": "1902",
+   "ref": "Mokwongo ne otere e osuptal mar James Paget Hospital ei boma ma Great Yarmouth.",
+   "hyp": "mokwongo ne otere e osuptal ma james paget hospital ei boma ma gret yamoth"
+  }
+ ]
+}

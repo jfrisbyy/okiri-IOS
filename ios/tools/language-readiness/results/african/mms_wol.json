@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Wolof",
+ "adapter": "wol",
+ "fleurs": "wo_sn",
+ "n": 40,
+ "wer": 0.40060851926977686,
+ "cer": 0.1227429498884155,
+ "audio_seconds": 736.2599999999999,
+ "seconds": 262.44773864746094,
+ "rows": [
+  {
+   "sid": "1931",
+   "ref": "Cër bi danu kay jëfandikoo lu bare, bokk na ci genn ngir dam ca bànneex, ak tukki yu am joxe yu sori ak soxlay baat.",
+   "hyp": "cer bi dañu koy jëfandikoo lu bari bokk na ci gën ngir dam sa banneex ak tukki yu am joxe yu sori ak soxlay baat"
+  },
+  {
+   "sid": "1889",
+   "ref": "Indil nañu saxaar gi, woto wi, ak yeneen xeeti dem ak dikk yu bare.",
+   "hyp": "indi nañu saxar gi woto yi ak yeneen xeeti dem ak dikk yu bare"
+  },
+  {
+   "sid": "1836",
+   "ref": "Nit ñi warna ñu xam yëfu chimie yu melni wurus, xaliss, ak armiñoŋ si jamano yu yagg yi, ndax yi mën naa tax ñu gis ko si natur bi si melokaan bu yomb te dafa nek ay yëf yu yomb gas ak ay jumtukaay yu yagg.",
+   "hyp": "nit ñi war nañu xam yëfu chimi lu melni wurus xaalis ak arminion ci jamono yu yàgg ndax yiy mën na tax ñu gis ko ci natir bi ci nelokaan yu yomb te dafa nekk ay yëf yu yomb gas ak ay jumtukaa yu yàgg"
+  },
+  {
+   "sid": "1913",
+   "ref": "Yuxuk ségg bokkul yuxuk gayndé, wayé mélni baatu yuxu, ay baat yunu yuxu.",
+   "hyp": "yuuxuuk ségg bokkulak yuuxu gayndé waaye mél ni baatu yuuxu ay baat yuñu yuuxu"
+  },
+  {
+   "sid": "1791",
+   "ref": "Sàmm leen barab bii, bu fi kenn bind ay graffitis wala mu am lumu fiy xaatim.",
+   "hyp": "sammleen barab bi mu kenn fi bind ay graffiti wala mu am lumu fi xatim"
+  },
+  {
+   "sid": "1909",
+   "ref": "Kureel yu nu dul giss dagnuy tollook kureel yu dëgg yi, waye amna ay wuuté yu ndaw.",
+   "hyp": "kurel yu nudul gis dañuy tolloo kurel yu degg yi waaye amna ay wuute yu ndàw"
+  },
+  {
+   "sid": "1787",
+   "ref": "Blogging ab jumtukaay la buy xalaatloo ab lëkkaloo te ñaax ndongo yi ñu yokk seeni njang ba romb bis yuñu daan faral di jàng.",
+   "hyp": "bloging ab jumtukaayla buy xalaabloo ab lakaloo te ñaax ndongo yi ñu yokk seeni njàng ba rom bu bis yuñu daan faral duy jàng"
+  },
+  {
+   "sid": "1815",
+   "ref": "Bombu fission bi dafay dox ci liñu jàpp ni dafay soxla enersi ngir boole ab nikeleer ak ay proton aki neutron yu bari.",
+   "hyp": "bomb fisiyon bi dafay dox ci luñuy jàpp ci defay soxla energie ngir boole ak nikleire ak y proton ak netron yu bari"
+  },
+  {
+   "sid": "1939",
+   "ref": "Ginnaaw tamit biñu ubbe yëngu yëngu yi ngir góor yi doon laaj ñu nangul leen ñi gënna sañ ak am ndam ñu am ndam.",
+   "hyp": "ginaaw tamit bi ñu ubbe yeng-yeng yi ngir góor yi don laaj ñu nangul leen ñi gëna sañ ak am ndam ñu am ndam"
+  },
+  {
+   "sid": "1681",
+   "ref": "Gëstuy waa science yamul ci def experiaas kese, suñuy wax expérience mooy saytu bi ñuy def ngir mëna teggi menn wala ay mbir yiñ yaakaaroon ni mën na nekk, amal ay laaj yu bari ak seetlu yu bari te tegu ci xam-xam.",
+   "hyp": "gëstuywaa sience yamoon ci def experience kese suñuy wax experience mooy saytu bi ñuy def ngir mëna teggi menn wala ay mbir yiñ jaakaaroon ni mën na nekk amal ay laaj yu bari ak setlu yu bari te tegu ci xam-xam"
+  },
+  {
+   "sid": "1743",
+   "ref": "Lu ëpp ci gisgisu ndawartél xarala day séddo ñaari xalaat: ni jëm kanamu xarala ci boppam day top bénn yoon bu nékk lool ci kaw xalaatu aada wala politik, té xarala ci boppam amna doxalin ci nékkinu nit yi, ci ludul weeru ci nekkinu nit yi.",
+   "hyp": "lu ëpp ci gis-gisu ndawarteel xarala day seddu ñaari xalaat ni jëm kanam xarala ci boppam day topp benn yoon di nekk lool ci kaw xalaatu aada wala polotik te xarala ci boppam am na doxaliin ci nekkiinu nit yi ci ladul weeru ci nekkiinu nit yi"
+  },
+  {
+   "sid": "1733",
+   "ref": "Bu njëkk ci 78 digle yi mu def moy ab jëf bu ànd ak peloo waar nanu ko def balaa at mi jeex ngir wóoral jàllukaayu Irak yi ci songu xare yi te indiwaat jokko ci wall dipolomasi ak dëkkandoo.",
+   "hyp": "bu njëkk ci j20 00 ak jurom ñet digle yimu def mooy ab jëf bu ak ànd ak pelo war nañu ko def bala at mijiee ngir wëra jàllukaay iraq yi ci song xare yi te indiwaat jiko ci wàll diplomasi ak dëkkandoo"
+  },
+  {
+   "sid": "1956",
+   "ref": "Jëfandikoo ay gaal ngir yóbbu ay marsandiss mooy anam bi gëna baax ngir jàllale nit ñu bare ak marsandiis yu bare ci géej yi.",
+   "hyp": "jafandikoo ay gaal ngir yobbu ay marshandeese mooy anam bi gëna baax ngir jàllale nit ñu bari ak marshandees yu bari ci géej yi"
+  },
+  {
+   "sid": "1739",
+   "ref": "Nekk c kaw benn ci tund yi ci bët gannaaru Makka, kaaf bi dafa sori addina.",
+   "hyp": "nekk si ko benn ci tund ci bër ganaaru magka kaaf bi dafa sori addina"
+  },
+  {
+   "sid": "1817",
+   "ref": "Bërëb Schengen, de, moo ngi dox melni benn réew ci noonu.",
+   "hyp": "bërëb schengen dé moo ngi dox mélni bénn réew ci noonu"
+  },
+  {
+   "sid": "1844",
+   "ref": "Bayaalu Weer wi ay xeer defaree ak puseer lañ ko. Kuus bu nekk ci biti Weer wi lañuy woowe kurut.",
+   "hyp": "bayaalu weer wi ay xeer defaree ak puseer lañu ko kuus bu nekk ci biti weer wi lañuy woowee kurut"
+  },
+  {
+   "sid": "1696",
+   "ref": "Amna ñaari pàcc yoo xamni ñooy boolu sos lu melni xeer ci yaram te loolu dafay tere roño bi di dox ni mu waree, loolu la gëstu kat yi nek ci daara ju mag ji wax.",
+   "hyp": "am na ñaari pàcc yoo xam ni ñooy boolu sos lu melni xeer ci yaram te loolu dafay tere roño bi di dox nimu wore loolu la gistukat yi nekk ci daara ju maj yi wax"
+  },
+  {
+   "sid": "1804",
+   "ref": "Keeru Haiti bi ngir Yoon ak àq ak Yélléef won na ay gëstu yuy digeel takk déru Nepal yu UN yi ñoo indi fébar bi ci Haiti té yéguñu ko.",
+   "hyp": "keeru ayti bi ngir yoon ak ax ak yalleef won na ay gast yuy digal ak deru nepal yu in yi ñoo indi feebar bi ci aiti te yegu na ko"
+  },
+  {
+   "sid": "1746",
+   "ref": "Garab yi dañuy defar ay lekk ci naaj jaaree ko si photosynthèse. Dañuy joxe ker itam.",
+   "hyp": "garab yi dañuy defar ay lekk ci naaj jare ko ci fotosyntèse dañuy joxe kër itam"
+  },
+  {
+   "sid": "1770",
+   "ref": "Li nuruna lu doywaar, ndax adduna bi melul ni luy dox, wala?",
+   "hyp": "lii nuruna lu doywaar ndax adduna bi melul ni luy dox wala"
+  },
+  {
+   "sid": "1810",
+   "ref": "Njiitu California Arnold Schawarzenegger bind na benn téere buy tere jaay wala luwe xale yi ay powu wideo yu soxor",
+   "hyp": "jitu california ano coisé neguere bidina benn téere buy tere jaay wala luwe xale yi ay poowu wideo yu soxor"
+  },
+  {
+   "sid": "1896",
+   "ref": "Gimnastik bu Amerig ak USOC ñoo bokk jubluwaay — fexe ba gimnastik ak yeneen xeeti tàggat yaram wóor ngir jongantekat yi topp seeni mbëbët ci nekkin bu baax te am doole.",
+   "hyp": "gymnastik bu amerig ak usok ñoo bokk jubluwaay fexe ba gymnastik ak yeneen xeeti tàggat yaram wóor ngir jongantekat yi topp seeni mbebet ci nekkin bu baax te am doole"
+  },
+  {
+   "sid": "1977",
+   "ref": "Jom moongi bayéko ci bénn ci gnétti goor, ak ci fanwéri jigén ak xalé.",
+   "hyp": "jomm ngi bayéeku ci benn ci ñétti góor ak ci fanwéer jigée nax xalé"
+  },
+  {
+   "sid": "1744",
+   "ref": "Lu limu Rossby geenee tuuti, biddéw bi ak yar ci magnetic melokaan di gnakka yeengu.",
+   "hyp": "lu limu ross bi genné tuuti biddéew bi ak yar ci magnétik melokaan di ñakka yëngu"
+  },
+  {
+   "sid": "1706",
+   "ref": "Lu gëna bari ci jàngu yu njëkk ya deñuy jàpp guddi fetu paak ci samdi guddi ci biir wiikendu paak, ak mbolo wa ngum bi yennsay di ndoklel ci xaaj gudi ngir ndoklel dekaluku kiristaa bii",
+   "hyp": "lu gëna bare ci janguwu jëkk ya dañuy jàpp guddi feetu pak ci samdi guddi ci bir wekendu pack ak mboolo wa gem bi yenn saay di ndoxel ci ay guddi ngir ndekkeluku crista bi"
+  },
+  {
+   "sid": "1944",
+   "ref": "LIi yenn saay ay tefes yu bari nit la ak ay xeeti butik yu bare rangaloo ci booru géej gi. Feey fii wóor na.",
+   "hyp": "lii yenn saay ay tefes yu bari nit la ak ay xeeti butik yu bare rangaloo ci booru géggi feyfi wóor na"
+  },
+  {
+   "sid": "1983",
+   "ref": "Baatu siwilisasiyoŋu mu ngi bawoo ci lakku Latin sivilis, muy tekki siwil, mengook civis ci Latin, di tekki situwayin ak civitas, di tekki gox wala payib-réew, te loolu mooy firi tolluwaayu sosiyété bi.",
+   "hyp": "baatu civilizasion mu ngi bawo ci lakku latiin civilist muy tekki siwil mengo ciis ci latiin di tekki situwayin ak sivitas di tekki gox wala payip réew te loolu moy firi tolluwaay société bi"
+  },
+  {
+   "sid": "1847",
+   "ref": "Teewalkat Jëwriñu bu jiitu bu Singapoor mo ko doon nuyu ak waxtaan ci njënd ak njaay ak jafe jafe ci mboolo yuuy ye fitna ak Lee Hsien Loong Njiitu Jëwriñ ci Singapoor.",
+   "hyp": "te walkat jëwuriñu bu njiitu bu singapour moo ko donni nuyu ak waxtaali ci njënd ak jaxe-jaxe ci mboolo yuy yeefitna ak lee sien long jiitu jëwuriñ ci singapour"
+  },
+  {
+   "sid": "1937",
+   "ref": "Kon, mëbeet yi xéwwinañu ci guddi gi, bi lutollook 800 000 soldaru Soviet Union Red Army dugguséé té amal kurelu Belarussian ak Ukrainian ginnaw biñu nango dëkk yi ci pénku Poland ci gnakka wag Riga Peace Treaty, Soviet-Polish Non-Aggression Pact, ak yénééni and ci réew yi , yepp ñaari boor ak boor yu bari.",
+   "hyp": "kon ndebet yi xewwi nañu ci gudd bi bi lu tolloob 81 soldaaru sovietiq iño ret ami dugguse te amal kureelu belarusian ak ukranian ginaaw biñu nangoo dëkki ñu ci pinku poland ci ñakka wag riga peaskety soviet polish non agression pact ak yeneeni amb ci réew yi yépp ñaari boor ak boo yu bari"
+  },
+  {
+   "sid": "1700",
+   "ref": "Ci suufu maria la gëna woyofee, gëna dijj ci kaw plateau yi.",
+   "hyp": "ci suufu maria la gëna woyo fe gëna dijj ci kaw plato yi"
+  },
+  {
+   "sid": "1941",
+   "ref": "Way déngnanté yi meenagno tan nignuy jeelé sénidoom.",
+   "hyp": "waaye deñante yi mën nañuo tànn niñuy jëlee seeni doom"
+  },
+  {
+   "sid": "1959",
+   "ref": "Ba léegi, jëllël digal njiit yin, nangul bepp gindikaay, ak bàyyil xel ci yëgle yu am kaaraange.",
+   "hyp": "balee gi jëlal digal njiit yi yin nangul bépp gindikaay ak bàyyil xel ci yëgle yu am kaara ngir"
+  },
+  {
+   "sid": "1996",
+   "ref": "Doomu Australie bii di Mitchell Gourley moo jël onzième palaas ci Super-G bu góor ñi. Naataangoom bii di Oldrich Jelinek moo jël seizième ci Super-G bu góor ñi toog.",
+   "hyp": "doomu óustralie bi di mitchel gurleyl moo jël 11eeme palaas ci super-g bu góor ñi natangom bi di oldrych gili nek moo jël 1séieme ci super-g bu gór ñi tokk"
+  },
+  {
+   "sid": "1882",
+   "ref": "Boroom xamxam yi yaakar nañu xam ni planets yi nekké, rawatina ni suuf mél, ginnaw bi comets yi mbëkanté ak suuf lu yagg lool.",
+   "hyp": "boroom xam xam yi yaakaar nañu ne planet yi nekkee rawat na ñi suuf mel ginnaaw bi komer ci bëkkante ak suuf lu yaggu lool"
+  },
+  {
+   "sid": "1858",
+   "ref": "Danielle Lantagne, bénn borom xamxamu UN ci fébar bi, waxnani saytukatu jam yi ñoo indi féebar bi.",
+   "hyp": "dañel la tañ benn boroom xamxamu yenn ci feebar bi wax nana ni saytukatu jamm yi ñu ëndi feebar bi"
+  },
+  {
+   "sid": "2005",
+   "ref": "Wante am na lu bare lu aju ci picc yuy niroog dinosoor ba léegi.",
+   "hyp": "wante amna lu bari lu aaju ci picc yuy niroog dinosar ba leegi"
+  },
+  {
+   "sid": "1797",
+   "ref": "Ku nekk dafay dugal loxoom ci sosiyete tee jëfandikoo kureelu dem ak dikk gi. Daanaka ku nekk dafay njaxtu ci kureelu dem ak dikk gi.",
+   "hyp": "ku nekk dafay dugal loxoom ci sosiyete te jëfandikoo kureelu demak dikk daanaka ku nekk dafay ñjaxtu ci kureelu demak dikk yi"
+  },
+  {
+   "sid": "1671",
+   "ref": "Mbootay bi tàambalina wuut koppar ngir ay pexe yu ñaaw si xol ci lempo 2005 ak leeral ni FBI dafa wara tanë 10 ci liggéey katam ngir nu jublu ci wàllu pornoo mag.",
+   "hyp": "pootaay bi tambali nawoot koppar ngir ay pexe yu ñaaw ci xol ci lëpp 205 ak leeral nifbi dafa wara tan fukk ci liggéey katam ngir ñu jógulo ci walo pornomar"
+  },
+  {
+   "sid": "1727",
+   "ref": "Xaley àll bi mën na ñu mus leen sàkku wala ñu toroxal leen laata ñu leen di bàndone wala ñuy daw.",
+   "hyp": "xaley àll bi mën nanu mus leen sàkku wala ñu toroxal leen laata ñu leen di bàndone wala ñuy daw"
+  },
+  {
+   "sid": "1822",
+   "ref": "Sultan bu Marok dafa defaraat dëkk bi ne Daru l- Badya te jaaykat waa espaañ y joxoon ko turu Casablanca ñu defar foofu ay barabu jënd ak jaay.",
+   "hyp": "sultan bu marok dafa defaraad dëkk bi neddaaru ibadaay ya te jaaykat wa espaañ joxoon ko turu kasablanca ñu defar foofu ay barabu jënd ak jaay"
+  }
+ ]
+}

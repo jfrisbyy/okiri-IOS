@@ -1,0 +1,575 @@
+{
+ "languages": {
+  "Swahili": {
+   "l1_millions": 5.3,
+   "l1_source": "VERIFIED via Wikipedia infobox 2019-2023 (Ethnologue-derived, not confirmed on page)",
+   "l2_millions": 92,
+   "l2_source": "VERIFIED via Wikipedia infobox 2019-2021",
+   "diaspora": [
+    "England Census 2021: 10,044 (same caveat)",
+    "US ACS: 401,107 'Swahili' at home 2025 per USAFacts (VERIFIED read; category may include other Central/E/S African languages - unclear)"
+   ],
+   "duolingo": "live (VERIFIED: Wikipedia Duolingo article lists Swahili; Duolingo first African course ~2017/18)",
+   "other_apps": [
+    "uTalk",
+    "Pimsleur (VERIFIED site map)",
+    "Mango 'Learn Swahili' (VERIFIED)",
+    "Ling (VERIFIED)"
+   ],
+   "status": "Official in Tanzania, Kenya, Uganda, Rwanda; national in DRC (Wikipedia)",
+   "media_note": ""
+  },
+  "Yoruba": {
+   "l1_millions": 48,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 28th ed. 2025 (2023)",
+   "l2_millions": 2.0,
+   "l2_source": "VERIFIED via Wikipedia infobox (no year)",
+   "diaspora": [
+    "England Census 2021: 9,822 (same caveat)",
+    "US: ~730,000 speak Yoruba/Twi/Igbo/other W. African langs at home 2025 (USAFacts via search snippet, not read on page)"
+   ],
+   "duolingo": "none-found (not in Wikipedia Duolingo article; 2021 press says absent)",
+   "other_apps": [
+    "uTalk",
+    "Ling"
+   ],
+   "status": "National language Nigeria; recognised minority Benin/Togo",
+   "media_note": "Nollywood: 2,599 feature films 2020 (Wikipedia Cinema of Nigeria; Yoruba-language films exist, per-language split not found)"
+  },
+  "Hausa": {
+   "l1_millions": 58,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 2023-24",
+   "l2_millions": 36,
+   "l2_source": "VERIFIED via Wikipedia infobox 2021-24",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official in Niger; national language Nigeria",
+   "media_note": "Kannywood: no primary source found"
+  },
+  "Igbo": {
+   "l1_millions": 34,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 28th ed. 2025 (2023)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [
+    "US: grouped with Yoruba/Twi (see Yoruba). UK Igbo count not found"
+   ],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk",
+    "Mango 'Learn Igbo' (VERIFIED)",
+    "Ling"
+   ],
+   "status": "National language Nigeria; recognised minority Cameroon/Eq. Guinea",
+   "media_note": ""
+  },
+  "Zulu": {
+   "l1_millions": 12,
+   "l1_source": "VERIFIED via Wikipedia infobox 2013-2017 (old; SA Census 2022: 24.4% of SA = ~15.1M per BusinessTech, but may be share of households per Daily Maverick/IOL - ambiguous)",
+   "l2_millions": 16,
+   "l2_source": "VERIFIED via Wikipedia infobox, 2002 (Ethnologue)",
+   "diaspora": [],
+   "duolingo": "live (VERIFIED: Duolingo blog 26 Aug 2022 'Zulu... second Bantu language')",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official in South Africa (PanSALB)",
+   "media_note": "Uzalo (SABC1, Zulu): premiere 5.4M viewers, 2018 wedding episode 10.25M (Wikipedia)"
+  },
+  "Xhosa": {
+   "l1_millions": 8,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 2013 (SA Census 2022: 16.3% = ~10.1M per BusinessTech, share ambiguity)",
+   "l2_millions": 11,
+   "l2_source": "VERIFIED via Wikipedia infobox: Webb 2002",
+   "diaspora": [],
+   "duolingo": "unknown (announced 2021 per Quartz/Stuff headlines; live status NOT verified; Duolingo blog 2022 does not mention a Xhosa course)",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official in South Africa and Zimbabwe; minority Botswana",
+   "media_note": ""
+  },
+  "Somali": {
+   "l1_millions": 24,
+   "l1_source": "VERIFIED via Wikipedia infobox 2019-2024",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [
+    "UK Census 2021 England & Wales: 61,830 main-language Somali (ONS search snippet, ons.gov.uk Somali populations article; page not read directly)"
+   ],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk",
+    "Ling",
+    "Mango (English for Somali speakers only, not Learn Somali)"
+   ],
+   "status": "Official in Somalia, Somaliland, Ethiopia (Somali Region); national Djibouti",
+   "media_note": ""
+  },
+  "Wolof": {
+   "l1_millions": 8.2,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 28th ed. 2025",
+   "l2_millions": 9.5,
+   "l2_source": "VERIFIED via Wikipedia infobox 2023",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "National language Senegal (French is official)",
+   "media_note": ""
+  },
+  "Lingala": {
+   "l1_millions": 21,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 27th (2021); prose says 20M",
+   "l2_millions": 20,
+   "l2_source": "VERIFIED via Wikipedia infobox 2021",
+   "diaspora": [
+    "England Census 2021: 5,440 (same caveat)"
+   ],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "National language DRC and Rep. Congo",
+   "media_note": ""
+  },
+  "Luganda": {
+   "l1_millions": 5.6,
+   "l1_source": "VERIFIED via Wikipedia infobox (year unclear)",
+   "l2_millions": 5.4,
+   "l2_source": "VERIFIED via Wikipedia infobox 2014",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Not official; most widely spoken Ugandan language",
+   "media_note": ""
+  },
+  "Nyanja/Chichewa": {
+   "l1_millions": 7,
+   "l1_source": "VERIFIED via Wikipedia (Chewa) infobox 2007, Parkvall (old)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk (Chichewa/Nyanja)"
+   ],
+   "status": "Official in Malawi (with English); minority Zambia/Mozambique",
+   "media_note": ""
+  },
+  "Shona": {
+   "l1_millions": 9.6,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 28th ed. 2025",
+   "l2_millions": 4.5,
+   "l2_source": "VERIFIED via Wikipedia infobox 2023",
+   "diaspora": [
+    "England Census 2021: 10,607 (same caveat)"
+   ],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official in Zimbabwe; minority Mozambique",
+   "media_note": ""
+  },
+  "Northern Sotho (Sepedi)": {
+   "l1_millions": 3.2,
+   "l1_source": "CONFLICT: Wikipedia infobox 3.2M vs body 6.2M/10.0% (SA Census 2022); Ethnologue 2015",
+   "l2_millions": 9.1,
+   "l2_source": "VERIFIED via Wikipedia infobox: Webb 2002",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "Official in South Africa; PANSALB renamed 'Sesotho sa Leboa' 5 Nov 2025 (Wikipedia)",
+   "media_note": "Skeem Saam (SABC1; Sepedi/English/Zulu/Sotho): 2021 announced production break citing viewership decline (Wikipedia)"
+  },
+  "Oromo": {
+   "l1_millions": 45.5,
+   "l1_source": "VERIFIED via Wikipedia infobox Ethnologue 27th ed. 2024 (alt 41.7M)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official working language Ethiopia; minority Kenya",
+   "media_note": ""
+  },
+  "Fula": {
+   "l1_millions": 37,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 26th ed. 2023 (2014-2021)",
+   "l2_millions": 2.7,
+   "l2_source": "VERIFIED via Wikipedia infobox 2019",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "Official in Burkina Faso and Mali per infobox (conflicts with Mali constitution 2023 listing; unchecked)",
+   "media_note": ""
+  },
+  "Kamba": {
+   "l1_millions": 4.6,
+   "l1_source": "VERIFIED via Wikipedia infobox 2019 Kenya census (Ethnologue 28th)",
+   "l2_millions": 0.6,
+   "l2_source": "VERIFIED via Wikipedia infobox (no year/source)",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "Not official (English/Swahili official in Kenya)",
+   "media_note": ""
+  },
+  "Luo (Dholuo)": {
+   "l1_millions": 4.2,
+   "l1_source": "VERIFIED via Wikipedia infobox 2009 census (Ethnologue 18)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "Not official (Kenya/Tanzania)",
+   "media_note": ""
+  },
+  "Umbundu": {
+   "l1_millions": 7,
+   "l1_source": "VERIFIED via Wikipedia infobox: Ethnologue 25th ed. (2018)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "National language Angola (Wikipedia says 'official language of Angola' - infobox; Portuguese is sole official, INFERRED conflict)",
+   "media_note": ""
+  },
+  "Afrikaans": {
+   "l1_millions": 7.2,
+   "l1_source": "VERIFIED via Wikipedia infobox 2016; SA Census 2022: 10.6% (~6.3M per Wikipedia, 6.57M per BusinessTech)",
+   "l2_millions": 10.3,
+   "l2_source": "VERIFIED via Wikipedia infobox 2011 SA only",
+   "diaspora": [],
+   "duolingo": "none-found (not in Wikipedia Duolingo article)",
+   "other_apps": [
+    "uTalk",
+    "Ling"
+   ],
+   "status": "Official in South Africa; Western Cape; national (not official) Namibia",
+   "media_note": ""
+  },
+  "Kabuverdianu": {
+   "l1_millions": 0.871,
+   "l1_source": "VERIFIED via Wikipedia infobox 2017",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "Pimsleur: not listed (VERIFIED site map; Haitian only)"
+   ],
+   "status": "Not official; Portuguese is official",
+   "media_note": ""
+  },
+  "Twi/Akan": {
+   "l1_millions": 8.9,
+   "l1_source": "VERIFIED via Wikipedia infobox (Twi-Fante) Ethnologue 27th (2013)",
+   "l2_millions": 1.0,
+   "l2_source": "VERIFIED via Wikipedia infobox",
+   "diaspora": [
+    "England Census 2021 main language Akan 19,702 (England only; censusdata.uk via search snippet, page 403 - NOT directly read)"
+   ],
+   "duolingo": "none-found",
+   "other_apps": [
+    "Pimsleur 'Twi' (VERIFIED)"
+   ],
+   "status": "Government-sponsored language of Ghana; not official",
+   "media_note": ""
+  },
+  "Kinyarwanda": {
+   "l1_millions": 15,
+   "l1_source": "VERIFIED via Wikipedia infobox Ethnologue 27th (2014-2024)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official Rwanda",
+   "media_note": ""
+  },
+  "Kikuyu": {
+   "l1_millions": 8.3,
+   "l1_source": "VERIFIED via Wikipedia infobox 2019 Kenya census",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "Not official",
+   "media_note": ""
+  },
+  "Ewe": {
+   "l1_millions": 5.0,
+   "l1_source": "VERIFIED via Wikipedia infobox Ethnologue 27th (2013-2019)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "Official in Togo (per infobox); gov-sponsored in Ghana",
+   "media_note": ""
+  },
+  "Bambara": {
+   "l1_millions": 4.2,
+   "l1_source": "VERIFIED via Wikipedia infobox 2012",
+   "l2_millions": 10,
+   "l2_source": "VERIFIED via Wikipedia infobox 2012",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "Co-official Mali since 2023 constitution",
+   "media_note": ""
+  },
+  "Kongo (Kikongo)": {
+   "l1_millions": 6.0,
+   "l1_source": "VERIFIED via Wikipedia infobox Ethnologue 27th (1982-2021)",
+   "l2_millions": 5.0,
+   "l2_source": "VERIFIED via Wikipedia infobox 2021",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "National language Angola/DRC",
+   "media_note": ""
+  },
+  "Tshiluba": {
+   "l1_millions": 15,
+   "l1_source": "VERIFIED via Wikipedia (Luba-Kasai) infobox 2024 Ethnologue 27th",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [],
+   "status": "National language DRC",
+   "media_note": ""
+  },
+  "Malagasy": {
+   "l1_millions": 25,
+   "l1_source": "VERIFIED via Wikipedia infobox (Global Diversity Hub, no census year; weak)",
+   "l2_millions": null,
+   "l2_source": "not given",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official Madagascar (with French)",
+   "media_note": ""
+  },
+  "Tswana (Setswana)": {
+   "l1_millions": 4.1,
+   "l1_source": "VERIFIED via Wikipedia infobox SA 2011 (+Botswana 1.1M 1993)",
+   "l2_millions": 2.7,
+   "l2_source": "VERIFIED via Wikipedia infobox SA 2002 Webb",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official Botswana, South Africa, Zimbabwe",
+   "media_note": ""
+  },
+  "Sesotho": {
+   "l1_millions": 5.6,
+   "l1_source": "VERIFIED via Wikipedia infobox Ethnologue 18 (2001-2011)",
+   "l2_millions": 7.9,
+   "l2_source": "VERIFIED via Wikipedia infobox SA 2002 Webb",
+   "diaspora": [],
+   "duolingo": "none-found",
+   "other_apps": [
+    "uTalk"
+   ],
+   "status": "Official Lesotho, South Africa, Zimbabwe",
+   "media_note": ""
+  }
+ },
+ "notes": "Duolingo: Wikipedia Duolingo article (first 100k chars read) lists only Swahili and Zulu as African; 'none-found' means not found in sources read, NOT verified absent. duolingo.com/courses returned no content. Speaker figures are Wikipedia infobox values that cite Ethnologue etc.; Ethnologue itself was not fetched.",
+ "apps_unverified": "Babbel (VERIFIED 14 langs, no African, via search of App Store/Wikipedia), Pimsleur (VERIFIED site map: Swahili, Twi only of the 30), Mango (VERIFIED: Swahili, Igbo learn-from-English), Ling (VERIFIED: Afrikaans, Igbo, Somali, Swahili, Yoruba), uTalk (VERIFIED full list: Afrikaans, Chichewa, Hausa, Igbo, Kinyarwanda, Lingala, Luganda, Malagasy, Oromo, Sesotho, Shona, Somali, Swahili, Tswana, Wolof, Xhosa, Yoruba, Zulu). UNKNOWN: Memrise, Busuu, Drops, Mondly, LingQ (53 langs, full list not seen), Glossika, FluentU, Rosetta Stone.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Swahili_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Yoruba_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hausa_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Igbo_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Zulu_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Xhosa_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Somali_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Wolof_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lingala",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Luganda",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Chewa_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Shona_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Northern_Sotho_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Oromo_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fula_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Kamba_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Luo_language_(Kenya_and_Tanzania)",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Umbundu",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Afrikaans",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cape_Verdean_Creole",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Akan_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Kinyarwanda",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Kikuyu_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ewe_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Bambara_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Kongo_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Luba-Kasai_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Malagasy_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tswana_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Sotho_language",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Languages_of_South_Africa",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Duolingo",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cinema_of_Nigeria",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Skeem_Saam",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Uzalo",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://blog.duolingo.com/welcome-zulu-to-the-language-family",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://utalk.com/news/what-languages-can-you-learn-on-utalk-full-list-and-comparison/",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://www.pimsleur.com/pimsleur-site-map",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://www.mangolanguages.com/available-languages",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://ling-app.com/",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://usafacts.org/explainers/how-many-people-speak-a-language-other-than-english-at-home/language/swahili",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/language/bulletins/languageenglandandwales/census2021",
+   "read": "2026-12-07"
+  },
+  {
+   "url": "search-snippet only (not read): censusdata.uk TS024 England; ons.gov.uk Somali populations; businesstech.co.za Census 2022 languages; Babbel via App Store",
+   "read": "2026-12-07"
+  }
+ ]
+}

@@ -1021,3 +1021,17 @@ direction).**
 - **Rename the project to Okiri:** the code project, targets, folders and the Rork app name,
   after wave 2 lands.
 - **Builds and device testing run through Rork,** not GitHub Actions.
+
+## Proposed (8 December 2026): music card
+
+- A feed card plays about 15 seconds of a target-language song. The lyrics are blurred, and the
+  learner can wipe the blur away. The card lets the learner explore the language's music.
+  Design and licensing: docs/music-card.md.
+- **The audio may come from YouTube's player** (the official music video, at a chosen window).
+- **Lyrics need a licence.** This applies even when Okiri transcribes them itself, and copying
+  from Genius or similar sites is not allowed. Lyrics come from a licensed provider (for
+  example Musixmatch) or from partner artists.
+- **Partner artists.** Independent artists (Congolese, Haitian, East African, …) give Okiri
+  rights to their songs and lyrics in exchange for exposure. **Later (future idea):** once Okiri
+  has a large audience in a language, artists can pay for featured placement.
+- A music lawyer reviews the card before launch.

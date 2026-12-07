@@ -31,6 +31,14 @@
 //  The view reports events (a card appeared or disappeared, playback started or
 //  stopped, a button was tapped); every decision about them is made here.
 //
+//  FE-2 telemetry: the same reports become measurement events through the
+//  store's recorder (`AppStore.telemetry`, `Telemetry.swift`): the feed request
+//  of every fetch, an impression once a card has been visible enough for long
+//  enough (`FeedImpressionTracker`), one exit per impressed content card (dwell,
+//  watched time, completion of its play window), engagement actions, learning-card
+//  views, answers and skips, Say-it attempts and a taste reset. Events carry card
+//  facts and counts only: never search text, never the learner's known words.
+//
 
 import Foundation
 import Observation
@@ -108,10 +116,17 @@ final class FeedModel {
     @ObservationIgnored private var microPool: [FeedItem] = []
     /// The micro lessons' seeded shuffles (distractor order).
     @ObservationIgnored private var microRandom: LessonRandom
+    /// FE-2: which cards have made an impression (visible enough, long enough).
+    @ObservationIgnored private var impressions = FeedImpressionTracker()
+    /// FE-2: content cards whose exit was recorded (one exit per impression).
+    @ObservationIgnored private var exitedCards: Set<String> = []
+    /// FE-2: the feed request each fetched card came from (its impression's `requestId`).
+    @ObservationIgnored private var requestIds: [String: String] = [:]
 
-    init(store: AppStore, language: FeedLanguage = .french, sources: FeedSources = .live, seed: UInt64? = nil) {
+    /// `language` nil = the store's current target language (FE-21); tests pass a config.
+    init(store: AppStore, language: FeedLanguage? = nil, sources: FeedSources = .live, seed: UInt64? = nil) {
         self.store = store
-        self.language = language
+        self.language = language ?? store.currentTargetLanguage
         self.sources = sources
         self.ranker = FeedRanker(seed: seed)
         self.insertRandom = LessonRandom(seed: seed.map { $0 &+ 1 })
@@ -181,7 +196,7 @@ final class FeedModel {
                     hasLoaded = true
                     isShowingCachedPage = true
                     // The fresh page joins the pool behind the cached cards.
-                    await fetchPage()
+                    await fetchPage(now: now)
                     if items.filter({ $0.kind.isContent }).count < Tuning.feedPageSize { composePage(now: now) }
                     isShowingCachedPage = false
                     saveCache(now: now)
@@ -192,7 +207,7 @@ final class FeedModel {
                 pool = []
             }
         }
-        await fetchPage()
+        await fetchPage(now: now)
         composePage(now: now)
         hasLoaded = true
         isExhausted = !items.contains { $0.kind.isContent }
@@ -216,6 +231,9 @@ final class FeedModel {
         sayItResults = [:]
         sayItRevealed = []
         sayItCredited = []
+        impressions.reset()
+        exitedCards = []
+        requestIds = [:]
         currentIndex = 0
         isExhausted = false
         hasLoaded = false
@@ -231,13 +249,13 @@ final class FeedModel {
         let before = items.count
         let taste = store.feedTaste
         let usable = pool.filter { taste.allows($0) && !taste.hasSeen($0.id) }.count
-        if usable < Tuning.feedPageSize { await fetchPage() }
+        if usable < Tuning.feedPageSize { await fetchPage(now: now) }
         composePage(now: now)
         if items.count == before { isExhausted = true }
         saveCache(now: now)
     }
 
-    private func fetchPage() async {
+    private func fetchPage(now: Date) async {
         isLoading = true
         defer { isLoading = false }
         let allowance = max(0, min(Tuning.feedShortsSearchesPerLoad, Tuning.feedShortsSearchSessionCap - shortsSearchesUsed))
@@ -248,7 +266,10 @@ final class FeedModel {
             shortsSearches: store.feedTaste.isHidden(.short) ? 0 : allowance,
             shortsQueryOffset: shortsQueryOffset
         )
+        let requestId = store.telemetry.makeId()
+        let requestedAt = Date()
         let batch = await sources.fetch(request)
+        let latency = Date().timeIntervalSince(requestedAt)
         page += 1
         chartTokens = batch.chartTokens
         shortsSearchesUsed += batch.shortsSearchesUsed
@@ -257,7 +278,28 @@ final class FeedModel {
         if request.page == 0 || batch.newsFailure != nil { newsFailure = batch.newsFailure }
         var known = Set(items.map { $0.id })
         known.formUnion(pool.map { $0.id })
-        pool += batch.items.filter { known.insert($0.id).inserted }
+        let fresh = batch.items.filter { known.insert($0.id).inserted }
+        pool += fresh
+        for item in fresh { requestIds[item.id] = requestId }
+        recordFeedRequest(requestId: requestId, batch: batch, latency: latency, now: now)
+    }
+
+    /// FE-2: `feed_request` for one fetch of the direct path: candidates per source
+    /// (live videos are `direct`, curated stand-ins `curated`, live news `news`).
+    private func recordFeedRequest(requestId: String, batch: FeedSourceBatch, latency: TimeInterval, now: Date) {
+        var counts: [String: Int] = [:]
+        for item in batch.items {
+            let source: String
+            switch item.kind {
+            case .news: source = batch.newsFailure == nil ? "news" : "curated"
+            default: source = batch.videoFailure == nil ? "direct" : "curated"
+            }
+            counts[source, default: 0] += 1
+        }
+        emit(TelemetryEvents.feedRequest(
+            requestId: requestId, countsBySource: counts,
+            rankerConfigVersion: Tuning.telemetryDirectRankerConfigVersion, latencySeconds: latency,
+            fallback: batch.videoFailure == nil ? "direct" : "curated"), now: now)
     }
 
     private func composePage(now: Date) {
@@ -265,13 +307,20 @@ final class FeedModel {
                                       watchingUnlocked: isWatchingUnlocked, language: language)
         // Proving cards first (D6): typed recall checks and Say-it lines for the
         // concepts closest to mastery, then the casual cards the feed always had.
-        let targets = store.feedProvingTargets(now: now)
+        // FE-21: a language without a concept map gets no concept cards, and one
+        // without bundled prompts no speak prompts (packs and media only, §2.15).
+        let readiness = language.readiness
+        let targets = readiness.offersConceptCards ? store.feedProvingTargets(now: now) : []
         let recall = store.feedRecallChecks(targets: targets, now: now, language: language, rng: &insertRandom)
-        let sayIts = store.feedSayItCards(targets: targets, now: now, language: language)
-        let quick = recall + FeedInserts.quickChecks(from: store.gaps, language: language,
-                                                     limit: Tuning.feedQuickCheckPoolSize, rng: &insertRandom)
-        let speak = sayIts + FeedInserts.speakPrompts(level: store.learnerLevel, stretch: store.feedTaste.stretch,
-                                                      language: language, rng: &insertRandom)
+        let sayIts = readiness.offersProduction ? store.feedSayItCards(targets: targets, now: now, language: language) : []
+        let quick = recall + (readiness.offersConceptCards
+            ? FeedInserts.quickChecks(from: store.gaps, language: language,
+                                      limit: Tuning.feedQuickCheckPoolSize, rng: &insertRandom)
+            : [])
+        let speak = sayIts + (language.has(.speakingPrompts)
+            ? FeedInserts.speakPrompts(level: store.learnerLevel, stretch: store.feedTaste.stretch,
+                                       language: language, rng: &insertRandom)
+            : [])
         let progress = progressCards(now: now)
         let composition = ranker.compose(candidates: pool, quickChecks: quick, speakPrompts: speak,
                                          context: context, cadence: cadence, maxContent: Tuning.feedPageSize,
@@ -296,6 +345,11 @@ final class FeedModel {
             taste.levelBaseline = snapshot.level
             store.feedTaste = taste
             persist()
+        }
+        // FE-21: no concept map in this language → no micro lessons (§2.15).
+        guard language.readiness.offersConceptCards else {
+            microPool = []
+            return
         }
         let targets = store.feedProvingTargets(now: now)
         let tags = Dictionary(targets.map { ($0.conceptId, $0.tag) }, uniquingKeysWith: { a, _ in a })
@@ -408,6 +462,14 @@ final class FeedModel {
         if case .levelUp(let level)? = item.progress?.moment { taste.levelBaseline = level }
         store.feedTaste = taste
         persist()
+        cardVisibilityChanged(item, visibleShare: 1, now: now)
+    }
+
+    /// FE-2: the view reports how much of a card is visible (0…1). A card that stays
+    /// at least `Tuning.feedImpressionMinVisibleShare` visible for
+    /// `Tuning.feedImpressionMinMs` makes one impression; the decision is made here.
+    func cardVisibilityChanged(_ item: FeedItem, visibleShare: Double, now: Date = Date()) {
+        if impressions.visibility(item.id, share: visibleShare, now: now) { recordImpression(item, now: now) }
     }
 
     /// A card left the screen after `watchedSeconds` of playback (videos): a fast
@@ -419,6 +481,7 @@ final class FeedModel {
         if let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds) {
             record(signal, for: current)
         }
+        recordExit(current, dwell: dwell, watchedSeconds: watchedSeconds, now: now)
     }
 
     // MARK: - Watching credit
@@ -451,18 +514,19 @@ final class FeedModel {
     // MARK: - Signals
 
     /// Apply one signal to the learner's taste and persist it.
-    func record(_ signal: FeedSignal, for item: FeedItem) {
+    func record(_ signal: FeedSignal, for item: FeedItem, now: Date = Date()) {
         var taste = store.feedTaste
         taste.record(signal, item: item)
         store.feedTaste = taste
         persist()
+        if let action = FeedCardAction(signal) { recordAction(action, on: item, now: now) }
     }
 
     func isLiked(_ item: FeedItem) -> Bool { store.feedTaste.isLiked(item.id) }
 
     /// Like or unlike: a private signal, never a count.
-    func toggleLike(_ item: FeedItem) {
-        record(isLiked(item) ? .unliked : .liked, for: item)
+    func toggleLike(_ item: FeedItem, now: Date = Date()) {
+        record(isLiked(item) ? .unliked : .liked, for: item, now: now)
     }
 
     func isSaved(_ item: FeedItem) -> Bool { store.savedFeedItems.contains { $0.id == item.id } }
@@ -472,13 +536,13 @@ final class FeedModel {
         let current = self.item(id: item.id) ?? item
         if isSaved(current) {
             store.savedFeedItems.removeAll { $0.id == current.id }
-            record(.unsaved, for: current)
+            record(.unsaved, for: current, now: now)
         } else {
             var saved = store.savedFeedItems
             saved.insert(SavedFeedItem(item: current, savedAt: now), at: 0)
             if saved.count > Tuning.feedSavedCap { saved.removeLast(saved.count - Tuning.feedSavedCap) }
             store.savedFeedItems = saved
-            record(.saved, for: current)
+            record(.saved, for: current, now: now)
         }
     }
 
@@ -490,16 +554,42 @@ final class FeedModel {
 
     /// "Not interested": the creator is turned down, the topic drops, and
     /// upcoming cards the taste no longer allows leave the feed.
-    func notInterested(_ item: FeedItem) {
-        record(.notInterested, for: item)
+    func notInterested(_ item: FeedItem, now: Date = Date()) {
+        record(.notInterested, for: item, now: now)
         pruneUpcoming()
     }
 
     /// The learner opened the full video or article.
-    func openedFull(_ item: FeedItem) { record(.openedFull, for: item) }
+    func openedFull(_ item: FeedItem, now: Date = Date()) { record(.openedFull, for: item, now: now) }
 
     /// The learner looked up a subtitle word.
     func lookedUpWord(on item: FeedItem) { record(.lookedUpWord, for: item) }
+
+    /// FE-2: a subtitle word looked up, with what the vocabulary model knows of it
+    /// (FE-6): its frequency band and whether it counted as known. The word itself
+    /// never leaves the device; the lemma id only if owner decision 6 allows it.
+    func lookedUpWord(on item: FeedItem, band: Int, knownBefore: Bool, atSeconds: Double,
+                      lemmaId: Int? = nil, now: Date = Date()) {
+        lookedUpWord(on: item)
+        checkImpression(item, now: now)
+        emit(TelemetryEvents.wordTap(itemId: item.id, band: band, knownBefore: knownBefore,
+                                                       atSeconds: atSeconds, lemmaId: lemmaId), now: now)
+    }
+
+    /// FE-2: the learner shared a card (the share sheet's completion, reported by the view).
+    func shared(_ item: FeedItem, now: Date = Date()) { recordAction(.share, on: item, now: now) }
+
+    /// FE-2: English subtitles turned on or off on a card.
+    func subtitlesToggled(_ item: FeedItem, on: Bool, now: Date = Date()) {
+        checkImpression(item, now: now)
+        emit(TelemetryEvents.subtitleToggle(on: on, itemId: item.id), now: now)
+    }
+
+    /// FE-2: the answer to the "Too hard?" chip or the ⋯ sheet's difficulty row.
+    func difficultyAnswered(_ item: FeedItem, _ answer: FeedDifficultyAnswer, now: Date = Date()) {
+        checkImpression(item, now: now)
+        emit(TelemetryEvents.difficulty(answer: answer.rawValue, itemId: item.id), now: now)
+    }
 
     // MARK: - Quick checks
 
@@ -516,6 +606,7 @@ final class FeedModel {
               check.options.indices.contains(optionIndex) else { return nil }
         quickCheckChoices[item.id] = optionIndex
         let correct = check.isCorrect(optionIndex)
+        recordLearningAnswer(item, correct: correct, format: .multipleChoice, conceptId: check.conceptId, now: now)
         if let conceptId = check.conceptId {
             store.recordConceptCheck(conceptId: conceptId, format: .multipleChoice, correct: correct, now: now)
         } else {
@@ -540,6 +631,8 @@ final class FeedModel {
               let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
         let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
         recallCheckAnswers[item.id] = FeedTypedAnswer(text: text, verdict: verdict)
+        recordLearningAnswer(item, correct: verdict.countsAsCorrect, format: prompt.kind.answerFormat,
+                             conceptId: prompt.conceptId, now: now)
         recordTyped(verdict, prompt: prompt, gap: gap, text: text, now: now)
         return verdict
     }
@@ -590,6 +683,10 @@ final class FeedModel {
               !transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         let result = SayItGrader.grade(attempt: transcript, sayIt: sayIt)
         sayItResults[item.id] = result
+        checkImpression(item, now: now)
+        let scoreBand = result.isMatch ? "match" : (result.comparison.band == .tryAgain ? "miss" : "close")
+        emit(TelemetryEvents.sayItAttempt(itemId: item.id, scoreBand: scoreBand,
+                                                            conceptId: sayIt.conceptId), now: now)
         if result.isMatch && !sayItRevealed.contains(item.id) && !sayItCredited.contains(item.id) {
             sayItCredited.insert(item.id)
             store.recordProductiveUse(conceptId: sayIt.conceptId, correct: true,
@@ -622,6 +719,7 @@ final class FeedModel {
               microLessonChoices[item.id]?[itemIndex] == nil else { return nil }
         microLessonChoices[item.id, default: [:]][itemIndex] = optionIndex
         let correct = question.isCorrect(optionIndex)
+        recordLearningAnswer(item, correct: correct, format: question.kind.answerFormat, conceptId: lesson.conceptId, now: now)
         store.recordAnswer(gapId: question.gapId, correct: correct, format: question.kind.answerFormat,
                            firstTry: true, isCheckIn: false, now: now)
         store.recordLearningActivity(now: now)
@@ -647,6 +745,8 @@ final class FeedModel {
               let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
         let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
         microLessonTyped[item.id, default: [:]][itemIndex] = FeedTypedAnswer(text: text, verdict: verdict)
+        recordLearningAnswer(item, correct: verdict.countsAsCorrect, format: prompt.kind.answerFormat,
+                             conceptId: lesson.conceptId, now: now)
         recordTyped(verdict, prompt: prompt, gap: gap, text: text, now: now)
         return verdict
     }
@@ -710,11 +810,12 @@ final class FeedModel {
     var learnedTopics: [FeedTopicAffinity] { store.feedTaste.learnedTopics }
 
     /// Forget what the feed learned (settings stay).
-    func resetTaste() {
+    func resetTaste(now: Date = Date()) {
         var taste = store.feedTaste
         taste.reset()
         store.feedTaste = taste
         persist()
+        emit(TelemetryEvents.feedReset(), now: now)
     }
 
     /// Saved cards for the Profile grid, newest first.
@@ -733,5 +834,79 @@ final class FeedModel {
     /// Feed state is local only (not in the cloud snapshot yet): no sync clock bump.
     private func persist() {
         store.save(pushToCloud: false)
+    }
+
+    // MARK: - Telemetry (FE-2)
+
+    /// Record one event in the feed's language (the store stamps the rest).
+    private func emit(_ record: TelemetryRecord, now: Date = Date()) {
+        store.telemetry.record(record, language: language.code, now: now)
+    }
+
+    /// Count the card's impression if it has qualified by now (before any event about it).
+    private func checkImpression(_ item: FeedItem, now: Date) {
+        if impressions.check(item.id, now: now) { recordImpression(item, now: now) }
+    }
+
+    /// `feed_card_view` (every card), plus `learning_card_view` for a learning card.
+    private func recordImpression(_ item: FeedItem, now: Date) {
+        let current = self.item(id: item.id) ?? item
+        let position = (items.firstIndex { $0.id == current.id } ?? currentIndex) + 1
+        var context = FeedImpressionContext()
+        context.requestId = requestIds[current.id]
+        emit(TelemetryEvents.impression(current, position: position, context: context), now: now)
+        guard TelemetryEvents.defaultSlot(for: current.kind) == .learning else { return }
+        let conceptId = current.proving?.conceptId ?? current.microLesson?.conceptId
+            ?? current.quickCheck?.conceptId ?? current.sayIt?.conceptId
+        let evidence = current.proving.map { [TelemetryEvents.evidenceName($0.requirement)] }
+        emit(TelemetryEvents.learningCardView(kind: current.kind.rawValue, cardId: current.id,
+                                                                conceptId: conceptId, evidenceKinds: evidence,
+                                                                slotIndex: position), now: now)
+    }
+
+    /// The card left the screen: its impression if it qualified on the way out, then one
+    /// `feed_card_exit` for a content card, or `learning_card_skip` for a learning card
+    /// left unanswered. A card that never made an impression reports nothing.
+    private func recordExit(_ item: FeedItem, dwell: Double, watchedSeconds: Double?, now: Date) {
+        if impressions.left(item.id, now: now) { recordImpression(item, now: now) }
+        guard impressions.wasImpressed(item.id), exitedCards.insert(item.id).inserted else { return }
+        if item.kind.isContent {
+            emit(TelemetryEvents.exit(item, dwellSeconds: dwell, watchedSeconds: watchedSeconds), now: now)
+        } else if TelemetryEvents.defaultSlot(for: item.kind) == .learning, isAnswerable(item), !hasAnswer(item) {
+            emit(TelemetryEvents.learningCardSkip(kind: item.kind.rawValue, cardId: item.id,
+                                                                    dwellSeconds: dwell), now: now)
+        }
+    }
+
+    /// `feed_card_action` (like, save, share, open full, not interested, and their undos).
+    private func recordAction(_ action: FeedCardAction, on item: FeedItem, now: Date) {
+        checkImpression(item, now: now)
+        emit(TelemetryEvents.action(action, itemId: item.id), now: now)
+    }
+
+    /// `learning_card_answer` for one graded answer (a micro lesson reports each item).
+    private func recordLearningAnswer(_ item: FeedItem, correct: Bool, format: AnswerFormat, conceptId: String?, now: Date) {
+        checkImpression(item, now: now)
+        let latency = appearedAt[item.id].map { max(0, now.timeIntervalSince($0)) }
+        emit(TelemetryEvents.learningCardAnswer(
+            kind: item.kind.rawValue, correct: correct, cardId: item.id, conceptId: conceptId,
+            evidenceKind: TelemetryEvents.evidenceKind(for: format), latencySeconds: latency, firstTry: true), now: now)
+    }
+
+    /// Whether a learning card asks for an answer the feed can see (a catalogue speak
+    /// prompt has none, so leaving it is not a skip).
+    private func isAnswerable(_ item: FeedItem) -> Bool {
+        switch item.kind {
+        case .quickCheck, .microLesson: return true
+        case .speakPrompt: return item.sayIt != nil
+        case .short, .clip, .news, .today, .progress: return false
+        }
+    }
+
+    /// Whether the learner answered anything on this card.
+    private func hasAnswer(_ item: FeedItem) -> Bool {
+        quickCheckChoices[item.id] != nil || recallCheckAnswers[item.id] != nil
+            || !(microLessonChoices[item.id] ?? [:]).isEmpty || !(microLessonTyped[item.id] ?? [:]).isEmpty
+            || sayItResults[item.id] != nil
     }
 }

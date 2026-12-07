@@ -1,0 +1,90 @@
+{
+  "v": 2,
+  "requestId": "0c9d8e7f-6a5b-4c3d-8e2f-1a0b9c8d7e6f",
+  "language": "xx",
+  "level": "B1",
+  "seed": 7,
+  "rankerConfigVersion": 1,
+  "lexiconVersion": null,
+  "countsBySource": { "starter": 2 },
+  "items": [
+    {
+      "v": 2,
+      "id": "yt:XXXXXXXXX01",
+      "kind": "short",
+      "language": "xx",
+      "topic": "music",
+      "topics": [{ "id": 2001, "w": 1.0 }],
+      "level": "B1",
+      "levelIsEstimate": true,
+      "title": "XX FIXTURE SHORT 01",
+      "source": {
+        "creator": "XX Fixture Channel",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/watch?v=XXXXXXXXX01"
+      },
+      "publishedAt": "2026-12-05T18:00:00Z",
+      "video": {
+        "videoId": "XXXXXXXXX01",
+        "durationSeconds": 41,
+        "clipStart": null,
+        "clipEnd": null,
+        "isShort": true,
+        "thumbnailUrl": "https://img.youtube.com/vi/XXXXXXXXX01/mqdefault.jpg",
+        "isTargetLanguageAudio": true,
+        "requiresTargetTranscript": false
+      },
+      "difficulty": null,
+      "lex": null,
+      "priors": null,
+      "origin": { "source": "starter", "score": 1.0, "propensity": 1.0 },
+      "starterBand": "B1",
+      "sensitive": false,
+      "channelId": "UCxxFixtureChannel000001",
+      "learnerFriendly": true
+    },
+    {
+      "v": 2,
+      "id": "yt:XXXXXXXXX02",
+      "kind": "clip",
+      "language": "xx",
+      "topic": "comedy",
+      "topics": [{ "id": 2400, "w": 1.0 }],
+      "level": null,
+      "levelIsEstimate": false,
+      "title": "XX FIXTURE CLIP 02",
+      "source": {
+        "creator": "XX Fixture Channel",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/watch?v=XXXXXXXXX02"
+      },
+      "publishedAt": null,
+      "video": {
+        "videoId": "XXXXXXXXX02",
+        "durationSeconds": 900,
+        "clipStart": 300.0,
+        "clipEnd": 340.0,
+        "isShort": false,
+        "thumbnailUrl": "https://img.youtube.com/vi/XXXXXXXXX02/mqdefault.jpg",
+        "isTargetLanguageAudio": true,
+        "requiresTargetTranscript": false
+      },
+      "difficulty": null,
+      "lex": {
+        "lemmaIds": [3, 40, 41],
+        "counts": [2, 1, 1],
+        "bands": [1, 2, 6],
+        "forms": { "xxa": 3, "xxb": 40, "xxc": 41 },
+        "wps": 2.4,
+        "sps": null
+      },
+      "priors": null,
+      "origin": { "source": "starter", "score": 0.9, "propensity": 1.0 },
+      "starterBand": "B1",
+      "sensitive": false,
+      "channelId": "UCxxFixtureChannel000001",
+      "learnerFriendly": true
+    }
+  ],
+  "packs": []
+}

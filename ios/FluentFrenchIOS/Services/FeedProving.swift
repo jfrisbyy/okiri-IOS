@@ -236,7 +236,7 @@ extension AppStore {
     /// robin), from the concept's authored items in the micro lesson's order (due
     /// first, then new), at most `limit`.
     func feedRecallChecks(targets: [FeedProvingTarget], limit: Int = Tuning.feedRecallCheckPoolSize,
-                          now: Date = Date(), language: FeedLanguage = .french,
+                          now: Date = Date(), language: FeedLanguage = .default,
                           rng: inout LessonRandom) -> [FeedItem] {
         guard limit > 0 else { return [] }
         let day = dayKey(now)
@@ -267,7 +267,7 @@ extension AppStore {
     /// Say-it cards for the proving targets, those that still need a productive use
     /// first, one line per target in turn, at most `limit`.
     func feedSayItCards(targets: [FeedProvingTarget], limit: Int = Tuning.feedSayItPoolSize,
-                        now: Date = Date(), language: FeedLanguage = .french) -> [FeedItem] {
+                        now: Date = Date(), language: FeedLanguage = .default) -> [FeedItem] {
         guard limit > 0 else { return [] }
         let day = dayKey(now)
         let ordered = targets.filter { $0.needs.contains(.productive) } + targets.filter { !$0.needs.contains(.productive) }

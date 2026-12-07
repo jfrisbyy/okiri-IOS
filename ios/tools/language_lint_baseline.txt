@@ -1,0 +1,11 @@
+# Known language-literal debt in the feed engine (ios/tools/language_lint.py).
+# One entry per line: path | rule | a fragment of the offending code  # reason
+# The lint fails on any finding not listed here AND on any entry that no longer
+# matches, so this file only shrinks. Never add an entry to make new code pass:
+# read the fact from TargetLanguageConfig instead.
+
+Services/FeedCardFlows.swift | copy | "Type it in French"  # UI copy (pass 2): read the config's displayName once the card views pass the language (FE-21 follow-up)
+Services/FeedCardFlows.swift | copy | "Say it in French"  # same
+Services/FeedCardFlows.swift | copy | "Show the French"  # same
+Services/FeedCardFlows.swift | copy | "Say it out loud in French  # same
+Services/FeedSourceService.swift | catalogue | WatchCatalog.curated(for: categoryId)  # the no-key curated fallback videos; the direct path and its fallbacks go with FE-20

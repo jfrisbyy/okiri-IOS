@@ -6,7 +6,11 @@ on Linux, in Docker, with the same compiler settings as the Xcode project.
 ```sh
 ios/tools/linuxbuild/run.sh                  # every test
 ios/tools/linuxbuild/run.sh --filter Store   # extra arguments go to `swift test`
+ios/tools/linuxbuild/run.sh --filter FeedSimulationLong   # FE-1's 60-day simulation (~20 min)
 ```
+
+Test files in sub-folders of `FluentFrenchIOSTests/` (such as `FeedSim/`) are copied
+flat, as Xcode's synchronized group compiles them.
 
 Needs Docker and the `swift:6.2-noble` image (pulled from `mirror.gcr.io` by default;
 set `HARNESS_IMAGE` to override). The build takes about a minute and the tests about

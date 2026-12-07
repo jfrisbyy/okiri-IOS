@@ -1,0 +1,4 @@
+# Lexicon load files are derived share-alike data that hold the server-only rank list: never commit them.
+*
+!.gitignore
+!README.md

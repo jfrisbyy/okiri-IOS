@@ -271,7 +271,7 @@ extension AppStore {
                           isOpen: canOpen(modality), condition: unlockCondition(for: modality))
         }
         return ProfileSummary(stats: stats, ring: ring, unlocks: unlocks,
-                              learningLine: HomeCopy.profileLearningLine(language: FeedLanguage.french.displayName,
+                              learningLine: HomeCopy.profileLearningLine(language: currentTargetLanguage.displayName,
                                                                          placed: placed, level: level,
                                                                          inFoundation: inFoundation))
     }

@@ -1,0 +1,28 @@
+{
+  "v": 2,
+  "requestId": "0c9d8e7f-6a5b-4c3d-8e2f-1a0b9c8d7e6f",
+  "language": "xx",
+  "nativeLanguage": "en",
+  "level": "B1",
+  "stretch": true,
+  "kinds": ["short", "clip"],
+  "follows": { "channels": [], "outlets": [], "topics": [] },
+  "topics": [{ "id": 2001, "a": 0.5 }],
+  "domainSamples": { "music": 0.6 },
+  "blocked": { "topics": [], "creators": [] },
+  "searchTopics": [],
+  "profileTopics": [],
+  "learningLemmaIds": [],
+  "news": {
+    "intl": 0.5,
+    "country": 0.0,
+    "interests": 0.5,
+    "countryCode": null,
+    "outlets": []
+  },
+  "starter": true,
+  "exclude": [],
+  "limit": 60,
+  "seed": 7,
+  "arms": {}
+}

@@ -6,7 +6,8 @@
 //  language and the one they learn. Only English → French is offered today; the
 //  pickers list the rest as "Coming soon" and never let them be chosen. The pair
 //  is a value the store persists, so a later language plugs in by adding a case
-//  and marking it available — no screen decides which languages exist.
+//  and shipping its `TargetLanguageConfig` (FE-21) — no screen decides which
+//  languages exist.
 //
 
 import Foundation
@@ -37,6 +38,18 @@ nonisolated enum AppLanguage: String, Codable, CaseIterable, Identifiable, Senda
         case .german: return "🇩🇪"
         case .italian: return "🇮🇹"
         case .portuguese: return "🇵🇹"
+        }
+    }
+
+    /// ISO 639-1 code: the key of `TargetLanguageConfig` and every language-keyed store (FE-21).
+    var code: String {
+        switch self {
+        case .english: return "en"
+        case .french: return "fr"
+        case .spanish: return "es"
+        case .german: return "de"
+        case .italian: return "it"
+        case .portuguese: return "pt"
         }
     }
 
@@ -80,8 +93,11 @@ nonisolated struct LanguagePair: Codable, Hashable, Sendable {
 
     /// Languages the learner may pick as their own today.
     static let availableNative: Set<AppLanguage> = [.english]
-    /// Languages the learner may pick to learn today.
-    static let availableTarget: Set<AppLanguage> = [.french]
+    /// Languages the learner may pick to learn today: exactly those the app ships a
+    /// `TargetLanguageConfig` for (FE-21), so adding a config is what makes a language learnable.
+    static let availableTarget: Set<AppLanguage> = Set(AppLanguage.allCases.filter {
+        TargetLanguageConfig.config(for: $0) != nil
+    })
 
     /// True when both sides of the pair are on offer.
     var isSupported: Bool {

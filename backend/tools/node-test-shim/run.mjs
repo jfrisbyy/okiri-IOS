@@ -1,9 +1,15 @@
 import { register } from "node:module";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 register("./hooks.mjs", import.meta.url);
 const tests = [];
-globalThis.Deno = { test: (name, fn) => tests.push({ name, fn }), env: { get: () => undefined } };
+globalThis.Deno = {
+  test: (name, fn) => tests.push({ name, fn }),
+  env: { get: () => undefined },
+  // File reads for the FE-0 fixture tests (Deno needs --allow-read, see deno.json).
+  readFileSync: (path) => new Uint8Array(readFileSync(path)),
+  readTextFileSync: (path) => readFileSync(path, "utf8"),
+};
 const dir = process.argv[2];
 let pass = 0, fail = 0;
 for (const f of readdirSync(dir).filter((f) => f.endsWith("_test.ts")).sort()) {

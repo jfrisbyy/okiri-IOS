@@ -43,6 +43,9 @@ struct FeedDetailsSheet: View {
     /// "Open original" with the original's address.
     let onOpenOriginal: (URL) -> Void
     let onNotInterested: () -> Void
+    /// The share sheet was opened (FE-2 telemetry: `FeedModel.shared`). ShareLink reports no
+    /// completion, so opening the sheet is what is counted.
+    var onShare: (() -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
 
@@ -134,6 +137,7 @@ struct FeedDetailsSheet: View {
                     Label("Share", systemImage: "square.and.arrow.up")
                 }
                 .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
+                .simultaneousGesture(TapGesture().onEnded { onShare?() })
             }
             Button(action: onNotInterested) {
                 Label("Not interested", systemImage: "hand.thumbsdown")

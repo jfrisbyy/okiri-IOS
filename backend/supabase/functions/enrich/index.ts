@@ -7,7 +7,14 @@
 //   • clips: choose the window with the ClipFinder port (clip_finder.ts);
 //   • rate the speech the learner will hear — the clip's window, or a Short's
 //     whole transcript — with the difficulty heuristic (difficulty.ts);
+//   • FE-5: profile the words of the speech the learner will hear (the played
+//     window, or a Short's whole transcript) against the language's lexicon:
+//     lemma ids, counts, bands and the form map (lemmatise.ts); difficulty's
+//     rarity then reads lemma bands. Without a loaded lexicon nothing changes;
 //   • mark the video 'ready'.
+// After the queue, when a new lexicon version is loaded, ready items with a
+// native transcript and an older (or no) profile are re-profiled within the
+// same Supadata cap (lexicon_backfill_queue, migration 0010).
 // Outcomes without French captions follow the app's rules: a video whose audio
 // is French still plays, from the fallback window, with no estimate; a video
 // that was admitted only pending French captions (requires_target_transcript)
@@ -25,8 +32,23 @@ import type { Db } from "../_shared/runtime.ts";
 import { fetchNativeTranscript } from "../_shared/supadata.ts";
 import type { SupadataClient } from "../_shared/supadata.ts";
 import type { ClipMethod, ClipWindow, DifficultyEstimate, TranscriptSegment } from "../_shared/types.ts";
+import { jobLanguageOrThrow } from "../_shared/languages.ts";
+import type { LanguageConfig } from "../_shared/config.ts";
+// FE-4: topic tagging hook (item_topics, migration 0009).
+import { configuredTopicClassifier, transcriptHead } from "../_shared/topic_classifier.ts";
+import { runTopicTagging } from "../_shared/topic_store.ts";
+import { TOPIC_TREE } from "../_shared/topics.ts";
+// FE-5: the server lexicon and per-item lexical profiles (migration 0010).
+import { languagePlugin } from "../_shared/lang/index.ts";
+import type { LanguagePlugin } from "../_shared/lang/index.ts";
+import { profileColumns, rareShareOf, segmentsLookupForms, segmentsProfile } from "../_shared/lemmatise.ts";
+import type { LexicalProfile } from "../_shared/lemmatise.ts";
+import { LexiconCache, lexiconReady } from "../_shared/lexicon_store.ts";
+import type { RarityInput } from "../_shared/difficulty.ts";
 
-Deno.serve((req) => preflight(req) ?? runScheduled(req, "enrich", enrich));
+// FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
+// an unconfigured language throws inside the job, which records the error and does nothing.
+Deno.serve((req) => preflight(req) ?? runScheduled(req, "enrich", () => enrich(jobLanguageOrThrow(req.url, config()))));
 
 interface QueuedVideo {
   id: string;
@@ -36,7 +58,7 @@ interface QueuedVideo {
   transcript_attempts: number;
 }
 
-async function enrich(): Promise<Record<string, unknown>> {
+async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const cfg = config();
   const db = adminClient();
   const now = new Date();
@@ -49,6 +71,7 @@ async function enrich(): Promise<Record<string, unknown>> {
   let credits = 0;
   let status: "ok" | "partial" | "error" = "ok";
   let stopRun = false;
+  const topicHeads = new Map<string, string>(); // FE-4: transcript heads for the topic classifier
 
   try {
     // Shorts are not transcribed when switched off: they are ready as they are.
@@ -78,7 +101,9 @@ async function enrich(): Promise<Record<string, unknown>> {
     stats.creditsLeftAtStart = creditsLeft;
     if (creditsLeft <= 0) return stats;
 
-    const hasFrequencyList = await frequencyListLoaded(db, cfg.language.code);
+    // FE-5: the lexicon, when the language's configured version is loaded; else the legacy list or the proxy.
+    const lex = await lexContext(db, lang, cfg);
+    const hasFrequencyList = !lex && await frequencyListLoaded(db, lang.code);
     const { data: queue, error } = await db.rpc("enrich_queue", {
       p_limit: cfg.enrich.maxVideosPerRun,
       p_include_shorts: cfg.enrich.enrichShorts,
@@ -88,7 +113,7 @@ async function enrich(): Promise<Record<string, unknown>> {
     for (const v of (queue ?? []) as QueuedVideo[]) {
       // A French-variant retry can cost a second credit.
       if (timeLeft() <= 0 || creditsLeft < 2) { status = "partial"; break; }
-      const outcome = await fetchNativeTranscript(client, v.id, cfg.language.code);
+      const outcome = await fetchNativeTranscript(client, v.id, lang.code);
       credits += outcome.credits;
       creditsLeft -= outcome.credits;
       stats.processed = Number(stats.processed) + 1;
@@ -96,8 +121,9 @@ async function enrich(): Promise<Record<string, unknown>> {
 
       switch (outcome.kind) {
         case "segments": {
-          const rankOf = hasFrequencyList ? await frequencyRanks(db, cfg.language.code, outcome.segments) : undefined;
-          const result = analyse(v, outcome.segments, rankOf, cfg);
+          const rankOf = hasFrequencyList ? await frequencyRanks(db, lang.code, outcome.segments) : undefined;
+          const result = await analyse(v, outcome.segments, rankOf, cfg, lex);
+          topicHeads.set(v.id, transcriptHead(outcome.segments, cfg.topics.classifierTranscriptWords)); // FE-4
           await update(db, v.id, {
             pool_status: "ready",
             requires_target_transcript: false,
@@ -108,8 +134,10 @@ async function enrich(): Promise<Record<string, unknown>> {
             transcript_error: null,
             ...windowColumns(v, result.window, result.method),
             ...difficultyColumns(result.difficulty),
+            ...(result.profile && lex ? profileColumns(result.profile, lex.version) : {}),
           });
           stats.ready = Number(stats.ready) + 1;
+          if (result.profile) stats.lexProfiled = Number(stats.lexProfiled ?? 0) + 1;
           break;
         }
         case "none": {
@@ -176,29 +204,161 @@ async function enrich(): Promise<Record<string, unknown>> {
       if (status === "error" || stopRun) break;
       await sleep(cfg.enrich.requestSpacingMs);
     }
+
+    // FE-5: re-profile ready items after a new lexicon version, inside the same cap and budget.
+    if (lex && status !== "error" && !stopRun && timeLeft() > 0 && creditsLeft >= 2) {
+      const backfill = await backfillProfiles(db, client, timeLeft, creditsLeft, lang, cfg, lex);
+      credits += backfill.credits;
+      creditsLeft -= backfill.credits;
+      stats.processed = Number(stats.processed) + backfill.processed;
+      stats.lexBackfilled = backfill.profiled;
+      if (backfill.removed) stats.removed = Number(stats.removed) + backfill.removed;
+      if (backfill.partial) status = "partial";
+    }
   } finally {
     stats.credits = credits;
     await recordSpend(db, day, "supadata", { transcript: credits }, { transcript: Number(stats.processed) });
+    // FE-4: tag topics (runs with or without a Supadata key; never fails the run).
+    try {
+      stats.topics = JSON.stringify(await runTopicTagging(db, {
+        tree: TOPIC_TREE, lang, cfg: cfg.topics, day, heads: topicHeads, timeLeft: deadline(cfg.topics.tagTimeBudgetMs),
+        classifier: configuredTopicClassifier((name) => Deno.env.get(name)),
+      }));
+    } catch (e) {
+      stats.topics = `error: ${e instanceof Error ? e.message : String(e)}`;
+    }
     await finishRun(db, runId, status, stats);
   }
   return stats;
 }
 
-/** The window, its method and the difficulty of the speech inside it. */
-function analyse(
-  v: QueuedVideo,
-  segments: TranscriptSegment[],
-  rankOf: ((w: string) => number | undefined) | undefined,
-  cfg: ReturnType<typeof config>,
-): { window: ClipWindow | null; method: ClipMethod | null; difficulty: DifficultyEstimate } {
-  if (v.kind === "short") {
-    return { window: null, method: null, difficulty: estimateDifficulty(segments, rankOf, cfg.difficulty) };
+/** FE-5: a language's loaded lexicon, as enrich uses it. */
+interface LexContext {
+  cache: LexiconCache;
+  plugin: LanguagePlugin;
+  version: number;
+  bandEdges: readonly number[];
+}
+
+async function lexContext(db: Db, lang: LanguageConfig, cfg: ReturnType<typeof config>): Promise<LexContext | null> {
+  if (lang.lexiconVersion === null || !(await lexiconReady(db, lang))) return null;
+  return {
+    cache: new LexiconCache(db, lang.code, cfg.lexicon.lookupBatchSize),
+    plugin: languagePlugin(lang.code),
+    version: lang.lexiconVersion,
+    bandEdges: lang.bandEdges,
+  };
+}
+
+/**
+ * The lexical profile of some segments (their forms are fetched first), or null when the lookup
+ * fails: a lexicon outage costs the item its profile (a later backfill adds it), never the run.
+ */
+async function profileOf(lex: LexContext, segments: TranscriptSegment[], cfg: ReturnType<typeof config>): Promise<LexicalProfile | null> {
+  try {
+    await lex.cache.ensure(segmentsLookupForms(segments, lex.plugin));
+  } catch (e) {
+    console.error(`lexical profile skipped: ${e instanceof Error ? e.message : "lookup failed"}`);
+    return null;
   }
-  const choice = choose(segments, v.duration_seconds, cfg.clip);
-  let difficulty = estimateDifficulty(segmentsInWindow(segments, choice.window.start, choice.window.end), rankOf, cfg.difficulty);
+  return segmentsProfile(segments, lex.cache, { plugin: lex.plugin, cfg: cfg.lexicon });
+}
+
+/** Difficulty's rarity input: the profile's band-based rare share when there is a profile, else the legacy ranks. */
+function rarityFor(profile: LexicalProfile | null, rankOf: RarityInput | undefined, lex: LexContext | null, cfg: ReturnType<typeof config>): RarityInput | undefined {
+  if (!profile || !lex) return rankOf;
+  return { lexiconRareShare: rareShareOf(profile, cfg.difficulty.rareRankThreshold, lex.bandEdges) };
+}
+
+/**
+ * The window, its method, the difficulty of the speech inside it and (FE-5) its lexical profile.
+ * `fixed` keeps an already-served window (the backfill re-profiles, it does not re-cut).
+ */
+async function analyse(
+  v: Pick<QueuedVideo, "kind" | "duration_seconds">,
+  segments: TranscriptSegment[],
+  rankOf: RarityInput | undefined,
+  cfg: ReturnType<typeof config>,
+  lex: LexContext | null,
+  fixed?: { window: ClipWindow | null; method: ClipMethod | null },
+): Promise<{ window: ClipWindow | null; method: ClipMethod | null; difficulty: DifficultyEstimate; profile: LexicalProfile | null }> {
+  let window: ClipWindow | null = null;
+  let method: ClipMethod | null = null;
+  if (fixed) {
+    ({ window, method } = fixed);
+  } else if (v.kind !== "short") {
+    const choice = choose(segments, v.duration_seconds, cfg.clip);
+    ({ window, method } = choice);
+  }
+  // The speech the learner hears: the played window of a clip, or the whole Short.
+  const played = v.kind === "short" || !window ? segments : segmentsInWindow(segments, window.start, window.end);
+  const profile = lex ? await profileOf(lex, played, cfg) : null;
+  let difficulty = estimateDifficulty(played, rarityFor(profile, rankOf, lex, cfg), cfg.difficulty);
   // Too little speech inside the window to judge (e.g. the fallback window): rate the whole video.
-  if (difficulty.band === null) difficulty = estimateDifficulty(segments, rankOf, cfg.difficulty);
-  return { window: choice.window, method: choice.method, difficulty };
+  if (difficulty.band === null && played !== segments) {
+    const whole = lex ? await profileOf(lex, segments, cfg) : null;
+    difficulty = estimateDifficulty(segments, rarityFor(whole, rankOf, lex, cfg), cfg.difficulty);
+  }
+  return { window, method, difficulty, profile };
+}
+
+/** A ready item due a new profile (lexicon_backfill_queue). */
+interface BackfillVideo {
+  id: string;
+  kind: "short" | "clip";
+  duration_seconds: number;
+  clip_start: number | null;
+  clip_end: number | null;
+  clip_method: ClipMethod | null;
+}
+
+/**
+ * FE-5 backfill: re-fetch the native transcript of ready items whose profile predates the
+ * loaded lexicon (or that have none), and store a profile for the window already served.
+ * Every attempt is stamped (`lexicon_backfill_at`), so an item without a usable transcript
+ * waits CONFIG.lexicon.backfillRetryDays before it is tried again.
+ */
+async function backfillProfiles(
+  db: Db, client: SupadataClient, timeLeft: () => number, creditsLeft: number,
+  lang: LanguageConfig, cfg: ReturnType<typeof config>, lex: LexContext,
+): Promise<{ processed: number; profiled: number; removed: number; credits: number; partial: boolean }> {
+  const out = { processed: 0, profiled: 0, removed: 0, credits: 0, partial: false };
+  const { data, error } = await db.rpc("lexicon_backfill_queue", {
+    p_language: lang.code,
+    p_version: lex.version,
+    p_limit: cfg.lexicon.backfillPerRun,
+    p_include_shorts: cfg.enrich.enrichShorts,
+    p_retry_days: cfg.lexicon.backfillRetryDays,
+  });
+  if (error) {
+    console.error(`lexicon_backfill_queue failed: ${error.message}`);
+    return out;
+  }
+  for (const v of (Array.isArray(data) ? data : []) as BackfillVideo[]) {
+    if (timeLeft() <= 0 || creditsLeft - out.credits < 2) { out.partial = true; break; }
+    const outcome = await fetchNativeTranscript(client, v.id, lang.code);
+    out.credits += outcome.credits;
+    out.processed++;
+    const attemptedAt = new Date().toISOString();
+    if (outcome.kind === "segments") {
+      const window = v.clip_start !== null && v.clip_end !== null ? { start: v.clip_start, end: v.clip_end } : null;
+      const result = await analyse(v, outcome.segments, undefined, cfg, lex, { window, method: v.clip_method });
+      await update(db, v.id, {
+        lexicon_backfill_at: attemptedAt,
+        ...difficultyColumns(result.difficulty),
+        ...(result.profile ? profileColumns(result.profile, lex.version) : {}),
+      });
+      if (result.profile) out.profiled++;
+    } else if (outcome.kind === "gone" || outcome.kind === "restricted") {
+      await removeVideo(db, v.id, outcome.kind === "gone" ? "gone" : "not_public");
+      out.removed++;
+    } else {
+      await update(db, v.id, { lexicon_backfill_at: attemptedAt });
+      if (outcome.kind === "fatal" || (outcome.kind === "transient" && outcome.reason === "rate_limited")) { out.partial = true; break; }
+    }
+    await sleep(cfg.enrich.requestSpacingMs);
+  }
+  return out;
 }
 
 function windowColumns(v: QueuedVideo, window: ClipWindow | null, method: ClipMethod | null) {

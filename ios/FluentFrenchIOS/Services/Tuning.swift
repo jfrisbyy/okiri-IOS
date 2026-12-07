@@ -1198,3 +1198,52 @@ nonisolated extension Tuning {
     /// Sampling temperature of the LLM check on a scene reply (a yes/no judgement, kept cold).
     static let sceneJudgeCheckTemperature: Double = 0
 }
+
+nonisolated extension Tuning {
+    // MARK: Telemetry (FE-2) — the device event queue and the impression rule (build plan §4.1)
+    /// Most events the queue holds; past it the oldest are dropped (a long offline spell).
+    static let telemetryQueueCap: Int = 2_000
+    /// Queued events that make a flush due.
+    static let telemetryFlushEvery: Int = 20
+    /// Seconds after the last flush attempt at which queued events are due anyway.
+    static let telemetryFlushSeconds: TimeInterval = 30
+    /// Minutes of no events after which the next event starts a new telemetry session.
+    static let telemetrySessionIdleMinutes: Double = 30
+    /// Most events one request carries (CONFIG.events.maxBatchEvents on the server).
+    static let telemetryMaxBatchEvents: Int = 100
+    /// Days after which a queued event is dropped unsent (CONFIG.events.maxClientAgeDays: the server rejects older).
+    static let telemetryMaxEventAgeDays: Double = 30
+    /// Events recorded between two writes of the queue to disk (background and every flush also write).
+    static let telemetryPersistEvery: Int = 5
+    /// Seconds before the first retry after a failed send; doubles per failure.
+    static let telemetryRetryBaseSeconds: TimeInterval = 30
+    /// Longest wait between two retries, seconds.
+    static let telemetryRetryMaxSeconds: TimeInterval = 15 * 60
+    /// Owner decision 6 (open): whether a word tap may carry its lemma id. Off until decided.
+    static let telemetrySendsLemmaIds: Bool = false
+    /// Owner decision 6 (open): whether the daily vocabulary-size estimate is sent. Off until decided.
+    static let telemetrySendsVocabEstimate: Bool = false
+    /// The `platform` every event names.
+    static let telemetryPlatform: String = "ios"
+    /// `rankerConfigVersion` the direct (pre-pool) feed path reports: no server ranker config.
+    static let telemetryDirectRankerConfigVersion: Int = 0
+    /// Milliseconds a card must stay on screen before it counts as an impression.
+    static let feedImpressionMinMs: Double = 300
+    /// Share of a card that must be visible for its time on screen to count toward an impression.
+    static let feedImpressionMinVisibleShare: Double = 0.5
+    /// Content cards a first session needs before it counts as complete (build plan §2.8).
+    static let firstSessionCompleteContentCards: Int = 8
+    /// Learning cards answered a first session needs before it counts as complete (§2.8).
+    static let firstSessionCompleteLearningAnswers: Int = 1
+
+    // MARK: Feed engine v1 — topics (FE-4) — the topic tree's spread and per-item limits (build plan §2.4)
+    /// Share of a node's delta written to its parent; also the parent's share in the back-off read
+    /// (CONFIG.topics.parentShare on the server).
+    static let feedTasteParentShare: Double = 0.5
+    /// Grandparent's share in the back-off read (CONFIG.topics.grandShare).
+    static let feedTasteGrandShare: Double = 0.25
+    /// Most topic nodes an item carries (CONFIG.topics.maxPerItem; FeedContract.maxTopicsPerItem).
+    static let feedTopicsMaxPerItem: Int = 3
+    /// Share of another language's topic affinities a new target language starts from (§2.15).
+    static let feedTopicSeedShare: Double = 0.5
+}

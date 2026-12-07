@@ -48,7 +48,8 @@ while IFS= read -r line; do
   printf '%s\n' "$networking" >> "$out"
 done < "$H/engine-files.txt"
 cp "$H/Shims.swift" "$T/Sources/FluentFrenchIOS/HarnessShims.swift"
-for f in "$TESTS"/*.swift; do
+shopt -s nullglob   # FE-1: test sub-folders (FeedSim/) are copied flat, as Xcode compiles them
+for f in "$TESTS"/*.swift "$TESTS"/*/*.swift; do
   out="$T/Tests/FluentFrenchIOSTests/$(basename "$f")"
   sed -E "$uncomment_ui" "$f" > "$out"
   printf '%s\n' "$networking" >> "$out"
@@ -56,10 +57,13 @@ done
 # Bundle.main is not the app bundle on Linux; tests look for the shipped content
 # at <cwd>/Resources/FoundationContent.json.
 cp -R "$SRC/Resources" "$T/Resources"
+# FE-0 contract fixtures: tests read them at <cwd>/Fixtures (next to their own source
+# on the Mac). Copied outside the test target so SwiftPM sees no unhandled resources.
+if [ -d "$TESTS/Fixtures" ]; then cp -R "$TESTS/Fixtures" "$T/Fixtures"; fi
 
 docker run --rm -v "$T":/work -w /work "$IMAGE" swift test "$@" > "$T/log.txt" 2>&1
 code=$?
 grep -E "error:|warning:|✘|Test run with|Build complete|Fatal error" "$T/log.txt" | grep -v '^\s*|' | sort -u | head -80
 echo "--- exit=$code  full log: $T/log.txt"
-rm -rf "$T/.build" "$T/Sources" "$T/Tests" "$T/Resources"
+rm -rf "$T/.build" "$T/Sources" "$T/Tests" "$T/Resources" "$T/Fixtures"
 exit $code

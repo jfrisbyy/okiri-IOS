@@ -83,3 +83,9 @@ Services/TranslationService.swift
 Services/Tuning.swift
 Services/YouTubeService.swift
 State/AppStore.swift
+Models/FeedWireV2.swift            # FE-0 feed contract (wire types)
+Models/TargetLanguageConfig.swift  # FE-21 language plumbing
+Models/LanguageKeyed.swift         # FE-21 language-keyed stores
+Services/Telemetry.swift           # FE-2 device telemetry (queue, privacy allowlist, impressions)
+Services/TelemetryTransport.swift  # FE-2 the events Edge Function call
+Models/FeedTopicTree.swift          # FE-4 topic hierarchy (tree, spread, node affinities)

@@ -34,8 +34,12 @@ import {
 } from "../_shared/youtube.ts";
 import type { AdmitContext, YouTubeClient } from "../_shared/youtube.ts";
 import type { FeedTopic, VideoSource, YTVideoItem } from "../_shared/types.ts";
+import { jobLanguageOrThrow } from "../_shared/languages.ts";
+import type { LanguageConfig } from "../_shared/config.ts";
 
-Deno.serve((req) => preflight(req) ?? runScheduled(req, "ingest", ingest));
+// FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
+// an unconfigured language throws inside the job, which records the error and does nothing.
+Deno.serve((req) => preflight(req) ?? runScheduled(req, "ingest", () => ingest(jobLanguageOrThrow(req.url, config()))));
 
 interface Pending {
   source: VideoSource;
@@ -43,7 +47,7 @@ interface Pending {
   fallbackTopic: FeedTopic | null;
 }
 
-async function ingest(): Promise<Record<string, unknown>> {
+async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const cfg = config();
   const db = adminClient();
   const yt: YouTubeClient = { key: requireSecret("YOUTUBE_API_KEY"), timeoutMs: cfg.youtube.requestTimeoutMs };
@@ -67,7 +71,6 @@ async function ingest(): Promise<Record<string, unknown>> {
     return ok;
   };
 
-  const lang = cfg.language;
   const channelSets = await loadChannelSets(db, lang.code);
   const baseCtx = (p: Pending): AdmitContext => ({
     language: lang.code,
@@ -238,7 +241,7 @@ async function ingest(): Promise<Record<string, unknown>> {
 
     // 6. Discovery: unknown channels of admitted videos, proposed for review.
     if (!stopped) {
-      stats.channelsDiscovered = await discoverChannels(db, yt, stored.admitted, channelSets.known, cfg, nowIso, spend, () => !stopped && timeLeft() > 0);
+      stats.channelsDiscovered = await discoverChannels(db, yt, stored.admitted, channelSets.known, cfg, lang.code, nowIso, spend, () => !stopped && timeLeft() > 0);
     }
   } finally {
     stats.stoppedByQuota = stopped;
@@ -255,6 +258,7 @@ async function discoverChannels(
   admitted: Array<{ channel_id: string | null; source: VideoSource }>,
   knownChannels: Set<string>,
   cfg: ReturnType<typeof config>,
+  languageCode: string,
   nowIso: string,
   spend: (kind: "channel_details", units: number) => boolean,
   mayContinue: () => boolean,
@@ -281,7 +285,7 @@ async function discoverChannels(
     }
     const rows = (r.value.items ?? [])
       .filter((c) => isValidChannelId(c.id))
-      .map((c) => ({ ...channelRow(c, cfg.language.code, seen.get(c.id!)!.via, nowIso), status: "pending" }));
+      .map((c) => ({ ...channelRow(c, languageCode, seen.get(c.id!)!.via, nowIso), status: "pending" }));
     if (rows.length === 0) continue;
     // ignoreDuplicates: an existing row (any status) is never overwritten by discovery.
     const { error } = await db.from("channels").upsert(rows, { onConflict: "id", ignoreDuplicates: true });

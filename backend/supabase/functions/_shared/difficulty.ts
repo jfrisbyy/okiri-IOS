@@ -15,6 +15,11 @@
 // the language-agnostic proxy is the share of long words (longer words are
 // rarer — Zipf's law of abbreviation).
 //
+// FE-5: with a loaded lexicon the caller passes `{ lexiconRareShare }` instead —
+// the share of lemma tokens in bands above `rareRankThreshold`'s band, plus
+// out-of-lexicon tokens (lemmatise.ts `rareShareOf`). `rareRankThreshold` then
+// means LEMMA ranks, read through bands; ranks never leave the database.
+//
 // Pure: segments in, features out.
 
 import { CEFR_BANDS, CONFIG } from "./config.ts";
@@ -22,6 +27,12 @@ import type { CefrBand } from "./config.ts";
 import type { DifficultyEstimate, TranscriptSegment } from "./types.ts";
 
 export type DifficultyConfig = typeof CONFIG.difficulty;
+
+/**
+ * Rarity input: a form's rank lookup (the legacy `word_frequency` list), or the rare share a
+ * lexical profile already measured (FE-5, `rarity_proxy` 'lexicon_bands').
+ */
+export type RarityInput = ((word: string) => number | undefined) | { lexiconRareShare: number | null };
 
 const SENTENCE_END = /[.!?…]+["»”’)\]]*$/u;
 const WORD = /[\p{L}\p{N}]/u;
@@ -102,7 +113,7 @@ export function bandForRank(rank: number): CefrBand {
  */
 export function estimateDifficulty(
   segments: TranscriptSegment[],
-  rankOf?: (word: string) => number | undefined,
+  rankOf?: RarityInput,
   cfg: DifficultyConfig = CONFIG.difficulty,
 ): DifficultyEstimate {
   const lines = segments.filter((s) => s.text.trim() !== "");
@@ -118,9 +129,14 @@ export function estimateDifficulty(
   const sentenceWords = meanSentenceWords(lines.map((l) => l.text));
 
   let rareShare: number;
-  let rarityProxy: "frequency_list" | "long_words";
+  let rarityProxy: "frequency_list" | "long_words" | "lexicon_bands";
   let rarityNorm: number;
-  if (rankOf) {
+  const lexiconShare = typeof rankOf === "object" && rankOf !== null ? rankOf.lexiconRareShare : null;
+  if (lexiconShare !== null && Number.isFinite(lexiconShare)) {
+    rareShare = lexiconShare;
+    rarityProxy = "lexicon_bands";
+    rarityNorm = normalise(rareShare, cfg.rareShareRange);
+  } else if (typeof rankOf === "function") {
     const rare = allTokens.filter((t) => {
       const rank = rankOf(t);
       return rank === undefined || rank > cfg.rareRankThreshold;

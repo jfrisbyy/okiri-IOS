@@ -114,7 +114,7 @@ nonisolated enum FeedSourceService {
                 }
             }
             if let newsCategory {
-                group.addTask { .news(await NewsService.fetch(category: newsCategory)) }
+                group.addTask { .news(await NewsService.fetch(category: newsCategory, language: language)) }
             }
             var collected: [Part] = []
             for await part in group { collected.append(part) }
@@ -159,7 +159,7 @@ nonisolated enum FeedSourceService {
         batch.videoFailure = .noKey
         var all: [FeedItem] = request.page == 0 ? curatedVideoItems(language: request.language) : []
         if let category = newsCategory(language: request.language, page: request.page) {
-            let result = await NewsService.fetch(category: category)
+            let result = await NewsService.fetch(category: category, language: request.language)
             all += items(from: result.articles)
             batch.newsFailure = result.failure
         }

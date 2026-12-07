@@ -95,20 +95,8 @@ nonisolated enum NewsCategory: String, CaseIterable, Identifiable {
         case .technology: return "6366F1"
         }
     }
-    /// NewsAPI query terms biased toward French-speaking coverage.
-    var query: String {
-        switch self {
-        case .all: return "france"
-        case .politics: return "politique France"
-        case .culture: return "culture française"
-        case .sports: return "sport France"
-        case .science: return "science"
-        case .economy: return "économie France"
-        case .society: return "société France"
-        case .environment: return "environnement"
-        case .technology: return "technologie"
-        }
-    }
+    // The NewsAPI query terms per category moved to the language's config
+    // (`TargetLanguageConfig.newsQueries`, FE-21): a category is language-neutral.
 }
 
 // MARK: - Typed results
@@ -181,10 +169,13 @@ nonisolated enum NewsService {
     private static var apiKey: String { Config.EXPO_PUBLIC_NEWSAPI_KEY }
     static var hasKey: Bool { !apiKey.isEmpty }
 
-    static func fetch(category: NewsCategory) async -> NewsFeedResult {
+    /// Live stories for a category, in `language` (its NewsAPI terms and language
+    /// parameter, FE-21); the curated samples when there is no key or no answer.
+    static func fetch(category: NewsCategory, language: TargetLanguageConfig = .default) async -> NewsFeedResult {
         guard hasKey else { return .curated(curated(for: category), reason: .notConfigured) }
-        guard let encoded = category.query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "https://newsapi.org/v2/everything?q=\(encoded)&language=fr&sortBy=publishedAt&pageSize=20&apiKey=\(apiKey)")
+        guard let terms = language.newsQueries[category], let newsLanguage = language.newsApiLanguage,
+              let encoded = terms.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: "https://newsapi.org/v2/everything?q=\(encoded)&language=\(newsLanguage)&sortBy=publishedAt&pageSize=20&apiKey=\(apiKey)")
         else { return .curated(curated(for: category), reason: .serviceError) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request(url))
@@ -201,7 +192,7 @@ nonisolated enum NewsService {
         }
     }
 
-    static func search(_ query: String) async -> NewsSearchResult {
+    static func search(_ query: String, language: TargetLanguageConfig = .default) async -> NewsSearchResult {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty else { return .noResults }
         guard hasKey else {
@@ -209,8 +200,9 @@ nonisolated enum NewsService {
             let local = curated(for: .all).filter { $0.title.localizedCaseInsensitiveContains(q) || $0.summary.localizedCaseInsensitiveContains(q) }
             return local.isEmpty ? .failed(.notConfigured) : .results(local)
         }
-        guard let encoded = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "https://newsapi.org/v2/everything?q=\(encoded)&language=fr&sortBy=relevancy&pageSize=20&apiKey=\(apiKey)")
+        guard let newsLanguage = language.newsApiLanguage,
+              let encoded = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+              let url = URL(string: "https://newsapi.org/v2/everything?q=\(encoded)&language=\(newsLanguage)&sortBy=relevancy&pageSize=20&apiKey=\(apiKey)")
         else { return .failed(.serviceError) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request(url))

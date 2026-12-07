@@ -176,7 +176,7 @@ export function admit(item: YTVideoItem, ctx: AdmitContext): Admission {
     thumbnail_url: thumb,
     published_at: s.publishedAt ?? null,
     view_count: Number.isFinite(views) ? views : null,
-    is_embeddable: item.status?.embeddable !== false,
+    is_embeddable: item.status?.embeddable ?? true,
     privacy_status: privacy,
     is_age_restricted: false,
     made_for_kids: item.status?.madeForKids ?? null,
@@ -220,7 +220,7 @@ export function refreshColumns(item: YTVideoItem, now: string, descriptionMaxCha
 }
 
 /** A discovered channel, as a `public.channels` row proposed for review. */
-export function channelRow(item: YTChannelItem, language: string, discoveredVia: VideoSource, now: string) {
+export function channelRow(item: YTChannelItem, language: string, discoveredVia: VideoSource | "owner", now: string) {
   const num = (v: string | undefined) => (v !== undefined && Number.isFinite(Number(v)) ? Number(v) : null);
   return {
     id: item.id!,

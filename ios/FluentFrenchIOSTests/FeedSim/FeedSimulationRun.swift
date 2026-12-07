@@ -1,0 +1,596 @@
+//
+//  FeedSimulationRun.swift
+//  FluentFrenchIOSTests
+//
+//  FE-1: runs the REAL engine — `FeedModel` (and through it `FeedRanker`,
+//  `FeedPractice`, `FeedProving`, `MasteryRule`, `AppStore.recordAnswer` and the
+//  rest) — day by day against a synthetic viewer and catalogue, and measures it.
+//  Nothing here re-implements a ranking or a mastery rule: the runner only does
+//  what the app's view does (report a card appeared, playback started and
+//  stopped, a button was tapped, an answer was given) and reads the outcome.
+//
+//  Days advance on a simulated clock: the store's FSRS, the mastery rule's
+//  "another day" and the learner's forgetting all see real day boundaries. A
+//  lessons-and-feed learner also runs one full lesson a day through
+//  `EngineDriver` (HeadlessDriver.swift).
+//
+
+import Foundation
+@testable import FluentFrenchIOS
+
+// MARK: - Configuration
+
+struct SimRunConfig: Sendable {
+    var language: TargetLanguageConfig = .french
+    var mode: SimCandidateSource.Mode = .v1Compatibility
+    var days: Int = 3
+    var cardsPerSession: Int = 40
+    var seed: UInt64 = 1
+}
+
+// MARK: - Records
+
+/// One card the viewer saw.
+struct SimCardRecord: Sendable {
+    let day: Int
+    let session: Int
+    /// Position in the session (0 = first card, usually Today).
+    let position: Int
+    let kind: FeedKind
+    let feedId: String
+    /// Ground truth for content cards.
+    let node: Int?
+    let creator: Int?
+    let reaction: SimReaction?
+    let playSeconds: Double
+    /// Which v2 source nominated it (nil on the v1 path).
+    let origin: FeedCandidateSource?
+    /// Learning cards: tagged to prove a concept (D6).
+    let proving: Bool
+    let answered: Bool
+    let correct: Bool
+    /// The proof kinds a correct answer on this card books.
+    let evidence: Set<MasteryEvidenceKind>
+    /// The engine's "why" line (for the exploring count).
+    let why: String?
+
+    var isContent: Bool { kind.isContent }
+    var isLearning: Bool { kind == .quickCheck || kind == .speakPrompt || kind == .microLesson }
+    var domain: Int? { node.map(SimTopicTree.domain(ofNode:)) }
+}
+
+/// One session of the feed.
+struct SimSessionRecord: Sendable {
+    let day: Int
+    let index: Int
+    /// The learner's level as the engine read it when the session began.
+    let engineLevel: CEFRLevel
+    let cards: [SimCardRecord]
+    /// Wall time of each compose (load or load-more that added cards), ms.
+    let composeMillis: [Double]
+    /// Candidate requests made during the session.
+    let fetches: Int
+
+    var content: [SimCardRecord] { cards.filter { $0.isContent } }
+    /// Cards that count toward the shares: everything but Today.
+    var counted: [SimCardRecord] { cards.filter { $0.kind != .today } }
+    var mediaShare: Double {
+        counted.isEmpty ? 1 : Double(counted.filter { $0.isContent }.count) / Double(counted.count)
+    }
+    var learningShare: Double {
+        counted.isEmpty ? 0 : Double(counted.filter { $0.isLearning }.count) / Double(counted.count)
+    }
+}
+
+// MARK: - The simulation
+
+@MainActor
+final class FeedSimulation {
+    let config: SimRunConfig
+    let archetype: SimArchetype
+    let catalogue: SyntheticCatalogue
+    let viewer: SyntheticViewer
+    let source: SimCandidateSource
+    let store: AppStore
+    /// Sim day 0 at midnight.
+    let dayZero: Date
+    private(set) var sessions: [SimSessionRecord] = []
+    /// Concepts proven (`MasteryRule`) when the run began and at the end of each day.
+    private(set) var provenAtStart: Set<String> = []
+    private(set) var provenByDay: [Set<String>] = []
+    /// Lessons run (lessons-and-feed learner).
+    private(set) var lessonsRun = 0
+    /// Learned words (true vocabulary) at the end of each day.
+    private(set) var learnedWordsByDay: [Int] = []
+    /// Runs after the placement, before day 0 (gate set-ups).
+    var prepare: ((AppStore, SyntheticViewer) -> Void)? = nil
+
+    init(archetype: SimArchetype, catalogue: SyntheticCatalogue, config: SimRunConfig) {
+        self.config = config
+        self.archetype = archetype
+        self.catalogue = catalogue
+        dayZero = EngineFixtures.now
+        viewer = SyntheticViewer(archetype: archetype, catalogue: catalogue, seed: config.seed)
+        source = SimCandidateSource(catalogue: catalogue, mode: config.mode, dayZero: dayZero)
+        store = EngineFixtures.store()
+    }
+
+    private var offersConcepts: Bool { config.language.readiness.offersConceptCards }
+
+    /// The store the learner arrives with: the concept map's content and a placement
+    /// (a declared beginner, or the real adaptive staircase answered from the
+    /// learner's truth), exactly as `SimulatedRun.place` does. A language without a
+    /// concept map gets an empty store.
+    func setUp() {
+        guard offersConcepts else { return }
+        store.foundationContent = EngineFixtures.shippedShapeContent()
+        viewer.seedConceptTruth(store.concepts)
+        var engine = PlacementEngine(bank: SimulatedRun.placementBank(for: store), seed: config.seed)
+        if viewer.spec.level == nil {
+            engine.declareBeginner()
+        } else {
+            while let q = engine.next() {
+                engine.record(q, correct: q.conceptId.map { viewer.probe($0) } ?? false)
+            }
+        }
+        store.applyPlacement(engine.result(), isFirstRun: true, now: dayZero)
+        prepare?(store, viewer)
+        provenAtStart = store.provenConceptIds
+    }
+
+    func run() async {
+        setUp()
+        for day in 0..<config.days {
+            let dayStart = dayZero.addingTimeInterval(Double(day) * 86_400)
+            if offersConcepts {
+                for _ in 0..<viewer.spec.lessonsPerDay { runLesson(at: dayStart.addingTimeInterval(9 * 3_600)) }
+            }
+            for s in 0..<viewer.spec.sessionsPerDay {
+                await runSession(day: day, index: s, start: dayStart.addingTimeInterval((18 + 3 * Double(s)) * 3_600))
+            }
+            viewer.dayPasses()
+            provenByDay.append(store.provenConceptIds)
+            learnedWordsByDay.append(viewer.learnedWords)
+        }
+    }
+
+    /// One full lesson through the real pipeline, answered from the learner's truth.
+    private func runLesson(at when: Date) {
+        let driver = EngineDriver(store: store, now: when)
+        if let target = driver.select(.smart).targetConceptId { viewer.teach(target) }
+        let viewer = self.viewer
+        if driver.runLesson(.smart(now: when), answering: { gap in viewer.answerTap(conceptId: gap.conceptId) }) != nil {
+            lessonsRun += 1
+        }
+    }
+
+    // MARK: Sessions
+
+    private func context(at time: Date) -> SimRequestContext {
+        let taste = store.feedTaste
+        var affinity: [Int: Double] = [:]
+        for (domain, topic) in SimTopicTree.domainTopics.enumerated() { affinity[domain] = taste.affinity(for: topic) }
+        return SimRequestContext(day: time.timeIntervalSince(dayZero) / 86_400, level: store.learnerLevel,
+                                 stretch: taste.stretch, domainAffinity: affinity,
+                                 seen: Set(taste.recentlySeen), followedCreators: [])
+    }
+
+    private static func millis(_ d: Duration) -> Double {
+        Double(d.components.seconds) * 1_000 + Double(d.components.attoseconds) / 1e15
+    }
+
+    private func runSession(day: Int, index: Int, start: Date) async {
+        let seed = config.seed &* 10_007 &+ UInt64(viewer.spec.number) &* 101 &+ UInt64(day * 4 + index)
+        let model = FeedModel(store: store, language: config.language, sources: source.feedSources, seed: seed)
+        let fetchesBefore = source.fetchCount
+        let level = store.learnerLevel
+        var t = start
+        var composeMillis: [Double] = []
+        var cards: [SimCardRecord] = []
+        let clock = ContinuousClock()
+
+        source.setContext(context(at: t))
+        let began = clock.now
+        await model.load(now: t)
+        composeMillis.append(Self.millis(clock.now - began))
+
+        var position = 0
+        while position < model.items.count && cards.count < config.cardsPerSession {
+            await model.prepareAhead(currentIndex: position)
+            let item = model.items[position]
+            model.cardDidAppear(item, now: t)
+            let record: SimCardRecord
+            if item.kind.isContent {
+                record = content(item, model: model, day: day, session: index, position: position, at: &t)
+            } else {
+                record = insert(item, model: model, day: day, session: index, position: position, at: &t)
+            }
+            cards.append(record)
+            position += 1
+            source.setContext(context(at: t))
+            let before = model.items.count
+            let started = clock.now
+            await model.loadMoreIfNeeded(currentIndex: position, now: t)
+            if model.items.count != before { composeMillis.append(Self.millis(clock.now - started)) }
+        }
+        model.flushWatchCredit(now: t)
+        sessions.append(SimSessionRecord(day: day, index: index, engineLevel: level, cards: cards,
+                                         composeMillis: composeMillis, fetches: source.fetchCount - fetchesBefore))
+    }
+
+    /// A content card: the viewer reacts from its truth; the runner reports what
+    /// the view would (playback, taps, like, save, exit, "not interested").
+    private func content(_ shown: FeedItem, model: FeedModel, day: Int, session: Int, position: Int,
+                         at t: inout Date) -> SimCardRecord {
+        let item = model.item(id: shown.id) ?? shown
+        guard let truth = source.truthItem(for: item.id) else {
+            model.cardDidDisappear(item, watchedSeconds: nil, now: t.addingTimeInterval(1))
+            t = t.addingTimeInterval(1)
+            return SimCardRecord(day: day, session: session, position: position, kind: item.kind, feedId: item.id,
+                                 node: nil, creator: nil, reaction: nil, playSeconds: 0, origin: nil, proving: false,
+                                 answered: false, correct: false, evidence: [], why: item.why)
+        }
+        let play = item.kind.isVideo ? (item.playWindow?.duration ?? Double(truth.durationSeconds)) : Double(truth.durationSeconds)
+        let reaction = viewer.react(to: truth, playSeconds: play)
+        let exit = t.addingTimeInterval(reaction.dwellSeconds)
+        if item.kind.isVideo && !reaction.fastSkip {
+            model.playbackDidStart(now: t)
+            model.playbackDidStop(now: exit)
+        }
+        for _ in 0..<reaction.wordTaps { model.lookedUpWord(on: item) }
+        if reaction.liked { model.toggleLike(item) }
+        if reaction.saved { model.toggleSave(item, now: t) }
+        let watched: Double? = item.kind.isVideo ? reaction.fraction * play : nil
+        model.cardDidDisappear(item, watchedSeconds: watched, now: exit)
+        if reaction.notInterested { model.notInterested(item) }
+        t = exit.addingTimeInterval(0.5)
+        return SimCardRecord(day: day, session: session, position: position, kind: item.kind, feedId: item.id,
+                             node: truth.node, creator: truth.creator, reaction: reaction, playSeconds: play,
+                             origin: source.origin(of: item.id), proving: false, answered: false, correct: false,
+                             evidence: [], why: item.why)
+    }
+
+    /// A learning, Today or progress card: answered (or scrolled past) as the
+    /// learner would, through the same `FeedModel` calls the card views make.
+    private func insert(_ shown: FeedItem, model: FeedModel, day: Int, session: Int, position: Int,
+                        at t: inout Date) -> SimCardRecord {
+        let item = model.item(id: shown.id) ?? shown
+        var answered = false, correct = false
+        var evidence: Set<MasteryEvidenceKind> = []
+        let isLearning = item.kind == .quickCheck || item.kind == .speakPrompt || item.kind == .microLesson
+        let engaged = isLearning && viewer.engagesWithLearningCard()
+        let now = t
+        if engaged {
+            if let lesson = item.microLesson {
+                viewer.teach(lesson.conceptId)
+                var allRight = true
+                for (i, question) in lesson.items.enumerated() {
+                    if let typed = question.typed {
+                        let ok = viewer.answerProduced(conceptId: lesson.conceptId)
+                        model.answerMicroLessonTyped(item, itemIndex: i, typed: ok ? typed.answer : Self.wrongAnswer, now: now)
+                        if ok { evidence.formUnion([.recall, .productive]) }
+                        allRight = allRight && ok
+                    } else if !question.options.isEmpty {
+                        let ok = viewer.answerTap(conceptId: lesson.conceptId)
+                        let pick = ok ? question.correctIndex : (question.correctIndex + 1) % question.options.count
+                        model.answerMicroLesson(item, itemIndex: i, optionIndex: pick, now: now)
+                        if ok { evidence.insert(.recognition) }
+                        allRight = allRight && ok
+                    }
+                }
+                answered = true
+                correct = allRight
+            } else if let check = item.quickCheck {
+                if let recall = check.recall {
+                    let ok = viewer.answerProduced(conceptId: check.conceptId ?? recall.conceptId)
+                    model.answerRecallCheck(item, typed: ok ? recall.answer : Self.wrongAnswer, now: now)
+                    if ok { evidence = [.recall, .productive] }
+                    correct = ok
+                } else if !check.options.isEmpty {
+                    let ok = viewer.answerTap(conceptId: check.conceptId)
+                    model.answerQuickCheck(item, optionIndex: ok ? check.correctIndex : (check.correctIndex + 1) % check.options.count,
+                                           now: now)
+                    if ok && check.conceptId != nil { evidence = [.recognition] }
+                    correct = ok
+                }
+                answered = true
+            } else if let sayIt = item.sayIt {
+                let ok = viewer.answerProduced(conceptId: sayIt.conceptId)
+                model.recordSayItAttempt(item, transcript: ok ? sayIt.line : Self.wrongAnswer, now: now)
+                if ok { evidence = [.productive] }
+                answered = true
+                correct = ok
+            }
+        }
+        let dwell = engaged ? viewer.uniform(in: 15...40) : (isLearning ? 1.0 : 2.0)
+        t = t.addingTimeInterval(dwell)
+        model.cardDidDisappear(item, watchedSeconds: nil, now: t)
+        return SimCardRecord(day: day, session: session, position: position, kind: item.kind, feedId: item.id,
+                             node: nil, creator: nil, reaction: nil, playSeconds: 0, origin: nil,
+                             proving: item.proving != nil, answered: answered, correct: correct,
+                             evidence: evidence, why: item.why)
+    }
+
+    /// What a learner types or says when they get it wrong: a token, not a word.
+    static let wrongAnswer = "zzq"
+}
+
+// MARK: - Metrics
+
+/// Everything FE-1 measures for one run (one archetype, language, mode, seed).
+struct SimMetrics: Sendable {
+    let archetype: SimArchetype
+    let languageCode: String
+    let mode: SimCandidateSource.Mode
+    let seed: UInt64
+    let days: Int
+    let sessions: Int
+
+    // Shares
+    let mediaShareMin: Double
+    let mediaShareMean: Double
+    let learningShareMean: Double
+    /// The engine's level for the learner at the first and last session.
+    let engineLevels: (first: CEFRLevel?, last: CEFRLevel?)
+    /// Whether the store read Watching as unlocked at the end (it shapes today's level fit).
+    let watchingUnlocked: Bool
+    /// Per session: learning share and the engine's level then.
+    let learningShares: [(share: Double, level: CEFRLevel)]
+    let newsShare: Double
+    /// News cards among the first page (12 content cards) of session 1 (§1.1's crowding check).
+    let newsInFirstPage: Int
+    let contentCards: Int
+    let emptySessions: Int
+    let conceptCardsShown: Int
+
+    // Comprehensibility (video impressions)
+    let videoImpressions: Int
+    let comfortShare: Double
+    let belowFloorShare: Double
+    let comprehensibleMinutesPerSession: Double
+
+    // Taste
+    let tasteRecallSession1To15: Double
+    let tasteRecallFromSession3: Double?
+    let tasteRecallBySession: [Double]
+    /// First session (1-based) whose content is ≥ 10% the hidden interest.
+    let hiddenInterestHitSession: Int?
+    let exploringLines: Int
+
+    // Diversity
+    let distinctNodesPer20Min: Int?
+    let distinctNodesPer20Mean: Double?
+    let creatorRepeatsWithin4: Int
+    let creatorGiniMax: Double
+    let longestDomainRun: Int
+
+    // Mastery and vocabulary
+    let evidenceByKindPerSession: [MasteryEvidenceKind: Double]
+    let provenNew: Int
+    let provenPer14Days: Double
+    let certNeedOpened: Int
+    let certNeedFilled: Int
+    let lessonsRun: Int
+    let learnedWordsPerWeek: Double
+
+    // Negative experience
+    let tooHardRate: Double
+    let fastSkipRate: Double
+    let notInterestedRate: Double
+
+    // Cost
+    let composeMillisMean: Double
+    let composeMillisMax: Double
+    let fetchesPerSession: Double
+
+    // Follows and tailoring (no engine support yet: FE-22, FE-23)
+    let followIntents: Int
+    let followShare: Double?
+    let asksShown: Int
+    let asksInFirst6Cards: Int
+    let profileCompletenessDay7: Double?
+
+    /// Share of these content cards whose node is one of `top`.
+    static func recall(_ content: [SimCardRecord], top: Set<Int>) -> Double {
+        guard !content.isEmpty else { return 0 }
+        return Double(content.filter { $0.node.map(top.contains) ?? false }.count) / Double(content.count)
+    }
+
+    /// Gini coefficient of positive counts (0 = even, → 1 = concentrated).
+    static func gini(_ counts: [Int]) -> Double {
+        let xs = counts.filter { $0 > 0 }.map(Double.init)
+        guard xs.count > 1 else { return 0 }
+        let mean = xs.reduce(0, +) / Double(xs.count)
+        var sum = 0.0
+        for a in xs { for b in xs { sum += abs(a - b) } }
+        return sum / (2 * Double(xs.count * xs.count) * mean)
+    }
+
+    @MainActor
+    init(_ sim: FeedSimulation) {
+        archetype = sim.archetype
+        languageCode = sim.config.language.code
+        mode = sim.config.mode
+        seed = sim.config.seed
+        days = sim.config.days
+        let sessions = sim.sessions
+        self.sessions = sessions.count
+        let shares = sessions.map { $0.mediaShare }
+        mediaShareMin = shares.min() ?? 1
+        mediaShareMean = shares.isEmpty ? 1 : shares.reduce(0, +) / Double(shares.count)
+        learningShares = sessions.map { ($0.learningShare, $0.engineLevel) }
+        engineLevels = (sessions.first?.engineLevel, sessions.last?.engineLevel)
+        watchingUnlocked = sim.store.readiness(for: .watching) == .unlocked
+        learningShareMean = learningShares.isEmpty ? 0 : learningShares.map(\.share).reduce(0, +) / Double(learningShares.count)
+        let content = sessions.flatMap { $0.content }
+        contentCards = content.count
+        newsShare = content.isEmpty ? 0 : Double(content.filter { $0.kind == .news }.count) / Double(content.count)
+        emptySessions = sessions.filter { $0.content.isEmpty }.count
+        newsInFirstPage = sessions.first.map { $0.content.prefix(Tuning.feedPageSize).filter { $0.kind == .news }.count } ?? 0
+        let allCards: [SimCardRecord] = sessions.flatMap { $0.cards }
+        conceptCardsShown = allCards.filter { (card: SimCardRecord) -> Bool in
+            if card.kind == .microLesson || card.kind == .quickCheck { return true }
+            return card.kind == .speakPrompt && card.proving
+        }.count
+
+        let videos = content.filter { $0.kind.isVideo && $0.reaction != nil }
+        videoImpressions = videos.count
+        comfortShare = videos.isEmpty ? 0 : Double(videos.filter { $0.reaction?.coverageClass == .comfort }.count) / Double(videos.count)
+        belowFloorShare = videos.isEmpty ? 0 : Double(videos.filter { ($0.reaction?.fit ?? 0) <= 0 }.count) / Double(videos.count)
+        let comprehensibleSeconds = videos.filter { ($0.reaction?.fit ?? 0) >= 0.8 && !($0.reaction?.fastSkip ?? true) }
+            .map { ($0.reaction?.fraction ?? 0) * $0.playSeconds }.reduce(0, +)
+        comprehensibleMinutesPerSession = sessions.isEmpty ? 0 : comprehensibleSeconds / 60 / Double(sessions.count)
+
+        let top = Set(sim.viewer.topNodes(3))
+        let first = sessions.first.map { Array($0.content.prefix(15)) } ?? []
+        tasteRecallSession1To15 = Self.recall(first, top: top)
+        let later = sessions.dropFirst(2).flatMap { $0.content }
+        tasteRecallFromSession3 = later.isEmpty ? nil : Self.recall(later, top: top)
+        tasteRecallBySession = sessions.map { Self.recall($0.content, top: top) }
+        let hidden = sim.viewer.hiddenNode
+        hiddenInterestHitSession = sessions.firstIndex { s in
+            !s.content.isEmpty && Double(s.content.filter { $0.node == hidden }.count) / Double(s.content.count) >= 0.10
+        }.map { $0 + 1 }
+        exploringLines = content.filter { $0.why == FeedReason.exploring.line(language: sim.config.language, kind: $0.kind) }.count
+
+        // Diversity: windows of 20 content cards, creator spacing, Gini per 100, domain runs.
+        let nodes = content.compactMap { $0.node }
+        var distinct: [Int] = []
+        var start = 0
+        while start + 20 <= nodes.count {
+            distinct.append(Set(nodes[start..<(start + 20)]).count)
+            start += 20
+        }
+        distinctNodesPer20Min = distinct.min()
+        distinctNodesPer20Mean = distinct.isEmpty ? nil : Double(distinct.reduce(0, +)) / Double(distinct.count)
+        var repeats = 0
+        var longestRun = 0
+        for s in sessions {
+            let creators = s.content.map { $0.creator }
+            for (i, c) in creators.enumerated() where c != nil {
+                if creators[max(0, i - 3)..<i].contains(c) { repeats += 1 }
+            }
+            var run = 0
+            var last: Int? = nil
+            for d in s.content.map({ $0.domain }) {
+                run = (d != nil && d == last) ? run + 1 : 1
+                last = d
+                longestRun = max(longestRun, run)
+            }
+        }
+        creatorRepeatsWithin4 = repeats
+        longestDomainRun = longestRun
+        let creatorsInOrder = content.compactMap { $0.creator }
+        var giniMax = 0.0
+        var block = 0
+        repeat {
+            let slice = creatorsInOrder[min(block, creatorsInOrder.count)..<min(block + 100, creatorsInOrder.count)]
+            var counts: [Int: Int] = [:]
+            for c in slice { counts[c, default: 0] += 1 }
+            giniMax = max(giniMax, Self.gini(Array(counts.values)))
+            block += 100
+        } while block < creatorsInOrder.count
+        creatorGiniMax = giniMax
+
+        // Mastery and vocabulary.
+        let learning = sessions.flatMap { $0.cards }.filter { $0.isLearning }
+        var evidence: [MasteryEvidenceKind: Double] = [:]
+        for kind in MasteryEvidenceKind.allCases {
+            let n = learning.filter { $0.evidence.contains(kind) }.count
+            evidence[kind] = sessions.isEmpty ? 0 : Double(n) / Double(sessions.count)
+        }
+        evidenceByKindPerSession = evidence
+        let provenEnd = sim.provenByDay.last ?? sim.provenAtStart
+        provenNew = provenEnd.subtracting(sim.provenAtStart).count
+        provenPer14Days = sim.config.days > 0 ? Double(provenNew) * 14 / Double(sim.config.days) : 0
+        certNeedOpened = learning.filter { $0.proving }.count
+        certNeedFilled = learning.filter { $0.proving && $0.answered && $0.correct }.count
+        lessonsRun = sim.lessonsRun
+        learnedWordsPerWeek = sim.config.days > 0 ? Double(sim.learnedWordsByDay.last ?? 0) * 7 / Double(sim.config.days) : 0
+
+        // Negative experience.
+        let reacted = content.compactMap { $0.reaction }
+        let n = Double(max(1, reacted.count))
+        tooHardRate = Double(reacted.filter { $0.tooHard }.count) / n
+        fastSkipRate = Double(reacted.filter { $0.fastSkip }.count) / n
+        notInterestedRate = Double(reacted.filter { $0.notInterested }.count) / n
+
+        // Cost.
+        let composes = sessions.flatMap { $0.composeMillis }
+        composeMillisMean = composes.isEmpty ? 0 : composes.reduce(0, +) / Double(composes.count)
+        composeMillisMax = composes.max() ?? 0
+        fetchesPerSession = sessions.isEmpty ? 0 : Double(sessions.map { $0.fetches }.reduce(0, +)) / Double(sessions.count)
+
+        // Follows and tailoring: the engine has no follow list and no asks yet.
+        followIntents = sim.viewer.followIntents.count
+        let followedOrigin = content.filter { $0.origin == .follows }.count
+        followShare = sim.config.mode == .v2Quotas && !content.isEmpty ? Double(followedOrigin) / Double(content.count) : nil
+        asksShown = 0
+        asksInFirst6Cards = 0
+        profileCompletenessDay7 = nil
+    }
+}
+
+// MARK: - Report
+
+enum SimReport {
+    static func pct(_ x: Double?) -> String { x.map { String(format: "%5.1f%%", $0 * 100) } ?? "   n/a" }
+    static func num(_ x: Double?, _ digits: Int = 2) -> String { x.map { String(format: "%.\(digits)f", $0) } ?? "n/a" }
+
+    /// A fixed-width table: one row per run.
+    static func table(_ rows: [SimMetrics], title: String) -> String {
+        func pad(_ s: String, _ w: Int) -> String { s.count >= w ? s : s + String(repeating: " ", count: w - s.count) }
+        var lines = ["=== \(title) ==="]
+        lines.append([pad("#  archetype", 34), pad("lang", 4), pad("lvl", 5), pad("media min/mean", 15), pad("learn", 6),
+                      pad("news", 6), pad("comfort", 7), pad("<floor", 7), pad("recall s1/s3+", 14),
+                      pad("hidden", 6), pad("nodes/20", 9), pad("gini", 5), pad("domRun", 6),
+                      pad("ev rec/rcl/prd", 15), pad("proven", 6), pad("cert o/f", 8),
+                      pad("tooHard", 7), pad("fskip", 6), pad("ms", 6), pad("fetch", 5)].joined(separator: " "))
+        for m in rows {
+            let spec = m.archetype.spec
+            let ev = [MasteryEvidenceKind.recognition, .recall, .productive]
+                .map { num(m.evidenceByKindPerSession[$0], 1) }.joined(separator: "/")
+            let lvl = "\(m.engineLevels.first?.rawValue ?? "-")>\(m.engineLevels.last?.rawValue ?? "-")\(m.watchingUnlocked ? "" : "*")"
+            lines.append([pad("\(spec.number) \(spec.label)", 34), pad(m.languageCode, 4), pad(lvl, 5),
+                          pad("\(pct(m.mediaShareMin))/\(pct(m.mediaShareMean))", 15), pad(pct(m.learningShareMean), 6),
+                          pad(pct(m.newsShare), 6), pad(pct(m.comfortShare), 7), pad(pct(m.belowFloorShare), 7),
+                          pad("\(pct(m.tasteRecallSession1To15))/\(pct(m.tasteRecallFromSession3))", 14),
+                          pad(m.hiddenInterestHitSession.map(String.init) ?? "never", 6),
+                          pad(m.distinctNodesPer20Mean.map { num($0, 1) } ?? "n/a", 9), pad(num(m.creatorGiniMax), 5),
+                          pad(String(m.longestDomainRun), 6), pad(ev, 15), pad(String(m.provenNew), 6),
+                          pad("\(m.certNeedOpened)/\(m.certNeedFilled)", 8), pad(pct(m.tooHardRate), 7),
+                          pad(pct(m.fastSkipRate), 6), pad(num(m.composeMillisMean, 1), 6),
+                          pad(num(m.fetchesPerSession, 1), 5)].joined(separator: " "))
+        }
+        lines.append("lvl: the engine's level for the learner, first > last session (* = Watching still locked: today's ranker then weighs level fit ×\(Tuning.feedPreUnlockLevelWeightMultiplier) and unknown-level videos at \(Tuning.feedUnknownLevelFitBeforeUnlock))")
+        return lines.joined(separator: "\n")
+    }
+
+    /// Means over rows (for the plan's baseline section).
+    static func mean(_ rows: [SimMetrics], _ value: (SimMetrics) -> Double?) -> Double? {
+        let xs = rows.compactMap(value)
+        return xs.isEmpty ? nil : xs.reduce(0, +) / Double(xs.count)
+    }
+}
+
+// MARK: - Shared worlds
+
+/// Catalogues are deterministic and read-only: built once per language and seed.
+enum SimWorld {
+    static let catalogueSeed: UInt64 = 20_261_207
+    static let french = SyntheticCatalogue(language: .french, seed: catalogueSeed)
+    static let synthetic = SyntheticCatalogue(language: .synthetic(), seed: catalogueSeed)
+
+    static func catalogue(for language: TargetLanguageConfig) -> SyntheticCatalogue {
+        language.code == french.language.code ? french : (language.code == synthetic.language.code
+            ? synthetic : SyntheticCatalogue(language: language, seed: catalogueSeed))
+    }
+
+    /// Run one archetype and measure it.
+    @MainActor
+    static func run(_ archetype: SimArchetype, config: SimRunConfig) async -> SimMetrics {
+        let sim = FeedSimulation(archetype: archetype, catalogue: catalogue(for: config.language), config: config)
+        await sim.run()
+        return SimMetrics(sim)
+    }
+}

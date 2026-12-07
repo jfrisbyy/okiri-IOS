@@ -1,0 +1,280 @@
+{
+  "v": 2,
+  "requestId": "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10",
+  "language": "fr",
+  "level": "A2",
+  "seed": 42,
+  "rankerConfigVersion": 1,
+  "lexiconVersion": 1,
+  "countsBySource": {
+    "follows": 1,
+    "interest": 2,
+    "explore": 1,
+    "vocab": 1,
+    "news": 1
+  },
+  "items": [
+    {
+      "v": 2,
+      "id": "yt:AAAAAAAAB01",
+      "kind": "clip",
+      "language": "fr",
+      "topic": "sports",
+      "topics": [
+        { "id": 1203, "w": 0.7 },
+        { "id": 12, "w": 0.3 }
+      ],
+      "level": "A2",
+      "levelIsEstimate": true,
+      "title": "FIXTURE CLIP TITLE B01",
+      "source": {
+        "creator": "Fixture Channel One",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/watch?v=AAAAAAAAB01"
+      },
+      "publishedAt": "2026-12-06T12:00:00Z",
+      "video": {
+        "videoId": "AAAAAAAAB01",
+        "durationSeconds": 612,
+        "clipStart": 104.5,
+        "clipEnd": 146.0,
+        "isShort": false,
+        "thumbnailUrl": "https://img.youtube.com/vi/AAAAAAAAB01/mqdefault.jpg",
+        "isTargetLanguageAudio": true,
+        "requiresTargetTranscript": false
+      },
+      "difficulty": { "score": 0.31, "wordsPerSecond": 2.1 },
+      "lex": {
+        "lemmaIds": [12, 512, 1877, 9001],
+        "counts": [5, 2, 1, 1],
+        "bands": [1, 2, 3, 8],
+        "forms": { "tok012a": 12, "tok012b": 12, "tok512": 512, "tok1877": 1877, "tok9001": 9001 },
+        "wps": 2.1,
+        "sps": null
+      },
+      "priors": {
+        "complete": 0.41,
+        "like": 0.05,
+        "save": 0.02,
+        "share": 0.01,
+        "fastSkip": 0.22,
+        "notInterested": 0.004,
+        "n": 180
+      },
+      "origin": { "source": "follows", "score": 0.93, "propensity": 0.3 },
+      "starterBand": null,
+      "sensitive": false,
+      "channelId": "UCfixtureChannel00000001",
+      "learnerFriendly": false
+    },
+    {
+      "v": 2,
+      "id": "yt:AAAAAAAAB02",
+      "kind": "short",
+      "language": "fr",
+      "topic": "music",
+      "topics": [{ "id": 2001, "w": 1.0 }],
+      "level": null,
+      "levelIsEstimate": false,
+      "title": "FIXTURE SHORT TITLE B02",
+      "source": {
+        "creator": "Fixture Channel Two",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/watch?v=AAAAAAAAB02"
+      },
+      "publishedAt": "2026-12-07T06:30:00Z",
+      "video": {
+        "videoId": "AAAAAAAAB02",
+        "durationSeconds": 38,
+        "clipStart": null,
+        "clipEnd": null,
+        "isShort": true,
+        "thumbnailUrl": "https://img.youtube.com/vi/AAAAAAAAB02/mqdefault.jpg",
+        "isTargetLanguageAudio": true,
+        "requiresTargetTranscript": false
+      },
+      "difficulty": null,
+      "lex": {
+        "lemmaIds": [12, 77],
+        "counts": [3, 1],
+        "bands": [1, 1],
+        "forms": { "tok012a": 12, "tok077": 77 },
+        "wps": 1.8,
+        "sps": 3.4
+      },
+      "priors": null,
+      "origin": { "source": "interest", "score": 0.58, "propensity": 0.245 },
+      "starterBand": null,
+      "sensitive": false,
+      "channelId": "UCfixtureChannel00000003",
+      "learnerFriendly": true
+    },
+    {
+      "v": 2,
+      "id": "yt:AAAAAAAAB03",
+      "kind": "clip",
+      "language": "fr",
+      "topic": "science",
+      "topics": [{ "id": 3050, "w": 1.0 }],
+      "level": "B1",
+      "levelIsEstimate": true,
+      "title": "FIXTURE CLIP TITLE B03 (no lexical profile yet)",
+      "source": {
+        "creator": "Fixture Channel Four",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/watch?v=AAAAAAAAB03"
+      },
+      "publishedAt": null,
+      "video": {
+        "videoId": "AAAAAAAAB03",
+        "durationSeconds": 1840,
+        "clipStart": null,
+        "clipEnd": null,
+        "isShort": false,
+        "thumbnailUrl": "https://img.youtube.com/vi/AAAAAAAAB03/mqdefault.jpg",
+        "isTargetLanguageAudio": false,
+        "requiresTargetTranscript": true
+      },
+      "difficulty": null,
+      "lex": null,
+      "priors": null,
+      "origin": { "source": "explore", "score": 0.12, "propensity": 0.1 },
+      "starterBand": null,
+      "sensitive": false,
+      "channelId": "UCfixtureChannel00000004",
+      "learnerFriendly": false,
+      "x-futureField": { "ignored": true }
+    },
+    {
+      "v": 2,
+      "id": "yt:AAAAAAAAB04",
+      "kind": "clip",
+      "language": "fr",
+      "topic": "travel",
+      "topics": [
+        { "id": 5120, "w": 0.6 },
+        { "id": 999999, "w": 0.4 }
+      ],
+      "level": "A2",
+      "levelIsEstimate": true,
+      "title": "FIXTURE CLIP TITLE B04",
+      "source": {
+        "creator": "Fixture Channel Five",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/watch?v=AAAAAAAAB04"
+      },
+      "publishedAt": "2026-11-20T09:15:00Z",
+      "video": {
+        "videoId": "AAAAAAAAB04",
+        "durationSeconds": 420,
+        "clipStart": 60.0,
+        "clipEnd": 98.5,
+        "isShort": false,
+        "thumbnailUrl": "https://img.youtube.com/vi/AAAAAAAAB04/mqdefault.jpg",
+        "isTargetLanguageAudio": true,
+        "requiresTargetTranscript": false
+      },
+      "difficulty": { "score": 0.28, "wordsPerSecond": 1.9 },
+      "lex": {
+        "lemmaIds": [12, 512, 1877],
+        "counts": [4, 3, 2],
+        "bands": [1, 2, 3],
+        "forms": { "tok012a": 12, "tok512": 512, "tok1877b": 1877 },
+        "wps": 1.9,
+        "sps": null
+      },
+      "priors": {
+        "complete": 0.36,
+        "like": 0.03,
+        "save": 0.01,
+        "share": 0.0,
+        "fastSkip": 0.3,
+        "notInterested": 0.01,
+        "n": 22
+      },
+      "origin": { "source": "vocab", "score": 0.4, "propensity": 0.05 },
+      "starterBand": "A2",
+      "sensitive": false,
+      "channelId": "UCfixtureChannel00000005",
+      "learnerFriendly": true
+    },
+    {
+      "v": 2,
+      "id": "news:fixture-story-0001:fr:A2",
+      "kind": "news",
+      "language": "fr",
+      "topic": "sports",
+      "topics": [{ "id": 1203, "w": 1.0 }],
+      "level": "A2",
+      "levelIsEstimate": false,
+      "title": "FIXTURE SUMMARY HEADLINE 0001",
+      "source": {
+        "creator": "Okiri",
+        "platform": "okiri",
+        "url": "https://example.com/fixture-outlet-1/story-0001"
+      },
+      "publishedAt": "2026-12-07T08:00:00Z",
+      "news": {
+        "storyId": "fixture-story-0001",
+        "summary": "FIXTURE SUMMARY BODY 0001. Placeholder text only: fixtures carry no target-language prose.",
+        "summaryLevel": "A2",
+        "sourceOutlet": { "id": "fixture-outlet-1", "name": "Fixture Outlet One" },
+        "originalUrl": "https://example.com/fixture-outlet-1/story-0001",
+        "sourceLanguage": "en",
+        "sourceHeadline": "Fixture original headline 0001",
+        "bucket": "country",
+        "countryCodes": ["US"]
+      },
+      "lex": {
+        "lemmaIds": [12, 77, 512],
+        "counts": [6, 2, 1],
+        "bands": [1, 1, 2],
+        "forms": { "tok012a": 12, "tok077": 77, "tok512": 512 },
+        "wps": null,
+        "sps": null
+      },
+      "priors": null,
+      "origin": { "source": "news", "score": 0.66, "propensity": 0.1 },
+      "starterBand": null,
+      "sensitive": false,
+      "channelId": null,
+      "learnerFriendly": true
+    },
+    {
+      "v": 2,
+      "id": "fixture:unknown-kind-01",
+      "kind": "podcast",
+      "language": "fr",
+      "topic": "culture",
+      "topics": [],
+      "level": null,
+      "levelIsEstimate": false,
+      "title": "FIXTURE UNKNOWN KIND (a client must skip it)",
+      "source": { "creator": "Fixture", "platform": "okiri", "url": null },
+      "publishedAt": null,
+      "lex": null,
+      "priors": null,
+      "origin": { "source": "interest", "score": 0.0, "propensity": 0.245 },
+      "starterBand": null,
+      "sensitive": false,
+      "channelId": null,
+      "learnerFriendly": false
+    }
+  ],
+  "packs": [
+    {
+      "packId": "fr.core.A2.007",
+      "kind": "word",
+      "band": "A2",
+      "topics": [],
+      "origin": { "source": "packs", "score": 0.8, "propensity": 0.0 }
+    },
+    {
+      "packId": "fr.scenario.travel.002",
+      "kind": "scenario",
+      "band": "A2",
+      "topics": [{ "id": 5120, "w": 1.0 }],
+      "origin": { "source": "packs", "score": 0.5, "propensity": 0.0 }
+    }
+  ]
+}

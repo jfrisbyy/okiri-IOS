@@ -164,3 +164,38 @@ nonisolated enum AnyJSON: Sendable, Hashable, Codable {
         }
     }
 }
+
+// MARK: - Supabase (Functions): the one Edge Function call in TelemetryTransport.swift (FE-2)
+//   client.functions.invoke(name, options: FunctionInvokeOptions(body:)) -> T: Decodable
+// with FunctionsError.httpError(code:data:), as supabase-swift 2.37 declares them
+// (Sources/Functions/FunctionsClient.swift, Types.swift). Tests inject their own
+// transport, so `invoke` only throws here.
+extension SupabaseClient {
+    nonisolated var functions: FunctionsClient { FunctionsClient() }
+}
+
+nonisolated final class FunctionsClient: Sendable {
+    func invoke<T: Decodable>(_ functionName: String, options: FunctionInvokeOptions = .init(),
+                              decoder: JSONDecoder = JSONDecoder()) async throws -> T {
+        throw HarnessShimUnavailable(framework: "Supabase")
+    }
+}
+
+nonisolated struct FunctionInvokeOptions: Sendable {
+    enum Method: String, Sendable { case get = "GET", post = "POST", put = "PUT", patch = "PATCH", delete = "DELETE" }
+    let body: Data?
+
+    init(method: Method? = nil, query: [URLQueryItem] = [], headers: [String: String] = [:], region: String? = nil,
+         body: some Encodable) {
+        self.body = try? JSONEncoder().encode(body)
+    }
+
+    init(method: Method? = nil, query: [URLQueryItem] = [], headers: [String: String] = [:], region: String? = nil) {
+        self.body = nil
+    }
+}
+
+nonisolated enum FunctionsError: Error {
+    case relayError
+    case httpError(code: Int, data: Data)
+}

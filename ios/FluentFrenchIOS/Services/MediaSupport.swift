@@ -342,6 +342,14 @@ nonisolated enum TranscriptCapture {
 nonisolated enum TranscriptLanguage: Equatable, Sendable {
     case french
     case english
+
+    /// ISO 639-1 code, compared with `TargetLanguageConfig.code` (FE-21).
+    var code: String {
+        switch self {
+        case .french: return "fr"
+        case .english: return "en"
+        }
+    }
 }
 
 /// The language a caption transport says it actually returned, checked against

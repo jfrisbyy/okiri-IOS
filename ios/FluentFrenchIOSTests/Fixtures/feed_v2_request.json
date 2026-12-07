@@ -1,0 +1,35 @@
+{
+  "v": 2,
+  "requestId": "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "stretch": false,
+  "kinds": ["short", "clip", "news"],
+  "follows": {
+    "channels": ["UCfixtureChannel00000001"],
+    "outlets": ["fixture-outlet-1"],
+    "topics": [1203]
+  },
+  "topics": [
+    { "id": 1203, "a": 0.82 },
+    { "id": 12, "a": 0.4 }
+  ],
+  "domainSamples": { "sports": 0.71, "food": 0.55 },
+  "blocked": { "topics": [31], "creators": ["UCfixtureChannel00000002"] },
+  "searchTopics": [1203],
+  "profileTopics": [{ "id": 4410, "w": 0.5 }],
+  "learningLemmaIds": [512, 1877],
+  "news": {
+    "intl": 0.4,
+    "country": 0.3,
+    "interests": 0.3,
+    "countryCode": "US",
+    "outlets": ["fixture-outlet-1", "fixture-outlet-2"]
+  },
+  "starter": false,
+  "exclude": ["yt:AAAAAAAAA01"],
+  "limit": 150,
+  "seed": 42,
+  "arms": { "holdout": false }
+}

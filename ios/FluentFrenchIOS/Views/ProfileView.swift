@@ -163,7 +163,7 @@ struct ProfileView: View {
                     .scaledFont(26, weight: .bold)
                     .foregroundStyle(Theme.text)
                     .multilineTextAlignment(.center)
-                Text(store.levelRingBadge.learningLine(language: FeedLanguage.french.displayName))
+                Text(store.levelRingBadge.learningLine(language: store.currentTargetLanguage.displayName))
                     .scaledFont(15, weight: .medium)
                     .foregroundStyle(Theme.primaryText)
                     .multilineTextAlignment(.center)

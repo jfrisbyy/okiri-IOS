@@ -242,11 +242,20 @@ final class AppStore {
     /// What the For You feed has learned (topics, hidden kinds, stretch, seen and
     /// liked cards). Persisted locally; an unreadable blob starts over.
     var feedTaste = FeedTaste()
+    /// The feed tastes of the OTHER target languages this learner has used (FE-21):
+    /// `feedTaste` is always the current language's, and a language switch swaps them.
+    @ObservationIgnored private var otherLanguageFeedTastes = LanguageKeyed<FeedTaste>()
+    /// The target language `feedTaste` belongs to (FE-21).
+    @ObservationIgnored private(set) var feedTasteLanguageCode: String = TargetLanguageConfig.legacySaveLanguageCode
     /// Cards saved from the feed, newest first, for the Profile grid.
     var savedFeedItems: [SavedFeedItem] = []
     /// The last ranked feed page, on this device (`FeedCache`, pass 2 speed). Lives
     /// in the store's own defaults domain; an in-memory store caches nothing.
     var feedCache: FeedCache { FeedCache(defaults: persistence) }
+
+    // MARK: - FE-2 Telemetry stored state (edit only inside this block)
+    /// The event recorder, built on first use (`telemetry`, FE-2 block below). Not observable.
+    @ObservationIgnored var telemetryRecorder: Telemetry? = nil
 
     // MARK: - Pass 2 rules stored state (languages, guest, level-up)
     /// The learner's own language and the one they learn; nil until onboarding asks.
@@ -302,6 +311,9 @@ final class AppStore {
     private let lastSignedInUserKey = "ff.lastSignedInUserId.v1"
     /// For You feed taste and saved cards (local only).
     private let feedTasteKey = "ff.feedTaste.v1"
+    /// FE-21: the feed tastes keyed by target language (`LanguageKeyed<FeedTaste>`);
+    /// a v1 blob migrates under `TargetLanguageConfig.legacySaveLanguageCode`.
+    private let feedTastesByLanguageKey = "ff.feedTaste.v2"
     private let savedFeedItemsKey = "ff.savedFeedItems.v1"
     /// Pass 2 rules: language pair, full-lesson passes, the guest's account ask (local only).
     private let languagePairKey = "ff.languagePair.v1"
@@ -2077,9 +2089,14 @@ final class AppStore {
         }
         lastSignedInUserId = defaults.string(forKey: lastSignedInUserKey)
         // For You feed (low stakes: an unreadable blob just starts over; every field decodes optionally).
-        if let data = defaults.data(forKey: feedTasteKey),
-           let taste = try? decoder.decode(FeedTaste.self, from: data) {
-            feedTaste = taste
+        // FE-21: keyed by target language (v2); a v1 single-language save migrates.
+        var keyedFeedTastes = LanguageKeyed<FeedTaste>()
+        if let data = defaults.data(forKey: feedTastesByLanguageKey),
+           let keyed = try? decoder.decode(LanguageKeyed<FeedTaste>.self, from: data) {
+            keyedFeedTastes = keyed
+        } else if let data = defaults.data(forKey: feedTasteKey),
+                  let taste = try? decoder.decode(FeedTaste.self, from: data) {
+            keyedFeedTastes = .migrating(legacy: taste, to: TargetLanguageConfig.legacySaveLanguageCode)
         }
         if let data = defaults.data(forKey: savedFeedItemsKey),
            let saved = try? decoder.decode([SavedFeedItem].self, from: data) {
@@ -2090,6 +2107,8 @@ final class AppStore {
            let pair = try? decoder.decode(LanguagePair.self, from: data) {
             languagePair = pair
         }
+        // The current language's taste is live; the others wait (FE-21).
+        installFeedTastes(keyedFeedTastes)
         if let data = defaults.data(forKey: fullLessonPassesKey),
            let passes = try? decoder.decode([String: Date].self, from: data) {
             fullLessonPasses = passes
@@ -2327,6 +2346,7 @@ final class AppStore {
         metricsLog = MetricsLog()
         journeyStartedAt = nil
         feedTaste = FeedTaste()
+        otherLanguageFeedTastes = LanguageKeyed()
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]
@@ -2356,6 +2376,7 @@ final class AppStore {
         // out from the recovery screen (offline, unable to restore) must not lose
         // them (store-9-1).
         resetAllState(discardCorruptBlobs: false)
+        telemetry.accountChanged()   // FE-2: queued events belong to the account that left
         lastSignedInUserId = nil
         persistence?.removeObject(forKey: lastSignedInUserKey)
         save(pushToCloud: false)
@@ -2382,6 +2403,7 @@ final class AppStore {
         // A different learner is taking over the device: nothing of the previous
         // one may linger, the preserved unreadable copies included.
         resetAllState(discardCorruptBlobs: true)
+        telemetry.accountChanged()   // FE-2: never credit the previous learner's events to this one
         save(pushToCloud: false)
         flush()
         return true
@@ -2723,7 +2745,10 @@ final class AppStore {
         } else {
             defaults.removeObject(forKey: journeyStartedAtKey)
         }
-        if let data = try? encoder.encode(feedTaste) { defaults.set(data, forKey: feedTasteKey) }
+        if let data = try? encoder.encode(allFeedTastes) {
+            defaults.set(data, forKey: feedTastesByLanguageKey)
+            defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
+        }
         if let data = try? encoder.encode(savedFeedItems) { defaults.set(data, forKey: savedFeedItemsKey) }
         if let languagePair, let data = try? encoder.encode(languagePair) {
             defaults.set(data, forKey: languagePairKey)
@@ -3987,6 +4012,7 @@ extension AppStore {
     func chooseLanguages(native: AppLanguage, target: AppLanguage) -> Bool {
         guard let pair = LanguagePair.resolve(native: native, target: target) else { return false }
         languagePair = pair
+        switchFeedTasteToCurrentLanguage()   // FE-21: each target language keeps its own taste
         // A device choice, not learner progress: it never bumps the sync clock.
         save(pushToCloud: false)
         return true
@@ -4142,5 +4168,66 @@ extension AppStore {
         recordConceptAnswer(conceptId: conceptId, correct: correct, weight: weight,
                             evidence: correct ? [.productive] : [], now: now)
         save()
+    }
+}
+
+// MARK: - FE-21 language plumbing (edit only inside this block)
+
+extension AppStore {
+    /// The target language the app runs on: the chosen pair's, or the default's
+    /// before any choice. Every feed surface builds from this config.
+    var currentTargetLanguage: TargetLanguageConfig {
+        TargetLanguageConfig.config(for: currentLanguagePair.target) ?? .default
+    }
+
+    /// Every language's feed taste, the current one included (what is persisted).
+    var allFeedTastes: LanguageKeyed<FeedTaste> {
+        var all = otherLanguageFeedTastes
+        all[feedTasteLanguageCode] = feedTaste
+        return all
+    }
+
+    /// Install a loaded keyed taste: the current language's becomes `feedTaste`
+    /// (a fresh one when that language has none yet), the rest wait.
+    fileprivate func installFeedTastes(_ keyed: LanguageKeyed<FeedTaste>) {
+        let code = currentTargetLanguage.code
+        var others = keyed
+        feedTaste = others[code] ?? FeedTaste()
+        others[code] = nil
+        otherLanguageFeedTastes = others
+        feedTasteLanguageCode = code
+    }
+
+    /// After the target language changes: park the old language's taste and bring
+    /// back (or start) the new one's. A no-op when the language is unchanged.
+    fileprivate func switchFeedTasteToCurrentLanguage() {
+        guard currentTargetLanguage.code != feedTasteLanguageCode else { return }
+        installFeedTastes(allFeedTastes)
+    }
+}
+
+// MARK: - FE-2 Telemetry (edit only inside this block)
+
+extension AppStore {
+    /// The store's event recorder (FE-2): the queue persists in the store's own
+    /// defaults domain (in memory for an in-memory store), events go to the `events`
+    /// Edge Function, and each is stamped with the current target language and the
+    /// learner's ranking band. The install id survives sign-out: it names the
+    /// device, never the account.
+    var telemetry: Telemetry {
+        if let recorder = telemetryRecorder { return recorder }
+        let recorder = Telemetry(storage: TelemetryStorage(defaults: persistence),
+                                 transport: { batch in await TelemetryTransport.send(batch) },
+                                 context: { [weak self] in
+                                     self?.telemetryContext
+                                         ?? Telemetry.Context(targetLanguage: TargetLanguageConfig.default.code)
+                                 })
+        telemetryRecorder = recorder
+        return recorder
+    }
+
+    /// What every event is stamped with now.
+    var telemetryContext: Telemetry.Context {
+        Telemetry.Context(targetLanguage: currentTargetLanguage.code, learnerBand: learnerLevel)
     }
 }

@@ -16,20 +16,58 @@ export type CefrBand = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 /** CEFR bands in order; the index + 1 is the `band_rank` stored in the database. */
 export const CEFR_BANDS: readonly CefrBand[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
+/**
+ * Everything the server knows about ONE target language (build plan §2.15).
+ * Mirrors the device's TargetLanguageConfig; the language-specific CODE
+ * (tokeniser, elision, summary prompt) is its plug-in in `_shared/lang/<code>.ts`.
+ * Nothing outside `CONFIG.languages` and `_shared/lang/` may name a language (FE-21).
+ */
+export interface LanguageConfig {
+  /** ISO 639 code; the key of `CONFIG.languages`, the `language` column of every keyed table. */
+  code: string;
+  /** English name, for logs and the owner's dashboards. */
+  displayName: string;
+  /** YouTube `regionCode` for charts and searches (TargetLanguageConfig.regionCode). */
+  regionCode: string;
+  /** YouTube `relevanceLanguage` for searches (TargetLanguageConfig.relevanceLanguage). */
+  relevanceLanguage: string;
+  /** Trending chart categories, null = the general chart (TargetLanguageConfig.chartCategoryIds). */
+  chartCategoryIds: (string | null)[];
+  /** Postgres text-search configuration for pool search. */
+  textSearchConfig: string;
+  /** The tokeniser/lemmatiser plug-in id (`_shared/lang/<code>.ts`, TargetLanguageConfig.tokenizerId). */
+  tokenizerId: string;
+  /** Variety tags the feed may serve (French: standard European only, D12); enforced once `variety` is tagged. */
+  allowedVarieties: string[];
+  /** Upper lemma-rank edge of frequency bands 1…7 (band 8 is beyond the last edge); server-only, never sent. */
+  bandEdges: number[];
+  /** The loaded lexicon's version, null until FE-5 loads one for this language. */
+  lexiconVersion: number | null;
+}
+
 export const CONFIG = {
-  // MARK: Language — the pool is built for one feed language (French today).
-  language: {
-    /** ISO 639-1 code of the feed language (FeedLanguage.french.code). */
-    code: "fr",
-    /** YouTube `regionCode` for charts and searches (FeedLanguage.french.regionCode). */
-    regionCode: "FR",
-    /** YouTube `relevanceLanguage` for searches (FeedLanguage.french.relevanceLanguage). */
-    relevanceLanguage: "fr",
-    /** Trending chart categories, null = the general chart (FeedLanguage.french.chartCategoryIds). */
-    chartCategoryIds: [null, "27", "10", "24", "17", "22", "23", "26", "28"] as (string | null)[],
-    /** Postgres text-search configuration for pool search. */
-    textSearchConfig: "french",
-  },
+  // MARK: Languages (FE-21) — per-language facts, keyed by target-language code.
+  /**
+   * The language a request or job that names none is for: v1 feed and search
+   * requests, and the pg_cron jobs, which predate languages. Every v2 request
+   * names its language; an unconfigured one is refused (never defaulted).
+   */
+  defaultLanguage: "fr",
+  /** Every configured target language. French is the first configuration. */
+  languages: {
+    fr: {
+      code: "fr",
+      displayName: "French",
+      regionCode: "FR",
+      relevanceLanguage: "fr",
+      chartCategoryIds: [null, "27", "10", "24", "17", "22", "23", "26", "28"],
+      textSearchConfig: "french",
+      tokenizerId: "fr-elision-v1",
+      allowedVarieties: ["standard-european"],
+      bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000],
+      lexiconVersion: null,
+    },
+  } as Record<string, LanguageConfig>,
 
   // MARK: YouTube quota — 10,000 units a day per key, reset at midnight Pacific time.
   quota: {
@@ -310,6 +348,120 @@ export const CONFIG = {
     channelParts: "snippet,statistics,contentDetails",
     /** YouTube's rating for an age-restricted video (YouTubeService.ageRestrictedRating). */
     ageRestrictedRating: "ytAgeRestricted",
+  },
+
+  // MARK: Events v2, item stats and dashboard (FE-3) — edit only inside this block.
+  eventsV2: {
+    /**
+     * Owner-gated properties the validator accepts, as "event.property" or "event.*"
+     * for a whole event (events_v2.json `gated`). Owner decision 6 (lemma ids, the daily
+     * vocabulary estimate) is open, so nothing gated is accepted until it is decided.
+     */
+    allowGated: [] as string[],
+  },
+  stats: {
+    /** Pseudo-count k of the empirical-Bayes rates `(s + k·prior)/(n + k)` (build plan FE-3). */
+    smoothingK: 20,
+    /** Hours of hourly stats the trending score reads (CONFIG.feed sources: `trending`). */
+    trendingWindowHours: 48,
+    /** Completion fraction from which an exit counts as a completion (item_stats, user_seen.completed). */
+    completionThreshold: 0.8,
+    /** Days raw events are kept before `purge_events` deletes them (owner decision 12, pending). */
+    rawEventRetentionDays: 180,
+    /** Days hourly item stats are kept (the trending window plus slack for late, offline batches). */
+    hourlyStatsRetentionDays: 14,
+    /** Weights of the trending score: completion + 2·share + 1.5·save (build plan §2.2). */
+    trendingWeights: { completion: 1, share: 2, save: 1.5 },
+    /**
+     * Population rates an item starts from with no evidence, per kind (the device's
+     * `feedPrior*` defaults, FE-10). Starting values to tune in beta; band-independent until
+     * per-band data exists (clip completion 0.35: build plan §2.4).
+     */
+    kindPriors: {
+      short: { complete: 0.45, like: 0.04, save: 0.02, share: 0.01, fastSkip: 0.3, notInterested: 0.01 },
+      clip: { complete: 0.35, like: 0.03, save: 0.02, share: 0.01, fastSkip: 0.25, notInterested: 0.01 },
+      news: { complete: 0.3, like: 0.02, save: 0.02, share: 0.01, fastSkip: 0.3, notInterested: 0.01 },
+    } as Record<string, { complete: number; like: number; save: number; share: number; fastSkip: number; notInterested: number }>,
+  },
+
+  // MARK: Topics (FE-4) — the topic tree, item tagging and the affinity spread. Edit only inside this block.
+  topics: {
+    /** Most nodes per item (Tuning.feedTopicsMaxPerItem; feed_v2_contract MAX_TOPICS_PER_ITEM). */
+    maxPerItem: 3,
+    /** A merged tag lighter than this (after normalising) is dropped; the heaviest is always kept. */
+    minWeight: 0.15,
+    /**
+     * Trust of each tagging source when merged (build plan FE-4: channel > YouTube topics
+     * > LLM > categoryId). `owner` tags replace the merge outright; `legacy` is the
+     * level-1 backfill from `videos.topic`. Starting values: the owner's 200-item audit
+     * (≥ 85% of level-2 tags right) tunes them.
+     */
+    trust: { owner: 2, channel: 1, youtube_topics: 0.7, llm: 0.5, category: 0.3, legacy: 0.2 },
+    /** The write rule's share for the parent (Tuning.feedTasteParentShare, §2.4). */
+    parentShare: 0.5,
+    /** The back-off read's share for the grandparent (Tuning.feedTasteGrandShare, §2.4). */
+    grandShare: 0.25,
+    /** Channel defaults: tagged items a channel needs before its defaults are derived. */
+    channelDefaultMinItems: 5,
+    /** Channel defaults: share of the channel's tag weight a node needs to become a default. */
+    channelDefaultMinShare: 0.4,
+    /** Tagger version written beside each item's tags; raising it re-tags the pool (enrich). */
+    taggerVersion: 1,
+    /** Items enrich tags per run (metadata sources; the classifier only within its cap). */
+    tagBatchPerRun: 200,
+    /** Wall-clock budget of the tagging pass at the end of an enrich run, ms (after the transcript budget). */
+    tagTimeBudgetMs: 15_000,
+    /** Classifier calls a day at most (owner decision 11; no live classifier is wired yet). */
+    classifierDailyCap: 500,
+    /** Transcript words the classifier reads (the first ~150, build plan FE-4). */
+    classifierTranscriptWords: 150,
+    /** Description characters the classifier reads. */
+    classifierDescriptionChars: 600,
+    /** YouTube tags the classifier reads. */
+    classifierMaxTags: 15,
+  },
+
+  // MARK: Lexicon (FE-5) — the server lexicon and per-item lexical profiles. Edit only inside this block.
+  // Band EDGES are per language (CONFIG.languages[code].bandEdges, mirrored in `languages.band_edges`);
+  // the rank list itself never leaves the database (pass-3 evening decision).
+  lexicon: {
+    /** Most surface forms in one item's `lex.forms` (build plan FE-5); the least frequent forms are dropped first. */
+    formMapMaxEntries: 200,
+    /** Most lemmas in one item's profile (a long Short); the least frequent lemmas are dropped first. */
+    maxLemmasPerItem: 300,
+    /** Forms per `lexicon_lookup` call when enrich resolves a transcript. */
+    lookupBatchSize: 200,
+    /** Most forms one `lexicon` function request may resolve (tap-to-learn, translator, search, stamping). */
+    functionMaxForms: 50,
+    /** Longest form the `lexicon` function accepts, in characters. */
+    functionMaxFormChars: 64,
+    /** Largest `lexicon` function request body, bytes (`functionMaxForms` forms of `functionMaxFormChars` fit with room). */
+    functionMaxBodyBytes: 16 * 1024,
+    /**
+     * A capitalised word inside a sentence is a name when it has no lexicon reading, or when its best
+     * reading's band is at least this (vocabulary plan §2.1: "whose lower-case form is rare").
+     */
+    nameMinBand: 4,
+    /** A context-preferred reading must carry at least this share of the top reading's share (vocabulary plan §2.1: 5%). */
+    preferenceMinShare: 0.05,
+    /** After a token read as one of these parts of speech, prefer `nominalPos` readings (after a determiner, a noun). */
+    nominalContextPos: ["DET"] as string[],
+    /** Parts of speech preferred after a determiner. */
+    nominalPos: ["NOUN", "ADJ"] as string[],
+    /** After a token read as one of these parts of speech, prefer `verbalPos` readings (after a pronoun, a verb). */
+    verbalContextPos: ["PRON"] as string[],
+    /** Parts of speech preferred after a subject pronoun. */
+    verbalPos: ["VERB", "AUX"] as string[],
+    /** Share of word tokens that need a syllable count before syllables per second is reported (else null). */
+    spsMinKnownShare: 0.9,
+    /** Ready items a run re-profiles after a new lexicon version (one transcript credit each, inside the daily cap). */
+    backfillPerRun: 20,
+    /** Days before a backfill attempt that found no usable transcript is tried again. */
+    backfillRetryDays: 7,
+    /** Largest gzip-compressed wire `lex` per item, bytes (build plan FE-5 acceptance: ≤ 2 KB). */
+    itemPayloadMaxGzipBytes: 2_048,
+    /** Bands a reviewed `teaching_hold` lemma moves down in teaching order (vocabulary plan §3.6; load_lexicon.sh HOLD_BANDS). */
+    teachingHoldBands: 1,
   },
 } as const;
 

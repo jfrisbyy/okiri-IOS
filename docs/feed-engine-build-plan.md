@@ -1211,6 +1211,9 @@ a fixture dataset. The new views return the expected aggregates.
 
 ### FE-4. Topic hierarchy (backend + device, L, 7 days, plus owner review)
 
+**As landed:** Appendix B (the migration is `0009_topics.sql`; the proposed tree awaits owner
+review).
+
 **Backend files:**
 - **`backend/migrations/0008_topics.sql`:**
   - `topics (id, parent_id, depth, slug, label_en, wikipedia_urls, description_en, sensitive)`;
@@ -2160,3 +2163,490 @@ The engine is complete for beta when:
 
 FE-18 waits on a reliable vocabulary estimate, by the owner's own rule. FE-20 follows the beta
 soak.
+
+---
+
+## Appendix A. The frozen contracts (FE-0 and FE-21, as landed)
+
+This appendix is the reference the other packages build on. Where it and §2.2–2.3 or §4.1
+differ, this appendix describes what is in the tree.
+
+### A.1 Where the contract lives
+
+| What | Backend | Device |
+|---|---|---|
+| Fixtures (the bytes both sides test) | `backend/supabase/functions/tests/fixtures/` (source of truth) | `ios/FluentFrenchIOSTests/Fixtures/` (byte-identical copies) |
+| Fixture files | `feed_v2_request.json`, `feed_v2_request_xx.json`, `feed_v2_response.json`, `feed_v2_response_xx.json`, `events_v2.json`, plus `MANIFEST.json` (contract version and SHA-256 per file) | same |
+| Keeping them in step | `python3 ios/tools/sync_feed_fixtures.py` (copy and rewrite both manifests), `--check` to verify | — |
+| Wire types | `_shared/feed_v2_contract.ts` (types, `FEED_CONTRACT_VERSION`, `CANDIDATE_SOURCES`, checkers `feedV2RequestProblems`, `feedV2ItemProblems`, `feedV2ResponseProblems`, `lexProblems`) | `Models/FeedWireV2.swift` (`FeedV2Request`, `FeedV2Response`, `FeedV2Item`, `FeedV2Pack`, `FeedV2NewsSummary`, and the shared value types `FeedTopicWeight`, `FeedNodeAffinity`, `FeedLexProfile`, `FeedItemPriors`, `FeedOrigin`, `FeedCandidateSource`) |
+| Event contract | `_shared/events_v2_contract.ts` (types, `matchesType`, `eventV2Problems`, `catalogProblems`); the catalogue itself is data in `events_v2.json` | `FeedContractFixtures.eventsContract()` (test helper) |
+| Tests | `tests/feed_v2_contract_test.ts`, `tests/events_v2_contract_test.ts` (hashes, iOS copies byte-identical, every fixture conforms, negative cases) | `FeedContractTests.swift` (manifest hashes with a pure-Swift SHA-256, decode and re-encode, client rules) |
+
+**Rules.** Any change to a shape bumps the version (`"v": 2` today) in every fixture and in the
+manifest. Adding an optional field is the only change without a bump, and clients ignore fields
+they do not know. A client skips an item whose `kind` it does not know (`FeedV2Item.contentKind
+== nil`), ignores unknown topic ids, and drops an item that fails to decode without dropping the
+page (`FeedV2Response.undecodableItemCount`). Fixture text is placeholder: no target-language
+prose is authored in any fixture.
+
+### A.2 Request (`POST /functions/v1/feed`, `"v": 2`)
+
+As §2.2, with these exact types: `requestId` UUID; `language` and `nativeLanguage` ISO 639 codes
+(must differ); `level` a CEFR band; `kinds` a non-empty subset of `short`, `clip`, `news`;
+`follows {channels: string[], outlets: string[], topics: int[]}`; `topics [{id: int, a: −1…1}]`
+(≤ 20); `domainSamples {slug: 0…1}`; `blocked {topics: int[], creators: string[]}`;
+`searchTopics int[]`; `profileTopics [{id, w: 0…1}]`; `learningLemmaIds int[]` (≤ 20);
+`news {intl, country, interests}` (each 0…1, summing to 1 ± 0.01) with `countryCode`
+(ISO 3166 alpha-2 **or null, never omitted**) and `outlets string[]`; `starter bool`;
+`exclude string[]`; `limit` ≥ 1; `seed` int; `arms` a flat object of scalars.
+
+### A.3 Response
+
+`{v, requestId, language, level, seed, rankerConfigVersion, lexiconVersion | null,
+countsBySource {source: count}, items [...], packs [...]}`. `countsBySource` counts every item by
+`origin.source` (unknown kinds included), and every item's `language` equals the response's.
+
+**Item** (FeedItem-shaped): `v`, `id` (`yt:<videoId>` for videos,
+`news:<storyId>:<language>:<level>` for summaries), `kind`, `language`, `topic` (level-1
+`FeedTopic` raw value), `topics [{id, w}]` (≤ 3, weights sum to 1, may be empty), `level` and
+`levelIsEstimate`, `title`, `source {creator, platform: youtube|news|okiri, url | null}`,
+`publishedAt` (ISO 8601 or null), `video` (videos: as v1, with `clipStart`/`clipEnd` both null or
+both set, none on a Short), `news` (summaries), `difficulty | null`, `lex | null`,
+`priors | null`, `origin {source, score, propensity 0…1}`, `starterBand | null`, `sensitive`,
+`channelId | null`, `learnerFriendly`.
+
+**`lex`**: parallel `lemmaIds`, `counts` (> 0) and `bands` (1…8; no duplicate ids); `forms`
+(lower-cased surface form → a lemma id present in `lemmaIds`); `wps` and `sps` (number or
+null). **No rank field may appear** (the checker rejects `rank`, `ranks`, `frequencyRanks`).
+
+**`priors`**: `complete`, `like`, `save`, `share`, `fastSkip`, `notInterested` (each 0…1) and
+`n` (count).
+
+**`news`** (an Okiri summary): `storyId`, `summary`, `summaryLevel`, `sourceOutlet {id, name}`,
+`originalUrl`, `sourceLanguage`, `sourceHeadline | null`, `bucket` (`intl|country|interests`),
+`countryCodes`. The item's `source` is `{creator: "Okiri", platform: "okiri", url:
+originalUrl}`: a summary is never attributed to the outlet, and the summary text never names it.
+The app builds "Okiri summary · source: <sourceOutlet.name>" from the structured field.
+
+**Pack**: `{packId, kind: word|phrase|scenario, band, topics, origin}` with
+`origin.source = "packs"`.
+
+### A.4 Events (`events_v2.json`)
+
+- **Common fields:** `eventId` (UUID, for idempotent retries), `name`, `installId` (UUID),
+  `sessionId`, `clientTs`, `properties`; optional `appVersion`, `platform`.
+- **Common properties:** `targetLanguage` is **required on every event**; `requestId`,
+  `arms` and `learnerBand` (the learner's CEFR band, added by FE-3 as an optional field so
+  every dashboard view can split by band) are optional everywhere.
+- **Type grammar:** `string`, `token`, `id`, `uuid`, `language`, `band`, `integer`, `number`,
+  `boolean`, `integer[]`, `number[]`, `string[]`, `map<number>`, `map<scalar>` and `enum:a|b`.
+- **Catalogue:** every §4.1 event with closed required and optional properties, plus the v1
+  names kept open (`status: v1`) or superseded (`feed_card_engage` by `feed_card_action`,
+  `feed_card_skip` by `feed_card_exit`). `search_submit` forbids `query`, `q` and `text`.
+  `word_tap.lemmaId` and `vocab_estimate` are marked as gated on owner decision 6.
+- **Departures from §4.1:**
+  - `support` is `dual|target|none` (not `fr`), because the contract names no language;
+  - `say_it_attempt` reports `scoreBand: match|close|miss`;
+  - `feed_difficulty.answer` is `too_hard|too_easy|easier|fine`.
+- **Two things FE-3 must add to the v1 validator:** flat-object values (`map<number>`,
+  `map<scalar>`: `countsBySource`, `valueTerms`, `plannerTerms`, `arms`) and the top-level
+  `eventId`. Fixture timestamps are fixed (7 December 2026), so validation tests pass a fixed
+  `now`.
+
+### A.5 Language plumbing (FE-21)
+
+**Device.**
+- `Models/TargetLanguageConfig.swift` holds `TargetLanguageConfig`, which absorbs `FeedLanguage`
+  (kept as a `typealias`). Its fields are:
+  - identity: code, display name, allowed varieties;
+  - the fallback-path sources: region, relevance language, charts, Shorts queries, news
+    categories, NewsAPI terms (moved from `NewsCategory.query`) and the NewsAPI language;
+  - speech: ASR and TTS locales;
+  - lexicon: `tokenizerId`, `bandEdges` and `vocabularyTargets`;
+  - support: `supportByLevel` and `coverageWindows` (nil means FE-6's shared table);
+  - data: `capabilities`.
+- The registry is `TargetLanguageConfig.shipped` (French only), `config(code:)`,
+  `config(for: AppLanguage)`, `.default` and `legacySaveLanguageCode` ("fr").
+- `LanguageReadiness.check(_:)` (`offersConceptCards`, `offersProduction`,
+  `usesLexicalCoverage`, `isFeedReady`) drives graceful degradation. `FeedModel` offers no
+  concept cards without `.conceptMap`, no Say-it lines without `.speechRecognition`, and no
+  speak prompts without `.speakingPrompts`.
+- `LanguagePair.availableTarget` is derived from the shipped configs. `AppLanguage.code` gives
+  the ISO code.
+- `AppStore.currentTargetLanguage` is what `FeedModel(store:)` uses when no language is passed.
+- `Models/LanguageKeyed.swift` provides `LanguageKeyed<Value>` and `LanguageScopedKey`. Follows
+  (FE-22), `VocabularyModel` (FE-6) and the profile (FE-17) must use them.
+- The feed taste (with its seen list) is persisted keyed under `ff.feedTaste.v2`. A v1 blob
+  migrates under "fr" and its key is retired. The feed cache was already tagged by language
+  code.
+- The test-only synthetic language is `TargetLanguageConfig.synthetic(_:capabilities:)` in
+  `FluentFrenchIOSTests/SyntheticLanguage.swift`. It has no data at all; `testRuns` is
+  `[.french, .synthetic()]`.
+
+**Backend.**
+- `CONFIG.defaultLanguage` and `CONFIG.languages[code]` (type `LanguageConfig`: region,
+  relevance language, charts, text-search configuration, tokeniser id, allowed varieties, band
+  edges, lexicon version) replace the single `CONFIG.language` block.
+- `_shared/languages.ts` provides `resolveLanguage`, `resolveJobLanguage`, `jobLanguageOrThrow`,
+  `languageConfig` and `configuredLanguages`:
+  - `feed` and `search` accept `language` (body or query);
+  - absent means the default (v1 requests are unchanged);
+  - an unconfigured language gets a 400;
+  - the scheduled jobs take `?language=` and default without it.
+- Plug-ins live in `_shared/lang/`: `plugin.ts` (the `LanguagePlugin` interface), `fr.ts`
+  (elision tokeniser), `neutral.ts` (the fallback) and `index.ts` (`languagePlugin(code)`).
+- The test-only `xx` config is in `tests/support/synthetic_language.ts` (`configWithXx`,
+  `languageRuns`).
+- **Migration `0007_languages.sql`** (for review):
+  - adds the `languages` table, seeded with `fr` (enabled, not yet feed-ready);
+  - adds language foreign keys on `videos`, `channels`, `query_bank`, `search_cache` and
+    `word_frequency`;
+  - re-keys `chart_state` to `(chart_key, region_code)`;
+  - adds `ingest_runs.language`;
+  - adds `events.target_language`, a stored generated column from `targetLanguage`, with an
+    index.
+  - It was applied, and re-applied, on a local Postgres 17 over 0002–0004.
+
+**Lint.** `ios/tools/language_lint.py` flags language-code literals, `.french`, French-only
+catalogues and copy naming the language. It scans `Services/Feed*`, `Models/Feed*` and the
+planned engine files. Known debt is listed with reasons in
+`ios/tools/language_lint_baseline.txt`, which may only shrink. It is meant for the verification
+steps once the owner approves.
+
+**Known French-only seams left for later packages:**
+- `TranscriptService` and `TranscriptLanguage` (two cases) fetch French captions;
+- `enrich_queue` and `search_pool` are not filtered or stemmed per language in SQL;
+- the curated fallback videos (`WatchCatalog`) remain until FE-20;
+- the feed card copy "… in French" is baselined;
+- the concept taxonomy and `FoundationContent.json` are the French concept map.
+
+### A.6 Telemetry and measurement (FE-2 and FE-3, as landed)
+
+**Device (FE-2).**
+- `Services/Telemetry.swift` (pure, Linux-tested): `TelemetryEvent` and `TelemetryBatch` (the
+  wire shape), `TelemetryState` (install id, session, queue, back-off, first session; persisted
+  under `ff.telemetry.v1` in the store's defaults domain), `TelemetryFlushPolicy`,
+  `TelemetryCatalog` (the per-event property allowlist: no search text, no known words, owner
+  decision 6 gates `word_tap.lemmaId` and `vocab_estimate`), `TelemetryEvents` (typed builders,
+  one per event), `FeedImpressionTracker` (≥ 50% visible for ≥ 300 ms) and
+  `FirstSessionTracker` (§2.8). The recorder is `AppStore.telemetry` (`MARK: FE-2 Telemetry`).
+- `Services/TelemetryTransport.swift`: one `functions.invoke("events")`; a non-2xx maps to
+  retry (408, 429, 5xx, network) or discard (other 4xx).
+- `FeedModel` records `feed_request`, `feed_card_view`, one `feed_card_exit` per impressed
+  content card, `feed_card_action` (like, save, share, open full, not interested and undos),
+  `learning_card_view` / `_answer` / `_skip`, `say_it_attempt`, `feed_reset`, and offers
+  `cardVisibilityChanged`, `subtitlesToggled`, `difficultyAnswered` and
+  `lookedUpWord(on:band:knownBefore:atSeconds:)` for the views and FE-6 to call.
+- Every event names the feed's target language; `learnerBand` is the store's ranking level.
+
+**Backend (FE-3).**
+- `_shared/events_v2_catalog.ts` is the runtime copy of `events_v2.json` (a test fails on
+  drift). `events_validation.ts` validates an event with `eventId` against it (closed, typed
+  properties; a configured target language; search text and owner-gated data refused) and keeps
+  the v1 path for events without one. The function inserts ON CONFLICT (`event_id`) DO NOTHING
+  and, for a signed-in caller, updates `user_seen` from the rows actually inserted.
+- `_shared/smoothing.ts`: `(s + k·prior)/(n + k)`, item → channel → kind default, and the
+  trending score. `_shared/user_seen.ts`: the seen updates.
+- `CONFIG.eventsV2` (owner gates) and `CONFIG.stats` (k, trending window, completion threshold,
+  retention, kind priors).
+- **Migration `0008_feed_measurement.sql`** (for review): `events.event_id`; `user_seen`
+  (own-row RLS); `item_stats`, `item_stats_hourly`, `channel_stats` per (language, learner band)
+  and the incremental `rollup_item_stats()`; `purge_events()` and `purge_feed_measurement()`;
+  the §4.2 views; pg_cron jobs, guarded. Checked on Postgres 17 by
+  `backend/tools/pg-check/run_measurement_check.sh`.
+
+## Appendix B. The topic tree (FE-4, as landed; labels await owner review)
+
+**Status:** proposed. The tree's structure, its English labels and the mappings below need the
+owner's review (owner decision 10, plus the open points at the end of this appendix). Nothing
+here is target-language text, and the tree is language-neutral: every target language shares it.
+
+### B.1 Where it lives
+
+- **Source of truth:** `backend/supabase/functions/_shared/topic_tree_v1.json`, one node per line
+  (`id`, `parent`, `slug`, `label`; plus `feedTopic` on domains, and optional `taste`,
+  `sensitive`, `wikipedia` and `description`). It also holds `youtubeCategories` (a
+  `videoCategoryId` → node) and `newsCategories` (the app's `NewsCategory` → node).
+- **Copies:** `backend/seed/topics_v1.sql` (the `topics` rows) and
+  `ios/FluentFrenchIOS/Resources/FeedTopicTree.json` (byte-identical). Run
+  `node --experimental-strip-types --no-warnings backend/tools/topics/sync_topic_tree.ts`
+  after editing the JSON; `--check` only verifies. `tests/topics_test.ts` fails when either copy
+  is stale.
+- **Ids are stable forever.** Domains have 2-digit ids, topics `domain·100 + n`, niches
+  `topic·10 + n`, but code never derives a parent from an id: `parent` is the truth. A node is
+  retired (`topics.retired_at`), never renumbered or reused.
+- **Domains and `FeedTopic`.** The 18 `FeedTopic` raw values are kept as domain slugs. The five
+  new domains (food, beauty & fashion, animals & nature, history, learning the language) show as
+  an existing `FeedTopic` until the owner decides whether to add enum cases: food, beauty &
+  fashion and animals & nature show as `lifestyle`, history as `culture`, learning the language
+  as `education`. The wire field `topic` carries that value. `learning` (90) is Okiri's practice
+  cards: a domain, never a taste, never a tag on media.
+
+### B.2 Backend (FE-4)
+
+- **`_shared/topics.ts`** (pure): the tree and its integrity check (`topicTreeProblems`: unique
+  ids and slugs, known parents, no cycles, depth ≤ 3, a `FeedTopic` on every domain, every
+  `FeedTopic` a domain, each Wikipedia URL on one node, the maps point at taste nodes); lookups
+  (ancestors, level 1, siblings, sensitive, `feedTopicOf`); the sources (YouTube
+  `topicDetails` Wikipedia URLs, category ids, news categories, channel defaults and
+  `deriveChannelDefaults`); `parseClassifierOutput` (only existing taste ids, at most 3,
+  weights normalised, invented ids refused); `mergeTopicSources`; and the spread
+  (`spreadDelta`, `backOffAffinity`).
+- **The merge.** Owner tags, when present, are the answer. Otherwise each source's normalised
+  weights count at its trust (`CONFIG.topics.trust`: channel 1, YouTube topics 0.7, LLM 0.5,
+  category 0.3, legacy 0.2). A node's support flows down to the more specific nodes below it that
+  some source named (the channel's "sports" and the classifier's "basketball" give
+  "basketball"). The 3 strongest are kept, any under `minWeight` (0.15) dropped, the weights
+  normalised. Each tag records the most trusted source that named that exact node.
+- **`_shared/topic_classifier.ts`:** the `TopicClassifier` interface, `StubTopicClassifier`, the
+  input (title, description, YouTube tags, the first 150 transcript words; public metadata only)
+  and the constrained prompt. **No live model is wired:** `configuredTopicClassifier` returns
+  null until owner decision 11 and the derived-data review; the OpenRouter implementation plugs
+  in there.
+- **`_shared/topic_tagging.ts`** tags one item; **`_shared/topic_store.ts`** runs a batch. The
+  **enrich hook** runs it at the end of every enrich run (its own 15 s budget, with or without a
+  Supadata key, never failing the run): items below `CONFIG.topics.taggerVersion`, the ones
+  enriched this run first (their transcript heads go to the classifier). An item no source tags
+  keeps the domain of its legacy `videos.topic`. Classifier calls are counted in `quota_ledger`
+  (`openrouter` / `topic_classifier`) against `classifierDailyCap`.
+- **`CONFIG.topics`** (`MARK: Topics (FE-4)`): `maxPerItem` 3, `minWeight`, `trust`,
+  `parentShare` 0.5, `grandShare` 0.25, channel-default thresholds, `taggerVersion`,
+  `tagBatchPerRun`, `tagTimeBudgetMs`, `classifierDailyCap` 500 and the classifier's input
+  limits.
+- **Migration `0009_topics.sql`** (for review): `topics` (clients may read live rows),
+  `item_topics (item_id, topic_id, weight, source, language, tagger_version, tagged_at)`
+  (service role only, separable derived data), `channels.topic_ids integer[]` (ids are
+  `integer`, not the plan's `smallint`: niche ids pass 32,767), `videos.topic_tagger_version`, a
+  trigger giving every new video its domain at once and one removing a deleted video's tags,
+  `quota_ledger` provider `openrouter`, and the functions `topic_tag_queue`, `set_item_topics`
+  (owner-corrected items untouched; an unknown node fails the call) and
+  `topics_backfill_level1` (items and channel defaults from the legacy `FeedTopic` tags; the
+  seed calls it). Checked on Postgres 17 by `backend/tools/pg-check/run_topics_check.sh`
+  (0009 and the seed each applied twice; fr and xx).
+
+### B.3 Device (FE-4)
+
+- **`Models/FeedTopicTree.swift`:** `FeedTopicTree` (decoded from the bundled JSON or a newer
+  server copy; a malformed node is skipped, and a node with an unknown parent, a cycle, depth
+  over 3 or a domain without a known `FeedTopic` is dropped with its subtree); lookups;
+  `resolve(_:fallback:)` (unknown ids dropped, and an item with no known node falls back to its
+  `FeedTopic`'s domain); `FeedTopicSpread` (the write rule and the back-off read, mirroring the
+  backend); and `FeedTopicAffinityMap` (apply with the spread, item affinity, the top 20 for a
+  request, the per-`FeedTopic` bars, migration from the old per-`FeedTopic` taste, and seeding a
+  new language at half weight). Taste v2 (FE-9) keeps one map per language in `LanguageKeyed`.
+- **Tuning** (`MARK: Feed engine v1 — topics (FE-4)`): `feedTasteParentShare` 0.5,
+  `feedTasteGrandShare` 0.25, `feedTopicsMaxPerItem` 3, `feedTopicSeedShare` 0.5.
+
+### B.4 The proposed tree
+
+23 domains, 248 topics and 39 niches. ⚑ marks a sensitive theme (it also covers the node's
+descendants; at most `feedSensitivePerWindow` per 12 cards, §2.5).
+
+- **Education** (10, `education`): Study skills & exams 1001; Explainers 1002; Mathematics 1003; Languages & linguistics 1004; Philosophy 1005; How-to & tutorials 1006; Trivia & general knowledge 1007; Student life 1008; Teachers & schools 1009
+- **Learning the language** (11, shows as `education`): Grammar explained 1101; Vocabulary lessons 1102; Pronunciation 1103; Listening practice 1104; Learner stories & tips 1105; Slang & expressions 1106; Language exams 1107; Easy conversations 1108
+- **Sports** (12, `sports`): Football (soccer) 1201 [Club football 12011, International football 12012, Women's football 12013, Skills & freestyle 12014, Transfers & football news 12015]; American football 1202; Basketball 1203 [Pro basketball 12031, Streetball & dunks 12032, Youth & college basketball 12033]; Tennis 1204; Rugby 1205; Cycling 1206; Motorsport 1207 [Formula racing 12071, Rally 12072, Motorcycle racing 12073]; Boxing & combat sports 1208 [Boxing 12081, Mixed martial arts 12082, Judo, karate & martial arts 12083]; Athletics & running 1209; Baseball 1210; Ice hockey 1211; Golf 1212; Cricket 1213; Skiing & winter sports 1214; Extreme & action sports 1215; Swimming & water sports 1216; Fitness & workouts 1217 [Home workouts 12171, Strength training 12172, Yoga & pilates 12173]; Olympic & multi-sport events 1218; Volleyball 1219; Handball 1220; Pro wrestling 1221; Sports analysis & talk 1222
+- **Gaming** (13, `gaming`): Action & adventure games 1301; Role-playing games 1302; Strategy games 1303; Simulation games 1304; Sports & racing games 1305; Puzzle & casual games 1306; Music & rhythm games 1307; Esports 1308; Let's plays & streams 1309; Game news & reviews 1310; Retro gaming 1311; Board & tabletop games 1312; Sandbox & building games 1313
+- **Comedy** (14, `comedy`): Sketches 1401; Stand-up 1402; Pranks & challenges 1403; Parody & satire 1404; Improv 1405; Funny moments & bloopers 1406; Comedy talk & podcasts 1407
+- **Entertainment** (15, `entertainment`): TV shows 1501; Reality TV 1502; Celebrities & gossip 1503; Talk shows & interviews 1504; Game shows & quizzes 1505; Podcasts 1506; Creators & influencers 1507; Magic & illusions 1508; Reactions 1509; ASMR 1510
+- **Film & animation** (16, `film`): Film reviews & analysis 1601; Trailers 1602; Animation & cartoons 1603; Anime 1604; Short films 1605; Documentaries 1606; Series & streaming 1607; Behind the scenes 1608; Horror & thrillers 1609 ⚑; Sci-fi & fantasy 1610; Classic cinema 1611; Drama 1612; Action & adventure films 1613; Family films 1614
+- **Music** (20, `music`): Pop 2001; Hip hop & rap 2002 [Rap 20021, Trap & drill 20022]; Rock 2003 [Metal 20031, Punk 20032, Classic rock 20033]; Electronic 2004 [House & techno 20041, EDM & festivals 20042]; R&B & soul 2005; Jazz & blues 2006; Classical 2007; Country & folk 2008; Reggae, afrobeats & dancehall 2009; Latin music 2010; K-pop & Asian pop 2011; Indie 2012; Christian & religious music 2013; Singer-songwriters 2014; Concerts & live music 2015; Music production & instruments 2016; Music news & interviews 2017; Covers & karaoke 2018; Dance 2019
+- **Culture** (21, `culture`): Books & literature 2101; Art & painting 2102; Museums & heritage 2103; Theatre & performing arts 2104; Photography 2105; Architecture 2106; Design 2107; Comics & graphic novels 2108; Poetry 2109; Festivals & traditions 2110; Religion & spirituality 2111 ⚑; Mythology & folklore 2112; Everyday culture & customs 2113
+- **History** (22, shows as `culture`): Ancient history 2201; Medieval history 2202; Modern history 2203; Military & military history 2204 ⚑; Kings, queens & royalty 2205; Archaeology 2206; Local & regional history 2207; Biographies 2208
+- **Science** (30, `science`): Space & astronomy 3001 [Space exploration 30011, Stars & planets 30012]; Physics 3002; Chemistry 3003; Biology 3004; Medicine & health science 3005; Earth & climate science 3006; Experiments & demos 3007; The human body 3008; Engineering 3009; Science news 3010; Psychology & the brain 3011; Dinosaurs & paleontology 3012
+- **Politics** (31, `politics`): Elections 3101; Government & policy 3102; International relations 3103; Debate & opinion 3104; Law & rights 3105; Activism & causes 3106; War & conflict 3107 ⚑; Local politics 3108
+- **Tech** (32, `technology`): Phones & gadgets 3201; Computers & PCs 3202; Artificial intelligence 3203 [AI tools 32031, AI and society 32032]; Programming & software 3204; Internet & social media 3205; Robotics 3206; Tech reviews & unboxings 3207; Tech news & business 3208; Security & privacy 3209; DIY electronics & makers 3210; Cameras & audio gear 3211
+- **Environment** (33, `environment`): Climate change 3301; Energy & renewables 3302; Conservation & biodiversity 3303; Sustainable living 3304; Natural disasters & extreme weather 3305 ⚑; Oceans 3306; Pollution & waste 3307
+- **Economy** (34, `economy`): Business & companies 3401; Personal finance & money 3402; Markets & investing 3403; Startups & entrepreneurship 3404; Jobs & the workplace 3405; Crypto 3406; Housing & real estate 3407; Trade & the world economy 3408; Marketing & brands 3409
+- **Society** (35, `society`): Social issues 3501; Immigration 3502; Family & relationships 3503; Gender & equality 3504; Crime & justice 3505 ⚑; True crime 3506 ⚑; Youth & generations 3507; Public health 3508; Street interviews & vox pops 3509; Cities & urban life 3510; Charity & volunteering 3511; Mental health 3512 ⚑
+- **News** (36, `news`): World news 3601; National news 3602; Local news 3603; Breaking news 3604; News explained 3605; Weather 3606; Good news 3607; Media & journalism 3608
+- **Lifestyle** (40, `lifestyle`): Vlogs & daily life 4001; Home & DIY 4002; Parenting & family life 4003; Health & wellness 4004; Hobbies & crafts 4005; Cars & vehicles 4006 [Cars 40061, Motorbikes 40062, Car reviews 40063]; Dating & relationships 4007; Productivity & self-improvement 4008; Shopping & hauls 4009; Living abroad 4010; Cleaning & organising 4011
+- **Beauty & fashion** (41, shows as `lifestyle`): Fashion 4101; Makeup 4102 [Makeup tutorials 41021, Makeup reviews 41022]; Skincare 4103; Hair 4104; Streetwear & sneakers 4105; Luxury 4106; Runway & fashion shows 4107; Grooming 4108; Thrifting & sustainable fashion 4109
+- **Food** (44, shows as `lifestyle`): Recipes & cooking 4401 [Everyday cooking 44011, Techniques & basics 44012, Meal prep 44013]; Baking & desserts 4402; Street food 4403; Restaurants & reviews 4404; Food challenges & mukbang 4405; Healthy eating 4406; Vegetarian & vegan 4407; World cuisines 4408; Drinks & coffee 4409; Regional & traditional cuisine 4410; Food science & history 4411; Chefs & cooking shows 4412; Quick & budget meals 4413
+- **Animals & nature** (45, shows as `lifestyle`): Pets 4501 [Dogs 45011, Cats 45012, Small pets 45013]; Wildlife 4502; Ocean life 4503; Birds 4504; Farm life 4505; Nature & landscapes 4506; Hiking & the outdoors 4507; Plants & gardening 4508; Insects & small creatures 4509; Funny & cute animals 4510; Animal rescue 4511
+- **Travel** (51, `travel`): City & country guides 5101; Road trips 5102; Backpacking & budget travel 5103; Travel vlogs 5104; Luxury travel 5105; Camping & van life 5106; Travel tips 5107; Hidden gems & villages 5108; Beaches & islands 5109; Mountains 5110; Trains & transport 5111; Food travel 5112; Events & festivals 5113; Discovering other cultures 5114
+- **Practice** (90, `learning`, not a taste)
+
+**Mappings.**
+- **YouTube category ids:** 1, 30 and 38 → Film & animation; 2 → Cars & vehicles; 10 → Music;
+  15 → Animals & nature; 17 → Sports; 18 → Short films; 19 → Travel; 20 → Gaming; 21 and 22 →
+  Vlogs & daily life; 23 and 34 → Comedy; 24 → Entertainment; 25 → Politics; 26 → Lifestyle;
+  27 → Education; 28 → Science; 29 → Society; 31 → Animation & cartoons; 32 → Action &
+  adventure films; 33 → Classic cinema; 35 → Documentaries; 36 → Drama; 37 → Family films; 39
+  and 41 → Horror & thrillers; 40 → Sci-fi & fantasy; 43 → TV shows; 44 → Trailers. 42 (Shorts)
+  is not a topic. Where the app's `FeedTopic(youTubeCategoryId:)` maps an id, the domain agrees
+  (a test on each side checks it), which is why 25 stays Politics rather than News.
+- **YouTube topic categories:** all 62 documented Wikipedia URLs map to a node (listed in
+  `wikipedia` on each node). "Knowledge" → Education, "Physical attractiveness" → Beauty &
+  fashion, "Military" → Military & military history ⚑, "Performing arts" → Theatre & performing
+  arts.
+- **News categories:** all → News; politics, culture, sports, science, economy, society,
+  environment and technology → their domain. FE-14 maps outlet sections onto these.
+
+**For the owner to decide.**
+1. The labels and structure above, including which themes are flagged sensitive (proposed:
+   horror & thrillers, religion & spirituality, military & military history, war & conflict,
+   natural disasters & extreme weather, crime & justice, true crime, mental health).
+2. Whether the five new domains become `FeedTopic` cases (their own bars in "What it learned
+   about you") or keep showing as Lifestyle, Culture and Education.
+3. Category 25 (News & Politics): Politics (as the app maps it today) or News.
+4. The source trust weights (starting values; the 200-item audit tunes them).
+
+---
+
+## FE-1 baseline (wave 1)
+
+**What was measured.** Today's engine, unchanged: the real `FeedModel` (and through it
+`FeedRanker`, `FeedPractice`, `FeedProving`, `MasteryRule` and the store's evidence API), run day
+by day on Linux by `FeedSimulationTests.swift` and `ios/FluentFrenchIOSTests/FeedSim/`. Ten
+synthetic learners (the archetypes of FE-1), a synthetic catalogue (5,000 items, 12 domains × 6
+level-2 nodes, 400 creators, 55% Shorts / 35% clips / 10% news, A1–C1, Zipf lexical profiles over
+the language's own band edges) and a stub source in **v1-compatibility mode** (the direct path:
+the language's trending charts, its fixed Shorts queries, 20 level-estimated news stories per
+page; videos carry no level, and 20% carry the uploader's coarse category). Seed 1, French and
+the synthetic language `xx`. Fast suite: 3 sim days × 40 cards per learner. Long suite: 60 sim
+days (`run.sh --filter FeedSimulationLong`, about 20 minutes in the debug harness).
+
+**How to read it.** Every number is from a synthetic world; the behaviour model and the lexical
+model are calibrated by assumption, not by data, and FE-3's beta dashboard replaces them with
+real rates. What the numbers are good for is comparison: the same seeds and the same world run
+under each package, so a package must move its gate without moving the others.
+
+| Metric (French, fast suite unless marked) | Baseline |
+|---|---|
+| Media share | min 71.8%, mean 72.0% in every session (the 0.4 insert cap binds). 60 days: min **69.2%** in one session (see below) |
+| Learning share | 26.6% at every level (targets: A1 25% … C1 15%) |
+| News share of content, B1/B2 learners | 7.1% over 3 days, **29.1%** (max 32.4%) over 60 days; 0–1 news in the first page of 12 |
+| Comfort window, A1–B1 video impressions | **28.9%**; 27.7% below the comprehension floor (true beginner: 16% / 64%) |
+| Taste recall (content in the true top-3 level-2 nodes) | session 1 cards 1–15: **2.0%**; sessions 3+: **5.4%** (random over 72 nodes is 4.2%) |
+| Cards won by the exploration roll ("Something new") | **71%** of content cards (37% over 60 days) |
+| Exploration hit (hidden interest ≥ 10% of a session within 3 sessions) | 0 of 1 eclectic run (fast); 0 of 5 seeds (long; one hit at session 4) |
+| Diversity | 14.1 distinct nodes per 20 content cards; worst creator Gini 0.33; no creator twice within 4 (fast). 60 days: 81 creator repeats within 4 |
+| Mastery | 26 concepts newly proven in 3 days across the 10 learners, 517 in 60 days; proving cards opened/filled 302/133; a near-mastery concept is proven on day 1 of feed-only use |
+| Vocabulary | no vocabulary model or core track: 0 core lemmas proven; true words learned from taps ≈ 24 per week |
+| Negative | fast skip 39.9%, too hard (true f < 0.3) 35.2%, not interested 0.4% |
+| Cost | one candidate fetch per session; ~115 ms per page compose in the debug build, rising to ~0.5 s once a store holds ~900 cards (`feedPracticeSnapshot` and `feedMicroLessons`, ~0.35 s each, run on every page); `FeedRanker.compose` alone, 200 candidates: 2.4–6.2 ms (debug, load-dependent) |
+| Synthetic language `xx` | 100% media, 0 concept cards, 0 empty sessions in 30 (fast) and 600 (long) sessions; comfort 34.7% |
+| Reference: today's ranker on the v2 candidate double | A1–B1 comfort **63.2%**, below floor 0.5%; taste recall 6.4%; news share 22% |
+
+**What it confirms and refutes in §1.1.**
+- **Taste is not learned at any useful grain.** Recall sits at chance. Two causes show in the
+  numbers: the engine sees only 12 flat topics (the truth lives at 72 nodes), and the
+  per-candidate 15% exploration roll (+0.6) gives about 25 of ~170 candidates a bonus larger than
+  any learned affinity, so they fill most pages. FE-4/FE-9 (grain) and FE-11 (slot-based
+  exploration) are both needed.
+- **News crowding is real but slower and smaller than §1.1 inferred.** In the first sessions the
+  exploration roll outranks the news (0–1 news per page of 12, 7% of content). Once a learner has
+  seen the charts, news fills in: about 30% of B1/B2 content by day 60, and 22% even for the true
+  beginner, whom level fit should have kept off B1 news. The inferred "up to 9 of 12" does not
+  occur in this world; FE-11's news cap (`feedNewsShareMax`) is still needed.
+- **Most of what a learner sees is incomprehensible to them**: 28.9% of A1–B1 video impressions
+  are in the comfort window and 27.7% below the floor. The v2 band window alone (the double)
+  lifts comfort to 63%; FE-5/FE-6/FE-10 must carry it to the 75% gate.
+- **The learning share is flat at ~27% at every level**, as §1.1 inferred (the cap binds).
+- **The feed is a working mastery path** (the merged proving cards): learners prove concepts on
+  the feed alone, and a near-mastery concept completes its proof on the first feed day.
+- **The B1 archetypes are read as A2.** The real placement, over content shaped like the shipped
+  file (B1 is barely authored), places them at A2; their feed is ranked for A2.
+
+**Defects the long run found in today's engine** (reported, not fixed: they belong to the
+packages named).
+1. **Media share can dip below 70%** (69.2%, one session in 60 for the picky learner): "not
+   interested" prunes upcoming content cards but keeps the inserts already placed between them,
+   so the insert cap, computed before the prune, is exceeded. FE-11's composer holds the share
+   after every recompose.
+2. **Creator spacing breaks once the unseen pool runs dry** (81 repeats within 4 over 60 days):
+   the ranker's last-resort relaxation re-serves seen items from few creators. FE-7's server pool
+   and FE-11.
+3. **Compose cost grows with the store**: two full store passes per page. FE-11's per-swipe
+   recompose budget (5 ms) cannot include them; they need caching per load.
+
+**Gates** (in `FeedSimulationTests`; thresholds are test constants, not `Tuning`).
+
+| Gate | Today | Status |
+|---|---|---|
+| G1 media share ≥ 0.70 in every session | 71.8% min (fast) | asserted (fast); `expectedToFailUntil: FE-11` in the long suite |
+| G2 learning share within ±0.05 of the level target | worst deviation 0.10 | expected to fail until FE-12 |
+| G3 A1–B1: ≥ 75% comfort, ≤ 5% below floor | 28.9% / 27.7% | expected to fail until FE-10 |
+| G4 taste recall ≥ 0.5 by card 15 of session 1, ≥ 0.6 from session 3 | 2.0% / 5.4% | expected to fail until FE-9 |
+| G5 exploration hit within 3 sessions for ≥ 70% of eclectic learners | 0% | expected to fail until FE-11 |
+| G6 ≥ 6 nodes per 20, no creator twice within 4, Gini ≤ 0.5 | 8 / 0 / 0.33 (fast) | asserted (fast); `expectedToFailUntil: FE-11` in the long suite |
+| G7 feed-only learner proves a near-mastery concept within 3 days | day 1 | asserted |
+| G8 core lemmas proven per week (A1/A2) | 0 | expected to fail until FE-13 |
+| G9 v1 beats the baseline (recall, comfort, media) | equal by definition | expected to fail until FE-11 |
+| G10 follow share within ±0.05 | no follows | expected to fail until FE-22 |
+| G11a no asks in the first 6 cards, ≤ 1 per session | 0 asks | asserted |
+| G11b profileCompleteness ≥ 0.75 by day 7 | none | expected to fail until FE-23 |
+| G12 `xx`: no crash, no empty feed, no concept cards, media gate holds | holds | asserted |
+| G13 recompose ≤ 5 ms for 200 candidates | 2.4–6.2 ms debug | reported only; FE-11 asserts it in a release build |
+
+**Departure from the FE-1 text.** The plan says a marked gate that passes early fails the test.
+Here an early pass is **reported** ("UNEXPECTED PASS — remove the marker") and never fails the
+harness, so concurrent packages cannot turn each other's runs red; the package that makes a gate
+pass removes its marker, which turns it into an assertion. The recorded baseline that G9
+compares against is `FeedSimBaseline` in the same file.
+
+**What later packages change in the harness.** FE-8 switches the stub to emit `FeedV2Response`
+items (the v2 double already applies the §2.2 quotas, the band window and news rewritten at the
+level, and `SyntheticCatalogue.lexProfile` emits the wire profile: opaque ids and bands, no
+ranks); FE-6 adds the engine's estimate to the vocabulary metric; FE-22 and FE-23 wire the
+viewer's follow intents and ask answers (`SyntheticViewer.followIntents`, `answersAsk()`) to the
+engine's follow and ask APIs.
+
+## Appendix C. The server lexicon (FE-5, as landed)
+
+**Where it lives.**
+- **Schema:** `backend/migrations/0010_lexicon.sql` (for review only). `languages.band_edges`;
+  `lemmas (id, language, lemma, pos, rank, teaching_rank, book_rank, band, flags, syllables,
+  lexicon_version, retired_at)`; `lemma_forms (language, form, lemma_id, share, pos, syllables)`;
+  staging tables and `lexicon_apply(language, version, hold_bands)`; `lexicon_lookup(language,
+  forms[])` (no rank column); `lexicon_loaded_version(language)`; `lexicon_backfill_queue(…)`.
+  `videos` gains `lemma_ids`, `lemma_counts`, `lemma_bands`, `form_map`, `freq_profile`,
+  `syllables_per_second`, `lex_stats`, `lexicon_version`, `lexicon_backfill_at` and a GIN index on
+  `lemma_ids`; `rarity_proxy` accepts `lexicon_bands`. Lexicon tables and functions are service
+  role only; `bash backend/tools/pg-check/run_lexicon_check.sh` proves no client role can read
+  them (French and `xx`).
+- **Code (pure):** `_shared/lexicon.ts` (bands, `InMemoryLexicon`, `wireLexFromRow` for FE-7),
+  `_shared/lemmatise.ts` (tokens, readings, names, the window profile, `toWireLex`,
+  `rareShareOf`, `profileColumns`), `_shared/lexicon_api.ts` (the `lexicon` function's request and
+  answer). **Glue:** `_shared/lexicon_store.ts` (`LexiconCache`, `lexiconReady`), `enrich/index.ts`,
+  the new `lexicon` function. Language rules: `LanguagePlugin.lexical` (`_shared/lang/plugin.ts`;
+  French in `lang/fr.ts`: elision, the euphonic hyphen joiner, context preference).
+- **Config:** `CONFIG.lexicon` (its own MARK block). Band edges stay per language
+  (`CONFIG.languages[code].bandEdges`, mirrored in `languages.band_edges`; a test holds them equal).
+  The plan's single `lexiconVersion` is per language (`CONFIG.languages[code].lexiconVersion`,
+  FE-21): null until the owner loads a lexicon, and the whole FE-5 path is off while it is null.
+- **Tools:** `ios/tools/build_frequency_resource.py` (writes the load files to a scratch folder,
+  not `backend/seed/lexicon/`, whose `.gitignore` keeps any copy out of git),
+  `backend/tools/lexicon/load_lexicon.sh` (+ README with the procedure),
+  `ios/tools/stamp_foundation_lemmas.py`, `ios/tools/frequency-flags/` (reviewed lists; none yet).
+
+**Decisions taken while building (for review).**
+- **Lemma ids are stable for ever.** A reload upserts on (language, lemma); a lemma a new version
+  drops is retired, never deleted or renumbered, and gets its id back if it returns. The device's
+  vocabulary model (FE-6) can key by id across lexicon versions.
+- **Bands come from the coverage rank** (vocabulary plan §3.6); the loader computes them in SQL from
+  `languages.band_edges`. Unranked lemmas (artefacts) are band 8.
+- **Parts of speech are a universal tag set** (`NOUN ADJ VERB AUX DET PRON ADP ADV CONJ NUM INTJ X`),
+  so the context rule (after a determiner a noun, after a pronoun a verb, ≥ 5% of the top share)
+  names no language. The build tool maps Lexique's tags onto it.
+- **Names** follow §2.1: a capital inside a sentence with no reading, or whose commonest reading is
+  in band ≥ `CONFIG.lexicon.nameMinBand` (4), is a name. Names count as known, as in the research.
+- **Rarity reads bands.** `rareRankThreshold` (2,000) becomes "bands whose upper edge is ≤ 2,000"
+  (French: bands 1–3); out-of-lexicon tokens count as rare.
+- **The backfill does not flip `transcript_status`** (the plan's suggestion): ready items with a
+  native transcript and an older profile come from `lexicon_backfill_queue`, keep their served
+  window, and are stamped `lexicon_backfill_at` so a failed attempt waits
+  `CONFIG.lexicon.backfillRetryDays`. Each costs one Supadata credit inside the daily cap.
+- **Server-only token classes.** `videos.lex_stats` keeps words, lemmas, names, numbers and
+  out-of-lexicon tokens; the frozen wire `lex` does not carry them (open question below).
+- **`lexicon` function:** `POST {language, forms[≤50]}` → `{language, lexiconVersion, items:[{form,
+  lemmaId, band}]}`. A clitic written onto a word answers the word; a phrase answers null; a
+  language with no loaded lexicon answers nulls with `lexiconVersion: null`. Nothing stored or logged.
+
+**Open for the owner or later packages.**
+- The wire `lex` has no out-of-lexicon count, so on-device coverage (FE-6) can only see tokens that
+  resolved. Adding an optional `lex.oov` (allowed without a version bump) is proposed, not done.
+- Transcripts are still not stored (owner allowed it, pass 3 night). Storing them would make every
+  future lexicon version's backfill free instead of one credit per item.
+- `word_frequency` (0002) is superseded but kept until FE-20.
+- The French flag lists (`vulgar`, `name`, `artefact`, `teaching_hold`) need a reviewer.

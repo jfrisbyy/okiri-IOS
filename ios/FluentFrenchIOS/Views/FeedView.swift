@@ -764,7 +764,8 @@ private struct FeedSheetsModifier: ViewModifier {
             onWatchFull: item.fullVideo == nil ? nil : { onWatchFull(item) },
             onReadArticle: item.article == nil ? nil : { onReadArticle(item) },
             onOpenOriginal: { url in onOpenOriginal(item, url) },
-            onNotInterested: { onNotInterested(item) }
+            onNotInterested: { onNotInterested(item) },
+            onShare: { model.shared(item) }
         )
         .presentationDetents([.medium, .large])
         .environment(store)

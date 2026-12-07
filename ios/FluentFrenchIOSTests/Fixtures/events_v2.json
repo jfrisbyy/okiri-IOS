@@ -1,0 +1,482 @@
+{
+  "v": 2,
+  "types": {
+    "string": "a string of at most CONFIG.events.maxPropertyStringChars characters",
+    "token": "^[A-Za-z][A-Za-z0-9_]{0,31}$ (a kind, reason or slug)",
+    "id": "^[A-Za-z0-9:._-]{1,128}$ (an item, card, concept, pack, outlet or channel id)",
+    "uuid": "a UUID",
+    "language": "^[a-z]{2,3}$ (an ISO 639 target-language code)",
+    "band": "one of A1 A2 B1 B2 C1 C2",
+    "integer": "a finite integer",
+    "number": "a finite number",
+    "boolean": "true or false",
+    "integer[]": "an array (at most 50) of integers",
+    "number[]": "an array (at most 50) of numbers",
+    "string[]": "an array (at most 50) of strings",
+    "map<number>": "a flat object (at most 16 keys, token keys) of numbers",
+    "map<scalar>": "a flat object (at most 16 keys, token keys) of strings, numbers or booleans",
+    "enum:a|b": "exactly one of the listed strings"
+  },
+  "common": {
+    "fields": {
+      "required": ["eventId", "name", "installId", "sessionId", "clientTs", "properties"],
+      "optional": ["appVersion", "platform"]
+    },
+    "properties": {
+      "required": { "targetLanguage": "language" },
+      "optional": { "requestId": "uuid", "arms": "map<scalar>", "learnerBand": "band" }
+    }
+  },
+  "catalog": {
+    "app_open": { "status": "v1", "open": true },
+    "session_start": { "status": "v1", "open": true },
+    "session_end": { "status": "v1", "open": true },
+    "onboarding_step": { "status": "v1", "open": true },
+    "lesson_start": { "status": "v1", "open": true },
+    "lesson_complete": { "status": "v1", "open": true },
+    "search_result_open": { "status": "v1", "open": true },
+    "video_watch": { "status": "v1", "open": true },
+    "feed_card_engage": { "status": "deprecated", "replacedBy": "feed_card_action", "open": true },
+    "feed_card_skip": { "status": "deprecated", "replacedBy": "feed_card_exit", "open": true },
+    "feed_request": {
+      "required": {
+        "countsBySource": "map<number>",
+        "rankerConfigVersion": "integer",
+        "latencyMs": "integer",
+        "fallback": "enum:pool|direct|curated"
+      },
+      "optional": {}
+    },
+    "feed_card_view": {
+      "note": "The impression: >= 50% visible for >= 300 ms. Kept from v1 so measurement_cards_per_session keeps working.",
+      "required": { "kind": "token", "itemId": "id", "position": "integer" },
+      "optional": {
+        "source": "enum:follows|interest|adjacent|trending|fresh|explore|search|vocab|starter|news|packs|direct|curated",
+        "sourceScore": "number",
+        "propensity": "number",
+        "value": "number",
+        "valueTerms": "map<number>",
+        "coverage": "number",
+        "coverageClass": "enum:comfort|easy|stretch|ineligible|unknown",
+        "explore": "boolean",
+        "reason": "token",
+        "topicL1": "token",
+        "topicL2": "integer",
+        "slotType": "enum:content|learning|explore",
+        "support": "enum:dual|target|none",
+        "speed": "number"
+      }
+    },
+    "feed_card_exit": {
+      "required": { "itemId": "id", "dwellMs": "integer", "watchedMs": "integer", "completion": "number" },
+      "optional": { "windowMs": "integer", "maxProgress": "number", "loops": "integer", "fastSkip": "boolean" }
+    },
+    "feed_card_action": {
+      "required": {
+        "action": "enum:like|unlike|save|unsave|share|open_full|not_interested",
+        "itemId": "id"
+      },
+      "optional": { "reason": "enum:content|creator|too_hard|too_easy" }
+    },
+    "feed_difficulty": {
+      "required": { "answer": "enum:too_hard|too_easy|easier|fine", "itemId": "id" },
+      "optional": { "coverage": "number" }
+    },
+    "subtitle_toggle": {
+      "required": { "on": "boolean", "itemId": "id" },
+      "optional": {}
+    },
+    "word_tap": {
+      "required": { "itemId": "id", "band": "integer", "knownBefore": "boolean", "tMs": "integer" },
+      "optional": { "lemmaId": "integer" },
+      "gated": { "lemmaId": "owner decision 6: sent only if the owner allows lemma ids to leave the device" }
+    },
+    "say_it_attempt": {
+      "required": { "itemId": "id", "scoreBand": "enum:match|close|miss" },
+      "optional": { "conceptId": "id" }
+    },
+    "learning_card_view": {
+      "required": { "kind": "token", "cardId": "id" },
+      "optional": {
+        "conceptId": "id",
+        "packId": "id",
+        "evidenceKinds": "string[]",
+        "plannerValue": "number",
+        "plannerTerms": "map<number>",
+        "slotIndex": "integer"
+      }
+    },
+    "learning_card_answer": {
+      "required": { "kind": "token", "correct": "boolean" },
+      "optional": {
+        "cardId": "id",
+        "conceptId": "id",
+        "lemmaBand": "integer",
+        "evidenceKind": "enum:recognition|recall|production",
+        "latencyMs": "integer",
+        "firstTry": "boolean"
+      }
+    },
+    "learning_card_skip": {
+      "required": { "kind": "token", "cardId": "id", "dwellMs": "integer" },
+      "optional": {}
+    },
+    "pack_answer": {
+      "required": { "packId": "id", "itemIndex": "integer", "correct": "boolean", "band": "band" },
+      "optional": {}
+    },
+    "news_open": {
+      "required": { "itemId": "id", "outlet": "id", "bucket": "enum:intl|country|interests", "summaryLevel": "band" },
+      "optional": { "readMs": "integer", "openedOriginal": "boolean" }
+    },
+    "follow": {
+      "required": { "kind": "enum:channel|outlet|topic", "ref": "id", "surface": "enum:card|ask|search|settings" },
+      "optional": {}
+    },
+    "unfollow": {
+      "required": { "kind": "enum:channel|outlet|topic", "ref": "id", "surface": "enum:card|ask|search|settings" },
+      "optional": {}
+    },
+    "profile_ask_shown": {
+      "required": { "askId": "token", "trigger": "token", "dayIndex": "integer" },
+      "optional": {}
+    },
+    "profile_ask_answered": {
+      "required": { "askId": "token", "trigger": "token", "dayIndex": "integer", "answer": "token" },
+      "optional": {}
+    },
+    "profile_ask_skipped": {
+      "required": { "askId": "token", "trigger": "token", "dayIndex": "integer" },
+      "optional": {}
+    },
+    "search_submit": {
+      "required": { "intent": "token", "resultCount": "integer" },
+      "optional": { "topicIds": "integer[]" },
+      "forbidden": ["query", "q", "text"]
+    },
+    "vocab_estimate": {
+      "required": { "bandEstimates": "number[]", "reliable": "boolean" },
+      "optional": {},
+      "gated": { "*": "owner decision 6: sent only if the owner allows the daily estimate" }
+    },
+    "feed_reset": { "required": {}, "optional": {} },
+    "first_session_start": {
+      "required": {},
+      "optional": { "starterBand": "band" }
+    },
+    "first_session_complete": {
+      "required": {},
+      "optional": { "starterBand": "band", "bandAtEnd": "band" }
+    },
+    "level_up": {
+      "required": {},
+      "optional": { "level": "band", "path": "enum:lessons|feed|mixed", "vocabularyGate": "enum:on|off" }
+    }
+  },
+  "batch": {
+    "events": [
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000001",
+        "name": "feed_request",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:00:00.000Z",
+        "appVersion": "1.0 (1)",
+        "platform": "ios",
+        "properties": {
+          "targetLanguage": "fr",
+          "requestId": "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10",
+          "countsBySource": { "follows": 1, "interest": 2, "explore": 1, "vocab": 1, "news": 1 },
+          "rankerConfigVersion": 1,
+          "latencyMs": 412,
+          "fallback": "pool",
+          "arms": { "holdout": false }
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000002",
+        "name": "feed_card_view",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:00:02.000Z",
+        "appVersion": "1.0 (1)",
+        "platform": "ios",
+        "properties": {
+          "targetLanguage": "fr",
+          "learnerBand": "A2",
+          "requestId": "6f1c2a7e-0b4d-4c39-9a51-2e8f7d3b9c10",
+          "kind": "clip",
+          "itemId": "yt:AAAAAAAAB01",
+          "position": 1,
+          "source": "follows",
+          "sourceScore": 0.93,
+          "propensity": 0.3,
+          "value": 1.42,
+          "valueTerms": { "taste": 0.8, "fit": 0.9, "learning": 0.35, "core": 0.1, "fresh": 0.2, "explore": 0 },
+          "coverage": 0.91,
+          "coverageClass": "comfort",
+          "explore": false,
+          "reason": "follow",
+          "topicL1": "sports",
+          "topicL2": 1203,
+          "slotType": "content",
+          "support": "target",
+          "speed": 1.0
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000003",
+        "name": "feed_card_exit",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:00:44.000Z",
+        "properties": {
+          "targetLanguage": "fr",
+          "itemId": "yt:AAAAAAAAB01",
+          "dwellMs": 42000,
+          "watchedMs": 41500,
+          "windowMs": 41500,
+          "completion": 1.0,
+          "maxProgress": 1.0,
+          "loops": 0,
+          "fastSkip": false
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000004",
+        "name": "feed_card_action",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:00:45.000Z",
+        "properties": { "targetLanguage": "fr", "action": "not_interested", "itemId": "yt:AAAAAAAAB03", "reason": "too_hard" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000005",
+        "name": "feed_difficulty",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:01:00.000Z",
+        "properties": { "targetLanguage": "fr", "answer": "easier", "itemId": "yt:AAAAAAAAB04", "coverage": 0.78 }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000006",
+        "name": "subtitle_toggle",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:01:05.000Z",
+        "properties": { "targetLanguage": "fr", "on": true, "itemId": "yt:AAAAAAAAB04" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000007",
+        "name": "word_tap",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:01:10.000Z",
+        "properties": { "targetLanguage": "fr", "itemId": "yt:AAAAAAAAB04", "band": 3, "knownBefore": false, "tMs": 12400 }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000008",
+        "name": "say_it_attempt",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:01:30.000Z",
+        "properties": { "targetLanguage": "fr", "itemId": "yt:AAAAAAAAB04", "scoreBand": "close" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000009",
+        "name": "learning_card_view",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:02:00.000Z",
+        "properties": {
+          "targetLanguage": "fr",
+          "kind": "microLesson",
+          "cardId": "micro:fixture-concept:2026-12-07",
+          "conceptId": "fixture-concept",
+          "evidenceKinds": ["recall"],
+          "plannerValue": 1.6,
+          "plannerTerms": { "certNeed": 1.0, "progress": 0.5, "novelty": 0.1 },
+          "slotIndex": 3
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000010",
+        "name": "learning_card_answer",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:02:12.000Z",
+        "properties": {
+          "targetLanguage": "fr",
+          "kind": "microLesson",
+          "correct": true,
+          "cardId": "micro:fixture-concept:2026-12-07",
+          "conceptId": "fixture-concept",
+          "evidenceKind": "recall",
+          "latencyMs": 5300,
+          "firstTry": true
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000011",
+        "name": "learning_card_skip",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:03:00.000Z",
+        "properties": { "targetLanguage": "fr", "kind": "quickCheck", "cardId": "qc:fixture-gap-1", "dwellMs": 900 }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000012",
+        "name": "pack_answer",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:03:20.000Z",
+        "properties": { "targetLanguage": "fr", "packId": "fr.core.A2.007", "itemIndex": 2, "correct": false, "band": "A2" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000013",
+        "name": "news_open",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:04:00.000Z",
+        "properties": {
+          "targetLanguage": "fr",
+          "itemId": "news:fixture-story-0001:fr:A2",
+          "outlet": "fixture-outlet-1",
+          "bucket": "country",
+          "summaryLevel": "A2",
+          "readMs": 31000,
+          "openedOriginal": false
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000014",
+        "name": "follow",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:04:30.000Z",
+        "properties": { "targetLanguage": "fr", "kind": "channel", "ref": "UCfixtureChannel00000001", "surface": "card" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000015",
+        "name": "unfollow",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:04:40.000Z",
+        "properties": { "targetLanguage": "fr", "kind": "topic", "ref": "1203", "surface": "settings" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000016",
+        "name": "profile_ask_shown",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:05:00.000Z",
+        "properties": { "targetLanguage": "fr", "askId": "moreLikeThis", "trigger": "longWatch", "dayIndex": 1 }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000017",
+        "name": "profile_ask_answered",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:05:04.000Z",
+        "properties": { "targetLanguage": "fr", "askId": "moreLikeThis", "trigger": "longWatch", "dayIndex": 1, "answer": "follow" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000018",
+        "name": "profile_ask_skipped",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:06:00.000Z",
+        "properties": { "targetLanguage": "fr", "askId": "newsWanted", "trigger": "firstNewsOpen", "dayIndex": 1 }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000019",
+        "name": "search_submit",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:07:00.000Z",
+        "properties": { "targetLanguage": "fr", "intent": "video", "resultCount": 14, "topicIds": [1203, 12] }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000020",
+        "name": "vocab_estimate",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:08:00.000Z",
+        "properties": { "targetLanguage": "fr", "bandEstimates": [0.97, 0.88, 0.61, 0.3, 0.12, 0.04, 0.01, 0.0], "reliable": false }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000021",
+        "name": "feed_reset",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:09:00.000Z",
+        "properties": { "targetLanguage": "fr" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000022",
+        "name": "first_session_start",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T09:59:00.000Z",
+        "properties": { "targetLanguage": "fr", "starterBand": "A1" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000023",
+        "name": "first_session_complete",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:10:00.000Z",
+        "properties": { "targetLanguage": "fr", "starterBand": "A1", "bandAtEnd": "A2" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000024",
+        "name": "level_up",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:11:00.000Z",
+        "properties": { "targetLanguage": "fr", "level": "A2", "path": "feed", "vocabularyGate": "off" }
+      },
+      {
+        "eventId": "b0000000-0000-4000-8000-000000000001",
+        "name": "feed_request",
+        "installId": "99999999-8888-4777-8666-555555555555",
+        "sessionId": "fixture-session-xx01",
+        "clientTs": "2026-12-07T11:00:00.000Z",
+        "properties": {
+          "targetLanguage": "xx",
+          "requestId": "0c9d8e7f-6a5b-4c3d-8e2f-1a0b9c8d7e6f",
+          "countsBySource": { "starter": 2 },
+          "rankerConfigVersion": 1,
+          "latencyMs": 380,
+          "fallback": "pool",
+          "arms": {}
+        }
+      },
+      {
+        "eventId": "b0000000-0000-4000-8000-000000000002",
+        "name": "feed_card_view",
+        "installId": "99999999-8888-4777-8666-555555555555",
+        "sessionId": "fixture-session-xx01",
+        "clientTs": "2026-12-07T11:00:02.000Z",
+        "properties": {
+          "targetLanguage": "xx",
+          "kind": "short",
+          "itemId": "yt:XXXXXXXXX01",
+          "position": 1,
+          "source": "starter",
+          "coverageClass": "unknown",
+          "slotType": "content",
+          "support": "dual"
+        }
+      },
+      {
+        "eventId": "b0000000-0000-4000-8000-000000000003",
+        "name": "app_open",
+        "installId": "99999999-8888-4777-8666-555555555555",
+        "sessionId": "fixture-session-xx01",
+        "clientTs": "2026-12-07T10:59:58.000Z",
+        "properties": { "targetLanguage": "xx" }
+      }
+    ]
+  }
+}

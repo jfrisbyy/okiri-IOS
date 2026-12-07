@@ -246,6 +246,7 @@ struct ContentView: View {
         switch phase {
         case .background, .inactive:
             store.flush()
+            store.telemetry.didEnterBackground()
             if auth.user != nil {
                 Task { await cloud.flushPending(store: store) }
             }

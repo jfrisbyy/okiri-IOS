@@ -2,17 +2,20 @@
 // (owner decision: per-user daily cap and a shared cache; results join the pool).
 //
 // POST /functions/v1/search  { "q": "recette crêpes" }      (GET ?q=… also works)
+//      optional "language": a configured target-language code (default CONFIG.defaultLanguage);
+//      an unconfigured one is refused with 400 (FE-21).
 // Answer: { query, items: [FeedItem JSON, pool first then live], live: { status, … } }
 //
 // Order of work:
 //   1. normalise the query (search_normalize.ts); refuse empty / too long;
-//   2. pool full-text search (French stemming) — free;
+//   2. pool full-text search (the language's stemming) — free;
 //   3. shared cache by the folded query — free, counted as a hit;
 //   4. only when the pool and cache are not enough, and only for a SIGNED-IN
 //      learner (the cap needs an identity; anonymous callers get pool + cache):
 //      per-user daily cap (consume_search_allowance), then an atomic reservation
 //      of 101 units from the day's user-search reserve (try_reserve_youtube_units),
-//      then search.list (safeSearch strict, relevanceLanguage fr, regionCode FR)
+//      then search.list (safeSearch strict, relevanceLanguage and regionCode from
+//      the request language's CONFIG.languages entry, FE-21)
 //      and videos.list for details;
 //   5. the hits go through the pool's admission rules; admitted videos join the
 //      pool as candidates (enrich will transcribe them) and are cached.
@@ -29,6 +32,7 @@ import { adminClient, callerUserId, config, json, preflight } from "../_shared/r
 import type { Db } from "../_shared/runtime.ts";
 import { admitAndStore, channelSetsFor } from "../_shared/pool_store.ts";
 import { searchVideoIds, videosByIds } from "../_shared/youtube.ts";
+import { resolveLanguage } from "../_shared/languages.ts";
 import type { YouTubeClient } from "../_shared/youtube.ts";
 
 const CANDIDATE_COLUMNS =
@@ -45,21 +49,28 @@ Deno.serve(async (req) => {
   const cfg = config();
 
   let raw = "";
+  let requestedLanguage: unknown = undefined;
   if (req.method === "GET") {
-    raw = new URL(req.url).searchParams.get("q") ?? "";
+    const params = new URL(req.url).searchParams;
+    raw = params.get("q") ?? "";
+    requestedLanguage = params.get("language") ?? undefined;
   } else {
     try {
       const body = await req.json();
       raw = typeof body?.q === "string" ? body.q : "";
+      requestedLanguage = body?.language;
     } catch {
       return json({ error: "body must be JSON { q }" }, 400);
     }
   }
+  // FE-21: the search's target language; a request naming none gets the default.
+  const language = resolveLanguage(requestedLanguage, cfg);
+  if (!language.ok) return json({ error: language.error }, 400);
   if (raw.length > 1_000) return json({ error: "query too long" }, 400);
   const normalised = normaliseQuery(raw, cfg.search.minQueryChars, cfg.search.maxQueryChars);
   if (!normalised.ok) return json({ error: `query ${normalised.reason}` }, 400);
   const { query, cacheKey } = normalised.value;
-  const lang = cfg.language;
+  const lang = language.value;
   const db = adminClient();
 
   // 2. Pool.

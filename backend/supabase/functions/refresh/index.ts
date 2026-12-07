@@ -21,12 +21,16 @@ import type { Db } from "../_shared/runtime.ts";
 import { batches, channelRow, channelsByIds, refreshColumns, stillAllowed, videosByIds } from "../_shared/youtube.ts";
 import type { YouTubeClient } from "../_shared/youtube.ts";
 import type { YTVideoItem } from "../_shared/types.ts";
+import { jobLanguageOrThrow } from "../_shared/languages.ts";
+import type { LanguageConfig } from "../_shared/config.ts";
 
-Deno.serve((req) => preflight(req) ?? runScheduled(req, "refresh", refresh));
+// FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
+// an unconfigured language throws inside the job, which records the error and does nothing.
+Deno.serve((req) => preflight(req) ?? runScheduled(req, "refresh", () => refresh(jobLanguageOrThrow(req.url, config()))));
 
 const DAY_MS = 86_400_000;
 
-async function refresh(): Promise<Record<string, unknown>> {
+async function refresh(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const cfg = config();
   const db = adminClient();
   const yt: YouTubeClient = { key: requireSecret("YOUTUBE_API_KEY"), timeoutMs: cfg.youtube.requestTimeoutMs };
@@ -110,7 +114,7 @@ async function refresh(): Promise<Record<string, unknown>> {
         for (const c of batch) {
           const item = returned.get(c.id);
           if (item) {
-            const row = channelRow(item, cfg.language.code, "owner", nowIso);
+            const row = channelRow(item, lang.code, "owner", nowIso);
             // Only YouTube's own fields are rewritten; the owner's status, language and tags stay.
             const { language: _l, discovered_via: _d, id: _i, ...fields } = row;
             await db.from("channels").update(fields).eq("id", c.id);

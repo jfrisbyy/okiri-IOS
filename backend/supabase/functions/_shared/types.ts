@@ -131,7 +131,7 @@ export interface DifficultyEstimate {
   speechRate: number | null;
   meanSentenceWords: number | null;
   rareShare: number | null;
-  rarityProxy: "frequency_list" | "long_words" | null;
+  rarityProxy: "frequency_list" | "long_words" | "lexicon_bands" | null; // lexicon_bands: FE-5
   score: number | null;
   band: CefrBand | null;
 }

@@ -7,7 +7,7 @@ const env = { SUPABASE_URL: "https://x.supabase.co", SUPABASE_SERVICE_ROLE_KEY: 
 let handler;
 globalThis.Deno = { serve: (h) => { handler = h; }, env: { get: (n) => env[n] } };
 const handlers = {};
-for (const fn of ["events", "feed", "search", "ingest", "enrich", "refresh"]) {
+for (const fn of ["events", "feed", "search", "ingest", "enrich", "refresh", "lexicon"]) {
   await import(pathToFileURL(`${F}/${fn}/index.ts`).href);
   handlers[fn] = handler;
 }
@@ -23,7 +23,7 @@ const has = (calls, m) => calls.includes(m);
 fake.setUsers({ "user-token": "11111111-1111-1111-1111-111111111111" });
 fake.setResolver(() => ({ data: null, error: null }));
 let inserted = null;
-fake.setResolver((table, calls) => { if (table === "events") inserted = calls.find((c) => c[0] === "insert")[1][0]; return { data: null, error: null }; });
+fake.setResolver((table, calls) => { if (table === "events") inserted = calls.find((c) => c[0] === "upsert")[1][0]; return { data: (inserted ?? []).map((r) => ({ event_id: r.event_id })), error: null }; });
 const ev = { name: "app_open", installId: "3f2b8c1e-9d4a-4b7e-8f1a-2c3d4e5f6a7b", sessionId: "session-1234", clientTs: new Date().toISOString() };
 let res = await handlers.events(new Request("https://f/events", { method: "POST", body: JSON.stringify({ events: [ev, { ...ev, name: "nope" }] }) }));
 let body = await res.json();
@@ -31,6 +31,19 @@ check(res.status === 200 && body.accepted === 1 && body.rejected[0].reason === "
 check(inserted.length === 1 && inserted[0].user_id === null, "events: anonymous rows have no user id");
 res = await handlers.events(new Request("https://f/events", { method: "POST", headers: { authorization: "Bearer user-token" }, body: JSON.stringify({ events: [{ ...ev, user_id: "spoofed" }] }) }));
 check(res.status === 200 && inserted[0].user_id === "11111111-1111-1111-1111-111111111111", "events: user id from the session, never the body");
+// v2 (FE-3): idempotent rows keyed by eventId; a signed-in caller's impressions and exits update user_seen.
+const v2 = (n, name, properties) => ({ eventId: `c0000000-0000-4000-8000-00000000000${n}`, name, installId: ev.installId, sessionId: "session-1234", clientTs: new Date().toISOString(), properties: { targetLanguage: "fr", ...properties } });
+let seenArgs = null;
+fake.setRpcResolver((name, args) => { if (name === "record_user_seen") seenArgs = args; return { data: null, error: null }; });
+res = await handlers.events(new Request("https://f/events", { method: "POST", headers: { authorization: "Bearer user-token" }, body: JSON.stringify({ events: [
+  v2(1, "feed_card_view", { kind: "clip", itemId: "yt:abcdefghijk", position: 1 }),
+  v2(2, "feed_card_exit", { itemId: "yt:abcdefghijk", dwellMs: 30000, watchedMs: 29000, completion: 0.95 }),
+  v2(3, "search_submit", { intent: "video", resultCount: 3, query: "never stored" }),
+] }) }));
+body = await res.json();
+check(res.status === 200 && body.accepted === 2 && body.rejected[0].reason === "forbidden_property", "events v2: search text refused, the rest stored");
+check(inserted[0].event_id === "c0000000-0000-4000-8000-000000000001", "events v2: rows keep the event id (idempotent retries)");
+check(seenArgs?.p_user_id === "11111111-1111-1111-1111-111111111111" && seenArgs.p_items[0].views === 1 && seenArgs.p_items[0].completed === true, "events v2: user_seen from the inserted impressions and exits");
 res = await handlers.events(new Request("https://f/events", { method: "POST", body: "x".repeat(300 * 1024) }));
 check(res.status === 413, "events: oversized body refused");
 res = await handlers.events(new Request("https://f/events", { method: "GET" }));
@@ -159,6 +172,60 @@ setFetch(() => J({ items: [vid("jjjjjjjjjjj")] }));
 res = await handlers.refresh(new Request("https://f/refresh?wait=1", { method: "POST", headers: { "x-okiri-cron-secret": "cron-secret" } }));
 body = await res.json();
 check(body.result.videosRefreshed === 1 && body.result.videosDeleted === 1, `refresh: one kept, one gone (${JSON.stringify(body.result)})`);
+
+// ---- lexicon and enrich with a loaded lexicon (FE-5). Synthetic forms only.
+{
+  const { CONFIG } = await import(pathToFileURL(`${F}/_shared/config.ts`).href);
+  const lexRows = [{ form: "alpha", lemma_id: 1, share: 1, pos: "NOUN", band: 1, syllables: 2 },
+    ...Array.from({ length: 9 }, (_, i) => ({ form: `w${i + 1}`, lemma_id: 11 + i, share: 1, pos: "VERB", band: i < 3 ? 1 : i < 6 ? 4 : 8, syllables: 1 }))];
+  const lookups = [];
+  const lexRpc = (name, args) => {
+    if (name === "lexicon_loaded_version") return { data: 1, error: null };
+    if (name === "lexicon_lookup") { lookups.push(args); return { data: lexRows.filter((r) => args.p_forms.includes(r.form)), error: null }; }
+    return null;
+  };
+  // Not loaded (CONFIG names no version): every form answers null.
+  fake.setRpcResolver((name, args) => lexRpc(name, args) ?? { data: null, error: null });
+  res = await handlers.lexicon(new Request("https://f/lexicon", { method: "POST", body: JSON.stringify({ forms: ["alpha"] }) }));
+  body = await res.json();
+  check(res.status === 200 && body.lexiconVersion === null && body.items[0].lemmaId === null && lookups.length === 0, "lexicon: no configured lexicon → nulls, no lookup");
+  res = await handlers.lexicon(new Request("https://f/lexicon", { method: "POST", body: JSON.stringify({ language: "zz", forms: ["alpha"] }) }));
+  check(res.status === 400, "lexicon: an unconfigured language is refused");
+  res = await handlers.lexicon(new Request("https://f/lexicon", { method: "POST", body: JSON.stringify({ forms: [] }) }));
+  check(res.status === 400, "lexicon: no forms refused");
+  res = await handlers.lexicon(new Request("https://f/lexicon", { method: "GET" }));
+  check(res.status === 405, "lexicon: GET refused");
+  CONFIG.languages.fr.lexiconVersion = 1;
+  try {
+    res = await handlers.lexicon(new Request("https://f/lexicon", { method: "POST", body: JSON.stringify({ language: "fr", forms: ["W4", "nope"] }) }));
+    body = await res.json();
+    check(res.status === 200 && body.lexiconVersion === 1 && body.items[0].lemmaId === 14 && body.items[0].band === 4 && body.items[1].lemmaId === null
+      && !JSON.stringify(body).includes("rank"), `lexicon: ids and bands, never ranks (${JSON.stringify(body.items)})`);
+    const lexUpdates = [];
+    fake.setResolver((table, calls) => {
+      const m = calls.map((c) => c[0]);
+      if (table === "ingest_runs" && has(m, "insert")) return { data: { id: 4 }, error: null };
+      if (table === "quota_ledger") return { data: [], error: null };
+      if (table === "videos" && has(m, "update")) { lexUpdates.push(calls.find((c) => c[0] === "update")[1][0]); return { data: null, error: null, count: 0 }; }
+      return { data: null, error: null };
+    });
+    fake.setRpcResolver((name, args) => lexRpc(name, args) ?? (
+      name === "enrich_queue" ? { data: [{ id: "lllllllllll", kind: "clip", duration_seconds: 200, requires_target_transcript: false, transcript_attempts: 0 }], error: null }
+      : name === "lexicon_backfill_queue" ? { data: [{ id: "mmmmmmmmmmm", kind: "clip", duration_seconds: 200, clip_start: 30, clip_end: 70, clip_method: "sentences" }], error: null }
+      : { data: null, error: null }));
+    setFetch(() => J({ lang: "fr", availableLangs: ["fr"], content: segs }));
+    res = await handlers.enrich(new Request("https://f/enrich?wait=1", { method: "POST", headers: { "x-okiri-cron-secret": "cron-secret" } }));
+    body = await res.json();
+    const fresh = lexUpdates.find((x) => x.pool_status === "ready" && x.transcript_status === "native");
+    check(fresh && fresh.lemma_ids.length === 10 && fresh.lemma_bands.includes(8) && fresh.lexicon_version === 1 && fresh.rarity_proxy === "lexicon_bands"
+      && fresh.form_map.w4 === 14 && fresh.lex_stats.wps === 2, `enrich: lexical profile of the played window (${fresh && JSON.stringify(fresh.lemma_ids)})`);
+    const backfilled = lexUpdates.find((x) => x.lexicon_backfill_at && x.lemma_ids);
+    check(body.result.lexBackfilled === 1 && backfilled && backfilled.lexicon_version === 1 && !("clip_start" in backfilled),
+      `enrich: backfill re-profiles a ready item without re-cutting it (${JSON.stringify(body.result)})`);
+  } finally {
+    CONFIG.languages.fr.lexiconVersion = null;
+  }
+}
 
 console.log(failures ? `\n${failures} FAILED` : "\nall smoke checks passed");
 process.exit(failures ? 1 : 0);

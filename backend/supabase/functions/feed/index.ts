@@ -4,6 +4,8 @@
 // POST /functions/v1/feed  { "level": "A2", "stretch": false, "kinds": ["short","clip"],
 //                            "topics": {"music": 0.8}, "exclude": ["yt:…", …], "limit": 30, "seed": 42 }
 // (POST exists because a seen-list of a few hundred ids does not fit a URL.)
+// Optional "language" (body or query): a configured target-language code; absent → the
+// default (CONFIG.defaultLanguage), unconfigured → 400 (FE-21).
 //
 // Answer: { items: [FeedItem JSON], level, window: {lo, hi}, seed } — the items
 // decode into the app's FeedItem (feed_select.ts `toFeedItem`). v1 heuristic:
@@ -17,6 +19,7 @@
 import { bandWindow, mutedTopics, parseFeedRequest, selectCandidates, toFeedItem } from "../_shared/feed_select.ts";
 import type { CandidateRow } from "../_shared/feed_select.ts";
 import { adminClient, config, json, preflight } from "../_shared/runtime.ts";
+import { resolveLanguage } from "../_shared/languages.ts";
 
 Deno.serve(async (req) => {
   const pre = preflight(req);
@@ -38,6 +41,9 @@ Deno.serve(async (req) => {
       return json({ error: "body must be JSON" }, 400);
     }
   }
+  // FE-21: the request's target language; v1 requests name none and get the default.
+  const language = resolveLanguage(input.language, cfg);
+  if (!language.ok) return json({ error: language.error }, 400);
   const parsed = parseFeedRequest(input, cfg.feed);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
   const request = parsed.value;
@@ -45,7 +51,7 @@ Deno.serve(async (req) => {
 
   const db = adminClient();
   const { data, error } = await db.rpc("feed_candidates", {
-    p_language: cfg.language.code,
+    p_language: language.value.code,
     p_kinds: request.kinds,
     p_band_lo: window.lo,
     p_band_hi: window.hi,

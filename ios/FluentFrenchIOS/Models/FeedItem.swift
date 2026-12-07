@@ -539,60 +539,8 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
 
 // MARK: - Language
 
-/// The language a feed is built for. French today; every source parameter comes
-/// from here so another language plugs in later.
-nonisolated struct FeedLanguage: Hashable, Sendable {
-    /// ISO 639-1 code ("fr").
-    let code: String
-    /// YouTube `regionCode` for the trending charts ("FR").
-    let regionCode: String
-    /// YouTube `relevanceLanguage` for searches ("fr").
-    let relevanceLanguage: String
-    /// English name for the language pill.
-    let displayName: String
-    /// English name of the chart region ("France").
-    let regionName: String
-    /// Trending chart categories asked for, nil = the general chart.
-    let chartCategoryIds: [String?]
-    /// Search queries for Shorts. Existing copy, never authored here.
-    let shortsQueries: [String]
-    /// News categories rotated through, one per page.
-    let newsCategories: [NewsCategory]
-
-    static let french = FeedLanguage(
-        code: "fr",
-        regionCode: "FR",
-        relevanceLanguage: "fr",
-        displayName: "French",
-        regionName: "France",
-        chartCategoryIds: [nil, "27", "10", "24", "17", "22", "23", "26", "28"],
-        shortsQueries: WatchCatalog.suggestedSearches.map { $0.query },
-        newsCategories: NewsCategory.allCases
-    )
-
-    /// True when a language tag ("fr", "fr-FR", "fr_CA") is this language.
-    func matches(_ tag: String?) -> Bool {
-        guard let tag = tag?.trimmingCharacters(in: .whitespaces).lowercased(), !tag.isEmpty else { return false }
-        return tag == code || tag.hasPrefix(code + "-") || tag.hasPrefix(code + "_")
-    }
-
-    /// True when transcript lines in `transcriptLanguage` are in this language.
-    func accepts(_ transcriptLanguage: TranscriptLanguage) -> Bool {
-        switch transcriptLanguage {
-        case .french: return code == "fr"
-        case .english: return code == "en"
-        }
-    }
-
-    /// The video's audio is in this language, by its metadata: the audio tag when
-    /// present, otherwise the default language. Unknown is not a match.
-    func isAudio(of video: YTVideo) -> Bool {
-        if let audio = video.defaultAudioLanguage, !audio.trimmingCharacters(in: .whitespaces).isEmpty {
-            return matches(audio)
-        }
-        return matches(video.defaultLanguage)
-    }
-}
+// The feed's language config lives in `TargetLanguageConfig.swift` (FE-21);
+// `FeedLanguage` is a type alias for it.
 
 // MARK: - Saved cards
 

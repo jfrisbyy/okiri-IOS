@@ -395,11 +395,16 @@ formats. Legacy compatibility code may be removed where it gets in the way.
 **The speaking engine is a core feature.** The learner speaks freely in the target language on
 a prompt, for example a 5-minute journal: "Tell me about your day".
 - **No stop button.** They start talking and swipe up when they are done.
-- **Live help when they switch language:**
-  - If the learner falls back to English mid-sentence, Okiri shows, in real time, how to say
-    that in French.
-  - If they say it in French, Okiri shows the English meaning.
-  - This way they learn to say what they couldn't say before.
+- **Uninterrupted, with quiet help only for English.**
+  - The session is free and interruption-free. Nothing pauses, nothing asks for a tap, and no
+    error is pointed out while the learner speaks. Corrections all come afterwards.
+  - The one live aid: when the learner switches to English for something they can't say,
+    Okiri quietly shows how to say that part in French. It appears in a glanceable spot and
+    doesn't interrupt.
+  - The aid is intelligent, not word for word. It works out which part was missing and
+    translates only that part, as it would fit into the learner's French sentence. A learner
+    who goes French → English → back to French gets the English span bridged.
+  - Nothing is shown for the French they speak. They know what they meant.
 - **They can write instead of speaking.** A written entry works the same way and can mix
   English and French.
 - **What Okiri notes while they speak:**
@@ -421,9 +426,19 @@ a prompt, for example a 5-minute journal: "Tell me about your day".
 
   The engine then teaches phrases and idioms that fit how this person speaks.
 
-**The learner can set the order of their feed.** By the end of phased onboarding, a learner can
-choose their daily sequence. Examples: start every day with the 5-minute journal, then news,
-then a lesson, then media. Media-first is only the default.
+**Feed order: media first by default, then an adaptive mix the learner can override.**
+- **The first card after Today is media**, because media draws people in.
+- **After that, the engine decides the mix of card types**: videos, Shorts, full videos,
+  news, discover cards, micro lessons, packs, Talk, Text, journal and so on. It is not random.
+  It is a learned sequence that keeps variety.
+- **Every card is skippable, and skips are learned.** The engine learns how each person likes to
+  learn from what they engage with and what they scroll past:
+  - someone who never uses Text sees Text less;
+  - someone who always skips news sees less news and more of what they do engage with.
+
+  Full analytics on every interaction feed this.
+- **The learner can set their own daily sequence in Settings**, for example journal → news →
+  lesson → media. Their order then wins over the learned one.
 
 **One A1 is not every A1. Everything is tailored to the individual.** Two learners at the same
 level who like the same content still get different versions of it.
@@ -442,3 +457,15 @@ level who like the same content still get different versions of it.
   support to give, so that liked content also pushes the learner's own gaps.
 
 It should be almost impossible for two learners to have the same feed.
+
+**Discover cards (not news).** These are interesting web content tailored to the learner,
+whether old or new. Examples:
+- a recipe;
+- a short history of an old football player;
+- an interesting story online;
+- a place, an invention, a piece of trivia.
+
+They come from web search on the learner's interests (Perplexity through OpenRouter) and from
+sources like Wikipedia, with attribution. They are rewritten at the learner's level like news,
+lead with an image, and open into the same article reader. They are a separate card type from
+news, so a learner who skips news can still get them.

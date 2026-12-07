@@ -570,3 +570,34 @@ are a priority, alongside the easy mainstream ones.
 - **Scoring must work for languages that commercial pronunciation APIs don't cover,** using
   MMS-based alignment, native reference audio cut from captioned native clips, and MMS-TTS
   references.
+
+## Decided (8 December 2026): models that keep improving
+
+The owner wants every language to get measurably more accurate as Okiri is used: day 700 must be
+closer to native than day 1.
+
+**Train our own where it is the bottleneck and the model is open:**
+- speech recognition for under-served languages (MMS adapters);
+- voices for languages without a good one;
+- native-text models for small languages;
+- pronunciation scoring;
+- the recommender, which learns from every interaction.
+
+For major languages, where commercial models are already near-native, measure them and switch
+providers instead of training. Closed models are improved through retrieval of native examples,
+prompts and provider choice.
+
+**The improvement loop, per language and per model:**
+1. **Collect:** audio, captions, corrections, learner signals, native text and video.
+2. **Filter:** keep high-confidence data only, so the model never learns from its own mistakes.
+3. **Retrain** on a schedule (monthly).
+4. **Evaluate** on fixed held-out test sets that are never trained on.
+5. **Ship only if better.**
+6. **Track:** a per-language quality dashboard over time.
+
+**Requirements:**
+- The privacy policy and consent must cover using learner audio and corrections to improve the
+  models.
+- **Community native signal:** native speakers who use Okiri to learn another language are
+  invited to rate snippets in their own language ("sounds natural / sounds off"). This gives
+  ongoing native judgment at no cost.

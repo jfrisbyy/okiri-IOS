@@ -992,3 +992,32 @@ direction).**
   - Speed is applied on the device with pitch kept natural, so cached audio is reused rather
     than regenerated.
 - **Kiri and scenes:** a "speak slower" control, which uses the voice's speed setting.
+
+## Decided (8 December 2026, night): priorities
+
+- **Who learns what.** Most learners of Lingala, Swahili, Haitian Creole and similar languages
+  will be English (and French) speakers learning them: diaspora, heritage and interested
+  learners, not native speakers learning English. So **Android and a low-data / offline mode
+  are deferred.** Revisit them if Okiri targets learners inside those countries.
+- **Safety:** standard AI-app guardrails for Kiri and the scenes. These are:
+  - refuse harmful requests;
+  - safe handling of self-harm and crisis mentions, pointing to help;
+  - no sexual content;
+  - no romantic role-play;
+  - age-appropriate behaviour;
+  - a content filter on generated stories and rewrites.
+
+  Nothing beyond what a normal AI app has.
+- **Proving people learn is a priority.** Track each learner's level over time:
+  - where they start;
+  - how fast they reach each next level;
+  - retention of proven items over time.
+
+  Results are reported per cohort and per language. This sits alongside real placement.
+- **Real placement without heavy exams:**
+  - a short adaptive placement test, optional and quick;
+  - continuous level-setting from early interactions, so learners are placed as they use the
+    app rather than through a long exam.
+- **Rename the project to Okiri:** the code project, targets, folders and the Rork app name,
+  after wave 2 lands.
+- **Builds and device testing run through Rork,** not GitHub Actions.

@@ -103,8 +103,8 @@ Mockup (Profile and search): https://claude.ai/artifact/DJtW9rQ8sDy6va8bQSksqA
 
 ## Decided: light mode
 
-The app gets a Light appearance as well as Dark (Settings → Appearance; Light is what the owner
-is trying first).
+The app gets a Light appearance as well as Dark. **It follows the phone's setting by default**,
+with an override in Settings → Appearance (System / Light / Dark).
 
 **Light palette:**
 - warm white ground (#FFF9F7) with soft orange and teal glows;

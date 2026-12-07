@@ -882,10 +882,9 @@
           "ex": "Qui est-ce qui a mangé le gâteau ?",
           "exEn": "Who ate the cake?",
           "diff": "okay",
-          "blank": "Qui est-ce qui",
+          "blank": "est-ce qui",
           "alts": [
-            "Qui est-ce qui",
-            "Qui"
+            "est-ce qui"
           ],
           "testable": true
         },

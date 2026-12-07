@@ -12,7 +12,7 @@ clips from long YouTube videos and news sits at the centre.
 - Keep the bottom of every screen calm. Subtitles or the content are the focus; source
   details go into an expandable sheet.
 - No like counts anywhere. A like is a private signal to the feed.
-- No "follow creators". This is not a creator platform.
+- No "follow creators" as a social feature (superseded 7 December 2026: learners can follow channels, outlets and topics as a taste control; see redesign-pass3-notes.md).
 - Too much blank space in the prototype's lessons. Fill screens with purpose: larger type,
   context, examples, and the content anchored where the eye is, not floating in emptiness.
 

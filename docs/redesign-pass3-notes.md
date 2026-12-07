@@ -312,12 +312,31 @@ the feed. The core words track orders the packs by word frequency
 - Mediation tasks may use English source texts, which learners pass on in French.
 - C2's regional-accents lessons may use regional audio. The feed stays standard French.
 
-**News tailored to the learner, in the target language.** The learner chooses the mix:
-- international news;
-- news about their own country (for example US news, covered in French);
-- topics they care about.
+**News from any outlet, read in the target language at the learner's level.** Okiri is a
+language app, not a French app. The learner picks the news they want:
+- outlets from anywhere, such as CNN, ESPN or local papers;
+- international news, their own country's news, and their topics.
 
-All of it comes from target-language outlets, and these preferences feed the recommender.
+Okiri rewrites each story into the target language at the learner's level (A1 CNN, B2 ESPN).
+
+The existing honesty rules apply:
+- the text is Okiri's own summary of the facts, never a translation of the article;
+- it is labelled "Okiri summary · source: CNN" and links to the original;
+- generated text is never attributed to the outlet itself.
+
+**Follow what you like.** This replaces the earlier "no following creators". Learners can
+follow a YouTube channel, an outlet or a topic ("more MrBeast", "more ESPN") so the feed
+stops guessing. Follows are Okiri's own list. Nothing is subscribed on YouTube, and nothing is
+needed to watch. Follows are the strongest taste signal and get a guaranteed share of the
+feed.
+
+**Curation comes in phases.**
+- **First open:** straight into For you, no questions asked.
+- **First save:** create an account.
+- **Over the first week:** light, optional asks, each at a natural moment. Examples: "More
+  like this?" after a long watch; "What news do you want?" on the first news card; "What do
+  you want French for?" in a Kiri message.
+- By about day 7 the feed is fully tailored. Every answer can be edited later in Settings.
 
 **The recommendation engine is the product.** It has to be complete before beta. It balances:
 - taste: topics, creators and formats;
@@ -325,6 +344,6 @@ All of it comes from target-language outlets, and these preferences feed the rec
 - mastery: concepts close to mastery, concepts being learned, weak concepts and missing kinds
   of evidence;
 - vocabulary: core words not yet proven;
-- the learner's profile: level, goals, news preferences and Kiri's memory.
+- the learner's profile: level, goals, follows, news preferences and Kiri's memory.
 
 Feed, backend and measurement are built and tested together.

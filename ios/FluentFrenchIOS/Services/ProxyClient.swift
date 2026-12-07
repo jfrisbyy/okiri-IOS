@@ -24,11 +24,13 @@ nonisolated enum ProxyClient {
         return !url.isEmpty && !key.isEmpty && URL(string: url)?.host != nil
     }
 
-    /// `<project>/functions/v1/<name>` with optional query items.
+    /// `<project>/functions/v1/<name>` with optional query items. Without a project URL the
+    /// address is built on a placeholder host, so URL builders stay pure (and testable);
+    /// nothing is ever sent there: every caller checks `isAvailable` and `authorized` needs a session.
     static func functionURL(_ name: String, query: [URLQueryItem] = []) -> URL? {
         let raw = Config.EXPO_PUBLIC_SUPABASE_URL.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !raw.isEmpty else { return nil }
-        let trimmed = raw.hasSuffix("/") ? String(raw.dropLast()) : raw
+        let base = raw.isEmpty ? Tuning.proxyUnconfiguredBase : raw
+        let trimmed = base.hasSuffix("/") ? String(base.dropLast()) : base
         guard var components = URLComponents(string: "\(trimmed)/\(Tuning.proxyFunctionsPath)/\(name)") else { return nil }
         if !query.isEmpty { components.queryItems = query }
         return components.url

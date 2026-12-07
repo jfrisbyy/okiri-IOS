@@ -1199,6 +1199,8 @@ nonisolated extension Tuning {
     static let sceneJudgeCheckTemperature: Double = 0
 
     // MARK: Key proxies — Supabase Edge Functions that hold every third-party key
+    /// Host the proxy URLs are built on when a build has no project URL (never contacted).
+    static let proxyUnconfiguredBase: String = "https://unconfigured.invalid"
     /// Path of the Edge Functions under the project URL.
     static let proxyFunctionsPath: String = "functions/v1"
     /// Chat completions (OpenRouter).

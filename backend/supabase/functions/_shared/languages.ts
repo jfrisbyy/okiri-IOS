@@ -12,7 +12,8 @@
 //     predate languages and get CONFIG.defaultLanguage, which keeps today's
 //     behaviour identical.
 
-import type { Config, LanguageConfig } from "./config.ts";
+import type { CefrBand, Config, LanguageConfig } from "./config.ts";
+import { CEFR_BANDS, CONFIG } from "./config.ts";
 import { isLanguageCode } from "./feed_v2_contract.ts";
 
 export type LanguageResolution =
@@ -70,4 +71,45 @@ export function jobLanguageOrThrow(url: string, cfg: Pick<Config, "languages" | 
   const r = resolveJobLanguage(url, cfg);
   if (!r.ok) throw new UnknownLanguage(r.error);
   return r.value;
+}
+
+// ---------------------------------------------------------------------------
+// Originals / rewrite language scope (discover-agent). These read
+// CONFIG.originalsLanguages — the languages a rewrite may target or explain in —
+// which is wider than the configured feed languages above. No code here names
+// a language either.
+
+/** A target language the learner can learn: Latin script, listed in CONFIG.originalsLanguages.targets. */
+export function isTargetLanguage(code: unknown): code is string {
+  return typeof code === "string" && Object.prototype.hasOwnProperty.call(CONFIG.originalsLanguages.targets, code);
+}
+
+/** A launch native language (the 15 most widely spoken). */
+export function isNativeLanguage(code: unknown): code is string {
+  return typeof code === "string" && Object.prototype.hasOwnProperty.call(CONFIG.originalsLanguages.natives, code);
+}
+
+export function targetName(code: string): string {
+  return (CONFIG.originalsLanguages.targets as Record<string, string>)[code] ?? code;
+}
+
+export function nativeName(code: string): string {
+  return (CONFIG.originalsLanguages.natives as Record<string, string>)[code] ?? code;
+}
+
+export function isRtlNative(code: string): boolean {
+  return (CONFIG.originalsLanguages.rtlNatives as readonly string[]).includes(code);
+}
+
+export function isSourceLanguage(code: unknown): code is string {
+  return typeof code === "string" && new RegExp(CONFIG.originalsLanguages.sourceLanguagePattern).test(code);
+}
+
+export function isCefr(value: unknown): value is CefrBand {
+  return typeof value === "string" && (CEFR_BANDS as readonly string[]).includes(value);
+}
+
+/** True for C1 and C2 ("advanced"): text closest to a paraphrase of the source, strictest overlap rules. */
+export function isAdvanced(level: CefrBand): boolean {
+  return level === "C1" || level === "C2";
 }

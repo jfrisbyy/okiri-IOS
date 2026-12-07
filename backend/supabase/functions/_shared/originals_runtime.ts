@@ -1,0 +1,56 @@
+// originals_runtime.ts — Deno glue for the originals functions: builds the
+// live LLM, research and stock clients from secrets (by NAME only) and the
+// stores from the service-role client. Not imported by the unit tests.
+//
+// Secrets: OPENROUTER_API_KEY (required for generation), UNSPLASH_ACCESS_KEY and
+// PEXELS_API_KEY (optional: stock images; either, both or none), NEWS_BOT_CONTACT_URL
+// (required to fetch outlets: the contact URL placed in the bot's User-Agent),
+// OKIRI_PUBLIC_URL (optional: OpenRouter's HTTP-Referer), CLIP_POOL_CRON_SECRET
+// (scheduler; the same secret as the clip-pool functions).
+
+import { OpenRouterClient } from "./llm.ts";
+import type { LlmClient } from "./llm.ts";
+import { MeteredLlm } from "./metered_llm.ts";
+import { SupabaseCaps, SupabaseOriginals } from "./originals_store.ts";
+import { SearchModelResearch } from "./research.ts";
+import { CachedStockProvider, PexelsProvider, UnsplashProvider } from "./stock_images.ts";
+import type { StockImageProvider } from "./stock_images.ts";
+import { requireSecret } from "./runtime.ts";
+import type { Db } from "./runtime.ts";
+import { CONFIG } from "./config.ts";
+import { utcDayOf } from "./text_utils.ts";
+
+export function rawLlm(): LlmClient {
+  return new OpenRouterClient(requireSecret("OPENROUTER_API_KEY"), Deno.env.get("OKIRI_PUBLIC_URL")?.trim() || "https://okiri.app");
+}
+
+export function meteredLlm(db: Db, now: () => Date): { llm: MeteredLlm; caps: SupabaseCaps } {
+  const caps = new SupabaseCaps(db);
+  return { llm: new MeteredLlm(rawLlm(), caps, () => utcDayOf(now()), loadBudget()), caps };
+}
+
+function loadBudget(): number {
+  const raw = Number(Deno.env.get("LLM_DAILY_BUDGET_MICRO_USD"));
+  return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : CONFIG.costCaps.llmDailyBudgetMicroUsd;
+}
+
+export function researchClient(llm: LlmClient): SearchModelResearch {
+  return new SearchModelResearch(llm);
+}
+
+/** Stock providers for the keys that exist, in CONFIG.images.stockProviders order, each behind the shared search cache. */
+export function stockProviders(store: SupabaseOriginals, now: () => Date): StockImageProvider[] {
+  const out: StockImageProvider[] = [];
+  for (const name of CONFIG.images.stockProviders) {
+    let p: StockImageProvider | null = null;
+    if (name === "unsplash") {
+      const key = Deno.env.get("UNSPLASH_ACCESS_KEY")?.trim();
+      if (key) p = new UnsplashProvider(key);
+    } else if (name === "pexels") {
+      const key = Deno.env.get("PEXELS_API_KEY")?.trim();
+      if (key) p = new PexelsProvider(key);
+    }
+    if (p) out.push(new CachedStockProvider(p, (prov, q) => store.stockCacheGet(prov, q, now()), (prov, q, photos) => store.stockCachePut(prov, q, photos, now())));
+  }
+  return out;
+}

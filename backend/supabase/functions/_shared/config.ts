@@ -463,6 +463,280 @@ export const CONFIG = {
     /** Bands a reviewed `teaching_hold` lemma moves down in teaching order (vocabulary plan §3.6; load_lexicon.sh HOLD_BANDS). */
     teachingHoldBands: 1,
   },
+
+  // MARK: Originals languages — scope of the originals / rewrite stack (pass-3 notes, "Language scope").
+  // Distinct from CONFIG.languages (FE-21): those are the configured FEED languages, each with a
+  // pool, lexicon and sources; these are the languages a rewrite may target and explain in.
+  originalsLanguages: {
+    /** Target languages the rewrite accepts: every Latin-script language in scope (code → English name). Other scripts are deferred; the owner adds codes here. */
+    targets: {
+      fr: "French", es: "Spanish", pt: "Portuguese", it: "Italian", de: "German", nl: "Dutch", ro: "Romanian", ca: "Catalan",
+      pl: "Polish", cs: "Czech", sk: "Slovak", hu: "Hungarian", sv: "Swedish", da: "Danish", no: "Norwegian", fi: "Finnish",
+      tr: "Turkish", id: "Indonesian", ms: "Malay", tl: "Tagalog", vi: "Vietnamese", sw: "Swahili", ln: "Lingala", yo: "Yoruba",
+      ig: "Igbo", ha: "Hausa", zu: "Zulu", xh: "Xhosa", af: "Afrikaans", so: "Somali", hr: "Croatian", sl: "Slovenian",
+      et: "Estonian", lv: "Latvian", lt: "Lithuanian", sq: "Albanian",
+    } as Record<string, string>,
+    /** The learner's own languages at launch (the 15 most widely spoken): code → English name. Used only to tell the model which language to explain in. */
+    natives: {
+      en: "English", zh: "Mandarin Chinese", hi: "Hindi", es: "Spanish", fr: "French", ar: "Arabic", bn: "Bengali", pt: "Portuguese",
+      ru: "Russian", ur: "Urdu", id: "Indonesian", de: "German", ja: "Japanese", tr: "Turkish", vi: "Vietnamese",
+    } as Record<string, string>,
+    /** Native languages written right to left (the app lays out accordingly; the server only echoes the flag). */
+    rtlNatives: ["ar", "ur"] as string[],
+    /** Source languages (of an original's text) accepted by the store: any ISO 639-1/-3 code of 2–3 letters. */
+    sourceLanguagePattern: "^[a-z]{2,3}$",
+  },
+
+  // MARK: Originals store — shared source items (news, discover, stories). Per-learner rewrites are never stored here.
+  originals: {
+    /** Kinds of shared original. */
+    kinds: ["news", "discover", "story"] as string[],
+    /** Longest headline kept, characters. */
+    maxHeadlineChars: 300,
+    /** Longest stored body text (source text or Okiri's own piece), characters. */
+    maxBodyChars: 60_000,
+    /** Shortest extracted article body that counts as "full text"; below it the item is excerpt-only. */
+    minFullTextChars: 700,
+    /** Longest feed excerpt kept, characters. */
+    maxExcerptChars: 600,
+    /** Most images attached to one original (lead + inline). */
+    maxImages: 12,
+    /** Most topic tags on one original. */
+    maxTopics: 4,
+    /** News items expire this many days after publication (pass-3 notes, FE-14: stories expire after 7 days). */
+    newsMaxAgeDays: 7,
+    /** Discover pieces are evergreen; they are re-checked after this many days. */
+    discoverMaxAgeDays: 365,
+    /** Original stories are evergreen too. */
+    storyMaxAgeDays: 365,
+    /** Days an expired original stays before housekeeping deletes it. */
+    purgeGraceDays: 1,
+    /** Most originals one list call returns. */
+    listPageMax: 50,
+    /** Freshness half-life, hours: the weight of a news item halves this often (ordering hint for the list call). */
+    freshnessHalfLifeHours: 36,
+  },
+
+  // MARK: News ingest — outlet feeds for discovery, then the article text.
+  newsIngest: {
+    /** Scheduled cadence, minutes (the pg_cron expression in migration 0012 matches). */
+    pollMinutes: 60,
+    /** Outlets fetched per run (least recently polled first). */
+    maxOutletsPerRun: 40,
+    /** Newest items taken from one feed per run. */
+    maxItemsPerFeed: 25,
+    /** Article pages fetched per run across all outlets. */
+    maxArticleFetchesPerRun: 120,
+    /** Timeout of one feed or article request, ms. */
+    fetchTimeoutMs: 15_000,
+    /** Largest feed body read, bytes. */
+    maxFeedBytes: 2_000_000,
+    /** Largest article page read, bytes. */
+    maxArticleBytes: 3_000_000,
+    /** Pause between two requests to the same host, ms (politeness). */
+    perHostDelayMs: 400,
+    /** Time budget of one run, ms. */
+    runBudgetMs: 110_000,
+    /** User-Agent sent to outlets; the contact URL comes from the NEWS_BOT_CONTACT_URL secret. */
+    userAgentName: "OkiriNewsBot/1.0",
+    /** Whether robots.txt Disallow rules are honoured before fetching an article page. */
+    respectRobots: true,
+    /** Title similarity (token Jaccard) at or above which two items count as the same story. */
+    dedupeTitleSimilarity: 0.78,
+    /** Days back that title-similarity dedupe looks. */
+    dedupeWindowDays: 3,
+    /** Consecutive feed failures after which an outlet is skipped for a day. */
+    maxConsecutiveFailures: 5,
+  },
+
+  // MARK: News tagging — topics (provisional ids until the FE-4 topic tree lands) and countries.
+  newsTagging: {
+    /** Provisional topic ids; the owner maps these onto the FE-4 topic hierarchy. */
+    topics: [
+      "world", "politics", "business", "technology", "science", "health", "sports", "entertainment", "culture", "travel", "food",
+      "environment", "education", "history", "places", "animals", "music", "lifestyle",
+    ] as string[],
+    /** Keyword hits needed before a topic is assigned by rules. */
+    minKeywordHits: 2,
+    /** Feed `category` / URL-section words → topic id (first match wins). */
+    sectionMap: {
+      world: "world", international: "world", politics: "politics", election: "politics", business: "business", economy: "business",
+      markets: "business", tech: "technology", technology: "technology", science: "science", health: "health", medicine: "health",
+      sport: "sports", sports: "sports", football: "sports", soccer: "sports", basketball: "sports", tennis: "sports",
+      entertainment: "entertainment", movies: "entertainment", film: "entertainment", tv: "entertainment", culture: "culture",
+      arts: "culture", travel: "travel", food: "food", cooking: "food", recipes: "food", environment: "environment", climate: "environment",
+      education: "education", history: "history", music: "music", lifestyle: "lifestyle", style: "lifestyle", animals: "animals",
+    } as Record<string, string>,
+    /** Most items per day sent to the LLM topic classifier (rules first). */
+    classifierDailyCap: 300,
+    /** Country-code top-level domains read as a country hint when the outlet has none. */
+    ccTldCountries: {
+      uk: "GB", fr: "FR", de: "DE", es: "ES", it: "IT", br: "BR", pt: "PT", mx: "MX", ar: "AR", au: "AU", ca: "CA", in: "IN", ng: "NG",
+      ke: "KE", za: "ZA", tz: "TZ", cd: "CD", us: "US", jp: "JP", tr: "TR", id: "ID", vn: "VN", ru: "RU", pl: "PL", nl: "NL",
+    } as Record<string, string>,
+  },
+
+  // MARK: Images — lead-image choice and the licensed stock fallback (licence notes: docs/backend-news-discover.md).
+  images: {
+    /** Smallest width, px, for a lead image to be used (smaller ones are skipped). */
+    minLeadWidth: 600,
+    /** Stock providers tried in order when an item has no usable image. */
+    stockProviders: ["unsplash", "pexels"] as string[],
+    /** Unsplash API base. */
+    unsplashBaseUrl: "https://api.unsplash.com",
+    /** Pexels API base. */
+    pexelsBaseUrl: "https://api.pexels.com/v1",
+    /** Timeout of one stock request, ms. */
+    stockTimeoutMs: 10_000,
+    /** Requests per hour the stock keys may spend (Unsplash demo 50, Pexels 200 by default; raise after approval). */
+    stockHourlyBudget: 40,
+    /** Days a stock search result is reused for the same topic. */
+    stockCacheDays: 30,
+    /** Photos asked for per stock search (one is picked per item, rotating, so cards differ). */
+    stockResultsPerQuery: 12,
+    /** Hosts whose images are freely licensed and may be hotlinked with credit when research finds them (Wikimedia Commons files). */
+    freelyLicensedImageHosts: ["upload.wikimedia.org"] as string[],
+    /** Stock search words per story genre. */
+    stockQueryByGenre: {
+      "sci-fi": "galaxy night sky", mystery: "foggy street night", fantasy: "misty mountains castle", comedy: "colorful balloons",
+      "slice-of-life": "morning coffee window", adventure: "mountain trail", fable: "forest path",
+    } as Record<string, string>,
+    /** Stock search words per topic id (generic, no people names). */
+    stockQueryByTopic: {
+      world: "city skyline", politics: "parliament building", business: "office city", technology: "circuit board", science: "laboratory",
+      health: "stethoscope", sports: "stadium", entertainment: "cinema", culture: "museum", travel: "landscape travel", food: "fresh food",
+      environment: "forest", education: "classroom", history: "old map", places: "scenic landscape", animals: "wildlife",
+      music: "concert", lifestyle: "cafe",
+    } as Record<string, string>,
+  },
+
+  // MARK: LLM transport — OpenRouter (server-side key); Perplexity search models for research.
+  llm: {
+    /** OpenRouter base URL. */
+    baseUrl: "https://openrouter.ai/api/v1",
+    /** Timeout of one completion, ms. */
+    requestTimeoutMs: 60_000,
+    /** Model for writing and rewriting (the app's existing OpenRouter model, docs/language-expansion.md). */
+    writerModel: "openai/gpt-4o-mini",
+    /** Model for the faithfulness judge and the topic classifier. */
+    judgeModel: "openai/gpt-4o-mini",
+    /** Web-search model for discover research (Perplexity through OpenRouter). */
+    researchModel: "perplexity/sonar",
+    /** Heavier web-search model, used only when a first pass returns fewer than discover.minSources sources. */
+    researchDeepModel: "perplexity/sonar-pro",
+    /** Sampling temperature per task kind. */
+    temperature: { rewrite: 0.5, piece: 0.6, story: 0.9, research: 0.2, ideate: 0.9, judge: 0, classify: 0 } as Record<string, number>,
+    /** Output token ceiling per task kind. */
+    maxTokens: { rewrite: 1800, piece: 1400, story: 2200, research: 1600, ideate: 500, judge: 300, classify: 200 } as Record<string, number>,
+    /** Estimated cost per call in micro-USD (1e-6 $) used by the daily budget ledger; replaced by measured figures after beta (inferred). */
+    estimatedMicroUsd: { rewrite: 700, piece: 900, story: 1400, research: 6000, ideate: 200, judge: 150, classify: 80 } as Record<string, number>,
+    /** Attribution headers OpenRouter asks for. */
+    appTitle: "Okiri",
+  },
+
+  // MARK: Cost caps — per learner, per day and global (every call that spends money is counted).
+  costCaps: {
+    /** Rewrites one signed-in learner may request per UTC day (cache hits are free and not counted). Override: REWRITE_USER_DAILY_CAP. */
+    rewriteUserDaily: 30,
+    /** Rewrites an anonymous install may request per UTC day (the first session happens before sign-in). */
+    rewriteAnonymousDaily: 8,
+    /** Fresh (uncached) rewrites the whole service may generate per UTC day. Override: REWRITE_GLOBAL_DAILY_CAP. */
+    rewriteGlobalDaily: 5_000,
+    /** Discover pieces + stories the agent may write per UTC day. Override: DISCOVER_DAILY_PIECE_CAP. */
+    discoverDailyPieces: 40,
+    /** Research (web search) calls per UTC day. */
+    researchDailyCalls: 80,
+    /** Estimated LLM spend ceiling per UTC day across all tasks, micro-USD ($5). Override: LLM_DAILY_BUDGET_MICRO_USD. */
+    llmDailyBudgetMicroUsd: 5_000_000,
+  },
+
+  // MARK: Rewrite — the per-learner version made at delivery (never stored as shared content).
+  rewrite: {
+    /** Hours an identical (original, tailoring-hash) result is reused so retries and re-opens cost nothing; holds no user id. */
+    cacheTtlHours: 24,
+    /** Largest request body, bytes. */
+    maxBodyBytes: 8_192,
+    /** Most target words in the tailoring. */
+    maxTargetWords: 25,
+    /** Most weak concept ids in the tailoring. */
+    maxWeakConcepts: 12,
+    /** Most speaking-style hints in the tailoring. */
+    maxStyleHints: 6,
+    /** Longest word, concept id or style hint, characters. */
+    maxItemChars: 40,
+    /** Longest headline of a rewrite, words. */
+    maxHeadlineWords: 16,
+    /** Body length range per level, words: [min, max] (the model aims inside it; checks enforce the ceiling). */
+    bodyWordsByLevel: { A1: [60, 110], A2: [90, 160], B1: [130, 240], B2: [180, 340], C1: [240, 460], C2: [280, 560] } as Record<string, number[]>,
+    /** Longest sentence per level, words (prompt guidance and a check). */
+    sentenceMaxWordsByLevel: { A1: 9, A2: 13, B1: 18, B2: 24, C1: 32, C2: 40 } as Record<string, number>,
+    /** Levels that carry the "simplified for your level" note (the app localises it from the note code). */
+    simplifiedNoteLevels: ["A1", "A2", "B1"] as string[],
+    /** Generation attempts before the rewrite is refused as too close to the source. */
+    maxAttempts: 2,
+    /** Rewrite body may not exceed this share of the source's words (source-length based, from level A1 up). */
+    maxShareOfSourceWords: 0.8,
+    /** The overlap check runs at every level; this is the largest share of the rewrite's word trigrams that also occur in the source (0–1). */
+    maxTrigramShare: 0.1,
+    /** Same, at C1 and C2, where text is closest to a paraphrase of the source. */
+    maxTrigramShareAdvanced: 0.06,
+    /** Longest run of consecutive words copied from the source. */
+    maxCopiedRunWords: 8,
+    /** Same, at C1 and C2. */
+    maxCopiedRunWordsAdvanced: 6,
+    /** Outlet quotes copied into a news rewrite are removed (quoted spans of this many words or more that match the source). */
+    stripQuotedSpanWords: 4,
+    /** Version of the rewrite prompt; part of the cache key, so a prompt change never serves old text. */
+    promptVersion: 1,
+    /** Whether a cheap judge call checks that every claim in a rewrite is supported by the source (dropped on doubt). */
+    judgeFaithfulness: true,
+    /** Closed vocabulary of speaking-style hints a request may carry (no free text reaches the prompt). */
+    styleHintVocabulary: [
+      "idioms", "literal", "short_sentences", "long_sentences", "formal", "casual", "slang", "questions", "storytelling", "technical",
+    ] as string[],
+  },
+
+  // MARK: Discover agent — a personal discovery engine writing Okiri's own credited pieces.
+  discover: {
+    /** Scheduled cadence, hours (the pg_cron expression in migration 0012 matches). */
+    runEveryHours: 6,
+    /** Pieces (articles + stories) written per run at most. */
+    maxPiecesPerRun: 6,
+    /** Interest buckets with fewer learners than this are ignored (k-anonymity: no individual's taste is visible). */
+    minLearnersPerBucket: 5,
+    /** Most interest buckets read per run (highest weight first). */
+    maxBucketsPerRun: 12,
+    /** Content genres for evergreen research pieces. */
+    pieceGenres: ["recipe", "history", "place", "invention", "trivia", "biography", "sport_history", "science", "culture"] as string[],
+    /** Genres for original short stories. */
+    storyGenres: ["sci-fi", "mystery", "fantasy", "comedy", "slice-of-life", "adventure", "fable"] as string[],
+    /** Share of a run's pieces that are original stories (when the interest profile asks for them). */
+    storyShare: 0.25,
+    /** Language the originals are written in (the rewrite then targets the learner's language). */
+    defaultSourceLanguage: "en",
+    /** Piece length range, words. */
+    pieceWords: [220, 380] as number[],
+    /** Story length range, words. */
+    storyWords: [350, 650] as number[],
+    /** Fewest distinct source URLs a research piece needs. */
+    minSources: 2,
+    /** Most sources credited on a piece. */
+    maxSources: 5,
+    /** Most images attached to a piece. */
+    maxImages: 4,
+    /** Same overlap rules as news rewrites, applied between the piece and each source. */
+    maxTrigramShare: 0.1,
+    /** Longest run of words copied from any single source. */
+    maxCopiedRunWords: 8,
+    /** Title similarity at or above which a new piece is a duplicate of an existing one. */
+    dedupeTitleSimilarity: 0.7,
+    /** Source hosts treated as freely-licensed text needing attribution + share-alike notice (CC BY-SA). */
+    shareAlikeHosts: ["wikipedia.org", "wikimedia.org", "wikivoyage.org", "wikibooks.org"] as string[],
+    /** Whether a judge call must confirm a research piece is supported by its research notes (dropped on doubt). */
+    judgeFaithfulness: true,
+    /** Genre rotation memory: a genre/topic pair is not repeated within this many days. */
+    repeatWindowDays: 30,
+  },
 } as const;
 
 export type Config = typeof CONFIG;
@@ -473,6 +747,10 @@ export const CONFIG_OVERRIDES = {
   YOUTUBE_USER_SEARCH_RESERVE: "quota.userSearchReserveUnits",
   SUPADATA_DAILY_CAP: "enrich.dailyTranscriptCap",
   USER_SEARCH_DAILY_CAP: "search.perUserDailyCap",
+  REWRITE_USER_DAILY_CAP: "costCaps.rewriteUserDaily",
+  REWRITE_GLOBAL_DAILY_CAP: "costCaps.rewriteGlobalDaily",
+  DISCOVER_DAILY_PIECE_CAP: "costCaps.discoverDailyPieces",
+  LLM_DAILY_BUDGET_MICRO_USD: "costCaps.llmDailyBudgetMicroUsd",
 } as const;
 
 /** A copy of CONFIG with the numeric overrides applied. Non-numeric or negative values are ignored. */

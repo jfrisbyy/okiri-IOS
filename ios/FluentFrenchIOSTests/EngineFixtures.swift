@@ -73,6 +73,18 @@ enum EngineFixtures {
         "shopping-money-vocab", "travel-transport-vocab", "health-vocab", "daily-routine-vocab",
         "leisure-sports-vocab", "describing-people", "feelings-vocab", "everyday-transactions",
         "polite-requests",
+        // The 35 B1 and A1 concepts merged from ios/tools/content-staging/b1 (merge_groups.py).
+        "en-y-pronouns", "pronoun-order", "imperative-with-pronouns",
+        "reversed-verbs-manquer-plaire", "possessive-pronouns", "demonstrative-pronouns",
+        "relative-dont-ou", "interrogative-pronouns", "plus-que-parfait",
+        "past-participle-agreement", "conditionnel-present", "si-clauses-present",
+        "si-clauses-imperfect", "future-after-quand", "subjunctive-after-emotion",
+        "gerund-en-participle", "infinitive-complements", "pronominal-verbs-uses",
+        "impersonal-expressions", "negation-beyond-pas", "irregular-comparatives",
+        "reported-speech-present", "written-homophones", "liaison-rules", "intonation",
+        "work-and-study-vocab", "technology-internet-vocab", "housing-vocab",
+        "everyday-admin-vocab", "false-friends", "leaving-verbs", "bringing-taking-verbs",
+        "alphabet-and-spelling-aloud", "sound-spelling-patterns", "question-intonation",
     ]
 
     /// A `foundationContent` closure that supplies synthetic items for exactly the

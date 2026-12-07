@@ -1,0 +1,930 @@
+{
+ "1": {
+  "reviewerRejections": [
+   {
+    "where": "en-y-pronouns.teaching.commonMistake",
+    "was": "use le for 'it' ... ('je le pense')",
+    "why": "'je le pense' is correct French ('I think so'), so it is a bad example of an error and it contradicts p3's distractor",
+    "action": "replaced with 'je l'ai besoin', 'je le réponds'"
+   },
+   {
+    "where": "en-y-pronouns.teaching.rule",
+    "was": "for a person, keep à + lui/leur or the stressed pronoun (je pense à elle, je parle de lui)",
+    "why": "It did not say when to use which, so the claim was incomplete",
+    "action": "replaced with: most verbs with à use lui/leur (je lui réponds), but penser à and verbs with de keep à/de + the stressed pronoun"
+   },
+   {
+    "where": "en-y-pronouns.7.exEn",
+    "was": "The market closes at noon, I'm going now.",
+    "why": "Nothing in the caption cues y, so the fill-blank could not be answered",
+    "action": "replaced with '... I'm going there now.'"
+   },
+   {
+    "where": "en-y-pronouns.8.alts",
+    "was": "[\"y\"]",
+    "why": "'On s'en va !' is also natural for 'Let's go!' after 'Tout le monde est prêt ?'",
+    "action": "added \"s'en\" to alts"
+   },
+   {
+    "where": "en-y-pronouns.9.ex",
+    "was": "Ton idée de voyage ? J'y pense souvent.",
+    "why": "'idée de voyage' is a slightly unidiomatic collocation; 'projet de voyage' is the natural phrase",
+    "action": "replaced with 'Ton projet de voyage ? J'y pense souvent.' / 'Your travel plan? I think about it often.'"
+   },
+   {
+    "where": "en-y-pronouns.p3",
+    "was": "Je n'y pense plus.",
+    "why": "It nearly duplicates item 9 (j'y pense), so the probe gave the item away",
+    "action": "replaced with 'Je m'en souviens.' / 'I remember it.' (ex: Ce petit restaurant à Rome ? Oui, je m'en souviens très bien.), with new wrong-meaning options"
+   },
+   {
+    "where": "pronoun-order.6",
+    "was": "je te l'ai dit, blank 'te l'ai'",
+    "why": "The blank swallowed part of the verb, unlike every other item in the concept, and 'Je te l'ai dit' with 'I told you' also allows the colloquial 'je t'ai dit'",
+    "action": "replaced with 'je te le donne' / 'I'll give it to you'; ex: Tu aimes ce livre ? Je te le donne, je l'ai déjà lu.; blank 'te le'"
+   },
+   {
+    "where": "pronoun-order.7.ex",
+    "was": "Il veut du gâteau, je lui en donne un morceau. / I'm giving him a piece.",
+    "why": "'je lui donne un morceau' is also correct, so there were two right answers",
+    "action": "replaced with 'Ton frère veut du gâteau ? D'accord, je lui en donne.' / 'Your brother wants some cake? OK, I'll give him some.' (no noun after the verb, so en is required)"
+   },
+   {
+    "where": "pronoun-order.9.en",
+    "was": "there are some (of them)",
+    "why": "It did not match the example 'Il y en a une' / 'There's one'",
+    "action": "replaced with 'there is one / there are some'"
+   },
+   {
+    "where": "pronoun-order.10",
+    "was": "je ne le lui ai pas dit; ex 'C'est une surprise, je ne le lui ai pas dit.' / 'I haven't told her.'",
+    "why": "'je ne lui ai pas dit' is common and matches the caption, so there were two answers",
+    "action": "replaced with 'je ne le lui ai pas montré'; ex 'Ton dessin pour Mamie ? Je ne le lui ai pas encore montré.' / 'Your drawing for Grandma? I haven't shown it to her yet.' (montrer needs its object)"
+   },
+   {
+    "where": "imperative-with-pronouns.1.ex",
+    "was": "Ce journal, donne-le-moi quand tu as fini.",
+    "why": "The 'Ce journal,' dislocation without a question reads slightly stilted",
+    "action": "replaced with 'Le journal ? Donne-le-moi quand tu as fini.' / 'The newspaper? Give it to me when you've finished.'"
+   },
+   {
+    "where": "imperative-with-pronouns.8",
+    "was": "montre-les-moi (same sentence and answer as probe p1)",
+    "why": "It duplicated the probe",
+    "action": "replaced with 'rends-la-moi' / 'give it back to me'; ex 'Tu as encore ma veste ? Rends-la-moi demain, s'il te plaît.'; blank 'la-moi'"
+   },
+   {
+    "where": "imperative-with-pronouns.11",
+    "was": "en 'tell him / her (formal)', exEn '... tell him directly.'",
+    "why": "'dites-lui directement' also fits the caption",
+    "action": "replaced with en 'tell him / her so (formal)', exEn 'If you don't agree, tell him so directly.' ('so' cues le)"
+   },
+   {
+    "where": "reversed-verbs-manquer-plaire.p1",
+    "was": "Tu me manques. (duplicates item 1)",
+    "why": "Answering the probe gave away the item",
+    "action": "replaced with 'Tu lui manques.' / 'He misses you.' (ex: Appelle ton grand-père, tu lui manques.), options You miss him. / He doesn't miss you. / You need him."
+   },
+   {
+    "where": "reversed-verbs-manquer-plaire.11.alts",
+    "was": "[\"vous convient\"]",
+    "why": "'ça vous va ?' and 'ça vous arrange ?' are equally correct for 'does that work for you?'",
+    "action": "added 'vous va' and 'vous arrange' to alts"
+   }
+  ],
+  "studentFindingsRejected": [
+   "en-y-pronouns.p1 (elision): the learner confirms only y fits, so there is one right answer. No change.",
+   "imperative-with-pronouns.6 (accept 'Vas-y'): the gap is '___-y', so typing 'Vas-y' would give 'Vas-y-y'. The blank 'Vas' with alts Vas/vas is correct, and accepting more is a grader matter, not a content matter. No change."
+  ]
+ },
+ "2": {
+  "reviewerRejections": [
+   {
+    "where": "possessive-pronouns.teaching.rule + examples[2].note",
+    "was": "circumflex and the open 'ô' sound in nôtre / vôtre",
+    "why": "Factually backwards: the pronoun nôtre/vôtre has a closed o [o], the adjective notre/votre an open o [ɔ]",
+    "action": "replaced with: the circumflex marks a closed o, as in eau, while the adjectives have an open o, as in botte"
+   },
+   {
+    "where": "possessive-pronouns.9.note",
+    "was": "Pronoun nôtre has a circumflex and an open 'ô' sound",
+    "why": "Same wrong pronunciation claim",
+    "action": "replaced with closed o (as in eau) vs open o in the adjective"
+   },
+   {
+    "where": "possessive-pronouns.teaching.contrast[0..1]",
+    "was": "Marie a pris le sien. / (wrong) Marie a pris la sienne. (if the thing is le sac)",
+    "why": "The 'wrong' sentence is correct French on its own. The noun was missing, so the error could not be seen",
+    "action": "replaced with Marie a pris son sac ? Oui, elle a pris le sien / (wrong) ... la sienne"
+   },
+   {
+    "where": "possessive-pronouns.p2.exEn",
+    "was": "It's not my bag, it's his.",
+    "why": "The caption dropped the his/hers ambiguity that the probe teaches",
+    "action": "replaced with It's not my bag, it's his (or hers)."
+   },
+   {
+    "where": "possessive-pronouns.1.ex",
+    "was": "Ton vélo est tout neuf, le mien est très vieux.",
+    "why": "Nearly identical to teaching example 1, so it tests memory of the card",
+    "action": "replaced with Ton téléphone est tout neuf, le mien est très vieux."
+   },
+   {
+    "where": "possessive-pronouns.6.ex",
+    "was": "Tu as vu ma chambre ? La tienne est à côté.",
+    "why": "Semantically loose: the question and the answer do not connect",
+    "action": "replaced with Ma chambre est au premier étage, la tienne est juste à côté."
+   },
+   {
+    "where": "demonstrative-pronouns.teaching.rule + item 11",
+    "was": "ce dont (ce dont j'ai besoin)",
+    "why": "Depends on dont, which is taught in the later concept relative-dont-ou and is not a prerequisite",
+    "action": "removed from the rule; item 11 replaced with celle qui (C'est celle qui habite en face.)"
+   },
+   {
+    "where": "demonstrative-pronouns.4.ex",
+    "was": "Tu aimes ces bottes ? Moi, je préfère celles-ci.",
+    "why": "The near/far contrast existed only in the English",
+    "action": "replaced with Tu aimes ces bottes-là ? Moi, je préfère celles-ci."
+   },
+   {
+    "where": "demonstrative-pronouns.10.ex",
+    "was": "Je ne comprends pas ce que tu dis.",
+    "why": "Near-duplicate of the teaching example",
+    "action": "replaced with Tu peux répéter ce que tu as dit ?"
+   },
+   {
+    "where": "demonstrative-pronouns.5/.6.en",
+    "was": "the one belonging to (someone's) / (someone's) feminine one",
+    "why": "Indistinct as multiple-choice distractors",
+    "action": "replaced with someone's (masculine thing) / someone's (feminine thing)"
+   },
+   {
+    "where": "relative-dont-ou.teaching.rule + item 10",
+    "was": "là où means where (back to the place); en '(back) where'; Remets les clés là où tu les as trouvées.",
+    "why": "The 'back' sense comes from remettre, not from là où. Agreement of trouvées is off-topic for the level",
+    "action": "rule and gloss changed to (to / at) the place where; ex replaced with Mets ton sac là où il y a de la place."
+   },
+   {
+    "where": "relative-dont-ou.6.ex",
+    "was": "J'ai invité dix amis, dont trois collègues.",
+    "why": "'Ten friends including three colleagues' reads oddly",
+    "action": "replaced with dix personnes, dont trois collègues (also in the rule)"
+   },
+   {
+    "where": "relative-dont-ou.7",
+    "was": "où j'habite / La ville où j'habite est très calme.",
+    "why": "Identical to a teaching example",
+    "action": "replaced with où je travaille / Le quartier où je travaille est très animé."
+   },
+   {
+    "where": "relative-dont-ou.8.ex and p2",
+    "was": "Je me souviens très bien du jour où on s'est rencontrés. / Je me souviens du jour ___ il est né.",
+    "why": "Both nearly copy the teaching example 'Je me souviens du jour où tu es né'",
+    "action": "item 8 replaced with Le jour où je suis arrivé à Paris, il pleuvait.; p2 replaced with Tu te souviens du jour ___ on s'est rencontrés ?"
+   },
+   {
+    "where": "relative-dont-ou.3.ex",
+    "was": "Le chien dont il a peur habite à côté.",
+    "why": "'A dog lives next door' is slightly odd",
+    "action": "replaced with C'est le chien dont il a peur."
+   },
+   {
+    "where": "relative-dont-ou.5.ex + rule",
+    "was": "J'ai une amie dont le père est médecin.",
+    "why": "Third near-copy of the 'whose ... is a doctor' frame (rule, p3)",
+    "action": "replaced with C'est un garçon dont le père travaille avec moi.; the rule now uses un ami dont le frère habite à Paris"
+   },
+   {
+    "where": "relative-dont-ou.teaching.rule",
+    "was": "Never use quand after a time noun.",
+    "why": "Slight overstatement",
+    "action": "replaced with Do not use quand after a time noun."
+   },
+   {
+    "where": "interrogative-pronouns.teaching.rule",
+    "was": "Qui alone also works for both who forms",
+    "why": "Misleading: as an object, qui alone needs inversion, or it is the relaxed spoken form",
+    "action": "rewritten to give the subject use, inversion, and relaxed speech (Qui tu as invité ?). Also added Que faire ? and reworded the preposition sentence so it does not contradict 'Tu parles de quoi ?'"
+   },
+   {
+    "where": "interrogative-pronouns.4.en",
+    "was": "what (formal, with inversion)",
+    "why": "The headword is a full question, so the gloss did not match",
+    "action": "replaced with what are you doing? (formal, que + inversion)"
+   },
+   {
+    "where": "interrogative-pronouns.5",
+    "was": "what ... about (after penser à) / À quoi tu penses ?",
+    "why": "Indistinguishable from de quoi in multiple choice",
+    "action": "replaced with what ... for (à quoi + servir) / À quoi sert ce bouton ?"
+   },
+   {
+    "where": "interrogative-pronouns.6.ex",
+    "was": "De quoi vous parlez ?",
+    "why": "Identical to the teaching example",
+    "action": "replaced with De quoi tu as besoin ?; en changed to what ... of / about (de quoi)"
+   },
+   {
+    "where": "interrogative-pronouns.1.ex",
+    "was": "Qu'est-ce qui se passe ?",
+    "why": "Identical to the teaching example",
+    "action": "replaced with Qu'est-ce qui te fait rire ?"
+   },
+   {
+    "where": "interrogative-pronouns.10.ex",
+    "was": "Tu as deux sœurs ? Laquelle est la plus âgée ?",
+    "why": "Qui is also a correct answer",
+    "action": "replaced with Tu as deux valises ? Laquelle est la plus lourde ?"
+   },
+   {
+    "where": "interrogative-pronouns.p2",
+    "was": "Il y a deux robes. ___ tu préfères ?",
+    "why": "Identical to the teaching example",
+    "action": "replaced with J'ai deux chemises. ___ tu préfères ?"
+   }
+  ],
+  "studentFindingsRejected": []
+ },
+ "3": {
+  "reviewerRejections": [
+   {
+    "where": "conditionnel-present.1 exEn",
+    "was": "I'd love to travel to Japan one day.",
+    "why": "'I'd love' points to j'adorerais and does not match the gloss 'I'd like / I wish'",
+    "action": "replaced with: I'd like to travel to Japan one day."
+   },
+   {
+    "where": "past-participle-agreement.5 en/exEn",
+    "was": "my cousins (female) came / My cousins (all girls) came over on Sunday.",
+    "why": "clumsy caption, and it did not match the gloss",
+    "action": "replaced with: my (female) cousins came / My (female) cousins came over on Sunday."
+   },
+   {
+    "where": "past-participle-agreement.teaching.rule",
+    "was": "With reflexive verbs (also être) it normally agrees with the subject too",
+    "why": "'normally' was left unexplained",
+    "action": "replaced with the exception: no agreement when a direct object follows (elle s'est lavé les mains)"
+   },
+   {
+    "where": "past-participle-agreement.p1 options",
+    "was": "prit",
+    "why": "passé simple form a B1 learner has not met",
+    "action": "replaced with prendre"
+   },
+   {
+    "where": "si-clauses-present.teaching.rule",
+    "was": "never put the future (or the conditional) right after si",
+    "why": "overstated: si meaning 'whether' does take the future (je ne sais pas s'il viendra)",
+    "action": "limited the rule to si meaning 'if' and added the 'whether' exception"
+   },
+   {
+    "where": "si-clauses-imperfect.teaching.rule",
+    "was": "never put the conditional right after si (not si j'aurais)",
+    "why": "overstated: si meaning 'whether' can take the conditional (je me demande s'il viendrait)",
+    "action": "limited the rule to si meaning 'if' and added the 'whether' exception"
+   },
+   {
+    "where": "si-clauses-present.5 / .11 alts",
+    "was": "[ira] / [reviendra]",
+    "why": "the rule itself allows the present in the result half, and on va à la plage / on revient demain are natural French",
+    "action": "added va and revient to alts, with a note line saying the present is fine in speech"
+   },
+   {
+    "where": "si-clauses-imperfect.4 ex/exEn",
+    "was": "S'il faisait beau, on mangerait dans le jardin.",
+    "why": "the headword teaches 'dehors' but the sentence used 'dans le jardin'",
+    "action": "replaced with: S'il faisait beau, on mangerait dehors ce soir. / ...we'd eat outside tonight."
+   },
+   {
+    "where": "si-clauses-imperfect.8 fr/ex",
+    "was": "si tu pouvais, tu irais où ? / Si tu pouvais partir demain, tu irais où ?",
+    "why": "informal word order clashes with the inverted question learners know, a risk in Say-it",
+    "action": "replaced with: où irais-tu ? (the note mentions the casual tu irais où ?)"
+   },
+   {
+    "where": "si-clauses-imperfect.11 fr/en",
+    "was": "s'ils savaient, ils seraient furieux",
+    "why": "the headword's s'ils never appears in the sentence (Si mes parents savaient ça)",
+    "action": "replaced with: si mes parents savaient ça, ils seraient furieux / if my parents knew that, they'd be furious"
+   },
+   {
+    "where": "si-clauses-imperfect.12",
+    "was": "si je gagnais au loto, je ferais / ex: ...je ferais le tour du monde (blank ferais)",
+    "why": "the blank could not be guessed from 'I'd travel around the world', and the gloss 'I'd do' was meaningless as a distractor",
+    "action": "replaced with: si je gagnais au loto, je ne travaillerais plus / Si je gagnais au loto, je ne travaillerais plus. (blank travaillerais, diff okay)"
+   }
+  ],
+  "studentFindingsRejected": [
+   "si-clauses-present.2 (Say-it 'I'll come with you' leads to je t'accompagnerai): rejected as a content change. Si tu veux, je t'accompagne (present for the near future) is the natural French, and 'I'll come with you' is the natural English. Making the English 'I'm coming with you' would be unnatural. How strictly production is graded is an engine question, flagged for a human.",
+   "plus-que-parfait.7 (blank n'avais): kept. The negation wrapping around the auxiliary is the point of the item. The app already turns ’ into ' in its services, so both apostrophes work. A near-miss hint for 'avais' is an engine feature, flagged for a human.",
+   "conditionnel-present.9: no change needed. The learner confirms the blank is guessable, and 'hard' is the right rating. The author's wrong item reference only affected the author's notes."
+  ]
+ },
+ "4": {
+  "reviewerRejections": [
+   {
+    "where": "future-after-quand.9",
+    "was": "tant qu'il pleuvra / On restera à la maison tant qu'il pleuvra.",
+    "why": "Natives commonly use the present after tant que for a future period (tant qu'il pleut), so the item had two correct answers and taught a rule that is less firm than claimed",
+    "action": "replaced with quand il fera beau / On ira à la plage quand il fera beau. (blank fera)"
+   },
+   {
+    "where": "future-after-quand.10",
+    "was": "pendant que tu feras les courses / Pendant que tu feras les courses, je préparerai le repas.",
+    "why": "The present (pendant que tu fais les courses) is just as natural in standard French, so the item was not a sound test of the rule",
+    "action": "replaced with quand on aura assez d'argent / Quand on aura assez d'argent, on achètera une maison. (blank aura)"
+   },
+   {
+    "where": "future-after-quand.teaching.rule",
+    "was": "listed tant que and pendant que as taking the future without qualification, and said the other half is in the future or imperative",
+    "why": "Overstated: the present is common after tant que and pendant que, and present + present for a plan is common in speech",
+    "action": "rewrote the rule: tant que normally takes the future, the present is common in speech with tant que and pendant que, and spoken present + present (Quand tu arrives, tu m'appelles) is noted as casual"
+   },
+   {
+    "where": "subjunctive-after-emotion.p2",
+    "was": "fr 'J'espère qu'il viendra.' with options naming verb types",
+    "why": "The answer was printed in the prompt, and the probe duplicated item .12",
+    "action": "replaced with a form probe 'J'espère qu'il ___ (venir) demain.' with answer viendra and options vienne/venir/viens (vient avoided as an option because it is also correct)"
+   },
+   {
+    "where": "subjunctive-after-emotion.12",
+    "was": "alts [viendra]",
+    "why": "'J'espère qu'il vient à ma fête' is also correct",
+    "action": "added vient to alts and to the note"
+   },
+   {
+    "where": "subjunctive-after-emotion.7 note",
+    "was": "extra ne remark (qu'il ne pleuve)",
+    "why": "Beyond B1, and it confused learners about negation",
+    "action": "dropped"
+   },
+   {
+    "where": "subjunctive-after-emotion.rule",
+    "was": "negative penser/croire que take the subjunctive",
+    "why": "Slight overstatement, since the indicative also occurs",
+    "action": "changed to 'usually the subjunctive'"
+   },
+   {
+    "where": "gerund-en-participle.11",
+    "was": "En finissant tôt, on pourra aller au cinéma. / If we finish early...",
+    "why": "Stilted: a native would say 'Si on finit tôt'. It also let 'Si on finit' in as a second answer",
+    "action": "replaced with en grandissant / En grandissant, il ressemble de plus en plus à son père. (-ir verb with -iss-)"
+   },
+   {
+    "where": "gerund-en-participle.4 / .9 exEn",
+    "was": "If you take the metro... / If you're patient...",
+    "why": "An 'if' caption makes a si-clause equally correct",
+    "action": "changed to 'By taking the metro...' / 'By being patient...'; .4 en changed to 'by taking the metro'"
+   },
+   {
+    "where": "gerund-en-participle.10",
+    "was": "en 'while also looking at', alts included plain en regardant, caption had no cue for tout",
+    "why": "The gloss was odd English and the item did not test tout en",
+    "action": "en is now 'all the while looking at', the exEn has 'all the while', alts are only tout en regardant, and the note was clarified"
+   },
+   {
+    "where": "gerund-en-participle.2 note",
+    "was": "spelling ai, pronounced like 'fuh'",
+    "why": "Confusing without the special-case framing",
+    "action": "rewrote it as a special case: the ai of fais- sounds like the e of 'le'"
+   },
+   {
+    "where": "gerund-en-participle.rule",
+    "was": "what triggers it (on, when, if)",
+    "why": "Vague",
+    "action": "replaced with explicit moment (en arrivant) and condition (En partant maintenant... = if we leave now) examples"
+   },
+   {
+    "where": "infinitive-complements.12",
+    "was": "blank préfère in 'Je préfère rester à la maison ce soir.'",
+    "why": "It did not test the no-preposition point, and préférerais or aimerais mieux were also correct",
+    "action": "ex is now 'Ce soir, je préfère rester à la maison.' with blank 'préfère rester' and alts préférerais rester, aime mieux rester, aimerais mieux rester"
+   },
+   {
+    "where": "infinitive-complements.11",
+    "was": "blank de",
+    "why": "Too easy, and it did not test the à + person part of the pattern",
+    "action": "blank is now 'à mon voisin de'"
+   },
+   {
+    "where": "infinitive-complements.contrast[2] note",
+    "was": "did not distinguish reflexive s'arrêter pour from arrêter de",
+    "why": "Incomplete. s'arrêter de fumer is also correct",
+    "action": "rewrote the note to explain both forms"
+   },
+   {
+    "where": "infinitive-complements.3 en",
+    "was": "to help someone (to) do",
+    "why": "Awkward gloss",
+    "action": "changed to 'to help someone do something'"
+   },
+   {
+    "where": "infinitive-complements.rule",
+    "was": "continuer à",
+    "why": "continuer de is equally standard",
+    "action": "added '(also continuer de)'"
+   }
+  ],
+  "studentFindingsRejected": [
+   "future-after-quand.11 (reverra borderline): kept the item because the caption's 'again' cues se reverra. Added 'verra' to alts because 'quand on se verra' is also natural."
+  ]
+ },
+ "5": {
+  "reviewerRejections": [
+   {
+    "where": "pronominal-verbs-uses.teaching.rule",
+    "was": "Some verbs simply always come with se ... se tromper, se passer, s'entendre",
+    "why": "Overstated: tromper, passer and entendre also exist without se. The rule also never explained participle agreement for these verbs.",
+    "action": "replaced with 'Some verbs have their own meaning with se' (and a note on tromper). Added the clause 'With verbs like se souvenir, se tromper or s'en aller, it agrees with the subject: elle s'est trompée'. The passive example is now 'ce vin se boit frais'."
+   },
+   {
+    "where": "pronominal-verbs-uses.7",
+    "was": "se manger chaud / Cette soupe se mange chaude. / This soup is eaten hot.",
+    "why": "The headword is a textbook construct, and the caption invites the passive 'est mangée'.",
+    "action": "replaced with 'ça se mange ?' / 'C'est quoi, ce fruit ? Ça se mange ?' / 'What's this fruit? Can you eat it?'. Alts are se mange and peut se manger."
+   },
+   {
+    "where": "pronominal-verbs-uses.p2",
+    "was": "Ça se voit. (duplicate of item 8)",
+    "why": "The probe gave away a later item.",
+    "action": "replaced with 'Ce mot ne s'utilise plus.' = 'This word isn't used any more.'"
+   },
+   {
+    "where": "pronominal-verbs-uses.10",
+    "was": "alts [m'en vais] only",
+    "why": "'Il est tard, je pars.' is equally correct for 'I'm off'.",
+    "action": "added 'pars' to alts and to the note"
+   },
+   {
+    "where": "impersonal-expressions.teaching.rule",
+    "was": "The verb is always in the il form and never changes",
+    "why": "Overstated: the tense does change.",
+    "action": "replaced with 'always in the il form, whoever is concerned, and stays singular'"
+   },
+   {
+    "where": "impersonal-expressions.4 exEn",
+    "was": "We're one chair short for tonight.",
+    "why": "The caption doesn't point to manquer and invites 'il nous manque' or 'il faut'.",
+    "action": "replaced with 'There's a chair missing for tonight.'"
+   },
+   {
+    "where": "impersonal-expressions.7 blank",
+    "was": "de",
+    "why": "A trivial preposition blank that doesn't test the expression.",
+    "action": "blank changed to 'difficile', alts difficile and dur"
+   },
+   {
+    "where": "negation-beyond-pas.1 exEn",
+    "was": "It was too dark, I couldn't see a thing.",
+    "why": "'couldn't' points to 'rien pu voir'.",
+    "action": "replaced with 'It was too dark, I didn't see anything.'"
+   },
+   {
+    "where": "negation-beyond-pas.8 exEn",
+    "was": "You can bring your dog, that's absolutely fine.",
+    "why": "Doesn't map to il n'y a aucun problème.",
+    "action": "replaced with 'You can bring your dog, there's no problem at all.'"
+   },
+   {
+    "where": "negation-beyond-pas.9 note",
+    "was": "the article disappears after ni",
+    "why": "Overstated: definite articles stay (ni le thé ni le café).",
+    "action": "replaced with 'un, une, du and de la disappear after ni'"
+   },
+   {
+    "where": "irregular-comparatives.teaching.rule",
+    "was": "Mieux ... describes a verb ... After c'est, mieux means 'that's preferable' while meilleur means 'it tastes better' ... Le moindre ...",
+    "why": "The rule contradicted 'c'est mieux' and spoken 'X est mieux'. Moindre is outside the concept (Meilleur vs mieux) and above the level.",
+    "action": "rewrote the c'est mieux / c'est meilleur paragraph, acknowledging spoken 'être mieux'. Dropped the moindre sentence."
+   },
+   {
+    "where": "irregular-comparatives.1 ex",
+    "was": "Ce restaurant est meilleur que l'autre.",
+    "why": "'Ce restaurant est mieux que l'autre' is also natural spoken French, so the blank had two answers.",
+    "action": "replaced with 'Ce fromage est meilleur que l'autre.' / 'This cheese is better than the other one.'"
+   },
+   {
+    "where": "irregular-comparatives.7 exEn",
+    "was": "Yes, that makes more sense.",
+    "why": "Doesn't lead back to mieux.",
+    "action": "replaced with 'Yes, that's better.'"
+   },
+   {
+    "where": "irregular-comparatives.13",
+    "was": "pas la moindre idée",
+    "why": "Above level, outside the concept, has a second correct answer ('plus petite'), and clashes with negation-beyond-pas.7.",
+    "action": "dropped (concept now has 12 items)"
+   },
+   {
+    "where": "reported-speech-present.teaching.rule",
+    "was": "word order goes back to normal ... « Ne mange pas trop » gives il dit de ne pas manger trop",
+    "why": "Contradicted the example 'où sont les toilettes'. 'ne pas manger trop' is the less natural order.",
+    "action": "now says the question form disappears and adds the noun-subject inversion line. The negative order example is now « Ne rentre pas tard » → il te dit de ne pas rentrer tard."
+   },
+   {
+    "where": "reported-speech-present.2-6,8 exEn",
+    "was": "... wants to know ... / wants me to ...",
+    "why": "These captions lead to 'veut savoir' or 'veut que', not demander.",
+    "action": "replaced with 'is asking (me)'"
+   },
+   {
+    "where": "reported-speech-present.7 exEn",
+    "was": "The boss says you should come to his office.",
+    "why": "Leads to 'dit que tu dois'.",
+    "action": "replaced with 'The boss is telling you to come to his office.'"
+   },
+   {
+    "where": "reported-speech-present.11 exEn",
+    "was": "...if I can give him a hand.",
+    "why": "Leads to 'lui donner un coup de main'.",
+    "action": "replaced with '...if I can help him.'"
+   }
+  ],
+  "studentFindingsRejected": [
+   "pronominal-verbs-uses.9: did not add 'te rappelles' to alts. 'Se rappeler de qqch' is common in speech but is criticised in careful standard French. Instead the note now says explicitly that se rappeler takes no de: tu te rappelles mon frère ?",
+   "negation-beyond-pas.8: did not add 'pas de' to alts. The caption now reads 'there's no problem at all', and 'at all' is what aucun adds. The note now spells that contrast out.",
+   "irregular-comparatives.8: did not add 'mieux' to alts. With the caption 'it tastes better', meilleur is the standard choice. The note now explains that c'est mieux would mean 'a better option'."
+  ]
+ },
+ "6": {
+  "reviewerRejections": [
+   {
+    "where": "written-homophones.teaching.rule",
+    "was": "Many French words sound exactly alike ... ce goes before a noun or est (ce livre, c'est); se goes before a verb",
+    "why": "et [e] and est [ɛ] are not exact homophones in careful standard French. The ce rule also left out ce sont / ce qui / ce que, and 'es' (used as a probe distractor) was never mentioned.",
+    "action": "replaced with 'sound alike (or almost alike)', added 'es is only used after tu', ce before noun / être (c'est, ce sont) / qui, que, and la as an object pronoun"
+   },
+   {
+    "where": "written-homophones.5.note",
+    "was": "ce never goes directly before a conjugated verb.",
+    "why": "This is false: ce sont.",
+    "action": "replaced with: ce goes before a noun or before être (c'est, ce sont), never before a verb like lève"
+   },
+   {
+    "where": "written-homophones.14.note",
+    "was": "la alone is never followed by a past participle like this.",
+    "why": "overstated, unclear claim",
+    "action": "replaced with 'Without a there would be no verb before trouvé.'"
+   },
+   {
+    "where": "written-homophones.8/.9 notes",
+    "was": "ont is the verb avoir after ils or elles / on ... never follows a plural subject",
+    "why": "too narrow (mes amis ont) and confusingly worded",
+    "action": "reworded"
+   },
+   {
+    "where": "liaison-rules.6",
+    "was": "ex 'Quand il pleut, je reste à la maison.' blank 'Quand il'",
+    "why": "the capitalised blank did not match the lowercase fr, and 'lorsqu'il' is also correct",
+    "action": "ex rewritten to 'Je reste à la maison quand il pleut.', blank 'quand il', alts + lorsqu'il"
+   },
+   {
+    "where": "liaison-rules.11",
+    "was": "ex 'Nous sommes allés à la plage.' blank capitalised, alts only masculine nous",
+    "why": "gender and on-forms are equally correct; the capitalised blank was sentence-initial",
+    "action": "ex 'Hier, nous sommes allés à la plage.', blank 'nous sommes allés', alts + allées / on est allé(e)s"
+   },
+   {
+    "where": "liaison-rules.7.note",
+    "was": "after comment liaison ...",
+    "why": "lowercase sentence start",
+    "action": "capitalised"
+   },
+   {
+    "where": "liaison-rules.teaching.rule",
+    "was": "after an inverted verb (vont-ils...) ... very / chez ... optional after a verb",
+    "why": "inversion was not defined, très had no example, and quand was missing although item .6 calls it compulsory",
+    "action": "defined inversion, added 'très important', added 'after quand meaning when', and said 'after a verb in an ordinary statement'"
+   },
+   {
+    "where": "intonation.teaching.rule",
+    "was": "on top of the normal stress at the end",
+    "why": "misleading about which stress is strongest (p3)",
+    "action": "replaced with 'this emphatic accent then becomes the strongest one in the word, stronger than the usual stress on the last syllable'"
+   }
+  ],
+  "studentFindingsRejected": [
+   "written-homophones.2/.4/.13 accent folding: valid, but it is an engine issue (AnswerGrader .closeAccents), not a content one. The items stay because they are the core of the lesson. They are flagged for a human so a strict-accent mode can be added. Accent slips are still shown as 'Almost, check the accents' and graded as hard.",
+   "written-homophones recognition giveaway: the parenthetical tags in en are part of the teaching gloss. Recognition of meaning is a property of the format, and typed recall and production remain. Flagged as an engine and format matter.",
+   "liaison-rules whole-chunk blanks: this follows the house convention set by the authored A2 'liaison' block (blank = 'vous avez', 'les amis'). The real problem, ambiguity, was fixed with alts and rewrites. That pronunciation is not graded in typed recall is an engine limit (D8).",
+   "liaison-rules.4 'parfois' / 'quelquefois': they mean 'sometimes', not 'from time to time', so they were not added. 'de temps à autre' was added.",
+   "liaison-rules.7 'vous allez bien': it means 'are you well?', which is a different question from the caption. 'comment vous allez' was added.",
+   "intonation fill-blank tests content words: this matches the house convention for pronunciation concepts (see the rhythm-and-stress block). Say-it covers melody, and phoneme or prosody scoring is not available yet.",
+   "intonation.10 blank 'gagné' lies outside the target phrase: it is guessable and unique, and the full ex including 'Ce n'est pas vrai !' is what the learner says aloud in Say-it. Blanking 'vrai' would not be recoverable from the caption 'No way!'."
+  ]
+ },
+ "7": {
+  "reviewerRejections": [
+   {
+    "where": "alphabet-and-spelling-aloud.teaching.rule",
+    "was": "E is 'euh' and I is 'ee', almost the reverse of English",
+    "why": "Inaccurate: English E is 'ee' and I is 'eye', so this is not a reverse",
+    "action": "replaced with: French i sounds like English e, so an English 'ee' is heard as i"
+   },
+   {
+    "where": "alphabet-and-spelling-aloud.teaching.rule",
+    "was": "A double letter is 'deux l', 'deux s', never 'double l'",
+    "why": "Overstated: 'double l' is occasionally heard",
+    "action": "replaced with 'normally ... not double l'. Also added 'tiret bas' and a gloss for the nasal 'in'/'an' respellings that points to the nasal vowels lesson"
+   },
+   {
+    "where": "alphabet-and-spelling-aloud.examples[2].note",
+    "was": "'pol pwin mar-TIN ...' with no gloss",
+    "why": "The nasal respellings are not explained to an A1 learner",
+    "action": "added a gloss: 'in' and 'an' are nasal vowels, with no n sounded"
+   },
+   {
+    "where": "alphabet-and-spelling-aloud.4/.5",
+    "was": "alts include 'y' / 'w', exEn 'starts with a y/w'",
+    "why": "The answer can be copied from the caption",
+    "action": "removed the bare letters from alts and capitalised Y/W in exEn. Added 'double vé', a standard spelling of the letter name, to item 5's alts"
+   },
+   {
+    "where": "alphabet-and-spelling-aloud.9",
+    "was": "Je ne trouve pas l'arobase sur ce clavier. (blank 'l'arobase')",
+    "why": "The blank was glued to its article, so a learner typing the bare noun was marked wrong",
+    "action": "replaced with fr 'arobase', ex \"C'est léa arobase exemple point fr.\", exEn \"It's lea@exemple.fr.\", blank 'arobase'"
+   },
+   {
+    "where": "alphabet-and-spelling-aloud.10",
+    "was": "Mon adresse se termine par point fr.",
+    "why": "'se termine par' is above A1, and 'point fr' with no article is a clipped frame",
+    "action": "replaced with \"Ce n'est pas un tiret, c'est un point.\" / \"It's not a hyphen, it's a dot.\", fr 'un point'"
+   },
+   {
+    "where": "alphabet-and-spelling-aloud.12",
+    "was": "alts include 'underscore'",
+    "why": "The answer can be copied from the caption",
+    "action": "dropped"
+   },
+   {
+    "where": "alphabet-and-spelling-aloud.13.note",
+    "was": "Said 'ma-jus-KUL'",
+    "why": "j is 'zh' (as the block itself teaches), so the respelling was inconsistent",
+    "action": "replaced with 'ma-zhus-KUL', with the French u"
+   },
+   {
+    "where": "sound-spelling-patterns.teaching.rule/commonMistake",
+    "was": "-ent of a verb after ils or elles is silent ... in other words -ent is the nasal 'an'",
+    "why": "Too narrow: any 'they' verb form has a silent -ent (les enfants mangent). Too broad: not every non-verb -ent is 'an' (il vient)",
+    "action": "rewritten: silent on every 'they' verb form whatever the subject; 'in most other words' -ent is 'an'"
+   },
+   {
+    "where": "sound-spelling-patterns.p2",
+    "was": "la montagne (duplicated item 7)",
+    "why": "Repetitive; one probe was wasted",
+    "action": "replaced with 'la campagne', ex 'Ils habitent à la campagne.'"
+   },
+   {
+    "where": "sound-spelling-patterns.7",
+    "was": "en 'the mountains', note silent on the idiom",
+    "why": "The noun is singular, so the gloss was misleading",
+    "action": "en changed to 'the mountain(s)'; note now explains that aller à la montagne = 'to go to the mountains'"
+   },
+   {
+    "where": "sound-spelling-patterns.1",
+    "was": "alts ['trouve']",
+    "why": "'retrouve' is also correct and natural",
+    "action": "added 'retrouve' to alts"
+   },
+   {
+    "where": "question-intonation.1",
+    "was": "blank 'ça va'",
+    "why": "Many correct fills (comment ça va, tu vas bien...)",
+    "action": "blank changed to 'va'"
+   },
+   {
+    "where": "question-intonation.3.note",
+    "was": "rise on loin",
+    "why": "The example adds d'ici, so the last syllable is -ci",
+    "action": "note now says rise on loin, or on -ci when d'ici is added"
+   },
+   {
+    "where": "question-intonation.10",
+    "was": "Marie attend un bébé ? C'est vrai ?",
+    "why": "'attendre un bébé' is an idiom above the block's level for Say-it",
+    "action": "replaced with \"Tu pars demain ? C'est vrai ?\" / \"You're leaving tomorrow? Really?\""
+   },
+   {
+    "where": "question-intonation.11",
+    "was": "Comment tu t'appelles ? (hedged: a rise is also heard)",
+    "why": "A poor model of the falling pattern: this question very often rises, so the note had to hedge",
+    "action": "replaced with 'Où sont les toilettes ?', ex 'Pardon, où sont les toilettes ?', blank 'où'"
+   },
+   {
+    "where": "question-intonation.p2.en",
+    "was": "it usually starts high on où and falls at the end",
+    "why": "The hedge in the keyed answer made a learner doubt it",
+    "action": "removed 'usually'. The ask already says 'In neutral speech'"
+   },
+   {
+    "where": "question-intonation.teaching.commonMistake",
+    "was": "lift the very last syllable: tu a FAIM?",
+    "why": "The respelling 'tu a' looks like a grammar error",
+    "action": "rewritten as 'lift the very last syllable, faim'"
+   }
+  ],
+  "studentFindingsRejected": [
+   "alphabet-and-spelling-aloud.p1 (positive note): nothing to act on.",
+   "sound-spelling-patterns.11 (too hard): kept at diff 'hard'. The silent -ent that is still written is the point of the concept, and the note now says 'only the spelling shows the plural, so write -ent'.",
+   "question-intonation.teaching (blanks test vocabulary, not intonation): rejected as a structural change. A typed blank cannot test a melody, so for a pronunciation concept recall is a vocabulary check and Say-it is where intonation is practised. The blanks are A1 words, and the untaught-idiom item (10) was simplified."
+  ]
+ },
+ "8": {
+  "reviewerRejections": [
+   {
+    "where": "work-and-study-vocab.10 note",
+    "was": "étudier is used for studying a subject or for revising",
+    "why": "Revising for an exam is réviser, not étudier, so the note taught a wrong usage",
+    "action": "replaced with: étudier is the general verb 'to study', and revising for an exam is réviser"
+   },
+   {
+    "where": "work-and-study-vocab.teaching contrast[1] note + rule",
+    "was": "rater (informal) or échouer à is the verb for failing / to fail is rater",
+    "why": "Wrong agreement (two verbs, 'is the verb'), and the rule left out échouer à",
+    "action": "replaced with: for failing, say rater (informal) or échouer à; rule now adds 'or échouer à'"
+   },
+   {
+    "where": "work-and-study-vocab.12 blank",
+    "was": "examen",
+    "why": "The blank never tested the passer/réussir point the card teaches",
+    "action": "blank and alts changed to 'passe' (the elision in 'Je ___' rules out 'ai')"
+   },
+   {
+    "where": "technology-internet-vocab.teaching.commonMistake",
+    "was": "English speakers say 'mon mobile' or 'mon cellulaire'; in France people say mon portable",
+    "why": "Overstated: mobile is used in France (numéro de mobile), and tech.1 accepts it as an alt",
+    "action": "rewritten: mobile exists, cellulaire is Quebec, portable is the everyday word in France"
+   },
+   {
+    "where": "technology-internet-vocab.7 note",
+    "was": "a paper file is un dossier",
+    "why": "Incomplete: on a computer, un dossier is also a folder, which is the more likely confusion",
+    "action": "replaced with: a folder (or a paper file) is un dossier"
+   },
+   {
+    "where": "technology-internet-vocab / housing-vocab / everyday-admin-vocab rules, tech.5 note",
+    "was": "'you télécharger', 'you louer', 'you ouvrir un compte', 'you cliquer sur'",
+    "why": "'you' + infinitive reads like a wrong conjugation",
+    "action": "rephrased as 'the verb for downloading is télécharger', 'the verb is louer', 'the key phrases are ouvrir un compte', etc."
+   },
+   {
+    "where": "housing-vocab.teaching rule/contrast/commonMistake, housing-vocab.5 note",
+    "was": "bouger only means moving your body or an object; never bouger",
+    "why": "Overstated: informal 'on bouge ?' means 'shall we go?'",
+    "action": "softened to 'bouger means to move about (informally, to head off)'; déménager is still the verb for moving house"
+   },
+   {
+    "where": "housing-vocab.7 en/exEn, housing-vocab.p1 en/exEn, rule",
+    "was": "bills (service charges) / bills included / shared bills",
+    "why": "Misleading: charges are building service costs and usually exclude the tenant's own electricity and internet",
+    "action": "en changed to 'service charges (for the building)'; exEn changed to 'including the building's service costs' (avoids leaking 'charges'); p1 changed to 'Are service charges included?'; the note and rule now say electricity and internet are usually not included"
+   },
+   {
+    "where": "housing-vocab.8 alts",
+    "was": "dépôt de garantie",
+    "why": "Masculine noun, ungrammatical after 'La ___'",
+    "action": "dropped from alts; the note now gives 'le dépôt de garantie (masculine)'"
+   },
+   {
+    "where": "housing-vocab.6 exEn",
+    "was": "I live in an old building with no lift.",
+    "why": "'building' steers learners to bâtiment",
+    "action": "replaced with 'I live in an old block of flats with no lift.'"
+   },
+   {
+    "where": "everyday-admin-vocab.2 exEn/alts/note",
+    "was": "'take some money out' caption, alts [retirer]",
+    "why": "'prendre de l'argent au distributeur' is correct everyday French and fits the caption",
+    "action": "caption changed to 'withdraw'; 'prendre' added to alts; the note now says retirer also means collecting a parcel or tickets"
+   },
+   {
+    "where": "everyday-admin-vocab.10 ex",
+    "was": "Il faut une pièce d'identité pour retirer le colis.",
+    "why": "Uses retirer = collect, a sense the learner has not been taught, which hurts Say-it",
+    "action": "replaced with: Il faut une pièce d'identité pour récupérer le colis."
+   },
+   {
+    "where": "everyday-admin-vocab.3 note",
+    "was": "from your account to someone else's",
+    "why": "Too narrow: un virement can go to any account, including your own",
+    "action": "replaced with 'to another account'"
+   },
+   {
+    "where": "everyday-admin-vocab.8 alts/note",
+    "was": "alts [rempli]",
+    "why": "'compléter un formulaire' is widely used, especially online",
+    "action": "added 'complété' to alts and mentioned compléter in the note"
+   },
+   {
+    "where": "everyday-admin-vocab.11 note",
+    "was": "(no mention of the calque)",
+    "why": "Learners will guess 'preuve d'adresse'",
+    "action": "added: people don't say preuve d'adresse"
+   }
+  ],
+  "studentFindingsRejected": [
+   "housing-vocab.1 / housing-vocab.2 (loyer 'rent (the monthly payment)' next to louer 'to rent (or to let)'): rejected. The en values are distinct, and 'to' plus the parenthesis make the verb and the noun clear. The hesitation the learner describes is the useful noun-vs-verb distinction.",
+   "everyday-admin-vocab.1 (blank 'compte' already typed in tech.10): no change needed. The learner confirms the answer is unique and the item works as an easy one."
+  ]
+ },
+ "9": {
+  "reviewerRejections": [
+   {
+    "where": "false-friends.teaching.rule",
+    "was": "Some French words look exactly like English words",
+    "why": "Overstatement: actuellement/actually and éventuellement/eventually do not look exactly alike",
+    "action": "replaced with 'look like English words'"
+   },
+   {
+    "where": "false-friends.1 ex",
+    "was": "Il est actuellement en vacances. / He's on holiday at the moment.",
+    "why": "Almost the same as teaching example 1 ('Il est actuellement en réunion'), so recall became copying",
+    "action": "replaced with 'Mon frère cherche actuellement du travail.' / 'My brother is looking for work at the moment.'"
+   },
+   {
+    "where": "false-friends.3 note",
+    "was": "someone sensible is easily hurt",
+    "why": "Ambiguous English: 'someone sensible' reads as the English adjective",
+    "action": "replaced with 'une personne sensible is easily hurt or moved'"
+   },
+   {
+    "where": "false-friends.6 ex/blank",
+    "was": "Ce soir, je reste à la maison. (blank reste)",
+    "why": "Near-verbatim copy of teaching example 2",
+    "action": "replaced with 'Nous sommes restés trois jours à Paris.' / 'We stayed in Paris for three days.', blank 'restés'"
+   },
+   {
+    "where": "false-friends.11 exEn",
+    "was": "He hurt his knee playing football.",
+    "why": "'hurt' points to the everyday 's'est fait mal', which was not accepted",
+    "action": "replaced with 'He injured his knee playing football.'; added 'fait mal' to alts and to the note"
+   },
+   {
+    "where": "false-friends.12 note",
+    "was": "Mostly not 'a chance' (an opportunity is 'une occasion')",
+    "why": "Misleading: une chance does mean 'a chance' in 'ta dernière chance' and 'une chance sur deux'",
+    "action": "rewritten: usually 'luck'; can still mean 'a chance'; an opportunity is more often 'une occasion'"
+   },
+   {
+    "where": "false-friends.p2",
+    "was": "une librairie / a bookshop",
+    "why": "Redundant with item 4",
+    "action": "replaced with a rester probe: 'Elle est restée à l'hôtel.' / 'She stayed at the hotel.' (distractors: rested, left, worked)"
+   },
+   {
+    "where": "leaving-verbs.teaching.rule",
+    "was": "English 'to leave' has four French equivalents",
+    "why": "The rule lists five verbs",
+    "action": "replaced with 'has five common French equivalents'"
+   },
+   {
+    "where": "leaving-verbs.1 exEn",
+    "was": "We're going on holiday on Saturday.",
+    "why": "'going' licenses 'allons'",
+    "action": "replaced with 'We're off on holiday on Saturday.'"
+   },
+   {
+    "where": "leaving-verbs.3 en",
+    "was": "to leave from (a place)",
+    "why": "Overlaps item 4 'to leave the house' as an MC distractor",
+    "action": "replaced with 'to set off from (a town, a station)'"
+   },
+   {
+    "where": "leaving-verbs.4 ex",
+    "was": "Je quitte la maison à sept heures.",
+    "why": "Nearly the same as contrast 2 ('Je pars de chez moi à sept heures')",
+    "action": "replaced with 'Je quitte la maison tous les matins à sept heures et demie.'"
+   },
+   {
+    "where": "leaving-verbs.6 exEn",
+    "was": "Hold on, I'll put you through...",
+    "why": "Did not match the item's en, and 'ne raccrochez pas' is equally correct",
+    "action": "replaced with 'Hold the line, ...'; added 'raccrochez' to alts and to the note"
+   },
+   {
+    "where": "leaving-verbs.10",
+    "was": "laisser ses clés / J'ai laissé mes clés sur la table.",
+    "why": "'left' = 'forgot' licenses 'oublié', and the sentence near-duplicated teaching example 3",
+    "action": "replaced with 'laisser la voiture' / 'J'ai laissé la voiture devant la gare.' / 'I left the car outside the station.'"
+   },
+   {
+    "where": "bringing-taking-verbs.8",
+    "was": "il a emmené / Hier, il a emmené sa fille au zoo.",
+    "why": "Near-verbatim copy of teaching example 4, and 'amené' is also native-correct there",
+    "action": "replaced with 'elle a emmené' / 'Quand elle a déménagé, elle a emmené son chat avec elle.' ('avec elle' forces emmener)"
+   },
+   {
+    "where": "bringing-taking-verbs.11 en",
+    "was": "to take a thing back, to return it",
+    "why": "Overlapped item 12 as an MC distractor",
+    "action": "replaced with 'to return a borrowed thing'"
+   }
+  ],
+  "studentFindingsRejected": [
+   "leaving-verbs.5 (laissé for breaking up): rejected as a second answer, because 'laisser son copain' is not idiomatic for a break-up ('elle l'a laissé tomber' is a different idiom). I added a sentence to the note that rules it out explicitly.",
+   "bringing-taking-verbs.1/.2/.11/.12 alts policy: I did not accept amener/ramener for things everywhere, because that would remove the distinction the concept teaches. I resolved the contradiction the other way. The rule, the contrast note and the item 1/11/12 notes now say the course expects apporter/rapporter for things. 'ramené' is removed from item 12's alts, so grading is consistent."
+  ]
+ }
+}

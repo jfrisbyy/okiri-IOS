@@ -1,0 +1,860 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "written-homophones",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Many French words sound alike (or almost alike) but are spelled differently, and only the grammar tells you which one to write. Use a swap test. a (verb avoir) can be replaced by avait; à (preposition) cannot. ou (or) can be replaced by ou bien; où (where) cannot. sont (verb être) becomes étaient; son (his / her) becomes mon. ont (verb avoir) becomes avaient; on (pronoun) becomes il. est (verb être, il est) becomes était; et (and) becomes et puis; es is only used after tu (tu es). ce goes before a noun (ce livre), before être (c'est, ce sont) and before qui / que (ce qui, ce que); se is the reflexive pronoun in front of other verbs (il se lave). ses (his / her, plural) becomes mes; ces (these / those) does not. la is 'the' before a noun (or 'her / it' before a verb), là means 'there', and l'a is le or la + a (it becomes l'avait). peut is the verb pouvoir (pouvait); peu means 'little / not much'.",
+        "examples": [
+          {
+            "fr": "Il a mal à la tête.",
+            "en": "He has a headache.",
+            "note": "The first a is the verb avoir (il avait mal); the second à is the preposition, so it has the accent."
+          },
+          {
+            "fr": "Ils ont mis leurs manteaux et ils sont partis.",
+            "en": "They put their coats on and left.",
+            "note": "ont and sont are verbs (avaient, étaient); et means 'and' and could become et puis."
+          },
+          {
+            "fr": "Tu préfères la mer ou la montagne ?",
+            "en": "Do you prefer the sea or the mountains?",
+            "note": "ou means 'or' here: you could say ou bien, so no accent."
+          },
+          {
+            "fr": "On se voit demain ?",
+            "en": "Shall we see each other tomorrow?",
+            "note": "on is the subject pronoun (we), and se is the reflexive pronoun in front of the verb voir."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "ces enfants / ses enfants",
+            "en": "these children / his or her children",
+            "note": "Same sound, different meaning: ces points at the children, ses says whose they are (swap in mes to check)."
+          },
+          {
+            "fr": "Il peut venir. / Il vient peu.",
+            "en": "He can come. / He rarely comes.",
+            "note": "peut is the verb pouvoir; peu is the adverb 'little', the opposite of beaucoup."
+          },
+          {
+            "fr": "Il à faim.",
+            "en": "(wrong) He is hungry.",
+            "note": "a here is the verb avoir (il avait faim), so it never takes an accent: write il a faim."
+          }
+        ],
+        "commonMistake": "English speakers spell by sound and use one form for both (a for à, ou for où, son for sont); always run the swap test, for example if avait fits write a, if not write à."
+      },
+      "probes": [
+        {
+          "id": "written-homophones.p1",
+          "fr": "Le magasin ___ fermé le dimanche.",
+          "en": "est",
+          "ask": "Which spelling completes the sentence?",
+          "ex": "Le magasin est fermé le dimanche.",
+          "exEn": "The shop is closed on Sundays.",
+          "options": [
+            "et",
+            "es",
+            "ait"
+          ]
+        },
+        {
+          "id": "written-homophones.p2",
+          "fr": "Julie a perdu ___ portable.",
+          "en": "son",
+          "ask": "Which spelling completes the sentence?",
+          "ex": "Julie a perdu son portable.",
+          "exEn": "Julie has lost her phone.",
+          "options": [
+            "sont",
+            "sons",
+            "s'on"
+          ]
+        },
+        {
+          "id": "written-homophones.p3",
+          "fr": "Je voudrais un ___ de lait.",
+          "en": "peu",
+          "ask": "Which spelling completes the sentence?",
+          "ex": "Je voudrais un peu de lait.",
+          "exEn": "I'd like a little milk.",
+          "options": [
+            "peut",
+            "peux",
+            "peut-être"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "written-homophones.1",
+          "fr": "elle a faim",
+          "en": "she is hungry (a = verb avoir)",
+          "note": "Here a is the verb avoir (avoir faim, to be hungry): you could say elle avait faim, so no accent.",
+          "ex": "Ma fille a faim.",
+          "exEn": "My daughter is hungry.",
+          "diff": "easy",
+          "blank": "a",
+          "alts": [
+            "a"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.2",
+          "fr": "à la gare",
+          "en": "at the station (à = preposition)",
+          "note": "à is the preposition 'at / to': swap in avait and the sentence breaks (je t'attends avait la gare), so it takes the accent.",
+          "ex": "Je t'attends à la gare.",
+          "exEn": "I'll wait for you at the station.",
+          "diff": "easy",
+          "blank": "à",
+          "alts": [
+            "à"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.3",
+          "fr": "du thé ou du café",
+          "en": "tea or coffee (ou = or)",
+          "note": "ou without an accent means 'or'; you can say ou bien instead, which you never can with où.",
+          "ex": "Tu veux du thé ou du café ?",
+          "exEn": "Would you like tea or coffee?",
+          "diff": "easy",
+          "blank": "ou",
+          "alts": [
+            "ou"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.4",
+          "fr": "la ville où",
+          "en": "the town where (où = where)",
+          "note": "où with a grave accent means 'where', as a question word or after a place; ou bien would make no sense here.",
+          "ex": "C'est la ville où je suis né.",
+          "exEn": "It's the town where I was born.",
+          "diff": "okay",
+          "blank": "où",
+          "alts": [
+            "où"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.5",
+          "fr": "il se lève",
+          "en": "he gets up (se = reflexive pronoun)",
+          "note": "se is the reflexive pronoun of se lever (je me lève, il se lève), swap in me to check. ce goes before a noun or before être (c'est, ce sont), never before a verb like lève.",
+          "ex": "Mon père se lève à six heures.",
+          "exEn": "My father gets up at six.",
+          "diff": "okay",
+          "blank": "se",
+          "alts": [
+            "se"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.6",
+          "fr": "ce gâteau",
+          "en": "this cake (ce = this)",
+          "note": "ce goes in front of a masculine noun and means 'this / that'; se is only ever used with a verb.",
+          "ex": "J'ai fait ce gâteau pour toi.",
+          "exEn": "I made this cake for you.",
+          "diff": "easy",
+          "blank": "ce",
+          "alts": [
+            "ce"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.7",
+          "fr": "ils sont prêts",
+          "en": "they are ready (sont = verb être)",
+          "note": "sont is the verb être (ils sont): swap in étaient and it still works. son (his / her) only goes before a noun.",
+          "ex": "Les enfants sont prêts pour l'école.",
+          "exEn": "The children are ready for school.",
+          "diff": "easy",
+          "blank": "sont",
+          "alts": [
+            "sont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.8",
+          "fr": "on part bientôt",
+          "en": "we're leaving soon (on = we)",
+          "note": "on is the subject pronoun ('we / people'), followed by a verb in the il form; you can swap in il. ont is the verb avoir after a plural subject (ils ont, mes amis ont).",
+          "ex": "Dépêche-toi, on part bientôt !",
+          "exEn": "Hurry up, we're leaving soon!",
+          "diff": "okay",
+          "blank": "on",
+          "alts": [
+            "on"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.9",
+          "fr": "ils ont fini",
+          "en": "they have finished (ont = verb avoir)",
+          "note": "ont is the verb avoir (ils ont): swap in avaient and it still works. on is itself a subject pronoun, so it cannot be the verb after mes amis.",
+          "ex": "Mes amis ont fini leur travail.",
+          "exEn": "My friends have finished their work.",
+          "diff": "okay",
+          "blank": "ont",
+          "alts": [
+            "ont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.10",
+          "fr": "du pain et du fromage",
+          "en": "bread and cheese (et = and)",
+          "note": "et means 'and' and you can say et puis instead; est is the verb être (il est), which you could swap for était.",
+          "ex": "J'achète du pain et du fromage.",
+          "exEn": "I'm buying bread and cheese.",
+          "diff": "easy",
+          "blank": "et",
+          "alts": [
+            "et"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.11",
+          "fr": "ses parents",
+          "en": "his / her parents (ses = possessive)",
+          "note": "ses means 'his / her' before a plural noun (the plural of son and sa); swap in mes to check. ces means 'these / those'.",
+          "ex": "Marie appelle ses parents tous les dimanches.",
+          "exEn": "Marie calls her parents every Sunday.",
+          "diff": "okay",
+          "blank": "ses",
+          "alts": [
+            "ses"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.12",
+          "fr": "ces jours-ci",
+          "en": "these days (ces = these)",
+          "note": "ces means 'these / those' and often pairs with -ci or -là after the noun; ses would mean 'his / her', which makes no sense here.",
+          "ex": "Je suis très fatigué ces jours-ci.",
+          "exEn": "I'm very tired these days.",
+          "diff": "hard",
+          "blank": "ces",
+          "alts": [
+            "ces"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.13",
+          "fr": "juste là",
+          "en": "right there (là = there)",
+          "note": "là with a grave accent means 'there' (here, in speech); la without an accent is the article 'the' before a noun, as in la table.",
+          "ex": "Ton téléphone est juste là, sur la table.",
+          "exEn": "Your phone is right there, on the table.",
+          "diff": "hard",
+          "blank": "là",
+          "alts": [
+            "là"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.14",
+          "fr": "il l'a trouvé",
+          "en": "he found it (l'a = le + a)",
+          "note": "l'a is the object pronoun le or la plus a from avoir in the passé composé: swap in l'avait (Paul l'avait trouvé) to check. Without a there would be no verb before trouvé.",
+          "ex": "J'ai perdu mon stylo, mais Paul l'a trouvé.",
+          "exEn": "I lost my pen, but Paul found it.",
+          "diff": "hard",
+          "blank": "l'a",
+          "alts": [
+            "l'a"
+          ],
+          "testable": true
+        },
+        {
+          "id": "written-homophones.15",
+          "fr": "il peut",
+          "en": "he can (peut = verb pouvoir)",
+          "note": "peut is pouvoir in the il / elle form: swap in pouvait to check. peu means 'little / not much' and is never a verb.",
+          "ex": "Mon frère peut venir demain.",
+          "exEn": "My brother can come tomorrow.",
+          "diff": "easy",
+          "blank": "peut",
+          "alts": [
+            "peut"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "liaison-rules",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Liaison falls into three groups. Compulsory: between a determiner and its noun (les enfants, mon ami), between a pronoun and its verb (ils ont, on arrive), after an inverted verb, that is a verb followed by a hyphen and il, elle, on, ils or elles (vont-ils, sont-elles), after short adverbs and prepositions such as très, chez, dans and en (très important, chez eux, dans une heure), after quand meaning 'when' (quand il pleut), and in fixed phrases (de temps en temps, tout à fait, Comment allez-vous ?). Forbidden: after et, before a word starting with an h aspiré (les héros, en haut), and after a singular noun (un étudiant / anglais). Optional: after a verb in an ordinary statement (je suis allé, ils sont arrivés), after pas (pas encore), and between a plural noun and its adjective (des amis anglais). The more formal the situation (a speech, the news, reading aloud), the more optional liaisons people make; in relaxed conversation most are left out.",
+        "examples": [
+          {
+            "fr": "Ils ont trois enfants.",
+            "en": "They have three children.",
+            "note": "Two compulsory liaisons: the s of ils links to ont ('il-ZON'), the s of trois to enfants ('trwa-ZAN-fan')."
+          },
+          {
+            "fr": "Sont-elles déjà parties ?",
+            "en": "Have they already left? (women)",
+            "note": "Inversion: the t of sont always links to elles, 'son-TÈL'."
+          },
+          {
+            "fr": "Ils arrivent chez eux.",
+            "en": "They're getting home.",
+            "note": "Pronoun + verb ('il-ZA-riv') and chez + pronoun ('ché-ZEU'): both are compulsory."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "les amis / les héros",
+            "en": "the friends / the heroes",
+            "note": "les amis links ('lé-ZA-mi'), but héros starts with an h aspiré, so no liaison: 'lé é-ro'. Linking it would sound like les zéros (the zeros)."
+          },
+          {
+            "fr": "un enfant adorable / des enfants adorables",
+            "en": "a lovely child / lovely children",
+            "note": "After a singular noun liaison is forbidden ('an-fan a-do-rabl'); after a plural noun it is optional ('an-fan-za-do-rabl' in careful speech)."
+          }
+        ],
+        "commonMistake": "English speakers who have learned liaison start linking everything, after et or before h aspiré (les héros sounding like les zéros); make the compulsory ones every time, never the forbidden ones, and keep the optional ones for careful or formal speech."
+      },
+      "probes": [
+        {
+          "id": "liaison-rules.p1",
+          "fr": "en avion",
+          "en": "liaison is compulsory: 'an-na-vyon'",
+          "ask": "How is “en avion” pronounced?",
+          "ex": "On part en avion.",
+          "exEn": "We're going by plane.",
+          "options": [
+            "liaison is forbidden: 'an a-vyon'",
+            "liaison is optional: both are equally normal",
+            "the n links as a t: 'an-ta-vyon'"
+          ]
+        },
+        {
+          "id": "liaison-rules.p2",
+          "fr": "les héros",
+          "en": "liaison is forbidden: 'lé é-ro'",
+          "ask": "How is “les héros” pronounced?",
+          "ex": "Dans ce film, les héros sont des enfants.",
+          "exEn": "In this film, the heroes are children.",
+          "options": [
+            "liaison is compulsory: 'lé-zé-ro'",
+            "liaison is optional: both are equally normal",
+            "the s links as an s: 'lé-sé-ro'"
+          ]
+        },
+        {
+          "id": "liaison-rules.p3",
+          "fr": "pas assez",
+          "en": "liaison is optional: 'pa a-sé' or 'pa-za-sé'",
+          "ask": "How is “pas assez” pronounced?",
+          "ex": "Je n'ai pas assez de temps.",
+          "exEn": "I don't have enough time.",
+          "options": [
+            "liaison is compulsory: only 'pa-za-sé'",
+            "liaison is forbidden: only 'pa a-sé'",
+            "the s links as an s: 'pa-sa-sé'"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "liaison-rules.1",
+          "fr": "vont-ils",
+          "en": "are they going",
+          "note": "Compulsory: after an inverted verb the final t always links to il or ils, 'von-TIL'.",
+          "ex": "Où vont-ils en vacances ?",
+          "exEn": "Where are they going on holiday?",
+          "diff": "okay",
+          "blank": "vont-ils",
+          "alts": [
+            "vont-ils",
+            "vont-elles"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.2",
+          "fr": "chez elle",
+          "en": "at her place",
+          "note": "Compulsory after short prepositions such as chez, dans and en: the silent z of chez is pronounced, 'ché-ZEL'.",
+          "ex": "Ce soir, on mange chez elle.",
+          "exEn": "Tonight we're eating at her place.",
+          "diff": "easy",
+          "blank": "chez elle",
+          "alts": [
+            "chez elle"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.3",
+          "fr": "dans un instant",
+          "en": "in a moment",
+          "note": "Compulsory after dans: the s links as a z, 'dan-ZUN-nin-stan'. The n of un also links to instant.",
+          "ex": "Le médecin arrive dans un instant.",
+          "exEn": "The doctor will be with you in a moment.",
+          "diff": "okay",
+          "blank": "dans un instant",
+          "alts": [
+            "dans un instant",
+            "dans un moment",
+            "dans une minute"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.4",
+          "fr": "de temps en temps",
+          "en": "from time to time",
+          "note": "A fixed phrase with a compulsory liaison in the middle: 'de tan-ZAN tan'. The final s of the second temps stays silent.",
+          "ex": "Je vais au cinéma de temps en temps.",
+          "exEn": "I go to the cinema from time to time.",
+          "diff": "okay",
+          "blank": "de temps en temps",
+          "alts": [
+            "de temps en temps",
+            "de temps à autre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.5",
+          "fr": "tout à fait",
+          "en": "absolutely, exactly",
+          "note": "A fixed phrase with a compulsory t: 'tou-TA-fè'. Without the liaison it sounds wrong to a French ear.",
+          "ex": "Vous avez tout à fait raison.",
+          "exEn": "You're absolutely right.",
+          "diff": "easy",
+          "blank": "tout à fait",
+          "alts": [
+            "tout à fait",
+            "absolument"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.6",
+          "fr": "quand il",
+          "en": "when he / when it",
+          "note": "After quand meaning 'when' (not in a question), the d always links as a t: 'kan-TIL'.",
+          "ex": "Je reste à la maison quand il pleut.",
+          "exEn": "I stay at home when it rains.",
+          "diff": "okay",
+          "blank": "quand il",
+          "alts": [
+            "quand il",
+            "lorsqu'il"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.7",
+          "fr": "comment allez-vous",
+          "en": "how are you (formal)",
+          "note": "After comment, liaison is normally not made, but this fixed greeting is the exception: 'ko-man-TA-lé-vou'.",
+          "ex": "Bonjour madame, comment allez-vous ?",
+          "exEn": "Good morning, how are you?",
+          "diff": "easy",
+          "blank": "comment allez-vous",
+          "alts": [
+            "comment allez-vous",
+            "comment vous allez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.8",
+          "fr": "un étudiant anglais",
+          "en": "an English student",
+          "note": "Forbidden: never link a singular noun to the next word. Say 'é-tu-dyan / an-glè', with the t of étudiant silent.",
+          "ex": "C'est un étudiant anglais.",
+          "exEn": "He's an English student.",
+          "diff": "hard",
+          "blank": "un étudiant anglais",
+          "alts": [
+            "un étudiant anglais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.9",
+          "fr": "en haut",
+          "en": "upstairs",
+          "note": "Forbidden: haut starts with an h aspiré, which blocks liaison. Say 'an / O', never 'an-NO'.",
+          "ex": "Les chambres sont en haut.",
+          "exEn": "The bedrooms are upstairs.",
+          "diff": "okay",
+          "blank": "en haut",
+          "alts": [
+            "en haut",
+            "à l'étage"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.10",
+          "fr": "et alors",
+          "en": "so what? / and then?",
+          "note": "Forbidden: the t of et is never pronounced, even before a vowel. Say 'é a-lor', never 'é-ta-lor'.",
+          "ex": "Oui, je suis en retard. Et alors ?",
+          "exEn": "Yes, I'm late. So what?",
+          "diff": "easy",
+          "blank": "Et alors",
+          "alts": [
+            "Et alors"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.11",
+          "fr": "nous sommes allés",
+          "en": "we went",
+          "note": "Optional: after a verb you may link ('nou som-ZA-lé') or not ('nou som a-lé'). The liaison sounds more careful; in everyday speech it is usually left out.",
+          "ex": "Hier, nous sommes allés à la plage.",
+          "exEn": "Yesterday we went to the beach.",
+          "diff": "okay",
+          "blank": "nous sommes allés",
+          "alts": [
+            "nous sommes allés",
+            "nous sommes allées",
+            "on est allés",
+            "on est allées",
+            "on est allé"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.12",
+          "fr": "ils sont arrivés",
+          "en": "they arrived",
+          "note": "Optional: 'il son-TA-ri-vé' is more formal, 'il son a-ri-vé' is what you mostly hear in conversation. The z of ils is not linked because sont starts with a consonant.",
+          "ex": "Ils sont arrivés hier soir.",
+          "exEn": "They arrived last night.",
+          "diff": "okay",
+          "blank": "Ils sont arrivés",
+          "alts": [
+            "Ils sont arrivés",
+            "Elles sont arrivées"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.13",
+          "fr": "pas encore",
+          "en": "not yet",
+          "note": "Optional after pas: 'pa-ZAN-kor' or 'pa an-kor' are both correct; the liaison is more common in careful speech.",
+          "ex": "Je n'ai pas encore mangé.",
+          "exEn": "I haven't eaten yet.",
+          "diff": "okay",
+          "blank": "pas encore",
+          "alts": [
+            "pas encore"
+          ],
+          "testable": true
+        },
+        {
+          "id": "liaison-rules.14",
+          "fr": "des amis anglais",
+          "en": "English friends",
+          "note": "dé-ZA-mi is compulsory (determiner + noun); the link between amis and anglais is optional: 'a-mi-ZAN-glè' sounds formal, 'a-mi an-glè' is everyday.",
+          "ex": "J'ai des amis anglais.",
+          "exEn": "I have English friends.",
+          "diff": "hard",
+          "blank": "des amis anglais",
+          "alts": [
+            "des amis anglais",
+            "des amies anglaises"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "intonation",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "French melody works in groups of words. At the end of every group that is not the last, the voice rises a little (continuation rise): this is how a listener knows a list or a long sentence goes on. At the very end of a finished statement it falls. Questions with a question word (où, quand, combien, pourquoi) usually start high and fall, unlike yes/no questions, which rise. Orders are firm and fall; the same request becomes softer and politer with a gentle final rise, often with tu peux / vous pourriez or s'il te plaît. Surprise and exclamations use a much wider range: a jump up high, then a sharp fall, or a very high final rise in an echo question (Tu as vendu ta voiture ?). For strong emphasis, French adds a rise-fall on the first syllable of the key word (c'est FOR-midable); this emphatic accent then becomes the strongest one in the word, stronger than the usual stress on the last syllable.",
+        "examples": [
+          {
+            "fr": "Quand il fait beau, on mange dehors.",
+            "en": "When the weather's nice, we eat outside.",
+            "note": "Rise on beau (the sentence is not finished), fall on dehors (it is)."
+          },
+          {
+            "fr": "Qu'est-ce que tu cherches ?",
+            "en": "What are you looking for?",
+            "note": "An information question: high at the start, falling at the end, not rising like a yes/no question."
+          },
+          {
+            "fr": "Assieds-toi.",
+            "en": "Sit down.",
+            "note": "An order: short, firm and falling. Tu veux t'asseoir ? with a rise turns it into a friendly offer."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Viens ici. / Tu peux venir ici ?",
+            "en": "Come here. / Can you come here?",
+            "note": "The first falls and sounds like an order; the second rises gently and sounds like a request."
+          },
+          {
+            "fr": "Il est parti. / Il est parti ?!",
+            "en": "He's left. / He's left?!",
+            "note": "The first falls (a plain fact); the second jumps very high at the end (surprise or disbelief)."
+          }
+        ],
+        "commonMistake": "English speakers let their voice drop at every comma, so each part of a long French sentence or list sounds finished; keep the voice rising at the end of each group until the last one, and fall only at the very end."
+      },
+      "probes": [
+        {
+          "id": "intonation.p1",
+          "fr": "Où vas-tu ?",
+          "en": "it starts high and falls at the end",
+          "ask": "In a neutral tone, what does the melody of “Où vas-tu ?” usually do?",
+          "ex": "Où vas-tu ce week-end ?",
+          "exEn": "Where are you going this weekend?",
+          "options": [
+            "it rises sharply at the end, like a yes/no question",
+            "it stays flat on one low note",
+            "it starts low and rises steadily to the end"
+          ]
+        },
+        {
+          "id": "intonation.p2",
+          "fr": "des pommes, des poires et des fraises",
+          "en": "it rises slightly, to show more is coming",
+          "ask": "In this list, what does the voice do on “pommes” and “poires”?",
+          "ex": "J'ai acheté des pommes, des poires et des fraises.",
+          "exEn": "I bought apples, pears and strawberries.",
+          "options": [
+            "it falls, as at the end of a sentence",
+            "it jumps very high, as in surprise",
+            "it drops to a low, flat note"
+          ]
+        },
+        {
+          "id": "intonation.p3",
+          "fr": "C'est magnifique !",
+          "en": "ma, the first syllable of magnifique",
+          "ask": "Said with strong emphasis, where does “C'est magnifique !” get its extra push?",
+          "ex": "Regarde la vue, c'est magnifique !",
+          "exEn": "Look at the view, it's magnificent!",
+          "options": [
+            "c'est, the first word",
+            "gni, the middle syllable",
+            "the voice stays even, with no extra emphasis"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "intonation.1",
+          "fr": "Où est-ce que vous travaillez ?",
+          "en": "Where do you work?",
+          "note": "An information question: it starts high on the question word où and falls at the end. It does not need the yes/no rise, because où already makes it a question.",
+          "ex": "Et vous, où est-ce que vous travaillez ?",
+          "exEn": "And you, where do you work?",
+          "diff": "easy",
+          "blank": "travaillez",
+          "alts": [
+            "travaillez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.2",
+          "fr": "Combien ça coûte ?",
+          "en": "How much does it cost?",
+          "note": "Starts high on combien and, in a neutral tone, falls on coûte, like other questions that begin with a question word.",
+          "ex": "Excusez-moi, combien ça coûte ?",
+          "exEn": "Excuse me, how much does it cost?",
+          "diff": "easy",
+          "blank": "coûte",
+          "alts": [
+            "coûte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.3",
+          "fr": "du pain, du lait et des œufs",
+          "en": "bread, milk and eggs",
+          "note": "In a list the voice rises slightly on each item that is not the last (pain, lait) to show more is coming, then falls on the last one (œufs).",
+          "ex": "J'ai acheté du pain, du lait et des œufs.",
+          "exEn": "I bought bread, milk and eggs.",
+          "diff": "easy",
+          "blank": "lait",
+          "alts": [
+            "lait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.4",
+          "fr": "Quand je suis rentré, il dormait.",
+          "en": "When I got home, he was asleep.",
+          "note": "A continuation rise on rentré tells the listener the sentence is not finished; the fall on dormait closes it.",
+          "ex": "Quand je suis rentré, il dormait déjà.",
+          "exEn": "When I got home, he was already asleep.",
+          "diff": "okay",
+          "blank": "dormait",
+          "alts": [
+            "dormait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.5",
+          "fr": "Si tu veux, on peut sortir.",
+          "en": "If you like, we can go out.",
+          "note": "The voice goes up on veux (the first part is not complete on its own), then down at the end of the sentence.",
+          "ex": "Si tu veux, on peut sortir ce soir.",
+          "exEn": "If you like, we can go out tonight.",
+          "diff": "okay",
+          "blank": "sortir",
+          "alts": [
+            "sortir"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.6",
+          "fr": "Il pleut encore.",
+          "en": "It's still raining.",
+          "note": "A plain statement falls at the end. Said with a rise, Il pleut encore ? becomes a yes/no question.",
+          "ex": "Regarde, il pleut encore.",
+          "exEn": "Look, it's still raining.",
+          "diff": "easy",
+          "blank": "pleut",
+          "alts": [
+            "pleut"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.7",
+          "fr": "Ferme la porte.",
+          "en": "Shut the door.",
+          "note": "An order: firm, fairly flat, and falling at the end. To a stranger it sounds abrupt.",
+          "ex": "Ferme la porte, il fait froid !",
+          "exEn": "Shut the door, it's cold!",
+          "diff": "easy",
+          "blank": "porte",
+          "alts": [
+            "porte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.8",
+          "fr": "Tu peux fermer la fenêtre ?",
+          "en": "Can you close the window?",
+          "note": "A request phrased as a question rises gently at the end, which makes it softer and more polite than an order.",
+          "ex": "Tu peux fermer la fenêtre, s'il te plaît ?",
+          "exEn": "Can you close the window, please?",
+          "diff": "easy",
+          "blank": "fenêtre",
+          "alts": [
+            "fenêtre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.9",
+          "fr": "Vous pourriez parler plus fort ?",
+          "en": "Could you speak louder?",
+          "note": "The conditional plus a light rise at the end makes this a very polite request.",
+          "ex": "Pardon, vous pourriez parler un peu plus fort ?",
+          "exEn": "Sorry, could you speak a bit louder?",
+          "diff": "okay",
+          "blank": "fort",
+          "alts": [
+            "fort"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.10",
+          "fr": "Ce n'est pas vrai !",
+          "en": "No way! / I can't believe it!",
+          "note": "An exclamation of surprise: the voice jumps high at the start and falls sharply. Said flat and low, it simply means 'that's not true'.",
+          "ex": "Il a gagné ? Ce n'est pas vrai !",
+          "exEn": "He won? No way!",
+          "diff": "okay",
+          "blank": "gagné",
+          "alts": [
+            "gagné"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.11",
+          "fr": "Tu as vendu ta voiture ?",
+          "en": "You've sold your car?!",
+          "note": "A surprised echo question: the rise at the end goes much higher than in a neutral yes/no question, showing disbelief.",
+          "ex": "Quoi ? Tu as vendu ta voiture ?",
+          "exEn": "What? You've sold your car?",
+          "diff": "okay",
+          "blank": "vendu",
+          "alts": [
+            "vendu"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.12",
+          "fr": "C'est formidable !",
+          "en": "That's wonderful!",
+          "note": "Emphasis: the first syllable is pushed up and made stronger, 'c'est FOR-midable', then the voice falls. This extra stress on the start of the word is added only for strong feeling.",
+          "ex": "Tu as eu le poste ? C'est formidable !",
+          "exEn": "You got the job? That's wonderful!",
+          "diff": "hard",
+          "blank": "formidable",
+          "alts": [
+            "formidable",
+            "génial",
+            "super",
+            "merveilleux"
+          ],
+          "testable": true
+        },
+        {
+          "id": "intonation.13",
+          "fr": "Moi, je ne suis pas d'accord.",
+          "en": "Personally, I don't agree.",
+          "note": "The detached moi at the front gets its own rise (or a high rise-fall when you insist), then the rest of the sentence falls.",
+          "ex": "Moi, je ne suis pas d'accord avec toi.",
+          "exEn": "Personally, I don't agree with you.",
+          "diff": "hard",
+          "blank": "d'accord",
+          "alts": [
+            "d'accord"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

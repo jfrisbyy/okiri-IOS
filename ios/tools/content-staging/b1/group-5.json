@@ -1,0 +1,1300 @@
+{
+ "version": 2,
+ "skills": [
+  {
+   "id": "pronominal-verbs-uses",
+   "category": "grammar",
+   "teaching": {
+    "rule": "The little se of reflexive verbs does more than 'oneself'. With a plural subject (or on meaning 'we') it often means 'each other': ils se parlent, 'they talk to each other'; on s'écrit, 'we write to each other'. With a thing as subject it works like a passive and states a general rule or habit: ça se dit, 'people say that'; ce vin se boit frais, 'this wine is drunk chilled'; ça se voit, 'it shows'. Some verbs have their own meaning with se: se souvenir de (to remember), s'en aller (to leave), se tromper (to be wrong; tromper alone means 'to deceive'), se passer (to happen), s'entendre (to get along). In the passé composé all of them take être: ils se sont rencontrés. The participle agrees when se is the direct object (elles se sont vues) but not when it means 'to each other' after a verb that takes à (elles se sont parlé). With verbs like se souvenir, se tromper or s'en aller, it agrees with the subject: elle s'est trompée.",
+    "examples": [
+     {
+      "fr": "Ils s'aiment depuis dix ans.",
+      "en": "They have loved each other for ten years.",
+      "note": "Plural subject + se = each other."
+     },
+     {
+      "fr": "Le français se parle dans beaucoup de pays.",
+      "en": "French is spoken in many countries.",
+      "note": "A thing as subject + se works like an English passive, with no one doing the action."
+     },
+     {
+      "fr": "Je me souviens de ton anniversaire.",
+      "en": "I remember your birthday.",
+      "note": "Se souvenir always has se and takes de before what you remember."
+     },
+     {
+      "fr": "Nous nous sommes vus hier.",
+      "en": "We saw each other yesterday.",
+      "note": "Passé composé with être; vus agrees because se is the direct object."
+     }
+    ],
+    "contrast": [
+     {
+      "fr": "Ils parlent.",
+      "en": "They are talking.",
+      "note": "Without se, no 'each other': they may be talking to anyone."
+     },
+     {
+      "fr": "Ils se parlent.",
+      "en": "They talk to each other.",
+      "note": "Se adds the idea of the two people talking to one another."
+     },
+     {
+      "fr": "Ils ont se parlé.",
+      "en": "(wrong) They talked to each other.",
+      "note": "Every se verb takes être in the passé composé: ils se sont parlé."
+     }
+    ],
+    "commonMistake": "English speakers translate 'each other' word for word (l'un l'autre) or leave se out, saying 'ils parlent' when they mean 'they talk to each other'."
+   },
+   "probes": [
+    {
+     "id": "pronominal-verbs-uses.p1",
+     "fr": "Ils se téléphonent tous les jours.",
+     "en": "They call each other every day.",
+     "ex": "Ils se téléphonent tous les jours.",
+     "exEn": "They call each other every day.",
+     "options": [
+      "They call us every day.",
+      "They call him every day.",
+      "Everyone calls them every day."
+     ]
+    },
+    {
+     "id": "pronominal-verbs-uses.p2",
+     "fr": "Ce mot ne s'utilise plus.",
+     "en": "This word isn't used any more.",
+     "ex": "Personne ne dit ça, ce mot ne s'utilise plus.",
+     "exEn": "Nobody says that, this word isn't used any more.",
+     "options": [
+      "I don't use this word any more.",
+      "This word is used more and more.",
+      "This word means nothing."
+     ]
+    },
+    {
+     "id": "pronominal-verbs-uses.p3",
+     "fr": "Ma sœur et moi, on ___ (s'entendre) très bien.",
+     "en": "s'entend",
+     "ex": "Ma sœur et moi, on s'entend très bien.",
+     "exEn": "My sister and I get along very well.",
+     "options": [
+      "entend",
+      "s'entendent",
+      "nous entend"
+     ],
+     "ask": "Which form completes the sentence?"
+    }
+   ],
+   "items": [
+    {
+     "id": "pronominal-verbs-uses.1",
+     "fr": "ils se parlent",
+     "en": "they talk to each other",
+     "note": "With a plural subject, se often means 'each other' rather than 'themselves'.",
+     "ex": "Mes parents se parlent tous les soirs.",
+     "exEn": "My parents talk to each other every evening.",
+     "diff": "easy",
+     "blank": "se parlent",
+     "alts": [
+      "se parlent"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.2",
+     "fr": "on s'écrit",
+     "en": "we write to each other",
+     "note": "On + se is the everyday way to say 'we ... each other'; se becomes s' before a vowel.",
+     "ex": "Depuis son départ, on s'écrit chaque semaine.",
+     "exEn": "Since she left, we've been writing to each other every week.",
+     "diff": "okay",
+     "blank": "s'écrit",
+     "alts": [
+      "s'écrit"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.3",
+     "fr": "ils se sont rencontrés",
+     "en": "they met (each other)",
+     "note": "Pronominal verbs take être in the passé composé; rencontrés agrees because se is the direct object. Ils se sont connus (they got to know each other) is also common here.",
+     "ex": "Ils se sont rencontrés à l'université.",
+     "exEn": "They met at university.",
+     "diff": "okay",
+     "blank": "se sont rencontrés",
+     "alts": [
+      "se sont rencontrés",
+      "se sont connus"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.4",
+     "fr": "s'entendre bien",
+     "en": "to get along well",
+     "note": "Entendre means 'to hear', but s'entendre (avec quelqu'un) means 'to get along (with someone)'.",
+     "ex": "Je m'entends bien avec ma belle-sœur.",
+     "exEn": "I get on well with my sister-in-law.",
+     "diff": "okay",
+     "blank": "m'entends",
+     "alts": [
+      "m'entends"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.5",
+     "fr": "comment ça se dit ?",
+     "en": "how do you say that?",
+     "note": "Ça se dit: the thing said is the subject and se makes it a general rule, like 'how is it said?'.",
+     "ex": "Comment ça se dit en français ?",
+     "exEn": "How do you say that in French?",
+     "diff": "easy",
+     "blank": "se dit",
+     "alts": [
+      "se dit"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.6",
+     "fr": "ça ne se fait pas",
+     "en": "that's not done",
+     "note": "Se faire with ça states a social rule: what people do or do not do.",
+     "ex": "On ne mange pas avec les doigts au restaurant, ça ne se fait pas.",
+     "exEn": "You don't eat with your fingers in a restaurant, it's just not done.",
+     "diff": "okay",
+     "blank": "se fait",
+     "alts": [
+      "se fait"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.7",
+     "fr": "ça se mange ?",
+     "en": "can you eat it?",
+     "note": "With a thing as subject, se works like a passive: ça se mange ? asks whether something is eaten, that is, whether it is edible.",
+     "ex": "C'est quoi, ce fruit ? Ça se mange ?",
+     "exEn": "What's this fruit? Can you eat it?",
+     "diff": "okay",
+     "blank": "se mange",
+     "alts": [
+      "se mange",
+      "peut se manger"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.8",
+     "fr": "ça se voit",
+     "en": "it shows",
+     "note": "Literally 'it sees itself': something is obvious just by looking.",
+     "ex": "Tu es amoureux, ça se voit !",
+     "exEn": "You're in love, it shows!",
+     "diff": "easy",
+     "blank": "se voit",
+     "alts": [
+      "se voit"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.9",
+     "fr": "se souvenir de",
+     "en": "to remember",
+     "note": "This verb always has se, and de comes before what you remember. Se rappeler also means 'to remember', but in careful French it takes no de: tu te rappelles mon frère ?",
+     "ex": "Tu te souviens de mon frère ?",
+     "exEn": "Do you remember my brother?",
+     "diff": "okay",
+     "blank": "te souviens",
+     "alts": [
+      "te souviens"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.10",
+     "fr": "s'en aller",
+     "en": "to go away / to be off",
+     "note": "The se and the en always come together: je m'en vais, tu t'en vas, il s'en va. Je pars means the same and is also correct.",
+     "ex": "Il est tard, je m'en vais.",
+     "exEn": "It's late, I'm off.",
+     "diff": "hard",
+     "blank": "m'en vais",
+     "alts": [
+      "m'en vais",
+      "pars"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.11",
+     "fr": "se tromper",
+     "en": "to make a mistake / to be wrong",
+     "note": "Se tromper de + noun means picking the wrong one: se tromper de numéro, de route, de jour. The participle agrees with the subject, so a woman says je me suis trompée.",
+     "ex": "Excusez-moi, je me suis trompé de numéro.",
+     "exEn": "Sorry, I've got the wrong number.",
+     "diff": "hard",
+     "blank": "me suis trompé",
+     "alts": [
+      "me suis trompé",
+      "me suis trompée"
+     ],
+     "testable": true
+    },
+    {
+     "id": "pronominal-verbs-uses.12",
+     "fr": "qu'est-ce qui se passe ?",
+     "en": "what's happening?",
+     "note": "Se passer means 'to happen'; passer alone means 'to pass' or 'to spend (time)'.",
+     "ex": "Qu'est-ce qui se passe ici ?",
+     "exEn": "What's going on here?",
+     "diff": "easy",
+     "blank": "se passe",
+     "alts": [
+      "se passe"
+     ],
+     "testable": true
+    }
+   ]
+  },
+  {
+   "id": "impersonal-expressions",
+   "category": "grammar",
+   "teaching": {
+    "rule": "Like il faut, many French expressions start with an il that stands for nobody: English often uses 'it' or 'there', or no subject at all. The verb is always in the il form, whoever is concerned, and stays singular: il vaut mieux partir (it's better to leave), il s'agit de (it's about), il reste du pain (there's some bread left), il manque une chaise (a chair is missing), il suffit de (all you have to do is), il paraît que (apparently), il m'arrive de (I sometimes). The weather works the same way: il pleut, il fait nuit. To give an opinion about an action, written and careful French uses il est + adjective + de + infinitive: il est difficile de trouver un appartement. In everyday speech c'est difficile de... is just as common, but when nothing follows the adjective you must use c'est: c'est difficile. Il s'agit de never takes a real subject: say dans ce film, il s'agit de..., never ce film s'agit de.",
+    "examples": [
+     {
+      "fr": "Il vaut mieux réserver.",
+      "en": "It's better to book.",
+      "note": "Il vaut mieux + infinitive gives advice without naming anyone."
+     },
+     {
+      "fr": "Dans ce livre, il s'agit d'une famille pauvre.",
+      "en": "This book is about a poor family.",
+      "note": "The subject of il s'agit de is always il; the book goes in front with dans."
+     },
+     {
+      "fr": "Il reste deux places.",
+      "en": "There are two seats left.",
+      "note": "The verb stays singular even when what is left is plural."
+     },
+     {
+      "fr": "Il est difficile de dire non.",
+      "en": "It's hard to say no.",
+      "note": "Il est + adjective + de + infinitive."
+     }
+    ],
+    "contrast": [
+     {
+      "fr": "Ce film s'agit d'une histoire vraie.",
+      "en": "(wrong) This film is about a true story.",
+      "note": "Il s'agit de cannot take a real subject: Dans ce film, il s'agit d'une histoire vraie, or Ce film raconte une histoire vraie."
+     },
+     {
+      "fr": "Il restent deux places.",
+      "en": "(wrong) There are two seats left.",
+      "note": "The impersonal verb never agrees with what follows: il reste deux places."
+     },
+     {
+      "fr": "C'est difficile.",
+      "en": "It's difficult.",
+      "note": "With nothing after the adjective, use c'est, not il est."
+     }
+    ],
+    "commonMistake": "English speakers make the real thing the subject ('ce film s'agit de', 'deux places restent') instead of starting with impersonal il and keeping the verb singular."
+   },
+   "probes": [
+    {
+     "id": "impersonal-expressions.p1",
+     "fr": "Il vaut mieux attendre.",
+     "en": "It's better to wait.",
+     "ex": "Il pleut, il vaut mieux attendre.",
+     "exEn": "It's raining, it's better to wait.",
+     "options": [
+      "He waits better.",
+      "It's worse to wait.",
+      "It's no use waiting."
+     ]
+    },
+    {
+     "id": "impersonal-expressions.p2",
+     "fr": "Dans ce livre, il ___ (s'agir) d'un jeune médecin.",
+     "en": "s'agit",
+     "ex": "Dans ce livre, il s'agit d'un jeune médecin.",
+     "exEn": "This book is about a young doctor.",
+     "options": [
+      "agit",
+      "est agi",
+      "s'agissent"
+     ],
+     "ask": "Which form completes the sentence?"
+    },
+    {
+     "id": "impersonal-expressions.p3",
+     "fr": "Il paraît qu'il va pleuvoir.",
+     "en": "Apparently it's going to rain.",
+     "ex": "Prends un parapluie, il paraît qu'il va pleuvoir.",
+     "exEn": "Take an umbrella, apparently it's going to rain.",
+     "options": [
+      "He looks like he's going to cry.",
+      "It has just rained.",
+      "It's raining less and less."
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "impersonal-expressions.1",
+     "fr": "il vaut mieux",
+     "en": "it's better to / you'd better",
+     "note": "Il vaut mieux + infinitive gives advice to nobody in particular; it never changes to 'je vaux mieux'.",
+     "ex": "Il vaut mieux partir tôt pour éviter les bouchons.",
+     "exEn": "It's best to leave early to avoid the traffic jams.",
+     "diff": "easy",
+     "blank": "vaut mieux",
+     "alts": [
+      "vaut mieux"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.2",
+     "fr": "il s'agit de",
+     "en": "it's about / it's a matter of",
+     "note": "Always with il as subject: put the book or film in front with dans.",
+     "ex": "Dans ce film, il s'agit d'une famille qui déménage à Paris.",
+     "exEn": "This film is about a family who move to Paris.",
+     "diff": "hard",
+     "blank": "s'agit",
+     "alts": [
+      "s'agit"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.3",
+     "fr": "il reste",
+     "en": "there is / are ... left",
+     "note": "Il reste + noun says what is left over; the verb stays singular even before a plural.",
+     "ex": "Il reste du gâteau, tu en veux ?",
+     "exEn": "There's some cake left, do you want some?",
+     "diff": "okay",
+     "blank": "reste",
+     "alts": [
+      "reste"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.4",
+     "fr": "il manque",
+     "en": "... is missing",
+     "note": "Il manque + noun says what is missing; English usually makes the missing thing the subject.",
+     "ex": "Il manque une chaise pour ce soir.",
+     "exEn": "There's a chair missing for tonight.",
+     "diff": "okay",
+     "blank": "manque",
+     "alts": [
+      "manque"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.5",
+     "fr": "il suffit de",
+     "en": "all you have to do is",
+     "note": "Il suffit de + infinitive says that one simple action is enough.",
+     "ex": "Pour ouvrir la porte, il suffit d'appuyer sur ce bouton.",
+     "exEn": "To open the door, all you have to do is press this button.",
+     "diff": "okay",
+     "blank": "suffit",
+     "alts": [
+      "suffit"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.6",
+     "fr": "il paraît que",
+     "en": "apparently / I hear that",
+     "note": "Passes on something you have heard, without saying who from. Don't confuse it with il semble que (it seems that), which often takes the subjunctive.",
+     "ex": "Il paraît que le nouveau restaurant est très bon.",
+     "exEn": "Apparently the new restaurant is very good.",
+     "diff": "okay",
+     "blank": "paraît",
+     "alts": [
+      "paraît",
+      "parait"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.7",
+     "fr": "il est difficile de",
+     "en": "it's hard to",
+     "note": "Il est + adjective + de + infinitive; in conversation c'est difficile de is just as common.",
+     "ex": "Il est difficile de trouver un appartement à Paris.",
+     "exEn": "It's hard to find a flat in Paris.",
+     "diff": "okay",
+     "blank": "difficile",
+     "alts": [
+      "difficile",
+      "dur"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.8",
+     "fr": "il est temps de",
+     "en": "it's time to",
+     "note": "Il est temps de + infinitive; the il is impersonal, like il est huit heures.",
+     "ex": "Il est déjà minuit, il est temps de rentrer.",
+     "exEn": "It's already midnight, it's time to go home.",
+     "diff": "easy",
+     "blank": "temps",
+     "alts": [
+      "temps",
+      "l'heure"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.9",
+     "fr": "il fait nuit",
+     "en": "it's dark",
+     "note": "Light and dark use il fait like the weather: il fait jour, il fait nuit. Il fait noir (it's dark) is also common.",
+     "ex": "En hiver, il fait nuit à cinq heures.",
+     "exEn": "In winter it gets dark at five.",
+     "diff": "easy",
+     "blank": "nuit",
+     "alts": [
+      "nuit",
+      "noir"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.10",
+     "fr": "il m'arrive de",
+     "en": "I sometimes (happen to)",
+     "note": "Il arrive à quelqu'un de + infinitive says something happens now and then; the person goes in as me, te, lui...",
+     "ex": "Il m'arrive de travailler le samedi.",
+     "exEn": "I sometimes work on Saturdays.",
+     "diff": "hard",
+     "blank": "m'arrive",
+     "alts": [
+      "m'arrive"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.11",
+     "fr": "il est interdit de",
+     "en": "it's forbidden to",
+     "note": "Used on signs and in rules; English usually says 'no ...ing' or '... is not allowed'.",
+     "ex": "Il est interdit de fumer dans la gare.",
+     "exEn": "Smoking is not allowed in the station.",
+     "diff": "easy",
+     "blank": "interdit",
+     "alts": [
+      "interdit",
+      "défendu"
+     ],
+     "testable": true
+    },
+    {
+     "id": "impersonal-expressions.12",
+     "fr": "il est possible de",
+     "en": "it's possible to / you can",
+     "note": "Il est possible de + infinitive says something can be done, without naming who does it.",
+     "ex": "Il est possible de réserver en ligne.",
+     "exEn": "You can book online.",
+     "diff": "okay",
+     "blank": "possible",
+     "alts": [
+      "possible"
+     ],
+     "testable": true
+    }
+   ]
+  },
+  {
+   "id": "negation-beyond-pas",
+   "category": "grammar",
+   "teaching": {
+    "rule": "In the passé composé, pas, jamais, plus and rien sit between the auxiliary and the participle (je n'ai rien vu, je ne suis jamais allé), but personne, aucun, que, ni... ni and nulle part come after the participle (je n'ai vu personne). Before an infinitive, ne and its partner go together in front of it: ne rien dire, ne jamais oublier (personne still goes after: ne voir personne). Rien, personne and aucun can be the subject: they come first, ne follows, and there is no pas: rien ne marche, personne n'est venu. Ne... que is not a real negative but means 'only', and que goes right before the thing that is limited: je n'ai que dix euros. Ne... aucun(e) means 'no ... at all' and agrees with its noun. Ne... ni... ni means 'neither ... nor', usually with no article: je ne bois ni thé ni café. Two partners can combine: ne... plus jamais (never again), ne... plus rien (nothing any more).",
+    "examples": [
+     {
+      "fr": "Je n'ai rien mangé.",
+      "en": "I haven't eaten anything.",
+      "note": "Rien goes between the auxiliary and the participle, like pas."
+     },
+     {
+      "fr": "Je n'ai rencontré personne.",
+      "en": "I didn't meet anyone.",
+      "note": "Personne goes after the participle."
+     },
+     {
+      "fr": "Personne ne m'a appelé.",
+      "en": "Nobody called me.",
+      "note": "Personne as subject: it comes first, ne follows, no pas."
+     },
+     {
+      "fr": "Il ne travaille que le matin.",
+      "en": "He only works in the mornings.",
+      "note": "Ne... que = only; que goes before the limited part."
+     }
+    ],
+    "contrast": [
+     {
+      "fr": "Je n'ai personne vu.",
+      "en": "(wrong) I didn't see anyone.",
+      "note": "Personne must follow the participle: je n'ai vu personne."
+     },
+     {
+      "fr": "Personne n'est pas venu.",
+      "en": "(wrong) Nobody came.",
+      "note": "Personne already does the job of pas; never add pas: personne n'est venu."
+     },
+     {
+      "fr": "Je n'ai pas dix euros.",
+      "en": "I don't have ten euros.",
+      "note": "Compare je n'ai que dix euros, 'I only have ten euros': ne... que limits, it does not deny."
+     }
+    ],
+    "commonMistake": "English speakers add pas to rien, personne or aucun ('personne n'est pas venu'), or put personne before the participle the way they do with rien."
+   },
+   "probes": [
+    {
+     "id": "negation-beyond-pas.p1",
+     "fr": "Je n'ai que deux jours de vacances.",
+     "en": "I only have two days of holiday.",
+     "ex": "Cet été, je n'ai que deux jours de vacances.",
+     "exEn": "This summer I only have two days of holiday.",
+     "options": [
+      "I don't have two days of holiday.",
+      "I have more than two days of holiday.",
+      "I no longer have two days of holiday."
+     ]
+    },
+    {
+     "id": "negation-beyond-pas.p2",
+     "fr": "Rien ___ (changer, passé composé) depuis l'année dernière.",
+     "en": "n'a changé",
+     "ex": "Rien n'a changé depuis l'année dernière.",
+     "exEn": "Nothing has changed since last year.",
+     "options": [
+      "n'a pas changé",
+      "a rien changé",
+      "ne pas a changé"
+     ],
+     "ask": "Which form completes the sentence?"
+    },
+    {
+     "id": "negation-beyond-pas.p3",
+     "fr": "Je ne le vois plus jamais.",
+     "en": "I never see him any more.",
+     "ex": "Il a déménagé, je ne le vois plus jamais.",
+     "exEn": "He's moved away, I never see him any more.",
+     "options": [
+      "I still see him sometimes.",
+      "I have never seen him.",
+      "I'll see him again soon."
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "negation-beyond-pas.1",
+     "fr": "je n'ai rien vu",
+     "en": "I didn't see anything",
+     "note": "In the passé composé, rien sits between the auxiliary and the participle, just like pas.",
+     "ex": "Il faisait trop sombre, je n'ai rien vu.",
+     "exEn": "It was too dark, I didn't see anything.",
+     "diff": "okay",
+     "blank": "rien vu",
+     "alts": [
+      "rien vu"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.2",
+     "fr": "je n'ai vu personne",
+     "en": "I didn't see anyone",
+     "note": "Unlike rien, personne goes after the participle.",
+     "ex": "Je suis passé chez toi, mais je n'ai vu personne.",
+     "exEn": "I stopped by your place, but I didn't see anyone.",
+     "diff": "hard",
+     "blank": "vu personne",
+     "alts": [
+      "vu personne"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.3",
+     "fr": "rien ne marche",
+     "en": "nothing works",
+     "note": "Rien as subject comes first, then ne, with no pas.",
+     "ex": "Aujourd'hui, rien ne marche comme prévu.",
+     "exEn": "Today nothing is going to plan.",
+     "diff": "okay",
+     "blank": "rien",
+     "alts": [
+      "rien"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.4",
+     "fr": "personne n'est venu",
+     "en": "nobody came",
+     "note": "Personne as subject comes first and replaces pas: never 'personne n'est pas venu'.",
+     "ex": "J'ai organisé une fête, mais personne n'est venu.",
+     "exEn": "I threw a party, but nobody turned up.",
+     "diff": "okay",
+     "blank": "personne",
+     "alts": [
+      "personne"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.5",
+     "fr": "ne rien dire",
+     "en": "to say nothing / not to say anything",
+     "note": "Before an infinitive, ne and rien go together in front of the verb.",
+     "ex": "Je préfère ne rien dire à ma mère.",
+     "exEn": "I'd rather not tell my mother anything.",
+     "diff": "hard",
+     "blank": "ne rien",
+     "alts": [
+      "ne rien"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.6",
+     "fr": "je n'ai que",
+     "en": "I only have",
+     "note": "Ne... que means 'only'; que goes right before what is limited.",
+     "ex": "Je n'ai que dix euros sur moi.",
+     "exEn": "I've only got ten euros on me.",
+     "diff": "okay",
+     "blank": "que",
+     "alts": [
+      "que"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.7",
+     "fr": "aucune idée",
+     "en": "no idea",
+     "note": "Ne... aucune agrees with a feminine noun; on its own, aucune idée is a common short answer.",
+     "ex": "Où est la gare ? — Désolé, je n'en ai aucune idée.",
+     "exEn": "Where's the station? — Sorry, I have no idea.",
+     "diff": "easy",
+     "blank": "aucune",
+     "alts": [
+      "aucune"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.8",
+     "fr": "il n'y a aucun problème",
+     "en": "there's no problem at all",
+     "note": "Aucun is stronger than pas de ('no ... at all') and agrees with its noun: aucun problème, aucune question.",
+     "ex": "Tu peux venir avec ton chien, il n'y a aucun problème.",
+     "exEn": "You can bring your dog, there's no problem at all.",
+     "diff": "okay",
+     "blank": "aucun",
+     "alts": [
+      "aucun"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.9",
+     "fr": "je ne bois ni thé ni café",
+     "en": "I drink neither tea nor coffee",
+     "note": "Ne... ni... ni means 'neither ... nor'; un, une, du and de la disappear after ni.",
+     "ex": "Le soir, je ne bois ni thé ni café.",
+     "exEn": "In the evening I drink neither tea nor coffee.",
+     "diff": "hard",
+     "blank": "ni thé ni café",
+     "alts": [
+      "ni thé ni café",
+      "ni thé, ni café"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.10",
+     "fr": "plus jamais",
+     "en": "never again",
+     "note": "Ne... plus jamais combines 'no longer' and 'never'. Plus jamais is the usual order; jamais plus sounds more emphatic or written.",
+     "ex": "Je ne prendrai plus jamais ce train !",
+     "exEn": "I'll never take that train again!",
+     "diff": "okay",
+     "blank": "plus jamais",
+     "alts": [
+      "plus jamais",
+      "jamais plus"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.11",
+     "fr": "je ne vois plus rien",
+     "en": "I can't see anything any more",
+     "note": "Ne... plus rien combines 'no longer' and 'nothing'.",
+     "ex": "J'ai perdu mes lunettes, je ne vois plus rien.",
+     "exEn": "I've lost my glasses, I can't see a thing any more.",
+     "diff": "okay",
+     "blank": "plus rien",
+     "alts": [
+      "plus rien"
+     ],
+     "testable": true
+    },
+    {
+     "id": "negation-beyond-pas.12",
+     "fr": "nulle part",
+     "en": "nowhere / not anywhere",
+     "note": "Ne... nulle part works like ne... personne and goes after the verb.",
+     "ex": "J'ai cherché partout, mais je ne trouve mon portable nulle part.",
+     "exEn": "I've looked everywhere, but I can't find my phone anywhere.",
+     "diff": "hard",
+     "blank": "nulle part",
+     "alts": [
+      "nulle part"
+     ],
+     "testable": true
+    }
+   ]
+  },
+  {
+   "id": "irregular-comparatives",
+   "category": "grammar",
+   "teaching": {
+    "rule": "English 'better' covers two French words. Meilleur is the adjective (the better of bon): it describes a noun and agrees like any adjective: meilleur, meilleure, meilleurs, meilleures (un meilleur prix, une meilleure idée). Mieux is the adverb (the better of bien): it describes a verb and never changes (elle chante mieux que moi, je me sens mieux). So you never say 'plus bon' or 'plus bien'. Add le, la or les for 'the best': mon meilleur ami, c'est lui qui danse le mieux. After c'est, both are used: c'est mieux means 'that's preferable, that's a better option' (c'est mieux en train), while c'est meilleur is about taste (c'est meilleur avec du sel). Spoken French also uses mieux after être for 'nicer overall' (ce quartier est mieux), but for the quality or taste of a thing, meilleur is the standard word. For 'worse', the adjective is pire or plus mauvais (both correct), the adverb is plus mal: ce film est pire, je dors plus mal.",
+    "examples": [
+     {
+      "fr": "Ce gâteau est meilleur que l'autre.",
+      "en": "This cake is better than the other one.",
+      "note": "Meilleur is an adjective describing the cake."
+     },
+     {
+      "fr": "Tu cuisines mieux que moi.",
+      "en": "You cook better than me.",
+      "note": "Mieux describes how you cook, so it is the adverb and never changes."
+     },
+     {
+      "fr": "C'est la meilleure boulangerie du quartier.",
+      "en": "It's the best bakery in the neighbourhood.",
+      "note": "La meilleure agrees with boulangerie."
+     },
+     {
+      "fr": "La situation est pire qu'hier.",
+      "en": "The situation is worse than yesterday.",
+      "note": "Pire is the adjective 'worse'."
+     }
+    ],
+    "contrast": [
+     {
+      "fr": "Ce vin est plus bon.",
+      "en": "(wrong) This wine is better.",
+      "note": "Bon has its own comparative: ce vin est meilleur."
+     },
+     {
+      "fr": "Il parle meilleur que moi.",
+      "en": "(wrong) He speaks better than me.",
+      "note": "After a verb you need the adverb: il parle mieux que moi."
+     },
+     {
+      "fr": "C'est mieux.",
+      "en": "That's better (preferable).",
+      "note": "Compare c'est meilleur, 'it tastes better'."
+     }
+    ],
+    "commonMistake": "English speakers use meilleur after verbs ('je me sens meilleur') because English says 'better' in both places; after a verb it must be mieux."
+   },
+   "probes": [
+    {
+     "id": "irregular-comparatives.p1",
+     "fr": "Il cuisine ___ que sa mère. (better)",
+     "en": "mieux",
+     "ex": "Il cuisine mieux que sa mère.",
+     "exEn": "He cooks better than his mother.",
+     "options": [
+      "meilleur",
+      "meilleure",
+      "plus bon"
+     ],
+     "ask": "Which word completes the sentence?"
+    },
+    {
+     "id": "irregular-comparatives.p2",
+     "fr": "Ces gâteaux sont ___ que ceux du supermarché. (better)",
+     "en": "meilleurs",
+     "ex": "Ces gâteaux sont meilleurs que ceux du supermarché.",
+     "exEn": "These cakes are better than the ones from the supermarket.",
+     "options": [
+      "mieux",
+      "meilleur",
+      "plus bons"
+     ],
+     "ask": "Which word completes the sentence?"
+    },
+    {
+     "id": "irregular-comparatives.p3",
+     "fr": "C'est de pire en pire.",
+     "en": "It's getting worse and worse.",
+     "ex": "Avec ces travaux, c'est de pire en pire.",
+     "exEn": "With these roadworks, it's getting worse and worse.",
+     "options": [
+      "It's getting better and better.",
+      "It's not that bad.",
+      "It's the worst one."
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "irregular-comparatives.1",
+     "fr": "meilleur que",
+     "en": "better than (describing a noun)",
+     "note": "Meilleur is the comparative of bon; never say 'plus bon'.",
+     "ex": "Ce fromage est meilleur que l'autre.",
+     "exEn": "This cheese is better than the other one.",
+     "diff": "easy",
+     "blank": "meilleur",
+     "alts": [
+      "meilleur"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.2",
+     "fr": "une meilleure idée",
+     "en": "a better idea",
+     "note": "Meilleur agrees like any adjective: meilleure for a feminine noun.",
+     "ex": "J'ai une meilleure idée : on va au cinéma !",
+     "exEn": "I've got a better idea: let's go to the cinema!",
+     "diff": "easy",
+     "blank": "meilleure",
+     "alts": [
+      "meilleure"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.3",
+     "fr": "mieux que",
+     "en": "better than (with a verb)",
+     "note": "Mieux is the comparative of bien; it describes an action and never changes.",
+     "ex": "Tu chantes mieux que moi.",
+     "exEn": "You sing better than I do.",
+     "diff": "easy",
+     "blank": "mieux",
+     "alts": [
+      "mieux"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.4",
+     "fr": "mon meilleur ami",
+     "en": "my best friend",
+     "note": "With a possessive, mon meilleur means 'my best'; there is no extra le.",
+     "ex": "Thomas est mon meilleur ami depuis l'école.",
+     "exEn": "Thomas has been my best friend since school.",
+     "diff": "easy",
+     "blank": "meilleur",
+     "alts": [
+      "meilleur"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.5",
+     "fr": "le mieux",
+     "en": "the best (with a verb)",
+     "note": "With a verb, 'the best' is le mieux, always masculine, even about a woman.",
+     "ex": "C'est Julie qui danse le mieux.",
+     "exEn": "Julie's the one who dances best.",
+     "diff": "okay",
+     "blank": "le mieux",
+     "alts": [
+      "le mieux"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.6",
+     "fr": "je me sens mieux",
+     "en": "I feel better",
+     "note": "Se sentir is a verb, so 'better' after it is mieux, not meilleur.",
+     "ex": "J'ai pris un médicament et je me sens mieux.",
+     "exEn": "I took some medicine and I feel better.",
+     "diff": "okay",
+     "blank": "mieux",
+     "alts": [
+      "mieux"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.7",
+     "fr": "c'est mieux",
+     "en": "that's better (preferable)",
+     "note": "C'est mieux says one option is preferable.",
+     "ex": "On part demain matin ? — Oui, c'est mieux.",
+     "exEn": "Shall we leave tomorrow morning? — Yes, that's better.",
+     "diff": "okay",
+     "blank": "mieux",
+     "alts": [
+      "mieux"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.8",
+     "fr": "c'est meilleur",
+     "en": "it tastes better",
+     "note": "C'est meilleur is about taste: food or drink. C'est mieux would mean 'it's a better option', not 'it tastes better'.",
+     "ex": "Avec un peu de sel, c'est meilleur.",
+     "exEn": "With a bit of salt, it tastes better.",
+     "diff": "hard",
+     "blank": "meilleur",
+     "alts": [
+      "meilleur"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.9",
+     "fr": "pire que",
+     "en": "worse than",
+     "note": "Pire is the adjective 'worse'; plus mauvais is also correct.",
+     "ex": "Ce film est encore pire que le premier.",
+     "exEn": "This film is even worse than the first one.",
+     "diff": "okay",
+     "blank": "pire",
+     "alts": [
+      "pire",
+      "plus mauvais"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.10",
+     "fr": "le pire",
+     "en": "the worst (thing)",
+     "note": "Le pire, c'est que... is a common way to start a complaint.",
+     "ex": "Le pire, c'est qu'il ne s'est pas excusé.",
+     "exEn": "The worst thing is that he didn't apologise.",
+     "diff": "okay",
+     "blank": "Le pire",
+     "alts": [
+      "Le pire"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.11",
+     "fr": "de mieux en mieux",
+     "en": "better and better",
+     "note": "De mieux en mieux describes how something is going; its opposite is de pire en pire.",
+     "ex": "Depuis son opération, mon père va de mieux en mieux.",
+     "exEn": "Since his operation, my father has been getting better and better.",
+     "diff": "okay",
+     "blank": "de mieux en mieux",
+     "alts": [
+      "de mieux en mieux"
+     ],
+     "testable": true
+    },
+    {
+     "id": "irregular-comparatives.12",
+     "fr": "plus mal",
+     "en": "worse (with a verb)",
+     "note": "The adverb 'worse' is plus mal; moins bien also works.",
+     "ex": "Je dors plus mal depuis que j'habite en ville.",
+     "exEn": "I've been sleeping worse since I moved to the city.",
+     "diff": "hard",
+     "blank": "plus mal",
+     "alts": [
+      "plus mal",
+      "moins bien"
+     ],
+     "testable": true
+    }
+   ]
+  },
+  {
+   "id": "reported-speech-present",
+   "category": "grammar",
+   "teaching": {
+    "rule": "To pass on what someone says or asks right now, use a present reporting verb (il dit que, elle demande si) and keep the tense of the original words: « Je suis fatigué » becomes il dit qu'il est fatigué. What does change is the person: je becomes il or elle, mon becomes son, tu becomes je, and so on, to fit who is speaking. Que is never left out, as English can drop 'that'. A yes/no question becomes si (s' before il): elle demande si tu viens. Est-ce que and the question form disappear: il demande où tu habites, quand tu pars. With a noun subject, French often puts the verb first after où or quand: il demande où sont les toilettes. Qu'est-ce que becomes ce que, and qu'est-ce qui becomes ce qui: il demande ce que tu veux. An order or request becomes de + infinitive: « Viens ! » gives il te dit de venir; « Ne rentre pas tard » gives il te dit de ne pas rentrer tard.",
+    "examples": [
+     {
+      "fr": "Il dit qu'il est malade.",
+      "en": "He says he's ill.",
+      "note": "« Je suis malade » : je becomes il, the tense stays the same, que is required."
+     },
+     {
+      "fr": "Elle demande si tu as faim.",
+      "en": "She's asking if you're hungry.",
+      "note": "A yes/no question becomes si + normal word order."
+     },
+     {
+      "fr": "Il demande ce que tu fais.",
+      "en": "He's asking what you're doing.",
+      "note": "Qu'est-ce que becomes ce que."
+     },
+     {
+      "fr": "Ta mère te dit de rentrer.",
+      "en": "Your mother is telling you to come home.",
+      "note": "An order becomes de + infinitive."
+     }
+    ],
+    "contrast": [
+     {
+      "fr": "Il demande qu'est-ce que tu veux.",
+      "en": "(wrong) He's asking what you want.",
+      "note": "Inside a reported question, qu'est-ce que becomes ce que: il demande ce que tu veux."
+     },
+     {
+      "fr": "Il me dit de partir.",
+      "en": "He's telling me to leave.",
+      "note": "De + infinitive: an order."
+     },
+     {
+      "fr": "Il me dit qu'il part.",
+      "en": "He's telling me he's leaving.",
+      "note": "Que + full sentence: information."
+     }
+    ],
+    "commonMistake": "English speakers drop que because English can drop 'that' ('il dit il est fatigué'), and keep the question form inside the report ('il demande où est-ce que tu habites')."
+   },
+   "probes": [
+    {
+     "id": "reported-speech-present.p1",
+     "fr": "« Est-ce que tu as faim ? » → Elle me demande ___ j'ai faim.",
+     "en": "si",
+     "ex": "Elle me demande si j'ai faim.",
+     "exEn": "She's asking me if I'm hungry.",
+     "options": [
+      "que",
+      "est-ce que",
+      "ce que"
+     ],
+     "ask": "Which word completes the reported question?"
+    },
+    {
+     "id": "reported-speech-present.p2",
+     "fr": "« Qu'est-ce que tu fais ? » → Il me demande ___ je fais.",
+     "en": "ce que",
+     "ex": "Il me demande ce que je fais.",
+     "exEn": "He's asking me what I'm doing.",
+     "options": [
+      "qu'est-ce que",
+      "que",
+      "si"
+     ],
+     "ask": "Which word completes the reported question?"
+    },
+    {
+     "id": "reported-speech-present.p3",
+     "fr": "Il te dit de rappeler.",
+     "en": "He's telling you to call back.",
+     "ex": "Ton frère a téléphoné, il te dit de rappeler.",
+     "exEn": "Your brother phoned, he's telling you to call back.",
+     "options": [
+      "He says he'll call you back.",
+      "He's telling you he called back.",
+      "He's asking if you called back."
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "reported-speech-present.1",
+     "fr": "il dit que",
+     "en": "he says (that)",
+     "note": "Que is never left out, even where English drops 'that'.",
+     "ex": "Mon frère dit que le film est très bon.",
+     "exEn": "My brother says the film is really good.",
+     "diff": "easy",
+     "blank": "dit que",
+     "alts": [
+      "dit que"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.2",
+     "fr": "elle demande si",
+     "en": "she's asking whether",
+     "note": "A yes/no question is reported with si; si becomes s' only before il and ils.",
+     "ex": "Ta mère demande si tu rentres ce soir.",
+     "exEn": "Your mother is asking whether you're coming home tonight.",
+     "diff": "easy",
+     "blank": "si",
+     "alts": [
+      "si"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.3",
+     "fr": "il demande où",
+     "en": "he's asking where",
+     "note": "Question words like où stay and est-ce que disappears. With a noun subject the verb often comes first: où sont les toilettes.",
+     "ex": "Le client demande où sont les toilettes.",
+     "exEn": "The customer is asking where the toilets are.",
+     "diff": "easy",
+     "blank": "où",
+     "alts": [
+      "où"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.4",
+     "fr": "elle demande quand",
+     "en": "she's asking when",
+     "note": "Quand stays and the sentence goes back to normal word order.",
+     "ex": "Ma grand-mère demande quand tu viens la voir.",
+     "exEn": "My grandmother is asking when you're coming to see her.",
+     "diff": "okay",
+     "blank": "quand",
+     "alts": [
+      "quand"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.5",
+     "fr": "il demande ce que",
+     "en": "he's asking what",
+     "note": "Qu'est-ce que becomes ce que in a reported question.",
+     "ex": "Le serveur demande ce que vous voulez boire.",
+     "exEn": "The waiter is asking what you'd like to drink.",
+     "diff": "okay",
+     "blank": "ce que",
+     "alts": [
+      "ce que"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.6",
+     "fr": "il demande ce qui se passe",
+     "en": "he's asking what's going on",
+     "note": "Qu'est-ce qui becomes ce qui when the 'what' is the subject.",
+     "ex": "Le voisin demande ce qui se passe.",
+     "exEn": "The neighbour is asking what's happening.",
+     "diff": "hard",
+     "blank": "ce qui",
+     "alts": [
+      "ce qui"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.7",
+     "fr": "il te dit de venir",
+     "en": "he's telling you to come",
+     "note": "An order is reported with de + infinitive.",
+     "ex": "Le chef te dit de venir dans son bureau.",
+     "exEn": "The boss is telling you to come to his office.",
+     "diff": "okay",
+     "blank": "de",
+     "alts": [
+      "de"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.8",
+     "fr": "elle me demande de",
+     "en": "she's asking me to",
+     "note": "Demander à quelqu'un de + infinitive reports a request; the person goes in as me, te, lui...",
+     "ex": "Ma voisine me demande de garder son chat ce week-end.",
+     "exEn": "My neighbour is asking me to look after her cat this weekend.",
+     "diff": "okay",
+     "blank": "de",
+     "alts": [
+      "de"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.9",
+     "fr": "il dit qu'il est fatigué",
+     "en": "he says he's tired",
+     "note": "« Je suis fatigué » : je becomes il, and que becomes qu' before il.",
+     "ex": "Marc ne vient pas, il dit qu'il est fatigué.",
+     "exEn": "Marc isn't coming, he says he's tired.",
+     "diff": "easy",
+     "blank": "qu'il",
+     "alts": [
+      "qu'il"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.10",
+     "fr": "elle dit que sa voiture est en panne",
+     "en": "she says her car has broken down",
+     "note": "« Ma voiture » becomes sa voiture: the possessive follows the new speaker.",
+     "ex": "Julie ne peut pas venir, elle dit que sa voiture est en panne.",
+     "exEn": "Julie can't come, she says her car has broken down.",
+     "diff": "okay",
+     "blank": "sa",
+     "alts": [
+      "sa"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.11",
+     "fr": "il me demande si je peux l'aider",
+     "en": "he's asking me if I can help him",
+     "note": "« Tu peux m'aider ? » : tu becomes je and m' becomes l'.",
+     "ex": "Mon collègue me demande si je peux l'aider.",
+     "exEn": "My colleague is asking me if I can help him.",
+     "diff": "hard",
+     "blank": "l'aider",
+     "alts": [
+      "l'aider"
+     ],
+     "testable": true
+    },
+    {
+     "id": "reported-speech-present.12",
+     "fr": "il dit de ne pas",
+     "en": "he says not to",
+     "note": "A negative order becomes de ne pas + infinitive, with ne pas together.",
+     "ex": "Le médecin dit de ne pas manger trop de sel.",
+     "exEn": "The doctor says not to eat too much salt.",
+     "diff": "hard",
+     "blank": "de ne pas",
+     "alts": [
+      "de ne pas"
+     ],
+     "testable": true
+    }
+   ]
+  }
+ ]
+}

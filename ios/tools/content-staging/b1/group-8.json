@@ -1,0 +1,1021 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "work-and-study-vocab",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Talk about your job with a small set of everyday words: you work dans une entreprise (or chez + its name: chez Renault), with des collègues, for un chef, and you earn un salaire. Une réunion is a meeting, un stage an internship, and être au chômage means having no job; an employer embauche (hires) and you can démissionner (resign). For studies, faire des études means being at university, and un diplôme is any qualification. Watch the exam verbs: passer un examen is only to take it; to pass is réussir, and to fail is rater (informal) or échouer à.",
+        "examples": [
+          {
+            "fr": "Je travaille dans une petite entreprise depuis trois ans.",
+            "en": "I've been working for a small company for three years.",
+            "note": "dans une entreprise for the workplace; depuis + present for something still going on."
+          },
+          {
+            "fr": "Je suis en réunion jusqu'à midi.",
+            "en": "I'm in a meeting until noon.",
+            "note": "être en réunion, with no article, is the fixed way to say 'in a meeting'."
+          },
+          {
+            "fr": "Elle a fait ses études à Toulouse.",
+            "en": "She went to university in Toulouse.",
+            "note": "faire ses études means doing your higher education somewhere."
+          },
+          {
+            "fr": "Il a trouvé du travail après son stage.",
+            "en": "He found a job after his internship.",
+            "note": "du travail is 'some work', the usual way to say 'a job' after trouver or chercher."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "J'ai passé mon examen.",
+            "en": "I took my exam (result not known).",
+            "note": "passer is only 'to take'; if you passed, say J'ai réussi mon examen."
+          },
+          {
+            "fr": "J'ai réussi mon examen.",
+            "en": "I passed my exam.",
+            "note": "réussir is the verb for passing; for failing, say rater (informal) or échouer à."
+          },
+          {
+            "fr": "Je fais un stage.",
+            "en": "I'm doing an internship.",
+            "note": "un stage is a work placement or a training course; a theatre stage is une scène."
+          }
+        ],
+        "commonMistake": "English speakers say 'j'ai passé mon examen' to mean they passed it, but passer un examen only means taking it; passing is j'ai réussi mon examen."
+      },
+      "probes": [
+        {
+          "id": "work-and-study-vocab.p1",
+          "fr": "Je suis en réunion.",
+          "en": "I'm in a meeting.",
+          "ex": "Je ne peux pas parler, je suis en réunion.",
+          "exEn": "I can't talk, I'm in a meeting.",
+          "options": [
+            "I'm on holiday.",
+            "I'm at lunch.",
+            "I'm on my way."
+          ]
+        },
+        {
+          "id": "work-and-study-vocab.p2",
+          "fr": "Il a démissionné.",
+          "en": "He resigned.",
+          "ex": "Il a démissionné après deux ans dans l'entreprise.",
+          "exEn": "He resigned after two years at the company.",
+          "options": [
+            "He was promoted.",
+            "He was dismissed.",
+            "He retired."
+          ]
+        },
+        {
+          "id": "work-and-study-vocab.p3",
+          "fr": "J'ai réussi mon examen.",
+          "en": "I passed my exam.",
+          "ex": "Bonne nouvelle : j'ai réussi mon examen !",
+          "exEn": "Good news: I passed my exam!",
+          "options": [
+            "I failed my exam.",
+            "I sat my exam.",
+            "I revised for my exam."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "work-and-study-vocab.1",
+          "fr": "le collègue",
+          "en": "colleague",
+          "note": "Same form for a man or a woman: un collègue, une collègue; only the article changes.",
+          "ex": "Je déjeune souvent avec mes collègues.",
+          "exEn": "I often have lunch with my colleagues.",
+          "diff": "easy",
+          "blank": "collègues",
+          "alts": [
+            "collègues"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.2",
+          "fr": "la réunion",
+          "en": "meeting",
+          "note": "Feminine; être en réunion means to be in a meeting.",
+          "ex": "J'ai une réunion importante à dix heures.",
+          "exEn": "I have an important meeting at ten.",
+          "diff": "easy",
+          "blank": "réunion",
+          "alts": [
+            "réunion"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.3",
+          "fr": "le salaire",
+          "en": "salary (pay)",
+          "note": "Masculine, even though it ends in -e; it is the money you earn each month.",
+          "ex": "Son salaire n'est pas très élevé.",
+          "exEn": "His pay isn't very high.",
+          "diff": "okay",
+          "blank": "salaire",
+          "alts": [
+            "salaire"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.4",
+          "fr": "l'entreprise",
+          "en": "company (firm)",
+          "note": "Feminine (une entreprise); you work dans une entreprise, or chez + its name: chez Renault.",
+          "ex": "Elle travaille dans une grande entreprise.",
+          "exEn": "She works for a big company.",
+          "diff": "easy",
+          "blank": "entreprise",
+          "alts": [
+            "entreprise",
+            "société",
+            "boîte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.5",
+          "fr": "le chef",
+          "en": "manager (boss at work)",
+          "note": "At work le chef is your manager, not only a cook; it is the everyday word for the person you report to.",
+          "ex": "Mon chef m'a demandé de rester plus tard.",
+          "exEn": "My manager asked me to stay later.",
+          "diff": "easy",
+          "blank": "chef",
+          "alts": [
+            "chef",
+            "patron",
+            "responsable"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.6",
+          "fr": "le stage",
+          "en": "internship (work placement)",
+          "note": "Masculine; a false friend: un stage is a work placement or training course, never a theatre stage.",
+          "ex": "J'ai fait un stage de trois mois à Paris.",
+          "exEn": "I did a three-month internship in Paris.",
+          "diff": "okay",
+          "blank": "stage",
+          "alts": [
+            "stage"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.7",
+          "fr": "être au chômage",
+          "en": "to be unemployed",
+          "note": "Le chômage is unemployment; être au chômage is the everyday way to say you have no job.",
+          "ex": "Mon frère est au chômage depuis un an.",
+          "exEn": "My brother has been unemployed for a year.",
+          "diff": "okay",
+          "blank": "chômage",
+          "alts": [
+            "chômage"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.8",
+          "fr": "embaucher",
+          "en": "to hire (take on)",
+          "note": "Regular -er verb; the opposite is licencier (to dismiss), and recruter is a more formal synonym.",
+          "ex": "L'entreprise a embauché dix personnes cette année.",
+          "exEn": "The company took on ten people this year.",
+          "diff": "hard",
+          "blank": "embauché",
+          "alts": [
+            "embauché",
+            "recruté",
+            "engagé"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.9",
+          "fr": "démissionner",
+          "en": "to resign (quit a job)",
+          "note": "Regular -er verb with a double s and a double n; it takes avoir: j'ai démissionné.",
+          "ex": "Elle a démissionné le mois dernier.",
+          "exEn": "She resigned last month.",
+          "diff": "hard",
+          "blank": "démissionné",
+          "alts": [
+            "démissionné"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.10",
+          "fr": "faire des études",
+          "en": "to study (at university)",
+          "note": "Faire des études means being a student in higher education; étudier is the general verb 'to study', and revising for an exam is réviser.",
+          "ex": "Il fait des études de droit à Lyon.",
+          "exEn": "He's studying law at university in Lyon.",
+          "diff": "okay",
+          "blank": "études",
+          "alts": [
+            "études"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.11",
+          "fr": "le diplôme",
+          "en": "degree (qualification)",
+          "note": "Masculine, with a circumflex; it covers any qualification, from a school certificate to a university degree.",
+          "ex": "Elle a eu son diplôme en juin.",
+          "exEn": "She got her degree in June.",
+          "diff": "okay",
+          "blank": "diplôme",
+          "alts": [
+            "diplôme"
+          ],
+          "testable": true
+        },
+        {
+          "id": "work-and-study-vocab.12",
+          "fr": "passer un examen",
+          "en": "to take (sit) an exam",
+          "note": "A false friend: passer un examen only means taking it; to pass it is réussir un examen, and to fail it is rater un examen.",
+          "ex": "Je passe un examen demain matin.",
+          "exEn": "I'm sitting an exam tomorrow morning.",
+          "diff": "hard",
+          "blank": "passe",
+          "alts": [
+            "passe"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "technology-internet-vocab",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "The everyday tech words are mostly short nouns: le portable (your mobile), l'ordinateur (often l'ordi), un mail, le site, le lien, le fichier, le mot de passe and le compte. Things done on the internet are en ligne (acheter en ligne, to buy online), and the verb for downloading a file or an app is télécharger. Instructions on screens and in messages use the imperative: cliquez sur le lien, entrez votre mot de passe, envoie-moi le fichier. Careful: un portable on its own almost always means a phone; a laptop is un ordinateur portable.",
+        "examples": [
+          {
+            "fr": "Envoie-moi le fichier par mail.",
+            "en": "Send me the file by email.",
+            "note": "Imperative + moi; par mail is the usual way to say 'by email'."
+          },
+          {
+            "fr": "Cliquez sur le lien pour vous connecter.",
+            "en": "Click on the link to log in.",
+            "note": "cliquer takes sur; se connecter is to log in."
+          },
+          {
+            "fr": "Tu peux m'envoyer le lien du site ?",
+            "en": "Can you send me the link to the website?",
+            "note": "le lien du site: de + le becomes du."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "mon portable",
+            "en": "my mobile phone",
+            "note": "On its own, le portable is the phone in your pocket."
+          },
+          {
+            "fr": "mon ordinateur portable",
+            "en": "my laptop",
+            "note": "Add ordinateur when you mean the computer; many people also just say mon ordi."
+          }
+        ],
+        "commonMistake": "English speakers reach for 'mobile' or 'cellulaire'; mobile exists (un numéro de mobile) and cellulaire is used in Quebec, but in France the everyday word is mon portable, and a laptop is un ordinateur portable."
+      },
+      "probes": [
+        {
+          "id": "technology-internet-vocab.p1",
+          "fr": "J'ai oublié mon mot de passe.",
+          "en": "I've forgotten my password.",
+          "ex": "Je ne peux pas me connecter, j'ai oublié mon mot de passe.",
+          "exEn": "I can't log in, I've forgotten my password.",
+          "options": [
+            "I've changed my password.",
+            "I've lost my phone.",
+            "I've deleted my account."
+          ]
+        },
+        {
+          "id": "technology-internet-vocab.p2",
+          "fr": "Clique sur le lien.",
+          "en": "Click on the link.",
+          "ex": "Pour t'inscrire, clique sur le lien.",
+          "exEn": "To sign up, click on the link.",
+          "options": [
+            "Send the file.",
+            "Open the email.",
+            "Download the app."
+          ]
+        },
+        {
+          "id": "technology-internet-vocab.p3",
+          "fr": "Je n'ai plus de batterie.",
+          "en": "My battery is dead.",
+          "ex": "Je n'ai plus de batterie, je te rappelle plus tard.",
+          "exEn": "My battery's dead, I'll call you back later.",
+          "options": [
+            "I have no signal.",
+            "My screen is broken.",
+            "I've run out of credit."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "technology-internet-vocab.1",
+          "fr": "le portable",
+          "en": "mobile phone",
+          "note": "Short for le téléphone portable; on its own, un portable almost always means a phone, and a laptop is un ordinateur portable.",
+          "ex": "J'ai oublié mon portable à la maison.",
+          "exEn": "I've left my mobile phone at home.",
+          "diff": "easy",
+          "blank": "portable",
+          "alts": [
+            "portable",
+            "téléphone",
+            "mobile"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.2",
+          "fr": "l'ordinateur",
+          "en": "computer",
+          "note": "Masculine (un ordinateur); people often shorten it to l'ordi.",
+          "ex": "Mon ordinateur est trop lent.",
+          "exEn": "My computer is too slow.",
+          "diff": "easy",
+          "blank": "ordinateur",
+          "alts": [
+            "ordinateur",
+            "ordi"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.3",
+          "fr": "le mot de passe",
+          "en": "password",
+          "note": "Literally 'word for passing'; masculine, because of mot.",
+          "ex": "Ne donne jamais ton mot de passe à personne.",
+          "exEn": "Never give your password to anyone.",
+          "diff": "okay",
+          "blank": "mot de passe",
+          "alts": [
+            "mot de passe"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.4",
+          "fr": "le site",
+          "en": "website",
+          "note": "Le site or le site internet; masculine, and you find things sur le site.",
+          "ex": "Regarde les horaires sur leur site.",
+          "exEn": "Look at the times on their website.",
+          "diff": "easy",
+          "blank": "site",
+          "alts": [
+            "site"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.5",
+          "fr": "le lien",
+          "en": "link",
+          "note": "Masculine; cliquer sur un lien is to click on a link.",
+          "ex": "Je t'envoie le lien par texto.",
+          "exEn": "I'll send you the link by text.",
+          "diff": "okay",
+          "blank": "lien",
+          "alts": [
+            "lien"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.6",
+          "fr": "le mail",
+          "en": "email",
+          "note": "The everyday word in France is un mail (or un e-mail); le courriel is the official word, used more in Quebec.",
+          "ex": "Je t'envoie un mail ce soir.",
+          "exEn": "I'll send you an email tonight.",
+          "diff": "easy",
+          "blank": "mail",
+          "alts": [
+            "mail",
+            "e-mail",
+            "courriel"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.7",
+          "fr": "le fichier",
+          "en": "file (on a computer)",
+          "note": "Masculine; un fichier is a computer file, while a folder (or a paper file) is un dossier.",
+          "ex": "Je t'ai envoyé le fichier hier.",
+          "exEn": "I sent you the file yesterday.",
+          "diff": "okay",
+          "blank": "fichier",
+          "alts": [
+            "fichier"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.8",
+          "fr": "télécharger",
+          "en": "to download",
+          "note": "Regular -er verb; it mostly means to download, and uploading is usually mettre en ligne or envoyer.",
+          "ex": "Tu peux télécharger le billet sur ton portable.",
+          "exEn": "You can download the ticket onto your phone.",
+          "diff": "okay",
+          "blank": "télécharger",
+          "alts": [
+            "télécharger"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.9",
+          "fr": "en ligne",
+          "en": "online",
+          "note": "Used for things you do on the internet: acheter en ligne, payer en ligne.",
+          "ex": "J'ai acheté mes billets en ligne.",
+          "exEn": "I bought my tickets online.",
+          "diff": "easy",
+          "blank": "en ligne",
+          "alts": [
+            "en ligne",
+            "sur Internet"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.10",
+          "fr": "le compte",
+          "en": "account (online)",
+          "note": "Masculine; créer un compte is to sign up, and se connecter à son compte is to log in.",
+          "ex": "Créez un compte avec votre adresse mail.",
+          "exEn": "Create an account with your email address.",
+          "diff": "okay",
+          "blank": "compte",
+          "alts": [
+            "compte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.11",
+          "fr": "recharger",
+          "en": "to charge (a battery)",
+          "note": "Regular -er verb used for phones and batteries; many people simply say charger.",
+          "ex": "Je dois recharger mon portable avant de partir.",
+          "exEn": "I need to charge my phone before I leave.",
+          "diff": "okay",
+          "blank": "recharger",
+          "alts": [
+            "recharger",
+            "charger"
+          ],
+          "testable": true
+        },
+        {
+          "id": "technology-internet-vocab.12",
+          "fr": "les réseaux sociaux",
+          "en": "social media",
+          "note": "Masculine plural; un réseau, des réseaux (-eau takes -x in the plural).",
+          "ex": "Elle passe trop de temps sur les réseaux sociaux.",
+          "exEn": "She spends too much time on social media.",
+          "diff": "hard",
+          "blank": "réseaux sociaux",
+          "alts": [
+            "réseaux sociaux"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "housing-vocab",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Renting a flat: the verb is louer (to rent, and also to let), so à louer on a sign means 'to let'. You rent un appartement or un studio from le propriétaire (the landlord), and you are le locataire (the tenant). Each month you pay le loyer (the rent), often plus les charges (service charges for the building, such as cleaning and often water; charges comprises means they are included, but your own electricity and internet usually are not), and you pay la caution (the deposit) when you move in. Moving house is always déménager; bouger means to move about. Problems are usually une fuite (a leak), something en panne (out of order) or something that ne marche pas.",
+        "examples": [
+          {
+            "fr": "Je cherche un studio à louer dans le centre.",
+            "en": "I'm looking for a studio flat to rent in the centre.",
+            "note": "à louer = 'to rent' or 'to let'; un studio is a one-room flat."
+          },
+          {
+            "fr": "Nous avons déménagé en septembre.",
+            "en": "We moved house in September.",
+            "note": "déménager takes avoir in the passé composé."
+          },
+          {
+            "fr": "Il y a une fuite sous l'évier, j'ai appelé le propriétaire.",
+            "en": "There's a leak under the sink, I've called the landlord.",
+            "note": "The everyday way to report a problem: il y a + the problem."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "On bouge samedi.",
+            "en": "(wrong) We're moving house on Saturday.",
+            "note": "bouger is to move about (and, informally, on bouge ? means 'shall we go?'); changing home is On déménage samedi."
+          },
+          {
+            "fr": "J'habite au premier étage.",
+            "en": "I live on the first floor (one floor up).",
+            "note": "The ground floor is le rez-de-chaussée, so le premier étage is one floor above it, as in British English."
+          }
+        ],
+        "commonMistake": "English speakers translate 'move house' with bouger; bouger means to move about (or, informally, to head off), and changing home is always déménager."
+      },
+      "probes": [
+        {
+          "id": "housing-vocab.p1",
+          "fr": "C'est charges comprises ?",
+          "en": "Are service charges included?",
+          "ex": "Le loyer est de 600 euros : c'est charges comprises ?",
+          "exEn": "The rent is 600 euros: are service charges included?",
+          "options": [
+            "Is the flat furnished?",
+            "Is there a deposit?",
+            "Is the rent paid monthly?"
+          ]
+        },
+        {
+          "id": "housing-vocab.p2",
+          "fr": "un appartement meublé",
+          "en": "a furnished flat",
+          "ex": "Je cherche un appartement meublé pour six mois.",
+          "exEn": "I'm looking for a furnished flat for six months.",
+          "options": [
+            "an unfurnished flat",
+            "a flat with a lift",
+            "a shared flat"
+          ]
+        },
+        {
+          "id": "housing-vocab.p3",
+          "fr": "Le chauffage ne marche pas.",
+          "en": "The heating isn't working.",
+          "ex": "Il fait très froid chez moi, le chauffage ne marche pas.",
+          "exEn": "It's very cold at my place, the heating isn't working.",
+          "options": [
+            "The lift is out of order.",
+            "The hot water isn't working.",
+            "The heating is too high."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "housing-vocab.1",
+          "fr": "le loyer",
+          "en": "rent (the monthly payment)",
+          "note": "Masculine; payer le loyer is to pay the rent.",
+          "ex": "Le loyer est de 750 euros par mois.",
+          "exEn": "The rent is 750 euros a month.",
+          "diff": "easy",
+          "blank": "loyer",
+          "alts": [
+            "loyer"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.2",
+          "fr": "louer",
+          "en": "to rent (or to let)",
+          "note": "Works both ways: the tenant loue a flat and the owner loue it out; à louer on a sign means 'to let'.",
+          "ex": "Nous louons un appartement près de la gare.",
+          "exEn": "We rent a flat near the station.",
+          "diff": "okay",
+          "blank": "louons",
+          "alts": [
+            "louons"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.3",
+          "fr": "le propriétaire",
+          "en": "landlord (owner)",
+          "note": "The person who owns and lets the flat; a landlady is la propriétaire, and people often say le proprio.",
+          "ex": "Le propriétaire habite juste au-dessus de chez nous.",
+          "exEn": "The landlord lives just above us.",
+          "diff": "okay",
+          "blank": "propriétaire",
+          "alts": [
+            "propriétaire",
+            "proprio"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.4",
+          "fr": "le locataire",
+          "en": "tenant",
+          "note": "The person who rents; the same form for a man or a woman (un or une locataire).",
+          "ex": "Les anciens locataires ont laissé l'appartement très sale.",
+          "exEn": "The previous tenants left the flat very dirty.",
+          "diff": "hard",
+          "blank": "locataires",
+          "alts": [
+            "locataires"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.5",
+          "fr": "déménager",
+          "en": "to move (house)",
+          "note": "The verb for changing home; bouger only means to move about, not to move house.",
+          "ex": "On déménage le mois prochain.",
+          "exEn": "We're moving house next month.",
+          "diff": "okay",
+          "blank": "déménage",
+          "alts": [
+            "déménage"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.6",
+          "fr": "l'immeuble",
+          "en": "block of flats (building)",
+          "note": "Masculine (un immeuble); a building with several flats, as opposed to une maison.",
+          "ex": "J'habite dans un vieil immeuble sans ascenseur.",
+          "exEn": "I live in an old block of flats with no lift.",
+          "diff": "okay",
+          "blank": "immeuble",
+          "alts": [
+            "immeuble"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.7",
+          "fr": "les charges",
+          "en": "service charges (for the building)",
+          "note": "Shared building costs such as cleaning, the lift and often water, added to the rent; charges comprises means they are included, but your own electricity and internet usually are not.",
+          "ex": "Le loyer fait 700 euros, charges comprises.",
+          "exEn": "The rent is 700 euros, including the building's service costs.",
+          "diff": "hard",
+          "blank": "charges",
+          "alts": [
+            "charges"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.8",
+          "fr": "la caution",
+          "en": "deposit (on a flat)",
+          "note": "Money you pay when you move in and get back when you leave; the official term is le dépôt de garantie (masculine).",
+          "ex": "La caution est d'un mois de loyer.",
+          "exEn": "The deposit is one month's rent.",
+          "diff": "hard",
+          "blank": "caution",
+          "alts": [
+            "caution"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.9",
+          "fr": "le chauffage",
+          "en": "heating",
+          "note": "Masculine; allumer le chauffage is to put the heating on, and baisser le chauffage is to turn it down.",
+          "ex": "On a allumé le chauffage hier soir.",
+          "exEn": "We put the heating on last night.",
+          "diff": "okay",
+          "blank": "chauffage",
+          "alts": [
+            "chauffage"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.10",
+          "fr": "la fuite",
+          "en": "leak",
+          "note": "Feminine; une fuite d'eau is a water leak, the classic problem to report to the landlord.",
+          "ex": "Il y a une fuite d'eau dans la salle de bains.",
+          "exEn": "There's a water leak in the bathroom.",
+          "diff": "okay",
+          "blank": "fuite",
+          "alts": [
+            "fuite"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.11",
+          "fr": "en panne",
+          "en": "out of order (broken down)",
+          "note": "Used for machines and equipment: the lift, the boiler, a car; être en panne is to have broken down.",
+          "ex": "L'ascenseur est en panne depuis lundi.",
+          "exEn": "The lift has been out of order since Monday.",
+          "diff": "easy",
+          "blank": "en panne",
+          "alts": [
+            "en panne",
+            "hors service",
+            "cassé"
+          ],
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.12",
+          "fr": "la colocation",
+          "en": "flatshare",
+          "note": "Feminine, often shortened to la coloc; vivre en colocation is to share a flat, and your flatmate is un or une colocataire.",
+          "ex": "Je vis en colocation avec deux amis.",
+          "exEn": "I share a flat with two friends.",
+          "diff": "okay",
+          "blank": "colocation",
+          "alts": [
+            "colocation",
+            "coloc"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "everyday-admin-vocab",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "At the bank, the key phrases are ouvrir un compte (open an account), retirer de l'argent (withdraw money) and faire un virement (make a transfer). At the post office you can envoyer un colis (send a parcel), buy des timbres (stamps) and send important letters en recommandé so someone signs for them. For appointments, the verbs are prendre (make), annuler (cancel) and décaler (move): prendre rendez-vous. On forms, the verbs are remplir (fill in) and signer (sign), names go en majuscules (in capitals), and offices often ask for une pièce d'identité and un justificatif de domicile (proof of address).",
+        "examples": [
+          {
+            "fr": "Je voudrais envoyer ce colis en recommandé.",
+            "en": "I'd like to send this parcel by registered post.",
+            "note": "je voudrais is the polite way to ask at a counter."
+          },
+          {
+            "fr": "Remplissez le formulaire et signez en bas.",
+            "en": "Fill in the form and sign at the bottom.",
+            "note": "Two vous imperatives, the usual style of instructions on forms."
+          },
+          {
+            "fr": "Vous avez une pièce d'identité, s'il vous plaît ?",
+            "en": "Do you have some ID, please?",
+            "note": "The question you hear at the bank and the post office."
+          },
+          {
+            "fr": "Je voudrais décaler mon rendez-vous à mardi.",
+            "en": "I'd like to move my appointment to Tuesday.",
+            "note": "décaler is to move to another time; reporter is also used."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "J'ai fait un rendez-vous.",
+            "en": "(wrong) I made an appointment.",
+            "note": "An appointment is taken, not made: J'ai pris rendez-vous."
+          },
+          {
+            "fr": "Je voudrais retirer de l'argent.",
+            "en": "I'd like to withdraw some money.",
+            "note": "The opposite, putting money in, is déposer de l'argent."
+          }
+        ],
+        "commonMistake": "English speakers ask for 'mon ID' or 'une identification'; the word you hear and need is une pièce d'identité, which covers an ID card or a passport."
+      },
+      "probes": [
+        {
+          "id": "everyday-admin-vocab.p1",
+          "fr": "Quels sont vos horaires d'ouverture ?",
+          "en": "What are your opening hours?",
+          "ex": "Bonjour, quels sont vos horaires d'ouverture le samedi ?",
+          "exEn": "Hello, what are your opening hours on Saturdays?",
+          "options": [
+            "How much does it cost?",
+            "Do I need an appointment?",
+            "Where do I sign?"
+          ]
+        },
+        {
+          "id": "everyday-admin-vocab.p2",
+          "fr": "Est-ce que je peux décaler mon rendez-vous ?",
+          "en": "Can I move my appointment?",
+          "ex": "Je suis malade : est-ce que je peux décaler mon rendez-vous à vendredi ?",
+          "exEn": "I'm ill: can I move my appointment to Friday?",
+          "options": [
+            "Can I cancel my appointment?",
+            "Can I confirm my appointment?",
+            "Can I make an appointment?"
+          ]
+        },
+        {
+          "id": "everyday-admin-vocab.p3",
+          "fr": "en majuscules",
+          "en": "in capital letters",
+          "ex": "Écrivez votre nom en majuscules.",
+          "exEn": "Write your name in capital letters.",
+          "options": [
+            "in black ink",
+            "in small letters",
+            "in your own handwriting"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "everyday-admin-vocab.1",
+          "fr": "le compte en banque",
+          "en": "bank account",
+          "note": "Masculine; ouvrir un compte is to open an account, and the formal term is le compte bancaire.",
+          "ex": "Je voudrais ouvrir un compte en banque.",
+          "exEn": "I'd like to open a bank account.",
+          "diff": "easy",
+          "blank": "compte",
+          "alts": [
+            "compte"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.2",
+          "fr": "retirer",
+          "en": "to withdraw (money)",
+          "note": "retirer de l'argent is to take money out, at the counter or at the cash machine; the opposite is déposer. You also retirer (collect) a parcel or tickets.",
+          "ex": "Je dois retirer de l'argent au distributeur.",
+          "exEn": "I need to withdraw some money at the cash machine.",
+          "diff": "okay",
+          "blank": "retirer",
+          "alts": [
+            "retirer",
+            "prendre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.3",
+          "fr": "le virement",
+          "en": "bank transfer",
+          "note": "Masculine; faire un virement is to transfer money from your account to another account.",
+          "ex": "Je t'ai envoyé l'argent par virement ce matin.",
+          "exEn": "I sent you the money by bank transfer this morning.",
+          "diff": "hard",
+          "blank": "virement",
+          "alts": [
+            "virement"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.4",
+          "fr": "le colis",
+          "en": "parcel",
+          "note": "Masculine, the same in the plural (des colis); you envoyer or recevoir un colis at the post office.",
+          "ex": "J'ai reçu un colis ce matin.",
+          "exEn": "I got a parcel this morning.",
+          "diff": "okay",
+          "blank": "colis",
+          "alts": [
+            "colis",
+            "paquet"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.5",
+          "fr": "le timbre",
+          "en": "stamp",
+          "note": "Masculine; un carnet de timbres is a book of stamps.",
+          "ex": "Je voudrais un carnet de timbres, s'il vous plaît.",
+          "exEn": "I'd like a book of stamps, please.",
+          "diff": "easy",
+          "blank": "timbres",
+          "alts": [
+            "timbres"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.6",
+          "fr": "en recommandé",
+          "en": "by registered post",
+          "note": "Sending a letter en recommandé means someone has to sign for it, so you have proof it arrived.",
+          "ex": "Envoyez la lettre en recommandé, c'est plus sûr.",
+          "exEn": "Send the letter by registered post, it's safer.",
+          "diff": "hard",
+          "blank": "en recommandé",
+          "alts": [
+            "en recommandé"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.7",
+          "fr": "le formulaire",
+          "en": "form (to fill in)",
+          "note": "Masculine; the official document you fill in, on paper or online.",
+          "ex": "Il manque une signature sur votre formulaire.",
+          "exEn": "Your form is missing a signature.",
+          "diff": "okay",
+          "blank": "formulaire",
+          "alts": [
+            "formulaire"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.8",
+          "fr": "remplir",
+          "en": "to fill in (a form)",
+          "note": "Regular -ir verb like finir (j'ai rempli); remplir un formulaire is to fill in a form, and websites often say compléter.",
+          "ex": "J'ai déjà rempli le formulaire en ligne.",
+          "exEn": "I've already filled in the form online.",
+          "diff": "okay",
+          "blank": "rempli",
+          "alts": [
+            "rempli",
+            "complété"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.9",
+          "fr": "signer",
+          "en": "to sign",
+          "note": "Regular -er verb; the noun is la signature, spelled as in English but pronounced the French way.",
+          "ex": "Vous pouvez signer ici, s'il vous plaît ?",
+          "exEn": "Could you sign here, please?",
+          "diff": "easy",
+          "blank": "signer",
+          "alts": [
+            "signer"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.10",
+          "fr": "la pièce d'identité",
+          "en": "ID (identity document)",
+          "note": "Any official ID: une carte d'identité or un passeport; you are often asked for une pièce d'identité.",
+          "ex": "Il faut une pièce d'identité pour récupérer le colis.",
+          "exEn": "You need some ID to collect the parcel.",
+          "diff": "okay",
+          "blank": "pièce d'identité",
+          "alts": [
+            "pièce d'identité",
+            "carte d'identité"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.11",
+          "fr": "le justificatif de domicile",
+          "en": "proof of address",
+          "note": "A recent bill or rent receipt showing where you live, asked for by banks and offices in France; people don't say preuve d'adresse.",
+          "ex": "Pour ouvrir un compte, il faut un justificatif de domicile.",
+          "exEn": "To open an account, you need proof of address.",
+          "diff": "hard",
+          "blank": "justificatif de domicile",
+          "alts": [
+            "justificatif de domicile"
+          ],
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.12",
+          "fr": "annuler",
+          "en": "to cancel",
+          "note": "Regular -er verb with a double n; it works for appointments, bookings and orders.",
+          "ex": "Je dois annuler mon rendez-vous chez le dentiste.",
+          "exEn": "I have to cancel my appointment at the dentist's.",
+          "diff": "easy",
+          "blank": "annuler",
+          "alts": [
+            "annuler"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

@@ -27,6 +27,11 @@ are authored, with 998 items. After it: 234 concepts (53 new, 17 moved to anothe
 Authored content is unchanged at 82 concepts and 998 items, because moving a concept changes
 its band, not its content.
 
+**Update (B1/A1 content merge, December 2026).** The staged B1 groups and the three new A1
+pronunciation concepts (`ios/tools/content-staging/b1/`) are now merged: 117 concepts are
+authored, with 1,426 items (A1 48 / 588, A2 32 / 385, B1 37 / 453). The table and total
+below carry these counts; the gap analysis in sections 2 and 3 predates the merge.
+
 **Sources and judgement.** Can-do statements paraphrase the CEFR Companion Volume (section
 11). Placement and new-concept decisions rest on three things: counts from the content
 files, the CEFR scales, and my general knowledge of French-as-a-foreign-language syllabi.
@@ -44,16 +49,16 @@ checked against the Beacco référentiels yet (D13).
 | **Moved in / out (D2)** | +10 | +4 / −10 | −4 | +2 | −3 | +1 |
 | **New concepts (D1, D3, D9)** | 7 | 7 | 10 | 7 | 6 | 16 |
 | **Counted for level-up** (excluding pronunciation, D8) | 43 | 37 | 45 | 43 | 32 | 15 |
-| **Authored (full v2 content)** | 45 | 32 | **5** | **0** | **0** | **0** |
-| **Authored items** | 551 | 385 | 62 | 0 | 0 | 0 |
+| **Authored (full v2 content)** | 48 | 32 | 37 | **0** | **0** | **0** |
+| **Authored items** | 588 | 385 | 453 | 0 | 0 | 0 |
 | **Unauthored phrasing/register concepts (need schema extension)** | 4 | 6 | 10 | 14 | 15 | 10 |
 | **Measured French vocabulary, X-Lex, of the top 5,000 lemmas** (Milton & Alexiou 2009) | ~1,160 | ~1,650 | ~2,420 | ~2,630 | ~3,210 | ~3,525 |
 | **Okiri receptive target, cumulative lemmas** (D5; the C2 figure is a new proposal) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** (standard European French only, D12) | Learner-directed, very slow, with visuals, French and English subtitles | Slow and clear, images help, French subtitles | Standard speech at moderate speed on familiar topics | Normal speed: news, most films | Fast, overlapping, familiar speech and slang | Anything in the standard variety: dense debate, literary readings, wordplay-heavy comedy |
 | **Proving content on the feed path** (Say-it lines, scene prompts and recall quick checks tagged to a concept) | 0 | 0 | 0 | 0 | 0 | 0 |
 
-**Total:** 234 concepts, 82 authored, 998 items. That leaves 152 concepts unauthored: 7 at
-A1, 8 at A2, 42 at B1, 45 at B2, 33 at C1 and 17 at C2.
+**Total:** 234 concepts, 117 authored, 1,426 items. That leaves 117 concepts unauthored: 4 at
+A1, 8 at A2, 10 at B1, 45 at B2, 33 at C1 and 17 at C2.
 
 | Level | Before | Moved out | Moved in | New | After |
 |---|---|---|---|---|---|

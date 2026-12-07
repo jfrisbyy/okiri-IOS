@@ -1,0 +1,773 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "When you spell a name or an email address aloud in French, a handful of letter names trip English speakers. E is 'euh' and I is 'ee': French i sounds like English e, so an English 'ee' is heard as i. G is 'zhé' and J is 'zhi' (zh is the s of 'measure'), the opposite of what English ears expect. H is 'ash', R is 'èr' with the French throat r, U is the French u (lips rounded as for 'oo' while the tongue says 'ee'), W is 'double vé' and Y is 'i grec' (Greek i). Accents are said after the letter: e accent aigu (é), e accent grave (è), e accent circonflexe (ê), c cédille (ç). A double letter is normally 'deux l', 'deux s', not 'double l'. For an email: @ is arobase, a dot is point, - is tiret, _ is tiret du bas (or tiret bas), and a capital is majuscule (M majuscule). In the sound guides, 'in' and 'an' stand for nasal vowels: no n is pronounced (see the nasal vowels lesson).",
+        "examples": [
+          {
+            "fr": "Ça s'écrit avec un h ?",
+            "en": "Is it spelled with an h?",
+            "note": "The letter h is called 'ash' in French, and it is never pronounced inside words, so people often ask whether a name has one (Thomas, Hélène)."
+          },
+          {
+            "fr": "G comme Gérard",
+            "en": "G as in Gérard",
+            "note": "On the phone, French speakers confirm a letter with a first name: G comme Gérard, J comme Julie. Note the names: g is 'zhé', j is 'zhi'."
+          },
+          {
+            "fr": "paul point martin arobase exemple point fr",
+            "en": "paul.martin@exemple.fr",
+            "note": "An email address read aloud: 'pol pwin mar-TIN a-ro-BAZ èg-ZANPL pwin èf-ÈR' ('in' and 'an' are nasal vowels, with no n sounded). The letters f and r are spelled out: 'èf' and 'èr'."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "e / i",
+            "en": "the letters e ('euh') and i ('ee')",
+            "note": "French e is 'euh', French i is 'ee'. An English speaker saying 'ee' for e will have it written down as i."
+          },
+          {
+            "fr": "g / j",
+            "en": "the letters g ('zhé') and j ('zhi')",
+            "note": "g rhymes with 'say' and j rhymes with 'see'. English speakers often swap them, so Jean comes out written as Gean."
+          }
+        ],
+        "commonMistake": "English speakers spell with English letter names, saying 'ee' for e, 'eye' for i, 'jee' for g and 'jay' for j, so the listener writes the wrong letters; in French e is 'euh', i is 'ee', g is 'zhé' and j is 'zhi'."
+      },
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "g",
+          "en": "'zhé', rhyming with 'say'",
+          "ask": "How is the letter g said when you spell aloud?",
+          "ex": "Georges commence par un g.",
+          "exEn": "Georges starts with a g.",
+          "options": [
+            "'jee', as in English",
+            "'zhi', rhyming with 'see'",
+            "'gay', with a hard g as in 'go'"
+          ]
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "j",
+          "en": "'zhi', rhyming with 'see'",
+          "ask": "How is the letter j said when you spell aloud?",
+          "ex": "Julie commence par un j.",
+          "exEn": "Julie starts with a j.",
+          "options": [
+            "'jay', as in English",
+            "'zhé', rhyming with 'say'",
+            "'yod', like an English y"
+          ]
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "e",
+          "en": "'euh', like the vowel in 'the'",
+          "ask": "How is the letter e said when you spell aloud?",
+          "ex": "Ça s'écrit avec un e à la fin.",
+          "exEn": "It's spelled with an e at the end.",
+          "options": [
+            "'ee', as in 'see'",
+            "'ay', as in 'day'",
+            "'eh', as in 'bed'"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "épeler",
+          "en": "to spell (out loud)",
+          "note": "Said 'é-peu-LÉ'. You will hear it at every reception desk and on the phone: Vous pouvez épeler ?",
+          "ex": "Vous pouvez épeler votre nom ?",
+          "exEn": "Can you spell your name?",
+          "diff": "easy",
+          "blank": "épeler",
+          "alts": [
+            "épeler"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "Ça s'écrit comment ?",
+          "en": "How do you spell that?",
+          "note": "Literally 'that writes itself how?': the everyday way to ask for a spelling. Ça s'épelle comment ? means the same.",
+          "ex": "Votre nom, ça s'écrit comment ?",
+          "exEn": "How do you spell your name?",
+          "diff": "easy",
+          "blank": "s'écrit",
+          "alts": [
+            "s'écrit",
+            "s'épelle"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "deux l",
+          "en": "double l (two l's)",
+          "note": "French says the number, not 'double': deux l ('deu ÈL'), deux s, deux t. The word double is kept for the letter w.",
+          "ex": "Gilles s'écrit avec deux l.",
+          "exEn": "Gilles is spelled with two l's.",
+          "diff": "okay",
+          "blank": "deux",
+          "alts": [
+            "deux"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "i grec",
+          "en": "the letter y",
+          "note": "Y is called i grec, 'i-GRÈK', literally 'Greek i'. Saying an English 'why' will not be understood, so when you spell, say the name, not the English letter.",
+          "ex": "Yves commence par un i grec.",
+          "exEn": "Yves starts with a Y.",
+          "diff": "okay",
+          "blank": "i grec",
+          "alts": [
+            "i grec"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "double v",
+          "en": "the letter w",
+          "note": "W is 'dou-bleu-VÉ', literally 'double v', not 'double u' as in English.",
+          "ex": "William commence par un double v.",
+          "exEn": "William starts with a W.",
+          "diff": "okay",
+          "blank": "double v",
+          "alts": [
+            "double v",
+            "double vé"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "e accent aigu",
+          "en": "é (e with an acute accent)",
+          "note": "Say the letter, then the accent: 'euh ak-SAN é-GU'. Aigu ends on the French u, with lips rounded.",
+          "ex": "André s'écrit avec un e accent aigu.",
+          "exEn": "André is spelled with an é.",
+          "diff": "okay",
+          "blank": "aigu",
+          "alts": [
+            "aigu"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "e accent grave",
+          "en": "è (e with a grave accent)",
+          "note": "Said 'euh ak-SAN GRAV'. The final e of grave is silent, so the word ends on the v.",
+          "ex": "Michèle s'écrit avec un e accent grave.",
+          "exEn": "Michèle is spelled with an è.",
+          "diff": "hard",
+          "blank": "grave",
+          "alts": [
+            "grave"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "c cédille",
+          "en": "ç (c with a cedilla)",
+          "note": "The letter c is called 'sé', so ç is 'sé sé-DIY'; the ll of cédille sounds like y.",
+          "ex": "François s'écrit avec un c cédille.",
+          "exEn": "François is spelled with a ç.",
+          "diff": "hard",
+          "blank": "cédille",
+          "alts": [
+            "cédille"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "arobase",
+          "en": "the at sign (@)",
+          "note": "Said 'a-ro-BAZ'; the s between two vowels sounds like z. In an email address it goes in the middle, exactly where @ is written.",
+          "ex": "C'est léa arobase exemple point fr.",
+          "exEn": "It's lea@exemple.fr.",
+          "diff": "easy",
+          "blank": "arobase",
+          "alts": [
+            "arobase"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "un point",
+          "en": "dot (in an address)",
+          "note": "Said 'PWIN': a nasal vowel with no n sounded, and a silent t. In an email address you just say point: léa point martin. The same word is the full stop at the end of a sentence.",
+          "ex": "Ce n'est pas un tiret, c'est un point.",
+          "exEn": "It's not a hyphen, it's a dot.",
+          "diff": "easy",
+          "blank": "point",
+          "alts": [
+            "point"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.11",
+          "fr": "le tiret",
+          "en": "hyphen",
+          "note": "Said 'ti-RÈ'; the final t is silent. You need it for double first names like Jean-Pierre or Marie-Claire.",
+          "ex": "Jean-Pierre s'écrit avec un tiret.",
+          "exEn": "Jean-Pierre is spelled with a hyphen.",
+          "diff": "okay",
+          "blank": "tiret",
+          "alts": [
+            "tiret"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.12",
+          "fr": "le tiret du bas",
+          "en": "underscore (_)",
+          "note": "Literally 'the low dash': 'ti-RÈ du BA'. Many people also say tiret bas, and in computing simply underscore.",
+          "ex": "Il y a un tiret du bas entre les deux noms.",
+          "exEn": "There's an underscore between the two names.",
+          "diff": "hard",
+          "blank": "tiret du bas",
+          "alts": [
+            "tiret du bas",
+            "tiret bas"
+          ],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.13",
+          "fr": "une majuscule",
+          "en": "a capital letter",
+          "note": "Said 'ma-zhus-KUL', with the French u. When spelling, add it after the letter: M majuscule; a small letter is une minuscule.",
+          "ex": "Le nom commence par une majuscule.",
+          "exEn": "The name starts with a capital letter.",
+          "diff": "okay",
+          "blank": "majuscule",
+          "alts": [
+            "majuscule"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "sound-spelling-patterns",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Many French sounds are written with two or three letters that act as one. ou is 'oo' as in 'food' (trouver); oi is 'wa' (moi, le soir); au and eau are both a pure 'o' with no glide (autre, le bateau); ai is usually the open 'è' of 'bed' (jamais); eu is 'euh' said with rounded lips (peu); ch is 'sh', never 'tch' (chercher); gn is the 'ny' of 'canyon' (la montagne); qu is just 'k', the u is silent (quelque chose); ill is usually a 'y' sound (travailler, la fille), except in a few words like ville, mille and tranquille, where you hear an l. Finally, the -ent ending of a 'they' verb form is silent, whatever the subject (elles mangent sounds like elle mange; les enfants mangent too), but in most other words -ent is the nasal 'an' (souvent, le moment).",
+        "examples": [
+          {
+            "fr": "Moi, je cherche mon chat.",
+            "en": "Me, I'm looking for my cat.",
+            "note": "oi is 'wa' (MWA) and every ch is 'sh': 'shèrsh', 'SHA'."
+          },
+          {
+            "fr": "Il gagne toujours.",
+            "en": "He always wins.",
+            "note": "gn is a 'ny' sound ('GANY'), and ou in toujours is 'oo': 'tou-JOUR'."
+          },
+          {
+            "fr": "Elles parlent souvent.",
+            "en": "They often talk.",
+            "note": "Same letters -ent, two sounds: silent on the verb parlent ('PARL'), the nasal 'an' on souvent ('sou-VAN')."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "tu / tout",
+            "en": "you / all",
+            "note": "The French u of tu has no English equivalent (say 'ee' with rounded lips); ou in tout is the easy 'oo' of 'food'. Mixing them changes the word."
+          },
+          {
+            "fr": "la fille / la ville",
+            "en": "the girl / the town",
+            "note": "ill is 'y' in fille ('FIY'), but ville is one of the few words where you hear l ('VIL')."
+          }
+        ],
+        "commonMistake": "English speakers read French letter groups with English habits: 'ow' for ou, 'oy' for oi, 'tch' for ch, a hard g in gn, and a pronounced -ent on verbs; learn each group as one fixed sound (ou = oo, oi = wa, ch = sh, gn = ny) and keep -ent silent on every 'they' verb form."
+      },
+      "probes": [
+        {
+          "id": "sound-spelling-patterns.p1",
+          "fr": "trois",
+          "en": "'trwa'",
+          "ask": "How is “trois” pronounced?",
+          "ex": "J'ai trois frères.",
+          "exEn": "I have three brothers.",
+          "options": [
+            "'troy', rhyming with 'boy'",
+            "'tro-ee', in two syllables",
+            "'trwaz', with the s heard"
+          ]
+        },
+        {
+          "id": "sound-spelling-patterns.p2",
+          "fr": "la campagne",
+          "en": "the gn is like the ny of 'canyon', one single sound",
+          "ask": "How is the gn of “campagne” pronounced?",
+          "ex": "Ils habitent à la campagne.",
+          "exEn": "They live in the countryside.",
+          "options": [
+            "a hard g, then n: 'cam-pag-neu'",
+            "the g is silent, as in 'can-pan'",
+            "like the ng of 'sing'"
+          ]
+        },
+        {
+          "id": "sound-spelling-patterns.p3",
+          "fr": "tout",
+          "en": "the ou is 'oo', as in 'food'",
+          "ask": "How is the ou of “tout” pronounced?",
+          "ex": "C'est tout pour aujourd'hui.",
+          "exEn": "That's all for today.",
+          "options": [
+            "'ow', as in 'out'",
+            "'oh', as in 'go'",
+            "like the u of “tu”"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "sound-spelling-patterns.1",
+          "fr": "trouver",
+          "en": "to find",
+          "note": "ou is always 'oo' as in 'food', never 'ow' as in 'out': trou-VÉ.",
+          "ex": "Je ne trouve pas mes clés.",
+          "exEn": "I can't find my keys.",
+          "diff": "easy",
+          "blank": "trouve",
+          "alts": [
+            "trouve",
+            "retrouve"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.2",
+          "fr": "le soir",
+          "en": "the evening",
+          "note": "oi is 'wa', and the r is heard: SWAR.",
+          "ex": "Je lis le soir, avant de dormir.",
+          "exEn": "I read in the evening, before going to sleep.",
+          "diff": "easy",
+          "blank": "soir",
+          "alts": [
+            "soir"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.3",
+          "fr": "autre",
+          "en": "other / another",
+          "note": "au is a pure 'o' with no glide, like 'oh' cut short: OTR.",
+          "ex": "Tu veux un autre café ?",
+          "exEn": "Do you want another coffee?",
+          "diff": "easy",
+          "blank": "autre",
+          "alts": [
+            "autre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.4",
+          "fr": "le bateau",
+          "en": "the boat",
+          "note": "eau is three letters for one sound, the same pure 'o' as au: ba-TO.",
+          "ex": "On prend le bateau pour aller en Corse.",
+          "exEn": "We're taking the boat to Corsica.",
+          "diff": "okay",
+          "blank": "bateau",
+          "alts": [
+            "bateau"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.5",
+          "fr": "jamais",
+          "en": "never",
+          "note": "ai is the open 'è' of 'bed', and the s is silent: ja-MÈ.",
+          "ex": "Il ne mange jamais de viande.",
+          "exEn": "He never eats meat.",
+          "diff": "okay",
+          "blank": "jamais",
+          "alts": [
+            "jamais"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.6",
+          "fr": "peu",
+          "en": "little / not much",
+          "note": "eu is 'euh' with the lips rounded and pushed forward, close to the vowel of 'fur' without the r: PEU.",
+          "ex": "Il parle peu.",
+          "exEn": "He doesn't talk much.",
+          "diff": "hard",
+          "blank": "peu",
+          "alts": [
+            "peu"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.7",
+          "fr": "la montagne",
+          "en": "the mountain(s)",
+          "note": "gn is one sound, the 'ny' of 'canyon': mon-TANY (the 'on' is a nasal vowel). There is no hard g. Aller à la montagne, singular, is how French says 'to go to the mountains'.",
+          "ex": "Cet été, on va à la montagne.",
+          "exEn": "This summer we're going to the mountains.",
+          "diff": "okay",
+          "blank": "montagne",
+          "alts": [
+            "montagne"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.8",
+          "fr": "chercher",
+          "en": "to look for",
+          "note": "ch is 'sh', never 'tch' as in 'church': shèr-SHÉ.",
+          "ex": "Je cherche la gare.",
+          "exEn": "I'm looking for the station.",
+          "diff": "easy",
+          "blank": "cherche",
+          "alts": [
+            "cherche"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.9",
+          "fr": "quelque chose",
+          "en": "something",
+          "note": "qu is just 'k', the u is silent: kèl-keu-SHOZ, often shortened to 'kèlk-SHOZ' in speech.",
+          "ex": "Tu veux boire quelque chose ?",
+          "exEn": "Do you want something to drink?",
+          "diff": "okay",
+          "blank": "quelque chose",
+          "alts": [
+            "quelque chose"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.10",
+          "fr": "travailler",
+          "en": "to work",
+          "note": "After a vowel, ill is a 'y' sound and no l is heard: tra-va-YÉ.",
+          "ex": "Je dois travailler demain.",
+          "exEn": "I have to work tomorrow.",
+          "diff": "okay",
+          "blank": "travailler",
+          "alts": [
+            "travailler"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.11",
+          "fr": "elles mangent",
+          "en": "they eat (women)",
+          "note": "The verb ending -ent is silent, so elles mangent sounds exactly like elle mange: èl-MANJ. Only the spelling shows the plural, so write -ent.",
+          "ex": "Le midi, elles mangent au restaurant.",
+          "exEn": "At lunchtime they eat at the restaurant.",
+          "diff": "hard",
+          "blank": "mangent",
+          "alts": [
+            "mangent"
+          ],
+          "testable": true
+        },
+        {
+          "id": "sound-spelling-patterns.12",
+          "fr": "souvent",
+          "en": "often",
+          "note": "Here -ent is not a verb ending, so it is the nasal 'an', with a silent t: sou-VAN.",
+          "ex": "On va souvent au cinéma.",
+          "exEn": "We often go to the cinema.",
+          "diff": "hard",
+          "blank": "souvent",
+          "alts": [
+            "souvent"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In everyday spoken French, the commonest way to ask a yes/no question is to keep the words of a statement and make your voice rise on the very last syllable: Tu viens ? (rising) asks 'Are you coming?', while Tu viens. (falling) says 'You're coming.' The words are identical; only the melody, and the question mark in writing, show the difference. The rise always comes at the end of the whole sentence, not on a stressed word in the middle. Questions that begin with a question word (où, comment, pourquoi, qu'est-ce que) usually start high and fall at the end, because the question word already does the asking.",
+        "examples": [
+          {
+            "fr": "Il fait froid ?",
+            "en": "Is it cold?",
+            "note": "Statement order, rising on the last word: il fè FRWA? Said falling, it means 'It's cold.'"
+          },
+          {
+            "fr": "Elle arrive demain ?",
+            "en": "Is she arriving tomorrow?",
+            "note": "The rise goes on the last syllable of the whole sentence, the -main of demain."
+          },
+          {
+            "fr": "Pourquoi tu pars ?",
+            "en": "Why are you leaving?",
+            "note": "With a question word at the start, the voice starts high on pourquoi and falls on pars."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tu viens. / Tu viens ?",
+            "en": "You're coming. / Are you coming?",
+            "note": "Same words: a falling voice makes a statement, a rising voice makes a question."
+          },
+          {
+            "fr": "Elle est française. / Elle est française ?",
+            "en": "She's French. / Is she French?",
+            "note": "In speech, only the rise at the end tells the listener you are asking."
+          },
+          {
+            "fr": "Où est la gare ?",
+            "en": "Where is the station?",
+            "note": "No final rise is needed here: the question word où already marks the question, so the melody falls."
+          }
+        ],
+        "commonMistake": "English speakers rely on a helper word ('do', 'are') to ask a question and keep a flat or falling voice, so their French Tu as faim. sounds like a statement; lift the very last syllable, faim, to make it a question."
+      },
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Tu viens ?",
+          "en": "the voice rises on the last syllable",
+          "ask": "How does the voice move in “Tu viens ?”",
+          "ex": "Tu viens ? On part.",
+          "exEn": "Are you coming? We're leaving.",
+          "options": [
+            "the voice falls on the last syllable",
+            "the voice stays flat: only the question mark shows it",
+            "the voice rises on tu, then falls on viens"
+          ]
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Où est la gare ?",
+          "en": "it starts high on où and falls at the end",
+          "ask": "In neutral speech, how does the voice move in “Où est la gare ?”",
+          "ex": "Pardon, où est la gare ?",
+          "exEn": "Excuse me, where is the station?",
+          "options": [
+            "it starts low and rises sharply on gare",
+            "it stays flat on every syllable",
+            "it falls on où, then rises high on gare"
+          ]
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Il est là ?",
+          "en": "Is he here?",
+          "ask": "Said with a rising voice, what does “Il est là ?” mean?",
+          "ex": "Il est là ? Je voudrais lui parler.",
+          "exEn": "Is he here? I'd like to speak to him.",
+          "options": [
+            "He is here.",
+            "Where is he?",
+            "He isn't here."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Ça va ?",
+          "en": "How are you? / Are you OK?",
+          "note": "Rise on va: sa VA? Said falling, Ça va. is the answer 'I'm fine', so the melody alone turns it into a question.",
+          "ex": "Salut Paul, ça va ?",
+          "exEn": "Hi Paul, how are you?",
+          "diff": "easy",
+          "blank": "va",
+          "alts": [
+            "va"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Tu as faim ?",
+          "en": "Are you hungry?",
+          "note": "The same words as the statement 'you're hungry': lift your voice on faim and it becomes a question.",
+          "ex": "Il est midi, tu as faim ?",
+          "exEn": "It's noon, are you hungry?",
+          "diff": "easy",
+          "blank": "faim",
+          "alts": [
+            "faim"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "C'est loin ?",
+          "en": "Is it far?",
+          "note": "A short yes/no question: say the statement and rise on the last syllable, loin, or -ci when you add d'ici. Nothing else changes.",
+          "ex": "La gare, c'est loin d'ici ?",
+          "exEn": "Is the station far from here?",
+          "diff": "easy",
+          "blank": "loin",
+          "alts": [
+            "loin"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "Il pleut ?",
+          "en": "Is it raining?",
+          "note": "The rise goes on the last syllable of the whole sentence: in Il pleut encore ?, that is the -core of encore.",
+          "ex": "Il pleut encore ?",
+          "exEn": "Is it still raining?",
+          "diff": "easy",
+          "blank": "pleut",
+          "alts": [
+            "pleut"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "Tu es fatigué ?",
+          "en": "Are you tired?",
+          "note": "Rise on the final -gué (or on the last word you add). A falling voice would mean 'You're tired.'",
+          "ex": "Tu es fatigué ce soir ?",
+          "exEn": "Are you tired this evening?",
+          "diff": "okay",
+          "blank": "fatigué",
+          "alts": [
+            "fatigué",
+            "fatiguée"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "C'est libre ?",
+          "en": "Is this seat free?",
+          "note": "What you ask pointing at a chair in a café, with a clear rise on libre. Said falling, it means 'It's free.'",
+          "ex": "Excusez-moi, c'est libre ?",
+          "exEn": "Excuse me, is this seat free?",
+          "diff": "okay",
+          "blank": "libre",
+          "alts": [
+            "libre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "On mange ?",
+          "en": "Shall we eat?",
+          "note": "With a falling voice, on mange means 'we're eating'; with a rise on mange, it becomes a suggestion.",
+          "ex": "Il est tard, on mange ?",
+          "exEn": "It's late, shall we eat?",
+          "diff": "okay",
+          "blank": "mange",
+          "alts": [
+            "mange"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "Tu aimes le café ?",
+          "en": "Do you like coffee?",
+          "note": "French has no 'do': the rising voice does the work that 'do' does in English.",
+          "ex": "Tu aimes le café noir ?",
+          "exEn": "Do you like black coffee?",
+          "diff": "easy",
+          "blank": "aimes",
+          "alts": [
+            "aimes"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Vous avez une table ?",
+          "en": "Do you have a table?",
+          "note": "A polite request in a restaurant can simply rise at the end; keep the liaison vou-ZA-vé.",
+          "ex": "Bonsoir, vous avez une table pour deux ?",
+          "exEn": "Good evening, do you have a table for two?",
+          "diff": "okay",
+          "blank": "avez",
+          "alts": [
+            "avez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "C'est vrai ?",
+          "en": "Really? / Is that true?",
+          "note": "A rising C'est vrai ? shows surprise; a falling C'est vrai. agrees: 'That's true.'",
+          "ex": "Tu pars demain ? C'est vrai ?",
+          "exEn": "You're leaving tomorrow? Really?",
+          "diff": "easy",
+          "blank": "vrai",
+          "alts": [
+            "vrai"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.11",
+          "fr": "Où sont les toilettes ?",
+          "en": "Where are the toilets?",
+          "note": "The question word où does the asking, so the voice starts high on où and falls to the end. Do not add a yes/no rise.",
+          "ex": "Pardon, où sont les toilettes ?",
+          "exEn": "Excuse me, where are the toilets?",
+          "diff": "okay",
+          "blank": "où",
+          "alts": [
+            "où"
+          ],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.12",
+          "fr": "Qu'est-ce que tu veux ?",
+          "en": "What do you want?",
+          "note": "Information question: the voice is highest on qu'est-ce and falls to the end. Do not add a yes/no rise.",
+          "ex": "Qu'est-ce que tu veux pour ton anniversaire ?",
+          "exEn": "What do you want for your birthday?",
+          "diff": "hard",
+          "blank": "veux",
+          "alts": [
+            "veux"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

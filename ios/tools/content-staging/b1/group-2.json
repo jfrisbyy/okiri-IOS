@@ -1,0 +1,1037 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "possessive-pronouns",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To say mine, yours, his or theirs without repeating the noun, French uses le / la / les + a possessive word, and it agrees with the THING owned, not with the owner: mine is le mien, la mienne, les miens, les miennes; yours (tu) is le tien, la tienne, les tiens, les tiennes; his or hers is le sien, la sienne, les siens, les siennes, so le sien can mean his or hers depending on context. Ours is le nôtre, la nôtre, les nôtres; yours (vous) is le vôtre, la vôtre, les vôtres; theirs is le leur, la leur, les leurs. Note the circumflex in the pronouns nôtre / vôtre: it marks a closed o, as in eau, while the adjectives notre / votre have an open o, as in botte. After à and de, le and les contract as usual: au mien, aux tiens, du sien, des nôtres. To simply say who something belongs to after être, French usually prefers à + stressed pronoun: C'est à moi.",
+        "examples": [
+          {
+            "fr": "Ton vélo est neuf, le mien est vieux.",
+            "en": "Your bike is new; mine is old.",
+            "note": "Vélo is masculine, so mine is le mien."
+          },
+          {
+            "fr": "Ce n'est pas ma clé, c'est la sienne.",
+            "en": "It's not my key, it's his / hers.",
+            "note": "Clé is feminine, so la sienne, whether the owner is a man or a woman."
+          },
+          {
+            "fr": "Vos enfants sont grands ; les nôtres sont encore petits.",
+            "en": "Your children are grown up; ours are still small.",
+            "note": "Les nôtres, with a circumflex and a closed o, as in eau."
+          },
+          {
+            "fr": "Je parle de ton projet, pas du mien.",
+            "en": "I'm talking about your project, not mine.",
+            "note": "De + le mien contracts to du mien."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Marie a pris son sac ? Oui, elle a pris le sien.",
+            "en": "Did Marie take her bag? Yes, she took hers.",
+            "note": "Le sien because sac is masculine; Marie being a woman changes nothing."
+          },
+          {
+            "fr": "Marie a pris son sac ? Oui, elle a pris la sienne.",
+            "en": "(wrong) Did Marie take her bag? Yes, she took hers.",
+            "note": "La sienne agrees with the owner instead of the thing (le sac): the classic error."
+          },
+          {
+            "fr": "C'est à moi.",
+            "en": "It's mine. (it belongs to me)",
+            "note": "For plain ownership after c'est, à moi is the everyday choice; le mien is used when you contrast or replace a noun."
+          }
+        ],
+        "commonMistake": "English speakers make the pronoun agree with the owner (la sienne because 'she' owns it) instead of with the thing owned, and forget the article: it is le mien, never just mien."
+      },
+      "probes": [
+        {
+          "id": "possessive-pronouns.p1",
+          "fr": "Ta valise est rouge, ___ est noire. (mine)",
+          "en": "la mienne",
+          "ask": "Which word completes the sentence?",
+          "ex": "Ta valise est rouge, la mienne est noire.",
+          "exEn": "Your suitcase is red; mine is black.",
+          "options": [
+            "le mien",
+            "ma",
+            "les miennes"
+          ]
+        },
+        {
+          "id": "possessive-pronouns.p2",
+          "fr": "Ce n'est pas mon sac, c'est le sien.",
+          "en": "It's not my bag, it's his or hers.",
+          "ex": "Ce n'est pas mon sac, c'est le sien.",
+          "exEn": "It's not my bag, it's his (or hers).",
+          "options": [
+            "It's not my bag, it's yours.",
+            "It's not his bag, it's mine.",
+            "It's not my bag, it's theirs."
+          ]
+        },
+        {
+          "id": "possessive-pronouns.p3",
+          "fr": "J'ai mes clés. Tu as ___ ? (yours)",
+          "en": "les tiennes",
+          "ask": "Which word completes the sentence?",
+          "ex": "J'ai mes clés. Tu as les tiennes ?",
+          "exEn": "I've got my keys. Have you got yours?",
+          "options": [
+            "les tiens",
+            "tes",
+            "la tienne"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "possessive-pronouns.1",
+          "fr": "le mien",
+          "en": "mine (a masculine thing)",
+          "note": "Replaces mon + a masculine noun; the article le is part of the pronoun.",
+          "ex": "Ton téléphone est tout neuf, le mien est très vieux.",
+          "exEn": "Your phone is brand new; mine is very old.",
+          "diff": "easy",
+          "blank": "le mien",
+          "alts": [
+            "le mien"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.2",
+          "fr": "la mienne",
+          "en": "mine (a feminine thing)",
+          "note": "Replaces ma + a feminine noun: voiture is feminine, so la mienne.",
+          "ex": "Ta voiture est rouge, la mienne est bleue.",
+          "exEn": "Your car is red; mine is blue.",
+          "diff": "easy",
+          "blank": "la mienne",
+          "alts": [
+            "la mienne"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.3",
+          "fr": "les miens",
+          "en": "mine (masculine or mixed plural)",
+          "note": "Replaces mes + a masculine or mixed plural noun, such as parents.",
+          "ex": "Tes parents habitent à Lyon ? Les miens habitent à Nantes.",
+          "exEn": "Your parents live in Lyon? Mine live in Nantes.",
+          "diff": "okay",
+          "blank": "Les miens",
+          "alts": [
+            "Les miens"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.4",
+          "fr": "les miennes",
+          "en": "mine (feminine plural)",
+          "note": "Clés is feminine plural, so les miennes; the double n appears in every feminine form.",
+          "ex": "Ce ne sont pas tes clés, ce sont les miennes.",
+          "exEn": "Those aren't your keys, they're mine.",
+          "diff": "okay",
+          "blank": "les miennes",
+          "alts": [
+            "les miennes"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.5",
+          "fr": "le tien",
+          "en": "yours (tu, a masculine thing)",
+          "note": "The tu form of yours; use it with anyone you call tu.",
+          "ex": "J'ai oublié mon stylo, tu me prêtes le tien ?",
+          "exEn": "I've forgotten my pen, can you lend me yours?",
+          "diff": "easy",
+          "blank": "le tien",
+          "alts": [
+            "le tien"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.6",
+          "fr": "la tienne",
+          "en": "yours (tu, a feminine thing)",
+          "note": "Chambre is feminine, so la tienne, with a double n.",
+          "ex": "Ma chambre est au premier étage, la tienne est juste à côté.",
+          "exEn": "My room is on the first floor; yours is right next to it.",
+          "diff": "okay",
+          "blank": "la tienne",
+          "alts": [
+            "la tienne"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.7",
+          "fr": "le sien",
+          "en": "his / hers (a masculine thing)",
+          "note": "Le sien agrees with the thing, so it can mean his or hers: here vélo is masculine and the owner is Paul.",
+          "ex": "Marie a son vélo, et Paul a le sien.",
+          "exEn": "Marie has her bike, and Paul has his.",
+          "diff": "okay",
+          "blank": "le sien",
+          "alts": [
+            "le sien"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.8",
+          "fr": "la sienne",
+          "en": "his / hers (a feminine thing)",
+          "note": "Voiture is feminine, so la sienne; it means hers here only because Julie is the owner.",
+          "ex": "J'ai pris ma voiture et Julie a pris la sienne.",
+          "exEn": "I took my car and Julie took hers.",
+          "diff": "okay",
+          "blank": "la sienne",
+          "alts": [
+            "la sienne"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.9",
+          "fr": "le nôtre",
+          "en": "ours (a masculine thing)",
+          "note": "The pronoun nôtre has a circumflex and a closed o, as in eau; the adjective notre (notre jardin) has no circumflex and an open o.",
+          "ex": "Votre jardin est grand ; le nôtre est tout petit.",
+          "exEn": "Your garden is big; ours is tiny.",
+          "diff": "hard",
+          "blank": "le nôtre",
+          "alts": [
+            "le nôtre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.10",
+          "fr": "la vôtre",
+          "en": "yours (vous, a feminine thing)",
+          "note": "The vous form of yours, polite or plural; again a circumflex, unlike the adjective votre.",
+          "ex": "Excusez-moi, monsieur, ce n'est pas ma place, c'est la vôtre.",
+          "exEn": "Excuse me, sir, this isn't my seat, it's yours.",
+          "diff": "hard",
+          "blank": "la vôtre",
+          "alts": [
+            "la vôtre"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.11",
+          "fr": "les leurs",
+          "en": "theirs (plural things)",
+          "note": "Leur takes an s only in the plural form les leurs; the singular is le leur or la leur.",
+          "ex": "Nos enfants vont à l'école à pied ; les leurs prennent le bus.",
+          "exEn": "Our children walk to school; theirs take the bus.",
+          "diff": "hard",
+          "blank": "les leurs",
+          "alts": [
+            "les leurs"
+          ],
+          "testable": true
+        },
+        {
+          "id": "possessive-pronouns.12",
+          "fr": "au mien",
+          "en": "to mine / like mine (à + le mien)",
+          "note": "After à, le mien contracts to au mien, just like à + le gives au; ressembler à needs it.",
+          "ex": "Ton appartement ressemble beaucoup au mien.",
+          "exEn": "Your flat looks a lot like mine.",
+          "diff": "hard",
+          "blank": "au mien",
+          "alts": [
+            "au mien"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "demonstrative-pronouns",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To say 'the one(s)' or 'this one / that one' without repeating the noun, French uses celui (masculine singular), celle (feminine singular), ceux (masculine or mixed plural) and celles (feminine plural), chosen by the noun they replace. They never stand alone: add -ci or -là (celui-ci this one, celle-là that one; in casual speech -là is often used for both, but in these exercises -ci means this and -là means that), or de + owner (celui de Marc, Marc's), or a relative clause (celui qui..., celle que...). For 'what' in the middle of a sentence, use ce qui when 'what' is the subject of the next verb (ce qui m'intéresse), ce que when it is the object (ce que tu dis). Tout ce que means everything that.",
+        "examples": [
+          {
+            "fr": "Quelle robe tu préfères ? Celle-ci ou celle-là ?",
+            "en": "Which dress do you prefer? This one or that one?",
+            "note": "Robe is feminine, so celle; -ci and -là point near and far."
+          },
+          {
+            "fr": "Ce n'est pas mon téléphone, c'est celui de Paul.",
+            "en": "It's not my phone, it's Paul's.",
+            "note": "French has no 's: it says 'the one of Paul'."
+          },
+          {
+            "fr": "Ce qui compte, c'est la santé.",
+            "en": "What matters is health.",
+            "note": "Ce qui because 'what' is the subject of compte."
+          },
+          {
+            "fr": "Je ne comprends pas ce que tu veux.",
+            "en": "I don't understand what you want.",
+            "note": "Ce que because 'what' is the object of veux."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Je prends celui-ci.",
+            "en": "I'll take this one.",
+            "note": "Celui needs -ci, -là, de or qui/que after it."
+          },
+          {
+            "fr": "Je prends celui.",
+            "en": "(wrong) I'll take this one.",
+            "note": "Celui on its own is not a complete word in French."
+          },
+          {
+            "fr": "Qu'est-ce que tu veux ?",
+            "en": "What do you want?",
+            "note": "Qu'est-ce que asks a direct question; in the middle of a sentence it becomes ce que: Dis-moi ce que tu veux."
+          }
+        ],
+        "commonMistake": "English speakers translate 'what' in the middle of a sentence with quoi or qu'est-ce que (je sais qu'est-ce que tu veux) instead of ce que / ce qui, and use celui alone without -ci, -là, de or a relative."
+      },
+      "probes": [
+        {
+          "id": "demonstrative-pronouns.p1",
+          "fr": "Ce n'est pas ma valise, c'est ___ de Paul.",
+          "en": "celle",
+          "ask": "Which word completes the sentence?",
+          "ex": "Ce n'est pas ma valise, c'est celle de Paul.",
+          "exEn": "It isn't my suitcase, it's Paul's.",
+          "options": [
+            "celui",
+            "cette",
+            "ce"
+          ]
+        },
+        {
+          "id": "demonstrative-pronouns.p2",
+          "fr": "Je ne sais pas ce qu'il veut.",
+          "en": "I don't know what he wants.",
+          "ex": "Je ne sais pas ce qu'il veut pour son anniversaire.",
+          "exEn": "I don't know what he wants for his birthday.",
+          "options": [
+            "I don't know who he wants.",
+            "I don't know if he wants it.",
+            "I don't know which one he wants."
+          ]
+        },
+        {
+          "id": "demonstrative-pronouns.p3",
+          "fr": "Dis-moi ___ tu penses.",
+          "en": "ce que",
+          "ask": "Which word completes the sentence?",
+          "ex": "Dis-moi ce que tu penses.",
+          "exEn": "Tell me what you think.",
+          "options": [
+            "ce qui",
+            "qu'est-ce que",
+            "quoi"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "demonstrative-pronouns.1",
+          "fr": "celui-ci",
+          "en": "this one (masculine)",
+          "note": "Celui replaces a masculine noun, here un pull; -ci points to the one near you.",
+          "ex": "Tu as deux pulls ? Je prends celui-ci.",
+          "exEn": "You've got two jumpers? I'll take this one.",
+          "diff": "easy",
+          "blank": "celui-ci",
+          "alts": [
+            "celui-ci"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.2",
+          "fr": "celle-là",
+          "en": "that one (feminine)",
+          "note": "Celle replaces a feminine noun such as robe; -là points further away.",
+          "ex": "Cette robe est jolie, mais celle-là est moins chère.",
+          "exEn": "This dress is pretty, but that one is cheaper.",
+          "diff": "easy",
+          "blank": "celle-là",
+          "alts": [
+            "celle-là"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.3",
+          "fr": "ceux-là",
+          "en": "those ones (masculine plural)",
+          "note": "Ceux is the masculine or mixed plural, here for gâteaux.",
+          "ex": "Je n'aime pas trop ces gâteaux, je préfère ceux-là.",
+          "exEn": "I don't really like these cakes, I prefer those.",
+          "diff": "okay",
+          "blank": "ceux-là",
+          "alts": [
+            "ceux-là"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.4",
+          "fr": "celles-ci",
+          "en": "these ones (feminine plural)",
+          "note": "Celles is the feminine plural, here for bottes.",
+          "ex": "Tu aimes ces bottes-là ? Moi, je préfère celles-ci.",
+          "exEn": "Do you like those boots? I prefer these.",
+          "diff": "okay",
+          "blank": "celles-ci",
+          "alts": [
+            "celles-ci"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.5",
+          "fr": "celui de",
+          "en": "someone's (masculine thing)",
+          "note": "French has no 's: celui de Marc means Marc's, literally 'the one of Marc'.",
+          "ex": "Ce n'est pas mon vélo, c'est celui de Marc.",
+          "exEn": "It's not my bike, it's Marc's.",
+          "diff": "okay",
+          "blank": "celui",
+          "alts": [
+            "celui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.6",
+          "fr": "celle de",
+          "en": "someone's (feminine thing)",
+          "note": "Voiture is feminine, so celle de ma sœur, my sister's.",
+          "ex": "Ma voiture est en panne, je prends celle de ma sœur.",
+          "exEn": "My car has broken down, so I'm taking my sister's.",
+          "diff": "okay",
+          "blank": "celle",
+          "alts": [
+            "celle"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.7",
+          "fr": "ceux qui",
+          "en": "those who / the ones who",
+          "note": "Ceux qui + verb means the people who do something; ceux is the default for people in general (celles only if they are all women).",
+          "ex": "Ceux qui ont fini peuvent partir.",
+          "exEn": "Those who have finished can leave.",
+          "diff": "okay",
+          "blank": "Ceux",
+          "alts": [
+            "Ceux",
+            "Celles"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.8",
+          "fr": "celui que",
+          "en": "the one (that) ... (as object)",
+          "note": "Celui que: que because the next verb has its own subject (tu aimais).",
+          "ex": "J'ai acheté le pull bleu, celui que tu aimais.",
+          "exEn": "I bought the blue jumper, the one you liked.",
+          "diff": "hard",
+          "blank": "celui",
+          "alts": [
+            "celui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.9",
+          "fr": "ce qui",
+          "en": "what (as subject of the next verb)",
+          "note": "Ce qui is followed directly by a verb: ce qui m'intéresse, ce qui se passe.",
+          "ex": "Ce qui m'intéresse, c'est le prix.",
+          "exEn": "What interests me is the price.",
+          "diff": "okay",
+          "blank": "Ce qui",
+          "alts": [
+            "Ce qui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.10",
+          "fr": "ce que",
+          "en": "what (as object of the next verb)",
+          "note": "Ce que is followed by a subject and a verb: ce que tu dis; never qu'est-ce que in the middle of a sentence.",
+          "ex": "Tu peux répéter ce que tu as dit ?",
+          "exEn": "Can you repeat what you said?",
+          "diff": "easy",
+          "blank": "ce que",
+          "alts": [
+            "ce que"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.11",
+          "fr": "celle qui",
+          "en": "the one who / that (feminine, as subject)",
+          "note": "Celle qui replaces a feminine noun (here la fille); qui is the subject of the next verb.",
+          "ex": "Tu vois la fille là-bas ? C'est celle qui habite en face.",
+          "exEn": "Can you see the girl over there? She's the one who lives opposite.",
+          "diff": "hard",
+          "blank": "celle",
+          "alts": [
+            "celle"
+          ],
+          "testable": true
+        },
+        {
+          "id": "demonstrative-pronouns.12",
+          "fr": "tout ce que",
+          "en": "everything (that)",
+          "note": "Tout + ce que means everything that; English often drops the 'that'.",
+          "ex": "Tu peux prendre tout ce que tu veux.",
+          "exEn": "You can take everything you want.",
+          "diff": "okay",
+          "blank": "tout ce que",
+          "alts": [
+            "tout ce que"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "relative-dont-ou",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Dont replaces de + a noun inside a relative clause, so you need it with verbs and expressions built with de: parler de, avoir besoin de, avoir peur de, se souvenir de, être fier de. Le livre dont je t'ai parlé is the book I told you about (parler DE ce livre). Dont also means whose: un ami dont le frère habite à Paris, a friend whose brother lives in Paris, with the article le kept after dont. With numbers it means including: dix personnes, dont trois collègues. Où links a place (la ville où j'habite) AND a time: le jour où, l'année où, au moment où, where English says when or nothing at all. Do not use quand after a time noun. D'où means from where, and là où means (to / at) the place where, used when no noun comes before it: Je vais là où tu vas.",
+        "examples": [
+          {
+            "fr": "C'est le film dont tout le monde parle.",
+            "en": "It's the film everyone is talking about.",
+            "note": "Parler de → dont."
+          },
+          {
+            "fr": "J'ai un voisin dont la fille est actrice.",
+            "en": "I have a neighbour whose daughter is an actress.",
+            "note": "Dont = whose; keep la before fille."
+          },
+          {
+            "fr": "La ville où j'habite est très calme.",
+            "en": "The town where I live is very quiet.",
+            "note": "Où for a place."
+          },
+          {
+            "fr": "Je me souviens du jour où tu es né.",
+            "en": "I remember the day you were born.",
+            "note": "Où for a time; English says 'the day' with nothing or 'when'."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "C'est le film que j'ai vu.",
+            "en": "It's the film I saw.",
+            "note": "Voir takes a direct object (voir un film), so que."
+          },
+          {
+            "fr": "C'est le film que j'ai parlé.",
+            "en": "(wrong) It's the film I talked about.",
+            "note": "Parler takes de, so it must be dont."
+          },
+          {
+            "fr": "le jour quand il est arrivé",
+            "en": "(wrong) the day when he arrived",
+            "note": "After a time noun French uses où: le jour où il est arrivé."
+          }
+        ],
+        "commonMistake": "English speakers leave the 'about / of' at the end as in English and use que (le livre que j'ai besoin), and translate 'the day when' with quand instead of où."
+      },
+      "probes": [
+        {
+          "id": "relative-dont-ou.p1",
+          "fr": "C'est le film ___ tout le monde parle.",
+          "en": "dont",
+          "ask": "Which word completes the sentence?",
+          "ex": "C'est le film dont tout le monde parle.",
+          "exEn": "It's the film everyone is talking about.",
+          "options": [
+            "que",
+            "qui",
+            "où"
+          ]
+        },
+        {
+          "id": "relative-dont-ou.p2",
+          "fr": "Tu te souviens du jour ___ on s'est rencontrés ?",
+          "en": "où",
+          "ask": "Which word completes the sentence?",
+          "ex": "Tu te souviens du jour où on s'est rencontrés ?",
+          "exEn": "Do you remember the day we met?",
+          "options": [
+            "quand",
+            "dont",
+            "que"
+          ]
+        },
+        {
+          "id": "relative-dont-ou.p3",
+          "fr": "la femme dont le fils est médecin",
+          "en": "the woman whose son is a doctor",
+          "ex": "Je connais la femme dont le fils est médecin.",
+          "exEn": "I know the woman whose son is a doctor.",
+          "options": [
+            "the woman who is a doctor",
+            "the woman whose doctor is her son",
+            "the woman the doctor talked about"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "relative-dont-ou.1",
+          "fr": "dont je t'ai parlé",
+          "en": "that I told you about",
+          "note": "Parler de quelque chose, so the relative is dont; English puts 'about' at the end, French puts dont at the start.",
+          "ex": "Voilà le restaurant dont je t'ai parlé.",
+          "exEn": "Here's the restaurant I told you about.",
+          "diff": "easy",
+          "blank": "dont",
+          "alts": [
+            "dont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.2",
+          "fr": "dont j'ai besoin",
+          "en": "that I need",
+          "note": "Avoir besoin de takes de, so 'the thing I need' uses dont, never que.",
+          "ex": "Tu as trouvé le document dont j'ai besoin ?",
+          "exEn": "Have you found the document I need?",
+          "diff": "okay",
+          "blank": "dont",
+          "alts": [
+            "dont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.3",
+          "fr": "dont il a peur",
+          "en": "that he's afraid of",
+          "note": "Avoir peur de → dont.",
+          "ex": "C'est le chien dont il a peur.",
+          "exEn": "That's the dog he's afraid of.",
+          "diff": "okay",
+          "blank": "dont",
+          "alts": [
+            "dont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.4",
+          "fr": "dont je me souviens",
+          "en": "that I remember",
+          "note": "Se souvenir de → dont; English 'remember' has no preposition, which is why this one is easy to miss.",
+          "ex": "C'est la seule chose dont je me souviens.",
+          "exEn": "It's the only thing I remember.",
+          "diff": "hard",
+          "blank": "dont",
+          "alts": [
+            "dont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.5",
+          "fr": "dont le père",
+          "en": "whose father",
+          "note": "Dont means whose, and French keeps the article: dont le père, not dont père.",
+          "ex": "C'est un garçon dont le père travaille avec moi.",
+          "exEn": "He's a boy whose father works with me.",
+          "diff": "okay",
+          "blank": "dont",
+          "alts": [
+            "dont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.6",
+          "fr": "dont trois",
+          "en": "including three",
+          "note": "After a number or a group, dont means including.",
+          "ex": "J'ai invité dix personnes, dont trois collègues.",
+          "exEn": "I invited ten people, including three colleagues.",
+          "diff": "hard",
+          "blank": "dont",
+          "alts": [
+            "dont"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.7",
+          "fr": "où je travaille",
+          "en": "where I work",
+          "note": "Où links a place: le quartier où je travaille.",
+          "ex": "Le quartier où je travaille est très animé.",
+          "exEn": "The area where I work is very lively.",
+          "diff": "easy",
+          "blank": "où",
+          "alts": [
+            "où"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.8",
+          "fr": "le jour où",
+          "en": "the day (when)",
+          "note": "For a time, French also uses où; never le jour quand.",
+          "ex": "Le jour où je suis arrivé à Paris, il pleuvait.",
+          "exEn": "The day I arrived in Paris, it was raining.",
+          "diff": "okay",
+          "blank": "où",
+          "alts": [
+            "où"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.9",
+          "fr": "au moment où",
+          "en": "just as / at the moment when",
+          "note": "Au moment où + verb: the exact moment something happened.",
+          "ex": "Il est arrivé au moment où je partais.",
+          "exEn": "He arrived just as I was leaving.",
+          "diff": "okay",
+          "blank": "où",
+          "alts": [
+            "où"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.10",
+          "fr": "là où",
+          "en": "(to / at) the place where",
+          "note": "Là où means 'the place where' when no noun comes before it: là où il y a de la place.",
+          "ex": "Mets ton sac là où il y a de la place.",
+          "exEn": "Put your bag where there's room.",
+          "diff": "okay",
+          "blank": "où",
+          "alts": [
+            "où"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.11",
+          "fr": "d'où il vient",
+          "en": "that he comes from",
+          "note": "D'où means from where: venir de, so de + où.",
+          "ex": "Le village d'où il vient est tout petit.",
+          "exEn": "The village he comes from is tiny.",
+          "diff": "hard",
+          "blank": "d'où",
+          "alts": [
+            "d'où"
+          ],
+          "testable": true
+        },
+        {
+          "id": "relative-dont-ou.12",
+          "fr": "l'année où",
+          "en": "the year (when)",
+          "note": "Like le jour où: after a time word, use où.",
+          "ex": "C'était l'année où j'ai fini mes études.",
+          "exEn": "It was the year I finished my studies.",
+          "diff": "okay",
+          "blank": "où",
+          "alts": [
+            "où"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "interrogative-pronouns",
+      "category": "grammar",
+      "teaching": {
+        "rule": "In the long question forms, the first word says person or thing and the last word says subject or object: qui est-ce qui (who, subject: who called?), qui est-ce que (who, object: who did you see?), qu'est-ce qui (what, subject: what's happening?), qu'est-ce que (what, object: what are you doing?). Qui alone also works as the subject (Qui a appelé ?); as the object it is used with inversion (Qui as-tu invité ?) or, in relaxed speech, without it (Qui tu as invité ?). For 'what' as subject you MUST say qu'est-ce qui; que alone is only used with inversion (Que fais-tu ?) or before an infinitive (Que faire ?). After a preposition, use qui for people and quoi for things: avec qui, à quoi, de quoi; the preposition always comes right before qui or quoi, never left on its own at the end as in English. Lequel (which one) agrees with the noun it refers to: lequel, laquelle, lesquels, lesquelles.",
+        "examples": [
+          {
+            "fr": "Qu'est-ce qui se passe ?",
+            "en": "What's happening?",
+            "note": "What is the subject of se passe, so qu'est-ce qui."
+          },
+          {
+            "fr": "Qu'est-ce que tu fais ?",
+            "en": "What are you doing?",
+            "note": "Tu is the subject; what is the object, so qu'est-ce que."
+          },
+          {
+            "fr": "De quoi vous parlez ?",
+            "en": "What are you talking about?",
+            "note": "The preposition de comes first, then quoi for a thing."
+          },
+          {
+            "fr": "Il y a deux robes. Laquelle tu préfères ?",
+            "en": "There are two dresses. Which one do you prefer?",
+            "note": "Robe is feminine, so laquelle."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Qu'est-ce qui ne va pas ?",
+            "en": "What's wrong?",
+            "note": "No other subject in the sentence, so 'what' is the subject: qu'est-ce qui."
+          },
+          {
+            "fr": "Qu'est-ce que ne va pas ?",
+            "en": "(wrong) What's wrong?",
+            "note": "Qu'est-ce que needs a subject after it (qu'est-ce que tu veux)."
+          },
+          {
+            "fr": "Tu parles de quoi ?",
+            "en": "What are you talking about?",
+            "note": "In casual speech the whole phrase can go at the end, but de stays glued to quoi."
+          }
+        ],
+        "commonMistake": "English speakers use qu'est-ce que for every 'what' (qu'est-ce que se passe ?) and leave the preposition at the end as in English ('Qui tu parles avec ?') instead of putting it in front: Avec qui tu parles ?"
+      },
+      "probes": [
+        {
+          "id": "interrogative-pronouns.p1",
+          "fr": "___ ne va pas ?",
+          "en": "Qu'est-ce qui",
+          "ask": "Which word completes the sentence?",
+          "ex": "Qu'est-ce qui ne va pas ?",
+          "exEn": "What's wrong?",
+          "options": [
+            "Qu'est-ce que",
+            "Qui est-ce que",
+            "Quoi"
+          ]
+        },
+        {
+          "id": "interrogative-pronouns.p2",
+          "fr": "J'ai deux chemises. ___ tu préfères ?",
+          "en": "Laquelle",
+          "ask": "Which word completes the sentence?",
+          "ex": "J'ai deux chemises. Laquelle tu préfères ?",
+          "exEn": "I've got two shirts. Which one do you prefer?",
+          "options": [
+            "Lequel",
+            "Quelle",
+            "Lesquelles"
+          ]
+        },
+        {
+          "id": "interrogative-pronouns.p3",
+          "fr": "Qui est-ce que tu cherches ?",
+          "en": "Who are you looking for?",
+          "ex": "Qui est-ce que tu cherches ?",
+          "exEn": "Who are you looking for?",
+          "options": [
+            "Who is looking for you?",
+            "What are you looking for?",
+            "Which one are you looking for?"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "interrogative-pronouns.1",
+          "fr": "qu'est-ce qui",
+          "en": "what (as subject)",
+          "note": "Use it when 'what' does the action of the verb: qu'est-ce qui se passe, qu'est-ce qui t'arrive.",
+          "ex": "Qu'est-ce qui te fait rire ?",
+          "exEn": "What's making you laugh?",
+          "diff": "okay",
+          "blank": "Qu'est-ce qui",
+          "alts": [
+            "Qu'est-ce qui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.2",
+          "fr": "qui est-ce qui",
+          "en": "who (as subject, long form)",
+          "note": "Qui est-ce qui asks who did something; plain qui says the same thing more simply.",
+          "ex": "Qui est-ce qui a mangé le gâteau ?",
+          "exEn": "Who ate the cake?",
+          "diff": "okay",
+          "blank": "est-ce qui",
+          "alts": [
+            "est-ce qui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.3",
+          "fr": "qui est-ce que",
+          "en": "who (as object)",
+          "note": "Qui est-ce que asks who someone else saw, invited or met; a subject follows it. In relaxed speech plain qui is also heard: Qui tu as invité ?",
+          "ex": "Qui est-ce que tu as invité ?",
+          "exEn": "Who did you invite?",
+          "diff": "okay",
+          "blank": "Qui est-ce que",
+          "alts": [
+            "Qui est-ce que",
+            "Qui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.4",
+          "fr": "que fais-tu ?",
+          "en": "what are you doing? (formal, que + inversion)",
+          "note": "Que alone only works with inverted verb and subject; it is the written or formal version of qu'est-ce que.",
+          "ex": "Que fais-tu ce soir ?",
+          "exEn": "What are you doing tonight?",
+          "diff": "hard",
+          "blank": "Que",
+          "alts": [
+            "Que"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.5",
+          "fr": "à quoi",
+          "en": "what ... for (à quoi + servir)",
+          "note": "Servir à quelque chose (to be used for), so the question starts with à quoi; penser à works the same way: À quoi tu penses ?",
+          "ex": "À quoi sert ce bouton ?",
+          "exEn": "What's this button for?",
+          "diff": "okay",
+          "blank": "À quoi",
+          "alts": [
+            "À quoi",
+            "A quoi"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.6",
+          "fr": "de quoi",
+          "en": "what ... of / about (de quoi)",
+          "note": "Avoir besoin de, parler de: the de moves to the front of the question with quoi.",
+          "ex": "De quoi tu as besoin ?",
+          "exEn": "What do you need?",
+          "diff": "okay",
+          "blank": "De quoi",
+          "alts": [
+            "De quoi"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.7",
+          "fr": "avec qui",
+          "en": "who ... with",
+          "note": "After a preposition, qui is for people; avec goes first, not at the end as in English.",
+          "ex": "Avec qui tu pars en vacances ?",
+          "exEn": "Who are you going on holiday with?",
+          "diff": "easy",
+          "blank": "Avec qui",
+          "alts": [
+            "Avec qui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.8",
+          "fr": "à qui",
+          "en": "whose (à qui + être)",
+          "note": "À qui est... ? asks who something belongs to; the answer is à moi, à Paul.",
+          "ex": "À qui est ce sac ?",
+          "exEn": "Whose bag is this?",
+          "diff": "okay",
+          "blank": "À qui",
+          "alts": [
+            "À qui",
+            "A qui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.9",
+          "fr": "lequel",
+          "en": "which one (masculine)",
+          "note": "Lequel replaces quel + a masculine noun when the choice is already clear.",
+          "ex": "Il y a deux films ce soir. Lequel tu veux voir ?",
+          "exEn": "There are two films tonight. Which one do you want to see?",
+          "diff": "okay",
+          "blank": "Lequel",
+          "alts": [
+            "Lequel"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.10",
+          "fr": "laquelle",
+          "en": "which one (feminine)",
+          "note": "Laquelle for a feminine noun such as valise.",
+          "ex": "Tu as deux valises ? Laquelle est la plus lourde ?",
+          "exEn": "You've got two suitcases? Which one is heavier?",
+          "diff": "okay",
+          "blank": "Laquelle",
+          "alts": [
+            "Laquelle"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.11",
+          "fr": "lesquels",
+          "en": "which ones (masculine plural)",
+          "note": "Lesquels for a masculine or mixed plural, here livres.",
+          "ex": "Tu as acheté des livres ? Lesquels ?",
+          "exEn": "You bought some books? Which ones?",
+          "diff": "hard",
+          "blank": "Lesquels",
+          "alts": [
+            "Lesquels"
+          ],
+          "testable": true
+        },
+        {
+          "id": "interrogative-pronouns.12",
+          "fr": "lesquelles",
+          "en": "which ones (feminine plural)",
+          "note": "Lesquelles for a feminine plural, here chaussures.",
+          "ex": "Parmi ces chaussures, lesquelles tu préfères ?",
+          "exEn": "Of these shoes, which ones do you prefer?",
+          "diff": "hard",
+          "blank": "lesquelles",
+          "alts": [
+            "lesquelles"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

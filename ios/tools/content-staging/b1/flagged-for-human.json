@@ -1,0 +1,52 @@
+{
+ "flags": [
+  {
+   "group": 1,
+   "note": "imperative-with-pronouns.6: some learners type the whole 'Vas-y' into the '___-y' gap. The grader could accept it, but that is a FeedProving or grader change, not a content change."
+  },
+  {
+   "group": 2,
+   "note": "interrogative-pronouns.3 now accepts colloquial 'Qui' (Qui tu as invité ?), and the rule describes it as relaxed speech. The owner should confirm that the product wants to accept that register in typed answers."
+  },
+  {
+   "group": 2,
+   "note": "demonstrative-pronouns.1: celui-là was dropped from the alts for 'this one'. The rule now states that the exercises use -ci for this and -là for that."
+  },
+  {
+   "group": 3,
+   "note": "Engine: Say-it grading for si-clauses-present.2 should accept je t'accompagnerai as well as je t'accompagne (the English 'I'll' fits both)."
+  },
+  {
+   "group": 3,
+   "note": "Engine: think about a near-miss hint when the learner types 'avais' for the blank 'n'avais' (plus-que-parfait.7)."
+  },
+  {
+   "group": 5,
+   "note": "The grader's exact-match behaviour is unknown. For negation-beyond-pas.9 I added the comma variant 'ni thé, ni café' to alts, but other punctuation or spacing variants depend on the grader."
+  },
+  {
+   "group": 5,
+   "note": "pronominal-verbs-uses.9: 'te rappelles' is a policy choice. It is common in speech but excluded from alts, and the note explains why."
+  },
+  {
+   "group": 6,
+   "note": "Engine: AnswerGrader folds accents into .closeAccents, so a/à, ou/où and la/là in written-homophones (.1, .2, .3, .4, .13) can be passed with the wrong homophone. A per-concept or per-item strict-accent mode is needed; schema v2 has no field to mark this."
+  },
+  {
+   "group": 6,
+   "note": "Engine/format: pronunciation concepts (liaison-rules, intonation) and spelling concepts (written-homophones) are only partly tested by the recognition and typed-recall formats. This is a design decision for D8 (phoneme or prosody scoring)."
+  },
+  {
+   "group": 7,
+   "note": "alphabet-and-spelling-aloud.4/.5: the bare letters 'y' and 'w' are no longer accepted, although 'Yves commence par un y' is valid written French. This is deliberate: the item tests the spoken letter name. Someone should confirm the grading policy."
+  },
+  {
+   "group": 9,
+   "note": "false-friends.5: I added 'participons' to alts. 'allons' ('nous allons à une réunion') is also loosely possible for 'attending' but is not accepted. Owner may want to decide."
+  },
+  {
+   "group": 9,
+   "note": "bringing-taking-verbs: the course now explicitly treats amener/ramener for things as casual and does not accept them in grading. This is a pedagogical policy choice the owner may want to confirm."
+  }
+ ]
+}

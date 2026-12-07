@@ -71,7 +71,11 @@ quick check, a micro lesson, a lesson, a speaking prompt or a review.
 
 **Beginners (zero French).** Still being designed with the owner, and not part of this pass
 beyond keeping the existing declared-beginner path working. Don't build difficulty swipes
-yet.
+yet. One rule is already decided:
+- **For you is always mostly media**, at every level, beginners included.
+- Micro lessons, quick checks and progress cards are scattered in, never the majority.
+- Beginners get *easier media*: simple phrases, learner-friendly sources and more support.
+  They do not get more lessons. Dedicated learning lives in Learn.
 
 ## Unchanged from pass 1
 

@@ -1,0 +1,49 @@
+{
+ "_status": "DRAFT seed content written by Claude from standard textbook examples. Every item must be checked by a native speaker before it ships (see docs/pronunciation-cadence-mms.md, work package WP7). Items marked \"verify\": true are ones I am least sure of.",
+ "_fields": "sound: what the card teaches; spelling: how it is written; ipa: from PHOIBLE where the language has an inventory; pairs: minimal pairs for hear-the-difference (word, gloss); scorable: whether GOP can score it with MMS characters today (see the doc, §2.4).",
+ "sw": {
+  "drills": [
+   {"sound": "pure vowels a e i o u", "spelling": "a e i o u", "ipa": "a ɛ i ɔ u", "tip": "Five short, steady vowels. Never glide: 'e' is not 'ay', 'o' is not 'oh-w'.", "pairs": [["pua", "nose"], ["pia", "also"]], "scorable": true},
+   {"sound": "double vowels are two syllables", "spelling": "aa, ee, uu ...", "ipa": "a.a", "tip": "Say both vowels: ku-u-za, not kuza.", "pairs": [["kuuza", "to sell"], ["kuza", "to grow, enlarge"]], "scorable": true},
+   {"sound": "syllabic m", "spelling": "m before a consonant", "ipa": "m̩", "tip": "In mtoto the m is its own beat: m-to-to.", "pairs": [], "scorable": true},
+   {"sound": "prenasalised stops", "spelling": "mb nd ng nj nz", "ipa": "ᵐb ⁿd ᵑɡ ⁿdʒ ⁿz", "tip": "One sound, one beat: mbwa is one syllable, not m-bwa.", "pairs": [["nyama", "meat"], ["njama", "conspiracy"]], "scorable": true},
+   {"sound": "ng' (velar nasal)", "spelling": "ng'", "ipa": "ŋ", "tip": "The ng of English 'singer' (not 'finger'), at the start of a word: ng'ombe.", "pairs": [], "scorable": true},
+   {"sound": "th and dh", "spelling": "th dh", "ipa": "θ ð", "tip": "As in English 'think' and 'this': thelathini, dhambi.", "pairs": [], "scorable": true},
+   {"sound": "p and b", "spelling": "p b", "ipa": "p ɓ", "tip": "No puff of air after p.", "pairs": [["paka", "cat"], ["baka", "stain, spot"]], "scorable": true}
+  ],
+  "cadence": "Stress falls on the second-to-last syllable of the word: ki-TA-bu, mwa-LI-mu. The rhythm is even, with full vowels in every syllable."
+ },
+ "yo": {
+  "drills": [
+   {"sound": "three level tones", "spelling": "á (high), a (mid), à (low)", "ipa": "˦ ˧ ˨", "tip": "Tone changes the word. Hold each syllable's pitch level; don't add English question or stress melodies.", "pairs": [["ọkọ", "husband"], ["ọkọ́", "hoe"], ["ọkọ̀", "vehicle, canoe"]], "scorable": "tone check + GOP"},
+   {"sound": "tone on igba", "spelling": "igba / igbá / ìgbà", "ipa": "", "tip": "Same letters, different words.", "pairs": [["igba", "two hundred"], ["igbá", "calabash"], ["ìgbà", "time, period"]], "scorable": "tone check + GOP"},
+   {"sound": "ọ vs o", "spelling": "ọ (open) / o (close)", "ipa": "ɔ / o", "tip": "ọ is the vowel of English 'thought'; o is closer, as in French 'eau'.", "pairs": [["ọwọ́", "hand"], ["owó", "money"]], "scorable": true},
+   {"sound": "ẹ vs e", "spelling": "ẹ (open) / e (close)", "ipa": "ɛ / e", "tip": "ẹ is the vowel of English 'bed'; e is closer, as in French 'été'.", "pairs": [], "scorable": true},
+   {"sound": "gb and kp (p)", "spelling": "gb, p", "ipa": "ɡ͡b k͡p", "tip": "Close your lips and the back of your tongue at the same time, then release both together. Yoruba 'p' is this kp sound.", "pairs": [], "scorable": true},
+   {"sound": "ṣ", "spelling": "ṣ", "ipa": "ʃ", "tip": "English 'sh'.", "pairs": [], "scorable": true},
+   {"sound": "nasal vowels", "spelling": "vowel + n (in, un, ọn, ẹn, an)", "ipa": "ĩ ũ ɔ̃ ɛ̃", "tip": "The n is not pronounced as a consonant; it nasalises the vowel before it.", "pairs": [], "scorable": true}
+  ],
+  "cadence": "Each syllable carries a tone. In a sentence the highs step down gradually (downdrift); keep the high–mid–low relations, not absolute pitches."
+ },
+ "ln": {
+  "drills": [
+   {"sound": "high vs low tone", "spelling": "á (high), a (low)", "ipa": "", "tip": "Lingala has two tones; everyday spelling usually leaves them out, so the app shows tone marks on lesson lines.", "pairs": [["kokoma", "to write"], ["kokóma", "to arrive, become"]], "scorable": "tone check on tone-marked lesson lines", "verify": true},
+   {"sound": "tone on moto", "spelling": "moto / motó", "ipa": "", "tip": "", "pairs": [["moto", "person"], ["motó", "head"]], "scorable": "tone check on tone-marked lesson lines", "verify": true},
+   {"sound": "seven vowels: e vs ɛ, o vs ɔ", "spelling": "e ɛ o ɔ (often written e, o)", "ipa": "e ɛ o ɔ", "tip": "Lingala has open and close e and o. Everyday spelling often writes both as e and o.", "pairs": [], "scorable": "only where the line is written with ɛ/ɔ", "verify": true},
+   {"sound": "prenasalised stops", "spelling": "mb nd ng nz", "ipa": "ᵐb ⁿd ᵑɡ ⁿz", "tip": "One sound at the start of a syllable: mbóka, ndeko.", "pairs": [], "scorable": true},
+   {"sound": "pure vowels", "spelling": "a e i o u", "ipa": "a e i o u", "tip": "Short and steady; no glides.", "pairs": [], "scorable": true}
+  ],
+  "cadence": "Syllable-timed and even. Pitch follows the high/low tones of each word, not English sentence stress."
+ },
+ "fr": {
+  "drills": [
+   {"sound": "u vs ou", "spelling": "u / ou", "ipa": "y / u", "tip": "For u, round your lips as for ou but say ee.", "pairs": [["tu", "you"], ["tout", "all"]], "scorable": "with G2P to phones"},
+   {"sound": "u vs ou (2)", "spelling": "u / ou", "ipa": "y / u", "tip": "", "pairs": [["rue", "street"], ["roue", "wheel"]], "scorable": "with G2P to phones"},
+   {"sound": "nasal on vs oral o", "spelling": "on / eau", "ipa": "ɔ̃ / o", "tip": "Don't pronounce the n: lower the soft palate and let air through the nose.", "pairs": [["bon", "good"], ["beau", "beautiful"]], "scorable": "with G2P to phones"},
+   {"sound": "in vs an", "spelling": "in / an, en", "ipa": "ɛ̃ / ɑ̃", "tip": "", "pairs": [["vin", "wine"], ["vent", "wind"]], "scorable": "with G2P to phones"},
+   {"sound": "uvular r", "spelling": "r", "ipa": "ʁ", "tip": "Made at the back of the throat, close to a soft gargle.", "pairs": [], "scorable": "with G2P to phones"},
+   {"sound": "le vs les", "spelling": "e / es", "ipa": "ə / e", "tip": "", "pairs": [["le", "the (sing.)"], ["les", "the (pl.)"]], "scorable": "with G2P to phones"}
+  ],
+  "cadence": "Syllables are even; the stress falls on the last syllable of each rhythmic group, with a rise at the end of non-final groups."
+ }
+}

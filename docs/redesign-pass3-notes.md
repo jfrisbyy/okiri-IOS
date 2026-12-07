@@ -477,14 +477,18 @@ news, so a learner who skips news can still get them.
   Spanish, Portuguese, Italian, German, Swahili, Lingala, Yoruba and so on.
 - **Languages in other scripts are deferred** (Japanese, Chinese, Korean, Greek, Arabic, Hindi
   and the like). Teaching a new writing system and its sounds is its own product.
-- **Learners' own languages: any language, every script, from the start.** Someone whose language
-  is Hindi, Spanish or Arabic gets the full app:
+- **Learners' own languages: the 15 most widely spoken, every script, from the start.** These
+  are English, Mandarin Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian,
+  Urdu, Indonesian, German, Japanese, Turkish and Vietnamese. More are added later (owner
+  decision, 8 December 2026).
+- Within that set, a learner whose language is Hindi, Spanish or Arabic gets the full app:
   - the interface in their language;
   - explanations, glosses, translations, Kiri and recaps in their language;
   - right-to-left layout where needed.
 
   English is not a pivot. Every pair (Spanish → French, Hindi → Swahili, and so on) is a
-  first-class pair.
+  first-class pair. (Hindi → Swahili, for example, is a valid pair: Hindi is a launch native
+  language and Swahili is a Latin-script target.)
 - **Every capability must work for every in-scope language**, not just the big ones:
   - live help, captions, the speaking engine, rewriting and TTS;
   - each one is routed per language to the best provider, or to our own fine-tuned model where

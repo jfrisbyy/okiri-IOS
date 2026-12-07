@@ -1,4 +1,8 @@
 # Native-language plan: Okiri for learners whose own language is any of the launch-15
+> **Owner update, 8 December 2026:** launch with 5 native languages: English, Spanish, Mandarin
+> (Simplified), Hindi and Portuguese (Brazilian). None of them is right-to-left, so RTL work is
+> deferred. The app follows the phone language. Translation is by AI only: no paid human review
+> and no human engineers. Read the review costs and engineer-month sizes below in that light.
 
 Status: plan, written 7 December 2026, from a read-only audit of `ios/FluentFrenchIOS/`.
 Decision it implements: `docs/redesign-pass3-notes.md`, "Decided (8 December 2026): language scope,

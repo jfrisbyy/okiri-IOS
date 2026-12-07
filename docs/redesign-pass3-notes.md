@@ -477,10 +477,12 @@ news, so a learner who skips news can still get them.
   Spanish, Portuguese, Italian, German, Swahili, Lingala, Yoruba and so on.
 - **Languages in other scripts are deferred** (Japanese, Chinese, Korean, Greek, Arabic, Hindi
   and the like). Teaching a new writing system and its sounds is its own product.
-- **Learners' own languages: the 15 most widely spoken, every script, from the start.** These
-  are English, Mandarin Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian,
-  Urdu, Indonesian, German, Japanese, Turkish and Vietnamese. More are added later (owner
-  decision, 8 December 2026).
+- **Learners' own languages: 5 at launch,** with the architecture kept open for more (owner
+  decision, 8 December 2026, revised).
+  - The 5 are English, Spanish, Mandarin Chinese (Simplified), Hindi and Portuguese (Brazilian).
+  - The app follows the phone's language automatically, falling back to English.
+  - Translations are made by AI with no paid human review. There is no human engineering team:
+    Claude builds it.
 - Within that set, a learner whose language is Hindi, Spanish or Arabic gets the full app:
   - the interface in their language;
   - explanations, glosses, translations, Kiri and recaps in their language;

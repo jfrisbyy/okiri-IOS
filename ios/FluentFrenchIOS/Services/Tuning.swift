@@ -1197,4 +1197,26 @@ nonisolated extension Tuning {
     static let sceneJudgeCheckTimeout: TimeInterval = 12
     /// Sampling temperature of the LLM check on a scene reply (a yes/no judgement, kept cold).
     static let sceneJudgeCheckTemperature: Double = 0
+
+    // MARK: Key proxies — Supabase Edge Functions that hold every third-party key
+    /// Path of the Edge Functions under the project URL.
+    static let proxyFunctionsPath: String = "functions/v1"
+    /// Chat completions (OpenRouter).
+    static let proxyLLMFunction: String = "llm-proxy"
+    /// Text-to-speech (ElevenLabs).
+    static let proxyTTSFunction: String = "tts-proxy"
+    /// Speech-to-text (ElevenLabs Scribe).
+    static let proxySTTFunction: String = "stt-proxy"
+    /// YouTube Data API.
+    static let proxyYouTubeFunction: String = "youtube-proxy"
+    /// News search.
+    static let proxyNewsFunction: String = "news-proxy"
+    /// Caption transcripts.
+    static let proxyTranscriptFunction: String = "transcript-proxy"
+    /// The chat model every text feature asks for (the proxy's allow-list must contain it).
+    static let proxyChatModel: String = "openai/gpt-4o-mini"
+    /// The text-to-speech model every natural voice uses (the proxy's allow-list must contain it).
+    static let proxyTTSModel: String = "eleven_multilingual_v2"
+    /// Results a news search asks for (the proxy caps it at 20).
+    static let newsPageSize: Int = 20
 }

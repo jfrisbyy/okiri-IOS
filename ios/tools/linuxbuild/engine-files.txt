@@ -64,6 +64,7 @@ Services/MasteryRule.swift
 Services/MediaSupport.swift
 Services/NewsService.swift
 Services/PlaybackState.swift
+Services/ProxyClient.swift
 Services/ProfileSummary.swift
 Services/ReadingLevelEstimator.swift
 Services/ScenariosService.swift

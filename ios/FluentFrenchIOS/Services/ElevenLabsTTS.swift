@@ -2,8 +2,8 @@
 //  ElevenLabsTTS.swift
 //  FluentFrenchIOS
 //
-//  Natural, human-sounding French text-to-speech via ElevenLabs (public client
-//  key from Config). Audio is fetched as MP3, cached in memory per (text, voice)
+//  Natural, human-sounding French text-to-speech via ElevenLabs, through the
+//  `tts-proxy` function (no key in the app). Audio is fetched as MP3, cached in memory per (text, voice)
 //  and on disk, and played with AVAudioPlayer. Every fetch answers with a typed
 //  result — audio, or an explicit `MediaServiceFailure` (no key, offline,
 //  service error) — and is bounded by `Tuning.ttsFetchTimeout`, so a caller
@@ -48,8 +48,8 @@ actor ElevenLabsTTS {
         return dir
     }()
 
-    nonisolated static var apiKey: String { Config.EXPO_PUBLIC_ELEVENLABS_API_KEY }
-    nonisolated static var hasKey: Bool { !apiKey.isEmpty }
+    /// Natural voices need the key proxy (the ElevenLabs key lives on the server).
+    nonisolated static var hasKey: Bool { ProxyClient.isAvailable }
 
     /// Natural audio for the text, or the reason there is none. A cached clip is
     /// returned even without a key or a connection.
@@ -125,18 +125,10 @@ actor ElevenLabsTTS {
     // MARK: - Network
 
     private static func download(text: String, voice: NaturalVoiceID) async -> NaturalVoiceFetch {
-        guard let url = URL(string: "https://api.elevenlabs.io/v1/text-to-speech/\(voice.rawValue)") else {
-            return .unavailable(.serviceError)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.timeoutInterval = Tuning.ttsFetchTimeout
-        request.setValue("audio/mpeg", forHTTPHeaderField: "Accept")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue(apiKey, forHTTPHeaderField: "xi-api-key")
         let payload: [String: Any] = [
             "text": text,
-            "model_id": "eleven_multilingual_v2",
+            "voice_id": voice.rawValue,
+            "model_id": Tuning.proxyTTSModel,
             "voice_settings": [
                 "stability": Tuning.naturalVoiceStability,
                 "similarity_boost": Tuning.naturalVoiceSimilarityBoost,
@@ -144,7 +136,9 @@ actor ElevenLabsTTS {
                 "use_speaker_boost": true,
             ],
         ]
-        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
+        // Signed out reads as "no key": the proxy needs the learner's session.
+        guard let request = await ProxyClient.post(Tuning.proxyTTSFunction, json: payload, accept: "audio/mpeg",
+                                                   timeout: Tuning.ttsFetchTimeout) else { return .unavailable(.noKey) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else { return .unavailable(.serviceError) }

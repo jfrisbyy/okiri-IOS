@@ -4,7 +4,7 @@
 //
 //  Maps a freshly captured gap to the BEST-MATCHING existing concept, creating a
 //  new concept only when nothing genuinely fits. Runs in the background so capture
-//  stays instant. Uses OpenRouter when a key is present (Config); otherwise — and
+//  stays instant. Uses the chat model (through `llm-proxy`) when signed in; otherwise — and
 //  whenever the network path fails — the on-device `HeuristicTagger` decides,
 //  leaving the gap untagged when its confidence is below the floor (E1).
 //
@@ -16,8 +16,8 @@ import Foundation
 
 @MainActor
 enum ConceptTagger {
-    nonisolated static var apiKey: String { Config.EXPO_PUBLIC_OPENROUTER_API_KEY }
-    nonisolated static var hasKey: Bool { !apiKey.isEmpty }
+    /// The AI matcher needs the key proxy (the model key lives on the server).
+    nonisolated static var hasKey: Bool { ProxyClient.isAvailable }
 
     /// Seconds the AI matcher may take before the heuristic decides instead.
     nonisolated static var requestTimeout: TimeInterval { Tuning.tagAIRequestTimeoutSeconds }
@@ -37,8 +37,6 @@ enum ConceptTagger {
     // MARK: - AI matcher
 
     private static func tagWithAI(gap: GapItem, concepts: [Concept]) async -> ConceptTagResult? {
-        guard let url = URL(string: "https://openrouter.ai/api/v1/chat/completions") else { return nil }
-
         let conceptList = concepts.map { "\($0.id) | \($0.name) [\($0.category.rawValue)]" }.joined(separator: "\n")
         let existingIds = concepts.map { $0.id }
 
@@ -67,21 +65,8 @@ enum ConceptTagger {
         \(conceptList)
         """
 
-        let payload: [String: Any] = [
-            "model": "openai/gpt-4o-mini",
-            "messages": [
-                ["role": "system", "content": system],
-                ["role": "user", "content": user],
-            ],
-            "temperature": 0.1,
-        ]
-
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.timeoutInterval = requestTimeout
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
+        guard let request = await ProxyClient.chat(system: system, user: user, temperature: 0.1,
+                                                   timeout: requestTimeout) else { return nil }
 
         do {
             let (data, response) = try await URLSession.shared.data(for: request)

@@ -3,7 +3,7 @@
 //  FluentFrenchIOS
 //
 //  Generates a real-life "survival guide" for a situation in France via
-//  OpenRouter (public client key from Config), and persists saved guides to
+//  the `llm-proxy` function (no key in the app), and persists saved guides to
 //  UserDefaults. Mirrors the Expo Scenarios feature.
 //
 

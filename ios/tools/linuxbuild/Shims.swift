@@ -56,6 +56,18 @@ enum Theme {
 nonisolated final class SupabaseClient: Sendable {
     init(supabaseURL: URL, supabaseKey: String, options: SupabaseClientOptions) {}
     func from(_ table: String) -> PostgrestQueryBuilder { PostgrestQueryBuilder() }
+    var auth: AuthClient { AuthClient() }
+}
+
+/// `client.auth.session.accessToken`, the one auth call SupabaseManager.accessToken() makes.
+nonisolated struct AuthClient: Sendable {
+    var session: AuthSession {
+        get async throws { throw HarnessShimUnavailable(framework: "Supabase") }
+    }
+}
+
+nonisolated struct AuthSession: Sendable {
+    let accessToken: String
 }
 
 nonisolated struct SupabaseClientOptions: Sendable {

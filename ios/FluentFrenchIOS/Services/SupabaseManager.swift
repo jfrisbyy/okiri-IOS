@@ -64,6 +64,14 @@ enum SupabaseManager {
         SupabaseClientOptions(auth: .init(emitLocalSessionAsInitialSession: true))
     }
 
+    /// The signed-in learner's access token, or nil when signed out, unconfigured or the
+    /// session cannot be read. The key proxies (`ProxyClient`) authenticate with it; the
+    /// client refreshes an expired token itself.
+    static func accessToken() async -> String? {
+        guard let client else { return nil }
+        return try? await client.auth.session.accessToken
+    }
+
     /// Custom URL scheme used as the OAuth redirect target for the Google web
     /// flow. ASWebAuthenticationSession intercepts this scheme directly, so it
     /// needs no Info.plist registration. The owner must add

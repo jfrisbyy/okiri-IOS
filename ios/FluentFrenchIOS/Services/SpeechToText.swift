@@ -2,7 +2,7 @@
 //  SpeechToText.swift
 //  FluentFrenchIOS
 //
-//  Speech-to-text for short recorded clips (public client key from Config).
+//  Speech-to-text for short recorded clips through the `stt-proxy` function (no key in the app).
 //  Every call resolves to a `TranscriptionOutcome`: the text, "nothing heard",
 //  or a learner-facing `TalkServiceFailure` — never a silent nil. Callers check
 //  `VoiceRecorder.availability` before recording so the no-key case is shown as
@@ -12,15 +12,15 @@
 import Foundation
 
 enum SpeechToText {
-    nonisolated static var apiKey: String { Config.EXPO_PUBLIC_ELEVENLABS_API_KEY }
-    nonisolated static var hasKey: Bool { !apiKey.isEmpty }
+    /// Transcription needs the key proxy (the ElevenLabs key lives on the server).
+    nonisolated static var hasKey: Bool { ProxyClient.isAvailable }
 
     /// Transcribes the audio file at `fileURL`. `language` is an optional ISO-639
     /// code (e.g. "fra", "eng"); leave nil to auto-detect.
     static func transcribe(fileURL: URL, language: String? = nil) async -> TranscriptionOutcome {
         guard hasKey else { return .failed(.noKey) }
         guard let data = try? Data(contentsOf: fileURL), !data.isEmpty else { return .nothingHeard }
-        guard let url = URL(string: "https://api.elevenlabs.io/v1/speech-to-text") else { return .failed(.serviceUnavailable) }
+        guard let url = ProxyClient.functionURL(Tuning.proxySTTFunction) else { return .failed(.serviceUnavailable) }
 
         let boundary = "Boundary-\(UUID().uuidString)"
         var body = Data()
@@ -29,7 +29,7 @@ enum SpeechToText {
             body.append(Data("Content-Disposition: form-data; name=\"\(name)\"\r\n\r\n".utf8))
             body.append(Data("\(value)\r\n".utf8))
         }
-        field("model_id", "scribe_v1")
+        // The model (the current Scribe, scribe_v1 is deprecated) is chosen by the proxy, not the client.
         if let language, !language.isEmpty { field("language_code", language) }
         body.append(Data("--\(boundary)\r\n".utf8))
         body.append(Data("Content-Disposition: form-data; name=\"file\"; filename=\"speech.m4a\"\r\n".utf8))
@@ -42,8 +42,9 @@ enum SpeechToText {
         request.httpMethod = "POST"
         request.timeoutInterval = Tuning.speechToTextTimeout
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        request.setValue(apiKey, forHTTPHeaderField: "xi-api-key")
         request.httpBody = body
+        guard let signed = await ProxyClient.authorized(request) else { return .failed(.noKey) }
+        request = signed
 
         let respData: Data
         let response: URLResponse

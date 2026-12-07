@@ -10,35 +10,29 @@
 // GENERATOR NOTE: the `nonisolated` keyword on `enum Config` below is REQUIRED
 // and must be preserved by whatever rewrites this file at build time. The
 // project builds with SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor, so without it
-// every `static let` here becomes MainActor-isolated and each of the twelve
-// nonisolated service call sites (SpeechToText, TranslationService,
-// NewsService, YouTubeService, ElevenLabsTTS, LessonService, ConceptTagger,
-// ConverseService, TranslationCache, TranscriptService, ...) emits a
+// every `static let` here becomes MainActor-isolated and each nonisolated
+// call site (ProxyClient, SupabaseManager, TranslationCache, TranscriptService,
+// ...) emits a
 // "main actor-isolated static property ... can not be referenced from a
 // nonisolated context" warning -- a hard error under Swift 6 / strict
 // concurrency. The values are immutable `Sendable` Strings, so reading them
 // from any isolation domain is safe.
 
+// NO third-party API key belongs here: ElevenLabs, OpenRouter, YouTube, NewsAPI and
+// Supadata keys live in Supabase Edge Function secrets and are reached through
+// `ProxyClient` (docs/backend-key-proxies.md). Only the public project URL and
+// anon key, which the app must hold to sign in, are injected.
+
 import Foundation
 
 nonisolated enum Config {
-    static let EXPO_PUBLIC_ELEVENLABS_API_KEY = ""
-    static let EXPO_PUBLIC_NEWSAPI_KEY = ""
-    static let EXPO_PUBLIC_OPENROUTER_API_KEY = ""
     static let EXPO_PUBLIC_RORK_API_BASE_URL = ""
     static let EXPO_PUBLIC_SUPABASE_ANON_KEY = ""
     static let EXPO_PUBLIC_SUPABASE_URL = ""
-    static let EXPO_PUBLIC_SUPADATA_API_KEY = ""
-    static let EXPO_PUBLIC_YOUTUBE_API_KEY = ""
 
     static let allValues: [String: String] = [
-        "EXPO_PUBLIC_ELEVENLABS_API_KEY": EXPO_PUBLIC_ELEVENLABS_API_KEY,
-        "EXPO_PUBLIC_NEWSAPI_KEY": EXPO_PUBLIC_NEWSAPI_KEY,
-        "EXPO_PUBLIC_OPENROUTER_API_KEY": EXPO_PUBLIC_OPENROUTER_API_KEY,
         "EXPO_PUBLIC_RORK_API_BASE_URL": EXPO_PUBLIC_RORK_API_BASE_URL,
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": EXPO_PUBLIC_SUPABASE_ANON_KEY,
         "EXPO_PUBLIC_SUPABASE_URL": EXPO_PUBLIC_SUPABASE_URL,
-        "EXPO_PUBLIC_SUPADATA_API_KEY": EXPO_PUBLIC_SUPADATA_API_KEY,
-        "EXPO_PUBLIC_YOUTUBE_API_KEY": EXPO_PUBLIC_YOUTUBE_API_KEY,
     ]
 }

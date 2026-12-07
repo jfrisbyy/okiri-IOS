@@ -2,8 +2,8 @@
 //  LessonService.swift
 //  FluentFrenchIOS
 //
-//  Fetches AI-written practice questions for a lesson via OpenRouter (public
-//  client key from Config) and merges them into the local schedule (C7 / C8 / C9).
+//  Fetches AI-written practice questions for a lesson through the `llm-proxy` function (no
+//  key in the app) and merges them into the local schedule (C7 / C8 / C9).
 //  Networking only: the reply is parsed by `LessonQuestionParser` and merged by
 //  `LessonScheduler`, both view-free and harness-tested. Every failure — no key,
 //  offline, timeout, cancellation, an unusable reply — falls back to the local
@@ -19,8 +19,8 @@ import Foundation
 
 @MainActor
 enum LessonService {
-    nonisolated static var apiKey: String { Config.EXPO_PUBLIC_OPENROUTER_API_KEY }
-    nonisolated static var hasKey: Bool { !apiKey.isEmpty }
+    /// AI questions need the key proxy (the model key lives on the server).
+    nonisolated static var hasKey: Bool { ProxyClient.isAvailable }
 
     /// Parsed AI batches by lesson signature. Only complete-enough batches are kept
     /// (the scheduler still merges per gap, so a partial gap keeps its local questions).
@@ -119,8 +119,7 @@ enum LessonService {
     /// failure — including a reply that leaves every gap short — so the caller
     /// falls back to the local scheduler.
     static func generate(gaps: [GapItem], level: CEFRLevel, optionCount: Int) async -> [LessonQuestion]? {
-        guard hasKey, !gaps.isEmpty,
-              let url = URL(string: "https://openrouter.ai/api/v1/chat/completions") else { return nil }
+        guard hasKey, !gaps.isEmpty else { return nil }
 
         var lines: [String] = []
         for (idx, gap) in gaps.enumerated() {
@@ -154,21 +153,8 @@ enum LessonService {
         Make \(Tuning.masteryTarget) questions per word, mixing formats. Keep everything level-appropriate.
         """
 
-        let payload: [String: Any] = [
-            "model": "openai/gpt-4o-mini",
-            "messages": [
-                ["role": "system", "content": system],
-                ["role": "user", "content": "Words:\n\(wordList)"],
-            ],
-            "temperature": 0.6,
-        ]
-
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.timeoutInterval = Tuning.lessonGenerationTimeout
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
+        guard let request = await ProxyClient.chat(system: system, user: "Words:\n\(wordList)", temperature: 0.6,
+                                                   timeout: Tuning.lessonGenerationTimeout) else { return nil }
 
         do {
             let (data, response) = try await session.data(for: request)
@@ -190,28 +176,15 @@ enum LessonService {
     /// only when the content has no `teaching` block (C17 fallback). Returns nil
     /// on any failure so the caller can fall back to the stored description.
     static func explainConcept(name: String, category: String, level: CEFRLevel) async -> String? {
-        guard hasKey,
-              let url = URL(string: "https://openrouter.ai/api/v1/chat/completions") else { return nil }
+        guard hasKey else { return nil }
 
         let system = """
         You teach French to an English speaker at CEFR level \(level.rawValue).
         Explain the given French skill in ONE or TWO short, plain-English sentences a learner
         can read in ten seconds. No preamble, no markdown, no examples — just the explanation.
         """
-        let payload: [String: Any] = [
-            "model": "openai/gpt-4o-mini",
-            "messages": [
-                ["role": "system", "content": system],
-                ["role": "user", "content": "Skill: \(name) (\(category))"],
-            ],
-            "temperature": 0.5,
-        ]
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.timeoutInterval = Tuning.lessonGenerationTimeout
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
+        guard let request = await ProxyClient.chat(system: system, user: "Skill: \(name) (\(category))", temperature: 0.5,
+                                                   timeout: Tuning.lessonGenerationTimeout) else { return nil }
         do {
             let (data, response) = try await session.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return nil }

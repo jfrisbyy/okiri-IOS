@@ -4,7 +4,7 @@
 //
 //  Fetches time-coded French transcripts for YouTube videos through a waterfall
 //  with TWO independent transport paths for resilience:
-//   1. The caption provider directly (public client key from Config) — fast path.
+//   1. The caption provider through the `transcript-proxy` function (key on the server) — fast path.
 //   2. The app backend's transcript endpoints — backup path.
 //
 //  Each stage tries the direct path first, then the backend, and the whole
@@ -37,12 +37,9 @@ nonisolated enum TranscriptService {
         return "\(trimmed)/api"
     }
 
-    private static var providerKey: String {
-        Config.EXPO_PUBLIC_SUPADATA_API_KEY.trimmingCharacters(in: .whitespaces)
-    }
-
     private static var hasBackend: Bool { !base.isEmpty }
-    private static var hasProvider: Bool { !providerKey.isEmpty }
+    /// The caption provider is reached through the `transcript-proxy` function (its key lives on the server).
+    private static var hasProvider: Bool { ProxyClient.isAvailable }
 
     /// True when at least one transport path is configured.
     static var isConfigured: Bool { hasBackend || hasProvider }
@@ -174,11 +171,11 @@ nonisolated enum TranscriptService {
     private static func providerTranscript(videoId: String, lang: String) async
         -> Result<(segments: [TranscriptSegment], availableLangs: [String]), MediaServiceFailure> {
         let langParam = lang.split(separator: "-").first.map(String.init) ?? lang
-        guard let encodedId = videoId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "https://api.supadata.ai/v1/youtube/transcript?videoId=\(encodedId)&lang=\(langParam)")
-        else { return .failure(.serviceError) }
+        guard let request = await providerRequest(endpoint: "transcript", videoId: videoId, lang: langParam) else {
+            return .failure(.noKey)
+        }
 
-        switch await providerGET(url) {
+        switch await providerGET(request) {
         case .failure(let f): return .failure(f)
         case .success(let data):
             guard let reply = providerReply(data, requested: lang, videoId: videoId) else { return .failure(.serviceError) }
@@ -199,10 +196,10 @@ nonisolated enum TranscriptService {
     }
 
     private static func providerTranslate(videoId: String, lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure> {
-        guard let encodedId = videoId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "https://api.supadata.ai/v1/youtube/transcript/translate?videoId=\(encodedId)&lang=\(lang)&text=false")
-        else { return .failure(.serviceError) }
-        switch await providerGET(url) {
+        guard let request = await providerRequest(endpoint: "transcript/translate", videoId: videoId, lang: lang) else {
+            return .failure(.noKey)
+        }
+        switch await providerGET(request) {
         case .failure(let f): return .failure(f)
         case .success(let data):
             guard let decoded = try? JSONDecoder().decode(ProviderResponse.self, from: data) else { return .failure(.serviceError) }
@@ -210,11 +207,18 @@ nonisolated enum TranscriptService {
         }
     }
 
-    private static func providerGET(_ url: URL) async -> Result<Data, MediaServiceFailure> {
-        var request = URLRequest(url: url)
-        request.timeoutInterval = Tuning.transcriptRequestTimeout
-        request.setValue(providerKey, forHTTPHeaderField: "x-api-key")
+    /// The signed request to the `transcript-proxy` function; nil when signed out or unconfigured.
+    private static func providerRequest(endpoint: String, videoId: String, lang: String) async -> URLRequest? {
+        guard var request = await ProxyClient.get(Tuning.proxyTranscriptFunction, query: [
+            URLQueryItem(name: "endpoint", value: endpoint),
+            URLQueryItem(name: "videoId", value: videoId),
+            URLQueryItem(name: "lang", value: lang),
+        ], timeout: Tuning.transcriptRequestTimeout) else { return nil }
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        return request
+    }
+
+    private static func providerGET(_ request: URLRequest) async -> Result<Data, MediaServiceFailure> {
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else { return .failure(.serviceError) }
@@ -294,7 +298,7 @@ nonisolated enum TranscriptService {
         }
     }
 
-    // MARK: - AI translation fallback (OpenRouter)
+    // MARK: - AI translation fallback (llm-proxy)
 
     /// English caption lines rendered into French progressively, in numbered
     /// batches, each snapshot carrying the lines as they stand and the coverage
@@ -304,7 +308,6 @@ nonisolated enum TranscriptService {
     /// no key is reported, not skipped, and a batch the service could not answer
     /// counts as a failure (EM-1 / EM-2). Cancel the consumer to stop the pass.
     static func translateToFrench(_ segments: [TranscriptSegment]) -> AsyncStream<TranscriptTranslationProgress> {
-        let key = Config.EXPO_PUBLIC_OPENROUTER_API_KEY.trimmingCharacters(in: .whitespaces)
         return TranscriptTranslation.stream(
             segments,
             batchSize: Tuning.transcriptTranslationBatch,
@@ -312,25 +315,16 @@ nonisolated enum TranscriptService {
             budget: Tuning.transcriptTranslationTimeout,
             maxConsecutiveFailures: Tuning.transcriptTranslationMaxConsecutiveFailures
         ) { numbered in
-            guard !key.isEmpty else { return .failure(.noKey) }
-            return await translateBatch(numbered, key: key)
+            guard ProxyClient.isAvailable else { return .failure(.noKey) }
+            return await translateBatch(numbered)
         }
     }
 
-    private static func translateBatch(_ numbered: String, key: String) async -> Result<String, MediaServiceFailure> {
-        guard let url = URL(string: "https://openrouter.ai/api/v1/chat/completions") else { return .failure(.serviceError) }
+    private static func translateBatch(_ numbered: String) async -> Result<String, MediaServiceFailure> {
         let prompt = "Translate each numbered subtitle line below into French. Return ONLY the translated lines in the exact same [number] format. Keep translations natural and conversational. Do not add any extra text.\n\n\(numbered)"
-        let payload: [String: Any] = [
-            "model": "openai/gpt-4o-mini",
-            "messages": [["role": "user", "content": prompt]],
-            "temperature": Tuning.transcriptTranslationTemperature,
-        ]
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
-        request.timeoutInterval = Tuning.transcriptRequestTimeout
+        guard let request = await ProxyClient.chat(messages: [["role": "user", "content": prompt]],
+                                                   temperature: Tuning.transcriptTranslationTemperature,
+                                                   timeout: Tuning.transcriptRequestTimeout) else { return .failure(.noKey) }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse else { return .failure(.serviceError) }

@@ -5,8 +5,18 @@ These are the owner's decisions of 7 December 2026, queued for the pass after pa
 
 ## Decided: smart search
 
-**Top bar.** The level ring (opens Learn) is on the left. A glass **search capsule** in the
-middle replaces the "For you" title. The avatar (opens Profile) is on the right.
+**Top bar.** The level ring (opens Learn) is on the left and the avatar (opens Profile) is on
+the right. In the middle is **a single glass search icon** with no label. Tapping it expands
+the icon into the search field (a short width animation), and the search screen fades in.
+
+**One combined results page, not tabs.** Results appear together, after a brief shimmer:
+1. the top answer (translation, meaning, concept, or a short AI answer with sources);
+2. one large "Best match";
+3. one list of identically styled rows (thumbnail, coloured type label, title, detail),
+   mixing videos, web pages, news, books, lessons and posts by relevance, animating in with
+   a slight stagger.
+
+A small "All results ▾" switch narrows the list to one type.
 
 **One box, intent-aware results.** The top answer depends on what was typed:
 
@@ -17,8 +27,6 @@ middle replaces the "For you" title. The avatar (opens Profile) is on the right.
 | A topic ("chicken recipes") | Content: French videos, web pages, news. |
 | A grammar concept | The concept, its full lesson, a micro lesson, and the learner's mastery. |
 | Something saved | Library matches. |
-
-Tabs under the top answer: **Top · Videos · Web · News · Books · Lessons**.
 
 **Sources**
 - **Videos:** YouTube search, French audio first, `safeSearch` on, per-user daily cap and a
@@ -92,6 +100,33 @@ From top to bottom:
 account, sign out.
 
 Mockup (Profile and search): https://claude.ai/artifact/DJtW9rQ8sDy6va8bQSksqA
+
+## Decided: light mode
+
+The app gets a Light appearance as well as Dark (Settings → Appearance; Light is what the owner
+is trying first).
+
+**Light palette:**
+- warm white ground (#FFF9F7) with soft orange and teal glows;
+- white frosted glass;
+- near-black text;
+- orange and teal labels darkened for contrast (#C2410C, #0F766E).
+
+**What stays dark or coloured in both modes:**
+- video cards, which are full-bleed, with dark glass and white captions over them;
+- Talk scenes;
+- quick checks;
+- coloured cover tiles;
+- the lesson intro and completion screens.
+
+**Chrome adapts to what's behind it.** The status bar and the top buttons follow the surface
+underneath: dark glass over video, light glass over light cards.
+
+In SwiftUI this means:
+- Theme tokens become light/dark pairs. Asset catalog colours or a light/dark-aware Color are
+  the natural fit.
+- The `UIUserInterfaceStyle` lock is removed, or set from the setting.
+- Video cards force the dark appearance locally.
 
 ## Proposed (awaiting owner go-ahead): beginners
 

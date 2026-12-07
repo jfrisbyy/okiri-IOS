@@ -1,0 +1,212 @@
+{
+ "model": "whisper-large-v3",
+ "language": "Afrikaans",
+ "whisper_code": "af",
+ "fleurs": "af_za",
+ "n": 40,
+ "wer": 0.3351063829787234,
+ "cer": 0.11331861662987491,
+ "seconds": 446.23561692237854,
+ "rows": [
+  {
+   "sid": "1035",
+   "ref": "Komete mag moontlik ’n bron van water aflewering aan die aarde wees saam met organiese materie wat proteine kan vorm en lewe ondersteun.",
+   "hyp": "Komete mag moendlik een bron van water aflevering aan die aarde wees, saam met organise materie wat proteïne kan vorm en leve ondersteun."
+  },
+  {
+   "sid": "742",
+   "ref": "Met dieselfde tydsone as Hawaii, word die eilande soms aan gedink as “Hawaii down under”",
+   "hyp": "Met die selfde tydzone as Hawaii, word die eiland soms ongedink as Hawaii Down Under."
+  },
+  {
+   "sid": "878",
+   "ref": "‘n Oordraagbare siekte is een wat deur ‘n patogeen, soos ‘n virus, bakterieë, fungi of ander parasiete veroorsaak kan word..",
+   "hyp": "Een oordraagbare sykte is een wat dier patogeen soos virus, bakterie, fungie of ander parasiete veroorzaak kan word."
+  },
+  {
+   "sid": "1240",
+   "ref": "Sedert daar beperkte reaksie op hierdie tactic was, het Duitsland ‘n soortgelyke reaksie om sy onbeperkte duikboot oorlogvoering verwag.",
+   "hyp": "Sê dat al bepaarte reaksies op die tactiek was, het Duitsland een soortgelijke reaksie om sy onbepaarte Duikboot oorlogvoering vervang."
+  },
+  {
+   "sid": "1115",
+   "ref": "Die mediese weldadigheidsorganisasie, Mangola, Medisyne Sonder Grense en die Wêreld Gesondheidsorganisasie sê dat dit die ergste uitbraak is wat al in die land opgeteken is.",
+   "hyp": "Die Medische Weldadigheidsorganisatie Mongola, Medecine Sonder Grense en die Wereldgezondheidsorganisatie sê dat die eerste uitbrak is wat al in die land opgeteken is."
+  },
+  {
+   "sid": "122",
+   "ref": "Die Uitsaai Dienste Akte voorsien vir die regulering van Internet inhoud, maar om as Internet inhoud beskou te word, moet dit fisies op ‘n bediener wees.",
+   "hyp": "Die uitsaai diensteakte voorsien vir die regulering van internetinhoud, maar om as internetinhoud beskoute word, moet dit visies op een bediener wees."
+  },
+  {
+   "sid": "154",
+   "ref": "Dit is glo die vyfde keer in die geskiedenis dat mense ‘n observasie gemaak het wat uitdraai dat dit chemies bevestigde Marsagtige materiaal was wat na die Aarde geval het.",
+   "hyp": "Het is gegloe die vijfde keer in die geschiedenis dat mense een observatie gemaakt het wat uitdraai het chemische bevestigde maar zachtigde materiaal as wat na aarde toegeval het."
+  },
+  {
+   "sid": "17",
+   "ref": "Die dokumente het gewys dat veertien banke ryk kliënte gehelp het om biljoene VS dollar van rykdom weg te steek om belasting en ander regulasies te vermy.",
+   "hyp": "Die dokumente het gewys dat 14 banke rijk kliente gehelp het om biljoene VS dollar van rijkdom weg te steek om belasting en ander regulaties te vermaai."
+  },
+  {
+   "sid": "28",
+   "ref": "Batten is 190ste op die 2008 lys van 400 Rykste Amerikaners gelys met ‘n geskatte fortuin van $2.3 biljoen.",
+   "hyp": "Batten is 190ste op die 2008 leis van 400 rijkste Amerikaners geleis met een geskatte fortuin van 2,3 biljoen dollar."
+  },
+  {
+   "sid": "948",
+   "ref": "Die Onega meer is ook verbind aan die Volga, en om dus van die Kaspiese See af deur Rusland te kom is steeds moontlik.",
+   "hyp": "Die nega meer is ook verbind aan die volga en om des van die gasbusses hier af die rest land te kom, is dit moendlik."
+  },
+  {
+   "sid": "1389",
+   "ref": "Vooraf bespreek gee die reiser gemoedsrus dat hulle êrens sal hê om te slap wanneer hulle by hul bestemming aankom.",
+   "hyp": "Vooraf bespreek geer die reiser gemoedsris dat hulle ergens sal hee om te slaap wanneer hulle by die bestemming aankom."
+  },
+  {
+   "sid": "1341",
+   "ref": "Hulle het gereeld meer outonomie as konvensionele spanlede aangesien hul spanne teen verskillende tydsones byeenkom wat dalk nie deur hul plaaslike bestuur verstaan sal word nie.",
+   "hyp": "Hy het gereeld met autonomies en as konventionele spanlede aangezien hulle spannen tegen verskillende tydsondes bijeenkom, wat ook nie dier hulle plaaslike bestuur sal word nie."
+  },
+  {
+   "sid": "1080",
+   "ref": "Die storie wat in die Franse opera, deur Camille Saint Saens, aangebied is, is van ‘n kunstenaar “wie se lewe gedikteer word deur ‘n liefde vir dwelms en Japan.”",
+   "hyp": "Die story wat in die Franse opera Die Kamel die Seins aangebied is, is van een kunstenaar die sy leven gedikteer word dier liefde verdwelums in Japan."
+  },
+  {
+   "sid": "378",
+   "ref": "Die buitenste deel wat ons sien wanneer ons kyk na die Son word die fotosfeer genoem, wat \"bal van lig\" beteken.",
+   "hyp": "Die buitenste deel wat ons sien wanneer ons kyk na die son, word die fotosyfeer genoem, wat bal van die licht beteken."
+  },
+  {
+   "sid": "940",
+   "ref": "Verseker dat jy weet wat jy kan en nie kan bring nie en verklaar enigiets wat oor die wettige limiete is.",
+   "hyp": "Seker dat jy weet wat jy kan en nie kan bring nie en verklaar enigies wat oor die vettig limiet is."
+  },
+  {
+   "sid": "576",
+   "ref": "Elkeen van die nomadiese optogte duur vir ongeveerd 17 dae.",
+   "hyp": "Elk een van die nomorise optochte die hier vir ongeveer 17 dae."
+  },
+  {
+   "sid": "517",
+   "ref": "In teenstelling met aapsoorte, gebruik homeniedes nie meer hulle hande vir beweging of gewig dra of deur die bome swaai nie.",
+   "hyp": "In teenstelling met aapsoorte gebruik homo nides nie meer hulle hande vir beweging of gewicht dra of dier die bome swaai nie."
+  },
+  {
+   "sid": "16",
+   "ref": "“Panama Papers” is ‘n oorkoepelende term vir ongeveer tien miljoen dokument van die Panamese regsfirma, Mossack Fonseca, wat aan die pers uitgelek het in die lente van 2016.",
+   "hyp": "Panama Papers is een oorkoepelende term vir ongeveer 10 miljoen dokumente van die Panameese rechtsfirma Mossack Fonseca wat aan die pers uitgelek het in die lente van 2016."
+  },
+  {
+   "sid": "892",
+   "ref": "Die Suid Pool Deurpad (Of Hoofweg) is 'n 1600 km pad van McMurdo Stasie aan die Ross See na die Pool.",
+   "hyp": "Die Zuidpooldeerpad of Hoeweg is een 1600 km pad van McMurdo Stasie aan die Rossee na die Poel."
+  },
+  {
+   "sid": "556",
+   "ref": "Atlete mag voel dat hulle 'n produk verkies, selfs wanneer dit geen ware voordele bied nie.",
+   "hyp": "Atleten mag voel dat hulle een product verkies, sals wanneer dit geen ware voordele bied nie."
+  },
+  {
+   "sid": "1211",
+   "ref": "Buitelandse regerings se bereidwilligheid om hierdie dokumente na te kom is net so wisselvallig.",
+   "hyp": "By die laatste regeringsbereidwilligheid om hierdie dokumente na te kom is net so wisselvalkvallig."
+  },
+  {
+   "sid": "1390",
+   "ref": "Eindresultate van die Namibiese presidensiële en parlementêre verkiesings het aangedui dat die huidige president, Hifikepunye Pohamba met 'n groot meerderheid herverkies is.",
+   "hyp": "En die resultate van die mediasere presidentiële en parlementare verkiesing het aangeduid dat die huidige president, Yvike Pompania Pohamamba, het met die groot meerderheid haar verkies is."
+  },
+  {
+   "sid": "1275",
+   "ref": "In kontras is dierekosse (miere, termiete, eiers) nie net maklik verteerbaar nie, maar hulle bied hoë kwaliteit proteïne wat al die noodsaaklike aminosure bevat.",
+   "hyp": "En contrast in dierikose soos myre termiete eiers nie net eindelik verteerbaar nie, maar hulle bied ook oor kwaliteit proteine wat al die noodzakelijke aneminisere bevat."
+  },
+  {
+   "sid": "867",
+   "ref": "Indien jy reis in ‘n ontwikkelende land vir die eerste keer - of in ‘n nuwe deel van die wêreld - moenie die potensiële kultuurskok onderskat nie.",
+   "hyp": "Indien jy reis in een ontwikkelende land vir die eerste keer, of in een nieuwe deel van die wereld, moet jy die potentiele kultuur skoogt onderskat nie."
+  },
+  {
+   "sid": "1007",
+   "ref": "Bestaansboerdery is boerdery wat gedoen word om net genoeg kos te produseer om die behoeftes van die boer en sy/haar familie te bevredig.",
+   "hyp": "Staan boerderij is boerderij wat gedoen word om net genoeg kost te produceer om die behoeftes van die boer en sy en haar familie te bevredig."
+  },
+  {
+   "sid": "827",
+   "ref": "Basies, val hulle in twee kategorieë: Of jy werk terwyl jy reis of jy probeer jou uitgawes laag hou. Hierdie artikel is gebaseer op die latere.",
+   "hyp": "Basies Van hulle in twee kategorieën. Of jy werk terwyl jy reis, of jy probeer jou uitgaves laag hou. Hierdie artikel is gebaseer op die latere."
+  },
+  {
+   "sid": "1392",
+   "ref": "In Frankryk, was stemming ‘n tradisioneel lae tegnologie ervaring: kiesers isoleer hulself in ‘n hokkie, en sit dan ‘n voorafgedrukte vel papier wat die kandidaat van hul keuse aandui, in ‘n koevert.",
+   "hyp": "In Frankrijk was stemming een traditionele la technologie ervaring. Kiesers isoleer hul self in een hokkie en sit dan een voorafgedrukte vel papier wat die kandidaat van hul kiese aanduie in een couvert."
+  },
+  {
+   "sid": "419",
+   "ref": "Beraminge strek van 340 miljoen tot 500 miljoen sprekers, en soveel as 800 miljoen mense kan die taal verstaan.",
+   "hyp": "Beraming is strak van 340 miljoen tot 500 miljoen sprekers en soveel as 800 miljoen mense kan die taal verstaan."
+  },
+  {
+   "sid": "74",
+   "ref": "n Paar weke gelede, nadat die informasie deur die joernalis Makis Triantafylopoulos in sy gewilde Televisieprogram \"Zoungla\" op Alfa TV gepubliseer is, is 'n lid van die parlement, en prokureur, Petros Mantouvalos, uit sy posisie onthef, aangesien lede van sy kabinet betrokke was in onwettige knoeiery en korrupsie.",
+   "hyp": "A paar weke gelede, nadat die informasie dier die journalist Makis Triantafelopelis in sy gewilde televisieprogram Zungla op Alfa TV gepubliseer is, is een lid van die parlement en procureur Petros Mantovilos uit sy posiesie ontheef, aangesien lede van sy kabinet betrokke was in onwetige knoeireie en korupsie."
+  },
+  {
+   "sid": "1168",
+   "ref": "Geen kind behoort in ‘n omgewing groot te word wat nie koesterend, versorgend, en opvoedend is nie, maar dit is die realiteit.",
+   "hyp": "Geen kind behoort in omgeving groote woord, wat nie koesterend, versorgend en opvoedend is nie, maar dit is die realiteit."
+  },
+  {
+   "sid": "591",
+   "ref": "Maar, as hierdie ooit gebeur, moontlik sal dit nie vir ‘n baie lang tyd gebeur nie. Die sterre is so uitgespry dat daar triljoene myle tussen sterre is wat “bure” is.",
+   "hyp": "Maar as hierdie ooit gebeur, moentlik sal dit nie vir a baie lang tyd gebeur nie. Die sterre is so uitgespreid, dat daar triljoene muile tis in sterre is, wat beure is."
+  },
+  {
+   "sid": "527",
+   "ref": "In ‘n hinderlaag, oos van Bardia, het die Britte die Italiaanse Tiende Leer se Hoof Ingenieur, Generaal Lastucci, gevang.",
+   "hyp": "In een hinterlaag oos van Bardia het die Pritte die Italiaanse tiende leerse hofingenieur General Lastouchi gevang."
+  },
+  {
+   "sid": "1313",
+   "ref": "Hy het in die VS arriveer met 4 sent tot sy naam, ‘n boek gedigte, en ‘n aanbeveling vanaf Charles Batchelor (sy bestuurder in sy vorige werk) aan Thomas Edison.",
+   "hyp": "Hy is in VS Arveer met 4 cent tot sy naam. Een boekgedichte en aanbeveling vanaf Charles Batchelor, sy bestieder in sy vorig werk aan Thomas Edison."
+  },
+  {
+   "sid": "615",
+   "ref": "Die teorie het die idee bevestig dat die Maori mense migreer het van Polenisië in ‘n Groot Vloot en het New Zeeland gevat van die Moriori, en daardeur ‘n landbou gemeenskap gestig het.",
+   "hyp": "Die theorie het die idee bevestig dat die Maori mense migreer het van Polynesie in een groot vloot en het Nieuw-Zeeland gevat van die Maori en daardoor een landbouwgemeenskap gestig het."
+  },
+  {
+   "sid": "559",
+   "ref": "Die nukleus bestaan uit twee deeltjies - neutrone en protone.",
+   "hyp": "Nieuwe klees bestaan uit 2 deelkies, neutrone en patrone."
+  },
+  {
+   "sid": "178",
+   "ref": "Ten tye van die toekenning, het Atlanta skole ‘n groot verbetering in toetspunte ervaar.",
+   "hyp": "Ten tye van die toekenning het Atlanta skole een groot verbetering in toetspinte ervaar."
+  },
+  {
+   "sid": "343",
+   "ref": "Ons het ‘n jaar lange finansiële krisis, met die ergste oomblikke gedurende die laaste twee maande, en ek dink die finansiële market begin nou herstel.”",
+   "hyp": "Ons het een jaar lange financiële krisis met die eerste oomlik gedurende die laatste 2 maande en ek denk die financiële markt begin nou herstel."
+  },
+  {
+   "sid": "1161",
+   "ref": "As ‘n perd die ruiter afgooi en sy voet sit vas in die stiebeuel, kan hy saam gesleep word as die perd weg hardloop. Om die risiko ter verminder is daar verskeie veiligheids maatreëls wat getref kan word.",
+   "hyp": "As een paard die ruiter afgooi en sy voet sit vast in die stibele, kan hy saam gesleep word as die paard weg haar koop. Om die risiko te verminder is daar verskeile veiligheidsmaatregels wat getref kan word."
+  },
+  {
+   "sid": "230",
+   "ref": "Hierdie teorie is in teenstelling met die bewerings dat die maan geheel en al sonder geologiese aktiwiteit is.",
+   "hyp": "Die reetheorie is in tegenstelling met die bewerings dat die maan geel en al sonder geologische activiteit is."
+  },
+  {
+   "sid": "130",
+   "ref": "Die stad sal die eerste gasheer in suidoos Europa wees vir CowParade, die wêreld se grootste publieke kuns gebeurtenis, tussen Junie en Augustus die jaar.",
+   "hyp": "Die stad sal die eerste gasseer in Zuidoost-Europa wees vir Calparade, die wereldse grootste publieke kunstgebeertenis, tussen juni en augustus die jaar."
+  }
+ ]
+}

@@ -8,18 +8,21 @@ Prepared 7 December 2026. Analysis only: no code was changed.
 
 ## 0. Summary
 
-**The honest headline.** $1,000-1,500 a month does not buy a marketing team. A full-service agency or a social-media-manager retainer would take the whole budget and leave nothing for ads or creators. It buys a *stack*: one ASO specialist (mostly one-off), a small Apple Ads test budget, a few paid UGC videos a month, one video editor, and Claude doing the drafting in-house.
+**The honest headline.** $1,000-1,500 a month does not buy a marketing team. A full-service agency or a social-media-manager retainer would take the whole budget and leave nothing for ads or creators. It buys a *stack*: a small Apple Ads test budget, a few agency-sourced UGC videos a month, and Claude doing the drafting in-house, with the owner doing ASO. **Agency finding (8 December 2026): no vendor I could verify runs micro-creator campaigns end to end, creator fees included, at $1,000-1,500 a month in total. Published managed prices start at $2,000-3,000 a month before creator fees. The plan therefore uses an agency-lite model at about $750 a month and flags a decision for the owner (see "Agency options").**
 
-**Recommended monthly split (about $1,250; flex to $1,500).**
+**Recommended monthly split (about $1,250; flex to $1,500). Updated 8 December 2026 for the owner's decisions: creator marketing goes to an agency, no ASO freelancer, total $1,000-1,500 a month. See "Agency options" below.**
 
 | Line | $/month | What it is |
 |---|---|---|
 | Apple Ads (niche keywords) | 400 | Ad spend only; self-managed with Claude's help |
-| UGC and diaspora creators | 400 | About 3-4 Billo-style videos plus 1-2 gifted or paid diaspora creator posts |
-| ASO specialist | 250 | Freelancer: $1,000-1,500 one-off in month 1 (paid over months 1-4), then a quarterly refresh |
-| Short-form video editor (freelance, per clip) | 150 | Edits Kiri and app screen-recording clips into 8-12 posts a month |
-| Tools (ASO keyword tool, Buffer, link-in-bio) | 50 | Mostly free tiers |
-| **Total** | **1,250** | Keep $250 as a flex reserve toward the top of the range |
+| Agency or managed UGC (creator fees inside) | 750 | Creator marketing handed to a vendor: sourcing, briefs, contracts, approvals, delivery. At this size it is pay-per-video packs or a fixed-package service, not a true retainer (see below) |
+| Tools (ASO keyword tool, Buffer, link-in-bio) | 100 | FoxData Standard about $59 for months 1-3 [V], then cancel; the rest mostly free tiers |
+| **Subtotal** | **1,250** | |
+| Flex reserve | 0-250 | Held until month 3; spend it on a second agency batch or Apple Ads only if cost per trial start is good |
+| ~~ASO freelancer~~ | ~~250~~ | Removed. The owner does keywords and listings, with Claude drafting |
+| ~~Freelance video editor~~ | ~~150~~ | Folded into the agency line (Billo-type vendors edit the videos); a clip editor is only needed for the app's own screen-recording content, which the owner can do in a free editor |
+
+The 400 UGC line and 150 editor line of the earlier draft are merged into the agency line (+200 net), and the 250 ASO line is dropped (+100 moves to tools).
 
 **Top 3 channels:** (1) App Store Optimization per language, (2) community and diaspora seeding plus UGC creators, (3) niche Apple Ads. Short-form video is the fourth and the highest variance. See section 2.
 
@@ -27,9 +30,97 @@ Prepared 7 December 2026. Analysis only: no code was changed.
 
 ---
 
+## Agency options (owner decision, 8 Dec 2026)
+
+Researched 7 December 2026 for the decisions of 8 December: (a) hand creator marketing to an agency that runs micro-creator or UGC campaigns end to end, (b) no ASO freelancer, (c) about $1,000-1,500 a month in total. Tags as in the header: [V] read on the vendor's own page on 7 Dec 2026; [S] from a search summary or third-party page, re-check before paying; [I] inferred. Many vendor pages blocked automated reading (HTTP 403) or returned no text; those are marked [S].
+
+### Headline finding
+
+**Nothing I could verify does the whole job (sourcing, briefs, contracts, approvals, posting, reporting) at $1,000-1,500 a month all-in.** Published managed-service entry prices are $2,000 a month (Billo) to $2,500-3,000 a month (Insense, Social Cat, Mayple), and most exclude creator fees. After $400 of Apple Ads and about $100 of tools, the agency line is about $750. At that size the realistic choice is "agency-lite": a vendor that sources creators, writes and handles briefs, contracts, payment and delivery per video, while Claude and the owner handle posting plans and reporting. If the owner wants true end-to-end management, the budget has to be about $3,000 a month (decision D12).
+
+### Vendor table
+
+| Vendor | What they do | Minimum / price (tag, date) | Creator fees included? | Deliverables at about $750 a month | Fit: Lingala, Swahili, Haitian | Fit: French and Spanish | Terms | Red flags |
+|---|---|---|---|---|---|---|---|---|
+| **Billo** (packs) | Marketplace; sources creators, handles brief, delivery, rights | Videos from $99 (15 s); packs $1,000 / $2,500 / $5,000, no subscription, balance valid 12 months [V 7 Dec] | Yes: price covers creator, basic editing and platform [V]. Posting on creator's account and partnership ads cost extra [V] | About 5-7 videos a month at $99-150 | Low: creator pool for these languages not checked; Lingala and Swahili unlikely [I] | Good: French and Spanish creators are common [I] | No commitment on packs [V] | Ad creatives, not organic posting; owner runs approvals and reporting; managed tier is a separate $2,000+ |
+| **Billo** (managed) | Dedicated team sources creators, writes briefs, follows up, edits; owner approves ads | From $2,000 a month plus video costs [V 7 Dec]; separate monthly subscription | No: video costs on top [V] | Not affordable | As above | As above | Minimum term not stated [V]; ask | $2,000 alone exceeds the agency line |
+| **Insense** (platform) | Self-serve creator marketplace | Trial from $650 a month; Brand from $500 a month billed $1,500 quarterly, or $400 a month yearly; auto-renews every 3 months [V 7 Dec] | No: creator pay extra plus 10% marketplace fee [V] | Platform fee alone is most of the line | Low [I] | Medium [I] | Quarterly auto-renew [V] | You still manage creators yourself, which the owner does not want |
+| **Insense** (managed) | Platform manager or ready-made UGC | Dedicated manager from $2,500 a month, creator cost not included; Ready-To-Go UGC from $3,500 for 8 videos, creators included (page also shows $2,800 for 6) [V 7 Dec] | Only in Ready-To-Go | Not affordable | Low [I] | Medium [I] | Not stated | Conflicting prices on one page; above budget |
+| **Trend.io** | Was a UGC marketplace | trend.io/pricing now 301-redirects to soona [V 7 Dec]; soona UGC from $89 a video [S] | Per video [S] | Possibly 6-8 videos [S] | Low [I] | Low-medium [I] | Credit system being retired [S] | Being wound down; soona is an e-commerce product-content platform, not an app one [I]; do not buy Trend credits |
+| **Cohley** | Brand UGC platform plus managed services | Custom quote only; pricing page blocked [S]; third-party write-up reports a 3-month paid pilot or 12-month annual, and $2,500-3,000 per brief of 10-20 pieces [S] | Creator pay set by brand, separate [S] | Not affordable | Unknown | Unknown | 3-12 months [S] | Product-seeding and e-commerce focus [I]; term lock-in |
+| **JoinBrands** | UGC marketplace with managed help | No managed minimum found. Platform plans reported as $0 (15% fee) or $99 / $299 / $499 a month with 12-8% fees [S]; own page unreadable | No: creator fee plus platform fee [S] | Self-serve only | Low [I] | Medium [I] | Monthly [S] | Figures disagree between sources; self-serve, not agency |
+| **Collabstr** | Influencer marketplace | 10% hiring fee on creator price [S]; pricing page blocked; no managed price found | No | Self-serve only | Medium: has language-learning creators listed [S] | Medium-good [S] | Pay as you go [S] | Not an agency |
+| **Upfluence** | Influencer software plus managed services | Quote only; real minimum about $1,276 a month, 12-month contract, typically works with brands over $50M revenue [S] | No | Not affordable | n/a | n/a | 12 months [S] | Wrong size for a startup |
+| **Aspire** | Creator platform plus agency services | Not public; estimate about $2,000 a month with annual commitment [S] | No | Not affordable | n/a | n/a | Annual [S] | Wrong size; skip |
+| **#paid** | Creator marketplace | Not found in searches; not researched | Unknown | Unknown | Unknown | Unknown | Unknown | Do not assume; ask only if the owner wants it |
+| **Social Cat** | Gifted and paid micro-creator campaigns; managed service | Self-serve from $20 per collaboration, monthly plan, no contract [V 7 Dec]; managed: "most brands invest $3,000-15,000 a month total", no stated minimum, one-month trial then usually a 3-month package [V 7 Dec] | No: creator fees billed separately at no markup [V] | Self-serve: gifted deals plus 3-5 paid micro-creators. Managed: not affordable at list | Medium: Instagram and TikTok micro-creators; language reach unverified [I] | Medium [I] | Month-to-month self-serve; trial then about 3 months managed [V] | Managed range is 4-10x the line; pitched mostly at product brands, app experience not stated [V] |
+| **Mayple UGC** | Sources creators, briefs, whitelisting, usage rights | $2,800 a month, no setup fee, monthly billing [V 7 Dec] | Paid from an allotted budget; more costs extra [V] | Not affordable | Unknown | Unknown | No minimum term stated [V]; 4-6 week average programme | Above budget; pay-when-approved wording is unclear |
+| **UGC SHOP** | Fixed-package managed UGC | Trial $850 (1 creator, 2 videos); Growth $2,400 (2 creators, 4 videos) [S, moonb.io list, Nov 2026] | Appears included [S] | Trial: 2 videos once | Unknown | Unknown | Fixed packages, not a subscription [S] | Unverified on its own page; app experience unknown |
+| **inBeat** (boutique, education) | Creator casting and production; ran Busuu campaign with 60+ creators, 450+ assets [V case study 7 Dec] | Pricing not published; no minimum stated [V] | Unknown | Unknown; likely quote above budget [I] | Unknown | Strong education and language reference [V] | Unknown | Large-scale reference may mean large minimums [I] |
+| **Socially Powerful, CreatorDB, HireInfluence** | Education and edtech creator agencies [S] | None published [S] | Unknown | Unknown | Unknown | Education experience claimed [S] | Unknown | Vendor claims only; ask for language-app case studies |
+| **App-growth agencies** (Agniverse Media from $12,000 a month; Hard Launch from $30,000; Admiral from EUR 6,000; Moburst unpublished; The Viral App 90-day programme) [S, agniverse.co, Dec 2026] | Full mobile growth and UGC engines | See left | Not stated | None | n/a | n/a | 3-month runs common [S] | All far above $1-2k a month; none found at $1-2k |
+| **Diaspora and Africa agencies** (Cliquish for Black creators; Wowzi in Kenya; Awisee and Influencer Agency Africa for Nigeria, Kenya, South Africa) [S, searches 7 Dec] | Creator management and campaigns in African markets | No prices found | Unknown | Unknown | Swahili: Wowzi and Kenya-based agencies plausible [I]; Congolese Lingala and Haitian: none found | Unknown | Unknown | Aimed at big brands entering Africa [S]; Africa-based creators are not the US and Canada diaspora, so audience may not match [I] |
+
+### Honest read on the niche languages
+
+No agency or marketplace found shows creators for Lingala, Haitian Creole or Swahili learning content. Expect the agency to deliver French and Spanish (and English) learner content well and the niche languages poorly. The community and diaspora-creator work in sections 2.2 and 2.5 therefore stays with the owner and Claude (outreach drafts, approvals), even though creator marketing is otherwise outsourced. Ask every vendor in writing: "Can you source creators who speak and teach Lingala, Swahili or Haitian Creole, and show past examples?" A "no" is information, not a failure.
+
+### Top 3 recommendations
+
+1. **Billo, pay-per-video packs (best fit now).** Start with the $1,000 pack (up to 10 videos at about $99-150; balance valid 12 months) [V]. Billo sources creators, handles the brief, delivery, editing and rights; the owner approves. At about $750 a month this is roughly 5-7 videos a month, in French, Spanish and English angles first. Posting, tracking links and reporting stay with Claude and the owner; paid partnership posting costs extra [V]. No contract; the one thing to check is whether the managed tier ($2,000+) will take a smaller scope later.
+2. **UGC SHOP trial, then decide.** An $850 trial (1 creator, 2 videos) [S] is a cheap test of a fixed-package managed vendor, then $2,400 for 4 videos [S] only if the first work is good. Both prices are from a third-party list and the vendor's page was not read, so confirm before paying and ask for app examples. This ranks second only because it is unverified.
+3. **Social Cat, one-month managed trial or self-serve.** Self-serve starts at $20 per collaboration with no contract [V]. Ask them for a scaled-down one-month managed trial (about $750 fee, creator fees separate), knowing the stated range is $3,000-15,000 a month [V] and a refusal is likely. If refused, the self-serve plan with gifted deals and 3-5 paid micro-creators is the fallback. Has the best chance of reaching diaspora micro-creators on TikTok and Instagram, but nothing verifies this.
+
+**If the owner raises the budget to about $3,000 a month:** Billo managed ($2,000 plus video costs [V]), Mayple UGC ($2,800 [V]) or Insense Ready-To-Go ($2,800-3,500 [V]) would replace the above. None removes the language gap.
+
+### Outreach email template
+
+> **Subject:** Micro-creator UGC for a language-learning app, small monthly budget
+>
+> Hello [Name],
+>
+> I run Okiri, an iOS language-learning app (a video feed, an AI fox coach and speaking practice) focused on languages the big apps skip: Lingala, Swahili and Haitian Creole, plus French and Spanish. We launch on the App Store in [month].
+>
+> I want to hand creator marketing to a partner so I do not manage creators myself. My budget is about $[750] a month including creator fees, and I will approve content weekly.
+>
+> Could you tell me, in writing:
+> 1. What you would deliver per month at that budget (number of videos, number of creators, posting included or not).
+> 2. Whether creator fees, usage rights and partnership-ad access are included, and the price of each if not.
+> 3. Whether you can source creators who speak Lingala, Swahili or Haitian Creole, with examples. If not, what you can do for French and Spanish learners.
+> 4. Your minimum term and notice period. I need month-to-month or a one-month trial.
+> 5. What you report each month, and whether I get the raw files.
+> 6. Any app-install campaign examples, ideally for education or language apps.
+>
+> I will pay a fixed price for a trial month. Okiri owns the content and all data. Happy to talk this week.
+>
+> Thanks,
+> [Owner name], Okiri
+> [App Store or waitlist link]
+
+### Updated owner time
+
+| Activity | Before | Now |
+|---|---|---|
+| Admin and approvals (digest, communities, Apple Ads read) | about 30-60 min a week | about 30-60 min a week (unchanged) |
+| ASO | 1 hour in month 1 (freelancer did the work) | 6-8 hours in month 1, then about 1 hour a month and 2 hours a quarter |
+| Creator marketing | 30 min a month (briefs) | about 45 min a week of approvals plus a 30-minute monthly agency call; no creator management |
+| **Total** | about 1 hour a week | **Month 1: about 3 hours a week; months 2-6: about 1.5-2 hours a week** |
+
+The owner still approves everything before it posts; the agency saves creator sourcing and chasing, not approval time.
+
+### Contract guard rails for the chosen vendor
+
+Keep the terms in section 6: a paid trial month, month-to-month afterwards, 30 days' notice, Okiri owns all content and data, and written usage rights (organic plus 6-12 months of paid-ad rights). Never sign a 3-12 month commitment at this budget. Do not buy Trend.io credits.
+
+### What was and was not verified
+
+Read on vendor pages 7 Dec 2026: Billo, Insense (pricing and managed pricing), Social Cat (home and managed services), Mayple, inBeat's Busuu case study. Not readable: Cohley, Collabstr, JoinBrands (403 or empty). Everything else is from search summaries and third-party lists. No vendor was contacted, and #paid was not found.
+
+---
+
 ## 1. What $1-1.5k a month realistically buys
 
-Checked 7 December 2026.
+Checked 7 December 2026. **Note (8 Dec 2026): the ASO freelancer, direct-creator and video-editor rows below are superseded by the owner's decisions; see "Agency options" above.**
 
 | Option | Typical price | Fits $1-1.5k? | Notes |
 |---|---|---|---|
@@ -43,10 +134,10 @@ Checked 7 December 2026.
 | **Short-form video editor** | Freelance editing $15-150 an hour, and $50-300 per short video [S, e.g. [Soundstripe](https://www.soundstripe.com/blogs/video-editing-rates)]; four videos a month on retainer $1,700-3,500 [S] (too expensive) | Yes, per clip | Pay per clip at $15-30 for a simple edit from clips Okiri already has [I] |
 | **ASO tool** | $10-500 a month; FoxData Starter $9.90, Standard $59 [V] FoxData | Yes | Month 1-3 only; cancel after the keyword plan is done |
 
-**Why this split.**
-- The ASO freelancer is paid mainly up front because metadata work is mostly one-time and compounds.
-- Ads and creators together are 64% of the budget because they are what turns the listing into installs. Measure for 8 weeks before shifting money.
-- The owner needs no retainer with anyone. Everything except the ASO setup is pay-per-output, so it can stop without penalty.
+**Why this split.** (Revised 8 December 2026; the ASO freelancer and separate editor lines no longer exist.)
+- ASO is now done by the owner with Claude drafting; the money saved goes to creators.
+- Ads and the agency line together are 92% of the $1,250 because they are what turns the listing into installs. Measure for 8 weeks before shifting money.
+- The owner needs no long retainer with anyone. The recommended options are pay-per-video or month-to-month, so they can stop without penalty.
 
 **What this does not buy.** Brand campaigns, PR agency outreach, paid influencer tiers above micro, and anything that needs a minimum spend. If the owner wants those, the budget would need to be $5k+.
 
@@ -58,12 +149,12 @@ Ranked by expected installs per dollar and per owner hour. All yields [I] unless
 
 ### 2.1 App Store Optimization per language (rank 1)
 
-- **Cost:** $1,000-1,500 one-off for 5 languages of metadata plus screenshots, then about $0-250 a quarter. Tool $10-60 a month for 3 months [V] FoxData.
+- **Cost (updated 8 Dec 2026):** $0 for a freelancer. The owner enters the metadata; Claude drafts it. Tool $10-60 a month for 3 months [V] FoxData. (The earlier $1,000-1,500 freelancer estimate is withdrawn.)
 - **Yield [I]:** 150-500 installs over six months at the base case, rising after month 3 because rank takes weeks to build. It is the only channel that keeps paying after the money stops.
-- **Owner time:** About 1 hour in month 1 to approve the keyword list and copy; 15 minutes a month after.
-- **Automation:** Claude does the keyword research, competitor review and metadata drafts; a specialist reviews it. Updates ship with each release.
+- **Owner time (updated):** About 6-8 hours in month 1 (review Claude's keyword list and copy for 5 locales, enter it in App Store Connect, upload screenshots); about 1 hour a month after; about 2 hours for a quarterly refresh.
+- **Automation:** Claude does the keyword research, competitor review and metadata drafts, and the owner approves and pastes them. Without a specialist, a native speaker must still check the French, Spanish and any Swahili, Lingala and Haitian Creole strings. Updates ship with each release.
 - **The competition gap.** [V/S] A search on 7 December 2026 found no obvious Lingala learning app in the App Store results, and no dedicated Duolingo Haitian Creole course. Haitian Creole does have several small apps (Lengweezee, Fast, Haitian Creole M(A)L, Kreyolang, Lentil) plus uTalk, EuroTalk and Mango [S] ([example: Lengweezee](https://apps.apple.com/us/app/id1347422530), [Kreyolang](https://mwm.ai/apps/kreyolang-learn-your-language/6760952977)). So: **Lingala is near-empty, Haitian Creole is moderately contested by small apps, Swahili is [I] contested by a few apps, French and Spanish are among the most contested keywords in the store.** Those last two will not be won by ASO in six months.
-- **Caveat:** Low competition means few people searching. Lingala search volume is probably in the tens to low hundreds a month in the US [I]. The first task for the ASO freelancer is to pull real search-popularity scores from Apple Ads (the keyword tool shows Low/Med/High popularity) and report them per keyword. The advantage is real but small: it caps out below the volume of an ad-supported channel.
+- **Caveat:** Low competition means few people searching. Lingala search volume is probably in the tens to low hundreds a month in the US [I]. The first task for the owner (with Claude) is to pull real search-popularity scores from Apple Ads (the keyword tool shows Low/Med/High popularity) and report them per keyword. The advantage is real but small: it caps out below the volume of an ad-supported channel.
 - **How to use it:** One metadata set per localisation in App Store Connect. The English (US) listing should carry "Lingala", "Swahili", "Haitian Creole" in the title and subtitle; the French (France/Canada) and Spanish listings should carry the same African and Caribbean terms in their own language. Apple indexes keywords across a locale's fields, and a second locale such as English (UK) or Spanish (Mexico) can hold extra keywords [I, verify with the freelancer]. Include a screenshot set per featured language. Launch Haitian Creole in the listing only when the beta is live.
 
 ### 2.2 Community and diaspora seeding (rank 2)
@@ -110,7 +201,7 @@ Ranked by expected installs per dollar and per owner hour. All yields [I] unless
 
 ### 2.5 UGC creators from diaspora communities (rank 5)
 
-- **Cost:** $400 a month: about 3 marketplace videos at $99-150 [V] Billo for French/Spanish/English angles, plus 1-2 diaspora micro-creator posts at $50-300 [I] for Lingala, Swahili and Haitian Creole.
+- **Cost (updated 8 Dec 2026):** now the agency line, about $750 a month, run by a vendor rather than by the owner (see "Agency options"). Diaspora-language creators may not be reachable through any agency; see the fit notes there.
 - **Yield [I]:** 100-400 installs over six months from posts, plus raw material for Apple Ads creatives and for organic posting.
 - **Owner time:** 30 minutes a month to approve a brief and a cut.
 - **Automation:** Claude writes briefs and tracking links; creators send raw files; the editor cuts them. Use a unique App Store campaign link per creator (custom product page or campaign token) so installs are attributable.
@@ -142,11 +233,11 @@ Ranked by expected installs per dollar and per owner hour. All yields [I] unless
 
 | Rank | Channel | Monthly cost | 6-month installs (low-base-high) [I] | Owner time | Automated by Claude |
 |---|---|---|---|---|---|
-| 1 | ASO per language | $250 | 150-300-500 | 15 min | Research, copy, tracking |
+| 1 | ASO per language | $0 plus tool (owner does it) | 150-300-500 | 6-8 hours in month 1, then 1 hour a month | Research, copy, tracking |
 | 2 | Communities | $0-50 | 100-250-400 | 20-30 min a week | Drafts, group log |
 | 3 | Apple Ads | $400 | 250-450-700 | 15 min a week | Keywords, reports, suggestions |
-| 4 | Short-form video | $150 | 0-150-500 | 30 min a week | Hooks, captions, calendar |
-| 5 | UGC creators | $400 | 50-150-400 | 30 min a month | Briefs, tracking links |
+| 4 | Short-form video (owner-run organic) | $0 (editor line removed) | 0-150-500 | 30 min a week | Hooks, captions, calendar |
+| 5 | UGC creators via agency | $750 | 50-150-400 | about 45 min a week approvals | Briefs, tracking links, report checks |
 | 6 | SEO pages | $0-20 | 20-80-250 | 30 min once | Page copy |
 | 7 | Referral and sharing | $0 | 30-100-250 | 0 | n/a (engineering) |
 | 8 | Product Hunt and press | $0 | 50-100-300 | 3-4 hours per launch | Pitches, press kit |
@@ -195,7 +286,7 @@ Assumes launch on the App Store in early February 2027 [I; adjust to the real da
 
 | Month | Milestones | Spend focus | Target (cumulative users, base case) |
 |---|---|---|---|
-| **-1 to 0** | Hire ASO freelancer; keyword research; waitlist page live; join and observe 15 communities; 20 TestFlight testers; first 8 videos banked; tracking set up (section 5) | ASO one-off, tools | 200-400 waitlist |
+| **-1 to 0** | Owner and Claude do keyword research and listings (no freelancer); choose the agency option; waitlist page live; join and observe 15 communities; 20 TestFlight testers; first 8 videos banked; tracking set up (section 5) | ASO one-off, tools | 200-400 waitlist |
 | **1** | App Store launch with localised listings; waitlist email; community posts (one per group); Apple Ads on 10-20 exact keywords; start posting 5 times a week | Ads, ASO, editor | 100-200 |
 | **2** | First review cycle of ASO metadata from real data; first Billo and diaspora creator batch; first SEO pages; fix top three funnel drop-offs | Creators, ads | 300-450 |
 | **3** | **Decision point 1:** compare cost per trial start by channel; move money from the worst to the best; weekly recap shipped; Lingala beta stable | Rebalance | 500-700 |
@@ -304,7 +395,8 @@ Seasonality [I]: January is the peak for language-learning installs (resolutions
 | D4 | Add the marketing events (trial, subscription, share, language, install source) to the dashboard | Yes, before any ad money is spent |
 | D5 | Which languages lead the listing | Lingala, Swahili and French first; Haitian Creole after the beta; decide with the waitlist counts |
 | D6 | Who does the community presence: owner's name, a brand account, or a hired community lead | Owner's name for the first 3 months |
-| D7 | Hire the ASO freelancer first, or run the first month with Claude only and hire later | Hire first; it is the one purchase with lasting effect |
+| D7 | ~~Hire the ASO freelancer~~ | Decided 8 Dec 2026: no freelancer; the owner does ASO with Claude drafting |
+| D12 | Agency scope versus budget (8 Dec 2026) | No verified agency does the full end-to-end scope at $1,000-1,500 in total. Either accept agency-lite at about $750 a month (recommended), or raise the budget to about $3,000 a month for a true managed service |
 | D8 | Music and lyric rights for the video content | Use only cleared or consenting artists; get a written permission |
 | D9 | Review cadence and who approves posts (owner alone, or owner plus a native speaker) | Owner plus one native-speaker reviewer per language |
 | D10 | Month-6 rule: continue, double down, or stop paid | Continue paid only if cost per paying subscriber is under about $30-50 |

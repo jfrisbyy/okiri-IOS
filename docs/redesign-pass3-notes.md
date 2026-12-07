@@ -1035,3 +1035,21 @@ direction).**
   rights to their songs and lyrics in exchange for exposure. **Later (future idea):** once Okiri
   has a large audience in a language, artists can pay for featured placement.
 - A music lawyer reviews the card before launch.
+
+**Music: decided (owner, 8 December 2026). This replaces the music-card proposal above.**
+- **No licences and no blur mechanic for now.** Music videos from YouTube play like any other
+  video, through YouTube's player, never behind the paywall.
+- **Lyrics show the same way subtitles show on any video,** with normal tap-to-learn. Where a
+  video has YouTube's own captions, those are preferred. The owner accepts the residual lyrics
+  risk; docs/music-card.md keeps the analysis for later. Phase 0 there (switching off subtitles
+  on music) is not adopted.
+- **A distinct "music" content type,** built light:
+  - music videos are tagged as music (YouTube category 10 plus the topic tree's music node) and
+    shown with a small "Music" label;
+  - learners can follow artists (channel follows), and taste learns how much music each learner
+    wants;
+  - the clip window prefers the chorus (the most repeated lines in the transcript);
+  - a "replay line" control is added, and the speed controls apply;
+  - occasionally a comprehension check follows ("fill the missing word"), using the existing
+    check generator.
+- Partner artists and paid artist placement remain future ideas.

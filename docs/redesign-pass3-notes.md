@@ -945,3 +945,27 @@ direction).**
   - Kiri milestones.
 - **Wave 2 follow-up:** remove any "you understood N%" display that FE-6 produced, and make sure
   non-taps are not treated as known.
+
+**Real usage defines the target; frequency first (owner decision, 8 December 2026).**
+- **The goal is conversational language as natives actually speak it.**
+  - For Lingala that means Kinshasa Lingala including its natural French: French numbers,
+    common French words and set phrases that Lingala speakers really use.
+  - These are taught as correct, not marked as errors.
+  - The concept map and the grader accept such code-switches where real native material
+    shows them.
+- **Recognition-only concepts.** A grammar form that is correct but rarely produced in real
+  native speech is taught for recognition only. Examples: Lingala's finer past distinctions
+  and formal agreement; French passé simple.
+  - It is mastered on recognition and comprehension evidence.
+  - The productive-use requirement in the mastery rule applies only to concepts that natives
+    actually produce.
+  - **Implementation:** a per-concept `productive` flag in each language's concept map,
+    honoured by MasteryRule and LevelProgress.
+- **Frequency first, for every language and for Lingala especially.** A few hundred of the
+  most frequent words cover most everyday speech; for French, the top 500 lemmas cover about
+  83% of spoken words. For Lingala:
+  - build its frequency list from real speech: WAXAL transcripts, transcribed Radio Okapi
+    bulletins and Okiri's own captions;
+  - measure its coverage curve;
+  - make the top ~500 words and phrases, French loans included, the core-words track from
+    day one.

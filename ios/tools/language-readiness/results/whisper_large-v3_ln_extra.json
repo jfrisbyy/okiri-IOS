@@ -1,0 +1,90 @@
+{
+ "model": "large-v3",
+ "lang": "ln",
+ "n": 15,
+ "wer": 0.7671641791044777,
+ "cer": 0.1797979797979798,
+ "seconds": 479.45975399017334,
+ "detected_language_first10": {
+  "sw": 6,
+  "yo": 2,
+  "sn": 2
+ },
+ "rows": [
+  {
+   "sid": "1907",
+   "ref": "Kala mingi te nsima ya bitumba, Grande Bretagne ebandaki kokanga Allemagne na bitumba ya masuwa.",
+   "hyp": "Kala mingi ten simba ya bitumba, kan betan e bandaki kukanga elmanyi na bitumba ya masua."
+  },
+  {
+   "sid": "1691",
+   "ref": "Na banzela mosusu, bakompani minene ezalaka na bampepo na bango moko, kasi mpona banzela misusu mpe bakompani na ya mike, mokakatano ezalaki.",
+   "hyp": "Na banjela msusu ba kompani minene eza lakana ba pempo na bango moko kasipona banjela msusu pe ba kompani na yamaik. Mwaka katano eza eki."
+  },
+  {
+   "sid": "1997",
+   "ref": "Kasi, motango ya bato babelaki tuberculose ya makasi na etuluku mobimba ya bato oyo babelaka yango eza kaka na nse; 6 000 na kati ya bato 330 000 oyo bazwa maladi yango na ntango nyonso na Afrika ya sudi.",
+   "hyp": "Kasi. Mutango abato babeli laki tuberkulo ozi ama kasi na ituluku. Mupimba abato uyo, babeli laka angoi zaka kanasis. Nase, simil nakati abato 330 mou oba zomaradi angoi nantango nyoso na Afrika sudi."
+  },
+  {
+   "sid": "1723",
+   "ref": "Libongo ezalaka esika eyebana oyo masuwa etelemaki na 1889 ntango bamasuwa nsambo ya Allemagne, ya Etats-Unis mpe ya Grande-Bretagne eboyaki kolongwa na libongo wana.",
+   "hyp": "Li bongo e za laka e sika e ye bana oyo masua e telemakina a. En 1889 tangoba masua san boya Alman ya Itazini pe a Grand Bretagne e boya ki kolongwa na li bongo ya oana."
+  },
+  {
+   "sid": "1952",
+   "ref": "Moto nyonso oyo alingi kokumba na bisika ya likolo to na bangomba asengeli kokanisa akokutana na neige, glace to malili ya makasi mpenza.",
+   "hyp": "Boto nyo sowe alingi kukumba na bisika ili kolo, tona bangumba, asengeli, kukani sa, a kukuta ananej, glas to manili ya makasi mpenza."
+  },
+  {
+   "sid": "1867",
+   "ref": "Banzete esalaka mopepe oyo bato bapemaka, pe ezwaka dioxide ya carbone oyo bato babimisaka (elingi koloba kofula).",
+   "hyp": "Banze te saraka, mopepe oyo bato ba pemaka, pe ezwaka dioksid ya karbon oyo bato ba bimi saka, elengi kolo bako fula."
+  },
+  {
+   "sid": "2002",
+   "ref": "Ekosalisa basani na koyangela makambo bazosala mpe ndenge ya kotambola na masano ya video na kolekisa eloko wana na mopepe.",
+   "hyp": "Eko salisa basani ya Koyangela Makambu. Bazo sala mpendenge ya kotambola na masona ya video na kolikisa iloko ana ya mopepe."
+  },
+  {
+   "sid": "1912",
+   "ref": "Bisanga ebele ya mike ezalaka bikolo ezwa lipanda, to ezalaki na boyokani na France, pe eyebani na nkombo ya mabongo ya motuya.",
+   "hyp": "Bisanga ebele yamike ezala kabikolo ezwa li panda. To ezala kina boyokani na Frans peye eyebani na kombo ya mabongo ya motu ya."
+  },
+  {
+   "sid": "1732",
+   "ref": "Mbula oyo makambo wana esalemaki, babengaka yango mbala mingi Moyen Age ya Likolo, eleko ya lisolo ya Erope na ekeke ya 11, 12, 13 (1000–1300 ya ntango na biso).",
+   "hyp": "Mbu la oyo, makambo ana esare maki, pa benga kaya mgo mbara mingi mwena jayi kole, jayi kole jayi solo, jayi hop, na ikeke 11, 12, 13, 1000, 1300, jantango na biso."
+  },
+  {
+   "sid": "1830",
+   "ref": "Parti oyo ezoyangela, South West Africa People's Organization (SWAPO), ebatelaki mpe bato mingi na maponi ya ebandeli ya parlema.",
+   "hyp": "Pa tiyo yu, eze rangela, South West Africa People's Organization, SWFAPO, e batela kimpe batu mingi nama ponia e bandeli ya parlima."
+  },
+  {
+   "sid": "1709",
+   "ref": "Rapore elobeli mabe mingi na makambo nyonso oyo eza na mobeko wana ya kosalela mpona Irak mpe ezolendisa kosala mbongwana ya lombango.",
+   "hyp": "Hapo e lobe u li mab mingi na makambo nyoso oyo e zana na mobe kohana ya kosale la pona irak Pe ezo lendi sa kosala bongwa na lombango."
+  },
+  {
+   "sid": "1957",
+   "ref": "Abengaki makambo oyo bazalaki koloba \"bilobaloba mpe bozoba ya politiki\".",
+   "hyp": "A benga ki makambo oyo ba zalaki koloba biloba loba pe bozoba ya politiki."
+  },
+  {
+   "sid": "1877",
+   "ref": "Senatere ya mwasi ya sikoyo pe mwasi ya president ya Argentina, Crisntina Fernandez de Kirchner, alobaki akozala candidat na maponi ya president lobi na pokwa na La Plata, engumba oyo eza pene ya bakilometele 50 (31 miles) na Buenos Aires.",
+   "hyp": "Senater ya mwasi ya siko ope mwasi ya prezida ya Argentine, Cristina Fernandez de Crouch alo baki akouzala kandida na maponi ya prezida lobby na pokwa na La Plata. Agumba oyo ezapene ya bakilometele 50-30 mil na Buenos Aires."
+  },
+  {
+   "sid": "1902",
+   "ref": "Akotaki naino lopitalo na James Paget Hospital na Great Yarmouth.",
+   "hyp": "Ako takina ino l'opitalo na James Baguette, ospital na Gret Yamov."
+  },
+  {
+   "sid": "1821",
+   "ref": "Boyokani na kati ya maladi ya boongo mpe bizaleli ezondimisa makambo bato ya siansi bazomona na bolukiluki na bango.",
+   "hyp": "Boyoka ni nakati ya malaji ya boongo pe bizalegi rezoli di misa makambo bato ya siyansi i bazo mona na boluki luki na bango."
+  }
+ ]
+}

@@ -73,3 +73,12 @@ def test_smooth_leaves_real_runs_alone():
     nat = [W(t, i, i + 0.4, 0.9, "en") for i, t in enumerate("xyz")]
     units = smooth(score_units(tgt, nat, CFG), 2)
     assert all(u.kind == "native" for u in units)
+
+
+def test_unsure_next_to_native_joins_when_it_leans_native():
+    from okiri_speech.codeswitch import Run, _join_unsure
+    runs = [Run("target", 0, 1, "a", [], 0.9, 0.1), Run("unsure", 1.1, 1.4, "je ne sai", [], 0.5, 0.7),
+            Run("native", 1.5, 2.0, "pas comment dire", [], 0.2, 0.9),
+            Run("unsure", 2.1, 2.3, "alo", [], 0.8, 0.3)]
+    out = _join_unsure(runs, 0.5)
+    assert [r.kind for r in out] == ["target", "native", "native", "unsure"]

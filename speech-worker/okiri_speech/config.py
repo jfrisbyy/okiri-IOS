@@ -118,6 +118,8 @@ class CodeSwitchConfig:
     lexicon_dir: str = ""
     lexicon_weight: float = 0.15
     text_weight: float = 1.0
+    max_window_s: float = 8.0
+    unsure_join_gap_s: float = 0.5
     text_lexicon_bonus: float = 0.5
 
 

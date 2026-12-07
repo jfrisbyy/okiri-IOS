@@ -38,11 +38,34 @@ worker's own pipelines (silence windows, greedy CTC, word grouping), not a bare 
 Raw output: `speech-worker/results/smoke_cpu.json`. Downloads were kept in a scratch folder
 and run with `python -I`.
 
-SMOKE_TABLE
+| Measure | Result |
+|---|---|
+| Model load (1B base + `lin` adapter, local disk) | 28.5 s cold; 3.7–4.4 s with the OS file cache warm |
+| **Batch captioning**, 10 utterances, 205 s of audio | **WER 12.3%, CER 4.2%**, real-time factor **0.36–0.43** (about 2.5× faster than real time on 4 vCPU) |
+| The same model in `docs/language-expansion.md` §3.2 (40 utterances, bare model call) | WER 11.2%, CER 3.4%: consistent |
+| Word timestamps: greedy-CTC word times vs forced alignment of the reference text | Mean boundary difference 7 ms over 209 exactly-recognised words. This checks consistency between the two code paths. It is **not** accuracy against human-marked times, which needs a hand-timed set |
+| **Chunked live recognition**, 0.5 s chunks, 4 utterances | **WER 15.0%**, CER 8.5%, against batch WER 8.0% on the same 4 utterances. Words become final 1.35 s (audio time) after they end. **Compute 1.40 s mean, 1.93 s p90 per 0.5 s chunk: not real-time on CPU** |
+| Live recognition before the left-context and agreement fix | WER 186% (hallucinations such as "merererere" on 1 s buffers): the reason for §4.2 |
+| **TTS, `khof312/mms-tts-lin`** (the only MMS-format Lingala voice) | RTF 0.25, but **unintelligible**: MMS ASR on its output gives WER 97.6%, CER 67.9% (5 sentences). Not usable (§6) |
+| TTS pipeline check, `facebook/mms-tts-fra` → MMS French ASR | WER 0% and 14% on two sentences |
+| **Code-switch**: Lingala clip + French or English sentence (MMS-TTS) + Lingala clip, 3 mixed clips | All 3 switches found. Native-run text: "je ne sais pas comment dire" (complete), "i want to go to the market" (complete), and only "l…" of "le marché du samedi". Time recall 0.65 / 0.31 / 0.61 (mean 0.52; the TTS span includes its own silence padding); precision 1.0 / 1.0 / 0.64 |
+| Code-switch false alarms: 3 pure-Lingala clips × French and English native passes, 106 s | 0.66 s marked native ("p na"): **0.6% of audio** |
+| Fine-tuning script, CPU dry run (2 steps, batch 2, 4 clips) | 23.5 s per step; 2,254,929 trainable parameters; the saved adapter loads back into the worker through `adapter_path` and evaluates |
 
 What the numbers say:
 
-SMOKE_NOTES
+- **Batch captioning on CPU is viable** for the feed: at RTF about 0.4 on 4 vCPU, one machine
+  captions roughly 50 hours of audio a day.
+- **Live Lingala needs a GPU.** On 4 vCPU each 0.5 s chunk costs about 1.4 s of compute. A GPU
+  runs the 1B model 30–100× faster [I], which brings a chunk well under 100 ms.
+- **Streaming costs accuracy** (15% vs 8% WER on the same clips). The cause is shorter context
+  per decode. Larger chunks (1 s) and a longer `left_context_s` trade latency for accuracy;
+  tune them on the GPU.
+- **Code-switch detection works on text evidence, not confidence**, and it is conservative:
+  few false alarms, partial recall. Confidence alone found nothing (§4.3). Real learner
+  speech, not TTS, is the next test. The obvious gains are an acoustic language ID run on
+  `unsure` spans, and lexicons built from Okiri's own captions.
+- **There is no usable open Lingala TTS in MMS format** (§6).
 
 ## 3. Architecture
 
@@ -82,7 +105,7 @@ Module map (`speech-worker/okiri_speech/`):
 
 ```json
 { "lang": "ln", "duration_s": 14.3, "model": "facebook/mms-1b-all:lin",
-  "real_time_factor": 0.37, "corrected_by": null,
+  "real_time_factor": 0.36, "corrected_by": null,
   "text": "…", "heard_text": "…",
   "segments": [ { "start": 1.96, "end": 6.1, "text": "…", "heard_text": "…", "confidence": 0.94,
       "words": [ { "text": "basalelaka", "start": 1.96, "end": 2.66, "confidence": 0.97,
@@ -240,7 +263,7 @@ Open candidates found:
 
 | Voice | Format | Licence | Measured |
 |---|---|---|---|
-| `khof312/mms-tts-lin` (third-party fine-tune of `mms-tts-swh` on FLEURS) — configured as the placeholder | transformers VITS, safetensors | Card states none; base is CC-BY-NC | TTS_KHOF |
+| `khof312/mms-tts-lin` (third-party fine-tune of `mms-tts-swh` on FLEURS) — configured as the placeholder | transformers VITS, safetensors | Card states none; base is CC-BY-NC | MMS ASR on its output: **WER 97.6%, CER 67.9%** (5 sentences): unintelligible [M] |
 | `facebook/mms-tts-fra` (pipeline check) | transformers VITS | CC-BY-NC | MMS ASR on its output: 0% WER on "je ne sais pas comment dire", 14% on a second sentence (*samédi*) [M] |
 | `multilingual-tts/VITS-OpenBible-Lingala` | Coqui TTS `.pth` (pickle) | **CC-BY-SA-4.0** [V card] | Not run: pickled weights can execute code on load; review in an isolated container first |
 | `DigitalUmuganda/lingala_vits_tts` (ESPnet VITS, 71.6 h BibleTTS) | ESPnet `.pth` (pickle) | Card states none; data CC-BY-SA | Not run, same reason |
@@ -270,7 +293,10 @@ Scripts in `speech-worker/training/`:
 - `evaluate.py`: WER/CER through the serving path on any number of manifests, typically
   FLEURS Lingala test plus `okiri_ln_heldout`. Writes `results/eval_<name>.json`.
 
-FINETUNE_DRYRUN
+Dry run here (CPU, 2 steps on 4 FLEURS test clips, evaluated on 2 others) [M]: it runs end
+to end at 23.5 s per step, saves `adapter.lin.safetensors` (9.05 MB) + `vocab.json` +
+`provenance.json`, and the worker serves it through `adapter_path`. The tiny run says nothing
+about quality: CER moved 3.7% → 2.5% on 2 clips, which is noise. A real run needs a GPU (§7.2).
 
 ### 7.1 Commands (rented GPU)
 
@@ -360,7 +386,7 @@ of runtime overhead. Budget 8 GB of RAM per CPU replica.
 
 | Option | Captions (batch) | Live chunks | Monthly cost |
 |---|---|---|---|
-| **CPU VM (4–8 vCPU, 16 GB)**, e.g. Hetzner/OVH/Fly | RTF CPU_RTF on 4 vCPU [M] ≈ 1 h audio per ~CPU_HOURS h; fine for a feed of tens of hours/month | Chunk compute STREAM_CHUNK s per 0.5 s chunk [M]: **not real-time on 4 vCPU** | $30–80 always-on |
+| **CPU VM (4–8 vCPU, 16 GB)**, e.g. Hetzner/OVH/Fly | RTF 0.36–0.43 on 4 vCPU [M]: about 50 h of audio per day per VM; fine for a feed of tens of hours/month | Chunk compute 1.4 s per 0.5 s chunk [M]: **not real-time on 4 vCPU** | $30–80 always-on |
 | **Modal (serverless GPU, L4)** | Scale to zero; cold start ≈ 20–40 s (model load measured 28 s on CPU from local disk) | Usable if kept warm (min containers 1 ⇒ ~$580/month) | ~$0.80/h only while running; 100 h audio/month at RTF ~0.02 ≈ **$2** |
 | **RunPod serverless / pods** | Same idea, per-second billing | Warm pod L4/A10 ~$0.4–1.1/h | $10–800 depending on warm time |
 | **HF Inference Endpoints (custom container)** | Scale-to-zero available | L4 $0.80/h always-on ≈ $580/month | as left |

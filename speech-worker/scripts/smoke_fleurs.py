@@ -37,6 +37,7 @@ from okiri_speech.engine import Engine  # noqa: E402
 from okiri_speech.text import cer, normalize, wer  # noqa: E402
 
 FR_SENTENCES = ["je ne sais pas comment dire", "le marché du samedi"]
+EN_SENTENCE = "i want to go to the market"
 
 
 def read_tsv(path: str) -> list[dict]:
@@ -185,33 +186,53 @@ def main() -> None:
                          "asr_roundtrip_cer": round(cer(t_refs, t_hyps), 4), "rows": tts_rows}
         print("tts", {k: v for k, v in report["tts"].items() if k != "rows"}, flush=True)
 
-    # 5. code-switch: Lingala + French TTS + Lingala
-    if "codeswitch" not in skip and "fr" in cfg.tts.languages:
+    # 5. code-switch: Lingala + native-language TTS + Lingala, and pure-Lingala controls
+    if "codeswitch" not in skip:
+        cases = [("fr", FR_SENTENCES[0]), ("fr", FR_SENTENCES[1]), ("en", EN_SENTENCE)]
+        cases = [c for c in cases if c[0] in cfg.tts.languages]
         cs_rows = []
-        for k in range(2):
-            a1, a2 = audios[2 * k], audios[2 * k + 1]
-            fr, fr_sr = eng.tts.synthesize(FR_SENTENCES[k], "fr")
-            fr = resample(fr, fr_sr, sr)
-            fr = fr / (np.abs(fr).max() + 1e-9) * (np.abs(a1).max() + 1e-9)  # match level
+        for k, (nl, sentence) in enumerate(cases):
+            a1, a2 = audios[(2 * k) % len(audios)], audios[(2 * k + 1) % len(audios)]
+            nat, nat_sr = eng.tts.synthesize(sentence, nl)
+            nat = resample(nat, nat_sr, sr)
+            nat = nat / (np.abs(nat).max() + 1e-9) * (np.abs(a1).max() + 1e-9)  # match level
             gap = np.zeros(int(0.3 * sr), dtype=np.float32)
-            mixed = np.concatenate([a1, gap, fr, gap, a2])
-            fr_start = (len(a1) + len(gap)) / sr
-            fr_end = fr_start + len(fr) / sr
-            res = eng.codeswitch(mixed, "ln", "fr")
+            mixed = np.concatenate([a1, gap, nat, gap, a2])
+            n_start = (len(a1) + len(gap)) / sr
+            n_end = n_start + len(nat) / sr
+            res = eng.codeswitch(mixed, "ln", nl)
             native = [r_ for r_ in res["runs"] if r_["kind"] == "native"]
-            ov = sum(max(0.0, min(r_["end"], fr_end) - max(r_["start"], fr_start)) for r_ in native)
+            ov = sum(max(0.0, min(r_["end"], n_end) - max(r_["start"], n_start)) for r_ in native)
             native_s = sum(r_["end"] - r_["start"] for r_ in native)
             cs_rows.append({
-                "french_span": [round(fr_start, 2), round(fr_end, 2)], "french_text": FR_SENTENCES[k],
-                "native_runs": [{k2: r_[k2] for k2 in ("start", "end", "text", "target_score", "native_score")}
-                                for r_ in native],
+                "case": f"ln+{nl}+ln", "native_span": [round(n_start, 2), round(n_end, 2)],
+                "native_text": sentence,
                 "runs": [(r_["kind"], r_["start"], r_["end"], r_["text"][:60]) for r_ in res["runs"]],
-                "recall": round(ov / (fr_end - fr_start), 3),
+                "recall": round(ov / (n_end - n_start), 3),
                 "precision": round(ov / native_s, 3) if native_s else None,
+                "false_native_s": round(native_s - ov, 2),
                 "compute_s": res["compute_s"], "audio_s": res["duration_s"]})
-            print("codeswitch", cs_rows[-1]["recall"], cs_rows[-1]["precision"], cs_rows[-1]["runs"], flush=True)
-        report["codeswitch"] = {"native_recognizer": cfg.codeswitch.native_recognizer,
-                                "lid": cfg.codeswitch.lid, "rows": cs_rows}
+            print("codeswitch", cs_rows[-1]["case"], cs_rows[-1]["recall"], cs_rows[-1]["precision"],
+                  cs_rows[-1]["runs"], flush=True)
+        controls = []
+        for k in range(min(3, len(audios))):
+            for nl in ("fr", "en"):
+                if nl not in cfg.asr.languages:
+                    continue
+                res = eng.codeswitch(audios[-1 - k], "ln", nl)
+                native_s = sum(r_["end"] - r_["start"] for r_ in res["runs"] if r_["kind"] == "native")
+                controls.append({"sid": sample[-1 - k]["sid"], "native_lang": nl,
+                                 "audio_s": res["duration_s"], "false_native_s": round(native_s, 2),
+                                 "native_runs": [r_["text"] for r_ in res["runs"] if r_["kind"] == "native"]})
+                print("control", controls[-1], flush=True)
+        tot = sum(c["audio_s"] for c in controls)
+        report["codeswitch"] = {
+            "native_recognizer": cfg.codeswitch.native_recognizer, "lid": cfg.codeswitch.lid,
+            "mixed": cs_rows,
+            "mean_recall": round(float(np.mean([r_["recall"] for r_ in cs_rows])), 3) if cs_rows else None,
+            "controls": controls,
+            "control_false_native_share": round(sum(c["false_native_s"] for c in controls) / tot, 4) if tot else None,
+        }
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(report, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

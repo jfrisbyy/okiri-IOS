@@ -139,6 +139,13 @@ lexicon_weight = 0.15
 # Weight of the text evidence (mean log-prob per character), and the extra
 # log-prob per character for in-lexicon words.
 text_weight = 1.0
+# Recognition windows for code-switch detection (the speaking engine sends
+# breath groups). Measured: MMS-1B dropped a 1.2 s English switch at the end
+# of a 24 s window but recognised it perfectly alone.
+max_window_s = 8.0
+# An "unsure" run within this gap of a native run, whose own scores lean
+# native, joins the native run.
+unsure_join_gap_s = 0.5
 text_lexicon_bonus = 0.5
 
 [store]

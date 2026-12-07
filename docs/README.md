@@ -6,6 +6,7 @@
 | [`roadmap.md`](roadmap.md) | The build plan: packages P1–P21 and the Depth lane (D3–D6), each with its status |
 | [`spec-concept-map.md`](spec-concept-map.md) | D6, the A1–C1 concept map, including the D6.8 design for linking saved words to concepts |
 | [`audit-findings.md`](audit-findings.md) | Every finding the audit loop confirmed and fixed, round by round |
+| [`speech-worker.md`](speech-worker.md) | The speech worker (`speech-worker/`): Lingala ASR, alignment, live chunks, code-switch spans and TTS on Meta MMS, the training-data store, fine-tuning, hosting, licences and owner decisions, with CPU-measured numbers |
 | [`workflows/`](workflows/) | The Claude Code Workflow scripts behind the audits and design studies |
 
 The developer tools live in [`ios/tools/`](../ios/tools/):

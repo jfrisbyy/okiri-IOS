@@ -6,7 +6,7 @@ code-switch detection and TTS, over pluggable recognisers.
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Optional
 
@@ -92,18 +92,23 @@ class Engine:
         return self._tts
 
     # ------------------------------------------------------------- captioning
-    def windows(self, audio: np.ndarray) -> list[tuple[float, float]]:
+    def windows(self, audio: np.ndarray, max_window_s: float | None = None) -> list[tuple[float, float]]:
         sr = self.cfg.asr.sample_rate
         dur = len(audio) / sr
-        sil = segmenting.silent_runs(audio, sr, self.cfg.segmenting)
-        wins = segmenting.plan_windows(dur, sil, self.cfg.segmenting)
+        seg_cfg = self.cfg.segmenting
+        if max_window_s:
+            seg_cfg = replace(seg_cfg, max_window_s=max_window_s,
+                              min_window_s=min(seg_cfg.min_window_s, max_window_s / 2))
+        sil = segmenting.silent_runs(audio, sr, seg_cfg)
+        wins = segmenting.plan_windows(dur, sil, seg_cfg)
         return [segmenting.trim_silence_edges(w, sil) for w in wins]
 
-    def recognize_long(self, audio: np.ndarray, lang: str) -> tuple[list[Word], str]:
+    def recognize_long(self, audio: np.ndarray, lang: str,
+                       max_window_s: float | None = None) -> tuple[list[Word], str]:
         sr = self.cfg.asr.sample_rate
         words: list[Word] = []
         model = ""
-        for s, e in self.windows(audio):
+        for s, e in self.windows(audio, max_window_s):
             chunk = audio[int(s * sr): int(e * sr)]
             if len(chunk) < sr // 10:
                 continue
@@ -167,12 +172,15 @@ class Engine:
     # ------------------------------------------------------------ code-switch
     def codeswitch(self, audio: np.ndarray, target_lang: str, native_lang: str) -> dict:
         t0 = time.perf_counter()
-        target_words, target_model = self.recognize_long(audio, target_lang)
+        # Short windows: measured, MMS-1B drops a short switch (1.2 s of English)
+        # at the end of a 24 s window that it recognises perfectly on its own.
+        win = self.cfg.codeswitch.max_window_s
+        target_words, target_model = self.recognize_long(audio, target_lang, win)
         native = self.native_recognizer
         sr = self.cfg.asr.sample_rate
         native_words: list[Word] = []
         native_model = ""
-        for s, e in self.windows(audio):
+        for s, e in self.windows(audio, win):
             chunk = audio[int(s * sr): int(e * sr)]
             if len(chunk) < sr // 10:
                 continue

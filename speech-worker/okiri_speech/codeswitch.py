@@ -120,13 +120,19 @@ def score_units(target_words: Sequence[Word], native_words: Sequence[Word],
                 n_score += cfg.lexicon_weight
         else:
             n_score = 0.0
-        if use_text and overl:
-            # each pass's own words judged by its own language's text model
+        if use_text:
+            # Target evidence: the target pass's word, as target-language text.
+            # Native evidence: the stronger of (a) the native pass's words as
+            # native text and (b) the target pass's own word as native text.
+            # (b) matters because each pass can fail where the other works:
+            # measured, the French adapter smeared "samedi" into the next 4 s
+            # of Lingala while the Lingala adapter wrote "marche du samedi".
             t_score += cfg.text_weight * textlid.score([tw.text], target_lang)
-            n_score += cfg.text_weight * textlid.score([nw.text for _, nw, _ in overl], native_lang)
-        elif use_text:
-            t_score += cfg.text_weight * textlid.score([tw.text], target_lang)
-            n_score += cfg.text_weight * textlid.score([tw.text], native_lang)
+            own = textlid.score([tw.text], native_lang)
+            other = textlid.score([nw.text for _, nw, _ in overl], native_lang) if overl else own
+            n_score += cfg.text_weight * max(own, other)
+            if not overl:
+                n_score += _conf(tw)  # same acoustic evidence for both readings
         kind: RunKind = "native" if n_score - t_score > cfg.native_margin else "target"
         for k, _, _ in overl:
             used_native.add(k)
@@ -239,7 +245,21 @@ def detect(target_words: Sequence[Word], native_words: Sequence[Word], cfg: Code
             r.kind = "unsure"
     if lid is not None:
         runs = apply_lid(runs, lid, target_lang, native_lang, cfg)
+    runs = _join_unsure(runs, cfg.unsure_join_gap_s)
     return _merge_adjacent(runs)
+
+
+def _join_unsure(runs: list[Run], gap: float) -> list[Run]:
+    """An unsure run touching a native run, whose own evidence leans native,
+    is part of that switch (e.g. "je ne sai" + native "pas comment dire")."""
+    for i, r in enumerate(runs):
+        if r.kind != "unsure" or r.native_score < r.target_score:
+            continue
+        prev_native = i > 0 and runs[i - 1].kind == "native" and r.start - runs[i - 1].end <= gap
+        next_native = i + 1 < len(runs) and runs[i + 1].kind == "native" and runs[i + 1].start - r.end <= gap
+        if prev_native or next_native:
+            r.kind = "native"
+    return runs
 
 
 def _merge_adjacent(runs: list[Run]) -> list[Run]:

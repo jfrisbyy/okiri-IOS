@@ -85,7 +85,9 @@ for n in ALL:
     w = wiki.get(n if n != "Twi/Akan" else "Twi") or {}
     arts = w.get("articles") or 0
     fw = text[key(n, "text")].get("fineweb2_words") or 0
-    bible = float((text[key(n, "text")].get("fineweb2_detail") or {}).get("bible_ratio") or 0)
+    try: bible = float((text[key(n, "text")].get("fineweb2_detail") or {}).get("bible_ratio") or 0)
+    except (TypeError, ValueError): bible = 0.0
+    if not isinstance(fw, (int, float)): fw = 0
     f = 2 if arts >= 100_000 else 1 if (arts >= 5_000 or fw >= 50_000_000) else 0
     if bible > .5 and f: f -= 1
     r["freq"] = f; r["wiki_articles"] = arts or None; r["fineweb2_words"] = fw or None

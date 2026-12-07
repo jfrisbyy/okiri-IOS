@@ -1,0 +1,2162 @@
+# For you engine: audit and build plan
+
+**Status: build plan, 7 December 2026.** Nothing in this document is built. It audits the
+recommendation engine as it stands in the repository and sets out the exact work that finishes
+it before beta. That work covers the device ranker, the clip-pool backend, measurement and an
+offline evaluation harness.
+
+**Why now.** The owner's decision of 7 December 2026 (evening) says the recommendation engine
+*is* the product and must be complete before beta. It has to balance five things:
+- **taste:** topics, creators and formats;
+- **comprehensibility:** known-word coverage and difficulty;
+- **mastery:** concepts close to mastery, concepts being learned, weak concepts and missing
+  kinds of evidence;
+- **vocabulary:** core words not yet proven;
+- **profile:** level, goals, news preferences and Kiri's memory.
+
+The feed, the backend and measurement are built and tested together.
+
+**Reads with:**
+- [`redesign-pass3-notes.md`](redesign-pass3-notes.md): the owner decisions;
+- [`feed-recommender-design.md`](feed-recommender-design.md): the target design;
+- [`feed-algorithm-research.md`](feed-algorithm-research.md): the evidence behind it;
+- [`vocabulary-frequency-plan.md`](vocabulary-frequency-plan.md): core words and the word-knowledge
+  estimate;
+- [`backend-clip-pool.md`](backend-clip-pool.md): the pool, search and events as built for review;
+- [`curriculum-map.md`](curriculum-map.md) §6–8 and §10: concepts, proving content and clip
+  difficulty;
+- [`redesign-pass2-spec.md`](redesign-pass2-spec.md): feed-first, micro lessons and "mostly
+  media".
+
+**Where this plan overrides earlier documents.** It follows the owner's latest decisions:
+- **The word-rank list stays off the app** (pass 3, evening). This replaces the vocabulary
+  plan's recommendation to bundle `FrenchFrequency.tsv` (§3.1 there). The device gets only lemma
+  ids and frequency *bands*.
+- **The feed is a full path to level-up**, mastery must be proven, and vocabulary is part of
+  level-up. This replaces the pass-2 "full lessons only" rule that `LevelProgress` still
+  implements.
+- **Micro lessons include word, phrase and scenario packs.**
+- **News comes from any outlet the learner picks** (CNN, ESPN, local papers), in any language.
+  Okiri rewrites each story into the target language at the learner's level. The result is
+  labelled "Okiri summary · source: X" and links to the original. It is never a translation and
+  never attributed to the outlet. This replaces "target-language outlets only" in the evening
+  decision and in the recommender design.
+- **Follows.** Learners can follow a YouTube channel, an outlet or a topic. This is Okiri's own
+  list, never a YouTube subscription. Follows are the strongest taste signal and get a
+  guaranteed share of the feed. This replaces the design's "no follows" rule (design §11).
+- **Curation comes in phases.** There are no questions at first open, and an account is created
+  at the first save. Light, optional asks come at natural moments over the first week, so the
+  feed is fully tailored by about day 7. Everything stays editable in Settings. The
+  progressive-profiling prompts are part of the engine (§2.14).
+- **Okiri is multi-language.** Every piece of this plan is language-agnostic: per-language
+  configuration for sources, frequency data, the concept map, ASR and TTS. French is the first
+  language (§2.15).
+
+**Concurrent work.** Another agent is changing `FeedPractice`, `FeedRanker` and `LevelProgress`
+in a separate worktree to add concept-tagged proving cards. This plan reads the files as they
+are today and is designed so that work slots in:
+- FE-11 keeps `FeedRanker.compose`'s current signature working, adding parameters only.
+- FE-12 consumes their cards through an adapter (`LearningCardCandidate`) and starts after their
+  branch merges.
+- FE-18 changes `LevelProgress` only after their branch merges.
+
+**Labels.** **Verified** means read in the code or docs in this session. **Inferred** means my
+own reasoning, including arithmetic on `Tuning` values that the simulation harness (FE-1) must
+confirm.
+
+---
+
+## 0. Summary
+
+**The honest state.**
+- **Today's engine is a good composition layer with a thin scorer.** It has no comprehensibility
+  model, no vocabulary model and no concept targeting beyond what the lesson selector already
+  ranks. It cannot adapt within a session, and it sends no signal anywhere.
+- **The backend pool is real code, but nothing is deployed.** The app does not call it. The phone
+  still calls YouTube and NewsAPI directly with client keys.
+- **Taste is one flat number per 18 topics,** learned from YouTube's uploader-chosen category.
+- **Learning cards appear at a fixed share at every level,** about 29% of cards, and are not
+  aimed at evidence gaps. Quick checks write no evidence at all.
+
+**The target (v1, for beta).**
+- **The server** nominates about 150 candidates from several sources, each with a quota:
+  interest, adjacent, trending in the learner's band, fresh, exploration, search-derived,
+  vocabulary reinforcement, starter, news and packs. Each candidate carries topic-tree tags, a
+  lexical profile (lemma ids and frequency bands only) and smoothed engagement priors.
+- **The device** scores every candidate with a named value model: taste, comprehensibility,
+  learning value, core-word value, freshness and slot-based exploration. It composes the feed
+  under hard re-rank rules and recomposes the unshown cards **after every swipe**.
+- **A learning-slot planner** chooses each learning card from concept targets, evidence gaps and
+  core-word needs. Its share depends on level and on the session.
+- **Follows** (channels, outlets, topics) hold a guaranteed share of the feed.
+- **News** comes from any outlet the learner picks, rewritten by Okiri into the target language
+  at the learner's level.
+- **A progressive-profiling scheduler** asks a few optional questions at natural moments, so the
+  feed is fully tailored by about day 7 without a single question at first open.
+- **Everything is keyed by target language,** with French as the first configuration.
+- **Everything is logged** with request, source, score and propensity. The device counts known
+  words, but the words themselves never leave it.
+- **An offline simulation harness** with synthetic learners measures media share,
+  comprehensibility, mastery and vocabulary progress, and diversity. Every package must pass it
+  before it merges.
+
+**The work.** 24 packages, FE-0 to FE-23. They total about **115 engineer-days**, or about 7–8
+weeks across three parallel lanes (backend, device, evaluation). The critical path is about 37
+days:
+
+FE-0 → FE-5 → FE-7 → FE-8 → FE-10 → FE-11 → FE-15.
+
+Content work runs alongside and is not counted: packs, proving content, the starter set, the
+topic taxonomy review and the outlet catalogue.
+
+**Owner decisions needed:** 20, listed in §5.2. The five that block work soonest:
+1. lexical data shipped to the device (lemma ids, bands, per-clip form maps);
+2. server-side transcript storage;
+3. learning-card share by level and the learning weight `w_L`;
+4. the free-tier learning-card policy after the trial (YouTube rules);
+5. how news stories are sourced for rewriting (feeds vs article extraction, per outlet).
+
+---
+
+## 1. Current state, honestly
+
+### 1.1 What the device engine does today (verified)
+
+| Stage | Code | What it actually does |
+|---|---|---|
+| Candidates | `FeedSourceService.fetch` | Every page calls the YouTube charts for FR (9 categories × 20, 1 unit each). It also runs up to 1 Shorts `search.list` per load and 3 per session (100 units each), over the 6 `WatchCatalog` queries. It fetches one NewsAPI category per page (`newsapi.org/v2/everything?language=fr`). The YouTube and NewsAPI keys are **client keys in the app binary** (`Config`). With no key, curated fallbacks answer. |
+| Item model | `FeedItem` | Has one flat `FeedTopic` (18 cases, from YouTube `categoryId` or the news category). `level` is **nil for every YouTube item**, and news gets an on-device estimate (`ReadingLevelEstimator`). There is no lemma data, no topic tree, no engagement prior and no source tag. `FeedItem` is not `Codable`, so pool JSON cannot be decoded today. |
+| User model | `FeedTaste` | Holds `topicAffinity[FeedTopic]` in −1…1, moved by fixed deltas. It also holds hidden kinds, `stretch`, seen ids (≤ 400), liked ids, and muted topics and creators. It has no hierarchy, no session/long-term split, no decay, no bandit, no difficulty tolerance and no creator affinity (only blocks). It is **local only**: not in the cloud snapshot, and lost on a new device. |
+| Signals | `FeedSignal` | `watched(fraction)`, `skippedFast` (under 2 s, any content card), like/unlike, save/unsave, `notInterested`, `openedFull` and `lookedUpWord`. A word lookup *raises* topic affinity, so difficulty and interest are conflated. Share is not recorded, although `FeedSheets` has a `ShareLink`. There are no rewatch, too-hard/too-easy, subtitle-toggle or impression signals. |
+| Scoring | `FeedRanker.baseScore` + `score` | `affinity×1.0 + levelFit×0.8 (×1.5 before the old Watching unlock) + freshness×0.4 + 0.3 if French audio + jitter×0.05`. In addition, **each candidate independently** has a 15% chance of a +0.6 "exploring" bonus, and its "why" line then becomes "Something new". There is no completion prior, no learning value and no coverage. |
+| Composition | `FeedRanker.compose` | Good, and kept: Today pinned first, creator spacing 4, kind run ≤ 3, and seen cards return only to fill a page below 6. Inserts follow cadences (quick check every 5 content cards, speak prompt every 8, micro lesson every 6, progress every 10), at most one per content card, and never more than `feedMaxInsertShare` = 0.4 × content cards. |
+| Session adaptation | `FeedModel.loadMoreIfNeeded` | **None within a page.** A page of 12 content cards is composed at once. Signals change `FeedTaste` immediately, but they reach the order only when the next page is composed, when the learner is within 4 cards of the end. Latency is about 8–12 cards. The cached first page (`FeedCache`, ≤ 16 cards, ≤ 48 h) was ranked in an earlier session. |
+| Learning cards | `FeedInserts`, `FeedPractice` | **Quick checks:** saved words then met lesson words, shuffled. Answers are "casual": no FSRS write, no concept evidence, and only the streak counts. **Micro lessons:** the top 3 concepts from `LessonPipeline.preview(.smart)`, asked in tap formats only (recognition), recorded through `recordAnswer`. **Speak prompts:** the bundled `SpeakingData`, not concept-tagged and not graded. **Progress and Today** cards. There are no Talk or Text scenes, no packs and no reviews in the feed. |
+| Level | `LevelProgress` | Still the pass-2 rule: the level rises when every authored concept of the band has a passed full lesson. There is no proven-mastery rule, no feed path and no vocabulary part. This is being changed concurrently. |
+| Learning share | Tuning arithmetic *(inferred)* | The cadences add up to about 0.59 inserts per content card, so the 0.4 cap always binds. Learning cards are therefore about 0.4 / 1.4 ≈ **29% of all cards at every level**, beginners and C1 alike. The pass-3 decision says early levels lean on packs and every level stays a minority, so the share should vary with level. |
+
+**A likely defect, from the `Tuning` values (inferred; FE-1 must confirm it).**
+
+For a B1 or B2 learner, news can crowd out video:
+- **A news article** is level-estimated. At the learner's level it scores 0.8 (level fit) +
+  about 0.36 (freshness, hours old) ≈ **1.16**.
+- **A French-audio YouTube chart video** has no level. It scores 0.4 (unknown fit 0.5 × 0.8) +
+  0.3 (audio) + about 0.2 (freshness, days old) ≈ **0.9**.
+
+Only the kind-run limit of 3 stops the news. With 20 articles fetched per page, the pattern
+news-news-news-video can fill up to **9 of 12 content cards** with news. That breaks the spirit
+of "For you is always mostly media" for intermediate learners. For A1 learners the opposite
+happens: news estimated at B1 gets a fit of 0, so it disappears.
+
+**Residue.** `FeedGate` and `watchingUnlocked` still shape `levelFit` and the level weight, but
+pass 2 removed time-based unlocks. This should be cleaned up in FE-10.
+
+### 1.2 What the backend does today (verified; built for review, nothing deployed)
+
+| Piece | Status | What it does |
+|---|---|---|
+| `ingest` | Built | Pulls charts, approved channels' uploads and query-bank searches. Applies the admission rules, discovers channels as pending, and keeps a quota ledger. |
+| `enrich` | Built | Fetches native French captions from Supadata, finds a clip window (a port of `ClipFinder`), and computes difficulty (speech rate, sentence length, and rarity from a long-word proxy until `word_frequency` is loaded). The band (`estimated_band`) is **uncalibrated**. It **stores no transcript and no lemma ids.** |
+| `refresh` | Built | Re-fetches metadata at 27 days, deletes anything older than 30 days, and drops gone or rejected videos. |
+| `feed` + `feed_candidates()` | Built | The SQL keeps eligible ready rows within a band window (unknown bands always pass), minus excluded ids and muted flat topics. It takes **half by recency and half at random**, from a pool of 300. `feed_select.ts` then **re-scores with the device's own formula** (affinity × 1.0 + level fit × 0.8 + freshness × 0.4 + jitter), keeps at most N per channel, and returns 30 items. The items are FeedItem-shaped, with `level` (estimate), `levelIsEstimate` and `difficulty`. |
+| `search` | Built | Searches the pool, then the shared cache, then live YouTube (signed-in users only, 10 a day per user, from a 2,500-unit reserve). Results join the pool. No query text is stored with a user. |
+| `events` | Built | Validated batch insert into the generic `events` table (an 18-name catalogue, jsonb properties). There are 4 dashboard views: first-session completion, d1/d7 return, cards per session and learning-card engagement. |
+| Pool schema | 0002–0005 | `videos` has flat `topic`, `topic_categories` (Wikipedia URLs, stored but unused), the difficulty features, the window and a French full-text search vector. `channels.levels` and `channels.topics` are owner tags, stored but unused. `word_frequency` is keyed by form and empty. |
+| Embeddings | 0006 (optional) | `video_embeddings` with `vector(1536)`. The design (§2.4) chose a 384-dimension multilingual model. **The two disagree.** |
+
+### 1.3 Where the device and backend disagree or duplicate
+
+| # | Duplication or disagreement | Consequence | Resolution in this plan |
+|---|---|---|---|
+| D1 | **The phone calls YouTube for the feed** (charts plus Shorts searches) while the backend pool was built to replace it. | Quota is spent from the app's key, the key can be extracted from the binary, and every learner sees the same chart. | FE-8 makes the pool the primary source. The direct path survives only behind a flag, as an outage fallback. FE-20 removes it and the client key. |
+| D2 | **Scoring runs twice with the same formula** (`feed_select.ts` mirrors `Tuning`). | Taste is applied on the server, then again on the device. The server's top 30 out of 300 already narrows toward known tastes, which starves exploration, and the two copies drift. | The server ranks only *within each source* by `source_score`. The device is the single value model (design §5.4). |
+| D3 | **Admission rules and `ClipFinder` exist in Swift and TypeScript.** | They can drift. The device still runs `ClipFinder` on direct-YouTube items. | Keep the TS copy authoritative for pool items. The Swift copy serves only the fallback path, and both stay tested against the same 7 synthetic transcripts (already shared). It is deleted with FE-20. |
+| D4 | **Transcripts are fetched twice**: the server reads them for the window and difficulty, then discards them; the device fetches them again for subtitles with its own Supadata key. | Double credit spend. Lexical data cannot be recomputed without re-fetching. | Owner decision 4: store transcript text server-side. Until then the server stores lemma ids and a per-window form map (derived numbers), and the device keeps fetching subtitles. |
+| D5 | **The level means different things in three places**: the pool's uncalibrated `estimated_band`; news estimated on the device; `learnerLevel` (θ band) for ranking and `certifiedLevel` for display. | Level fit compares uncalibrated estimates with the engine's θ. | Comprehensibility from lemma coverage (FE-6) replaces band-based level fit wherever a lexical profile exists. The band remains a prior and a server filter. |
+| D6 | **Topic vocabulary**: 18 flat `FeedTopic` values on both sides, with uploader categories ("People & Blogs" maps to lifestyle). | No "basketball" grain, and no generalisation. | FE-4 adds the topic tree. Level 1 keeps the `FeedTopic` raw values for back-compatibility. |
+| D7 | **The events catalogue vs the design's event list.** The built catalogue (`feed_card_view`, `feed_card_skip`, …) carries `{kind, itemId, position}`. The design needs `request_id`, `source`, `source_score`, `value_score`, `explore`, `propensity`, `coverage`, `completion`, `loops` and reasons. | The built events cannot train or debug a ranker. | FE-2 and FE-3 extend the catalogue and its properties, keeping the 4 existing views working. They keep the single generic `events` table rather than the design's partitioned `feed_events`, until volume demands it. |
+| D8 | **"Seen" lives only on the device** (≤ 400 ids, sent as `exclude`). | It is lost on a new device, and requests are large. | FE-7 adds a server `user_seen` table, written from impression events. `exclude` shrinks to unsynced recent ids. |
+| D9 | **News**: NewsAPI on the device with a client key, French-language articles only, rotating one fixed category per page, with no region, no learner preferences and nothing in the pool. | It does not meet the "tailored news from any outlet" decision. NewsAPI's terms for production use need checking *(inferred)*. | FE-14 adds a server story pool from the outlets learners pick, in any language. Stories are tagged by topic and country, and rewritten into Okiri summaries in the target language at each requested level. |
+| D10 | **Vocabulary plan vs the evening decision**: the plan recommends bundling the rank file, but the owner now keeps rank data on the server. | Anything that needs ranks on the device must be redesigned. | FE-5 and FE-6 ship lemma ids, bands and per-item form maps only (§2.3). |
+
+### 1.4 Signals logged today
+
+- **Nothing leaves the device.** There is no telemetry service in `ios/`, and the backend
+  `events` function is not deployed.
+- **On the device,** `FeedTaste` keeps affinities, seen ids, liked ids and mutes.
+  `EngineMetrics` logs lesson-engine diagnostics only. Watching time is credited to activity.
+- **Not captured at all:** impressions with position, completion per card, share, rewatch,
+  subtitle toggles, too hard / too easy, learning-card skip vs answer, search-as-taste, and the
+  "why" shown.
+
+### 1.5 What is missing, pillar by pillar
+
+| Pillar | Exists | Missing for beta |
+|---|---|---|
+| **Taste** (topics, creators, formats) | Flat topic affinity, creator blocks, kind toggles, creator spacing | **Follows** (channel, outlet, topic) with a guaranteed share; topic tree with propagation and back-off; long-term vs session affinity with decay; a per-domain bandit for exploration; positive creator affinity; format affinity (Short vs clip vs news); topic-run and domain-share rules; slot-based exploration; multi-source candidates; item quality priors; taste sync across devices |
+| **Comprehensibility** (coverage, difficulty) | Server difficulty band (uncalibrated); news level estimate; `stretch` toggle | Per-item lemma profile; on-device known-word set and size estimate; coverage `c` and the `f(c)` window by support level; difficulty tolerance learned from skips, taps, toggles and chips; level-mix rule (comfort / easy / stretch); "too hard / too easy" controls (pass-3 proposal); separating "boring" from "too hard" |
+| **Mastery and concepts** | Micro lessons on the selector's top concepts (recognition only); `recordAnswer` evidence from micro lessons | Concept targets by class (near mastery, learning, weak or lapsed, new); evidence-kind gaps (recognition, recall, production, second day); proving cards (**concurrent work**); Talk and Text scenes (not built); a planner that matches the card kind to the missing evidence; quick checks that write graded evidence |
+| **Vocabulary and core words** | Saved and met words as quick checks | Server lexicon and core-words track; word, phrase and scenario packs (no engine, no content); `VocabularyModel` (proven words, size estimate); core-word value in clip ranking; vocabulary reinforcement source; lemma stamping on gaps and taps; vocabulary in level-up |
+| **Profile** (level, goals, follows, news, Kiri) | `learnerLevel` / `certifiedLevel`; `UserPreferences` (modalities, time budget) | Goals and declared interests; follows; chosen news outlets and mix (international / own country / interests) and country; Kiri memory (Kiri is only a mascot view today); search history as a taste source (smart search not built); a first-session design; the progressive-profiling asks of the first week; holdout and experiment arms |
+
+**Language (verified).** The device already routes feed source parameters through `FeedLanguage`
+(code, region, relevance language, chart categories, queries), with `.french` as its only
+value. That is the right seam. French is hard-coded elsewhere, though:
+- `NewsCategory.query` holds French query terms;
+- `FeedLanguage.french` takes its Shorts queries from `WatchCatalog`;
+- the backend has one `CONFIG.language.code`;
+- `difficulty.ts` and the planned lemmatiser assume French tokenisation (elision);
+- the concept taxonomy, `FoundationContent.json` and the vocabulary targets are French;
+- D12 ("standard European French only") is a French-specific rule.
+
+The pool tables already carry `language` columns (`videos`, `channels`, `query_bank`), which
+helps.
+
+---
+
+## 2. Target architecture, v1 (beta)
+
+### 2.1 Shape
+
+```
+                    ┌──────────────── SERVER (Supabase) ─────────────────────────────┐
+ ingest/enrich ───► │ videos + item_topics + lexical profile + item_stats (hourly)  │
+ news_ingest   ───► │ stories (any outlet, any language) → Okiri summaries per       │
+                    │   (target language, level), + topics, countries, lex profile  │
+ core track    ───► │ lemmas per language (rank, band: server only) → pack order    │
+                    │                                                                │
+ app request ─────► │ feed_candidates_v2(params):  ~150 rows, each source on a quota │
+ (language, top     │  follows · interest · adjacent · trending-in-band · fresh ·    │
+  topics, follows,  │  explore · search · vocab-reinforce · starter · news · packs   │
+  bandit samples,   │                                                                │
+  news mix, ≤20     │  eligibility in SQL; ranked WITHIN source only                 │
+  learning lemmas)  └───────────────┬────────────────────────────────────────────────┘
+                                    ▼ items + topics + lex{ids,counts,bands,forms} + priors + origin
+                    ┌──────────────── DEVICE (iOS) ──────────────────────────────────┐
+                    │ FeedScorer: V = engagement P̂s + w_L·Learning + freshness + explore│
+                    │   Learning uses the known-word set (device only)              │
+                    │ LearningSlotPlanner: concept targets · evidence gaps · core   │
+                    │   words · packs · scenes · reviews                            │
+                    │ FeedComposer: Today · follow share · media majority ·         │
+                    │   learning share by level                                     │
+                    │   · creator/topic/domain/kind spacing · exploration slots ·   │
+                    │   level mix · news share                                      │
+                    │ After every swipe: update session state → re-score → recompose│
+                    │   everything after the 2 prepared cards                        │
+                    └───────────────┬────────────────────────────────────────────────┘
+                                    ▼ events (impression, exit, actions, answers, request)
+                    events → item_stats, user_seen, user_feed_profile, dashboard views
+```
+
+### 2.2 Candidate generation (server)
+
+**When the device asks.**
+- On launch, behind the cached page;
+- when unseen usable candidates drop below `feedCandidateRefetchBelow` (30);
+- on pull to refresh;
+- after a "not interested" that empties a domain.
+
+**Request (v2).** `POST /functions/v1/feed` with `"v": 2`. The v1 parameters stay accepted until
+FE-20.
+
+```json
+{ "v": 2, "requestId": "uuid", "language": "fr", "nativeLanguage": "en",
+  "level": "A2", "stretch": false,
+  "kinds": ["short", "clip", "news"],
+  "follows": {"channels": ["UC…"], "outlets": ["espn"], "topics": [1203]},
+  "topics": [{"id": 1203, "a": 0.82}, {"id": 12, "a": 0.4}],
+  "domainSamples": {"sports": 0.71, "food": 0.55},
+  "blocked": {"topics": [31], "creators": ["UC…"]},
+  "searchTopics": [1203], "profileTopics": [{"id": 4410, "w": 0.5}],
+  "learningLemmaIds": [512, 1877],
+  "news": {"intl": 0.4, "country": 0.3, "interests": 0.3, "countryCode": "US",
+           "outlets": ["cnn", "espn", "local:…"]},
+  "starter": false, "exclude": ["yt:…"], "limit": 150, "seed": 42,
+  "arms": {"holdout": false} }
+```
+
+- `language` selects every per-language table and config (§2.15). Nothing on the server
+  assumes French.
+- `follows` is the learner's follow list (§2.13). It is also mirrored in `user_follows`, so
+  this field covers follows not yet synced.
+- `topics` holds at most 20 nodes, merging long-term and session affinity.
+- `learningLemmaIds` holds at most 20 ids: words currently being learned, not the known set
+  (design §11).
+
+**Sources and quotas.** Quotas are server config (`CONFIG.feed.sources`) and can be overridden
+per request arm. Any unfilled quota flows to the interest source.
+
+| Source | v1 share | Query |
+|---|---|---|
+| `follows` | `feedFollowShare` (0.30) when the learner follows anything; its unused share flows to `interest` | Unseen items from followed channels (newest first, then their best evergreen), followed topic nodes (and their children), and the summaries of followed outlets. The server ingests a followed channel's uploads even if the owner has not approved it (§2.13). |
+| `interest` | 35% (scaled down pro rata when `follows` is active) | Items tagged with the request's top nodes or their children, sampled in proportion to affinity. Ordered by smoothed completion × freshness decay. |
+| `adjacent` | 10% | Siblings and children of the top level-2 nodes that the learner has not engaged with. |
+| `trending` | 10% | Highest smoothed (completion + 2·share + 1.5·save) over 48 h, **within the learner's band**. |
+| `fresh` | 10% | Published in the last 72 h from approved channels, within the band window. |
+| `explore` | 10% | Domains whose bandit sample is high and whose evidence is low (α + β < 20), restricted to items above the domain's median completion, plus trial items (fewer than 50 impressions in the band). |
+| `search` | 5% (0 when there are no `searchTopics`) | Nodes from the device's recent searches (7 days). |
+| `vocab` | 5% | `lemma_ids && learningLemmaIds` (GIN index), within the band window. |
+| `starter` | 100% when `starter: true`, else 0 | Items tagged with `starter_band` for the requested band (§2.5). |
+| `news` | up to `feedNewsShareMax`, split by the `news` mix | Okiri summaries in the request's language and level, of stories from the learner's chosen outlets (any source language): international, `countryCode` coverage, and interest topics (§2.9). |
+| `packs` | not media; listed separately | The next pack ids in the core-track order for the band, plus scenario packs matching the top nodes (§2.7). |
+
+**Eligibility in SQL.** These rules come before any source:
+- ready;
+- metadata refreshed within 30 days;
+- in the request's `language`;
+- embeddable, not age-restricted;
+- target-language audio, or native target-language captions;
+- band within `[level−2, level+1]` (+1 with stretch), with null bands allowed;
+- not in `user_seen` within 30 days, and never if it was completed;
+- creator and topics not blocked;
+- kind allowed;
+- a variety in the language's `allowedVarieties` (for French: standard European French only,
+  D12, once `variety` is tagged).
+
+**Response.**
+- Every item carries `origin {source, score, propensity}`.
+- `propensity` is the share of the request's slots that the source held. This supports unbiased
+  replay later (design §8).
+- The server never re-scores across sources (D2).
+
+### 2.3 What each candidate carries
+
+Each candidate is FeedItem-shaped JSON, `"v": 2`, decoded by FE-8:
+
+| Field | Meaning | Privacy and licence |
+|---|---|---|
+| `topic` | Level-1 node as the `FeedTopic` raw value (back-compatibility) | — |
+| `topics` | `[{id, w}]`: up to 3 nodes, weights summing to 1 | — |
+| `level`, `levelIsEstimate` | Band estimate (a prior; labelled "≈" if shown) | — |
+| `lex.lemmaIds`, `lex.counts`, `lex.bands` | Unique lemmas in the **played window** (clips), the whole Short, or the article, with token counts and frequency bands (1 = ranks 1–500, 2 = 501–1k, 3 = 1–2k, 4 = 2–3k, 5 = 3–5k, 6 = 5–8k, 7 = 8–12k, 8 = 12k+) | Opaque server ids and bands only, **no ranks** (evening decision). Owner decision 1. |
+| `lex.forms` | Surface form → lemma id for this window's tokens (about 60–150 entries) | Lets a subtitle tap resolve to a lemma **on the device, with no request**. Owner decision 1. |
+| `lex.wps`, `lex.sps` | Words and syllables per second (once syllables are available) | — |
+| `priors` | Smoothed rates for the learner's band: complete, like, save, share, fast skip, not interested, and the evidence count `n` | Aggregates across learners only, never per user |
+| `origin` | `source`, `score`, `propensity` | — |
+| `starterBand`, `sensitive`, `channelId`, `learnerFriendly` | Flags | — |
+
+**Size** *(inferred)*: 150 candidates × about 100 lemma entries × (id + count + band) plus forms
+comes to about 60–120 KB gzip-compressed. That is acceptable on launch. Fetch it in the
+background behind the cached page.
+
+### 2.4 The scoring function (device, `FeedScorer`)
+
+For learner `u` and content candidate `i` (Short, clip or news), evaluated on every recompose:
+
+```
+V(u,i) =  w_c·P̂c + w_l·P̂l + w_s·P̂s + w_sh·P̂sh − w_k·P̂k − w_n·P̂n     (engagement value)
+        + w_L · Learning(u,i)                                             (learning value)
+        + w_f · Fresh(i)                                                  (freshness)
+        + w_x · 1[slot is an exploration slot and i is an explore candidate]
+```
+
+Every term is named, with its `Tuning` constant.
+
+**1. Taste affinity with topic-tree spread, `Taste(u,i)`.**
+- Back-off per node:
+  `A(t) = a_long[t] + spreadParent · a_long[parent(t)] + spreadGrand · a_long[grandparent(t)]`,
+  where `spreadParent` = `feedTasteParentShare` (0.5) and `spreadGrand` = `feedTasteGrandShare`
+  (0.25).
+- Session layer: `S(t)` is the same back-off over `a_sess`, weighted by `feedSessionAffinityWeight`
+  (0.6).
+- Profile layer: `P(t)` sums declared interests, Kiri facts, news-preference interests and
+  search-derived topics. Each entry has its own weight and expiry. It is weighted by
+  `feedProfileAffinityWeight` (0.4).
+- Combined: `Taste = clamp(Σ_t w_i,t · (A(t) + 0.6·S(t) + 0.4·P(t)), −1, 1)`.
+- **Write rule:** a signal's delta δ on node `t` adds δ to `t` and `0.5·δ` to its parent.
+  Siblings are never written. "Generalise up quickly, go sideways only by exploration"
+  (research §6.3).
+- **Decay:** long-term values halve every `feedTasteHalfLifeDays` (30), applied lazily from a
+  per-node timestamp. Session values halve every `feedSessionHalfLifeCards` (10) content cards and
+  reset after `feedSessionIdleResetMinutes` (30).
+- **Creator affinity** `Cr(u,i)` in −1…1 is learned like a topic, with the
+  `feedCreatorDelta*` deltas.
+- **Format affinity** `Fm(u,kind)` is a small learned bias per kind (Short, clip, news), from
+  completions vs skips.
+- **Follows are the strongest signal.**
+  - A followed creator or outlet has `Cr = 1`, with no decay while the follow lasts.
+  - A followed topic node has a floor `a_long[t] ≥ feedFollowAffinityFloor` (0.8), which also
+    spreads to its parent by the normal back-off.
+  - Items from a follow carry `origin.source = follows` and fill the guaranteed follow slots
+    (§2.5).
+  - Skips on followed items still teach the engine *which* of that creator's items to show,
+    but they never lower the follow itself. Only unfollow or "not interested" does that.
+
+**2. Comprehensibility, `f(c)`.**
+- **Coverage:** `c = Σ_ℓ count_ℓ · known(ℓ) / Σ_ℓ count_ℓ` over the item's lexical profile.
+- **`known(ℓ)` = 1** when either:
+  - the lemma is **tracked-known** (proven, or in review with retrievability ≥
+    `vocabKnownRetrievability` = 0.7, with no negative evidence since); or
+  - it is **assumed known**: `band(ℓ) ≤ assumedKnownBand(u)` and there is no negative evidence.
+    `assumedKnownBand` is the highest band whose estimated P(known) is ≥
+    `vocabAssumedKnownBandP` (0.8), from `VocabularyModel`.
+
+  Proper nouns and band-8 tokens that are also in the clip title count as known (names).
+- **Window by support level.** This is the design's §5.3 table, shifted by the learner's
+  **difficulty tolerance** τ (−0.05…+0.05, learned):
+
+  | Support | Plateau f = 1 | f = 0 at | Above plateau |
+  |---|---|---|---|
+  | Day one, or A1 (dual subtitles, 0.75×) | [0.80, 0.95] | ≤ 0.65 | Falls to 0.7 at c = 1 |
+  | A2 (target-language subtitles, native language on tap) | [0.88, 0.97] | ≤ 0.75 | Falls to 0.6 |
+  | B1+ (target language only) | [0.92, 0.98] | ≤ 0.82 | Falls to 0.5 |
+
+- **No lexical profile yet** (an item still being prepared, a fallback item): `f =
+  feedNoLexFitDiscount (0.8) × levelFit(band)`. Unknown band: `f = feedUnknownLevelFit` (0.5),
+  as today.
+- **Coverage class** for the level-mix rule (§2.5):
+  - **comfort**: c inside the plateau;
+  - **easy**: c above the plateau;
+  - **stretch**: c below the plateau, with f ≥ `feedStretchMinFit` (0.3);
+  - **ineligible**: f < 0.3, never shown except through "Stretch me".
+
+**3. Learning value, `Learning(u,i)`.**
+
+```
+Learning = f(c) · (0.6 + 0.4·u_new) + 0.3·u_learning + w_core·u_core
+```
+
+- `u_new` = min(5, unknown lemmas with band ≤ assumedKnownBand + 1) / 5: the "next words" the
+  clip exposes.
+- `u_learning` = 1 if the clip contains at least 2 lemmas currently being learned, else 0
+  (reinforcement).
+- **Core-word value `u_core`** = min(1, unproven core-track lemmas of the learner's current core
+  band in the clip / 3). The weight is `w_core` = `feedCoreWordWeight` (0.3). The core track's
+  current band is what the server's pack order is on.
+- **Concept value for media** is 0 in v1: clips carry no concept tags. In v2, Say-it lines tagged
+  to concepts make a clip a production opportunity.
+
+**4. Engagement predictions** (heuristic logistic models, in the shape v3 will learn):
+
+```
+P̂c  = σ( logit(prior.complete) + β_aff·Taste + β_cre·Cr + β_fmt·Fm + β_fit·(2f−1) + β_src[source] )
+P̂k  = σ( logit(prior.skip)     − β_aff·Taste − β_fit·(2f−1) )
+P̂n  = σ( logit(prior.ni)       − β_aff·Taste + β_near·nearBlocked(i) )
+P̂l, P̂s, P̂sh = σ( logit(prior.x) + β_aff·Taste + β_cre·Cr )
+```
+
+- `prior.x` is the server's smoothed rate in the learner's band. With no server prior, the
+  device default `feedPrior*` for the kind is used (for example complete 0.35 for clips).
+- `nearBlocked` = 1 when the item shares a level-2 node or a creator with something the learner
+  marked "not interested" in the last 30 days.
+
+**5. Freshness, `Fresh(i)`.**
+- News: `exp(−age / feedNewsFreshHalfLifeHours)` (24 h).
+- Videos: `max(0, 1 − ageDays / feedVideoFreshHorizonDays)` (14 days, matching the server).
+- Unknown date: `feedUnknownFreshness` (0.25).
+
+**6. Exploration.** Exploration moves from the current per-candidate 15% coin flip to **slots**.
+- The composer reserves `feedExplorationShare` (0.15) of content slots, at most
+  `feedExplorationPerPage` (2) per 12 and never in the first 2 content cards of a session (the
+  starter session is the exception).
+- An exploration slot is filled by the highest V among candidates whose `origin.source ∈
+  {explore, adjacent}` or whose level-1 domain has bandit evidence below `feedBanditLowEvidence`
+  (20), plus `w_x` = `feedExplorationBonus` (0.6).
+- The "why" line says so honestly, and only on those slots.
+
+**Starting weights.** All are in `Tuning`, in a new `MARK: Feed engine v1 — value model` block;
+the server's `ranker_config` can override them by version.
+
+| Term | Weight | Term | Weight |
+|---|---|---|---|
+| `w_c` completion | 1.0 | `w_n` not interested | 6.0 |
+| `w_l` like | 0.5 | `w_L` learning | 1.0 (owner decision 3) |
+| `w_s` save | 1.5 | `w_f` freshness | 0.3 |
+| `w_sh` share | 2.0 | `w_x` exploration slot | 0.6 |
+| `w_k` fast skip | 0.8 | `β_aff`, `β_cre`, `β_fmt`, `β_fit`, `β_near` | 2.0, 0.8, 0.5, 1.5, 2.0 |
+
+**"Why you're seeing this"** is the term that contributed most, among:
+- topic ("Because you watch basketball");
+- adjacent ("More sports, since you like basketball");
+- comprehensibility ("Easy win at your level", for the easy class);
+- vocabulary ("Uses words you're learning", or "Has 3 of the most common words you haven't
+  proven yet");
+- trending ("Popular with A2 learners this week");
+- fresh;
+- news preference ("News about the US, in French");
+- exploration.
+
+These become new `FeedReason` cases.
+
+### 2.5 Re-rank and composition rules (device, `FeedComposer`)
+
+The existing rules are kept. The new ones carry a `Tuning` name.
+
+| Rule | Value | Notes |
+|---|---|---|
+| Today card pinned first, once per feed | existing | — |
+| **Follow share**: at least this share of content cards come from follows while unseen follow items exist, spread across the followed entities (round-robin by freshness) | `feedFollowShare` 0.30, `feedFollowShareMax` 0.6 | **New** (owner decision: guaranteed share). Creator spacing still applies, and followed items count toward the domain cap at half weight (`feedFollowDomainWeight` 0.5), so a sports follower can still get a sports-heavy feed. |
+| **Media majority**: learning cards ≤ `feedMaxInsertShare` × content | 0.4 (hard cap ≈ 29% of cards) | existing, kept as the ceiling |
+| **Learning-card target share by level** | `feedLearningShareA1` 0.25 · `A2` 0.22 · `B1` 0.20 · `B2` 0.18 · `C1`/`C2` 0.15 (share of all cards, Today excluded) | **New.** Owner decision 3. Packs lean early, because the planner's core-word need is highest at A1 (§2.7). |
+| **Session dose** | Multiply the target by `feedLearningDoseDown` (0.7) after `feedLearningSkipsToBackOff` (2) consecutive learning cards scrolled past unanswered; by `feedLearningDoseUp` (1.15) after 3 answered in a row; floor 0.08, cap at the hard cap | **New.** Respects mood without ever reaching zero. |
+| No two learning cards adjacent; no same learning kind twice in a row | — | existing, plus the kind rule |
+| Creator spacing | `feedCreatorSpacing` 4 | existing |
+| Kind run | `feedMaxKindRun` 3 | existing |
+| **Topic run**: at most N in a row from one level-2 node | `feedTopicRunMax` 2 | new |
+| **Domain share**: no level-1 domain above this share of any 12-card window, unless fewer than 3 domains have positive affinity | `feedDomainWindowShareMax` 0.4 | new |
+| **News share** of content cards, split by the learner's mix | `feedNewsShareMax` 0.25 at every level (summaries are written at the learner's level) | new; fixes the news-crowding defect |
+| **Level mix** per 12 content cards, by coverage class | comfort 70% · easy 20% · stretch 10% (`stretch` on: 50 · 10 · 40) | new; replaces the single level-fit term |
+| **Exploration slots** | 15%, at most 2 per 12, not in the first 2 cards, never adjacent | changed (slot-based) |
+| **Sensitive themes**: items whose topic node is flagged `sensitive` | `feedSensitivePerWindow` 1 per 12 | new |
+| Seen items return only to avoid an empty feed | existing (`feedMinimumContentCards` 6) | existing; the server's `user_seen` is added |
+
+**Algorithm.** Greedy: for each slot, take the highest-V candidate that satisfies every rule.
+When nothing qualifies, relax the rules in a fixed order:
+1. level mix;
+2. domain share;
+3. topic run;
+4. kind run;
+5. creator spacing, never.
+
+This is today's relaxation pattern, extended.
+
+### 2.6 Session-level adaptation after every swipe
+
+When a content card leaves the screen (`FeedModel.cardDidDisappear`):
+
+1. **Derive signals.** Completion fraction, fast skip, loops, subtitle toggles, word taps and
+   speed. Disentangle a skip:
+   - a fast skip on a card in the **stretch or ineligible** class counts for taste at
+     `feedSkipBelowWindowTasteFactor` (0.3), and adds a difficulty signal (τ −0.01);
+   - a fast skip on a **comfort or easy** card counts fully;
+   - two word taps or more on a comfort-class card are a difficulty signal (τ −0.005 per tap
+     beyond 2), **not** a taste signal. This changes today's `lookedUpWord` rule.
+2. **Update** long-term and session affinity, creator and format affinity, the domain bandit
+   (the design's §7.1 table), τ, and the learning-dose state.
+3. **Recompose** every card after the first `feedLockedAhead` (2) upcoming cards. Those are kept
+   because they are prepared and playing; everything beyond them is re-scored and re-composed
+   from the unshown pool.
+4. **Detect session states.**
+   - **Bored:** `feedBoredSkipRun` (3) fast skips in a row. The next slot becomes an
+     exploration slot drawn from the domain with the highest bandit sample, in the easy or
+     comfort class.
+   - **Struggling:** 2 too-hard signals within 5 cards. Prefer the easy class for the next
+     `feedStruggleEasyCards` (4) cards, and raise the dual-subtitle default for the session.
+5. **Refetch** candidates when fewer than 30 usable unseen remain.
+
+**Budget.** A recompose of 200 candidates must take ≤ `feedRecomposeBudgetMs` (8 ms) on an
+iPhone 12 class device. FE-11 checks a Linux proxy: ≤ 5 ms in the harness's release build. Swipe
+animations are never blocked, because the recompose runs on the model, off the view.
+
+### 2.7 Learning cards: the slot planner (mastery and vocabulary)
+
+When the composer opens a learning slot (§2.5), `LearningSlotPlanner` picks one card from every
+available learning candidate.
+
+**The candidates:**
+- micro lessons;
+- proving cards from the concurrent work (recall quick checks, Say-it lines);
+- word, phrase and scenario packs;
+- Talk and Text scenes (once built);
+- speak prompts;
+- a swipe-review stack when reviews are due;
+- progress cards (outside the planner: they keep their own cadence, at most one per
+  `feedProgressEvery`).
+
+**Concept targets** come from the store, computed once per recompose by
+`ConceptTargets.build(store:now:)`. For each concept the engine can teach, they record:
+- **class:**
+  - `nearMastery`: mastery ≥ `feedNearMasteryThreshold` (0.7), but some certification
+    requirement unmet;
+  - `lapsed`: `Concept.lapsedAt` set;
+  - `weak`: mastery < `feedWeakThreshold` (0.4) after at least `Tuning.minObservations`;
+  - `learning`;
+  - `frontier`: new, prerequisites met, at the learner's band;
+- **missing evidence kinds:** recognition, recall, production (grammar only), and a second
+  distinct day. These are read from the mastery rule the concurrent work implements. The
+  planner must not re-implement the rule; it calls it.
+- **last evidence day,** so recall is offered on a later day than recognition.
+
+**Value of a learning candidate `k`** (each term in `Tuning`, `MARK: Feed engine v1 — learning
+planner`):
+
+```
+LV(k) =  1.0 · [concept nearMastery AND k provides a missing evidence kind]      certNeed
+       + 0.8 · [concept lapsed]  + 0.6 · [concept weak]                          repair
+       + 0.5 · [concept learning]                                               progress
+       + 0.4 · frontierFit · [k teaches (micro lesson)]                         teach
+       + coreNeed(level) · unprovenShare(k)                                     core words
+       + 0.5 · min(1, dueReviews / 10) · [k is the review stack]                reviews
+       + 0.3 · A(topic(k)) · [k is a scenario pack or scene]                    taste
+       + 0.3 · goalMatch(k)                                                     profile and Kiri
+       + 0.2 · [k relates to the card just watched: same level-2 topic, or its words were in the clip]   context
+       − 0.5 · [k's concept already got a card this session]                    novelty
+       − 0.3 · [same learning kind as the previous learning card]
+       − 0.3 · productionFatigue · [k is Say it or a scene]
+```
+
+**Rules:**
+- **`coreNeed(level)`** is A1 1.0, A2 0.8, B1 0.6, B2 0.4 and C1/C2 0.3 (`feedCoreNeed*`).
+  Because of this, packs dominate early learning slots without any separate "pack quota".
+- **Evidence-kind matching:**
+  - a missing recognition is filled by a micro lesson or a tap quick check;
+  - a missing recall by a typed or choose-the-form recall check, on a day after the recognition;
+  - a missing production by Say it, a typed answer, or a Talk or Text scene.
+- A candidate that would add only evidence the concept already has scores no certNeed.
+- **Quick checks become graded evidence** wherever the concurrent work makes them
+  concept-tagged. The current casual word quick checks stay casual unless they come from a pack's
+  words (FE-13).
+- **Answer recording** keeps using `AppStore.recordAnswer` and the evidence-integrity rules
+  (`workplan.md`). The planner decides only *which* card to show; it never weights evidence.
+
+**Packs** (FE-13):
+
+| Pack | Content | How it is chosen |
+|---|---|---|
+| **Word pack** | 4–6 core words with meaning, audio, an example and a 3-item drill | The server's core-track order for the learner's band (rank stays on the server), skipping packs whose words are all proven. Value comes from `coreNeed × unprovenShare`. Context bonus if the last clip contained 2 or more of its words. |
+| **Phrase pack** | 3–5 set phrases, tied to a phrasing or register concept where one exists | Same order rule. Also gets certNeed when it proves a phrasing concept. |
+| **Scenario pack** | "At the doctor's", "A day at the beach": words, phrases and one short practice | Taste and profile: `A(topic)` (beach → travel/outdoors), `goalMatch` (travel goal, a Kiri fact "trip to Lyon in May"), and season or freshness from the server. |
+
+- Pack content is authored through the pipeline (`workplan.md`). The engine never generates
+  French.
+- A pack's answers produce graded evidence per lemma (`VocabularyModel`) and per concept where
+  tagged.
+
+### 2.8 Cold start and the first session
+
+**The first session is designed, not emergent.** The owner decided it needs designing.
+
+1. **Level is unknown, and no question is asked at first open** (owner decision: curation comes
+   in phases).
+   - The engine starts at the **beginner starter band**, with day-one support (dual subtitles,
+     0.75×), and infers the band from behaviour:
+     - fast skips on comfort-class clips;
+     - word taps per minute;
+     - subtitle toggles;
+     - the first pack's answers.
+   - Evidence that the learner is well above beginner moves them up one starter band within the
+     session (`firstSessionBandUpSignals`, 3). Examples are completing a clip with English
+     subtitles off, or acing the first pack.
+   - The explicit "How much <language> do you know?" ask, and placement, come later at a natural
+     moment (§2.14).
+2. **Starter set.** About 36 items per starter band (beginner, A2, B1+): 3 per domain across 12
+   domains. Each is ≤ 45 s, has a proven or curated completion record, and is learner-friendly or
+   high-coverage. They are tagged `starter_band` in the pool (owner curation, decision 15).
+3. **Order.**
+   - Today card in its first-day form;
+   - 3 broad-appeal openers (music, animals, food or comedy);
+   - then one card per remaining domain, interleaved, never two from one domain in a row;
+   - **a word pack after content card 3** for the beginner band (it teaches words before clips);
+   - a micro lesson at the normal cadence;
+   - for beginners only, a pre-teach card of up to `preTeachWordsPerClip` (3) words before each
+     clip (vocabulary plan §3.4).
+4. **Learning from every swipe** (design §7.1): the bandit and affinity updates,
+   with skips on below-window clips down-weighted. By card 4 or 5 the session re-score is in
+   effect. By cards 12–15 the interest source takes over the next request. A learner who taps
+   Follow during the first session gets that follow's share from the next recompose.
+5. **Bandit priors:** `Beta(1 + 5·p_d, 1 + 5·(1 − p_d))` from the population completion of domain
+   `d` at the band (from `item_stats`, or a flat 0.5 before data exists). The device region is a
+   weak prior only at level 3 (NBA vs Premier League) and for news "own country".
+6. **"First session complete"** (for the dashboard): 8 content cards **and** 1 learning card
+   answered. The current views count `first_session_complete` but nothing defines it yet.
+7. **Speed:** card 1 appears within 1 s, from `FeedCache` when a cache exists. On a fresh install
+   the starter request races a 1 s budget, with Okiri-authored cards (Today, a word pack) shown
+   first if it loses. **No YouTube metadata may be bundled** in the app: it would be stored API
+   data older than 30 days (§5.1).
+
+**Returning learner on a new device.** `user_feed_profile` is pulled at sign-in: long-term
+node affinity, creator affinity, bandit, blocks, τ and news preferences. A guest's taste uploads
+at account creation, alongside the existing progress migration.
+
+### 2.9 Tailored news from any outlet
+
+**Owner decision** (pass-3 notes, "News from any outlet").
+- The learner picks outlets from anywhere (CNN, ESPN, a local paper), in any language, plus
+  international news, their own country's news and their topics.
+- Okiri rewrites each story into the target language at the learner's level ("A1 CNN, B2
+  ESPN").
+- The text is **Okiri's own summary of the facts**, never a translation. It is labelled
+  **"Okiri summary · source: CNN"**, links to the original, and is never attributed to the
+  outlet.
+
+**Preferences** (set through the phased asks, §2.14, and editable in Settings → Feed preferences
+→ News):
+- **outlets:** chosen from a server-side outlet catalogue (searchable, any language). An outlet
+  can also be followed (§2.13);
+- **the mix:** **International**, **My country** and **My interests**, normalised to sum to 1;
+- **country:** defaults to the device region, and can be overridden (owner decision 8);
+- **on or off:** the existing kind toggle.
+
+**Server pipeline (FE-14).** Stories and summaries are language-agnostic, keyed by target
+language and level.
+
+1. **Ingest** (`news_ingest`, hourly) reads catalogued outlets' RSS/Atom feeds (any source
+   language) into `news_stories`. It stores:
+   - outlet, URL, source language, headline, the feed's own excerpt and publication time;
+   - topic nodes and country tags (from the section mapping, else a constrained classifier);
+   - **source text for summarising**, only where the outlet's terms allow server-side
+     extraction (owner decision 5). Otherwise the summary is written from the headline and
+     excerpt only, and is shorter.
+2. **Rewrite on demand, then cache.** The first request for a `(story, target language, level)`
+   triple that will actually be shown generates an Okiri summary, through the existing
+   OpenRouter key with a server prompt. The result is cached in `news_summaries` and shared by
+   every learner at that language and level. No user data goes into the prompt.
+3. **Checks before the summary may be served.** Each is a pure function plus one LLM judge call:
+   - **Not a translation:** low n-gram overlap with a machine back-translation of the source
+     sentences (`newsMaxSourceOverlap`), a length ≤ `newsSummaryMaxShareOfSource` of the
+     source, and its own structure (headline + 3–6 short sentences at the level).
+   - **Lexical ceiling for the level:** the share of tokens above the level's band target ≤
+     `newsLexicalCeilingShare`, using the server lexicon for that language. Regenerate once,
+     then drop the summary.
+   - **Faithfulness:** a judge checks that every claim is supported by the source. If unsure, the
+     summary is dropped, never shown.
+   - **Attribution:** the label "Okiri summary · source: <outlet>" and the link are added by the
+     app from structured fields, never by the generated text. Quotes from the outlet are
+     removed.
+4. **Expiry:** stories expire after `newsMaxAgeDays` (7) and summaries with them. No YouTube data
+   is involved.
+5. **The card** shows the Okiri summary in the target language, at the level, with tap-to-learn
+   from its `lex.forms` and an audio read-out through the language's TTS. It carries the
+   "Okiri summary · source: X" label and an "Open original" link, plus the outlet's headline in
+   its own language if the owner wants it.
+
+**Candidate split.** The `news` source fills its quota by the mix, from the learner's outlets
+first, then catalogue outlets in the same bucket:
+- `intl`: international desks, or stories with no single-country tag;
+- `country`: stories tagged with `countryCode` (for example US news, summarised in French);
+- `interests`: stories on the learner's top nodes and followed topics.
+
+Because summaries are written *at* the level, comprehensibility is high by construction. The
+engine still computes `f(c)` on the summary's lexical profile with the reading windows (98%
+coverage target, research §6.6), which catches drift. A1 news is on by default, now that
+summaries can be written at A1.
+
+**Cost control** (inferred; FE-1 and beta measure it):
+- generation happens only for stories that were selected into a request's `news` quota and
+  appear in the top half of the composed tail;
+- summaries are shared across learners at the same language and level;
+- there is a daily server cap (`CONFIG.news.summaryDailyCap`).
+
+**Feedback.** Opening, reading time and "not interested" update taste on the story's nodes and
+outlet (as a creator), and on the learner's news-mix estimate. Persistent avoidance of the
+country bucket lowers its share, within ±0.15 of the stated mix.
+
+### 2.10 Search as a taste signal
+
+The smart search UI is separate pass-3 work. The engine side:
+- **Derive topics.** The search result items carry topic nodes (pool and news). The device
+  derives the query's topics from the **results the learner opened**, or, if none were opened,
+  the top 3 results. Each is weighted by position.
+- **Apply them:**
+  - add `feedSearchTasteDelta` (0.25) to long-term affinity, with the parent rule;
+  - add 0.5 to session affinity;
+  - add the nodes to `searchTopics` for 7 days.
+- **What leaves the device:** the query text goes only to the `search` function, which needs it
+  for live YouTube. It is stored only in the shared cache, without a user id (as built). The
+  event `search_submit` carries `{intent, resultCount, topicIds}`, **never the text**.
+- **Search history** stays on the device in a clearable list (`SearchHistory`, persisted beside
+  `FeedTaste`), as decided.
+
+### 2.11 Profile and Kiri memory
+
+**`LearnerProfile`** (device, mirrored in `user_feed_profile`). It holds:
+- level and level confidence;
+- goals (travel, work, studies, family, culture, exams), all optional and set by a phased ask,
+  in Settings or by Kiri;
+- follows (§2.13);
+- news outlets, mix and country;
+- declared interests (topic nodes);
+- **Kiri facts.**
+
+**Kiri facts** are the only form in which Kiri's memory reaches the engine:
+`{topicIds, scenarioPackIds, weight, expiresAt, source: kiri}`. For example: "trip to Lyon in
+May" gives travel/France and the scenario packs hotel and train, expiring 31 May. The engine
+treats them as a decaying profile prior `P(t)` (§2.4) and as `goalMatch` (§2.7). It never reads
+the conversation.
+
+Where the memory itself lives (device or server, and how it is extracted) belongs to the Kiri
+build: owner decision 9. This plan only fixes the interface, so the engine is complete before
+Kiri is.
+
+### 2.12 Privacy split
+
+| Data | Stays on the device | Goes to the server |
+|---|---|---|
+| Known-word set and per-lemma evidence | ✔ | Never. Only the ≤ 20 currently-learning lemma ids in a candidate request (design §11), and coverage *numbers* per impression |
+| Vocabulary size estimate | ✔ | Optional: the band-level estimate in a daily `vocab_estimate` event (owner decision 6) |
+| Word taps | ✔ (as evidence) | `word_tap` with the item id, the band and `knownBefore`; the lemma id only if the owner allows (decision 6) |
+| Search text and history | ✔ | The query text, transiently, to `search` (needed for live results; not stored with a user). Events carry derived topic ids only |
+| Topic, creator and format affinity; bandit; τ | Working copy | Mirrored to `user_feed_profile` (RLS: own row) for cross-device continuity; cleared by "Reset what it learned" |
+| Seen items | Working copy | `user_seen` (own rows), written from impressions |
+| Follows | Working copy | `user_follows` (own rows; needed for candidates). Private: never shown to anyone, never sent to YouTube |
+| News outlets, mix and country | Working copy | Sent in feed requests; mirrored in `user_feed_profile`. Summaries are generated per (story, language, level), never per user |
+| Answers to profiling asks | ✔ | Only the resulting profile fields (goals, level band, outlets), never free text |
+| Kiri facts | Depends on decision 9 | Only `{topicIds, packIds, expiry}` if mirrored |
+| Concept mastery and evidence | ✔ (existing store and cloud snapshot) | Existing progress sync only; never in feed requests |
+| Frequency ranks | Never on the device | ✔ server-only (`lemmas`) |
+
+### 2.13 Follows
+
+**What can be followed.**
+- **A YouTube channel**, from the ⋯ sheet on any video card or from search.
+- **An outlet**, from a news card, search or Settings.
+- **A topic node**, from the "why" line ("Because you watch basketball · Follow"), search,
+  a phased ask, or Settings.
+
+Follows are **Okiri's own list**. Nothing is subscribed on YouTube, no YouTube account is
+connected, and nothing is required to watch (YouTube rules, §5.1). Follows are private.
+
+**Engine effect.**
+- **The strongest taste signal** (§2.4): `Cr = 1` for a followed creator or outlet, and an
+  affinity floor for a followed topic.
+- **A guaranteed share** (§2.5): `feedFollowShare` of content cards while unseen follow items
+  exist. It is filled round-robin across follows, newest first. A follow with nothing new left
+  falls back to its best unseen evergreen items, then yields its share to `interest`.
+- **"More like this"**: following a channel also adds its topic nodes to the profile prior at
+  `profileDeclaredInterestWeight`, so similar creators get explored.
+- **"Not interested" on a followed creator** asks "Unfollow?" and never silently overrides the
+  follow.
+
+**Channels outside the approved pool.**
+- A learner may follow any channel. The server then:
+  - polls its uploads (1 unit per 50; `channels.followers > 0`);
+  - applies every admission rule: embeddable, not age-restricted, target-language audio or
+    native target-language captions, safe search;
+  - serves its items **only to its followers** until the owner approves the channel
+    (`videos.visibility = 'followers'`).
+- Discovery still queues the channel as `pending` for owner review (owner decision 19).
+- **A channel in another language** (an English creator followed by a French learner) cannot be
+  served as target-language content. The follow sheet offers the creator's target-language
+  channel when the catalogue maps one (`channel_language_links`). Otherwise it explains that
+  the channel has no <language> videos, and offers to follow its topics instead.
+
+**Server.** `user_follows (user_id, kind: channel|outlet|topic, ref, language, created_at)`,
+with own-row RLS and a `channels.follower_count` rollup used for curation priority. Follows are
+keyed by `language`: a learner of two languages has separate follow lists, except for topics,
+which can be shared.
+
+### 2.14 Progressive profiling over the first week
+
+**Rule** (owner decision, "Curation comes in phases"):
+- first open: straight into For you, no questions;
+- first save: create an account;
+- over the first week: light, optional asks, each at a natural moment;
+- fully tailored by about day 7, with every answer editable in Settings.
+
+The asks are part of the engine because *when* to ask, and *what* each answer changes, are
+ranking decisions.
+
+**`ProfilingAsks`** (pure, FE-23) holds a catalogue of asks. Each ask has:
+- an id;
+- the profile field it fills;
+- a trigger condition;
+- the surface (an end-of-card chip, its own small card between content cards, or a Kiri message);
+- a value of information;
+- a cooldown.
+
+| Ask | Trigger (the natural moment) | Surface | Fills |
+|---|---|---|---|
+| "More like this?" (Yes · Follow <creator> · Not really) | A content card completed ≥ 80% (or looped) in a domain with low bandit evidence, or the 2nd completed item from one creator | End-of-card chip, after playback ends | Follow, or a topic or creator boost |
+| "What news do you want?" (international / my country / topics, plus outlet picks) | The first news card the learner opens or reads ≥ 15 s | Chip on the news card, opening a sheet | News outlets, mix, country |
+| "What do you want <language> for?" (travel, work, studies, family, culture, exams) | A Kiri message on day 2–4 (or a small card if Kiri is not built yet) | Kiri thread / card | Goals → scenario packs, priors |
+| "How much <language> do you already know?" (none / some / a lot; or "Take a placement test") | After the first word pack, or after 2 easy-class completions with English subtitles off, or after 2 too-hard signals | Small card between content cards | Level band (replaces the first-session chip) |
+| "Follow <topic>?" | The same level-2 node completed 3 times in a session | "Why" line action | Topic follow |
+| "Your country for news?" | First news-mix answer without a country | Inside the news sheet | Country |
+
+**Scheduler rules:**
+- At most `profilingMaxAsksPerSession` (1) per session and `profilingMaxAsksPerDay` (2) per day,
+  only in days 1–`profilingWindowDays` (7). After that only "More like this?" stays, at
+  `profilingLateAskEvery` (1 per 3 days).
+- **Never over a playing video and never before playback.** Asks appear after a card ends, or
+  as their own card (YouTube rules).
+- **Never in the first `profilingQuietCards` (6) content cards of the first session.**
+- Each ask can be skipped. A skipped ask returns at most once (`profilingRetryAfterDays`, 2),
+  then never.
+- **Choosing among due asks:** highest value of information first, where value = the expected
+  change in the feed if answered. Examples: news asks are worth more when the news share is
+  above 0; the level ask is worth more when the band estimate's uncertainty is wide.
+- An ask counts as a card for the learning-share and media-majority accounting (it is not
+  media).
+
+**"Fully tailored by day 7"** is measured, not asserted. `profileCompleteness` combines:
+- the follow count or ≥ 3 domains with evidence;
+- news preferences set or news switched off;
+- a level band with narrow uncertainty;
+- goals set or skipped.
+
+The dashboard tracks the share of learners at ≥ 0.75 by day 7 (§4.2).
+
+### 2.15 Language-agnostic by construction
+
+Okiri is multi-language, and French is the first configuration. No engine code may name a
+language.
+
+**Per-language configuration.**
+- **Device:** the existing `FeedLanguage` seam grows into a `TargetLanguageConfig`. It holds:
+  - code, display name and allowed varieties (French: standard European, D12);
+  - chart region and relevance language (the fallback path only);
+  - support defaults per level (dual subtitles, speed);
+  - ASR and TTS locales (Say it, scenes, news read-out);
+  - the tokeniser id;
+  - the band edges and vocabulary targets per level;
+  - the coverage windows (defaulting to the shared table);
+  - whether a concept map and packs exist yet.
+- **Server:** a `languages` table (or `CONFIG.languages[code]`) holds the same server-side facts:
+  - query bank, chart regions, outlet catalogue scope and lexicon version;
+  - the tokeniser/lemmatiser plug-in, the summary prompt template and the band targets.
+
+**Keyed by language** (columns, or the key of a map):
+- `videos`, `channels`, `query_bank` (already);
+- `lemmas` and `lemma_forms`;
+- `news_summaries`;
+- `pack_lemmas` and `MicroPacks.json`;
+- the starter tags;
+- `user_follows`, `user_seen`, `user_feed_profile` (the taste profile per target language;
+  topic affinities may seed a new language's profile at half weight);
+- `item_stats` (stats per language and band);
+- `VocabularyModel` (per language, by lemma id);
+- the events (`targetLanguage` property).
+
+**Language-neutral:**
+- the topic tree (English labels for the UI's own language, localised later);
+- the scorer, composer, planner and simulation;
+- the event schema.
+
+**Not available in a new language until its data exists.** When a language lacks any of these,
+the engine degrades gracefully:
+- a frequency list and lexicon: coverage falls back to `levelFit` of the band;
+- a concept map and proving content: the planner offers only packs and media;
+- packs;
+- a starter set;
+- ASR and TTS: production cards are skipped.
+
+A language is "feed-ready" when its config passes `LanguageReadiness.check`: a lexicon, a starter
+set per band, an outlet catalogue scope and ≥ N approved channels.
+
+**Native language.** The learner's own language (English only today, per pass 2) is a separate
+parameter. It is used for glosses, the support subtitles and the UI, never for ranking.
+
+---
+
+## 3. Work packages
+
+**Migration numbers** in this section are placeholders. They are assigned in merge order: FE-21's
+languages migration, for example, merges first.
+
+**Sizes:** **S** is 1–2 engineer-days, **M** 3–5 and **L** 6–10. Every package follows
+`workplan.md`:
+- every constant goes in `Tuning.swift` (device) or `_shared/config.ts` (backend), in its own
+  `MARK` block;
+- view-free logic;
+- the Linux harness passes with zero warnings;
+- new product files are added to `ios/tools/linuxbuild/engine-files.txt`;
+- backend tests run under `backend/tools/node-test-shim`;
+- every migration is "FOR REVIEW ONLY" until the owner approves it;
+- each package's simulation gate in FE-1 must pass before it merges.
+
+**Lanes.**
+- **Backend:** FE-3, FE-4, FE-5, FE-7, FE-14 (server side), FE-19 (server side), FE-21 (server
+  side), FE-22 (server side).
+- **Device:** FE-2, FE-6, FE-8 to FE-13, FE-15 to FE-18, FE-21 to FE-23.
+- **Evaluation:** FE-0 and FE-1 first, then a gate for every package.
+
+**Language rule for every package.**
+- Every new table, cache, resource and persisted store is keyed by target language.
+- Every test suite runs once with the French config and once with a **synthetic second language
+  `xx`** (FE-21) to prove nothing is hard-coded.
+
+**Dependency graph** (→ means "needs"):
+
+```
+FE-0 contracts ─┬─► FE-21 language plumbing (with FE-0, before the schema work lands)
+                ├─► FE-1 simulation harness (baseline first)
+                ├─► FE-2 device telemetry ──► FE-3 events v2 + stats + dashboard
+                ├─► FE-4 topic tree ─────────────┐
+                ├─► FE-5 server lexicon ──► FE-6 vocabulary model + comprehensibility
+                │                          │
+                └─► FE-7 candidates v2 ◄───┴─ (FE-3 stats, FE-4 topics, FE-5 lex)
+                        │
+                        ▼
+                    FE-8 pool client + FeedItem v2 ──► FE-9 taste v2 ──► FE-10 scorer ──► FE-11 composer + per-swipe re-rank
+                                                                                         │
+   concurrent proving-cards branch (merged) ──► FE-12 learning slot planner ◄────────────┤
+                                                FE-13 packs ◄─ FE-5, FE-6, FE-12          │
+                                                FE-14 tailored news ◄─ FE-4, FE-5, FE-7   │
+                                                FE-15 first session ◄─ FE-7, FE-11, FE-13 │
+                                                FE-16 search as taste ◄─ FE-9 (+ smart search UI)
+                                                FE-17 profile + Kiri interface ◄─ FE-9
+                                                FE-18 vocabulary in level-up ◄─ FE-6 + merged LevelProgress
+                                                FE-19 experiments + remote config ◄─ FE-3, FE-10
+                                                FE-22 follows ◄─ FE-7, FE-9, FE-11
+                                                FE-23 progressive profiling ◄─ FE-11, FE-14, FE-17, FE-22
+                                                FE-20 legacy removal ◄─ beta soak
+```
+
+**Critical path:** FE-0 (2) → FE-5 (8) → FE-7 (8) → FE-8 (3) → FE-10 (4) → FE-11 (7) → FE-15 (5),
+about 37 days.
+
+---
+
+### FE-0. Contracts and shared fixtures (S, 2 days)
+
+**Goal.** Freeze the wire formats before three lanes start, so that Swift and TypeScript test
+against the same bytes.
+
+**Files:**
+- `backend/supabase/functions/tests/fixtures/feed_v2_request.json` and `feed_v2_response.json`;
+- `backend/supabase/functions/tests/fixtures/events_v2.json`;
+- copies under `ios/FluentFrenchIOSTests/Fixtures/`, plus a check that they match (a small test
+  that compares hashes written in a manifest);
+- `docs/feed-engine-build-plan.md` §2.2–2.3 is the reference, with an appendix of the exact
+  schema added here when the package lands.
+
+The fixtures include `language`, `follows`, the news fields (summary, `sourceOutlet`,
+`originalUrl`, `summaryLevel`) and a second-language (`xx`) variant.
+
+**Tests.** The TS parser and the Swift decoder each round-trip the fixtures, in FE-7 and FE-8.
+
+**Acceptance.** Both lanes import the same fixtures. Any change to them needs a fixture version
+bump (`"v": 2`).
+
+---
+
+### FE-1. Offline simulation and evaluation harness (M, 5 days; it then grows with each package)
+
+**Goal.** Measure engine quality instead of guessing. It runs the **real** `FeedModel`,
+`FeedRanker` (later `FeedScorer`/`FeedComposer`) and `LearningSlotPlanner` on Linux against
+synthetic learners and a synthetic catalogue. **Build it first, against today's engine**, so the
+baseline exists before anything changes.
+
+**Files** (test target; the product code is untouched):
+- `ios/FluentFrenchIOSTests/FeedSim/SyntheticCatalogue.swift`:
+  - generates N items (default 5,000) over a synthetic topic tree (12 domains × 6 level-2
+    nodes), 400 creators, kinds (55% Short, 35% clip, 10% news), bands A1–C1, and durations;
+  - lexical profiles: lemma ids drawn from a Zipf distribution over a synthetic 12,000-lemma
+    vocabulary with the real band edges, with harder bands using higher ranks;
+  - a hidden "quality" per item;
+  - **no French strings**: ids and numbers only.
+- `ios/FluentFrenchIOSTests/FeedSim/SyntheticViewer.swift`, which extends the existing
+  `SyntheticLearner` (`HeadlessDriver.swift`) with:
+  - a hidden **true taste** over level-2 nodes (1–3 strong interests plus 1 hidden interest that
+    exploration should find), a true creator taste and a format preference;
+  - a hidden **true vocabulary**: P(known) per band by archetype, plus a learned set that grows
+    with tapped and practised words;
+  - the existing true concept mastery;
+  - **behaviour model:**
+    - `P(complete) = σ(a·trueTaste + b·g(trueCoverage) + q·quality − d·durationPenalty)`;
+    - `P(fast skip)` is the complement, shaped by coverage (incomprehensible clips get skipped
+      whatever the taste);
+    - like, save and share as fractions of completions;
+    - not-interested on strongly negative taste;
+    - word taps ∝ unknown tokens in the comfort window;
+    - learning-card answer correctness from true mastery and true vocabulary (the existing
+      guess floor);
+    - skipping learning cards with a per-archetype "patience";
+    - **follow behaviour:** taps Follow on a "More like this?" ask with probability ∝ true
+      taste;
+    - **answering phased asks** truthfully with a per-archetype response rate.
+- `ios/FluentFrenchIOSTests/FeedSim/SimCandidateSource.swift`: a `FeedSources` stub that serves
+  the catalogue. It implements the v2 source quotas in Swift (a test double of FE-7, kept in step
+  by the FE-0 fixtures), and has a "v1 compatibility" mode for the baseline.
+- `ios/FluentFrenchIOSTests/FeedSim/FeedSimulationRun.swift`:
+  - runs K sessions × C cards per archetype with seeded generators;
+  - advances days through the existing `HeadlessDriver.advance(days:)`, so FSRS and the mastery
+    rule apply;
+  - prints a report table, as `SimulatedRun` does.
+- `ios/FluentFrenchIOSTests/FeedSimulationTests.swift`:
+  - **gates**: a fast suite of about 20 s, run on every harness run;
+  - a long suite (`run.sh --filter FeedSimulationLong`, 60 sim days) before every merge of
+    FE-6 to FE-15.
+
+**Archetypes:**
+1. a true beginner who loves sport;
+2. A2, music + food;
+3. B1, a news junkie;
+4. B2, eclectic, with a hidden interest;
+5. a picky single-interest learner;
+6. an impatient skipper;
+7. a forgetful learner who does feed only (no lessons);
+8. a learner who does lessons and feed;
+9. a heavy follower (5 follows by day 2);
+10. a never-answers-asks learner.
+
+Each archetype also runs under the synthetic second language `xx` (a different band size and
+tokeniser id, no concept map), to check graceful degradation.
+
+**Metrics** (per session and per archetype):
+
+| Metric | Definition |
+|---|---|
+| Media share | Content cards ÷ all cards (Today excluded) |
+| Learning share vs target | Learning cards ÷ all cards, minus the level target |
+| Comprehensibility | Share of video impressions with **true** coverage in the comfort window; share below the floor |
+| Comprehensible minutes | Watched minutes on clips with true f ≥ 0.8 |
+| Taste recall | Share of content in the true top-3 level-2 nodes, by card index (time to personalise) |
+| Exploration hit | Sessions until the hidden interest reaches ≥ 10% of content |
+| Diversity | Distinct level-2 nodes per 20 content cards; creator Gini over 100; longest same-domain run |
+| Mastery progress | Evidence events by kind per session; concepts newly certified per 14 sim days (feed-only vs lessons and feed); certNeed slots filled ÷ opened |
+| Vocabulary progress | Core lemmas proven per sim week; error of the estimate vs true size |
+| Negative experience | Too-hard rate; fast-skip rate; not-interested rate |
+| Cost | Mean recompose time; candidate requests per session; news summaries generated per session |
+| Follows | Share of content from follows vs `feedFollowShare`; followed-item completion |
+| Tailoring | `profileCompleteness` by sim day; asks shown per day; asks shown in the first 6 cards (must be 0) |
+
+**Beta gates** (FE-1 holds them; values in `FeedSimulationTests`, not `Tuning`, because they are
+test thresholds):
+- media share ≥ 0.70 in **every** simulated session of every archetype;
+- learning share within ±0.05 of the level target;
+- A1–B1 archetypes: ≥ 75% of video impressions in the comfort window, ≤ 5% below the floor;
+- taste recall ≥ 0.5 by content card 15 of session 1, and ≥ 0.6 from session 3;
+- exploration hit within 3 sessions for ≥ 70% of eclectic learners;
+- ≥ 6 distinct level-2 nodes per 20 content cards, never a creator twice within 4, creator Gini
+  ≤ 0.5;
+- a feed-only learner produces certification-valid evidence for every evidence kind of a
+  near-mastery concept within 3 sim days, once proving content exists for that concept;
+- core lemmas proven per week ≥ 0.6 × `vocabNewWordsPerDay` × 7 for A1/A2 archetypes;
+- **v1 beats the baseline** on taste recall and comfort-window share without losing media share;
+- the follow share is delivered within ±0.05 whenever unseen follow items exist;
+- zero asks at first open, ≤ 1 per session, and `profileCompleteness` ≥ 0.75 by day 7 for ≥ 70%
+  of answering archetypes;
+- the `xx` language run passes every gate that does not need French-only data, and degrades
+  (no crash, no empty feed) for those that do;
+- recompose ≤ 5 ms for 200 candidates.
+
+**Acceptance.**
+- The baseline report for today's engine is committed in the PR description, including the news
+  share for B1/B2 archetypes, which confirms or refutes §1.1.
+- The gates are encoded. Gates that later packages make reachable are marked
+  `expectedToFailUntil: FE-n`, and the test fails if one *passes* early without its marker being
+  removed.
+
+---
+
+### FE-2. Device telemetry (M, 4 days)
+
+**Files:**
+- **New `Services/Telemetry.swift`**, pure and Linux-tested:
+  - an install id (generated once, kept across launches) and a session id (new after
+    `telemetrySessionIdleMinutes` of idle);
+  - an event struct;
+  - a persisted queue (`UserDefaults`, capped at `telemetryQueueCap`);
+  - a flush policy: every `telemetryFlushEvery` events, every `telemetryFlushSeconds`, on
+    background and at session end;
+  - idempotent `eventId` values;
+  - dropping events older than 30 days (the server rejects them).
+- **New `Services/TelemetryTransport.swift`**: `SupabaseManager.client.functions.invoke("events")`.
+  It has no logic; an injectable closure keeps tests offline.
+- `Services/FeedModel.swift` instrumentation:
+  - an **impression** (the card ≥ 50% visible for ≥ `feedImpressionMinMs` = 300 ms, reported by
+    the view as a visibility event; the decision is made in the model);
+  - **exit** (dwell, watched, window, completion, max progress, loops, speed, subtitle mode);
+  - like, save, **share** (from the `ShareLink` completion in `FeedSheets`; the view reports and
+    the model records), open full, not interested (with a reason), difficulty chip, word tap,
+    subtitle toggle, Say it;
+  - learning-card view, answer and skip;
+  - follow and unfollow; profiling ask shown, answered and skipped;
+  - `feed_request` (request id, counts per source, ranker version, arms).
+
+  Every event carries `targetLanguage`.
+- `State/AppStore.swift`: a new `MARK: Telemetry` block holding the queue persistence.
+
+**Tuning** (`MARK: Telemetry`): `telemetryQueueCap` (2,000), `telemetryFlushEvery` (20),
+`telemetryFlushSeconds` (30), `telemetrySessionIdleMinutes` (30), `feedImpressionMinMs` (300),
+`feedImpressionMinVisibleShare` (0.5).
+
+**Tests:**
+- queue persistence and caps;
+- flush triggers;
+- an id is never sent twice after a failed flush (retry with the same ids);
+- the session boundary at idle;
+- impression debouncing;
+- the exit event computes completion from the window;
+- **no event property contains search text** (a property-name allowlist test);
+- the event names are a subset of the FE-0 fixture catalogue.
+
+**Acceptance.** A stubbed transport receives correctly shaped batches for a scripted session in
+`FeedModel` tests.
+
+---
+
+### FE-3. Events v2, item stats and dashboard (backend, M, 4 days)
+
+**Files:**
+- `_shared/config.ts` `events.catalog`: add
+  - `feed_request`, `feed_card_exit`, `feed_card_action` (like, unlike, save, unsave, share,
+    open full, not interested);
+  - `feed_difficulty`, `subtitle_toggle`, `say_it_attempt`, `learning_card_skip`, `pack_answer`;
+  - `vocab_estimate` (if decision 6 allows), `feed_reset`, `news_open`;
+  - `follow`, `unfollow`, `profile_ask_shown`, `profile_ask_answered`, `profile_ask_skipped`.
+
+  `feed_card_view` is **kept as the impression event**, so the existing
+  `measurement_cards_per_session` view keeps working. Its properties are extended.
+- `_shared/events_validation.ts`: per-event property allowlists and types. **Reject** any
+  property named `query`, `q` or `text` on `search_submit`.
+- **`backend/migrations/0007_feed_measurement.sql`:**
+  - `user_seen (user_id, item_id, first_seen, last_seen, times, completed)` with own-row RLS,
+    filled by the `events` function from `feed_card_view` and `feed_card_exit` for signed-in
+    users;
+  - `item_stats (item_id, level_band, impressions, completions, fast_skips, likes, saves, shares,
+    not_interested, word_taps, completion_sum, updated_at)`;
+  - `channel_stats` (the same, per channel and band);
+  - the `rollup_item_stats()` SQL function on a pg_cron hourly job (added to 0005's pattern,
+    applied last);
+  - the dashboard views listed in §4.2;
+  - a retention job for raw events (`purge_events`, owner decision 12).
+- **New `_shared/smoothing.ts`**, pure: empirical-Bayes rates
+  `(s + k·prior)/(n + k)`, with the prior from the channel, else the kind-and-band default.
+
+**Config** (`CONFIG.stats`): `smoothingK` (20), `trendingWindowHours` (48), `completionThreshold`
+(0.8), `rawEventRetentionDays` (180, pending the owner).
+
+**Tests (node shim):**
+- smoothing math, including no data → the prior and lots of data → the observed rate;
+- validation of every new event and property;
+- refusal of search text;
+- the rollup SQL against a local Postgres, as was done for 0002–0005 (documented in the PR).
+
+**Acceptance.** The fixtures from FE-0 validate. The 4 existing views return the same numbers on
+a fixture dataset. The new views return the expected aggregates.
+
+---
+
+### FE-4. Topic hierarchy (backend + device, L, 7 days, plus owner review)
+
+**Backend files:**
+- **`backend/migrations/0008_topics.sql`:**
+  - `topics (id, parent_id, depth, slug, label_en, wikipedia_urls, description_en, sensitive)`;
+  - `item_topics (item_id, topic_id, weight, source)`;
+  - `channels.topic_ids smallint[]`;
+  - a backfill of level-1 nodes from the current `videos.topic`.
+- **`backend/seed/topics_v1.sql`:**
+  - about 25 level-1 and 150–250 level-2 nodes, **English labels only** (no French authored);
+  - the 18 existing `FeedTopic` raw values kept as level-1 slugs;
+  - new level-1 nodes food, beauty & fashion, animals & nature, history and learning the language (one language-neutral node)
+    (owner decision 10).
+- `_shared/topics.ts`, pure:
+  - the Wikipedia URL → node map;
+  - channel defaults;
+  - constrained-classifier output validation: only existing ids, at most 3, weights normalised;
+  - merging sources with the trust order channel > YouTube topics > LLM > `categoryId`.
+- `enrich/index.ts`:
+  - a tagging step for shortlisted items. It sends title, description, tags and the first ~150
+    transcript words to the classifier through OpenRouter (a new secret,
+    `OPENROUTER_API_KEY`, server-side);
+  - capped by `CONFIG.topics.classifierDailyCap`;
+  - the result written to `item_topics`.
+
+**Device files:**
+- **New `Models/FeedTopicTree.swift`:** the node table and parent lookups. It is bundled as
+  `Resources/FeedTopicTree.json` (English labels and ids only) and refreshed from the server.
+  Unknown ids are ignored safely.
+- `FeedTopic` stays as the level-1 enum (UI bars, saved items).
+
+**Tuning** (`MARK: Feed engine v1 — topics`): `feedTasteParentShare` (0.5),
+`feedTasteGrandShare` (0.25), `feedTopicsMaxPerItem` (3).
+
+**Tests:**
+- tree integrity: no cycles, every level-2 node has a level-1 parent, every level-1 slug maps to
+  a `FeedTopic`;
+- the Wikipedia mapping;
+- classifier output validation, including refusing invented ids;
+- source merge order;
+- the device decodes the tree fixture and falls back to level 1 for an unknown node.
+
+**Acceptance.**
+- 100% of ready pool items have at least a level-1 node.
+- On a sample of 200 items the owner checks, ≥ 85% of level-2 tags are judged right (a manual
+  audit, recorded in the PR).
+
+---
+
+### FE-5. Server lexicon and per-item lexical profile (backend, L, 8 days)
+
+**Goal.** The vocabulary plan's frequency pipeline, **kept on the server** (the evening
+decision), and **per language**: every lexicon table has a `language` column, and
+tokenisation goes through a per-language plug-in (`_shared/lang/<code>.ts`; French first, with
+elision rules). Other languages add a plug-in and a frequency source of their own, with their
+own licence check.
+
+**Files:**
+- `ios/tools/build_frequency_resource.py` (new, per vocabulary plan §3.8):
+  - writes `backend/seed/lexicon/` load files (`lemmas.tsv`, `forms.tsv`, provenance and
+    licence), **not** an app resource;
+  - applies the Lexique repair (§2.6 there) and the reviewed flag lists;
+  - runs the sanity checks.
+- **`backend/migrations/0009_lexicon.sql`:**
+  - `lemmas (id, lemma, rank, teaching_rank, band, book_rank, pos, flags, syllables)`;
+  - `lemma_forms (language, form, lemma_id, share)`;
+  - service-role only, with no client grants;
+  - `word_frequency` folded in (it replaces the plan's 0007);
+  - `videos` gains `lemma_ids int[]`, `lemma_counts smallint[]`, `lemma_bands smallint[]`,
+    `form_map jsonb`, `freq_profile real[]`, `syllables_per_second real` and
+    `lexicon_version smallint`;
+  - a GIN index on `lemma_ids`.
+- **New `_shared/lemmatise.ts`**, pure:
+  - French tokenisation with elision (`l'`, `d'`, `qu'`, `j'`), hyphen compounds and numbers;
+  - form → lemma using the most frequent `share` with determiner and pronoun preference (plan
+    §2.1);
+  - name detection;
+  - the window profile: ids, counts, bands, form map and band shares.
+- `_shared/difficulty.ts`:
+  - rarity reads lemma bands (`rareRankThreshold` now means lemmas);
+  - syllable rate is added once syllables exist.
+- `enrich/index.ts`: computes the lexical profile **for the played window** (clips) or the whole
+  item, in the same pass as the window.
+- **New `lexicon` Edge Function:** `POST {forms[]}` → `[{form, lemmaId, band}]`, used only for:
+  - stamping captured words (tap-to-learn outside a clip, translator, search);
+  - stamping foundation items at build time.
+
+  It stores nothing and logs no forms.
+- `ios/tools/stamp_foundation_lemmas.py` (new) writes `Resources/FoundationLemmaBands.json`
+  (`gapId → {lemmaId, band}`) for Okiri's own items. This ships bands only (owner decision 1).
+
+**Config** (`CONFIG.lexicon`): `bandEdges` [500, 1,000, 2,000, 3,000, 5,000, 8,000, 12,000],
+`formMapMaxEntries` (200), `lexiconVersion` (1).
+
+**Tests:**
+- lemmatiser cases from the vocabulary plan's §3.8 list (elided and hyphenated forms, names);
+- band assignment at the edges;
+- the window profile on the synthetic transcripts already used for `ClipFinder`;
+- the build tool's sanity checks (la, le, de and ma in the top 200; coverage at 1,000 between
+  0.85 and 0.92);
+- **no client role can read `lemmas`** (an RLS test on a local Postgres).
+
+**Acceptance.**
+- Every newly enriched item with native captions has a lexical profile.
+- A re-enrich job backfills ready items (`transcript_status = 'pending'` for items with no
+  profile, within the Supadata cap).
+- Payload size per item ≤ 2 KB gzip on the sample.
+
+---
+
+### FE-6. Vocabulary model and comprehensibility (device, L, 7 days)
+
+**Files:**
+- **New `Services/VocabularyModel.swift`**, pure:
+  - tracked lemmas keyed by **lemma id**, each with a Beta record and the last graded day;
+  - the evidence sources from vocabulary plan §3.2: graded answers on gaps with a lemma id
+    (lessons, reviews, packs, concept quick checks), a tap = one "unknown" observation, and
+    "I knew it" at the swipe weight;
+  - a band-sampled size estimate with an 80% interval;
+  - `assumedKnownBand`;
+  - `isProven(lemma)` (graded evidence only, at least 2 distinct days, recognition and recall,
+    mirroring the mastery rule for words);
+  - `learningLemmaIds(limit:)`.
+- **New `Services/Comprehensibility.swift`**, pure:
+  - `coverage(lex:known:)` and `f(c, support:, tolerance:)`;
+  - `coverageClass`;
+  - `u_new`, `u_learning` and `u_core`;
+  - `Learning(u,i)`;
+  - the pre-teach pick (beginners).
+- `Models/Models.swift` `GapItem`: optional `lemmaId: Int?` and `frequencyBand: Int?`, tolerant on
+  decode, stamped:
+  - at capture, from the clip's `lex.forms` or the `lexicon` function;
+  - at seed, from `FoundationLemmaBands.json`.
+- `State/AppStore.swift`: a new `MARK: Vocabulary model` block for persistence (local, and in the
+  cloud snapshot as the progress sync does, since it is learner progress). `CloudSync` and
+  `SnapshotReconciler` must also be checked.
+- `Services/FeedModel.swift`:
+  - tap-to-learn resolves the lemma locally from `lex.forms`;
+  - the tap records "unknown" evidence and a difficulty signal.
+
+**Tuning** (`MARK: Vocabulary model`, from vocabulary plan §3.9, adjusted to bands):
+`vocabKnownRetrievability` (0.7), `vocabAssumedKnownBandP` (0.8), `vocabEstimateMinChecks` (20),
+`vocabEstimateMaxIntervalShare` (0.15), `vocabTargetLemmas` per level (1k, 2k, 3k, 5k, 8k, 12k),
+`feedCoverageWindows` (the support table, §2.4), `feedNoLexFitDiscount` (0.8),
+`feedStretchMinFit` (0.3), `feedCoreWordWeight` (0.3), `preTeachWordsPerClip` (3),
+`preTeachMaxLevel` (A1).
+
+**Tests:**
+- the estimate converges on a simulated learner within the interval in 90% of seeds;
+- **the vocabulary gate never opens on ungraded evidence** (taps, watching, assumed known);
+- coverage math on fixtures;
+- the f window shape at the edges and with tolerance shifts;
+- `u_core` counts only unproven lemmas of the current core band;
+- lemma stamping is tolerant of a missing map.
+
+**Acceptance.** In FE-1, the comprehensibility gates for A1–B1 archetypes pass against
+`SimCandidateSource` with lexical profiles.
+
+---
+
+### FE-7. Candidate generation v2 (backend, L, 8 days)
+
+**Files:**
+- **`backend/migrations/0010_feed_candidates_v2.sql`:**
+  - `feed_candidates_v2(params jsonb)`: one CTE per source (§2.2), each with an over-fetch
+    factor, then `union all` and `distinct on (id)`, keeping the best `source_score`;
+  - the eligibility conditions as a shared SQL function;
+  - `user_feed_profile` (§2.12, own-row RLS) with its `upsert` RPC;
+  - `videos.starter_band`, `videos.learner_friendly` and `videos.variety`;
+  - indexes on `item_topics (topic_id, weight desc)` and on `item_stats (level_band, …)` for
+    trending.
+- **`_shared/feed_select.ts`, rewritten:**
+  - `parseFeedRequestV2`;
+  - `allocateQuotas(request, cfg)`: a pure function with fill-forward of unfilled quota to
+    interest;
+  - `sampleTopics(affinities, seed)`;
+  - `banditExploreDomains(samples, evidence)`;
+  - `assemble(rowsBySource, quotas)`: dedupe, propensity, and a per-channel cap within the
+    response;
+  - `toFeedItemV2`, which emits `topics`, `lex`, `priors` and `origin`.
+
+  It **removes the duplicated scoring** (D2). v1 parsing stays behind `v` absent until FE-20.
+- `feed/index.ts`: v2 path; when `user_seen` exists for a signed-in user, it is used instead of
+  long `exclude` lists.
+
+**Config** (`CONFIG.feed.sources`): `interest` 0.35, `adjacent` 0.10, `trending` 0.10, `fresh`
+0.10, `explore` 0.10, `search` 0.05, `vocab` 0.05, plus the news share passed through;
+`overFetchFactor` 3, `maxPerChannelInResponse` 3, `seenWindowDays` 30, `trialImpressions` 50.
+
+**Tests (node shim):**
+- quota allocation sums to the limit, and fill-forward works when a source is empty;
+- the search source is zero without `searchTopics`;
+- exploration picks only low-evidence domains;
+- propensities sum to 1 over the slots;
+- the request parser clamps every field and rejects text fields it does not know;
+- `toFeedItemV2` matches the FE-0 fixture;
+- eligibility SQL on a local Postgres: blocked creators and topics excluded, seen excluded,
+  band window respected, null bands allowed.
+
+**Acceptance.**
+- On a pool of 5,000 synthetic rows (a seed script), p95 latency ≤ 300 ms.
+- Every returned item carries `origin`.
+
+---
+
+### FE-8. iOS pool client and FeedItem v2 (device, M, 3 days)
+
+**Files:**
+- **New `Services/PoolFeedService.swift`:**
+  - builds the v2 request from `FeedTaste`, `LearnerProfile`, `VocabularyModel` and arms;
+  - decodes the response.
+
+  Decoding lives in a pure `PoolFeedDecoding` enum so the harness tests it.
+- `Models/FeedItem.swift` gains:
+  - `topics: [FeedTopicWeight]`;
+  - `lex: FeedLexProfile?`;
+  - `priors: FeedItemPriors?`;
+  - `origin: FeedOrigin?`;
+  - `levelIsEstimate`, `starterBand`, `sensitive`, `channelId`.
+
+  All are optional, so direct-YouTube and curated items still work.
+- `Services/FeedCache.swift`: caches the new fields, all optional on decode.
+- `Services/FeedSourceService.swift`: `FeedSources.live` tries the pool first. The
+  direct-YouTube path runs only when the pool fails **and** `feedDirectYouTubeFallback` is true.
+  Curated items come last.
+- `Services/FeedModel.swift`:
+  - when a pool item has a window, `prepareClip` skips `ClipFinder` but still fetches subtitles
+    (D4);
+  - refetch below `feedCandidateRefetchBelow`.
+
+**Tuning** (`MARK: Feed backend`): `feedPoolEnabled` (true), `feedDirectYouTubeFallback` (true
+until FE-20), `feedPoolRequestTimeoutSeconds` (4), `feedPoolCandidateLimit` (150),
+`feedCandidateRefetchBelow` (30).
+
+**Tests:**
+- decoding the FE-0 fixture, including unknown kinds, topics and extra fields ignored;
+- fallback order with stub sources;
+- the cache round trip with the new fields;
+- `prepareClip` keeps the server window.
+
+**Acceptance.** With `SimCandidateSource` speaking the fixture format, FE-1 runs through the real
+decoder.
+
+---
+
+### FE-9. Taste v2 (device, M, 4 days)
+
+**Files:**
+- `Models/FeedTaste.swift`:
+  - `nodeAffinity: [Int: AffinityEntry]` (value plus last update, for lazy decay), with the
+    parent write rule and back-off read;
+  - `creatorAffinity`;
+  - `formatAffinity`;
+  - `domainBandit: [FeedTopic: BetaState]`;
+  - `difficultyTolerance`;
+  - migration from the old `topicAffinity` (each `FeedTopic` value moves to its level-1 node);
+  - `learnedTopics` derived from level 1, so the UI bars are unchanged.
+- **New `Models/FeedSession.swift`:** session affinity, recent-signal history, bored and
+  struggle detectors, learning-dose state, and the idle reset. It is not persisted beyond
+  `feedSessionIdleResetMinutes`.
+- `FeedSignal` gains:
+  - `shared`;
+  - `rewatched(loops)`;
+  - `tooHard` and `tooEasy`;
+  - `translateToggled(on)`;
+  - `wordTapped(lemmaId, knownBefore)`;
+  - `learningCardSkipped(kind)` and `learningCardAnswered(kind, correct)`.
+
+  `lookedUpWord` becomes `wordTapped` (difficulty, not taste), and the skip disentangling of §2.6
+  is applied.
+- `user_feed_profile` sync: push on background (debounced), pull at sign-in, merge by the newest
+  entry per node.
+
+**Tuning** (`MARK: Feed engine v1 — taste`): `feedTasteHalfLifeDays` (30),
+`feedSessionHalfLifeCards` (10), `feedSessionIdleResetMinutes` (30), `feedSessionAffinityWeight`
+(0.6), `feedProfileAffinityWeight` (0.4), `feedCreatorDeltaWatched` (0.15),
+`feedCreatorDeltaSkip` (−0.05), `feedFormatDelta` (0.05), `feedSkipBelowWindowTasteFactor`
+(0.3), `feedToleranceStep` (0.01), `feedToleranceRange` (−0.05…0.05), `feedBanditPriorStrength`
+(5), `feedBoredSkipRun` (3), `feedStruggleEasyCards` (4), `feedTasteShareDelta` (0.5),
+`feedTasteRewatchDelta` (0.3).
+
+**Tests:**
+- parent propagation writes the parent and never the siblings;
+- the back-off read;
+- decay halves at the half-life;
+- the session reset after idle;
+- bandit updates follow the design §7.1 table;
+- a skip on a below-window clip is down-weighted;
+- a word tap does not raise taste;
+- the old save migrates;
+- decoding an unknown node is tolerated;
+- "Reset what it learned" clears everything but the settings.
+
+**Acceptance.** FE-1 taste-recall gate: time to personalise improves over the baseline.
+
+---
+
+### FE-10. Value-model scorer (device, M, 4 days)
+
+**Files:**
+- **New `Services/FeedScorer.swift`**, pure:
+  - `predict(item, ctx) → FeedPredictions` (P̂c, P̂l, P̂s, P̂sh, P̂k, P̂n);
+  - `value(item, ctx) → FeedValue` (total plus each named term, for logging and "why");
+  - `reason(for:)`.
+- `Services/FeedRanker.swift`: `baseScore` delegates to `FeedScorer`. The per-candidate
+  exploration coin flip is removed (slots move to FE-11). The `watchingUnlocked` residue is
+  removed (`FeedGate` stays only if a view still reads it).
+- `FeedReason` gains `adjacent(topic)`, `easyWin`, `wordsYoureLearning`, `coreWords(count)`,
+  `trendingAtLevel(level)`, `newsPreference(bucket)` and `exploring` (slots only).
+- **New `Services/RankerConfig.swift`:** a decoded override of the coefficients from the server
+  `ranker_config` (FE-19), validated and clamped, defaulting to `Tuning`.
+
+**Tuning** (`MARK: Feed engine v1 — value model`): every weight in the §2.4 table, plus
+`feedPriorComplete`, `feedPriorLike`, `feedPriorSave`, `feedPriorShare`, `feedPriorSkip` and
+`feedPriorNotInterested` per kind; `feedNewsFreshHalfLifeHours` (24) and
+`feedVideoFreshHorizonDays` (14).
+
+**Tests (property tests over seeded random items):**
+- V is monotonic in Taste, in prior completion and in share prior;
+- V peaks inside the comfort plateau and falls outside it;
+- not-interested proximity lowers V more than one skip raises it;
+- learning value is 0 when f = 0;
+- the reason picks the largest term;
+- the remote config clamps out-of-range values;
+- `w_L` = 0 reduces V to engagement only.
+
+**Acceptance.** FE-1: comfort-window share ≥ the baseline + 20 points for A1–B1 archetypes, with
+media share unchanged.
+
+---
+
+### FE-11. Composer v2 and per-swipe re-rank (device, L, 7 days)
+
+**Files:**
+- **New `Services/FeedComposer.swift`**, pure. It implements every rule in §2.5, with
+  `next(state, pool, learningPlanner) → FeedItem?` and `recompose(locked:, …)`.
+- `FeedRanker.compose(…)` becomes a thin wrapper over `FeedComposer`. **Its existing parameters
+  keep working**, so the concurrent branch's calls still compile; new parameters are added with
+  defaults.
+- `FeedCadence` gains:
+  - recent level-2 nodes and domains (for the window rules);
+  - the exploration slot count;
+  - the learning-share accumulator;
+  - the news count;
+  - level-mix counters;
+  - the sensitive count.
+- `Services/FeedModel.swift`:
+  - a rolling queue: `items` is shown and locked plus the projected tail;
+  - `cardDidDisappear` → signals → `FeedSession` update → `recompose(after: currentIndex +
+    feedLockedAhead)`;
+  - pages disappear as a concept (load more = refetch candidates when the pool runs low);
+  - `prepareAhead` reads the tail;
+  - `FeedCache` saves the projected tail.
+
+**Tuning** (`MARK: Feed engine v1 — composition`): `feedLockedAhead` (2), `feedTopicRunMax` (2),
+`feedDomainWindowShareMax` (0.4), `feedDomainWindowCards` (12), `feedNewsShareMax` (0.25),
+`feedLevelMixComfort` / `Easy` / `Stretch` (0.7 / 0.2 / 0.1), `feedLevelMixStretchMode` (0.5 /
+0.1 / 0.4), `feedExplorationPerPage` (2), `feedExplorationNoEarlyCards` (2),
+`feedSensitivePerWindow` (1), `feedLearningShareA1` … `C2` (§2.5), `feedLearningDoseDown` (0.7),
+`feedLearningDoseUp` (1.15), `feedLearningSkipsToBackOff` (2), `feedLearningShareFloor` (0.08),
+`feedRecomposeBudgetMs` (8).
+
+**Tests:**
+- each rule holds over 1,000 seeded random pools, or is relaxed only in the documented order;
+- the media share is never below 1 − the hard cap;
+- the learning share converges to the level target within ±0.05 over 60 cards;
+- the dose falls after 2 skipped learning cards and recovers;
+- locked cards never change on recompose;
+- a "not interested" removes matching cards from the tail at once;
+- the news share is capped (the regression test for §1.1);
+- recompose of 200 candidates ≤ 5 ms in a release-mode harness test (`measure`, with a
+  generous CI margin).
+
+**Acceptance.** Every FE-1 gate except the mastery and vocabulary gates passes. Those need FE-12
+and FE-13.
+
+---
+
+### FE-12. Learning slot planner and concept targets (device, L, 7 days; starts after the proving-cards branch merges)
+
+**Files:**
+- **New `Services/ConceptTargets.swift`**, pure over plain values:
+  - the class per concept;
+  - the missing evidence kinds and last evidence day, **read from the mastery rule the concurrent
+    branch implements** (adapter only);
+  - teachability (`AppStore.isTeachable`).
+- **New `Services/LearningSlotPlanner.swift`**, pure:
+  - `LearningCardCandidate { id, kind, conceptId?, lemmaIds, evidenceKinds, level, topicIds,
+    packId?, sceneId? }`;
+  - `value(candidate, targets, vocab, session, profile)` as in §2.7;
+  - `pick(…)`.
+- **Adapters:**
+  - `FeedPractice` builders → candidates: micro lessons, the concurrent branch's proving cards,
+    speak prompts, the review stack and progress;
+  - scenes, once built, adapt the same way.
+- `FeedComposer` asks the planner when a learning slot opens. The old per-kind cadences
+  (`feedQuickCheckEvery`, `feedSpeakPromptEvery`, `feedMicroLessonEvery`) are retired, after
+  being kept one release as fallbacks if the planner returns nothing.
+
+**Tuning** (`MARK: Feed engine v1 — learning planner`): `feedNearMasteryThreshold` (0.7),
+`feedWeakThreshold` (0.4), `feedLVCertNeed` (1.0), `feedLVLapsed` (0.8), `feedLVWeak` (0.6),
+`feedLVLearning` (0.5), `feedLVTeach` (0.4), `feedCoreNeedA1` … `C2` (1.0 / 0.8 / 0.6 / 0.4 /
+0.3 / 0.3), `feedLVReviews` (0.5), `feedLVReviewsFull` (10), `feedLVTaste` (0.3), `feedLVGoal`
+(0.3), `feedLVContext` (0.2), `feedLVRepeatConcept` (−0.5), `feedLVRepeatKind` (−0.3),
+`feedLVProductionFatigue` (−0.3).
+
+**Tests:**
+- a near-mastery grammar concept missing production gets Say it or a scene, not another micro
+  lesson;
+- recall is offered only on a later day than recognition;
+- a concept with no material is never chosen (the workplan's evidence-integrity rule);
+- beginners get a word pack as the first learning card;
+- the same concept is never shown twice in a session unless nothing else exists;
+- the planner never writes evidence;
+- the integration test through `FeedModel` uses the existing `recordAnswer` path.
+
+**Acceptance.** In FE-1:
+- the mastery gate passes for concepts that have proving content;
+- a feed-only archetype reaches certification evidence on both paths in the long suite.
+
+The report lists the concepts blocked by missing content (`curriculum-map.md` gap 3), not by the
+engine.
+
+---
+
+### FE-13. Micro packs: engine and server order (device and backend, M, 5 days; content separately)
+
+**Files:**
+- **New `Models/MicroPack.swift`:** `MicroPack { id, kind: word|phrase|scenario, level,
+  topicIds, conceptIds, items: [PackItem { lemmaId?, gapSeedId, … }] }`, with tolerant decode.
+- **`Resources/MicroPacks.json`:** pipeline-authored content, **unordered**, keyed by pack id.
+  It carries no ranks.
+- **New `Services/MicroPackFlow.swift`**, pure: intro → items (recognition first, then a
+  recall item) → sign-off. Answers go through `recordAnswer` with lemma and concept evidence,
+  and seed the words into reviews (pass 3: "the word joins Learning automatically").
+- Backend:
+  - `packs` in the v2 response: the next `packPageSize` pack ids for the band, in core-track
+    order (`teaching_rank` of the pack's lemmas, computed server-side from a
+    `pack_lemmas (pack_id, lemma_id)` table loaded alongside `MicroPacks.json`);
+  - scenario packs sorted by the request's top nodes.
+- The validator (`ios/tools/validate_foundation_content.py` or a sibling) checks pack schema and
+  pipeline provenance.
+
+**Tuning** (`MARK: Feed engine v1 — packs`): `packMinItems` (3), `packMaxItems` (6),
+`packPageSize` (6), `vocabNewWordsPerDay` (10, from the vocabulary plan).
+
+**Tests:**
+- flow phases;
+- evidence recorded per item with the right format;
+- a pack whose words are all proven is skipped;
+- the server order is consumed as given, and the device never sorts by rank;
+- the validator rejects a pack with no provenance.
+
+**Acceptance.** The FE-1 vocabulary gate passes for A1/A2 archetypes, using synthetic packs in
+the simulation.
+
+**Content dependency.** At least 40 A1 and 40 A2 word packs, plus 10 scenario packs, must go
+through the pipeline before beta. This is a content track; the owner approves the volume.
+
+---
+
+### FE-14. Tailored news from any outlet, rewritten at level (backend and device, L, 10 days)
+
+**Backend:**
+- **`backend/migrations/0011_news_pool.sql`:**
+  - `news_outlets`: the catalogue, with id, name, home URL, feed URLs, source language, scope
+    (international, country, topical), countries, and `extraction_allowed` (owner decision 5);
+  - `news_stories`: outlet, URL, source language, headline, excerpt, source text where
+    allowed, topics, `country_codes`, published, `expires_at`;
+  - `news_summaries`: story id, target language, level, summary text, lexical profile, checks
+    passed, model, created, expiry;
+  - RLS: clients read served summaries only, and never source text.
+- **New `news_ingest` Edge Function** (pg_cron hourly): RSS/Atom fetch with conditional GET,
+  parse, dedupe by URL, section → node and country mapping, the classifier for the remainder,
+  and extraction only where allowed.
+- **New `news_summarise` step**, called by `feed` for selected stories with no cached summary at
+  the requested (language, level), within the daily cap. It writes `news_summaries`.
+- **New `_shared/rss.ts`**: pure parsing.
+- **New `_shared/news_tagging.ts`**: section maps, country rules, classifier output validation.
+- **New `_shared/news_checks.ts`**, pure:
+  - the not-a-translation overlap and length checks;
+  - the lexical ceiling for the level, through the language plug-in;
+  - stripping quotes and outlet self-references;
+  - validation of the judge's verdict.
+- **Prompt templates per target language** (`_shared/lang/<code>.ts`).
+- `feed_candidates_v2` news CTEs: `intl`, `country` and `interests` (learner outlets first), split
+  by the request mix.
+
+**Device:**
+- `Services/FeedSourceService.swift`: news comes from the pool as summary items. `NewsService`
+  stays for Read and search until FE-20.
+- **New `Models/NewsPreferences.swift`:** outlets, the mix, the country (default
+  `Locale.current.region`) and on/off. The settings sheet and outlet picker are view work,
+  logic-free.
+- The news card shows the summary, the **"Okiri summary · source: <outlet>"** label (built from
+  structured fields), "Open original", tap-to-learn and read-aloud.
+
+**Tuning and config.**
+- **Device:** `feedNewsMixDefault` (0.4 / 0.3 / 0.3), `feedNewsMixDrift` (0.15),
+  `feedReadingCoverageWindows` (the reading variant of the §2.4 table: plateau [0.95, 0.99] at
+  B1+).
+- **Server:** `CONFIG.news.maxAgeDays` (7), `pollMinutes` (60), `classifierDailyCap`,
+  `summaryDailyCap`, `newsMaxSourceOverlap` (0.15 trigram share), `newsSummaryMaxShareOfSource`
+  (0.35), `newsLexicalCeilingShare` (0.05), `summarySentences` per level (A1 3 … C1 6).
+
+**Tests:**
+- RSS and Atom parsing fixtures, including bad dates, missing images and HTML in summaries;
+- country tagging rules;
+- mix allocation with learner outlets first;
+- expiry;
+- **news checks:**
+  - a near-verbatim translation is rejected;
+  - a summary over the ceiling is rejected;
+  - quotes are stripped;
+  - a judge "unsupported" verdict drops the summary;
+- **the label is never inside generated text** (a property test);
+- the cache is shared across learners at the same (language, level);
+- no user identifier reaches the prompt builder;
+- the device decodes summary items;
+- the news share respects `feedNewsShareMax`.
+
+**Acceptance.**
+- In FE-1 with a stubbed generator, a B1 archetype with mix 0.2 / 0.6 / 0.2 sees about 60% of
+  its news from its country bucket (±10 points).
+- On a live sample of 100 summaries (English source outlets → French, A1 and B2), the owner
+  judges ≥ 95% faithful and none a translation.
+- Summary cost per active learner-day is within the owner's budget.
+- The live NewsAPI calls leave the feed path.
+
+---
+
+### FE-15. Cold start and the first session (device and backend, M, 5 days; plus owner curation)
+
+**Files:**
+- **New `Services/FirstSession.swift`**, pure:
+  - the first-session script (§2.8), with **no questions**;
+  - the behavioural band-up rule (`firstSessionBandUpSignals`);
+  - starter interleaving (per language and band);
+  - "first session complete";
+  - bandit priors from the population.
+- `FeedModel`: on a first launch, `starter: true` for the first request, a 1 s race, and
+  Okiri-authored cards first if the race is lost.
+- **New `Services/PreTeach.swift`**, pure: builds the pre-teach card for beginners from
+  `lex.forms`, the gloss service and the clip's own line as the example.
+- Backend: the `starter_band` tag management view for the owner (`starter_review_queue`).
+  Starter items must pass the refresh like any other item.
+- Telemetry: `first_session_start` and `first_session_complete` (with the definition).
+
+**Tuning** (`MARK: Feed engine v1 — first session`): `firstSessionOpeners` (3),
+`firstSessionPackAfterCard` (3), `firstSessionCompleteContent` (8),
+`firstSessionCompleteLearning` (1), `firstSessionCardBudgetMs` (1,000), `starterItemsPerDomain`
+(3), `firstSessionBandUpSignals` (3).
+
+**Tests:**
+- deterministic first-session order for a seed;
+- **no ask or question card appears in the first session's first 6 content cards**;
+- the behavioural band-up moves at most one band per session;
+- a lost race shows Okiri cards and then the starter set;
+- completion fires exactly once;
+- no YouTube metadata is in any bundled resource (a resource lint).
+
+**Acceptance.** FE-1: taste recall ≥ 0.5 by card 15 of session 1 for the single-interest
+archetypes. The first-session completion definition is in the dashboard.
+
+---
+
+### FE-16. Search as a taste signal (device, S, 2 days; needs the smart-search UI)
+
+**Files:**
+- **New `Services/SearchTaste.swift`**, pure: result topics → deltas and `searchTopics` with
+  expiry.
+- **New `Models/SearchHistory.swift`:** on the device, capped, clearable.
+- Telemetry `search_submit {intent, resultCount, topicIds}`.
+
+**Tuning:** `feedSearchTasteDelta` (0.25), `feedSearchSessionDelta` (0.5), `feedSearchTopicDays`
+(7), `searchHistoryCap` (100).
+
+**Tests:**
+- opened results outweigh merely shown ones;
+- expiry;
+- clearing history clears `searchTopics`;
+- no query text in events (shared with FE-2's allowlist test).
+
+**Acceptance.** FE-1 scripted case: a learner who searches "basketball" sees the interest share
+for that node rise within the next 5 content cards.
+
+---
+
+### FE-17. Profile priors and the Kiri memory interface (device, M, 3 days)
+
+**Files:**
+- **New `Models/LearnerProfile.swift`:** goals, declared interests, news preferences (from
+  FE-14), country and `KiriFact` entries with expiry.
+- **New `Services/ProfilePriors.swift`**, pure: profile → `P(t)` priors and `goalMatch` for
+  packs and scenes.
+- A persistence block in `AppStore` (`MARK: Learner profile`), mirrored in `user_feed_profile`
+  (no free text, ids only).
+
+**Tuning:** `profileGoalWeight` (0.3), `profileDeclaredInterestWeight` (0.5),
+`kiriFactDefaultDays` (30).
+
+**Tests:**
+- an expired fact contributes nothing;
+- goals map to scenario packs;
+- the priors never exceed the affinity clamp;
+- decoding is tolerant.
+
+**Acceptance.** A synthetic Kiri fact "travel, 14 days" raises travel scenario packs and travel
+content in FE-1 for 14 sim days, then stops.
+
+---
+
+### FE-18. Vocabulary in level-up (device, S, 2 days; after the concurrent `LevelProgress` change merges)
+
+**Files:**
+- `Services/LevelProgress.swift`: adds the vocabulary requirement. A band also needs
+  `vocabLevelGateShare` of its cumulative target **proven or estimated known from graded
+  evidence**. It is behind `levelUpVocabularyEnabled`, which switches on only when
+  `VocabularyModel.isEstimateReliable` holds (evening decision).
+- Profile and ring copy for "not yet measured" is UI work.
+
+**Tuning:** `vocabLevelGateShare` (0.8), `levelUpVocabularyEnabled` (false until calibrated).
+
+**Tests:**
+- the gate never opens on ungraded evidence;
+- an unreliable estimate never blocks (decision: show "not yet measured");
+- a feed-only path can satisfy it.
+
+**Acceptance.** The FE-1 long suite: a feed-only A1 archetype levels up in simulation once the
+A1 proving content and packs exist.
+
+---
+
+### FE-19. Experiments, remote config and holdout (backend and device, M, 3 days)
+
+**Files:**
+- **`backend/migrations/0012_ranker_config.sql`:**
+  - `ranker_config (version, config jsonb, active)`;
+  - `experiments (id, arms jsonb, start, end)`.
+- The `feed` response carries `rankerConfigVersion` and arms.
+- Device:
+  - `RankerConfig` fetch and cache (FE-10);
+  - arm assignment by `hash(install_id, experiment) mod 100`, mirrored server-side;
+  - a **permanent 5% holdout** on "popular at your level": V uses priors only, with no taste and
+    no learning value. Composition rules still apply.
+
+**Tests:**
+- deterministic arm assignment;
+- config validation and clamping;
+- the holdout path produces a valid feed with the same composition rules.
+
+**Acceptance.** The dashboard's personalisation-lift view splits by arm.
+
+---
+
+### FE-20. Legacy removal and hardening (S, 2 days; after the beta soak)
+
+- Remove the direct-YouTube feed path, `FeedSourceService` chart and search code, and the
+  `EXPO_PUBLIC_YOUTUBE_API_KEY` client key.
+- Remove NewsAPI from the feed (keep it in Read only if the owner keeps that key).
+- Remove the v1 `feed` request parsing and the Swift `ClipFinder` on pool items.
+- Retire the old per-kind insert cadences.
+- **Acceptance:** the harness passes, and `grep` finds no YouTube key in the app.
+
+---
+
+### FE-21. Language plumbing (device and backend, M, 4 days; runs with FE-0)
+
+**Goal.** Make "French is just the first configuration" true before the schema work lands, so
+that no later package hard-codes it.
+
+**Device:**
+- **New `Models/TargetLanguageConfig.swift`** (§2.15), which absorbs `FeedLanguage`'s fields.
+  `.french` is the first instance; a test-only `.synthetic("xx")` is the second.
+- `NewsCategory.query` (French terms) moves into the French config, or is retired with
+  NewsAPI (FE-14/FE-20).
+- `AppStore`'s feed taste, seen list, cache, follows, `VocabularyModel` and profile are keyed
+  by target language. Existing saves migrate to `fr`.
+- A **language-literal lint** (`ios/tools/language_lint.py`) flags `"fr"`, `.french` and
+  French-specific constants in `Services/Feed*`, `Models/Feed*` and the new engine files,
+  outside the config files.
+
+**Backend:**
+- `_shared/config.ts`: `languages: { fr: {...} }` replaces the single `language` block.
+- `_shared/lang/fr.ts` is the first plug-in (tokeniser, elision, summary prompt, D12
+  varieties).
+- **`backend/migrations/0013_languages.sql`:** a `languages` table, and `language` columns
+  where they are still missing.
+
+**Tuning:** none new; per-language values live in the config objects.
+
+**Tests:**
+- the `xx` config runs through `FeedModel` with stub sources;
+- migration of a French-only save to keyed stores;
+- the lint passes on the tree;
+- the backend parses `language` and refuses a language with no config.
+
+**Acceptance.**
+- The FE-1 `xx` run works end to end on today's engine.
+- The lint is wired into the verification steps (`workplan.md` §Verification, by the owner's
+  approval).
+
+---
+
+### FE-22. Follows (backend and device, M, 5 days)
+
+**Backend:**
+- **`backend/migrations/0014_follows.sql`:**
+  - `user_follows` (own-row RLS);
+  - `channels.follower_count`;
+  - `videos.visibility` (`all` | `followers`);
+  - `channel_language_links` (creator → target-language channel, owner-curated).
+- `ingest`: polls followed channels like approved ones (from a `followed_channels` view), and
+  admits items as `visibility = 'followers'` until the channel is approved.
+- `feed_candidates_v2`: the `follows` source (§2.2), round-robin across followed entities,
+  newest first.
+
+**Device:**
+- **New `Models/FollowList.swift`**, pure: add, remove, kinds, per-language keys, sync merge
+  (union by `created_at`, with removals recorded as tombstones).
+- `FeedTaste` and `FeedScorer`: the follow floor and `Cr = 1` (§2.4).
+- `FeedComposer`: the follow-share rule (§2.5).
+- `FeedModel`: follow and unfollow actions; "not interested" on a followed creator asks
+  "Unfollow?" (the view shows it, the model decides).
+- The follow sheet logic for other-language channels: offer the linked target-language
+  channel, else offer its topics.
+
+**Tuning** (`MARK: Feed engine v1 — follows`): `feedFollowShare` (0.30), `feedFollowShareMax`
+(0.6), `feedFollowAffinityFloor` (0.8), `feedFollowDomainWeight` (0.5),
+`followMaxPerLanguage` (200).
+
+**Tests:**
+- the share is delivered and spread across follows;
+- creator spacing still holds with a single follow;
+- unfollow removes the floor at once;
+- a follower-only item is never served to a non-follower (SQL test);
+- the other-language channel flow;
+- sync merge with tombstones.
+
+**Acceptance.** FE-1 follow gate. A followed channel's new upload appears within
+`feedFollowShare`'s next slots after ingest.
+
+---
+
+### FE-23. Progressive profiling (device, M, 4 days; Kiri surface later)
+
+**Files:**
+- **New `Services/ProfilingAsks.swift`**, pure:
+  - the ask catalogue (§2.14), triggers, cooldowns and the value-of-information ordering;
+  - `profileCompleteness`;
+  - `nextAsk(state, session, profile, feedState) → ProfilingAsk?`.
+- `FeedComposer`: places an ask as an end-of-card chip, or as its own card between content
+  cards, counted in the non-media share.
+- Answers write to `LearnerProfile`, `FollowList`, `NewsPreferences` and the level band, through
+  their own APIs. Settings shows every answer for editing (view work).
+- The Kiri surface for the goals ask comes with the Kiri build. Until then the ask uses its
+  card form.
+
+**Tuning** (`MARK: Feed engine v1 — progressive profiling`): `profilingWindowDays` (7),
+`profilingMaxAsksPerSession` (1), `profilingMaxAsksPerDay` (2), `profilingQuietCards` (6),
+`profilingRetryAfterDays` (2), `profilingLateAskEvery` (3 days),
+`profilingLongWatchFraction` (0.8), `profilingNewsReadSeconds` (15),
+`profilingCompletenessTarget` (0.75).
+
+**Tests:**
+- no ask at first open or in the first 6 cards;
+- caps per session and per day;
+- a skipped ask returns at most once;
+- no ask is ever placed before or over a playing video card;
+- the value ordering prefers the news ask once the news share is above 0;
+- completeness math;
+- every answer is reversible from Settings (store-level round trip).
+
+**Acceptance.** FE-1 tailoring gate (`profileCompleteness` ≥ 0.75 by day 7 for ≥ 70% of
+answering archetypes, with zero asks at first open).
+
+---
+
+### Content and operations tracks (not engineering days; they gate beta)
+
+| Track | Owner | Needed for |
+|---|---|---|
+| Topic taxonomy review (~200 English node labels, sensitive flags) | Owner | FE-4 |
+| Channel approvals (≥ 300 approved channels across levels and domains) and level/topic tags | Owner, ~10 min a week | FE-7 quality |
+| Starter set: ~36 items × 3 bands | Owner | FE-15 |
+| Query bank (1,000+ queries through the pipeline) | Pipeline | Pool breadth |
+| Word, phrase and scenario packs (A1/A2 first) | Pipeline | FE-13 |
+| Proving content for A1/A2 concepts (Say-it lines, recall checks, scene prompts) | Pipeline (concurrent work) | FE-12 mastery gates |
+| Outlet catalogue (any language: international, per-country, sports and other topical outlets), feed URLs, and the terms for each (extraction allowed or not) | Owner | FE-14 |
+| Creator → target-language channel links (for follows of other-language creators) | Owner | FE-22 |
+| Per-language config for each new language: frequency source and licence, starter set, query bank, outlets, ASR and TTS locales | Owner + pipeline | FE-21; each new language |
+| Difficulty calibration: 100–200 clips rated by hand | Owner | Band priors (`backend-clip-pool.md`) |
+| Lexique build, flag review (`teaching_hold`), licence note | Specialist + owner | FE-5 |
+
+---
+
+## 4. Measurement: events and dashboard for tuning in beta
+
+### 4.1 Events
+
+All go through the `events` function. Common fields are the existing ones (install id, user id
+from the token, session id, client timestamp, app version), plus `requestId` and `arms` where
+relevant.
+
+| Event | When | Properties (new ones in bold) |
+|---|---|---|
+| `feed_request` | Candidates fetched | **requestId, countsBySource, rankerConfigVersion, arms, latencyMs, fallback (pool/direct/curated)** |
+| `feed_card_view` (impression) | ≥ 50% visible for ≥ 300 ms | kind, itemId, position, **requestId, source, sourceScore, propensity, value, valueTerms (taste, fit, learning, core, fresh, explore), coverage, coverageClass, explore, reason, topicL1, topicL2, slotType (content/learning/explore), support (dual/fr/none), speed** |
+| `feed_card_exit` | Leaves the screen | **itemId, dwellMs, watchedMs, windowMs, completion, maxProgress, loops, fastSkip** |
+| `feed_card_action` | Like, unlike, save, unsave, share, open full, not interested | **action, itemId, reason (content/creator/too_hard/too_easy)** |
+| `feed_difficulty` | "Too hard? Easier / Fine" chip, ⋯ sheet | **answer, itemId, coverage** |
+| `subtitle_toggle` | English on or off | **on, itemId** |
+| `word_tap` | A subtitle word tapped | itemId, **band, knownBefore, tMs** (lemma id only if decision 6 allows) |
+| `say_it_attempt` | Copy the subtitle | **itemId, score band, conceptId?** |
+| `learning_card_view` | A learning card shown | kind, **cardId, conceptId?, packId?, evidenceKinds, plannerValue, plannerTerms, slotIndex** |
+| `learning_card_answer` | Each graded answer | kind, correct, **conceptId?, lemmaBand?, evidenceKind, latencyMs, firstTry** |
+| `learning_card_skip` | Scrolled past unanswered | **kind, cardId, dwellMs** |
+| `pack_answer` | A pack item answered | **packId, itemIndex, correct, band** |
+| `news_open` | News summary read, or original opened | **itemId, outlet, bucket (intl/country/interests), summaryLevel, readMs, openedOriginal** |
+| `follow` / `unfollow` | A follow changes | **kind (channel/outlet/topic), ref, surface (card/ask/search/settings)** |
+| `profile_ask_shown` / `_answered` / `_skipped` | A phased ask | **askId, trigger, dayIndex, answer (an enumerated value, never free text)** |
+| `search_submit` | A search | **intent, resultCount, topicIds** (never text) |
+| `vocab_estimate` | Daily, if allowed | **bandEstimates, reliable** (no lemma ids) |
+| `feed_reset` | "Reset what it learned" | — |
+| `first_session_start` / `first_session_complete` | §2.8 definition | **starterBand, bandAtEnd** |
+| `level_up` | Existing | **path (lessons/feed/mixed), vocabularyGate (on/off)** |
+
+### 4.2 Dashboard views
+
+These are added in 0007, all `security_invoker` and service-only, as built. Each is split by
+level band, arm and app version.
+
+| Group | View | Metric | Use in tuning |
+|---|---|---|---|
+| North stars | existing `measurement_retention` | Day-1 and day-7 return | Guard every change |
+| | existing `measurement_first_session_completion` | With the §2.8 definition | First-session script, starter set |
+| Engine health | `measurement_media_share` | Content ÷ all cards per session; learning share vs target by level | `feedLearningShare*`, dose |
+| | `measurement_feed_quality` | Completion rate, fast-skip rate, save/share per 100, not interested per 1,000, by source and kind | Source quotas, `β` coefficients |
+| | `measurement_source_performance` | Per source: impressions, completion, likes, propensity-weighted lift | Quotas (`CONFIG.feed.sources`) |
+| | `measurement_exploration` | Exploration impressions → completion and → later affinity (the "hit" rate) | `feedExplorationShare`, bandit priors |
+| Comprehensibility | `measurement_comprehensible_minutes` | Minutes watched with coverage class comfort or easy (from impression coverage + exit) | Headline learning metric |
+| | `measurement_difficulty` | Too-hard rate; fast skips by coverage class; word taps per minute by class; subtitle toggles | Coverage windows, τ step |
+| Mastery | `measurement_learning_engagement` (extends the existing view) | Answered ÷ shown and skip rate by kind and planner term | Planner weights |
+| | `measurement_evidence_progress` | Evidence events by kind per active day; concepts certified per active week by path (lessons/feed) | certNeed weight; content gaps |
+| Vocabulary | `measurement_core_words` | Pack completion; words proven per active week; share of learners with a reliable estimate | `vocabNewWordsPerDay`, `coreNeed` |
+| Taste and diversity | `measurement_diversity` | Distinct level-2 nodes per 20 cards; creator Gini; longest domain run | `feedTopicRunMax`, domain cap |
+| | `measurement_personalisation_lift` | Completion and day-7 return, personalised vs the 5% holdout | Proof that the engine works |
+| News | `measurement_news` | News share, read rate and read time by bucket and level; original-open rate; summaries generated, dropped by checks, and cost per learner-day | News mix drift, share cap, summary checks and cap |
+| Follows | `measurement_follows` | Learners with ≥ 1 follow; follows per learner by day; delivered follow share; followed-item completion vs non-followed | `feedFollowShare` |
+| Tailoring | `measurement_profiling` | Asks shown, answered and skipped by ask and day; `profileCompleteness` distribution at day 7; day-7 return by completeness | Ask triggers, caps |
+| Languages | every view | Split by `targetLanguage` | Per-language tuning |
+| Pool | `measurement_pool_health` | Ready items by band and domain; catalogue coverage (share shown in 7 days); time for a new item to reach 50 impressions; refresh lag; quota spend | Curation, ingest priorities |
+
+**Tuning loop in beta.**
+- **Weekly:** read the views by band and change `ranker_config`, not app builds: coefficients,
+  quotas and shares are remote.
+- **Run the FE-1 simulation on any change before it ships.** Keep the holdout permanent.
+- **With a few hundred daily learners, only large effects are visible** (design §9.3). Prefer
+  before/after comparisons with the holdout as control, and use the simulation for direction.
+
+---
+
+## 5. Risks and owner decisions
+
+### 5.1 Risks
+
+| Risk | Detail | Mitigation |
+|---|---|---|
+| **YouTube: no gating of videos** (Developer Policies III.F.3, III.G, per pass-3 notes) | After the trial, free learners must still watch the whole For you feed, YouTube included. Nothing may be charged for, gated or required beyond pressing play. YouTube's own captions stay free. | The engine ranks media identically for free and paid learners. The paywall appears only when a learner taps a paid learning feature (tap-to-learn, scenes, lessons, reviews, translations, level checks), never before or over a video, and never as a card that blocks the next video. Subtitle overlays from captions stay free. Owner decision 4 sets what learning cards a free learner sees. |
+| **YouTube: overlays on the player** | The owner overlays Okiri's controls and subtitles. The policy allows overlays for playback controls that don't conflict with the player's own UI. | Keep the YouTube logo and attribution visible, and never cover YouTube's controls (pass 3). Note it in the compliance audit. |
+| **YouTube: derived data and storage** | III.E.4.h forbids creating "new or derived data or metrics" from API data. Topic tags (FE-4, from titles and descriptions), difficulty, lemma profiles (from captions read through Supadata) and embeddings may fall under it. Stored API data must be refreshed or deleted within 30 days. | Legal review before launch (design §11; `backend-clip-pool.md`). Keep derived data separable (`item_topics`, lexical columns) so it can be dropped. Never bundle YouTube metadata in the app (FE-15 lint). The 27-day refresh is already built. |
+| **YouTube: quota and audit** | Free tier: 10,000 units a day. The quota increase needs the API Compliance Audit, which must describe the paid tier honestly. | Apply now (already decided). The pool removes per-learner quota use. Live search stays capped. |
+| **Transcripts through a third party** | Supadata reads YouTube captions; its terms and YouTube's both apply. The device and server both fetch (D4). | Owner decision 4 (server storage), plus a terms review. The engine degrades gracefully without lex (`feedNoLexFitDiscount`). |
+| **Lexique share-alike** | The evening decision keeps ranks server-side. Per-item lemma ids, bands and form maps, `FoundationLemmaBands.json` and the server pack order are each derived from Lexique. | Owner decision 1, plus a lawyer (vocabulary plan §1.5). If necessary, drop `forms` from the payload and resolve taps through the `lexicon` function, which is less private and slower. |
+| **Content, not code, limits mastery** | B1 is 89% unauthored, and no concept has feed proving content yet (`curriculum-map.md` §2). The planner can only target concepts with material. | The FE-1 report separates "blocked by content" from "blocked by engine". Beta scope may be A1/A2 for level-ups through the feed. |
+| **Cold-start quality depends on curation** | A thin pool or unapproved channels produce weak personalisation, whatever the algorithm. | Channel approvals, the starter set and a pool health view gate the beta (§3, content tracks). |
+| **Uncalibrated difficulty** | Bands are placeholders, and the lexical coverage depends on the lemmatiser's quality. | Coverage supersedes bands where lex exists. Hand-rate 100–200 clips (owner). Learn τ per learner. |
+| **The simulation encodes our assumptions** | Synthetic behaviour can make a bad engine look good. | Use FE-1 for regressions and direction, not truth. Refit the viewer's behaviour model from beta logs once there are about 50k impressions, and check that the simulated rates match the real ones by band. |
+| **Device performance** | Recomposing after every swipe on older phones. | The 8 ms budget; a candidate cap of 200; the recompose runs off the view's main work. FE-11 measures it. |
+| **Concurrent branch drift** | `FeedRanker`, `FeedPractice` and `LevelProgress` are being changed now. | FE-11 is additive to `compose`. FE-12 and FE-18 start after the merge and use adapters. Agree the `LearningCardCandidate` shape with that branch first. |
+| **News terms and copyright** | NewsAPI's free plan may not allow production use *(inferred; verify)*. RSS and extraction terms vary by outlet. Rewriting the facts of an article in another language is not reproduction, but a summary too close to the source could be a translation. | Per-outlet `extraction_allowed` (owner decision 5). Summaries come from facts only, behind the not-a-translation check (§2.9). The label "Okiri summary · source: X" and the link come from structured fields. Nothing is attributed to the outlet (`workplan.md` honesty rules). |
+| **Generated news quality** | Runtime-generated target-language text at a level: hallucinated facts, a wrong level, register errors. The workplan's "do not invent French" governs *authored* content; these summaries are a separate, owner-decided runtime feature, like scenes. | Faithfulness judge, lexical ceiling and drop-on-doubt (§2.9); an owner audit of 100 summaries before beta (FE-14); a "Report a problem" action on the card; per-language prompt templates reviewed through the pipeline. |
+| **Follows of unapproved channels** | A learner follows a channel the owner has not reviewed. | Every admission and safety rule still applies, items are served only to its followers, and the channel is queued for review with `follower_count` as priority (owner decision 19). |
+| **Multi-language data gaps** | A new language may lack a commercially licensable frequency list, a concept map, an ASR/TTS voice or enough channels. | Graceful degradation (§2.15), `LanguageReadiness.check`, and the `xx` simulation run on every package. Each language's frequency source needs its own licence review. |
+| **Asking too much, too early** | Phased asks could feel like onboarding by stealth. | No asks at first open, caps per session and day, a 7-day window, skip-once, never over video (§2.14). The dashboard tracks skip rates and day-7 return by completeness. |
+| **Privacy and minors** | Profiling, Kiri memory, retention, GDPR export. | The §2.12 split; decisions 9, 12 and 13. Declare "Product Interaction" on the App Store privacy label. |
+
+### 5.2 Owner decisions
+
+The five blocking ones come first, because they gate FE-5, FE-6, FE-11 and FE-12. The
+recommendation is in parentheses.
+
+1. **Lexical data on the device.** Ship per-item lemma ids, bands and per-window form maps, and
+   the foundation gap → band map? (Recommended: yes, bands only, never ranks. A lawyer confirms
+   it under share-alike. The alternative is server lookups for every tap.)
+2. **Server-side transcript storage.** (Recommended: yes, after a terms review. It removes double
+   Supadata spend, enables re-lemmatising and gives meaning cards "clips where it's used".)
+3. **Learning weight and share.** `w_L` = 1.0, and learning-card share A1 25%, A2 22%, B1 20%, B2
+   18%, C1+ 15%, under the 29% hard cap? (Recommended as listed.)
+4. **The free tier after the trial.** Which learning cards a non-paying learner sees in For you.
+   (Recommended: micro lessons and quick checks stay visible as a taste, with the paywall only on
+   tap of a paid feature such as tap-to-learn, scenes or reviews. The media ranking is identical,
+   and nothing is ever placed over or before a video.)
+5. **How stories are sourced for rewriting.** For each catalogue outlet: feed headline and
+   excerpt only, or server-side article extraction where its terms allow. Plus the size of the
+   initial outlet catalogue, and retiring NewsAPI from the feed. (Recommended: extraction only
+   where allowed, a catalogue of about 50 outlets across the international, US/UK/CA/AU and
+   sports and topical buckets at launch, and NewsAPI retired.)
+6. **Telemetry granularity.** `word_tap` with the band only, or the lemma id? A daily
+   `vocab_estimate` (band sizes, no words)? (Recommended: band only, and estimate yes.)
+7. **News summary budget and checks.** The daily generation cap, the cost per active
+   learner-day, and the drop-on-doubt policy (a summary the judge is unsure of is never shown).
+   (The summaries themselves are decided: "Okiri summary · source: X".) (Recommended: drop on
+   doubt, and set the cap from the FE-14 cost measurement.)
+8. **Country.** Default from the device region, with an override, sent to the server as an ISO
+   code in feed requests? (Recommended: yes.)
+9. **Kiri memory.** Where it lives (device or server) and whether only `{topicIds, packIds,
+   expiry}` facts may reach the engine. (Recommended: facts only, as in §2.11.)
+10. **New level-1 topics:** food, beauty & fashion, animals & nature, history and learning the language (one language-neutral node)
+    (design §13.4). (Recommended: yes.)
+11. **LLM topic classifier** on the server (OpenRouter), subject to the derived-data review.
+    (Recommended: yes, shortlisted items only, capped daily.)
+12. **Raw event retention:** 180 days. (Recommended.)
+13. **Minimum age** for personalised ranking. (A legal decision; it affects the profile sync.)
+14. **The phased asks catalogue and caps** (§2.14): the six asks, at most 1 per session and 2 a
+    day, over 7 days. The level ask moves from the first session to a natural moment.
+    (Recommended as listed.)
+15. **Starter set curation:** who curates about 36 items × 3 bands, and how often it is refreshed.
+16. **Exploration share** 15%, slot-based. (Recommended: keep.)
+17. **Direct-YouTube fallback.** Keep it behind a flag during the beta soak, then remove it with
+    the client key (FE-20). (Recommended.)
+18. **Beginner support** (dual subtitles, 0.75×, pre-taught words, English-audio "shows you
+    like"). The coverage windows assume the pass-3 beginner proposal. Confirm it, except "shows
+    you like", which this plan does not include.
+19. **Follows of unapproved channels.** Serve them to their followers only, under every safety
+    rule, while queued for review? (Recommended: yes.) Also: the guaranteed follow share
+    (recommended 30%, up to 60% for heavy followers).
+20. **Second language.** Which language follows French, so FE-21's config and the content
+    tracks can be planned against a real second case, not only the synthetic `xx`.
+
+### 5.3 What "complete before beta" means
+
+The engine is complete for beta when:
+- FE-0 to FE-17, FE-19 and FE-21 to FE-23 are merged;
+- every FE-1 gate passes, in French and in the synthetic `xx` run;
+- the new migrations are approved and deployed with the 0002–0006 base;
+- the content tracks marked as gating have shipped their A1/A2 minimum;
+- the dashboard views return data from an internal test cohort.
+
+FE-18 waits on a reliable vocabulary estimate, by the owner's own rule. FE-20 follows the beta
+soak.

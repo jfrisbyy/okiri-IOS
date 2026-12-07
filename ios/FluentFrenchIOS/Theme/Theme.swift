@@ -2,7 +2,10 @@
 //  Theme.swift
 //  FluentFrenchIOS
 //
-//  Central design tokens mirroring the Expo app's warm cream/orange palette.
+//  Central design tokens. Since the December 2026 redesign (docs/redesign-spec.md) the
+//  app is dark and full-bleed with Liquid Glass controls; the token NAMES are the
+//  ones every screen already uses, and their VALUES are the dark palette, so the
+//  whole app flips at once. Okiri orange and teal stay the brand colours.
 //
 
 import Foundation
@@ -19,66 +22,65 @@ import UIKit
 // already is) makes them readable from any isolation domain; keep the keyword.
 enum Theme {
     // Backgrounds
-    nonisolated static let background = Color(hex: "FFF9F7")
-    nonisolated static let backgroundSecondary = Color(hex: "FEF2EE")
-    nonisolated static let backgroundTertiary = Color(hex: "FDE8E1")
-    nonisolated static let card = Color.white
+    nonisolated static let background = Color(hex: "0C0A09")
+    nonisolated static let backgroundSecondary = Color(hex: "171311")
+    nonisolated static let backgroundTertiary = Color(hex: "221B18")
+    nonisolated static let card = Color(hex: "1C1715")
 
     // Primary (orange)
     nonisolated static let primary = Color(hex: "F97316")
-    nonisolated static let primaryLight = Color(hex: "FFF0E6")
+    nonisolated static let primaryLight = Color(hex: "3A1D0B")
     nonisolated static let primaryDark = Color(hex: "EA580C")
     nonisolated static let primaryGradientStart = Color(hex: "FB923C")
     nonisolated static let primaryGradientEnd = Color(hex: "F97316")
 
     // Secondary (teal)
     nonisolated static let secondary = Color(hex: "0D9488")
-    nonisolated static let secondaryLight = Color(hex: "E6F7F5")
+    nonisolated static let secondaryLight = Color(hex: "0B2E2B")
 
     // Accent
     nonisolated static let accent = Color(hex: "FDBA74")
-    nonisolated static let accentLight = Color(hex: "FFF4EB")
+    nonisolated static let accentLight = Color(hex: "2E2014")
 
     // Text
-    nonisolated static let text = Color(hex: "1A1A1A")
-    /// 6.9:1 on white, 6.6:1 on the cream background — passes AA at any size.
-    nonisolated static let textSecondary = Color(hex: "5A5A5A")
-    /// De-emphasised, but still real text: 5.0:1 on white, 4.8:1 on cream.
-    /// The old #9B9B9B was 2.8:1 and failed AA everywhere it was used.
-    nonisolated static let textMuted = Color(hex: "6F6F6F")
+    nonisolated static let text = Color(hex: "F7F3F0")
+    /// About 68% white: 10:1 on the dark ground — passes AA at any size.
+    nonisolated static let textSecondary = Color(hex: "B3ADA9")
+    /// De-emphasised, but still real text: about 55% white, 6.4:1 on the dark ground.
+    nonisolated static let textMuted = Color(hex: "8F8986")
     nonisolated static let textLight = Color.white
 
     // Borders
-    nonisolated static let border = Color(hex: "F0E0DA")
-    nonisolated static let borderLight = Color(hex: "FEF2EE")
+    nonisolated static let border = Color.white.opacity(0.12)
+    nonisolated static let borderLight = Color.white.opacity(0.06)
 
     // Status
     nonisolated static let success = Color(hex: "10B981")
-    nonisolated static let successLight = Color(hex: "ECFDF5")
+    nonisolated static let successLight = Color(hex: "0B2B20")
     nonisolated static let warning = Color(hex: "F59E0B")
-    nonisolated static let warningLight = Color(hex: "FFFBEB")
+    nonisolated static let warningLight = Color(hex: "2E2208")
     nonisolated static let error = Color(hex: "EF4444")
-    nonisolated static let errorLight = Color(hex: "FEF2F2")
+    nonisolated static let errorLight = Color(hex: "2E1010")
 
     // Text-safe brand and status colours (UX-08). The bright tokens above are
-    // for fills, icons and tints; as TEXT on white, cream or their own light
-    // tints they measure 2.1–3.4:1 and fail AA. Use these for any text that is
+    // for fills, icons and tints; as small TEXT on the dark ground or their own
+    // dark tints the deeper ones fall short of AA. Use these for any text that is
     // coloured by brand or status.
-    /// Orange text, 5.2:1 on white ("See all", stat values, links).
-    nonisolated static let primaryText = Color(hex: "C2410C")
-    /// Success text, 5.5:1 on white ("Correct!", "Saved", met goals).
-    nonisolated static let successText = Color(hex: "047857")
-    /// Warning text, 5.0:1 on white (locked notes, retry links on warnings).
-    nonisolated static let warningText = Color(hex: "B45309")
-    /// Error text, 6.5:1 on white (failure notices, wrong answers).
-    nonisolated static let errorText = Color(hex: "B91C1C")
+    /// Orange text on the dark ground ("See all", stat values, links).
+    nonisolated static let primaryText = Color(hex: "FDBA74")
+    /// Success text on the dark ground ("Correct!", "Saved", met goals).
+    nonisolated static let successText = Color(hex: "6EE7B7")
+    /// Warning text on the dark ground (locked notes, retry links on warnings).
+    nonisolated static let warningText = Color(hex: "FCD34D")
+    /// Error text on the dark ground (failure notices, wrong answers).
+    nonisolated static let errorText = Color(hex: "FCA5A5")
 
     // Purple (pronunciation / SRS accents)
     nonisolated static let purple = Color(hex: "7C3AED")
     nonisolated static let indigo = Color(hex: "4338CA")
 
-    // Warm shadow tint — softer & more premium than pure black on cream.
-    nonisolated static let shadowTint = Color(hex: "6B3F1F")
+    // Shadow tint: plain black on the dark ground.
+    nonisolated static let shadowTint = Color.black
 
     // Gradients — eased to a smoother, slightly less saturated three-stop
     // ramp so headers read as premium rather than loud. These stay
@@ -217,23 +219,26 @@ extension Theme {
         min(max(raw, 1), maxChromeScale)
     }
 
-    /// Text colour dark enough to read on this tint's 12% wash over white — the
-    /// Pill / chip treatment. A brand hue on its own tint can sit near 2:1
-    /// (Theme.warning is 2.0:1), so the label is walked toward black until it
-    /// clears the AA floor for small text.
+    /// Text colour light enough to read on this tint's 12% wash over the dark
+    /// ground — the Pill / chip treatment. A deep brand hue on its own dark wash
+    /// can sit near 2:1, so the label is walked toward white until it clears the
+    /// AA floor for small text. (Before the dark redesign this walked toward
+    /// black over a white wash.)
     static func readableOnTint(_ color: Color, minimumContrast: CGFloat = 4.5) -> Color {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         guard UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a) else { return color }
-        // The Pill background: the tint at 12% composited over white.
-        let bg = relativeLuminance(r: 0.12 * r + 0.88, g: 0.12 * g + 0.88, b: 0.12 * b + 0.88)
-        var factor: CGFloat = 1
-        while factor > 0.05 {
-            let fg = relativeLuminance(r: r * factor, g: g * factor, b: b * factor)
+        var gr: CGFloat = 0, gg: CGFloat = 0, gb: CGFloat = 0, ga: CGFloat = 0
+        _ = UIColor(Theme.background).getRed(&gr, green: &gg, blue: &gb, alpha: &ga)
+        // The Pill background: the tint at 12% composited over the dark ground.
+        let bg = relativeLuminance(r: 0.12 * r + 0.88 * gr, g: 0.12 * g + 0.88 * gg, b: 0.12 * b + 0.88 * gb)
+        var lift: CGFloat = 0
+        while lift < 0.95 {
+            let fg = relativeLuminance(r: r + (1 - r) * lift, g: g + (1 - g) * lift, b: b + (1 - b) * lift)
             let ratio = (max(bg, fg) + 0.05) / (min(bg, fg) + 0.05)
             if ratio >= minimumContrast { break }
-            factor -= 0.05
+            lift += 0.05
         }
-        return Color(red: Double(r * factor), green: Double(g * factor), blue: Double(b * factor))
+        return Color(red: Double(r + (1 - r) * lift), green: Double(g + (1 - g) * lift), blue: Double(b + (1 - b) * lift))
     }
 
     nonisolated private static func relativeLuminance(r: CGFloat, g: CGFloat, b: CGFloat) -> CGFloat {

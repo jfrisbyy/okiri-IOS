@@ -1,0 +1,1037 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "future-after-quand",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When a sentence talks about the future, French puts the verb after quand, lorsque (when), dès que or aussitôt que (as soon as) in the future too: Je t'appellerai quand j'arriverai, 'I'll call you when I arrive'. English keeps the present after 'when' ('when I arrive'), French does not; the other half of the sentence is usually in the future or the imperative (Appelle-moi quand tu arriveras). Tant que (as long as) normally follows the same rule, though with tant que and pendant que (while) the present is also common in speech. In casual speech you will also hear present + present for a plan (Quand tu arrives, tu m'appelles), but quand + future is the standard form. Exception: when quand means 'whenever' and describes a habit or a general truth, both verbs stay in the present: Quand il pleut, je prends le bus. And si (if) never takes the future: Si j'ai le temps, je viendrai.",
+        "examples": [
+          {
+            "fr": "Quand je serai à Paris, je t'enverrai une photo.",
+            "en": "When I'm in Paris, I'll send you a photo.",
+            "note": "Serai, not suis: the stay in Paris is still to come."
+          },
+          {
+            "fr": "Préviens-moi dès que tu auras des nouvelles.",
+            "en": "Let me know as soon as you have news.",
+            "note": "Imperative in the main clause, future after dès que."
+          },
+          {
+            "fr": "On pourra partir quand tout le monde sera là.",
+            "en": "We can leave when everyone's here.",
+            "note": "English says 'is here'; French says sera là."
+          },
+          {
+            "fr": "Tant que tu habiteras chez nous, tu feras ton lit.",
+            "en": "As long as you live with us, you'll make your bed.",
+            "note": "Tant que also takes the future when the time is in the future."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quand j'ai le temps, je lis.",
+            "en": "When I have time, I read.",
+            "note": "A habit, not a plan: quand means 'whenever', so both verbs are in the present."
+          },
+          {
+            "fr": "Quand j'ai le temps, je t'appellerai.",
+            "en": "(wrong) When I have time, I'll call you.",
+            "note": "Copying English: the future plan needs quand j'aurai le temps."
+          },
+          {
+            "fr": "Si j'ai le temps, je t'appellerai.",
+            "en": "If I have time, I'll call you.",
+            "note": "Si is the exception: si + present, never si + future."
+          }
+        ],
+        "commonMistake": "English speakers keep the present after quand or dès que because English does ('when I arrive'), saying quand j'arrive, je t'appellerai instead of quand j'arriverai."
+      },
+      "probes": [
+        {
+          "id": "future-after-quand.p1",
+          "fr": "Je t'écrirai quand j'___ (arriver) à Paris.",
+          "en": "arriverai",
+          "ask": "Which form completes the sentence?",
+          "ex": "Je t'écrirai quand j'arriverai à Paris.",
+          "exEn": "I'll write to you when I get to Paris.",
+          "options": [
+            "arrive",
+            "arrivais",
+            "arriverais"
+          ]
+        },
+        {
+          "id": "future-after-quand.p2",
+          "fr": "Dès que tu seras prêt, on partira.",
+          "en": "As soon as you're ready, we'll leave.",
+          "ex": "Dès que tu seras prêt, on partira.",
+          "exEn": "As soon as you're ready, we'll leave.",
+          "options": [
+            "As soon as you were ready, we left.",
+            "If you were ready, we would leave.",
+            "Every time you're ready, we leave."
+          ]
+        },
+        {
+          "id": "future-after-quand.p3",
+          "fr": "Quand il ___ (faire) beau, je vais au parc à pied.",
+          "en": "fait",
+          "ask": "It's a habit. Which form completes the sentence?",
+          "ex": "Quand il fait beau, je vais au parc à pied.",
+          "exEn": "When the weather's nice, I walk to the park.",
+          "options": [
+            "fera",
+            "ferait",
+            "fasse"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "future-after-quand.1",
+          "fr": "quand tu auras le temps",
+          "en": "when you have time (future)",
+          "note": "The time is still to come, so French uses the future auras where English says 'have'.",
+          "ex": "Appelle-moi quand tu auras le temps.",
+          "exEn": "Call me when you have time.",
+          "diff": "easy",
+          "blank": "auras",
+          "alts": [
+            "auras"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.2",
+          "fr": "quand tu seras grand",
+          "en": "when you grow up",
+          "note": "The classic question to children: the future seras after quand, because growing up is still ahead.",
+          "ex": "Qu'est-ce que tu veux faire quand tu seras grand ?",
+          "exEn": "What do you want to do when you grow up?",
+          "diff": "easy",
+          "blank": "seras",
+          "alts": [
+            "seras"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.3",
+          "fr": "dès que je pourrai",
+          "en": "as soon as I can",
+          "note": "Dès que means 'as soon as' and takes the future for a future event; pouvoir has the stem pourr-.",
+          "ex": "Je viendrai dès que je pourrai.",
+          "exEn": "I'll come as soon as I can.",
+          "diff": "easy",
+          "blank": "pourrai",
+          "alts": [
+            "pourrai"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.4",
+          "fr": "dès qu'il arrivera",
+          "en": "as soon as he arrives",
+          "note": "Dès que becomes dès qu' before a vowel; arrivera, not arrive, because the arrival is in the future.",
+          "ex": "Dès qu'il arrivera, on passera à table.",
+          "exEn": "As soon as he gets here, we'll sit down to eat.",
+          "diff": "okay",
+          "blank": "arrivera",
+          "alts": [
+            "arrivera"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.5",
+          "fr": "quand vous serez prêts",
+          "en": "when you're ready (all of you)",
+          "note": "English 'you're ready' becomes vous serez prêts: future of être after quand.",
+          "ex": "On partira quand vous serez prêts.",
+          "exEn": "We'll leave when you're ready.",
+          "diff": "okay",
+          "blank": "serez",
+          "alts": [
+            "serez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.6",
+          "fr": "quand tu la verras",
+          "en": "when you see her",
+          "note": "Voir has the future stem verr-; the main verb can be an imperative (dis-lui).",
+          "ex": "Dis-lui bonjour quand tu la verras.",
+          "exEn": "Say hello to her when you see her.",
+          "diff": "okay",
+          "blank": "verras",
+          "alts": [
+            "verras"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.7",
+          "fr": "lorsque vous arriverez",
+          "en": "when you arrive (formal)",
+          "note": "Lorsque is a slightly more formal quand and follows the same rule: future after it.",
+          "ex": "Lorsque vous arriverez à la gare, appelez-moi.",
+          "exEn": "When you get to the station, call me.",
+          "diff": "okay",
+          "blank": "arriverez",
+          "alts": [
+            "arriverez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.8",
+          "fr": "aussitôt que je le saurai",
+          "en": "as soon as I know (it)",
+          "note": "Aussitôt que means the same as dès que; savoir has the future stem saur-.",
+          "ex": "Je te dirai le résultat aussitôt que je le saurai.",
+          "exEn": "I'll tell you the result as soon as I know it.",
+          "diff": "hard",
+          "blank": "saurai",
+          "alts": [
+            "saurai"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.9",
+          "fr": "quand il fera beau",
+          "en": "when the weather's nice (future)",
+          "note": "A future plan, so faire becomes fera after quand; compare the habit quand il fait beau.",
+          "ex": "On ira à la plage quand il fera beau.",
+          "exEn": "We'll go to the beach when the weather's nice.",
+          "diff": "okay",
+          "blank": "fera",
+          "alts": [
+            "fera"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.10",
+          "fr": "quand on aura assez d'argent",
+          "en": "when we have enough money",
+          "note": "English says 'when we have'; French uses the future aura because the money is still to come.",
+          "ex": "Quand on aura assez d'argent, on achètera une maison.",
+          "exEn": "When we have enough money, we'll buy a house.",
+          "diff": "okay",
+          "blank": "aura",
+          "alts": [
+            "aura"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.11",
+          "fr": "quand on se reverra",
+          "en": "when we see each other again",
+          "note": "Se revoir (to see each other again), future on se reverra; a common way to put off a conversation till later. Quand on se verra is also fine.",
+          "ex": "On en parlera quand on se reverra.",
+          "exEn": "We'll talk about it when we see each other again.",
+          "diff": "okay",
+          "blank": "reverra",
+          "alts": [
+            "reverra",
+            "verra"
+          ],
+          "testable": true
+        },
+        {
+          "id": "future-after-quand.12",
+          "fr": "quand il pleut",
+          "en": "whenever it rains (habit)",
+          "note": "The exception: for a habit, quand means 'whenever' and both verbs stay in the present.",
+          "ex": "Quand il pleut, je prends le bus.",
+          "exEn": "When it rains, I take the bus.",
+          "diff": "okay",
+          "blank": "pleut",
+          "alts": [
+            "pleut"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "subjunctive-after-emotion",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Il faut que is not the only trigger: the subjunctive also follows que after verbs of wanting (vouloir, aimer, préférer que), after feelings (être content, triste or désolé que, avoir peur que, c'est dommage que, ça m'étonne que) and after doubt (douter que, ne pas penser que, ne pas croire que): Je veux que tu viennes, 'I want you to come'. This only happens when the two verbs have different subjects; with the same subject French uses an infinitive: Je veux partir, never je veux que je parte. Watch the exceptions: espérer que takes the ordinary indicative (J'espère qu'il viendra), and penser que and croire que take the indicative when they are affirmative (Je pense qu'il a raison) but usually the subjunctive when negative (Je ne pense pas qu'il ait raison).",
+        "examples": [
+          {
+            "fr": "Je veux que tu m'appelles ce soir.",
+            "en": "I want you to call me tonight.",
+            "note": "Two different people (je, tu), so que + subjunctive; English uses 'want you to'."
+          },
+          {
+            "fr": "Elle est triste que ses enfants soient loin.",
+            "en": "She's sad that her children are far away.",
+            "note": "A feeling + que: soient is the subjunctive of être."
+          },
+          {
+            "fr": "Je doute que ce soit vrai.",
+            "en": "I doubt that it's true.",
+            "note": "Doubt triggers the subjunctive: soit, not est."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Je veux partir.",
+            "en": "I want to leave.",
+            "note": "Same subject for both verbs: use the infinitive, not que + subjunctive."
+          },
+          {
+            "fr": "Je pense qu'il a raison.",
+            "en": "I think he's right.",
+            "note": "Affirmative penser que takes the ordinary indicative; only the negative (je ne pense pas qu'il ait raison) takes the subjunctive."
+          },
+          {
+            "fr": "Je veux que tu viens.",
+            "en": "(wrong) I want you to come.",
+            "note": "Viens is the present; after vouloir que it must be the subjunctive viennes."
+          }
+        ],
+        "commonMistake": "English speakers translate 'I want you to come' word for word as je veux toi venir, or keep the present after que (je veux que tu viens); French needs que + subjunctive: je veux que tu viennes."
+      },
+      "probes": [
+        {
+          "id": "subjunctive-after-emotion.p1",
+          "fr": "Je veux que tu ___ (être) à l'heure.",
+          "en": "sois",
+          "ask": "Which form completes the sentence?",
+          "ex": "Je veux que tu sois à l'heure.",
+          "exEn": "I want you to be on time.",
+          "options": [
+            "es",
+            "seras",
+            "étais"
+          ]
+        },
+        {
+          "id": "subjunctive-after-emotion.p2",
+          "fr": "J'espère qu'il ___ (venir) demain.",
+          "en": "viendra",
+          "ask": "Which form completes the sentence?",
+          "ex": "J'espère qu'il viendra demain.",
+          "exEn": "I hope he'll come tomorrow.",
+          "options": [
+            "vienne",
+            "venir",
+            "viens"
+          ]
+        },
+        {
+          "id": "subjunctive-after-emotion.p3",
+          "fr": "Je doute qu'elle ___ (pouvoir) venir.",
+          "en": "puisse",
+          "ask": "Which form completes the sentence?",
+          "ex": "Je doute qu'elle puisse venir.",
+          "exEn": "I doubt she can come.",
+          "options": [
+            "peut",
+            "pouvait",
+            "peux"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "subjunctive-after-emotion.1",
+          "fr": "je veux que tu viennes",
+          "en": "I want you to come",
+          "note": "Vouloir que + subjunctive when the subjects differ; venir gives viennes.",
+          "ex": "Je veux que tu viennes avec moi.",
+          "exEn": "I want you to come with me.",
+          "diff": "easy",
+          "blank": "viennes",
+          "alts": [
+            "viennes"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.2",
+          "fr": "il veut que je fasse",
+          "en": "he wants me to do",
+          "note": "English 'wants me to do' becomes veut que je fasse: faire has the subjunctive stem fass-.",
+          "ex": "Mon père veut que je fasse des études de médecine.",
+          "exEn": "My father wants me to study medicine.",
+          "diff": "okay",
+          "blank": "fasse",
+          "alts": [
+            "fasse"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.3",
+          "fr": "je préfère qu'on aille",
+          "en": "I'd rather we went",
+          "note": "Préférer que also takes the subjunctive; aller gives aille in the singular and on forms.",
+          "ex": "Je préfère qu'on aille au cinéma demain.",
+          "exEn": "I'd rather we went to the cinema tomorrow.",
+          "diff": "okay",
+          "blank": "aille",
+          "alts": [
+            "aille"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.4",
+          "fr": "je suis content que tu sois là",
+          "en": "I'm glad you're here",
+          "note": "Être content que expresses a feeling, so être becomes sois.",
+          "ex": "Je suis vraiment content que tu sois là ce soir.",
+          "exEn": "I'm really glad you're here tonight.",
+          "diff": "easy",
+          "blank": "sois",
+          "alts": [
+            "sois"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.5",
+          "fr": "désolé que tu ne puisses pas venir",
+          "en": "sorry you can't come",
+          "note": "Être désolé que + subjunctive; pouvoir gives puisses. The ne... pas goes around the subjunctive verb.",
+          "ex": "Je suis désolé que tu ne puisses pas venir.",
+          "exEn": "I'm sorry you can't come.",
+          "diff": "okay",
+          "blank": "puisses",
+          "alts": [
+            "puisses"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.6",
+          "fr": "ça m'étonne qu'il ne veuille pas",
+          "en": "I'm surprised he doesn't want to",
+          "note": "Surprise is an emotion, so the subjunctive follows. Vouloir has a new irregular subjunctive to learn: que je veuille, que tu veuilles, qu'il veuille.",
+          "ex": "Ça m'étonne qu'il ne veuille pas venir.",
+          "exEn": "I'm surprised he doesn't want to come.",
+          "diff": "hard",
+          "blank": "veuille",
+          "alts": [
+            "veuille"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.7",
+          "fr": "j'ai peur qu'il pleuve",
+          "en": "I'm afraid it will rain",
+          "note": "Avoir peur que + subjunctive; pleuvoir gives pleuve. English often uses 'will' here, French does not.",
+          "ex": "Prends un parapluie, j'ai peur qu'il pleuve.",
+          "exEn": "Take an umbrella, I'm afraid it'll rain.",
+          "diff": "hard",
+          "blank": "pleuve",
+          "alts": [
+            "pleuve"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.8",
+          "fr": "je doute qu'il sache",
+          "en": "I doubt he knows",
+          "note": "Douter que always takes the subjunctive; savoir gives sache.",
+          "ex": "Je doute qu'il sache la réponse.",
+          "exEn": "I doubt he knows the answer.",
+          "diff": "okay",
+          "blank": "sache",
+          "alts": [
+            "sache",
+            "connaisse"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.9",
+          "fr": "je ne pense pas que ce soit",
+          "en": "I don't think it's",
+          "note": "Negative penser que expresses doubt, so être becomes soit; the affirmative je pense que c'est keeps the indicative.",
+          "ex": "Je ne pense pas que ce soit une bonne idée.",
+          "exEn": "I don't think it's a good idea.",
+          "diff": "okay",
+          "blank": "soit",
+          "alts": [
+            "soit"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.10",
+          "fr": "j'aimerais que tu me dises",
+          "en": "I'd like you to tell me",
+          "note": "Aimer que, often in the conditional j'aimerais que, takes the subjunctive. Dire is regular here: ils disent → que tu dises.",
+          "ex": "J'aimerais que tu me dises la vérité.",
+          "exEn": "I'd like you to tell me the truth.",
+          "diff": "okay",
+          "blank": "dises",
+          "alts": [
+            "dises"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.11",
+          "fr": "c'est dommage que tu partes",
+          "en": "it's a shame you're leaving",
+          "note": "C'est dommage que expresses regret and takes the subjunctive; partir gives partes.",
+          "ex": "C'est dommage que tu partes si tôt.",
+          "exEn": "It's a shame you're leaving so early.",
+          "diff": "okay",
+          "blank": "partes",
+          "alts": [
+            "partes"
+          ],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-after-emotion.12",
+          "fr": "j'espère qu'il viendra",
+          "en": "I hope he'll come",
+          "note": "The big exception: espérer que takes the ordinary indicative, here the future viendra (the present vient is also fine), never the subjunctive vienne.",
+          "ex": "J'espère qu'il viendra à ma fête.",
+          "exEn": "I hope he'll come to my party.",
+          "diff": "hard",
+          "blank": "viendra",
+          "alts": [
+            "viendra",
+            "vient"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "gerund-en-participle",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The gérondif is en + the -ant form of a verb: en marchant, 'while walking'. To make the -ant form, take the nous form of the present, drop -ons and add -ant: nous faisons → faisant, nous finissons → finissant, nous prenons → prenant, nous mangeons → mangeant. Only three verbs break the rule: être → étant, avoir → ayant, savoir → sachant. It never changes for gender or number. It says what else the subject is doing at the same time (while), how something is done (by), the moment something happens (en arrivant, 'on arriving') or a condition (En partant maintenant, on arrivera à l'heure, 'if we leave now'), and it must refer to the subject of the main verb. Tout en stresses that two things happen at once. Unlike English -ing, the -ant form is not used for 'I am eating' or 'I like swimming': French says je mange and j'aime nager.",
+        "examples": [
+          {
+            "fr": "Je lis le journal en buvant mon café.",
+            "en": "I read the paper while drinking my coffee.",
+            "note": "Nous buvons → buvant: two things at the same time."
+          },
+          {
+            "fr": "On apprend une langue en parlant.",
+            "en": "You learn a language by speaking.",
+            "note": "The gérondif tells how: English 'by + -ing'."
+          },
+          {
+            "fr": "Il est tombé en descendant l'escalier.",
+            "en": "He fell while going down the stairs.",
+            "note": "The person who falls is the one going down: same subject."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "J'aime nager.",
+            "en": "I like swimming.",
+            "note": "After aimer, commencer, arrêter and the like, English -ing is an infinitive in French, not a gérondif."
+          },
+          {
+            "fr": "Je suis mangeant.",
+            "en": "(wrong) I am eating.",
+            "note": "French has no -ing tense: say je mange, or je suis en train de manger to stress 'right now'."
+          },
+          {
+            "fr": "Ils sont arrivés en courant.",
+            "en": "They came running.",
+            "note": "English 'came running' becomes 'arrived while running'."
+          }
+        ],
+        "commonMistake": "English speakers use the -ant form wherever English has -ing (je suis mangeant, j'aime nageant); in French it only comes after en, meaning while, by or on doing something."
+      },
+      "probes": [
+        {
+          "id": "gerund-en-participle.p1",
+          "fr": "Elle chante ___ (prendre) sa douche.",
+          "en": "en prenant",
+          "ask": "Which form completes the sentence?",
+          "ex": "Elle chante en prenant sa douche.",
+          "exEn": "She sings while she's in the shower.",
+          "options": [
+            "en prendant",
+            "en prenons",
+            "en prendre"
+          ]
+        },
+        {
+          "id": "gerund-en-participle.p2",
+          "fr": "En partant maintenant, on arrivera à l'heure.",
+          "en": "If we leave now, we'll get there on time.",
+          "ex": "En partant maintenant, on arrivera à l'heure.",
+          "exEn": "If we leave now, we'll get there on time.",
+          "options": [
+            "When we left, we were on time.",
+            "We're leaving now because we're on time.",
+            "Leaving now, we got there late."
+          ]
+        },
+        {
+          "id": "gerund-en-participle.p3",
+          "fr": "Elle a appris l'anglais ___ (vivre) à Londres.",
+          "en": "en vivant",
+          "ask": "Which form completes the sentence?",
+          "ex": "Elle a appris l'anglais en vivant à Londres.",
+          "exEn": "She learned English by living in London.",
+          "options": [
+            "en vivont",
+            "en vivre",
+            "en vit"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "gerund-en-participle.1",
+          "fr": "en marchant",
+          "en": "while walking",
+          "note": "Nous marchons → marchant; the gérondif shows two actions at the same time.",
+          "ex": "Elle écoute de la musique en marchant.",
+          "exEn": "She listens to music as she walks.",
+          "diff": "easy",
+          "blank": "en marchant",
+          "alts": [
+            "en marchant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.2",
+          "fr": "en faisant la cuisine",
+          "en": "while cooking",
+          "note": "Faire: nous faisons → faisant. A special case: the ai of fais- here sounds like the e of 'le', not like è.",
+          "ex": "Je chante toujours en faisant la cuisine.",
+          "exEn": "I always sing while I cook.",
+          "diff": "okay",
+          "blank": "en faisant",
+          "alts": [
+            "en faisant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.3",
+          "fr": "en travaillant",
+          "en": "by working",
+          "note": "Here the gérondif says how: he paid for his studies by means of working.",
+          "ex": "Il a payé ses études en travaillant le soir.",
+          "exEn": "He paid for his studies by working in the evenings.",
+          "diff": "okay",
+          "blank": "en travaillant",
+          "alts": [
+            "en travaillant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.4",
+          "fr": "en prenant le métro",
+          "en": "by taking the metro",
+          "note": "The gérondif gives the means, much like an 'if': by taking the metro, you'll be faster. Nous prenons → prenant.",
+          "ex": "En prenant le métro, tu arriveras plus vite.",
+          "exEn": "By taking the metro, you'll get there faster.",
+          "diff": "okay",
+          "blank": "En prenant",
+          "alts": [
+            "En prenant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.5",
+          "fr": "en sortant du travail",
+          "en": "as I was leaving work",
+          "note": "En sortant: at the moment of leaving. The one leaving is the subject of the main verb (j').",
+          "ex": "J'ai vu Paul en sortant du travail.",
+          "exEn": "I saw Paul as I was leaving work.",
+          "diff": "okay",
+          "blank": "en sortant",
+          "alts": [
+            "en sortant",
+            "en partant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.6",
+          "fr": "en arrivant",
+          "en": "on arriving",
+          "note": "En arrivant marks the moment something happens: 'when I got there'.",
+          "ex": "En arrivant à la maison, j'ai pris une douche.",
+          "exEn": "When I got home, I had a shower.",
+          "diff": "easy",
+          "blank": "En arrivant",
+          "alts": [
+            "En arrivant",
+            "En rentrant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.7",
+          "fr": "en lisant",
+          "en": "while reading",
+          "note": "Lire: nous lisons → lisant.",
+          "ex": "Je me suis endormi en lisant.",
+          "exEn": "I fell asleep while I was reading.",
+          "diff": "easy",
+          "blank": "en lisant",
+          "alts": [
+            "en lisant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.8",
+          "fr": "en attendant",
+          "en": "while waiting / in the meantime",
+          "note": "Very common on its own too: en attendant means 'in the meantime'.",
+          "ex": "Tu peux t'asseoir en attendant.",
+          "exEn": "You can sit down while you wait.",
+          "diff": "easy",
+          "blank": "en attendant",
+          "alts": [
+            "en attendant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.9",
+          "fr": "en étant patient",
+          "en": "by being patient",
+          "note": "Être is irregular: étant, not soyant. It works like any other gérondif.",
+          "ex": "En étant patient, tu y arriveras.",
+          "exEn": "By being patient, you'll get there.",
+          "diff": "hard",
+          "blank": "En étant",
+          "alts": [
+            "En étant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.10",
+          "fr": "tout en regardant",
+          "en": "all the while looking at",
+          "note": "Tout en stresses that the two actions happen at the very same time, often with a hint of contrast: he listened, but not really.",
+          "ex": "Il m'écoutait tout en regardant son téléphone.",
+          "exEn": "He was listening to me, all the while looking at his phone.",
+          "diff": "hard",
+          "blank": "tout en regardant",
+          "alts": [
+            "tout en regardant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.11",
+          "fr": "en grandissant",
+          "en": "as he grows up",
+          "note": "-ir verbs like grandir keep -iss-: nous grandissons → grandissant.",
+          "ex": "En grandissant, il ressemble de plus en plus à son père.",
+          "exEn": "As he grows up, he looks more and more like his father.",
+          "diff": "okay",
+          "blank": "En grandissant",
+          "alts": [
+            "En grandissant"
+          ],
+          "testable": true
+        },
+        {
+          "id": "gerund-en-participle.12",
+          "fr": "en mangeant",
+          "en": "while eating",
+          "note": "Manger keeps the e of nous mangeons: mangeant, so the g stays soft.",
+          "ex": "Ne parle pas en mangeant !",
+          "exEn": "Don't talk while you're eating!",
+          "diff": "okay",
+          "blank": "en mangeant",
+          "alts": [
+            "en mangeant"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "infinitive-complements",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When one verb is followed by another, the second is an infinitive, but the link depends on the first verb and has to be learned with it. Some verbs take the infinitive directly: vouloir, pouvoir, devoir, savoir, aller, aimer, adorer, détester, préférer, espérer (je préfère rester). Some need à: commencer à, apprendre à, aider quelqu'un à, réussir à, hésiter à, continuer à (also continuer de). Many need de: essayer de, oublier de, décider de, arrêter de, refuser de, accepter de, finir de, avoir envie de, avoir besoin de. Verbs of asking and telling take à before the person and de before the action: demander à Marc de venir. De becomes d' before a vowel: j'ai oublié d'appeler. English -ing after verbs like stop or start is also an infinitive in French: arrêter de fumer.",
+        "examples": [
+          {
+            "fr": "Je commence à comprendre.",
+            "en": "I'm starting to understand.",
+            "note": "Commencer takes à before the infinitive."
+          },
+          {
+            "fr": "Il a oublié de m'appeler.",
+            "en": "He forgot to call me.",
+            "note": "Oublier takes de."
+          },
+          {
+            "fr": "Nous voulons partir tôt.",
+            "en": "We want to leave early.",
+            "note": "Vouloir, like pouvoir, aimer and préférer, takes the infinitive with no preposition."
+          },
+          {
+            "fr": "Elle m'a demandé de l'aider.",
+            "en": "She asked me to help her.",
+            "note": "Demander à quelqu'un de faire: here the person is the pronoun m'."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "J'aime de danser.",
+            "en": "(wrong) I like dancing.",
+            "note": "Aimer takes the bare infinitive: j'aime danser."
+          },
+          {
+            "fr": "Il a essayé à ouvrir la porte.",
+            "en": "(wrong) He tried to open the door.",
+            "note": "Essayer takes de: il a essayé d'ouvrir la porte."
+          },
+          {
+            "fr": "Il s'est arrêté pour fumer.",
+            "en": "He stopped to smoke.",
+            "note": "S'arrêter pour + infinitive (reflexive) gives a purpose: he stopped in order to smoke. Arrêter de fumer (not reflexive) means 'stop smoking'; s'arrêter de fumer also exists with the same meaning."
+          }
+        ],
+        "commonMistake": "English speakers translate 'to' as à every time, or add a preposition where there is none, saying j'essaie à dormir or j'aime de lire instead of j'essaie de dormir and j'aime lire."
+      },
+      "probes": [
+        {
+          "id": "infinitive-complements.p1",
+          "fr": "Elle refuse ___ répondre.",
+          "en": "de",
+          "ask": "Which word completes the sentence?",
+          "ex": "Elle refuse de répondre.",
+          "exEn": "She refuses to answer.",
+          "options": [
+            "à",
+            "pour",
+            "par"
+          ]
+        },
+        {
+          "id": "infinitive-complements.p2",
+          "fr": "Il m'a aidé ___ déménager.",
+          "en": "à",
+          "ask": "Which word completes the sentence?",
+          "ex": "Il m'a aidé à déménager.",
+          "exEn": "He helped me move house.",
+          "options": [
+            "de",
+            "en",
+            "par"
+          ]
+        },
+        {
+          "id": "infinitive-complements.p3",
+          "fr": "J'ai arrêté de fumer.",
+          "en": "I stopped smoking.",
+          "ex": "J'ai arrêté de fumer il y a deux ans.",
+          "exEn": "I stopped smoking two years ago.",
+          "options": [
+            "I stopped to smoke.",
+            "I started smoking.",
+            "I tried to smoke."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "infinitive-complements.1",
+          "fr": "commencer à",
+          "en": "to start to / begin",
+          "note": "Commencer takes à before an infinitive.",
+          "ex": "Il commence à pleuvoir.",
+          "exEn": "It's starting to rain.",
+          "diff": "easy",
+          "blank": "commence à",
+          "alts": [
+            "commence à",
+            "se met à"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.2",
+          "fr": "apprendre à",
+          "en": "to learn (how) to",
+          "note": "Apprendre takes à: apprendre à nager, apprendre à conduire.",
+          "ex": "Mon fils apprend à nager.",
+          "exEn": "My son is learning to swim.",
+          "diff": "easy",
+          "blank": "apprend à",
+          "alts": [
+            "apprend à"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.3",
+          "fr": "aider quelqu'un à",
+          "en": "to help someone do something",
+          "note": "Aider takes the person directly, then à before the action.",
+          "ex": "Tu peux m'aider à porter ce sac ?",
+          "exEn": "Can you help me carry this bag?",
+          "diff": "okay",
+          "blank": "m'aider à",
+          "alts": [
+            "m'aider à"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.4",
+          "fr": "réussir à",
+          "en": "to manage to / succeed in",
+          "note": "Réussir à means you finally did something hard; English often says 'managed to'.",
+          "ex": "Elle a réussi à trouver un appartement.",
+          "exEn": "She managed to find a flat.",
+          "diff": "okay",
+          "blank": "réussi à",
+          "alts": [
+            "réussi à",
+            "pu"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.5",
+          "fr": "n'hésitez pas à",
+          "en": "feel free to / don't hesitate to",
+          "note": "A very common polite formula; hésiter takes à.",
+          "ex": "N'hésitez pas à m'appeler.",
+          "exEn": "Feel free to call me.",
+          "diff": "okay",
+          "blank": "N'hésitez pas à",
+          "alts": [
+            "N'hésitez pas à",
+            "N'hésite pas à"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.6",
+          "fr": "essayer de",
+          "en": "to try to",
+          "note": "Essayer takes de, never à. Both spellings essaie and essaye are correct.",
+          "ex": "Elle essaie de dormir un peu.",
+          "exEn": "She's trying to get a bit of sleep.",
+          "diff": "easy",
+          "blank": "essaie de",
+          "alts": [
+            "essaie de",
+            "essaye de"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.7",
+          "fr": "oublier de",
+          "en": "to forget to",
+          "note": "Oublier takes de: j'ai oublié de..., and d' before a vowel.",
+          "ex": "J'ai oublié de fermer la porte.",
+          "exEn": "I forgot to close the door.",
+          "diff": "easy",
+          "blank": "oublié de",
+          "alts": [
+            "oublié de"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.8",
+          "fr": "décider de",
+          "en": "to decide to",
+          "note": "Décider takes de before the infinitive.",
+          "ex": "Nous avons décidé de vendre la maison.",
+          "exEn": "We've decided to sell the house.",
+          "diff": "okay",
+          "blank": "décidé de",
+          "alts": [
+            "décidé de"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.9",
+          "fr": "arrêter de",
+          "en": "to stop (doing)",
+          "note": "English 'stop working' has -ing, but French uses de + infinitive: arrêter de travailler.",
+          "ex": "Mon père a arrêté de travailler l'an dernier.",
+          "exEn": "My dad stopped working last year.",
+          "diff": "okay",
+          "blank": "arrêté de",
+          "alts": [
+            "arrêté de",
+            "cessé de"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.10",
+          "fr": "accepter de",
+          "en": "to agree to",
+          "note": "Accepter takes de before an infinitive; English says 'agree to'.",
+          "ex": "Il a accepté de nous aider.",
+          "exEn": "He agreed to help us.",
+          "diff": "okay",
+          "blank": "accepté de",
+          "alts": [
+            "accepté de"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.11",
+          "fr": "demander à quelqu'un de",
+          "en": "to ask someone to",
+          "note": "À before the person, de before the action: demander à mon voisin de baisser la musique.",
+          "ex": "J'ai demandé à mon voisin de baisser la musique.",
+          "exEn": "I asked my neighbour to turn the music down.",
+          "diff": "hard",
+          "blank": "à mon voisin de",
+          "alts": [
+            "à mon voisin de"
+          ],
+          "testable": true
+        },
+        {
+          "id": "infinitive-complements.12",
+          "fr": "je préfère rester",
+          "en": "I'd rather stay",
+          "note": "Préférer, like aimer and vouloir, takes the infinitive with no preposition: never je préfère de rester.",
+          "ex": "Ce soir, je préfère rester à la maison.",
+          "exEn": "Tonight I'd rather stay at home.",
+          "diff": "okay",
+          "blank": "préfère rester",
+          "alts": [
+            "préfère rester",
+            "préférerais rester",
+            "aime mieux rester",
+            "aimerais mieux rester"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

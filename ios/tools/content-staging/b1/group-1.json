@@ -1,0 +1,1039 @@
+{
+  "version": 2,
+  "skills": [
+    {
+      "id": "en-y-pronouns",
+      "category": "grammar",
+      "teaching": {
+        "rule": "En replaces de + a thing: a noun after du, de la, des or de (Du pain ? J'en veux), a quantity (the number or amount stays after the verb: J'en ai deux, j'en veux un peu), and the object of verbs built with de (parler de, avoir besoin de, être sûr de). Y replaces à + a thing (penser à, répondre à, s'habituer à) and a place introduced by à, en, chez, dans or sur (J'y vais). Like other object pronouns they go before the conjugated verb, before avoir or être in the passé composé (je n'y suis jamais allé), and before the infinitive when there are two verbs (je vais en acheter). Exceptions: for a person, most verbs with à use lui or leur (je lui réponds), but penser à and verbs with de keep à or de + the stressed pronoun (je pense à elle, je parle de lui); and y is dropped before the future and conditional of aller: j'irai, not j'y irai.",
+        "examples": [
+          {
+            "fr": "Des croissants ? J'en prends trois, s'il vous plaît.",
+            "en": "Croissants? I'll take three, please.",
+            "note": "En replaces des croissants; the number stays at the end of the sentence."
+          },
+          {
+            "fr": "Ton travail ? Non, je n'en parle jamais.",
+            "en": "Your job? No, I never talk about it.",
+            "note": "Parler de takes de, so 'about it' is en; ne goes before en, jamais after the verb."
+          },
+          {
+            "fr": "Tu vas à Lyon ce week-end ? Oui, j'y vais samedi.",
+            "en": "Are you going to Lyon this weekend? Yes, I'm going on Saturday.",
+            "note": "Y replaces à Lyon; French needs it where English can just stop after 'going'."
+          },
+          {
+            "fr": "Son message ? Oui, j'y ai répondu hier.",
+            "en": "Her message? Yes, I answered it yesterday.",
+            "note": "Répondre à + a thing gives y, placed before the helper verb ai."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "J'ai deux.",
+            "en": "(wrong) I have two.",
+            "note": "With a number and no noun, French needs en: J'en ai deux."
+          },
+          {
+            "fr": "Je pense à elle.",
+            "en": "I'm thinking about her.",
+            "note": "For a person, keep à + elle/lui; j'y pense means 'I'm thinking about it' (a thing)."
+          },
+          {
+            "fr": "J'irai demain.",
+            "en": "I'll go (there) tomorrow.",
+            "note": "Y disappears before irai, irais and the other future and conditional forms of aller: not 'j'y irai'."
+          }
+        ],
+        "commonMistake": "English speakers leave the pronoun out ('j'ai deux', 'oui, je vais') or use le for 'it' after verbs built with de or à ('je l'ai besoin', 'je le réponds'); de + a thing becomes en, à + a thing or a place becomes y."
+      },
+      "probes": [
+        {
+          "id": "en-y-pronouns.p1",
+          "fr": "Tu vas à la piscine ? Oui, j'___ vais demain.",
+          "en": "y",
+          "ask": "Which pronoun completes the sentence?",
+          "ex": "Tu vas à la piscine ? Oui, j'y vais demain.",
+          "exEn": "Are you going to the pool? Yes, I'm going tomorrow.",
+          "options": [
+            "en",
+            "le",
+            "lui"
+          ]
+        },
+        {
+          "id": "en-y-pronouns.p2",
+          "fr": "Des pommes ? J'___ ai acheté un kilo.",
+          "en": "en",
+          "ask": "Which pronoun completes the sentence?",
+          "ex": "Des pommes ? J'en ai acheté un kilo.",
+          "exEn": "Apples? I bought a kilo.",
+          "options": [
+            "y",
+            "les",
+            "le"
+          ]
+        },
+        {
+          "id": "en-y-pronouns.p3",
+          "fr": "Je m'en souviens.",
+          "en": "I remember it.",
+          "ex": "Ce petit restaurant à Rome ? Oui, je m'en souviens très bien.",
+          "exEn": "That little restaurant in Rome? Yes, I remember it very well.",
+          "options": [
+            "I don't remember it.",
+            "I'm thinking about it.",
+            "I'm taking care of it."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "en-y-pronouns.1",
+          "fr": "j'en ai deux",
+          "en": "I have two (of them)",
+          "note": "With a number and no noun, en stands for the noun and the number stays after the verb.",
+          "ex": "Des enfants ? Oui, j'en ai deux.",
+          "exEn": "Children? Yes, I have two.",
+          "diff": "easy",
+          "blank": "j'en",
+          "alts": [
+            "j'en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.2",
+          "fr": "je n'en veux pas",
+          "en": "I don't want any",
+          "note": "En replaces du café; in the negative, ne goes before en and pas after the verb.",
+          "ex": "Du café ? Non merci, je n'en veux pas.",
+          "exEn": "Coffee? No thanks, I don't want any.",
+          "diff": "okay",
+          "blank": "n'en",
+          "alts": [
+            "n'en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.3",
+          "fr": "je vais en acheter",
+          "en": "I'm going to buy some",
+          "note": "With two verbs, en goes before the infinitive, not before vais.",
+          "ex": "Il n'y a plus de lait, je vais en acheter.",
+          "exEn": "There's no more milk, I'm going to buy some.",
+          "diff": "okay",
+          "blank": "en",
+          "alts": [
+            "en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.4",
+          "fr": "j'en ai besoin",
+          "en": "I need it",
+          "note": "Avoir besoin de takes de, so 'it' is en, never le.",
+          "ex": "Ne prends pas mon ordinateur, j'en ai besoin.",
+          "exEn": "Don't take my computer, I need it.",
+          "diff": "okay",
+          "blank": "j'en",
+          "alts": [
+            "j'en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.5",
+          "fr": "on en parle",
+          "en": "we'll talk about it",
+          "note": "Parler de + a thing becomes en parler: 'about it' is one small word before the verb.",
+          "ex": "Ce problème ? On en parle demain, d'accord ?",
+          "exEn": "This problem? We'll talk about it tomorrow, OK?",
+          "diff": "okay",
+          "blank": "en",
+          "alts": [
+            "en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.6",
+          "fr": "il en reste",
+          "en": "there's some left",
+          "note": "Il reste du pain becomes il en reste: en replaces du pain.",
+          "ex": "Il reste du pain ? Oui, il en reste un peu.",
+          "exEn": "Is there any bread left? Yes, there's a little left.",
+          "diff": "okay",
+          "blank": "en",
+          "alts": [
+            "en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.7",
+          "fr": "j'y vais",
+          "en": "I'm going (there)",
+          "note": "Y replaces a place with à, en, chez or dans; je becomes j' before it.",
+          "ex": "Le marché ferme à midi, j'y vais maintenant.",
+          "exEn": "The market closes at noon, I'm going there now.",
+          "diff": "easy",
+          "blank": "j'y",
+          "alts": [
+            "j'y"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.8",
+          "fr": "on y va",
+          "en": "let's go",
+          "note": "A very common everyday way to say 'let's go' or 'shall we go?'; y stands for wherever you are heading.",
+          "ex": "Tout le monde est prêt ? On y va !",
+          "exEn": "Is everyone ready? Let's go!",
+          "diff": "easy",
+          "blank": "y",
+          "alts": [
+            "y",
+            "s'en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.9",
+          "fr": "j'y pense",
+          "en": "I think about it",
+          "note": "Penser à + a thing becomes y penser; for a person you say je pense à lui or à elle.",
+          "ex": "Ton projet de voyage ? J'y pense souvent.",
+          "exEn": "Your travel plan? I think about it often.",
+          "diff": "okay",
+          "blank": "J'y",
+          "alts": [
+            "J'y",
+            "j'y"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.10",
+          "fr": "je n'y suis jamais allé",
+          "en": "I've never been there",
+          "note": "In the passé composé y goes before the helper verb; ne goes before y.",
+          "ex": "Le Japon ? Je n'y suis jamais allé.",
+          "exEn": "Japan? I've never been there.",
+          "diff": "hard",
+          "blank": "n'y",
+          "alts": [
+            "n'y"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.11",
+          "fr": "je m'y habitue",
+          "en": "I'm getting used to it",
+          "note": "S'habituer à + a thing gives s'y habituer: the reflexive pronoun comes first, then y.",
+          "ex": "La vie à Paris ? Je m'y habitue petit à petit.",
+          "exEn": "Life in Paris? I'm getting used to it little by little.",
+          "diff": "hard",
+          "blank": "m'y",
+          "alts": [
+            "m'y"
+          ],
+          "testable": true
+        },
+        {
+          "id": "en-y-pronouns.12",
+          "fr": "j'en suis sûr",
+          "en": "I'm sure of it",
+          "note": "Être sûr de takes de, so 'of it' is en, placed before suis.",
+          "ex": "Il va pleuvoir demain, j'en suis sûr.",
+          "exEn": "It's going to rain tomorrow, I'm sure of it.",
+          "diff": "okay",
+          "blank": "j'en",
+          "alts": [
+            "j'en"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "pronoun-order",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When two object pronouns go before the verb they always follow the same order: me, te, se, nous, vous first; then le, la, les; then lui, leur; then y; then en. So 'I give it to him' is je le lui donne, but 'he gives it to me' is il me le donne. Lui and leur never combine with me, te, nous or vous, and en always comes last (il y en a, je lui en parle). The whole group stays together before the conjugated verb: before avoir or être in the passé composé (je le lui ai dit), between ne and the verb in the negative (je ne le lui ai pas dit), and before the infinitive when there are two verbs (je vais vous la montrer). Me, te, le and la become m', t', l' before a vowel.",
+        "examples": [
+          {
+            "fr": "Je le lui donne.",
+            "en": "I give it to him.",
+            "note": "Le (it) comes before lui (to him), the opposite of the English order."
+          },
+          {
+            "fr": "Il me l'a prêté.",
+            "en": "He lent it to me.",
+            "note": "Me comes before le, which shrinks to l' before a."
+          },
+          {
+            "fr": "Je ne le leur ai pas dit.",
+            "en": "I didn't tell them.",
+            "note": "Ne goes in front of the whole group, pas after the helper verb."
+          },
+          {
+            "fr": "Il y en a trois.",
+            "en": "There are three (of them).",
+            "note": "Y before en: this is why il y a becomes il y en a."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Je lui le donne.",
+            "en": "(wrong) I give it to him.",
+            "note": "Le, la and les come before lui and leur: je le lui donne."
+          },
+          {
+            "fr": "Il me le donne.",
+            "en": "He gives it to me.",
+            "note": "With me, te, nous or vous the person comes first; with lui and leur it comes second."
+          },
+          {
+            "fr": "Il en y a.",
+            "en": "(wrong) There are some.",
+            "note": "Y always comes before en: il y en a."
+          }
+        ],
+        "commonMistake": "English speakers follow English order or always put the person first ('je lui le donne'); learn the fixed chain me/te/se/nous/vous, then le/la/les, then lui/leur, then y, then en, so it is je le lui donne but il me le donne."
+      },
+      "probes": [
+        {
+          "id": "pronoun-order.p1",
+          "fr": "Le dossier ? Je ___ ai envoyé hier. (le dossier, à Marc)",
+          "en": "le lui",
+          "ask": "Which pronouns complete the sentence?",
+          "ex": "Le dossier ? Je le lui ai envoyé hier.",
+          "exEn": "The file? I sent it to him yesterday.",
+          "options": [
+            "lui le",
+            "le leur",
+            "la lui"
+          ]
+        },
+        {
+          "id": "pronoun-order.p2",
+          "fr": "Elle me l'a donné.",
+          "en": "She gave it to me.",
+          "ex": "Ce collier ? Ma grand-mère me l'a donné.",
+          "exEn": "This necklace? My grandmother gave it to me.",
+          "options": [
+            "I gave it to her.",
+            "She gave it to him.",
+            "She gave them to me."
+          ]
+        },
+        {
+          "id": "pronoun-order.p3",
+          "fr": "Les enfants voulaient des bonbons, alors je ___ ai donné.",
+          "en": "leur en",
+          "ask": "Which pronouns complete the sentence?",
+          "ex": "Les enfants voulaient des bonbons, alors je leur en ai donné.",
+          "exEn": "The children wanted sweets, so I gave them some.",
+          "options": [
+            "en leur",
+            "leur les",
+            "lui en"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "pronoun-order.1",
+          "fr": "je le lui rends",
+          "en": "I give it back to him / her",
+          "note": "Le (it) comes before lui (to him or to her).",
+          "ex": "Ce livre est à Paul ? Je le lui rends demain.",
+          "exEn": "This book is Paul's? I'll give it back to him tomorrow.",
+          "diff": "easy",
+          "blank": "le lui",
+          "alts": [
+            "le lui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.2",
+          "fr": "je la leur montre",
+          "en": "I show it to them",
+          "note": "La before leur: the 'it' pronoun always comes before lui or leur.",
+          "ex": "La photo ? Je la leur montre ce soir.",
+          "exEn": "The photo? I'll show it to them tonight.",
+          "diff": "okay",
+          "blank": "la leur",
+          "alts": [
+            "la leur"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.3",
+          "fr": "tu me le prêtes ?",
+          "en": "will you lend it to me?",
+          "note": "Me comes before le: with me, te, nous and vous the person comes first.",
+          "ex": "Ton vélo est super, tu me le prêtes ce week-end ?",
+          "exEn": "Your bike is great, will you lend it to me this weekend?",
+          "diff": "okay",
+          "blank": "me le",
+          "alts": [
+            "me le"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.4",
+          "fr": "je te les envoie",
+          "en": "I'll send them to you",
+          "note": "Te before les, the same order as me le.",
+          "ex": "Les photos de la fête ? Je te les envoie tout à l'heure.",
+          "exEn": "The party photos? I'll send them to you in a bit.",
+          "diff": "okay",
+          "blank": "te les",
+          "alts": [
+            "te les"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.5",
+          "fr": "je vous les apporte",
+          "en": "I'll bring them to you (formal)",
+          "note": "Vous before les; this is what a waiter says.",
+          "ex": "Vos cafés ? Je vous les apporte tout de suite.",
+          "exEn": "Your coffees? I'll bring them to you right away.",
+          "diff": "okay",
+          "blank": "vous les",
+          "alts": [
+            "vous les"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.6",
+          "fr": "je te le donne",
+          "en": "I'll give it to you",
+          "note": "Te comes before le: with me, te, nous or vous the person comes first.",
+          "ex": "Tu aimes ce livre ? Je te le donne, je l'ai déjà lu.",
+          "exEn": "You like this book? I'll give it to you, I've already read it.",
+          "diff": "okay",
+          "blank": "te le",
+          "alts": [
+            "te le"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.7",
+          "fr": "je lui en donne",
+          "en": "I give him / her some",
+          "note": "Lui before en: en always comes last.",
+          "ex": "Ton frère veut du gâteau ? D'accord, je lui en donne.",
+          "exEn": "Your brother wants some cake? OK, I'll give him some.",
+          "diff": "okay",
+          "blank": "lui en",
+          "alts": [
+            "lui en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.8",
+          "fr": "je leur en ai parlé",
+          "en": "I talked to them about it",
+          "note": "Leur (to them) then en (about it), both before the helper verb ai.",
+          "ex": "Mes parents connaissent ton projet, je leur en ai parlé.",
+          "exEn": "My parents know about your plan, I talked to them about it.",
+          "diff": "hard",
+          "blank": "leur en",
+          "alts": [
+            "leur en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.9",
+          "fr": "il y en a",
+          "en": "there is one / there are some",
+          "note": "Y before en: il y a + en gives il y en a, never il en y a.",
+          "ex": "Une pharmacie ? Il y en a une au coin de la rue.",
+          "exEn": "A pharmacy? There's one on the corner.",
+          "diff": "okay",
+          "blank": "y en",
+          "alts": [
+            "y en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.10",
+          "fr": "je ne le lui ai pas montré",
+          "en": "I haven't shown it to him / her",
+          "note": "Ne goes before the whole pronoun group, pas after the helper verb.",
+          "ex": "Ton dessin pour Mamie ? Je ne le lui ai pas encore montré.",
+          "exEn": "Your drawing for Grandma? I haven't shown it to her yet.",
+          "diff": "hard",
+          "blank": "le lui",
+          "alts": [
+            "le lui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.11",
+          "fr": "je vais vous la montrer",
+          "en": "I'll show it to you (formal)",
+          "note": "With two verbs the group goes before the infinitive: vous then la.",
+          "ex": "Vous cherchez la gare ? Je vais vous la montrer sur le plan.",
+          "exEn": "Are you looking for the station? I'll show it to you on the map.",
+          "diff": "hard",
+          "blank": "vous la",
+          "alts": [
+            "vous la"
+          ],
+          "testable": true
+        },
+        {
+          "id": "pronoun-order.12",
+          "fr": "je m'en occupe",
+          "en": "I'll take care of it",
+          "note": "S'occuper de gives en; the reflexive me comes first and shrinks to m'.",
+          "ex": "Ne t'inquiète pas pour les billets, je m'en occupe.",
+          "exEn": "Don't worry about the tickets, I'll take care of it.",
+          "diff": "easy",
+          "blank": "m'en",
+          "alts": [
+            "m'en"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "imperative-with-pronouns",
+      "category": "grammar",
+      "teaching": {
+        "rule": "In a positive command the object pronouns move after the verb and are joined to it with hyphens: Prends-le ! Donne-lui ton numéro. Me and te become moi and toi at the end (Dis-moi, Lève-toi), but m' and t' before en (Donnez-m'en deux). With two pronouns, le, la, les come first, then moi, toi, lui, nous, vous, leur, then y, then en: Donne-le-moi, Montre-les-lui. Before y and en, -er verbs and aller get their s back: Vas-y ! Manges-en ! In a negative command everything returns to the normal order before the verb: Ne le dis pas, Ne me le donne pas, Ne te lève pas.",
+        "examples": [
+          {
+            "fr": "Donne-le-moi !",
+            "en": "Give it to me!",
+            "note": "Positive command: pronouns after the verb with hyphens, le before moi."
+          },
+          {
+            "fr": "Ne me le donne pas !",
+            "en": "Don't give it to me!",
+            "note": "Negative command: the pronouns go back before the verb, and moi is me again."
+          },
+          {
+            "fr": "Assieds-toi, s'il te plaît.",
+            "en": "Sit down, please.",
+            "note": "Te becomes toi at the end of a positive command."
+          },
+          {
+            "fr": "Prends-en deux !",
+            "en": "Take two!",
+            "note": "En after the verb; the number stays at the end."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Me le donne !",
+            "en": "(wrong) Give it to me!",
+            "note": "In a positive command the pronouns follow the verb: Donne-le-moi !"
+          },
+          {
+            "fr": "Ne donne-le-moi pas !",
+            "en": "(wrong) Don't give it to me!",
+            "note": "In the negative the pronouns go back in front of the verb: Ne me le donne pas !"
+          },
+          {
+            "fr": "Va au marché !",
+            "en": "Go to the market!",
+            "note": "No s on va here, but before y it comes back: Vas-y !"
+          }
+        ],
+        "commonMistake": "English speakers keep the pronouns before the verb in positive commands ('me le donne'), or keep them after the verb in negative ones ('ne donne-le-moi pas'); positive means after with hyphens and moi/toi, negative means before as usual."
+      },
+      "probes": [
+        {
+          "id": "imperative-with-pronouns.p1",
+          "fr": "Tes photos de vacances ? Montre-___ !",
+          "en": "les-moi",
+          "ask": "Which form completes the sentence?",
+          "ex": "Tes photos de vacances ? Montre-les-moi !",
+          "exEn": "Your holiday photos? Show them to me!",
+          "options": [
+            "moi-les",
+            "me-les",
+            "les-me"
+          ]
+        },
+        {
+          "id": "imperative-with-pronouns.p2",
+          "fr": "Ne me le dis pas.",
+          "en": "Don't tell me.",
+          "ex": "Ne me le dis pas, je préfère avoir la surprise.",
+          "exEn": "Don't tell me, I'd rather have the surprise.",
+          "options": [
+            "Tell me.",
+            "Don't tell him.",
+            "You don't tell me."
+          ]
+        },
+        {
+          "id": "imperative-with-pronouns.p3",
+          "fr": "Les clés ? Ne ___ donne pas !",
+          "en": "les lui",
+          "ask": "Which pronouns complete the sentence?",
+          "ex": "Les clés ? Ne les lui donne pas !",
+          "exEn": "The keys? Don't give them to him!",
+          "options": [
+            "lui les",
+            "les-lui",
+            "leur les"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "imperative-with-pronouns.1",
+          "fr": "donne-le-moi",
+          "en": "give it to me",
+          "note": "Positive command: le first, then moi, all joined with hyphens.",
+          "ex": "Le journal ? Donne-le-moi quand tu as fini.",
+          "exEn": "The newspaper? Give it to me when you've finished.",
+          "diff": "okay",
+          "blank": "le-moi",
+          "alts": [
+            "le-moi"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.2",
+          "fr": "dis-moi",
+          "en": "tell me",
+          "note": "After the verb, me becomes moi.",
+          "ex": "Dis-moi la vérité, s'il te plaît.",
+          "exEn": "Tell me the truth, please.",
+          "diff": "easy",
+          "blank": "moi",
+          "alts": [
+            "moi"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.3",
+          "fr": "lève-toi",
+          "en": "get up",
+          "note": "After the verb, te becomes toi; se lever is reflexive.",
+          "ex": "Lève-toi, il est déjà huit heures !",
+          "exEn": "Get up, it's already eight o'clock!",
+          "diff": "easy",
+          "blank": "toi",
+          "alts": [
+            "toi"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.4",
+          "fr": "ne te lève pas",
+          "en": "don't get up",
+          "note": "In the negative the pronoun goes back before the verb and stays te.",
+          "ex": "Ne te lève pas, je vais ouvrir la porte.",
+          "exEn": "Don't get up, I'll open the door.",
+          "diff": "okay",
+          "blank": "te",
+          "alts": [
+            "te"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.5",
+          "fr": "prends-en",
+          "en": "have some",
+          "note": "En follows a positive command; it replaces du gâteau.",
+          "ex": "Il reste du gâteau, prends-en !",
+          "exEn": "There's some cake left, have some!",
+          "diff": "okay",
+          "blank": "en",
+          "alts": [
+            "en"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.6",
+          "fr": "vas-y",
+          "en": "go ahead",
+          "note": "Va gets its s back before y so the two words link: vas-y.",
+          "ex": "Tu veux essayer ? Vas-y !",
+          "exEn": "Do you want to try? Go ahead!",
+          "diff": "okay",
+          "blank": "Vas",
+          "alts": [
+            "Vas",
+            "vas"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.7",
+          "fr": "ne le dis à personne",
+          "en": "don't tell anyone",
+          "note": "Negative command: le goes back before the verb.",
+          "ex": "C'est un secret, ne le dis à personne !",
+          "exEn": "It's a secret, don't tell anyone!",
+          "diff": "okay",
+          "blank": "le",
+          "alts": [
+            "le"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.8",
+          "fr": "rends-la-moi",
+          "en": "give it back to me",
+          "note": "La comes before moi, all joined with hyphens; rendre means 'give back'.",
+          "ex": "Tu as encore ma veste ? Rends-la-moi demain, s'il te plaît.",
+          "exEn": "Have you still got my jacket? Give it back to me tomorrow, please.",
+          "diff": "okay",
+          "blank": "la-moi",
+          "alts": [
+            "la-moi"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.9",
+          "fr": "donne-lui",
+          "en": "give him / her",
+          "note": "Lui follows the verb with a hyphen and does not change form.",
+          "ex": "Ton frère attend, donne-lui les clés.",
+          "exEn": "Your brother is waiting, give him the keys.",
+          "diff": "easy",
+          "blank": "lui",
+          "alts": [
+            "lui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.10",
+          "fr": "ne leur dis rien",
+          "en": "don't tell them anything",
+          "note": "Negative command: leur goes back before the verb; rien replaces pas.",
+          "ex": "C'est une surprise pour tes parents, ne leur dis rien !",
+          "exEn": "It's a surprise for your parents, don't tell them anything!",
+          "diff": "okay",
+          "blank": "leur",
+          "alts": [
+            "leur"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.11",
+          "fr": "dites-le-lui",
+          "en": "tell him / her so (formal)",
+          "note": "Le before lui after a vous command, with two hyphens.",
+          "ex": "Si vous n'êtes pas d'accord, dites-le-lui directement.",
+          "exEn": "If you don't agree, tell him so directly.",
+          "diff": "hard",
+          "blank": "le-lui",
+          "alts": [
+            "le-lui"
+          ],
+          "testable": true
+        },
+        {
+          "id": "imperative-with-pronouns.12",
+          "fr": "donnez-m'en un kilo",
+          "en": "give me a kilo (of them)",
+          "note": "Before en, moi becomes m' and the hyphen stays: donnez-m'en.",
+          "ex": "Elles sont belles, ces tomates ! Donnez-m'en un kilo, s'il vous plaît.",
+          "exEn": "These tomatoes look lovely! Give me a kilo, please.",
+          "diff": "hard",
+          "blank": "m'en",
+          "alts": [
+            "m'en"
+          ],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "reversed-verbs-manquer-plaire",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A few French verbs are built the other way round from English. With manquer à, the person or thing you miss is the subject and the person who misses is the indirect object: Tu me manques means 'I miss you', and the verb agrees with what is missed (Mes amis me manquent). Plaire à works the same way: Ce film me plaît means 'I like this film', ces chaussures me plaisent, and its past participle is plu (ça m'a plu). The same pattern gives il me reste dix euros (I have ten euros left), ça vous convient ? (does that suit you?) and cette robe te va bien (this dress suits you). Careful: with a direct object, manquer keeps the English order and means to miss a train or an event: J'ai manqué le bus.",
+        "examples": [
+          {
+            "fr": "Tu me manques.",
+            "en": "I miss you.",
+            "note": "Literally 'you are missing to me': tu is the subject, me is the one who misses."
+          },
+          {
+            "fr": "Mes amis me manquent.",
+            "en": "I miss my friends.",
+            "note": "The verb agrees with mes amis, so it is plural: manquent."
+          },
+          {
+            "fr": "Ce quartier me plaît beaucoup.",
+            "en": "I really like this neighbourhood.",
+            "note": "The thing liked is the subject; the person who likes it is me."
+          },
+          {
+            "fr": "Il me reste cinq minutes.",
+            "en": "I have five minutes left.",
+            "note": "Il reste + me: 'there remain to me five minutes'."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Je te manque.",
+            "en": "You miss me.",
+            "note": "Swap the pronouns and the meaning swaps: here 'I' am the one being missed."
+          },
+          {
+            "fr": "J'ai manqué le bus.",
+            "en": "I missed the bus.",
+            "note": "With a direct object (no à) manquer means 'fail to catch', in the same order as English."
+          },
+          {
+            "fr": "Je manque mes amis.",
+            "en": "(wrong) I miss my friends.",
+            "note": "To miss a person you love, say Mes amis me manquent."
+          }
+        ],
+        "commonMistake": "English speakers copy the English order and say 'je te manque' for 'I miss you' or 'je manque mes amis'; in French the person or thing missed or liked is the subject, so 'I miss you' is tu me manques."
+      },
+      "probes": [
+        {
+          "id": "reversed-verbs-manquer-plaire.p1",
+          "fr": "Tu lui manques.",
+          "en": "He misses you.",
+          "ex": "Appelle ton grand-père, tu lui manques.",
+          "exEn": "Call your grandfather, he misses you.",
+          "options": [
+            "You miss him.",
+            "He doesn't miss you.",
+            "You need him."
+          ]
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.p2",
+          "fr": "Je suis loin de chez moi et mes parents me ___. (manquer)",
+          "en": "manquent",
+          "ask": "Which form of manquer completes the sentence?",
+          "ex": "Je suis loin de chez moi et mes parents me manquent.",
+          "exEn": "I'm far from home and I miss my parents.",
+          "options": [
+            "manque",
+            "manques",
+            "manquons"
+          ]
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.p3",
+          "fr": "Ce livre ne m'a pas plu.",
+          "en": "I didn't like this book.",
+          "ex": "Ce livre ne m'a pas plu, il était trop long.",
+          "exEn": "I didn't like this book, it was too long.",
+          "options": [
+            "This book didn't like me.",
+            "I didn't read this book.",
+            "I liked this book."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "reversed-verbs-manquer-plaire.1",
+          "fr": "tu me manques",
+          "en": "I miss you (to a friend)",
+          "note": "Tu is the subject and me is the person who misses, so the verb ends in -es to match tu.",
+          "ex": "Reviens vite, tu me manques beaucoup.",
+          "exEn": "Come back soon, I miss you a lot.",
+          "diff": "easy",
+          "blank": "me manques",
+          "alts": [
+            "me manques"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.2",
+          "fr": "ma famille me manque",
+          "en": "I miss my family",
+          "note": "Ma famille is the subject, so the verb is singular: manque.",
+          "ex": "J'aime vivre à Londres, mais ma famille me manque.",
+          "exEn": "I love living in London, but I miss my family.",
+          "diff": "easy",
+          "blank": "me manque",
+          "alts": [
+            "me manque"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.3",
+          "fr": "mes amis me manquent",
+          "en": "I miss my friends",
+          "note": "The verb agrees with the people missed: mes amis, so manquent.",
+          "ex": "Depuis que j'ai déménagé, mes amis me manquent.",
+          "exEn": "Since I moved, I miss my friends.",
+          "diff": "okay",
+          "blank": "manquent",
+          "alts": [
+            "manquent"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.4",
+          "fr": "Paris lui manque",
+          "en": "he / she misses Paris",
+          "note": "Lui is the person who misses (him or her); Paris is the subject.",
+          "ex": "Elle habite à New York, mais Paris lui manque.",
+          "exEn": "She lives in New York, but she misses Paris.",
+          "diff": "okay",
+          "blank": "lui manque",
+          "alts": [
+            "lui manque"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.5",
+          "fr": "vous nous manquez",
+          "en": "we miss you (several people or formal)",
+          "note": "Vous is the subject, so manquez; nous is the ones who miss.",
+          "ex": "Venez nous voir bientôt, vous nous manquez !",
+          "exEn": "Come and see us soon, we miss you!",
+          "diff": "hard",
+          "blank": "nous manquez",
+          "alts": [
+            "nous manquez"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.6",
+          "fr": "ça me plaît",
+          "en": "I like it",
+          "note": "Plaire à: ça (it) is the subject, me is the person who likes it.",
+          "ex": "Ce nouveau travail ? Oui, ça me plaît beaucoup.",
+          "exEn": "This new job? Yes, I like it a lot.",
+          "diff": "easy",
+          "blank": "me plaît",
+          "alts": [
+            "me plaît",
+            "me plait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.7",
+          "fr": "ces chaussures me plaisent",
+          "en": "I like these shoes",
+          "note": "The verb agrees with the plural thing liked: plaisent.",
+          "ex": "Ces chaussures me plaisent, mais elles sont trop chères.",
+          "exEn": "I like these shoes, but they're too expensive.",
+          "diff": "okay",
+          "blank": "plaisent",
+          "alts": [
+            "plaisent"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.8",
+          "fr": "ça m'a plu",
+          "en": "I enjoyed it",
+          "note": "The past participle of plaire is plu.",
+          "ex": "Merci pour la soirée, ça m'a beaucoup plu.",
+          "exEn": "Thanks for the evening, I really enjoyed it.",
+          "diff": "hard",
+          "blank": "plu",
+          "alts": [
+            "plu"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.9",
+          "fr": "ça te plaît ?",
+          "en": "do you like it? (informal)",
+          "note": "The same verb as in s'il te plaît, literally 'if it pleases you'.",
+          "ex": "Je t'ai acheté un pull, ça te plaît ?",
+          "exEn": "I bought you a jumper, do you like it?",
+          "diff": "okay",
+          "blank": "te plaît",
+          "alts": [
+            "te plaît",
+            "te plait"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.10",
+          "fr": "il me reste",
+          "en": "I have ... left",
+          "note": "Il reste + an indirect pronoun says who still has something.",
+          "ex": "Il me reste dix euros jusqu'à la fin de la semaine.",
+          "exEn": "I have ten euros left until the end of the week.",
+          "diff": "okay",
+          "blank": "me reste",
+          "alts": [
+            "me reste"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.11",
+          "fr": "ça vous convient ?",
+          "en": "does that suit you? (formal)",
+          "note": "Convenir à: the plan is the subject and vous is the person it suits.",
+          "ex": "On se voit lundi à dix heures, ça vous convient ?",
+          "exEn": "Shall we meet on Monday at ten, does that work for you?",
+          "diff": "okay",
+          "blank": "vous convient",
+          "alts": [
+            "vous convient",
+            "vous va",
+            "vous arrange"
+          ],
+          "testable": true
+        },
+        {
+          "id": "reversed-verbs-manquer-plaire.12",
+          "fr": "cette robe te va bien",
+          "en": "this dress suits you",
+          "note": "Aller à quelqu'un means 'to suit someone'; the clothes are the subject.",
+          "ex": "Cette robe te va très bien, tu devrais la prendre.",
+          "exEn": "That dress really suits you, you should take it.",
+          "diff": "okay",
+          "blank": "te va",
+          "alts": [
+            "te va"
+          ],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

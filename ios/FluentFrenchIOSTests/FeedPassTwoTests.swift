@@ -242,9 +242,17 @@ struct FeedPassTwoTests {
         let gapIds = Set(store.gaps.map { $0.id })
         for item in lesson.items {
             #expect(gapIds.contains(item.gapId))
-            #expect(item.kind == .multipleChoice || item.kind == .trueFalse, "tap formats only")
-            #expect(item.options.indices.contains(item.correctIndex))
+            if let typed = item.typed {
+                // D6: the lesson ends on one typed recall item (fill-blank or translation).
+                #expect(item.kind == .fillBlank || item.kind == .translation)
+                #expect(typed.gapId == item.gapId && item.options.isEmpty)
+            } else {
+                #expect(item.kind == .multipleChoice || item.kind == .trueFalse, "tap formats otherwise")
+                #expect(item.options.indices.contains(item.correctIndex))
+            }
         }
+        #expect(lesson.items.filter(\.isTyped).count == Tuning.feedMicroLessonRecallItems)
+        #expect(lesson.items.first?.isTyped == false && lesson.items.last?.isTyped == true)
         let recall = try #require(lesson.items.first { $0.gapId == "c1-4" })
         #expect(recall.kind == .trueFalse && recall.options == ["True", "False"], "an item with evidence is asked at recall")
         let mc = try #require(lesson.items.first { $0.kind == .multipleChoice })

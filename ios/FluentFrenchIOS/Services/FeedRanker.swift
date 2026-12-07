@@ -21,7 +21,8 @@
 //   • pins the Today card first, once per feed (pass 2), and inserts a micro
 //     lesson every `Tuning.feedMicroLessonEvery` and a progress card every
 //     `Tuning.feedProgressEvery` content cards. At most one insert follows a
-//     content card (the most overdue of those due), and inserts never exceed
+//     content card (a proving card first — D6 — then the most overdue of those
+//     due), and inserts never exceed
 //     `Tuning.feedMaxInsertShare` of the content shown: For you stays mostly
 //     media at every level, beginners included.
 //  Each card gets a one-line English "why" from the reason that won its score.
@@ -56,6 +57,8 @@ nonisolated enum FeedReason: Hashable, Sendable {
     case today
     case microLesson
     case progress
+    /// A learning card that proves a concept under the mastery rule (D6).
+    case proving
 
     /// The "Why you're seeing this" line (English UI copy).
     func line(language: FeedLanguage, kind: FeedKind) -> String {
@@ -86,6 +89,8 @@ nonisolated enum FeedReason: Hashable, Sendable {
             return "A one-minute lesson on a skill you're working on"
         case .progress:
             return "A look at how far you've come"
+        case .proving:
+            return "A skill you're close to mastering: show you've got it"
         }
     }
 }
@@ -286,17 +291,29 @@ nonisolated struct FeedRanker {
             // relative to its own cadence goes first, so none starves while the
             // share cap holds the others back; ties go to quick check, speaking
             // prompt, micro lesson, progress, in that order.
-            var due: [(kind: FeedKind, overdue: Double)] = []
-            func consider(_ kind: FeedKind, since: Int, every: Int, available: Bool) {
-                guard every > 0, available, since >= every else { return }
-                due.append((kind, Double(since) / Double(every)))
+            //
+            // Proving cards (D6) win among the kinds that are due: a quick check,
+            // Say-it or micro lesson that proves a concept close to mastery goes
+            // before one that does not. Cadence and the share cap are untouched, so
+            // the feed stays mostly media.
+            var due: [(kind: FeedKind, overdue: Double, proving: Bool)] = []
+            func consider(_ kind: FeedKind, since: Int, every: Int, next: FeedItem?) {
+                guard every > 0, let next, since >= every else { return }
+                due.append((kind, Double(since) / Double(every), next.proving != nil))
             }
-            consider(.quickCheck, since: state.sinceQuickCheck, every: Tuning.feedQuickCheckEvery, available: !quickPool.isEmpty)
-            consider(.speakPrompt, since: state.sinceSpeakPrompt, every: Tuning.feedSpeakPromptEvery, available: !speakPool.isEmpty)
-            consider(.microLesson, since: state.sinceMicroLesson, every: Tuning.feedMicroLessonEvery, available: !microPool.isEmpty)
-            consider(.progress, since: state.sinceProgress, every: Tuning.feedProgressEvery, available: !progressPool.isEmpty)
-            var chosen: (kind: FeedKind, overdue: Double)? = nil
-            for entry in due where chosen == nil || entry.overdue > (chosen?.overdue ?? 0) { chosen = entry }
+            consider(.quickCheck, since: state.sinceQuickCheck, every: Tuning.feedQuickCheckEvery, next: quickPool.first)
+            consider(.speakPrompt, since: state.sinceSpeakPrompt, every: Tuning.feedSpeakPromptEvery, next: speakPool.first)
+            consider(.microLesson, since: state.sinceMicroLesson, every: Tuning.feedMicroLessonEvery, next: microPool.first)
+            consider(.progress, since: state.sinceProgress, every: Tuning.feedProgressEvery, next: progressPool.first)
+            var chosen: (kind: FeedKind, overdue: Double, proving: Bool)? = nil
+            for entry in due {
+                guard let best = chosen else { chosen = entry; continue }
+                if entry.proving != best.proving {
+                    if entry.proving { chosen = entry }
+                } else if entry.overdue > best.overdue {
+                    chosen = entry
+                }
+            }
             switch chosen?.kind {
             case .quickCheck?:
                 out.append(quickPool.removeFirst())
@@ -437,7 +454,20 @@ nonisolated enum FeedInserts {
         var options = [correct] + candidates.prefix(2)
         options.shuffle(using: &rng)
         guard let correctIndex = options.firstIndex(of: correct) else { return nil }
-        return FeedQuickCheck(gapId: gap.id, french: gap.frenchWord, options: options, correctIndex: correctIndex)
+        return FeedQuickCheck(gapId: gap.id, french: gap.frenchWord, options: options, correctIndex: correctIndex,
+                              conceptId: linkedConceptId(gap))
+    }
+
+    /// The concept a quick check's answer is evidence of (D6): the word's concept
+    /// when the link is trusted — authored content, a placement or a tutor link
+    /// (no tagger confidence), or a tag at `Tuning.feedQuickCheckConceptTagFloor` or
+    /// above. A shaky heuristic tag links nothing: trust is spent on what counts,
+    /// never on the evidence weight.
+    static func linkedConceptId(_ gap: GapItem) -> String? {
+        guard let conceptId = gap.conceptId, !conceptId.isEmpty else { return nil }
+        if gap.sourceType == .foundation { return conceptId }
+        guard let confidence = gap.tagConfidence else { return conceptId }
+        return confidence >= Tuning.feedQuickCheckConceptTagFloor ? conceptId : nil
     }
 
     /// Speaking-prompt cards from categories at or below the learner's level (one

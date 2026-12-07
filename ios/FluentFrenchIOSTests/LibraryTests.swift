@@ -203,7 +203,7 @@ struct LibraryTests {
     // MARK: The lesson's level moment
 
     private func badge(_ level: CEFRLevel, passed: Int, total: Int) -> LevelRingBadge {
-        LevelRingBadge.make(level: level, progress: BandProgress(level: level, passed: passed, total: total))
+        LevelRingBadge.make(level: level, progress: BandProgress(level: level, mastered: passed, total: total))
     }
 
     @Test func theLevelMomentFollowsTheRule() {
@@ -211,12 +211,12 @@ struct LibraryTests {
         let level = LessonLevelMoment.make(levelUp: up, targetName: "Negation", wasPassed: false, isPassed: true,
                                            completed: true, isCapstone: false, badge: badge(.A2, passed: 0, total: 3))
         #expect(level?.isLevelUp == true && level?.title == "Level up! You've reached A2")
-        #expect(level?.line == "You passed every A1 full lesson.")
+        #expect(level?.line == "You've mastered every A1 skill.")
 
         let passed = LessonLevelMoment.make(levelUp: nil, targetName: "Negation", wasPassed: false, isPassed: true,
                                             completed: true, isCapstone: false, badge: badge(.A1, passed: 1, total: 3))
         #expect(passed?.kind == .passed(conceptName: "Negation") && passed?.title == "Full lesson passed")
-        #expect(passed?.line.contains("2 more full lessons to reach A2") == true)
+        #expect(passed?.line.contains("2 more skills to master to reach A2") == true)
 
         let short = LessonLevelMoment.make(levelUp: nil, targetName: "Negation", wasPassed: false, isPassed: false,
                                            completed: true, isCapstone: false, badge: badge(.A1, passed: 0, total: 3))

@@ -15,7 +15,18 @@
 //  the device (`FeedCache`): a launch shows the cached cards at once and fetches
 //  a fresh page behind them. Micro lesson answers go through the same store API
 //  full lessons use (`AppStore.recordAnswer`), so FSRS and mastery learn from
-//  them. Quick checks stay casual: no review is written.
+//  them.
+//
+//  The feed is a full path (D6): it can PROVE a concept and level a learner up
+//  (`MasteryRule`). Its proving cards (`FeedProving`) go to the concepts closest
+//  to mastery or missing a kind of proof: micro lessons end on a typed recall
+//  item; typed recall checks ask an authored item as a lesson would (recorded
+//  through `recordAnswer`, like a lesson); meaning quick checks on a word linked
+//  to a concept are concept evidence (`AppStore.recordConceptCheck` — no review
+//  is written, so a word that is not due keeps its schedule); and a Say-it line
+//  said from the English, matched by transcript, is a productive use
+//  (`AppStore.recordProductiveUse`). Watching, liking and saving never write
+//  concept evidence.
 //
 //  The view reports events (a card appeared or disappeared, playback started or
 //  stopped, a button was tapped); every decision about them is made here.
@@ -58,6 +69,17 @@ final class FeedModel {
     private(set) var quickCheckChoices: [String: Int] = [:]
     /// The option picked per micro-lesson card id, per item index.
     private(set) var microLessonChoices: [String: [Int: Int]] = [:]
+    /// The typed answer per micro-lesson card id, per item index (typed recall items).
+    private(set) var microLessonTyped: [String: [Int: FeedTypedAnswer]] = [:]
+    /// The typed answer per recall quick-check card id.
+    private(set) var recallCheckAnswers: [String: FeedTypedAnswer] = [:]
+    /// The last Say-it result per card id.
+    private(set) var sayItResults: [String: FeedSayItResult] = [:]
+    /// Say-it cards whose French the learner revealed (an attempt after that is
+    /// repetition, not a productive use).
+    private(set) var sayItRevealed: Set<String> = []
+    /// Say-it cards whose productive use has been booked (once per card).
+    private(set) var sayItCredited: Set<String> = []
     /// True when the cards on screen came from the device cache and a fresh page
     /// is still loading behind them.
     private(set) var isShowingCachedPage = false
@@ -189,6 +211,11 @@ final class FeedModel {
         subtitles = [:]
         quickCheckChoices = [:]
         microLessonChoices = [:]
+        microLessonTyped = [:]
+        recallCheckAnswers = [:]
+        sayItResults = [:]
+        sayItRevealed = []
+        sayItCredited = []
         currentIndex = 0
         isExhausted = false
         hasLoaded = false
@@ -236,10 +263,15 @@ final class FeedModel {
     private func composePage(now: Date) {
         let context = FeedRankContext(level: store.learnerLevel, taste: store.feedTaste, now: now,
                                       watchingUnlocked: isWatchingUnlocked, language: language)
-        let quick = FeedInserts.quickChecks(from: store.gaps, language: language,
-                                            limit: Tuning.feedQuickCheckPoolSize, rng: &insertRandom)
-        let speak = FeedInserts.speakPrompts(level: store.learnerLevel, stretch: store.feedTaste.stretch,
-                                             language: language, rng: &insertRandom)
+        // Proving cards first (D6): typed recall checks and Say-it lines for the
+        // concepts closest to mastery, then the casual cards the feed always had.
+        let targets = store.feedProvingTargets(now: now)
+        let recall = store.feedRecallChecks(targets: targets, now: now, language: language, rng: &insertRandom)
+        let sayIts = store.feedSayItCards(targets: targets, now: now, language: language)
+        let quick = recall + FeedInserts.quickChecks(from: store.gaps, language: language,
+                                                     limit: Tuning.feedQuickCheckPoolSize, rng: &insertRandom)
+        let speak = sayIts + FeedInserts.speakPrompts(level: store.learnerLevel, stretch: store.feedTaste.stretch,
+                                                      language: language, rng: &insertRandom)
         let progress = progressCards(now: now)
         let composition = ranker.compose(candidates: pool, quickChecks: quick, speakPrompts: speak,
                                          context: context, cadence: cadence, maxContent: Tuning.feedPageSize,
@@ -265,10 +297,18 @@ final class FeedModel {
             store.feedTaste = taste
             persist()
         }
-        let lessons = store.feedMicroLessons(limit: Tuning.feedMicroLessonPoolSize, now: now, rng: &microRandom)
+        let targets = store.feedProvingTargets(now: now)
+        let tags = Dictionary(targets.map { ($0.conceptId, $0.tag) }, uniquingKeysWith: { a, _ in a })
+        let lessons = store.feedMicroLessons(limit: Tuning.feedMicroLessonPoolSize, now: now,
+                                             proving: targets.map { $0.conceptId }, rng: &microRandom)
         microPool = lessons.map { lesson in
-            FeedPractice.microItem(lesson, level: store.concept(lesson.conceptId)?.cefrLevel,
-                                   dayKey: snapshot.dayKey, language: language)
+            var item = FeedPractice.microItem(lesson, level: store.concept(lesson.conceptId)?.cefrLevel,
+                                              dayKey: snapshot.dayKey, language: language)
+            if let tag = tags[lesson.conceptId] {
+                item.proving = tag
+                item.why = FeedReason.proving.line(language: language, kind: .microLesson)
+            }
+            return item
         }
     }
 
@@ -464,20 +504,106 @@ final class FeedModel {
     // MARK: - Quick checks
 
     /// Record the learner's pick (once per card). Returns whether it was right,
-    /// nil when the card is not a quick check, already answered, or the index is
-    /// out of range. Quick checks stay casual: the answer is not written to the
-    /// review schedule (an out-of-schedule FSRS write would stretch intervals on
-    /// words that are not due); it only counts the day toward the streak (pass 2).
+    /// nil when the card is not a meaning quick check, already answered, or the
+    /// index is out of range. The answer is not written to the review schedule
+    /// (an out-of-schedule FSRS write would stretch intervals on words that are not
+    /// due). When the word is linked to a concept (`FeedQuickCheck.conceptId`) the
+    /// pick is concept evidence — recognition, at the multiple-choice weight — as a
+    /// lesson answer would be (D6); otherwise it only counts the day (pass 2).
     @discardableResult
     func answerQuickCheck(_ item: FeedItem, optionIndex: Int, now: Date = Date()) -> Bool? {
-        guard let check = item.quickCheck, quickCheckChoices[item.id] == nil,
+        guard let check = item.quickCheck, !check.isRecall, quickCheckChoices[item.id] == nil,
               check.options.indices.contains(optionIndex) else { return nil }
         quickCheckChoices[item.id] = optionIndex
-        store.recordLearningActivity(now: now)
-        return check.isCorrect(optionIndex)
+        let correct = check.isCorrect(optionIndex)
+        if let conceptId = check.conceptId {
+            store.recordConceptCheck(conceptId: conceptId, format: .multipleChoice, correct: correct, now: now)
+        } else {
+            store.recordLearningActivity(now: now)
+        }
+        return correct
     }
 
     func quickCheckChoice(for item: FeedItem) -> Int? { quickCheckChoices[item.id] }
+
+    /// Grade a typed recall check (once per card) exactly as a lesson grades it and
+    /// record it as a lesson does (`recordAnswer` / `recordGradedAnswer` for an accent
+    /// slip): the authored item's schedule and its concept's evidence and proof —
+    /// recall and, typed, a productive use (D6). A miss is logged in the mistakes
+    /// list. Nil when the card is not a recall check, was answered, the text is
+    /// empty, or its item is gone.
+    @discardableResult
+    func answerRecallCheck(_ item: FeedItem, typed text: String, now: Date = Date()) -> AnswerVerdict? {
+        guard let prompt = (self.item(id: item.id) ?? item).quickCheck?.recall,
+              recallCheckAnswers[item.id] == nil,
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
+        let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
+        recallCheckAnswers[item.id] = FeedTypedAnswer(text: text, verdict: verdict)
+        recordTyped(verdict, prompt: prompt, gap: gap, text: text, now: now)
+        return verdict
+    }
+
+    /// The typed answer on a recall check, nil until answered.
+    func recallCheckAnswer(for item: FeedItem) -> FeedTypedAnswer? { recallCheckAnswers[item.id] }
+
+    /// A typed answer through the lesson's evidence API: an accent slip is a `.hard`
+    /// success (`recordGradedAnswer`), anything else `recordAnswer` (first try, never
+    /// a check-in). A miss goes to the mistakes list.
+    private func recordTyped(_ verdict: AnswerVerdict, prompt: FeedTypedPrompt, gap: GapItem, text: String, now: Date) {
+        let format = prompt.kind.answerFormat
+        if case .closeAccents = verdict {
+            store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: format, isCheckIn: false, now: now)
+        } else {
+            store.recordAnswer(gapId: gap.id, correct: verdict.countsAsCorrect, format: format,
+                               firstTry: true, isCheckIn: false, now: now)
+        }
+        store.recordLearningActivity(now: now)
+        if !verdict.countsAsCorrect {
+            let logged = FeedPractice.loggedPair(for: prompt, gap: gap, typed: text)
+            store.recordError(gap: gap, userAnswer: logged.given, correctAnswer: logged.correct, now: now)
+        }
+    }
+
+    // MARK: - Say it (a concept line from the English)
+
+    /// The learner asked to see the French before saying it: from now on an
+    /// attempt on this card is repetition, not a productive use.
+    func revealSayIt(_ item: FeedItem) {
+        guard item.sayIt != nil else { return }
+        sayItRevealed.insert(item.id)
+    }
+
+    func isSayItRevealed(_ item: FeedItem) -> Bool { sayItRevealed.contains(item.id) }
+
+    /// Whether this card's productive use has been booked.
+    func isSayItCounted(_ item: FeedItem) -> Bool { sayItCredited.contains(item.id) }
+
+    /// A recognised attempt at a Say-it card: compared with the authored line
+    /// (`SayItGrader`). A heard attempt counts the day; a MATCH said without the
+    /// French revealed books one productive use of the concept (D6), once per
+    /// card. Pronunciation is not judged here (D8): the transcript only shows
+    /// what was said. Nil when the card is not a Say-it card or nothing was heard.
+    @discardableResult
+    func recordSayItAttempt(_ item: FeedItem, transcript: String, now: Date = Date()) -> FeedSayItResult? {
+        guard let sayIt = (self.item(id: item.id) ?? item).sayIt,
+              !transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let result = SayItGrader.grade(attempt: transcript, sayIt: sayIt)
+        sayItResults[item.id] = result
+        if result.isMatch && !sayItRevealed.contains(item.id) && !sayItCredited.contains(item.id) {
+            sayItCredited.insert(item.id)
+            store.recordProductiveUse(conceptId: sayIt.conceptId, correct: true,
+                                      weight: Tuning.sayItEvidenceWeight, now: now)
+        } else {
+            store.recordLearningActivity(now: now)
+        }
+        // Hearing the line once means the French has been seen: later tries repeat it.
+        sayItRevealed.insert(item.id)
+        return result
+    }
+
+    /// The last Say-it result on a card, nil before an attempt.
+    func sayItResult(for item: FeedItem) -> FeedSayItResult? { sayItResults[item.id] }
 
     // MARK: - Micro lessons
 
@@ -492,7 +618,7 @@ final class FeedModel {
         guard let lesson = (self.item(id: item.id) ?? item).microLesson,
               lesson.items.indices.contains(itemIndex) else { return nil }
         let question = lesson.items[itemIndex]
-        guard question.options.indices.contains(optionIndex),
+        guard !question.isTyped, question.options.indices.contains(optionIndex),
               microLessonChoices[item.id]?[itemIndex] == nil else { return nil }
         microLessonChoices[item.id, default: [:]][itemIndex] = optionIndex
         let correct = question.isCorrect(optionIndex)
@@ -506,19 +632,53 @@ final class FeedModel {
         return correct
     }
 
+    /// Grade a typed recall item of a micro lesson (once per item) as a lesson
+    /// grades it, and record it through the lesson evidence API: recall and, typed,
+    /// a productive use (D6). Nil when the item is not typed, was answered, the
+    /// text is empty, or its gap is gone.
+    @discardableResult
+    func answerMicroLessonTyped(_ item: FeedItem, itemIndex: Int, typed text: String,
+                                now: Date = Date()) -> AnswerVerdict? {
+        guard let lesson = (self.item(id: item.id) ?? item).microLesson,
+              lesson.items.indices.contains(itemIndex),
+              let prompt = lesson.items[itemIndex].typed,
+              microLessonTyped[item.id]?[itemIndex] == nil,
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
+        let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
+        microLessonTyped[item.id, default: [:]][itemIndex] = FeedTypedAnswer(text: text, verdict: verdict)
+        recordTyped(verdict, prompt: prompt, gap: gap, text: text, now: now)
+        return verdict
+    }
+
     /// The option picked on one micro-lesson item, nil until answered.
     func microLessonChoice(for item: FeedItem, itemIndex: Int) -> Int? {
         microLessonChoices[item.id]?[itemIndex]
     }
 
-    /// How the learner is doing on a micro-lesson card.
+    /// The typed answer on one micro-lesson item, nil until answered (typed items only).
+    func microLessonTypedAnswer(for item: FeedItem, itemIndex: Int) -> FeedTypedAnswer? {
+        microLessonTyped[item.id]?[itemIndex]
+    }
+
+    /// Whether one micro-lesson item has an answer, tapped or typed.
+    func isMicroLessonItemAnswered(_ item: FeedItem, itemIndex: Int) -> Bool {
+        microLessonChoices[item.id]?[itemIndex] != nil || microLessonTyped[item.id]?[itemIndex] != nil
+    }
+
+    /// How the learner is doing on a micro-lesson card (tapped and typed items).
     func microLessonScore(for item: FeedItem) -> FeedMicroScore {
         let lesson = (self.item(id: item.id) ?? item).microLesson
         let choices = microLessonChoices[item.id] ?? [:]
-        let correct = choices.filter { index, choice in
+        let typed = microLessonTyped[item.id] ?? [:]
+        let tapCorrect = choices.filter { index, choice in
             lesson?.items.indices.contains(index) == true && lesson?.items[index].isCorrect(choice) == true
         }.count
-        return FeedMicroScore(correct: correct, answered: choices.count, total: lesson?.items.count ?? 0)
+        let typedCorrect = typed.filter { index, answer in
+            lesson?.items.indices.contains(index) == true && answer.verdict.countsAsCorrect
+        }.count
+        return FeedMicroScore(correct: tapCorrect + typedCorrect, answered: choices.count + typed.count,
+                              total: lesson?.items.count ?? 0)
     }
 
     // MARK: - Settings

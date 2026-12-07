@@ -96,18 +96,18 @@ struct Pass2RulesTests {
 
     @Test func aBandIsPassedOnlyWhenEveryAuthoredConceptHasAPass() {
         let authored: [CEFRLevel: Set<String>] = [.A1: ["a", "b"], .A2: ["c"]]
-        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, passed: []) == .A1)
-        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, passed: ["a"]) == .A1)
-        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, passed: ["a", "b"]) == .A2)
+        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: []) == .A1)
+        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: ["a"]) == .A1)
+        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: ["a", "b"]) == .A2)
         // A band with nothing authored stops the climb: finishing A2 shows B1, never C2.
-        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, passed: ["a", "b", "c"]) == .B1)
+        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: ["a", "b", "c"]) == .B1)
         // Passes below the floor do not matter; passes above it do not skip a band.
-        #expect(LevelProgress.certifiedLevel(floor: .A2, authoredByBand: authored, passed: ["a", "b"]) == .A2)
-        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, passed: ["c"]) == .A1)
-        let progress = LevelProgress.progress(in: .A1, authoredByBand: authored, passed: ["a", "x"])
-        #expect(progress == BandProgress(level: .A1, passed: 1, total: 2))
+        #expect(LevelProgress.certifiedLevel(floor: .A2, authoredByBand: authored, mastered: ["a", "b"]) == .A2)
+        #expect(LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: ["c"]) == .A1)
+        let progress = LevelProgress.progress(in: .A1, authoredByBand: authored, mastered: ["a", "x"])
+        #expect(progress == BandProgress(level: .A1, mastered: 1, total: 2))
         #expect(progress.fraction == 0.5 && progress.remaining == 1 && !progress.isPassed)
-        let empty = LevelProgress.progress(in: .C1, authoredByBand: authored, passed: [])
+        let empty = LevelProgress.progress(in: .C1, authoredByBand: authored, mastered: [])
         #expect(!empty.isPassed && empty.fraction == 0)
         #expect(LevelProgress.next(after: .C2) == nil && LevelProgress.next(after: .A1) == .A2)
     }
@@ -123,7 +123,7 @@ struct Pass2RulesTests {
         #expect(LevelProgress.levelUp(from: .A2, to: .A2, at: now) == nil)
     }
 
-    // MARK: Level-up by full lessons (store)
+    // MARK: Level-up by proven mastery (store, D6)
 
     /// A store whose content authors exactly two A1 concepts and one A2 concept.
     private func levelStore() -> AppStore {
@@ -132,11 +132,13 @@ struct Pass2RulesTests {
         return s
     }
 
-    @Test func passingEveryFullLessonOfTheBandLevelsUpOnce() throws {
+    /// Full lessons are still recorded as passed for the Learn path, but a pass
+    /// alone is one day of evidence: it never moves the level (D6).
+    @Test func passingFullLessonsAloneNeverLevelsUp() {
         let s = levelStore()
         #expect(s.concept("negation")?.cefrLevel == .A1 && s.concept("questions")?.cefrLevel == .A1)
         #expect(s.concept("passe-compose-avoir")?.cefrLevel == .A2)
-        #expect(s.certifiedLevel == .A1 && s.levelProgress == BandProgress(level: .A1, passed: 0, total: 2))
+        #expect(s.certifiedLevel == .A1 && s.levelProgress == BandProgress(level: .A1, mastered: 0, total: 2))
 
         // Below the bar: no pass. A quit: no pass. A capstone: no pass.
         s.completeLesson(targetConceptId: "negation", isCapstone: false,
@@ -147,21 +149,34 @@ struct Pass2RulesTests {
         #expect(!s.hasPassedFullLesson("negation") && s.pendingLevelUp == nil)
 
         s.completeLesson(targetConceptId: "negation", isCapstone: false, accuracy: 1, now: now)
-        #expect(s.hasPassedFullLesson("negation") && s.levelProgress.passed == 1)
-        #expect(s.certifiedLevel == .A1 && s.pendingLevelUp == nil, "half the band is not a level")
-
         s.completeLesson(targetConceptId: "questions", isCapstone: false,
                          accuracy: Tuning.fullLessonPassAccuracy, now: now.addingTimeInterval(60))
+        #expect(s.hasPassedFullLesson("negation") && s.hasPassedFullLesson("questions"))
+        #expect(s.certifiedLevel == .A1 && s.pendingLevelUp == nil, "passes are not mastery")
+        #expect(s.levelProgress.mastered == 0)
+        // A second pass changes nothing.
+        s.completeLesson(targetConceptId: "questions", isCapstone: false, accuracy: 1, now: now.addingTimeInterval(120))
+        #expect(s.fullLessonPasses["questions"] == now.addingTimeInterval(60))
+    }
+
+    @Test func provingEveryConceptOfTheBandLevelsUpOnce() throws {
+        let s = levelStore()
+        EngineFixtures.prove(s, "negation", from: now)
+        #expect(s.concept("negation")?.isProvenMastered == true && s.levelProgress.mastered == 1)
+        #expect(s.certifiedLevel == .A1 && s.pendingLevelUp == nil, "half the band is not a level")
+
+        EngineFixtures.prove(s, "questions", from: now)
         #expect(s.certifiedLevel == .A2)
         let event = try #require(s.pendingLevelUp)
         #expect(event.from == .A1 && event.to == .A2)
-        #expect(s.levelProgress == BandProgress(level: .A2, passed: 0, total: 1))
+        #expect(s.levelProgress == BandProgress(level: .A2, mastered: 0, total: 1))
         s.acknowledgeLevelUp()
         #expect(s.pendingLevelUp == nil)
 
-        // A second pass of a concept changes nothing and raises nothing.
-        s.completeLesson(targetConceptId: "questions", isCapstone: false, accuracy: 1, now: now.addingTimeInterval(120))
-        #expect(s.pendingLevelUp == nil && s.fullLessonPasses["questions"] == now.addingTimeInterval(60))
+        // More proof on a mastered concept changes nothing and raises nothing.
+        s.recordConceptAnswer(conceptId: "questions", correct: true, evidence: [.recall],
+                              now: now.addingTimeInterval(3 * EngineFixtures.day))
+        #expect(s.pendingLevelUp == nil && s.certifiedLevel == .A2)
     }
 
     /// The displayed level follows the rule; the engine's own ability estimate does
@@ -170,8 +185,8 @@ struct Pass2RulesTests {
         let s = levelStore()
         let theta = s.abilityTheta
         let engineLevel = s.learnerLevel
-        s.noteFullLessonPass(conceptId: "negation", now: now)
-        s.noteFullLessonPass(conceptId: "questions", now: now)
+        EngineFixtures.prove(s, "negation", from: now)
+        EngineFixtures.prove(s, "questions", from: now)
         #expect(s.certifiedLevel == .A2)
         #expect(s.abilityTheta == theta && s.learnerLevel == engineLevel)
     }

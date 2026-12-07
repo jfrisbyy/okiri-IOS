@@ -6,9 +6,11 @@
 //   • the Today card (pinned first): the next full lesson, reviews due, the level
 //     ring and one highlight that changes from day to day;
 //   • micro lessons: one concept's one-line rule, one worked example and 3–4 of
-//     its authored items, asked in tap formats built by `LessonScheduler`. The
-//     concepts come from the selector's own ranking (`LessonPipeline.preview`),
-//     so the engine's targeting decides what the feed teaches;
+//     its authored items, asked in tap formats built by `LessonScheduler` and
+//     ending on one typed recall item (D6: recognition AND recall). The concepts
+//     are the feed's proving targets first (`FeedProving`), then the selector's
+//     own ranking (`LessonPipeline.preview`), so the engine's targeting decides
+//     what the feed teaches;
 //   • progress cards: a concept mastered through practice, the week's words, a
 //     level-up.
 //  The pure rules (`FeedPractice.highlight`, `.progressMoments`, `.microItems`)
@@ -21,11 +23,11 @@ import Foundation
 
 // MARK: - Inputs
 
-/// A concept mastered through practice, as the Today and progress rules see it.
+/// A concept mastered under the rule (`MasteryRule`), as the Today and progress rules see it.
 nonisolated struct FeedMasteredConcept: Hashable, Sendable {
     let id: String
     let name: String
-    /// When it was last answered (the moment it crossed into mastery, or later).
+    /// When the rule counted it mastered (`Concept.provenAt`).
     let lastTestedAt: Date
 }
 
@@ -44,7 +46,7 @@ nonisolated struct FeedPracticeSnapshot: Hashable, Sendable {
     var level: CEFRLevel = .A1
     var streak: Int = 0
     var canMixItUp: Bool = false
-    /// Verified-mastered concepts (placement seeds excluded), most recent first.
+    /// Concepts mastered under the rule (placement seeds excluded), most recent first.
     var masteredConcepts: [FeedMasteredConcept] = []
     /// Learner-saved words created in the last seven days.
     var wordsSavedThisWeek: Int = 0
@@ -182,11 +184,29 @@ nonisolated enum FeedPractice {
 
     /// Up to `Tuning.feedMicroLessonMaxItems` questions for the asked gaps,
     /// distractors drawn from `pool` (then the scheduler's English fallbacks).
+    /// The last `recallItems` gaps that can be typed are asked as TYPED recall
+    /// (`FeedProving.recallPrompt`: a fill-blank, else a translation), so one micro
+    /// lesson shows both recognition and recall (D6); the rest stay tap formats,
+    /// and the lesson always opens on a tap item.
     static func microItems(asking gaps: [GapItem], pool: [GapItem], optionCount: Int,
+                           recallItems: Int = Tuning.feedMicroLessonRecallItems,
                            rng: inout LessonRandom) -> [FeedMicroItem] {
         let scheduler = LessonScheduler()
+        let asked = Array(gaps.prefix(max(0, Tuning.feedMicroLessonMaxItems)))
+        var typed: [String: FeedTypedPrompt] = [:]
+        var wanted = asked.count > 1 ? min(max(0, recallItems), asked.count - 1) : 0
+        for gap in asked.dropFirst().reversed() where wanted > 0 {
+            if let prompt = FeedProving.recallPrompt(for: gap, rng: &rng) {
+                typed[gap.id] = prompt
+                wanted -= 1
+            }
+        }
         var items: [FeedMicroItem] = []
-        for gap in gaps.prefix(max(0, Tuning.feedMicroLessonMaxItems)) {
+        for gap in asked {
+            if let prompt = typed[gap.id] {
+                items.append(typedItem(prompt))
+                continue
+            }
             let kind = tapKind(for: gap, scheduler: scheduler)
             guard let q = scheduler.question(for: gap, kind: kind, variant: 0, role: .target, pool: pool,
                                              optionCount: optionCount, rng: &rng),
@@ -196,10 +216,19 @@ nonisolated enum FeedPractice {
         return items
     }
 
-    /// A tap question as a feed item; nil for any other format or when the
-    /// right answer is not among the options.
+    /// A typed recall prompt as a micro-lesson item.
+    static func typedItem(_ prompt: FeedTypedPrompt) -> FeedMicroItem {
+        FeedMicroItem(gapId: prompt.gapId, kind: prompt.kind, prompt: prompt.prompt, statement: prompt.statement,
+                      options: [], correctIndex: -1, explanation: prompt.explanation, claimedMeaning: nil,
+                      typed: prompt)
+    }
+
+    /// A tap question as a feed item (a typed one through `FeedProving.typedPrompt`);
+    /// nil for any other format or when the right answer is not among the options.
     static func microItem(from q: LessonQuestion) -> FeedMicroItem? {
         switch q.kind {
+        case .fillBlank, .translation:
+            return FeedProving.typedPrompt(from: q).map(typedItem)
         case .multipleChoice:
             guard let index = q.options.firstIndex(where: { AnswerGrader.optionMatches($0, q.correctAnswer) }) else { return nil }
             return FeedMicroItem(gapId: q.gap.id, kind: .multipleChoice, prompt: q.prompt, statement: "",
@@ -247,6 +276,14 @@ nonisolated enum FeedPractice {
                                items: items)
     }
 
+    /// What a missed typed item logs in the mistakes list: what was typed and the answer.
+    static func loggedPair(for prompt: FeedTypedPrompt, gap: GapItem, typed: String) -> (given: String, correct: String) {
+        var q = LessonQuestion(gap: gap, kind: prompt.kind, prompt: prompt.prompt, correctAnswer: prompt.answer,
+                               statement: prompt.statement, hint: prompt.hint)
+        q.explanation = prompt.explanation
+        return LessonSession.loggedPair(for: q, given: typed)
+    }
+
     /// What a missed micro-lesson item logs in the mistakes list: the lesson's own
     /// rule (`LessonSession.loggedPair`) — for true/false, the meaning the learner
     /// accepted or turned down rather than "True" / "False".
@@ -286,11 +323,12 @@ extension AppStore {
         let weekAgo = calendar.date(byAdding: .day, value: -7, to: now) ?? now.addingTimeInterval(-7 * 86_400)
         let next = nextSmartTargetConcept(now: now)
         let ring = profileSummary.ring
+        // Mastered under the rule (D6), stamped when the rule first counted it.
         let mastered = concepts
-            .filter { $0.isVerifiedMastered }
+            .filter { $0.isProvenMastered }
             .compactMap { concept -> FeedMasteredConcept? in
-                guard let tested = concept.lastTestedAt else { return nil }
-                return FeedMasteredConcept(id: concept.id, name: concept.name, lastTestedAt: tested)
+                guard let proven = concept.provenAt ?? concept.lastTestedAt else { return nil }
+                return FeedMasteredConcept(id: concept.id, name: concept.name, lastTestedAt: proven)
             }
             .sorted { $0.lastTestedAt != $1.lastTestedAt ? $0.lastTestedAt > $1.lastTestedAt : $0.id < $1.id }
         let saved = gaps.filter {
@@ -324,9 +362,13 @@ extension AppStore {
         )
     }
 
-    /// Micro lessons for the concepts the selector ranks highest, at most `limit`.
-    /// `teaching` reads a concept's skill card (injectable: tests have no bundle).
-    func feedMicroLessons(limit: Int, now: Date = Date(),
+    /// Micro lessons, at most `limit`: first for the `proving` concepts the feed is
+    /// working to prove (D6 — the ones that still need recognition or more
+    /// evidence), then for the concepts the selector ranks highest. A concept the
+    /// rule already counts as mastered gets none; one the engine believes but has
+    /// not seen proven still does. `teaching` reads a concept's skill card
+    /// (injectable: tests have no bundle).
+    func feedMicroLessons(limit: Int, now: Date = Date(), proving: [String] = [],
                           teaching: (String) -> FoundationTeachingContent? = { FoundationContentLoader.teaching(for: $0) },
                           rng: inout LessonRandom) -> [FeedMicroLesson] {
         guard limit > 0 else { return [] }
@@ -336,9 +378,12 @@ extension AppStore {
         if let target = concept(output.targetConceptId), !ordered.contains(where: { $0.id == target.id }) {
             ordered.insert(target, at: 0)
         }
+        let first = proving.compactMap { concept($0) }
+        let firstIds = Set(first.map { $0.id })
+        ordered = first + ordered.filter { !firstIds.contains($0.id) }
         let options = optionCount
         var lessons: [FeedMicroLesson] = []
-        for concept in ordered where !concept.isMastered {
+        for concept in ordered where !concept.isProvenMastered {
             guard lessons.count < limit else { break }
             if let lesson = FeedPractice.microLesson(concept: concept, gaps: gaps(forConcept: concept.id),
                                                      teaching: teaching(concept.id), optionCount: options,

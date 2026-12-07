@@ -125,11 +125,12 @@ nonisolated struct WhatsNext: Hashable {
     var reviewsDue: Int
     /// Whether that number may be called "due" yet (`AppStore.showsDueCount`).
     var showsDueCount: Bool
-    /// The displayed level and the progress through its full lessons (the level ring).
+    /// The displayed level and the progress through its skills (the level ring).
     var level: CEFRLevel
     var levelProgress: BandProgress
-    /// A concept whose full lesson was passed in the last `Tuning.todayHighlightDays`
-    /// days — the day's highlight ("You mastered …"); nil when there is none.
+    /// A concept mastered under the rule (`MasteryRule`) in the last
+    /// `Tuning.todayHighlightDays` days — the day's highlight ("You mastered …");
+    /// nil when there is none.
     var highlightConceptName: String?
     /// No lesson has been played yet: Today names the first lesson.
     var firstLessonPending: Bool
@@ -175,15 +176,18 @@ struct DailyPlanEngine {
         )
     }
 
-    /// The most recent full-lesson pass inside `Tuning.todayHighlightDays`.
+    /// The concept most recently mastered under the rule (`Concept.provenAt`) inside
+    /// `Tuning.todayHighlightDays` — "You mastered …" is only ever said of a skill the
+    /// learner proved (D6), never of one lesson passed.
     func highlightConcept(now: Date) -> Concept? {
         let window = TimeInterval(max(0, Tuning.todayHighlightDays)) * 86_400
-        let recent = store.fullLessonPasses
-            .filter { now.timeIntervalSince($0.value) >= 0 && now.timeIntervalSince($0.value) <= window }
-            .sorted { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }
-        for pass in recent {
-            if let concept = store.concept(pass.key) { return concept }
-        }
-        return nil
+        return store.concepts
+            .compactMap { concept -> (Concept, Date)? in
+                guard concept.isProvenMastered, let at = concept.provenAt else { return nil }
+                let age = now.timeIntervalSince(at)
+                return age >= 0 && age <= window ? (concept, at) : nil
+            }
+            .sorted { $0.1 == $1.1 ? $0.0.id < $1.0.id : $0.1 > $1.1 }
+            .first?.0
     }
 }

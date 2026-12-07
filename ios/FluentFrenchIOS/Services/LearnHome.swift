@@ -22,7 +22,7 @@ import Foundation
 nonisolated struct LevelRingBadge: Hashable, Sendable {
     /// The displayed level (`AppStore.certifiedLevel`).
     let level: CEFRLevel
-    /// Progress through that level's full lessons.
+    /// Progress through that level's skills (mastered under the rule, D6).
     let progress: BandProgress
     /// The level after it, nil at the top.
     let next: CEFRLevel?
@@ -32,11 +32,12 @@ nonisolated struct LevelRingBadge: Hashable, Sendable {
     /// The ring's fill, 0…1.
     var fraction: Double { progress.fraction }
 
-    /// "3 of 12 lessons passed", or what stands in for it.
+    /// "3 of 12 skills mastered", or what stands in for it. A skill counts once it
+    /// is mastered under the rule (`MasteryRule`), from lessons or the feed.
     var line: String {
         guard progress.total > 0 else { return "\(level.rawValue) lessons are on their way" }
-        if progress.isPassed { return "Every \(level.rawValue) lesson passed" }
-        return "\(progress.passed) of \(progress.total) lessons passed"
+        if progress.isPassed { return "Every \(level.rawValue) skill mastered" }
+        return "\(progress.mastered) of \(progress.total) skills mastered"
     }
 
     /// What the ring counts toward.
@@ -44,7 +45,7 @@ nonisolated struct LevelRingBadge: Hashable, Sendable {
         guard let next else { return "The top level — keep it sharp" }
         guard progress.total > 0 else { return "New lessons will open the way to \(next.rawValue)" }
         let left = progress.remaining
-        return "\(left) more full lesson\(left == 1 ? "" : "s") to reach \(next.rawValue)"
+        return "\(left) more skill\(left == 1 ? "" : "s") to master to reach \(next.rawValue)"
     }
 
     /// What VoiceOver reads for the ring.
@@ -147,7 +148,7 @@ nonisolated enum LearnPath {
     /// The level guide's line under its title: where placement put the learner (if
     /// it ran) and the level now being worked on.
     static func levelSheetLine(placed: Bool, assessedLevel: CEFRLevel, level: CEFRLevel) -> String {
-        let working = "working on \(level.rawValue): pass its full lessons to move up"
+        let working = "working on \(level.rawValue): master its skills, in lessons or the feed, to move up"
         return placed ? "Placed at \(assessedLevel.rawValue) · \(working)" : "You're \(working)"
     }
 

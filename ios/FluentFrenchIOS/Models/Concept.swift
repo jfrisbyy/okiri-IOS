@@ -72,6 +72,14 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     /// (set by the pipeline at selection; compared at `completeLesson`).
     var lastTaughtState: MasteryState? = nil
 
+    // MARK: Proof (the mastery rule — D6, `MasteryRule`)
+    /// Which kinds of correct answer landed on which days. Written only by
+    /// `AppStore.recordConceptAnswer` from graded evidence; read by `MasteryRule`.
+    var proof: MasteryProof = MasteryProof()
+    /// When the rule first counted the concept mastered; nil until then. Kept if the
+    /// skill later slips: it counts toward the level it earned (`AppStore.provenConceptIds`).
+    var provenAt: Date? = nil
+
     // MARK: Derived (computed, never stored)
 
     var mastery: Double { alpha / (alpha + beta) }
@@ -119,6 +127,7 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
         case lastTaughtSession, newlyUnlocked
         case isProvisional, provisionalPasses, nextCheckInAt, checkInIntervalDays, lapsedAt
         case stallAttempts, lastTaughtState
+        case proof, provenAt
     }
 }
 
@@ -149,5 +158,7 @@ nonisolated extension Concept {
         lapsedAt = try c.decodeIfPresent(Date.self, forKey: .lapsedAt)
         stallAttempts = try c.decodeIfPresent(Int.self, forKey: .stallAttempts) ?? 0
         lastTaughtState = try c.decodeIfPresent(MasteryState.self, forKey: .lastTaughtState)
+        proof = try c.decodeIfPresent(MasteryProof.self, forKey: .proof) ?? MasteryProof()
+        provenAt = try c.decodeIfPresent(Date.self, forKey: .provenAt)
     }
 }

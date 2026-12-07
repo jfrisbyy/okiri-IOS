@@ -443,9 +443,9 @@ nonisolated struct LessonLevelMoment: Hashable, Sendable {
     var line: String {
         switch kind {
         case .levelUp(let from, _):
-            return "You passed every \(from.rawValue) full lesson."
+            return "You've mastered every \(from.rawValue) skill."
         case .passed(let name):
-            return "\(name) counts toward your level. \(badge.goalLine)."
+            return "\(name) is on its way to mastery. \(badge.goalLine)."
         case .notYet(let name):
             let percent = Int((Tuning.fullLessonPassAccuracy * 100).rounded())
             return "Score \(percent)% or more on \(name) to pass it. \(badge.goalLine)."

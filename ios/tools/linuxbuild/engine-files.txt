@@ -42,6 +42,7 @@ Services/FeedPractice.swift
 Services/FeedCache.swift
 Services/FeedCardFlows.swift
 Services/FeedPlayback.swift
+Services/FeedProving.swift
 Services/FeedRanker.swift
 Services/FeedSourceService.swift
 Services/FoundationContentLoader.swift
@@ -59,12 +60,14 @@ Services/LessonService.swift
 Services/LevelProgress.swift
 Services/LibraryModel.swift
 Services/LessonSession.swift
+Services/MasteryRule.swift
 Services/MediaSupport.swift
 Services/NewsService.swift
 Services/PlaybackState.swift
 Services/ProfileSummary.swift
 Services/ReadingLevelEstimator.swift
 Services/ScenariosService.swift
+Services/SceneJudge.swift
 Services/SelectionLog.swift
 Services/SentenceExtractor.swift
 Services/ShadowingScorer.swift

@@ -91,6 +91,30 @@ nonisolated enum FeedMicroLessonFlow {
         return FeedMicroVerdict(isCorrect: false, title: title, detail: detail)
     }
 
+    /// The verdict for a typed recall answer (a micro-lesson item or a recall
+    /// check), in the lesson's own words: right, right but for the accents, or the
+    /// answer named.
+    static func verdict(typed answer: FeedTypedAnswer, prompt: FeedTypedPrompt) -> FeedMicroVerdict {
+        let note = prompt.explanation?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let detail = (note?.isEmpty ?? true) ? nil : note
+        switch answer.verdict {
+        case .correct:
+            return FeedMicroVerdict(isCorrect: true, title: "That's it.", detail: detail)
+        case .closeAccents(let expected):
+            return FeedMicroVerdict(isCorrect: true, title: "Almost — check the accents: “\(expected)”.", detail: detail)
+        case .incorrect:
+            let right = prompt.answer.trimmingCharacters(in: .whitespacesAndNewlines)
+            return FeedMicroVerdict(isCorrect: false,
+                                    title: right.isEmpty ? "Not quite." : "Not quite. The answer is “\(right)”.",
+                                    detail: detail)
+        }
+    }
+
+    /// The instruction over a typed recall field (English UI copy).
+    static func typedInstruction(for prompt: FeedTypedPrompt) -> String {
+        prompt.kind == .translation ? "Type it in French" : "Type the missing word"
+    }
+
     /// The sign-off once every item is answered. No numbers: all right, some
     /// right, or none right, each pointing at what happens next.
     static func summary(_ score: FeedMicroScore, conceptName: String) -> FeedMicroSummary {
@@ -151,6 +175,29 @@ nonisolated enum FeedShadowingStage: Equatable {
     case result(attempt: String, ShadowingResult)
     /// Why there is no result (nothing heard, a failure, the mic unavailable).
     case notice(String)
+}
+
+/// The decisions behind a Say-it card (a concept line said from the English, D6).
+nonisolated enum FeedSayItFlow {
+    /// The card's instruction (English UI copy).
+    static let instruction = "Say it in French"
+    /// The button that shows the French before an attempt.
+    static let revealLabel = "Show the French"
+    /// What the sheet says before an attempt, while the French is hidden.
+    static let readyHint = "Say it out loud in French, then check it against the line."
+
+    /// The line under a result: a productive use booked, a match after the French
+    /// was shown (practice), close, or try again.
+    static func resultLine(_ result: FeedSayItResult, counted: Bool) -> String {
+        if result.isMatch {
+            return counted ? "You said it from memory. That counts toward mastering this skill."
+                           : "Well said. Try the next one without looking to make it count."
+        }
+        if !result.saidTargetForm {
+            return "Close, but the key words weren't there. Listen to the line and try again."
+        }
+        return result.comparison.band == .close ? "Close. Try it once more." : "Try again."
+    }
 }
 
 nonisolated enum FeedShadowing {

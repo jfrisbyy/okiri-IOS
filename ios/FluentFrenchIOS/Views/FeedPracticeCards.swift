@@ -7,7 +7,11 @@
 //     its 3–4 authored items one at a time, with glass options and an inline
 //     verdict, ending on a warm sign-off (no score);
 //   • the progress card: a concept mastered, the week's words, a level-up —
-//     celebratory but calm.
+//     celebratory but calm;
+//   • the proving cards (D6): a typed recall item inside a micro lesson, a
+//     typed recall check, and a Say-it card (a concept line said from the
+//     English). They draw `FeedTypedPrompt` / `FeedSayIt` and report the text
+//     typed or the tap; `FeedModel` grades and records.
 //
 //  Cards only draw and report. Which item shows and what a verdict says come
 //  from `FeedMicroLessonFlow` (`FeedCardFlows.swift`); answers are recorded by
@@ -46,6 +50,8 @@ struct FeedMicroLessonCard: View {
     let onDoubleTap: () -> Void
     /// (item index, option index)
     let onAnswer: (Int, Int) -> Void
+    /// (item index, typed text) for a typed recall item.
+    var onAnswerTyped: (Int, String) -> Void = { _, _ in }
 
     /// "Next" taps on this card (the model keeps the answers themselves).
     @State private var advanced = 0
@@ -118,8 +124,13 @@ struct FeedMicroLessonCard: View {
         switch phase {
         case .asking(let index):
             if lesson.items.indices.contains(index) {
-                FeedMicroQuestionView(question: lesson.items[index], chosen: nil,
-                                      onAnswer: { option in onAnswer(index, option) })
+                if let prompt = lesson.items[index].typed {
+                    FeedTypedRecallView(prompt: prompt, answer: nil,
+                                        onSubmit: { text in onAnswerTyped(index, text) })
+                } else {
+                    FeedMicroQuestionView(question: lesson.items[index], chosen: nil,
+                                          onAnswer: { option in onAnswer(index, option) })
+                }
             }
         case .answered(let index):
             if lesson.items.indices.contains(index) {
@@ -135,9 +146,14 @@ struct FeedMicroLessonCard: View {
         let question = lesson.items[index]
         let chosen = model.microLessonChoice(for: item, itemIndex: index)
         return VStack(alignment: .leading, spacing: Space.md) {
-            FeedMicroQuestionView(question: question, chosen: chosen, onAnswer: { _ in })
-            if let chosen {
-                FeedMicroVerdictView(verdict: FeedMicroLessonFlow.verdict(for: question, chosen: chosen))
+            if let prompt = question.typed {
+                FeedTypedRecallView(prompt: prompt, answer: model.microLessonTypedAnswer(for: item, itemIndex: index),
+                                    onSubmit: { _ in })
+            } else {
+                FeedMicroQuestionView(question: question, chosen: chosen, onAnswer: { _ in })
+                if let chosen {
+                    FeedMicroVerdictView(verdict: FeedMicroLessonFlow.verdict(for: question, chosen: chosen))
+                }
             }
             HStack {
                 Spacer(minLength: 0)
@@ -153,7 +169,7 @@ struct FeedMicroLessonCard: View {
     // MARK: Phase
 
     private func currentPhase(_ lesson: FeedMicroLesson) -> FeedMicroLessonPhase {
-        let answered = Set(lesson.items.indices.filter { model.microLessonChoice(for: item, itemIndex: $0) != nil })
+        let answered = Set(lesson.items.indices.filter { model.isMicroLessonItemAnswered(item, itemIndex: $0) })
         return FeedMicroLessonFlow.phase(itemCount: lesson.items.count, answered: answered, advanced: advanced)
     }
 
@@ -331,6 +347,188 @@ private struct FeedMicroVerdictView: View {
         .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous),
                       tint: (verdict.isCorrect ? Theme.success : Theme.error).opacity(0.35))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// A typed recall question (D6): the blanked sentence or the English to put into
+/// French, a field, and once answered what was typed with the lesson's verdict.
+/// Grading happens in `FeedModel`; this only reports the text.
+struct FeedTypedRecallView: View {
+    let prompt: FeedTypedPrompt
+    /// The graded answer, nil while unanswered.
+    let answer: FeedTypedAnswer?
+    let onSubmit: (String) -> Void
+
+    @State private var text = ""
+    @FocusState private var focused: Bool
+
+    private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            Text(FeedMicroLessonFlow.typedInstruction(for: prompt))
+                .scaledFont(16, weight: .semibold)
+                .foregroundStyle(.white.opacity(0.8))
+            Text(prompt.kind == .translation ? prompt.statement : prompt.prompt)
+                .scaledFont(Layout.statementSize, weight: .bold)
+                .foregroundStyle(.white)
+                .fixedSize(horizontal: false, vertical: true)
+            if prompt.kind == .fillBlank, let hint = prompt.hint, !hint.isEmpty {
+                Text(hint)
+                    .scaledFont(14)
+                    .foregroundStyle(.white.opacity(0.7))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let answer {
+                Text("You typed “\(answer.text)”")
+                    .scaledFont(15, weight: .semibold)
+                    .foregroundStyle(.white.opacity(0.85))
+                FeedMicroVerdictView(verdict: FeedMicroLessonFlow.verdict(typed: answer, prompt: prompt))
+            } else {
+                HStack(spacing: Space.sm) {
+                    TextField("Type in French", text: $text)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .submitLabel(.done)
+                        .focused($focused)
+                        .onSubmit(submit)
+                        .scaledFont(17, weight: .semibold)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, Space.lg)
+                        .frame(minHeight: Layout.optionHeight)
+                        .glassSurface(in: RoundedRectangle(cornerRadius: Layout.optionRadius, style: .continuous),
+                                      interactive: true)
+                        .accessibilityLabel(FeedMicroLessonFlow.typedInstruction(for: prompt))
+                    Button("Check", action: submit)
+                        .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
+                        .disabled(trimmed.isEmpty)
+                }
+            }
+        }
+    }
+
+    private func submit() {
+        guard !trimmed.isEmpty else { return }
+        focused = false
+        onSubmit(trimmed)
+    }
+}
+
+/// A typed recall check in the feed: one of a concept's authored items to type.
+struct FeedRecallCheckCard: View {
+    let item: FeedItem
+    let prompt: FeedTypedPrompt
+    let answer: FeedTypedAnswer?
+    let insets: FeedChromeInsets
+    let onDoubleTap: () -> Void
+    let onSubmit: (String) -> Void
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            LinearGradient(colors: [Theme.secondary.opacity(0.55), Theme.background],
+                           startPoint: .topLeading, endPoint: .bottom)
+                .contentShape(Rectangle())
+                .onTapGesture(count: 2, perform: onDoubleTap)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Space.lg) {
+                GlassPill(tint: Theme.secondary) {
+                    Image(systemName: "keyboard")
+                    Text("Quick check")
+                }
+                .accessibilityElement(children: .combine)
+                Text(item.title)
+                    .scaledFont(Layout.titleSize, weight: .heavy)
+                    .tracking(Layout.titleTracking)
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.75)
+                    .accessibilityAddTraits(.isHeader)
+                if let why = item.why {
+                    Text(why)
+                        .scaledFont(14)
+                        .foregroundStyle(.white.opacity(0.6))
+                }
+                Spacer(minLength: Space.md)
+                FeedTypedRecallView(prompt: prompt, answer: answer, onSubmit: onSubmit)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .padding(.leading, Space.lg)
+            .padding(.trailing, Layout.railClearance)
+            .padding(.top, insets.top)
+            .padding(.bottom, insets.bottom)
+        }
+    }
+}
+
+/// A Say-it card (D6): one of a concept's authored sentences in English, to say in
+/// French. The French stays hidden until the learner asks for it or tries; the mic
+/// opens the "Say it" sheet, which compares the attempt with the line.
+struct FeedSayItCard: View {
+    let item: FeedItem
+    let sayIt: FeedSayIt
+    let result: FeedSayItResult?
+    let isRevealed: Bool
+    let isCounted: Bool
+    let insets: FeedChromeInsets
+    let onDoubleTap: () -> Void
+    let onReveal: () -> Void
+    let onSay: () -> Void
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            LinearGradient(colors: [Theme.purple.opacity(0.6), Theme.indigo.opacity(0.35), Theme.background],
+                           startPoint: .topTrailing, endPoint: .bottom)
+                .contentShape(Rectangle())
+                .onTapGesture(count: 2, perform: onDoubleTap)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Space.lg) {
+                GlassPill(tint: Theme.purple) {
+                    Image(systemName: "mic.fill")
+                    Text(FeedSayItFlow.instruction)
+                }
+                .accessibilityElement(children: .combine)
+                Text(sayIt.conceptName)
+                    .scaledFont(17, weight: .semibold)
+                    .foregroundStyle(.white.opacity(0.75))
+                Spacer(minLength: Space.md)
+                Text(sayIt.english)
+                    .scaledFont(Layout.featureSize, weight: .heavy)
+                    .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+                if isRevealed {
+                    Text(sayIt.line)
+                        .scaledSerifDisplay(Layout.exampleSize, weight: .semibold)
+                        .foregroundStyle(Theme.primaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Button(FeedSayItFlow.revealLabel) {
+                        Haptics.tap()
+                        onReveal()
+                    }
+                    .buttonStyle(.okiriGlass)
+                }
+                if let result {
+                    Text(FeedSayItFlow.resultLine(result, counted: isCounted))
+                        .scaledFont(15, weight: .bold)
+                        .foregroundStyle(result.isMatch ? Theme.successText : Theme.warningText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: Space.md)
+                HStack(spacing: Space.lg) {
+                    GlassCircleButton(systemImage: "mic.fill", accessibilityLabel: FeedSayItFlow.instruction,
+                                      size: Layout.iconSize, tint: Theme.primary, action: onSay)
+                    Text(FeedSayItFlow.instruction)
+                        .scaledFont(15, weight: .semibold)
+                        .foregroundStyle(.white.opacity(0.8))
+                        .accessibilityHidden(true)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .padding(.leading, Space.lg)
+            .padding(.trailing, Layout.railClearance)
+            .padding(.top, insets.top)
+            .padding(.bottom, insets.bottom)
+        }
     }
 }
 

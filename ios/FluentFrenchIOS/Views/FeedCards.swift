@@ -44,6 +44,12 @@ struct FeedCardActions {
     var sayLine: (FeedItem, TranscriptSegment) -> Void
     /// "See your path" on a progress card; nil where there is no Learn to open.
     var openLearn: (() -> Void)? = nil
+    /// (card, micro-lesson item index — nil for a recall check —, typed text)
+    var answerTyped: (FeedItem, Int?, String) -> Void = { _, _, _ in }
+    /// The mic on a Say-it card.
+    var sayIt: (FeedItem) -> Void = { _ in }
+    /// "Show the French" on a Say-it card.
+    var revealSayIt: (FeedItem) -> Void = { _ in }
 }
 
 /// Room the chrome takes on every page, so card content never sits under it.
@@ -128,14 +134,28 @@ struct FeedCardPage: View {
             FeedNewsCard(item: item, insets: insets, onDoubleTap: doubleTap,
                          onRead: { actions.readArticle(item) })
         case .quickCheck:
-            FeedQuickCheckCard(item: item, chosen: model.quickCheckChoice(for: item), insets: insets,
-                               onDoubleTap: doubleTap, onAnswer: { actions.answer(item, $0) })
+            if let prompt = item.quickCheck?.recall {
+                FeedRecallCheckCard(item: item, prompt: prompt, answer: model.recallCheckAnswer(for: item),
+                                    insets: insets, onDoubleTap: doubleTap,
+                                    onSubmit: { actions.answerTyped(item, nil, $0) })
+            } else {
+                FeedQuickCheckCard(item: item, chosen: model.quickCheckChoice(for: item), insets: insets,
+                                   onDoubleTap: doubleTap, onAnswer: { actions.answer(item, $0) })
+            }
         case .speakPrompt:
-            FeedSpeakPromptCard(item: item, insets: insets, onDoubleTap: doubleTap,
-                                onSpeak: { actions.speak(item) })
+            if let sayIt = item.sayIt {
+                FeedSayItCard(item: item, sayIt: sayIt, result: model.sayItResult(for: item),
+                              isRevealed: model.isSayItRevealed(item), isCounted: model.isSayItCounted(item),
+                              insets: insets, onDoubleTap: doubleTap,
+                              onReveal: { actions.revealSayIt(item) }, onSay: { actions.sayIt(item) })
+            } else {
+                FeedSpeakPromptCard(item: item, insets: insets, onDoubleTap: doubleTap,
+                                    onSpeak: { actions.speak(item) })
+            }
         case .microLesson:
             FeedMicroLessonCard(item: item, model: model, insets: insets, onDoubleTap: doubleTap,
-                                onAnswer: { itemIndex, option in actions.answerMicro(item, itemIndex, option) })
+                                onAnswer: { itemIndex, option in actions.answerMicro(item, itemIndex, option) },
+                                onAnswerTyped: { itemIndex, text in actions.answerTyped(item, itemIndex, text) })
         case .progress:
             FeedProgressCard(item: item, insets: insets, onDoubleTap: doubleTap, onOpenPath: actions.openLearn)
         case .today:

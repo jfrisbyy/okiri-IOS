@@ -18,29 +18,29 @@ struct LearnHomeTests {
 
     // MARK: Level ring
 
-    @Test func levelRingCountsFullLessonsTowardTheNextLevel() {
-        let badge = LevelRingBadge.make(level: .A1, progress: BandProgress(level: .A1, passed: 3, total: 12))
+    @Test func levelRingCountsMasteredSkillsTowardTheNextLevel() {
+        let badge = LevelRingBadge.make(level: .A1, progress: BandProgress(level: .A1, mastered: 3, total: 12))
         #expect(badge.badge == "A1")
         #expect(badge.next == .A2)
         #expect(abs(badge.fraction - 0.25) < 1e-9)
-        #expect(badge.line == "3 of 12 lessons passed")
-        #expect(badge.goalLine == "9 more full lessons to reach A2")
-        #expect(badge.spoken == "Level A1, 3 of 12 lessons passed")
+        #expect(badge.line == "3 of 12 skills mastered")
+        #expect(badge.goalLine == "9 more skills to master to reach A2")
+        #expect(badge.spoken == "Level A1, 3 of 12 skills mastered")
 
-        let one = LevelRingBadge.make(level: .A2, progress: BandProgress(level: .A2, passed: 4, total: 5))
-        #expect(one.goalLine == "1 more full lesson to reach B1")
+        let one = LevelRingBadge.make(level: .A2, progress: BandProgress(level: .A2, mastered: 4, total: 5))
+        #expect(one.goalLine == "1 more skill to master to reach B1")
         #expect(one.learningLine(language: "French") == "Learning French · A2")
     }
 
     @Test func levelRingNeverPromisesWhatIsNotAuthored() {
-        let empty = LevelRingBadge.make(level: .B1, progress: BandProgress(level: .B1, passed: 0, total: 0))
+        let empty = LevelRingBadge.make(level: .B1, progress: BandProgress(level: .B1, mastered: 0, total: 0))
         #expect(empty.fraction == 0)
         #expect(empty.line == "B1 lessons are on their way")
         #expect(empty.goalLine == "New lessons will open the way to B2")
 
-        let top = LevelRingBadge.make(level: .C2, progress: BandProgress(level: .C2, passed: 2, total: 2))
+        let top = LevelRingBadge.make(level: .C2, progress: BandProgress(level: .C2, mastered: 2, total: 2))
         #expect(top.next == nil)
-        #expect(top.line == "Every C2 lesson passed")
+        #expect(top.line == "Every C2 skill mastered")
         #expect(top.goalLine == "The top level — keep it sharp")
     }
 
@@ -55,9 +55,9 @@ struct LearnHomeTests {
 
     @Test func levelGuideLineNamesPlacementAndTheLevelBeingWorkedOn() {
         #expect(LearnPath.levelSheetLine(placed: true, assessedLevel: .A2, level: .B1)
-                == "Placed at A2 · working on B1: pass its full lessons to move up")
+                == "Placed at A2 · working on B1: master its skills, in lessons or the feed, to move up")
         #expect(LearnPath.levelSheetLine(placed: false, assessedLevel: .A1, level: .A1)
-                == "You're working on A1: pass its full lessons to move up")
+                == "You're working on A1: master its skills, in lessons or the feed, to move up")
         #expect(LearnPath.bandName(.A1) == "Beginner" && LearnPath.bandName(.C2) == "Mastery")
     }
 

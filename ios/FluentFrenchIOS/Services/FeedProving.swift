@@ -14,9 +14,15 @@
 //     question (`LessonScheduler`), graded by the lesson's own grader
 //     (`AnswerGrader`). Micro lessons end on one; recall quick checks are one.
 //   • Say it: one of the concept's authored example sentences, shown in English;
-//     the learner says it in French and the transcript is matched with the
-//     authored line (`SayItGrader`). Said without revealing the French, a match
-//     is a productive use. Pronunciation itself stays out of the level (D8).
+//     the learner says it in French and the transcript is compared with the
+//     authored line (`SayItGrader`) for light feedback. Say it is practice, not
+//     scoring (pass 3): it proves nothing, so a Say-it card carries no proving
+//     tag. A productive use comes from a typed answer or from correct use in a
+//     Talk or Text scene (`FeedScenes`).
+//   • Refreshers: a concept the rule once counted mastered (`Concept.provenAt`)
+//     that later errors took back ("Mastery can go backwards; the level can't")
+//     is a proving target again; its cards say so as a refresher, never as a
+//     loss.
 //
 //  Pure rules take plain values; the `AppStore` builders gather them. No French
 //  is authored here: every French string is a concept's authored item.
@@ -36,6 +42,8 @@ nonisolated struct FeedProvingCandidate: Hashable, Sendable {
     let mastery: Double
     /// Every correct answer so far landed today: "another day" cannot be met today.
     let provedOnlyToday: Bool
+    /// The rule counted it mastered once and it slipped since: a refresher.
+    var wasProven: Bool = false
 }
 
 /// A concept the feed works to prove, and the requirement its cards serve.
@@ -44,6 +52,8 @@ nonisolated struct FeedProvingTarget: Hashable, Sendable {
     /// The requirement this load's cards aim at (the first one the feed can serve).
     let requirement: MasteryRequirement
     let needs: [MasteryRequirement]
+    /// A concept proven once that slipped back to learning: its cards are refreshers.
+    var isRefresher: Bool = false
 
     var tag: FeedProvingTag { FeedProvingTag(conceptId: conceptId, requirement: requirement) }
 }
@@ -92,7 +102,8 @@ nonisolated enum FeedProving {
                 return a.0.conceptId < b.0.conceptId
             }
             .prefix(limit)
-            .map { FeedProvingTarget(conceptId: $0.0.conceptId, requirement: $0.1, needs: $0.0.needs) }
+            .map { FeedProvingTarget(conceptId: $0.0.conceptId, requirement: $0.1, needs: $0.0.needs,
+                                     isRefresher: $0.0.wasProven) }
     }
 
     // MARK: Typed recall
@@ -132,11 +143,12 @@ nonisolated enum FeedProving {
     }
 
     /// The feed card for a typed recall check (`recall:<gap>:<day>`, one per item per day).
+    /// A refresher's card says so (`FeedReason.refresher`).
     static func recallCheckItem(_ prompt: FeedTypedPrompt, title: String, level: CEFRLevel?, dayKey: String,
-                                tag: FeedProvingTag?, language: FeedLanguage) -> FeedItem {
+                                tag: FeedProvingTag?, language: FeedLanguage, refresher: Bool = false) -> FeedItem {
         let check = FeedQuickCheck(gapId: prompt.gapId, french: "", options: [], correctIndex: -1,
                                    conceptId: prompt.conceptId, recall: prompt)
-        let reason: FeedReason = tag == nil ? .metWord : .proving
+        let reason: FeedReason = tag == nil ? .metWord : (refresher ? .refresher : .proving)
         return FeedItem(id: "recall:\(prompt.gapId):\(dayKey)", kind: .quickCheck, topic: .learning, level: level,
                         title: title, source: FeedSource(creator: FeedInserts.practiceCreator, platform: .okiri, url: nil),
                         quickCheck: check, why: reason.line(language: language, kind: .quickCheck), proving: tag)
@@ -171,6 +183,7 @@ nonisolated enum FeedProving {
     }
 
     /// The feed card for a Say-it line (`sayit:<gap>:<day>`), shown as a speaking prompt.
+    /// Practice, not proof: the feed builds it with no proving tag.
     static func sayItItem(_ sayIt: FeedSayIt, level: CEFRLevel?, dayKey: String, tag: FeedProvingTag?,
                           language: FeedLanguage) -> FeedItem {
         let reason: FeedReason = tag == nil ? .speaking : .proving
@@ -223,7 +236,8 @@ extension AppStore {
             let days = concept.proof.correctDays
             return FeedProvingCandidate(conceptId: concept.id, level: concept.cefrLevel, needs: needs,
                                         mastery: concept.mastery,
-                                        provedOnlyToday: !days.isEmpty && days == [today])
+                                        provedOnlyToday: !days.isEmpty && days == [today],
+                                        wasProven: concept.provenAt != nil)
         }
     }
 
@@ -255,7 +269,8 @@ extension AppStore {
                     let concept = concept(target.conceptId)
                     out.append(FeedProving.recallCheckItem(prompt, title: concept?.name ?? gap.frenchWord,
                                                            level: concept?.cefrLevel, dayKey: day,
-                                                           tag: target.tag, language: language))
+                                                           tag: target.tag, language: language,
+                                                           refresher: target.isRefresher))
                     progressed = true
                     break
                 }
@@ -264,22 +279,20 @@ extension AppStore {
         return out
     }
 
-    /// Say-it cards for the proving targets, those that still need a productive use
-    /// first, one line per target in turn, at most `limit`.
+    /// Say-it practice cards for the proving targets' concepts, one line per target
+    /// in turn, at most `limit`. Practice, not proof (pass 3): no proving tag, so the
+    /// ranker never prefers them as proving cards and nothing they do is scored.
     func feedSayItCards(targets: [FeedProvingTarget], limit: Int = Tuning.feedSayItPoolSize,
                         now: Date = Date(), language: FeedLanguage = .french) -> [FeedItem] {
         guard limit > 0 else { return [] }
         let day = dayKey(now)
-        let ordered = targets.filter { $0.needs.contains(.productive) } + targets.filter { !$0.needs.contains(.productive) }
         var out: [FeedItem] = []
-        for target in ordered where out.count < limit {
+        for target in targets where out.count < limit {
             guard let concept = concept(target.conceptId) else { continue }
             let candidates = FeedPractice.microCandidates(gaps(forConcept: concept.id), conceptId: concept.id, now: now)
             guard let line = candidates.lazy.compactMap({ FeedProving.sayIt(for: $0, conceptName: concept.name) }).first
             else { continue }
-            let tag = FeedProvingTag(conceptId: concept.id,
-                                     requirement: target.needs.contains(.productive) ? .productive : target.requirement)
-            out.append(FeedProving.sayItItem(line, level: concept.cefrLevel, dayKey: day, tag: tag, language: language))
+            out.append(FeedProving.sayItItem(line, level: concept.cefrLevel, dayKey: day, tag: nil, language: language))
         }
         return out
     }

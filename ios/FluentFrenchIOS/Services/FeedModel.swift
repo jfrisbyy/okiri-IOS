@@ -23,10 +23,11 @@
 //  item; typed recall checks ask an authored item as a lesson would (recorded
 //  through `recordAnswer`, like a lesson); meaning quick checks on a word linked
 //  to a concept are concept evidence (`AppStore.recordConceptCheck` — no review
-//  is written, so a word that is not due keeps its schedule); and a Say-it line
-//  said from the English, matched by transcript, is a productive use
-//  (`AppStore.recordProductiveUse`). Watching, liking and saving never write
-//  concept evidence.
+//  is written, so a word that is not due keeps its schedule); and a reply in a
+//  Talk or Text scene the judge credits is a productive use (`FeedScenes`,
+//  `AppStore.judgeSceneReply`). A Say-it line is practice, not scoring (pass 3):
+//  it only counts the day. Watching, liking and saving never write concept
+//  evidence.
 //
 //  The view reports events (a card appeared or disappeared, playback started or
 //  stopped, a button was tapped); every decision about them is made here.
@@ -75,16 +76,15 @@ final class FeedModel {
     private(set) var recallCheckAnswers: [String: FeedTypedAnswer] = [:]
     /// The last Say-it result per card id.
     private(set) var sayItResults: [String: FeedSayItResult] = [:]
-    /// Say-it cards whose French the learner revealed (an attempt after that is
-    /// repetition, not a productive use).
+    /// Say-it cards whose French the learner revealed or heard.
     private(set) var sayItRevealed: Set<String> = []
-    /// Say-it cards whose productive use has been booked (once per card).
-    private(set) var sayItCredited: Set<String> = []
     /// True when the cards on screen came from the device cache and a fresh page
     /// is still loading behind them.
     private(set) var isShowingCachedPage = false
     /// Index of the card on screen, as last reported.
     private(set) var currentIndex: Int = 0
+    /// The Talk and Text scenes in play (pass 3, `FeedScenes`).
+    let scenes: FeedSceneController
 
     @ObservationIgnored private let store: AppStore
     @ObservationIgnored private let sources: FeedSources
@@ -109,8 +109,10 @@ final class FeedModel {
     /// The micro lessons' seeded shuffles (distractor order).
     @ObservationIgnored private var microRandom: LessonRandom
 
-    init(store: AppStore, language: FeedLanguage = .french, sources: FeedSources = .live, seed: UInt64? = nil) {
+    init(store: AppStore, language: FeedLanguage = .french, sources: FeedSources = .live, seed: UInt64? = nil,
+         sceneResponder: FeedSceneResponder = .live) {
         self.store = store
+        self.scenes = FeedSceneController(store: store, responder: sceneResponder)
         self.language = language
         self.sources = sources
         self.ranker = FeedRanker(seed: seed)
@@ -215,7 +217,7 @@ final class FeedModel {
         recallCheckAnswers = [:]
         sayItResults = [:]
         sayItRevealed = []
-        sayItCredited = []
+        scenes.reset()
         currentIndex = 0
         isExhausted = false
         hasLoaded = false
@@ -273,10 +275,13 @@ final class FeedModel {
         let speak = sayIts + FeedInserts.speakPrompts(level: store.learnerLevel, stretch: store.feedTaste.stretch,
                                                       language: language, rng: &insertRandom)
         let progress = progressCards(now: now)
+        // Talk and Text scenes on the same proving targets (pass 3).
+        let sceneCards = store.feedSceneCards(targets: targets, now: now, language: language)
         let composition = ranker.compose(candidates: pool, quickChecks: quick, speakPrompts: speak,
                                          context: context, cadence: cadence, maxContent: Tuning.feedPageSize,
                                          excluding: Set(items.map { $0.id }),
-                                         today: todayCard, microLessons: microPool, progress: progress)
+                                         today: todayCard, microLessons: microPool, progress: progress,
+                                         scenes: sceneCards)
         items += composition.items
         cadence = composition.cadence
         let used = Set(composition.items.map { $0.id })
@@ -306,7 +311,8 @@ final class FeedModel {
                                               dayKey: snapshot.dayKey, language: language)
             if let tag = tags[lesson.conceptId] {
                 item.proving = tag
-                item.why = FeedReason.proving.line(language: language, kind: .microLesson)
+                let refresher = targets.contains { $0.conceptId == lesson.conceptId && $0.isRefresher }
+                item.why = (refresher ? FeedReason.refresher : .proving).line(language: language, kind: .microLesson)
             }
             return item
         }
@@ -413,6 +419,8 @@ final class FeedModel {
     /// A card left the screen after `watchedSeconds` of playback (videos): a fast
     /// skip or the watched fraction becomes a signal (`FeedSignal.onExit`).
     func cardDidDisappear(_ item: FeedItem, watchedSeconds: Double? = nil, now: Date = Date()) {
+        // Scrolling away ends a Talk or Text scene (pass 3).
+        scenes.end(item.id)
         guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
         let current = self.item(id: item.id) ?? item
         let dwell = max(0, now.timeIntervalSince(appeared))
@@ -567,8 +575,7 @@ final class FeedModel {
 
     // MARK: - Say it (a concept line from the English)
 
-    /// The learner asked to see the French before saying it: from now on an
-    /// attempt on this card is repetition, not a productive use.
+    /// The learner asked to see the French before saying it.
     func revealSayIt(_ item: FeedItem) {
         guard item.sayIt != nil else { return }
         sayItRevealed.insert(item.id)
@@ -576,28 +583,20 @@ final class FeedModel {
 
     func isSayItRevealed(_ item: FeedItem) -> Bool { sayItRevealed.contains(item.id) }
 
-    /// Whether this card's productive use has been booked.
-    func isSayItCounted(_ item: FeedItem) -> Bool { sayItCredited.contains(item.id) }
-
-    /// A recognised attempt at a Say-it card: compared with the authored line
-    /// (`SayItGrader`). A heard attempt counts the day; a MATCH said without the
-    /// French revealed books one productive use of the concept (D6), once per
-    /// card. Pronunciation is not judged here (D8): the transcript only shows
-    /// what was said. Nil when the card is not a Say-it card or nothing was heard.
+    /// A recognised attempt at a Say-it card, compared with the authored line
+    /// (`SayItGrader`) for light feedback. Say it is practice, not scoring (pass 3,
+    /// "Say it is practice, not scoring"): nothing is booked toward mastery or the
+    /// level; a heard attempt only counts the day toward the streak. Productive
+    /// proof comes from typed answers and from Talk and Text scenes. Nil when the
+    /// card is not a Say-it card or nothing was heard.
     @discardableResult
     func recordSayItAttempt(_ item: FeedItem, transcript: String, now: Date = Date()) -> FeedSayItResult? {
         guard let sayIt = (self.item(id: item.id) ?? item).sayIt,
               !transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         let result = SayItGrader.grade(attempt: transcript, sayIt: sayIt)
         sayItResults[item.id] = result
-        if result.isMatch && !sayItRevealed.contains(item.id) && !sayItCredited.contains(item.id) {
-            sayItCredited.insert(item.id)
-            store.recordProductiveUse(conceptId: sayIt.conceptId, correct: true,
-                                      weight: Tuning.sayItEvidenceWeight, now: now)
-        } else {
-            store.recordLearningActivity(now: now)
-        }
-        // Hearing the line once means the French has been seen: later tries repeat it.
+        store.recordLearningActivity(now: now)
+        // Hearing the line once means the French has been seen.
         sayItRevealed.insert(item.id)
         return result
     }

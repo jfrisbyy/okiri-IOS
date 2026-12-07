@@ -177,7 +177,9 @@ nonisolated enum FeedShadowingStage: Equatable {
     case notice(String)
 }
 
-/// The decisions behind a Say-it card (a concept line said from the English, D6).
+/// The decisions behind a Say-it card: a concept line to say, as practice. Say it
+/// is practice, not scoring (pass 3): the feedback is light and nothing counts
+/// toward mastery or the level.
 nonisolated enum FeedSayItFlow {
     /// The card's instruction (English UI copy).
     static let instruction = "Say it in French"
@@ -186,13 +188,9 @@ nonisolated enum FeedSayItFlow {
     /// What the sheet says before an attempt, while the French is hidden.
     static let readyHint = "Say it out loud in French, then check it against the line."
 
-    /// The line under a result: a productive use booked, a match after the French
-    /// was shown (practice), close, or try again.
-    static func resultLine(_ result: FeedSayItResult, counted: Bool) -> String {
-        if result.isMatch {
-            return counted ? "You said it from memory. That counts toward mastering this skill."
-                           : "Well said. Try the next one without looking to make it count."
-        }
+    /// The line under a result: light feedback on the attempt, never a score.
+    static func resultLine(_ result: FeedSayItResult) -> String {
+        if result.isMatch { return "Well said." }
         if !result.saidTargetForm {
             return "Close, but the key words weren't there. Listen to the line and try again."
         }

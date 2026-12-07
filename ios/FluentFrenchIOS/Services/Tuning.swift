@@ -1137,10 +1137,10 @@ nonisolated extension Tuning {
     /// Picking among options — true/false included, which judges a shown pairing
     /// rather than retrieving anything — is recognition; arranging is recall; a typed
     /// answer is recall AND a productive use. Free speech and conversation prove
-    /// nothing through this door: a Say-it line and a scene reply book their
-    /// productive use through `AppStore.recordProductiveUse`, after a transcript
-    /// match or the scene judge (D7). Listed exhaustively so a new format has to
-    /// make this choice on purpose.
+    /// nothing through this door: a scene reply books its productive use through
+    /// `AppStore.recordProductiveUse` after the scene judge (D7), and a Say-it line
+    /// books nothing at all (pass 3: practice, not scoring). Listed exhaustively so
+    /// a new format has to make this choice on purpose.
     static func masteryEvidence(for format: AnswerFormat) -> Set<MasteryEvidenceKind> {
         switch format {
         case .multipleChoice, .trueFalse, .match, .probe: return [.recognition]
@@ -1167,8 +1167,6 @@ nonisolated extension Tuning {
         }
     }
 
-    /// Concept evidence weight of a Say-it line said from the English and matched by transcript.
-    static let sayItEvidenceWeight: Double = 1.0
     /// Concept evidence weight of a Talk/Text scene reply the judge credits (or rejects).
     static let sceneUseEvidenceWeight: Double = 0.8
 
@@ -1178,7 +1176,7 @@ nonisolated extension Tuning {
     static let feedMicroLessonRecallItems: Int = 1
     /// Most typed recall quick checks built per page from the proving targets' authored items.
     static let feedRecallCheckPoolSize: Int = 4
-    /// Most Say-it cards built per page from the proving targets' authored items.
+    /// Most Say-it practice cards built per page from the proving targets' authored items.
     static let feedSayItPoolSize: Int = 3
     /// Longest authored example sentence, in words, a Say-it card asks the learner to say.
     static let feedSayItMaxWords: Int = 10
@@ -1197,4 +1195,16 @@ nonisolated extension Tuning {
     static let sceneJudgeCheckTimeout: TimeInterval = 12
     /// Sampling temperature of the LLM check on a scene reply (a yes/no judgement, kept cold).
     static let sceneJudgeCheckTemperature: Double = 0
+
+    // MARK: Scene cards — Talk and Text in For you (pass 3: "Talk and Text cards in For you")
+    /// A Talk or Text scene may follow every this many content cards (they share one slot).
+    static let feedSceneEvery: Int = 9
+    /// Most scene cards built per page from the proving targets.
+    static let feedScenePoolSize: Int = 2
+    /// Learner replies a feed scene takes before it wraps up (a short exchange, not a call).
+    static let feedSceneMaxLearnerTurns: Int = 4
+    /// Longest spoken reply in a Talk scene, in seconds.
+    static let feedSceneRecordingSeconds: Int = 30
+    /// Turns of a scene's thread the card shows at once (the newest).
+    static let feedSceneVisibleTurns: Int = 4
 }

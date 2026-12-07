@@ -165,8 +165,8 @@ struct MasteryRuleTests {
         #expect(MasteryRule.needs(grammar) == [.productive])
         #expect(s.concept("everyday-vocab")?.isProvenMastered == true)
         #expect(s.certifiedLevel == .A1, "the band waits for the grammar concept's productive use")
-        // A Say-it match supplies it.
-        s.recordProductiveUse(conceptId: "present-er-verbs", correct: true, weight: Tuning.sayItEvidenceWeight,
+        // A correct use in a Talk or Text scene supplies it (Say it no longer can: pass 3).
+        s.recordProductiveUse(conceptId: "present-er-verbs", correct: true, weight: Tuning.sceneUseEvidenceWeight,
                               now: now.addingTimeInterval(2 * day))
         #expect(s.concept("present-er-verbs")?.isProvenMastered == true && s.certifiedLevel == .A2)
     }
@@ -236,7 +236,6 @@ struct MasteryRuleTests {
 
     @Test func theNewEvidenceWeightsCanReachMastery() {
         let floor = Tuning.masteryReachableWeightFloor
-        #expect(Tuning.sayItEvidenceWeight > floor)
         #expect(Tuning.sceneUseEvidenceWeight > floor)
         #expect(Tuning.formatEvidenceWeight(.multipleChoice) > floor, "a concept-linked quick check")
         #expect(Tuning.formatEvidenceWeight(.fillBlank) * Tuning.easyItemEvidenceWeight > floor, "a recall check on an easy item")

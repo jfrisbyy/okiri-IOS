@@ -926,3 +926,22 @@ direction).**
   Swahili. Its full A1–C2 concept map is docs/curriculum/ln.md.
 - **The default feed mix is approved:** about 55–60% comfort, 25–30% stretch and 15–20%
   learning cards.
+
+**No "you understood N%" claims (owner decision, 8 December 2026).** This supersedes the
+"visible wins" bullets above.
+- **Not tapping a word does not prove the learner knows it.** People skip words they get from
+  context and words they never bother to look up.
+- **The known-word model stays internal** and is used only to choose content.
+  - It is a probability estimate: priors from the word's frequency band and the learner's
+    level, updated by graded evidence (checks, typed recall, packs, scenes).
+  - A missing tap is at most weak evidence, never proof.
+  - Comprehension zones are estimates used for selection, never shown as scores.
+- **Visible wins use only things the learner actually proved or did:**
+  - comprehension-check results ("3 of 3 on this clip");
+  - words and phrases proven in graded practice;
+  - concepts mastered;
+  - minutes of target-language video watched and articles finished;
+  - speaking sessions completed;
+  - Kiri milestones.
+- **Wave 2 follow-up:** remove any "you understood N%" display that FE-6 produced, and make sure
+  non-taps are not treated as known.

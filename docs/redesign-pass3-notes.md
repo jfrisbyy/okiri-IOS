@@ -750,3 +750,34 @@ It applies to Kiri calls and to every Talk-scene character.
     must be measured before relying on it (see docs/african-languages.md).
 - **The speaking journal always uses Okiri's own pipeline,** because it needs code-switch
   detection.
+
+## Decided (8 December 2026): owner answers to the open session decisions
+
+- **Gemini key:** rotated by the owner.
+- **News and discover both come from Perplexity search** (Sonar through OpenRouter).
+  - There is no hand-built outlet catalogue.
+  - Every result keeps its cited sources. Okiri records the outlet (CNN, MSNBC, ESPN…), and
+    that is what learners follow.
+  - Following an outlet narrows searches to that outlet's domain.
+  - Images come from the search result's images where available; otherwise a licensed stock
+    image by topic.
+  - The discover agent and news ingest from the discover-agent branch are adapted to this
+    source in the next wave. The outlet `extraction_allowed` gating becomes unnecessary,
+    because Okiri rewrites from Perplexity's sourced material.
+- **Lingala voice:** ElevenLabs v4. A native voice clone comes later.
+- **Speech-service hosting is deferred.** Until Lingala, Haitian Creole or Igbo have learners,
+  speaking in those languages is record-then-recap (batch). The warm GPU for live calls is
+  revisited then.
+- **Learner consent for training:** approved. It is opt-in per learner, and deletion is
+  honoured.
+- **Guests (no account yet):** no per-learner rewrites. Guests get the shared level version of
+  each article (cached once, shared by all guests). Per-learner rewrites start once the learner
+  has an account.
+- **The fact-check judge runs on every rewrite at first.**
+  - Track its pass rate. Once accuracy holds at about 90%+, switch to sampled audits (for
+    example 5%) to cut cost.
+  - The judge's verdicts become training data, used to improve the rewriter and to train a
+    smaller, cheaper judge over time.
+- **Grading is lenient, with a note.** Answers that are close enough (for example "Vas-y" typed
+  whole into a "___-y" blank) are accepted, and the learner sees the exact expected form
+  alongside.

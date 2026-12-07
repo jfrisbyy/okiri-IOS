@@ -625,3 +625,30 @@ Like the big social apps, the recommender uses context, so the feed fits the mom
   audio-only activities, such as listening and voice prompts read aloud and answered by
   voice. It never offers cards that need eyes or taps. The aim is a hands-free "car mode",
   with the safety and App Store rules for in-motion use observed.
+
+## Decided (8 December 2026): ElevenLabs is the voice, used carefully
+
+The owner compared Meta MMS and ElevenLabs samples in Lingala, Haitian Creole, Yoruba and French,
+and chose ElevenLabs for quality. Cost is kept low by where and how voice is used:
+
+1. **Generate once, share forever.** These are fixed sets per language, voiced once and cached
+   for every learner, so their per-user cost is about zero:
+   - word audio;
+   - lesson and course lines;
+   - pronunciation references;
+   - pack phrases;
+   - teaching examples.
+2. **Per-learner audio only on demand.** Kiri's messages, Text scenes, rewritten articles and
+   discover stories are text by default. They are voiced only when the learner taps play.
+   Long read-aloud uses ElevenLabs' cheaper, faster model.
+3. **Live voice is the only big cost and is metered:**
+   - Talk scenes and voice calls with Kiri run on ElevenLabs' low-latency model (Flash), not
+     the premium model;
+   - each plan includes a monthly allowance of call minutes.
+4. **Native voices.** Okiri records a native speaker per under-served language and uses
+   ElevenLabs Professional Voice Cloning, so Lingala, Yoruba and Haitian Creole sound native,
+   not like a French voice reading them.
+5. **Video and the speaking journal need no generated voice:** the video audio is native, and
+   in the journal the learner speaks.
+
+Meta's MMS voices stay as an offline fallback and a research baseline, not the product voice.

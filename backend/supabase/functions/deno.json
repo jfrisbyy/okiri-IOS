@@ -1,0 +1,8 @@
+{
+  "tasks": {
+    "test": "deno test tests/",
+    "check": "deno check ingest/index.ts enrich/index.ts refresh/index.ts feed/index.ts search/index.ts events/index.ts tests/*.ts"
+  },
+  "fmt": { "lineWidth": 140 },
+  "lint": { "rules": { "exclude": ["no-explicit-any"] } }
+}

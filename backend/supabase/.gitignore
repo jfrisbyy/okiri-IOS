@@ -1,0 +1,7 @@
+# Supabase CLI state and local secrets: never commit.
+.temp/
+.branches/
+.env
+.env.*
+functions/.env
+functions/.env.*

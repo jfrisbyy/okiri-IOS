@@ -1,0 +1,30 @@
+# Supabase CLI settings for the clip-pool Edge Functions (backend/supabase/functions).
+# Deploy with the CLI's --workdir pointing at backend/ (docs/backend-clip-pool.md, "Deploy steps").
+#
+# verify_jwt = false on every function, and each function authorises in code:
+#   • ingest / enrich / refresh accept only the scheduler's x-okiri-cron-secret header;
+#   • feed is public pool data (any caller);
+#   • search and events read the caller's session token when there is one
+#     (search goes live only for a signed-in learner; events take the user id from it).
+# This also keeps the functions working after the move from the legacy anon key
+# to publishable keys, which the gateway's JWT check does not understand.
+
+project_id = "okiri"
+
+[functions.ingest]
+verify_jwt = false
+
+[functions.enrich]
+verify_jwt = false
+
+[functions.refresh]
+verify_jwt = false
+
+[functions.feed]
+verify_jwt = false
+
+[functions.search]
+verify_jwt = false
+
+[functions.events]
+verify_jwt = false

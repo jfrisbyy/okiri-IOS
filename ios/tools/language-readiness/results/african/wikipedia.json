@@ -1,15 +1,24 @@
 {
  "Swahili": {
   "code": "sw",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 140662,
+  "pages": 254508,
+  "edits": 1631865,
+  "active_users": 220
  },
  "Yoruba": {
   "code": "yo",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 41393,
+  "pages": 66751,
+  "edits": 637233,
+  "active_users": 73
  },
  "Hausa": {
   "code": "ha",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 122452,
+  "pages": 172010,
+  "edits": 999120,
+  "active_users": 273
  },
  "Igbo": {
   "code": "ig",
@@ -17,27 +26,45 @@
  },
  "Zulu": {
   "code": "zu",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 13118,
+  "pages": 28903,
+  "edits": 133523,
+  "active_users": 47
  },
  "Xhosa": {
   "code": "xh",
-  "error": "HTTP Error 429: Too many requests (f061ab2)"
+  "articles": 2603,
+  "pages": 5977,
+  "edits": 42355,
+  "active_users": 18
  },
  "Somali": {
   "code": "so",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 14198,
+  "pages": 38398,
+  "edits": 313541,
+  "active_users": 122
  },
  "Wolof": {
   "code": "wo",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 1766,
+  "pages": 6081,
+  "edits": 108988,
+  "active_users": 17
  },
  "Lingala": {
   "code": "ln",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 5364,
+  "pages": 12449,
+  "edits": 136503,
+  "active_users": 27
  },
  "Luganda": {
   "code": "lg",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 6220,
+  "pages": 12335,
+  "edits": 84049,
+  "active_users": 74
  },
  "Nyanja": {
   "code": "ny",
@@ -45,43 +72,67 @@
  },
  "Shona": {
   "code": "sn",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 11996,
+  "pages": 21069,
+  "edits": 115521,
+  "active_users": 30
  },
  "Northern Sotho": {
   "code": "nso",
-  "error": "HTTP Error 429: Too many requests (f061ab2)"
+  "articles": 9140,
+  "pages": 12368,
+  "edits": 56594,
+  "active_users": 18
  },
  "Oromo": {
   "code": "om",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 1973,
+  "pages": 5407,
+  "edits": 46000,
+  "active_users": 27
  },
  "Fula": {
   "code": "ff",
-  "error": "HTTP Error 429: Too many requests (f061ab2)"
+  "articles": 22905,
+  "pages": 39843,
+  "edits": 188530,
+  "active_users": 35
  },
  "Kamba": null,
  "Luo": null,
  "Umbundu": null,
  "Afrikaans": {
   "code": "af",
-  "error": "HTTP Error 429: Too many requests (f061ab2)"
+  "articles": 148413,
+  "pages": 573345,
+  "edits": 3388031,
+  "active_users": 266
  },
  "Kabuverdianu": null,
  "Twi": {
   "code": "tw",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 4749,
+  "pages": 8878,
+  "edits": 139278,
+  "active_users": 24
  },
  "Akan": {
   "code": "ak",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 0,
+  "pages": 1709,
+  "edits": 29905,
+  "active_users": 3
  },
  "Kinyarwanda": {
   "code": "rw",
-  "error": "HTTP Error 429: Too Many Requests"
+  "error": "HTTP Error 429: Too many requests (f061ab2)"
  },
  "Kikuyu": {
   "code": "ki",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 3077,
+  "pages": 4928,
+  "edits": 24796,
+  "active_users": 11
  },
  "Ewe": {
   "code": "ee",
@@ -93,7 +144,10 @@
  },
  "Kongo": {
   "code": "kg",
-  "error": "HTTP Error 429: Too many requests (f061ab2)"
+  "articles": 2162,
+  "pages": 4987,
+  "edits": 53869,
+  "active_users": 15
  },
  "Tshiluba": {
   "code": "lu",
@@ -101,35 +155,59 @@
  },
  "Malagasy": {
   "code": "mg",
-  "error": "HTTP Error 429: Too many requests (f061ab2)"
+  "articles": 104579,
+  "pages": 264383,
+  "edits": 1154974,
+  "active_users": 94
  },
  "Tswana": {
   "code": "tn",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 6136,
+  "pages": 11229,
+  "edits": 57250,
+  "active_users": 27
  },
  "Sesotho": {
   "code": "st",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 2312,
+  "pages": 6519,
+  "edits": 42306,
+  "active_users": 23
  },
  "Tsonga": {
   "code": "ts",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 1329,
+  "pages": 5100,
+  "edits": 44429,
+  "active_users": 13
  },
  "Venda": {
   "code": "ve",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 930,
+  "pages": 2939,
+  "edits": 23608,
+  "active_users": 15
  },
  "Swati": {
   "code": "ss",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 1197,
+  "pages": 3570,
+  "edits": 43215,
+  "active_users": 9
  },
  "Sango": {
   "code": "sg",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 378,
+  "pages": 1932,
+  "edits": 21852,
+  "active_users": 10
  },
  "Kirundi": {
   "code": "rn",
-  "error": "HTTP Error 429: Too Many Requests"
+  "articles": 730,
+  "pages": 2887,
+  "edits": 27934,
+  "active_users": 14
  },
  "Chiga": null
 }

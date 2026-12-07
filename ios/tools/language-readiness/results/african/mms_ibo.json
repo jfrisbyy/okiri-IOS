@@ -1,0 +1,213 @@
+{
+ "model": "mms-1b-all",
+ "language": "Igbo",
+ "adapter": "ibo",
+ "fleurs": "ig_ng",
+ "n": 40,
+ "wer": 0.3899647887323944,
+ "cer": 0.11560384752404702,
+ "audio_seconds": 692.4,
+ "seconds": 273.4213807582855,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Ahuru Dr. Malar Balasubramanian, 29, na Blue Ash, Ohio otu sobob di nso 15 miles n’ebe ugwu Cincinnati ka o dine n’ala n’akuku okporouzo naani ihe oyi bu tshirt na uwe ime, otu osi noro gosiri na ono n’okpuru ike ogwu.",
+   "hyp": "ahụrụ dmala balasobramania 29 na blu ash ohio otu sobọb dị nso 150 mailes na ebe ukwu sesinati ga odina nala n'akụpụ okporo ụzọ naanị ihe oyibụ tishet n'uwe ime otu o sinọro ogosire na ọnọ n' okpuru ike ogwu"
+  },
+  {
+   "sid": "1931",
+   "ref": "Ọrụ ahụ bụ nke mbupu na-ejikarị, gụnyere nka obi ụtọ, ya na ụmụ njem nchọpụta ndị nwere mkpa datà ebe dịanya na olu.",
+   "hyp": "ọrụ ahụ bụ nke mbupu na eji karị gunyere ya obe ụtọ ya na ụmụ njem nchọpụta ndị nwere mkpadata ebe dị anya na ụlọ"
+  },
+  {
+   "sid": "1889",
+   "ref": "O wetegoro anyị ụgbọoloko, ụgbọala na ọtụtụ akụrụngwa njem dị iche iche.",
+   "hyp": "o wetagoro anyị ụgbọ oloko ụgbọala na ọtụtụ akụrụ ngwa njem dị iche iche"
+  },
+  {
+   "sid": "1836",
+   "ref": "Ndị mmadụ amarala maka isi kemịkalụ njìmebe ndị dị ka ọlaedo, ọlaọcha, ọla kọpa sitere na oge ochie, dị ka enwere ike ịchọpụta ihe ndị a n’ụwa n’ụdị mbupụtaụwa ma dịrị mfe igwupụta n’iji ngwaọrụ ndị mgbe ochie.",
+   "hyp": "ndị mmadụ amarala ma ka isi kem kalo njimebe ndị dị ka ọlaedu ọlọ ọcha ọlọ akọpa sitare n'uge uchie dịka e nwere ike icọpụta ihe ndị anụụwa maụdị mgbupụta ụwa ma ndịrị mfe igbupụta n'iji mgwa ọrụ ndị mgbe uchie"
+  },
+  {
+   "sid": "1913",
+   "ref": "Ụja agụ adịghị ka mgbọpụta n'uju ụja ọdụm, mana ọ dị nnọọ ka okwu e kwuputara n'iti mkpu.",
+   "hyp": "oja agụ adịghị ka mgbọọpụta n'uju ụja ọdụm mana ọ dị nnọọ ka okwu ekwupụtara naiti mkpu"
+  },
+  {
+   "sid": "1791",
+   "ref": "Emebila saịtị ahụ site n'ise akara maọbụ ịkanye grafiti n'ime ihe ndi owuwu.",
+   "hyp": "emebila saịtị ahụ site n'isi akara maọbụ ịkanye grafit n'ime ihe ndị owuwu"
+  },
+  {
+   "sid": "1909",
+   "ref": "A na-ebugowe otu egwuregwu ndị a na-ejighi n'aka n'otu ụdị ụkpụrụ mmapụrụiche dịka otu egwuregwu ndị nke a ma ama, mana ndịiche dị n'etiti ha nke n'eweghi anya.",
+   "hyp": "ọ na-egbu gọri otu egwuegwu ndị n'ejighi n'aka n'otu dị mkpuru mapụchire ichi dịkụtụ egwuegwu ndị nke a na-ema mana ndị chi dị metiti ha nke n'emighị anya"
+  },
+  {
+   "sid": "1787",
+   "ref": "Ide blogu bu ngwa oru na akpalite mmekorita, o na akwadokwa umuakwukwo ka ha gbatiaa mmuta ha karia mmuta n’ulo akwukwo.",
+   "hyp": "ide blọg bụ ngwa ọrụ na-akpalịte mmekọlịta a na-akwadokwa ụmụakwụkwọ ka ha gbachaa mmụta aha karịa mmụta n'ụlu akwụkwọ"
+  },
+  {
+   "sid": "1672",
+   "ref": "Kpachara anya ka akwa ghara ịdị oke ọkụ (nke a nwere ike ime ka akwa hịkpọọ, maọbụ ọ ka njọ, o nwere ike ịgba ọkụ).",
+   "hyp": "kpachara anya ka akwa gara idị oke ọkụ nke a enwere ike ime ka akwa hipuo ma ọbụ oka njọ o nwere ike ịgba ọkụ"
+  },
+  {
+   "sid": "1940",
+   "ref": "Eleghị anya, ya atụla anyị n'anya ma ọbụrụ na ndị nna nna anyi ji aka ha gboo \"mkpa protin\" ha n'usoro dị ka nke enwe bi n'ọhịa si eme taa.",
+   "hyp": "eleghị anya ya atlaanyị naya ma ọ bụ na ndị nna nnaanyị ji aka ha kpuo mkpa protin ha n'usoro dị ka nke enwebi ọhịa si emeta"
+  },
+  {
+   "sid": "1848",
+   "ref": "Otu bọmbụ gbawara n'isi ụlọ ọrụ ndị uwe ojii n’ime Gaziantep, Tọkii ụtụtụ ụnyaahụ na-egbu ndị uwe ojii abụọ ma merụọ ahụ ihe karịrị ndị mmadụ ọzọ iri abụọ.",
+   "hyp": "otu bọmbụ gbawara n'isi ụlọ ọrụ ndị ụwọ ojie n'ime ganzian temp tọọki ụtụtụ ụnye ahụ na ugbu na-egbu ndị ụwọ ojie abụọ ma meru ahụ ihe karịrị ndị mmadụ ọzọ eri abụọ"
+  },
+  {
+   "sid": "1980",
+   "ref": "Na mwute, ịmụ maka otu okporo njem si aga siri maka na e nweghi ike ikwu kpọm n'ọgụ otu narị pasentị ụdị omume ọkwọ ụgbọ nwere ike ime.",
+   "hyp": "ute ịmụ maka otu okporo njem si aghasiri maka na-enweghi ike ikwukpọm na ọga ou nr pasentị ụdị omume ọkwa ụgbọ nwere ike ime"
+  },
+  {
+   "sid": "1815",
+   "ref": "Bọmbụ fishọn ahụ na-arụ ọrụ n’iwu na ọ na ewere ike ijikọta otu nuclus ya na ọtụtụ protọnụ na nutrọnụ.",
+   "hyp": "bọm fushọn ahụ na-arụ ọrụ na iwu na ọ na-ewere ike iji kọta otu nuklus ya na ọtụtụ protọn na netron"
+  },
+  {
+   "sid": "1939",
+   "ref": "Ọzọkwa mgbe ụmụ aka ọrụ Mgbanwe ọchịchị ahụ mepechara maka ụmụ nwoke ọchọ ọrụ niile na-ekwe ka ndị kacha nwee oké ọchịchọ na ihe ịga nke ọma ka ha gaa nke ọma.",
+   "hyp": "ọzọkwa mgbe ụmụ aka ọrụ mgbanwe ọchịchị ahụ mepechara maka ụmụ nwoke ọchọ ọrụ niile na-ekwe ka ndị kacha nwee oke ọchịchọ na ihe ịga nke ọma ka ha ga nke ọma"
+  },
+  {
+   "sid": "1681",
+   "ref": "Ọ nọghị naanị ya n'ezie, eksperimenteshọn, ma otu eksperimenti bụ otu ule nke eji ewepụ otu haịpotesis kwere omume ma ọ bụ karịa, ịjụ ajụjụ gasị, na ime nyochata nakwa eduzi nnyocha sayensị.",
+   "hyp": "enaanị ya n'ezie eksperimenteshọn ma otu eksperimentị bụ otu ule nke eji ewepu otu hypothesis kwere omume maọbụ karịa ịju ajụjụ gasị n'ime nyochata nakwa eduzi nyocha sayensị"
+  },
+  {
+   "sid": "1743",
+   "ref": "Ọtụtụ nkọwa e nyere nkwenyesiike kenkanụzụ nwere echiche izugbe abụọ: na mmepụta nkanụzụ n'onwe ya na-agbaso usoro nke gbapụrụ iche site na nkwanye nke omenala maọbụ ndọrọndọrọ ọchịchị, ya na kwa na nkanụzụ n'aka nke ya nwere \"mmekpaahụ\" ọ na-enye ọhaobodo nke dị adị, n'abụghị nke sitere na mmekọrịta.",
+   "hyp": "ọtụtụ nkọwe nyere nkwanyhesi ikeke nke ụzụ nwere echiche izigbo abụo na mmepụta nka n'ụzọ naonwe ya na agbasị usoro nke gbapụrụ iche site na nkwanyị nke omenala maọbụ ndọrọ ndọrọ ọchịchị yana kwa na nka n'ụzọ na-aka nke ya nwere mmekpa ahụ ọ na-enye ọha obodo nke dị adị naabụghị nke sitere na mmekọrịta"
+  },
+  {
+   "sid": "1733",
+   "ref": "Nke izizi n'ime nkwado iri asaa na asatọ ya bụ na a ga-eso usoro ọchịchị ọhụrụ tupu ọgwụgwụ afọ ị hụ na echebere oke ala Aịrak megide ndị ọchọ okwu ma wughachikwa mmekọrịta ọchịchị ha na agbataobi ha.",
+   "hyp": "nke izizi n'ime ngwado iri asara na-asata ya bụ na a ga-eso uso ọchịchị ọhụrụ ntukpu ọgụgwa afa ịhụ na echebere oke ala erik megide ndị ọchọ okwu ma wụghachịkwa mmekọrịta ọchịchị ha na mgbada obi ha"
+  },
+  {
+   "sid": "1956",
+   "ref": "Iji ụgbọ mmiri ebughari ngwa ahịa bụ ụzọ kachasị mma n'ezie iji buru ọtụtụ ndị na ọtụtụ ngwa gafee oke osimiri.",
+   "hyp": "iji ụgbọ mmiri ebugharị ngwa ahịa bụ ụzọ kachasị mma n'ezia iji buru ọtụtụ ndị na ọtụtụ ngwa gafee oke osinyiri"
+  },
+  {
+   "sid": "1739",
+   "ref": "Na-ezu ike n’elu otu n’ime ugwu ndị nọ n’uwgu nke Meeka, nnukwu ọnụala dịpụrụ adịpụ n’ozuzu site n’akụkụ ụwa ndị ọzọ niile",
+   "hyp": "na-ezu ike n'elu ụtụ n'ime ugwu ndị nọn'ugwu nke meka nnukwu ọnụala dipuru adipu n'ụzuzụ site n'akụkụ ụwa ndị ọzọ niile"
+  },
+  {
+   "sid": "1817",
+   "ref": "Agbanyeghị, mpaghara Schengen na-arụ ọrụ dịka mba a na-akwanyere ugwu.",
+   "hyp": "agbanyeghị mpagharịa schengen na-arụ ọrọ dịka mba a na akwanyere ụgwọ"
+  },
+  {
+   "sid": "1844",
+   "ref": "Elu ọnwa bụ ụmụ okwute na ájá mejupụtara ya. Mkpuchi mpụga ọnwa ka a na-akpọ krọstụ.",
+   "hyp": "elu ọnwa bụ ụme okwute na ajam ejupụtara ya mgbuche mpụgo ọnwa ka a na-akpọ krọst"
+  },
+  {
+   "sid": "1696",
+   "ref": "Ndị nchọpụta na mahadum sị na ihe ndị a na-emekorịta imepụta mkpụrụ nwere ike ịkwụsị ọrụ akụrụ.",
+   "hyp": "ndị chọpụtara na mahadum si na ihe ndị a na-emekọrịta imepụta mkpụrụ nwere ike ikwụsi ọrụ akụrụ"
+  },
+  {
+   "sid": "1804",
+   "ref": "Ụlọọrụ ikpe na ọchịchị onye kwuo uche ya na Haiti atụjela aka n'ọmụmụ sị na ndị agha udo UN nke Nepal bubatara ọrịa na Nepal n'amaghị ama.",
+   "hyp": "ụlọ ọrụ ikpe na ọchịchị onye kwuo uche ya na haiti atụjela aka n'ọmụmụ si na ndị agaghị ụdo un nke na pel bụtara ọrịa na na pel mmaghị ama"
+  },
+  {
+   "sid": "1746",
+   "ref": "Akụmakụ osisi na emepụta nri nke ha site n’anyanwụ site n’aka fotosintesis. Ha na-enyekwa ndo.",
+   "hyp": "akumaka osisi na-emeputa nri nke ha site n'anyanwụ site n'aka fotosintesis ha na-enyekwa ndu"
+  },
+  {
+   "sid": "1770",
+   "ref": "Nke a yiri ezi uche, n’ihi na ọ naghị emetụta ka ụwa ọ na-agagharị agagharị, ọ na-emetụta?",
+   "hyp": "nke a yhiri ezi uche n'ihi na ọnaghị emetụta ka ọwụọ na agagharị agagharị ọ na-emetụta"
+  },
+  {
+   "sid": "1810",
+   "ref": "Gọvanọ California Arnold Schwarzenegger tiri iwu nke machibidoro iresi ụmụaka maọbụ ịgbazinye ha egwuregwu vidio ihe ike.",
+   "hyp": "govọnọ kalifonia anochuaniga firi iwu nke mmesibidoro iresi ụmụaka maọbụ ịgbazinye ha egwuregwu vidio ihe ike"
+  },
+  {
+   "sid": "1896",
+   "ref": "Egwuregwu Jimnastik nke mba USA na ndi USOC nwere otu ebumnobi - ime egwuregwu jimnastik, na ndi ozo, enweghi iyi-egwu dika ike kwere nye ogwu egwu isoro nro ha n’uzo n’enweghi iyi-egwu, ziri-ezi na gburu-gburu akwadoro akwado.",
+   "hyp": "egwuregwu gymnastic nke mba usa na ndị uso c were otu ebu nobi ime egwuregwu gymnastik na ndị ọzọ wiyi egwu dịka ike kwere nye ogwuegwu isoro nrụo ha n'ụzọ n'enweghịiyi egwu ziri zi na gburugburu akwadoro akwado"
+  },
+  {
+   "sid": "1879",
+   "ref": "Mmadụ ga na-atụ naanị n’uche ihe kiibọọdụ ga-abụzi mgbe ihe kara dị ọhụrụ bịaziri.",
+   "hyp": "mmadụ ga na-atụ naanị uche ihe ka ibe ọdụ ga-agbụzi mgbe ihe kara dị ọhụrụ biazirị"
+  },
+  {
+   "sid": "1977",
+   "ref": "Mpako gasị bụ otu ruo atọ ụmụ nwoke tozuru oke metụtaranụ mejupụtara ya, yana ụmụ nwanyị na ụmụ ya dị ọtụtụ dị ka iri atọ.",
+   "hyp": "mgbakọ gasị beụmụw oke tụzuru oke mttarammejupụtara ya ya na ụmụ wanyị n' ya dị ọtụtụ dịka ri atụ"
+  },
+  {
+   "sid": "1744",
+   "ref": "Ka akara Rossby na-adị obere karịa, ka arụmarụ na-adịkwu obere nke kpakpando n’ikwanye ugwu nye ụmụ ntụgharị nke ihendọta.",
+   "hyp": "bakara rosbi na-adị obere karịa ka arụmara na-adịkwa obere nke kpakpando n'ịkwanyeugwu nye ụmụ ntụgharị nke ihe ndọta"
+  },
+  {
+   "sid": "1803",
+   "ref": "Mpụta ya na mmiri dị gị n'aka ga-enwe mmekọrịta, nke ga-enye gị mmetụta dị aghaa ma mepụta ihe dị ka ọkpụkpụ mkpuchi.",
+   "hyp": "mpụta ya na mmiri dị gị n'aka ga-enwe mmekọrịta nke ga-enye gị mmetụta dị ahaa ma mepụta ihe dị ka ọkpukpo mkpoti"
+  },
+  {
+   "sid": "1706",
+   "ref": "Ọtụtụ ụlọụka agba ochie na-amụkarị anya abalị Ista n'abalị Satọde n'oge ngwụcha izu Ista, ebe ndị ụka na-abanye na mmemme ma ọ kụọ elekere abụọ nke etiti abalị iji mee mmemme mbilite n'ọnwụ Kraịstị.",
+   "hyp": "otụtụ ụlọ uka agba ochie na-amụkarị anya abali ista na-abalị satudee n'oge ngwucha izu ista ebe ndị uka na-abanye na mmemme ma ọkuo elekere abuọ nke etiti abali iji mee mmemme mbilite n'ọnwụ kraịst"
+  },
+  {
+   "sid": "1944",
+   "ref": "Ebe ndị a bụ mgbe ụfọdụ akụkụ mmiri ezinụlọ ndị mmadụ juru ya n’ọtụtụ ụdị ụlọ ahịa nọ n’ogologo ọnụ mmiri ahụ. Igwu mmiri dị mma.",
+   "hyp": "ebe ndị abụ mgbe ụfọdụ akụkọ mmiri izi mụlọ ndị mmadụ juru ya n'otutụ ndị ụlọ ahịa nọ nọgwọụịkwọ mmiri dị mụri"
+  },
+  {
+   "sid": "2006",
+   "ref": "Ihe ndị dị ka kalsium na potassium bụ igwe. Ee, enwekwara igwe ndị ọzọ dịka ọla ọcha na ọla edo.",
+   "hyp": "ihe ndị dịka kalzum na potazum bụ igwe ee ịnwakwara igwe ndị ọzọ dịka ọlọọcha naọlọ edụ"
+  },
+  {
+   "sid": "1983",
+   "ref": "Ahịrịokwu \"civilization\" si n'okwu Latin bụ civilis, nke pụtara \"gbasara obodo\", nke metụtara okwu Latin bụ civis, nke pụtara onye obodo, na civitas, nke pụtara obodo maọbụ obodo-steeti, nke ahụ nwekwara otu o si egosi nha nke ọha mmadụ.",
+   "hyp": "aghireokwu sivilizatiọn si n'okwu latịn bu sivilis nke a butara gbasara obodo nke a metutara okwu latịn bu sivis nke a putara onye obodo na sivitars nke a putara obodo maọbụ obodo steeti nke ahụ nwekwara otu osi gosi nke ọha mmadụ"
+  },
+  {
+   "sid": "1847",
+   "ref": "Onye na-esote onye isi iche mba Sịngapọ bụ Wong Kan Seng nabatara ya ma ya na onye isi oche mba Sịngapọ bụ Lee Hsien Loong kparịtara ụka gbasara ahịa na ihe iyi ọha egwu.",
+   "hyp": "onye na-esote onye isi iche mba singapore bụ wukan sing na batara ya ma ya na onye isi oche mba singapore bụ lihien long kparịtara oke agbasara ahịa na ihe yi ọha egwu"
+  },
+  {
+   "sid": "1937",
+   "ref": "Mana, o gbughi oge ka atụmatụ a niile laa n'efu, mgbe ihe karịrị ndị Sọviet Yunịọn Red Amị 800,000 banyere, kepụta ogige agha ndị Belarụs na Yukren, ka ha wakpochara akụkụ ọwụwa anyanwụ Poland na nnupu isi nye Nkwekọrịta Udo Riga, Nkwekọrịta Udo Sọviet Yunịọn na Poland, na ọtụtụ nkwekọrịta ndị ọzọ, ma nke dị n'etiti mba abụọ, na nke dị n'etiti ọtụtụ mba.",
+   "hyp": "mana ogbu gi oge ka atụmatụ a nilelaa n'ifu mgbe ihe karịrị ndị soviet union red ami 800,000 baniere kepụta ogiga aga ndị belarus na ukrain ka ha wekpọchara akụkụ ọwụwa anyaghụ poland ma nupụ isinye nkwekọrịta udoriga nkwekọrita udo soviet union na poland na ọtụtụ nkwekọrịta ndị ọzọ ma nke dị n'etiti mba abụ na nke dị n'etiti ọtụtụ mba"
+  },
+  {
+   "sid": "1700",
+   "ref": "Ọ kara taa ahụ n'okpuru marịa ma kara gbaa agba n'okpuru ụmụ ala ugwu ugwu ahụ.",
+   "hyp": "ọ karataa ahụ n'okpuru maarịa makara gbaa agba n'okpuru ụgbuala g ugwu ahụ"
+  },
+  {
+   "sid": "1924",
+   "ref": "Skiers anọ nwanyị nọ n'otu ụmụ nwanyị dara ịgbacha ọsọ ha, na 45 n'ime skiers 117 nọ na Giant Slalom dara isonye na ndị gbatara ihe n'egwuregwu ahụ.",
+   "hyp": "skiers a4ọ nwayị  n'otu ụmụ nwanyị dara ịgbacha ọsọ ha na 45 n'ime skyers 117 nọ gayant lalum dara ịsonye na ndị gbatara ihe n'egwuregwu ahụ"
+  },
+  {
+   "sid": "1865",
+   "ref": "Njem nnyagharị nke Senti Piitasbọg gụnyere oge n'ime obodo. Ndị njem nke njem nnyagharị bụ ndị ewezụgara site n'ụmụ ihe ndị achọrọ maka visa (lelee usoro ahụ).",
+   "hyp": "njem nnyagharị nke st petersbug gụnyere oge n'ime obodo ndị njem nke njem nnyagharị bụ ndị ewezugara site n'ụmụ ihe ndị achọrọ maka visa lelee usoro ahụ"
+  }
+ ]
+}

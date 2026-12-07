@@ -652,3 +652,22 @@ and chose ElevenLabs for quality. Cost is kept low by where and how voice is use
    in the journal the learner speaks.
 
 Meta's MMS voices stay as an offline fallback and a research baseline, not the product voice.
+
+**Owner clarifications (8 December 2026):**
+- **Phrases and sentences are voiced whole, never stitched from single words,** so they keep
+  natural intonation.
+  - Each exact sentence is voiced the first time anyone taps it, then cached and reused for
+    everyone.
+  - Lines from native video use the video's own audio, cut using caption timestamps.
+  - Tapping a word or phrase has no visible limit. Abuse protection only, invisible to normal
+    use.
+- **Read-aloud is available to every learner** for any article or story, on demand.
+- **A shared, growing lesson library.**
+  - Micro lessons, packs, explanations and example sets are generated once and saved
+    server-side, keyed by concept, level, native language and theme. Examples: a passé
+    composé micro lesson; the same lesson themed around basketball.
+  - Personalisation comes from choosing which saved item each learner gets, and when. A new
+    variant is generated only when none fits; it is then saved for the next learner with the
+    same need.
+  - Engagement and outcomes rank the variants, so the best ones rise.
+  - Audio for library items is cached the same way.

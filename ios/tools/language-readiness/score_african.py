@@ -69,7 +69,14 @@ for n in ALL:
     # Video (measured: median estimatedResults over the 5 queries)
     y = yt.get(n)
     r["video_median_est"] = y["median_est"] if y else None
-    r["video"] = None if not y else 3 if y["median_est"] >= 1_000_000 else 2 if y["median_est"] >= 300_000 else 1 if y["median_est"] >= 30_000 else 0
+    r["video_median_views"] = y["median_views"] if y else None
+    # Rule on measured first-page data. estimatedResults is loose and undercounts languages whose queries match few titles,
+    # so the views and channel counts can lift a score but nothing lowers it.
+    if y:
+        e, mv = y["median_est"], y["median_views"] or 0
+        r["video"] = 3 if e >= 1_000_000 else 2 if (e >= 100_000 or mv >= 50_000) else 1 if (e >= 10_000 or mv >= 5_000) else 0
+    else:
+        r["video"] = None
     # Captions
     strong = r["asr_own"] >= 2
     r["captions_vendor"] = 2 if n in YT_AUTO else (2 if r["asr_vendor"] >= 2 else 1 if r["asr_vendor"] >= 1 else 0)

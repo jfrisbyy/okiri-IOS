@@ -1,0 +1,66 @@
+# Redesign pass 3: decisions and proposals queued
+
+These are the owner's decisions of 7 December 2026, queued for the pass after pass 2
+(docs/redesign-pass2-spec.md).
+
+## Decided: smart search
+
+**Top bar.** The level ring (opens Learn) is on the left. A glass **search capsule** in the
+middle replaces the "For you" title. The avatar (opens Profile) is on the right.
+
+**One box, intent-aware results.** The top answer depends on what was typed:
+
+| What was typed | Top answer |
+|---|---|
+| "how do you say …" | Translation card: French, a casual alternative, audio, "Say it", Save to Library. Uses the existing translation service. |
+| A French word or phrase | Meaning card: meaning, example, register, and clips where it's used. Uses the existing gloss and lookup. |
+| A topic ("chicken recipes") | Content: French videos, web pages, news. |
+| A grammar concept | The concept, its full lesson, a micro lesson, and the learner's mastery. |
+| Something saved | Library matches. |
+
+Tabs under the top answer: **Top · Videos · Web · News · Books · Lessons**.
+
+**Sources**
+- **Videos:** YouTube search, French audio first, `safeSearch` on, per-user daily cap and a
+  cache (100 quota units per search; about 100 searches a day app-wide on the free tier).
+  Apply for a quota increase before launch.
+- **Web:** Perplexity's search models through the app's existing OpenRouter key (confirm the
+  model is enabled on the account; a direct Perplexity key is the fallback).
+  - It returns cited results: title, site and URL.
+  - It can also return an optional short French answer at the learner's level, labelled AI,
+    always with its sources.
+  - French-language pages are requested.
+  - Results open in the in-app reader (`ArticleText` extraction, tap-to-translate). Pages
+    that block extraction open in an in-app browser.
+  - Paid per search, so there's a per-user daily cap and caching.
+- **News:** the existing NewsService search.
+- **Books:** public-domain French books from Gutenberg and Wikisource search, opening in the
+  reader.
+- **Lessons and Library:** searched on the device.
+
+**Speed.**
+- Instant sources render first: translation, Library, lessons, then videos.
+- Web results stream in after.
+
+**Feed signal.** A search is a strong taste signal: it raises that topic in For you.
+
+**Privacy.** Search history stays on the device and can be cleared.
+
+## Proposed (awaiting owner go-ahead): beginners
+
+These follow from the rule that For you is always mostly media:
+- **Comprehensible media for beginners.** Measure each clip's known-word coverage against the
+  learner's known words, from the transcript. Beginners see only high-coverage clips,
+  learner-friendly sources, and "shows you like" with English audio and French subtitles.
+- **Support that fades with level:**
+  - day one: French and English subtitles, slowed to 0.75×, and 2–3 key words taught first;
+  - A1: French subtitles, English on tap;
+  - A2+: French only.
+- **Easy micro lessons scattered in.** The authored A1 concepts become early micro lessons,
+  never the majority of the feed.
+- **Automatic difficulty with an override.**
+  - Implicit signals: word taps per card, English toggles, rewatches, fast skips, and
+    quick-check accuracy.
+  - An occasional "Too hard? · Easier / Fine" chip after a fast skip.
+  - "Too hard" and "Too easy" in the ⋯ sheet.
+  - Not left/right swipes, which read as like/dislike.

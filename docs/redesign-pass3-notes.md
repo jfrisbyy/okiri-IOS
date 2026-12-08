@@ -1364,3 +1364,16 @@ The wave 3 verifier raised three questions. Decisions:
 - **Deploy order:** migrations 0018 (follows) then 0019 (180-day lesson-rejection retention), both
   additive. Then the follows function (new), feed, ingest, lessons, lesson_starter and llm-proxy.
   The other proxies only gained an unused import, so they are not redeployed.
+
+**Launch list correction and additions (owner, 8 December 2026, afternoon).**
+- **Count correction.** The list above was headed "49 target languages" but names 41. The 49 was a
+  counting error made when the list was written (it matches the 49-row candidate ranking in
+  `language-expansion.md`, not the owner's picks). No language was dropped. The specs that copied
+  "49" (monetization, beta ops, App Store kit) are corrected when the list settles.
+- **Added:** Hausa and Oromo join the launch list (43 named).
+- **Under measured review:** Amharic, Yoruba and Tigrinya (Yoruba had been "off for now"). Languages
+  round 4 measures speech recognition, AI text quality and voices for all five, surveys what is
+  available online to close each gap, and writes their concept maps and briefs. The owner decides
+  on the three after `docs/languages/round4-readiness.md`.
+- **Mapping round 3** covers Dutch, Turkish, Polish, Indonesian and Vietnamese, the five listed
+  languages that had no concept map yet.

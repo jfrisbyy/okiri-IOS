@@ -41,6 +41,20 @@ Deno.test("a rewrite carries the target language, credit, link, images with cred
   assert(!/okiri summary|source:|https?:/i.test(text));
 });
 
+Deno.test("wave 2: a rewrite carries the source's own publication date, and null when the source has none", async () => {
+  const dated = await setup();
+  const r = await rewriteOriginal(dated.deps, dated.req());
+  assert(r.ok);
+  if (!r.ok) return;
+  assertEquals(r.rewrite.publishedAt, "2026-12-07T08:00:00.000Z");
+  assert(r.rewrite.publishedAt !== r.rewrite.generatedAt);
+  const undated = await setup(undefined, { publishedAt: null });
+  const u = await rewriteOriginal(undated.deps, undated.req());
+  assert(u.ok);
+  if (!u.ok) return;
+  assertEquals(u.rewrite.publishedAt, null, "never the generation or fetch time in its place");
+});
+
 Deno.test("no simplified note at B2 and above", async () => {
   const s = await setup();
   const r = await rewriteOriginal(s.deps, s.req({ tailoring: validateTailoring({ ...TAILORING, level: "C1" }).ok ? { ...TAILORING, level: "C1" as const } : TAILORING }));

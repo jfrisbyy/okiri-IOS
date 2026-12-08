@@ -272,7 +272,10 @@ struct HeadlessDriverTests {
         #expect(store.retention(at: driver.now).mastered.isEmpty)
         let after = try solo()
         #expect(abs(after.beta - (1 + (before.beta - 1) * Tuning.evidenceRecency + Tuning.checkInMissWeight)) < 1e-9)
-        #expect(after.state == .learning, "one doubled miss on modest evidence drops the concept out of mastered")
+        // Wave 2: at λ = 0.93 (was 0.85) the estimator remembers about the last 14
+        // answers, so one doubled miss after a run of right answers no longer drops the
+        // engine's belief (it used to); the gap's badge still goes.
+        #expect(after.state == .mastered, "one doubled miss does not undo a run of right answers")
         #expect(store.checkInHistory == [true, false])
 
         // Mastering the gap again needs a fresh streak.

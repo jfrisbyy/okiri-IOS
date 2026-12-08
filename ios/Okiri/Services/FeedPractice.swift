@@ -11,8 +11,8 @@
 //     are the feed's proving targets first (`FeedProving`), then the selector's
 //     own ranking (`LessonPipeline.preview`), so the engine's targeting decides
 //     what the feed teaches;
-//   • progress cards: a concept mastered through practice, the week's words, a
-//     level-up.
+//   • progress cards: a concept mastered through practice, one that slipped
+//     ("Needs a refresh", wave 2), the week's words, a level-up.
 //  The pure rules (`FeedPractice.highlight`, `.progressMoments`, `.microItems`)
 //  take plain values; the `AppStore`-reading builders gather those values. No
 //  French is authored here: every French string is a concept's content, an item
@@ -29,6 +29,16 @@ nonisolated struct FeedMasteredConcept: Hashable, Sendable {
     let name: String
     /// When the rule counted it mastered (`Concept.provenAt`).
     let lastTestedAt: Date
+}
+
+/// A concept that slipped after the rule had counted it mastered (wave 2).
+nonisolated struct FeedSlippingConcept: Hashable, Sendable {
+    let id: String
+    let name: String
+    /// When it slipped (`Concept.slippedAt`).
+    let since: Date
+    /// The day key of `since` (one "Needs a refresh" card per slip).
+    let sinceDay: String
 }
 
 /// What the Today card and progress cards are built from (read from the store).
@@ -48,6 +58,8 @@ nonisolated struct FeedPracticeSnapshot: Hashable, Sendable {
     var canMixItUp: Bool = false
     /// Concepts mastered under the rule (placement seeds excluded), most recent first.
     var masteredConcepts: [FeedMasteredConcept] = []
+    /// Concepts that slipped ("Needs a refresh"), most recent first.
+    var slippingConcepts: [FeedSlippingConcept] = []
     /// Learner-saved words created in the last seven days.
     var wordsSavedThisWeek: Int = 0
     /// Words that reached mastery in the last seven days.
@@ -108,7 +120,8 @@ nonisolated enum FeedPractice {
 
     /// The progress moments worth a card, most important first: a level-up above
     /// the baseline, concepts mastered within `Tuning.feedProgressMasteredDays`
-    /// (newest first), then the week's words once they reach
+    /// (newest first), concepts that slipped within `Tuning.feedProgressSlippingDays`
+    /// ("Needs a refresh", newest first), then the week's words once they reach
     /// `Tuning.feedProgressWeekMinWords`.
     static func progressMoments(_ snapshot: FeedPracticeSnapshot, levelBaseline: CEFRLevel?) -> [FeedProgressMoment] {
         var moments: [FeedProgressMoment] = []
@@ -121,6 +134,10 @@ nonisolated enum FeedPractice {
         for concept in snapshot.masteredConcepts where concept.lastTestedAt >= since && concept.lastTestedAt <= snapshot.now {
             moments.append(.conceptMastered(conceptId: concept.id, name: concept.name))
         }
+        let slipSince = snapshot.now.addingTimeInterval(-Double(max(0, Tuning.feedProgressSlippingDays)) * 86_400)
+        for concept in snapshot.slippingConcepts where concept.since >= slipSince && concept.since <= snapshot.now {
+            moments.append(.conceptSlipping(conceptId: concept.id, name: concept.name, sinceDay: concept.sinceDay))
+        }
         let words = snapshot.wordsSavedThisWeek + snapshot.wordsLearnedThisWeek
         if words >= max(1, Tuning.feedProgressWeekMinWords) {
             moments.append(.week(saved: snapshot.wordsSavedThisWeek, learned: snapshot.wordsLearnedThisWeek))
@@ -132,6 +149,7 @@ nonisolated enum FeedPractice {
     static func progressId(_ moment: FeedProgressMoment, weekKey: String) -> String {
         switch moment {
         case .conceptMastered(let id, _): return "progress:mastered:\(id)"
+        case .conceptSlipping(let id, _, let day): return "progress:slipping:\(id):\(day)"
         case .week: return "progress:week:\(weekKey)"
         case .levelUp(let level): return "progress:level:\(level.rawValue)"
         }
@@ -331,6 +349,14 @@ extension AppStore {
                 return FeedMasteredConcept(id: concept.id, name: concept.name, lastTestedAt: proven)
             }
             .sorted { $0.lastTestedAt != $1.lastTestedAt ? $0.lastTestedAt > $1.lastTestedAt : $0.id < $1.id }
+        // Slipped after the rule counted it (wave 2): "Needs a refresh".
+        let slipping = concepts
+            .filter { $0.masteryStatus == .slipping }
+            .compactMap { concept -> FeedSlippingConcept? in
+                guard let since = concept.slippedAt else { return nil }
+                return FeedSlippingConcept(id: concept.id, name: concept.name, since: since, sinceDay: dayKey(since))
+            }
+            .sorted { $0.since != $1.since ? $0.since > $1.since : $0.id < $1.id }
         let saved = gaps.filter {
             !$0.isProbe && $0.sourceType != .foundation && $0.createdAt >= weekAgo && $0.createdAt <= now
         }.count
@@ -356,6 +382,7 @@ extension AppStore {
             streak: currentStreak(now: now),
             canMixItUp: !activeGaps.isEmpty,
             masteredConcepts: mastered,
+            slippingConcepts: slipping,
             wordsSavedThisWeek: saved,
             wordsLearnedThisWeek: learned,
             weekKey: FeedPractice.weekKey(for: now, calendar: calendar)

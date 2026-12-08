@@ -836,8 +836,8 @@ struct PlacementFlowTests {
     }
 
     /// firstrun-10-2: mastery earned through ORDINARY practice survives one retake
-    /// slip. Thirty correct fill-blank answers settle at alpha ≈ 7.6 (the ceiling of an
-    /// unbroken weight-1 streak under recency decay); booked at check-in weight, one
+    /// slip. Thirty correct fill-blank answers settle near the ceiling of an unbroken
+    /// weight-1 streak under recency decay (alpha ≈ 13.7 at λ = 0.93); booked at check-in weight, one
     /// retake miss used to drop that to 0.69 — out of mastery — while the retake
     /// screen promised practice outweighs one bad answer.
     @Test func aRetakeMissOnPractisedMasteryKeepsItAndBringsItsCheckInForward() {
@@ -848,7 +848,10 @@ struct PlacementFlowTests {
         }
         let before = s.concepts.first { $0.id == "definite-articles" }!
         #expect(before.state == .mastered && !before.isProvisional, "earned through practice")
-        #expect(before.alpha < 8, "an ordinary weight-1 history, not an unreachable one (alpha \(before.alpha))")
+        // Below the fixed point of an unbroken weight-1 streak, 1 + 1/(1 − λ) (≈ 15.3 at
+        // wave 2's λ = 0.93; it was 7.67 at 0.85, hence the old literal 8).
+        #expect(before.alpha < 1 + 1 / (1 - Tuning.evidenceRecency),
+                "an ordinary weight-1 history, not an unreachable one (alpha \(before.alpha))")
         let result = PlacementResult(vocabBand: 2, grammarBand: 2, estimatedLevel: .A2, isTrueBeginner: false,
                                      masteredConceptIds: [], missedGaps: [], askedCount: 8, correctCount: 7,
                                      missedConceptIds: ["definite-articles"])

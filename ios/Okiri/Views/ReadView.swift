@@ -599,10 +599,11 @@ struct ReadView: View {
                     }
                     HStack(spacing: 6) {
                         Text(article.source).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.9))
-                        // A sample was never published: no time is printed for it (read-10-6).
-                        if let timeAgo = article.timeAgo {
+                        // The source's own publication date; a sample was never published,
+                        // so none is printed for it (read-10-6, wave 2).
+                        if let published = article.publishedLabel {
                             Circle().fill(.white.opacity(0.5)).frame(width: 3, height: 3)
-                            Text(timeAgo).font(.caption).foregroundStyle(.white.opacity(0.75))
+                            Text(published).font(.caption).foregroundStyle(.white.opacity(0.75))
                         }
                     }
                 }

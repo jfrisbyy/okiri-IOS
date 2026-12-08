@@ -110,6 +110,32 @@ struct FeedContractTests {
         #expect(response.packs.allSatisfy { $0.origin.candidateSource == .packs })
     }
 
+    /// Wave 2: every news item shows the date its SOURCE published it, carried from the
+    /// news search through the level version into the wire item's `publishedAt`.
+    @Test func aNewsSummaryCreditsTheOutletAndTheSourcesPublicationDate() throws {
+        let response = try FeedContractFixtures.decode(FeedV2Response.self, "feed_v2_response.json")
+        let item = try #require(response.contentItems.first { $0.contentKind == .news })
+        let gb = Locale(identifier: "en_GB"), utc = try #require(TimeZone(identifier: "UTC"))
+        #expect(item.publishedAt == "2026-12-07T08:00:00Z")
+        #expect(item.newsCreditLine(locale: gb, timeZone: utc) == "Okiri summary · Fixture Outlet One · 7 Dec 2026")
+        #expect(PublishedDate.label(item.publishedDate, locale: Locale(identifier: "en_US"), timeZone: utc) == "Dec 7, 2026",
+                "locale-aware")
+
+        // A story with no date shows none — never the fetch time in its place.
+        var object = try #require(FeedContractFixtures.json("feed_v2_response.json") as? [String: Any])
+        var items = try #require(object["items"] as? [[String: Any]])
+        let index = try #require(items.firstIndex { ($0["kind"] as? String) == "news" })
+        items[index]["publishedAt"] = NSNull()
+        object["items"] = items
+        let undated = try JSONDecoder().decode(FeedV2Response.self, from: JSONSerialization.data(withJSONObject: object))
+        let undatedItem = try #require(undated.contentItems.first { $0.contentKind == .news })
+        #expect(undatedItem.publishedDate == nil)
+        #expect(undatedItem.newsCreditLine(locale: gb, timeZone: utc) == "Okiri summary · Fixture Outlet One")
+        #expect(response.contentItems.first { $0.contentKind == .clip }?.newsCreditLine() == nil, "only news has one")
+        #expect(PublishedDate.label(nil) == nil)
+        #expect(PublishedDate.creditLine(["Le Monde", nil, " "]) == "Le Monde")
+    }
+
     @Test func theSyntheticResponseDecodes() throws {
         let response = try FeedContractFixtures.decode(FeedV2Response.self, "feed_v2_response_xx.json")
         #expect(response.language == "xx" && response.lexiconVersion == nil)

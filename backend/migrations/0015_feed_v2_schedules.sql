@@ -46,7 +46,7 @@ select cron.schedule('originals-level-versions', '*/10 * * * *', $$ select publi
 
 select cron.schedule('feed-v2-housekeeping', '23 5 * * *', $$
   delete from public.news_demand where day < current_date - 30;
-  delete from public.judge_verdicts where created_at < now() - interval '365 days';
+  delete from public.judge_verdicts where created_at < now() - interval '180 days';   -- CONFIG.judgeLog.retentionDays (6 months, owner 8 Dec 2026)
   delete from public.original_level_versions where status = 'failed' and updated_at < now() - interval '7 days';
 $$);
 

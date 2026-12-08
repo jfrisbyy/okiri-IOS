@@ -17,10 +17,23 @@
 //  For you feed — book their evidence through `AppStore.recordConceptAnswer`,
 //  which writes the proof ledger below, and everything that asks "is it
 //  mastered?" reads `MasteryRule.isMastered`. The Beta estimator
-//  (`Concept.state`) stays the engine's BELIEF and keeps driving selection,
-//  check-ins and the readiness gates; the rule layers proof on top of it, so a
-//  concept is mastered when the engine believes it AND the learner has shown it
-//  the ways the rule asks for.
+//  (`Concept.state`, at `Tuning.masteryThreshold`) stays the engine's BELIEF and
+//  keeps driving selection, check-ins and the readiness gates; the rule reads the
+//  same estimate against its own, higher earn line with hysteresis (below) and
+//  layers proof on top, so a concept is mastered when the estimate has earned it
+//  AND the learner has shown it the ways the rule asks for.
+//
+//  Wave 2 (owner, 8 December 2026): mastery is EARNED at the earn line
+//  (`Tuning.masteryEarnThreshold`, ≈ 85%) with the proof above, then HELD with
+//  hysteresis (`Concept.holdsMastery`): one or two misses never take it away (the
+//  engine's belief may dip below its own line and re-check the skill quietly). It
+//  slips only when the estimate falls below `Tuning.masterySlipThreshold` after
+//  `Tuning.masterySlipMinAnswers` graded answers; the learner then sees "Needs a
+//  refresh" (`MasteryStatus.slipping`) in the Library and the feed's progress cards,
+//  the planner and the feed's proving cards bring it back (it reads lapsed), and it
+//  is mastered again once the estimate is back at the earn line — its proof is kept,
+//  so no fresh second day is asked. A slipping concept still counts toward the level
+//  it earned (`AppStore.provenConceptIds`): it was proven once, and the level never drops.
 //
 //  Trust is spent on counting, never on the evidence weight
 //  (`Tuning.masteryReachableWeightFloor`): proof records WHICH kinds of correct
@@ -119,24 +132,47 @@ nonisolated enum MasteryRule {
         missingProof(proof, category: category).isEmpty
     }
 
+    /// Whether the estimate side of the rule is met: at the earn line
+    /// (`Tuning.masteryEarnThreshold`), or mastery already earned and still held
+    /// (`Concept.holdsMastery`, the wave 2 hysteresis).
+    static func estimateHolds(_ concept: Concept) -> Bool {
+        concept.meetsEarnLine || concept.holdsMastery
+    }
+
     /// Everything a concept still needs to count as mastered: the estimate, a placement
     /// seed's verification, then the proof. Empty for a mastered concept.
     static func needs(_ concept: Concept) -> [MasteryRequirement] {
         var needs: [MasteryRequirement] = []
-        if concept.state != .mastered { needs.append(.estimate) }
+        if !estimateHolds(concept) { needs.append(.estimate) }
         if concept.isProvisional { needs.append(.verification) }
         return needs + missingProof(concept.proof, category: concept.category)
     }
 
-    /// THE mastery rule: the engine believes it (`Concept.state`), it is not an
-    /// unverified placement guess, and the learner has proven it.
+    /// THE mastery rule: the estimate is at the earn line or the mastery is held, it is
+    /// not an unverified placement guess, and the learner has proven it.
     static func isMastered(_ concept: Concept) -> Bool {
-        concept.state == .mastered && !concept.isProvisional && isProven(concept.proof, category: concept.category)
+        estimateHolds(concept) && !concept.isProvisional && isProven(concept.proof, category: concept.category)
     }
+}
+
+/// Where a concept stands for the learner, as every surface shows it (wave 2).
+nonisolated enum MasteryStatus: String, Hashable, Sendable, CaseIterable {
+    /// Not mastered under the rule yet (including never started).
+    case learning
+    /// Mastered under the rule (`MasteryRule.isMastered`).
+    case mastered
+    /// Counted mastered once (`Concept.provenAt`) and slipped since: "Needs a refresh".
+    case slipping
 }
 
 nonisolated extension Concept {
     /// Mastered under the rule (`MasteryRule.isMastered`): what the level, "Skill
     /// mastered" and every "mastered" line read.
     var isProvenMastered: Bool { MasteryRule.isMastered(self) }
+
+    /// Mastered, slipping ("Needs a refresh") or still learning.
+    var masteryStatus: MasteryStatus {
+        if isProvenMastered { return .mastered }
+        return provenAt != nil ? .slipping : .learning
+    }
 }

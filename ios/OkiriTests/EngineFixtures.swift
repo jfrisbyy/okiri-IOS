@@ -25,12 +25,14 @@ enum EngineFixtures {
     }
 
     /// Prove a concept under the mastery rule (D6) through the store's evidence entry
-    /// point: on `start` and the next day, one correct recognition answer and one
-    /// correct typed answer (recall and a productive use) — four tested answers at
-    /// weight 1, which is also enough for the estimate.
+    /// point: on `start` and the next day, two correct recognition answers and one
+    /// correct typed answer (recall and a productive use) — six tested answers at
+    /// weight 1, which also takes a fresh estimate past `Tuning.masteryEarnThreshold`
+    /// (wave 2: four no longer do).
     static func prove(_ s: AppStore, _ conceptId: String, from start: Date) {
         for offset in 0..<2 {
             let when = start.addingTimeInterval(Double(offset) * day)
+            s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recognition], now: when)
             s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recognition], now: when)
             s.recordConceptAnswer(conceptId: conceptId, correct: true, evidence: [.recall, .productive], now: when)
         }
@@ -192,6 +194,16 @@ enum EngineFixtures {
         let total = 7.0
         return concept(id, category: category, level: level, prerequisites: prerequisites,
                        alpha: total * mastery, beta: total * (1 - mastery))
+    }
+
+    /// `mastered` with a complete proof ledger (two days, recognition, recall and a
+    /// productive use): mastered under the rule, as the learner sees it.
+    static func provenMastered(_ id: String, category: GapCategory = .grammar, level: CEFRLevel = .A1,
+                               prerequisites: [String] = []) -> Concept {
+        var c = mastered(id, category: category, level: level, prerequisites: prerequisites)
+        let days = ["2026-01-01", "2026-01-02"]
+        c.proof = MasteryProof(recognitionDays: days, recallDays: days, productiveDays: days)
+        return c
     }
 
     /// Beta evidence that reads as `.mastered` (mastery 0.9, observations 8).

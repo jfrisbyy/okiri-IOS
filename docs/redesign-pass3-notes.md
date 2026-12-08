@@ -1089,3 +1089,64 @@ direction).**
   only the small set of learning words they need.
 - **Learning-card share** (A1 20% down to C2 15%) and the **news search budget** (about $1.40 a
   day inside the $5 daily AI budget) are kept.
+
+**Wave 2 decisions: what was built (8 December 2026).**
+- **Mastery: earned, held, slips visibly, comes back.** The rule (`MasteryRule`) now reads the
+  estimate against its own lines, all in `Tuning`:
+  - *Earn:* the estimate at or above `masteryEarnThreshold` (0.85), on at least `minObservations`
+    (4) answered observations, plus the existing proof (two days, recognition and recall,
+    productive use for grammar).
+  - *Hold:* once earned the concept holds mastery (`Concept.holdsMastery`). It slips only when
+    the estimate is below `masterySlipThreshold` (0.6) AND at least `masterySlipMinAnswers` (4)
+    graded answers have landed since the estimate last stood at the earn line. One or two misses
+    never cause a slip, two missed check-ins at double weight included.
+  - *Slipping* (`MasteryStatus.slipping`, "Needs a refresh") is a concept the rule counted once
+    (`provenAt`) that is no longer mastered. It shows in the Library's skill tiles (status line
+    and a "Needs a refresh" chip that appears only when something has slipped) and as one
+    "Needs a refresh" progress card per slip in the feed (`FeedProgressMoment.conceptSlipping`,
+    shown for `feedProgressSlippingDays` = 7 days after the slip). The copy never says "worse".
+  - *Back:* mastered again as soon as the estimate is back at the earn line. The proof is kept,
+    so no fresh second day is asked.
+  - *The engine's own belief is separate.* `Concept.state` keeps `masteryThreshold` (0.75) and
+    keeps driving selection, check-ins and the readiness gates (reading unlock), as the rule's
+    header always said. Two quick misses can still drop that belief, which only makes the
+    engine re-check the skill quietly; what the learner sees does not move. Raising the
+    engine's own line to 0.85 instead was tried: the 60-day simulations then unlocked reading
+    on day 48 instead of 20 and under-credited 17 skills the learner held, so it was not kept.
+  - *Bringing it back:* a slipping concept reads as lapsed for the feed's proving and refresher
+    cards (`ConceptTargets`) and for the selector's lapse bonus (`ConceptSelector`).
+  - *Estimator memory:* `evidenceRecency` 0.85 → 0.93. At 0.85 a streak of answers at a weight
+    under 0.7 could never reach the 0.85 earn line, so a skill answered only in true/false,
+    match or easy items could never be mastered (`masteryReachableWeightFloor`, now derived from
+    the earn line; lowest shipped weight 0.40, floor 0.33). At 0.93 earning wants about 90%
+    recent accuracy and slipping sets in below about 61%, over roughly the last 14 answers.
+  - *Old saves:* a concept saved before the hysteresis that the rule counted mastered is held,
+    so nobody's skills show as slipping after the update.
+- **Level-up choice: a slipping concept still counts toward the level.** It was proven once
+  (`provenAt` is kept), so it counts toward the current level-up as well as the level already
+  shown; the displayed level never drops. A learner can therefore level up while one counted
+  skill needs a refresh; the feed keeps bringing that skill back.
+- **Speaking:** the speaking-only lapse corroboration ("a second miss within 14 days") and its
+  settings are gone. A speaking miss books at once at the speaking weight (0.8, the scene
+  weight); the hysteresis protects mastery as it does for every other source. Ledgers saved with
+  the old fields still decode.
+- **News images:** `newsSearch.returnImages` stays true: the outlet's own photo, credited
+  "Image: <outlet>", is a card's default lead; licensed stock only when the search has none.
+- **Fact-check records:** `judgeLog.retentionDays` 180; migration 0015's housekeeping job
+  (not deployed) prunes `judge_verdicts` at 180 days. `lesson_rejections` (0016) keeps 365 days:
+  it is the lesson generator's rejection log, not the fact-check record.
+- **Published dates:** the source's own date flows from the news search (`publishedAt`, null
+  when absent or unreadable) through the original, the rewrite and the shared level version
+  (`Rewrite.publishedAt`) into the feed v2 item's `publishedAt`. The app shows it on news and
+  article cards in the reader's locale ("Okiri summary · Le Monde · 3 Dec 2026",
+  `FeedV2Item.newsCreditLine`, `PublishedDate`). No date, no date shown; never the fetch time.
+  Okiri's own discover pieces and stories are dated when Okiri publishes them.
+- **Vocabulary model in the account:** `ProgressSnapshot.vocabulary` carries every language's
+  model, compacted (at most `vocabSnapshotLemmaCap` = 3,000 lemmas, proven first, then the most
+  recently observed, each with its `vocabSnapshotObservationsKept` = 4 newest observations).
+  Applying an account row merges per lemma by observation time (the later evidence wins; on the
+  same day the record with more observations, then the account's), so neither device loses
+  words. Rows without the field decode and leave the device's model alone. Feed requests still
+  send only the ≤ 20 learning lemma ids.
+- **Unchanged, as decided:** the 24-hour personal-rewrite cache, the per-level learning share
+  and the news search budget.

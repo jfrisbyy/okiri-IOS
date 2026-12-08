@@ -226,14 +226,15 @@ learners add no per-learner generation at all.
 
 ## Owner decisions
 
-1. **Search result images.** The search's own images (the outlet's photos) lead news cards with
-   "Image: <outlet>" credit, as decided; confirm per market before launch, or set
-   `newsSearch.returnImages` to false for stock only.
+1. **Search result images.** Decided (8 December 2026): the outlet's own photo is the default lead
+   of a news card, credited "Image: <outlet>" (`newsSearch.returnImages` true); stock only when the
+   search has no image for the story's page. Set it to false for stock only.
 2. **Does the rewrite cache count as storing a per-learner version?** It holds a paid learner's
-   result for 24 h keyed by original + tailoring hash, with no user id, so a retry is free. Set
-   `rewrite.cacheTtlHours` to 0 for zero storage.
-3. **The verdict store keeps source and candidate text** (≤ 12,000 characters, 365 days) as
-   training data. Confirm the retention, or shorten `judgeLog.retentionDays`.
+   result for 24 h keyed by original + tailoring hash, with no user id, so a retry is free. Decided
+   (8 December 2026): the 24-hour cache stays (`rewrite.cacheTtlHours`).
+3. **The verdict store keeps source and candidate text** (≤ 12,000 characters) as training
+   data, for 180 days (owner decision, 8 December 2026: six months, not a year;
+   `judgeLog.retentionDays`, and the housekeeping job in migration 0015).
 4. **Entitlements.** `user_entitlements` is written by the purchase flow (not built yet); until
    then nobody is paid and everyone gets level versions. The owner can set a row by hand
    (`source = 'owner'`).

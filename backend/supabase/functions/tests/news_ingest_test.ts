@@ -158,3 +158,30 @@ Deno.test("the search prompt carries no learner data and asks for cited URLs onl
   }
   assert(s.stub.calls.some((c) => c.user.includes("ISO 3166 code US")));
 });
+
+Deno.test("wave 2: the outlet's own photo is the default lead, credited 'Image: <outlet>'; stock only without one", async () => {
+  assertEquals(CONFIG.newsSearch.returnImages, true, "outlet photos are on by default");
+  const s = setup(reply([story(1)], true, [{ imageUrl: "https://img.harbourtimes.test/lead.jpg", originUrl: "https://www.harbourtimes.test/news/story-1", width: 1200, height: 800 }]));
+  await runNewsIngest(s.deps);
+  assertEquals(s.stub.calls[0].search?.images, true, "the search is asked for its result images");
+  const row = [...s.store.rows.values()][0];
+  assertEquals(row.images.length, 1, "no stock photo when the outlet's exists");
+  assertEquals(row.images[0].credit, "Image: Harbour Times");
+  assertEquals(row.images[0].license, "source");
+  assertEquals(row.images[0].lead, true);
+});
+
+Deno.test("wave 2: the story's own publication date is kept, and an undated story stays undated (never the fetch time)", async () => {
+  const s = setup(reply([
+    story(1, { headline: "Alpha placeholder: the council approves a budget" }),
+    story(2, { headline: "Bravo placeholder: a museum opens a new wing", publishedAt: undefined }),
+    story(3, { headline: "Charlie placeholder: rail workers end a strike", publishedAt: "not a date" }),
+  ]));
+  await runNewsIngest(s.deps);
+  const rows = [...s.store.rows.values()].sort((a, b) => a.headline.localeCompare(b.headline));
+  assertEquals(rows.length, 3);
+  assertEquals(rows[0].publishedAt, "2026-12-07T08:00:00.000Z");
+  assertEquals(rows[1].publishedAt, null);
+  assertEquals(rows[2].publishedAt, null);
+  for (const r of rows) assertEquals(r.fetchedAt, NOW.toISOString(), "the fetch time is kept apart");
+});

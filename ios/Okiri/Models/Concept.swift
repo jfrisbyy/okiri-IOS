@@ -79,6 +79,21 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     /// When the rule first counted the concept mastered; nil until then. Kept if the
     /// skill later slips: it counts toward the level it earned (`AppStore.provenConceptIds`).
     var provenAt: Date? = nil
+    /// Hysteresis of the mastery RULE (wave 2, owner, 8 December 2026: "one or two
+    /// misses never take it away"). True while the concept HOLDS mastery the rule
+    /// counted — earned at `Tuning.masteryEarnThreshold` with its proof. While held,
+    /// the rule counts it mastered down to `Tuning.masterySlipThreshold`; it slips
+    /// (false again) only below that line after `Tuning.masterySlipMinAnswers` graded
+    /// answers since the estimate last stood at the earn line (`answersSinceEarnLine`).
+    /// Written only by `settleMasteryHold`; never on a provisional placement seed.
+    /// Non-optional so it is always encoded: an absent key means a save from before
+    /// the hysteresis. The engine's own belief (`state`) does not read it.
+    var holdsMastery: Bool = false
+    /// Graded answers since the estimate last stood at the earn line (while held).
+    var answersSinceEarnLine: Int = 0
+    /// When mastery the rule had counted last slipped ("Needs a refresh"); nil once it
+    /// is mastered again, and for a concept that never slipped.
+    var slippedAt: Date? = nil
 
     // MARK: Derived (computed, never stored)
 
@@ -102,14 +117,54 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
         case mastered
     }
 
-    /// `neverObserved` until any evidence lands; `mastered` needs both the mastery
-    /// threshold and the raw observation floor (`Tuning.masteryThreshold`,
-    /// `Tuning.minObservations`) met by ANSWERED evidence; everything else is
-    /// `learning`.
+    /// The engine's belief: `neverObserved` until any evidence lands; `mastered` needs
+    /// both the mastery threshold and the raw observation floor
+    /// (`Tuning.masteryThreshold`, `Tuning.minObservations`) met by ANSWERED evidence;
+    /// everything else is `learning`. What the LEARNER sees is the rule's
+    /// (`MasteryRule.isMastered`: the earn line, the proof and the hysteresis hold).
     var state: MasteryState {
         if observationCount <= 0 { return .neverObserved }   // untested ≠ mastered
         if mastery >= Tuning.masteryThreshold && testedObservations >= Tuning.minObservations { return .mastered }
         return .learning
+    }
+
+    /// The estimate stands at or above the rule's earn line (`Tuning.masteryEarnThreshold`)
+    /// on enough answered evidence (`Tuning.minObservations`).
+    var meetsEarnLine: Bool {
+        mastery >= Tuning.masteryEarnThreshold && testedObservations >= Tuning.minObservations
+    }
+
+    /// Re-read the hysteresis hold after evidence landed (`recordConceptAnswer`, after
+    /// the estimate and the proof ledger were updated). `wasMastered`: the rule
+    /// counted the concept mastered before this evidence; `graded`: a tested answer
+    /// (a model's opinion moves the estimate but never counts toward slipping).
+    ///  • A provisional seed holds nothing: the rule never counts a placement guess.
+    ///  • At the earn line: held (count 0) once the proof is complete.
+    ///  • Below it: a held concept counts the answer, and slips only when the estimate
+    ///    is under `Tuning.masterySlipThreshold` after `Tuning.masterySlipMinAnswers`;
+    ///    the slip is stamped (`slippedAt`) for the "Needs a refresh" card.
+    mutating func settleMasteryHold(wasMastered: Bool, graded: Bool, now: Date) {
+        if isProvisional {
+            holdsMastery = false
+            answersSinceEarnLine = 0
+            return
+        }
+        if meetsEarnLine {
+            holdsMastery = MasteryRule.isProven(proof, category: category)
+            answersSinceEarnLine = 0
+            if holdsMastery { slippedAt = nil }
+            return
+        }
+        guard wasMastered || holdsMastery else {
+            holdsMastery = false
+            answersSinceEarnLine = 0
+            return
+        }
+        let answers = answersSinceEarnLine + (graded ? 1 : 0)
+        let slips = mastery < Tuning.masterySlipThreshold && answers >= Tuning.masterySlipMinAnswers
+        holdsMastery = !slips
+        answersSinceEarnLine = slips ? 0 : answers
+        if slips { slippedAt = now }
     }
 
     var isMastered: Bool { state == .mastered }
@@ -127,7 +182,7 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
         case lastTaughtSession, newlyUnlocked
         case isProvisional, provisionalPasses, nextCheckInAt, checkInIntervalDays, lapsedAt
         case stallAttempts, lastTaughtState
-        case proof, provenAt
+        case proof, provenAt, holdsMastery, answersSinceEarnLine, slippedAt
     }
 }
 
@@ -160,5 +215,16 @@ nonisolated extension Concept {
         lastTaughtState = try c.decodeIfPresent(MasteryState.self, forKey: .lastTaughtState)
         proof = try c.decodeIfPresent(MasteryProof.self, forKey: .proof) ?? MasteryProof()
         provenAt = try c.decodeIfPresent(Date.self, forKey: .provenAt)
+        answersSinceEarnLine = try c.decodeIfPresent(Int.self, forKey: .answersSinceEarnLine) ?? 0
+        slippedAt = try c.decodeIfPresent(Date.self, forKey: .slippedAt)
+        if let held = try c.decodeIfPresent(Bool.self, forKey: .holdsMastery) {
+            holdsMastery = held
+        } else {
+            // A save from before the hysteresis (wave 2): what the rule counted
+            // mastered then (the proof and the engine's belief) is held, so an update
+            // never shows a learner's skills as slipping overnight.
+            holdsMastery = provenAt != nil && !isProvisional && state == .mastered
+                && MasteryRule.isProven(proof, category: category)
+        }
     }
 }

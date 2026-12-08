@@ -50,6 +50,33 @@ Deno.test("one level version per original per (language, level), written once an
   }
 });
 
+Deno.test("wave 2: a level version carries the source's publication date, stored or fresh; null stays null", async () => {
+  for (const language of ["fr", "xx"]) {
+    const s = await setup();
+    const fresh = await levelVersion(s.deps, { originalId: s.id, language, level: "A2" });
+    assert(fresh.ok);
+    if (!fresh.ok) return;
+    assertEquals(fresh.rewrite.publishedAt, "2026-12-07T08:00:00.000Z");
+    const stored = await levelVersion(s.deps, { originalId: s.id, language, level: "A2" });
+    assert(stored.ok && stored.cached);
+    if (!stored.ok) return;
+    assertEquals(stored.rewrite.publishedAt, "2026-12-07T08:00:00.000Z");
+    const undated = await setup(undefined, { publishedAt: null });
+    const u = await levelVersion(undated.deps, { originalId: undated.id, language, level: "A2" });
+    assert(u.ok);
+    if (!u.ok) return;
+    assertEquals(u.rewrite.publishedAt, null);
+  }
+});
+
+Deno.test("wave 2: verdicts are kept 180 days, and the housekeeping job prunes at the same age", () => {
+  assertEquals(CONFIG.judgeLog.retentionDays, 180);
+  const job = Deno.readTextFileSync(new URL("../../../migrations/0015_feed_v2_schedules.sql", import.meta.url));
+  const m = job.match(/delete from public\.judge_verdicts where created_at < now\(\) - interval '(\d+) days'/);
+  assert(m, "the housekeeping job prunes judge_verdicts");
+  assertEquals(Number(m![1]), CONFIG.judgeLog.retentionDays);
+});
+
 Deno.test("a level version's prompt is about the level only: no native language, no learner data", async () => {
   const s = await setup();
   await levelVersion(s.deps, { originalId: s.id, language: "fr", level: "B1" });

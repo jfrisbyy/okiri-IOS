@@ -1512,6 +1512,12 @@ struct ReadCaptureTests {
                                    urlToImage: nil, publishedAt: "2026-01-01T10:00:00Z", source: .init(name: "Exemple"))
             .toArticle(category: .all)
         #expect(dated?.timeAgo != nil)
+        // Wave 2: cards print the source's own date; none for a sample or an undated story.
+        #expect(samples.allSatisfy { $0.publishedLabel == nil })
+        #expect(undated?.publishedLabel == nil)
+        #expect(dated?.publishedLabel == PublishedDate.label(dated?.publishedAt))
+        #expect(PublishedDate.label(dated?.publishedAt, locale: Locale(identifier: "en_GB"),
+                                    timeZone: TimeZone(identifier: "UTC")!) == "1 Jan 2026")
     }
 
     // MARK: - read-10-9 Carthage is filed under Africa

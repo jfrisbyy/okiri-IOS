@@ -182,7 +182,10 @@ struct MasteryRuleTests {
         s.recordAnswer(gapId: try firstGap(s, "present-er-verbs", 2), correct: true, format: .arrange,
                        firstTry: true, isCheckIn: false, now: next)
         s.recordSceneJudgement(.correctUse(form: "x", confirmedByModel: false), conceptId: "present-er-verbs", now: next)
-        s.recordConceptCheck(conceptId: "present-er-verbs", format: .multipleChoice, correct: true, now: next)
+        // Wave 2: the earn line is 0.85, so the estimate needs a few more right answers.
+        for _ in 0..<3 {
+            s.recordConceptCheck(conceptId: "present-er-verbs", format: .multipleChoice, correct: true, now: next)
+        }
         let concept = try #require(s.concept("present-er-verbs"))
         #expect(concept.proof.has(.recognition) && concept.proof.has(.recall) && concept.proof.has(.productive))
         #expect(concept.isProvenMastered, "\(MasteryRule.needs(concept))")
@@ -202,6 +205,142 @@ struct MasteryRuleTests {
                 "and the feed works on it again")
         #expect(s.concept("everyday-vocab")?.provenAt == proven)
         #expect(s.certifiedLevel == .A2 && s.pendingLevelUp == nil, "the level it earned is kept")
+    }
+
+    // MARK: - Wave 2: earned, slips visibly, comes back (hysteresis)
+
+    @Test func theHysteresisLinesAreOrdered() {
+        #expect(Tuning.masterySlipThreshold < Tuning.masteryThreshold && Tuning.masteryThreshold < Tuning.masteryEarnThreshold,
+                "slip line < the engine's belief < the earn line")
+        #expect(Tuning.masteryEarnThreshold >= 0.85 - 1e-9, "earned at roughly 85%")
+        #expect(Tuning.masterySlipMinAnswers >= 3, "one or two misses never cause slipping")
+    }
+
+    @Test func oneOrTwoMissesNeverTakeMasteryAwayEvenOnCheckIns() {
+        let s = store(["everyday-vocab"])
+        EngineFixtures.prove(s, "everyday-vocab", from: now)
+        #expect(s.concept("everyday-vocab")?.masteryStatus == .mastered)
+        // Two missed check-ins at double weight: the old rule dropped mastery on the first.
+        for k in 1...2 {
+            s.recordConceptAnswer(conceptId: "everyday-vocab", correct: false, isCheckIn: true,
+                                  now: now.addingTimeInterval(Double(2 + k) * day))
+            let c = s.concept("everyday-vocab")!
+            #expect(c.isProvenMastered, "miss \(k): estimate \(c.mastery) is held")
+            #expect(c.masteryStatus == .mastered && c.slippedAt == nil)
+        }
+        let c = s.concept("everyday-vocab")!
+        #expect(c.mastery < Tuning.masterySlipThreshold, "held below the slip line: too few answers since the earn line to slip")
+        #expect(c.state == .learning && c.lapsedAt != nil, "while the engine's own belief re-checks the skill quietly")
+        #expect(s.libraryConcepts.first { $0.id == "everyday-vocab" }?.status == .mastered, "the Library still says mastered")
+    }
+
+    @Test func itSlipsOnlyBelowTheSlipLineAfterEnoughAnswersAndShowsAsNeedingARefresh() {
+        let s = store(["everyday-vocab"])
+        EngineFixtures.prove(s, "everyday-vocab", from: now)
+        let proven = s.concept("everyday-vocab")?.provenAt
+        s.acknowledgeLevelUp()
+        let when = now.addingTimeInterval(3 * day)
+        var slippedAfter: Int? = nil
+        for k in 1...12 where slippedAfter == nil {
+            s.recordConceptAnswer(conceptId: "everyday-vocab", correct: false, now: when.addingTimeInterval(Double(k)))
+            if s.concept("everyday-vocab")?.isProvenMastered == false { slippedAfter = k }
+        }
+        #expect(slippedAfter != nil, "twelve misses in a row make it slip")
+        #expect((slippedAfter ?? 0) >= Tuning.masterySlipMinAnswers)
+        let c = s.concept("everyday-vocab")!
+        #expect(c.mastery < Tuning.masterySlipThreshold)
+        #expect(c.masteryStatus == .slipping, "the learner sees it as needing a refresh")
+        #expect(c.lapsedAt != nil && c.slippedAt != nil, "the planner reads it as lapsed")
+        #expect(c.provenAt == proven, "the stamp is kept")
+        #expect(s.provenConceptIds.contains("everyday-vocab"), "a slipping concept still counts toward the level it earned")
+        #expect(s.certifiedLevel == .A2 && s.pendingLevelUp == nil, "the level never drops")
+        #expect(s.feedProvingTargets(now: when.addingTimeInterval(day)).map(\.conceptId) == ["everyday-vocab"],
+                "the feed brings it back")
+    }
+
+    @Test func itComesBackAtTheEarnLineWithoutAFreshSecondDay() {
+        let s = store(["everyday-vocab"])
+        EngineFixtures.prove(s, "everyday-vocab", from: now)
+        let when = now.addingTimeInterval(3 * day)
+        for k in 0..<8 { s.recordConceptAnswer(conceptId: "everyday-vocab", correct: false, now: when.addingTimeInterval(Double(k))) }
+        #expect(s.concept("everyday-vocab")?.masteryStatus == .slipping)
+        let daysBefore = s.concept("everyday-vocab")!.proof.correctDays
+        // Consistent again, all on ONE day.
+        var k = 0
+        while s.concept("everyday-vocab")?.meetsEarnLine == false && k < 40 {
+            k += 1
+            #expect(s.concept("everyday-vocab")?.isProvenMastered == false, "not before the earn line")
+            s.recordConceptAnswer(conceptId: "everyday-vocab", correct: true, evidence: [.recognition],
+                                  now: when.addingTimeInterval(3_600 + Double(k)))
+        }
+        let back = s.concept("everyday-vocab")!
+        #expect(back.isProvenMastered && back.masteryStatus == .mastered)
+        #expect(back.proof.correctDays.count <= daysBefore.count + 1, "no new second day was asked")
+        #expect(back.lapsedAt == nil && back.slippedAt == nil)
+    }
+
+    @Test func aProvisionalSeedHoldsNothing() {
+        let s = store(["everyday-vocab"])
+        s.concepts = s.concepts.map { c in
+            guard c.id == "everyday-vocab" else { return c }
+            var seeded = EngineFixtures.mastered(c.id, category: c.category, level: c.cefrLevel)
+            seeded.isProvisional = true
+            return seeded
+        }
+        s.recordConceptAnswer(conceptId: "everyday-vocab", correct: false, isCheckIn: true, now: now)
+        let c = s.concept("everyday-vocab")!
+        #expect(!c.holdsMastery && !c.isProvenMastered, "a placement guess is never held")
+        #expect(c.lapsedAt == nil && c.slippedAt == nil && c.masteryStatus == .learning)
+    }
+
+    @Test func aSaveFromBeforeTheHysteresisKeepsItsMastery() throws {
+        let s = store(["everyday-vocab"])
+        EngineFixtures.prove(s, "everyday-vocab", from: now)
+        var c = try #require(s.concept("everyday-vocab"))
+        // Mastered under the old 0.75 line, below the new earn line.
+        c.alpha = 4
+        c.beta = 1
+        let encoder = JSONEncoder()
+        var json = try #require(try JSONSerialization.jsonObject(with: encoder.encode(c)) as? [String: Any])
+        json["holdsMastery"] = nil
+        json["answersSinceEarnLine"] = nil
+        let old = try JSONDecoder().decode(Concept.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.holdsMastery && old.isProvenMastered, "an update never shows a learner's skills as slipping overnight")
+        let round = try JSONDecoder().decode(Concept.self, from: encoder.encode(old))
+        #expect(round == old)
+        // A concept that had already slipped stays slipping across a save.
+        var slipped = old
+        slipped.holdsMastery = false
+        let kept = try JSONDecoder().decode(Concept.self, from: encoder.encode(slipped))
+        #expect(!kept.holdsMastery && kept.masteryStatus == .slipping)
+    }
+
+    @Test func aSlipEarnsOneNeedsARefreshCardAndTheLibraryShowsIt() {
+        let s = store(["everyday-vocab"])
+        EngineFixtures.prove(s, "everyday-vocab", from: now)
+        let when = now.addingTimeInterval(3 * day)
+        for k in 0..<8 { s.recordConceptAnswer(conceptId: "everyday-vocab", correct: false, now: when.addingTimeInterval(Double(k))) }
+        let snapshot = s.feedPracticeSnapshot(now: when.addingTimeInterval(day))
+        #expect(snapshot.slippingConcepts.map(\.id) == ["everyday-vocab"])
+        let moments = FeedPractice.progressMoments(snapshot, levelBaseline: nil)
+        let slipping = moments.filter { if case .conceptSlipping = $0 { return true } else { return false } }
+        #expect(slipping.count == 1)
+        let item = FeedPractice.progressItems(snapshot, levelBaseline: nil, language: .french)
+            .first { $0.id.hasPrefix("progress:slipping:") }
+        #expect(item?.id == "progress:slipping:everyday-vocab:\(s.dayKey(when))", "one card per slip")
+        #expect(item?.progress?.headline == "Needs a refresh")
+        #expect(item?.progress?.offersPath == true)
+        #expect(!(item?.progress?.detail.lowercased().contains("slipp") ?? true), "never told they are getting worse")
+        #expect(!(snapshot.masteredConcepts.contains { $0.id == "everyday-vocab" }))
+        // After the window the card no longer comes.
+        let late = s.feedPracticeSnapshot(now: when.addingTimeInterval(Double(Tuning.feedProgressSlippingDays + 1) * day))
+        #expect(!FeedPractice.progressMoments(late, levelBaseline: nil).contains { if case .conceptSlipping = $0 { return true } else { return false } })
+
+        let row = s.libraryConcepts.first { $0.id == "everyday-vocab" }
+        #expect(row?.status == .slipping && row?.statusLine == "Needs a refresh")
+        #expect(LibraryConceptFilter.chips(for: s.libraryConcepts).contains(.slipping))
+        #expect(!LibraryConceptFilter.chips(for: []).contains(.slipping), "no empty chip while nothing slipped")
+        #expect(LibraryCatalog.filter(s.libraryConcepts, by: .slipping).map(\.id) == ["everyday-vocab"])
     }
 
     @Test func pronunciationStaysOutOfTheLevel() {

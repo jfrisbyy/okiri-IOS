@@ -276,6 +276,13 @@ Deno.test("a pool item without a profile carries lex null; never a rank; a Short
   }
 });
 
+Deno.test("wave 2: a news item carries the story's own publication date into the wire item, and none when the story has none", () => {
+  assertEquals(newsItemV2(TOPIC_TREE, newsRow(), 0.1, "fr", "A2")!.publishedAt, "2026-12-07T08:00:00Z");
+  const undated = newsItemV2(TOPIC_TREE, newsRow({ published_at: null }), 0.1, "fr", "A2")!;
+  assertEquals(undated.publishedAt, null);
+  assertEquals(feedV2ItemProblems(undated, "items[0]"), [], "an undated item is valid on the wire");
+});
+
 Deno.test("newsItemV2 matches the FE-0 news fixture, with its image; Okiri is the creator, never the outlet", () => {
   const fixture = fixtureJson("feed_v2_response.json").items.find((i: { kind: string }) => i.kind === "news");
   const item = newsItemV2(TOPIC_TREE, newsRow(), 0.1, "fr", "A2")!;

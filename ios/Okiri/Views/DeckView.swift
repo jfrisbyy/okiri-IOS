@@ -631,7 +631,7 @@ private struct LibraryConceptsSection: View {
     private func chips(_ all: [LibraryConcept]) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: Space.sm) {
-                ForEach(LibraryConceptFilter.allCases) { f in
+                ForEach(LibraryConceptFilter.chips(for: all)) { f in
                     let count = LibraryCatalog.filter(all, by: f).count
                     LibraryChip(title: f.title, count: count, active: filter == f, reduceMotion: reduceMotion,
                                 accessibilityLabel: "\(f.title), \(LibraryCopy.count(count, of: .concepts))",
@@ -691,10 +691,16 @@ private struct ConceptTile: View {
                 .foregroundStyle(.white)
                 .lineLimit(3)
                 .minimumScaleFactor(0.7)
-            Text(concept.statusLine)
-                .scaledFont(12, weight: .semibold)
-                .foregroundStyle(.white.opacity(0.8))
-                .lineLimit(2)
+            HStack(spacing: 4) {
+                if concept.status == .slipping {
+                    Image(systemName: "arrow.clockwise")
+                        .accessibilityHidden(true)
+                }
+                Text(concept.statusLine)
+            }
+            .scaledFont(12, weight: .semibold)
+            .foregroundStyle(concept.status == .slipping ? Theme.warningText : .white.opacity(0.8))
+            .lineLimit(2)
             masteryBar
                 .padding(.top, 2)
         }

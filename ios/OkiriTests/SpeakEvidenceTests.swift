@@ -3,11 +3,12 @@
 //  OkiriTests
 //
 //  SE-6: speaking evidence goes through the scene door at the scene weight, with
-//  the per-session caps, lapse corroboration, idempotence by session id and the
-//  switch routing (word / phrase / grammar). Plus SE-14's simulation gates, asserted:
-//  a synthetic speaker whose only errors are the recogniser's never loses mastery;
-//  a 30% true error rate on a mastered concept lapses it within 3 sessions; the
-//  productive-proof days match the mastery rule. French and the synthetic "xx".
+//  the per-session caps, idempotence by session id and the switch routing (word /
+//  phrase / grammar). Plus SE-14's simulation gates, asserted: a synthetic speaker
+//  whose only errors are the recogniser's never loses mastery; a 30% true error rate
+//  on a mastered concept makes it slip within 14 sessions (wave 2 hysteresis; was 3
+//  under the dropped corroboration rule); the productive-proof days match the
+//  mastery rule. French and the synthetic "xx".
 //
 
 import Foundation
@@ -66,29 +67,34 @@ struct SpeakEvidenceTests {
         #expect(plan.decisions.filter { !$0.correct }.count == 1)
     }
 
-    @Test func aFreshlyMasteredConceptNeedsTwoOccasionsToLapse() {
+    /// Wave 2 (owner, 8 December 2026): the speaking-only corroboration rule is gone. A
+    /// spoken miss on a mastered concept books at once, at the speaking weight — and
+    /// mastery's own hysteresis (`Concept.holdsMastery`) keeps one or two of them from
+    /// taking it away, as for any other source.
+    @Test func aSpokenMissOnAMasteredConceptBooksAtOnceAndOneOrTwoNeverUnmaster() {
         for config in TargetLanguageConfig.testRuns {
             let s = store()
             EngineFixtures.prove(s, "c-a", from: now)
             #expect(s.concept("c-a")?.isProvenMastered == true)
+            let betaBefore = s.concept("c-a")?.beta ?? 0
             let issue = SpeakFixtures.issue(at: SpeakWordRange(0, 0), said: "w0", better: "v0")
             let first = SpeakFixtures.spoken("w0 w1", language: config.code, id: "a")
             let p1 = s.recordSpeakSession(first, analysis: analysis(first, issues: [issue]), matches: [], now: now + 2 * day)
-            #expect(p1.decisions.isEmpty, "one spoken slip is a pending lapse")
-            #expect(p1.ledger.pendingLapses.map(\.conceptId) == ["c-a"])
-            #expect(s.concept("c-a")?.isProvenMastered == true)
+            #expect(p1.decisions.map(\.reason) == [.miss], "booked at once, no pending lapse")
+            #expect(p1.decisions.allSatisfy { $0.weight == Tuning.speakEvidenceWeight })
+            #expect((s.concept("c-a")?.beta ?? 0) > betaBefore)
+            #expect(s.concept("c-a")?.isProvenMastered == true, "one spoken slip never takes mastery away")
 
             let second = SpeakFixtures.spoken("w0 w1", language: config.code, id: "b")
-            let p2 = s.recordSpeakSession(second, analysis: analysis(second, issues: [issue]), matches: [], now: now + 4 * day)
-            #expect(p2.decisions.map(\.reason) == [.miss, .corroboratedLapse])
-            #expect(p2.ledger.pendingLapses.isEmpty)
-            #expect(s.concept("c-a")?.isProvenMastered == false)
-            #expect(s.concept("c-a")?.lapsedAt != nil)
-            #expect(s.concept("c-a")?.provenAt != nil, "the level never drops")
+            let p2 = s.recordSpeakSession(second, analysis: analysis(second, issues: [issue]), matches: [], now: now + 3 * day)
+            #expect(p2.decisions.map(\.reason) == [.miss])
+            #expect(s.concept("c-a")?.isProvenMastered == true, "nor do two")
+            #expect(s.concept("c-a")?.slippedAt == nil && s.concept("c-a")?.masteryStatus == .mastered,
+                    "the learner sees no slip (the engine may re-check it quietly)")
         }
     }
 
-    @Test func theSameErrorAtTwoSentencesCorroboratesAtOnce() {
+    @Test func theSameErrorAtTwoSentencesIsStillOneMiss() {
         let s = store()
         EngineFixtures.prove(s, "c-a", from: now)
         let session = SpeakFixtures.spoken("w0 w1 w2 w3", sentenceLength: 2)
@@ -98,17 +104,15 @@ struct SpeakEvidenceTests {
         #expect(plan.decisions.map(\.reason) == [.miss])
     }
 
-    @Test func aPendingLapseExpiresUnbooked() {
-        let s = store()
-        EngineFixtures.prove(s, "c-a", from: now)
-        let issue = SpeakFixtures.issue(at: SpeakWordRange(0, 0), said: "w0", better: "v0")
-        let first = SpeakFixtures.spoken("w0", id: "a")
-        _ = s.recordSpeakSession(first, analysis: analysis(first, issues: [issue]), matches: [], now: now + 2 * day)
-        let late = SpeakFixtures.spoken("w0", id: "b")
-        let p = s.recordSpeakSession(late, analysis: analysis(late, issues: [issue]), matches: [],
-                                     now: now + 2 * day + (Tuning.speakLapseCorroborationDays + 1) * day)
-        #expect(p.decisions.isEmpty, "the first slip left the window: this one is pending again")
-        #expect(s.concept("c-a")?.isProvenMastered == true)
+    @Test func aLedgerSavedWithTheOldCorroborationFieldsStillDecodes() throws {
+        let old = """
+        {"booked":{},"bookedOrder":[],"misses":[{"conceptId":"c-a","sessionId":"a","at":0}],
+         "pendingLapses":[{"conceptId":"c-a","sessionId":"a","at":0}],"wordTargets":[],"phraseTargets":[],"conceptNeeds":[]}
+        """
+        let ledger = try JSONDecoder().decode(SpeakEvidenceLedger.self, from: Data(old.utf8))
+        #expect(ledger.booked.isEmpty && ledger.wordTargets.isEmpty)
+        let reencoded = String(decoding: try JSONEncoder().encode(ledger), as: UTF8.self)
+        #expect(!reencoded.contains("pendingLapses") && !reencoded.contains("misses"))
     }
 
     @Test func reAnalysisBooksOnlyTheDifference() {
@@ -315,7 +319,19 @@ struct SpeakEvidenceTests {
         }
     }
 
-    @Test func simGateATrueErrorRateOfThirtyPercentLapsesWithinThreeSessions() {
+    /// Sessions within which a true 30% error rate must make a mastered concept slip.
+    /// Was 3 under the speaking-only corroboration rule. Wave 2 replaced that rule with
+    /// the mastery rule's hysteresis (`Tuning.masterySlipThreshold` after
+    /// `Tuning.masterySlipMinAnswers` graded answers since the estimate last stood at
+    /// the earn line). One credit and one miss are booked per session, so a 30%
+    /// sentence error rate books about 50% accuracy at the speaking weight. Measured
+    /// (seeded): a freshly proven concept slips in its 8th session, a long-held one in
+    /// its 13th — early sessions' credits lift it back to the earn line and restart the
+    /// count. The gate holds that it DOES slip, at the pace the owner's "over a
+    /// meaningful number of answers" asks for, and never in the first session.
+    private static let thirtyPercentSlipSessions = 14
+
+    @Test func simGateATrueErrorRateOfThirtyPercentSlipsWithinFourteenSessions() {
         for config in TargetLanguageConfig.testRuns {
             // Freshly proven, and long-held (evidence at the weight-1 streak's fixed point).
             for longHeld in [false, true] {
@@ -324,13 +340,15 @@ struct SpeakEvidenceTests {
                 if longHeld { for i in 0..<20 { s.recordConceptAnswer(conceptId: "c-a", correct: true, now: now + Double(i) * 3600) } }
                 #expect(s.concept("c-a")?.isProvenMastered == true)
                 var rng = Rng(state: 7)
-                var lapsedAt: Int? = nil
-                for session in 0..<3 where lapsedAt == nil {
+                var slippedAt: Int? = nil
+                for session in 0..<Self.thirtyPercentSlipSessions where slippedAt == nil {
                     let (sess, a, m) = syntheticSession(config, id: "err-\(session)", errorRate: 0.3, rng: &rng)
                     _ = s.recordSpeakSession(sess, analysis: a, matches: m, now: now + Double(2 + session) * day)
-                    if s.concept("c-a")?.isProvenMastered == false { lapsedAt = session }
+                    if s.concept("c-a")?.isProvenMastered == false { slippedAt = session }
                 }
-                #expect(lapsedAt != nil, "\(config.code) longHeld=\(longHeld): a 30% error rate must lapse within 3 sessions")
+                #expect(slippedAt != nil, "\(config.code) longHeld=\(longHeld): a 30% error rate must slip within \(Self.thirtyPercentSlipSessions) sessions")
+                #expect(slippedAt.map { $0 >= 1 } ?? true, "one session never takes mastery away")
+                #expect(s.concept("c-a")?.masteryStatus == .slipping, "and the learner sees it as needing a refresh")
             }
         }
     }

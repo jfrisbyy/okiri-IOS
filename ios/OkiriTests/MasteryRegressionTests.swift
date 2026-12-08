@@ -88,6 +88,18 @@ struct MasteryRegressionTests {
 
     // MARK: - Each door
 
+    /// Most errors in a row before a well-established concept slips, through any door.
+    /// Was 4 before wave 2's hysteresis: a slip now needs the estimate under
+    /// `Tuning.masterySlipThreshold` AND `Tuning.masterySlipMinAnswers` graded answers
+    /// since the earn line. Measured: a check-in miss (double weight) 4, a typed answer
+    /// 5, a scene misuse (weight 0.8) 6, a swipe "again" (weight 0.5) 8.
+    private static let maxErrorsToSlip = 8
+    /// Most right answers for a slipped concept to be mastered again. Was 10. It now has
+    /// to climb from under the slip line back to `Tuning.masteryEarnThreshold` (0.85,
+    /// was 0.75): measured 15-20 answers in a row, whatever λ, because the earn line
+    /// asks for about 5.7 parts of "knows it" evidence per part of "does not".
+    private static let maxRightsToComeBack = 25
+
     @Test(arguments: [0, 1, 2, 3])
     func repeatedErrorsUnmasterAConceptButNeverTheLevel(doorIndex: Int) async throws {
         let door = Door.allCases[doorIndex]
@@ -96,7 +108,7 @@ struct MasteryRegressionTests {
         let proven = s.provenConceptIds
         var errors = 0
         var when = now.addingTimeInterval(10 * day)
-        while s.concept(concept)?.isProvenMastered == true && errors < 6 {
+        while s.concept(concept)?.isProvenMastered == true && errors < Self.maxErrorsToSlip + 2 {
             try await err(s, through: door, at: when)
             errors += 1
             when = when.addingTimeInterval(3600)
@@ -104,7 +116,8 @@ struct MasteryRegressionTests {
         }
         let c = try #require(s.concept(concept))
         #expect(!c.isProvenMastered && c.state == .learning, "\(door): repeated errors flip it back to learning")
-        #expect(errors <= 4, "\(door) took \(errors) errors")
+        #expect(errors >= Tuning.masterySlipMinAnswers, "\(door): one or two errors never take mastery away (took \(errors))")
+        #expect(errors <= Self.maxErrorsToSlip, "\(door) took \(errors) errors")
         #expect(c.lapsedAt != nil, "marked lapsed, so the selector re-teaches it")
         #expect(c.provenAt != nil && s.provenConceptIds == proven, "the level's record is kept")
         #expect(MasteryRule.needs(c) == [.estimate], "the proof stays; only the estimate has to come back")
@@ -129,7 +142,7 @@ struct MasteryRegressionTests {
 
         // Answering right brings mastery back.
         var rights = 0
-        while s.concept(concept)?.isProvenMastered != true && rights < 10 {
+        while s.concept(concept)?.isProvenMastered != true && rights < Self.maxRightsToComeBack {
             rights += 1
             s.recordConceptAnswer(conceptId: concept, correct: true, evidence: [.recall, .productive],
                                   now: when.addingTimeInterval(Double(rights) * day))

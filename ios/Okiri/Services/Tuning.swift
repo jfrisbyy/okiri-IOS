@@ -382,9 +382,33 @@ nonisolated enum Tuning {
     // MARK: Concept estimator (Pass 3 F3/F2 — Package B5)
     /// Recency λ: before every observation the Beta evidence decays toward the (1, 1)
     /// prior — alpha = 1 + (alpha − 1)·λ — so old answers count less than new ones.
-    static let evidenceRecency: Double = 0.85
-    /// Mastery (alpha / (alpha + beta)) at or above which a concept reads as mastered.
+    ///
+    /// Wave 2 (owner, 8 December 2026): 0.85 → 0.93. Earning now asks for an estimate of
+    /// `masteryEarnThreshold` (0.85); at the old λ a streak at weight w topped out below
+    /// that for every w under 0.7, so a concept answered only in true/false, match or an
+    /// easy item could never be mastered (`masteryReachableWeightFloor`,
+    /// `EvidenceWeightFloorTests`). At 0.93 the floor is ≈ 0.33 (lowest shipped weight
+    /// 0.40), the steady state of "recent accuracy p" is (0.07 + p)/1.14 — earning wants
+    /// ≈ 90% recent accuracy, slipping (`masterySlipThreshold`) sets in below ≈ 61% —
+    /// and the estimator remembers about the last 14 answers.
+    static let evidenceRecency: Double = 0.93
+    /// Mastery (alpha / (alpha + beta)) at or above which the ENGINE believes a concept
+    /// is mastered (`Concept.state`): what drives selection, check-ins and the readiness
+    /// gates. Never shown: what the learner sees as "mastered" is the rule's
+    /// (`MasteryRule`, `masteryEarnThreshold` with hysteresis), so two quick misses that
+    /// flip this belief only make the engine re-check the skill quietly.
     static let masteryThreshold: Double = 0.75
+    /// The estimate at or above which a concept EARNS mastery under the rule (wave 2,
+    /// owner, 8 December 2026: "roughly 85%"), with the observation floor and the proof.
+    static let masteryEarnThreshold: Double = 0.85
+    /// Hysteresis (wave 2): mastery the rule has counted is HELD (`Concept.holdsMastery`)
+    /// until the estimate falls below this line…
+    static let masterySlipThreshold: Double = 0.6
+    /// …after at least this many graded answers since the estimate last stood at the
+    /// earn line. One or two misses never take mastery away. Once slipped ("needs a
+    /// refresh"), the concept is mastered again as soon as the estimate is back at
+    /// `masteryEarnThreshold`: its proof is kept, so no fresh second day is asked.
+    static let masterySlipMinAnswers: Int = 4
     /// Raw, undecayed observations a concept needs before it can read as mastered.
     static let minObservations: Double = 4
     /// The evidence weight below which a concept can NEVER be mastered, however many
@@ -392,12 +416,12 @@ nonisolated enum Tuning {
     /// unbroken correct streak at weight w drives alpha to its fixed point
     /// 1 + w/(1 − `evidenceRecency`) with beta at 1, and mastery converges to a
     /// CEILING rather than climbing to 1. Setting that ceiling equal to
-    /// `masteryThreshold` and solving gives this floor; a weight at or under it makes
+    /// `masteryEarnThreshold` and solving gives this floor; a weight at or under it makes
     /// mastery unreachable in principle.
     ///
     /// Derived, never a literal, so it tracks the two constants it depends on. Every
     /// shipped weight product clears it today (the lowest, true/false on an item
-    /// tagged easy, is 0.40 against a floor of 0.30) — but the margin is small and
+    /// tagged easy, is 0.40 against a floor of ≈ 0.33) — but the margin is small and
     /// invisible at the call site. It matters most for any future rule that would
     /// SCALE evidence by how much the source is trusted: discounting a captured or
     /// self-saved item by a factor is exactly what pushes a weak format under the
@@ -405,7 +429,7 @@ nonisolated enum Tuning {
     /// certification, selection and counting; never on this weight.
     /// `EvidenceWeightFloorTests` holds the line.
     static var masteryReachableWeightFloor: Double {
-        (1 - evidenceRecency) * (2 * masteryThreshold - 1) / (1 - masteryThreshold)
+        (1 - evidenceRecency) * (2 * masteryEarnThreshold - 1) / (1 - masteryEarnThreshold)
     }
 
     // MARK: Check-ins on mastered concepts (Pass 3 F4/F6 — Package B6/B7)
@@ -1092,6 +1116,9 @@ nonisolated extension Tuning {
     static let feedProgressMasteredDays: Int = 7
     /// Fewest words saved plus learned in seven days before "Your week" earns a card.
     static let feedProgressWeekMinWords: Int = 5
+    /// Days a "Needs a refresh" progress card may appear after a concept slips (wave 2;
+    /// one card per slip, `FeedPractice.progressId`).
+    static let feedProgressSlippingDays: Int = 7
     /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
     static let feedMaxInsertShare: Double = 0.4
     /// Most content cards the on-device cache keeps from the last ranked page.
@@ -1320,6 +1347,13 @@ nonisolated extension Tuning {
     static let vocabEvidenceHalfLifeDays: Double = 45
     /// Observations kept per lemma.
     static let vocabObservationsKept: Int = 8
+    /// Wave 2 (owner, 8 December 2026: "everything is stored in the learner's account"):
+    /// the most lemmas per language the account snapshot carries. Proven lemmas first,
+    /// then the most recently observed; the device keeps its full model.
+    static let vocabSnapshotLemmaCap: Int = 3_000
+    /// Observations per lemma the account snapshot carries (the most recent; they carry
+    /// most of a lemma's recency-weighted estimate).
+    static let vocabSnapshotObservationsKept: Int = 4
     /// Distinct days of graded correct answers a word's proof needs (recognition and recall both).
     static let vocabProofMinDays: Int = 2
     /// Proof days kept per kind.
@@ -1628,8 +1662,6 @@ nonisolated extension Tuning {
     /// At most this many credits and misses per concept per session (a session is one occasion).
     static let speakMaxCreditsPerConceptPerSession: Int = 1
     static let speakMaxMissesPerConceptPerSession: Int = 1
-    /// A miss on a proven-mastered concept needs a second occasion within this many days (or two in one session).
-    static let speakLapseCorroborationDays: Double = 14
     /// A session shorter than this (seconds of speech) gets no recap and books nothing but the day.
     static let speakMinSecondsForRecap: Double = 20
     /// …or with fewer target-language words than this.

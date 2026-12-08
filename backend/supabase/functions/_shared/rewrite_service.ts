@@ -162,6 +162,7 @@ function fromStored(row: OriginalRow, v: StoredLevelVersion): Rewrite {
     credit: creditFor(row),
     notes: simplifiedNote(v.level),
     targetWordsUsed: [],
+    publishedAt: row.publishedAt,
     generatedAt: v.createdAt,
   };
 }
@@ -289,6 +290,7 @@ async function generate(deps: RewriteDeps, row: OriginalRow, t: Tailoring, now: 
         credit: creditFor(row),
         notes: simplifiedNote(t.level),
         targetWordsUsed: targetWordsIn(paragraphs, t.targetWords),
+        publishedAt: row.publishedAt,
         generatedAt: now.toISOString(),
       },
     };

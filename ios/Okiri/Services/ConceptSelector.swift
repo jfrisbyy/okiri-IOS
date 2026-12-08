@@ -390,7 +390,9 @@ struct ConceptSelector {
             guard let idleDays, idleDays >= Tuning.stalledReturnDays else { return 0 }
             return Tuning.unfinishedConceptBonus
         }
-        if concept.lapsedAt != nil { return Tuning.lapsedConceptBonus }
+        // Wave 2: mastery the rule counted and that slipped ("needs a refresh") is a
+        // lapse too, whether or not the engine's own belief marked one.
+        if concept.lapsedAt != nil || concept.masteryStatus == .slipping { return Tuning.lapsedConceptBonus }
         let investedIn = concept.lastTaughtSession != nil
             || concept.testedObservations >= Tuning.minObservations
         guard investedIn, let idleDays, idleDays >= Tuning.unfinishedReturnDays else { return 0 }

@@ -6,8 +6,9 @@
 //  rule (graded only, two days, recognition and recall, regressing on misses);
 //  taps and self-reports as ranking evidence that never proves and never moves a
 //  band; the size estimate converging on a simulated learner; the vocabulary gate
-//  that never opens on ungraded evidence; the learning lemma ids (the only ids
-//  that leave the device); and the store's device-only persistence. Every
+//  that never opens on ungraded evidence; the learning lemma ids (the only ids a
+//  feed request carries); the store's persistence; and (wave 2) the model's sync
+//  with the learner's account: round trip, per-lemma merge, old rows. Every
 //  language-keyed test runs under French and the synthetic language "xx".
 //
 //  Lemma ids here are synthetic numbers (in the simulated learners, the rank
@@ -322,20 +323,106 @@ struct VocabularyModelTests {
         #expect(store.gaps.first { $0.id == "w3" }?.lemmaId == 23)
     }
 
-    @Test func knownWordsStayOnTheDevice() throws {
+    // MARK: Account sync (wave 2, owner, 8 December 2026)
+
+    @Test func theModelTravelsInTheAccountSnapshotAndRoundTrips() throws {
+        let device = storeWithWordGaps()
+        for id in 1...50 { device.recordWordTap(lemmaId: id, band: 3, now: now) }
+        device.recordVocabularyAnswer(lemmaId: 700, band: 1, correct: true, format: .multipleChoice, now: now)
+        device.recordVocabularyAnswer(lemmaId: 700, band: 1, correct: true, format: .fillBlank,
+                                      now: now.addingTimeInterval(EngineFixtures.day))
+        #expect(device.vocabularyModel.isProven(700))
+        let snapshot = device.makeSnapshot()
+        let carried = try #require(snapshot.vocabulary?[device.currentTargetLanguage.code])
+        #expect(carried.trackedCount == 51)
+        #expect(carried.isProven(700))
+        #expect(!snapshot.holdsNoLearnerActivity, "known words are learner activity")
+
+        // Through JSON, as the account row stores it.
+        let decoded = try JSONDecoder().decode(ProgressSnapshot.self, from: JSONEncoder().encode(snapshot))
+        let restored = EngineFixtures.store()
+        restored.apply(snapshot: decoded)
+        #expect(restored.vocabularyModel == device.vocabularyModel.compactedForAccount())
+        #expect(restored.vocabularyModel.isProven(700))
+        #expect(restored.learningLemmaIds(now: now) == device.learningLemmaIds(now: now),
+                "the restored model picks the same learning words")
+        // Feed requests still carry only the small learning set, never the known words.
+        #expect(restored.learningLemmaIds(now: now).count <= FeedContract.maxLearningLemmas)
+        #expect(!restored.learningLemmaIds(now: now).contains(700), "a proven word is not a learning word")
+    }
+
+    @Test func aVocabularyChangeMovesTheSyncClock() throws {
         let store = storeWithWordGaps()
-        // An answer first, so the snapshot's sync clock is set (an untouched record stamps "now").
         store.recordAnswer(gapId: "w3", correct: true, format: .fillBlank, firstTry: true, now: now)
-        // Sorted keys: JSONEncoder's key order is not stable from one encode to the next.
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         let before = try encoder.encode(store.makeSnapshot())
-        for id in 1...50 { store.recordWordTap(lemmaId: id, band: 3, now: now) }
-        store.recordVocabularyAnswer(lemmaId: 700, band: 1, correct: true, format: .fillBlank, now: now)
+        store.recordWordTap(lemmaId: 9, band: 2, now: now)
         let after = try encoder.encode(store.makeSnapshot())
-        #expect(before == after, "the cloud snapshot carries no vocabulary model and its clock did not move")
-        #expect(store.vocabularyModel.trackedCount == 51)
-        #expect(store.learningLemmaIds(now: now).count <= FeedContract.maxLearningLemmas)
+        #expect(before != after, "the account copy follows the model")
+        #expect(store.makeSnapshot().vocabulary?[store.currentTargetLanguage.code]?.record(for: 9) != nil)
+    }
+
+    @Test func twoDevicesMergePerLemmaByObservationTime() {
+        let day = EngineFixtures.day
+        let phone = storeWithWordGaps()
+        let tablet = storeWithWordGaps()
+        // Lemma 1: only the phone. Lemma 2: both, the tablet later. Lemma 3: only the tablet.
+        // Lemma 4: both, the phone later.
+        phone.recordWordTap(lemmaId: 1, band: 2, now: now)
+        phone.recordWordTap(lemmaId: 2, band: 2, now: now)
+        tablet.recordVocabularyAnswer(lemmaId: 2, band: 2, correct: true, format: .multipleChoice, now: now.addingTimeInterval(day))
+        tablet.recordWordTap(lemmaId: 3, band: 4, now: now)
+        tablet.recordWordTap(lemmaId: 4, band: 5, now: now)
+        phone.recordVocabularyAnswer(lemmaId: 4, band: 5, correct: true, format: .fillBlank, now: now.addingTimeInterval(2 * day))
+
+        let tabletRow = tablet.makeSnapshot()
+        phone.apply(snapshot: tabletRow)
+        let merged = phone.vocabularyModel
+        #expect(merged.trackedCount == 4, "no device's words are lost")
+        #expect(merged.record(for: 1)?.lastGradedCorrect == nil, "the phone's own lemma stays")
+        #expect(merged.record(for: 2)?.lastGradedCorrect == true, "the tablet's later answer wins lemma 2")
+        #expect(merged.record(for: 3)?.band == 4, "the tablet's lemma arrives")
+        #expect(merged.record(for: 4)?.lastGradedCorrect == true, "the phone's later answer keeps lemma 4")
+
+        // And the other way round: the merge is per lemma, whichever device applies.
+        let phoneRow = phone.makeSnapshot()
+        tablet.apply(snapshot: phoneRow)
+        #expect(tablet.vocabularyModel == merged, "both devices now hold the same words")
+    }
+
+    @Test func aSnapshotWithoutTheModelStillDecodesAndKeepsTheDevicesWords() throws {
+        let store = storeWithWordGaps()
+        store.recordWordTap(lemmaId: 5, band: 2, now: now)
+        // A row written before the model synced: no "vocabulary" key at all.
+        let row = store.makeSnapshot()
+        var json = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(row)) as? [String: Any])
+        json["vocabulary"] = nil
+        let old = try JSONDecoder().decode(ProgressSnapshot.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.vocabulary == nil)
+        store.apply(snapshot: old)
+        #expect(store.vocabularyModel.record(for: 5) != nil, "an old row never wipes the device's model")
+        // A row with no tracked words carries no model at all (compact, and as before).
+        #expect(EngineFixtures.store().makeSnapshot().vocabulary == nil)
+    }
+
+    @Test func theAccountCopyIsCompact() {
+        var model = VocabularyModel()
+        for id in 1...10 {
+            for d in 0..<6 { model.record(.tap(lemmaId: id, band: 3, day: 100 + id + d)) }
+        }
+        model.record(.graded(lemmaId: 1, band: 3, correct: true, kinds: [.recognition], day: 200))
+        model.record(.graded(lemmaId: 1, band: 3, correct: true, kinds: [.recall], day: 201))
+        #expect(model.isProven(1))
+        let compact = model.compactedForAccount(lemmaCap: 4, observationsKept: 2)
+        #expect(compact.trackedCount == 4)
+        #expect(compact.isProven(1), "proven words are kept first")
+        #expect(compact.record(for: 10) != nil && compact.record(for: 9) != nil && compact.record(for: 8) != nil,
+                "then the most recently observed")
+        #expect(compact.record(for: 10)?.observations.count == 2)
+        #expect(compact.record(for: 10)?.observations.last == model.record(for: 10)?.observations.last, "the newest observations stay")
+        #expect(Tuning.vocabSnapshotLemmaCap <= Tuning.vocabTrackedLemmaCap)
+        #expect(Tuning.vocabSnapshotObservationsKept <= Tuning.vocabObservationsKept)
     }
 
     @Test func theModelPersistsLocallyAndAResetClearsIt() {

@@ -249,7 +249,8 @@ nonisolated struct FeedV2Difficulty: Codable, Hashable, Sendable {
 
 nonisolated struct FeedV2Outlet: Codable, Hashable, Sendable {
     let id: String
-    /// The outlet's name, for the app-built label "Okiri summary · source: <name>".
+    /// The outlet's name, for the app-built label "Okiri summary · <name> · <date>"
+    /// (`FeedV2Item.newsCreditLine`).
     let name: String
 }
 
@@ -271,6 +272,9 @@ nonisolated struct FeedV2NewsSummary: Codable, Hashable, Sendable {
     let countryCodes: [String]
     /// Optional (FE-7): the card's lead image with its credit; nil when the story has none.
     var image: FeedV2NewsImage? = nil
+
+    /// The first part of a summary's credit line (English UI copy, never generated text).
+    static let creditLabel = "Okiri summary"
 }
 
 /// A news card's image (FE-7): hotlinked, always shown with its credit.
@@ -327,6 +331,16 @@ nonisolated struct FeedV2Item: Codable, Hashable, Sendable {
         let withFraction = ISO8601DateFormatter()
         withFraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         return ISO8601DateFormatter().date(from: publishedAt) ?? withFraction.date(from: publishedAt)
+    }
+
+    /// A news summary's credit line (wave 2): "Okiri summary · Le Monde · 3 Dec 2026",
+    /// the date being the SOURCE's publication date (`publishedAt`, carried from the
+    /// news search through the level version); without one the line ends at the outlet.
+    /// Nil for an item that is not a news summary.
+    func newsCreditLine(locale: Locale = .current, timeZone: TimeZone = .current) -> String? {
+        guard let news else { return nil }
+        return PublishedDate.creditLine([FeedV2NewsSummary.creditLabel, news.sourceOutlet.name,
+                                         PublishedDate.label(publishedDate, locale: locale, timeZone: timeZone)])
     }
 }
 

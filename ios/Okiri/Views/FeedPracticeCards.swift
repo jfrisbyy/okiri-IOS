@@ -594,6 +594,7 @@ struct FeedProgressCard: View {
         switch moment {
         case .levelUp: return Theme.primary
         case .conceptMastered: return Theme.secondary
+        case .conceptSlipping: return Theme.warning
         case .week: return Theme.indigo
         }
     }

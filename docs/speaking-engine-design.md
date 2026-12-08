@@ -620,35 +620,27 @@ recogniser guards above. A new constant `Tuning.speakEvidenceWeight` is defined 
    from step 3 above.
 2. **At most `speakMaxMissesPerConceptPerSession` (1)** miss per concept per session. One slip
    is one miss on its concept (talkmedia-10-2); a session is one occasion.
-3. **Lapse corroboration** (recommended; owner decision 5). If the concept is currently
-   proven mastered (`isProvenMastered`), the miss is booked only when **corroborated**:
-   - another guarded miss on the same concept within `speakLapseCorroborationDays` (14) from
-     a different session or a scene;
-   - or the same error twice or more in this session, at distinct sentences.
-
-   Otherwise it is held as a pending lapse signal (`Concept`-adjacent, on the device) and
-   booked together with the corroborating one. It expires unbooked after 14 days.
+3. **No lapse corroboration** (wave 2, owner, 8 December 2026). The speaking-only rule that
+   held a miss on a proven-mastered concept until a second occasion within 14 days is gone,
+   with its settings. A speaking miss simply counts at its lower weight. The protection it
+   gave now comes from the mastery rule itself, for every source: mastery is held with
+   hysteresis (`Concept.holdsMastery`) and slips only when the estimate is below
+   `Tuning.masterySlipThreshold` (0.6) after `Tuning.masterySlipMinAnswers` (4) graded answers
+   since it last stood at the earn line (`Tuning.masteryEarnThreshold`, 0.85). See the pass-3
+   notes, "Wave 2 decisions: what was built".
 4. Book: `recordProductiveUse(conceptId:, correct: false, weight: speakEvidenceWeight)`.
    - It is not a check-in (`Tuning.isCheckInFormat` stays false for speech): no 2× miss
      weight and no retention-governor entry (talkmedia-6-2).
-   - A concept that drops below the threshold is marked `lapsedAt` by the existing code in
-     `recordConceptAnswer`. That brings it back as a refresher, through `FeedProving`'s
+   - A concept whose ENGINE belief drops below `Tuning.masteryThreshold` is marked `lapsedAt`
+     by the existing code in `recordConceptAnswer` and re-checked quietly; one that slips under
+     the rule shows "Needs a refresh". Both come back as refreshers, through `FeedProving`'s
      targets and FE-12's `lapsed` class (LV weight 0.8).
    - The displayed level never drops (`provenAt` is kept, `commitConcept`).
 
-**What the arithmetic gives** (from `Tuning`: recency λ = 0.85, threshold 0.75) [I]:
-
-| Concept state | One speaking miss (0.8) | A second, corroborated |
-|---|---|---|
-| Long-held mastery: α ≈ 7.67, β = 1 (the weight-1 streak's fixed point), estimate 0.885 | α 6.67, β 1.80 → **0.787**, still mastered | α 5.82, β 2.48 → **0.701**, lapsed |
-| Freshly mastered: α = 4, β = 1, estimate 0.80 | α 3.55, β 1.80 → **0.664**, lapsed at once | — |
-
-**Why corroboration is needed.** The second row is the case it guards against. Without it, a
-concept mastered yesterday is lost to a single spoken slip, and speech is "improvisation
-under pressure" (the `isCheckInFormat` comment in `Tuning`). With it, "keeps making errors"
-in the owner's words means **at least two occasions**. Scenes book one miss today with no
-corroboration. Applying the same rule to `SceneJudge` is a one-line follow-up the owner may
-want for consistency (decision 5).
+**What the arithmetic gives** (wave 2 `Tuning`: recency λ = 0.93, earn 0.85, slip 0.6 after 4
+graded answers): one or two speaking misses never take mastery away. A 30% sentence error rate
+(one credit and one miss booked per session) makes a freshly proven concept slip in its 8th
+session and a long-held one in its 13th (`SpeakEvidenceTests`, SE-14 gate).
 
 **What never books evidence:**
 - English fallbacks: they are vocabulary targets, §2.6;
@@ -752,8 +744,8 @@ base: error 1.0 · fallback 0.9 · better phrasing 0.6
 That is graded evidence through the normal paths. Nothing needs saving (pass 3: "no save
 button").
 
-**Tone** follows "Mastery can go backwards": never "you're getting worse". A corroborated
-lapse reads "Let's brush up on the passé composé", with the refresher already queued.
+**Tone** follows "Mastery can go backwards": never "you're getting worse". A slipped
+skill reads "Let's brush up on the passé composé", with the refresher already queued.
 
 **Timing.** The shell is shown at once. Items fill in when the analysis lands. A recap not
 ready in `speakRecapPatienceSeconds` (12) lets the learner swipe on; it waits in Profile → Your
@@ -958,7 +950,7 @@ A **Your voice** section in Profile, under "Your skills", per target language:
 | G11 (assisted) | Applies as in speech: text reproducing a recent bridge is neither credited nor a miss |
 
 **Evidence** follows the same rules as speech: `speakEvidenceWeight` (0.8), at most one credit
-and one miss per concept per session, corroboration for lapses, and the session floor in
+and one miss per concept per session (no lapse corroboration since wave 2), and the session floor in
 words. It books `.productive` proof only. Typed lesson answers book recall and productive at
 format weights; free writing stays at the scene level, because Text scenes are typed too and
 book 0.8.
@@ -1275,15 +1267,15 @@ fraction, failure copy per §1.9 row.
 
 **Files:**
 - `Services/SpeakEvidence.swift` (pure): from guarded issues, confirmed matches and the
-  session → `[EvidenceDecision {conceptId, correct, weight}]`, with the per-session caps,
-  corroboration and pending lapse signals;
+  session → `[EvidenceDecision {conceptId, correct, weight}]`, with the per-session caps
+  (wave 2: no corroboration or pending lapse signals);
 - `AppStore.recordSpeakSession(_:)`: books through `recordProductiveUse`, streak and
-  idempotence by session id; the pending-lapse store.
+  idempotence by session id.
 
 **Tuning:**
 - `speakEvidenceWeight` (= `sceneUseEvidenceWeight`);
 - `speakMaxCreditsPerConceptPerSession` 1, `speakMaxMissesPerConceptPerSession` 1;
-- `speakLapseCorroborationDays` 14;
+- (`speakLapseCorroborationDays` removed in wave 2);
 - `speakMinSecondsForRecap` 20, `speakMinTargetWordsForRecap` 8.
 
 **Tests:**
@@ -1291,8 +1283,8 @@ fraction, failure copy per §1.9 row.
 - `EvidenceWeightFloorTests` covers it (0.8 > 0.30);
 - a credit books `.productive` proof on today; a miss writes no proof;
 - one credit and one miss per concept per session;
-- a fresh-mastered concept is not lapsed by one uncorroborated miss, but is by two on
-  separate days;
+- (wave 2) a mastered concept is not taken away by one or two spoken misses: the rule's
+  hysteresis decides, as for every source;
 - re-analysis books only the difference;
 - nothing books when analysis failed, except pattern-match credits;
 - never a check-in (the governor window is unchanged);
@@ -1549,8 +1541,9 @@ The recommendation is in parentheses.
 5. **Evidence:**
    - weight equal to `sceneUseEvidenceWeight` (0.8);
    - at most one credit and one miss per concept per session;
-   - **lapse needs corroboration** (two occasions) for proven-mastered concepts;
-   - optionally the same corroboration for `SceneJudge`.
+   - **lapse needs corroboration** (two occasions) for proven-mastered concepts —
+     superseded in wave 2 (8 December 2026) by hysteresis in the mastery rule itself;
+   - optionally the same corroboration for `SceneJudge` (moot since wave 2).
 
    (Recommended. Without corroboration, a single spoken slip can lapse a freshly mastered
    concept, per §2.5's table.)

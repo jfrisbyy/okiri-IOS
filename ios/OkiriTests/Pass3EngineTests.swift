@@ -967,7 +967,8 @@ struct Pass3EngineTests {
         // A state change resets the count.
         s.noteLessonSelected(SelectionOutput(request: .smart(now: now), targetConceptId: "child", items: [], headline: "",
                                              rankedConcepts: [], learnerLevel: .A1))
-        for _ in 0..<6 { s.recordConceptAnswer(conceptId: "child", correct: true, now: now) }
+        // Eight (six before wave 2): at λ = 0.93 the old misses fade more slowly.
+        for _ in 0..<8 { s.recordConceptAnswer(conceptId: "child", correct: true, now: now) }
         #expect(s.concept("child")?.state == .mastered)
         s.completeLesson(targetConceptId: "child", isCapstone: false, now: now)
         #expect(s.concept("child")?.stallAttempts == 0)

@@ -120,11 +120,12 @@ nonisolated enum LibraryCatalog {
 
 /// Where an authored concept stands for the learner.
 nonisolated enum LibraryConceptStatus: String, CaseIterable, Hashable, Sendable {
-    case mastered, learning, notStarted
+    case mastered, slipping, learning, notStarted
 
     var label: String {
         switch self {
         case .mastered: return "Mastered"
+        case .slipping: return "Needs a refresh"
         case .learning: return "Learning"
         case .notStarted: return "Not started"
         }
@@ -135,6 +136,18 @@ nonisolated enum LibraryConceptStatus: String, CaseIterable, Hashable, Sendable 
         case .mastered: return .mastered
         case .learning: return .learning
         case .neverObserved: return .notStarted
+        }
+    }
+
+    /// A concept's status as the learner sees it (wave 2): "Mastered" only under the
+    /// rule (`MasteryRule.isMastered`, with its hysteresis), "Needs a refresh" once that
+    /// mastery has slipped, else learning or not started. Never the engine's own belief,
+    /// which dips and recovers quietly below what the learner earned.
+    static func of(_ concept: Concept) -> LibraryConceptStatus {
+        switch concept.masteryStatus {
+        case .mastered: return .mastered
+        case .slipping: return .slipping
+        case .learning: return concept.state == .neverObserved ? .notStarted : .learning
         }
     }
 }
@@ -170,7 +183,13 @@ nonisolated struct LibraryConcept: Identifiable, Hashable, Sendable {
 
 /// The Concepts segment's filter chips.
 nonisolated enum LibraryConceptFilter: String, CaseIterable, Identifiable, Hashable, Sendable {
-    case all, passed, mastered, learning, notStarted
+    case all, passed, mastered, slipping, learning, notStarted
+
+    /// The chips to show for these concepts: every filter, except "Needs a refresh"
+    /// while nothing has slipped (wave 2: the chip appears when it has something to say).
+    static func chips(for concepts: [LibraryConcept]) -> [LibraryConceptFilter] {
+        allCases.filter { $0 != .slipping || concepts.contains { $0.status == .slipping } }
+    }
 
     var id: String { rawValue }
 
@@ -179,6 +198,7 @@ nonisolated enum LibraryConceptFilter: String, CaseIterable, Identifiable, Hasha
         case .all: return "All"
         case .passed: return "Lesson passed"
         case .mastered: return LibraryConceptStatus.mastered.label
+        case .slipping: return LibraryConceptStatus.slipping.label
         case .learning: return LibraryConceptStatus.learning.label
         case .notStarted: return LibraryConceptStatus.notStarted.label
         }
@@ -189,6 +209,7 @@ nonisolated enum LibraryConceptFilter: String, CaseIterable, Identifiable, Hasha
         case .all: return true
         case .passed: return concept.passedFullLesson
         case .mastered: return concept.status == .mastered
+        case .slipping: return concept.status == .slipping
         case .learning: return concept.status == .learning
         case .notStarted: return concept.status == .notStarted
         }
@@ -212,7 +233,7 @@ extension LibraryCatalog {
                 out.append(LibraryConcept(
                     id: concept.id, name: concept.name, summary: concept.description,
                     category: concept.category, level: concept.cefrLevel,
-                    status: LibraryConceptStatus.of(concept.state),
+                    status: LibraryConceptStatus.of(concept),
                     mastery: concept.observationCount > 0 ? concept.mastery : 0,
                     passedFullLesson: passed.contains(concept.id),
                     metCards: metCards[concept.id] ?? 0))

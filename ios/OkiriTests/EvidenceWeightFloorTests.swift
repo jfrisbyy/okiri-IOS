@@ -6,7 +6,8 @@
 //  to reach mastery. `recordConceptAnswer` decays the Beta evidence before adding
 //  to it, so a streak of correct answers at weight w converges to a ceiling rather
 //  than to 1 — and under `Tuning.masteryReachableWeightFloor` that ceiling sits
-//  below `masteryThreshold`, so the concept is unmasterable no matter how well the
+//  below `masteryEarnThreshold` (the rule's earn line, wave 2; above the engine's own
+//  `masteryThreshold`), so the concept could never be mastered no matter how well the
 //  learner does. Nothing at the call site makes that visible, which is why it is
 //  tested here rather than left to review.
 //
@@ -33,11 +34,16 @@ struct EvidenceWeightFloorTests {
 
     @Test func theFloorIsWhereTheMasteryCeilingMeetsTheThreshold() {
         let floor = Tuning.masteryReachableWeightFloor
-        #expect(abs(ceiling(forWeight: floor) - Tuning.masteryThreshold) < 0.0005,
+        #expect(abs(ceiling(forWeight: floor) - Tuning.masteryEarnThreshold) < 0.0005,
                 "the derived floor must be exactly where the ceiling meets the threshold")
-        #expect(ceiling(forWeight: floor * 0.9) < Tuning.masteryThreshold,
+        #expect(ceiling(forWeight: floor * 0.9) < Tuning.masteryEarnThreshold,
                 "below the floor, mastery is unreachable however long the streak")
-        #expect(ceiling(forWeight: floor * 1.2) > Tuning.masteryThreshold)
+        #expect(ceiling(forWeight: floor * 1.2) > Tuning.masteryEarnThreshold)
+    }
+
+    @Test func theEarnLineIsAboveTheEnginesBelief() {
+        #expect(Tuning.masteryEarnThreshold > Tuning.masteryThreshold,
+                "the floor is derived from the stricter line, so the engine's belief is reachable too")
     }
 
     @Test func everyShippedWeightProductCanReachMastery() {
@@ -57,7 +63,7 @@ struct EvidenceWeightFloorTests {
                     let weight = Tuning.formatEvidenceWeight(format) * d * c
                     #expect(weight > floor,
                             "\(format)/\(dName)/\(cName) weighs \(weight), at or under the floor \(floor): a concept answered only this way could never be mastered")
-                    #expect(ceiling(forWeight: weight) >= Tuning.masteryThreshold,
+                    #expect(ceiling(forWeight: weight) >= Tuning.masteryEarnThreshold,
                             "\(format)/\(dName)/\(cName) tops out at \(ceiling(forWeight: weight))")
                 }
             }

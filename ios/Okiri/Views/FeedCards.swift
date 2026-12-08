@@ -552,7 +552,9 @@ struct FeedNewsCard: View {
         VStack(alignment: .leading, spacing: Space.md) {
             HStack(spacing: Space.sm) {
                 Image(systemName: "newspaper.fill")
-                Text(article?.source ?? item.source.creator)
+                // The source and its own publication date; none when it has none (wave 2).
+                Text(PublishedDate.creditLine([article?.source ?? item.source.creator,
+                                               PublishedDate.label(article?.publishedAt ?? item.publishedAt)]))
                 if let level = item.level {
                     Text("·")
                     Text(level.rawValue)

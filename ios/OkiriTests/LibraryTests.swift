@@ -68,7 +68,7 @@ struct LibraryTests {
         let concepts = [
             EngineFixtures.concept("b1-skill", level: .B1),
             EngineFixtures.learning("a2-skill", mastery: 0.5, level: .A2),
-            EngineFixtures.mastered("a1-second", level: .A1, prerequisites: ["a1-first"]),
+            EngineFixtures.provenMastered("a1-second", level: .A1, prerequisites: ["a1-first"]),
             EngineFixtures.concept("a1-first", level: .A1),
             EngineFixtures.concept("unauthored", level: .A1),
             EngineFixtures.concept("a1-first", level: .A2),               // listed twice: first band wins

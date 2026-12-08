@@ -12,10 +12,11 @@
 //     passing G2–G4, G8 and G11; the model confirms or rejects it, and with no
 //     answer the pattern match stands. At most one per concept per session.
 //   • miss: a guarded, counted issue on a concept, or a rejected match. At most one
-//     per concept per session. A miss on a proven-mastered concept needs a second
-//     occasion (another session or scene within 14 days, or the same error at two
-//     sentences); until then it is a pending lapse, booked together with the one
-//     that corroborates it.
+//     per concept per session, booked at once at the speaking weight. (Wave 2, owner,
+//     8 December 2026: the speaking-only "second miss within 14 days" corroboration
+//     is gone. Mastery itself now has hysteresis — `Concept.holdsMastery` — so one
+//     or two misses from any source never take it away, and a speaking miss simply
+//     counts at its lower weight.)
 //   • never evidence: switches into the learner's own language, unnatural phrasing,
 //     an LLM's "went well" without a pattern match, spelling, anything in a session
 //     under the floor, anything when the analysis failed (except pattern credits).
@@ -110,32 +111,21 @@ nonisolated struct SpeakConceptNeed: Codable, Hashable, Sendable {
     var lastNeededAt: Date
 }
 
-nonisolated struct SpeakMissRecord: Codable, Hashable, Sendable {
-    let conceptId: String
-    let sessionId: String
-    let at: Date
-}
-
 nonisolated struct SpeakEvidenceLedger: Codable, Hashable, Sendable {
     /// Session id → what was booked for it ("c:<concept>", "m:<concept>", "w:<key>", "p:<key>", "g:<concept>").
     var booked: [String: [String]] = [:]
     /// Session ids, oldest first (pruned to `Tuning.speakLedgerSessionsKept`).
     var bookedOrder: [String] = []
-    /// Guarded misses in the corroboration window (booked or pending).
-    var misses: [SpeakMissRecord] = []
-    /// Misses on proven-mastered concepts waiting for a second occasion.
-    var pendingLapses: [SpeakMissRecord] = []
     var wordTargets: [SpeakTargetEntry] = []
     var phraseTargets: [SpeakTargetEntry] = []
     var conceptNeeds: [SpeakConceptNeed] = []
 
     init() {}
 
-    /// Drop what has left the corroboration window and sessions beyond the cap.
+    /// Drop sessions beyond the cap. (A ledger saved before wave 2 may still carry
+    /// `misses` and `pendingLapses` from the dropped corroboration rule: decoding
+    /// ignores them, and the next write leaves them out.)
     mutating func prune(now: Date) {
-        let window = Tuning.speakLapseCorroborationDays * 86_400
-        misses.removeAll { now.timeIntervalSince($0.at) > window }
-        pendingLapses.removeAll { now.timeIntervalSince($0.at) > window }
         let keep = max(1, Tuning.speakLedgerSessionsKept)
         if bookedOrder.count > keep {
             for id in bookedOrder.prefix(bookedOrder.count - keep) { booked[id] = nil }
@@ -163,8 +153,6 @@ nonisolated struct SpeakEvidenceDecision: Hashable, Sendable {
         case creditPattern
         /// A guarded miss (or a rejected match).
         case miss
-        /// A pending lapse from an earlier session, booked now that it is corroborated.
-        case corroboratedLapse
     }
     let conceptId: String
     let correct: Bool
@@ -215,16 +203,14 @@ nonisolated enum SpeakEvidencePlanner {
         // Credits and rejected matches (pattern first, D7).
         var credits: [String: SpeakEvidenceDecision.Reason] = [:]
         var creditOrder: [String] = []
-        var missSentences: [String: Set<Int>] = [:]
         var missOrder: [String] = []
-        func noteMiss(_ conceptId: String, sentence: Int) {
-            if missSentences[conceptId] == nil { missOrder.append(conceptId) }
-            missSentences[conceptId, default: []].insert(sentence)
+        func noteMiss(_ conceptId: String) {
+            if !missOrder.contains(conceptId) { missOrder.append(conceptId) }
         }
         for match in matches where SpeechEvidenceGuard.matchCounts(match, context, quality: quality) {
             switch analysis?.uses.first(where: { $0.m == match.m })?.verdict {
             case .incorrect?:
-                noteMiss(match.conceptId, sentence: match.sentence)
+                noteMiss(match.conceptId)
             case .correct?:
                 if credits[match.conceptId] != .creditConfirmed {
                     if credits[match.conceptId] == nil { creditOrder.append(match.conceptId) }
@@ -239,8 +225,7 @@ nonisolated enum SpeakEvidencePlanner {
         }
         for item in guarded where item.counts {
             guard let conceptId = item.issue.conceptId else { continue }
-            let sentence = session.sentences.firstIndex { $0.contains(item.issue.range.first) } ?? -1
-            noteMiss(conceptId, sentence: sentence)
+            noteMiss(conceptId)
         }
 
         var decisions: [SpeakEvidenceDecision] = []
@@ -251,34 +236,10 @@ nonisolated enum SpeakEvidencePlanner {
             newKeys.append(key)
         }
 
-        let window = Tuning.speakLapseCorroborationDays * 86_400
         for conceptId in missOrder where Tuning.speakMaxMissesPerConceptPerSession > 0 {
             let key = "m:\(conceptId)"
-            if !ledger.misses.contains(where: { $0.conceptId == conceptId && $0.sessionId == session.id }) {
-                ledger.misses.append(SpeakMissRecord(conceptId: conceptId, sessionId: session.id, at: now))
-            }
             guard !already.contains(key) else { continue }
-            let mastered = context.concepts[conceptId]?.provenMastered ?? false
-            if mastered {
-                let repeatedHere = (missSentences[conceptId]?.count ?? 0) >= 2
-                let elsewhere = ledger.misses.contains {
-                    $0.conceptId == conceptId && $0.sessionId != session.id && now.timeIntervalSince($0.at) <= window
-                }
-                guard repeatedHere || elsewhere else {
-                    if !ledger.pendingLapses.contains(where: { $0.conceptId == conceptId && $0.sessionId == session.id }) {
-                        ledger.pendingLapses.append(SpeakMissRecord(conceptId: conceptId, sessionId: session.id, at: now))
-                    }
-                    continue
-                }
-                decisions.append(SpeakEvidenceDecision(conceptId: conceptId, correct: false, weight: weight, reason: .miss))
-                if ledger.pendingLapses.contains(where: { $0.conceptId == conceptId && $0.sessionId != session.id }) {
-                    decisions.append(SpeakEvidenceDecision(conceptId: conceptId, correct: false, weight: weight,
-                                                           reason: .corroboratedLapse))
-                }
-                ledger.pendingLapses.removeAll { $0.conceptId == conceptId }
-            } else {
-                decisions.append(SpeakEvidenceDecision(conceptId: conceptId, correct: false, weight: weight, reason: .miss))
-            }
+            decisions.append(SpeakEvidenceDecision(conceptId: conceptId, correct: false, weight: weight, reason: .miss))
             newKeys.append(key)
         }
 

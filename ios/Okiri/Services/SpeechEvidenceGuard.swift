@@ -33,7 +33,8 @@ nonisolated struct SpeakConceptInfo: Hashable, Sendable {
     let id: String
     let level: CEFRLevel
     let category: GapCategory
-    /// Mastered under the rule now (lapses need corroboration, §2.5).
+    /// Mastered under the rule now (informational: since wave 2 a speaking miss books at
+    /// once at the speaking weight, and mastery's own hysteresis keeps one slip from taking it away).
     let provenMastered: Bool
     /// Has authored material to teach it (a concept without it is never named, store-6-3).
     let teachable: Bool

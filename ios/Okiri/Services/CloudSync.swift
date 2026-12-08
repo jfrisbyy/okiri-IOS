@@ -68,6 +68,12 @@ nonisolated struct ProgressSnapshot: Codable, Sendable {
     /// near an edge read B1 on one phone and A2 on the other for the same record
     /// (store-11-3). Optional: rows from earlier builds take the bare mapping.
     var latchedLevel: String? = nil
+    /// The FE-6 vocabulary model of every target language (wave 2, owner, 8 December
+    /// 2026: "the vocabulary model syncs with the account like the rest of the
+    /// learner's state"), compacted (`VocabularyModel.compactedForAccount`). Applied
+    /// by a per-lemma merge, never a replace (`AppStore.mergeAccountVocabulary`).
+    /// Optional: rows from earlier builds carry none, and the device keeps its own.
+    var vocabulary: LanguageKeyed<VocabularyModel>? = nil
 }
 
 nonisolated extension ProgressSnapshot {
@@ -95,6 +101,7 @@ nonisolated extension ProgressSnapshot {
             && (personalBests ?? [:]).isEmpty
             && (checkInHistory ?? []).isEmpty
             && savedScenarios == nil
+            && (vocabulary?.values.values.allSatisfy { $0.trackedCount == 0 } ?? true)
     }
 }
 

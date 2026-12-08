@@ -35,8 +35,9 @@ struct ArticleReaderView: View {
     var body: some View {
         WordReader(
             title: article.title,
-            // No time for a sample that was never published (read-10-6).
-            subtitle: article.timeAgo.map { "\(article.source) · \($0)" } ?? article.source,
+            // The source and its publication date; none for a sample that was never
+            // published (read-10-6, wave 2).
+            subtitle: PublishedDate.creditLine([article.source, article.publishedLabel]),
             level: article.level,
             levelLabel: article.levelLabel,
             tint: article.category.map { Color(hex: $0.hex) } ?? Theme.primary,

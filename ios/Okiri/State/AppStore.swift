@@ -886,6 +886,7 @@ final class AppStore {
               let idx = concepts.firstIndex(where: { $0.id == conceptId }) else { return }
         var concept = concepts[idx]
         let wasMastered = concept.state == .mastered
+        let wasProvenMastered = concept.isProvenMastered
         let lambda = Tuning.evidenceRecency
         concept.alpha = 1 + (concept.alpha - 1) * lambda
         concept.beta = 1 + (concept.beta - 1) * lambda
@@ -894,6 +895,11 @@ final class AppStore {
         concept.observationCount += weight
         if untested { concept.inferredObservations += weight }
         concept.lastTestedAt = now
+        if correct && !untested && !evidence.isEmpty {
+            concept.proof.record(evidence, dayKey: dayKey(now))
+        }
+        // Wave 2 hysteresis: mastery the rule counted is held until it really slips.
+        concept.settleMasteryHold(wasMastered: wasProvenMastered, graded: !untested, now: now)
         if !wasMastered && concept.state == .mastered {
             // Newly mastered through practice: verify it in a week.
             concept.isProvisional = false
@@ -906,8 +912,10 @@ final class AppStore {
             // Lost mastery: it is real evidence now, not a seed, and the schedule
             // restarts when it is earned again. Mastery that PRACTICE had earned is
             // marked lapsed so the selector re-teaches it (engine-8-3): one missed
-            // check-in at `Tuning.checkInMissWeight` is enough to drop a skill the
-            // learner holds, and nothing else brings the ranker back to it. A failed
+            // check-in at `Tuning.checkInMissWeight` is enough to drop the engine's
+            // belief, and nothing else brings the ranker back to it. (What the learner
+            // sees does not move with it: the rule's hysteresis holds their mastery
+            // until it really slips, `Concept.settleMasteryHold`.) A failed
             // placement seed is not marked: it was a guess, and its own Foundation
             // items open up for teaching (B7/B9).
             if !concept.isProvisional { concept.lapsedAt = now }
@@ -915,9 +923,6 @@ final class AppStore {
             concept.provisionalPasses = 0
             concept.nextCheckInAt = nil
             concept.checkInIntervalDays = nil
-        }
-        if correct && !untested && !evidence.isEmpty {
-            concept.proof.record(evidence, dayKey: dayKey(now))
         }
         commitConcept(concept, at: idx, now: now)
         // Whatever surface produced this evidence (lesson, probe, placement retake,
@@ -2218,7 +2223,8 @@ final class AppStore {
             unlockedModalities: Array(unlockedModalities).sorted(),
             journeyStartedAt: journeyStartedAt,
             savedScenarios: savedScenariosData,
-            latchedLevel: latchedLevel.rawValue
+            latchedLevel: latchedLevel.rawValue,
+            vocabulary: vocabularyForAccount
         )
     }
 
@@ -2302,6 +2308,8 @@ final class AppStore {
         if let unlocked = snapshot.unlockedModalities { unlockedModalities = Set(unlocked) }
         if let started = snapshot.journeyStartedAt { journeyStartedAt = started }
         if let scenarios = snapshot.savedScenarios { savedScenariosData = scenarios }
+        // Wave 2: the account's vocabulary merges in per lemma (absent on old rows → keep).
+        if let vocabulary = snapshot.vocabulary { mergeAccountVocabulary(vocabulary) }
         // A row written before a taxonomy change carries the old levels: the
         // taxonomy wins for every id it defines, the learner's evidence is the row's.
         syncConceptsWithTaxonomy()
@@ -4254,7 +4262,8 @@ extension AppStore {
 
 extension AppStore {
     /// Defaults key of every language's vocabulary model (`LanguageKeyed<VocabularyModel>`).
-    /// Device-only: not in `ProgressSnapshot`, never uploaded (build plan §2.12).
+    /// Wave 2 (owner, 8 December 2026): the model also syncs with the learner's account,
+    /// in `ProgressSnapshot.vocabulary` (`vocabularyForAccount`, `mergeAccountVocabulary`).
     static let vocabularyModelsKey = "ff.vocabulary.v1"
 
     /// Every language's vocabulary model, read from this store's defaults domain on
@@ -4337,7 +4346,7 @@ extension AppStore {
         keyed[code] = model
         vocabularyModelsStore = keyed
         vocabularyDirty = true
-        save(pushToCloud: false)   // device-only: moves no sync clock
+        save()   // wave 2: the model is account state, so it moves the sync clock
     }
 
     /// Tap-to-learn on a word: one "unknown" observation (never proof, never a band sample).
@@ -4396,6 +4405,34 @@ extension AppStore {
         let kinds = Tuning.masteryEvidence(for: format)
         guard !kinds.isEmpty else { return }
         recordVocabulary(.graded(lemmaId: lemma.lemmaId, band: lemma.band, correct: correct, kinds: kinds, day: day))
+    }
+
+    // MARK: Account sync (wave 2)
+
+    /// What the account snapshot carries: every language's model, compacted
+    /// (`VocabularyModel.compactedForAccount`); nil while no language tracks a lemma,
+    /// so an empty record's row looks as it did before the model synced.
+    var vocabularyForAccount: LanguageKeyed<VocabularyModel>? {
+        var out = LanguageKeyed<VocabularyModel>()
+        for code in vocabularyModels.languageCodes {
+            guard let model = vocabularyModels[code], model.trackedCount > 0 else { continue }
+            out[code] = model.compactedForAccount()
+        }
+        return out.languageCodes.isEmpty ? nil : out
+    }
+
+    /// Merge the account's models into this device's, per language and per lemma by
+    /// observation time (`VocabularyModel.merged(with:)`): a cloud snapshot never wipes
+    /// words this device saw since its last sync. The merged model is written locally;
+    /// what this device adds reaches the account with its next upload.
+    func mergeAccountVocabulary(_ account: LanguageKeyed<VocabularyModel>) {
+        var keyed = vocabularyModels
+        for code in account.languageCodes {
+            guard let theirs = account[code] else { continue }
+            keyed[code] = (keyed[code] ?? VocabularyModel()).merged(with: theirs)
+        }
+        vocabularyModelsStore = keyed
+        vocabularyDirty = true
     }
 
     // MARK: Persistence

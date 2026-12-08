@@ -59,6 +59,10 @@ nonisolated struct NewsArticle: Identifiable, Hashable {
         return "\(days)d ago"
     }
 
+    /// The source's own publication date as the cards print it ("3 Dec 2026", locale-aware),
+    /// nil when there is none (wave 2: never a fetch date in its place).
+    var publishedLabel: String? { PublishedDate.label(publishedAt) }
+
     /// "B1" for an authored level, "≈ B1" for an estimate.
     var levelLabel: String { isLevelEstimated ? "≈ \(level.rawValue)" : level.rawValue }
 
@@ -69,6 +73,34 @@ nonisolated struct NewsArticle: Identifiable, Hashable {
             return url.trimmingCharacters(in: .whitespaces)
         }
         return "\(source ?? "")|\(title)"
+    }
+}
+
+/// The date a news item or article was PUBLISHED, as every card shows it (wave 2,
+/// owner, 8 December 2026: "every news item or article shows the date it was
+/// published — the source's own date"). Day, abbreviated month and year in the
+/// reader's locale ("3 Dec 2026" in British English, "Dec 3, 2026" in American).
+/// Nil in, nil out: a source with no date shows none, and nothing here ever stands
+/// in a fetch or cache time for it.
+nonisolated enum PublishedDate {
+    /// The date template (`DateFormatter.setLocalizedDateFormatFromTemplate`).
+    static let template = "dMMMyyyy"
+
+    static func label(_ date: Date?, locale: Locale = .current, timeZone: TimeZone = .current) -> String? {
+        guard let date else { return nil }
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.timeZone = timeZone
+        formatter.setLocalizedDateFormatFromTemplate(template)
+        return formatter.string(from: date)
+    }
+
+    /// A card's credit line: the parts present, joined by " · "
+    /// ("Okiri summary · Le Monde · 3 Dec 2026").
+    static func creditLine(_ parts: [String?]) -> String {
+        parts.compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+            .joined(separator: " · ")
     }
 }
 

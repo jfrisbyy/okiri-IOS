@@ -20,9 +20,10 @@
 //               headline, paragraphs[], images[] (lead + inline, each with credit and creditUrl),
 //               credit { kind: okiri_summary | okiri_piece | okiri_story, outletName, url, sources[], shareAlikeNotice },
 //               notes[] ({ code: "simplified_for_level" } at A1–B1; the app localises it),
-//               targetWordsUsed[], generatedAt }
-//   The app builds "Okiri summary · source: <outletName>" and the link from `credit`;
-//   the generated text never contains them, nor the outlet's name.
+//               targetWordsUsed[], publishedAt (the source's own date, or null), generatedAt }
+//   The app builds "Okiri summary · <outletName> · <publishedAt as a date>" and the link from
+//   `credit`; the generated text never contains them, nor the outlet's name. No source date, no
+//   date shown: `generatedAt` is never one.
 // Errors: 400 bad request · 404 unknown original · 410 expired · 429 { error: "user_cap"|"global_cap" } ·
 //         503 budget · 502 { error: "too_close_to_source"|"unsupported"|"generation_failed" } (try again later).
 //

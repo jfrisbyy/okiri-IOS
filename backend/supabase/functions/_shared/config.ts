@@ -905,7 +905,11 @@ export const CONFIG = {
     maxFactsPerStory: 12,
     /** Source language of a story the search did not label. */
     defaultSourceLanguage: "en",
-    /** Ask the search for result images (a card's lead, credited to the outlet; licensed stock otherwise). */
+    /**
+     * Ask the search for result images. On by default (owner decision, 8 December 2026): the outlet's
+     * own photo is a card's lead, credited "Image: <outlet>" (`resultImage`); licensed stock only when
+     * the search returned none for the story's page.
+     */
     returnImages: true,
     /** Longest outlet name kept, characters. */
     maxOutletNameChars: 80,
@@ -945,8 +949,8 @@ export const CONFIG = {
     passRateWindowDays: 14,
     /** Characters of the source and of the candidate stored with each verdict (training data). */
     maxStoredChars: 12_000,
-    /** Days verdicts are kept. */
-    retentionDays: 365,
+    /** Days verdicts are kept (owner decision, 8 December 2026: six months, not a year). Migration 0015's housekeeping job matches. */
+    retentionDays: 180,
   },
 
   // MARK: Lesson library (wave 2) — generated lessons, packs and comprehension checks, the shared

@@ -141,11 +141,11 @@ nonisolated enum FeedMicroLessonFlow {
 // MARK: - Progress
 
 extension FeedProgress {
-    /// Whether the card offers "See your path" (Learn): a level-up and a mastered
-    /// concept lead somewhere; the week's words are just a moment to enjoy.
+    /// Whether the card offers "See your path" (Learn): a level-up, a mastered and a
+    /// slipping concept lead somewhere; the week's words are just a moment to enjoy.
     nonisolated var offersPath: Bool {
         switch moment {
-        case .levelUp, .conceptMastered: return true
+        case .levelUp, .conceptMastered, .conceptSlipping: return true
         case .week: return false
         }
     }
@@ -155,7 +155,7 @@ extension FeedProgress {
     nonisolated var featureLine: String {
         switch moment {
         case .levelUp(let level): return level.rawValue
-        case .conceptMastered(_, let name):
+        case .conceptMastered(_, let name), .conceptSlipping(_, let name, _):
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
             return trimmed.isEmpty ? headline : trimmed
         case .week: return "This week"

@@ -156,6 +156,12 @@ export interface Rewrite {
   notes: { code: "simplified_for_level"; defaultText: string }[];
   /** Target words that appear in the text (so the app can highlight them). */
   targetWordsUsed: string[];
+  /**
+   * The SOURCE's publication date (the original's `publishedAt`, from the news search or the
+   * outlet), shown on the card next to the outlet (owner decision, 8 December 2026). Null when the
+   * source gave none: never `generatedAt` or the fetch time in its place.
+   */
+  publishedAt: string | null;
   generatedAt: string;
 }
 

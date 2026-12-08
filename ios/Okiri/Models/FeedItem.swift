@@ -463,6 +463,9 @@ nonisolated enum FeedProgressMoment: Hashable, Sendable {
     case week(saved: Int, learned: Int)
     /// The learner reached a new level.
     case levelUp(CEFRLevel)
+    /// A concept the rule had counted mastered slipped (wave 2): "Needs a refresh".
+    /// `sinceDay` is the day key of the slip, so each slip earns one card.
+    case conceptSlipping(conceptId: String, name: String, sinceDay: String)
 }
 
 /// A progress card's moment and its English copy.
@@ -475,6 +478,7 @@ nonisolated struct FeedProgress: Hashable, Sendable {
         case .conceptMastered: return "Skill mastered"
         case .week: return "Your week"
         case .levelUp: return "Level up"
+        case .conceptSlipping: return "Needs a refresh"
         }
     }
 
@@ -492,6 +496,8 @@ nonisolated struct FeedProgress: Hashable, Sendable {
             }
         case .levelUp(let level):
             return "You've reached \(level.rawValue). The feed now matches your new level."
+        case .conceptSlipping(_, let name, _):
+            return "Time for a quick refresh of \(name). Your feed will bring it back until it's yours again."
         }
     }
 
@@ -501,6 +507,7 @@ nonisolated struct FeedProgress: Hashable, Sendable {
         case .conceptMastered: return "star.circle.fill"
         case .week: return "calendar"
         case .levelUp: return "arrow.up.circle.fill"
+        case .conceptSlipping: return "arrow.clockwise.circle.fill"
         }
     }
 }

@@ -2763,9 +2763,11 @@ runs dry) is helped by `maxPerChannelInResponse` and the server's seen window, a
   only to choose content. There is no "you understood N%" figure anywhere; the only win it backs
   is "words proven in graded practice" (`VocabularyWins`). Not tapping a word is never evidence:
   the model has no input for it.
-- **Device-only.** The model is not in the cloud snapshot (the FE-6 text above said it would be;
-  §2.12 and "known words never leave the device" win). A new device starts from the level prior;
-  graded answers on gaps still sync, so the model could be rebuilt from them later (not done).
+- **Synced with the account (wave 2, owner, 8 December 2026: "everything is stored in the
+  learner's account").** The model travels in the cloud snapshot (`ProgressSnapshot.vocabulary`,
+  compacted), and two devices merge per lemma by observation time. It goes nowhere else: no
+  event carries it, and feed requests still send only the ≤ 20 learning lemma ids. (Before
+  wave 2 it was device-only.)
 - **Bands move on graded samples only** (each answered lemma's latest outcome, X-Lex style; a
   correct recognition is guess-corrected). Taps and self-reports move only that lemma, never a
   band, and never prove it. The vocabulary gate opens only on graded evidence (tested).

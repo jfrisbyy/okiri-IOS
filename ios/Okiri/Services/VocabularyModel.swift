@@ -23,10 +23,14 @@
 //     regresses after `vocabUnproveMisses` graded misses in a row (mastery can go
 //     backwards; the level never does).
 //
-//  Privacy (§2.12): the model never leaves the device — it is not in the cloud
-//  snapshot and no event carries it. Only `learningLemmaIds` (≤ 20, words being
-//  learned, not the known set) may go into a candidate request, and the
-//  band-level estimate only if owner decision 6 allows (`Tuning.telemetrySendsVocabEstimate`).
+//  Privacy (§2.12, revised by the owner on 8 December 2026: "everything is stored
+//  in the learner's account"): the model syncs with the learner's own account, in
+//  the cloud snapshot (`ProgressSnapshot.vocabulary`, a compact copy:
+//  `compactedForAccount()`), and two devices merge per lemma by observation time
+//  (`merged(with:)`). It goes nowhere else: no event carries it, and a candidate
+//  request still sends only `learningLemmaIds` (≤ 20, words being learned, not the
+//  known set), plus the band-level estimate only if owner decision 6 allows
+//  (`Tuning.telemetrySendsVocabEstimate`).
 //
 //  Pure value types; `AppStore` (MARK: FE-6 Vocabulary model) owns persistence.
 //
@@ -460,6 +464,53 @@ nonisolated struct VocabularyModel: Codable, Hashable, Sendable {
         for id in drop { lemmas[id] = nil }
     }
 
+    // MARK: Account sync (wave 2)
+
+    /// The copy the account snapshot carries: at most `lemmaCap` lemmas (proven ones
+    /// first, then the most recently observed) with their `observationsKept` most
+    /// recent observations. Proof, band samples and streaks travel whole.
+    func compactedForAccount(lemmaCap: Int = Tuning.vocabSnapshotLemmaCap,
+                             observationsKept: Int = Tuning.vocabSnapshotObservationsKept) -> VocabularyModel {
+        var out = VocabularyModel()
+        out.version = version
+        let kept = lemmas.sorted { a, b in
+            if a.value.isProven != b.value.isProven { return a.value.isProven }
+            if a.value.lastEvidenceDay != b.value.lastEvidenceDay { return a.value.lastEvidenceDay > b.value.lastEvidenceDay }
+            return a.key < b.key
+        }.prefix(max(0, lemmaCap))
+        for (id, record) in kept {
+            var copy = record
+            let keep = max(0, observationsKept)
+            if copy.observations.count > keep { copy.observations.removeFirst(copy.observations.count - keep) }
+            out.lemmas[id] = copy
+        }
+        return out
+    }
+
+    /// Two devices' models merged per lemma by observation time: for each lemma the
+    /// record whose latest evidence is later wins (`LemmaRecord.lastEvidenceDay`); on
+    /// the same day the one holding more observations, then `other` (the account's
+    /// copy). A lemma only one side has is kept. The tracked-lemma cap applies after.
+    func merged(with other: VocabularyModel) -> VocabularyModel {
+        var out = self
+        out.version = max(version, other.version)
+        for (id, theirs) in other.lemmas {
+            guard let mine = out.lemmas[id] else {
+                out.lemmas[id] = theirs
+                continue
+            }
+            if Self.prefers(theirs, over: mine) { out.lemmas[id] = theirs }
+        }
+        out.trimIfNeeded()
+        return out
+    }
+
+    /// Whether `a` (the incoming record) replaces `b` in a merge.
+    static func prefers(_ a: LemmaRecord, over b: LemmaRecord) -> Bool {
+        if a.lastEvidenceDay != b.lastEvidenceDay { return a.lastEvidenceDay > b.lastEvidenceDay }
+        return a.observations.count >= b.observations.count
+    }
+
     // MARK: Reading: proof and learning
 
     /// Proven in graded practice (the word-level mastery rule).
@@ -659,8 +710,8 @@ nonisolated struct VocabularyBands: Hashable, Sendable {
 // MARK: - Snapshot
 
 /// An immutable view of the vocabulary model for one recompose, cheap to query per
-/// lemma (the scorer touches ~100 lemmas × ~200 candidates). Device-only: never
-/// encoded, never sent.
+/// lemma (the scorer touches ~100 lemmas × ~200 candidates). Never encoded, never
+/// sent (the model itself syncs with the account; this view does not).
 nonisolated struct VocabularySnapshot: Hashable, Sendable {
     let languageCode: String
     /// The `VocabularyDay` it was taken on.

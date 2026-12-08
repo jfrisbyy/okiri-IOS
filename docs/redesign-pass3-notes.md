@@ -1519,3 +1519,22 @@ as thoroughly as possible and launch-ready, not a separate long project:
   describes current behaviour as compliant.
 - **Creator programme** starts early: creators who connect their channel let Okiri use their own
   captions through the official API.
+
+## Decided (owner, 8 December 2026, night): vet the content, not a list of sources
+
+- **News: any real outlet, vetted automatically.** No hand-approved outlet list and no "cited 3
+  times" rule. When the search agent finds a story, the outlet's domain is checked once by the
+  agent: is it a real news organisation with a reputation (not satire presented as news, a content
+  farm, an AI spam site, a fake look-alike domain, or a propaganda outlet)? The verdict and reason
+  are cached per domain with an expiry and re-checked later. Each article still goes through the
+  existing checks (tone, facts, level rewrite). The owner keeps a block list and can override any
+  verdict. This replaces the "approved or 3 citations" rule in the H5 guard: it still stops
+  learners' searches from steering shared news to junk sites, because every new domain is vetted
+  before its articles are used.
+- **Videos: any channel, vetted per video.** No channel needs approving, because good Shorts often
+  come from random uploaders. Every video passes the per-video checks: safety and tone (title,
+  description and transcript), not made for kids, embeddable and playable, target language, level,
+  and captions. Channel status becomes automatic: a channel whose videos keep failing is demoted
+  and then skipped; a channel whose videos keep passing is polled more often. The owner can still
+  block a channel; "rejected" means blocked. The pending/approved review queue stops gating the feed.
+- **Order:** built right after wave 5 lands (wave 5's news package is editing news ingest now).

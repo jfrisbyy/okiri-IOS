@@ -72,21 +72,27 @@ nonisolated struct FeedSources: Sendable {
     /// Wave 5 (reverse videos): a reverse card's checked AI subtitles (video id, target language, variant);
     /// empty when none are ready. Defaults to none (tests and builds without a project).
     var reverseSubtitles: @Sendable (String, String, String) async -> [TranscriptSegment]
+    /// Wave 5 (privacy package, multi-language captions): a video's captions in the feed's target language. The
+    /// feed calls this; it defaults to `transcript` (stubs answer the same lines whatever the language).
+    var captions: @Sendable (String, TargetLanguageConfig) async -> TranscriptResult
 
     init(fetch: @escaping @Sendable (FeedSourceRequest) async -> FeedSourceBatch,
          transcript: @escaping @Sendable (String) async -> TranscriptResult,
-         reverseSubtitles: @escaping @Sendable (String, String, String) async -> [TranscriptSegment] = { _, _, _ in [] }) {
+         reverseSubtitles: @escaping @Sendable (String, String, String) async -> [TranscriptSegment] = { _, _, _ in [] },
+         captions: (@Sendable (String, TargetLanguageConfig) async -> TranscriptResult)? = nil) {
         self.fetch = fetch
         self.transcript = transcript
         self.reverseSubtitles = reverseSubtitles
+        self.captions = captions ?? { videoId, _ in await transcript(videoId) }
     }
 
     /// FE-8: the shared pool first, then the direct path (or the curated stand-ins)
     /// as the safe fallback (`PoolFeedService.poolFirst`).
     static let live = FeedSources(
         fetch: PoolFeedService.live,
-        transcript: { videoId in await TranscriptService.fetch(videoId: videoId) },
-        reverseSubtitles: { videoId, lang, variant in await ReverseSubtitles.fetch(videoId: videoId, lang: lang, variant: variant) }
+        transcript: { videoId in await TranscriptService.fetch(videoId: videoId, language: .default) },
+        reverseSubtitles: { videoId, lang, variant in await ReverseSubtitles.fetch(videoId: videoId, lang: lang, variant: variant) },
+        captions: { videoId, language in await TranscriptService.fetch(videoId: videoId, language: language) }
     )
 }
 

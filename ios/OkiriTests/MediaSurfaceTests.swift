@@ -532,15 +532,15 @@ struct MediaSurfaceTests {
         // never be captured as a French deck card — the rule every transcript
         // surface (list row, portrait subtitle, fullscreen subtitle) asks.
         #expect(got.allSatisfy { !$0.allowsWordLookup }, "English lines are inert")
-        #expect(got[0].translated("bonjour").allowsWordLookup, "a translated line is French again")
+        #expect(got[0].translated("bonjour", into: .french).allowsWordLookup, "a translated line is French again")
         #expect(TranscriptSegment(id: "x", text: "x", start: 0, duration: 1).allowsWordLookup)
-        #expect(got[0].translated("bonjour").language == .french)
-        #expect(got[0].translated("bonjour").id == "e0" && got[0].translated("bonjour").start == 0)
+        #expect(got[0].translated("bonjour", into: .french).language == .french)
+        #expect(got[0].translated("bonjour", into: .french).id == "e0" && got[0].translated("bonjour", into: .french).start == 0)
         #expect(TranscriptCoverage.of(got, finished: true, stop: .failed(.noKey)) == .english(.failed(.noKey)))
         #expect(TranscriptCoverage.of(got, finished: false, stop: nil) == .translating(done: 0, total: 3))
-        #expect(TranscriptCoverage.of([got[0].translated("a"), got[1], got[2]], finished: true, stop: nil)
+        #expect(TranscriptCoverage.of([got[0].translated("a", into: .french), got[1], got[2]], finished: true, stop: nil)
                 == .partlyEnglish(englishLines: 2, stop: .outOfTime), "stopping without a failure is out of time")
-        #expect(TranscriptCoverage.of(got.map { $0.translated("fr") }, finished: true, stop: nil) == .french)
+        #expect(TranscriptCoverage.of(got.map { $0.translated("fr", into: .french) }, finished: true, stop: nil) == .french)
         #expect(TranscriptCoverage.of([], finished: false, stop: nil) == .french)
     }
 
@@ -551,7 +551,7 @@ struct MediaSurfaceTests {
         var snapshots: [TranscriptTranslationProgress] = []
         // Each batch "takes" 15 s of a 45 s budget: exactly three land.
         for await progress in TranscriptTranslation.stream(
-            lines, batchSize: 10, maxBatches: 100, budget: 45, maxConsecutiveFailures: 2,
+            lines, target: .french, batchSize: 10, maxBatches: 100, budget: 45, maxConsecutiveFailures: 2,
             translator: echoTranslator(delay: 15, clock: clock, calls: calls),
             now: { clock.now }
         ) {
@@ -579,7 +579,7 @@ struct MediaSurfaceTests {
     @Test func noTranslationKeyIsReportedNotSkipped() async {
         let calls = CallCounter()
         let final = await TranscriptTranslation.run(
-            englishLines(25), batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
+            englishLines(25), target: .french, batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
             translator: { _ in await calls.bump(); return .failure(.noKey) }
         )
         #expect(final.coverage == .english(.failed(.noKey)))
@@ -594,7 +594,7 @@ struct MediaSurfaceTests {
     @Test func unreadableRepliesAndServiceErrorsCountAsFailuresAndStopThePass() async {
         let calls = CallCounter()
         let garbage = await TranscriptTranslation.run(
-            englishLines(50), batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
+            englishLines(50), target: .french, batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
             translator: { _ in await calls.bump(); return .success("Sure! Here are the lines.") }
         )
         #expect(garbage.coverage == .english(.failed(.serviceError)), "an answer in the wrong shape is a failure, not silence")
@@ -603,7 +603,7 @@ struct MediaSurfaceTests {
 
         let flaky = CallCounter()
         let mixed = await TranscriptTranslation.run(
-            englishLines(30), batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
+            englishLines(30), target: .french, batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
             translator: { numbered in
                 let n = await flaky.bump()
                 if n == 1 { return .failure(.serviceError) }
@@ -620,7 +620,7 @@ struct MediaSurfaceTests {
         #expect(mixed.segments.dropFirst(10).allSatisfy { $0.language == .french })
 
         let offline = await TranscriptTranslation.run(
-            englishLines(30), batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 5,
+            englishLines(30), target: .french, batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 5,
             translator: { _ in .failure(.offline) }
         )
         #expect(offline.coverage == .english(.failed(.offline)), "offline stops on the first failure")
@@ -629,7 +629,7 @@ struct MediaSurfaceTests {
     @Test func theBatchCapLeavesTheRestEnglishAndSaysSo() async {
         let calls = CallCounter()
         let final = await TranscriptTranslation.run(
-            englishLines(30), batchSize: 10, maxBatches: 1, budget: 600, maxConsecutiveFailures: 2,
+            englishLines(30), target: .french, batchSize: 10, maxBatches: 1, budget: 600, maxConsecutiveFailures: 2,
             translator: echoTranslator(calls: calls)
         )
         #expect(final.coverage == .partlyEnglish(englishLines: 20, stop: .outOfTime))
@@ -639,7 +639,7 @@ struct MediaSurfaceTests {
         #expect(made == 1)
 
         let complete = await TranscriptTranslation.run(
-            englishLines(30), batchSize: 10, maxBatches: 3, budget: 600, maxConsecutiveFailures: 2,
+            englishLines(30), target: .french, batchSize: 10, maxBatches: 3, budget: 600, maxConsecutiveFailures: 2,
             translator: echoTranslator(calls: calls)
         )
         #expect(complete.coverage == .french)
@@ -665,7 +665,7 @@ struct MediaSurfaceTests {
         // A fully translated transcript reads as `.french` coverage — which is
         // exactly the state that used to leave the panel unlabelled.
         let complete = await TranscriptTranslation.run(
-            englishLines(20), batchSize: 10, maxBatches: 5, budget: 600, maxConsecutiveFailures: 2,
+            englishLines(20), target: .french, batchSize: 10, maxBatches: 5, budget: 600, maxConsecutiveFailures: 2,
             translator: echoTranslator(calls: CallCounter())
         )
         #expect(complete.coverage == .french)
@@ -725,7 +725,7 @@ struct MediaSurfaceTests {
         let batches = TranscriptTranslation.batches(of: lines, size: 4)
         #expect(batches == [[0, 1, 2, 3], [4, 5]])
         #expect(TranscriptTranslation.numbered(lines, indices: [4, 5]) == "[4] english 4\n[5] english 5")
-        let applied = TranscriptTranslation.apply(reply: "[4] quatre\n[0] zéro\n[9] neuf\n[5]\nnoise", to: &lines, indices: [4, 5])
+        let applied = TranscriptTranslation.apply(reply: "[4] quatre\n[0] zéro\n[9] neuf\n[5]\nnoise", to: &lines, indices: [4, 5], target: .french)
         #expect(applied == 1, "only [4] is in the batch and well formed")
         #expect(lines[4].text == "quatre" && lines[4].language == .french)
         #expect(lines[0].text == "english 0" && lines[0].language == .english, "a line outside the batch is untouched")
@@ -739,7 +739,7 @@ struct MediaSurfaceTests {
     @Test func retryingAPartlyTranslatedTranscriptOnlyRetranslatesTheEnglishLines() async {
         let calls = CallCounter()
         let first = await TranscriptTranslation.run(
-            englishLines(30), batchSize: 10, maxBatches: 1, budget: 600, maxConsecutiveFailures: 2,
+            englishLines(30), target: .french, batchSize: 10, maxBatches: 1, budget: 600, maxConsecutiveFailures: 2,
             translator: echoTranslator(calls: calls)
         )
         #expect(first.coverage == .partlyEnglish(englishLines: 20, stop: .outOfTime))
@@ -749,7 +749,7 @@ struct MediaSurfaceTests {
 
         // The retry starts from the lines on screen, not from a fresh fetch.
         let resumed = await TranscriptTranslation.run(
-            first.segments, batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
+            first.segments, target: .french, batchSize: 10, maxBatches: 10, budget: 600, maxConsecutiveFailures: 2,
             translator: echoTranslator(calls: calls)
         )
         #expect(resumed.coverage == .french)

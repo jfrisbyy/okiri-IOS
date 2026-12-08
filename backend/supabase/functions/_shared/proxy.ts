@@ -18,6 +18,7 @@ import {
 } from "./guardrails.ts";
 import { aiConsentGate } from "./ai_consent.ts"; // AS-2: the third-party AI consent check (App Store package)
 import { storeModeRefusal } from "./remote_config.ts";
+import { openRouterProvider, withPrivacyRouting } from "./openrouter_privacy.ts"; // privacy policy §6: no-retention routing
 
 export type Limit = { windowSeconds: number; max: number };
 
@@ -287,7 +288,8 @@ export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response
   if (held) return held;
   const messages = v.guard ? guardMessages(clientMessages, v.guard) : clientMessages;
   // `usage.include` asks OpenRouter for the call's real cost, which is what the ledger books (M2).
-  const payload = { ...v.value, messages, usage: { include: true } };
+  // Privacy policy §6: routed only to providers that neither keep nor train on the prompt (never client-set).
+  const payload = withPrivacyRouting({ ...v.value, messages, usage: { include: true } }, openRouterProvider((n) => deps.secret(n)));
   const res = await upstream(deps, c.url, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
@@ -341,7 +343,7 @@ async function moderate(deps: ProxyDeps, key: string, input: string, output: str
   const res = await upstream(deps, CONFIG.proxy.llm.url, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({
+    body: JSON.stringify(withPrivacyRouting({
       model: m.model,
       temperature: 0,
       max_tokens: m.maxTokens,
@@ -350,7 +352,7 @@ async function moderate(deps: ProxyDeps, key: string, input: string, output: str
         { role: "user", content: moderationUserMessage(input, output) },
       ],
       usage: { include: true },
-    }),
+    }, openRouterProvider((n) => deps.secret(n)))),
   }, m.timeoutMs);
   if (!res || !res.ok) {
     if (res) usage.microUsd = 0; // refused: not billed

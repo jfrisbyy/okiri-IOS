@@ -1,0 +1,145 @@
+-- Wave 5 privacy package: check migration 0035 on a throwaway local Postgres (run_privacy_check.sh).
+--
+-- Seeds two users' financial rows (revenue_events, store_subscriptions, one of them unbound but carrying A's
+-- appAccountToken), deletes user A, then asserts: A's financial rows are KEPT and unlinked (user_id and
+-- app_account_token null), B's are untouched, the answer reports them as unlinked, the registry explains both
+-- tables; the three prune jobs are scheduled exactly once (0035 was applied twice); prune_account_deletions
+-- removes only closed audit rows past the retention; prune_speak_transcribe and prune_proxy_usage clear old rows.
+-- Learner rows are tagged with French and the synthetic "xx" language where a language applies.
+
+\set ON_ERROR_STOP 1
+begin;
+
+insert into public.languages (code, display_name_en, enabled, tokenizer_id)
+values ('xx', 'Synthetic', true, 'neutral') on conflict do nothing;
+insert into auth.users (id) values
+  ('aaaaaaaa-0000-4000-8000-00000000000a'), ('bbbbbbbb-0000-4000-8000-00000000000b')
+on conflict do nothing;
+
+do $$
+declare
+  a uuid := 'aaaaaaaa-0000-4000-8000-00000000000a';
+  b uuid := 'bbbbbbbb-0000-4000-8000-00000000000b';
+begin
+  insert into public.store_subscriptions (original_transaction_id, user_id, app_account_token, product_id, environment, last_signed_at) values
+    ('otx-a-1', a, a, 'okiri.plus.monthly', 'Production', now()),
+    ('otx-a-2', null, a, 'okiri.plus.yearly', 'Sandbox', now()),        -- not bound yet, but carries A's token
+    ('otx-b-1', b, b, 'okiri.plus.monthly', 'Production', now());
+  insert into public.revenue_events (occurred_at, user_id, original_transaction_id, transaction_id, kind, environment, price_milli) values
+    (now(), a, 'otx-a-1', 'tx-a-1', 'trial_started', 'Production', 0),
+    (now(), a, 'otx-a-1', 'tx-a-2', 'converted', 'Production', 4990),
+    (now(), b, 'otx-b-1', 'tx-b-1', 'converted', 'Production', 4990);
+  insert into public.user_seen (user_id, language, item_id, first_seen, last_seen) values
+    (a, 'fr', 'yt:abcdefghijk', now(), now()), (a, 'xx', 'yt:abcdefghijk', now(), now());
+end $$;
+
+-- The registry explains both financial tables (and nothing is uncovered).
+do $$
+declare v text;
+begin
+  select string_agg(table_schema || '.' || table_name || '.' || column_name, ', ') into v
+    from public.user_data_coverage() where not covered;
+  if v is not null then raise exception 'uncovered learner columns: %', v; end if;
+  if not exists (select 1 from public.user_data_coverage()
+                  where table_name = 'revenue_events' and column_name = 'user_id' and covered and how like 'kept for accounting%') then
+    raise exception 'revenue_events must be listed as kept and unlinked';
+  end if;
+  if not exists (select 1 from public.user_data_coverage()
+                  where table_name = 'store_subscriptions' and column_name = 'user_id' and covered and how like 'kept for accounting%') then
+    raise exception 'store_subscriptions must be listed as kept and unlinked';
+  end if;
+end $$;
+
+-- Delete A.
+do $$
+declare
+  a uuid := 'aaaaaaaa-0000-4000-8000-00000000000a';
+  b uuid := 'bbbbbbbb-0000-4000-8000-00000000000b';
+  v jsonb;
+begin
+  v := public.delete_user_data(a);
+  -- Kept, unlinked.
+  if (select count(*) from public.revenue_events where original_transaction_id = 'otx-a-1') <> 2 then raise exception 'A''s revenue rows were deleted'; end if;
+  if exists (select 1 from public.revenue_events where user_id = a) then raise exception 'A''s revenue rows are still linked'; end if;
+  if (select count(*) from public.store_subscriptions where original_transaction_id in ('otx-a-1', 'otx-a-2')) <> 2 then
+    raise exception 'A''s subscription rows were deleted';
+  end if;
+  if exists (select 1 from public.store_subscriptions where user_id = a or app_account_token = a) then
+    raise exception 'A''s subscription rows are still linked (user_id or app_account_token)';
+  end if;
+  -- B untouched.
+  if (select count(*) from public.revenue_events where user_id = b) <> 1 then raise exception 'B''s revenue rows touched'; end if;
+  if not exists (select 1 from public.store_subscriptions where user_id = b and app_account_token = b) then raise exception 'B''s subscription touched'; end if;
+  -- The answer.
+  if (v ->> 'unlinked:public.revenue_events')::int <> 2 then raise exception 'revenue unlinked count %', v; end if;
+  if (v ->> 'unlinked:public.store_subscriptions')::int <> 2 then raise exception 'subscription unlinked count %', v; end if;
+  if v ? 'public.revenue_events' or v ? 'public.store_subscriptions' then raise exception 'the sweep touched a financial table: %', v; end if;
+  if (v ->> 'public.user_seen')::int <> 2 then raise exception 'the sweep still runs (fr and xx rows): %', v; end if;
+  -- A second run unlinks nothing more and does not fail.
+  v := public.delete_user_data(a);
+  if (v ->> 'unlinked:public.revenue_events')::int <> 0 or (v ->> 'unlinked:public.store_subscriptions')::int <> 0 then
+    raise exception 'second run %', v;
+  end if;
+end $$;
+
+-- The jobs: scheduled once each although 0035 ran twice, with the configured retention.
+do $$
+begin
+  if (select count(*) from cron.job where jobname = 'okiri-prune-speak-transcribe'
+        and command like '%public.prune_speak_transcribe(interval ''24 hours'')%') <> 1 then
+    raise exception 'speak-transcribe prune job: %', (select string_agg(jobname || ' ' || command, '; ') from cron.job);
+  end if;
+  if (select count(*) from cron.job where jobname = 'okiri-prune-proxy-usage'
+        and command like '%public.prune_proxy_usage(interval ''3 days'')%') <> 1 then
+    raise exception 'proxy-usage prune job missing';
+  end if;
+  if (select count(*) from cron.job where jobname = 'okiri-prune-account-deletions'
+        and command like '%public.prune_account_deletions(1095)%') <> 1 then
+    raise exception 'account-deletions prune job missing';
+  end if;
+end $$;
+
+-- The prunes do what the jobs ask.
+do $$
+declare
+  b uuid := 'bbbbbbbb-0000-4000-8000-00000000000b';
+  n integer;
+begin
+  delete from public.account_deletions;
+  insert into public.account_deletions (user_hash, scope, retry_user_id, requested_at, completed_at, status) values
+    (repeat('1', 64), 'account', null, now() - interval '1200 days', now() - interval '1200 days', 'done'),     -- past: goes
+    (repeat('2', 64), 'install', null, now() - interval '1200 days', null, 'failed'),                         -- past, closed: goes
+    (repeat('3', 64), 'account', null, now() - interval '400 days', now() - interval '400 days', 'done'),       -- within: stays
+    (repeat('4', 64), 'account', b, now() - interval '1200 days', null, 'pending');                           -- open: stays
+  n := public.prune_account_deletions(1095);
+  if n <> 2 then raise exception 'prune_account_deletions removed % rows', n; end if;
+  if (select count(*) from public.account_deletions) <> 2
+     or not exists (select 1 from public.account_deletions where status = 'pending') then
+    raise exception 'the wrong audit rows were pruned';
+  end if;
+  -- The floor: a mistaken tiny argument is read as one year (the 400-day row goes, nothing newer would).
+  if public.prune_account_deletions(0) <> 1 then raise exception 'the one-year floor does not hold'; end if;
+  if not exists (select 1 from public.account_deletions where status = 'pending') then raise exception 'an open row was pruned'; end if;
+
+  insert into public.speak_transcribe_sessions (user_id, session_id, language, consent, opened_at) values
+    (b, 'sessB-old', 'fr', 'none', now() - interval '2 days'), (b, 'sessB-new', 'xx', 'none', now());
+  if public.prune_speak_transcribe(interval '24 hours') <> 1 then raise exception 'prune_speak_transcribe'; end if;
+  insert into public.proxy_usage (user_id, service, window_start, window_secs, calls) values
+    (b, 'llm', now() - interval '5 days', 3600, 1), (b, 'llm', date_trunc('hour', now()), 3600, 1);
+  if public.prune_proxy_usage(interval '3 days') <> 1 then raise exception 'prune_proxy_usage'; end if;
+end $$;
+
+-- Grants: service role only.
+do $$
+begin
+  if has_function_privilege('anon', 'public.prune_account_deletions(integer)', 'execute')
+     or has_function_privilege('authenticated', 'public.prune_account_deletions(integer)', 'execute') then
+    raise exception 'prune_account_deletions must be service role only';
+  end if;
+  if not has_function_privilege('service_role', 'public.prune_account_deletions(integer)', 'execute') then
+    raise exception 'service role cannot prune';
+  end if;
+end $$;
+
+rollback;
+\echo 'privacy_check: all assertions hold'

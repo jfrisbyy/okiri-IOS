@@ -81,8 +81,9 @@ Deno.test("llm: forwards only allow-listed fields with the secret key and return
   await expectNoSecret(res);
   assertEquals(await res.json(), { choices: [{ message: { content: "bonjour" } }] });
   const sent = JSON.parse(String(h.calls[0].init.body));
-  assertEquals(Object.keys(sent).sort(), ["max_tokens", "messages", "model", "temperature", "usage"]);
+  assertEquals(Object.keys(sent).sort(), ["max_tokens", "messages", "model", "provider", "temperature", "usage"]);
   assertEquals(sent.usage, { include: true }, "the real cost is asked for (M2)");
+  assertEquals(sent.provider, { data_collection: "deny" }, "privacy policy §6: no-retention routing (PRIVACY_CONFIG)");
   assertEquals(sent.max_tokens, 99);
   assertEquals(h.calls[0].url, CONFIG.proxy.llm.url);
   assertEquals((h.calls[0].init.headers as Record<string, string>).authorization, "Bearer sk-or-SECRET");

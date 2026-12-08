@@ -177,7 +177,7 @@ Deno.test("proxy: a guarded request gets the section first, then one classifier 
     assertEquals(h.sent.length, 2);
     assertEquals(h.sent[0].messages[0], { role: "system", content: safetySection(surface as "coach" | "inCharacter") });
     assertEquals(h.sent[0].messages.slice(1), body(surface, "<learner>").messages);
-    assertEquals(Object.keys(h.sent[0]).sort(), ["max_tokens", "messages", "model", "temperature", "usage"], "guard never goes upstream");
+    assertEquals(Object.keys(h.sent[0]).sort(), ["max_tokens", "messages", "model", "provider", "temperature", "usage"], "guard never goes upstream");
     const mod = h.sent[1];
     assertEquals(mod.temperature, 0);
     assertEquals(mod.model, CONFIG.guardrails.moderation.model);

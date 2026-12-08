@@ -69,6 +69,7 @@ ENGINE_FILES = [
     "Services/SpeakEvidence.swift",           # wave 2 speaking engine
     "Services/SpeakRouting.swift",            # wave 2 speaking engine
     "Services/KiriLanguageRamp.swift",        # wave 2 speaking engine
+    "Services/TranscriptService.swift",       # wave 5 privacy package: captions in the active target language
 ]
 EXEMPT = {"Models/TargetLanguageConfig.swift"}
 ALLOW_MARK = "language-lint: allow"

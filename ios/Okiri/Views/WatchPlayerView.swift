@@ -567,7 +567,7 @@ struct WatchPlayerView: View {
         }
         transcript = .loading
         activeIndex = -1
-        let result = await TranscriptService.fetch(videoId: video.videoId)
+        let result = await TranscriptService.fetch(videoId: video.videoId, language: store.currentTargetLanguage)
         // A fetch cut short by the view going away is not a completed attempt:
         // the marker is only set once there is a real answer to keep.
         guard !Task.isCancelled else { return }
@@ -576,7 +576,7 @@ struct WatchPlayerView: View {
         case .segments(let lines, let language, let origin):
             guard !lines.isEmpty else { transcript = .noCaptions; return }
             switch language {
-            case .french:
+            case .target:
                 transcript = .loaded(lines, coverage: .french, origin: origin)
             case .english:
                 transcript = .loaded(lines, coverage: .translating(done: 0, total: lines.count), origin: origin)
@@ -617,7 +617,7 @@ struct WatchPlayerView: View {
         guard lines.contains(where: { $0.language == .english }) else { return }
         let origin = transcript.origin
         transcript = .loaded(lines, coverage: .of(lines, finished: false, stop: nil), origin: origin)
-        for await progress in TranscriptService.translateToFrench(lines) {
+        for await progress in TranscriptService.translateToTarget(lines, language: store.currentTargetLanguage) {
             guard !Task.isCancelled else { return }
             transcript = .loaded(progress.segments, coverage: progress.coverage, origin: origin)
         }

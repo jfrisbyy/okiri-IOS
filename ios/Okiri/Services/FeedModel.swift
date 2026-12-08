@@ -872,7 +872,7 @@ final class FeedModel {
             preparation[id] = .ready
             return
         }
-        let result = await sources.transcript(video.videoId)
+        let result = await sources.captions(video.videoId, language)   // wave 5: captions in the feed's target language
         switch result {
         case .segments(let segments, let lineLanguage, _):
             let inTarget = language.accepts(lineLanguage)

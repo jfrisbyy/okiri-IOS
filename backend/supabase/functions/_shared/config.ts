@@ -2118,3 +2118,31 @@ export const PACK_PREGEN_CONFIG = {
   maxPerRun: 24,
   runBudgetMs: 110_000,
 } as const;
+
+// MARK: - Privacy policy in code (wave 5, privacy package; docs/legal/privacy-policy.md). Edit only inside this block.
+
+export const PRIVACY_CONFIG = {
+  /** OpenRouter provider routing sent on EVERY call (metered client, llm-proxy and its moderation pass, web-search). */
+  openRouter: {
+    /**
+     * "deny": route only to providers that do not store prompts non-transiently or train on them (OpenRouter's
+     * `provider.data_collection`). "allow" omits the field (OpenRouter's default). Override without a deploy:
+     * the secret OPENROUTER_DATA_COLLECTION ("allow" | "deny"), an emergency switch only: "allow" makes the
+     * policy's AI-provider promise weaker.
+     */
+    dataCollection: "deny" as "deny" | "allow",
+    /** Also require Zero-Data-Retention endpoints (`provider.zdr`). Off: not every model we use has one. Override: OPENROUTER_ZDR ("1" | "0"). */
+    zdr: false,
+  },
+  /** Secrets that override `openRouter` at run time (read by the functions; never sent anywhere). */
+  overrideSecrets: { dataCollection: "OPENROUTER_DATA_COLLECTION", zdr: "OPENROUTER_ZDR" },
+  /** Retention the 0035 jobs apply (the SQL defaults must equal these; privacy_routing_test checks the migration). */
+  retention: {
+    /** Speaking-session technical records (0017; no audio, no words), hours. */
+    speakTranscribeHours: 24,
+    /** Per-learner proxy rate-limit windows (0013), days. */
+    proxyUsageDays: 3,
+    /** The deletion audit (account_deletions: a one-way hash, never the id once done), days (about 3 years). */
+    accountDeletionsDays: 1_095,
+  },
+} as const;

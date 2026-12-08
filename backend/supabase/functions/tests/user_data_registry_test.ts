@@ -23,6 +23,9 @@ const EXPLICIT = [
   "public.conversation_sessions.user_id",
   "public.profiles.id",
   "speech.clips.user_id",
+  // 0035: kept for accounting and unlinked (user_id set null), never deleted (monetization spec §10.2).
+  "public.revenue_events.user_id",
+  "public.store_subscriptions.user_id",
 ];
 
 const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email)$|user_id$|install_id$|learner_id$/;
@@ -137,13 +140,24 @@ Deno.test("registry: every learner column in every migration is covered by delet
   );
 });
 
+/** The newest migration that (re-)creates `public.<name>`: what a fresh database ends with (0021, 0028, 0035, …). */
+function latestDefinition(name: string): { file: string; sql: string } {
+  const head = new RegExp(`create or replace function public\\.${name}\\(`);
+  const hits = sqlFiles(MIGRATIONS).filter((f) => !f.name.includes("OWNER_APPROVAL") && head.test(stripComments(f.text)));
+  assert(hits.length > 0, `${name} is defined in a migration`);
+  const last = hits[hits.length - 1];
+  return { file: last.name, sql: stripComments(last.text) };
+}
+
 Deno.test("registry: the explicit list matches user_data_coverage() and delete_user_data handles each one", () => {
-  const sql = stripComments(Deno.readTextFileSync(new URL("0021_app_store_blockers.sql", MIGRATIONS)));
-  const block = /explicit\(s, t, col, how\) as \(values([\s\S]*?)\n\s*\)\n/.exec(sql);
-  assert(block, "the explicit list is in 0021");
+  const coverage = latestDefinition("user_data_coverage");
+  const block = /explicit\(s, t, col, how\) as \(values([\s\S]*?)\n\s*\)\n/.exec(coverage.sql);
+  assert(block, `the explicit list is in ${coverage.file}`);
   const listed = [...block[1].matchAll(/\('([a-z_]+)', '([a-z_]+)', '([a-z_]+)'/g)].map((m) => `${m[1]}.${m[2]}.${m[3]}`).sort();
   assertEquals(listed, [...EXPLICIT].sort());
-  const fn = /create or replace function public\.delete_user_data[\s\S]*?\n\$\$;/.exec(sql)?.[0] ?? "";
+  const latest = latestDefinition("delete_user_data");
+  const fn = /create or replace function public\.delete_user_data[\s\S]*?\n\$\$;/.exec(latest.sql)?.[0] ?? "";
+  const sql = stripComments(Deno.readTextFileSync(new URL("0021_app_store_blockers.sql", MIGRATIONS)));
   assert(/delete from public\.events\s+where user_id = p_user or \(user_id is null and install_id = any\(v_installs\)\)/.test(fn));
   assert(fn.includes("delete from public.rewrite_usage where subject = any(v_subjects)"));
   assert(fn.includes("delete from public.unplayable_reports where install_id = any($1)' using v_installs"), "0026's install reports");
@@ -155,6 +169,18 @@ Deno.test("registry: the explicit list matches user_data_coverage() and delete_u
   assert(fn.includes("delete from public.conversation_sessions where user_id::text = $1::text"), "the legacy conversation table (0028)");
   assert(fn.includes("delete from speech.clips"));
   assert(fn.includes("c.column_name = 'user_id'") && fn.includes("c.data_type = 'uuid'"), "the sweep");
+});
+
+Deno.test("registry: account deletion keeps financial records, unlinked (0035; monetization §10.2, privacy policy §8)", () => {
+  const latest = latestDefinition("delete_user_data");
+  const fn = /create or replace function public\.delete_user_data[\s\S]*?\n\$\$;/.exec(latest.sql)?.[0] ?? "";
+  assert(fn.includes("update public.revenue_events set user_id = null where user_id = $1"), "revenue rows are unlinked");
+  assert(fn.includes("update public.store_subscriptions set user_id = null, app_account_token = null"), "subscription rows are unlinked");
+  assert(/not \(c\.table_schema = 'public' and c\.table_name in \('revenue_events', 'store_subscriptions'\)\)/.test(fn),
+    "the sweep skips the financial tables");
+  // The unlinking runs before the sweep (which would otherwise delete them).
+  assert(fn.indexOf("update public.revenue_events") < fn.indexOf("for r in"), "unlinked before the sweep");
+  assert(!/delete from public\.(revenue_events|store_subscriptions)/.test(fn), "never deleted by name");
 });
 
 Deno.test("registry: the parser catches a learner column that is not named user_id", () => {

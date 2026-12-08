@@ -2,12 +2,15 @@
 //  TranscriptService.swift
 //  Okiri
 //
-//  Fetches time-coded French transcripts for YouTube videos. FIRST, for every
-//  video, the shared captions of the clip pool (the `captions` function): the
-//  server stores each pool video's native French captions once and serves them
-//  to every learner with the public project key, so a learner who has not
-//  signed in still gets captions to tap (docs/captions-for-everyone.md). When
-//  that has no lines, a waterfall with TWO independent transport paths runs:
+//  Fetches time-coded transcripts for YouTube videos IN THE LEARNER'S TARGET
+//  LANGUAGE (wave 5: keyed by `TargetLanguageConfig.code`, never French by
+//  assumption; the synthetic "xx" language runs through the same code).
+//  FIRST, for every video, the shared captions of the clip pool (the
+//  `captions` function): the server stores each pool video's native captions
+//  once and serves them to every learner with the public project key, so a
+//  learner who has not signed in still gets captions to tap
+//  (docs/captions-for-everyone.md). When that has no lines, a waterfall with
+//  TWO independent transport paths runs:
 //   1. The caption provider through the `transcript-proxy` function (key on the server;
 //      needs a signed-in learner) — fast path.
 //   2. The app backend's transcript endpoints — backup path.
@@ -17,19 +20,21 @@
 //  rate-limits used to surface as a false "no transcript"). Every caption
 //  reply is checked against the language it was asked for, because both
 //  transports fall back to another language on their own (talkmedia-10-1).
-//  The chain is:
-//   • native French captions
-//   • provider auto-translated French captions
-//   • English captions → AI translation to French
+//  The chain, for target language T:
+//   • native T captions
+//   • provider auto-translated T captions
+//   • English captions → AI translation to T (skipped when T is English)
 //
 //  The answer is a typed `TranscriptResult`: segments tagged with their
-//  language, an honest "no captions", or the reason nothing could be fetched
-//  (no key, offline, service error). Each request is bounded by
-//  `Tuning.transcriptRequestTimeout` and the caption waterfall by
-//  `Tuning.transcriptTotalTimeout` (E26). The third stage returns the English
-//  captions as they are; `translateToFrench` then translates them
+//  language (`.target(T)` or `.english`), an honest "no captions", or the
+//  reason nothing could be fetched (no key, offline, service error). Each
+//  request is bounded by `Tuning.transcriptRequestTimeout` and the caption
+//  waterfall by `Tuning.transcriptTotalTimeout` (E26). The third stage returns
+//  the English captions as they are; `translateToTarget` then translates them
 //  progressively under its OWN budget, so a long English transcript is shown
 //  and translated in place rather than timing out into a false failure (EM-1).
+//  The transports are injectable (`Transport`) so the order and the language
+//  rules are tested without the network.
 //
 
 import Foundation
@@ -49,27 +54,79 @@ nonisolated enum TranscriptService {
     private static var hasSharedCaptions: Bool { sharedCaptionsBase != nil && !publicKey.isEmpty }
 
     /// True when at least one transport path is configured.
-    static var isConfigured: Bool { hasSharedCaptions || hasBackend || hasProvider }
+    static var isConfigured: Bool { Transport.live.isConfigured }
 
-    /// Fetch a transcript for a video: French when any French captions exist,
-    /// otherwise the English captions tagged `.english` for `translateToFrench`.
-    /// The full waterfall runs for every video, so a mistagged one still
-    /// resolves. Retries the whole chain once when the first pass found nothing.
-    static func fetch(videoId: String) async -> TranscriptResult {
-        guard isConfigured else { return .unavailable(.noKey) }
+    // MARK: - Transports (injectable)
+
+    /// A provider transcript reply, read for the requested language.
+    nonisolated struct ProviderTranscript: Equatable, Sendable {
+        let segments: [TranscriptSegment]
+        let availableLangs: [String]
+    }
+
+    /// The waterfall's transport paths. `live` talks to the real services; tests pass stubs.
+    nonisolated struct Transport: Sendable {
+        var hasShared: Bool
+        var hasProvider: Bool
+        var hasBackend: Bool
+        /// The pool's shared native captions for (video, language code).
+        var shared: @Sendable (_ videoId: String, _ lang: String) async -> SharedCaptionsOutcome
+        /// The provider's captions in a language (lines in another language are none: `providerReply`).
+        var providerTranscript: @Sendable (_ videoId: String, _ lang: String) async -> Result<ProviderTranscript, MediaServiceFailure>
+        /// The provider's auto-translation into a language.
+        var providerTranslate: @Sendable (_ videoId: String, _ lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure>
+        /// The backend's captions in a language (checked against its `source`).
+        var backendTranscript: @Sendable (_ videoId: String, _ lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure>
+        /// The backend's auto-translation into a language.
+        var backendTranslate: @Sendable (_ videoId: String, _ lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure>
+
+        var isConfigured: Bool { hasShared || hasBackend || hasProvider }
+
+        static var live: Transport {
+            Transport(
+                hasShared: TranscriptService.hasSharedCaptions,
+                hasProvider: TranscriptService.hasProvider,
+                hasBackend: TranscriptService.hasBackend,
+                shared: { videoId, lang in await TranscriptService.sharedCaptions(videoId: videoId, lang: lang) },
+                providerTranscript: { videoId, lang in await TranscriptService.liveProviderTranscript(videoId: videoId, lang: lang) },
+                providerTranslate: { videoId, lang in await TranscriptService.liveProviderTranslate(videoId: videoId, lang: lang) },
+                backendTranscript: { videoId, lang in await TranscriptService.liveBackendTranscript(videoId: videoId, lang: lang) },
+                backendTranslate: { videoId, lang in await TranscriptService.liveBackendTranslate(videoId: videoId, lang: lang) }
+            )
+        }
+    }
+
+    // MARK: - Fetch
+
+    /// Fetch a transcript for a video in `language` (the learner's active target
+    /// language): its lines when any captions in that language exist, otherwise
+    /// the English captions tagged `.english` for `translateToTarget`. The full
+    /// waterfall runs for every video, so a mistagged one still resolves.
+    /// Retries the whole chain once when the first pass found nothing.
+    static func fetch(videoId: String, language: TargetLanguageConfig) async -> TranscriptResult {
+        await fetch(videoId: videoId, languageCode: language.code, transport: .live)
+    }
+
+    /// The fetch with an explicit transport (tests) and retry delay.
+    static func fetch(videoId: String, languageCode: String, transport: Transport,
+                      retryDelay: TimeInterval = Tuning.transcriptRetryDelay) async -> TranscriptResult {
+        guard transport.isConfigured else { return .unavailable(.noKey) }
+        let target = TranscriptLanguage.target(code: languageCode)
+        guard !target.code.isEmpty else { return .unavailable(.serviceError) }
         let bounded = await Deadline.run(seconds: Tuning.transcriptTotalTimeout) {
-            await runWithRetry(videoId: videoId)
+            await runWithRetry(videoId: videoId, target: target, transport: transport, retryDelay: retryDelay)
         }
         return bounded ?? .unavailable(.serviceError)
     }
 
-    private static func runWithRetry(videoId: String) async -> TranscriptResult {
-        let first = await runWaterfall(videoId: videoId)
+    private static func runWithRetry(videoId: String, target: TranscriptLanguage, transport: Transport,
+                                     retryDelay: TimeInterval) async -> TranscriptResult {
+        let first = await runWaterfall(videoId: videoId, target: target, transport: transport)
         if case .segments = first { return first }
         // One graceful retry — transient provider hiccups are the usual cause
         // of a false "no transcript", so don't give up on the first miss.
-        try? await Task.sleep(nanoseconds: UInt64(max(0, Tuning.transcriptRetryDelay) * 1_000_000_000))
-        let second = await runWaterfall(videoId: videoId)
+        try? await Task.sleep(nanoseconds: UInt64(max(0, retryDelay) * 1_000_000_000))
+        let second = await runWaterfall(videoId: videoId, target: target, transport: transport)
         if case .segments = second { return second }
         // Prefer the more specific answer: a transport failure over "no captions".
         if case .unavailable = second { return second }
@@ -78,18 +135,21 @@ nonisolated enum TranscriptService {
 
     // MARK: - Waterfall
 
-    /// Runs the chain. Tracks whether ANY transport actually answered: when every
-    /// path failed to answer the result is a failure, not "no captions".
-    private static func runWaterfall(videoId: String) async -> TranscriptResult {
+    /// Runs the chain for the target language. Tracks whether ANY transport
+    /// actually answered: when every path failed to answer the result is a
+    /// failure, not "no captions". Every line comes back tagged: `.target(code)`
+    /// for the target-language stages, `.english` for the last one.
+    private static func runWaterfall(videoId: String, target: TranscriptLanguage, transport: Transport) async -> TranscriptResult {
         var tracker = Tracker()
+        let lang = target.code
 
-        // 0) The pool's shared native French captions: one public request, no sign-in.
-        if hasSharedCaptions {
-            switch await sharedCaptions(videoId: videoId, lang: "fr") {
+        // 0) The pool's shared native captions: one public request, no sign-in.
+        if transport.hasShared {
+            switch await transport.shared(videoId, lang) {
             case .lines(let lines):
-                return .segments(lines, language: .french, origin: .nativeFrench)
+                return .segments(lines.map { $0.tagged(target) }, language: target, origin: .nativeFrench)
             case .noNativeCaptions:
-                // The server asked the provider for this pool video: no native French.
+                // The server asked the provider for this pool video: no native captions in the language.
                 // The chain below may still find translated or English captions.
                 tracker.answered = true
             case .notServed(let failure):
@@ -98,22 +158,22 @@ nonisolated enum TranscriptService {
             }
         }
 
-        // 1) Native French captions.
-        let native = await nativeFrench(videoId: videoId, tracker: &tracker)
-        if !native.isEmpty { return .segments(native, language: .french, origin: .nativeFrench) }
+        // 1) Native captions in the target language.
+        let native = await nativeCaptions(videoId: videoId, lang: lang, transport: transport, tracker: &tracker)
+        if !native.isEmpty { return .segments(native.map { $0.tagged(target) }, language: target, origin: .nativeFrench) }
 
-        // 2) Provider auto-translated French captions.
-        let translated = await autoTranslatedFrench(videoId: videoId, tracker: &tracker)
-        if !translated.isEmpty { return .segments(translated, language: .french, origin: .providerTranslated) }
+        // 2) Provider auto-translated captions in the target language.
+        let translated = await autoTranslated(videoId: videoId, lang: lang, transport: transport, tracker: &tracker)
+        if !translated.isEmpty { return .segments(translated.map { $0.tagged(target) }, language: target, origin: .providerTranslated) }
 
         // 3) English captions, returned as they are: translation runs after the
-        //    fetch under its own budget (`translateToFrench`), never inside it.
-        let english = await englishCaptions(videoId: videoId, tracker: &tracker)
-        if !english.isEmpty {
-            let tagged = english.map {
-                TranscriptSegment(id: $0.id, text: $0.text, start: $0.start, duration: $0.duration, language: .english)
+        //    fetch under its own budget (`translateToTarget`), never inside it.
+        //    For an English target the first stage already asked for English.
+        if target != .english, lang != TranscriptLanguage.english.code {
+            let english = await englishCaptions(videoId: videoId, transport: transport, tracker: &tracker)
+            if !english.isEmpty {
+                return .segments(english.map { $0.tagged(.english) }, language: .english, origin: .translatedFromEnglish)
             }
-            return .segments(tagged, language: .english, origin: .translatedFromEnglish)
         }
 
         if tracker.answered { return .noCaptions }
@@ -144,23 +204,22 @@ nonisolated enum TranscriptService {
         }
     }
 
-    private static func nativeFrench(videoId: String, tracker: inout Tracker) async -> [TranscriptSegment] {
+    private static func nativeCaptions(videoId: String, lang: String, transport: Transport, tracker: inout Tracker) async -> [TranscriptSegment] {
         // Direct provider first.
-        if hasProvider {
-            switch await providerTranscript(videoId: videoId, lang: "fr") {
+        if transport.hasProvider {
+            switch await transport.providerTranscript(videoId, lang) {
             case .success(let direct):
                 tracker.answered = true
                 if !direct.segments.isEmpty { return direct.segments }
-                // Requested French was empty but a French variant may exist.
-                if let frVariant = direct.availableLangs.first(where: { $0.lowercased().hasPrefix("fr") }),
-                   frVariant.lowercased() != "fr",
-                   case .success(let retry) = await providerTranscript(videoId: videoId, lang: frVariant),
+                // The requested language was empty but a regional variant of it may exist ("pt-BR" for "pt").
+                if let variant = regionalVariant(of: lang, in: direct.availableLangs),
+                   case .success(let retry) = await transport.providerTranscript(videoId, variant),
                    !retry.segments.isEmpty {
                     return retry.segments
                 }
-                // The provider answered: there is no French to find on the
-                // backup path, which asks the same provider and then falls back
-                // to ANY available language (talkmedia-10-1).
+                // The provider answered: there is nothing in this language to find
+                // on the backup path, which asks the same provider and then falls
+                // back to ANY available language (talkmedia-10-1).
                 return []
             case .failure(let f):
                 _ = tracker.note(.failure(f))
@@ -168,24 +227,33 @@ nonisolated enum TranscriptService {
         }
         // Backend backup, used only when the provider could not answer. It does
         // its own availableLangs fallback internally, so its lines count only
-        // when its `source` names French (talkmedia-10-1).
-        return tracker.note(await backendTranscript(videoId: videoId, lang: "fr"))
+        // when its `source` names the language (talkmedia-10-1).
+        guard transport.hasBackend else { _ = tracker.note(.failure(.noKey)); return [] }
+        return tracker.note(await transport.backendTranscript(videoId, lang))
     }
 
-    private static func autoTranslatedFrench(videoId: String, tracker: inout Tracker) async -> [TranscriptSegment] {
-        if hasProvider {
-            let direct = tracker.note(await providerTranslate(videoId: videoId, lang: "fr"))
+    /// A regional tag of `lang` the provider lists ("fr-CA" for "fr"), other than `lang` itself; nil when none.
+    static func regionalVariant(of lang: String, in available: [String]) -> String? {
+        available.first { CaptionLanguage.matches($0, requested: lang) && $0.lowercased() != lang.lowercased() }
+    }
+
+    private static func autoTranslated(videoId: String, lang: String, transport: Transport, tracker: inout Tracker) async -> [TranscriptSegment] {
+        if transport.hasProvider {
+            let direct = tracker.note(await transport.providerTranslate(videoId, lang))
             if !direct.isEmpty { return direct }
         }
-        return tracker.note(await backendTranslate(videoId: videoId))
+        guard transport.hasBackend else { _ = tracker.note(.failure(.noKey)); return [] }
+        return tracker.note(await transport.backendTranslate(videoId, lang))
     }
 
-    private static func englishCaptions(videoId: String, tracker: inout Tracker) async -> [TranscriptSegment] {
-        if hasProvider, case .success(let direct) = await providerTranscript(videoId: videoId, lang: "en") {
+    private static func englishCaptions(videoId: String, transport: Transport, tracker: inout Tracker) async -> [TranscriptSegment] {
+        let lang = TranscriptLanguage.english.code
+        if transport.hasProvider, case .success(let direct) = await transport.providerTranscript(videoId, lang) {
             tracker.answered = true
             if !direct.segments.isEmpty { return direct.segments }
         }
-        return tracker.note(await backendTranscript(videoId: videoId, lang: "en"))
+        guard transport.hasBackend else { _ = tracker.note(.failure(.noKey)); return [] }
+        return tracker.note(await transport.backendTranscript(videoId, lang))
     }
 
     // MARK: - Shared captions (the `captions` function; public key, no sign-in)
@@ -267,8 +335,8 @@ nonisolated enum TranscriptService {
 
     // MARK: - Direct provider transport
 
-    private static func providerTranscript(videoId: String, lang: String) async
-        -> Result<(segments: [TranscriptSegment], availableLangs: [String]), MediaServiceFailure> {
+    private static func liveProviderTranscript(videoId: String, lang: String) async
+        -> Result<ProviderTranscript, MediaServiceFailure> {
         let langParam = lang.split(separator: "-").first.map(String.init) ?? lang
         guard let request = await providerRequest(endpoint: "transcript", videoId: videoId, lang: langParam) else {
             return .failure(.noKey)
@@ -286,15 +354,14 @@ nonisolated enum TranscriptService {
     /// The provider returns its first available track when the requested
     /// language is missing: lines in another language are no lines for this
     /// request (talkmedia-10-1). nil for an unreadable reply.
-    static func providerReply(_ data: Data, requested lang: String, videoId: String)
-        -> (segments: [TranscriptSegment], availableLangs: [String])? {
+    static func providerReply(_ data: Data, requested lang: String, videoId: String) -> ProviderTranscript? {
         guard let decoded = try? JSONDecoder().decode(ProviderResponse.self, from: data) else { return nil }
         let segments = CaptionLanguage.matches(decoded.lang, requested: lang)
             ? mapProvider(decoded.content ?? [], videoId: videoId) : []
-        return (segments, decoded.availableLangs ?? [])
+        return ProviderTranscript(segments: segments, availableLangs: decoded.availableLangs ?? [])
     }
 
-    private static func providerTranslate(videoId: String, lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure> {
+    private static func liveProviderTranslate(videoId: String, lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure> {
         guard let request = await providerRequest(endpoint: "transcript/translate", videoId: videoId, lang: lang) else {
             return .failure(.noKey)
         }
@@ -345,20 +412,25 @@ nonisolated enum TranscriptService {
 
     // MARK: - Backend transport (backup)
 
-    private static func backendTranscript(videoId: String, lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure> {
+    private static func liveBackendTranscript(videoId: String, lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure> {
         guard hasBackend else { return .failure(.noKey) }
-        guard let encoded = videoId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "\(base)/youtube-transcript?videoId=\(encoded)&lang=\(lang)")
+        guard let url = backendURL(base: base, endpoint: "youtube-transcript", videoId: videoId, lang: lang)
         else { return .failure(.serviceError) }
         return await decodeBackend(url, requiredLanguage: lang)
     }
 
-    private static func backendTranslate(videoId: String) async -> Result<[TranscriptSegment], MediaServiceFailure> {
+    private static func liveBackendTranslate(videoId: String, lang: String) async -> Result<[TranscriptSegment], MediaServiceFailure> {
         guard hasBackend else { return .failure(.noKey) }
-        guard let encoded = videoId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
-              let url = URL(string: "\(base)/youtube-transcript-translate?videoId=\(encoded)&lang=fr")
+        guard let url = backendURL(base: base, endpoint: "youtube-transcript-translate", videoId: videoId, lang: lang)
         else { return .failure(.serviceError) }
         return await decodeBackend(url, requiredLanguage: nil)
+    }
+
+    /// `<base>/<endpoint>?videoId=…&lang=…`, the language being the one asked for (never a fixed one).
+    static func backendURL(base: String, endpoint: String, videoId: String, lang: String) -> URL? {
+        guard !base.isEmpty, var components = URLComponents(string: "\(base)/\(endpoint)") else { return nil }
+        components.queryItems = [URLQueryItem(name: "videoId", value: videoId), URLQueryItem(name: "lang", value: lang)]
+        return components.url
     }
 
     /// `requiredLanguage`: when set, the reply's lines count only if its
@@ -399,28 +471,36 @@ nonisolated enum TranscriptService {
 
     // MARK: - AI translation fallback (llm-proxy)
 
-    /// English caption lines rendered into French progressively, in numbered
-    /// batches, each snapshot carrying the lines as they stand and the coverage
-    /// (translating / partly English / English) so the panel can show lines
-    /// straight away and say exactly what is still English. Bounded by
+    /// English caption lines rendered into the target language progressively,
+    /// in numbered batches, each snapshot carrying the lines as they stand and
+    /// the coverage (translating / partly English / English) so the panel can
+    /// show lines straight away and say exactly what is still English. Bounded by
     /// `Tuning.transcriptTranslationTimeout` and `transcriptTranslationMaxBatches`;
     /// no key is reported, not skipped, and a batch the service could not answer
     /// counts as a failure (EM-1 / EM-2). Cancel the consumer to stop the pass.
-    static func translateToFrench(_ segments: [TranscriptSegment]) -> AsyncStream<TranscriptTranslationProgress> {
+    static func translateToTarget(_ segments: [TranscriptSegment], language: TargetLanguageConfig) -> AsyncStream<TranscriptTranslationProgress> {
+        let target = TranscriptLanguage.target(code: language.code)
+        let languageName = language.displayName
         return TranscriptTranslation.stream(
             segments,
+            target: target,
             batchSize: Tuning.transcriptTranslationBatch,
             maxBatches: Tuning.transcriptTranslationMaxBatches,
             budget: Tuning.transcriptTranslationTimeout,
             maxConsecutiveFailures: Tuning.transcriptTranslationMaxConsecutiveFailures
         ) { numbered in
             guard ProxyClient.isAvailable else { return .failure(.noKey) }
-            return await translateBatch(numbered)
+            return await translateBatch(numbered, languageName: languageName)
         }
     }
 
-    private static func translateBatch(_ numbered: String) async -> Result<String, MediaServiceFailure> {
-        let prompt = "Translate each numbered subtitle line below into French. Return ONLY the translated lines in the exact same [number] format. Keep translations natural and conversational. Do not add any extra text.\n\n\(numbered)"
+    /// The generation prompt for one batch, naming the target language by its English name.
+    static func translationPrompt(_ numbered: String, languageName: String) -> String {
+        "Translate each numbered subtitle line below into \(languageName). Return ONLY the translated lines in the exact same [number] format. Keep translations natural and conversational. Do not add any extra text.\n\n\(numbered)"
+    }
+
+    private static func translateBatch(_ numbered: String, languageName: String) async -> Result<String, MediaServiceFailure> {
+        let prompt = translationPrompt(numbered, languageName: languageName)
         guard let request = await ProxyClient.chat(messages: [["role": "user", "content": prompt]],
                                                    temperature: Tuning.transcriptTranslationTemperature,
                                                    timeout: Tuning.transcriptRequestTimeout) else { return .failure(.noKey) }

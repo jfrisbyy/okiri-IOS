@@ -6,6 +6,8 @@
 // no user identifier; nothing in this file ever receives a user id.
 
 import { CONFIG } from "./config.ts";
+import { openRouterProvider } from "./openrouter_privacy.ts";
+import type { ProviderPreferences } from "./openrouter_privacy.ts";
 
 export type LlmTask = "rewrite" | "piece" | "story" | "research" | "ideate" | "judge" | "classify";
 
@@ -89,10 +91,13 @@ export class OpenRouterClient implements LlmClient {
   private apiKey: string;
   private referer: string;
   private fetchFn: Fetch;
-  constructor(apiKey: string, referer: string, fetchFn: Fetch = fetch) {
+  /** Privacy routing sent on every request (openrouter_privacy.ts); null sends none. */
+  private provider: ProviderPreferences | null;
+  constructor(apiKey: string, referer: string, fetchFn: Fetch = fetch, provider: ProviderPreferences | null = openRouterProvider()) {
     this.apiKey = apiKey;
     this.referer = referer;
     this.fetchFn = fetchFn;
+    this.provider = provider;
   }
 
   async complete(req: LlmRequest): Promise<LlmResponse> {
@@ -113,6 +118,8 @@ export class OpenRouterClient implements LlmClient {
       if (req.search.images) body.return_images = true;
       if (req.search.contextSize) body.web_search_options = { search_context_size: req.search.contextSize };
     }
+    // Privacy policy §6: only providers that neither keep nor train on the prompt (PRIVACY_CONFIG.openRouter).
+    if (this.provider) body.provider = { ...this.provider };
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), CONFIG.llm.requestTimeoutMs);
     try {

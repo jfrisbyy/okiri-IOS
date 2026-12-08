@@ -335,20 +335,41 @@ nonisolated enum TranscriptCapture {
 
 // MARK: - Results
 
-/// The language a transcript line is in. English lines come from the last
-/// stage of the waterfall (English captions) and are translated afterwards,
-/// line by line; a line that could not be translated stays `.english` so the
-/// panel can say so and word lookup can skip it (E26).
-nonisolated enum TranscriptLanguage: Equatable, Sendable {
-    case french
+/// The language a transcript line is in. `.target(code)` lines are in the
+/// language the fetch asked for: the learner's active target language (wave 5:
+/// the fetch is keyed by `TargetLanguageConfig.code`, never French by
+/// assumption). English lines come from the last stage of the waterfall
+/// (English captions) and are translated afterwards, line by line; a line that
+/// could not be translated stays `.english` so the panel can say so and word
+/// lookup can skip it (E26).
+nonisolated enum TranscriptLanguage: Hashable, Sendable {
+    /// Lines in the target language with this ISO 639-1 code (lowercased primary subtag).
+    case target(String)
+    /// English caption lines still to be translated into the target language.
     case english
+
+    /// The target language of a code or tag ("FR", "fr-CA" → `.target("fr")`).
+    static func target(code: String) -> TranscriptLanguage {
+        let primary = code.trimmingCharacters(in: .whitespaces).lowercased()
+            .split(whereSeparator: { $0 == "-" || $0 == "_" }).first.map(String.init) ?? ""
+        return .target(primary)
+    }
+
+    /// French lines: the first configured language, for French call sites and fixtures.
+    static let french: TranscriptLanguage = .target("fr")
 
     /// ISO 639-1 code, compared with `TargetLanguageConfig.code` (FE-21).
     var code: String {
         switch self {
-        case .french: return "fr"
+        case .target(let code): return code
         case .english: return "en"
         }
+    }
+
+    /// True for lines in the language the fetch asked for (the ones a word can be looked up on).
+    var isTarget: Bool {
+        if case .target = self { return true }
+        return false
     }
 }
 
@@ -423,14 +444,19 @@ nonisolated struct TranscriptSegment: Identifiable, Hashable, Sendable {
     let duration: Double
     var language: TranscriptLanguage = .french
 
-    /// Word lookup is offered on French lines only — tapping a word in an
-    /// English caption must never save it to the deck as French (EM-2). Every
-    /// transcript surface asks this instead of re-deriving the rule.
-    var allowsWordLookup: Bool { language == .french }
+    /// Word lookup is offered on target-language lines only — tapping a word in
+    /// an English caption must never save it to the deck as the target language
+    /// (EM-2). Every transcript surface asks this instead of re-deriving the rule.
+    var allowsWordLookup: Bool { language.isTarget }
 
-    /// The same line with new French text.
-    func translated(_ french: String) -> TranscriptSegment {
-        TranscriptSegment(id: id, text: french, start: start, duration: duration, language: .french)
+    /// The same line with new text in the target language (the translation pass).
+    func translated(_ text: String, into target: TranscriptLanguage) -> TranscriptSegment {
+        TranscriptSegment(id: id, text: text, start: start, duration: duration, language: target)
+    }
+
+    /// The same line tagged with the language it is in.
+    func tagged(_ language: TranscriptLanguage) -> TranscriptSegment {
+        TranscriptSegment(id: id, text: text, start: start, duration: duration, language: language)
     }
 }
 
@@ -518,9 +544,9 @@ nonisolated enum TranscriptTranslation {
         indices.map { "[\($0)] \(segments[$0].text)" }.joined(separator: "\n")
     }
 
-    /// Applies a numbered reply to the batch's lines only. Returns how many lines
-    /// were translated; a reply in the wrong shape translates nothing.
-    static func apply(reply: String, to segments: inout [TranscriptSegment], indices: [Int]) -> Int {
+    /// Applies a numbered reply to the batch's lines only, tagging them `target`.
+    /// Returns how many lines were translated; a reply in the wrong shape translates nothing.
+    static func apply(reply: String, to segments: inout [TranscriptSegment], indices: [Int], target: TranscriptLanguage) -> Int {
         let allowed = Set(indices)
         var count = 0
         for line in reply.split(separator: "\n") {
@@ -528,7 +554,7 @@ nonisolated enum TranscriptTranslation {
                   allowed.contains(match.index), match.index >= 0, match.index < segments.count,
                   segments[match.index].language == .english
             else { continue }
-            segments[match.index] = segments[match.index].translated(match.text)
+            segments[match.index] = segments[match.index].translated(match.text, into: target)
             count += 1
         }
         return count
@@ -538,6 +564,7 @@ nonisolated enum TranscriptTranslation {
     /// finishes with the final snapshot. Cancelling the consumer stops the pass.
     static func stream(
         _ segments: [TranscriptSegment],
+        target: TranscriptLanguage,
         batchSize: Int,
         maxBatches: Int,
         budget: TimeInterval,
@@ -548,7 +575,7 @@ nonisolated enum TranscriptTranslation {
         AsyncStream { continuation in
             let task = Task {
                 let final = await run(
-                    segments, batchSize: batchSize, maxBatches: maxBatches, budget: budget,
+                    segments, target: target, batchSize: batchSize, maxBatches: maxBatches, budget: budget,
                     maxConsecutiveFailures: maxConsecutiveFailures, translator: translator, now: now
                 ) { continuation.yield($0) }
                 continuation.yield(final)
@@ -563,6 +590,7 @@ nonisolated enum TranscriptTranslation {
     /// `now` is the clock the budget is measured with (injectable for tests).
     static func run(
         _ segments: [TranscriptSegment],
+        target: TranscriptLanguage,
         batchSize: Int,
         maxBatches: Int,
         budget: TimeInterval,
@@ -585,7 +613,7 @@ nonisolated enum TranscriptTranslation {
             if Task.isCancelled || now().timeIntervalSince(started) >= budget { stop = .outOfTime; break }
             switch await translator(numbered(lines, indices: indices)) {
             case .success(let reply):
-                let translated = apply(reply: reply, to: &lines, indices: indices)
+                let translated = apply(reply: reply, to: &lines, indices: indices, target: target)
                 if translated > 0 {
                     consecutiveFailures = 0
                     progress(TranscriptTranslationProgress(segments: lines, coverage: .of(lines, finished: false, stop: nil)))

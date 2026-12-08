@@ -5,6 +5,95 @@ customers), AI-only content, each build ready in about one week of heavy AI work
 everywhere (permission being asked), two apps (Okiri 18+, Okiri Kids under 18). The real
 bottleneck is AI usage per day, so the plan is ordered by what must exist on launch day.
 
+## 0. Owner direction (8 December, late night): full launch before 2027
+
+**Everything we've specified launches together, on the App Store before 1 January 2027:** Okiri
+(18+) with all 44 languages, Okiri Kids (under 18, high school included), the teacher dashboard with
+full permissions, the parent dashboard, the college class layer, our own voice pipeline as soon as
+possible, the social accounts posting in every language, education outreach from week 1, both
+newsletters, and the YouTube quota application submitted now. That leaves about 23 days. The rest of
+this file (§1–§7 below) is the earlier, phased version, kept for reference; this section replaces its
+sequence.
+
+### 0.1 Hard dates we don't control (start today)
+
+| Item | Lead time | Consequence |
+|---|---|---|
+| **App Store review** for two apps, first submissions; Kids Category review is stricter | 1–3 days per attempt, often one or two rejections; slower over the holidays | **Submit both apps by about 18 December** to leave room for rejections before 31 December |
+| Apple Developer account as an **organisation** (needed for school contracts and the "Okiri" seller name) | D-U-N-S number days to 2 weeks, then Apple review | Enrol as an individual today if the company isn't ready; switch later |
+| **YouTube quota application** | Google review typically takes weeks | Submit this week. **Truth rule:** it must describe the app as released, so the released app runs **store mode for YouTube videos** (YouTube's own captions, no overlay on the player, Okiri's learning panel beside it). Tap-to-learn captions stay full on everything Okiri has rights to (originals, books, storybooks, rhymes, news rewrites, licensed and public-domain media). This is the one real trade-off of launching now. |
+| ElevenLabs permission for under-18 use | Depends on your contact | Kids only ever sends our own text to ElevenLabs; children's speech stays on the device or our server |
+| Domain, legal pages, company details | 1 day once you send the details | Required by Apple, Google and schools |
+| School paperwork (data privacy agreement template, accessibility statement, security overview, insurance) | Days to weeks | Needed for district contracts, not for free pilots or college professors |
+
+### 0.2 What is half-baked or not working today (honest list)
+
+- **Captions:** the stored captions table was empty; the backfill fills about 60 videos tonight;
+  Supadata allows about 100 fetches a day. Under store mode, YouTube videos use YouTube's own captions.
+- **Lessons:** the French word list (lexicon) is not loaded, so there are no word packs yet;
+  `TranscriptService` and parts of the engine still assume French; **only French is "ready"** in
+  the language configuration; placement checks exist for French only; the Kiri chat screen itself
+  isn't built (talk and scenes are).
+- **Languages:** 40 of 44 have concept maps; none besides French has its feed sources, captions,
+  word lists, voices and checks wired; the non-Latin script foundation (ja, ko, zh, ar, hi, ru, el,
+  am) isn't built.
+- **Money:** no paywall yet (everyone gets the beta all-open grant); no web checkout.
+- **Content:** news has no images and is partly grim (wave 5 fixes); the content library is a
+  catalogue only (nothing ingested); official Okiri items are empty until the publisher runs.
+- **Marketing:** the pipeline runs in dry-run; no social accounts connected; nothing rendered
+  since the pilots; no outreach pipeline; newsletters not connected to a sending service.
+- **Not built at all:** Okiri Kids, teacher and parent dashboards, the class layer, hashtag
+  follows, Read, the own voice pipeline, the reliability layer (fallback providers, standby keys,
+  alerts), the paywall.
+- **Unverified on a device:** every view is only parse-checked on Linux; the player pool, priming,
+  speech capture and notifications need real-device runs through Rork every few days.
+
+### 0.3 The 23-day plan
+
+Every day is one usage window. Each build wave runs up to eight packages in parallel plus a
+verifier, then a deploy; the owner rebuilds in Rork and tests on a phone. Web dashboards
+(okiri.app/teacher, /parent) don't need Apple review, and new languages and content are server-side
+data, so both can keep improving after the apps are approved, as long as the app code that shows
+them is in the reviewed build.
+
+| Days | Waves | Contents |
+|---|---|---|
+| 9 Dec | 5 (finish) | Verify, deploy, rebuild. Submit the YouTube quota application (store mode described). Start Apple enrolment and the domain. |
+| 10–11 Dec | 6 | Reliability layer (standby keys, fallback providers, alerts, kill switches, hourly live smoke test); vet content not lists + seed import; hashtag/topic follows; lexicon + packs; store mode set as the release default; paywall (StoreKit 2, the chosen plans, family seats, web checkout switch). |
+| 12–13 Dec | 7 | All-languages plumbing: language config, readiness gates and per-language checks for all 44; feed sources, captions, word lists, voices, speech routing per language; non-Latin script packs (ja, ko, zh, ar, hi, ru, el, am); placement for every language. |
+| 12–14 Dec | 8 (parallel) | Okiri Kids app on the shared engine (age bands, bounded sessions, games, the fox, parent linking with consent, kid-safe speech); parent dashboard. |
+| 13–15 Dec | 9 (parallel) | Teacher dashboard (web + in-app) with full permissions, the class feed, live class mode, messages, the teacher AI assistant, curriculum upload, portfolios, the college class layer, school billing. |
+| 14–15 Dec | 10 (parallel) | Content library ingest + transformation formats + Read; Rhymes & tales and series renders; the social publisher live; outreach pipeline; both newsletters. |
+| 16–17 Dec | 11 | Full audit (security, privacy, crashes, offline, accessibility, App Store and Kids Category guidelines, every language's acceptance suite) and the fix round. |
+| 18 Dec | — | **Submit Okiri and Okiri Kids** (screenshots, metadata, review notes, demo accounts). |
+| 18–24 Dec | 12–13 | Own voice pipeline (TALK packages) rolled out language by language when comparable; fixes from review; remaining language content. |
+| 26–31 Dec | — | Resubmit if rejected; launch; outreach and posting start the day the apps go live. |
+
+### 0.4 Tests that gate the launch
+
+1. **Existing:** Linux harness, lints, backend tests, pg-checks, view parse, closure-ternary grep.
+2. **Hourly live smoke test:** feed, captions, search, news, lessons, sign-in, entitlements, every
+   function's health, per language.
+3. **Per-language acceptance suite (all 44):** the first feed fills with level-appropriate items;
+   captions present and tappable where rights allow; lessons and packs exist; voice plays; speech
+   recognition answers; script renders (non-Latin); placement runs; nothing in the wrong language.
+4. **Failure drills:** revoke each primary key and confirm failover; cut the network mid-session;
+   exhaust a budget; turn each kill switch on and off.
+5. **Load test** on the busiest functions (feed, captions, events) at launch-day traffic.
+6. **Payments:** StoreKit sandbox purchases, renewals, cancellations, family seats, restore.
+7. **Kids and schools:** Kids Category checklist, parent consent flow, teacher permissions, class
+   isolation (no data leaks between classes or between the personal and class layers), moderation.
+8. **Device runs by the owner** on each Rork build: a written checklist per release.
+9. **App Store pre-review checklist** for both apps; accessibility pass (VoiceOver, Dynamic Type).
+
+### 0.5 Risks to be honest about
+
+- Usage limits, not code, are the bottleneck: if a day's window is lost, that wave slips a day.
+- 44 languages of AI-only content means quality varies; the acceptance suite and kill switches
+  decide what each language shows on day 1.
+- A rejection close to the holidays can push the live date into early January; submitting on
+  18 December is what protects the goal.
+
 ## 1. What "week 1 live" means (the launch bar)
 
 On launch day:

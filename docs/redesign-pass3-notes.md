@@ -1071,3 +1071,21 @@ direction).**
   Rename it (for example `speak-transcribe`) so it is not confused with the recap card.
 - **Per-learner limits on that endpoint are only a safety cap** against a bug or abuse sending
   the same recording in a loop. Make them generous (for example 30 a day), not a product limit.
+
+**Wave 2 decisions (owner, 8 December 2026).**
+- **Mastered is earned, and learners can see it slip.** It is earned at roughly 85% recent
+  accuracy plus proof on two different days. One or two misses never take it away. When recent
+  accuracy falls well below that over a meaningful number of answers, the concept visibly shows
+  as slipping ("needs a refresh") in the Library and in the feed's progress cards. The feed
+  brings it back, and it returns to mastered once the learner is consistent again. The extra
+  speaking-only rule ("a second miss within 14 days") is dropped; speaking misses simply count
+  at lower weight. The level never drops.
+- **News images:** the outlet's own photo, credited "Image: <outlet>".
+- **Fact-check records** are kept for 6 months, not 365 days.
+- **Every news item or article shows the date it was published** (the source's own date).
+- **Paid personal rewrites:** the 24-hour cache stays.
+- **Everything is stored in the learner's account,** not only on the device. The vocabulary
+  model syncs with the account like the rest of the learner's state. Feed requests still send
+  only the small set of learning words they need.
+- **Learning-card share** (A1 20% down to C2 15%) and the **news search budget** (about $1.40 a
+  day inside the $5 daily AI budget) are kept.

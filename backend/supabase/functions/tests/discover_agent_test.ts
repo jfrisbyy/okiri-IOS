@@ -1,6 +1,6 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG } from "../_shared/config.ts";
-import { pieceGenreFor, runDiscover, usableBuckets } from "../_shared/discover_agent.ts";
+import { coldStartBuckets, pieceGenreFor, runDiscover, usableBuckets } from "../_shared/discover_agent.ts";
 import type { DiscoverDeps } from "../_shared/discover_agent.ts";
 import { StubLlm } from "../_shared/llm.ts";
 import { MeteredLlm } from "../_shared/metered_llm.ts";
@@ -30,6 +30,7 @@ function setup(over: Partial<DiscoverDeps> = {}, script: ConstructorParameters<t
   store.buckets = [
     { topic: "food", storyGenre: null, learners: 40, weight: 0.9 },
     { topic: "technology", storyGenre: "sci-fi", learners: 25, weight: 0.5 },
+    { topic: "music", storyGenre: null, learners: 10, weight: 0.3 }, // three real buckets: the cold-start seed stays off
     { topic: "history", storyGenre: null, learners: 3, weight: 1 }, // below the k-anonymity floor
   ];
   const caps = new MemoryCaps();
@@ -55,8 +56,9 @@ Deno.test("buckets under the k-anonymity floor are ignored; unknown topics and g
 Deno.test("the agent writes credited pieces and stories as shared originals with provenance", async () => {
   const { d, store } = setup();
   const stats = await runDiscover(d);
-  assertEquals(stats.buckets, 2);
+  assertEquals(stats.buckets, 3);
   assertEquals(stats.ignoredSmallBuckets, 1);
+  assertEquals(stats.seedBuckets, 0);
   assert(stats.pieces >= 1);
   assertEquals(stats.stories, 1);
   const rows = [...store.rows.values()];
@@ -133,7 +135,7 @@ Deno.test("daily piece cap and LLM budget stop the run; research cap is honoured
   assertEquals(noResearch.research.calls.length, 0);
 });
 
-Deno.test("max pieces per run, dry run and empty interest", async () => {
+Deno.test("max pieces per run and dry run", async () => {
   const many = setup();
   many.store.buckets = Array.from({ length: 12 }, (_, i) => ({ topic: CONFIG.newsTagging.topics[i], storyGenre: null, learners: 50, weight: 0.5 }));
   const stats = await runDiscover(many.d);
@@ -141,14 +143,129 @@ Deno.test("max pieces per run, dry run and empty interest", async () => {
   const dry = setup({ dry: true });
   await runDiscover(dry.d);
   assertEquals(dry.store.rows.size, 0);
-  const none = setup();
-  none.store.buckets = [];
-  assertEquals((await runDiscover(none.d)).pieces, 0);
-  assertEquals(none.stub.calls.length, 0);
 });
 
 Deno.test("piece genres follow the topic", () => {
   assertEquals(pieceGenreFor("food", 0), "recipe");
   assertEquals(pieceGenreFor("sports", 0), "sport_history");
   assert(CONFIG.discover.pieceGenres.includes(pieceGenreFor("world", 3)));
+});
+
+// MARK: Cold-start seed (beta: too few learners for any bucket to pass the k-anonymity floor).
+
+const SEED_TOPICS = new Set(Object.values(CONFIG.discover.coldStartSeed).flat().map((b) => b.topic));
+const seedOpts = (over: Partial<Parameters<typeof coldStartBuckets>[2] & object> = {}) => ({
+  whenBelow: 3, topUpTo: 4, weight: 0.01, languages: ["xx"],
+  seed: { xx: [
+    { topic: "food", storyGenre: null }, { topic: "history", storyGenre: null }, { topic: "places", storyGenre: null },
+    { topic: "sports", storyGenre: null }, { topic: "music", storyGenre: null }, { topic: "science", storyGenre: "sci-fi" },
+  ] },
+  ...over,
+});
+
+Deno.test("seed config: every enabled language has a seed of known topics and genres", () => {
+  assert(CONFIG.discover.coldStartWhenBucketsBelow > 0);
+  assert(CONFIG.discover.coldStartTopUpTo >= CONFIG.discover.coldStartWhenBucketsBelow);
+  for (const lang of Object.keys(CONFIG.languages)) {
+    const seed = CONFIG.discover.coldStartSeed[lang];
+    assert(seed && seed.length >= CONFIG.discover.coldStartTopUpTo, lang);
+    for (const b of seed) {
+      assert(CONFIG.newsTagging.topics.includes(b.topic), b.topic);
+      assert(b.storyGenre === null || CONFIG.discover.storyGenres.includes(b.storyGenre), String(b.storyGenre));
+    }
+  }
+});
+
+Deno.test("no real buckets: the run uses the cold-start seed and writes pieces and stories", async () => {
+  const { d, store, stub } = setup();
+  store.buckets = [];
+  const stats = await runDiscover(d);
+  assertEquals(stats.buckets, 0);
+  assertEquals(stats.seedBuckets, CONFIG.discover.coldStartTopUpTo);
+  assert(stats.pieces + stats.stories > 0);
+  assert(stub.calls.length > 0);
+  const rows = [...store.rows.values()];
+  assert(rows.length > 0);
+  for (const r of rows) {
+    assertEquals(r.provenance.params.interest, "cold_start_seed");
+    assert(SEED_TOPICS.has(r.topics[0]), r.topics[0]);
+  }
+  // Small (sub-floor) buckets still never drive anything, seed or not.
+  const small = setup();
+  small.store.buckets = [{ topic: "animals", storyGenre: null, learners: 4, weight: 1 }];
+  const s2 = await runDiscover(small.d);
+  assertEquals(s2.ignoredSmallBuckets, 1);
+  assertEquals(s2.seedBuckets, CONFIG.discover.coldStartTopUpTo);
+});
+
+Deno.test("enough real buckets: the seed is not used", async () => {
+  const { d, store } = setup();
+  const stats = await runDiscover(d);
+  assertEquals(stats.seedBuckets, 0);
+  assert([...store.rows.values()].every((r) => r.provenance.params.interest === "learners"));
+  const real = Array.from({ length: 3 }, (_, i) => ({ topic: ["food", "music", "places"][i], storyGenre: null, learners: 9, weight: 0.5 }));
+  assertEquals(coldStartBuckets(real, NOW), []);
+  assertEquals(coldStartBuckets([], NOW, seedOpts({ whenBelow: 0 })), []); // 0 turns the seed off
+});
+
+Deno.test("mixed: real buckets go first, the seed tops up behind them without repeating a real bucket", async () => {
+  const real = [{ topic: "food", storyGenre: null, learners: 12, weight: 0.4 }];
+  for (let slot = 0; slot < 6; slot++) {
+    const at = new Date(NOW.getTime() + slot * CONFIG.discover.runEveryHours * 3_600_000);
+    const seed = coldStartBuckets(real, at, seedOpts());
+    assertEquals(seed.length, 3);
+    assert(seed.every((b) => b.learners === 0 && b.weight < real[0].weight));
+    assert(!seed.some((b) => b.topic === "food" && b.storyGenre === null));
+  }
+  const { d, store } = setup();
+  store.buckets = [{ topic: "animals", storyGenre: null, learners: 20, weight: 0.2 }];
+  const stats = await runDiscover(d);
+  assertEquals(stats.buckets, 1);
+  assertEquals(stats.seedBuckets, CONFIG.discover.coldStartTopUpTo - 1);
+  const rows = [...store.rows.values()];
+  assertEquals(rows[0].topics, ["animals"]); // the real bucket is served first
+  assertEquals(rows[0].provenance.params.interest, "learners");
+  assert(rows.slice(1).every((r) => r.provenance.params.interest === "cold_start_seed"));
+});
+
+Deno.test("the seed rotates between runs, drops unknown ids and is keyed by language data only", () => {
+  const a = coldStartBuckets([], NOW, seedOpts());
+  const b = coldStartBuckets([], new Date(NOW.getTime() + CONFIG.discover.runEveryHours * 3_600_000), seedOpts());
+  assertEquals(a.length, 4);
+  assertEquals(b.length, 4);
+  assert(a.map((x) => x.topic).join() !== b.map((x) => x.topic).join());
+  // Over a few runs every seed topic gets a turn.
+  const covered = new Set<string>();
+  for (let slot = 0; slot < 3; slot++) {
+    for (const x of coldStartBuckets([], new Date(NOW.getTime() + slot * CONFIG.discover.runEveryHours * 3_600_000), seedOpts())) covered.add(x.topic);
+  }
+  assertEquals(covered.size, 6);
+  const bad = coldStartBuckets([], NOW, seedOpts({ seed: { xx: [{ topic: "not_a_topic", storyGenre: null }, { topic: "food", storyGenre: "made-up" }] } }));
+  assertEquals(bad, []);
+  assertEquals(coldStartBuckets([], NOW, seedOpts({ languages: ["yy"] })), []); // a language with no seed adds nothing
+});
+
+Deno.test("seeded runs respect max pieces per run, the daily piece cap and the LLM budget", async () => {
+  const many = setup({}, { ideate: (_r, n) => JSON.stringify({ subjects: [`Subject A ${n}`, `Subject B ${n}`] }), piece: (_r, n) => JSON.stringify({ ...JSON.parse(PIECE), headline: `Piece number ${n} about something new` }) });
+  many.store.buckets = [];
+  const s0 = await runDiscover(many.d);
+  assert(s0.pieces + s0.stories > 0);
+  assert(s0.pieces + s0.stories <= Math.min(CONFIG.discover.maxPiecesPerRun, CONFIG.costCaps.discoverDailyPieces));
+  const capped = setup();
+  capped.store.buckets = [];
+  capped.caps.globals.set("discover_piece|2026-12-07", CONFIG.costCaps.discoverDailyPieces);
+  const s1 = await runDiscover(capped.d);
+  assertEquals(s1.pieces + s1.stories, 0);
+  assertEquals(s1.stopped, "piece_cap");
+  assertEquals(capped.store.rows.size, 0);
+  const broke = setup();
+  broke.store.buckets = [];
+  broke.caps.spent = CONFIG.costCaps.llmDailyBudgetMicroUsd;
+  const s2 = await runDiscover(broke.d);
+  assertEquals(s2.stopped, "budget");
+  assertEquals(broke.stub.calls.length, 0);
+  const dry = setup({ dry: true });
+  dry.store.buckets = [];
+  await runDiscover(dry.d);
+  assertEquals(dry.store.rows.size, 0);
 });

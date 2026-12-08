@@ -714,6 +714,39 @@ export const CONFIG = {
     judgeFaithfulness: true,
     /** Genre rotation memory: a genre/topic pair is not repeated within this many days. */
     repeatWindowDays: 30,
+    /**
+     * Cold start (beta): when fewer real interest buckets than this pass the k-anonymity floor, the run is
+     * topped up with editorial seed buckets (coldStartSeed). 0 turns the seed off. Real learner interest
+     * always comes first, so the seed fades out on its own once enough real buckets exist.
+     */
+    coldStartWhenBucketsBelow: 3,
+    /** When topping up, seed buckets are added until this many buckets (real + seed) drive the run. */
+    coldStartTopUpTo: 4,
+    /** Weight given to a seed bucket; below any real bucket's weight, and seed buckets are always ordered after real ones. */
+    coldStartSeedWeight: 0.01,
+    /**
+     * Editorial cold-start seed per target language (CONFIG.languages keys): broad, popular interest buckets
+     * that are NOT derived from any learner (no learner counts, so no privacy floor applies). Topic ids come
+     * from CONFIG.newsTagging.topics and story genres from storyGenres; anything else is dropped. Successive
+     * runs rotate through the list (one window per run slot of runEveryHours), so topics vary run to run.
+     */
+    coldStartSeed: {
+      fr: [
+        { topic: "food", storyGenre: null },
+        { topic: "history", storyGenre: null },
+        { topic: "science", storyGenre: "sci-fi" },
+        { topic: "places", storyGenre: null },
+        { topic: "sports", storyGenre: null },
+        { topic: "culture", storyGenre: "slice-of-life" },
+        { topic: "music", storyGenre: null },
+        { topic: "history", storyGenre: "mystery" },
+        { topic: "technology", storyGenre: null },
+        { topic: "travel", storyGenre: "adventure" },
+        { topic: "animals", storyGenre: "fable" },
+        { topic: "culture", storyGenre: "fantasy" },
+        { topic: "lifestyle", storyGenre: "comedy" },
+      ],
+    } as Record<string, { topic: string; storyGenre: string | null }[]>,
   },
 
   // MARK: Key proxies — the Edge Functions that hold third-party keys for the iOS app.

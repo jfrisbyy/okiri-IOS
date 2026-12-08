@@ -1,0 +1,86 @@
+{
+  "id": "fr-01-viral",
+  "type": "viral",
+  "lang": "fr",
+  "langLabel": "FR",
+  "handle": "@okirifr",
+  "title": "Non mais allô, quoi — t'es / t'as",
+  "teaching_moment": "t'es / t'as (tu es / tu as squashed in speech) and the dropped « ne » — from Nabilla's 2013 line « T'es une fille, t'as pas de shampoing ? »",
+  "sources": {
+    "clip": {
+      "kind": "video",
+      "file": "${DOWNLOADS}/viral/xy7vfy.mp4",
+      "url": "https://www.dailymotion.com/video/xy7vfy",
+      "what": "Les Anges de la téléréalité 5 (NRJ 12), Nabilla's confessional, broadcast early March 2013; re-upload of Le Figaro 'Zapping télé' (lower third dated 06/03/13).",
+      "crop": [204, 8, 436, 316],
+      "freezes": [15.6],
+      "credit": "Clip: Les Anges de la téléréalité 5 · NRJ 12 (2013)"
+    }
+  },
+  "voice": {
+    "voice_id": "pxxFz70W05uxgTBQoVxE",
+    "voice_name": "Georges - Bilingual Warm Storyteller",
+    "model": "eleven_v4",
+    "lines": [
+      {"text": "[curious] This is Nabilla, French reality TV, 2013… and France still quotes it."},
+      {"text": "Listen: « T'es une fille, t'as pas de shampoing ? »"},
+      {"text": "In class, you learn « tu es », « tu as »."},
+      {"text": "Out loud? They get squashed: « t'es », « t'as »."},
+      {"text": "And the « ne »? In everyday speech, it just disappears."},
+      {"text": "[chuckles] And « Non mais allô, quoi » became the French way of saying: hello?! Are you serious?"}
+    ]
+  },
+  "beats": [
+    {
+      "id": "clip",
+      "dur": 10.75,
+      "media": {"src": "clip", "from": 5.0, "fit": "frame", "volume": [[0, 1], [10.55, 1], [10.75, 0]]},
+      "captions": [
+        {"t": [0.12, 2.55], "fr": "Allô ? Non mais allô, quoi ?", "en": "Hello? I mean… hello?!"},
+        {"t": [2.75, 4.95], "fr": "T'es une fille, t'as pas de shampoing ?", "en": "You're a girl and you don't have shampoo?"},
+        {"t": [5.05, 6.7], "fr": "Allô ? Allô ?", "en": "Hello? Hello?"},
+        {"t": [7.35, 9.05], "fr": "Je sais pas, vous me recevez ?", "en": "I don't know… can you hear me?"},
+        {"id": "key", "t": [9.25, 10.75], "fr": "T'es une fille, t'as pas de shampoing ?", "en": "You're a girl and you don't have shampoo?",
+         "key": "T'es une fille, t'as pas de shampoing", "until": {"beat": "explain", "t": 0.5}}
+      ]
+    },
+    {
+      "id": "explain",
+      "voice": [2, 5],
+      "pad": [0.75, 0.45],
+      "media": {"src": "clip", "freeze": 15.6, "fit": "frame", "zoom": [1.0, 1.06]}
+    },
+    {
+      "id": "replay",
+      "dur": 2.6,
+      "media": {"src": "clip", "from": 7.7, "fit": "frame", "volume": [[0, 1], [2.45, 1], [2.6, 0]]},
+      "captions": [
+        {"t": [0.1, 2.6], "fr": "T'es une fille, t'as pas de shampoing ?", "en": "You're a girl and you don't have shampoo?", "key": "T'es", "id": "replaycap"}
+      ]
+    },
+    {"id": "end", "dur": 2.4, "media": {"src": "clip", "freeze": 15.6, "fit": "frame"}}
+  ],
+  "events": [
+    {"type": "hook", "start": 0, "end": {"beat": "clip", "end": true}, "text": "France has been quoting this since **2013**"},
+    {"type": "source", "start": 0.3, "end": {"beat": "clip", "t": 4.5}, "outlet": "NRJ 12", "text": "Les Anges de la téléréalité 5 · March 2013"},
+    {"type": "tap", "caption": "key", "at": {"beat": "clip", "end": true, "dt": -0.25}, "hold": 0.6},
+    {"type": "card", "origin_caption": "key",
+     "start": {"beat": "clip", "end": true, "dt": -0.05}, "end": {"beat": "explain", "end": true, "dt": -0.15},
+     "kicker": "What she actually says",
+     "phrase": "**T'es** une fille, **t'as** pas de shampoing ?",
+     "en": "You're a girl and you don't have shampoo?",
+     "rows": [
+       {"at": {"beat": "explain", "word": "squashed:", "edge": "end"}, "from": "tu es", "to": "t'es"},
+       {"at": {"beat": "explain", "word": "t'as", "n": 1}, "from": "tu as", "to": "t'as"}
+     ],
+     "notes": [
+       {"at": {"beat": "explain", "word": "ne", "n": 1}, "text": "No **ne**: tu **n'**as pas → t'as pas"}
+     ],
+     "chip": {"at": {"beat": "explain", "word": "Non", "n": 1}, "fr": "Non mais allô, quoi !", "en": "≈ Hello?! Are you serious?"}
+    },
+    {"type": "replay", "start": {"beat": "replay", "t": 0}, "end": {"beat": "replay", "end": true}},
+    {"type": "endcard", "start": {"beat": "end", "t": 0}, "end": {"beat": "end", "end": true},
+     "text": "Real French, from **real** clips.",
+     "credits": ["Clip: Les Anges de la téléréalité 5 · NRJ 12 (2013), via Dailymotion"]}
+  ]
+}

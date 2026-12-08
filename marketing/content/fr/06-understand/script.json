@@ -1,0 +1,70 @@
+{
+  "id": "fr-06-understand",
+  "type": "understand",
+  "lang": "fr",
+  "langLabel": "FR",
+  "handle": "@okirifr",
+  "title": "Poser un lapin ?",
+  "teaching_moment": "poser un lapin (à quelqu'un) = to stand someone up",
+  "transcript_check": "Line « Je peux pas lui poser un lapin » heard by two independent recogniser runs (large-v3 full clip, p=1.00 on each word; medium on 24.4-26.6 s). The end of his sentence (« …ça serait dur… ») is not shown because the second half was not clear.",
+  "sources": {
+    "clip": {
+      "kind": "video",
+      "file": "${DOWNLOADS}/understand/x96qiqg.mp4",
+      "url": "https://www.dailymotion.com/video/x96qiqg",
+      "what": "Les Bronzés font du ski (1979), Jean-Claude Dusse (Michel Blanc) and Bernard (Gérard Jugnot) at the ski station; upload by info24fr",
+      "freezes": [26.2],
+      "credit": "Film: Les Bronzés font du ski (Patrice Leconte, 1979)"
+    }
+  },
+  "voice": {
+    "voice_id": "pxxFz70W05uxgTBQoVxE",
+    "voice_name": "Georges - Bilingual Warm Storyteller",
+    "model": "eleven_v4",
+    "lines": [
+      {"text": "[curious] Wait."},
+      {"text": "« Poser un lapin »… to put down a rabbit?"},
+      {"text": "What do you think it means?"},
+      {"text": "Comment before the answer."},
+      {"text": "[long pause] It means to stand someone up."},
+      {"text": "He's got a date, and he can't stand her up."},
+      {"text": "So in French, you don't stand someone up… you put down a rabbit."}
+    ]
+  },
+  "beats": [
+    {
+      "id": "clip",
+      "dur": 8.25,
+      "media": {"src": "clip", "from": 18.05, "fit": "frame", "volume": [[0, 1], [8.05, 1], [8.25, 0]]},
+      "captions": [
+        {"t": [0.1, 1.85], "fr": "Tiens, tu dînes avec lui ce soir ?", "en": "Hey, are you having dinner with him tonight?"},
+        {"t": [1.9, 3.3], "fr": "Non, je peux pas, j'ai un rendez-vous.", "en": "No, I can't, I've got a date."},
+        {"t": [3.42, 4.25], "fr": "Avec qui ?", "en": "Who with?"},
+        {"t": [4.3, 6.0], "fr": "Avec la patronne de l'hôtel.", "en": "With the hotel owner."},
+        {"id": "key", "t": [6.65, 8.25], "fr": "Je peux pas lui poser un lapin…", "key": "poser un lapin…", "until": {"beat": "ask", "end": true}}
+      ]
+    },
+    {"id": "ask", "voice": [1, 2], "pad": [0.5, 0.2], "media": {"src": "clip", "freeze": 26.2, "fit": "frame", "zoom": [1.0, 1.05]}},
+    {"id": "count", "dur": 2.6, "media": {"src": "clip", "freeze": 26.2, "fit": "frame", "zoom": [1.05, 1.07], "fadeIn": 0}},
+    {"id": "reveal", "voice": [4, 4], "pad": [0.15, 0.2], "media": {"src": "clip", "freeze": 26.2, "fit": "frame", "zoom": [1.07, 1.09], "fadeIn": 0}},
+    {"id": "reveal2", "voice": [6, 6], "pad": [0.1, 0.6], "media": {"src": "clip", "freeze": 26.2, "fit": "frame", "zoom": [1.09, 1.12], "fadeIn": 0}},
+    {"id": "end", "dur": 2.2, "media": {"src": "clip", "freeze": 26.2, "fit": "frame", "fadeIn": 0}}
+  ],
+  "events": [
+    {"type": "hook", "start": 0, "end": {"beat": "clip", "end": true}, "text": "Can you understand this?", "sub": "Les Bronzés font du ski (1979)"},
+    {"type": "tap", "caption": "key", "at": {"beat": "clip", "end": true, "dt": -0.2}, "hold": 0.5},
+    {"type": "dim", "start": {"beat": "ask", "t": 0}, "end": {"beat": "count", "end": true}, "amount": 0.55},
+    {"type": "prompt", "start": {"beat": "ask", "t": 0.2}, "end": {"beat": "count", "end": true}, "top": 520,
+     "kicker": "Can you understand this?", "text": "What does **poser un lapin** mean?", "sub": "Comment your guess before the answer ↓"},
+    {"type": "countdown", "start": {"beat": "count", "t": 0}, "end": {"beat": "count", "end": true, "dt": -0.05}, "from": 3, "top": 1210},
+    {"type": "card", "origin_caption": "key", "start": {"beat": "reveal", "t": 0}, "end": {"beat": "reveal2", "end": true, "dt": -0.1},
+     "kicker": "Answer", "phrase": "**poser un lapin** à quelqu'un", "en": "to stand someone up",
+     "notes": [
+       {"at": {"beat": "reveal", "word": "up.", "edge": "end"}, "text": "Je peux pas lui **poser un lapin**.", "en": "I can't stand her up."},
+       {"at": {"beat": "reveal2", "word": "rabbit."}, "text": "Literally: « to put down a rabbit »"}
+     ]},
+    {"type": "endcard", "start": {"beat": "end", "t": 0}, "end": {"beat": "end", "end": true},
+     "text": "Got it right? Follow for **one** a day.",
+     "credits": ["Film: Les Bronzés font du ski (Patrice Leconte, 1979), via Dailymotion"]}
+  ]
+}

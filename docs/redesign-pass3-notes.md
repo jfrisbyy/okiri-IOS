@@ -1237,3 +1237,33 @@ is not bought yet. Estimated tool cost is about $100–200 a month, before promo
   gets concept maps and readiness briefs in the next mapping round.
 - **Non-Latin scripts** (Japanese, Korean, Chinese, Hindi, Russian, Arabic, Greek): under
   discussion. See the reply on what a shared non-Latin foundation needs.
+
+**Non-Latin languages added (owner, 8 December 2026, morning).** Japanese, Korean, Chinese, Hindi,
+Russian, Arabic and Greek join the launch list. This completes the launch list.
+- **The shared non-Latin layer:**
+  - a script track as feed cards and practice: sound first, mnemonics, **finger tracing**;
+  - reading aids that fade (pinyin, furigana, romanisation), with tap-to-read always available;
+  - word segmentation and lemmatisation plug-ins per language;
+  - tile and romanised answer formats;
+  - per-script grading;
+  - right-to-left layout for Arabic.
+- **Order:** Korean and Russian first, then Hindi and Greek, then Japanese and Chinese, then
+  Arabic.
+- **Defaults chosen under the owner's delegated discretion** (to verify):
+  - Mandarin with simplified characters, traditional accepted;
+  - Japanese: standard Tokyo, with politeness levels taught explicitly;
+  - Hindi, with Hinglish recognised;
+  - Arabic: Egyptian Arabic for listening and speaking (the most widely understood spoken
+    variety in media), Modern Standard Arabic for reading and news;
+  - Russian, Greek and Korean: the standard varieties.
+- **Owner's delegation:** overnight, the lead may make the design calls needed to make these
+  languages work fully, without asking first, and records them here and in docs/beta-plan.md.
+
+**The full launch list (49 target languages):**
+- **Original waves:** French, Spanish, English, Portuguese (BR), German, Italian, Dutch,
+  Turkish, Polish, Indonesian, Vietnamese.
+- **Added later:** Czech, Swedish, Norwegian, Danish, Finnish, Romanian, Hungarian, Malay,
+  Croatian, Slovak, Afrikaans, Galician, Catalan.
+- **Underserved:** Swahili, Lingala, Haitian Creole, Tagalog, Cebuano, Jamaican Patois,
+  Nigerian Pidgin, Somali, Twi, Cape Verdean Creole.
+- **Non-Latin:** Japanese, Korean, Chinese, Hindi, Russian, Arabic, Greek.

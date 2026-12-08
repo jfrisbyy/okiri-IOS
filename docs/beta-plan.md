@@ -12,7 +12,9 @@ next wave. A check-in that recurs about every 2 hours catches anything that stal
 | 3 | FE-8 pool client and FeedItem v2 with v2 items rendered on the existing cards; FE-9 taste v2 including the music type (genres, artists); FE-10 scorer; FE-22 follows; FE-13 packs and FE-18 vocabulary in level-up; AI guardrails and the 8 December night decisions | running |
 | 4 | FE-11 composer and per-swipe re-rank; FE-15 first session; FE-17 profile priors and the Kiri memory interface; FE-23 progressive profiling; FE-14 tailored news on the device; context signals; speed scrub sideways; the per-concept `productive` flag; the speaking device client (chunked transcribe transport) | next |
 | 5 | Beta readiness: placement (PM packages, as far as they fit); account deletion, plus privacy and terms links; the native-language foundations for the six native languages; FE-19 remote config and kill switches; an end-to-end audit round; a single, reviewed backend deploy bundle and checklist | after |
-| 6+ | Audit and fix rounds on whatever the beta build shows, until the beta is green | ongoing |
+| 6 | Non-Latin foundation: the script track (sound first, mnemonics, finger tracing), fading reading aids (pinyin, furigana, romanisation), segmenter and lemmatiser plug-ins, tile and romanised answers, per-script grading, RTL for Arabic; Korean and Russian end to end first | after 5 |
+| 7 | Language plumbing for every launch language: TargetLanguageConfig, readiness, routing, frequency-list builders, content sources, feature flags; then per-language audits | after 6 |
+| 8+ | Audit and fix rounds, including the beta build's findings and audits per language, until green | ongoing |
 
 ## What only the owner can do, and why it matters this week
 

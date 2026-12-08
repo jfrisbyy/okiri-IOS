@@ -58,3 +58,14 @@ These were not covered before. Specs are being written now; engine waves 4–5 b
     user), then run `lesson_starter`;
   - H5: before the news cron is scheduled;
   - a repo migration file mirroring `security_hardening_20261208`.
+- **Multiple target languages per learner** (owner, 8 December), a wave 4 package:
+  - per-language state containers in AppStore and the account sync, migrating the current
+    single-language state as the first language;
+  - the language switcher drop-down on the top-right avatar (switch, "Learn a new language",
+    "Open profile");
+  - add-a-language onboarding;
+  - every engine store keyed by target language (FE-21 already keys most);
+  - the subscription covers all languages;
+  - one global streak;
+  - tests for switching, isolation (one language never leaks into another's feed or mastery) and
+    migration.

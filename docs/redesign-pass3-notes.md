@@ -1267,3 +1267,20 @@ Russian, Arabic and Greek join the launch list. This completes the launch list.
 - **Underserved:** Swahili, Lingala, Haitian Creole, Tagalog, Cebuano, Jamaican Patois,
   Nigerian Pidgin, Somali, Twi, Cape Verdean Creole.
 - **Non-Latin:** Japanese, Korean, Chinese, Hindi, Russian, Arabic, Greek.
+
+**Learning several languages at once (owner, 8 December 2026).**
+- **Learners can learn more than one target language at a time.** Each language is like its own
+  account: switching changes the whole app. That covers the feed, Learn path, Library, level,
+  mastery, vocabulary, taste and follows, Kiri's memory of the language, and placement.
+- **The top-right avatar now opens a quick language switcher,** not the full Profile. It's a
+  compact drop-down listing the learner's languages (each with its flag-free label and level
+  ring, the active one checked), plus "Learn a new language", plus "Open profile".
+- **"Learn a new language"** runs a short onboarding for that language: the "placement or let
+  Okiri figure it out" choice. Nothing in the current language is lost.
+- **Defaults chosen under delegated discretion** (to verify):
+  - one subscription covers every language;
+  - one streak across all languages (any language's learning counts);
+  - the native language is shared;
+  - the feed stays one language at a time;
+  - the last-used language opens on launch;
+  - the account syncs every language's state.

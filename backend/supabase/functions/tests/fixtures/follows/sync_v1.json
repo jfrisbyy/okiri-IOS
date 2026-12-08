@@ -1,0 +1,51 @@
+{
+  "note": "FE-22 follows wire, v1. Byte-identical in ios/OkiriTests/Fixtures/follows/. Labels are placeholders; no target-language text.",
+  "requests": [
+    {
+      "v": 1,
+      "language": "fr",
+      "action": "sync",
+      "entries": [
+        {"kind": "channel", "ref": "UCabcdefghijklmnopqrstuv", "label": "Channel A", "createdAt": "2026-12-08T10:00:00.000Z", "updatedAt": "2026-12-08T10:00:00.000Z", "removed": false},
+        {"kind": "outlet", "ref": "news.example", "label": "Outlet B", "createdAt": "2026-12-08T10:05:00.000Z", "updatedAt": "2026-12-08T10:05:00.000Z", "removed": false},
+        {"kind": "topic", "ref": "1203", "label": "Topic C", "createdAt": "2026-12-07T09:00:00.000Z", "updatedAt": "2026-12-08T11:00:00.000Z", "removed": true}
+      ]
+    },
+    {
+      "v": 1,
+      "language": "xx",
+      "action": "sync",
+      "entries": []
+    },
+    {
+      "v": 1,
+      "language": "xx",
+      "action": "check",
+      "channelId": "UCabcdefghijklmnopqrstuv"
+    }
+  ],
+  "responses": [
+    {
+      "v": 1,
+      "language": "fr",
+      "entries": [
+        {"kind": "topic", "ref": "1203", "label": "Topic C", "createdAt": "2026-12-07T09:00:00.000Z", "updatedAt": "2026-12-08T11:00:00.000Z", "removed": true},
+        {"kind": "channel", "ref": "UCabcdefghijklmnopqrstuv", "label": "Channel A", "createdAt": "2026-12-08T10:00:00.000Z", "updatedAt": "2026-12-08T10:00:00.000Z", "removed": false},
+        {"kind": "outlet", "ref": "news.example", "label": "Outlet B", "createdAt": "2026-12-08T10:05:00.000Z", "updatedAt": "2026-12-08T10:05:00.000Z", "removed": false}
+      ],
+      "rejected": [{"kind": "outlet", "ref": "no-dot", "reason": "malformed"}],
+      "max": 200
+    },
+    {
+      "v": 1,
+      "language": "xx",
+      "check": {
+        "channelId": "UCabcdefghijklmnopqrstuv",
+        "status": "other_language",
+        "channelLanguage": "fr",
+        "linked": {"channelId": "UCzyxwvutsrqponmlkjihgfe", "title": "Channel A (linked)"},
+        "topics": [1203]
+      }
+    }
+  ]
+}

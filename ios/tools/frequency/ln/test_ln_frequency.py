@@ -31,3 +31,15 @@ assert s.stem("bato")[0] == "moto"
 assert s.stem("kati")[0] == "kati"                                       # blocked from verb analysis
 assert s.stem("xyzabc")[0] == "xyzabc"
 print("ok")
+
+# the "French in Lingala" recognition group (owner, 8 December 2026, night)
+import fr_in_ln  # noqa: E402
+for w in ("le", "du", "des", "les", "de", "pour", "tu"):
+    assert fr_in_ln.group_of(w) == fr_in_ln.GROUP, w            # the owner's examples and section 8.5's list
+for w in ("a", "se", "ma", "na", "te", "ya", "mais", "donc", "bon", "societe", "ezali"):
+    assert fr_in_ln.group_of(w) == "", w                          # Lingala homographs, productive fillers, loans, Lingala
+h, rows = fr_in_ln.annotated(["balanced_v2_rank", "form"], [["1", "ya"], ["2", "du"]])
+assert h[-1] == "group" and rows == [["1", "ya", ""], ["2", "du", "fr-in-ln"]]
+assert fr_in_ln.annotated(h, rows) == (h, rows)                   # idempotent
+assert fr_in_ln.main(["--check"]) == 0, "run fr_in_ln.py: the group files are stale"
+print("ok fr-in-ln")

@@ -443,7 +443,7 @@ struct ProfileView: View {
                 }
                 rowDivider
                 settingsRow(icon: "sparkles.rectangle.stack", tint: Theme.primary,
-                            title: "Feed preferences", subtitle: "Card types, level and what it learned",
+                            title: "Feed preferences", subtitle: "Card types, level, follows and what it learned",
                             hint: "Opens your For you feed settings") {
                     _ = ensureFeedModel()
                     showFeedSettings = true

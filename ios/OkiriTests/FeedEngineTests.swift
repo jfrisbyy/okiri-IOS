@@ -417,22 +417,23 @@ struct FeedEngineTests {
         #expect(liked.reason == .topic(.sports))
         #expect(liked.reason.line(language: .french, kind: .short).contains("sports"))
 
-        let atLevel = FeedRanker.levelFit(.A2, context: context(level: .A2))
-        let above = FeedRanker.levelFit(.B1, context: context(level: .A2))
-        #expect(atLevel > above)
+        // FE-10: with no lexical profile, fit is FE-6's band fallback (one level up when stretching).
+        let atLevel = FeedRanker.baseScore(news("a", level: .A2), context: context(level: .A2))
+        let above = FeedRanker.baseScore(news("b", level: .B1), context: context(level: .A2))
+        #expect(atLevel.total > above.total)
         var stretching = FeedTaste()
         stretching.stretch = true
-        #expect(FeedRanker.levelFit(.B1, context: context(level: .A2, taste: stretching)) == 1, "stretch aims one band up")
-        #expect(FeedRanker.baseScore(news("b", level: .B1), context: context(level: .A2, taste: stretching)).reason == .stretch(.B1))
-        #expect(FeedRanker.levelFit(nil, context: context(watchingUnlocked: false))
-                < FeedRanker.levelFit(nil, context: context(watchingUnlocked: true)), "before Watching unlocks, lean on stated levels")
+        let stretched = FeedRanker.baseScore(news("b", level: .B1), context: context(level: .A2, taste: stretching))
+        #expect(stretched.total > FeedRanker.baseScore(news("a", level: .A2), context: context(level: .A2, taste: stretching)).total,
+                "stretch aims one band up")
+        #expect(stretched.reason == .stretch(.B1))
 
-        #expect(FeedRanker.freshness(now, now: now) == 1)
-        #expect(FeedRanker.freshness(now.addingTimeInterval(-Tuning.feedFreshnessHorizonHours * 3600 * 2), now: now) == 0)
-        #expect(FeedRanker.freshness(nil, now: now) == Tuning.feedUnknownFreshness)
+        #expect(FeedScorer.freshness(video("f", creator: "c", published: now), now: now) == 1)
+        #expect(FeedScorer.freshness(video("o", creator: "c", published: now.addingTimeInterval(-Tuning.feedVideoFreshHorizonDays * 86_400 * 2)), now: now) == 0)
+        #expect(FeedScorer.freshness(video("u", creator: "c"), now: now) == Tuning.feedUnknownFreshness)
         let french = FeedRanker.baseScore(video("f", creator: "c", kind: .clip, duration: 900, targetAudio: true), context: ctx)
         let foreign = FeedRanker.baseScore(video("e", creator: "c", kind: .clip, duration: 900, targetAudio: false), context: ctx)
-        #expect(french.total > foreign.total, "French audio is preferred")
+        #expect(french.total > foreign.total, "target-language audio is preferred on the direct path")
     }
 
     @Test func theFeedIsOpenFromDayOne() {
@@ -690,7 +691,11 @@ struct FeedEngineTests {
         let store = EngineFixtures.store()
         // The news card must lead, so both clips are still ahead of the learner.
         let first = news("first", creator: "n", topic: .culture, level: store.learnerLevel)
-        for _ in 0..<4 { store.feedTaste.record(.liked, item: first) }
+        // FE-10: the scorer reads taste v2, so the likes go through its write path.
+        for _ in 0..<4 {
+            store.feedTaste.record(.liked, item: first, features: TasteItemFeatures(item: first, tree: .bundled),
+                                   tree: .bundled, now: now)
+        }
         let foreign = video("clipen", creator: "c2", kind: .clip, duration: 900, targetAudio: false)
         let frenchNoCaptions = video("clipfr2", creator: "c3", kind: .clip, duration: 900)
         let english = [line(0, 40, 5, "Alpha w w w.")].map {

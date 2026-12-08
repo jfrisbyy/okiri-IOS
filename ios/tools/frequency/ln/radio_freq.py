@@ -18,6 +18,7 @@ import json
 import os
 
 import lntext
+from fr_in_ln import group_of  # the "French in Lingala" recognition group (owner, 8 December 2026, night)
 
 CUTS = [50, 100, 250, 500, 1000]
 # Source weights for the proposed balanced ranking (sum 1.0). Radio and web are both news register,
@@ -188,10 +189,10 @@ def run(radio_dir, min_conf, out, cw, cf, cweb, stem_of, fr_forms, summary, curv
         news = (p_r + p_web) / 2 / max(p_w, p_f, 1.0) >= 15
         brows.append((i + 1, w, stem_of[w][0] if w in stem_of else w, "%.0f" % score(w), cw.get(w, 0), cr.get(w, 0),
                       cweb.get(w, 0), cf.get(w, 0), "picture-skew" if pic else ("news-skew" if news else ""),
-                      "fr-loan" if w in fr_forms else "", "yes" if w in skew_set else ""))
+                      "fr-loan" if w in fr_forms else "", "yes" if w in skew_set else "", group_of(w)))
     write_tsv(os.path.join(out, "balanced_v2_top1000_forms.tsv"),
               ["balanced_v2_rank", "form", "stem", "score_per_million", "waxal_count", "radio_count", "web_count",
-               "fleurs_count", "skew", "fr_loan", "was_old_prompt_skew"], brows)
+               "fleurs_count", "skew", "fr_loan", "was_old_prompt_skew", "group"], brows)
 
     c2 = collections.Counter()
     for u in utts:

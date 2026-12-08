@@ -8,7 +8,12 @@
 //  Normalisation (both sides): NFC, trim, collapse whitespace, fold typographic
 //  apostrophes and quotes to ASCII, drop French thin spaces before ! ? : ;,
 //  strip trailing . ! ? …, strip parenthetical tags like "(m)" / "(formal)",
-//  case-insensitive. A match that only differs in diacritics is `.closeAccents`.
+//  case-insensitive. A match that only differs in diacritics is `.closeAccents`,
+//  except a swapped strict homophone (French a/à, ou/où, la/là), which is wrong
+//  (`GraderLanguageRules`, owner 8 December 2026, night). Commas inside an answer
+//  are typing, not meaning ("ni thé, ni café"). The colloquial spoken form of the
+//  answer is `.spokenForm`, and the whole word typed into a part-word blank
+//  ("vas-y" into "_____-y") is `.closeEnough` — both accepted with a note.
 //  Multiple-choice options are compared with `optionMatches`, which keeps the
 //  tag: "the (masculine singular)" is not "the (feminine singular)".
 //
@@ -36,23 +41,60 @@ nonisolated enum AnswerGrader {
     /// does not fit the hole. "Ma _____ est gentille." wants "mère" — "la mère" would
     /// read "Ma la mère est gentille."; "Je bois de _____." wants "l'eau" — "eau"
     /// would read "Je bois de eau."
-    static func grade(typed: String, against gap: GapItem, expected: String, kind: QuestionKind) -> AnswerVerdict {
+    static func grade(typed: String, against gap: GapItem, expected: String, kind: QuestionKind,
+                      rules: GraderLanguageRules = .authoredContent) -> AnswerVerdict {
         let typedNorm = normalize(typed)
         guard !typedNorm.isEmpty else { return .incorrect }
 
-        let candidates = acceptedForms(for: gap, expected: expected, kind: kind)
+        let candidates = acceptedForms(for: gap, expected: expected, kind: kind, rules: rules)
         guard !candidates.isEmpty else { return .incorrect }
         let lenient = isArticleLenient(gap) && kind != .fillBlank
+        let expectedNorm = normalize(expected)
+        let expectedDisplay = stripTags(foldQuotes(expected.precomposedStringWithCanonicalMapping))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let spoken = rules.spokenForms(of: expectedNorm, standsAlone: kind != .fillBlank)
 
-        // 1. Exact (case-insensitive, normalised) match.
-        for candidate in candidates where matches(typedNorm, candidate.normalized, articleLenient: lenient, fold: { $0 }) {
+        // 1. Exact (case-insensitive, normalised, commas ignored) match. A listed
+        //    alternative that is the answer's spoken form is accepted with the note.
+        for candidate in candidates where matches(typedNorm, candidate.normalized, articleLenient: lenient, fold: commaless) {
+            if candidate.normalized != expectedNorm, spoken.contains(candidate.normalized) {
+                return .spokenForm(expected: expectedDisplay)
+            }
             return .correct
         }
-        // 2. Diacritic-insensitive match: right word, wrong accents.
-        for candidate in candidates where matches(typedNorm, candidate.normalized, articleLenient: lenient, fold: fold) {
+        // 2. Diacritic-insensitive match: right word, wrong accents — unless the
+        //    difference swaps a strict homophone ("ou" for "où"), which is a different word.
+        for candidate in candidates
+        where matches(typedNorm, candidate.normalized, articleLenient: lenient, fold: { fold(commaless($0)) })
+            && !rules.swapsHomophone(typedNorm, candidate.normalized) {
             return .closeAccents(expected: candidate.display)
         }
+        // 3. The colloquial spoken form, not listed by the content.
+        if spoken.contains(where: { fold(commaless($0)) == fold(commaless(typedNorm)) && !rules.swapsHomophone($0, typedNorm) }) {
+            return .spokenForm(expected: expectedDisplay)
+        }
+        // 4. A fill-blank whose blank is part of a word: the whole word typed in.
+        if kind == .fillBlank, let filled = wholeWordFill(gap: gap, expected: expected),
+           fold(normalize(filled)) == fold(typedNorm), !rules.swapsHomophone(normalize(filled), typedNorm) {
+            return .closeEnough(expected: expectedDisplay)
+        }
         return .incorrect
+    }
+
+    /// A form with its commas dropped and spaces collapsed: a comma between the parts
+    /// of an answer ("ni thé, ni café") is typing, not a different answer.
+    static func commaless(_ s: String) -> String {
+        guard s.contains(",") else { return s }
+        return s.replacingOccurrences(of: ",", with: " ")
+            .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespaces)
+    }
+
+    /// When the fill-blank's blank is only PART of a word ("_____-y"), that whole word
+    /// with the expected form in it ("Vas-y"); nil when the blank stands alone.
+    static func wholeWordFill(gap: GapItem, expected: String) -> String? {
+        guard let prompt = blankedPrompt(for: gap), let word = LenientGrading.wordAroundBlank(prompt) else { return nil }
+        return word.replacingOccurrences(of: blankToken, with: expected)
     }
 
     /// One comparison under a folding: equal, or the typed answer equals the
@@ -82,7 +124,8 @@ nonisolated enum AnswerGrader {
     ///     it was authored to fill a hole, not to translate the headword;
     ///   • outside a fill-blank, a FRAGMENT of the headword (see `isHeadwordFragment`)
     ///     — "fini" for "il a fini", "aille" for "que j'aille" (lesson-11-2).
-    static func acceptedForms(for gap: GapItem, expected: String, kind: QuestionKind) -> [(display: String, normalized: String)] {
+    static func acceptedForms(for gap: GapItem, expected: String, kind: QuestionKind,
+                              rules: GraderLanguageRules = .authoredContent) -> [(display: String, normalized: String)] {
         var raw: [String] = [expected]
         raw.append(contentsOf: (gap.acceptedAnswers ?? []).filter {
             kind == .fillBlank ? fitsBlank($0, gap: gap, expected: expected)
@@ -116,6 +159,8 @@ nonisolated enum AnswerGrader {
             guard !norm.isEmpty, seen.insert(norm).inserted else { continue }
             // An accent-stripped spelling is not a second correct spelling.
             guard norm == expectedNorm || fold(norm) != fold(expectedNorm) else { continue }
+            // …and a strict homophone swapped in ("la bas" for "là-bas") is another word.
+            guard !rules.swapsHomophone(norm, expectedNorm) else { continue }
             // …and neither is one of the expected answer WITHOUT its article: "mere"
             // under "la mère" folds to the bare noun, not to "la mère", so the guard
             // above let it through — graded fully correct with no accent warning and
@@ -141,7 +186,7 @@ nonisolated enum AnswerGrader {
     /// noun under an articled headword ("pain" for "le pain") is not a fragment: that
     /// is article leniency, which `isArticleLenient` governs.
     static func isHeadwordFragment(_ form: String, gap: GapItem, expected: String) -> Bool {
-        let candidate = normalize(form)
+        let candidate = commaless(normalize(form))
         guard !candidate.isEmpty, !isHeadwordSpelling(candidate, of: gap) else { return false }
         let alt = words(candidate).map(fold)
         guard !alt.isEmpty else { return false }
@@ -272,7 +317,7 @@ nonisolated enum AnswerGrader {
         guard !blank.isEmpty, !isHeadwordSpelling(blank, of: gap) else { return false }
         let candidate = normalize(form)
         guard !candidate.isEmpty else { return false }
-        return fold(candidate) == fold(blank)
+        return fold(commaless(candidate)) == fold(commaless(blank))
     }
 
     /// Whether a form is one of the dictionary headword's own spellings: the headword

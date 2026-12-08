@@ -1344,3 +1344,23 @@ Source: `docs/omnilingual-vs-mms.md` (bake-off on FLEURS, WAXAL and Nigerian Pid
   test before launch (no proper Patwa test set exists yet).
 - **Hosting:** batch captions run on CPU; live chunked recognition needs a GPU. The LLM-ASR
   variant must be measured on a GPU before the production model is final.
+
+## Wave 3 follow-ups (decided under delegated discretion, 2026-12-08 late morning)
+
+The wave 3 verifier raised three questions. Decisions:
+
+- **The simulation must use the real topic-tree path (blocker for FE-11).** On Linux the bundled
+  tree was empty, so taste, the scorer and follows ran on a coarse fallback the iPhone never
+  uses. Beta numbers have to come from the path the app actually runs. FE-11 switches the FE-1
+  simulation to the synthetic tree with real node ids, checks that the test double honours the
+  request's taste hints, and fixes G10's measurement on that path, even though feed-level recall
+  looks worse at first (7.5% → 4.7%).
+- **G3 (comfort ≥ 75% for every A1–B1 learner) belongs to FE-11,** the composer, which decides
+  the final order of what each learner sees.
+- **G8 (core words proven per week) belongs to FE-15,** plus a graded review path for pack
+  words: pack words get recognition and recall checks on two separate days, so they can count
+  as proven. The FE-1 simulation feeds FE-13's packs so G8 is measured inside the main run, not
+  only in its own test.
+- **Deploy order:** migrations 0018 (follows) then 0019 (180-day lesson-rejection retention), both
+  additive. Then the follows function (new), feed, ingest, lessons, lesson_starter and llm-proxy.
+  The other proxies only gained an unused import, so they are not redeployed.

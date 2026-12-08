@@ -26,6 +26,10 @@
 // no version yet are queued for the `level_versions` job. The request's news
 // countries, outlets and top domains are counted anonymously (`news_demand`) for
 // the search planner. v1 requests (no "v") are unchanged until FE-20.
+//
+// FE-22: a signed-in caller's stored follows (`user_follows`, the `follows` function)
+// are merged into the request's; the `follows` source is round-robin across them, and
+// followed channels' follower-only items are served to their followers only.
 
 import { bandWindow, mutedTopics, parseFeedRequest, selectCandidates, toFeedItem } from "../_shared/feed_select.ts";
 import type { CandidateRow } from "../_shared/feed_select.ts";
@@ -36,15 +40,19 @@ import { buildResponse, demandTopics, parseFeedRequestV2, planRequest } from "..
 import type { NewsCandidateRow, PoolCandidateRow } from "../_shared/feed_v2_select.ts";
 import { TOPIC_TREE } from "../_shared/topics.ts";
 import type { Config } from "../_shared/config.ts";
+import { fromDbRows, orderFollowRows, withStoredFollows } from "../_shared/follows.ts";
+import type { FollowRow } from "../_shared/follows.ts";
 
 /** The v2 path (FE-7). */
 async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config): Promise<Response> {
   const parsed = parseFeedRequestV2(input, cfg.languages, cfg.feedV2);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
-  const request = parsed.value;
-  const lang = languageConfig(cfg, request.language)!;
+  const lang = languageConfig(cfg, parsed.value.language)!;
   const db: Db = adminClient();
   const userId = await callerUserId(req, db);
+  // FE-22: a signed-in learner's stored follows join the request's own (a follow made on
+  // another device counts at once); a read failure serves the request's follows alone.
+  const request = userId ? withStoredFollows(parsed.value, await storedFollows(db, userId, parsed.value.language), cfg.feedV2) : parsed.value;
   const plan = planRequest(TOPIC_TREE, request, lang, userId, cfg.feedV2, cfg.feed, cfg.stats);
 
   const wantsPool = Object.entries(plan.params.limits).some(([, n]) => (n ?? 0) > 0);
@@ -59,7 +67,7 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   if (news.error) console.error(`news_candidates_v2 failed: ${news.error.message}`); // the page is served without news
 
   const { response, missingVersions } = buildResponse(
-    TOPIC_TREE, request, plan, (pool.data ?? []) as PoolCandidateRow[], news.error ? [] : (news.data ?? []) as NewsCandidateRow[],
+    TOPIC_TREE, request, plan, orderFollowRows((pool.data ?? []) as PoolCandidateRow[]), news.error ? [] : (news.data ?? []) as NewsCandidateRow[],
     lang.lexiconVersion, cfg.feedV2, cfg.stats,
   );
   const sideEffects: PromiseLike<unknown>[] = [];
@@ -78,6 +86,17 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
     if (r.status === "rejected") console.error(`feed v2 side effect failed: ${String(r.reason)}`);
   }
   return json(response, 200, { "cache-control": "private, no-store" });
+}
+
+/** FE-22: the learner's active follows for one target language (none on a read failure). */
+async function storedFollows(db: Db, userId: string, language: string) {
+  const { data, error } = await db.from("user_follows").select("kind, ref, label, created_at, updated_at, removed_at")
+    .eq("user_id", userId).eq("language", language).is("removed_at", null);
+  if (error) {
+    console.error(`user_follows read failed: ${error.message}`);
+    return [];
+  }
+  return fromDbRows((data ?? []) as FollowRow[]);
 }
 
 Deno.serve(async (req) => {

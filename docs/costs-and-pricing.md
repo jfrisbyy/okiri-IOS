@@ -281,8 +281,9 @@ Unit costs of one action, controlled profile [I]:
 - **Spoken journal:** $0.041 as designed (Deepgram live recognition $0.029, bridges $0.003,
   analysis $0.009); about $0.034 with half the recognition on device. Written: $0.012. From
   `docs/speaking-engine-design.md` §1.10.
-- **Pronunciation attempt:** about $0.0011 on Azure (4 seconds each, $1.00 an hour), from
-  `docs/pronunciation-scoring-design.md` §8. It becomes $0 after the on-device phase.
+- **Pronunciation attempt:** no vendor fee. Every language uses Okiri's own MMS-based scorer at the
+  Practice level (owner, 8 December 2026, night; `docs/pronunciation-cadence-mms.md`); the Azure
+  option for French (about $0.0011 an attempt) is dropped. The cost is the speech worker's compute.
 - **Web search:** $0.008, 40% cache hit when controlled.
 
 **Feed media is $0 to Okiri.** Video plays in YouTube's embedded player and YouTube's captions

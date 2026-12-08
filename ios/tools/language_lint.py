@@ -50,6 +50,7 @@ ENGINE_FILES = [
     "Services/VocabularyModel.swift",
     "Services/Comprehensibility.swift",       # FE-6
     "Models/ComprehensionContract.swift",     # FE-6
+    "Services/RankerConfig.swift",            # FE-10
     "Models/LessonLibraryWire.swift",         # wave 2 lesson library
     "Services/LessonLibrary.swift",           # wave 2 lesson library
     "Services/LessonLibraryClient.swift",     # wave 2 lesson library

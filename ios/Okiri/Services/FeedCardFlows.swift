@@ -104,6 +104,8 @@ nonisolated enum FeedMicroLessonFlow {
             return FeedMicroVerdict(isCorrect: true, title: "Almost — check the accents: “\(expected)”.", detail: detail)
         case .closeEnough(let expected):
             return FeedMicroVerdict(isCorrect: true, title: "Close enough. Exactly: “\(expected)”.", detail: detail)
+        case .spokenForm(let expected):
+            return FeedMicroVerdict(isCorrect: true, title: "That's how it's said in speech. Written: “\(expected)”.", detail: detail)
         case .incorrect:
             let right = prompt.answer.trimmingCharacters(in: .whitespacesAndNewlines)
             return FeedMicroVerdict(isCorrect: false,

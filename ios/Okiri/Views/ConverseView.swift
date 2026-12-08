@@ -862,6 +862,8 @@ private struct ConverseCallView: View {
                 // Muted, the reply is only shown; its speaker still plays it on a tap.
                 if !tutorMuted { NaturalVoice.shared.speak(turn.french) }
             case .failure(let failure):
+                // A withheld reply (guardrails): the message leaves the transcript, so it is never sent again.
+                if failure.isSafetyDecline { transcript = TalkSafety.afterDecline(transcript) }
                 turnFailure = failure
             }
         }

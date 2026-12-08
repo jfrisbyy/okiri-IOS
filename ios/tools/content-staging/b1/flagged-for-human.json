@@ -2,51 +2,82 @@
  "flags": [
   {
    "group": 1,
-   "note": "imperative-with-pronouns.6: some learners type the whole 'Vas-y' into the '___-y' gap. The grader could accept it, but that is a FeedProving or grader change, not a content change."
+   "note": "imperative-with-pronouns.6: some learners type the whole 'Vas-y' into the '___-y' gap. The grader could accept it, but that is a FeedProving or grader change, not a content change.",
+   "status": "resolved-in-grader",
+   "resolution": "AnswerGrader grades the whole word typed into a part-word blank as .closeEnough (accepted with the exact form shown), in authored lessons and the feed alike (wave 3, NightDecisionsTests.theWholeWordTypedIntoAPartWordBlankIsCloseEnough)."
   },
   {
    "group": 2,
-   "note": "interrogative-pronouns.3 now accepts colloquial 'Qui' (Qui tu as invité ?), and the rule describes it as relaxed speech. The owner should confirm that the product wants to accept that register in typed answers."
+   "note": "interrogative-pronouns.3 now accepts colloquial 'Qui' (Qui tu as invité ?), and the rule describes it as relaxed speech. The owner should confirm that the product wants to accept that register in typed answers.",
+   "status": "resolved-in-grader",
+   "resolution": "Owner, 8 December 2026, night: colloquial spoken forms are accepted leniently with a note. 'Qui' for 'Qui est-ce que' now grades .spokenForm ('That's how it's said in speech. Written: Qui est-ce que'), whether typed into the blank or matched against the listed alt (GraderLanguageRules.spokenForms; NightDecisionsTests.theColloquialQuestionIsAcceptedWithANote)."
   },
   {
    "group": 2,
-   "note": "demonstrative-pronouns.1: celui-là was dropped from the alts for 'this one'. The rule now states that the exercises use -ci for this and -là for that."
+   "note": "demonstrative-pronouns.1: celui-là was dropped from the alts for 'this one'. The rule now states that the exercises use -ci for this and -là for that.",
+   "status": "open-content",
+   "resolution": "Content policy, not grader-side: confirm -ci for this / -là for that."
   },
   {
    "group": 3,
-   "note": "Engine: Say-it grading for si-clauses-present.2 should accept je t'accompagnerai as well as je t'accompagne (the English 'I'll' fits both)."
+   "note": "Engine: Say-it grading for si-clauses-present.2 should accept je t'accompagnerai as well as je t'accompagne (the English 'I'll' fits both).",
+   "status": "moot",
+   "resolution": "Say it is unscored practice (since wave 1), so there is no Say-it grade to widen. Revisit if Say it is ever scored."
   },
   {
    "group": 3,
-   "note": "Engine: think about a near-miss hint when the learner types 'avais' for the blank 'n'avais' (plus-que-parfait.7)."
+   "note": "Engine: think about a near-miss hint when the learner types 'avais' for the blank 'n'avais' (plus-que-parfait.7).",
+   "status": "partly-resolved",
+   "resolution": "Grader-side: 'avais' for the blank 'n'avais' stays wrong (it would read 'je avais'); 'j'avais jamais vu' for 'je n'avais jamais vu' is accepted as a spoken form. Still open: a near-miss hint ('don't forget ne') needs a verdict that carries a hint and a line in the lesson's feedback."
   },
   {
    "group": 5,
-   "note": "The grader's exact-match behaviour is unknown. For negation-beyond-pas.9 I added the comma variant 'ni thé, ni café' to alts, but other punctuation or spacing variants depend on the grader."
+   "note": "The grader's exact-match behaviour is unknown. For negation-beyond-pas.9 I added the comma variant 'ni thé, ni café' to alts, but other punctuation or spacing variants depend on the grader.",
+   "status": "resolved-in-grader",
+   "resolution": "The grader ignores commas between the parts of an answer ('ni thé, ni café' = 'ni thé ni café'), so the comma alt is no longer needed; spacing, apostrophe and hyphen variants were already typing tolerance (NightDecisionsTests.aCommaBetweenThePartsIsNotADifferentAnswer)."
   },
   {
    "group": 5,
-   "note": "pronominal-verbs-uses.9: 'te rappelles' is a policy choice. It is common in speech but excluded from alts, and the note explains why."
+   "note": "pronominal-verbs-uses.9: 'te rappelles' is a policy choice. It is common in speech but excluded from alts, and the note explains why.",
+   "status": "open-content",
+   "resolution": "Under the owner's colloquial rule ('accept leniently with a note') 'te rappelles' could be accepted as a spoken form, but it is an item-specific verb choice, not a rule the grader can derive: it needs a content field for listed spoken alternatives (proposed: 'spoken' next to 'alts', graded .spokenForm)."
   },
   {
    "group": 6,
-   "note": "Engine: AnswerGrader folds accents into .closeAccents, so a/à, ou/où and la/là in written-homophones (.1, .2, .3, .4, .13) can be passed with the wrong homophone. A per-concept or per-item strict-accent mode is needed; schema v2 has no field to mark this."
+   "note": "Engine: AnswerGrader folds accents into .closeAccents, so a/à, ou/où and la/là in written-homophones (.1, .2, .3, .4, .13) can be passed with the wrong homophone. A per-concept or per-item strict-accent mode is needed; schema v2 has no field to mark this.",
+   "status": "resolved-in-grader",
+   "resolution": "Owner, 8 December 2026, night: a/à, ou/où and la/là are wrong when swapped, never accent-folded, in every format and for every item (GraderLanguageRules.strictHomophones; NightDecisionsTests.swappedHomophonesAreWrongInEveryFormat). No per-item schema field is needed."
   },
   {
    "group": 6,
-   "note": "Engine/format: pronunciation concepts (liaison-rules, intonation) and spelling concepts (written-homophones) are only partly tested by the recognition and typed-recall formats. This is a design decision for D8 (phoneme or prosody scoring)."
+   "note": "Engine/format: pronunciation concepts (liaison-rules, intonation) and spelling concepts (written-homophones) are only partly tested by the recognition and typed-recall formats. This is a design decision for D8 (phoneme or prosody scoring).",
+   "status": "open-design",
+   "resolution": "D8: pronunciation and spelling concepts are only partly tested by recognition and typed recall. Pronunciation scoring is MMS Practice-level and never counts toward level-up (owner, 8 December 2026, night)."
   },
   {
    "group": 7,
-   "note": "alphabet-and-spelling-aloud.4/.5: the bare letters 'y' and 'w' are no longer accepted, although 'Yves commence par un y' is valid written French. This is deliberate: the item tests the spoken letter name. Someone should confirm the grading policy."
+   "note": "alphabet-and-spelling-aloud.4/.5: the bare letters 'y' and 'w' are no longer accepted, although 'Yves commence par un y' is valid written French. This is deliberate: the item tests the spoken letter name. Someone should confirm the grading policy.",
+   "status": "open-content",
+   "resolution": "Grading policy for spelling-aloud items: confirm the bare letters stay unaccepted."
   },
   {
    "group": 9,
-   "note": "false-friends.5: I added 'participons' to alts. 'allons' ('nous allons à une réunion') is also loosely possible for 'attending' but is not accepted. Owner may want to decide."
+   "note": "false-friends.5: I added 'participons' to alts. 'allons' ('nous allons à une réunion') is also loosely possible for 'attending' but is not accepted. Owner may want to decide.",
+   "status": "open-content",
+   "resolution": "Content policy: whether 'allons' is accepted for 'attending'."
   },
   {
    "group": 9,
-   "note": "bringing-taking-verbs: the course now explicitly treats amener/ramener for things as casual and does not accept them in grading. This is a pedagogical policy choice the owner may want to confirm."
+   "note": "bringing-taking-verbs: the course now explicitly treats amener/ramener for things as casual and does not accept them in grading. This is a pedagogical policy choice the owner may want to confirm.",
+   "status": "open-content",
+   "resolution": "Under the owner's colloquial rule, casual amener/ramener for things could be accepted leniently with a note; like pronominal-verbs-uses.9 it needs the proposed 'spoken' content field."
   }
- ]
+ ],
+ "statusKey": {
+  "resolved-in-grader": "fixed in AnswerGrader (wave 3, 8 December 2026 night decisions)",
+  "partly-resolved": "the grader part is done; the rest is listed",
+  "moot": "nothing to change",
+  "open-content": "a content or policy call, not grader-side",
+  "open-design": "a design decision outside the grader"
+ }
 }

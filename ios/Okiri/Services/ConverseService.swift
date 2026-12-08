@@ -59,10 +59,16 @@ nonisolated enum TalkModelClient {
     /// The chat model is reached through the `llm-proxy` function (the key lives on the server).
     static var hasKey: Bool { ProxyClient.isAvailable }
 
-    static func complete(messages: [[String: String]], temperature: Double, timeout: TimeInterval) async -> Result<String, TalkServiceFailure> {
+    /// `guard` names the surface (Kiri = `.coach`, a Talk/Text scene = `.inCharacter`):
+    /// the proxy then applies the guardrails and answers with a `safety` verdict
+    /// (`SafetyGuard.swift`). Nil for every other use of the chat model.
+    static func complete(messages: [[String: String]], temperature: Double, timeout: TimeInterval,
+                         guard mode: SpeakCallMode? = nil) async -> Result<String, TalkServiceFailure> {
         guard hasKey else { return .failure(.noKey) }
         // Signed out reads as "no key": the learner has no session to call the proxy with.
-        guard let request = await ProxyClient.chat(messages: messages, temperature: temperature, timeout: timeout) else {
+        let guardValue = mode.flatMap { TalkSafety.guardValue(for: $0) }
+        guard let request = await ProxyClient.chat(messages: messages, temperature: temperature, timeout: timeout,
+                                                   guard: guardValue) else {
             return .failure(.noKey)
         }
 
@@ -76,8 +82,19 @@ nonisolated enum TalkModelClient {
         if let http = response as? HTTPURLResponse, let failure = TalkServiceFailure.classify(statusCode: http.statusCode) {
             return .failure(failure)
         }
-        guard let decoded = try? JSONDecoder().decode(ChatCompletionResponse.self, from: data),
-              let content = decoded.choices.first?.message.content,
+        return interpret(data)
+    }
+
+    /// The reply in a proxy answer: the guardrails' verdict first (a withheld reply
+    /// is a `.safetyDeclined` failure, never an empty "bad response"), then the text.
+    static func interpret(_ data: Data, resources: @autoclosure () -> CrisisResources = .current) -> Result<String, TalkServiceFailure> {
+        guard let decoded = try? JSONDecoder().decode(ChatCompletionResponse.self, from: data) else {
+            return .failure(.badResponse)
+        }
+        if let safety = decoded.safety, let notice = SafetyNotice.from(safety, resources: resources()) {
+            return .failure(.safetyDeclined(notice))
+        }
+        guard let content = decoded.choices.first?.message.content,
               !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             return .failure(.badResponse)
         }
@@ -88,6 +105,8 @@ nonisolated enum TalkModelClient {
         struct Choice: Decodable { let message: Message }
         struct Message: Decodable { let content: String? }
         let choices: [Choice]
+        /// Present on a guarded request only.
+        let safety: SafetyVerdict?
     }
 }
 
@@ -126,7 +145,8 @@ nonisolated enum ConverseService {
             messages.append(["role": turn.role == .tutor ? "assistant" : "user", "content": turn.french])
         }
 
-        let result = await TalkModelClient.complete(messages: messages, temperature: Tuning.converseReplyTemperature, timeout: Tuning.converseReplyTimeout)
+        let result = await TalkModelClient.complete(messages: messages, temperature: Tuning.converseReplyTemperature,
+                                                    timeout: Tuning.converseReplyTimeout, guard: .inCharacter)
         switch result {
         case .failure(let failure):
             return .failure(failure)
@@ -146,7 +166,8 @@ nonisolated enum ConverseService {
         Reply ONLY with minified JSON: {"french":"the suggested reply","english":"its translation","correction":""}
         """
         let result = await TalkModelClient.complete(messages: [["role": "system", "content": system]],
-                                                    temperature: Tuning.converseHintTemperature, timeout: Tuning.converseHintTimeout)
+                                                    temperature: Tuning.converseHintTemperature, timeout: Tuning.converseHintTimeout,
+                                                    guard: .inCharacter)
         switch result {
         case .failure(let failure):
             return .failure(failure)

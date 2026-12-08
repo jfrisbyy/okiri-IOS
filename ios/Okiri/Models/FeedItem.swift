@@ -196,9 +196,14 @@ nonisolated struct FeedSource: Codable, Hashable, Sendable {
     let platform: FeedPlatform
     /// The original (a YouTube watch URL or the article URL), when there is one.
     let url: String?
+    /// FE-8: what spacing and "not interested" group the card under when it is not
+    /// its `creator`. An Okiri summary's creator is always "Okiri" (it is never
+    /// attributed to the outlet), so its outlet ("outlet:<id>") keys it instead:
+    /// turning one outlet down never mutes every summary.
+    var groupKey: String? = nil
 
-    /// Lower-cased, trimmed creator used for spacing and "not interested".
-    var creatorKey: String { FeedSource.key(for: creator) }
+    /// Lower-cased, trimmed creator (or `groupKey`) used for spacing and "not interested".
+    var creatorKey: String { FeedSource.key(for: groupKey ?? creator) }
 
     static func key(for creator: String) -> String {
         creator.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
@@ -544,6 +549,31 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     /// Set when the card is there to prove a concept under the mastery rule (D6):
     /// the ranker prefers it among the learning cards that are due.
     var proving: FeedProvingTag? = nil
+
+    // FE-8 (FeedItem v2): what a pool item carries (build plan §2.3, Appendix A).
+    // All optional, so direct-YouTube, curated and cached v1 cards still work.
+    /// ≤ 3 topic-tree nodes, weights summing to 1 (empty off the pool).
+    var topics: [FeedTopicWeight] = []
+    /// The lexical profile of the played window, Short or summary (lemma ids and bands, never ranks).
+    var lex: FeedLexProfile? = nil
+    /// Smoothed engagement rates for the learner's band (aggregates across learners).
+    var priors: FeedItemPriors? = nil
+    /// Which server source nominated the card, its score and propensity.
+    var origin: FeedOrigin? = nil
+    /// `level` is an estimate (shown as "≈").
+    var levelIsEstimate: Bool = false
+    /// The band this item is a first-session starter for.
+    var starterBand: CEFRLevel? = nil
+    /// The card touches a sensitive topic node.
+    var sensitive: Bool = false
+    /// The YouTube channel id (a channel follow handle).
+    var channelId: String? = nil
+    /// Made for learners (clear speech, captions).
+    var learnerFriendly: Bool = false
+    /// An Okiri summary's structured credit (outlet, original, image); nil otherwise.
+    var newsCredit: FeedNewsCredit? = nil
+    /// Tagged music by the topic tree (YouTube's music category also reads as `topic == .music`).
+    var isMusicTagged: Bool = false
 
     /// The time window the card plays: a clip's window, a Short's whole length.
     var playWindow: ClipWindow? {

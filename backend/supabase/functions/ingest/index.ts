@@ -5,7 +5,8 @@
 //   1. trending charts per category in FR (videos.list chart=mostPopular, 1 unit
 //      per page; items arrive with full details);
 //   2. approved channels' uploads, longest-unpolled first (playlistItems.list,
-//      1 unit per 50 uploads);
+//      1 unit per 50 uploads), then channels learners follow outside the approved
+//      pool (FE-22: their uploads are for their followers until approved);
 //   3. due query-bank searches (search.list, 100 units, safeSearch strict,
 //      relevanceLanguage fr, regionCode FR);
 //   4. details for every new id (videos.list, 1 unit per 50) — ids the pool or
@@ -133,7 +134,18 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
       .order("last_polled_at", { ascending: true, nullsFirst: true })
       .limit(cfg.ingest.maxChannelsPerRun);
     if (chErr) throw new Error(`channels read failed: ${chErr.message}`);
-    for (const ch of channels ?? []) {
+    // FE-22: channels learners follow outside the approved pool are polled the same way;
+    // their uploads go through every admission rule and are served to their followers only
+    // until the owner approves the channel (`videos.visibility`, migration 0018).
+    const { data: followed, error: fErr } = await db
+      .from("followed_channels")
+      .select("id, uploads_playlist_id, last_polled_at, newest_upload_at")
+      .eq("language", lang.code)
+      .or(`last_polled_at.is.null,last_polled_at.lt."${pollBefore}"`)
+      .order("last_polled_at", { ascending: true, nullsFirst: true })
+      .limit(cfg.follows.maxFollowedChannelsPerRun);
+    if (fErr) console.error(`followed channels read failed: ${fErr.message}`); // approved channels are still polled
+    for (const ch of [...(channels ?? []), ...(fErr ? [] : followed ?? [])]) {
       if (stopped || timeLeft() <= 0) break;
       if (!budget.canSpend(cfg.quota.listCost + detailReserve())) break;
       const playlist = ch.uploads_playlist_id ?? uploadsPlaylistFor(ch.id);

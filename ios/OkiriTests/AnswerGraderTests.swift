@@ -78,10 +78,11 @@ struct AnswerGraderTests {
             Case(typed: "Élève", expected: "élève", gap: pupil, kind: .translation, verdict: .correct, note: "capital with accent"),
             Case(typed: "un eleve", expected: "élève", gap: pupil, kind: .translation, verdict: .closeAccents(expected: "élève"), note: "article plus accent slip"),
             Case(typed: "élèves", expected: "élève", gap: pupil, kind: .translation, verdict: .incorrect, note: "plural is wrong"),
-            Case(typed: "ou", expected: "où", gap: where_, kind: .translation, verdict: .closeAccents(expected: "où"), note: "où without its accent"),
+            Case(typed: "ou", expected: "où", gap: where_, kind: .translation, verdict: .incorrect, note: "ou is another word than où (owner, 8 Dec night: no accent folding for a/à, ou/où, la/là)"),
             Case(typed: "oú", expected: "où", gap: where_, kind: .translation, verdict: .closeAccents(expected: "où"), note: "wrong accent"),
             // whitespace and French punctuation
-            Case(typed: "a cote de", expected: "à côté de", gap: beside, kind: .translation, verdict: .closeAccents(expected: "à côté de"), note: "phrase without accents"),
+            Case(typed: "a cote de", expected: "à côté de", gap: beside, kind: .translation, verdict: .incorrect, note: "a for à is a swapped homophone, not an accent slip"),
+            Case(typed: "à cote de", expected: "à côté de", gap: beside, kind: .translation, verdict: .closeAccents(expected: "à côté de"), note: "accents dropped elsewhere in the phrase"),
             Case(typed: "à  côté   de", expected: "à côté de", gap: beside, kind: .translation, verdict: .correct, note: "collapsed whitespace"),
             Case(typed: "à côté de !", expected: "à côté de", gap: beside, kind: .translation, verdict: .correct, note: "space before bang"),
             Case(typed: "à côté de\u{202F}!", expected: "à côté de", gap: beside, kind: .translation, verdict: .correct, note: "thin space before bang"),
@@ -183,11 +184,12 @@ struct AnswerGraderTests {
     /// An accent-stripped spelling in the content's `alts` is an accent slip, not a
     /// second correct spelling: it grades `.closeAccents` (a `.hard` success that
     /// says "check the accents") and is never advertised under "Also accepted",
-    /// where it would present "ou" as a spelling of "où".
+    /// where it would present "ou" as a spelling of "où". A swapped strict homophone
+    /// ("ou" for "où") is not even a slip: it is another word, and wrong (owner,
+    /// 8 December 2026, night).
     @Test func accentStrippedAlternativesAreAccentSlipsNotSpellings() {
         let where_ = gap("où", en: "where", alts: ["ou"], category: .grammar)
-        #expect(AnswerGrader.grade(typed: "ou", against: where_, expected: "où", kind: .translation)
-                == .closeAccents(expected: "où"))
+        #expect(AnswerGrader.grade(typed: "ou", against: where_, expected: "où", kind: .translation) == .incorrect)
         #expect(AnswerGrader.acceptedForms(for: where_, expected: "où", kind: .translation).map { $0.normalized } == ["où"])
 
         let mother = gap("mère", en: "mother", alts: ["mere"])
@@ -291,9 +293,10 @@ struct AnswerGraderTests {
         #expect(AnswerGrader.grade(typed: "aujourd hui", against: today, expected: "aujourd'hui", kind: .translation) == .correct)
         #expect(AnswerGrader.displayAlternatives(for: today, expected: "aujourd'hui", kind: .translation).isEmpty)
 
-        // A hyphen dropped (with or without the accent) is the same spelling typed loosely.
+        // A hyphen dropped is the same spelling typed loosely; "la" for "là" is a swapped homophone.
         let overThere = gap("là-bas", en: "over there", alts: ["là bas", "la bas"])
         #expect(AnswerGrader.grade(typed: "là bas", against: overThere, expected: "là-bas", kind: .translation) == .correct)
+        #expect(AnswerGrader.grade(typed: "la bas", against: overThere, expected: "là-bas", kind: .translation) == .incorrect)
         #expect(AnswerGrader.displayAlternatives(for: overThere, expected: "là-bas", kind: .translation).isEmpty)
 
         // A trailing comma in a filler's alt is punctuation, not a spelling.

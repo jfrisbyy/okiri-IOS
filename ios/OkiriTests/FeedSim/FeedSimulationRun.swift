@@ -57,6 +57,8 @@ struct SimCardRecord: Sendable {
     var zone: FeedSlotZone? = nil
     /// FE-12: a comprehension check (the sim's synthetic check source).
     var isComprehensionCheck: Bool = false
+    /// FE-22: the card came from something the learner followed when it was shown.
+    var followed: Bool = false
 
     var isContent: Bool { kind.isContent }
     /// Learning cards (FE-12 counts Talk and Text scenes, as the engine does).
@@ -81,6 +83,10 @@ struct SimSessionRecord: Sendable {
     var flowWindows: [FeedFlowWindow] = []
     var flowSuccess: Double? = nil
     var easeTriggers: Int = 0
+    /// FE-22: the learner followed something when the session began, and how many followed
+    /// cards the engine could serve then (`FeedModel.followSupply`).
+    var followsAtStart = false
+    var followItemsAtStart = 0
 
     var content: [SimCardRecord] { cards.filter { $0.isContent } }
     /// Cards that count toward the shares: everything but Today.
@@ -115,6 +121,8 @@ final class FeedSimulation {
     private(set) var learnedWordsByDay: [Int] = []
     /// Runs after the placement, before day 0 (gate set-ups).
     var prepare: ((AppStore, SyntheticViewer) -> Void)? = nil
+    /// FE-10: runs on each session's `FeedModel` before it loads (tuning sweeps: e.g. a `RankerConfig`).
+    var configureModel: ((FeedModel) -> Void)? = nil
 
     init(archetype: SimArchetype, catalogue: SyntheticCatalogue, config: SimRunConfig) {
         self.config = config
@@ -183,7 +191,8 @@ final class FeedSimulation {
         for (domain, topic) in SimTopicTree.domainTopics.enumerated() { affinity[domain] = taste.affinity(for: topic) }
         return SimRequestContext(day: time.timeIntervalSince(dayZero) / 86_400, level: store.learnerLevel,
                                  stretch: taste.stretch, domainAffinity: affinity,
-                                 seen: Set(taste.recentlySeen), followedCreators: [])
+                                 seen: Set(taste.recentlySeen),
+                                 followedCreators: SimFollows.followedCreators(store: store, language: config.language.code))
     }
 
     private static func millis(_ d: Duration) -> Double {
@@ -196,6 +205,7 @@ final class FeedSimulation {
         // FE-12: comprehension checks from a synthetic source (ids and tokens only),
         // where the language offers concept cards.
         if offersConcepts { model.comprehensionChecks = SimChecks.source }
+        configureModel?(model)
         let fetchesBefore = source.fetchCount
         let level = store.learnerLevel
         var t = start
@@ -207,6 +217,9 @@ final class FeedSimulation {
         let began = clock.now
         await model.load(now: t)
         composeMillis.append(Self.millis(clock.now - began))
+        // FE-22: the follows and the followed cards the engine could serve as the session began.
+        let followsAtStart = !model.followList.isEmpty
+        let followSupplyAtStart = model.followSupply()
 
         var position = 0
         while position < model.items.count && cards.count < config.cardsPerSession {
@@ -228,10 +241,14 @@ final class FeedSimulation {
             if model.items.count != before { composeMillis.append(Self.millis(clock.now - started)) }
         }
         model.flushWatchCredit(now: t)
-        sessions.append(SimSessionRecord(day: day, index: index, engineLevel: level, cards: cards,
-                                         composeMillis: composeMillis, fetches: source.fetchCount - fetchesBefore,
-                                         flowWindows: model.flowWindows, flowSuccess: model.flowState.sessionSuccessRate,
-                                         easeTriggers: model.flowState.easeTriggers))
+        followFavourites(model: model, cards: cards, at: t)   // FE-22: the heavy follower's follows
+        var session = SimSessionRecord(day: day, index: index, engineLevel: level, cards: cards,
+                                       composeMillis: composeMillis, fetches: source.fetchCount - fetchesBefore,
+                                       flowWindows: model.flowWindows, flowSuccess: model.flowState.sessionSuccessRate,
+                                       easeTriggers: model.flowState.easeTriggers)
+        session.followsAtStart = followsAtStart
+        session.followItemsAtStart = followSupplyAtStart
+        sessions.append(session)
     }
 
     /// A content card: the viewer reacts from its truth; the runner reports what
@@ -257,14 +274,50 @@ final class FeedSimulation {
         if reaction.liked { model.toggleLike(item) }
         if reaction.saved { model.toggleSave(item, now: t) }
         let watched: Double? = item.kind.isVideo ? reaction.fraction * play : nil
+        let followedWhenShown = model.followList.follows(item, tree: model.tasteTree)   // FE-22
         model.cardDidDisappear(item, watchedSeconds: watched, now: exit)
         if reaction.notInterested { model.notInterested(item) }
+        followNewIntents(model: model, after: item, truthCreator: truth.creator, at: exit)
         t = exit.addingTimeInterval(0.5)
         return SimCardRecord(day: day, session: session, position: position, kind: item.kind, feedId: item.id,
                              node: truth.node, creator: truth.creator, reaction: reaction, playSeconds: play,
                              origin: source.origin(of: item.id), proving: false, answered: false, correct: false,
                              evidence: [], why: item.why,
-                             zone: FeedLevelZoneEstimator(level: store.learnerLevel).zone(for: item))
+                             zone: model.flowZone(for: item), followed: followedWhenShown)
+    }
+
+    /// FE-22: a follow intent the viewer just formed (a creator completed twice with high
+    /// true taste) becomes a follow, as a tap on Follow on that creator's card would.
+    private func followNewIntents(model: FeedModel, after item: FeedItem, truthCreator: Int, at t: Date) {
+        let followed = Set(SimFollows.followedCreators(store: store, language: config.language.code))
+        for creator in viewer.followIntents where !followed.contains(creator) {
+            let handle = FeedFollowHandle(kind: .channel, ref: SimFollows.channelId(creator: creator),
+                                          label: catalogue.creators[creator].name)
+            model.follow(handle, on: creator == truthCreator ? item : nil, surface: .ask, now: t)
+        }
+    }
+
+    /// FE-22: the heavy follower (archetype 9, "5 follows by day 2") taps Follow, after a
+    /// session, on the creators of the items it completed there that it truly likes most
+    /// (the "More like this? · Follow" moment FE-23 will ask at), until it follows
+    /// `spec.followIntents`. Other archetypes follow only their two-completion intents.
+    private func followFavourites(model: FeedModel, cards: [SimCardRecord], at t: Date) {
+        let want = viewer.spec.followIntents
+        guard want > SimBehaviour.defaultFollowIntentCap else { return }
+        var followed = Set(SimFollows.followedCreators(store: store, language: config.language.code))
+        guard followed.count < want else { return }
+        var best: [Int: Double] = [:]
+        for card in cards where card.isContent && card.reaction?.completed == true {
+            guard let creator = card.creator, !followed.contains(creator),
+                  let truth = source.truthItem(for: card.feedId) else { continue }
+            best[creator] = max(best[creator] ?? -.infinity, viewer.taste(truth))
+        }
+        let ranked = best.filter { $0.value > 0 }.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }
+        for (creator, _) in ranked.prefix(SimFollows.followsPerSession) where followed.count < want {
+            let handle = FeedFollowHandle(kind: .channel, ref: SimFollows.channelId(creator: creator),
+                                          label: catalogue.creators[creator].name)
+            if model.follow(handle, surface: .ask, now: t) == .followed { followed.insert(creator) }
+        }
     }
 
     /// A learning, Today or progress card: answered (or scrolled past) as the
@@ -437,9 +490,15 @@ struct SimMetrics: Sendable {
     /// Content cards per zone (the stub estimate; most v1 videos have none).
     let zoneShares: [String: Double]
 
-    // Follows and tailoring (no engine support yet: FE-22, FE-23)
+    // Follows (FE-22) and tailoring (no engine support yet: FE-23)
     let followIntents: Int
+    /// Follows made through the engine.
+    let follows: Int
+    /// Share of content from follows over the sessions that began with follows and at least
+    /// `SimFollows.needed` followed cards the engine could serve (the gate's "whenever unseen
+    /// follow items exist": enough of them to fill the share over the session).
     let followShare: Double?
+    let followSessions: Int
     let asksShown: Int
     let asksInFirst6Cards: Int
     let profileCompletenessDay7: Double?
@@ -637,10 +696,14 @@ struct SimMetrics: Sendable {
         for card in content { zoneCounts[card.zone?.rawValue ?? "unknown", default: 0] += 1 }
         zoneShares = zoneCounts.mapValues { Double($0) / Double(max(1, content.count)) }
 
-        // Follows and tailoring: the engine has no follow list and no asks yet.
+        // Follows (FE-22): intents become follows; the share is measured where follow items exist.
         followIntents = sim.viewer.followIntents.count
-        let followedOrigin = content.filter { $0.origin == .follows }.count
-        followShare = sim.config.mode == .v2Quotas && !content.isEmpty ? Double(followedOrigin) / Double(content.count) : nil
+        follows = SimFollows.followedCreators(store: sim.store, language: sim.config.language.code).count
+        let qualifying = sessions.filter { $0.followsAtStart && $0.followItemsAtStart >= SimFollows.needed(cards: sim.config.cardsPerSession) }
+        let followContent = qualifying.flatMap(\.content)
+        followSessions = qualifying.count
+        followShare = sim.config.mode == .v2Quotas && !followContent.isEmpty
+            ? Double(followContent.filter(\.followed).count) / Double(followContent.count) : nil
         asksShown = 0
         asksInFirst6Cards = 0
         profileCompletenessDay7 = nil

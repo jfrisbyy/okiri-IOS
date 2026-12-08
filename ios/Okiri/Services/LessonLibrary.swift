@@ -251,12 +251,17 @@ nonisolated enum LenientGrading {
         guard !t.isEmpty else { return false }
         let answerKey = AnswerGrader.spellingKey(prompt.answer)
         guard !answerKey.isEmpty, AnswerGrader.spellingKey(typed).contains(answerKey) else { return false }
-        for form in prompt.closeEnough where AnswerGrader.fold(AnswerGrader.normalize(form)) == t {
+        // A swapped strict homophone ("ou" for "où") is another word, never close enough (wave 3).
+        let rules = GraderLanguageRules.authoredContent
+        let typedNorm = AnswerGrader.normalize(typed)
+        for form in prompt.closeEnough where AnswerGrader.fold(AnswerGrader.normalize(form)) == t
+            && !rules.swapsHomophone(AnswerGrader.normalize(form), typedNorm) {
             return true
         }
         if prompt.kind == .fillBlank, let word = wordAroundBlank(prompt.prompt) {
             let filled = word.replacingOccurrences(of: AnswerGrader.blankToken, with: prompt.answer)
-            if AnswerGrader.fold(AnswerGrader.normalize(filled)) == t { return true }
+            if AnswerGrader.fold(AnswerGrader.normalize(filled)) == t,
+               !rules.swapsHomophone(AnswerGrader.normalize(filled), typedNorm) { return true }
         }
         return false
     }

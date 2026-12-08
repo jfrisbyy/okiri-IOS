@@ -70,9 +70,20 @@ nonisolated enum ProxyClient {
 
     /// A chat-completion request (the `llm-proxy` function). The proxy accepts only
     /// allow-listed models; the reply is `{"choices":[{"message":{"content":…}}]}`.
-    static func chat(messages: [[String: String]], temperature: Double, timeout: TimeInterval) async -> URLRequest? {
-        let payload: [String: Any] = ["model": Tuning.proxyChatModel, "messages": messages, "temperature": temperature]
-        return await post(Tuning.proxyLLMFunction, json: payload, timeout: timeout)
+    /// `guard` (wave 3 guardrails) names the surface — "coach" (Kiri) or "inCharacter"
+    /// (a scene character) — so the proxy applies the safety section and moderation.
+    static func chat(messages: [[String: String]], temperature: Double, timeout: TimeInterval,
+                     guard guardValue: String? = nil) async -> URLRequest? {
+        await post(Tuning.proxyLLMFunction, json: chatPayload(messages: messages, temperature: temperature, guard: guardValue),
+                   timeout: timeout)
+    }
+
+    /// The `llm-proxy` body: the allow-listed model, the messages, the temperature and, when
+    /// set, the guard.
+    static func chatPayload(messages: [[String: String]], temperature: Double, guard guardValue: String?) -> [String: Any] {
+        var payload: [String: Any] = ["model": Tuning.proxyChatModel, "messages": messages, "temperature": temperature]
+        if let guardValue { payload["guard"] = guardValue }
+        return payload
     }
 
     /// A `{system, user}` chat request.

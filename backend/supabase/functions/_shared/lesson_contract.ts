@@ -25,6 +25,7 @@
 import type { CefrBand } from "./config.ts";
 import { CEFR_BANDS, CONFIG } from "./config.ts";
 import { isLanguageCode } from "./feed_v2_contract.ts";
+import { isTrackBand, parseCorePackId } from "./core_packs.ts";
 
 export const LESSON_CONTRACT_VERSION = 1;
 
@@ -153,6 +154,8 @@ export interface LibraryItem {
   status: ItemStatus;
   promptVersion: number;
   createdAt: string;
+  /** FE-13: the core-track pack this word pack was made for (`core:<language>:<lemma ids>`); absent otherwise. */
+  packId?: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -171,6 +174,8 @@ export interface LessonNeed {
   targets: string[];
   theme: string | null;
   source: NeedSource | null;
+  /** FE-13: a core-track word pack (`core_packs.ts`); the server resolves its words from the id. */
+  packId?: string | null;
 }
 
 export interface LearnerContext {
@@ -209,7 +214,18 @@ export interface OutcomeRequest {
   outcome: ItemOutcome;
 }
 
-export type ParsedRequest = { ok: true; value: GetRequest | OutcomeRequest } | { ok: false; error: string };
+/** FE-13: one page of the core-words track for a frequency band (`core_packs.ts`). */
+export interface TrackRequest {
+  op: "track";
+  language: string;
+  /** Frequency band 1…8 (the device's core band). */
+  band: number;
+  /** First pack ordinal wanted (0 = the band's start). */
+  after: number;
+  limit: number;
+}
+
+export type ParsedRequest = { ok: true; value: GetRequest | OutcomeRequest | TrackRequest } | { ok: false; error: string };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SLUG = /^[a-z0-9][a-z0-9_-]*$/;
@@ -288,18 +304,42 @@ export function parseNeed(raw: unknown, isTarget: (code: string) => boolean, isN
       return { ok: false, error: "need.source.kind must be clip or article" };
     }
   }
+  // FE-13: a core-track word pack names its lemmas in its id; its words come from the server's lexicon.
+  let packId: string | null = null;
+  if (n.packId !== undefined && n.packId !== null) {
+    const pack = parseCorePackId(n.packId);
+    if (!pack || pack.language !== n.language) return { ok: false, error: "need.packId is not a core pack of need.language" };
+    if (n.type !== "word_pack" || conceptId !== null || theme !== null || source !== null) {
+      return { ok: false, error: "a core pack is a word pack with no concept, theme or source" };
+    }
+    packId = n.packId as string;
+  }
   const type = n.type;
   if (type === "comprehension_check" && source === null) return { ok: false, error: "a comprehension check needs a source" };
   if (type !== "comprehension_check" && source !== null) return { ok: false, error: "only a comprehension check takes a source" };
   if ((type === "micro_lesson" || type === "lesson_set") && conceptId === null) return { ok: false, error: "a lesson needs a conceptId" };
-  if ((type === "word_pack" || type === "phrase_pack") && normalizedTargets.length === 0 && conceptId === null) {
+  if ((type === "word_pack" || type === "phrase_pack") && normalizedTargets.length === 0 && conceptId === null && packId === null) {
     return { ok: false, error: "a pack needs targets or a conceptId" };
   }
   if (type === "scenario_pack" && theme === null) return { ok: false, error: "a scenario pack needs a theme" };
   return {
     ok: true,
-    value: { type, language: n.language, nativeLanguage: n.nativeLanguage, level: n.level, conceptId, targets: normalizedTargets, theme, source },
+    value: packId === null
+      ? { type, language: n.language, nativeLanguage: n.nativeLanguage, level: n.level, conceptId, targets: normalizedTargets, theme, source }
+      : { type, language: n.language, nativeLanguage: n.nativeLanguage, level: n.level, conceptId, targets: [], theme, source, packId },
   };
+}
+
+/** FE-13: a track request (`op: "track"`): a target language, a track band, a start ordinal and a page size. */
+export function parseTrack(b: Record<string, unknown>, isTarget: (code: string) => boolean): { ok: true; value: TrackRequest } | { ok: false; error: string } {
+  const cfg = CONFIG.corePacks;
+  if (typeof b.language !== "string" || !isLanguageCode(b.language) || !isTarget(b.language)) return { ok: false, error: "language is not a target language" };
+  if (!isTrackBand(b.band)) return { ok: false, error: `band must be an integer ${cfg.bands[0]}…${cfg.bands[1]}` };
+  const after = b.after === undefined || b.after === null ? 0 : b.after;
+  if (typeof after !== "number" || !Number.isInteger(after) || after < 0 || after >= cfg.maxOrdinal) return { ok: false, error: "after must be a pack ordinal" };
+  const limit = b.limit === undefined || b.limit === null ? cfg.pageSize : b.limit;
+  if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > cfg.maxPageSize) return { ok: false, error: `limit must be 1…${cfg.maxPageSize}` };
+  return { ok: true, value: { op: "track", language: b.language, band: b.band, after, limit } };
 }
 
 export function parseLearner(raw: unknown): { ok: true; value: LearnerContext } | { ok: false; error: string } {
@@ -350,7 +390,8 @@ export function parseRequest(raw: unknown, isTarget: (code: string) => boolean, 
     if (!o.ok) return o;
     return { ok: true, value: { op: "outcome", itemId: b.itemId.toLowerCase(), outcome: o.value } };
   }
-  if (b.op !== "get") return { ok: false, error: "op must be get or outcome" };
+  if (b.op === "track") return parseTrack(b, isTarget);
+  if (b.op !== "get") return { ok: false, error: "op must be get, outcome or track" };
   if (!isUuid(b.requestId)) return { ok: false, error: "requestId must be a uuid" };
   const entitlement = b.entitlement === "guest" || b.entitlement === "free" || b.entitlement === "paid" ? b.entitlement : null;
   const need = parseNeed(b.need, isTarget, isNative);

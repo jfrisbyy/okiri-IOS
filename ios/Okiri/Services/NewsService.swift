@@ -42,6 +42,23 @@ nonisolated struct NewsArticle: Identifiable, Hashable {
     /// rather than the whole piece — live articles always are, curated ones
     /// never are. The reader says so and offers the source (E26).
     var isExcerpt: Bool = false
+    /// FE-8: set when the text is an Okiri summary (a v2 pool item or a rewrite):
+    /// the outlet the facts come from. The credit then reads "Okiri summary · <outlet>
+    /// · <date>", never the outlet alone (the text is Okiri's, not the outlet's).
+    var okiriSummaryOutlet: String? = nil
+    /// FE-8: the lead image's credit ("Image: <outlet>"), nil when there is no image.
+    var imageCredit: String? = nil
+
+    /// The credit line the cards and the reader print: "Okiri summary · <outlet> ·
+    /// <date>" for an Okiri summary, "<source> · <date>" otherwise; no date when the
+    /// source gave none.
+    func creditLine(locale: Locale = .current, timeZone: TimeZone = .current) -> String {
+        let date = PublishedDate.label(publishedAt, locale: locale, timeZone: timeZone)
+        if let outlet = okiriSummaryOutlet {
+            return PublishedDate.creditLine([FeedV2NewsSummary.creditLabel, outlet, date])
+        }
+        return PublishedDate.creditLine([source, date])
+    }
 
     /// The summary to show as a context box, or nil when it would only repeat
     /// the body's opening.

@@ -5,9 +5,9 @@
 //  Scores and composes the For You feed. Pure and seeded: candidates, the
 //  learner's taste and level in; an ordered page of cards out.
 //
-//  Score = topic affinity + level fit (or stretch) + freshness + a target-audio
-//  bonus, plus an exploration bonus for a `Tuning.feedExplorationShare` of
-//  candidates so the feed keeps learning. Composition then
+//  Score = the value model's V (`FeedScorer`, FE-10: engagement predicted from
+//  taste and comprehensibility, the learning value, freshness), plus a seeded
+//  tie-breaking jitter. Composition then
 //   • drops hidden kinds, muted topics and creators, and cards already seen
 //     (seen cards come back, oldest first, only when the page would otherwise
 //     hold fewer than `Tuning.feedMinimumContentCards` — a key-less feed is
@@ -37,6 +37,14 @@
 //  an otherwise empty feed, or a feed's first page whose fresh cards all come
 //  from one creator, may break it. Without a plan the pass-2 cadences still
 //  apply.
+//
+//  FE-10: every content card is scored by the value model (`FeedScorer`): the
+//  engagement predictions from taste (FE-9) and comprehensibility f(c) (FE-6),
+//  the learning value, freshness. One scorer per compose, so the vocabulary and
+//  taste snapshots are read once. The per-candidate exploration roll is gone
+//  (exploration moves to FE-11's slots); a seeded jitter only breaks ties.
+//  Candidates estimated ineligible (f below `Tuning.feedStretchMinFit`) wait
+//  behind the rest, like seen cards, unless "Stretch me" is on.
 //
 
 import Foundation
@@ -75,6 +83,18 @@ nonisolated enum FeedReason: Hashable, Sendable {
     /// A skill proven before that slipped: back as a refresher, never as a loss
     /// (pass 3, "Mastery can go backwards; the level can't").
     case refresher
+    /// FE-10: a neighbour of what the learner likes (the server's adjacent source).
+    case adjacent(FeedTopic)
+    /// FE-10: above the comfort window: an easy win at the learner's level.
+    case easyWin
+    /// FE-10: holds words the learner is learning.
+    case wordsYoureLearning
+    /// FE-10: holds this many of the core band's words not yet proven.
+    case coreWords(Int)
+    /// FE-10: popular with learners at this level (the server's trending source).
+    case trendingAtLevel(CEFRLevel)
+    /// FE-10: a news summary from the learner's news mix.
+    case newsPreference(FeedNewsBucket)
 
     /// The "Why you're seeing this" line (English UI copy).
     func line(language: FeedLanguage, kind: FeedKind) -> String {
@@ -111,6 +131,23 @@ nonisolated enum FeedReason: Hashable, Sendable {
             return "A short scene to use what you're learning"
         case .refresher:
             return "A skill you've learned before, back for a quick refresh"
+        case .adjacent(let topic):
+            return "More like what you enjoy: \(topic.label.lowercased())"
+        case .easyWin:
+            return "An easy win at your level"
+        case .wordsYoureLearning:
+            return "Uses words you're learning"
+        case .coreWords(let count):
+            return count == 1 ? "Has one of the most common words you haven't proven yet"
+                : "Has \(count) of the most common words you haven't proven yet"
+        case .trendingAtLevel(let level):
+            return "Popular with \(level.rawValue) learners this week"
+        case .newsPreference(let bucket):
+            switch bucket {
+            case .intl: return "World news, in \(language.displayName)"
+            case .country: return "News from your country, in \(language.displayName)"
+            case .interests: return "News on what you're into, in \(language.displayName)"
+            }
         }
     }
 }
@@ -123,6 +160,9 @@ nonisolated struct FeedRankContext: Sendable {
     var now: Date
     var watchingUnlocked: Bool
     var language: FeedLanguage
+    /// FE-10: what the scorer reads once per recompose (taste and vocabulary snapshots,
+    /// lexical profiles, the coefficients). Nil: the level-1 taste and the level prior.
+    var scoring: FeedScoringInputs? = nil
 }
 
 /// What composition carries from one page to the next, so spacing and insert
@@ -155,11 +195,15 @@ nonisolated struct FeedCadence: Hashable, Sendable {
     var stretchCards: Int = 0
     /// FE-12: the learning-slot planner's view of the session.
     var planner = LearningPlannerSession()
+    /// FE-10: level-1 domains of the most recent content cards, oldest first (diversity).
+    var recentTopics: [FeedTopic] = []
 }
 
 nonisolated struct FeedScore: Hashable, Sendable {
     let total: Double
     let reason: FeedReason
+    /// FE-10: the value model's breakdown (nil only for scores made outside the scorer).
+    var value: FeedValue? = nil
 }
 
 nonisolated struct FeedComposition: Sendable {
@@ -180,65 +224,28 @@ nonisolated struct FeedRanker {
 
     // MARK: Scoring
 
-    private static func levelIndex(_ level: CEFRLevel) -> Int {
-        CEFRLevel.allCases.firstIndex(of: level) ?? 0
-    }
-
-    /// 0…1: how well a card's level fits the learner (one level above when stretching).
-    static func levelFit(_ level: CEFRLevel?, context: FeedRankContext) -> Double {
-        guard let level else {
-            return context.watchingUnlocked ? Tuning.feedUnknownLevelFit : Tuning.feedUnknownLevelFitBeforeUnlock
-        }
-        let target = levelIndex(context.level) + (context.taste.stretch ? Tuning.feedStretchLevelOffset : 0)
-        let distance = abs(levelIndex(level) - target)
-        return max(0, 1 - Double(distance) * Tuning.feedLevelFitFalloff)
-    }
-
-    /// 0…1: how recent a card is (unknown dates get `feedUnknownFreshness`).
-    static func freshness(_ publishedAt: Date?, now: Date) -> Double {
-        guard let publishedAt else { return Tuning.feedUnknownFreshness }
-        let hours = max(0, now.timeIntervalSince(publishedAt)) / 3600
-        guard Tuning.feedFreshnessHorizonHours > 0 else { return 0 }
-        return max(0, 1 - hours / Tuning.feedFreshnessHorizonHours)
-    }
-
-    /// The deterministic part of a card's score and the reason that won it.
+    /// The deterministic part of a card's score and the reason that won it: the value
+    /// model (`FeedScorer`, FE-10). Builds a scorer for this one call; `compose`
+    /// builds one per page.
     static func baseScore(_ item: FeedItem, context: FeedRankContext) -> FeedScore {
-        let affinity = context.taste.affinity(for: item.topic)
-        let affinityPart = affinity * Tuning.feedRankAffinityWeight
-        let fit = levelFit(item.level, context: context)
-        let levelWeight = Tuning.feedRankLevelWeight
-            * (context.watchingUnlocked ? 1 : Tuning.feedPreUnlockLevelWeightMultiplier)
-        let levelPart = fit * levelWeight
-        let fresh = freshness(item.publishedAt, now: context.now)
-        let freshPart = fresh * Tuning.feedRankFreshnessWeight
-        let audioPart = (item.video?.isTargetLanguageAudio ?? false) ? Tuning.feedTargetAudioBonus : 0
-        let total = affinityPart + levelPart + freshPart + audioPart
-
-        var reason: FeedReason = item.kind == .news ? .news : .trending
-        var strongest = 0.0
-        if affinity >= Tuning.feedWhyAffinityThreshold && affinityPart > strongest {
-            reason = .topic(item.topic)
-            strongest = affinityPart
-        }
-        if let level = item.level, fit >= 1, levelPart > strongest {
-            let above = levelIndex(level) > levelIndex(context.level)
-            reason = (context.taste.stretch && above) ? .stretch(level) : .atLevel(level)
-            strongest = levelPart
-        }
-        if item.publishedAt != nil, fresh >= Tuning.feedWhyFreshThreshold, freshPart > strongest {
-            reason = .fresh
-        }
-        return FeedScore(total: total, reason: reason)
+        baseScore(item, scorer: FeedScorer(context: context))
     }
 
-    /// The full score: the base plus a seeded exploration roll and jitter.
-    mutating func score(_ item: FeedItem, context: FeedRankContext) -> FeedScore {
-        let base = Self.baseScore(item, context: context)
-        let explore = Double.random(in: 0..<1, using: &rng) < Tuning.feedExplorationShare
+    static func baseScore(_ item: FeedItem, scorer: FeedScorer) -> FeedScore {
+        let value = scorer.value(item)
+        return FeedScore(total: value.total, reason: value.reason, value: value)
+    }
+
+    /// The full score: the value plus a seeded jitter that only breaks near-ties.
+    /// (FE-10: the per-candidate exploration roll is gone; FE-11 reserves slots.)
+    mutating func score(_ item: FeedItem, scorer: FeedScorer) -> FeedScore {
+        let base = Self.baseScore(item, scorer: scorer)
         let jitter = Double.random(in: 0..<1, using: &rng) * Tuning.feedRankJitter
-        let total = base.total + jitter + (explore ? Tuning.feedExplorationBonus : 0)
-        return FeedScore(total: total, reason: explore ? .exploring : base.reason)
+        return FeedScore(total: base.total + jitter, reason: base.reason, value: base.value)
+    }
+
+    mutating func score(_ item: FeedItem, context: FeedRankContext) -> FeedScore {
+        score(item, scorer: FeedScorer(context: context))
     }
 
     // MARK: Composition
@@ -265,20 +272,36 @@ nonisolated struct FeedRanker {
                           microLessons: [FeedItem] = [],
                           progress: [FeedItem] = [],
                           scenes: [FeedItem] = [],
-                          plan: FeedSlotPlan? = nil) -> FeedComposition {
+                          plan: FeedSlotPlan? = nil,
+                          follows: FollowShare? = nil) -> FeedComposition {
         let taste = context.taste
         var unique = Set<String>()
         let pool = candidates
             .filter { $0.kind.isContent && taste.allows($0) && !excluding.contains($0.id) && unique.insert($0.id).inserted }
             .sorted { $0.id < $1.id }
 
+        // FE-10: one scorer per page (one vocabulary and one taste snapshot).
+        let scorer = FeedScorer(context: context,
+                                needsVocabulary: !(context.scoring?.profiles.isEmpty ?? true) || pool.contains { $0.lex != nil })
         var unseen: [Ranked] = []
         var seen: [Ranked] = []
+        var ineligible: [Ranked] = []
+        let holdBack = Tuning.feedValueHoldsBackIneligible && !taste.stretch
         for item in pool {
-            let ranked = Ranked(item: item, score: score(item, context: context), zone: plan?.zones.zone(for: item))
-            if taste.hasSeen(item.id) { seen.append(ranked) } else { unseen.append(ranked) }
+            let ranked = Ranked(item: item, score: score(item, scorer: scorer), zone: plan?.zones.zone(for: item))
+            if taste.hasSeen(item.id) {
+                seen.append(ranked)
+            } else if holdBack, ranked.score.value?.comprehension.coverageClass == .ineligible {
+                ineligible.append(ranked)
+            } else {
+                unseen.append(ranked)
+            }
         }
-        unseen.sort { $0.score.total != $1.score.total ? $0.score.total > $1.score.total : $0.item.id < $1.item.id }
+        func byScore(_ a: Ranked, _ b: Ranked) -> Bool {
+            a.score.total != b.score.total ? a.score.total > b.score.total : a.item.id < b.item.id
+        }
+        unseen.sort(by: byScore)
+        ineligible.sort(by: byScore)
         // Seen cards come back least-recently seen first.
         let seenOrder = Dictionary(taste.recentlySeen.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
         seen.sort { (seenOrder[$0.item.id] ?? 0) < (seenOrder[$1.item.id] ?? 0) }
@@ -361,6 +384,9 @@ nonisolated struct FeedRanker {
             contentCount += 1
             state.recentCreators.append(item.source.creatorKey)
             state.recentKinds.append(item.kind)
+            state.recentTopics.append(item.topic)
+            let window = max(1, Tuning.feedValueDomainWindowCards)
+            if state.recentTopics.count > window { state.recentTopics.removeFirst(state.recentTopics.count - window) }
             let keep = max(Tuning.feedCreatorSpacing, Tuning.feedMaxKindRun)
             if state.recentCreators.count > keep { state.recentCreators.removeFirst(state.recentCreators.count - keep) }
             if state.recentKinds.count > keep { state.recentKinds.removeFirst(state.recentKinds.count - keep) }
@@ -455,14 +481,49 @@ nonisolated struct FeedRanker {
         // brings other creators.
         func emptyFeed() -> Bool { contentCount == 0 && state.contentCards == 0 }
         let firstPage = state.contentCards == 0
-        let unseenCreators = Set(unseen.map { $0.item.source.creatorKey }).count
+        let unseenCreators = Set((unseen + ineligible).map { $0.item.source.creatorKey }).count
         let unseenCannotSpace = firstPage && unseenCreators <= 1
-        while contentCount < limit,
-              let index = Self.nextIndex(in: unseen, state: state, wanted: wantedZone(),
-                                         lastResort: emptyFeed() || unseenCannotSpace) {
-            append(unseen.remove(at: index))
+        // FE-10: until FE-11's composer, news is held to its share of the page
+        // (`feedValueNewsShareMax`): summaries are written at the learner's level, so
+        // the scorer rates them highly, and the feed is not a news feed. The cap holds
+        // only while enough other cards are left to fill the page.
+        let newsBudget = max(1, Int((Tuning.feedValueNewsShareMax * Double(limit)).rounded(.down)))
+        var newsOnPage = 0
+        func newsCapped() -> FeedKind? {
+            guard newsOnPage >= newsBudget else { return nil }
+            let others = unseen.lazy.filter { $0.item.kind != .news }.count
+            return others >= limit - contentCount ? .news : nil
+        }
+        // FE-22: the follow share (`FollowShare`) picks which candidates a slot looks at
+        // first; every rule above still decides among them.
+        var followShare = follows
+        func nextUnseen() -> Int? {
+            func pick(_ positions: [Int]) -> Int? {
+                guard !positions.isEmpty else { return nil }
+                let subset = positions.count == unseen.count ? unseen : positions.map { unseen[$0] }
+                return Self.nextIndex(in: subset, state: state, wanted: wantedZone(),
+                                      lastResort: emptyFeed() || unseenCannotSpace, avoidKind: newsCapped(),
+                                      avoidTopics: Self.crowdedDomains(state.recentTopics),
+                                      exempt: { follows?.isFollowed($0) ?? false })
+                    .map { positions.count == unseen.count ? $0 : positions[$0] }
+            }
+            guard let share = followShare else { return pick(Array(unseen.indices)) }
+            return share.choose(among: unseen.map(\.item), pick: pick)
+        }
+        while contentCount < limit, let index = nextUnseen() {
+            let next = unseen.remove(at: index)
+            if next.item.kind == .news { newsOnPage += 1 }
+            followShare?.placed(next.item)
+            append(next)
         }
         let floor = min(limit, Tuning.feedMinimumContentCards)
+        // FE-10: what the learner would not understand comes back only to avoid a
+        // short page, before anything already seen.
+        while contentCount < floor,
+              let index = Self.nextIndex(in: ineligible, state: state, wanted: wantedZone(),
+                                         lastResort: emptyFeed() || unseenCannotSpace) {
+            append(ineligible.remove(at: index))
+        }
         while contentCount < floor,
               let index = Self.nextIndex(in: seen, state: state, wanted: wantedZone(), lastResort: emptyFeed()) {
             append(seen.remove(at: index))
@@ -501,7 +562,9 @@ nonisolated struct FeedRanker {
     /// nil when every candidate would break it, unless `lastResort` (see `compose`),
     /// when the best-ranked one is taken.
     private static func nextIndex(in ranked: [Ranked], state: FeedCadence, wanted: FeedSlotZone? = nil,
-                                  lastResort: Bool = false) -> Int? {
+                                  lastResort: Bool = false, avoidKind: FeedKind? = nil,
+                                  avoidTopics: Set<FeedTopic> = [],
+                                  exempt: (FeedItem) -> Bool = { _ in false }) -> Int? {
         guard !ranked.isEmpty else { return nil }
         let recentCreators = Set(state.recentCreators.suffix(max(0, Tuning.feedCreatorSpacing - 1)))
         let runKind = trailingRunKind(state.recentKinds)
@@ -512,13 +575,37 @@ nonisolated struct FeedRanker {
             guard let wanted else { return true }
             return FeedFlow.zoneRank(r.zone, wanted: wanted) <= step
         }
-        for step in zoneSteps {
-            if let i = ranked.firstIndex(where: { zoned($0, step) && spaced($0) && varied($0) }) { return i }
+        // FE-10: the soft rules relax in a fixed order, the zone first (inside each
+        // level), then a kind over its page share (news), then a domain over its window
+        // share, then the kind run. Creator spacing never relaxes.
+        // A followed creator, outlet or topic (FE-22's guaranteed share) is never held back by them.
+        func newsOK(_ r: Ranked) -> Bool { avoidKind == nil || r.item.kind != avoidKind || exempt(r.item) }
+        func domainOK(_ r: Ranked) -> Bool { !avoidTopics.contains(r.item.topic) || exempt(r.item) }
+        func rules(_ r: Ranked, _ level: Int) -> Bool {
+            switch level {
+            case 0: return varied(r) && domainOK(r) && newsOK(r)
+            case 1: return varied(r) && domainOK(r)
+            case 2: return varied(r)
+            default: return true
+            }
         }
-        for step in zoneSteps {
-            if let i = ranked.firstIndex(where: { zoned($0, step) && spaced($0) }) { return i }
+        for level in 0..<4 {
+            for step in zoneSteps {
+                if let i = ranked.firstIndex(where: { zoned($0, step) && spaced($0) && rules($0, level) }) { return i }
+            }
         }
         return lastResort ? 0 : nil
+    }
+
+    /// FE-10 (diversity, until FE-11's window rules): the level-1 domains that already
+    /// hold `feedValueDomainShareMax` of the last `feedValueDomainWindowCards` content
+    /// cards. The learning topic is never crowded.
+    static func crowdedDomains(_ recent: [FeedTopic]) -> Set<FeedTopic> {
+        let window = max(1, Tuning.feedValueDomainWindowCards)
+        let cap = max(1, Int((Tuning.feedValueDomainShareMax * Double(window)).rounded(.down)))
+        var counts: [FeedTopic: Int] = [:]
+        for topic in recent.suffix(window) where topic != .learning { counts[topic, default: 0] += 1 }
+        return Set(counts.filter { $0.value >= cap }.keys)
     }
 
     /// The kind that has run `Tuning.feedMaxKindRun` times at the tail, if any.

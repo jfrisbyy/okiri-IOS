@@ -37,6 +37,8 @@ nonisolated struct FeedSourceRequest: Hashable, Sendable {
     var shortsSearches: Int = 0
     /// Which of `language.shortsQueries` to search next (rotates across fetches).
     var shortsQueryOffset: Int = 0
+    /// FE-8: the v2 pool request for this fetch; nil = the direct path only.
+    var pool: FeedV2Request? = nil
 }
 
 /// What one source fetch found.
@@ -50,6 +52,11 @@ nonisolated struct FeedSourceBatch: Sendable {
     var videoFailure: MediaServiceFailure? = nil
     /// Why live news is missing (the curated stories answered instead).
     var newsFailure: NewsFailure? = nil
+    /// FE-8: set when the shared pool answered (its page info); nil on the direct path.
+    var pool: PoolPageInfo? = nil
+    /// FE-8: why the pool did not answer when the fallback did; nil when it did answer
+    /// or was not asked by a stub.
+    var poolFailure: PoolFetchFailure? = nil
 
     /// True when a curated fallback stands in for a live source.
     var isFallback: Bool { videoFailure != nil || newsFailure != nil }
@@ -67,8 +74,10 @@ nonisolated struct FeedSources: Sendable {
         self.transcript = transcript
     }
 
+    /// FE-8: the shared pool first, then the direct path (or the curated stand-ins)
+    /// as the safe fallback (`PoolFeedService.poolFirst`).
     static let live = FeedSources(
-        fetch: { request in await FeedSourceService.fetch(request) },
+        fetch: PoolFeedService.live,
         transcript: { videoId in await TranscriptService.fetch(videoId: videoId) }
     )
 }
@@ -150,6 +159,11 @@ nonisolated enum FeedSourceService {
         }
         batch.items = deduplicated(videoItems + newsItems)
         return batch
+    }
+
+    /// FE-8: the curated stand-ins alone (the pool failed and the direct path is off).
+    static func curatedBatch(_ request: FeedSourceRequest) async -> FeedSourceBatch {
+        await fallbackBatch(request)
     }
 
     /// No YouTube key: the curated videos (page 0 only) and the news service,

@@ -1,0 +1,18 @@
+balanced_v2_rank	form	score_per_million	waxal_count	radio_count	web_count	fleurs_count	skew	taught_for
+39	de	2425	268	121	40733	11		recognition
+92	la	1090	121	54	16305	7		recognition
+171	du	517	31	31	6929	2	news-skew	recognition
+228	le	390	36	20	17530	0	news-skew	recognition
+241	moi	367	41	26	2046	30		recognition
+422	et	177	62	6	11094	2		recognition
+432	des	173	6	9	7184	1	news-skew	recognition
+433	pour	173	6	9	4364	1	news-skew	recognition
+479	tu	155	7	11	1957	0	news-skew	recognition
+490	les	151	7	8	10505	0	news-skew	recognition
+525	en	141	33	6	11834	3	news-skew	recognition
+649	une	113	4	6	2514	0	news-skew	recognition
+735	un	97	8	5	6935	0	news-skew	recognition
+759	ce	93	2	5	3528	0	news-skew	recognition
+870	sans	79	3	4	1474	1		recognition
+904	dans	75	2	4	2250	0	news-skew	recognition
+933	contre	72	2	1	1462	3		recognition

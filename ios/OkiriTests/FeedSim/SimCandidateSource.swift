@@ -40,7 +40,7 @@ struct SimRequestContext: Sendable {
     var domainAffinity: [Int: Double] = [:]
     /// Ids the device has seen (sent as `exclude`).
     var seen: Set<String> = []
-    /// Followed creators (FE-22; empty until the engine has follows).
+    /// Followed creators (FE-22: the store's follow list, by sim creator index).
     var followedCreators: [Int] = []
 }
 
@@ -149,7 +149,12 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
         fetches += 1
         switch mode {
         case .v1Compatibility: return v1Batch(request)
-        case .v2Quotas: return v2Batch()
+        case .v2Quotas:
+            // FE-8: the page goes through the wire and the app's own decoder (SimWireBridge).
+            let batch = v2Batch()
+            let origins = originById
+            return SimWireBridge.throughWire(batch, language: request.language, level: context.level,
+                                             origin: { origins[$0] })
         }
     }
 
@@ -295,6 +300,7 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
                 taken.insert(item.feedId)
                 originById[item.feedId] = source
                 var feedItem = feedItem(truth, topic: truth.topic, level: level)
+                feedItem.lex = catalogue.lexProfile(truth)   // FE-10: the pool's lexical profile (ids and bands only)
                 if item.kind == .news { feedItem.publishedAt = date(ofDay: ctx.day).addingTimeInterval(-Self.hashUniform(item.index, 3) * 24 * 3_600) }
                 out.append(feedItem)
             }

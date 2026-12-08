@@ -141,6 +141,12 @@ nonisolated enum AnswerVerdict: Equatable, Hashable {
     /// into a "___-y" blank, a listed lenient form. Accepted, graded `.hard` like an
     /// accent slip, and the learner sees the exact expected form alongside.
     case closeEnough(expected: String)
+    /// The colloquial spoken form of the expected answer (owner, 8 December 2026,
+    /// night: "accept colloquial spoken forms, leniently with a note"), for example
+    /// « Qui tu as invité ? » for « Qui est-ce que tu as invité ? »
+    /// (`GraderLanguageRules.spokenForms`). Accepted, graded `.hard`, and the learner
+    /// sees the written form alongside.
+    case spokenForm(expected: String)
     case incorrect
 
     /// Correct for scoring, hearts, XP and mastery (accent slips are not misses).
@@ -158,13 +164,14 @@ nonisolated enum AnswerVerdict: Equatable, Hashable {
     var message: String? {
         if case .closeAccents(let expected) = self { return "Almost — check the accents: \(expected)" }
         if case .closeEnough(let expected) = self { return "Close enough — exactly: \(expected)" }
+        if case .spokenForm(let expected) = self { return "That's how it's said in speech. Written: \(expected)" }
         return nil
     }
 
-    /// A success short of exact: an accent slip or a close-enough answer (both `.hard`).
+    /// A success short of exact: an accent slip, a close-enough answer or a spoken form (all `.hard`).
     var isNearMiss: Bool {
         switch self {
-        case .closeAccents, .closeEnough: return true
+        case .closeAccents, .closeEnough, .spokenForm: return true
         case .correct, .incorrect: return false
         }
     }
@@ -173,7 +180,7 @@ nonisolated enum AnswerVerdict: Equatable, Hashable {
     /// `.hard` success (C3), every other outcome follows `Tuning.gradeMapping`.
     func reviewGrade(format: AnswerFormat, firstTry: Bool) -> ReviewGrade {
         switch self {
-        case .closeAccents, .closeEnough: return .hard
+        case .closeAccents, .closeEnough, .spokenForm: return .hard
         case .correct: return Tuning.gradeMapping(format: format, correct: true, firstTry: firstTry)
         case .incorrect: return .again
         }

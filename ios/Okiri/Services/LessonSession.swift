@@ -536,7 +536,7 @@ nonisolated struct LessonSession {
         }
         var outcome = LessonAnswerOutcome(correct: correct, firstTry: firstTry)
         var grade: ReviewGrade? = nil
-        if let verdict, case .closeAccents = verdict { grade = .hard }
+        if let verdict, verdict.isNearMiss { grade = .hard }
         // A probe miss is a diagnosis of material never taught, not a mistake to
         // log: it is already out of `scored`, out of `missed` and free of hearts.
         let logsError = !correct && !revealed && !q.isProbe
@@ -783,7 +783,7 @@ nonisolated struct LessonSession {
             return LessonFeedback(tone: .revealed, title: "The answer is “\(answer)”", detail: q.explanation,
                                   alternatives: alternatives, speech: speech)
         }
-        if let verdict, case .closeAccents = verdict {
+        if let verdict, verdict.isNearMiss {
             return LessonFeedback(tone: .close, title: verdict.message ?? "Almost — check the accents",
                                   detail: q.explanation, alternatives: alternatives, speech: speech)
         }

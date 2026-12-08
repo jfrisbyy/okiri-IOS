@@ -7,7 +7,8 @@
 //  you're seeing it, Watch full video / Read the article / Open original,
 //  Share, Not interested), and the feed settings sheet (card-type toggles,
 //  "At my level" / "Stretch me", "What it learned about you", Reset), which
-//  Profile reuses for "Feed preferences".
+//  Profile reuses for "Feed preferences". FE-22: the details sheet carries the
+//  card's Follow rows and the settings sheet the Following list (FollowViews.swift).
 //
 //  The "Say it" sheet (pass 2, "Copy the subtitle") records the learner saying
 //  a subtitle line with the existing recorder and speech-to-text, then shows
@@ -46,6 +47,8 @@ struct FeedDetailsSheet: View {
     /// The share sheet was opened (FE-2 telemetry: `FeedModel.shared`). ShareLink reports no
     /// completion, so opening the sheet is what is counted.
     var onShare: (() -> Void)? = nil
+    /// FE-22: the feed, for the card's Follow rows (nil: no follow rows).
+    var model: FeedModel? = nil
 
     @Environment(\.dismiss) private var dismiss
 
@@ -57,6 +60,7 @@ struct FeedDetailsSheet: View {
                 header
                 facts
                 if let why = item.why { whySection(why) }
+                if let model { FeedFollowSection(model: model, item: item) }
                 actions
             }
             .padding(.horizontal, Space.xl)
@@ -177,6 +181,7 @@ struct FeedSettingsSheet: View {
                 header
                 cardTypes
                 levelSection
+                FollowingSection(model: model)
                 learnedSection
             }
             .padding(.horizontal, Space.xl)

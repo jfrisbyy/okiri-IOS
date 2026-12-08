@@ -816,20 +816,21 @@ return result.to_dict()
 
 ## 10. Decisions for the owner
 
-1. **Adopt the recommended system** (§0) for the pronunciation card in every in-scope Latin-script
-   language:
+1. **Adopt the recommended system** (§0) for the pronunciation card in every in-scope
+   language. **Decided (owner, 8 December 2026, night):** the MMS-based scoring at the Practice
+   level is the default for every language and never counts toward level-up
+   (`CONFIG.pronunciation`, `Services/PronunciationPolicy.swift`). The system is:
    - MMS character GOP-SF;
    - pitch tone check, range and melody against native clips;
    - all at the Practice confidence level;
    - `counts_toward_level=false`.
 
    Recommended.
-2. **French: drop the Azure beta?** The earlier design proposed Azure (about $1.11 per 1,000
-   attempts). These measurements show MMS characters plus the phone path cover French well
-   enough for Practice-level feedback without spending money, while the y/u and r contrasts
-   are already strong.
-   - Recommended: no Azure for now.
-   - Revisit if learner calibration (§6) shows French nasals need it.
+2. **French: drop the Azure beta?** **Decided (owner, 8 December 2026, night): dropped.** The
+   earlier design proposed Azure (about $1.11 per 1,000 attempts). These measurements show MMS
+   characters plus the phone path cover French well enough for Practice-level feedback without
+   spending money, while the y/u and r contrasts are already strong. Config has no Azure option
+   (`CONFIG.pronunciation.scorers` is `["mms"]`).
 3. **Reference of record = native clips**, cut from captioned native video by forced alignment,
    with MMS-TTS only as fallback. Recommended (§4.2 numbers).
 

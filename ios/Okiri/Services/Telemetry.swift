@@ -342,7 +342,10 @@ nonisolated enum FeedCardAction: String, Hashable, Sendable {
         case .unsaved: self = .unsave
         case .notInterested: self = .notInterested
         case .openedFull: self = .openFull
-        case .watched, .skippedFast, .lookedUpWord: return nil
+        case .shared: self = .share
+        case .watched, .skippedFast, .lookedUpWord, .rewatched, .read, .tooHard, .tooEasy, .translateToggled,
+             .learningCardSkipped, .learningCardAnswered, .followed, .unfollowed:
+            return nil
         }
     }
 }

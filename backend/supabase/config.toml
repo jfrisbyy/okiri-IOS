@@ -86,3 +86,8 @@ verify_jwt = false
 
 [functions.lesson_starter]
 verify_jwt = false
+
+# FE-22: follows syncs a signed-in learner's own follow list (callerUserId in code; guests get 401
+# and keep their follows on the device).
+[functions.follows]
+verify_jwt = false

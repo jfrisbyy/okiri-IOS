@@ -77,6 +77,8 @@ private struct FeedWordSelection: Identifiable {
     let word: String
     let context: String
     let origin: TranscriptOrigin
+    /// FE-8: the card the word was tapped on (its lexical profile stamps a saved gap).
+    var itemId: String? = nil
 }
 
 /// The Watch player opened from a card.
@@ -163,6 +165,8 @@ private struct FeedScreen: View {
     @State private var wordSelection: FeedWordSelection?
     @State private var watchRequest: FeedWatchRequest?
     @State private var articleToRead: NewsArticle?
+    /// FE-8: opens a summary as the shared level version, or a paid learner's own.
+    @State private var rewrites = NewsRewriteClient()
     @State private var speakPrompt: SpeakingPrompt?
     /// The subtitle line handed to "Say it" (copy the subtitle).
     @State private var shadowingRequest: FeedShadowingRequest?
@@ -175,7 +179,9 @@ private struct FeedScreen: View {
     private static let footerId = "feed.footer"
 
     init(store: AppStore, home: FeedHomeActions? = nil) {
-        _model = State(initialValue: FeedModel(store: store))
+        let model = FeedModel(store: store)
+        model.microPacks = MicroPackService.live(store: store).source()   // FE-13: the core-words track's packs
+        _model = State(initialValue: model)
         self.home = home
     }
 
@@ -649,9 +655,13 @@ private struct FeedScreen: View {
     private func lookUp(_ raw: String, line: String, on item: FeedItem) {
         guard let word = FeedWordLookup.word(from: raw) else { return }
         Haptics.select()
-        model.lookedUpWord(on: item)
+        let current = model.item(id: item.id) ?? item
+        // FE-8: the tap resolves its lemma from the card's own form map (FE-6); a card
+        // without a profile keeps only the taste signal.
+        model.lookedUpWord(form: word, on: current, lex: current.lex,
+                           atSeconds: players.controller(for: current)?.currentTime ?? 0)
         wordSelection = FeedWordSelection(word: word, context: line,
-                                          origin: FeedWordLookup.origin(for: (model.item(id: item.id) ?? item).video))
+                                          origin: FeedWordLookup.origin(for: current.video), itemId: current.id)
     }
 
     private func openFullVideo(_ item: FeedItem) {
@@ -663,10 +673,14 @@ private struct FeedScreen: View {
     }
 
     private func readArticle(_ item: FeedItem) {
-        guard let article = item.article else { return }
+        guard item.article != nil else { return }
         Haptics.tap()
         model.openedFull(item)
-        articleToRead = article
+        // FE-8: a paid learner's personal version when the server gives one in time;
+        // otherwise (and for everyone else) the shared level version on the card.
+        Task {
+            articleToRead = await rewrites.readableArticle(for: item, store: store, language: model.language)
+        }
     }
 
     private func runPendingAction() {
@@ -692,6 +706,10 @@ private struct FeedScreen: View {
     /// The store did the saving; the screen only remembers the headword so
     /// subtitles highlight it.
     private func noteSaved(_ outcome: CaptureOutcome) {
+        // FE-8: stamp the saved gap with the tapped word's lemma (FE-6 word evidence).
+        if let selection = wordSelection, let itemId = selection.itemId {
+            model.capturedWord(outcome, form: selection.word, onItemId: itemId)
+        }
         switch outcome {
         case .saved(let gap), .duplicate(let gap):
             savedWords.insert(AppStore.captureKey(gap.frenchWord))
@@ -756,6 +774,7 @@ private struct FeedSheetsModifier: ViewModifier {
                     .environment(store)
                     .presentationDetents([.medium, .large])
             }
+            .modifier(FeedUnfollowAskModifier(model: model))   // FE-22: "Unfollow?" before "Not interested"
     }
 
     private func details(_ item: FeedItem) -> some View {
@@ -765,7 +784,8 @@ private struct FeedSheetsModifier: ViewModifier {
             onReadArticle: item.article == nil ? nil : { onReadArticle(item) },
             onOpenOriginal: { url in onOpenOriginal(item, url) },
             onNotInterested: { onNotInterested(item) },
-            onShare: { model.shared(item) }
+            onShare: { model.shared(item) },
+            model: model
         )
         .presentationDetents([.medium, .large])
         .environment(store)

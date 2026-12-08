@@ -26,6 +26,8 @@ import { addOutcome, emptyStats, variantStatus } from "./lesson_quality.ts";
 import type { ItemStats } from "./lesson_quality.ts";
 import { generationPrompt, lessonJudgePrompt } from "./lesson_prompts.ts";
 import { utcDayOf } from "./text_utils.ts";
+import { corePackProblems, isItemForPack, packLemmaMap, resolveCorePack } from "./core_packs.ts";
+import type { CorePackLemma, CorePackSource } from "./core_packs.ts";
 
 type LibCfg = typeof CONFIG.lessonLibrary;
 
@@ -94,12 +96,14 @@ export interface LibraryDeps {
   newId: () => string;
   sources: SourceTexts;
   bandProfile: BandProfiler;
+  /** FE-13: the lexicon the core-words track reads; absent = no core packs (`pack_not_found`). */
+  corePacks?: CorePackSource;
   cfg?: LibCfg;
 }
 
 export type GetOutcome =
-  | { ok: true; item: LibraryItem; reused: boolean; fit: number | null }
-  | { ok: false; error: "no_shared_item" | "generation_failed" | "budget" | "global_cap" | "user_cap" | "source_unavailable" };
+  | { ok: true; item: LibraryItem; reused: boolean; fit: number | null; pack?: { packId: string; lemmas: CorePackLemma[] } }
+  | { ok: false; error: "no_shared_item" | "generation_failed" | "budget" | "global_cap" | "user_cap" | "source_unavailable" | "pack_not_found" };
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -184,7 +188,11 @@ export type GenerateOutcome =
  */
 export async function generateItem(
   deps: LibraryDeps,
-  input: { need: LessonNeed; nativeLanguage: string | null; recurringErrors: string[]; sourceText: string | null; source: LibrarySource | null; personal: boolean },
+  input: {
+    need: LessonNeed; nativeLanguage: string | null; recurringErrors: string[]; sourceText: string | null; source: LibrarySource | null; personal: boolean;
+    /** FE-13: the core pack the item is made for (saved on the item) and the pack's own rule checks. */
+    packId?: string | null; extraProblems?: (item: LibraryItem) => string[];
+  },
 ): Promise<GenerateOutcome> {
   const cfg = deps.cfg ?? CONFIG.lessonLibrary;
   let problems: string[] = [];
@@ -205,15 +213,16 @@ export async function generateItem(
       writerModel: reply.model, promptVersion: cfg.promptVersion,
     };
     const json = extractJson(reply.text);
-    const item = json
+    const read = json
       ? readGenerated(json, { id: deps.newId(), need: input.need, nativeLanguage: input.nativeLanguage, source: input.source, personal: input.personal, now: deps.now() }, cfg)
       : null;
+    const item = read && input.packId ? { ...read, packId: input.packId } : read;
     if (!item) {
       problems = ["unreadable_reply"];
       await deps.store.recordRejection({ ...base, stage: "parse", problems, judgeModel: null, candidate: clip(reply.text, cfg.judge.maxStoredChars) });
       continue;
     }
-    problems = itemProblems(item, cfg);
+    problems = [...itemProblems(item, cfg), ...(input.extraProblems?.(item) ?? [])];
     if (problems.length) {
       await deps.store.recordRejection({ ...base, stage: "rules", problems, judgeModel: null, candidate: clip(JSON.stringify(item), cfg.judge.maxStoredChars) });
       continue;
@@ -253,6 +262,7 @@ export async function getItem(
   caller: { tier: "guest" | "free" | "paid"; userId: string | null },
 ): Promise<GetOutcome> {
   const cfg = deps.cfg ?? CONFIG.lessonLibrary;
+  if (req.need.packId) return await getCorePackItem(deps, req, cfg);
   const personal = personalAllowed(caller.tier, caller.userId, cfg);
   const need = req.need;
   const learner: LearnerContext = personal ? req.learner : { ...req.learner, recurringErrors: [] };
@@ -294,6 +304,38 @@ export async function getItem(
   if (!made.ok) return made;
   await deps.store.markServed(made.item.id);
   return { ok: true, item: made.item, reused: false, fit: null };
+}
+
+/**
+ * FE-13: a core-track word pack. The same for every learner and tier: the library's saved item for
+ * exactly this pack (any variant the judge passed, seen or not: the pack is the point), else one
+ * generated for everyone, which must teach every lemma of the pack. The answer carries the pack's
+ * lemma map so the device books each drill answer as evidence on the right word.
+ */
+async function getCorePackItem(deps: LibraryDeps, req: GetRequest, cfg: LibCfg): Promise<GetOutcome> {
+  const need = req.need;
+  if (!deps.corePacks || !need.packId) return { ok: false, error: "pack_not_found" };
+  const pack = await resolveCorePack(deps.corePacks, need.language, need.packId);
+  if (!pack) return { ok: false, error: "pack_not_found" };
+  const packNeed: LessonNeed = { ...need, conceptId: null, theme: null, source: null, targets: pack.lemmas.map((l) => l.target) };
+  const shared: LearnerContext = { ...req.learner, recurringErrors: [], seenItemIds: [] };
+  const all = await deps.store.candidates({
+    language: need.language, type: "word_pack", levels: levelsAround(need.level), conceptId: null,
+    targets: packNeed.targets, sourceRef: null, limit: cfg.fit.candidateLimit,
+  });
+  const { best, fit } = bestFit(packNeed, shared, all.filter((c) => isItemForPack(c.item, pack)), true, true, cfg);
+  if (best && fit) {
+    await deps.store.markServed(best.item.id);
+    return { ok: true, item: best.item, reused: true, fit: fit.score, pack: packLemmaMap(pack) };
+  }
+  if (!(await deps.caps.consumeGlobal("lesson_generate", utcDayOf(deps.now()), cfg.generation.dailyCap))) return { ok: false, error: "global_cap" };
+  const made = await generateItem(deps, {
+    need: packNeed, nativeLanguage: itemNativeLanguage(packNeed, cfg), recurringErrors: [], sourceText: null, source: null, personal: false,
+    packId: pack.packId, extraProblems: (item) => corePackProblems(item, pack),
+  });
+  if (!made.ok) return made;
+  await deps.store.markServed(made.item.id);
+  return { ok: true, item: made.item, reused: false, fit: null, pack: packLemmaMap(pack) };
 }
 
 /** Records one outcome and moves the variant's status (promoted, retired) when the outcomes say so. */

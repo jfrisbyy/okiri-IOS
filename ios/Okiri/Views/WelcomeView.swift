@@ -233,7 +233,7 @@ private struct SignInFailureAlert: ViewModifier {
         @Bindable var auth = auth
         content
             .alert("Sign-in failed", isPresented: $auth.showError) {
-                Button("Try again") {}
+                Button("OK", role: .cancel) {}
             } message: {
                 Text(auth.errorMessage)
             }

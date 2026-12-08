@@ -1703,3 +1703,325 @@ nonisolated extension Tuning {
     /// Once target-only, Kiri goes back only below the switch minus this (no flapping).
     static let kiriRampTargetOnlyHysteresis: Double = 0.15
 }
+
+// MARK: - Feed backend (FE-8): the v2 pool client, FeedItem v2 and the safe fallback. Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Ask the shared clip pool (`POST /functions/v1/feed`, "v": 2) before the direct path.
+    static let feedPoolEnabled: Bool = true
+    /// When the pool fails (unreachable, an error, an empty first page), use the direct
+    /// YouTube path (true until FE-20); false = the curated stand-ins only.
+    static let feedDirectYouTubeFallback: Bool = true
+    /// The pool request gives up after this long and the fallback answers.
+    static let feedPoolRequestTimeoutSeconds: Double = 4
+    /// Candidates one pool request asks for (the server clamps to its own maximum, 200).
+    static let feedPoolCandidateLimit: Int = 150
+    /// Fetch again when the unseen usable candidates of a pool page drop below this.
+    static let feedCandidateRefetchBelow: Int = 30
+    /// After a pool failure, the direct path answers for this long before the pool is asked again.
+    static let feedPoolRetryAfterSeconds: Double = 300
+    /// Most ids a request sends as `exclude` (the server keeps 400): cards held first, then seen, newest first.
+    static let feedPoolExcludeMax: Int = 400
+    /// The news mix a request asks for until the learner sets one (§2.2: international, own country, interests).
+    static let feedPoolNewsIntl: Double = 0.4
+    static let feedPoolNewsCountry: Double = 0.3
+    static let feedPoolNewsInterests: Double = 0.3
+    /// Fill `FeedModel.lexProfiles` (FE-6 zones for the flow controller) from pool items.
+    /// Off until FE-10 ranks by f(c): measured in wave 2 (Appendix G), FE-6 zones on the
+    /// v1 ranking leave the ease-off no comfort card (G14 fails, G2 drifts). The cards'
+    /// own `lex` is always kept: subtitle taps resolve lemmas from it either way.
+    /// FE-10 turned it on together with its ranking by f(c) (Appendix G).
+    static let feedLexZonesEnabled: Bool = true
+    /// A paid learner's personal rewrite (`rewrite` function) gives up after this long; the
+    /// shared level version already on the card opens instead.
+    static let feedPersonalRewriteTimeoutSeconds: Double = 8
+    /// Most weak concept ids a personal rewrite is tailored to (backend `rewrite.maxWeakConcepts` = 12).
+    static let feedPersonalRewriteMaxWeakConcepts: Int = 8
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed engine v1 — taste (FE-9) — taste v2: topic-tree, creator, format and music taste, lazy decay, the session layer, the domain bandit and τ (build plan §2.4, §2.6, FE-9; pass 3 notes 8 December 2026, music)
+    /// Long-term node, creator, format, artist and music values halve every this many days (lazy decay).
+    static let feedTasteHalfLifeDays: Double = 30
+    /// Session affinity halves every this many content cards.
+    static let feedSessionHalfLifeCards: Double = 10
+    /// Minutes without a card after which a session starts afresh.
+    static let feedSessionIdleResetMinutes: Double = 30
+    /// Weight of the session layer S(t) next to long-term affinity A(t).
+    static let feedSessionAffinityWeight: Double = 0.6
+    /// Weight of the profile layer P(t) (declared interests, Kiri facts, search topics).
+    static let feedProfileAffinityWeight: Double = 0.4
+    /// Creator affinity change for a completed card (scaled by the watched fraction), a like, save or share.
+    static let feedCreatorDeltaWatched: Double = 0.15
+    /// Creator affinity change for a fast skip.
+    static let feedCreatorDeltaSkip: Double = -0.05
+    /// Format affinity change for a completion (+) or a fast skip (−).
+    static let feedFormatDelta: Double = 0.05
+    /// A fast skip on a card below the learner's window counts for taste at this factor (§2.6).
+    static let feedSkipBelowWindowTasteFactor: Double = 0.3
+    /// Difficulty tolerance τ change per too-hard / too-easy signal.
+    static let feedToleranceStep: Double = 0.01
+    /// Range of τ (it shifts FE-6's coverage window).
+    static let feedToleranceRange: ClosedRange<Double> = -0.05...0.05
+    /// Strength s of the domain bandit's prior Beta(1 + s·p, 1 + s·(1 − p)) (design §7.1).
+    static let feedBanditPriorStrength: Double = 5
+    /// Fast skips in a row that make a session "bored" (the next slot explores).
+    static let feedBoredSkipRun: Int = 3
+    /// Cards that prefer the easy class after the session struggles.
+    static let feedStruggleEasyCards: Int = 4
+    /// Node affinity change for a share.
+    static let feedTasteShareDelta: Double = 0.5
+    /// Node affinity change per replay (up to `tasteRewatchMaxLoops`).
+    static let feedTasteRewatchDelta: Double = 0.3
+    /// Watched (or read) fraction from which a card counts as completed (bandit success).
+    static let tasteCompleteFraction: Double = 0.8
+    /// How fast a learner's usual dwell per kind follows what they do (the dwell that says nothing about taste).
+    static let tasteDwellBaselineRate: Double = 0.1
+    /// The usual dwell is read within this range (taste v2 starts at `feedTasteWatchedNeutralFraction`).
+    static let tasteDwellNeutralRange: ClosedRange<Double> = 0.2...0.9
+    /// Engagement (−1…1) a full fast skip counts as, for the music appetite.
+    static let tasteSkipEngagement: Double = 0.5
+    /// Replays beyond this many count no more.
+    static let tasteRewatchMaxLoops: Int = 2
+    /// A window counts as played again once this share of it has replayed (watched ÷ window − this, floored).
+    static let tasteRewatchCountsFrom: Double = 0.9
+    /// Bandit failures for "not interested" (design §7.1: β += 3).
+    static let tasteBanditNotInterestedFailures: Double = 3
+    /// Share of `feedCreatorDeltaWatched` that opening the full item gives the creator.
+    static let tasteOpenedFullCreatorShare: Double = 0.5
+    /// Node affinity change when the learner follows the card's creator or outlet.
+    static let tasteFollowTopicDelta: Double = 0.5
+    /// A followed topic node's long-term affinity is at least this (§2.4; FE-22's follows).
+    static let tasteFollowTopicFloor: Double = 0.8
+    /// τ change when the native-language subtitles go on (−) or off (+).
+    static let tasteToleranceTranslateStep: Double = 0.005
+    /// τ change per word tap beyond `tasteToleranceFreeTaps` on a comfort or easy card (§2.6).
+    static let tasteToleranceTapStep: Double = 0.005
+    static let tasteToleranceFreeTaps: Int = 2
+    /// Format affinity change for a learning card answered (+) or scrolled past (−).
+    static let tasteLearningFormatDelta: Double = 0.05
+    /// A news card read at least this long is a read (dwell) signal…
+    static let tasteNewsReadMinSeconds: Double = 8
+    /// …reaching a full read at this many seconds.
+    static let tasteNewsReadFullSeconds: Double = 40
+    /// Days a "not interested" keeps its level-2 nodes and creator near-blocked (P̂n).
+    static let tasteNearBlockedDays: Double = 30
+    /// "Not interested" marks kept.
+    static let tasteNotInterestedMarkCap: Int = 50
+    /// A node's affinity is this × (its mean topic delta − the learner's mean), shrunk
+    /// toward 0 by `tasteNodeEvidenceShrink` impressions, clamped to −1…1.
+    static let tasteNodeMeanScale: Double = 3
+    static let tasteNodeEvidenceShrink: Double = 2
+    /// Most nodes, creators and artists taste keeps (the weakest go first).
+    static let tasteNodeCap: Int = 400
+    static let tasteCreatorCap: Int = 300
+    static let tasteArtistCap: Int = 100
+    /// A value whose magnitude falls below this is forgotten.
+    static let tasteForgetBelow: Double = 0.001
+    /// Bandit evidence per domain beyond which old evidence shrinks in proportion.
+    static let tasteBanditEvidenceCap: Double = 200
+    /// The population completion p the bandit prior assumes until the server sends one.
+    static let tasteBanditPriorCompletion: Double = 0.35
+    /// A domain whose posterior α + β is below this has low evidence (exploration).
+    static let tasteBanditLowEvidence: Double = 20
+    /// Content outcomes the session remembers for its detectors.
+    static let tasteSessionRecentCap: Int = 20
+    /// Struggling: this many too-hard signals within this many content cards.
+    static let tasteStruggleTooHardCount: Int = 2
+    static let tasteStruggleWindowCards: Int = 5
+    /// YouTube's Music category: a video in it is music (owner, 8 December 2026).
+    static let tasteMusicYouTubeCategoryId: String = "10"
+    /// How much music a learner wants before taste knows (a share of content cards).
+    static let tasteMusicSharePrior: Double = 0.1
+    /// The appetite is this × (music cards' mean engagement − the learner's mean), shrunk toward 0 by
+    /// `tasteMusicEvidenceShrink` music impressions: music is one type, so it is read conservatively.
+    static let tasteMusicAppetiteScale: Double = 1
+    static let tasteMusicEvidenceShrink: Double = 5
+    /// The music share doubles per 1/this of appetite (halves below zero): appetite 1 → 4× the prior.
+    static let tasteMusicShareDoublings: Double = 2
+    /// The music share is kept in this range.
+    static let tasteMusicShareRange: ClosedRange<Double> = 0.02...0.5
+    /// Genres and artists the music profile lists.
+    static let tasteMusicGenreHints: Int = 5
+    static let tasteMusicArtistHints: Int = 5
+    /// Of a request's topics, places kept for the top music genres while the appetite is not negative.
+    static let tasteMusicGenreRequestSlots: Int = 3
+}
+
+// MARK: - Feed engine v1 — value model (FE-10): the scorer's weights, priors and freshness (build plan §2.4). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // Engagement weights (V = w_c·P̂c + w_l·P̂l + w_s·P̂s + w_sh·P̂sh − w_k·P̂k − w_n·P̂n + …).
+    /// w_c: completion.
+    static let feedValueWeightComplete: Double = 1.0
+    /// w_l: like.
+    static let feedValueWeightLike: Double = 0.5
+    /// w_s: save.
+    static let feedValueWeightSave: Double = 1.5
+    /// w_sh: share.
+    static let feedValueWeightShare: Double = 2.0
+    /// w_k: fast skip.
+    static let feedValueWeightFastSkip: Double = 0.8
+    /// w_n: "not interested".
+    static let feedValueWeightNotInterested: Double = 6.0
+    /// w_L: the learning value Learning(u,i) (owner decision 3).
+    static let feedValueWeightLearning: Double = 1.0
+    /// w_f: freshness.
+    static let feedValueWeightFresh: Double = 0.3
+    /// w_x: an explore candidate on an exploration slot (FE-11's slots).
+    static let feedValueWeightExploration: Double = 0.6
+    // Logit coefficients of the engagement predictions.
+    /// β_aff: topic taste (FE-9's combined A + S + P).
+    static let feedValueBetaAffinity: Double = 2.0
+    /// β_cre: creator or outlet affinity (1 while followed).
+    static let feedValueBetaCreator: Double = 0.8
+    /// β_fmt: format affinity of the card's kind.
+    static let feedValueBetaFormat: Double = 0.5
+    /// β_fit: comprehensibility, on 2f − 1.
+    static let feedValueBetaFit: Double = 1.5
+    /// β_near: shares a level-2 node or creator with a recent "not interested".
+    static let feedValueBetaNear: Double = 2.0
+    /// β_mus: the learner's music appetite, on music items only (owner, 8 December 2026).
+    static let feedValueBetaMusic: Double = 0.5
+    /// β_src: a completion-logit bias per candidate source (raw `FeedCandidateSource`); none by default.
+    static let feedValueSourceBias: [String: Double] = [:]
+    // Device priors per kind, indexed [short, clip, news], until the server's smoothed rates arrive.
+    static let feedPriorComplete: [Double] = [0.45, 0.35, 0.30]
+    static let feedPriorLike: [Double] = [0.08, 0.06, 0.03]
+    static let feedPriorSave: [Double] = [0.02, 0.03, 0.03]
+    static let feedPriorShare: [Double] = [0.01, 0.01, 0.01]
+    static let feedPriorSkip: [Double] = [0.35, 0.40, 0.35]
+    static let feedPriorNotInterested: [Double] = [0.01, 0.01, 0.01]
+    /// The server's rates weigh n / (n + this) against the device's (thin evidence shrinks to the device prior).
+    static let feedPriorShrinkEvidence: Double = 20
+    /// Probabilities are kept this far from 0 and 1 before the logit.
+    static let feedValueProbabilityFloor: Double = 0.001
+    // Freshness (§2.4 item 5).
+    /// News freshness halves every this many hours.
+    static let feedNewsFreshHalfLifeHours: Double = 24
+    /// Video freshness falls linearly to 0 over this many days (the server's horizon).
+    static let feedVideoFreshHorizonDays: Double = 14
+    // "Why you're seeing this".
+    /// The winning term must be worth at least this much of V; otherwise the card's origin explains it.
+    static let feedWhyMinTerm: Double = 0.05
+    /// An easy item's comprehension term counts at this share for "Easy win at your level".
+    static let feedWhyEasyWinShare: Double = 1.0
+    /// "Has N of the most common words you haven't proven yet" needs at least this many.
+    static let feedWhyCoreWordsMin: Int = 2
+    // Zones (8 December mix) relative to the support tier.
+    /// Share of the support window's offset (target-only plateau − this tier's plateau) the zone thresholds move down by.
+    static let feedZoneSupportShiftShare: Double = 1.0
+    // Composition with the scorer (until FE-11's composer).
+    /// Candidates estimated ineligible (f below `feedStretchMinFit`, from a lexical profile) come
+    /// back only when the page would otherwise hold fewer than `feedMinimumContentCards`, or with "Stretch me".
+    static let feedValueHoldsBackIneligible: Bool = true
+    /// News summaries on a page are held to this share of its content cards (relaxed only when nothing else fits).
+    static let feedValueNewsShareMax: Double = 0.25
+    /// Diversity: a level-1 domain holding this share of the last `feedValueDomainWindowCards` content
+    /// cards waits (relaxed after the zone and the news share, before the kind run).
+    static let feedValueDomainShareMax: Double = 0.5
+    static let feedValueDomainWindowCards: Int = 12
+    // The load term: a card with many words the learner likely does not know is a "hard" card
+    // (many word taps; the flow controller's failure), whatever its token coverage.
+    /// w_load: the value lost at P̂hard = 1.
+    static let feedValueWeightLoad: Double = 1.0
+    /// The 85% rule's failure budget: the P̂hard a card is aimed at (the value falls by
+    /// w_load per unit of distance from it), before the session's success moves it.
+    static let feedValueLoadBudget: Double = 0.12
+    /// The budget moves by this × (the flow's recent success − `feedFlowTargetSuccess`)…
+    static let feedValueLoadBudgetGain: Double = 3.0
+    /// …within 0 and this.
+    static let feedValueLoadBudgetMax: Double = 0.4
+    /// Expected unknown word types at which P̂hard = 0.5 (a hard card is 3+ word taps; about
+    /// one tap per 8 unknown types: FE-3's dashboard recalibrates it).
+    static let feedValueLoadFreeTypes: Double = 20
+    /// Logistic slope of P̂hard per expected unknown word type.
+    static let feedValueLoadSlope: Double = 0.2
+    /// P̂hard of an item with no lexical profile.
+    static let feedValueLoadUnknown: Double = 0.5
+    /// The override's range for the load midpoint (word types).
+    static let feedValueLoadTypesRange: ClosedRange<Double> = 0...100
+    // The server's `ranker_config` override (FE-19) is clamped to these ranges.
+    static let feedValueOverrideRange: ClosedRange<Double> = 0...10
+    static let feedValueBetaOverrideRange: ClosedRange<Double> = 0...5
+    static let feedValueSourceBiasRange: ClosedRange<Double> = -2...2
+}
+
+// MARK: - Follows (FE-22): Okiri's own follow list, its account sync and the follow share (build plan §2.5, §2.13). Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Share of content cards the composer gives to follows while unseen follow items exist
+    /// (§2.5, owner decision: a guaranteed share). Server mirror: `CONFIG.feedV2.followShare`.
+    static let feedFollowShare: Double = 0.30
+    /// Follows may fill content slots beyond their share (a followed item that is simply the best
+    /// card) up to this share of content cards; above it, slots go to other items first.
+    static let feedFollowShareMax: Double = 0.6
+    /// Most active follows per target language. Server mirror: `CONFIG.follows.maxPerLanguage`.
+    static let followMaxPerLanguage: Int = 200
+    /// Days an unfollow is kept (as a tombstone) so the account's other devices learn of it.
+    /// Server mirror: `CONFIG.follows.tombstoneDays`.
+    static let followTombstoneDays: Int = 90
+    /// Longest label kept for a follow (a channel's, outlet's or topic's name). Server: `maxLabelChars`.
+    static let followMaxLabelChars: Int = 80
+    /// The `follows` Edge Function and its wire version (`CONFIG.follows.wireVersion`).
+    static let followSyncFunction: String = "follows"
+    static let followSyncWireVersion: Int = 1
+    /// A follow or unfollow is pushed this long after the last change (taps in a row share one sync).
+    static let followSyncDebounceSeconds: Double = 2
+    /// A pull (the feed opening) asks the account at most this often.
+    static let followSyncMinIntervalSeconds: Double = 300
+    /// A sync or a channel check that has not answered by now is dropped (the list stays local).
+    static let followSyncTimeoutSeconds: Double = 6
+}
+
+// MARK: - Micro packs and vocabulary in level-up (FE-13, FE-18). Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Fewest words a pack may hold (server mirror: `CONFIG.corePacks.minLemmas`).
+    static let packMinItems: Int = 3
+    /// Most words a word or phrase pack may hold (server mirror: `CONFIG.corePacks.maxLemmas`).
+    static let packMaxItems: Int = 6
+    /// Most words and phrases a scenario pack may hold (the library's scenario shape).
+    static let packScenarioMaxItems: Int = 8
+    /// Packs one page of the core-words track lists (server mirror: `CONFIG.corePacks.pageSize`).
+    static let packPageSize: Int = 6
+    /// Words per core pack, for the daily budget (server mirror: `CONFIG.corePacks.packSize`).
+    static let packWordsPerPack: Int = 5
+    /// Pack cards kept ready for the feed at once (the shelf the feed reads synchronously).
+    static let packShelfSize: Int = 3
+    /// The `lessons` Edge Function serves the track and the packs (`op: "track"`, a `get` with a `packId`).
+    static let packFunction: String = "lessons"
+    /// A track or pack request that has not answered by now is dropped (no pack this time).
+    static let packRequestTimeoutSeconds: Double = 8
+    /// The track is asked again at most this often per language (the shelf refills from what it has).
+    static let packRefreshMinIntervalSeconds: Double = 600
+    /// Graded checks on pack words (recall or recognition) offered to the planner per compose.
+    static let packWordCheckPoolSize: Int = 6
+    /// Pack ids the core-track cursor remembers as already shown, per language (oldest dropped).
+    static let packConsumedCap: Int = 400
+
+    /// FE-18: the vocabulary part of a level-up counts only while this is on. Off until the
+    /// word-knowledge estimate is calibrated (owner, 7 December 2026, evening: "the vocabulary
+    /// part switches on only once the word-knowledge estimate is reliable"); with it on, an
+    /// unreliable estimate still never blocks (`VocabularyGateStatus.notMeasured`).
+    static let levelUpVocabularyEnabled: Bool = false
+}
+
+// MARK: - Guardrails and the 8 December night decisions (wave 3): the standard AI guardrails' device side, the pronunciation scorer default. Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Version of the `safety` verdict the app reads (server: `CONFIG.guardrails.version`).
+    static let safetyWireVersion: Int = 1
+    /// Kiri and the Talk/Text scenes name their surface (`guard`) on every chat request, so the
+    /// proxy applies the guardrails. Off sends the old, unguarded wire (a kill switch; keep on).
+    static let safetyGuardEnabled: Bool = true
+    /// The international helpline directory shown with every crisis notice (it lists local lines
+    /// for every country; the region's own line is added where `CrisisResources` knows it).
+    static let safetyHelplineDirectory: String = "findahelpline.com"
+
+    /// Pronunciation feedback (owner, 8 December 2026, night): the free MMS-based scorer at the
+    /// Practice level in every language. Server mirror: `CONFIG.pronunciation`.
+    static let pronunciationDefaultScorer: String = "mms"
+    /// Pronunciation scores never count toward level-up (server: `countsTowardLevel`).
+    static let pronunciationCountsTowardLevel: Bool = false
+}

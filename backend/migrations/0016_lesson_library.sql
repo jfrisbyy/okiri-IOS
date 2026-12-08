@@ -148,7 +148,9 @@ create table if not exists public.lesson_rejections (
 );
 create index if not exists lesson_rejections_time_idx on public.lesson_rejections (created_at desc);
 
--- Keeps a year of rejections (call from the existing purge schedule, or by hand).
+-- Keeps six months of rejections (owner, 8 December 2026, night: "kept 6 months, like fact-check
+-- records"; CONFIG.retention.lessonRejectionsDays). Already-deployed databases get the same
+-- definition and a daily schedule from 0019.
 create or replace function public.purge_lesson_rejections()
 returns integer
 language plpgsql
@@ -157,7 +159,7 @@ as $$
 declare
   v_count integer;
 begin
-  delete from public.lesson_rejections where created_at < now() - interval '365 days';
+  delete from public.lesson_rejections where created_at < now() - interval '180 days';   -- CONFIG.retention.lessonRejectionsDays
   get diagnostics v_count = row_count;
   return v_count;
 end;

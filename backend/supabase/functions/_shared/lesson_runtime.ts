@@ -6,6 +6,39 @@ import type { Db } from "./runtime.ts";
 import type { BandProfiler, LibraryDeps } from "./lesson_library.ts";
 import { SupabaseLessonLibrary, SupabaseSourceTexts } from "./lesson_store.ts";
 import { lexProfiler, meteredLlm } from "./originals_runtime.ts";
+import type { CoreLemma, CorePackSource } from "./core_packs.ts";
+
+/**
+ * FE-13: the core-words track over the server lexicon (`lemmas`, migration 0010; service role only).
+ * Teaching order is `teaching_rank` (null = never taught proactively; retired lemmas have none).
+ * An unloaded lexicon reads as no rows, so the track is empty and a pack id does not resolve.
+ */
+export class SupabaseCorePacks implements CorePackSource {
+  private db: Db;
+  constructor(db: Db) {
+    this.db = db;
+  }
+  async bandSlice(language: string, band: number, offset: number, limit: number): Promise<CoreLemma[]> {
+    if (limit <= 0) return [];
+    const { data, error } = await this.db.from("lemmas").select("id, lemma, band")
+      .eq("language", language).eq("band", band).is("retired_at", null).not("teaching_rank", "is", null)
+      .order("teaching_rank", { ascending: true }).range(offset, offset + limit - 1);
+    if (error) throw new Error(`core track read failed: ${error.message}`);
+    return (data ?? []).map(rowToLemma);
+  }
+  async lemmas(language: string, ids: number[]): Promise<CoreLemma[]> {
+    if (ids.length === 0) return [];
+    const { data, error } = await this.db.from("lemmas").select("id, lemma, band")
+      .eq("language", language).in("id", ids).is("retired_at", null);
+    if (error) throw new Error(`core pack read failed: ${error.message}`);
+    return (data ?? []).map(rowToLemma);
+  }
+}
+
+// deno-lint-ignore no-explicit-any
+function rowToLemma(r: any): CoreLemma {
+  return { id: Number(r.id), lemma: String(r.lemma ?? ""), band: Number(r.band) };
+}
 
 /**
  * Token counts per frequency band of an item's target-language text, from the language's loaded
@@ -37,5 +70,6 @@ export function libraryDeps(db: Db, now: () => Date): LibraryDeps {
     newId: () => crypto.randomUUID(),
     sources: new SupabaseSourceTexts(db, caps, now),
     bandProfile: bandProfiler(db),
+    corePacks: new SupabaseCorePacks(db),
   };
 }

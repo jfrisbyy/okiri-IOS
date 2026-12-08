@@ -111,6 +111,85 @@ nonisolated struct CachedFeedVideo: Codable, Hashable, Sendable {
     }
 }
 
+/// FE-8: a pool card's v2 fields. Every field decodes on its own and a bad one is
+/// dropped, so a blob from another build never costs the card.
+nonisolated struct CachedFeedV2: Codable, Hashable, Sendable {
+    var topics: [FeedTopicWeight] = []
+    var lex: FeedLexProfile? = nil
+    var priors: FeedItemPriors? = nil
+    var origin: FeedOrigin? = nil
+    var levelIsEstimate: Bool = false
+    var starterBand: CEFRLevel? = nil
+    var sensitive: Bool = false
+    var channelId: String? = nil
+    var learnerFriendly: Bool = false
+    var newsCredit: FeedNewsCredit? = nil
+    var isMusicTagged: Bool = false
+    var groupKey: String? = nil
+
+    /// The card's v2 fields; nil for a card that has none (direct path, curated).
+    init?(item: FeedItem) {
+        let empty = item.topics.isEmpty && item.lex == nil && item.priors == nil && item.origin == nil
+            && !item.levelIsEstimate && item.starterBand == nil && !item.sensitive && item.channelId == nil
+            && !item.learnerFriendly && item.newsCredit == nil && !item.isMusicTagged && item.source.groupKey == nil
+        guard !empty else { return nil }
+        topics = item.topics
+        lex = item.lex
+        priors = item.priors
+        origin = item.origin
+        levelIsEstimate = item.levelIsEstimate
+        starterBand = item.starterBand
+        sensitive = item.sensitive
+        channelId = item.channelId
+        learnerFriendly = item.learnerFriendly
+        newsCredit = item.newsCredit
+        isMusicTagged = item.isMusicTagged
+        groupKey = item.source.groupKey
+    }
+
+    /// Writes the fields onto a restored card (a summary's article gets its credits back;
+    /// `groupKey` goes into the card's source where it is built).
+    func apply(to item: inout FeedItem) {
+        item.topics = topics
+        item.lex = lex.flatMap { $0.isWellFormed ? $0 : nil }
+        item.priors = priors
+        item.origin = origin
+        item.levelIsEstimate = levelIsEstimate
+        item.starterBand = starterBand
+        item.sensitive = sensitive
+        item.channelId = channelId
+        item.learnerFriendly = learnerFriendly
+        item.newsCredit = newsCredit
+        item.isMusicTagged = isMusicTagged
+        if let credit = newsCredit, var article = item.article {
+            article.okiriSummaryOutlet = credit.outletName
+            article.imageCredit = credit.imageCreditLine
+            item.article = article
+        }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case topics, lex, priors, origin, levelIsEstimate, starterBand, sensitive, channelId, learnerFriendly
+        case newsCredit, isMusicTagged, groupKey
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        topics = ((try? c.decodeIfPresent([FeedTopicWeight].self, forKey: .topics)) ?? nil) ?? []
+        lex = (try? c.decodeIfPresent(FeedLexProfile.self, forKey: .lex)) ?? nil
+        priors = (try? c.decodeIfPresent(FeedItemPriors.self, forKey: .priors)) ?? nil
+        origin = (try? c.decodeIfPresent(FeedOrigin.self, forKey: .origin)) ?? nil
+        levelIsEstimate = ((try? c.decodeIfPresent(Bool.self, forKey: .levelIsEstimate)) ?? nil) ?? false
+        starterBand = (try? c.decodeIfPresent(CEFRLevel.self, forKey: .starterBand)) ?? nil
+        sensitive = ((try? c.decodeIfPresent(Bool.self, forKey: .sensitive)) ?? nil) ?? false
+        channelId = (try? c.decodeIfPresent(String.self, forKey: .channelId)) ?? nil
+        learnerFriendly = ((try? c.decodeIfPresent(Bool.self, forKey: .learnerFriendly)) ?? nil) ?? false
+        newsCredit = (try? c.decodeIfPresent(FeedNewsCredit.self, forKey: .newsCredit)) ?? nil
+        isMusicTagged = ((try? c.decodeIfPresent(Bool.self, forKey: .isMusicTagged)) ?? nil) ?? false
+        groupKey = (try? c.decodeIfPresent(String.self, forKey: .groupKey)) ?? nil
+    }
+}
+
 /// One cached content card.
 nonisolated struct CachedFeedCard: Codable, Hashable, Sendable {
     var id: String
@@ -124,6 +203,8 @@ nonisolated struct CachedFeedCard: Codable, Hashable, Sendable {
     var publishedAt: Date?
     var video: CachedFeedVideo?
     var article: CachedFeedArticle?
+    /// FE-8: the pool card's v2 fields (nil off the pool).
+    var v2: CachedFeedV2? = nil
 
     /// A content card's cache entry; nil for every other kind.
     init?(item: FeedItem) {
@@ -139,6 +220,7 @@ nonisolated struct CachedFeedCard: Codable, Hashable, Sendable {
         publishedAt = item.publishedAt
         video = item.video.map { CachedFeedVideo($0) }
         article = item.article.map { CachedFeedArticle($0) }
+        v2 = CachedFeedV2(item: item)
     }
 
     /// The card again; nil when the entry is not a well-formed content card
@@ -150,9 +232,11 @@ nonisolated struct CachedFeedCard: Codable, Hashable, Sendable {
                   video.isShort == (kind == .short) else { return nil }
         }
         if kind == .news, article == nil { return nil }
-        return FeedItem(id: id, kind: kind, topic: topic, level: level, title: title,
-                        source: FeedSource(creator: creator, platform: platform, url: url),
-                        publishedAt: publishedAt, video: video?.video, article: article?.article)
+        var item = FeedItem(id: id, kind: kind, topic: topic, level: level, title: title,
+                            source: FeedSource(creator: creator, platform: platform, url: url, groupKey: v2?.groupKey),
+                            publishedAt: publishedAt, video: video?.video, article: article?.article)
+        v2?.apply(to: &item)
+        return item
     }
 }
 

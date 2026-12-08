@@ -110,3 +110,20 @@ Services/SpeakEvidence.swift        # wave 2 SE-6 evidence booking, switch targe
 Services/SpeakRouting.swift         # wave 2 routing (one recogniser tier per language) and the coach / in-character mode contract
 Services/KiriLanguageRamp.swift     # wave 2 Kiri's own-language → target-language ramp
 Services/SpeakTranscribe.swift      # one journal path: chunked transcription during the session (planner, merger, ledger, transport)
+Models/FeedItemV2.swift             # FE-8 FeedItem v2 reading: content type (music), follow handles, a summary's credit
+Services/PoolFeedService.swift      # FE-8 v2 pool client: request, decoding and mapping, pool-first fallback, circuit
+Services/NewsRewriteClient.swift    # FE-8 entitlement-aware article opening (a paid learner's personal rewrite)
+Models/TasteContract.swift          # FE-9 taste interface the scorer, composer, pool client and follows consume (features, score, music, hints)
+Models/FeedSession.swift            # FE-9 session layer: session affinity, idle reset, bored and struggle detectors
+Services/TasteSnapshot.swift        # FE-9 taste v2 read side: decayed back-off, creator/format/music, bandit samples, request hints
+Services/FeedScorer.swift           # FE-10 value-model scorer: predictions, V with named terms, the "why"
+Services/RankerConfig.swift         # FE-10 the value model coefficients and the validated ranker_config override
+Models/FollowList.swift             # FE-22 Okiri's own follow list per language (follow, unfollow, tombstones, merge, taste and wire views)
+Services/FollowShare.swift          # FE-22 the composer's follow-share rule (a guaranteed share of content while follow items exist)
+Services/FollowSync.swift           # FE-22 the follows wire, account sync, the follow sheet's channel check, the observable FollowStore
+Models/MicroPack.swift              # FE-13 micro packs and the core-words track wire (pack refs, lemma map)
+Services/MicroPackFlow.swift        # FE-13 pack flow (intro, drill, sign-off), cards, stamps, server order, daily budget
+Services/MicroPackService.swift     # FE-13 track and pack client, the shelf the feed reads, store adoption
+Services/SafetyGuard.swift          # wave 3 guardrails: the proxy's safety verdict, declined and crisis notices, crisis resources
+Services/GraderLanguageRules.swift  # wave 3 night decisions: strict homophones and spoken forms for typed answers, per language
+Services/PronunciationPolicy.swift  # wave 3 night decisions: MMS Practice-level pronunciation scoring in every language, never toward level-up

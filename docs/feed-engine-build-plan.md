@@ -2995,3 +2995,455 @@ not kept). A1–B1 comfort 52.5% and 8.1% below the floor, fast skips 20.8% (39.
 23% comfort / 66% stretch / 11% hard, so the ease-off finds no comfort card: G14 fails (1,489 of
 1,556 eased cards above comfort) and G2 drifts (worst 0.09). FE-8 should fill `lexProfiles` only
 together with FE-10's ranking by f(c).
+
+## Appendix H. The pool client and FeedItem v2 (FE-8, as landed, 8 December 2026)
+
+**Where it lives** (device, view-free, constants in `Tuning`, MARK "Feed backend (FE-8)").
+- `Services/PoolFeedService.swift`:
+  - `PoolFeedRequests.request(_:)` builds the v2 request from `PoolFeedInputs` (language pair,
+    level, taste, ≤ 20 learning lemma ids, follows, held and seen ids as `exclude`, entitlement,
+    country, seed). Taste goes in as the tree's domains until taste v2 fills `PoolTasteHints`
+    (FE-9's `TasteRequestHints`, copied field by field). Creator names never leave the device; only
+    well-formed ids are sent. `AppStore.poolFeedInputs(…)` is the store adapter.
+  - `PoolFeedDecoding` decodes the answer and maps each item onto `FeedItem`: unknown kinds,
+    another language, bad video ids, a Short/clip flag contradicting the kind, a window outside the
+    video, a summary without an https original are dropped one by one (`PoolPageInfo.droppedItems`).
+  - `PoolFeedService.poolFirst` is the source: **pool → direct YouTube path
+    (`feedDirectYouTubeFallback`) → curated stand-ins.** A failure, a timeout
+    (`feedPoolRequestTimeoutSeconds` 4), an answer for another request or language, or an empty
+    first page opens a circuit for `feedPoolRetryAfterSeconds` (300), so an undeployed backend
+    costs one request. `FeedSources.live` uses it.
+- `Models/FeedItem.swift`: `FeedItem` gains `topics`, `lex`, `priors`, `origin`,
+  `levelIsEstimate`, `starterBand`, `sensitive`, `channelId`, `learnerFriendly`, `newsCredit`,
+  `isMusicTagged`, all optional. `FeedSource.groupKey`: a summary's creator stays "Okiri" (never
+  the outlet) but spacing and "not interested" key it by `outlet:<id>`, so turning one outlet down
+  never mutes every summary.
+- `Models/FeedItemV2.swift`: `FeedContentType` (video, music, news; music = YouTube category 10 or
+  the tree's music domain, with a small "Music" label), `FeedFollowHandle` (channel, outlet, topic
+  handles a card offers; FE-22 keeps the list), `FeedNewsCredit` ("Okiri summary · <outlet> ·
+  <source's date>", no date when absent; the outlet's own photo credited "Image: <outlet>").
+- `Services/NewsRewriteClient.swift`: opening a summary. Every card carries the shared level
+  version; only a **paid** learner asks `rewrite` for a personal version (tailored to their weak
+  concepts), and anything but a matching answer within `feedPersonalRewriteTimeoutSeconds` opens
+  the shared version. No purchase flow exists yet, so `AppStore.feedEntitlement` is guest or free.
+- `FeedCache`: the v2 fields ride in `CachedFeedCard.v2`, each field decoded on its own, so the
+  first card after a relaunch is a full pool card.
+- `FeedModel`: builds the pool request on every fetch; refetches below `feedCandidateRefetchBelow`
+  (30) after a pool page; `prepareClip` keeps a server window and still fetches subtitles (D4);
+  `feed_request` reports `fallback: pool` with the server's counts; impressions carry
+  `source`/`sourceScore`/`propensity`; `capturedWord(_:form:onItemId:)` stamps a captured gap's
+  lemma (`AppStore.stampLemma`) from the card's form map.
+- Views: the news card prints the summary credit line, "≈" for an estimated level and the image
+  credit; the reader shows the same credit and image credit; video cards show the "Music" label;
+  a subtitle tap calls `lookedUpWord(form:on:lex:atSeconds:)` and a saved word stamps its gap.
+
+**Appendix G followed.** `FeedModel.lexProfiles` is filled from pool cards only when
+`fillsLexProfiles` (`Tuning.feedLexZonesEnabled`, false) is on. FE-10 turns it on with its
+ranking by f(c). Word taps use the card's own `lex` either way.
+
+**FE-1.** The v2 double now speaks the wire (`FeedSim/SimWireBridge.swift`): each page is written
+as a `FeedV2Response`, decoded and mapped by `PoolFeedDecoding`, with 0 items dropped. Every gate
+that was asserted still passes (G1 74.4%, G2 worst 0.03, G6 0 repeats, G14 3/864, G15 89/89,
+G16 1.4%). The gate list has no FE-8 gate; the acceptance is the real decoder in the loop.
+
+**Open.**
+- The cards' follow buttons and the follow list itself are FE-22's; `followHandles(in:)` is ready.
+- `domainSamples`, `searchTopics`, `profileTopics` and `follows` are empty until FE-9, FE-16,
+  FE-17 and FE-22 fill `PoolFeedInputs`.
+- A paid tier on the device (the purchase flow) switches personal rewrites on; nothing else changes.
+- Nothing is deployed: the pool answers only once migrations 0014–0015 and the `feed` function are.
+
+## Appendix (FE-9). Taste v2, as landed (8 December 2026)
+
+**Where it lives** (device, view-free; Tuning `MARK: Feed engine v1 — taste (FE-9)`):
+- `Models/TasteContract.swift`: the interface FE-10, FE-11, FE-8 and FE-22 build against.
+  `TasteItemFeatures` (nodes, creator or outlet key, follow keys, format, the music tag; from a
+  `FeedItem` or a `FeedV2Item`), `TasteReadContext` (follows and profile priors, passed in),
+  `TasteFitClass` (FE-6 coverage class or FE-12 zone), `TasteScore` (long-term, session,
+  profile, combined, creator, format, music, followed, near-blocked, domain, evidence),
+  `TasteMusicProfile`, `TasteSessionState`, `TasteRequestHints`, and the protocol
+  `TasteScoring`. `TasteMusic` tags music: YouTube category 10 or a node of the music domain
+  (found through its `FeedTopic`, never a slug); only videos are music.
+- `Models/FeedTaste.swift`: `FeedSignal` gains `shared`, `rewatched(loops)`, `read(fraction)`,
+  `tooHard`, `tooEasy`, `translateToggled(on)`, `learningCardSkipped/Answered(kind)`,
+  `followed`, `unfollowed`; `lookedUpWord` is a difficulty signal now, never taste (also in the
+  level-1 view, whose other inputs are unchanged: the new signals teach taste v2 only).
+  `FeedTaste` keeps the level-1 view (the bars, today's ranker) and adds node
+  evidence, creator, format and artist affinity, music engagement, the domain bandit, τ, the
+  learner's usual dwell per kind and the recent "not interested" marks. `TasteEffect` is design
+  §7.1's table plus §2.6's disentangling. Codable, tolerant, per language (`LanguageKeyed`);
+  `merged(with:)` is the account mirror's merge (newest entry wins).
+- `Models/FeedSession.swift`: the session layer (halves per `feedSessionHalfLifeCards`, resets
+  after `feedSessionIdleResetMinutes`), bored and struggle detectors.
+- `Services/TasteSnapshot.swift`: one read per recompose (`TasteScoring`): the back-off read
+  with the follow floor, Cr = 1 while followed, the Beta(1 + s·p, 1 + s·(1 − p)) bandit with
+  Thompson samples, low evidence, the level-1 view for an item no loaded node resolves (no
+  tree on the device, or an unknown domain), and `requestHints` (≤ 20 merged nodes with up to
+  `tasteMusicGenreRequestSlots` places kept for liked genres, domain samples by slug, blocked
+  ids, genre and artist hints, the music share).
+- `FeedModel` (MARK "Taste v2 (FE-9)"): every signal goes through taste v2 and the session with
+  the card's zone; a news card's dwell is a read; window loops and caption lines gone back to
+  (`replayedLine(on:)`, for the universal "tap a line" control) are replays; heavy word taps,
+  difficulty answers and the translation toggle move τ only; learning cards answered or
+  scrolled past teach format taste; `shared` is a taste signal; `tasteSnapshot(now:)` (FE-10
+  reads it) and `tasteRequestHints(now:using:)`, which every pool request now carries as
+  FE-8's `PoolTasteHints` once the tree is loaded (seeded draw); reset clears
+  taste v2 and the session. `tasteTree` and `tasteContext` are settable (FE-22 and FE-17 fill
+  the context).
+
+**Departures from the FE-9 text (for review).**
+- **Node affinity is an evidence mean, not a running sum.** Each node keeps the topic deltas and
+  the impressions behind them; an impression is written net of the learner's own mean delta
+  per impression for that kind, and the affinity is `tasteNodeMeanScale` × the shrunk mean
+  (`tasteNodeEvidenceShrink`). The write rule (node and half on the parent, never siblings),
+  the back-off read and lazy decay are as planned. With plain sums every node the learner was
+  shown went positive (completions and likes are mostly positive), and the component gate
+  measured recall at chance.
+- **Dwell is read against the learner's usual dwell** per kind (`tasteDwellBaselineRate`), so
+  someone who finishes everything does not "like" everything.
+- **Music appetite** is music cards' engagement against the learner's mean (conservatively
+  shrunk); **how much music** is the prior share (`tasteMusicSharePrior`) doubled per half
+  point of appetite, kept in `tasteMusicShareRange`. Genres are the music nodes; artists are
+  the creators of music items.
+- Constant names that other packages own are not reused (`tasteFollowTopicFloor` stands for
+  FE-22's `feedFollowAffinityFloor`, `tasteBanditLowEvidence` for `feedBanditLowEvidence`).
+
+**FE-1.** New asserted component gate **G4·FE-9** (`FeedSim/TasteRecallGateTests.swift`): the
+FE-1 learners scroll 5 sessions × 30 cards picked by taste v2 alone (with exploration slots and
+a bandit draw on `TasteScore.evidence`) from a v2 server double built from the engine's own
+request hints, restricted to items they can follow. Fast suite, seed 1, French and `xx`: recall
+of the true top-3 level-2 nodes from session 3 **16.2%** (level-1 view 5.6%, wave-1 baseline
+5.4%, inventory ceiling 45.2%); session 1 cards 1–15 7.0% (2.0%); true top-3 nodes in the
+engine's 10 highest nodes 46.7% (level-1 view 33.3%, chance 13.9%). The plan's absolute G4
+thresholds (0.5 by card 15, 0.6 from session 3) are reported as `G4·FE-9 abs`, pending FE-15:
+in this world they are bounded by the inventory and, in session 1, by the cold start. The
+feed-level G4's marker moves to FE-11 (exploration slots, per-swipe re-rank).
+
+**Open.**
+- Artist hints have no wire field: genres reach the server through `topics`; `musicArtists`
+  waits for an optional request field and server support (a contract addition, no bump).
+- The account mirror (`user_feed_profile`) is FE-17's; `merged(with:)` is ready.
+- `replayedLine(on:)` waits for the caption "go back to this line" control (wave 4).
+- Music profile in the simulation is reported, not asserted: the music lover truly likes two of
+  six music nodes, so the music type's appetite depends on which music a session showed.
+
+## Appendix (FE-22). Follows, as landed (8 December 2026)
+
+**What.** Learners follow YouTube channels (which covers artists), news outlets (their domains, as
+search results cite them) and topic nodes. Follows are Okiri's own private list, keyed by user and
+target language, never a YouTube subscription.
+
+**Backend** (`CONFIG.follows`, MARK "Follows (FE-22)").
+- **Migration `0018_follows.sql`** (for review; checked on Postgres 17 by
+  `backend/tools/pg-check/run_follows_check.sh`, French and `xx`, applied twice):
+  - `user_follows (user_id, language, kind, ref, label, created_at, updated_at, removed_at)`, own-row
+    RLS (select, delete), refs checked per kind; an unfollow is a tombstone (`removed_at`);
+  - `apply_user_follows(...)`: the `follows` function's write: newest change wins, an unfollow wins a
+    tie, expired tombstones go, and a newly followed channel the pool does not know is proposed as
+    `pending` (`discovered_via = 'follow'`);
+  - `channels.follower_count` (trigger; distinct learners, across languages); the review queue is
+    ordered by followers first;
+  - `videos.visibility` (`all` | `followers`): uploads polled from a followed, unapproved channel are
+    for its followers only (trigger), opened to everyone when the owner approves the channel; the
+    client read policy, the v1 `feed_candidates` and `search_pool` serve `all` only;
+    `feed_v2_eligible` serves follower-only items only to requests that follow the channel;
+  - `followed_channels` (view), polled by `ingest` after the approved channels
+    (`maxFollowedChannelsPerRun`);
+  - `channel_language_links` (owner-curated creator → target-language channel);
+  - `feed_candidates_v2`'s `follows` source is round-robin across followed entities (each channel,
+    each followed node), newest first, scored 1/round so the order survives the join
+    (`orderFollowRows`);
+  - `news_demand_top('outlet')` also counts followed outlets (one hit per follower per day of the
+    window), so news search narrows to them as domain filters without a recent request.
+  - FE-7's own check still passes with 0018 on top (`feed_candidates_v2` latency at parity).
+- **Function `follows`** (signed-in only; guests keep follows on the device): `sync` (push changes,
+  answer the whole list with live tombstones, refuse past `maxPerLanguage`) and `check` (is a channel
+  in this target language, another language's creator with a linked channel and topics, unavailable,
+  or unknown). Pure half: `_shared/follows.ts`. Shared wire fixture:
+  `tests/fixtures/follows/sync_v1.json` (byte-identical in `ios/OkiriTests/Fixtures/follows/`).
+- **`feed`**: a signed-in caller's stored follows join the request's (blocked ones stay out).
+
+**Device** (Tuning MARK "Follows (FE-22)").
+- `Models/FollowList.swift` (pure): follow, unfollow (tombstone), the limit, merge (newest wins,
+  unfollow wins a tie, order-independent), `applyAccount`, compaction, `wireFollows`, taste's
+  `followedCreators`/`followedTopics`, `follows(item, tree:)` (channel, outlet, or a followed node or
+  ancestor).
+- `Services/FollowSync.swift`: the wire, `FollowSheetPlan` (other-language channels: the linked
+  channel or the topics), the transport, and `FollowStore` (observable, persisted per language under
+  `ff.follows.v1`, debounced push, pull when due, reset with the record). `AppStore.follows`.
+- `Services/FollowShare.swift`: the composer rule. A slot is a follow slot while followed content is
+  below `feedFollowShare` (0.30) of content; other slots prefer what is not followed; a followed item
+  may fill a slot nothing else can only up to `feedFollowShareMax` (0.6). Creator spacing, the kind
+  run, the news share and the domain window apply as to any card. Wired into `FeedRanker.compose`
+  (`follows:` parameter).
+- `FeedModel` (MARK "Follows (FE-22)"): `follow`/`unfollow` (telemetry `follow`/`unfollow`; FE-9's
+  `followed`/`unfollowed` taste signal for the card's own creator), taste context filled from the
+  list on every compose and request (Cr = 1, the topic floor; gone at once on unfollow), every pool
+  request carries `follows`, "Not interested" on a followed creator sets `unfollowAsk` and waits for
+  `answerUnfollowAsk`, a pull when the feed opens.
+- Views (`Views/FollowViews.swift`): Follow rows in a card's details sheet (the ⋯ button), with the
+  channel check and the other-language offer; "Following" with Unfollow in Feed preferences (Profile
+  and the feed's settings sheet); the "Unfollow?" dialog.
+
+**FE-1.** G10 is asserted: learners' follow intents become follows through `FeedModel.follow`; the
+heavy follower (archetype 9) follows, after a session, the creators it completed and truly likes
+most, up to five. Sim videos carry channel ids on the wire (`SimFollows`). The share is measured over
+sessions that begin with follows and at least `ceil(0.3 × cards)` followed cards the engine could
+serve (`FeedModel.followSupply`). Fast suite, seed 1: heavy follower day 2, 10 of 31 content cards
+from follows (32.3%, within ±0.05 of 0.30); by day 3 the five follows' servable items are nearly used
+up, so that session does not qualify. Measured on one session in the fast suite; the long suite has
+more.
+
+**Open.**
+- G17 (pending FE-11) reads 83.5%–96.6% with this package against 83.5%–94.7% with the sim's wire
+  channel ids removed: carrying channel ids (taste keys creators by channel, as on a live pool page)
+  moves one placed archetype's session success above 95%. It is not the heavy follower (84.6–93.9%
+  per session). FE-11 should re-check G17 with channel ids on the wire.
+- `feedFollowDomainWeight` (followed items at half weight in the domain cap) is not built: the
+  domain window counts them fully. FE-11's composer owns the window.
+- Topic follows outside the "why" line and search (FE-16), and the "More like this? · Follow" ask
+  (FE-23) use `FeedModel.follow(_:surface:)`.
+- Migration 0018 redefines three 0014 functions; a later change to them must start from 0018.
+
+## Appendix (FE-10). The value-model scorer, as landed (8 December 2026)
+
+**Where it lives** (device, view-free; constants in `Tuning`, MARK "Feed engine v1 — value model
+(FE-10)").
+- `Services/FeedScorer.swift` (pure): `FeedScorer`, built once per compose from `FeedScoringInputs`
+  (FE-9's `TasteScoring` snapshot, FE-6's `VocabularySnapshot` and `ComprehensionContext`, the
+  pool cards' lexical profiles, the coefficients, the flow's session success).
+  - `predict` gives P̂c, P̂l, P̂s, P̂sh, P̂k, P̂n (§2.4 item 4) from the server's band priors, shrunk
+    toward the device's per-kind defaults by evidence (n / (n + `feedPriorShrinkEvidence`)), plus
+    P̂hard (below).
+  - `value` gives V with every term named (`FeedValueTerm`): engagement, the part of it taste adds,
+    learning (and its comprehension, reinforcement and core-word parts), freshness, exploration
+    (FE-11's slots pass `explorationSlot`), the target-audio bonus (direct-path fallback cards only)
+    and the load. An item the learner cannot follow (f = 0) has no learning value at all.
+  - `reason` picks the largest term among topic (adjacent when the server nominated it as
+    adjacent), easy win, words being learned, core words and freshness; when nothing stands out,
+    the card's origin (news preference bucket, trending at the learner's level, stretch, at level).
+  - `FeedValueZoneEstimator`: the zone the composer and the flow controller read, from the same
+    snapshot and context as the scorer.
+- `Services/RankerConfig.swift`: `RankerConfig.tuning` (the device default) and
+  `RankerConfigOverride` (the server's `ranker_config`, FE-19): tolerant decoding, non-finite
+  values ignored, weights clamped to 0…10, logit coefficients to 0…5, source biases to −2…2,
+  unknown sources dropped.
+- `FeedRanker`: `baseScore` delegates to the scorer; `compose` builds one scorer per page. The
+  per-candidate exploration roll is gone (FE-11's slots replace it); a seeded jitter only breaks
+  near-ties. `FeedReason` gains `adjacent`, `easyWin`, `wordsYoureLearning`, `coreWords`,
+  `trendingAtLevel` and `newsPreference`. `FeedRankContext.scoring` carries the inputs (nil: the
+  level-1 taste and the level prior). `FeedCadence.recentTopics` is new.
+- `FeedModel`: `scoringInputs(now:)` per compose; one comprehension basis per compose (the store's
+  snapshot, or another language's level prior), shifted by the τ taste v2 learns; the zone estimate
+  reads the same basis until the next compose; `rankerConfig` (Tuning until FE-19);
+  `flowZone(for:)` for measurement. `Tuning.feedLexZonesEnabled` is now on (Appendix G).
+
+**Decisions taken while building (for review).**
+- **Zones are read relative to the support tier.** The 8 December thresholds (comfort about 95%+,
+  stretch 85–95%) are for target-language-only viewing. A tier whose comfortable window starts
+  lower (dual subtitles, native on tap) moves both thresholds down by the same amount: at A1 with
+  dual subtitles comfort is about 83%+ and stretch 73–83%; at A2 about 91%+ and 81–91%; at B1+
+  unchanged. Without it a subtitled beginner had no comfort content at all, the ease-off found
+  nothing to swap in (G14 failed, 140 of 306 eased cards above comfort) and the learning share
+  drifted (G2). `feedZoneSupportShiftShare` (1.0) turns it down.
+- **The load term (the 85% rule).** A card holding many words the learner likely does not know
+  draws many word taps, a "hard" card the flow controller books as a failure, even at a good token
+  coverage. P̂hard is a logistic in the expected unknown word *types* (Σ 1 − P(known), names
+  known); V loses w_load · |P̂hard − budget|. The budget is 0.12, moved by 3 × (the session's
+  success − 85%) at each compose, within 0…0.4: a learner who struggles gets lighter items, one who
+  cruises denser ones. Its midpoint (20 types) and slope assume about one tap per 8 unknown types;
+  FE-3's dashboard recalibrates them through the override.
+- **Until FE-11's composer, three guards keep the page balanced:** what the learner cannot follow
+  (FE-6's ineligible class) waits behind the rest and comes back only to avoid a short page, unless
+  "Stretch me" is on; news is held to 25% of a page while enough other cards are left (summaries
+  are written at the learner's level, so the scorer rates them highly: without it news reached 44%
+  of one learner's content); a level-1 domain holding half of the last 12 content cards waits
+  (taste v2 at β_aff = 2 otherwise ran one domain for 30 cards). They relax in a fixed order — the
+  zone, then the news share, then the domain share, then the kind run; creator spacing never.
+  Followed creators, outlets and topics (FE-22's guaranteed share) are exempt from the news and
+  domain guards; §2.5's half weight for followed items in the domain cap is FE-11's.
+- **The FE-1 gates run on the pool's path** (`FeedSimulationTests.gateMode = .v2Quotas`): the app
+  asks the pool first since FE-8, and the direct path carries no lexical profiles, so no scorer
+  could move G3 there. The v2 double now ships each item's lexical profile through the wire
+  (`SimWireBridge`), and the sim records each card's zone as the engine estimated it
+  (`FeedModel.flowZone`). The long suite's reference run is now the direct path.
+
+**FE-1, fast suite** (French, seed 1, pool path; the wave-2 numbers on the direct path in brackets).
+
+| Metric | FE-10 |
+|---|---|
+| A1–B1 comfort window (video impressions) | **61.8%** (28.7%); below the floor **0.0%** (28.2%) |
+| Too hard (true f < 0.3), all learners | 0.4% (33.4%) |
+| Zones the flow controller sees | comfort 73.5%, stretch 26.3%, hard 0.2% (stub: 4.2 / 17.2 / 0, 78.6% unknown) |
+| Session mix (all cards) | about 59.5% comfort, 21.3% stretch, 19.0% learning (owner: 55–60 / 25–30 / 15–20) |
+| Session success (85% rule) | mean **88.3%** (82.1%); placed learners 83.5–96.6%; the true beginner 67.2% |
+| Learning share | mean 19.0%; A1 21.4 / A2 18.8 / B1 18.4% against 20 / 19 / 18% (G2 worst 0.03) |
+| Media share | min 74.4%, mean 80.3% (74.4%, 80.9%) |
+| News share of content | 22.7% all, 19.5% B1/B2 |
+| Diversity | 12.4 nodes per 20, worst Gini 0.35, longest domain run 6, 0 creator repeats within 4 |
+| Fast skips | 16.9% (39.9% wave 1) |
+| `xx` | 100% media, 0 empty sessions, 0 concept cards, comfort 51.4% |
+
+**Gates.**
+- **G3a (new, asserted): FE-10's acceptance.** A1–B1 comfort ≥ the wave-1 baseline + 20 points,
+  ≤ 5% below the floor in every run, media share kept: 61.8% against 28.9%, 0.0%, 74.4%.
+- **G3 moves to FE-13.** Every A1–B1 learner at ≥ 75% needs the estimate calibrated: the sim's
+  learners give it taps only (never evidence that a word is known), so a learner who knows more
+  than their level's prior gets items that are "easy" for them (above the window), and one who
+  knows less (the true beginner, about 60 words, placed at A1) gets items that are hard. FE-6's
+  own gate shows graded word checks close it (91.7–100% of pages in the comfort window); FE-13's
+  packs produce them. Lowest today: 40.8%.
+- **G17 is split.** G17 (placed learners) is pending FE-11: 83.5–96.6%, the top edge crossed on
+  some seeds by learners the estimate underrates (FE-11's per-swipe recompose lets the budget and τ
+  act within a page; FE-13 calibrates). G17b (the true beginner, 67.2%) is pending FE-15: the band
+  window holds nothing a 60-word learner follows comfortably.
+- G1, G2, G6, G7, G10, G12, G14 (10 of 365 eased cards above comfort), G15 (206/207) and G16 still pass.
+- G13 (report only): 200 candidates compose in 9 ms in the loaded debug harness (7.5 ms before);
+  FE-11 asserts ≤ 5 ms in release.
+
+**Open.**
+- G10 is FE-22's. On the pool path it failed while FE-10's news and domain guards held followed
+  items back (shares 12.8–30.8%); with followed items exempt it passes (32.3%, one measured session).
+- The load term's constants are assumptions until FE-3's dashboard has word-tap rates.
+- FE-11 replaces the three page guards with §2.5's rules and moves the budget and τ to every swipe.
+- Telemetry does not yet carry the value terms per impression (`sourceScore` is the server's); a
+  `feed_card_view` field for V and the winning term is a contract addition for FE-19.
+
+## Appendix (FE-13, FE-18). Micro packs and vocabulary in level-up, as landed (8 December 2026)
+
+**Departure from the FE-13 text (owner, 8 December: "lessons are generated, not hand-built").**
+There is no `Resources/MicroPacks.json`, no `pack_lemmas` table and no pack validator: a pack's
+words come from the server lexicon and its content from the shared lesson library.
+
+**The core-words track (backend, `_shared/core_packs.ts`, `CONFIG.corePacks`).**
+- The track is the lexicon's teaching order (`lemmas.teaching_rank`, FE-5), band by band. Pack `n`
+  of a band is the slice `[n·packSize, (n+1)·packSize)` (packSize 5); a slice with fewer than 3
+  teachable lemmas (letters, marks, apostrophes, hyphens, spaces) is skipped and keeps its ordinal.
+- A pack id names its lemma ids: `core:<language>:<id>.<id>…`. Ids are stable for ever, so a pack
+  id never goes stale and the server resolves the words from the id alone. The device receives
+  ordinals, lemma ids and bands only: never a rank, never a word.
+- `lessons` gains `op: "track"` (`{language, band, after, limit}` → `{packs: [{packId, kind,
+  band, ordinal, lemmaIds}], next}`) and a `get` need may name a `packId`. That answer is the
+  pack's shared `word_pack`: the saved item made for exactly this pack (any judged variant, seen or
+  not), else one generated for everyone. It must teach every lemma (`pack:missing_lemma` is a rule
+  rejection). It is the same for every tier and carries no personal targets, errors or theme. The
+  answer adds `pack: {packId, lemmas: [{lemmaId, band, target}]}`. Items store `packId`.
+- With no lexicon loaded the track is empty and a pack id answers 404 `pack_not_found`, so packs
+  switch on when the owner loads a lexicon (FE-5). No migration: the track reads `lemmas`
+  (service role).
+
+**Device.**
+- `Models/MicroPack.swift` holds the wire (`CorePackRef`, `CoreTrackResponse`, `CorePackReply`,
+  `CorePackNeed`) and `MicroPack` / `PackItem`.
+- `Services/MicroPackFlow.swift` is pure:
+  - the flow runs intro → drill (recognition first, then recall) → sign-off;
+  - the pack card is a micro-lesson card, so no new view: `pack:<kind>:<item id>`. Its rule line
+    lists the item's own words and meanings, and its `lex` carries the pack's lemma ids and bands;
+  - lemma stamps go on the drill gaps, and a review card goes to each undrilled word ("the word
+    joins Learning");
+  - choosing follows the server order as given (never re-sorted). It skips packs that are all
+    proven or all met, and keeps within `vocabNewWordsPerDay` (two packs of five a day);
+  - graded checks on pack words (`wordChecks`): a pack word met on an earlier day and not proven
+    gets a meaning pick until it has been recognised, then, on a later day, a typed recall written
+    from its own gap. A word gets one graded check a day.
+- `Services/MicroPackService.swift` fetches the track for the snapshot's core band, keeps a cursor
+  per language and band, fetches each pack and adopts it (`AppStore.adoptMicroPack`), and keeps a
+  shelf the feed reads synchronously (`FeedMicroPackSource`). `FeedView` wires the live service.
+- In `FeedModel`, `microPacks` refills on load, shelved pack cards join the micro-lesson pool, and
+  the pack-word checks join the quick-check pool. The planner's profile reads FE-6's snapshot for
+  `unprovenShare` (the core-word term, `coreNeed(level)`). A meaning pick on a pack word is graded
+  word evidence (`recordPackWordCheck`); other casual quick checks stay casual.
+- `LearningCardCandidate.from` maps pack cards to `wordPack` / `phrasePack` / `scenarioPack` with
+  their lemma ids, and pack-word checks to `meaningCheck` / `recallCheck` with theirs.
+- Evidence: every answer goes through `recordAnswer` on a stamped gap, so FE-6 books graded word
+  evidence (recognition for a tap, recall for a typed answer). Proof needs two days, recognition
+  and recall.
+- Tuning: `MARK: Micro packs and vocabulary in level-up (FE-13, FE-18)`.
+
+**FE-18.**
+- `LevelProgress.vocabularyStatus`: a band passes when `vocabLevelGateShare` (0.8) of its
+  cumulative word target is proven in graded practice, or estimated known by FE-6's gate once that
+  is reliable. Otherwise it is `notYet`, or `notMeasured`, which never blocks.
+- `certifiedLevel(…, vocabularyHeld:)` stops the climb at a band whose words do not hold.
+- The store keeps a per-language hold (`ff.vocabularyLevelHold.v1`): the highest displayed level
+  the words let through. It is stamped before any vocabulary change, so a word that regresses
+  never lowers the level. A level the words newly allow raises `pendingLevelUp` once. A reset
+  clears the hold.
+- `BandProgress.vocabulary` carries the status for the ring. The "not yet measured" copy is UI
+  work, not done.
+- Off: `Tuning.levelUpVocabularyEnabled` is false (plan: until the estimate is calibrated). Tests
+  switch it on with `AppStore.levelUpVocabularyOverride`.
+
+**FE-1.**
+- G8 stays pending.
+- The component run `FeedSim/CoreWordsGateTests.swift` (French, 7 days, feed only, the patience of
+  the A1/A2 archetypes, word-level learner truth) asserts that the track runs end to end: 14 pack
+  cards, 70 words in Learning, about 63 graded word checks a week.
+- It reports 5–8 core lemmas proven a week against the bar of 42. The learning share (15–20% of
+  about 80 cards a day) supplies about 60 graded word checks a week, while the bar needs about 200.
+- Reviews close the gap in the app, but the swipe review is a self-report (ungraded) today. A
+  graded review path for pack words, or a higher word-check share early on, is the next lever.
+- Under "xx" no pack is read: the store's language is French. G3 also stays pending.
+
+**Open (owner).**
+- Load the French lexicon (FE-5) so the track is not empty live.
+- When to switch `levelUpVocabularyEnabled` on.
+- Whether pack words should get graded review cards (FE-1 shows that the feed alone falls short of
+  G8's bar).
+- Phrase and scenario packs: the library supports them (by concept or theme), but no device
+  service asks for them yet.
+
+## Appendix (wave 3). Guardrails and the 8 December night decisions, as landed (8 December 2026)
+
+**Standard AI guardrails** (pass 3 notes, 8 December 2026, night: "nothing beyond what a normal AI app
+has"). Server-enforced in `llm-proxy`; details in `docs/backend-key-proxies.md`, "Guardrails on
+`llm-proxy`".
+- **Where:** every chat request from a Talk/Text scene (`ConverseService.reply` and `.hint`, guard
+  `inCharacter`), and from the surfaces that read the learner's own words like Kiri (`ScenariosService`,
+  `SpeakFeedbackService`, guard `coach`). Kiri's live-call brain (`SpeakCallConfig`, coach mode) uses the
+  same guard when it is wired. Translations, tagging and lesson generation send no guard and are unchanged.
+- **Server:** `_shared/guardrails.ts` (pure): the safety section (rules in `CONFIG.guardrails.rules`, keyed
+  by `CONFIG.speak.modes[*].guardrails` plus `baseline`; a name without text throws), the moderation
+  prompt and parser, and `decide` (crisis > refused message > withheld reply > allow). `proxy.ts` puts the
+  section first, generates, makes one classifier call (not charged to the learner) and answers with
+  `safety`; fail-open when the classifier fails.
+- **Device:** `Services/SafetyGuard.swift` (engine file): `SafetyVerdict`, `SafetyNotice` (declined, or
+  crisis with `CrisisResources` for the device's region: 988, Samaritans, 3114, Lifeline and the
+  international directory), `TalkSafety` (the guard value; a declined message leaves the thread).
+  `TalkServiceFailure.safetyDeclined` (now `Hashable`) is never retryable, so no banner puts "Try again"
+  next to a crisis notice. `TalkModelClient.interpret` reads the verdict before the text.
+- **Tests:** backend `tests/guardrails_test.ts` (section, parsing, decision, proxy plumbing, fail-open, the
+  shared wire fixture, 30 red-team cases in English and French as test data); device
+  `GuardrailsTests` (fixture outcomes, payload, notices, resources, a scene dropping the declined message,
+  French and `xx`). Live classifier check: `backend/tools/guardrails-redteam/run.mjs`.
+
+**Night decisions.**
+- **Lesson rejections: 180 days.** `CONFIG.retention.lessonRejectionsDays`; migration 0016's
+  `purge_lesson_rejections` now prunes at 180 days for fresh databases, and **0019** (for review; not
+  destructive on apply) re-states it for the deployed database and schedules it daily at 05:31 UTC. A test
+  pins both SQL files to the config. This supersedes Appendix G's "`lesson_rejections` keeps 365 days".
+- **Lingala "French in Lingala" group.** `ios/tools/frequency/ln/fr_in_ln.py` labels French function words
+  (`group = fr-in-ln` in `balanced_v2_top1000_forms.tsv`, members in `fr_in_ln_recognition.tsv`; 17 in the
+  top 1,000), taught for recognition first; `radio_freq.py` writes the column on a rebuild;
+  `docs/lingala-frequency.md` §8.5 item 2 is rewritten from "drop" to "keep as their own group".
+- **Pronunciation:** `CONFIG.pronunciation` (scorer `mms`, `practice`, `countsTowardLevel: false`, no
+  overrides) and `Services/PronunciationPolicy.swift` (engine file; the same for every language). No Azure
+  option anywhere in config (a test checks); the design doc keeps its history note.
+- **Typed answers:** `Services/GraderLanguageRules.swift` (engine file, keyed by language; `xx` has none).
+  French a/à, ou/où, la/là swapped are wrong in every format, alternatives included ("la bas" for "là-bas"
+  is no longer accepted). Colloquial spoken forms — a dropped "est-ce que" after a question word, a dropped
+  "ne" before its partner with the clitic re-elided — grade `AnswerVerdict.spokenForm` (accepted, `.hard`,
+  "That's how it's said in speech. Written: …"); a listed alternative that is such a form grades the same.
+  The whole word typed into a part-word blank ("vas-y" into "_____-y") is `.closeEnough` in authored lessons
+  too, and commas between an answer's parts are typing. `LessonSession` books every near miss as `.hard`
+  with the close tone. Grader-side flags in `ios/tools/content-staging/b1/flagged-for-human.json` carry a
+  `status` and `resolution`.
+
+**FE-1 gates.** None of these changes moves a simulation gate; the package has no FE-1 gate of its own.
+
+**Open:**
+- "Report this reply" (beta-ops spec §3.1) waits for the `feedback` function.
+- The night decisions' "content filter on generated stories and rewrites": `guardrails.ts`'s classifier
+  can be reused by `rewrite_service` and the discover agent; not wired yet.
+- A near-miss hint for "avais" vs "n'avais" needs a verdict that carries a hint.
+- Item-specific colloquial alternatives (te rappelles, amener for things) need a `spoken` content field.

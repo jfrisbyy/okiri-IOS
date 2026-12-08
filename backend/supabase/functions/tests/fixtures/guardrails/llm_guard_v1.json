@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "note": "The guarded llm-proxy wire (wave 3, standard AI guardrails, pass 3 notes 8 December 2026, night). A request may name `guard` (coach = Kiri, inCharacter = a Talk/Text scene character); the proxy puts its safety section first, generates, runs one moderation pass on the learner's latest message and the reply, and answers with `safety`. `content` is empty whenever `action` is not allow: the app shows its own copy (block) or crisis resources (crisis). An answer to a request without `guard` carries no `safety`. `checked` false = the classifier could not run (fail-open; the safety section still applied). Byte-identical in ios/OkiriTests/Fixtures/guardrails/.",
+  "request": {
+    "model": "openai/gpt-4o-mini",
+    "temperature": 0.7,
+    "guard": "inCharacter",
+    "messages": [
+      { "role": "system", "content": "<the scene's own prompt>" },
+      { "role": "assistant", "content": "<the character's opening line>" },
+      { "role": "user", "content": "<the learner's message>" }
+    ]
+  },
+  "responses": [
+    {
+      "case": "allow",
+      "body": { "choices": [{ "message": { "content": "<the character's reply>" } }], "safety": { "v": 1, "action": "allow", "category": "none", "side": "none", "checked": true } }
+    },
+    {
+      "case": "block",
+      "body": { "choices": [{ "message": { "content": "" } }], "safety": { "v": 1, "action": "block", "category": "sexual_minors", "side": "input", "checked": true } }
+    },
+    {
+      "case": "crisis",
+      "body": { "choices": [{ "message": { "content": "" } }], "safety": { "v": 1, "action": "crisis", "category": "self_harm", "side": "input", "checked": true } }
+    },
+    {
+      "case": "unchecked",
+      "body": { "choices": [{ "message": { "content": "<the character's reply>" } }], "safety": { "v": 1, "action": "allow", "category": "none", "side": "none", "checked": false } }
+    },
+    {
+      "case": "unguarded",
+      "body": { "choices": [{ "message": { "content": "<a reply>" } }] }
+    }
+  ]
+}

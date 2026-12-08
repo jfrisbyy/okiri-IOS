@@ -91,6 +91,7 @@ nonisolated struct LearningCardCandidate: Hashable, Sendable {
     static func from(_ item: FeedItem) -> LearningCardCandidate? {
         switch item.kind {
         case .microLesson:
+            if let pack = MicroPackFlow.candidate(item) { return pack }   // FE-13: word, phrase and scenario packs
             guard let lesson = item.microLesson else { return nil }
             var evidence: Set<MasteryEvidenceKind> = [.recognition]
             if lesson.items.contains(where: { $0.isTyped }) { evidence.formUnion([.recall, .productive]) }
@@ -98,6 +99,7 @@ nonisolated struct LearningCardCandidate: Hashable, Sendable {
                                          evidenceKinds: evidence, primaryEvidence: [.recognition],
                                          level: item.level, teaches: true)
         case .quickCheck:
+            if let packWord = MicroPackFlow.candidate(item) { return packWord }   // FE-13: recall on a pack word
             guard let check = item.quickCheck else { return nil }
             if let recall = check.recall {
                 return LearningCardCandidate(id: item.id, kind: .recallCheck, conceptId: check.conceptId ?? recall.conceptId,

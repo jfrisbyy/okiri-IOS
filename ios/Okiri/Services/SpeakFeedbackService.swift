@@ -37,7 +37,8 @@ nonisolated enum SpeakFeedbackService {
         let result = await TalkModelClient.complete(
             messages: [["role": "system", "content": system], ["role": "user", "content": user]],
             temperature: Tuning.speakFeedbackTemperature,
-            timeout: Tuning.speakFeedbackTimeout
+            timeout: Tuning.speakFeedbackTimeout,
+            guard: .coach  // feedback on what the learner said: guarded like Kiri (wave 3)
         )
         switch result {
         case .failure(let failure):

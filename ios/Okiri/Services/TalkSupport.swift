@@ -17,7 +17,7 @@ import FoundationNetworking
 /// Why a talk surface could not do its job. Every network-backed call on these
 /// surfaces resolves to exactly one of these, and every case has copy a learner
 /// can act on. Nothing here names a vendor or an internal tool.
-nonisolated enum TalkServiceFailure: Error, Equatable {
+nonisolated enum TalkServiceFailure: Error, Hashable {
     /// The build has no AI key: the feature is unavailable, not broken.
     case noKey
     /// No network path (or the request never reached the service).
@@ -26,6 +26,9 @@ nonisolated enum TalkServiceFailure: Error, Equatable {
     case serviceUnavailable
     /// The service answered, but not in a shape we could use.
     case badResponse
+    /// The guardrails withheld the reply (wave 3, `SafetyGuard.swift`): a declined
+    /// message, or a crisis notice with help resources.
+    case safetyDeclined(SafetyNotice)
 
     /// Short learner-facing explanation.
     var message: String {
@@ -34,6 +37,7 @@ nonisolated enum TalkServiceFailure: Error, Equatable {
         case .offline: return "You're offline. Check your connection and try again."
         case .serviceUnavailable: return "The tutor service isn't responding right now. Please try again in a moment."
         case .badResponse: return "The tutor's reply couldn't be read. Please try again."
+        case .safetyDeclined(let notice): return notice.message
         }
     }
 
@@ -44,11 +48,25 @@ nonisolated enum TalkServiceFailure: Error, Equatable {
         case .offline: return "No connection"
         case .serviceUnavailable: return "Service unavailable"
         case .badResponse: return "Something went wrong"
+        case .safetyDeclined(let notice): return notice.title
         }
     }
 
     /// Whether a retry can plausibly succeed (a missing key never resolves at runtime).
-    var isRetryable: Bool { self != .noKey }
+    /// A withheld reply is never retried: the same message would be withheld again,
+    /// and a crisis notice must not sit next to a "Try again" button.
+    var isRetryable: Bool {
+        switch self {
+        case .noKey, .safetyDeclined: return false
+        case .offline, .serviceUnavailable, .badResponse: return true
+        }
+    }
+
+    /// True for a reply the guardrails withheld.
+    var isSafetyDecline: Bool {
+        if case .safetyDeclined = self { return true }
+        return false
+    }
 
     /// The failure a thrown transport error stands for: connectivity errors are
     /// `.offline`, everything else (timeouts included) is the service's fault.

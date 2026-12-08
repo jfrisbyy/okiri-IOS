@@ -36,8 +36,9 @@ struct ArticleReaderView: View {
         WordReader(
             title: article.title,
             // The source and its publication date; none for a sample that was never
-            // published (read-10-6, wave 2).
-            subtitle: PublishedDate.creditLine([article.source, article.publishedLabel]),
+            // published (read-10-6, wave 2). An Okiri summary reads "Okiri summary ·
+            // <outlet> · <date>" (FE-8).
+            subtitle: article.creditLine(),
             level: article.level,
             levelLabel: article.levelLabel,
             tint: article.category.map { Color(hex: $0.hex) } ?? Theme.primary,
@@ -45,6 +46,7 @@ struct ArticleReaderView: View {
             regionLabel: article.region?.label,
             regionEmoji: article.region?.emoji,
             imageUrl: article.imageUrl,
+            imageCredit: article.imageUrl == nil ? nil : article.imageCredit,
             summary: article.contextSummary,
             text: article.body,
             sourceTab: "read",
@@ -123,6 +125,8 @@ struct WordReader: View {
     var regionLabel: String? = nil
     var regionEmoji: String? = nil
     var imageUrl: String? = nil
+    /// The image's credit ("Image: <outlet>"), shown over the hero (FE-8).
+    var imageCredit: String? = nil
     var summary: String? = nil
     let text: String
     let sourceTab: String
@@ -276,6 +280,16 @@ struct WordReader: View {
                     }
                 }
                 .padding(.horizontal, Space.xl).padding(.bottom, 20)
+            }
+            .overlay(alignment: .topTrailing) {
+                if let imageCredit {
+                    Text(imageCredit)
+                        .scaledFont(11, weight: .semibold).foregroundStyle(.white.opacity(0.9))
+                        .lineLimit(1)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .glassSurface(in: Capsule())
+                        .padding(.top, 64).padding(.trailing, Space.lg)
+                }
             }
             .clipped()
     }

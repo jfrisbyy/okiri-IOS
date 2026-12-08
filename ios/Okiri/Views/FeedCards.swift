@@ -230,6 +230,10 @@ struct FeedCardPage: View {
             }
             HStack(spacing: Space.md) {
                 FeedSourcePill(source: item.source, onTap: { actions.showDetails(item) })
+                // FE-8: music videos carry a small "Music" label (owner, 8 December 2026).
+                if let type = item.contentType, let label = type.label {
+                    FeedContentTypeLabel(label: label, systemImage: type.systemImage)
+                }
                 Spacer(minLength: 0)
                 if item.kind.isVideo, let controller {
                     FeedSayItButton(item: item, model: model, controller: controller,
@@ -546,18 +550,46 @@ struct FeedNewsCard: View {
                 .padding(.trailing, Layout.railClearance)
                 .padding(.bottom, insets.bottom)
         }
+        .overlay(alignment: .topTrailing) {
+            // FE-8: the lead image's credit ("Image: <outlet>"), under the top bar.
+            if let credit = imageCredit {
+                Text(credit)
+                    .scaledFont(11, weight: .semibold)
+                    .foregroundStyle(.white.opacity(0.85))
+                    .lineLimit(1)
+                    .padding(.horizontal, Space.sm)
+                    .padding(.vertical, Space.xs)
+                    .glassSurface(in: Capsule())
+                    .padding(.top, insets.top)
+                    .padding(.trailing, Space.lg)
+            }
+        }
+    }
+
+    /// The image credit: a summary's ("Image: <outlet>"), else the article's own.
+    private var imageCredit: String? {
+        guard article?.imageUrl != nil else { return nil }
+        return item.newsCredit?.imageCreditLine ?? article?.imageCredit
+    }
+
+    /// "Okiri summary · <outlet> · <date>" for a summary; "<source> · <date>" otherwise.
+    /// No date when the source gave none (wave 2).
+    private var creditLine: String {
+        if let line = item.newsCreditLine() { return line }
+        if let article { return article.creditLine() }
+        return PublishedDate.creditLine([item.source.creator, PublishedDate.label(item.publishedAt)])
     }
 
     private var content: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             HStack(spacing: Space.sm) {
                 Image(systemName: "newspaper.fill")
-                // The source and its own publication date; none when it has none (wave 2).
-                Text(PublishedDate.creditLine([article?.source ?? item.source.creator,
-                                               PublishedDate.label(article?.publishedAt ?? item.publishedAt)]))
+                // FE-8: "Okiri summary · <outlet> · <date>" for a summary; the source and its
+                // own publication date otherwise; no date when it has none (wave 2).
+                Text(creditLine)
                 if let level = item.level {
                     Text("·")
-                    Text(level.rawValue)
+                    Text(item.levelIsEstimate ? "≈ \(level.rawValue)" : level.rawValue)
                 }
             }
             .scaledFont(14, weight: .bold)
@@ -825,6 +857,25 @@ struct FeedSourcePill: View {
         .buttonStyle(.plain)
         .accessibilityLabel(FeedChromeRules.sourceLine(source))
         .accessibilityHint("Shows details about this card")
+    }
+}
+
+// MARK: - Content type label
+
+/// FE-8: a small label for a card's content type ("Music").
+struct FeedContentTypeLabel: View {
+    let label: String
+    let systemImage: String
+
+    var body: some View {
+        GlassPill {
+            Image(systemName: systemImage)
+                .imageScale(.small)
+            Text(label)
+                .lineLimit(1)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(label)
     }
 }
 

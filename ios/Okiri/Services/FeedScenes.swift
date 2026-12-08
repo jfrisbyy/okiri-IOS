@@ -304,6 +304,9 @@ final class FeedSceneController {
         guard var state = states[id], !state.status.isOver else { return }
         switch result {
         case .failure(let failure):
+            // A reply the guardrails withheld: the learner's message leaves the thread,
+            // so the next request never carries it back (wave 3, SafetyGuard.swift).
+            if failure.isSafetyDecline { state.turns = TalkSafety.afterDecline(state.turns) }
             state.status = .failed(failure)
             states[id] = state
             return

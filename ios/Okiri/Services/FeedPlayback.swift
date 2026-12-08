@@ -189,7 +189,11 @@ nonisolated enum FeedChromeRules {
     /// The source pill: "creator · platform".
     static func sourceLine(_ source: FeedSource) -> String {
         let creator = source.creator.trimmingCharacters(in: .whitespacesAndNewlines)
-        return creator.isEmpty ? source.platform.label : "\(creator) · \(source.platform.label)"
+        // FE-8: an Okiri summary's creator is Okiri itself: "Okiri", not "Okiri · Okiri".
+        if creator.isEmpty || creator.caseInsensitiveCompare(source.platform.label) == .orderedSame {
+            return source.platform.label
+        }
+        return "\(creator) · \(source.platform.label)"
     }
 }
 

@@ -10,6 +10,10 @@
 // proxy_runtime.ts wires the real dependencies (service-role client, rpc, Deno.env, fetch).
 
 import { CONFIG } from "./config.ts";
+import {
+  decide, guardedContent, guardMessages, latestLearnerMessage, moderationSystemPrompt, moderationUserMessage, parseGuard,
+  parseModeration, type GuardSurface, type SafetyVerdict,
+} from "./guardrails.ts";
 
 export type Limit = { windowSeconds: number; max: number };
 
@@ -118,7 +122,9 @@ function num(v: unknown, min: number, max: number, fallback: number): number | n
 // ---------------------------------------------------------------------------
 // llm-proxy — OpenRouter chat completions. Secret: OPENROUTER_API_KEY.
 
-export function validateLlm(body: Record<string, unknown> | null): { ok: true; value: Record<string, unknown> } | { ok: false; reason: string } {
+export function validateLlm(
+  body: Record<string, unknown> | null,
+): { ok: true; value: Record<string, unknown>; guard: GuardSurface | null } | { ok: false; reason: string } {
   const c = CONFIG.proxy.llm;
   if (!body) return { ok: false, reason: "body must be JSON" };
   if (typeof body.model !== "string" || !c.allowedModels.includes(body.model)) return { ok: false, reason: "model not allowed" };
@@ -139,7 +145,10 @@ export function validateLlm(body: Record<string, unknown> | null): { ok: true; v
   if (temperature === null) return { ok: false, reason: "bad temperature" };
   const maxTokens = num(body.max_tokens, 1, c.maxOutputTokens, c.maxOutputTokens);
   if (maxTokens === null) return { ok: false, reason: "bad max_tokens" };
-  return { ok: true, value: { model: body.model, messages: clean, temperature, max_tokens: Math.floor(maxTokens) } };
+  // The guardrails (wave 3): `guard` names the surface (coach = Kiri, inCharacter = a scene character).
+  const guard = parseGuard(body.guard);
+  if (guard === "invalid") return { ok: false, reason: "bad guard" };
+  return { ok: true, value: { model: body.model, messages: clean, temperature, max_tokens: Math.floor(maxTokens) }, guard };
 }
 
 export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response> {
@@ -152,21 +161,58 @@ export async function handleLlm(req: Request, deps: ProxyDeps): Promise<Response
   if (limited) return limited;
   const key = deps.secret("OPENROUTER_API_KEY")?.trim();
   if (!key) return notConfigured("OPENROUTER_API_KEY");
+  const clientMessages = v.value.messages as { role: string; content: string }[];
+  const payload = v.guard ? { ...v.value, messages: guardMessages(clientMessages, v.guard) } : v.value;
   const res = await upstream(deps, c.url, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify(v.value),
+    body: JSON.stringify(payload),
   }, c.timeoutMs);
   if (!res) return fail(504, "upstream unavailable");
   if (!res.ok) return fail(mapStatus(res.status), "upstream error");
+  let content: unknown;
   try {
     const data = await res.json();
-    const content = data?.choices?.[0]?.message?.content;
-    if (typeof content !== "string") return fail(502, "bad upstream reply");
-    // Only what the app reads: the first choice's text, in the OpenAI shape.
-    return jsonResponse({ choices: [{ message: { content } }] });
+    content = data?.choices?.[0]?.message?.content;
   } catch {
     return fail(502, "bad upstream reply");
+  }
+  if (typeof content !== "string") return fail(502, "bad upstream reply");
+  // Only what the app reads: the first choice's text, in the OpenAI shape.
+  if (!v.guard) return jsonResponse({ choices: [{ message: { content } }] });
+  const safety = await moderate(deps, key, latestLearnerMessage(clientMessages), content);
+  if (safety.action !== "allow") console.warn(`llm: guard ${v.guard} ${safety.action} (${safety.side}: ${safety.category})`);
+  return jsonResponse({ choices: [{ message: { content: guardedContent(content, safety) } }], safety });
+}
+
+/** The moderation pass on one exchange (one classifier call). Fail-open per CONFIG: an unreadable or failed
+ *  classification serves the reply marked unchecked (the safety section still applied); fail-closed withholds it. */
+async function moderate(deps: ProxyDeps, key: string, input: string, output: string): Promise<SafetyVerdict> {
+  const m = CONFIG.guardrails.moderation;
+  if (!m.enabled) return decide(null);
+  const failed = (): SafetyVerdict =>
+    m.failOpen ? decide(null) : { ...decide(null), action: "block", category: "unchecked" };
+  const res = await upstream(deps, CONFIG.proxy.llm.url, {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      model: m.model,
+      temperature: 0,
+      max_tokens: m.maxTokens,
+      messages: [
+        { role: "system", content: moderationSystemPrompt() },
+        { role: "user", content: moderationUserMessage(input, output) },
+      ],
+    }),
+  }, m.timeoutMs);
+  if (!res || !res.ok) return failed();
+  try {
+    const data = await res.json();
+    const text = data?.choices?.[0]?.message?.content;
+    const verdict = typeof text === "string" ? parseModeration(text) : null;
+    return verdict ? decide(verdict) : failed();
+  } catch {
+    return failed();
   }
 }
 

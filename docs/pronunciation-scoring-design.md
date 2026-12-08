@@ -1,6 +1,14 @@
 # Pronunciation scoring: design
 
-**Status:** proposal for owner review, 7 December 2026. It answers decision D8 in
+> **History note (owner, 8 December 2026, night).** The Azure beta proposed here for French is
+> **dropped**. Pronunciation feedback in every language, French included, uses the free MMS-based
+> scoring of `docs/pronunciation-cadence-mms.md` at the Practice level, and it never counts toward
+> level-up. Nothing in config offers Azure (`CONFIG.pronunciation`, `Tuning.pronunciationDefaultScorer`,
+> `Services/PronunciationPolicy.swift`). The analysis below is kept as the record of how the decision
+> was reached; its Azure sections, file plan and costs are no longer the plan.
+
+**Status:** proposal for owner review, 7 December 2026. Superseded for the scorer choice (see the note
+above); the D8 reasoning, what is scored and the mastery rules still stand. It answers decision D8 in
 `curriculum-map.md` §4: "Transcript match is accepted for practice now. Build phoneme-level
 scoring. Pronunciation stays out of the level-up requirement until phoneme scoring exists."
 Roadmap package P20 ("Acoustic scoring") is the engine slot this fills.

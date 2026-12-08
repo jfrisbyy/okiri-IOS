@@ -43,7 +43,8 @@ nonisolated enum ScenariosService {
         let result = await TalkModelClient.complete(
             messages: [["role": "system", "content": system], ["role": "user", "content": user]],
             temperature: Tuning.scenarioGuideTemperature,
-            timeout: Tuning.scenarioGuideTimeout
+            timeout: Tuning.scenarioGuideTimeout,
+            guard: .coach  // the learner's own words describe the situation: guarded like Kiri (wave 3)
         )
         switch result {
         case .failure(let failure):

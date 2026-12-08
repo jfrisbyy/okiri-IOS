@@ -1,1001 +1,1001 @@
-balanced_v2_rank	form	stem	score_per_million	waxal_count	radio_count	web_count	fleurs_count	skew	fr_loan	was_old_prompt_skew
-1	ya	ya	84071	48379	5368	191352	4707			
-2	na	na	83558	48660	4667	293064	4294			
-3	eza	zala	16179	21739	33	8424	740			
-4	oyo	oyo	15127	11630	391	40754	1188			
-5	ba	ba	12731	12328	333	64919	140			
-6	pe	mpe	11725	8090	823	13132	481			
-7	yango	yango	11355	10294	407	21447	555			
-8	te	te	10575	1647	1056	41300	518			
-9	ezali	zala	8457	8051	474	17186	51			
-10	moko	moko	7886	6361	299	16447	476			
-11	mpe	mpe	6256	581	364	36909	634			
-12	bango	bango	6135	2344	572	13371	265			
-13	bato	moto	6026	1849	415	11053	607			
-14	ye	ye	5942	2543	418	32795	166			
-15	kati	kati	5028	4313	279	9314	130			
-16	kasi	kasi	4701	4154	203	9118	189			
-17	wana	wana	4308	2281	220	8963	377			
-18	ete	ete	3811	67	340	12718	374			
-19	mpona	mpona	3772	658	334	421	433			
-20	biso	biso	3617	2601	241	11684	49			
-21	to	to	3322	756	197	18501	267			
-22	liboso	liboso	3270	3942	24	4579	162			
-23	bana	mwana	3249	2339	236	6069	71			
-24	mpo	mpo	3162	98	318	21507	98			
-25	esika	esika	2990	2190	119	3915	241			
-26	mingi	mingi	2875	975	128	7485	714			
-27	awa	awa	2867	7899	108	3449	9			yes
-28	nde	nde	2768	1783	211	8977	30			
-29	mwa	mwa	2756	1910	211	3005	84			
-30	mibale	mibale	2748	2274	138	3612	129			
-31	ndako	ndako	2733	3331	100	2594	39			
-32	po	po	2730	642	295	8358	90			
-33	biloko	eloko	2676	2643	62	2883	177			
-34	mosusu	mosusu	2605	1768	70	3382	290			
-35	soki	soki	2589	1068	124	11600	210			
-36	yo	yo	2523	115	100	33764	101			
-37	likolo	likolo	2504	2952	40	4893	82			
-38	kitoko	kitoko	2427	3446	0	1323	86			
-39	de	de	2425	268	121	40733	11			
-40	ndenge	ndenge	2419	1172	103	8346	220			
-41	bazali	zala	2352	906	279	4907	6			
-42	o	o	2345	98	313	11260	5	news-skew		
-43	moto	moto	2203	812	94	10735	203			
-44	ngai	ngai	2160	1158	42	25766	14			
-45	a	a	2122	797	64	35616	2			
-46	mboka	mboka	2008	662	146	6508	144			
-47	boye	boye	2005	2203	71	4675	20			
-48	mosala	mosala	1928	421	224	3035	82			
-49	nyonso	nyonso	1865	529	114	4914	199			
-50	ebele	ebele	1857	2323	28	2356	57			
-51	ntango	ntango	1835	70	152	3015	234			
-52	makasi	makasi	1832	694	103	4868	179			
-53	komona	mona	1789	2548	46	1050	48			
-54	nsima	nsima	1785	728	128	2678	148			
-55	nzela	nzela	1726	446	155	5227	102			
-56	kosala	sala	1687	283	120	5104	178			
-57	malamu	malamu	1637	389	91	4673	198			
-58	mpenza	mpenza	1624	735	112	1175	146			
-59	bongo	bongo	1578	1526	67	4204	27			
-60	se	se	1562	1341	72	4858	38			
-61	misala	mosala	1560	51	215	3419	49			
-62	mai	mayi	1543	588	124	3694	95			
-63	monene	monene	1543	1414	38	2378	108			
-64	ko	ko	1531	1274	6	15728	3			
-65	nga	nga	1521	1033	2	19404	0			
-66	makambo	likambo	1443	157	58	5586	236			
-67	neti	neti	1435	1850	6	1372	66			
-68	baza	zala	1425	1798	20	862	56			
-69	kaka	kaka	1423	428	77	6812	123			
-70	kuna	kuna	1405	740	138	1833	30			
-71	basi	mwasi	1400	1411	58	1578	45			
-72	ezalaki	zala	1392	28	83	3980	212			
-73	mwana	mwana	1373	1568	36	3504	20			
-74	baye	baye	1291	34	237	3465	0	news-skew		
-75	lokola	lokola	1279	400	94	7356	51			
-76	lisusu	lisusu	1267	213	122	5442	60			
-77	mbala	mbala	1254	65	74	2187	204			
-78	aza	zala	1221	1540	10	2598	35			
-79	tozali	zala	1215	1147	76	2114	1			
-80	etuka	tuka	1207	2	290	761	33			
-81	eloko	eloko	1204	1008	36	3176	73			
-82	ekolo	ekolo	1199	114	314	2859	24			
-83	likambo	likambo	1193	9	156	2806	54			
-84	sika	sika	1173	223	117	2745	75			
-85	e	e	1170	377	73	11215	6			
-86	mokolo	mokolo	1166	112	105	4333	91			
-87	ma	ma	1164	194	140	5438	4			
-88	azali	zala	1162	574	87	6888	4			
-89	ata	ata	1159	45	87	6436	102			
-90	mokonzi	mokonzi	1132	226	94	6209	54			
-91	ntina	ntina	1130	7	117	1730	114			
-92	la	la	1090	121	54	16305	7			
-93	moke	moke	1086	726	48	1576	90			
-94	motuka	motuka	1080	1444	14	210	36			
-95	bisika	esika	1070	66	67	1558	170			
-96	nini	nini	1062	347	67	8560	25			
-97	koleka	leka	1049	117	69	2588	138			
-98	maboko	loboko	1044	822	53	3055	33			
-99	sanza	sanza	1014	13	106	2494	87			
-100	lelo	lelo	999	0	110	4770	48			
-101	bazalaki	zala	985	13	91	2403	104			
-102	sango	sango	977	112	223	2405	8			
-103	mwasi	mwasi	932	2061	18	2367	21			
-104	lisanga	lisanga	918	77	115	1070	52			
-105	misato	misato	914	436	69	1453	58			
-106	kelasi	kelasi	892	874	37	772	36			
-107	kopesa	pesa	882	76	110	2041	37			
-108	bitumba	bitumba	882	24	91	3158	62			
-109	lolenge	lolenge	871	43	88	2450	70			
-110	pene	pene	864	175	48	1842	118			
-111	nzoto	nzoto	858	445	54	3280	40			
-112	mobali	mobali	836	1538	10	2315	11			
-113	balakisi	lakisa	819	975	38	295	2			yes
-114	engumba	engumba	814	4	115	729	39			
-115	mike	mike	809	490	14	5101	59			
-116	kozwa	zwa	806	68	80	1384	74			
-117	kala	kala	796	212	38	2369	101			
-118	eye	eye	792	22	257	2124	0	news-skew		
-119	mona	mona	783	1226	30	785	1			
-120	mabe	mabe	752	47	50	4296	72			
-121	epai	epai	746	156	97	1921	6			
-122	esengeli	esengeli	741	11	92	2690	28			
-123	ministre	ministre	733	10	107	1960	11		fr-loan	
-124	ekoki	koka	718	75	33	2660	133			
-125	wapi	wapi	712	43	100	2763	0			
-126	batu	moto	694	730	12	4103	0			
-127	mokambi	mokambi	689	4	191	1807	7			
-128	mbula	mbula	682	65	81	1370	37			
-129	koloba	loba	678	116	68	2346	35			
-130	kokende	kokende	666	67	56	1037	77			
-131	mikolo	mokolo	664	93	67	2227	38			
-132	mobimba	mobimba	659	28	52	2183	73			
-133	wa	wa	656	27	94	2482	0	news-skew		
-134	azalaki	zala	649	14	41	3870	68			
-135	bakonzi	mokonzi	648	71	72	1330	41			
-136	basali	sala	644	272	64	1397	17			
-137	alobi	loba	642	0	90	2794	3	news-skew		
-138	mabele	mabele	636	336	25	1611	64			
-139	masanga	lisanga	631	400	54	351	21			
-140	mituka	motuka	620	565	35	201	22			
-141	ezalaka	zala	617	258	11	1963	205			
-142	boyokani	boyokani	616	0	75	1214	41			
-143	mama	mama	613	539	27	2865	2			
-144	minei	minei	611	35	79	828	32			
-145	kino	kino	604	1	69	1293	46			
-146	kotala	tala	595	163	37	938	72			
-147	eleki	leka	588	25	58	1662	50			
-148	kozala	zala	584	80	27	2097	92			
-149	kolanda	landa	576	18	69	1425	33			
-150	bino	bino	574	16	32	7881	7			
-151	basusu	mosusu	574	16	81	987	19			
-152	naye	naye	560	637	1	3738	0			
-153	mibali	mobali	555	991	10	765	15			
-154	makanisi	likanisi	554	4	66	1060	39			
-155	koyeba	yeba	545	83	37	1121	69			
-156	eleko	eleko	542	217	31	538	62			
-157	maloba	liloba	541	13	55	1928	40			
-158	solo	solo	538	40	46	2665	39			
-159	libanda	libanda	531	466	21	1119	24			
-160	congo	congo	530	226	20	6090	1			
-161	yambo	yambo	529	1	71	1815	14			
-162	bwa	bwa	529	6	79	1813	0	news-skew		
-163	elongo	elongo	528	74	50	2484	26			
-164	pona	pona	527	219	8	8446	0			
-165	mayi	mayi	523	699	0	2254	0			
-166	balabala	balabala	521	1734	20	175	5			yes
-167	mbongo	mbongo	520	55	30	3139	51			
-168	mitano	mitano	520	86	61	964	24			
-169	mayele	mayele	520	22	34	1580	71			
-170	elobi	loba	517	5	68	1865	14			
-171	du	du	517	31	31	6929	2	news-skew		
-172	basoda	soda	511	92	48	630	46			
-173	zamba	zamba	504	495	17	714	23			
-174	tuku	tuku	496	10	72	465	19			
-175	misusu	mosusu	492	466	14	1571	18			
-176	mokili	mokili	487	31	3	4243	75			
-177	bo	bo	487	73	54	3061	0			
-178	mpasi	mpasi	486	52	36	888	62			
-179	loboko	loboko	484	678	0	1412	9			
-180	ndakisa	ndakisa	482	8	50	493	51			
-181	suka	suka	476	54	40	2394	32			
-182	kimia	kimia	470	4	67	962	14			
-183	ndeko	ndeko	466	521	4	2700	2			
-184	zomi	zomi	466	18	46	1232	41			
-185	pamba	pamba	462	7	39	3581	22			
-186	bakomi	koma	461	516	17	379	11			
-187	papa	papa	460	309	6	5106	2			
-188	sima	sima	459	504	2	3170	0			
-189	mutu	moto	459	493	2	3295	0			
-190	y	y	458	76	50	2897	0			
-191	eh	eh	456	207	0	11015	0			
-192	kongo	kongo	456	36	89	1184	0			
-193	nkombo	nkombo	455	125	38	1016	35			
-194	babengaka	benga	455	509	3	180	36			
-195	azo	azo	454	582	0	2277	0			
-196	lobi	loba	453	8	78	1147	8			
-197	ezala	zala	452	108	38	1416	32			
-198	masolo	lisolo	451	6	60	1763	9			
-199	makoki	likoki	451	0	59	1209	19			
-200	bakoki	koka	447	41	30	683	65			
-201	nazali	zala	442	514	10	1674	0			
-202	babengi	benga	434	330	23	236	28			
-203	alobaki	loba	432	0	24	1461	78			
-204	maye	maye	429	2	66	1270	0	news-skew		
-205	mibu	mibu	427	0	36	1178	50			
-206	tata	tata	427	308	29	1735	0			
-207	bilenge	elenge	424	307	36	450	5			
-208	molai	molai	421	415	8	137	35			
-209	mibeko	mobeko	418	27	38	1660	33			
-210	tala	tala	417	236	24	2545	7			
-211	bandako	ndako	416	212	30	165	33			
-212	bilei	bilei	415	190	21	403	48			
-213	naino	naino	414	2	50	573	31			
-214	monoko	monoko	414	494	10	1099	3			
-215	koluka	luka	411	22	46	1336	23			
-216	miso	miso	411	174	32	1799	13			
-217	jean	jean	411	4	59	1628	1	news-skew	fr-loan	
-218	foto	foto	410	1059	1	56	13			
-219	nzambe	nzambe	409	118	6	12511	14			
-220	motema	motema	406	10	17	7611	14			
-221	me	me	404	289	21	2465	0			
-222	nango	nango	404	698	4	1189	0			
-223	mobembo	mobembo	402	2	31	537	59			
-224	motango	motango	401	10	54	524	20			
-225	kobongisa	bongisa	396	75	32	1055	36			
-226	bafandi	fanda	392	416	22	107	4			
-227	president	president	391	43	25	3348	21		fr-loan	
-228	le	le	390	36	20	17530	0	news-skew		
-229	batomboki	batomboki	389	0	85	747	10			
-230	rdc	rdc	387	5	39	3604	0	news-skew		
-231	kotambola	tambola	386	154	24	548	39			
-232	kotia	tia	384	122	37	678	21			
-233	bokono	bokono	382	68	50	1328	0			
-234	tomoni	mona	380	1669	15	176	0			yes
-235	mobeko	mobeko	379	0	50	523	22			
-236	kokoma	koma	377	72	25	1300	39			
-237	basalaka	sala	375	247	8	440	47			
-238	minene	monene	373	248	8	761	42			
-239	motoba	motoba	373	46	48	612	14			
-240	kolia	lia	367	767	6	542	10			
-241	moi	moi	367	41	26	2046	30		fr-loan	
-242	bakambi	kamba	367	8	83	959	3			
-243	boloko	boloko	367	4	51	893	11			
-244	poso	poso	366	69	45	300	17			
-245	kivu	kivu	365	0	70	987	1	news-skew		
-246	moindo	moindo	362	635	3	119	11			
-247	elobeli	lobela	360	1	59	105	10			
-248	kosenga	senga	359	2	48	973	13			
-249	afrika	afrika	356	28	31	1296	31			
-250	molongo	molongo	356	93	39	1039	10			
-251	bandeko	ndeko	356	313	19	881	6			
-252	etali	tala	353	25	24	1525	39			
-253	mokanda	mokanda	350	36	40	1078	16			
-254	toza	zala	349	329	22	394	3			
-255	radio	radio	344	19	51	345	9		fr-loan	
-256	ndaku	ndako	344	634	0	1071	0			
-257	bikolo	ekolo	340	15	39	1340	15			
-258	katikati	katikati	338	423	3	122	18			
-259	butu	butu	338	48	29	1180	27			
-260	pembeni	pembeni	338	1987	4	809	9	picture-skew		yes
-261	balobi	loba	336	20	40	901	17			
-262	mbisi	mbisi	334	392	12	411	5			
-263	kokanga	kanga	332	57	23	621	41			
-264	bilanga	elanga	332	201	29	318	10			
-265	kozanga	zanga	331	0	24	466	51			
-266	banzete	nzete	329	402	0	115	24			
-267	kolakisa	lakisa	328	438	11	752	6			
-268	ngonga	ngonga	327	8	31	1060	29			
-269	eteni	eteni	323	12	35	740	25			
-270	moise	moise	320	0	18	4778	0	news-skew		
-271	bazo	bazo	318	1139	0	992	0			
-272	kombo	kombo	314	242	2	3434	0			
-273	mobu	mobu	310	3	36	755	21			
-274	kosalela	salela	308	20	17	823	63			
-275	uta	uta	308	0	58	802	4			
-276	kotanga	tanga	308	200	19	794	13			
-277	bakangi	kanga	306	369	11	266	6			
-278	banso	banso	305	0	46	1035	0	news-skew		
-279	nzete	nzete	304	1343	4	744	8			
-280	ezo	ezo	304	344	0	2113	0			
-281	kolandela	landela	304	2	36	176	27			
-282	general	general	303	3	40	1391	4		fr-loan	
-283	masasi	masasi	294	9	44	329	8			
-284	komela	mela	294	393	1	387	10			
-285	ntongo	ntongo	292	4	40	168	17			
-286	polele	polele	292	74	24	1189	17			
-287	bilamba	elamba	292	1179	6	729	7			
-288	likama	likama	291	3	27	549	33			
-289	naba	naba	289	362	1	1446	0			
-290	mosika	mosika	288	127	13	1158	25			
-291	ekomi	koma	288	66	23	2075	7			
-292	atako	atako	283	0	21	245	45			
-293	asengi	asengi	283	0	43	916	0	news-skew		
-294	mokano	mokano	282	0	36	1016	10			
-295	nord	nord	280	0	58	693	7		fr-loan	
-296	lisungi	lisungi	280	0	45	726	4			
-297	bolingo	bolingo	280	21	5	7739	11			
-298	mateya	mateya	279	10	34	535	17			
-299	bozali	zala	279	4	39	1266	0	news-skew		
-300	bamboka	mboka	278	7	22	71	43			
-301	lopango	lopango	278	871	2	417	8			
-302	makolo	likolo	277	295	5	668	12			
-303	talo	talo	277	46	25	284	28			
-304	politiki	politiki	274	19	36	667	9			
-305	ngambo	ngambo	273	120	22	1249	6			
-306	matiti	lititi	272	798	3	184	8			
-307	yako	yako	272	247	15	866	0			
-308	bapaya	mopaya	272	17	19	545	38			
-309	misolo	misolo	271	0	103	729	1	news-skew		
-310	okoki	koka	269	59	1	1301	49			
-311	m	m	267	16	11	4473	9			
-312	nanga	nanga	266	271	7	1399	0			
-313	mobulu	mobulu	266	1	36	637	10			
-314	sikoyo	sikoyo	263	161	7	459	31			
-315	bya	bya	262	7	40	742	0	news-skew		
-316	kobundisa	bundisa	261	0	38	292	10			
-317	ekeseni	kesena	261	146	1	201	46			
-318	bokonzi	bokonzi	259	3	18	1763	22			
-319	basengeli	basengeli	258	2	31	241	21			
-320	banda	banda	258	10	9	1099	56			
-321	bituka	etuka	258	0	36	246	13			
-322	bokutani	kutana	257	14	48	670	1	news-skew		
-323	esalaka	sala	257	127	2	472	43			
-324	ke	ke	254	55	30	1148	0			
-325	buku	buku	251	1231	1	642	7	picture-skew		yes
-326	oza	zala	249	52	1	2765	25			
-327	nyama	nyama	249	417	4	643	6			
-328	sud	sud	249	3	45	617	6		fr-loan	
-329	mbeba	mbeba	248	2	34	556	9			
-330	esambiselo	esambiselo	246	0	38	54	9			
-331	motu	moto	246	563	9	419	1			
-332	bilembo	elembo	244	3	28	734	15			
-333	mosolo	mosolo	243	1	26	768	18			
-334	kiti	kiti	242	712	0	722	3			
-335	mbuma	mbuma	240	360	8	599	1			
-336	mawa	mawa	237	10	16	2637	6			
-337	beni	beni	236	0	61	645	0	news-skew		
-338	basango	sango	236	10	19	145	34			
-339	nani	nani	235	16	12	3311	2			
-340	kosalema	salema	235	10	50	355	6			
-341	societe	societe	235	14	49	617	0	news-skew	fr-loan	
-342	milulu	molulu	234	1	33	456	8			
-343	singa	singa	233	261	11	323	0			
-344	mais	mais	231	145	1	3014	0		fr-loan	
-345	bakiti	kiti	229	368	2	41	7			
-346	ebale	ebale	228	193	2	631	21			
-347	place	place	228	318	3	659	0		fr-loan	
-348	ozali	zala	226	34	11	2914	3			
-349	bokengi	bokengi	226	0	114	616	0	news-skew		
-350	sala	sala	226	164	0	2550	3			
-351	ekozala	zala	225	16	15	915	26			
-352	mikanda	mokanda	223	39	17	558	23			
-353	kosalisa	salisa	223	60	11	558	29			
-354	komi	koma	223	245	4	1153	0			
-355	nsambo	nsambo	222	4	24	216	22			
-356	kobanda	banda	222	11	27	655	10			
-357	komema	mema	222	41	17	506	23			
-358	bazwaki	zwa	222	3	29	211	14			
-359	penza	penza	221	249	0	1563	0			
-360	goma	goma	219	1	43	549	5			
-361	esi	esi	219	182	6	459	16			
-362	kobeta	beta	218	103	12	598	18			
-363	akoki	koka	218	22	18	1144	15			
-364	kobatela	batela	218	0	25	418	17			
-365	kondima	ndima	217	0	18	1788	10			
-366	leta	leta	217	19	30	216	8			
-367	ngo	ngo	216	247	3	1030	1			
-368	bien	bien	216	205	2	1774	0			
-369	bomoi	bomoi	216	2	6	1699	30			
-370	pete	pete	216	101	3	364	38			
-371	nanu	nanu	213	144	12	1298	0			
-372	emonani	monana	213	203	9	206	9			
-373	eyano	eyano	213	5	31	564	3			
-374	kozonga	zonga	212	4	26	267	15			
-375	nzoka	nzoka	211	1	25	1533	0	news-skew		
-376	esalisaka	salisa	210	162	0	52	32			
-377	site	site	209	0	14	1652	16		fr-loan	
-378	basalaki	sala	208	27	16	426	24			
-379	internet	internet	207	3	3	1193	39		fr-loan	
-380	liwa	liwa	207	2	14	2109	9			
-381	lingomba	lingomba	206	10	14	1678	13			
-382	poto	poto	203	123	3	2071	5			
-383	lya	lya	200	2	17	2269	0	news-skew		
-384	basala	sala	200	62	10	381	26			
-385	mwambe	mwambe	200	3	22	357	17			
-386	kokota	kota	199	37	15	517	20			
-387	bilili	elili	198	852	5	345	5			
-388	esalemaki	salema	196	0	18	362	23			
-389	makama	likama	196	0	29	137	8			
-390	mapinga	mapinga	195	53	79	325	0			
-391	balingi	linga	195	111	15	525	6			
-392	bayi	bayi	195	1	21	1675	0	news-skew		
-393	mya	mya	194	0	24	1302	0	news-skew		
-394	euti	uta	192	14	15	151	27			
-395	unis	unis	191	3	3	940	39		fr-loan	
-396	motane	motane	191	1426	0	120	6	picture-skew		yes
-397	mpepo	mpepo	191	13	11	339	37			
-398	pasi	pasi	190	67	8	2290	0			
-399	mokama	mokama	190	0	27	23	11			
-400	biteni	eteni	189	23	14	392	23			
-401	nazo	nazo	189	759	0	589	0			
-402	mabanga	libanga	189	106	9	426	16			
-403	joseph	joseph	188	2	23	1268	0	news-skew	fr-loan	
-404	koya	koya	187	21	21	785	6			
-405	kosunga	sunga	187	7	32	488	1			
-406	libota	libota	185	26	16	775	13			
-407	apesi	pesa	185	36	16	1311	4			
-408	i	i	185	17	11	2468	0			
-409	kobimisa	bimisa	184	13	16	474	19			
-410	kotika	tika	184	5	24	575	6			
-411	mabota	libota	184	0	20	516	14			
-412	elingi	linga	183	72	15	691	7			
-413	lingala	lingala	183	16	10	2555	0			
-414	koteka	teka	182	139	8	356	11			
-415	etats	etats	182	3	1	961	38		fr-loan	
-416	kolongola	longola	181	9	18	516	15			
-417	maladi	maladi	180	51	9	263	52			
-418	ango	ango	179	243	4	476	1			
-419	kotonga	tonga	178	99	9	372	15			
-420	bazosala	sala	178	206	1	8	14			
-421	bazwi	zwa	178	40	23	167	5			
-422	et	et	177	62	6	11094	2			
-423	liye	liye	177	0	38	483	0	news-skew		
-424	maponami	maponami	177	0	22	1172	0	news-skew		
-425	ebandeli	ebandeli	177	3	10	501	37			
-426	esili	sila	176	116	12	772	1			
-427	baninga	moninga	176	24	14	910	12			
-428	libwa	libwa	175	7	18	411	15			
-429	video	video	175	2	0	3555	8		fr-loan	
-430	toyebi	yeba	173	137	9	432	6			
-431	elakisi	lakisa	173	355	6	381	2			
-432	des	des	173	6	9	7184	1	news-skew	fr-loan	
-433	pour	pour	173	6	9	4364	1	news-skew	fr-loan	
-434	centre	centre	172	12	38	422	3		fr-loan	
-435	baboti	bota	172	4	24	321	6			
-436	matali	matali	172	2	53	466	0	news-skew		
-437	koboma	boma	172	4	16	694	14			
-438	basengi	senga	172	1	30	467	0	news-skew		
-439	mposa	mposa	171	50	10	349	20			
-440	france	france	170	34	4	1209	21			
-441	ndembo	ndembo	170	340	1	209	5			
-442	ti	ti	169	57	15	953	2			
-443	on	on	169	74	1	6600	0			
-444	mbele	mbele	169	133	14	225	0			
-445	moleki	moleki	169	0	40	460	0	news-skew		
-446	amerika	amerika	168	4	11	544	23			
-447	kosomba	somba	167	63	10	322	17			
-448	langi	langi	167	9618	1	149	5	picture-skew		yes
-449	elongi	elongi	167	150	6	638	4			
-450	koyebisa	yebisa	167	13	27	369	4			
-451	nse	nse	166	24	9	1087	15			
-452	elenge	elenge	166	450	6	227	2			yes
-453	mabaya	libaya	165	252	1	117	5			
-454	kofuta	futa	165	1	20	325	11			
-455	kisi	kisi	165	1287	5	394	3	picture-skew		yes
-456	etumbu	etumbu	165	0	20	775	5			
-457	batiaka	tia	163	163	4	187	10			
-458	soda	soda	163	167	6	338	4		fr-loan	
-459	mambi	mambi	163	0	76	445	0	news-skew		
-460	likita	likita	162	12	19	537	7			
-461	likanisi	likanisi	162	0	15	350	18			
-462	babale	mobale	161	7	39	427	0	news-skew		
-463	mazali	mazali	161	0	25	453	0	news-skew		
-464	kokoba	koba	160	0	34	409	3			
-465	bala	bala	160	571	3	447	0			
-466	kompani	kompani	159	1	12	53	26			
-467	motuya	motuya	159	22	16	930	4			
-468	boyangeli	boyangeli	159	7	10	55	33			
-469	grande	grande	159	2	6	1128	21		fr-loan	
-470	mabende	libende	158	218	1	22	6			
-471	kopekisa	pekisa	158	3	24	312	4			
-472	bayeba	yeba	158	43	43	174	1			
-473	kolobela	lobela	157	17	16	432	11			
-474	molobeli	molobeli	157	0	47	325	4			
-475	democratique	democratique	156	4	17	1283	0	news-skew	fr-loan	
-476	masano	lisano	156	39	8	236	41			
-477	naza	zala	156	81	0	2112	3			
-478	zali	zala	156	187	1	822	0			
-479	tu	tu	155	7	11	1957	0	news-skew		
-480	manaka	manaka	155	0	23	128	6			
-481	monganga	monganga	155	5	21	230	7			
-482	moye	moye	155	1	46	421	0	news-skew		
-483	kokima	kima	155	19	21	191	5			
-484	sudi	sudi	154	0	10	51	41			
-485	population	population	154	2	22	573	1		fr-loan	
-486	ndambo	ndambo	153	23	15	538	9			
-487	bakangaki	kanga	153	35	11	113	19			
-488	kosukisa	sukisa	153	0	53	239	4			
-489	mingimingi	mingimingi	152	22	9	43	38			
-490	les	les	151	7	8	10505	0	news-skew	fr-loan	
-491	bayekoli	yekola	151	2	37	400	1			
-492	pierre	pierre	151	1	20	766	1		fr-loan	
-493	sambo	sambo	151	12	21	572	0			
-494	elobaki	loba	151	0	17	244	13			
-495	liloba	liloba	151	11	2	1776	15			
-496	maman	maman	150	63	2	3045	0		fr-loan	
-497	bobele	bela	150	4	22	525	0	news-skew		
-498	molandi	molandi	149	0	30	165	4			
-499	mitema	motema	149	3	8	2590	0	news-skew		
-500	bisaleli	esaleli	149	13	17	248	10			
-501	mondele	mondele	149	143	10	147	0			
-502	ezwami	ezwami	149	5	33	397	0	news-skew		
-503	lisolo	lisolo	149	8	2	723	29			
-504	kozongisa	zongisa	148	0	27	376	3			
-505	basalelaka	salela	148	64	5	100	32			
-506	bakati	kata	148	161	7	184	1			
-507	esali	sala	148	46	14	608	4			
-508	jose	jose	147	0	8	2544	0	news-skew		
-509	molayi	molai	147	300	0	457	0			
-510	kozela	zela	146	9	17	458	7			
-511	asalaki	sala	146	5	7	758	20			
-512	boko	boko	145	3	59	391	0	news-skew		
-513	bapesaki	pesa	145	4	13	241	17			
-514	lokolo	lokolo	144	288	5	219	3			
-515	bazwa	zwa	144	13	19	121	7			
-516	premier	premier	143	5	16	720	5		fr-loan	
-517	bapolisi	polisi	142	14	17	15	11			
-518	universite	universite	142	20	10	412	16		fr-loan	
-519	eyebisi	yebisa	142	0	24	377	1			
-520	miye	miye	142	0	22	402	0	news-skew		
-521	polisi	polisi	141	57	12	48	11			
-522	bosenga	senga	141	2	26	371	1			
-523	esengi	senga	141	1	21	415	1			
-524	moninga	moninga	141	65	5	1079	7			
-525	en	en	141	33	6	11834	3	news-skew		
-526	lopitalo	lopitalo	140	2	13	249	16			
-527	liyebisi	liyebisi	140	0	19	514	3			
-528	mi	mi	139	15	18	416	3			
-529	he	he	139	139	0	1199	0			
-530	paris	paris	138	4	1	5322	6		fr-loan	
-531	kisangani	kisangani	138	1	21	437	0	news-skew		
-532	bina	bina	138	23	18	515	0			
-533	bamama	mama	137	93	14	62	0			
-534	mopanzi	mopanzi	137	327	1	172	4			
-535	kende	kende	137	139	0	934	3			
-536	kokanisa	kanisa	136	2	8	295	23			
-537	bayebi	yeba	136	6	8	418	20			
-538	ne	ne	136	51	3	3111	2			
-539	baike	baike	136	0	40	370	0	news-skew		
-540	kutu	kutu	136	16	5	1014	15			
-541	ebandaki	banda	135	1	10	597	15			
-542	liputa	liputa	135	178	0	617	0			
-543	ngomba	ngomba	135	113	4	300	9			
-544	kosangisa	sangisa	134	4	13	240	14			
-545	the	the	134	6	0	9844	6		fr-loan	
-546	kanda	kanda	134	2	15	764	4			
-547	ka	ka	134	125	5	672	0			
-548	basimba	simba	134	1	20	464	0	news-skew		
-549	elamba	elamba	134	925	0	220	4	picture-skew		yes
-550	esalemi	salema	134	95	5	384	9			
-551	bauti	uta	133	71	13	9	5			
-552	esimbi	simba	133	157	0	769	1			
-553	etat	etat	133	6	7	1894	1		fr-loan	
-554	apesaki	pesa	133	1	14	654	7			
-555	esengo	esengo	133	22	6	1353	7			
-556	onu	onu	133	2	17	495	4			
-557	richard	richard	133	0	22	343	2		fr-loan	
-558	ndingisa	ndingisa	132	1	13	312	13			
-559	ekoma	koma	132	45	2	628	19			
-560	alingi	linga	132	65	7	873	4			
-561	rwanda	rwanda	132	10	12	1204	1			
-562	yaba	yaba	132	105	0	1498	0			
-563	babomaki	boma	131	0	15	133	12			
-564	elembo	elembo	131	87	6	466	7			
-565	union	union	131	8	13	480	9		fr-loan	
-566	batia	tia	130	116	7	90	5			
-567	biye	biye	130	0	20	394	0	news-skew		
-568	lakisa	lakisa	130	466	0	404	0			
-569	banyama	nyama	130	52	5	170	63			
-570	kofanda	fanda	129	39	6	319	33			
-571	bolamu	bolamu	129	1	14	721	5			
-572	k	k	129	4	14	981	1			
-573	ekoti	kota	129	140	3	613	0			
-574	etando	etando	129	0	90	323	3			
-575	libulu	libulu	129	31	8	298	15			
-576	bozwi	zwa	128	1	14	181	12			
-577	tozo	tozo	128	153	0	794	0			
-578	bozangi	bozangi	128	0	47	350	0	news-skew		
-579	kobima	bima	128	19	8	519	14			
-580	mangwele	mangwele	127	0	18	270	4			
-581	koto	koto	127	36	19	91	0			
-582	nayebi	yeba	126	103	5	722	1			
-583	ezomonana	monana	126	143	1	7	10			
-584	koyekola	yekola	126	55	3	220	29			
-585	lopoto	lopoto	126	505	5	44	0			yes
-586	national	national	126	3	14	621	5		fr-loan	
-587	nguya	nguya	126	0	1	1197	19			
-588	milai	milai	126	162	0	16	8			
-589	bapesi	pesa	125	30	11	467	7			
-590	soko	soko	125	20	14	751	0			
-591	milangi	langi	125	373	0	27	4			
-592	nationale	nationale	125	7	10	1259	2		fr-loan	
-593	mbulamatari	mbulamatari	125	5	14	943	0	news-skew		
-594	kolala	lala	124	58	5	221	15			
-595	kopona	pona	124	3	16	338	5			
-596	azwaki	zwa	124	1	9	313	17			
-597	ministere	ministere	124	5	16	377	4		fr-loan	
-598	ebonga	bonga	124	15	16	544	0			
-599	mashine	mashine	123	136	5	0	4			
-600	rose	rose	123	131	0	972	0		fr-loan	
-601	nano	nano	123	109	10	35	0			yes
-602	este	este	123	0	8	30	26		fr-loan	
-603	mposo	mposo	122	10	12	999	1			
-604	azwi	zwa	122	50	13	277	2			
-605	esalaki	sala	122	1	8	245	19			
-606	olingi	linga	122	43	3	753	13			
-607	mikano	mokano	122	0	17	353	3			
-608	molakisi	molakisi	121	105	5	213	6			
-609	koyoka	yoka	121	22	7	981	7			
-610	ou	ou	121	55	0	2859	0			
-611	sante	sante	121	15	14	582	2		fr-loan	
-612	mikakatano	mokakatano	121	10	10	235	14			
-613	epesi	pesa	120	31	12	677	1			
-614	bambula	mbula	120	8	7	198	26			
-615	manso	manso	120	0	17	545	0	news-skew		
-616	kokomisa	komisa	120	2	12	154	13			
-617	bosembo	bosembo	120	1	16	648	0	news-skew		
-618	basanza	sanza	119	0	16	53	8			
-619	elengi	elengi	119	108	0	1099	1			
-620	etikali	tikala	119	10	8	882	8			
-621	malembe	malembe	118	10	12	536	6			
-622	n	n	118	38	5	1509	1			
-623	ngayi	ngayi	118	88	0	1424	0			
-624	mafuta	mafuta	118	777	4	261	2	picture-skew		yes
-625	lokumu	lokumu	118	2	6	836	13			
-626	zando	zando	117	128	4	321	1			
-627	kosolola	solola	117	43	7	468	9			
-628	nzambi	nzambi	117	2	29	212	3			
-629	banguna	banguna	117	0	14	323	7			
-630	ayebisaki	yebisa	117	0	20	228	3			
-631	batie	tia	117	824	2	283	3	picture-skew		yes
-632	nkita	nkita	116	0	9	307	15			
-633	munene	munene	116	244	0	361	0			
-634	mandoki	mandoki	116	9	49	85	3			
-635	yoko	yoko	116	1	101	314	0	news-skew		
-636	ntoma	ntoma	116	0	17	444	0	news-skew		
-637	stade	stade	115	153	0	429	1		fr-loan	
-638	mombongo	mombongo	115	11	7	459	14			
-639	lombango	lombango	115	0	17	202	3			
-640	fufu	fufu	114	141	5	36	0			yes
-641	mokuse	mokuse	114	63	3	328	13			
-642	ebimi	bima	114	14	6	1428	2			
-643	telefone	telefone	114	82	1	20	17			
-644	boongo	boongo	114	4	10	13	16			
-645	kobebisa	bebisa	114	0	13	216	9			
-646	bazalaka	zala	113	11	6	339	31			
-647	equateur	equateur	113	0	15	113	7		fr-loan	
-648	mususu	mususu	113	149	0	510	0			
-649	une	une	113	4	6	2514	0	news-skew	fr-loan	
-650	atie	tia	112	158	0	378	0			
-651	mo	mo	112	27	14	384	0			
-652	transport	transport	112	55	5	138	13		fr-loan	
-653	ndeke	ndeke	112	277	1	321	1			
-654	ebandi	banda	112	29	11	345	5			
-655	porte	porte	112	129	0	748	0		fr-loan	
-656	makila	makila	112	8	6	1074	7			
-657	banzela	nzela	111	21	6	161	31			
-658	ville	ville	111	44	10	402	3		fr-loan	
-659	somo	somo	111	1	6	2507	0	news-skew		
-660	central	central	111	0	15	434	2		fr-loan	
-661	ememaka	mema	110	132	0	154	7			
-662	kabila	kabila	110	0	6	2511	0	news-skew		
-663	zingazinga	zingazinga	110	1	7	63	20			
-664	b	b	110	16	6	1303	2			
-665	michel	michel	110	2	15	534	0	news-skew		
-666	likonzi	likonzi	110	0	23	299	0	news-skew		
-667	emonisi	monisa	109	1	7	52	25			
-668	mpamba	mpamba	109	1	31	296	0	news-skew		
-669	akomaki	koma	109	2	9	574	9			
-670	biro	biro	109	26	9	29	12			
-671	david	david	109	0	7	1288	3			
-672	mabongisi	mabongisi	109	0	21	296	0	news-skew		
-673	epesaka	pesa	108	52	2	392	14			
-674	misu	misu	108	181	1	319	0			
-675	tokoki	koka	108	4	10	481	8			
-676	andimi	ndima	108	0	14	561	1			
-677	modele	modele	107	116	0	219	8		fr-loan	
-678	eko	eko	107	46	1	1629	0			
-679	etinda	tinda	106	2	17	287	0	news-skew		
-680	brazzaville	brazzaville	106	78	0	1298	0			
-681	rouge	rouge	106	132	0	587	0		fr-loan	
-682	ekomaki	koma	106	0	6	458	15			
-683	kolata	lata	106	131	1	170	4			
-684	hotel	hotel	106	40	5	272	12		fr-loan	
-685	be	be	106	14	6	1389	0			
-686	polise	polise	106	31	25	0	0			
-687	akomi	koma	105	11	5	1409	2			
-688	esala	sala	105	9	7	203	15			
-689	komata	mata	105	23	10	171	8			
-690	noki	noka	105	7	4	511	16			
-691	ayebisi	ayebisi	104	0	44	285	0	news-skew		
-692	masuwa	masuwa	104	49	1	228	51			
-693	mosantu	mosantu	104	0	2	1509	7			
-694	bazuzi	bazuzi	104	5	14	418	1			
-695	oya	oya	104	89	6	293	1			
-696	deja	deja	103	39	5	1134	0		fr-loan	
-697	balobaki	loba	103	0	6	265	25			
-698	mine	mine	103	126	4	107	0		fr-loan	
-699	kote	kote	103	96	8	7	0			yes
-700	ozo	ozo	103	80	0	1194	0			
-701	asala	sala	103	11	8	819	4			
-702	muke	muke	102	139	1	302	0			
-703	kolinga	linga	102	6	6	1046	5			
-704	groupe	groupe	102	14	9	948	0		fr-loan	
-705	kasai	kasai	102	1	31	277	0	news-skew		
-706	bwato	bwato	102	61	11	80	0			
-707	leka	leka	102	44	9	545	0			
-708	mwinda	mwinda	102	133	0	327	2			
-709	t	t	102	14	12	417	2			
-710	bokeseni	kesena	101	50	3	292	12			
-711	babandi	banda	101	14	13	139	4			
-712	bambuma	mbuma	101	109	2	86	6			
-713	sokola	sokola	101	43	13	56	0			
-714	ekosala	sala	101	4	9	232	11			
-715	ebola	ebola	101	0	12	587	2			
-716	photo	photo	101	706	0	314	0	picture-skew	fr-loan	yes
-717	bavandi	vanda	101	292	1	296	0			
-718	bati	bati	100	178	4	24	0			yes
-719	kokata	kata	100	47	9	163	4			
-720	grand	grand	100	6	5	1033	6		fr-loan	
-721	batekaka	teka	100	129	0	30	6			
-722	nyoso	nyoso	99	83	0	1081	0			
-723	bakotaki	kota	99	0	15	111	3			
-724	fololo	fololo	99	279	0	129	3			
-725	mwango	mwango	98	1	26	267	0	news-skew		
-726	soso	soso	98	164	0	307	0			
-727	basani	mosani	98	97	0	127	10			
-728	matanga	matanga	98	7	7	900	4			
-729	claude	claude	98	0	15	313	0	news-skew		
-730	sa	sa	98	10	5	1824	0			
-731	bayaki	yaka	98	4	8	281	11			
-732	bakomaki	koma	98	1	7	216	14			
-733	longola	longola	98	4	5	417	14			
-734	bazala	zala	97	18	11	242	4			
-735	un	un	97	8	5	6935	0	news-skew		
-736	libaku	libaku	96	0	11	302	6			
-737	u	u	96	7	11	580	1			
-738	banke	banke	96	4	12	45	7			
-739	komonana	monana	96	23	11	291	2			
-740	bobola	bobola	96	0	10	114	10			
-741	mampinga	mampinga	96	3	8	993	1			
-742	mopepe	mopepe	96	27	3	341	46			
-743	politique	politique	95	34	8	659	0		fr-loan	
-744	bapanzi	panza	95	5	10	419	5			
-745	minganga	monganga	95	3	12	197	5			
-746	kotelema	telema	95	33	5	133	12			
-747	paul	paul	95	6	11	651	0		fr-loan	
-748	kokamba	kamba	95	1	11	339	5			
-749	asali	sala	95	24	4	2004	2			
-750	nganga	nganga	95	36	10	376	0			
-751	malili	malili	95	29	2	361	24			
-752	libaya	libaya	94	161	0	33	3			
-753	bao	bao	94	81	8	15	0			
-754	batiaki	tia	94	36	7	128	8			
-755	kolongono	kolongono	94	17	9	55	9			
-756	liboko	liboko	94	119	2	19	3			
-757	pesa	pesa	94	44	1	1269	1			
-758	pena	pena	94	116	4	30	0			yes
-759	ce	ce	93	2	5	3528	0	news-skew		
-760	taxi	taxi	93	97	4	46	3		fr-loan	
-761	bobangi	banga	93	0	12	115	6			
-762	nouvelle	nouvelle	93	1	3	527	15		fr-loan	
-763	bazolakisa	lakisa	93	393	0	2	3			
-764	kobakisa	bakisa	93	2	11	353	4			
-765	tokomi	koma	93	75	6	305	0			
-766	systeme	systeme	93	0	1	2410	4		fr-loan	
-767	ndelo	ndelo	92	0	7	636	7			
-768	mongongo	mongongo	92	16	6	922	2			
-769	makomi	makomi	92	46	6	376	4			
-770	commune	commune	92	1	14	288	0	news-skew	fr-loan	
-771	decembre	decembre	92	0	5	3631	0	news-skew		
-772	etondi	tonda	92	102	1	320	3			
-773	tango	tango	92	34	3	6488	0			
-774	kobika	bika	91	3	16	235	1			
-775	elonga	longa	91	1	9	802	1			
-776	libela	libela	91	0	6	1179	1			
-777	bakendaka	bakendaka	91	23	5	22	17			
-778	nations	nations	90	0	12	433	1		fr-loan	
-779	boyebi	yeba	90	5	5	688	8			
-780	komipesa	mipesa	90	0	12	123	5			
-781	eyebani	yebana	90	3	5	265	14			
-782	bakufi	kufa	90	0	9	712	2			
-783	motuna	motuna	90	3	13	254	1			
-784	civile	civile	90	5	84	227	1	news-skew	fr-loan	
-785	katumbi	katumbi	90	0	12	487	0	news-skew		
-786	bamemaki	mema	89	1	10	115	8			
-787	bakisi	bakisa	89	79	3	96	6			
-788	koma	koma	89	56	2	968	0			
-789	bakimi	kima	89	2	33	240	0	news-skew		
-790	kobongola	bongola	89	0	5	285	17			
-791	elikia	elikia	89	0	12	324	2			
-792	emmanuel	emmanuel	89	2	9	813	0	news-skew		
-793	bangonga	ngonga	89	6	9	10	10			
-794	bazokaki	bazokaki	89	0	13	49	4			
-795	kotinda	tinda	89	1	9	373	6			
-796	mbote	mbote	89	37	7	369	3			
-797	baoyo	baoyo	89	11	3	1224	3			
-798	mbongwana	mbongwana	89	0	4	361	20			
-799	pokwa	pokwa	88	18	9	142	6			
-800	bosoto	bosoto	88	56	6	384	1			
-801	boni	bona	88	2	7	891	2			
-802	misatu	misatu	88	269	2	239	0			
-803	basili	sila	88	24	24	129	0			
-804	probleme	probleme	88	14	9	627	0		fr-loan	
-805	kosilisa	silisa	87	9	9	237	6			
-806	libala	libala	87	18	0	1291	5			
-807	bebe	bebe	87	52	1	1021	1		fr-loan	
-808	mino	mino	87	22	17	188	1			
-809	kobanga	banga	87	0	6	485	9			
-810	matoyi	litoyi	86	152	0	269	0			
-811	ekosenga	senga	86	0	9	108	9			
-812	poste	poste	86	7	3	3894	3		fr-loan	
-813	famille	famille	86	21	4	1714	0		fr-loan	
-814	ezoleka	leka	86	78	1	210	7			
-815	za	za	86	59	3	739	0			
-816	bakoma	koma	86	52	3	303	7			
-817	katanga	katanga	86	0	12	409	0	news-skew		
-818	kobuka	buka	86	9	11	109	4			
-819	sembo	sembo	85	0	10	643	0	news-skew		
-820	vraiment	vraiment	85	56	1	1000	0		fr-loan	
-821	losambo	losambo	85	13	3	718	8			
-822	banganga	monganga	85	10	11	225	2			
-823	ta	ta	85	12	6	958	0			
-824	kobomba	bomba	85	19	8	172	6			
-825	bisi	bisi	85	100	0	12	7			
-826	asengeli	asengeli	84	0	8	192	9			
-827	balingaka	linga	84	42	0	185	17			
-828	bamonaki	mona	84	0	5	176	20			
-829	mindele	mondele	84	103	0	408	1			
-830	batika	tika	84	8	16	175	2			
-831	ee	ee	84	45	0	1235	0			
-832	asengaki	asengaki	83	0	13	231	0	news-skew		
-833	botamboli	botamboli	83	0	13	230	0	news-skew		
-834	kobunda	bunda	83	11	8	168	7			
-835	namoni	mona	83	5745	0	259	0	picture-skew		yes
-836	oye	oye	83	13	25	205	0			
-837	kokutana	kutana	83	1	9	323	5			
-838	kanga	kanga	83	87	1	468	1			
-839	moni	mona	82	2431	0	257	0	picture-skew		yes
-840	marie	marie	82	9	4	2305	1		fr-loan	
-841	songolo	songolo	82	170	3	172	0			
-842	zala	zala	82	28	0	1202	3			
-843	john	john	82	0	6	306	10			
-844	politike	politike	82	24	19	3	0			
-845	nkoto	nkoto	82	0	7	407	7			
-846	tolingi	linga	82	3	11	326	1			
-847	angola	angola	82	2	4	10206	2	news-skew		
-848	ayebi	yeba	82	2	6	797	3			
-849	mibembo	mobembo	82	1	5	109	21			
-850	bayaka	yaka	81	40	2	329	9			
-851	moyibi	moyibi	81	19	9	346	1			
-852	babeli	bela	81	5	15	149	2			
-853	babandaki	banda	81	2	4	344	12			
-854	viza	viza	80	0	7	0	12			
-855	bakima	kima	80	4	16	153	2			
-856	ezotambola	tambola	80	99	0	1	6			
-857	bafololo	fololo	80	110	0	5	4			
-858	chef	chef	80	4	8	716	0	news-skew	fr-loan	
-859	bizali	bizali	80	0	18	218	0	news-skew		
-860	mabulu	libulu	80	4	7	85	10			
-861	mbila	mbila	80	116	2	146	2			
-862	ekosalema	salema	80	2	10	114	5			
-863	baya	baya	79	56	6	117	2			
-864	suki	suki	79	1041	0	226	2	picture-skew		yes
-865	muasi	muasi	79	36	0	1756	0			
-866	bokasi	bokasi	79	0	13	180	2			
-867	lokuta	lokuta	79	2	6	743	3			
-868	basinga	singa	79	92	4	31	0			yes
-869	babuku	buku	79	99	0	52	5			
-870	sans	sans	79	3	4	1474	1		fr-loan	
-871	ezwa	zwa	79	9	10	76	4			
-872	ndimbola	ndimbola	79	0	8	212	7			
-873	esalema	salema	78	1	7	168	9			
-874	kangi	kanga	78	110	0	267	0			
-875	felix	felix	78	2	4	2228	1			
-876	matadi	matadi	78	0	30	213	0	news-skew		
-877	new	new	78	3	3	997	4		fr-loan	
-878	bileyi	bileyi	78	130	0	243	0			
-879	zanga	zanga	78	0	10	478	0	news-skew		
-880	generale	generale	78	1	11	337	0	news-skew	fr-loan	
-881	tika	tika	78	1	4	2574	1			
-882	congolais	congolais	78	1	4	2439	1			
-883	babomi	boma	78	0	11	274	1			
-884	kobenga	benga	77	9	5	287	9			
-885	kobikisa	bikisa	77	46	4	222	5			
-886	bangomba	ngomba	77	21	4	84	21			
-887	match	match	77	7	0	470	15		fr-loan	
-888	muana	mwana	77	35	0	2478	0			
-889	ki	ki	77	16	7	616	0			
-890	ena	ena	77	7	107	198	0	news-skew		
-891	saint	saint	77	2	5	511	7		fr-loan	
-892	inso	inso	76	0	11	322	0	news-skew		
-893	mosaka	mosaka	76	1449	0	238	0	picture-skew		yes
-894	kolekisa	lekisa	76	15	4	138	18			
-895	mizali	mizali	76	1	21	206	0	news-skew		
-896	udps	udps	76	0	7	801	0	news-skew		
-897	balobaka	loba	76	32	1	270	28			
-898	bingumba	engumba	76	0	6	91	11			
-899	botosi	tosa	75	0	9	320	3			
-900	kosepela	sepela	75	21	4	204	9			
-901	mei	mei	75	1	12	203	0	news-skew		
-902	epesaki	pesa	75	0	8	208	6			
-903	kotosa	tosa	75	0	9	309	3			
-904	dans	dans	75	2	4	2250	0	news-skew	fr-loan	
-905	babimisaki	bimisa	75	0	7	27	10			
-906	pole	pole	75	2	4	275	21			
-907	epi	epi	74	110	3	2	0			yes
-908	bandimi	ndima	74	2	7	368	5			
-909	azosala	sala	74	88	0	20	6			
-910	courant	courant	74	41	2	166	9		fr-loan	
-911	ali	ali	74	76	3	183	1			
-912	mosali	mosali	74	28	2	559	6			
-913	s	s	74	9	2	1030	3			
-914	nzokande	nzokande	74	1	9	504	0	news-skew		
-915	balobelaki	lobela	74	0	10	19	5			
-916	babongisa	bongisa	74	3	9	26	6			
-917	denis	denis	74	34	6	435	0			
-918	police	police	73	36	1	1009	0		fr-loan	
-919	mokumba	mokumba	73	1	8	312	4			
-920	institut	institut	73	4	9	375	1		fr-loan	
-921	alingaki	linga	73	0	9	423	1			
-922	mesa	mesa	73	1212	1	200	1	picture-skew		yes
-923	adf	adf	73	0	10	372	0	news-skew		
-924	service	service	73	6	5	828	1		fr-loan	
-925	bankombo	nkombo	73	4	10	18	4			
-926	biyano	eyano	73	1	8	301	4			
-927	toli	toli	73	13	6	311	5			
-928	ve	ve	73	0	9	488	0	news-skew		
-929	chine	chine	73	4	3	291	20		fr-loan	
-930	lokota	lokota	72	3	2	324	35			
-931	babundi	bunda	72	1	20	186	1			
-932	kama	kama	72	3	28	192	0	news-skew		
-933	contre	contre	72	2	1	1462	3		fr-loan	
-934	province	province	72	0	11	225	0	news-skew		
-935	lingi	linga	72	25	3	1210	0			
-936	ezangi	zanga	72	3	4	364	9			
-937	amemi	mema	72	97	0	202	2			
-938	balingaki	linga	71	1	7	166	7			
-939	belgique	belgique	71	3	3	703	6		fr-loan	
-940	alakisi	lakisa	71	24	3	796	1			
-941	epesami	epesami	71	0	10	180	2			
-942	teritware	teritware	71	0	63	1	2			
-943	polo	polo	71	21	5	356	4			
-944	charles	charles	71	0	8	189	5			
-945	tambola	tambola	71	170	0	220	0			
-946	mozali	mozali	71	0	11	195	0	news-skew		
-947	mbano	mbano	70	0	7	232	6			
-948	mango	mango	70	8	10	208	0			
-949	lisalisi	lisalisi	70	1	5	309	8			
-950	kilo	kilo	70	20	2	351	9			
-951	kokabola	kabola	70	2	5	291	8			
-952	peuple	peuple	70	0	7	671	0	news-skew		
-953	basepeli	sepela	70	54	6	84	0			
-954	centrale	centrale	70	1	27	189	0	news-skew	fr-loan	
-955	lobiko	lobiko	70	2	9	398	0	news-skew		
-956	vert	vert	70	93	0	79	3		fr-loan	
-957	libongo	libongo	70	32	1	141	13			
-958	kosangana	sangana	70	3	4	319	9			
-959	bakosala	sala	70	8	9	166	2			
-960	bankoto	bankoto	70	0	6	35	10			
-961	babeti	beta	69	65	3	147	2			
-962	bakozala	zala	69	1	8	223	4			
-963	kalaka	kalaka	69	0	27	189	0	news-skew		
-964	tosengeli	tosengeli	69	0	9	187	3			
-965	mbeto	mbeto	69	72	0	264	4			
-966	bonsomi	bonsomi	69	0	6	399	5			
-967	pembe	pembe	69	4513	1	187	1	picture-skew		yes
-968	kokitisa	kitisa	69	1	6	153	8			
-969	lisano	lisano	69	28	1	252	19			
-970	beta	beta	68	74	0	523	0			
-971	baboyaki	boya	68	0	9	94	4			
-972	africaine	africaine	68	5	8	445	0		fr-loan	
-973	bazangi	zanga	68	1	9	145	3			
-974	loba	loba	68	37	0	922	1			
-975	basengaki	senga	68	0	10	110	2			
-976	cote	cote	68	55	1	637	0		fr-loan	
-977	tonga	tonga	68	73	0	147	5			
-978	nsango	nsango	68	4	8	446	0			
-979	couleur	couleur	68	317	0	127	2		fr-loan	
-980	kimya	kimya	67	0	6	589	2			
-981	eee	eee	67	29	0	1977	1			
-982	justice	justice	67	1	7	600	0	news-skew	fr-loan	
-983	bokambi	bokambi	67	0	10	245	0	news-skew		
-984	parti	parti	67	9	6	316	4		fr-loan	
-985	defense	defense	67	3	10	204	0	news-skew	fr-loan	
-986	luka	luka	67	12	0	782	7			
-987	kolela	lela	67	14	3	872	1			
-988	bakendaki	bakendaki	67	0	7	152	6			
-989	tia	tia	67	53	1	639	0			
-990	babetaka	beta	67	70	1	40	5			
-991	uto	uto	67	1	80	180	0	news-skew		
-992	milio	milio	67	1	8	11	6			
-993	andre	andre	66	2	8	447	0	news-skew		
-994	ezwaki	zwa	66	0	4	124	12			
-995	aye	aye	66	15	4	762	0			
-996	esila	sila	66	16	5	252	5			
-997	omona	mona	66	95	1	189	0			
-998	ezolakisa	lakisa	66	69	0	14	7			
-999	epayi	epayi	66	30	0	2478	0			
-1000	meme	meme	66	18	3	1128	0		fr-loan	
+balanced_v2_rank	form	stem	score_per_million	waxal_count	radio_count	web_count	fleurs_count	skew	fr_loan	was_old_prompt_skew	group
+1	ya	ya	84071	48379	5368	191352	4707				
+2	na	na	83558	48660	4667	293064	4294				
+3	eza	zala	16179	21739	33	8424	740				
+4	oyo	oyo	15127	11630	391	40754	1188				
+5	ba	ba	12731	12328	333	64919	140				
+6	pe	mpe	11725	8090	823	13132	481				
+7	yango	yango	11355	10294	407	21447	555				
+8	te	te	10575	1647	1056	41300	518				
+9	ezali	zala	8457	8051	474	17186	51				
+10	moko	moko	7886	6361	299	16447	476				
+11	mpe	mpe	6256	581	364	36909	634				
+12	bango	bango	6135	2344	572	13371	265				
+13	bato	moto	6026	1849	415	11053	607				
+14	ye	ye	5942	2543	418	32795	166				
+15	kati	kati	5028	4313	279	9314	130				
+16	kasi	kasi	4701	4154	203	9118	189				
+17	wana	wana	4308	2281	220	8963	377				
+18	ete	ete	3811	67	340	12718	374				
+19	mpona	mpona	3772	658	334	421	433				
+20	biso	biso	3617	2601	241	11684	49				
+21	to	to	3322	756	197	18501	267				
+22	liboso	liboso	3270	3942	24	4579	162				
+23	bana	mwana	3249	2339	236	6069	71				
+24	mpo	mpo	3162	98	318	21507	98				
+25	esika	esika	2990	2190	119	3915	241				
+26	mingi	mingi	2875	975	128	7485	714				
+27	awa	awa	2867	7899	108	3449	9			yes	
+28	nde	nde	2768	1783	211	8977	30				
+29	mwa	mwa	2756	1910	211	3005	84				
+30	mibale	mibale	2748	2274	138	3612	129				
+31	ndako	ndako	2733	3331	100	2594	39				
+32	po	po	2730	642	295	8358	90				
+33	biloko	eloko	2676	2643	62	2883	177				
+34	mosusu	mosusu	2605	1768	70	3382	290				
+35	soki	soki	2589	1068	124	11600	210				
+36	yo	yo	2523	115	100	33764	101				
+37	likolo	likolo	2504	2952	40	4893	82				
+38	kitoko	kitoko	2427	3446	0	1323	86				
+39	de	de	2425	268	121	40733	11				fr-in-ln
+40	ndenge	ndenge	2419	1172	103	8346	220				
+41	bazali	zala	2352	906	279	4907	6				
+42	o	o	2345	98	313	11260	5	news-skew			
+43	moto	moto	2203	812	94	10735	203				
+44	ngai	ngai	2160	1158	42	25766	14				
+45	a	a	2122	797	64	35616	2				
+46	mboka	mboka	2008	662	146	6508	144				
+47	boye	boye	2005	2203	71	4675	20				
+48	mosala	mosala	1928	421	224	3035	82				
+49	nyonso	nyonso	1865	529	114	4914	199				
+50	ebele	ebele	1857	2323	28	2356	57				
+51	ntango	ntango	1835	70	152	3015	234				
+52	makasi	makasi	1832	694	103	4868	179				
+53	komona	mona	1789	2548	46	1050	48				
+54	nsima	nsima	1785	728	128	2678	148				
+55	nzela	nzela	1726	446	155	5227	102				
+56	kosala	sala	1687	283	120	5104	178				
+57	malamu	malamu	1637	389	91	4673	198				
+58	mpenza	mpenza	1624	735	112	1175	146				
+59	bongo	bongo	1578	1526	67	4204	27				
+60	se	se	1562	1341	72	4858	38				
+61	misala	mosala	1560	51	215	3419	49				
+62	mai	mayi	1543	588	124	3694	95				
+63	monene	monene	1543	1414	38	2378	108				
+64	ko	ko	1531	1274	6	15728	3				
+65	nga	nga	1521	1033	2	19404	0				
+66	makambo	likambo	1443	157	58	5586	236				
+67	neti	neti	1435	1850	6	1372	66				
+68	baza	zala	1425	1798	20	862	56				
+69	kaka	kaka	1423	428	77	6812	123				
+70	kuna	kuna	1405	740	138	1833	30				
+71	basi	mwasi	1400	1411	58	1578	45				
+72	ezalaki	zala	1392	28	83	3980	212				
+73	mwana	mwana	1373	1568	36	3504	20				
+74	baye	baye	1291	34	237	3465	0	news-skew			
+75	lokola	lokola	1279	400	94	7356	51				
+76	lisusu	lisusu	1267	213	122	5442	60				
+77	mbala	mbala	1254	65	74	2187	204				
+78	aza	zala	1221	1540	10	2598	35				
+79	tozali	zala	1215	1147	76	2114	1				
+80	etuka	tuka	1207	2	290	761	33				
+81	eloko	eloko	1204	1008	36	3176	73				
+82	ekolo	ekolo	1199	114	314	2859	24				
+83	likambo	likambo	1193	9	156	2806	54				
+84	sika	sika	1173	223	117	2745	75				
+85	e	e	1170	377	73	11215	6				
+86	mokolo	mokolo	1166	112	105	4333	91				
+87	ma	ma	1164	194	140	5438	4				
+88	azali	zala	1162	574	87	6888	4				
+89	ata	ata	1159	45	87	6436	102				
+90	mokonzi	mokonzi	1132	226	94	6209	54				
+91	ntina	ntina	1130	7	117	1730	114				
+92	la	la	1090	121	54	16305	7				fr-in-ln
+93	moke	moke	1086	726	48	1576	90				
+94	motuka	motuka	1080	1444	14	210	36				
+95	bisika	esika	1070	66	67	1558	170				
+96	nini	nini	1062	347	67	8560	25				
+97	koleka	leka	1049	117	69	2588	138				
+98	maboko	loboko	1044	822	53	3055	33				
+99	sanza	sanza	1014	13	106	2494	87				
+100	lelo	lelo	999	0	110	4770	48				
+101	bazalaki	zala	985	13	91	2403	104				
+102	sango	sango	977	112	223	2405	8				
+103	mwasi	mwasi	932	2061	18	2367	21				
+104	lisanga	lisanga	918	77	115	1070	52				
+105	misato	misato	914	436	69	1453	58				
+106	kelasi	kelasi	892	874	37	772	36				
+107	kopesa	pesa	882	76	110	2041	37				
+108	bitumba	bitumba	882	24	91	3158	62				
+109	lolenge	lolenge	871	43	88	2450	70				
+110	pene	pene	864	175	48	1842	118				
+111	nzoto	nzoto	858	445	54	3280	40				
+112	mobali	mobali	836	1538	10	2315	11				
+113	balakisi	lakisa	819	975	38	295	2			yes	
+114	engumba	engumba	814	4	115	729	39				
+115	mike	mike	809	490	14	5101	59				
+116	kozwa	zwa	806	68	80	1384	74				
+117	kala	kala	796	212	38	2369	101				
+118	eye	eye	792	22	257	2124	0	news-skew			
+119	mona	mona	783	1226	30	785	1				
+120	mabe	mabe	752	47	50	4296	72				
+121	epai	epai	746	156	97	1921	6				
+122	esengeli	esengeli	741	11	92	2690	28				
+123	ministre	ministre	733	10	107	1960	11		fr-loan		
+124	ekoki	koka	718	75	33	2660	133				
+125	wapi	wapi	712	43	100	2763	0				
+126	batu	moto	694	730	12	4103	0				
+127	mokambi	mokambi	689	4	191	1807	7				
+128	mbula	mbula	682	65	81	1370	37				
+129	koloba	loba	678	116	68	2346	35				
+130	kokende	kokende	666	67	56	1037	77				
+131	mikolo	mokolo	664	93	67	2227	38				
+132	mobimba	mobimba	659	28	52	2183	73				
+133	wa	wa	656	27	94	2482	0	news-skew			
+134	azalaki	zala	649	14	41	3870	68				
+135	bakonzi	mokonzi	648	71	72	1330	41				
+136	basali	sala	644	272	64	1397	17				
+137	alobi	loba	642	0	90	2794	3	news-skew			
+138	mabele	mabele	636	336	25	1611	64				
+139	masanga	lisanga	631	400	54	351	21				
+140	mituka	motuka	620	565	35	201	22				
+141	ezalaka	zala	617	258	11	1963	205				
+142	boyokani	boyokani	616	0	75	1214	41				
+143	mama	mama	613	539	27	2865	2				
+144	minei	minei	611	35	79	828	32				
+145	kino	kino	604	1	69	1293	46				
+146	kotala	tala	595	163	37	938	72				
+147	eleki	leka	588	25	58	1662	50				
+148	kozala	zala	584	80	27	2097	92				
+149	kolanda	landa	576	18	69	1425	33				
+150	bino	bino	574	16	32	7881	7				
+151	basusu	mosusu	574	16	81	987	19				
+152	naye	naye	560	637	1	3738	0				
+153	mibali	mobali	555	991	10	765	15				
+154	makanisi	likanisi	554	4	66	1060	39				
+155	koyeba	yeba	545	83	37	1121	69				
+156	eleko	eleko	542	217	31	538	62				
+157	maloba	liloba	541	13	55	1928	40				
+158	solo	solo	538	40	46	2665	39				
+159	libanda	libanda	531	466	21	1119	24				
+160	congo	congo	530	226	20	6090	1				
+161	yambo	yambo	529	1	71	1815	14				
+162	bwa	bwa	529	6	79	1813	0	news-skew			
+163	elongo	elongo	528	74	50	2484	26				
+164	pona	pona	527	219	8	8446	0				
+165	mayi	mayi	523	699	0	2254	0				
+166	balabala	balabala	521	1734	20	175	5			yes	
+167	mbongo	mbongo	520	55	30	3139	51				
+168	mitano	mitano	520	86	61	964	24				
+169	mayele	mayele	520	22	34	1580	71				
+170	elobi	loba	517	5	68	1865	14				
+171	du	du	517	31	31	6929	2	news-skew			fr-in-ln
+172	basoda	soda	511	92	48	630	46				
+173	zamba	zamba	504	495	17	714	23				
+174	tuku	tuku	496	10	72	465	19				
+175	misusu	mosusu	492	466	14	1571	18				
+176	mokili	mokili	487	31	3	4243	75				
+177	bo	bo	487	73	54	3061	0				
+178	mpasi	mpasi	486	52	36	888	62				
+179	loboko	loboko	484	678	0	1412	9				
+180	ndakisa	ndakisa	482	8	50	493	51				
+181	suka	suka	476	54	40	2394	32				
+182	kimia	kimia	470	4	67	962	14				
+183	ndeko	ndeko	466	521	4	2700	2				
+184	zomi	zomi	466	18	46	1232	41				
+185	pamba	pamba	462	7	39	3581	22				
+186	bakomi	koma	461	516	17	379	11				
+187	papa	papa	460	309	6	5106	2				
+188	sima	sima	459	504	2	3170	0				
+189	mutu	moto	459	493	2	3295	0				
+190	y	y	458	76	50	2897	0				
+191	eh	eh	456	207	0	11015	0				
+192	kongo	kongo	456	36	89	1184	0				
+193	nkombo	nkombo	455	125	38	1016	35				
+194	babengaka	benga	455	509	3	180	36				
+195	azo	azo	454	582	0	2277	0				
+196	lobi	loba	453	8	78	1147	8				
+197	ezala	zala	452	108	38	1416	32				
+198	masolo	lisolo	451	6	60	1763	9				
+199	makoki	likoki	451	0	59	1209	19				
+200	bakoki	koka	447	41	30	683	65				
+201	nazali	zala	442	514	10	1674	0				
+202	babengi	benga	434	330	23	236	28				
+203	alobaki	loba	432	0	24	1461	78				
+204	maye	maye	429	2	66	1270	0	news-skew			
+205	mibu	mibu	427	0	36	1178	50				
+206	tata	tata	427	308	29	1735	0				
+207	bilenge	elenge	424	307	36	450	5				
+208	molai	molai	421	415	8	137	35				
+209	mibeko	mobeko	418	27	38	1660	33				
+210	tala	tala	417	236	24	2545	7				
+211	bandako	ndako	416	212	30	165	33				
+212	bilei	bilei	415	190	21	403	48				
+213	naino	naino	414	2	50	573	31				
+214	monoko	monoko	414	494	10	1099	3				
+215	koluka	luka	411	22	46	1336	23				
+216	miso	miso	411	174	32	1799	13				
+217	jean	jean	411	4	59	1628	1	news-skew	fr-loan		
+218	foto	foto	410	1059	1	56	13				
+219	nzambe	nzambe	409	118	6	12511	14				
+220	motema	motema	406	10	17	7611	14				
+221	me	me	404	289	21	2465	0				
+222	nango	nango	404	698	4	1189	0				
+223	mobembo	mobembo	402	2	31	537	59				
+224	motango	motango	401	10	54	524	20				
+225	kobongisa	bongisa	396	75	32	1055	36				
+226	bafandi	fanda	392	416	22	107	4				
+227	president	president	391	43	25	3348	21		fr-loan		
+228	le	le	390	36	20	17530	0	news-skew			fr-in-ln
+229	batomboki	batomboki	389	0	85	747	10				
+230	rdc	rdc	387	5	39	3604	0	news-skew			
+231	kotambola	tambola	386	154	24	548	39				
+232	kotia	tia	384	122	37	678	21				
+233	bokono	bokono	382	68	50	1328	0				
+234	tomoni	mona	380	1669	15	176	0			yes	
+235	mobeko	mobeko	379	0	50	523	22				
+236	kokoma	koma	377	72	25	1300	39				
+237	basalaka	sala	375	247	8	440	47				
+238	minene	monene	373	248	8	761	42				
+239	motoba	motoba	373	46	48	612	14				
+240	kolia	lia	367	767	6	542	10				
+241	moi	moi	367	41	26	2046	30		fr-loan		fr-in-ln
+242	bakambi	kamba	367	8	83	959	3				
+243	boloko	boloko	367	4	51	893	11				
+244	poso	poso	366	69	45	300	17				
+245	kivu	kivu	365	0	70	987	1	news-skew			
+246	moindo	moindo	362	635	3	119	11				
+247	elobeli	lobela	360	1	59	105	10				
+248	kosenga	senga	359	2	48	973	13				
+249	afrika	afrika	356	28	31	1296	31				
+250	molongo	molongo	356	93	39	1039	10				
+251	bandeko	ndeko	356	313	19	881	6				
+252	etali	tala	353	25	24	1525	39				
+253	mokanda	mokanda	350	36	40	1078	16				
+254	toza	zala	349	329	22	394	3				
+255	radio	radio	344	19	51	345	9		fr-loan		
+256	ndaku	ndako	344	634	0	1071	0				
+257	bikolo	ekolo	340	15	39	1340	15				
+258	katikati	katikati	338	423	3	122	18				
+259	butu	butu	338	48	29	1180	27				
+260	pembeni	pembeni	338	1987	4	809	9	picture-skew		yes	
+261	balobi	loba	336	20	40	901	17				
+262	mbisi	mbisi	334	392	12	411	5				
+263	kokanga	kanga	332	57	23	621	41				
+264	bilanga	elanga	332	201	29	318	10				
+265	kozanga	zanga	331	0	24	466	51				
+266	banzete	nzete	329	402	0	115	24				
+267	kolakisa	lakisa	328	438	11	752	6				
+268	ngonga	ngonga	327	8	31	1060	29				
+269	eteni	eteni	323	12	35	740	25				
+270	moise	moise	320	0	18	4778	0	news-skew			
+271	bazo	bazo	318	1139	0	992	0				
+272	kombo	kombo	314	242	2	3434	0				
+273	mobu	mobu	310	3	36	755	21				
+274	kosalela	salela	308	20	17	823	63				
+275	uta	uta	308	0	58	802	4				
+276	kotanga	tanga	308	200	19	794	13				
+277	bakangi	kanga	306	369	11	266	6				
+278	banso	banso	305	0	46	1035	0	news-skew			
+279	nzete	nzete	304	1343	4	744	8				
+280	ezo	ezo	304	344	0	2113	0				
+281	kolandela	landela	304	2	36	176	27				
+282	general	general	303	3	40	1391	4		fr-loan		
+283	masasi	masasi	294	9	44	329	8				
+284	komela	mela	294	393	1	387	10				
+285	ntongo	ntongo	292	4	40	168	17				
+286	polele	polele	292	74	24	1189	17				
+287	bilamba	elamba	292	1179	6	729	7				
+288	likama	likama	291	3	27	549	33				
+289	naba	naba	289	362	1	1446	0				
+290	mosika	mosika	288	127	13	1158	25				
+291	ekomi	koma	288	66	23	2075	7				
+292	atako	atako	283	0	21	245	45				
+293	asengi	asengi	283	0	43	916	0	news-skew			
+294	mokano	mokano	282	0	36	1016	10				
+295	nord	nord	280	0	58	693	7		fr-loan		
+296	lisungi	lisungi	280	0	45	726	4				
+297	bolingo	bolingo	280	21	5	7739	11				
+298	mateya	mateya	279	10	34	535	17				
+299	bozali	zala	279	4	39	1266	0	news-skew			
+300	bamboka	mboka	278	7	22	71	43				
+301	lopango	lopango	278	871	2	417	8				
+302	makolo	likolo	277	295	5	668	12				
+303	talo	talo	277	46	25	284	28				
+304	politiki	politiki	274	19	36	667	9				
+305	ngambo	ngambo	273	120	22	1249	6				
+306	matiti	lititi	272	798	3	184	8				
+307	yako	yako	272	247	15	866	0				
+308	bapaya	mopaya	272	17	19	545	38				
+309	misolo	misolo	271	0	103	729	1	news-skew			
+310	okoki	koka	269	59	1	1301	49				
+311	m	m	267	16	11	4473	9				
+312	nanga	nanga	266	271	7	1399	0				
+313	mobulu	mobulu	266	1	36	637	10				
+314	sikoyo	sikoyo	263	161	7	459	31				
+315	bya	bya	262	7	40	742	0	news-skew			
+316	kobundisa	bundisa	261	0	38	292	10				
+317	ekeseni	kesena	261	146	1	201	46				
+318	bokonzi	bokonzi	259	3	18	1763	22				
+319	basengeli	basengeli	258	2	31	241	21				
+320	banda	banda	258	10	9	1099	56				
+321	bituka	etuka	258	0	36	246	13				
+322	bokutani	kutana	257	14	48	670	1	news-skew			
+323	esalaka	sala	257	127	2	472	43				
+324	ke	ke	254	55	30	1148	0				
+325	buku	buku	251	1231	1	642	7	picture-skew		yes	
+326	oza	zala	249	52	1	2765	25				
+327	nyama	nyama	249	417	4	643	6				
+328	sud	sud	249	3	45	617	6		fr-loan		
+329	mbeba	mbeba	248	2	34	556	9				
+330	esambiselo	esambiselo	246	0	38	54	9				
+331	motu	moto	246	563	9	419	1				
+332	bilembo	elembo	244	3	28	734	15				
+333	mosolo	mosolo	243	1	26	768	18				
+334	kiti	kiti	242	712	0	722	3				
+335	mbuma	mbuma	240	360	8	599	1				
+336	mawa	mawa	237	10	16	2637	6				
+337	beni	beni	236	0	61	645	0	news-skew			
+338	basango	sango	236	10	19	145	34				
+339	nani	nani	235	16	12	3311	2				
+340	kosalema	salema	235	10	50	355	6				
+341	societe	societe	235	14	49	617	0	news-skew	fr-loan		
+342	milulu	molulu	234	1	33	456	8				
+343	singa	singa	233	261	11	323	0				
+344	mais	mais	231	145	1	3014	0		fr-loan		
+345	bakiti	kiti	229	368	2	41	7				
+346	ebale	ebale	228	193	2	631	21				
+347	place	place	228	318	3	659	0		fr-loan		
+348	ozali	zala	226	34	11	2914	3				
+349	bokengi	bokengi	226	0	114	616	0	news-skew			
+350	sala	sala	226	164	0	2550	3				
+351	ekozala	zala	225	16	15	915	26				
+352	mikanda	mokanda	223	39	17	558	23				
+353	kosalisa	salisa	223	60	11	558	29				
+354	komi	koma	223	245	4	1153	0				
+355	nsambo	nsambo	222	4	24	216	22				
+356	kobanda	banda	222	11	27	655	10				
+357	komema	mema	222	41	17	506	23				
+358	bazwaki	zwa	222	3	29	211	14				
+359	penza	penza	221	249	0	1563	0				
+360	goma	goma	219	1	43	549	5				
+361	esi	esi	219	182	6	459	16				
+362	kobeta	beta	218	103	12	598	18				
+363	akoki	koka	218	22	18	1144	15				
+364	kobatela	batela	218	0	25	418	17				
+365	kondima	ndima	217	0	18	1788	10				
+366	leta	leta	217	19	30	216	8				
+367	ngo	ngo	216	247	3	1030	1				
+368	bien	bien	216	205	2	1774	0				
+369	bomoi	bomoi	216	2	6	1699	30				
+370	pete	pete	216	101	3	364	38				
+371	nanu	nanu	213	144	12	1298	0				
+372	emonani	monana	213	203	9	206	9				
+373	eyano	eyano	213	5	31	564	3				
+374	kozonga	zonga	212	4	26	267	15				
+375	nzoka	nzoka	211	1	25	1533	0	news-skew			
+376	esalisaka	salisa	210	162	0	52	32				
+377	site	site	209	0	14	1652	16		fr-loan		
+378	basalaki	sala	208	27	16	426	24				
+379	internet	internet	207	3	3	1193	39		fr-loan		
+380	liwa	liwa	207	2	14	2109	9				
+381	lingomba	lingomba	206	10	14	1678	13				
+382	poto	poto	203	123	3	2071	5				
+383	lya	lya	200	2	17	2269	0	news-skew			
+384	basala	sala	200	62	10	381	26				
+385	mwambe	mwambe	200	3	22	357	17				
+386	kokota	kota	199	37	15	517	20				
+387	bilili	elili	198	852	5	345	5				
+388	esalemaki	salema	196	0	18	362	23				
+389	makama	likama	196	0	29	137	8				
+390	mapinga	mapinga	195	53	79	325	0				
+391	balingi	linga	195	111	15	525	6				
+392	bayi	bayi	195	1	21	1675	0	news-skew			
+393	mya	mya	194	0	24	1302	0	news-skew			
+394	euti	uta	192	14	15	151	27				
+395	unis	unis	191	3	3	940	39		fr-loan		
+396	motane	motane	191	1426	0	120	6	picture-skew		yes	
+397	mpepo	mpepo	191	13	11	339	37				
+398	pasi	pasi	190	67	8	2290	0				
+399	mokama	mokama	190	0	27	23	11				
+400	biteni	eteni	189	23	14	392	23				
+401	nazo	nazo	189	759	0	589	0				
+402	mabanga	libanga	189	106	9	426	16				
+403	joseph	joseph	188	2	23	1268	0	news-skew	fr-loan		
+404	koya	koya	187	21	21	785	6				
+405	kosunga	sunga	187	7	32	488	1				
+406	libota	libota	185	26	16	775	13				
+407	apesi	pesa	185	36	16	1311	4				
+408	i	i	185	17	11	2468	0				
+409	kobimisa	bimisa	184	13	16	474	19				
+410	kotika	tika	184	5	24	575	6				
+411	mabota	libota	184	0	20	516	14				
+412	elingi	linga	183	72	15	691	7				
+413	lingala	lingala	183	16	10	2555	0				
+414	koteka	teka	182	139	8	356	11				
+415	etats	etats	182	3	1	961	38		fr-loan		
+416	kolongola	longola	181	9	18	516	15				
+417	maladi	maladi	180	51	9	263	52				
+418	ango	ango	179	243	4	476	1				
+419	kotonga	tonga	178	99	9	372	15				
+420	bazosala	sala	178	206	1	8	14				
+421	bazwi	zwa	178	40	23	167	5				
+422	et	et	177	62	6	11094	2				fr-in-ln
+423	liye	liye	177	0	38	483	0	news-skew			
+424	maponami	maponami	177	0	22	1172	0	news-skew			
+425	ebandeli	ebandeli	177	3	10	501	37				
+426	esili	sila	176	116	12	772	1				
+427	baninga	moninga	176	24	14	910	12				
+428	libwa	libwa	175	7	18	411	15				
+429	video	video	175	2	0	3555	8		fr-loan		
+430	toyebi	yeba	173	137	9	432	6				
+431	elakisi	lakisa	173	355	6	381	2				
+432	des	des	173	6	9	7184	1	news-skew	fr-loan		fr-in-ln
+433	pour	pour	173	6	9	4364	1	news-skew	fr-loan		fr-in-ln
+434	centre	centre	172	12	38	422	3		fr-loan		
+435	baboti	bota	172	4	24	321	6				
+436	matali	matali	172	2	53	466	0	news-skew			
+437	koboma	boma	172	4	16	694	14				
+438	basengi	senga	172	1	30	467	0	news-skew			
+439	mposa	mposa	171	50	10	349	20				
+440	france	france	170	34	4	1209	21				
+441	ndembo	ndembo	170	340	1	209	5				
+442	ti	ti	169	57	15	953	2				
+443	on	on	169	74	1	6600	0				
+444	mbele	mbele	169	133	14	225	0				
+445	moleki	moleki	169	0	40	460	0	news-skew			
+446	amerika	amerika	168	4	11	544	23				
+447	kosomba	somba	167	63	10	322	17				
+448	langi	langi	167	9618	1	149	5	picture-skew		yes	
+449	elongi	elongi	167	150	6	638	4				
+450	koyebisa	yebisa	167	13	27	369	4				
+451	nse	nse	166	24	9	1087	15				
+452	elenge	elenge	166	450	6	227	2			yes	
+453	mabaya	libaya	165	252	1	117	5				
+454	kofuta	futa	165	1	20	325	11				
+455	kisi	kisi	165	1287	5	394	3	picture-skew		yes	
+456	etumbu	etumbu	165	0	20	775	5				
+457	batiaka	tia	163	163	4	187	10				
+458	soda	soda	163	167	6	338	4		fr-loan		
+459	mambi	mambi	163	0	76	445	0	news-skew			
+460	likita	likita	162	12	19	537	7				
+461	likanisi	likanisi	162	0	15	350	18				
+462	babale	mobale	161	7	39	427	0	news-skew			
+463	mazali	mazali	161	0	25	453	0	news-skew			
+464	kokoba	koba	160	0	34	409	3				
+465	bala	bala	160	571	3	447	0				
+466	kompani	kompani	159	1	12	53	26				
+467	motuya	motuya	159	22	16	930	4				
+468	boyangeli	boyangeli	159	7	10	55	33				
+469	grande	grande	159	2	6	1128	21		fr-loan		
+470	mabende	libende	158	218	1	22	6				
+471	kopekisa	pekisa	158	3	24	312	4				
+472	bayeba	yeba	158	43	43	174	1				
+473	kolobela	lobela	157	17	16	432	11				
+474	molobeli	molobeli	157	0	47	325	4				
+475	democratique	democratique	156	4	17	1283	0	news-skew	fr-loan		
+476	masano	lisano	156	39	8	236	41				
+477	naza	zala	156	81	0	2112	3				
+478	zali	zala	156	187	1	822	0				
+479	tu	tu	155	7	11	1957	0	news-skew			fr-in-ln
+480	manaka	manaka	155	0	23	128	6				
+481	monganga	monganga	155	5	21	230	7				
+482	moye	moye	155	1	46	421	0	news-skew			
+483	kokima	kima	155	19	21	191	5				
+484	sudi	sudi	154	0	10	51	41				
+485	population	population	154	2	22	573	1		fr-loan		
+486	ndambo	ndambo	153	23	15	538	9				
+487	bakangaki	kanga	153	35	11	113	19				
+488	kosukisa	sukisa	153	0	53	239	4				
+489	mingimingi	mingimingi	152	22	9	43	38				
+490	les	les	151	7	8	10505	0	news-skew	fr-loan		fr-in-ln
+491	bayekoli	yekola	151	2	37	400	1				
+492	pierre	pierre	151	1	20	766	1		fr-loan		
+493	sambo	sambo	151	12	21	572	0				
+494	elobaki	loba	151	0	17	244	13				
+495	liloba	liloba	151	11	2	1776	15				
+496	maman	maman	150	63	2	3045	0		fr-loan		
+497	bobele	bela	150	4	22	525	0	news-skew			
+498	molandi	molandi	149	0	30	165	4				
+499	mitema	motema	149	3	8	2590	0	news-skew			
+500	bisaleli	esaleli	149	13	17	248	10				
+501	mondele	mondele	149	143	10	147	0				
+502	ezwami	ezwami	149	5	33	397	0	news-skew			
+503	lisolo	lisolo	149	8	2	723	29				
+504	kozongisa	zongisa	148	0	27	376	3				
+505	basalelaka	salela	148	64	5	100	32				
+506	bakati	kata	148	161	7	184	1				
+507	esali	sala	148	46	14	608	4				
+508	jose	jose	147	0	8	2544	0	news-skew			
+509	molayi	molai	147	300	0	457	0				
+510	kozela	zela	146	9	17	458	7				
+511	asalaki	sala	146	5	7	758	20				
+512	boko	boko	145	3	59	391	0	news-skew			
+513	bapesaki	pesa	145	4	13	241	17				
+514	lokolo	lokolo	144	288	5	219	3				
+515	bazwa	zwa	144	13	19	121	7				
+516	premier	premier	143	5	16	720	5		fr-loan		
+517	bapolisi	polisi	142	14	17	15	11				
+518	universite	universite	142	20	10	412	16		fr-loan		
+519	eyebisi	yebisa	142	0	24	377	1				
+520	miye	miye	142	0	22	402	0	news-skew			
+521	polisi	polisi	141	57	12	48	11				
+522	bosenga	senga	141	2	26	371	1				
+523	esengi	senga	141	1	21	415	1				
+524	moninga	moninga	141	65	5	1079	7				
+525	en	en	141	33	6	11834	3	news-skew			fr-in-ln
+526	lopitalo	lopitalo	140	2	13	249	16				
+527	liyebisi	liyebisi	140	0	19	514	3				
+528	mi	mi	139	15	18	416	3				
+529	he	he	139	139	0	1199	0				
+530	paris	paris	138	4	1	5322	6		fr-loan		
+531	kisangani	kisangani	138	1	21	437	0	news-skew			
+532	bina	bina	138	23	18	515	0				
+533	bamama	mama	137	93	14	62	0				
+534	mopanzi	mopanzi	137	327	1	172	4				
+535	kende	kende	137	139	0	934	3				
+536	kokanisa	kanisa	136	2	8	295	23				
+537	bayebi	yeba	136	6	8	418	20				
+538	ne	ne	136	51	3	3111	2				
+539	baike	baike	136	0	40	370	0	news-skew			
+540	kutu	kutu	136	16	5	1014	15				
+541	ebandaki	banda	135	1	10	597	15				
+542	liputa	liputa	135	178	0	617	0				
+543	ngomba	ngomba	135	113	4	300	9				
+544	kosangisa	sangisa	134	4	13	240	14				
+545	the	the	134	6	0	9844	6		fr-loan		
+546	kanda	kanda	134	2	15	764	4				
+547	ka	ka	134	125	5	672	0				
+548	basimba	simba	134	1	20	464	0	news-skew			
+549	elamba	elamba	134	925	0	220	4	picture-skew		yes	
+550	esalemi	salema	134	95	5	384	9				
+551	bauti	uta	133	71	13	9	5				
+552	esimbi	simba	133	157	0	769	1				
+553	etat	etat	133	6	7	1894	1		fr-loan		
+554	apesaki	pesa	133	1	14	654	7				
+555	esengo	esengo	133	22	6	1353	7				
+556	onu	onu	133	2	17	495	4				
+557	richard	richard	133	0	22	343	2		fr-loan		
+558	ndingisa	ndingisa	132	1	13	312	13				
+559	ekoma	koma	132	45	2	628	19				
+560	alingi	linga	132	65	7	873	4				
+561	rwanda	rwanda	132	10	12	1204	1				
+562	yaba	yaba	132	105	0	1498	0				
+563	babomaki	boma	131	0	15	133	12				
+564	elembo	elembo	131	87	6	466	7				
+565	union	union	131	8	13	480	9		fr-loan		
+566	batia	tia	130	116	7	90	5				
+567	biye	biye	130	0	20	394	0	news-skew			
+568	lakisa	lakisa	130	466	0	404	0				
+569	banyama	nyama	130	52	5	170	63				
+570	kofanda	fanda	129	39	6	319	33				
+571	bolamu	bolamu	129	1	14	721	5				
+572	k	k	129	4	14	981	1				
+573	ekoti	kota	129	140	3	613	0				
+574	etando	etando	129	0	90	323	3				
+575	libulu	libulu	129	31	8	298	15				
+576	bozwi	zwa	128	1	14	181	12				
+577	tozo	tozo	128	153	0	794	0				
+578	bozangi	bozangi	128	0	47	350	0	news-skew			
+579	kobima	bima	128	19	8	519	14				
+580	mangwele	mangwele	127	0	18	270	4				
+581	koto	koto	127	36	19	91	0				
+582	nayebi	yeba	126	103	5	722	1				
+583	ezomonana	monana	126	143	1	7	10				
+584	koyekola	yekola	126	55	3	220	29				
+585	lopoto	lopoto	126	505	5	44	0			yes	
+586	national	national	126	3	14	621	5		fr-loan		
+587	nguya	nguya	126	0	1	1197	19				
+588	milai	milai	126	162	0	16	8				
+589	bapesi	pesa	125	30	11	467	7				
+590	soko	soko	125	20	14	751	0				
+591	milangi	langi	125	373	0	27	4				
+592	nationale	nationale	125	7	10	1259	2		fr-loan		
+593	mbulamatari	mbulamatari	125	5	14	943	0	news-skew			
+594	kolala	lala	124	58	5	221	15				
+595	kopona	pona	124	3	16	338	5				
+596	azwaki	zwa	124	1	9	313	17				
+597	ministere	ministere	124	5	16	377	4		fr-loan		
+598	ebonga	bonga	124	15	16	544	0				
+599	mashine	mashine	123	136	5	0	4				
+600	rose	rose	123	131	0	972	0		fr-loan		
+601	nano	nano	123	109	10	35	0			yes	
+602	este	este	123	0	8	30	26		fr-loan		
+603	mposo	mposo	122	10	12	999	1				
+604	azwi	zwa	122	50	13	277	2				
+605	esalaki	sala	122	1	8	245	19				
+606	olingi	linga	122	43	3	753	13				
+607	mikano	mokano	122	0	17	353	3				
+608	molakisi	molakisi	121	105	5	213	6				
+609	koyoka	yoka	121	22	7	981	7				
+610	ou	ou	121	55	0	2859	0				
+611	sante	sante	121	15	14	582	2		fr-loan		
+612	mikakatano	mokakatano	121	10	10	235	14				
+613	epesi	pesa	120	31	12	677	1				
+614	bambula	mbula	120	8	7	198	26				
+615	manso	manso	120	0	17	545	0	news-skew			
+616	kokomisa	komisa	120	2	12	154	13				
+617	bosembo	bosembo	120	1	16	648	0	news-skew			
+618	basanza	sanza	119	0	16	53	8				
+619	elengi	elengi	119	108	0	1099	1				
+620	etikali	tikala	119	10	8	882	8				
+621	malembe	malembe	118	10	12	536	6				
+622	n	n	118	38	5	1509	1				
+623	ngayi	ngayi	118	88	0	1424	0				
+624	mafuta	mafuta	118	777	4	261	2	picture-skew		yes	
+625	lokumu	lokumu	118	2	6	836	13				
+626	zando	zando	117	128	4	321	1				
+627	kosolola	solola	117	43	7	468	9				
+628	nzambi	nzambi	117	2	29	212	3				
+629	banguna	banguna	117	0	14	323	7				
+630	ayebisaki	yebisa	117	0	20	228	3				
+631	batie	tia	117	824	2	283	3	picture-skew		yes	
+632	nkita	nkita	116	0	9	307	15				
+633	munene	munene	116	244	0	361	0				
+634	mandoki	mandoki	116	9	49	85	3				
+635	yoko	yoko	116	1	101	314	0	news-skew			
+636	ntoma	ntoma	116	0	17	444	0	news-skew			
+637	stade	stade	115	153	0	429	1		fr-loan		
+638	mombongo	mombongo	115	11	7	459	14				
+639	lombango	lombango	115	0	17	202	3				
+640	fufu	fufu	114	141	5	36	0			yes	
+641	mokuse	mokuse	114	63	3	328	13				
+642	ebimi	bima	114	14	6	1428	2				
+643	telefone	telefone	114	82	1	20	17				
+644	boongo	boongo	114	4	10	13	16				
+645	kobebisa	bebisa	114	0	13	216	9				
+646	bazalaka	zala	113	11	6	339	31				
+647	equateur	equateur	113	0	15	113	7		fr-loan		
+648	mususu	mususu	113	149	0	510	0				
+649	une	une	113	4	6	2514	0	news-skew	fr-loan		fr-in-ln
+650	atie	tia	112	158	0	378	0				
+651	mo	mo	112	27	14	384	0				
+652	transport	transport	112	55	5	138	13		fr-loan		
+653	ndeke	ndeke	112	277	1	321	1				
+654	ebandi	banda	112	29	11	345	5				
+655	porte	porte	112	129	0	748	0		fr-loan		
+656	makila	makila	112	8	6	1074	7				
+657	banzela	nzela	111	21	6	161	31				
+658	ville	ville	111	44	10	402	3		fr-loan		
+659	somo	somo	111	1	6	2507	0	news-skew			
+660	central	central	111	0	15	434	2		fr-loan		
+661	ememaka	mema	110	132	0	154	7				
+662	kabila	kabila	110	0	6	2511	0	news-skew			
+663	zingazinga	zingazinga	110	1	7	63	20				
+664	b	b	110	16	6	1303	2				
+665	michel	michel	110	2	15	534	0	news-skew			
+666	likonzi	likonzi	110	0	23	299	0	news-skew			
+667	emonisi	monisa	109	1	7	52	25				
+668	mpamba	mpamba	109	1	31	296	0	news-skew			
+669	akomaki	koma	109	2	9	574	9				
+670	biro	biro	109	26	9	29	12				
+671	david	david	109	0	7	1288	3				
+672	mabongisi	mabongisi	109	0	21	296	0	news-skew			
+673	epesaka	pesa	108	52	2	392	14				
+674	misu	misu	108	181	1	319	0				
+675	tokoki	koka	108	4	10	481	8				
+676	andimi	ndima	108	0	14	561	1				
+677	modele	modele	107	116	0	219	8		fr-loan		
+678	eko	eko	107	46	1	1629	0				
+679	etinda	tinda	106	2	17	287	0	news-skew			
+680	brazzaville	brazzaville	106	78	0	1298	0				
+681	rouge	rouge	106	132	0	587	0		fr-loan		
+682	ekomaki	koma	106	0	6	458	15				
+683	kolata	lata	106	131	1	170	4				
+684	hotel	hotel	106	40	5	272	12		fr-loan		
+685	be	be	106	14	6	1389	0				
+686	polise	polise	106	31	25	0	0				
+687	akomi	koma	105	11	5	1409	2				
+688	esala	sala	105	9	7	203	15				
+689	komata	mata	105	23	10	171	8				
+690	noki	noka	105	7	4	511	16				
+691	ayebisi	ayebisi	104	0	44	285	0	news-skew			
+692	masuwa	masuwa	104	49	1	228	51				
+693	mosantu	mosantu	104	0	2	1509	7				
+694	bazuzi	bazuzi	104	5	14	418	1				
+695	oya	oya	104	89	6	293	1				
+696	deja	deja	103	39	5	1134	0		fr-loan		
+697	balobaki	loba	103	0	6	265	25				
+698	mine	mine	103	126	4	107	0		fr-loan		
+699	kote	kote	103	96	8	7	0			yes	
+700	ozo	ozo	103	80	0	1194	0				
+701	asala	sala	103	11	8	819	4				
+702	muke	muke	102	139	1	302	0				
+703	kolinga	linga	102	6	6	1046	5				
+704	groupe	groupe	102	14	9	948	0		fr-loan		
+705	kasai	kasai	102	1	31	277	0	news-skew			
+706	bwato	bwato	102	61	11	80	0				
+707	leka	leka	102	44	9	545	0				
+708	mwinda	mwinda	102	133	0	327	2				
+709	t	t	102	14	12	417	2				
+710	bokeseni	kesena	101	50	3	292	12				
+711	babandi	banda	101	14	13	139	4				
+712	bambuma	mbuma	101	109	2	86	6				
+713	sokola	sokola	101	43	13	56	0				
+714	ekosala	sala	101	4	9	232	11				
+715	ebola	ebola	101	0	12	587	2				
+716	photo	photo	101	706	0	314	0	picture-skew	fr-loan	yes	
+717	bavandi	vanda	101	292	1	296	0				
+718	bati	bati	100	178	4	24	0			yes	
+719	kokata	kata	100	47	9	163	4				
+720	grand	grand	100	6	5	1033	6		fr-loan		
+721	batekaka	teka	100	129	0	30	6				
+722	nyoso	nyoso	99	83	0	1081	0				
+723	bakotaki	kota	99	0	15	111	3				
+724	fololo	fololo	99	279	0	129	3				
+725	mwango	mwango	98	1	26	267	0	news-skew			
+726	soso	soso	98	164	0	307	0				
+727	basani	mosani	98	97	0	127	10				
+728	matanga	matanga	98	7	7	900	4				
+729	claude	claude	98	0	15	313	0	news-skew			
+730	sa	sa	98	10	5	1824	0				
+731	bayaki	yaka	98	4	8	281	11				
+732	bakomaki	koma	98	1	7	216	14				
+733	longola	longola	98	4	5	417	14				
+734	bazala	zala	97	18	11	242	4				
+735	un	un	97	8	5	6935	0	news-skew			fr-in-ln
+736	libaku	libaku	96	0	11	302	6				
+737	u	u	96	7	11	580	1				
+738	banke	banke	96	4	12	45	7				
+739	komonana	monana	96	23	11	291	2				
+740	bobola	bobola	96	0	10	114	10				
+741	mampinga	mampinga	96	3	8	993	1				
+742	mopepe	mopepe	96	27	3	341	46				
+743	politique	politique	95	34	8	659	0		fr-loan		
+744	bapanzi	panza	95	5	10	419	5				
+745	minganga	monganga	95	3	12	197	5				
+746	kotelema	telema	95	33	5	133	12				
+747	paul	paul	95	6	11	651	0		fr-loan		
+748	kokamba	kamba	95	1	11	339	5				
+749	asali	sala	95	24	4	2004	2				
+750	nganga	nganga	95	36	10	376	0				
+751	malili	malili	95	29	2	361	24				
+752	libaya	libaya	94	161	0	33	3				
+753	bao	bao	94	81	8	15	0				
+754	batiaki	tia	94	36	7	128	8				
+755	kolongono	kolongono	94	17	9	55	9				
+756	liboko	liboko	94	119	2	19	3				
+757	pesa	pesa	94	44	1	1269	1				
+758	pena	pena	94	116	4	30	0			yes	
+759	ce	ce	93	2	5	3528	0	news-skew			fr-in-ln
+760	taxi	taxi	93	97	4	46	3		fr-loan		
+761	bobangi	banga	93	0	12	115	6				
+762	nouvelle	nouvelle	93	1	3	527	15		fr-loan		
+763	bazolakisa	lakisa	93	393	0	2	3				
+764	kobakisa	bakisa	93	2	11	353	4				
+765	tokomi	koma	93	75	6	305	0				
+766	systeme	systeme	93	0	1	2410	4		fr-loan		
+767	ndelo	ndelo	92	0	7	636	7				
+768	mongongo	mongongo	92	16	6	922	2				
+769	makomi	makomi	92	46	6	376	4				
+770	commune	commune	92	1	14	288	0	news-skew	fr-loan		
+771	decembre	decembre	92	0	5	3631	0	news-skew			
+772	etondi	tonda	92	102	1	320	3				
+773	tango	tango	92	34	3	6488	0				
+774	kobika	bika	91	3	16	235	1				
+775	elonga	longa	91	1	9	802	1				
+776	libela	libela	91	0	6	1179	1				
+777	bakendaka	bakendaka	91	23	5	22	17				
+778	nations	nations	90	0	12	433	1		fr-loan		
+779	boyebi	yeba	90	5	5	688	8				
+780	komipesa	mipesa	90	0	12	123	5				
+781	eyebani	yebana	90	3	5	265	14				
+782	bakufi	kufa	90	0	9	712	2				
+783	motuna	motuna	90	3	13	254	1				
+784	civile	civile	90	5	84	227	1	news-skew	fr-loan		
+785	katumbi	katumbi	90	0	12	487	0	news-skew			
+786	bamemaki	mema	89	1	10	115	8				
+787	bakisi	bakisa	89	79	3	96	6				
+788	koma	koma	89	56	2	968	0				
+789	bakimi	kima	89	2	33	240	0	news-skew			
+790	kobongola	bongola	89	0	5	285	17				
+791	elikia	elikia	89	0	12	324	2				
+792	emmanuel	emmanuel	89	2	9	813	0	news-skew			
+793	bangonga	ngonga	89	6	9	10	10				
+794	bazokaki	bazokaki	89	0	13	49	4				
+795	kotinda	tinda	89	1	9	373	6				
+796	mbote	mbote	89	37	7	369	3				
+797	baoyo	baoyo	89	11	3	1224	3				
+798	mbongwana	mbongwana	89	0	4	361	20				
+799	pokwa	pokwa	88	18	9	142	6				
+800	bosoto	bosoto	88	56	6	384	1				
+801	boni	bona	88	2	7	891	2				
+802	misatu	misatu	88	269	2	239	0				
+803	basili	sila	88	24	24	129	0				
+804	probleme	probleme	88	14	9	627	0		fr-loan		
+805	kosilisa	silisa	87	9	9	237	6				
+806	libala	libala	87	18	0	1291	5				
+807	bebe	bebe	87	52	1	1021	1		fr-loan		
+808	mino	mino	87	22	17	188	1				
+809	kobanga	banga	87	0	6	485	9				
+810	matoyi	litoyi	86	152	0	269	0				
+811	ekosenga	senga	86	0	9	108	9				
+812	poste	poste	86	7	3	3894	3		fr-loan		
+813	famille	famille	86	21	4	1714	0		fr-loan		
+814	ezoleka	leka	86	78	1	210	7				
+815	za	za	86	59	3	739	0				
+816	bakoma	koma	86	52	3	303	7				
+817	katanga	katanga	86	0	12	409	0	news-skew			
+818	kobuka	buka	86	9	11	109	4				
+819	sembo	sembo	85	0	10	643	0	news-skew			
+820	vraiment	vraiment	85	56	1	1000	0		fr-loan		
+821	losambo	losambo	85	13	3	718	8				
+822	banganga	monganga	85	10	11	225	2				
+823	ta	ta	85	12	6	958	0				
+824	kobomba	bomba	85	19	8	172	6				
+825	bisi	bisi	85	100	0	12	7				
+826	asengeli	asengeli	84	0	8	192	9				
+827	balingaka	linga	84	42	0	185	17				
+828	bamonaki	mona	84	0	5	176	20				
+829	mindele	mondele	84	103	0	408	1				
+830	batika	tika	84	8	16	175	2				
+831	ee	ee	84	45	0	1235	0				
+832	asengaki	asengaki	83	0	13	231	0	news-skew			
+833	botamboli	botamboli	83	0	13	230	0	news-skew			
+834	kobunda	bunda	83	11	8	168	7				
+835	namoni	mona	83	5745	0	259	0	picture-skew		yes	
+836	oye	oye	83	13	25	205	0				
+837	kokutana	kutana	83	1	9	323	5				
+838	kanga	kanga	83	87	1	468	1				
+839	moni	mona	82	2431	0	257	0	picture-skew		yes	
+840	marie	marie	82	9	4	2305	1		fr-loan		
+841	songolo	songolo	82	170	3	172	0				
+842	zala	zala	82	28	0	1202	3				
+843	john	john	82	0	6	306	10				
+844	politike	politike	82	24	19	3	0				
+845	nkoto	nkoto	82	0	7	407	7				
+846	tolingi	linga	82	3	11	326	1				
+847	angola	angola	82	2	4	10206	2	news-skew			
+848	ayebi	yeba	82	2	6	797	3				
+849	mibembo	mobembo	82	1	5	109	21				
+850	bayaka	yaka	81	40	2	329	9				
+851	moyibi	moyibi	81	19	9	346	1				
+852	babeli	bela	81	5	15	149	2				
+853	babandaki	banda	81	2	4	344	12				
+854	viza	viza	80	0	7	0	12				
+855	bakima	kima	80	4	16	153	2				
+856	ezotambola	tambola	80	99	0	1	6				
+857	bafololo	fololo	80	110	0	5	4				
+858	chef	chef	80	4	8	716	0	news-skew	fr-loan		
+859	bizali	bizali	80	0	18	218	0	news-skew			
+860	mabulu	libulu	80	4	7	85	10				
+861	mbila	mbila	80	116	2	146	2				
+862	ekosalema	salema	80	2	10	114	5				
+863	baya	baya	79	56	6	117	2				
+864	suki	suki	79	1041	0	226	2	picture-skew		yes	
+865	muasi	muasi	79	36	0	1756	0				
+866	bokasi	bokasi	79	0	13	180	2				
+867	lokuta	lokuta	79	2	6	743	3				
+868	basinga	singa	79	92	4	31	0			yes	
+869	babuku	buku	79	99	0	52	5				
+870	sans	sans	79	3	4	1474	1		fr-loan		fr-in-ln
+871	ezwa	zwa	79	9	10	76	4				
+872	ndimbola	ndimbola	79	0	8	212	7				
+873	esalema	salema	78	1	7	168	9				
+874	kangi	kanga	78	110	0	267	0				
+875	felix	felix	78	2	4	2228	1				
+876	matadi	matadi	78	0	30	213	0	news-skew			
+877	new	new	78	3	3	997	4		fr-loan		
+878	bileyi	bileyi	78	130	0	243	0				
+879	zanga	zanga	78	0	10	478	0	news-skew			
+880	generale	generale	78	1	11	337	0	news-skew	fr-loan		
+881	tika	tika	78	1	4	2574	1				
+882	congolais	congolais	78	1	4	2439	1				
+883	babomi	boma	78	0	11	274	1				
+884	kobenga	benga	77	9	5	287	9				
+885	kobikisa	bikisa	77	46	4	222	5				
+886	bangomba	ngomba	77	21	4	84	21				
+887	match	match	77	7	0	470	15		fr-loan		
+888	muana	mwana	77	35	0	2478	0				
+889	ki	ki	77	16	7	616	0				
+890	ena	ena	77	7	107	198	0	news-skew			
+891	saint	saint	77	2	5	511	7		fr-loan		
+892	inso	inso	76	0	11	322	0	news-skew			
+893	mosaka	mosaka	76	1449	0	238	0	picture-skew		yes	
+894	kolekisa	lekisa	76	15	4	138	18				
+895	mizali	mizali	76	1	21	206	0	news-skew			
+896	udps	udps	76	0	7	801	0	news-skew			
+897	balobaka	loba	76	32	1	270	28				
+898	bingumba	engumba	76	0	6	91	11				
+899	botosi	tosa	75	0	9	320	3				
+900	kosepela	sepela	75	21	4	204	9				
+901	mei	mei	75	1	12	203	0	news-skew			
+902	epesaki	pesa	75	0	8	208	6				
+903	kotosa	tosa	75	0	9	309	3				
+904	dans	dans	75	2	4	2250	0	news-skew	fr-loan		fr-in-ln
+905	babimisaki	bimisa	75	0	7	27	10				
+906	pole	pole	75	2	4	275	21				
+907	epi	epi	74	110	3	2	0			yes	
+908	bandimi	ndima	74	2	7	368	5				
+909	azosala	sala	74	88	0	20	6				
+910	courant	courant	74	41	2	166	9		fr-loan		
+911	ali	ali	74	76	3	183	1				
+912	mosali	mosali	74	28	2	559	6				
+913	s	s	74	9	2	1030	3				
+914	nzokande	nzokande	74	1	9	504	0	news-skew			
+915	balobelaki	lobela	74	0	10	19	5				
+916	babongisa	bongisa	74	3	9	26	6				
+917	denis	denis	74	34	6	435	0				
+918	police	police	73	36	1	1009	0		fr-loan		
+919	mokumba	mokumba	73	1	8	312	4				
+920	institut	institut	73	4	9	375	1		fr-loan		
+921	alingaki	linga	73	0	9	423	1				
+922	mesa	mesa	73	1212	1	200	1	picture-skew		yes	
+923	adf	adf	73	0	10	372	0	news-skew			
+924	service	service	73	6	5	828	1		fr-loan		
+925	bankombo	nkombo	73	4	10	18	4				
+926	biyano	eyano	73	1	8	301	4				
+927	toli	toli	73	13	6	311	5				
+928	ve	ve	73	0	9	488	0	news-skew			
+929	chine	chine	73	4	3	291	20		fr-loan		
+930	lokota	lokota	72	3	2	324	35				
+931	babundi	bunda	72	1	20	186	1				
+932	kama	kama	72	3	28	192	0	news-skew			
+933	contre	contre	72	2	1	1462	3		fr-loan		fr-in-ln
+934	province	province	72	0	11	225	0	news-skew			
+935	lingi	linga	72	25	3	1210	0				
+936	ezangi	zanga	72	3	4	364	9				
+937	amemi	mema	72	97	0	202	2				
+938	balingaki	linga	71	1	7	166	7				
+939	belgique	belgique	71	3	3	703	6		fr-loan		
+940	alakisi	lakisa	71	24	3	796	1				
+941	epesami	epesami	71	0	10	180	2				
+942	teritware	teritware	71	0	63	1	2				
+943	polo	polo	71	21	5	356	4				
+944	charles	charles	71	0	8	189	5				
+945	tambola	tambola	71	170	0	220	0				
+946	mozali	mozali	71	0	11	195	0	news-skew			
+947	mbano	mbano	70	0	7	232	6				
+948	mango	mango	70	8	10	208	0				
+949	lisalisi	lisalisi	70	1	5	309	8				
+950	kilo	kilo	70	20	2	351	9				
+951	kokabola	kabola	70	2	5	291	8				
+952	peuple	peuple	70	0	7	671	0	news-skew			
+953	basepeli	sepela	70	54	6	84	0				
+954	centrale	centrale	70	1	27	189	0	news-skew	fr-loan		
+955	lobiko	lobiko	70	2	9	398	0	news-skew			
+956	vert	vert	70	93	0	79	3		fr-loan		
+957	libongo	libongo	70	32	1	141	13				
+958	kosangana	sangana	70	3	4	319	9				
+959	bakosala	sala	70	8	9	166	2				
+960	bankoto	bankoto	70	0	6	35	10				
+961	babeti	beta	69	65	3	147	2				
+962	bakozala	zala	69	1	8	223	4				
+963	kalaka	kalaka	69	0	27	189	0	news-skew			
+964	tosengeli	tosengeli	69	0	9	187	3				
+965	mbeto	mbeto	69	72	0	264	4				
+966	bonsomi	bonsomi	69	0	6	399	5				
+967	pembe	pembe	69	4513	1	187	1	picture-skew		yes	
+968	kokitisa	kitisa	69	1	6	153	8				
+969	lisano	lisano	69	28	1	252	19				
+970	beta	beta	68	74	0	523	0				
+971	baboyaki	boya	68	0	9	94	4				
+972	africaine	africaine	68	5	8	445	0		fr-loan		
+973	bazangi	zanga	68	1	9	145	3				
+974	loba	loba	68	37	0	922	1				
+975	basengaki	senga	68	0	10	110	2				
+976	cote	cote	68	55	1	637	0		fr-loan		
+977	tonga	tonga	68	73	0	147	5				
+978	nsango	nsango	68	4	8	446	0				
+979	couleur	couleur	68	317	0	127	2		fr-loan		
+980	kimya	kimya	67	0	6	589	2				
+981	eee	eee	67	29	0	1977	1				
+982	justice	justice	67	1	7	600	0	news-skew	fr-loan		
+983	bokambi	bokambi	67	0	10	245	0	news-skew			
+984	parti	parti	67	9	6	316	4		fr-loan		
+985	defense	defense	67	3	10	204	0	news-skew	fr-loan		
+986	luka	luka	67	12	0	782	7				
+987	kolela	lela	67	14	3	872	1				
+988	bakendaki	bakendaki	67	0	7	152	6				
+989	tia	tia	67	53	1	639	0				
+990	babetaka	beta	67	70	1	40	5				
+991	uto	uto	67	1	80	180	0	news-skew			
+992	milio	milio	67	1	8	11	6				
+993	andre	andre	66	2	8	447	0	news-skew			
+994	ezwaki	zwa	66	0	4	124	12				
+995	aye	aye	66	15	4	762	0				
+996	esila	sila	66	16	5	252	5				
+997	omona	mona	66	95	1	189	0				
+998	ezolakisa	lakisa	66	69	0	14	7				
+999	epayi	epayi	66	30	0	2478	0				
+1000	meme	meme	66	18	3	1128	0		fr-loan		

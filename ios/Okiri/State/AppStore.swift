@@ -266,6 +266,18 @@ final class AppStore {
     /// `FoundationLemmaBands.json` for the current language, read on first use.
     @ObservationIgnored fileprivate var foundationLemmaBandsCache: FoundationLemmaBands? = nil
 
+    // MARK: - FE-22 Follows stored state (edit only inside this block)
+    /// Every language's follow list and its account sync, built on first use (`follows`,
+    /// FE-22 block below). The store itself is observable; this handle is not.
+    @ObservationIgnored fileprivate var followStoreHandle: FollowStore? = nil
+
+    // MARK: - FE-18 Vocabulary in level-up stored state (edit only inside this block)
+    /// Per language, the highest displayed level the vocabulary part has let through (nil = not
+    /// read yet). Bands below it always hold, so a word that regresses never lowers the level.
+    @ObservationIgnored fileprivate var vocabularyLevelHoldsStore: LanguageKeyed<CEFRLevel>? = nil
+    /// Tests and the simulation switch the vocabulary part on or off; nil = `Tuning.levelUpVocabularyEnabled`.
+    @ObservationIgnored var levelUpVocabularyOverride: Bool? = nil
+
     // MARK: - Speaking engine stored state (wave 2, SE-6; edit only inside this block)
     /// Every language's speaking-evidence ledger (`SpeakEvidenceLedger`), loaded on first
     /// use (nil = not read yet). Device-only, written through on each booking.
@@ -2372,6 +2384,7 @@ final class AppStore {
         otherLanguageFeedTastes = LanguageKeyed()
         resetVocabularyModels()   // FE-6: a learner's words go with their record
         resetSpeakEvidenceLedgers()   // wave 2 speaking: the speaking ledger goes with the record
+        resetFollows()   // FE-22: the follow list goes with the record (the account keeps its copy)
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]
@@ -4133,13 +4146,18 @@ extension AppStore {
     /// `learnerLevel` / θ.
     var certifiedLevel: CEFRLevel {
         LevelProgress.certifiedLevel(floor: levelFloor, authoredByBand: authoredConceptsByBand,
-                                     mastered: provenConceptIds)
+                                     mastered: provenConceptIds,
+                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })   // FE-18
     }
 
-    /// Progress through the displayed level's skills (the level ring).
+    /// Progress through the displayed level's skills (the level ring), with the vocabulary
+    /// part of its level-up when that is switched on (FE-18).
     var levelProgress: BandProgress {
-        LevelProgress.progress(in: certifiedLevel, authoredByBand: authoredConceptsByBand,
-                               mastered: provenConceptIds)
+        let level = certifiedLevel
+        var progress = LevelProgress.progress(in: level, authoredByBand: authoredConceptsByBand,
+                                              mastered: provenConceptIds)
+        progress.vocabulary = vocabularyLevelStatus(for: level)
+        return progress
     }
 
     /// What a concept still needs before the rule counts it mastered (empty once it is).
@@ -4339,6 +4357,8 @@ extension AppStore {
 
     /// Book one piece of word evidence on the current language's model.
     func recordVocabulary(_ evidence: LemmaEvidence) {
+        let levelBefore = vocabularyLevelWillChange()   // FE-18
+        defer { vocabularyLevelDidChange(from: levelBefore) }
         var keyed = vocabularyModels
         let code = currentTargetLanguage.code
         var model = keyed[code] ?? VocabularyModel()
@@ -4426,6 +4446,8 @@ extension AppStore {
     /// words this device saw since its last sync. The merged model is written locally;
     /// what this device adds reaches the account with its next upload.
     func mergeAccountVocabulary(_ account: LanguageKeyed<VocabularyModel>) {
+        let levelBefore = vocabularyLevelWillChange()   // FE-18
+        defer { vocabularyLevelDidChange(from: levelBefore) }
         var keyed = vocabularyModels
         for code in account.languageCodes {
             guard let theirs = account[code] else { continue }
@@ -4450,6 +4472,7 @@ extension AppStore {
 
     /// A reset, sign-out or another learner taking over: every language's words go.
     fileprivate func resetVocabularyModels() {
+        resetVocabularyLevelHolds()   // FE-18
         vocabularyModelsStore = LanguageKeyed()
         vocabularyDirty = true
         foundationLemmaBandsCache = nil
@@ -4494,5 +4517,105 @@ extension AppStore {
     fileprivate func resetSpeakEvidenceLedgers() {
         speakEvidenceLedgersStore = LanguageKeyed()
         persistence?.removeObject(forKey: Self.speakEvidenceLedgersKey)
+    }
+}
+
+// MARK: - FE-22 Follows (edit only inside this block)
+
+extension AppStore {
+    /// Okiri's own follow lists (channels, outlets, topics), per target language, persisted
+    /// in the store's defaults domain (in memory for an in-memory store) and synced with the
+    /// account through the `follows` function while a learner is signed in. Private: never
+    /// shown to anyone, never sent to YouTube.
+    var follows: FollowStore {
+        if let handle = followStoreHandle { return handle }
+        let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil })
+        followStoreHandle = made
+        return made
+    }
+
+    /// The current target language's follow list.
+    var followList: FollowList { follows.list(language: currentTargetLanguage.code) }
+
+    /// A reset, sign-out or another learner taking over: every language's list goes from
+    /// this device (a signed-in learner's account copy comes back with the next sync).
+    fileprivate func resetFollows() {
+        followStoreHandle?.reset()
+        if followStoreHandle == nil { persistence?.removeObject(forKey: FollowStore.defaultsKey) }
+    }
+}
+
+// MARK: - FE-18 Vocabulary in level-up (edit only inside this block)
+
+extension AppStore {
+    /// Defaults key of every language's vocabulary level hold (`LanguageKeyed<CEFRLevel>`). Device-only.
+    static let vocabularyLevelHoldsKey = "ff.vocabularyLevelHold.v1"
+
+    /// Whether the vocabulary part of a level-up counts (`Tuning.levelUpVocabularyEnabled`, or the override).
+    var levelUpVocabularyEnabled: Bool { levelUpVocabularyOverride ?? Tuning.levelUpVocabularyEnabled }
+
+    /// Every language's hold, read on first use (an in-memory store starts empty).
+    fileprivate var vocabularyLevelHolds: LanguageKeyed<CEFRLevel> {
+        if let loaded = vocabularyLevelHoldsStore { return loaded }
+        var keyed = LanguageKeyed<CEFRLevel>()
+        if let data = persistence?.data(forKey: Self.vocabularyLevelHoldsKey),
+           let decoded = try? JSONDecoder().decode(LanguageKeyed<CEFRLevel>.self, from: data) {
+            keyed = decoded
+        }
+        vocabularyLevelHoldsStore = keyed
+        return keyed
+    }
+
+    /// The highest displayed level the vocabulary part has let through in the current language.
+    var vocabularyLevelHold: CEFRLevel? { vocabularyLevelHolds[currentTargetLanguage.code] }
+
+    /// The vocabulary part of a level-up at `level` (`LevelProgress.vocabularyStatus`); nil while
+    /// it is switched off. Opens on graded evidence only.
+    func vocabularyLevelStatus(for level: CEFRLevel) -> VocabularyGateStatus? {
+        guard levelUpVocabularyEnabled else { return nil }
+        return LevelProgress.vocabularyStatus(model: vocabularyModel, level: level, config: currentTargetLanguage,
+                                              prior: vocabularyPrior)
+    }
+
+    /// Whether the vocabulary part lets `level` through (`LevelProgress.vocabularyHolds`).
+    func vocabularyHoldsLevel(_ level: CEFRLevel) -> Bool {
+        guard levelUpVocabularyEnabled else { return true }
+        if let held = vocabularyLevelHold, level.order < held.order { return true }
+        return LevelProgress.vocabularyHolds(vocabularyLevelStatus(for: level), level: level, heldThrough: vocabularyLevelHold)
+    }
+
+    /// Before the words change: the displayed level now, held so no later regression lowers it.
+    fileprivate func vocabularyLevelWillChange() -> CEFRLevel? {
+        guard levelUpVocabularyEnabled else { return nil }
+        let level = certifiedLevel
+        holdVocabularyLevel(level)
+        return level
+    }
+
+    /// After the words changed: a level the vocabulary part now lets through raises the
+    /// level-up moment once (as a newly mastered concept does) and is held.
+    fileprivate func vocabularyLevelDidChange(from before: CEFRLevel?) {
+        guard let before, levelUpVocabularyEnabled else { return }
+        let after = certifiedLevel
+        holdVocabularyLevel(after)
+        if let event = LevelProgress.levelUp(from: before, to: after, at: Date()) {
+            pendingLevelUp = event
+        }
+    }
+
+    /// Raise the current language's hold to `level` (never lowers it).
+    fileprivate func holdVocabularyLevel(_ level: CEFRLevel) {
+        let code = currentTargetLanguage.code
+        var keyed = vocabularyLevelHolds
+        if let held = keyed[code], held.order >= level.order { return }
+        keyed[code] = level
+        vocabularyLevelHoldsStore = keyed
+        if let data = try? JSONEncoder().encode(keyed) { persistence?.set(data, forKey: Self.vocabularyLevelHoldsKey) }
+    }
+
+    /// A reset or another learner taking over: the holds go with the words.
+    fileprivate func resetVocabularyLevelHolds() {
+        vocabularyLevelHoldsStore = LanguageKeyed()
+        persistence?.removeObject(forKey: Self.vocabularyLevelHoldsKey)
     }
 }

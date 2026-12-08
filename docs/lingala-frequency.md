@@ -584,9 +584,21 @@ towards news. That is a deliberate hedge, not a finding that learners need news 
 **Proposed use for the core-words track** (a draft, to review with the CEFR hints):
 1. **Take ranks 1-150 of balanced v2 as the first tier.** They are mostly function words and core verbs that
    occur in several sources (*ya, na, eza/ezali, oyo, yango, te, mpe, moko, bato, kati, kasi, biso...*).
-2. **Drop French function words** (*le, du, des, les, de, pour, tu*): they are in the list because radio
-   and the web code-switch. They carry the `fr-loan` tag. Keep French content loans (*société,
-   démocratique*, names of institutions) but as a separate loan tier, as in §6.
+2. **Keep French function words as their own "French in Lingala" group, taught for recognition first**
+   (owner, 8 December 2026, night). *le, du, des, les, de, pour, tu* and their likes are in the list
+   because Kinshasa speech, radio and the web code-switch, and learners will hear them. They are not
+   dropped: they form the `fr-in-ln` group (the `group` column of `balanced_v2_top1000_forms.tsv`, and
+   `fr_in_ln_recognition.tsv`, written by `fr_in_ln.py`), which is taught for listening and reading and
+   never required in the learner's own production. They do not take core-tier production slots.
+   - **Membership:** French articles, prepositions, conjunctions and pronouns, as the scripts normalise
+     them. 17 of the top 1,000 today: *de, la, du, le, moi, et, des, pour, tu, les, en, une, un, ce, sans,
+     dans, contre*.
+   - **Left out on purpose:** forms that are also everyday Lingala words (*a, se, ma, na, te, to, ya*), whose
+     counts cannot be told apart; and the fillers *mais, donc, bon*, which the `spoken-fillers` concept
+     already teaches as correct, productive speech (§6, item 4).
+   - **Check by ear** before teaching, as for every radio form (§8.6): *la* and *et* in particular.
+   - French content loans (*société, démocratique*, names of institutions) stay a separate loan tier, as in
+     §6.
 3. **Split by the `skew` column.** About 43 of the top 500 are `news-skew` (*bokengi, misolo, bokutani,
    mambi, boyangeli, kivu...*): teach them for recognition (reading, listening to the news register), not
    production, and at B1. Five are `picture-skew`: teach only when a picture-led pack needs them.
@@ -625,3 +637,8 @@ towards news. That is a deliberate hedge, not a finding that learners need news 
 New files in `ios/tools/frequency/ln/data/`: `radio_top500_forms.tsv`, `balanced_v2_top1000_forms.tsv`,
 `radio_phrases_2gram_top200.tsv`, `radio_vs_waxal_skew.tsv`, and the extended `summary.json` (blocks
 `radio` and `radio_curves`).
+
+The "French in Lingala" group (§8.5, item 2) is recomputed from the balanced list without the raw data:
+
+    python3 -I ios/tools/frequency/ln/fr_in_ln.py            # adds the `group` column, writes fr_in_ln_recognition.tsv
+    python3 -I ios/tools/frequency/ln/fr_in_ln.py --check    # also run by test_ln_frequency.py

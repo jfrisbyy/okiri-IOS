@@ -1631,3 +1631,23 @@ as thoroughly as possible and launch-ready, not a separate long project:
   the teacher confirms; uploading the teacher's own curriculum and materials (private to them) so
   Okiri builds aligned lessons and weaves matching content into students' feeds; and a portfolio per
   student (a growth record of their work and milestones).
+
+## Decided (owner, 8 December 2026, late night): ElevenLabs everywhere, AI only, one-week builds, teacher settings
+
+- **Build every surface on ElevenLabs now, Kids and teens included.** The owner asks ElevenLabs for
+  permission through a contact; assume yes and re-check later. (Data rule that still applies whatever
+  ElevenLabs says: Okiri Kids sends ElevenLabs only our own text to voice, never a child's audio or
+  personal data, because Apple guideline 5.1.4 and COPPA bar sharing children's data with third
+  parties; children's speech is recognised on the device or on our own server.)
+- **AI only for content: no native-speaker recordings, no paid human readers or reviewers.** This
+  replaces the recorded-fox and native-recording suggestions in `docs/kid-safe-voice-stack.md` and
+  `docs/okiri-kids-spec.md`.
+- **Planning assumption from now on: every build is ready for users within about one week of heavy
+  AI work.** Engineer-week estimates in the specs are superseded.
+- **Teacher settings, not product rules:**
+  - feed cards never say a teacher boosted them;
+  - the class feed is in the first version;
+  - student posting is a teacher setting: off, with approval, or free; and which kinds (discussion
+    posts, photos, videos);
+  - teacher ↔ student messages are two-way for all ages, also a teacher setting.
+  (Safe defaults for under-13 classes stay on until a teacher changes them.)

@@ -27,7 +27,11 @@ as usual; assigned work arrives as ordinary-looking cards with a small "Class" b
 and lives in a **Class** space with the **class feed**: posts by the teacher and students,
 comments, reactions and visible "send to a classmate" shares. **No private messages.** Everything
 social is switched on, scheduled and moderated by the teacher. Parents get the same idea, lighter:
-progress, usage, time limits, a few assignments and presets, and a **family feed**.
+progress, usage, time limits, a few assignments and presets, and a **family feed**. Owner additions
+(8 Dec, night): a **live class mode** (every phone shows the teacher's synced screen: quiz games,
+polls, a shared card), **teacher-to-student messages** (never student to student), a **teacher AI
+assistant** that proposes changes and applies them only on confirmation, **uploads of the
+teacher's own curriculum**, a **portfolio** as a growth record, and **school sales readiness** (§7).
 
 **Principles.**
 1. **Steering is a bounded input, never a takeover.** Sliders and assignments change *how often*
@@ -49,8 +53,9 @@ under-13 needs the Kids classroom flavour and V12): classes and codes, roster, c
 mastery heatmap, at-risk alerts, time on task vs a minutes plan, level with ACTFL display,
 assignment builder, focus sliders with the effect chart, theme push, content block/allow lists,
 announcements, class feed v1 (teacher posts, discussion prompts, shared items, comments for 13+,
-reactions, visible sends) with moderation queue, CSV export and weekly parent email. About
-**16–18 engineer-weeks** on top of the feed engine (§6).
+reactions, visible sends) with moderation queue, vocabulary-list upload, CSV export and weekly
+parent email. About **22 engineer-weeks** on top of the feed engine (§6). Live class mode,
+teacher messages, the AI assistant, full document uploads and portfolios follow in that order.
 
 **Kids impact:** adapt. Okiri Kids classroom (K–8 under 13) reuses steering inside "Today's
 adventure", the analytics as aggregates, and a templated, pre-approved class feed only if V12 is
@@ -107,15 +112,18 @@ MVP = in the first paying-teacher release. "Later" items keep their order of val
 | T15 | **LMS gradebook export and rostering** | CSV now; Google Classroom (roster, assignment and grade sync), Canvas (LTI 1.3 with grade passback), then Clever/ClassLink | CSV MVP; integrations later (CL-9, CL-10) |
 | T16 | **Weekly parent reports** | An email per student to linked parents: minutes, assignments, two concepts proven, one to practise, the teacher's note; school can switch off | MVP (basic) |
 | T17 | **Substitute and lesson-plan mode** | A time-boxed substitute login (view, run projector, post announcements; no student detail, no settings) plus a printable "today's plan": assignment, projector set, discussion prompt | Later |
-| T18 | **Projector mode** | Show one feed card (a clip, story excerpt, word pack) full screen to the class, with captions and tap-to-gloss; a **live poll** or quick check that students answer on their phones (class code, no names on screen; results as a bar chart) | Later (first after MVP) |
+| T18 | **Live class mode** (projector mode, upgraded) | Every student's app shows the teacher's synced screen: a shared feed card, polls, timed quiz games with points and a live leaderboard on the projector (§1.6) | First after MVP |
 | T19 | **Printable worksheets** | From any item or pack: transcript at level with gaps, vocabulary list, comprehension questions (from stored checked questions only), answer key; PDF | Later |
-| T20 | **Student portfolios** | Per student: proven concepts, finished books and stories, recap highlights, the student's class posts, selected "say it" clips (13+ only, school switch); exportable at term end | Later |
+| T20 | **Student portfolio** | A growth record over time (§1.7) | Later |
 | T21 | **Moderation queue** | Held posts and comments, reports, mutes, incident export (§3.5) | MVP |
 | T22 | **Misconception radar** [I, proposed] | The class's top error concepts across quick checks, packs and talk recaps this week, with one-tap "make it a slider" or "assign a micro lesson" | Later |
 | T23 | **Conference sheet** [I] | One page per student for parent-teacher meetings: level, minutes, strengths, next steps | Later |
 | T24 | **Exit ticket** [I] | A 3-question check sent to the class at the end of a lesson; answers are graded evidence | Later (with T18) |
 | T25 | **Class word wall** [I] | Words the class proved this unit, as a printable and a projector view | Later |
 | T26 | **Engagement vs learning quadrant** [I] | Students placed by minutes and by mastery gain, to spot "busy but not learning" and "learning fast, little time" | Later |
+| T27 | **Teacher-to-student messages** | One teacher (or co-teacher) to one student or a group, logged (§3.7) | Later (v1.1) |
+| T28 | **Teacher AI assistant** | Plain-language requests become a previewed diff the teacher confirms (§1.8) | Later (v1.2) |
+| T29 | **Upload your own curriculum** | Word lists in the MVP; syllabus, readings and slides later (§1.9) | Lists MVP; documents later |
 
 ### 1.4 Definitions behind the analytics
 
@@ -154,6 +162,89 @@ MVP = in the first paying-teacher release. "Later" items keep their order of val
 Reading assignments use the Read spec's level versions (`book:<excerptId>:<level>` and chapters)
 [V read spec §2]; the student reads at their own level and the teacher sees chapter completion,
 taps per 100 words and chapter questions.
+
+### 1.6 Live class mode (owner addition; first after MVP)
+
+The teacher presses **Start live class** (web on the projector, or the phone). Every class member's
+app shows a banner and, on tap, the same synced screen: a shared feed card with captions, a poll, or
+a **quiz game** (timed questions, points, a live leaderboard on the projector).
+- **Sync:** one private Realtime channel per session (`live:<classId>:<sessionId>`; Supabase
+  Realtime: broadcast for state, presence for who joined), authorised by class membership. The
+  server is the authority: the teacher's commands go to a `live` function that writes the state
+  (step, question, open and close times in server time, sequence number) and broadcasts it. Clients
+  only render state.
+- **Late joiners and drops:** a client fetches the current snapshot, then subscribes; after a drop
+  it reconnects and refetches if its sequence number is behind. Answers made offline are sent on
+  reconnect and count only if the server received them before close plus a 1.5 s grace. If the
+  socket fails twice, the client falls back to polling every 2 s.
+- **Fair timing:** questions are sent at open, not before; options are shuffled per device. Speed
+  points use the client's monotonic time from *receiving* the question to answering, clamped by the
+  server's receive time, so a slow connection is not punished and a faked fast time gains nothing.
+  One answer per question; results revealed after close. "Accuracy only" mode drops speed points.
+- **Leaderboard:** team mode by default; individual mode (13+, teacher switch) shows the top 5
+  nicknames and each student's own rank on their phone, never a bottom rank. **Under 13:** teams
+  only, no names on the projector, picture-and-audio questions, no countdown for the 4–6 band.
+- **Content:** stored, checked items (quick checks, pack drills, story questions) or a quiz the
+  teacher built (assistant or upload) and approved. Correct answers count as recognition evidence
+  only and as in-class minutes. Sessions up to 40 students [I]; answers keep only counts and each
+  student's own score after the session.
+
+### 1.7 Student portfolio (owner addition; later)
+
+A **growth record over time**, per student and language, built automatically and curated by the
+teacher and the student (13+):
+- **Selected work:** class posts, written answers, completed projects and assignments, finished
+  books and stories, recap highlights; **speaking samples** only where allowed (13+, school switch,
+  student told; never under 13; audio kept until term end unless the school keeps it as a record);
+- **Milestones:** level-ups, ACTFL-style estimate over time, can-do statements achieved (from the
+  curriculum map's can-do lists, each linked to its evidence);
+- **Teacher comments** per item and per term; the student's own reflection (13+).
+- **Uses:** parent conferences (with the conference sheet), grading, and **Seal of Biliteracy
+  evidence** as a supporting record (never as the approved test).
+- **Who sees it:** the student, their teachers and co-teachers, school admins (logged), linked
+  parents if the school allows. **Export:** PDF and a zip at any time and at term end.
+- **Retention:** follows the school record (default: kept while enrolled + 1 year, then deleted
+  unless exported); the student can take a personal copy when they leave.
+
+### 1.8 Teacher AI assistant (owner addition; later)
+
+A chat panel in `/teacher`. The teacher writes what they want: "give group B more past tense this
+week", "make a 10-question quiz from unit 3", "who's falling behind on listening?", "assign 15
+minutes of speaking to everyone due Friday".
+- **Read questions** are answered from the analytics API with the teacher's own permissions.
+- **Changes are proposals:** the assistant calls the same functions as the UI in *dry-run* mode
+  and shows a **preview diff** ("Slider: Past tenses, Medium, group B (7 students), 8–22 Dec").
+  Nothing changes until the teacher presses **Apply**; **Undo** reverses any applied change for
+  7 days (a sent announcement or message can be retracted, not unread).
+- **Scope:** every call runs with the teacher's token, so row-level security keeps it inside their
+  classes; no action on billing, roles, deletion or other teachers' classes.
+- **Data minimised:** student names are replaced by tokens (S1, S2…) before anything reaches an AI
+  vendor and mapped back on our server; only aggregates, concept ids and states are sent; student
+  free text (posts, messages, transcripts) and under-13 data never are. The vendor is a
+  subprocessor under the school DPA (FERPA school-official terms), with **zero data retention** and
+  no training. The user is an adult teacher, so vendor age terms are met.
+- **Generated quizzes and lessons** come first from stored, checked items; anything new passes the
+  usual content checks (two independent language reviews or the judge) and the teacher's review.
+- **Audit:** every prompt, tool call, diff, apply and undo is logged; a monthly cost cap per teacher.
+
+### 1.9 Upload your own curriculum (owner addition; word lists MVP, documents later)
+
+- **What:** syllabus, vocabulary lists, readings, slides. Files: PDF, DOCX, PPTX, TXT, CSV/XLSX
+  (lists), pasted text; ≤ 25 MB a file, 1 GB per teacher [I]; scanned pages (OCR) later.
+- **Processing:** text extraction on our server → themes, vocabulary (lemmatised against the server
+  lexicon) and grammar targets → mapped to topic nodes and concept ids with a confidence each →
+  the teacher reviews the mapping → a **unit**: theme push, vocabulary focus, suggested sliders,
+  generated micro lessons, quizzes and worksheets (checked, teacher-approved), and matching feed
+  content raised by lemma coverage and topic.
+- **Rights:** the teacher warrants they may use the material; uploads stay private to that teacher
+  (or the school library if the school opts in); never shared across schools, never used for
+  training, never shown outside the class; quoted passages in worksheets only as the teacher
+  assigns; a takedown process with a designated copyright agent [I].
+- **Storage and deletion:** a private, encrypted bucket per org; the teacher deletes at any time
+  (derived lessons and mappings too, unless the teacher keeps them as their own); all deleted
+  90 days after the licence ends.
+- **Cost caps:** 30 documents a month per teacher and a generation budget per class [I]; extraction
+  of teacher materials may use an AI vendor with zero retention (no student data involved).
 
 ## 2. How steering works in the engine
 
@@ -290,7 +381,7 @@ the start to now, against a comparison line, plus the cost.
   minutes fall by more than 20% against the student's own baseline, the card warns "the focus may be
   too strong" and suggests Medium.
 - **Honest wording:** "associated with", never "caused", except in the later **fair test** option
-  (T-later): the teacher splits a group at random, one half starts the slider now and the other in
+  (TD-21): the teacher splits a group at random, one half starts the slider now and the other in
   2 weeks (a stepped start), and the card reports the causal comparison.
 - At expiry the teacher gets a summary ("Conjugation, Strong, 2 weeks: +0.18 mastery vs +0.06
   expected; 9 of 12 students improved") with buttons: extend, lower, end.
@@ -346,9 +437,9 @@ Not offered to anyone: links typed by students, files, location, live video, pol
   pack"). A teacher setting makes sends "teacher-visible only" (shelf plus the teacher's log, no feed
   line). A send carries an item and, for 13+, an optional caption that goes through the same
   moderation; under-13 sends carry a templated phrase. A student can turn off receiving sends.
-- **No private messages** between students, or between a teacher and one student. Teacher-opened
-  **task chats** (pair or group, 13+, visible to the teacher, closing with the task) stay a later
-  option (SC-4) [V pricing §0b.9].
+- **No private messages between students, ever.** Teacher-to-student messages are allowed under
+  the rules of §3.7. Teacher-opened **task chats** (pair or group, 13+, visible to the teacher,
+  closing with the task) stay a later option (SC-4) [V pricing §0b.9].
 
 ### 3.3 Teacher controls
 
@@ -370,8 +461,8 @@ Every student post, caption, comment and voice transcript passes, in order [V pr
    grooming signals. Student content never goes to a third-party AI vendor. A confident "bad"
    blocks with a kind message ("This can't be posted. Try saying it another way."); an uncertain
    result is **held for the teacher**, not posted.
-3. **Teacher queue** (web and in-app): approve, edit-and-approve is not allowed (the teacher may not
-   rewrite a student's words), remove, mute, export an incident.
+3. **Teacher queue** (web and in-app): approve, remove, mute, export an incident. The teacher
+   cannot edit a student's words, only approve or remove them.
 4. **Report and block** on every post, comment and send: two reports from different students hide
    the item until reviewed; blocking a classmate hides their posts and sends for the blocker; the
    teacher sees blocks.
@@ -406,6 +497,27 @@ Without V12, under-13 classes get no class feed: only announcements from the tea
   sticker and reaction; Dynamic Type; captions on shared clips; read-aloud of posts in the target
   language with the same audio route as glosses; templated builders usable by switch control;
   colour is never the only signal on the heatmap (patterns and labels too).
+
+### 3.7 Teacher-to-student messages (owner addition; later, v1.1)
+
+Allowed, unlike student-to-student messages, which are **never** offered.
+- **Shape:** the teacher (or a co-teacher) starts a thread with one student or a group. **13+:** two-way;
+  the student can reply but cannot start a thread (an "Ask my teacher" button during school hours is
+  a school option). **Under 13:** one-way, read aloud; the child answers only with templated replies
+  and stickers.
+- **Visibility:** every thread is visible to the class's co-teachers and to school admins (each view
+  logged); a banner tells the student "Messages with your teacher are visible to your school".
+  **Parent copy** is a school setting (off, weekly digest, or a copy of each message).
+- **Quiet hours:** teachers cannot send outside 07:00–21:00 in the student's time zone (school hours
+  only for under-13); messages wait in a queue.
+- **Attachments:** Okiri items only. Files and images: 13+ if the school allows; never for under-13
+  unless the school allows teacher images from Okiri's set.
+- **Moderation:** both directions pass the same checks; teacher messages are also scanned for
+  safeguarding signals (requests for personal contact, moving to another app, secrecy), which go
+  to the school's safeguarding lead. Report on every message. No disappearing messages; edits keep
+  their history.
+- **Retention:** per school policy, default term end + 30 days, as an education record; legal holds
+  respected; exported with the class.
 
 ## 4. Parent dashboard (okiri.app/parent and in-app)
 
@@ -487,6 +599,8 @@ the Kids app's parent-approved "Family" shelf.
 | Assign, sliders, themes | — | — | ✓ | ✓ | — | — | — | own child (§4.2) | — |
 | Class settings, ceilings, blocks | — | — | ✓ | ✓ except delete class | — | school-wide lower ceiling | district-wide lower ceiling | own child's settings | — |
 | Post to class feed | if allowed | templated, if V12 | ✓ | ✓ | announcements | read-only | — | — | — |
+| Teacher messages (§3.7) | reply if allowed | read only | send | send | — | read all (logged) | — | copy if enabled | on school request |
+| AI assistant, uploads | — | — | own classes | own classes | — | school library | — | — | — |
 | Moderate | report, block | report | ✓ | ✓ | — | escalations | — | family feed | T&S escalations |
 | Export | — | — | CSV of own classes (re-auth) | ✓ | — | school export, deletion | district export | own child's data | on school request |
 | Licences, seats, invoices | — | — | own Teacher licence | — | — | ✓ | ✓ | family billing | — |
@@ -522,6 +636,13 @@ New:
   only counts after the session).
 - `parent_digests(id, recipient, subject_ref, week, sent_at)`, `consents(subject_ref, kind: vpc|
   school_auth|teen_visibility|transcripts, version, method, at)`.
+- `live_sessions(id, class_id, state jsonb, seq, started_at, ended_at)`, `live_answers` (kept
+  only as per-student scores after the session); `teacher_threads`, `teacher_messages(id,
+  thread_id, author_ref, body_ref, sent_at, edited_history)`.
+- `uploads(id, org_id, teacher_id, file_ref, kind, status, mapping jsonb, deleted_at)`,
+  `units(id, class_id, source_upload_id, themes, lemma_ids, concept_ids)`;
+  `assistant_actions(id, teacher_id, prompt_ref, tool, diff jsonb, applied_at, undone_at)`;
+  `portfolio_items(id, student_ref, kind, ref, teacher_comment, added_by)`.
 - `family_posts` and friends mirror the class tables under a `family_id` (Kids profiles' posts in
   the Kids backend).
 
@@ -545,7 +666,11 @@ New:
 | `kids-parent` | Existing Kids parent API (aggregates, controls, assignments) [V pricing §3.6] |
 | `digest` | Weekly parent and teacher emails (no third-party tracking pixels) |
 | `school-export` / `school-delete` | FERPA export and deletion per school, class or student |
-| `projector` | Realtime channel for projector mode and live polls (counts only) |
+| `live` | Live class mode: state, commands, answers, scores (Realtime channels) |
+| `teacher-messages` | Threads, replies, queueing in quiet hours, parent copies |
+| `teacher-assistant` | Chat, dry-run tool calls, diffs, apply and undo, pseudonymisation |
+| `uploads` | Upload, extraction, mapping review, unit generation, deletion |
+| `portfolio` | Items, milestones, comments, PDF/zip export |
 
 Later: Google Classroom and Canvas (LTI 1.3 Advantage: names and roles, assignment and grade
 services), Clever/ClassLink rostering and SSO (CL-9, CL-10).
@@ -590,3 +715,143 @@ Learning events (answers, mastery changes) gain optional `assignmentId` and `ste
 | Parent deletes a Kids child or revokes consent | Kids backend profile, rollups, assignments, family posts by the child; pointer and seat in the main backend |
 | Parent deletes the family | Family, seats, family feed, digests; each adult's own Okiri stays |
 | Teacher leaves | Classes transfer to a co-teacher or admin; teacher notes go with the class |
+
+## 6. Build packages, MVP, effort, risks, owner decisions
+
+All of this is built **after launch**; the owner starts each build. Sizes as in the feed plan
+(S ≤ 2 days, M 3–5, L 6–10); weeks are one full-stack engineer [I]. Existing ids in brackets are
+absorbed, not duplicated.
+
+| Package | Contents | Size | Weeks | Depends on | MVP |
+|---|---|---|---|---|---|
+| **TD-1** Web shell, orgs, classes, roles | okiri.app shell, auth with MFA for staff, classes, codes, CSV roster, RLS, access log [WD-1, WD-2, CL-1] | L | 3 | — | ✓ |
+| **TD-2** Rollups and analytics API | Minutes by activity, concept mastery, vocabulary, level series, speaking summaries, alert rules [WD-3, CL-3] | M | 2 | TD-1, FE-3 | ✓ |
+| **TD-3** /teacher analytics screens | Classes, overview, students, student detail, heatmap, alerts, CSV export [WD-4 part, CL-4] | L | 3 | TD-2 | ✓ |
+| **TD-4** Assignments end to end | Builder, per-level variants, templates; `assigned` source; device placement, due chips, Today line; Class chip and Class space (Due, Announcements) [CL-2, FM-7 shared] | L | 2.5 | TD-1, FE-7, FE-11 | ✓ |
+| **TD-5** Steering in the engine | `SteeringPlan`, planner and composer changes, `focus` source, `steering-sync`, FE-1 class gates, theme push [SR-4 theme part] | M | 1.5 | FE-12, SR-4 | ✓ |
+| **TD-6** Sliders UI, effect cards, word-list upload | Concept groups (first language), slider screens, `steering-report`, effect card, expiry summary; CSV/pasted word lists → lemma focus (§1.9) | M | 2 | TD-5, TD-2 | ✓ |
+| **TD-7** Class feed v1 | Teacher posts, prompts, shares, 13+ text posts and comments, reactions, visible sends, teacher controls [SC-1] | M | 2 | TD-4, TD-8 | ✓ |
+| **TD-8** Moderation | Word lists, personal-data detector, own-hosted classifier, holds, queue, report/block, incidents, T&S console [SC-2, SC-3] | L | 2.5 | — | ✓ |
+| **TD-9** Privacy and accessibility pack | NDPA and exhibits, Parents' Bill of Rights, VPAT, retention and deletion jobs, school export [WD-8, SC-6, CL-7] | M | 2 + counsel | TD-1 | ✓ |
+| **TD-10** Weekly parent email, in-app teacher view | Weekly digest; My classes, queue and announce on the phone | M | 1.5 | TD-2, TD-8 | ✓ |
+| TD-11 Live class mode | §1.6: synced screen, polls, quiz games, leaderboard, late join, drops, fair timing; exit tickets | L | 2.5 | TD-3 | first after MVP |
+| TD-12 Challenges, leaderboards, badges | Teams, team minutes, opt-in boards | M | 1.5 | TD-7 | later |
+| TD-13 Auto groups, misconception radar, quadrant | Suggested groups, error-concept rollup | M | 1.5 | TD-2, TALK-8 | later |
+| TD-14 Printables, portfolio, conference sheets | PDF worksheets; the growth-record portfolio of §1.7 with export | M | 2.5 | TD-3, TD-7 | later |
+| TD-15 Substitute mode and lesson plans | Time-boxed role, printable plan | S | 0.5 | TD-1 | later |
+| TD-16 LMS | Google Classroom sync, Canvas LTI 1.3, then Clever/ClassLink [CL-9, CL-10] | L | 3–4 | TD-4 | later (after 20 paying teachers) |
+| TD-17 Parent dashboard | Family screen and /parent: P1–P7, P9 [FM-6, WD-6]; Kids parts after K4 [WD-7] | M | 2 | FM-1, FM-4 | with Family |
+| TD-18 Parent sliders and school link | P6, P10 | S | 1 | TD-5, TD-17 | later |
+| TD-19 Family feed | P8, family challenges; Kids part only if TD-D9 | M | 2 | TD-8, TD-17 | later |
+| TD-20 Kids classroom flavour | Steering in Today's adventure, aggregates to the teacher, templated feed if V12 [SR-9, SC-5] | M | 2 | Kids K4, TD-5 | with Kids |
+| TD-21 Fair test and voice notes | Stepped-start slider test; 13+ voice notes on the kid-safe stack | S | 1 | TD-6, voice stack | later |
+| TD-22 Teacher messages | §3.7: threads, replies, quiet hours, parent copies, safeguarding scan, retention | M | 1.5 | TD-8 | v1.1 |
+| TD-23 Teacher AI assistant | §1.8: chat, dry-run tools, diffs, apply/undo, pseudonymisation, audit, cost cap | L | 3 | TD-3…TD-6 | v1.2 |
+| TD-24 Curriculum uploads | §1.9: files, extraction, concept mapping review, units, generated material, takedown, deletion | L | 3 | TD-6, TD-23 tools | v1.2 |
+
+**MVP for the first paying teachers: TD-1 … TD-10, about 22 engineer-weeks** (≈ 11–12 calendar
+weeks with two engineers). Without the class feed (TD-7, TD-8 trimmed to report/block on
+announcements) it is about 18 weeks; that is decision TD-D4. Order: TD-1 → TD-2 and TD-8 in
+parallel → TD-3, TD-4 → TD-5, TD-6 → TD-7 → TD-9, TD-10 throughout. Pilots in spring 2027 need
+TD-1…TD-6 and TD-9 at least, plus the signed NDPA [V schools spec §7.2].
+
+**Pilot success measures** [I]: ≥ 70% of students active weekly; ≥ 60% of assignments on time;
+at least one slider with a *helped* verdict per class; teacher time in the moderation queue
+≤ 10 minutes a week; zero privacy incidents.
+
+### 6.1 Risks
+
+| Risk | Mitigation |
+|---|---|
+| Steering turns For you into homework and engagement drops | Bounds of §2.2, per-window caps, the cost line on the effect card, FE-1 gates, an engine kill switch `steeringEnabled` per class (FE-19) |
+| Effect verdicts are noisy in small classes | Within-student controls, "too early" threshold, intervals, "associated with" wording, the fair-test option |
+| Moderation holds too much and teachers drown | Classifier tuning per language, monthly samples, slow mode and windows, pre-approval only for the first 2 weeks by default |
+| A harmful post reaches a child | Under-13 templated only, pre-approval, report/hide on two reports, T&S escalation, no DMs, no images from students |
+| Under-13 legal and Apple Kids Category limits (V12, TD-D9) | Ship 9–12 and higher ed first; under-13 classes get announcements only until counsel and Apple agree |
+| Speaking analytics for minors depend on the kid-safe voice stack | Summaries from scripted scenarios and on-device checks first; live talk recaps only where the stack and the school allow |
+| Concept groups are curated per language and lag new languages | Start with French and Spanish; fall back to the five categories (grammar, vocabulary…) elsewhere |
+| Too many features for one teacher | MVP keeps one home screen with three actions (assign, steer, announce); the rest is one click deeper |
+| Data breach or over-broad access | RLS by class and term, MFA, access log, break-glass only, rollups only, SOC 2 plan |
+| Teacher messages misused (grooming risk) | School-visible threads, quiet hours, safeguarding scan, no disappearing messages, parent copy option |
+| The assistant changes the wrong thing or leaks data | Dry-run diffs, confirm to apply, 7-day undo, RLS-scoped tools, pseudonyms, zero-retention vendor |
+| Uploaded material infringes copyright | Teacher warranty, private use only, takedown agent, no cross-school sharing |
+| Live mode fails on school Wi-Fi | Server-authoritative state, snapshot on rejoin, polling fallback, 40-student cap |
+
+### 6.2 Owner decisions
+
+| # | Decision | Recommendation |
+|---|---|---|
+| TD-D1 | How students reach the Class space without a tab bar | A **Class chip** beside the level ring on For you, only for class members; also a row in Learn |
+| TD-D2 | Steering invisible or named | **Named in the why line** ("Your teacher's focus: …"); no other change the student notices |
+| TD-D3 | Slider shape and bounds | 4 steps (Off/Light/Medium/Strong), ≤ 2.0×, ≤ half of learning slots, ≤ 3 sliders per learner, 2-week default; concept groups curated per language |
+| TD-D4 | Class feed in the MVP | **Yes** (owner priority), with the moderation pipeline; fallback: announcements-only MVP saves ~4 weeks |
+| TD-D5 | Free-text posts and comments for 13+ at launch | Yes, moderated, pre-approval for each class's first 2 weeks |
+| TD-D6 | Teachers see per-word vocabulary lists | Yes inside the school schema (an education record); counts only in admin and parent views |
+| TD-D7 | Leaderboards | Off by default; team boards first; individual boards show the top 5 and the viewer's own row, never a bottom rank; none under 13 |
+| TD-D8 | Student images | Never for under-13; for 13+ not before a separate image-safety review |
+| TD-D9 | Kids profiles in the family feed | Templated, parent-approved posts as a narrow exception to Kids §5.10, after Apple and counsel; otherwise Kids profiles only receive shares |
+| TD-D10 | Parent sliders | Presets and concept groups, Off/Light/Medium, no Strong; after teacher sliders prove out |
+| TD-D11 | Talk transcripts for teachers | Later; assigned missions only, school opt-in, students told; never for under-13 |
+| TD-D12 | Weekly parent report from teachers | On by default for 13+ classes with a linked parent; school can turn it off; Kids classroom via the school |
+| TD-D13 | Pilot order | Higher ed and grades 9–12 first (no V12 needed); Kids classroom after V12 and Kids K4 |
+| TD-D14 | Price impact | None: everything here is inside the Teacher, School and District plans of §0b.7; live class mode, the assistant and LMS are sales arguments, not add-ons |
+| TD-D15 | Teacher messages | Two-way for 13+ (student replies, cannot start), one-way with templated replies under 13; school-visible; parent copy a school setting |
+| TD-D16 | Live class leaderboards | Teams by default; individual top 5 for 13+ only by teacher switch; never under 13 |
+| TD-D17 | AI assistant vendor | A zero-retention vendor under the school DPA, pseudonymised data only; teacher confirms every change |
+| TD-D18 | Uploads shared in a school library | Opt-in per school, never across schools |
+
+## 7. School sales readiness (owner addition)
+
+There is **no single permit** to sell to US schools. A vendor needs a set of documents, contract
+terms and controls that districts check before they let student data flow. Tags here: [S] search
+summary of the named official or vendor pages this session (re-read before signing anything);
+[V-doc] verified in an earlier Okiri doc; [I] inferred. Not legal advice; counsel confirms.
+
+| Item | What it is | Free teacher pilot | School PO | District contract |
+|---|---|---|---|---|
+| **Legal entity, bank, W-9, vendor registration** | Districts pay registered vendors; registration takes 3–6 months in some districts [V-doc pricing §0b.7] [I] | Entity only | ✓ | ✓ |
+| **Student data privacy policy and school terms** | A plain policy for school data (no ads, no sale, no profiling, no training, deletion), separate from the consumer policy | ✓ | ✓ | ✓ |
+| **SDPC National DPA (NDPA v2.x)** | The standard DPA; **Exhibit E** is a general offer so other districts can sign the same terms without renegotiating; some states attach their own addendum (e.g. a Texas addendum) [S a4l.org NDPA v2 guide and agreements] | Often asked even for pilots | ✓ | ✓ |
+| **FERPA school-official terms** | Direct control by the school, use only for its purpose, no re-disclosure, deletion at the end (in the NDPA) [V-doc schools spec §6] | ✓ | ✓ | ✓ |
+| **COPPA school authorisation** | A school may consent for under-13s only for a school-authorised education purpose, after notice to the school; no commercial use (FTC guidance; the 2025 rule adds definitions of "school" and "school-authorized education purpose") [S ftc.gov policy statement; Federal Register 2025-05904] | Under-13 only | Under-13 | Under-13 |
+| **New York, Ed Law 2-d** | Signed Parents' Bill of Rights and supplemental information per contract; a data security and privacy plan aligned with the **NIST Cybersecurity Framework** (NYSED's 2026 guide says CSF 2.0); subcontractors bound the same; data returned or destroyed at the end; click-through terms count as a "written agreement" [S nysed.gov quick reference; 8 NYCRR 121.9] | ✓ in NY | ✓ | ✓ |
+| **California** | Ed Code §49073.1 (AB 1584): required contract terms on security, use, ownership and control of pupil records, void if not cured; SOPIPA (Bus. & Prof. Code §22584): operator duties (no targeted ads, no profiles, no sale, security, deletion) [S leginfo, Justia] | ✓ in CA | ✓ | ✓ |
+| **Illinois, SOPPA** (105 ILCS 85) | Written agreement with required terms before receiving data (agreements from 1 July 2021 without them are void); deletion or transfer with a stated time period; districts publish each operator, its agreement and address; breach-notice duties (check the deadline in §85/15) [S ilga.gov, ZwillGen] | ✓ in IL | ✓ | ✓ |
+| **Connecticut** (Conn. Gen. Stat. §§10-234aa–dd) | Written contract with required provisions incl. FERPA compliance; the board must notify families within **two business days** of learning of a breach (PA 17-200), so the vendor must notify the board faster [S cga.ct.gov] | ✓ in CT | ✓ | ✓ |
+| **Texas** (Ed Code ch. 32 subch. D, HB 2087, 2017) | Operator limits on covered information (no targeted ads and similar); **TX-RAMP** cloud certification applies to state agencies and public higher education; not confirmed for school districts [S capitol.texas.gov, dir.texas.gov] | ✓ in TX | ✓ | ✓ (+ TX-RAMP for public universities) |
+| **Accessibility** | VPAT (ITI template, WCAG 2.1 AA and Section 508 editions); the ADA Title II web rule keeps WCAG 2.1 AA, with deadlines extended in April 2026 to **26 Apr 2027** (entities serving 50,000+) and **26 Apr 2028** (smaller) [S federalregister.gov 2026-07663] | Statement | VPAT | VPAT + roadmap |
+| **Security overview and questionnaires** | A 3–5 page security summary (hosting, encryption, access control, RLS, MFA, logging, backups, pen test) and ready answers for district questionnaires (and HECVAT for higher ed) [I] | Summary | ✓ | ✓ |
+| **SSO** | Google and Microsoft sign-in at launch; Clever and ClassLink rostering and SSO for districts (CL-10) [V-doc pricing §0b.8] | Google/Microsoft | ✓ | Clever/ClassLink |
+| **US data hosting** | Student data in a US region; list of subprocessors and their regions [I] | ✓ | ✓ | ✓ |
+| **Incident response plan** | Roles, timelines that beat the strictest state (Connecticut's two business days for the district), notice templates, annual test [I] | ✓ | ✓ | ✓ |
+| **Insurance** | Common district asks: general liability **$1M per occurrence / $2M aggregate**, cyber **$1–2M**, professional (E&O) **$1–2M**, the district as additional insured, a certificate of insurance [S LAUSD vendor guidelines; Sacramento City USD 2023–24 bulletin] | Usually none | ✓ | ✓ |
+| **SOC 2 Type II** | Asked by larger districts; plan it at district scale [V-doc pricing §0b.7] | — | — | Later |
+
+**Pilot vs contract.** A free teacher pilot (6 weeks, ≤ 3 classes) needs the entity, the school
+privacy policy and terms, FERPA/COPPA terms, a signed NDPA where the district asks, US hosting, an
+accessibility statement and a security summary; no insurance or W-9 in most cases. A school purchase
+order adds W-9, vendor registration, insurance certificate, VPAT and the state addendum. A district
+contract adds Clever/ClassLink, questionnaires, often an RFP or a co-op contract, and later SOC 2.
+
+**Checklist the owner can start before demos** (no build needed):
+1. Form or confirm the entity; get an EIN and a W-9 ready; a business bank account for invoices.
+2. Brief counsel on the school terms, the NDPA (with Exhibit E) and the state addenda for the first
+   target states (NY, CA, IL, CT, TX, plus MA and MN for heritage programmes) [I].
+3. Write the student data privacy policy and the subprocessor list (hosting, email, the assistant's
+   vendor, moderation runs on our own servers).
+4. Draft the NY Parents' Bill of Rights supplement and a NIST CSF 2.0-mapped security plan.
+5. Write the security summary and the incident response plan; book a first external pen test.
+6. Get quotes for general liability, cyber and E&O at the amounts above.
+7. Run an accessibility audit of the web dashboards and fill in the ITI VPAT.
+8. Register on the SDPC registry and post the signed NDPA with Exhibit E once a first district signs.
+9. Prepare the pilot agreement (not a commitment, no exclusivity, success measures of §6) [V-doc
+   pricing §0b.7].
+10. Decide SOC 2 timing (readiness tooling now, audit at the first district deal).
+
+**Sources (§7):** files.a4l.org/privacy/NDPA (NDPA v2 usage guide); sdpc.a4l.org; nysed.gov
+data-privacy-security quick references; regulations.justia.com 8 NYCRR 121.9; leginfo.ca.gov AB 1584;
+california.public.law B&P §22584; ilga.gov 105 ILCS 85/15 and 85/27; zwillgen.com SOPPA summary;
+cga.ct.gov PA 16-189 and PA 17-200; capitol.texas.gov HB 2087; dir.texas.gov TX-RAMP; ftc.gov
+education technology policy statement; federalregister.gov 2025-05904 and 2026-07663; lausd.org vendor
+insurance guidelines; scusd.edu insurance bulletin; supabase.com/docs/guides/realtime (authorization,
+limits) for §1.6.

@@ -1,0 +1,116 @@
+[
+ {
+  "file": "omni1b_zu_za.json",
+  "n": 40,
+  "letters": {
+   "c": {
+    "ref": 40,
+    "hyp": 36,
+    "recall": 0.725,
+    "top_subs": [
+     [
+      "q",
+      5
+     ],
+     [
+      "(span)",
+      3
+     ],
+     [
+      "(deleted)",
+      2
+     ]
+    ]
+   },
+   "q": {
+    "ref": 24,
+    "hyp": 29,
+    "recall": 0.917,
+    "top_subs": [
+     [
+      "c",
+      2
+     ]
+    ]
+   },
+   "x": {
+    "ref": 10,
+    "hyp": 6,
+    "recall": 0.5,
+    "top_subs": [
+     [
+      "q",
+      2
+     ],
+     [
+      "(span)",
+      2
+     ],
+     [
+      "c",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "file": "mms_zu_za.json",
+  "n": 40,
+  "letters": {
+   "c": {
+    "ref": 40,
+    "hyp": 34,
+    "recall": 0.7,
+    "top_subs": [
+     [
+      "q",
+      5
+     ],
+     [
+      "(span)",
+      4
+     ],
+     [
+      "(deleted)",
+      2
+     ]
+    ]
+   },
+   "q": {
+    "ref": 24,
+    "hyp": 30,
+    "recall": 0.875,
+    "top_subs": [
+     [
+      "x",
+      2
+     ],
+     [
+      "c",
+      1
+     ]
+    ]
+   },
+   "x": {
+    "ref": 10,
+    "hyp": 10,
+    "recall": 0.5,
+    "top_subs": [
+     [
+      "q",
+      2
+     ],
+     [
+      "(span)",
+      2
+     ],
+     [
+      "c",
+      1
+     ]
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,176 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "ff_sn",
+ "source": "google/fleurs ff_sn test",
+ "n": 40,
+ "audio_seconds": 592.4999999999999,
+ "seconds": 180.137793302536,
+ "rtf": 0.3040300308903562,
+ "max_rss_mb": 6027.0859375,
+ "rows": [
+  {
+   "sid": "1759",
+   "hyp": "be hefti dktoro be inde mala balasubremyan be duubi no15 do wali ha leddi ha gefe wawol o do borni riga be sarla je jutai ha fattude blu h ha ohio fattude je dayi mil 1 5i heri gefe sobbire fattude sinshinati gam o welnai"
+  },
+  {
+   "sid": "1931",
+   "hyp": "no ɓe waɗata kuɗe do naftira lana manga heɓa dongle man be lene man tokka diyam bo har be adungo boɗɗum bo hauti be wawan be walla ma na sai to a yehi hama be ba"
+  },
+  {
+   "sid": "1889",
+   "hyp": "kuje man waddini amin jirgi tokkata leddi be mota be kujeji yaadu ɗuɗɗum"
+  },
+  {
+   "sid": "1836",
+   "hyp": "himbe arti andi hala kattini dum dum ɓuri sananke bana kangeri chardi be jamdi boderi daga kare kiddum gam pat be do heɓa ha leddi lesdinkejum bo wala bo ne wasugo be kare wasarde je nane"
+  },
+  {
+   "sid": "1913",
+   "hyp": "ubba suldu yottai je rawa du bana sekugo sautu on halaji be siiki"
+  },
+  {
+   "sid": "1791",
+   "hyp": "to awana pepel ma obi didol penti hamahol man"
+  },
+  {
+   "sid": "1909",
+   "hyp": "himɓe vallata be kugal je wala tot ton ma hani wala kujeji no himɓe je woni ton non waɗata kugal man amma ɗon ko sendirta be sedɗa"
+  },
+  {
+   "sid": "1672",
+   "hyp": "hakikla ataka kare maula sosai wawan mamfudugo kare kobo wulama kare"
+  },
+  {
+   "sid": "1940",
+   "hyp": "pat kujeji dodo larta min wawata min warta min do waɗa mamaki ta himɓe je arti wadugo rayuwa daɓɓiti ansaji ha protin damuwa ha kujeji je lawol iri gotel je chims ha dosavana ha hande"
+  },
+  {
+   "sid": "1848",
+   "hyp": "kea haledi toki haburo kaziante podi mota umi bihit hapolisire mbari polisi enguda didi bihimbe feri buri kapande didi"
+  },
+  {
+   "sid": "1980",
+   "hyp": "jurumɗum no jangirde be famugo no himɓe dillata be kuje wa'ugo maɓɓe hado lawol sadi gam a wawata a wi ko mo lanyata waɗata be hanyinya"
+  },
+  {
+   "sid": "1815",
+   "hyp": "kuje bomfushon donaftira sembeman onheba wada nukiso jemari protonji dudum binutorji dudum fota"
+  },
+  {
+   "sid": "1939",
+   "hyp": "babao revolution kudadumabiti jewobe aplicants jehokata buna biholi gidi pibi ati hebi kabi tafata"
+  },
+  {
+   "sid": "1681",
+   "hyp": "nagam jontan ba goɗugo kuje fondugo kuje kam kamjum on nafturungo gam a itta kuje gotel kow ko ɓuri banni ko wawata a heɓa emugo be larugo kamjum fu do wallita tefol bincike"
+  },
+  {
+   "sid": "1743",
+   "hyp": "lorntuggo ko ɓuri duuɗugo je tecnological determinism sendi numodidi wai je development je tecnology be hore majum do tokka lawol duɗɗum ko sali al'ada ko yalugo hore himɓe do siyasa bo fasaha do mari batte do al'umma je mari jonde do je wadi socialy conditioned"
+  },
+  {
+   "sid": "1733",
+   "hyp": "je ardi der ko be sauri hosugo caanjɗɗ jetati on do lawol kesum je tokkata ko himɓe yiɗi be ho aba ko duuɓi do o timma gam atamasi bo himɓe yasi haba bal nastugo irak bo be vo'ina chaka maɓɓe be keddu maɓɓe"
+  },
+  {
+   "sid": "1956",
+   "hyp": "tuga kwambaolawal ndian hosa kareji buri hoituga la mibai bihosuga bebe a mada endumdum hadou ndiam tekuji"
+  },
+  {
+   "sid": "1817",
+   "hyp": "banin manfu pelel sengen mando hua madun lady gotel"
+  },
+  {
+   "sid": "1844",
+   "hyp": "ɓandu lewru do hauta be ka'e be leddi yasi lewru man crossd yonata ɗum"
+  },
+  {
+   "sid": "1696",
+   "hyp": "hautirde kujeji diɗi man huwidan oya be oya gam wurtunugo kanngeri je foti darna kugal boye ko tefobe ha jami are vi"
+  },
+  {
+   "sid": "1804",
+   "hyp": "babal haitan jidadali bisatugo ado lari binchike tivi sojaji singugo jode jam ji na palis un wadi nyauman haiti bi anda"
+  },
+  {
+   "sid": "1746",
+   "hyp": "ligo dufudayamdu todum hebi nange koby dhoka dofifu"
+  },
+  {
+   "sid": "1770",
+   "hyp": "do nandai be hakkilo gam duniyaru wadai bandon himɓe ko na bannin"
+  },
+  {
+   "sid": "1810",
+   "hyp": "gomna california anold schwasnige wadi juɗe ha do dokaje haɗata sorugo ko hokkugo aroje violent video fijirde dow be mari duuɓi sedda"
+  },
+  {
+   "sid": "1896",
+   "hyp": "himbe jimbata baandu ji ose busoc hidi kuja gotel bi watira fijurdeman bifere wala mon naunata to ondo fija boabi heba kobe hakilo dowali habbal badum bobe don wala bi"
+  },
+  {
+   "sid": "1879",
+   "hyp": "godo sainituma kwafeata vikuje vindugo na ura bila dama too hunde fere kisun vuti"
+  },
+  {
+   "sid": "1977",
+   "hyp": "tedinare hanjum onkodel tel tati jinandi bi wobe maube koyadhi birobe dumdum hadhatala bi iyalu"
+  },
+  {
+   "sid": "1744",
+   "hyp": "to hodere man wurtai ni rusbay nomba man ɗuɗaike nan kadi man kode man wala sembe dasugo kujeji jamde"
+  },
+  {
+   "sid": "1803",
+   "hyp": "diyam je woni do juɗe ma wawan hauta be patayasi bo on etan a nana jalede be hauta bana sudu gerade"
+  },
+  {
+   "sid": "1706",
+   "hyp": "ɓurnari wirte tawaturujum do waɗa du'a ista nyande asabe be jemma wakkati ista fuɗɗata ɓurna maɓɓe do tefa fuɗɗa bikiji be chaka jemma gam ɓe waɗa biki nyande al masihu yeditini"
+  },
+  {
+   "sid": "1944",
+   "hyp": "duwa katifere hautugo dayol ji duudi nabi babal chogo badun dujeri hadunduka mayo ewungo haho dwi mal wala bilo"
+  },
+  {
+   "sid": "2006",
+   "hyp": "kujeji bana calsion be potacion be do ha amajum hado jamdi on gonga bo jamdi on bana kangeri be chardi"
+  },
+  {
+   "sid": "1983",
+   "hyp": "ɓaleru ferdu heɓi daga latin civilis ko nufata be mere ko nandi be latin civis do nufa himɓe wuro be civitas do nufa wuro ko wuro lesdi boyake fere ɗo tabitina maunugo pellel"
+  },
+  {
+   "sid": "1847",
+   "hyp": "deputy prime minister won kansing je singapore on hufni mo bo be woldi be mako dow hala trade be terrorism je damata maɓɓe ha singapore be prime minister le sen long"
+  },
+  {
+   "sid": "1937",
+   "hyp": "amma bako fajiri be arti be fasiti hala tsari be waddi man gam soja ɓuri adadu 253i diga gefe rosia en nasti pellel man be waɗi dum je soja bilarus en be ukrain bawo be nasti gefe lettungal je wuro poland wadugo bannin man wata be filti hala jonde jam be waɗi chaka himɓe rosia be himɓe poland"
+  },
+  {
+   "sid": "1924",
+   "hyp": "fijobe fijirde boju nai hamobe rewbe do i timmongo doggugo mabɓe bo fijobe chappan e 4a e5 der t 1tel  15 woni giants lalom so'i heɓugo darde ha der nanjirde majum"
+  },
+  {
+   "sid": "1865",
+   "hyp": "yadu bilana jisent petersburg duota wakati ndervuru himbe naftira dum na saito naftiri visaba tabinemi"
+  },
+  {
+   "sid": "1941",
+   "hyp": "diulondibe dooan supta na anugo bingel mabe sari hosego"
+  },
+  {
+   "sid": "1959",
+   "hyp": "je jotta hani a jaba shawara ha be a andi kuje mai bo a lara alamaji bo a tokka majum be hakkilo bo a hakkili be ko ummata"
+  },
+  {
+   "sid": "1996",
+   "hyp": "michel guli mo australi timmini sappo e goo hadarago sgj worbe sai oldrich je linek dimmojo mako mo ches timmini ha sappo ejego hajo ɗago sg ko worbe"
+  }
+ ],
+ "note": "hypotheses only; references are not stored (FLEURS CC-BY-4.0 / WAXAL CC-BY-SA-4.0); re-fetch the deterministic sample to rescore"
+}

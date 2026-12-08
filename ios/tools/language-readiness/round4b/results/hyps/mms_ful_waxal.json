@@ -1,0 +1,176 @@
+{
+ "model": "facebook/mms-1b-all",
+ "tag": "mms",
+ "adapter": "ful",
+ "threads": 2,
+ "dataset": "ful_waxal",
+ "source": "google/WaxalNLP ful_asr test (shard 00000)",
+ "n": 40,
+ "audio_seconds": 716.3759999999999,
+ "seconds": 455.4836120605469,
+ "rtf": 0.6358164037608002,
+ "max_rss_mb": 4812.51953125,
+ "rows": [
+  {
+   "sid": "ful_24507",
+   "hyp": "sare bedon yibi nde ni vodugo do fauni de bedo wanni de windoji be dammude bedo pentiri nde penti bedo wanni nde taise a kalla penti be pentiri sare doni wadi kacshi didi"
+  },
+  {
+   "sid": "ful_13666",
+   "hyp": "shnak on poppof be sai do jodi guda didi manga manga boppo mai bo be sai wadi goldin brown be do sigi dum ha leddi kumaan holli ba sati sati seramedo goppiti goppiti ha be sigi dum babal mai ashcolo bo poppof do hunde nyamu gombedo sabe nyebbbaa"
+  },
+  {
+   "sid": "ful_26706",
+   "hyp": "yekkido jodi hado leddi koal lekki vindanamo ceflezin 500 migra lekkibo bedo modadu gam nyaundigu mallabo gam ustugo chombi nyaube on be andiri bei modugo lekki"
+  },
+  {
+   "sid": "ful_10877",
+   "hyp": "leso walugo do wa’iti da katifa hado man droji man bo di do mabbiti da hotogo ɗo hasera lennantago da labule do jirfiti da windo man do mabbiti da bongoru sudu man do penti penti boummi josef"
+  },
+  {
+   "sid": "ful_8520",
+   "hyp": "keke hunde va’ugo on be do naftira hayadu je dayai buri sembe go do wawan naftira be mai yahugo diga do kilomita gotel didi tati godo wawan naftira be majum"
+  },
+  {
+   "sid": "ful_7805",
+   "hyp": "debbo bedanta oli ha dande mako dum fauni on derobe den bode do wo’ina dande debbo masin to fauni do mari himmidinare masin robe dinga nabsurugo be"
+  },
+  {
+   "sid": "ful_72672",
+   "hyp": "ɓiddo gorko do jodi ha dow daining table o do ardini nyamdu fere-fere da kek be labi ha dow mai dapali jaretedangu da didi"
+  },
+  {
+   "sid": "ful_27310",
+   "hyp": "sudu palo be koronje be pillo do jodi do koronje mal lavuleji mai do mabbiti do fauni vodi vob lantarki hite lantarki do kunni"
+  },
+  {
+   "sid": "ful_36791",
+   "hyp": "babal on dum be tarni benanta jamde pente jamde maini baleji alama holli babal do dum babal sorgo audi fulawaji on togodo mari haji audi fulawa watanasare mu yaha babal do heban"
+  },
+  {
+   "sid": "ful_97160",
+   "hyp": "faune derkejo do fauni dilla be kosde mo da jamde be dernidugo kampani wasera mai derkejo manni bo do borni limise cudi cudira do dilla ha do leddi mbul buldi"
+  },
+  {
+   "sid": "ful_2857",
+   "hyp": "do ɗumsagarde on e wonata dum be fulfolbe dum kuje ladde on bo koma ko woni bandu maido dum do tufa on laik to habai be goddo ko wonje fere dum do fida fidugo on dum do tufa goddo nauwawa nauna goddo bo"
+  },
+  {
+   "sid": "ful_38860",
+   "hyp": "nyamdu  ɗon siji dum dow taasu himbe don nyama nyamdu gam to beo nana bede bedo naftiran nyamdu ha jabbugo hobbe"
+  },
+  {
+   "sid": "ful_50116",
+   "hyp": "p’opi danejun do fauna sare don bob hadau mai sera mai bo mahol mahol mai do mari wol pepe hadau las mai bo tiles on dammugal do mabbiti sara dammugal mai don windo do mabbiti"
+  },
+  {
+   "sid": "ful_39740",
+   "hyp": "do urdiji on be do naftira be urdi ga watugo a bandu a ura"
+  },
+  {
+   "sid": "ful_1266",
+   "hyp": "dammugal get do mabbi don kwanu balejum ha domai ha les man don gene kecce be dereje seraget man don blog mardum burde burde mahinga gefe fere maul man wadaka plesta"
+  },
+  {
+   "sid": "ful_70690",
+   "hyp": "fijobe bol hambe didi bed dogga be do haba do bol man be do borni limse jije bol sala raminga ha der filim bol mai refija bol on gam motsajiki badugo exercise bandu heba jama"
+  },
+  {
+   "sid": "ful_92485",
+   "hyp": "dammugal sare on mari get benanta dammugal peter seni alama holli sare mai banebi wala himbe hander majum wodi jamdebi wati hadu sare majum gam pettungo sare mai bauni kolo get majum dodd dd0"
+  },
+  {
+   "sid": "ful_65927",
+   "hyp": "restourans babal sorugo nyamdu nyama yara drings dainin tebol totton himbe jodata nyama hakorwal be do joda tebul bo totton sikatal nyamdu man nden bodon ti chupepa to goddo nyamidi sai wosta hunduko mako"
+  },
+  {
+   "sid": "ful_99595",
+   "hyp": "do dum silin sudu n watta dezign do pop goddin fere wadakatako nda wayaji bo ha bandu majum to sudu hurama pop do usta guldum den bo hite nangatadum amari saman do wo’ina sudu"
+  },
+  {
+   "sid": "ful_12096",
+   "hyp": "saket je lekkiji murugo e do mura on gam nyaundana gudande tu damba do dama godɗo do dan nyadi nyadi sedda edo sora dum on ha kemis ko ha asibiti to a yahi likita bindina ma’a suda"
+  },
+  {
+   "sid": "ful_70647",
+   "hyp": "bellel sorugo jaramji kala kala  sora ekzotic maltina be jaramji je gora bedo naftta be majum gam yarugo to a wadi hobbe banninasarema se a hokka be be yara"
+  },
+  {
+   "sid": "ful_85615",
+   "hyp": "don mota manga on do dari do mari tayaji ɗuɗɗum alama mota do iri mota jewo subopohol bo do nastita hawo subupohol hasra majin da himbe do dari don kolta ha konduman"
+  },
+  {
+   "sid": "ful_1532",
+   "hyp": "to be do vi'a dum alagare alagare bo be do naftira dum bo wata ha koli gam be faunirabantalo o todo holli dumbi do debbon o do wati alagare man ha koli mako o faunoribe mai"
+  },
+  {
+   "sid": "ful_96096",
+   "hyp": "korowal palo vongal holomai litpotich ɓawo mai don koronje seramai hinbbedo mo’ino cudi bema"
+  },
+  {
+   "sid": "ful_12405",
+   "hyp": "na’i hano kure durgo di dum dabbaji on di sare dembo nyami tedi todi kirsama. dido mari nafu masin ha sare dembo kusel maji do nyami den gel belgel"
+  },
+  {
+   "sid": "ful_34888",
+   "hyp": "shobel do bari ha dammugal nonde dammugal mai plu be do naftira be shobel be jiba siminti be jarandi be do naftira be maga be wasa babal nden hajottatu be sodi ga be do heba chede"
+  },
+  {
+   "sid": "ful_17245",
+   "hyp": "dobowan darata do colli on itati di nyibi sudu gotel ɗon nder sudu man goto do va’i ha do goto bo do va’i ha hore samsam do reena to oo do wurti o nasta"
+  },
+  {
+   "sid": "ful_64659",
+   "hyp": "sremahetee madimai timmitinaka r gidan sama de do mari hawa hawa no va’’irte d daleggal hakombi mare da windoji mare gilas"
+  },
+  {
+   "sid": "ful_22458",
+   "hyp": "da daldalman be leddi bendiyam bin moftata ayonde sare da sare bo hasira do mari dammugal manga be petel de do naftira be dammude do gam nassugo sare be man daldal bannin bo yake gowatawan ukeido fijaton"
+  },
+  {
+   "sid": "ful_22999",
+   "hyp": "fijobe bol koste be timmini fijode mai be hebi nasaraku be dohka be chahu daodoni odo wati jesi mako danijum long slep odo fadi pade balejum be watini mo woldi hadade mako dum be samdini mo"
+  },
+  {
+   "sid": "ful_14765",
+   "hyp": "himbe on sobirabe bedo dari be hosi hoto sobajo be sobajo mako bedo dari hasare je lamar"
+  },
+  {
+   "sid": "ful_10786",
+   "hyp": "kondoji nonde maji bokko bokko bokko bokko dodde dodde lemo en cokali nyedugo nyiri nondemaji daneji billonde nonde majum bokko bokko lemond green"
+  },
+  {
+   "sid": "ful_4367",
+   "hyp": "daldal der sare da flawaje do awi ha der sare majum flawa man don petoi petoi je woni bana gene sedda sedda ha les nden bodon judde judde je do mari ayenga be leggal tibino bokitiru do hippi hadede haeai flawaje man flawa do wo’ina sare masin do beddana sare pauni"
+  },
+  {
+   "sid": "ful_4747",
+   "hyp": "faune derkejo fere do dilla odo borniri gayel mako balejum be nanta salla mako odo yaba debbo fere do bawo mako wodo borniri ga juddum be odo vakki boro mako do suddi kele mako yer hore modi a lama goddo fere a bawo mako go forado dilla"
+  },
+  {
+   "sid": "ful_53416",
+   "hyp": "toci dum haskate jamma gam nafturgo jemma wakkatin yinta nyibbi ni toci do nafan masin a watan batirma bo a chajanga wodi toci nonde fere be do chaja on beyi te fere bo be do chaja dum benange wato sola fere bo bater be watata"
+  },
+  {
+   "sid": "ful_66024",
+   "hyp": "smoth dren ma bo chapman wobbe mbiyata don bokadin un jaram on dam be ngadiri be gs bbo sora dam ha shagoji e nanta bo supermaket aye a sodi a yara gam ittai konka nden bokadin funi ngam ittugo suno ha nder kuje jamanu"
+  },
+  {
+   "sid": "ful_24153",
+   "hyp": "ariklantar jok owrandi yamg1 kofi yrrand am   wadidin hado paranti"
+  },
+  {
+   "sid": "ful_4289",
+   "hyp": "sare do sare timminade lunatira be mare on bo ha mabbutugo shaboji fere-fere gam hokka goddo bosset wadugo felumudo den sora"
+  },
+  {
+   "sid": "ful_61667",
+   "hyp": "gunki odo dari jogi leggal ha jude mako ro hifni hifnere nafu majum do hollai alama himbe ko sali"
+  },
+  {
+   "sid": "ful_71028",
+   "hyp": "kwaliliw ido jodi guda nai hababal sorugo kwali leki man lekki pewol on toodo sodi yaran heba pewol woni bandu mako pat yambita"
+  }
+ ],
+ "note": "hypotheses only; references are not stored (FLEURS CC-BY-4.0 / WAXAL CC-BY-SA-4.0); re-fetch the deterministic sample to rescore"
+}

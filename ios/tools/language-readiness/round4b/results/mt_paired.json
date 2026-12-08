@@ -1,0 +1,224 @@
+{
+ "paired_claude_minus_nllb600": [
+  {
+   "lang": "zul_Latn",
+   "A": "hyp.claude.zul_Latn.txt",
+   "B": "hyp.nllb600.zul_Latn.txt",
+   "delta": 3.27,
+   "ci95": [
+    1.09,
+    5.72
+   ],
+   "p_A_gt_B": 0.998,
+   "hooked_letters": {
+    "A": 0,
+    "B": 0,
+    "ref": 0
+   },
+   "sample": "A"
+  },
+  {
+   "lang": "zul_Latn",
+   "A": "hyp.claude.zul_Latn.txt",
+   "B": "hyp.nllb600.zul_Latn.txt",
+   "delta": 2.94,
+   "ci95": [
+    -0.41,
+    6.77
+   ],
+   "p_A_gt_B": 0.962,
+   "hooked_letters": {
+    "A": 0,
+    "B": 0,
+    "ref": 0
+   },
+   "sample": "B"
+  },
+  {
+   "lang": "kon_Latn",
+   "A": "hyp.claude.kon_Latn.txt",
+   "B": "hyp.nllb600.kon_Latn.txt",
+   "delta": -16.15,
+   "ci95": [
+    -19.31,
+    -13.02
+   ],
+   "p_A_gt_B": 0.0,
+   "hooked_letters": {
+    "A": 0,
+    "B": 0,
+    "ref": 0
+   },
+   "sample": "A"
+  },
+  {
+   "lang": "kon_Latn",
+   "A": "hyp.claude.ktu.txt",
+   "B": "hyp.nllb600.kon_Latn.txt",
+   "delta": 2.73,
+   "ci95": [
+    0.54,
+    5.24
+   ],
+   "p_A_gt_B": 0.993,
+   "hooked_letters": {
+    "A": 0,
+    "B": 0,
+    "ref": 0
+   },
+   "sample": "B"
+  },
+  {
+   "lang": "fuv_Latn",
+   "A": "hyp.claude.fuv_Latn.txt",
+   "B": "hyp.nllb600.fuv_Latn.txt",
+   "delta": 3.49,
+   "ci95": [
+    0.8,
+    6.38
+   ],
+   "p_A_gt_B": 0.997,
+   "hooked_letters": {
+    "A": 324,
+    "B": 328,
+    "ref": 101
+   },
+   "sample": "A"
+  },
+  {
+   "lang": "fuv_Latn",
+   "A": "hyp.claude.fuv.txt",
+   "B": "hyp.nllb600.fuv_Latn.txt",
+   "delta": 4.11,
+   "ci95": [
+    1.57,
+    6.55
+   ],
+   "p_A_gt_B": 1.0,
+   "hooked_letters": {
+    "A": 306,
+    "B": 336,
+    "ref": 93
+   },
+   "sample": "B"
+  }
+ ],
+ "fula_hooks_folded": [
+  {
+   "system": "A_claude",
+   "folded_chrfpp": 21.29,
+   "ci95": [
+    19.94,
+    22.82
+   ]
+  },
+  {
+   "system": "A_nllb600",
+   "folded_chrfpp": 17.29,
+   "ci95": [
+    14.69,
+    19.94
+   ]
+  },
+  {
+   "system": "B_claude_nigerian",
+   "folded_chrfpp": 25.49,
+   "ci95": [
+    22.71,
+    28.42
+   ]
+  },
+  {
+   "system": "B_nllb600",
+   "folded_chrfpp": 20.7,
+   "ci95": [
+    17.3,
+    23.89
+   ]
+  }
+ ],
+ "sampleA_ids": [
+  764,
+  900,
+  114,
+  184,
+  556,
+  347,
+  953,
+  935,
+  223,
+  103,
+  56,
+  824,
+  507,
+  588,
+  69,
+  75,
+  549,
+  292,
+  868,
+  530,
+  518,
+  2,
+  550,
+  41,
+  189,
+  604,
+  699,
+  478,
+  39,
+  864,
+  430,
+  28,
+  881,
+  649,
+  153,
+  926,
+  572,
+  889,
+  111,
+  545
+ ],
+ "sampleB_ids": [
+  172,
+  796,
+  408,
+  708,
+  51,
+  959,
+  258,
+  300,
+  842,
+  434,
+  77,
+  716,
+  956,
+  86,
+  256,
+  551,
+  671,
+  921,
+  516,
+  91,
+  695,
+  450,
+  194,
+  273,
+  686,
+  580,
+  672,
+  340,
+  832,
+  426,
+  27,
+  76,
+  718,
+  866,
+  763,
+  999,
+  825,
+  389,
+  341,
+  949
+ ]
+}

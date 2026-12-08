@@ -1,0 +1,264 @@
+[
+ {
+  "file": "omni1b_ff_sn.json",
+  "n": 40,
+  "letters": {
+   "ɓ": {
+    "ref": 68,
+    "hyp": 41,
+    "recall": 0.25,
+    "top_subs": [
+     [
+      "b",
+      30
+     ],
+     [
+      "(span)",
+      16
+     ],
+     [
+      "(deleted)",
+      4
+     ]
+    ]
+   },
+   "ɗ": {
+    "ref": 70,
+    "hyp": 37,
+    "recall": 0.286,
+    "top_subs": [
+     [
+      "d",
+      32
+     ],
+     [
+      "(span)",
+      16
+     ],
+     [
+      "(deleted)",
+      2
+     ]
+    ]
+   },
+   "ƴ": {
+    "ref": 2,
+    "hyp": 0,
+    "recall": 0.0,
+    "top_subs": [
+     [
+      "(span)",
+      1
+     ],
+     [
+      "y",
+      1
+     ]
+    ]
+   },
+   "ŋ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   },
+   "ñ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   }
+  }
+ },
+ {
+  "file": "mms_ff_sn.json",
+  "n": 40,
+  "letters": {
+   "ɓ": {
+    "ref": 68,
+    "hyp": 7,
+    "recall": 0.059,
+    "top_subs": [
+     [
+      "b",
+      45
+     ],
+     [
+      "(span)",
+      16
+     ],
+     [
+      "(deleted)",
+      2
+     ]
+    ]
+   },
+   "ɗ": {
+    "ref": 70,
+    "hyp": 8,
+    "recall": 0.114,
+    "top_subs": [
+     [
+      "d",
+      50
+     ],
+     [
+      "(span)",
+      10
+     ],
+     [
+      "(deleted)",
+      1
+     ]
+    ]
+   },
+   "ƴ": {
+    "ref": 2,
+    "hyp": 0,
+    "recall": 0.0,
+    "top_subs": [
+     [
+      "(span)",
+      2
+     ]
+    ]
+   },
+   "ŋ": {
+    "ref": 0,
+    "hyp": 1,
+    "recall": null,
+    "top_subs": []
+   },
+   "ñ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   }
+  }
+ },
+ {
+  "file": "omni1b_ful_waxal.json",
+  "n": 40,
+  "letters": {
+   "ɓ": {
+    "ref": 127,
+    "hyp": 110,
+    "recall": 0.622,
+    "top_subs": [
+     [
+      "b",
+      24
+     ],
+     [
+      "(deleted)",
+      14
+     ],
+     [
+      "(span)",
+      10
+     ]
+    ]
+   },
+   "ɗ": {
+    "ref": 257,
+    "hyp": 244,
+    "recall": 0.782,
+    "top_subs": [
+     [
+      "d",
+      31
+     ],
+     [
+      "(span)",
+      12
+     ],
+     [
+      "(deleted)",
+      12
+     ]
+    ]
+   },
+   "ƴ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   },
+   "ŋ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   },
+   "ñ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   }
+  }
+ },
+ {
+  "file": "mms_ful_waxal.json",
+  "n": 40,
+  "letters": {
+   "ɓ": {
+    "ref": 127,
+    "hyp": 2,
+    "recall": 0.008,
+    "top_subs": [
+     [
+      "b",
+      92
+     ],
+     [
+      "(span)",
+      18
+     ],
+     [
+      "(deleted)",
+      13
+     ]
+    ]
+   },
+   "ɗ": {
+    "ref": 257,
+    "hyp": 8,
+    "recall": 0.031,
+    "top_subs": [
+     [
+      "d",
+      173
+     ],
+     [
+      "(span)",
+      52
+     ],
+     [
+      "(deleted)",
+      17
+     ]
+    ]
+   },
+   "ƴ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   },
+   "ŋ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   },
+   "ñ": {
+    "ref": 0,
+    "hyp": 0,
+    "recall": null,
+    "top_subs": []
+   }
+  }
+ }
+]

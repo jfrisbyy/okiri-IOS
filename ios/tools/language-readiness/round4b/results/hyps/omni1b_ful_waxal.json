@@ -1,0 +1,176 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "ful_waxal",
+ "source": "google/WaxalNLP ful_asr test (shard 00000)",
+ "n": 40,
+ "audio_seconds": 716.3759999999999,
+ "seconds": 211.6958463191986,
+ "rtf": 0.2955094061208062,
+ "max_rss_mb": 6027.703125,
+ "rows": [
+  {
+   "sid": "ful_24507",
+   "hyp": "saare ɓeɗo nyiɓi de ni vooɗugo ɓeɗo fawni de ɓe ɗo wanni de windooji be dammude ɓeɗo pentiri de penti ɓeɗo wanni nde tis akalla penti ɓe pentiri saare ɗo ni waɗi kasiɗiɗi"
+  },
+  {
+   "sid": "ful_13666",
+   "hyp": "snak on poppof ɓe sai ɗo jodi gudadiɗi manga manga poppof mai boɓe sai wadi goldin brown beɗo sigiɗum ha leddi kumaɗan holliba saati sati sera meɗo goppiti goppiti haɓe sigiɗum babal mai ashkulo bo poppof ɗo hune nyamugo beɗo saa ɓe nyebba"
+  },
+  {
+   "sid": "ful_26706",
+   "hyp": "lekkiido joodi hado leddi kowali lekki findaanum sef lezin five hundred milligira lekkibo bedo modadhu ngam nyawundiigu mallabu ngam usdugo chomri nyawubewone andiri beemmodugo lekkii"
+  },
+  {
+   "sid": "ful_10877",
+   "hyp": "leso walugo ɗo we'iti da katifa hado man droji ma boɗi ɗo maɓɓiti nda hotogoɗɗo hasera den nantago da laabule ɗo jirfiti da windo man ɗo maɓɓiti da bogoru sudu man ɗo penti penti boumni sose"
+  },
+  {
+   "sid": "ful_8520",
+   "hyp": "keke hunde baɓugo on ɓe ɗo naftira hayaadu je dayai buri sembe goɗɗo wawan naftira be mai yawugo diga ɗo kilomita gotel ɗiɗi tat goɗɗo wawan naftira be majum"
+  },
+  {
+   "sid": "ful_7805",
+   "hyp": "debbo be nanta oli ha daande mako ɗum fawne on ɗe rowɓe denboɗe ɗo woina dande debbo masin to fawni ɗo mari himmidinare masin robe dinga nafsurgo be"
+  },
+  {
+   "sid": "ful_72672",
+   "hyp": "iɗɗo gorko ɗo jooɗi haa dow daynin table oɗo ardini nyamdu feere feere da kek be laɓi haa dow may da paali jareteɗam gudaɗiɗi"
+  },
+  {
+   "sid": "ful_27310",
+   "hyp": "suudu paalo be koromje be pilloɗo joɗi do koromje man laabuleji may ɗo maɓɓiti ɗo fawni booɗi bob lantarki te lantarki ɗo kunni"
+  },
+  {
+   "sid": "ful_36791",
+   "hyp": "babal un ɗum ɓe tarne benenta jamɗe benta jamɗe maini ɓaleju alaamo wolli babal ɗo ɗum babal sorgo audi fulawaji on togo ɗo mari haji audi fulawawaatanasaare mu yaha babal ɗo heɓan"
+  },
+  {
+   "sid": "ful_97160",
+   "hyp": "fawne derkeejo derkeejo ɗo fawni dilla ɓe kosɗe mom daa jamɗe ɓe nder nyiɗugo kampaniwa sera man nderkeejo manni koɗo ɓorni limse cuuɗi cuuɗiwa ɗo dilla haa ɗo leddi mbulmbuldi"
+  },
+  {
+   "sid": "ful_2857",
+   "hyp": "ɗo ɗum sagarde on ey wonata ɗum be fulfulɗe ɗum kujeladde on bo kuma ko woni ɓandu mayɗo ɗum ɗo tufa onlike to haɓayi be goɗɗo ko wunde feere ɗum ɗo fiɗa fiɗugo on ɗum ɗo tufa goɗɗo na waawan nawna goɗɗo bo"
+  },
+  {
+   "sid": "ful_38860",
+   "hyp": "nyamdu ɗn siji ɗum do tasu himɓe ɗon nyama nyamdu gamtoeɗ nana beɓe eɗo nabkira nyamdu hajaɓɓugo hoɓɓe"
+  },
+  {
+   "sid": "ful_50116",
+   "hyp": "pi oopi daneejun ɗo fauna saare ɗon bob hadaw may sera may bo mahol mahol may ɗo mari wal pape hadaw les mai bo tiles on dammugal ɗo maɓɓiti sera dammugal may ɗon windo ɗo maɓɓiti"
+  },
+  {
+   "sid": "ful_39740",
+   "hyp": "do urdijiyon edo naftira be urdi gawatugo a bandu a ura"
+  },
+  {
+   "sid": "ful_1266",
+   "hyp": "dammugal get ɗo maɓɓi ɗon kwano ɓalejum hado mai ales man ɗun gene kecce be dereje sera get man ɗun blog mardum burde burde mahinga gefe fere mawl man waɗakaplesta"
+  },
+  {
+   "sid": "ful_70690",
+   "hyp": "fijoɓe bol hamɓe diɗi ɓeru dogga ɓe ɗo haɓa dur bol man ɓeɗo bordi limse jije bol sallaran minga ha nder filim bol mai ɗo fija bol on ngam motsa jiki waɗugo exercise ɓandu heɓa jam"
+  },
+  {
+   "sid": "ful_92485",
+   "hyp": "dammugal saare on mari get benanta dammugal petel sai ni alama holli sare mai banneɓi wala himɓe ha der majum wodi jamɗe ɓe wati adu saare majum gam betdungo saare mai pauni kolo get majum doɗɗa doɗɗa"
+  },
+  {
+   "sid": "ful_65927",
+   "hyp": "restaurans babal sorgo nyamdu nyama yara drins dainin teble totton himɓe joɗata nyama hakkorwal ɓe do joda teble bo totto sigata nyamdu ma den boɗon tishu pepe togoɗɗo nyamidi sai wosta hundugo mabo"
+  },
+  {
+   "sid": "ful_99595",
+   "hyp": "ɗo ɗum selin suudu ɗum watta design ɗo pop goɗɗum fere waɗakatako da wayaji bo ha bandumajum to suudu hurama pop ɗo usta gulɗum nden bo yite nangata ɗum a mari saman ɗo wo'ina suudu"
+  },
+  {
+   "sid": "ful_12096",
+   "hyp": "sacet je lekki je murgo e ɗo mura on ngam nyawda na godande to damba ɗo daama goɗɗo ɗo ɗan nyaaɗi nyaaɗi seɗɗa eɗo sora ɗum on ha kemis ko ha asibitito ayahilikita bindina ma'a suuda"
+  },
+  {
+   "sid": "ful_70647",
+   "hyp": "bellel sorugo jaramji kala-kala ɓeɗe sora exotic maltina be jaramji jegora ɓe no naftira be majum ngam yarugo to a waɗi hoɓɓe bandida saare ma sa a hokka ɓe ɓe yara"
+  },
+  {
+   "sid": "ful_85615",
+   "hyp": "o mota manga un do dari do mari tayaji duɗɗum alama mota do irin mota jewo suko bohol donastirhawo suku bohol hasira maji da himɓe do dari don kolta hakonbire"
+  },
+  {
+   "sid": "ful_1532",
+   "hyp": "to ɓe ɗo fiya ɗum balagare falagare bo ɓe ɗo laftira ɗum wata ha koli ngam ɓe fawnira bantalo o toɗo holli ɗum ɓeɗo debbo mɗo wati falagare a ha koli mako  fawnir be mai"
+  },
+  {
+   "sid": "ful_96096",
+   "hyp": "korowal paalo bongal kolo mai ligt fo fish ɓaawo mai ɗon koronje sera mai himɓe ɓe ɗo moɗino cuuɗi bemo"
+  },
+  {
+   "sid": "ful_12405",
+   "hyp": "na'i hanokkure durgoɗi ɗum dabbaji on ɗe saare nden bo nyameteɗi to de kirsama iɗo mari nafu masin ha saare den bo kusel maji ɗo nyame de gel belgel"
+  },
+  {
+   "sid": "ful_34888",
+   "hyp": "sobel ɗo baari ha dammugal nonde dammugal mai blu ɓeɗo naftira be cobel ɓe jiɓa siminti be njarandi beo naftira be maga ɓe wasa babal nden ha jottato be soodi ga beɗo heɓa cede"
+  },
+  {
+   "sid": "ful_17245",
+   "hyp": "do boon daarata ɗo colli on i tati ɗi nyiɓi suudu gootel ɗo nder suudu mum der der suudu man gooto ɗo wai ha dow gooto bo ɗo wa'i haa hoore sam-sam ɗo reenatooɗo ɗo wurdi o nasta"
+  },
+  {
+   "sid": "ful_64659",
+   "hyp": "saare maheteene maadi maitimmitinaka nde ɗo mari gidan sama nde ɗo mari nde ɗo mari hawa hawa no vairte dda leggal hakombi maare da windoji maare glas"
+  },
+  {
+   "sid": "ful_22458",
+   "hyp": "daldal da daldal man be leddi be ndiyam ɗum moftata ayonde saare daa saare bo haasera ɗo mari dammugal manga be petel ɓeɗo naftira be dammuɗe ɗo ngam nassugo saare be man daldal bandin bo yake go a tawan ɓukkoe ɗo fijaton"
+  },
+  {
+   "sid": "ful_22999",
+   "hyp": "fijooɓe bol kosde ɓe timmini fijodde may ɓe heɓi nasaraaku ɓe rekkaɓe caahu ndaa oɗo ni odo wati jeesi maako danejum long sleep oɗo faɗi paɗe ɓale jum ɓe watini mo woldi ha daande mako ɗum ɓ samɗini mo"
+  },
+  {
+   "sid": "ful_14765",
+   "hyp": "himɓe on soobiraɓe e ɗo dari e hoosi hoto sobaajo be sobajo maako e ɗo dari hasaare je lamar"
+  },
+  {
+   "sid": "ful_10786",
+   "hyp": "kondowji nonde maji bokko bokko bokko bokko doɗde doɗde lemon green cokali nyedugo nyiri nonde maji daneji bilonde nonde majum bokko bokko lemon green"
+  },
+  {
+   "sid": "ful_4367",
+   "hyp": "daldal nder saare da flawaje ɗo awi ha der saare majum flawa man ɗon peto peto je woni bana gene seɗɗa seɗɗa ha les de boɗon juɗɗe juɗɗe jeɗo mari ayega ɓe leggal dibino bokitiruɗo hippi ha dede haɓe awi flawaje ma flawa ɗo woinasare mafin ɗo ɓeddanasare paune"
+  },
+  {
+   "sid": "ful_4747",
+   "hyp": "fawne derkejo feere ɗo dilla oɗo ɓornirigael mako ɓalejum be nanta salla mako oɗo yaɓa debbo feere ɗo ɓawo mako oɗo ɓorniriga juɗɗum be oɗo vakki boro mako oɗo suddigele mako yerhore odi alama goɗɗo feere a ɓawo mako ankofoɗo wara ɗo dilla"
+  },
+  {
+   "sid": "ful_53416",
+   "hyp": "tooci dum haskate jamma ngam nafturgo jamma wakkati to nyibbini toci do nafan masin a watan batir ma bo a caja ga wodi toci node fere-fere fere bedo caja un be yite fere boeo caja dum benage wato sola fere bo batirbe watata"
+  },
+  {
+   "sid": "ful_66024",
+   "hyp": "smoot dring ma bo shapman o ɓe biyata ɗun bo kadinɗum jaram un ɗan ɓe gadiri be gas ɓeɗon bo soradan ha shagoji e nanta bo supermarket aye a soodi a yara gam itta onka ben bo kadi funi gam ittugo suno ha der kujejamano"
+  },
+  {
+   "sid": "ful_24153",
+   "hyp": "arekilanta jok ɓe ɗo waɗa ndiyam ɓeɗo wada gari ɓeɗo wada ti kofi ɓeɗo yarra ndiyam ɓeɗo yarra gari ɓeo nafa bemai ɓe ɗo wadin hato paranti"
+  },
+  {
+   "sid": "ful_4289",
+   "hyp": "saare du sare timminande dunatira be mare un bo ha mabutugo cagoji fere fere gam hokka goɗdo bossel wadugo filumudum den sora"
+  },
+  {
+   "sid": "ful_61667",
+   "hyp": "gunki o ɗo dari jogi leggal haa juuɗe maako o ɗo hifni hifneere nafu maajum ɗo hollay alaama himɓe o kosaali"
+  },
+  {
+   "sid": "ful_71028",
+   "hyp": "kwaali lekki lekki peewol ɗiɗo jooɗi guda nayi hababal sorugo kwaali lekki man lekki peewol on togoɗɗo soodi yaran heba peewol woni ɓanndu maku pati yamɓita"
+  }
+ ],
+ "note": "hypotheses only; references are not stored (FLEURS CC-BY-4.0 / WAXAL CC-BY-SA-4.0); re-fetch the deterministic sample to rescore"
+}

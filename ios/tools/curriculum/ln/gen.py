@@ -10,7 +10,7 @@ from collections import Counter, OrderedDict
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from concepts import CONCEPTS  # noqa: E402
 
-FRENCH = "/home/user/okiri-IOS/ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift"
+FRENCH = "/home/user/okiri-IOS/ios/Okiri/Models/ConceptTaxonomy.swift"
 VALIDATION = __file__.rsplit("/", 1)[0] + "/validation.txt"
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 CATS = ["grammar", "vocabulary", "pronunciation", "phrasing", "register"]

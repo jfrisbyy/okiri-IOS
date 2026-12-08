@@ -3,7 +3,7 @@
 // One source of truth for three lanes (backend, device, evaluation). The bytes
 // both sides test against live in tests/fixtures/ (feed_v2_request*.json,
 // feed_v2_response*.json, events_v2.json) with byte-identical copies under
-// ios/FluentFrenchIOSTests/Fixtures/ and a SHA-256 MANIFEST.json kept by
+// ios/OkiriTests/Fixtures/ and a SHA-256 MANIFEST.json kept by
 // ios/tools/sync_feed_fixtures.py. The Swift side of the same shapes is
 // Models/FeedWireV2.swift. Reference: docs/feed-engine-build-plan.md §2.2–2.3
 // and Appendix A.

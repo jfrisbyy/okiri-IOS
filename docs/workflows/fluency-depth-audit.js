@@ -15,14 +15,14 @@ export const meta = {
 
 const REPO = '/home/user/okiri-IOS'
 const CTX = `
-Repo ${REPO}. The product is ios/FluentFrenchIOS/ ONLY. expo/ is a legacy React Native
+Repo ${REPO}. The product is ios/Okiri/ ONLY. expo/ is a legacy React Native
 version kept for reference — read it to clarify intent, NEVER propose changes to it.
 
 State as of right now (verified, do not re-derive):
-- ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift holds 181 concepts spanning A1-C1
+- ios/Okiri/Models/ConceptTaxonomy.swift holds 181 concepts spanning A1-C1
   (35/39/41/36/30 by band; grammar 95, vocabulary 40, phrasing 19, pronunciation 15,
   register 12). It was just extended from 49 concepts (A1-B1) in commit b67753f.
-- ios/FluentFrenchIOS/Resources/FoundationContent.json holds authored content (schema v2:
+- ios/Okiri/Resources/FoundationContent.json holds authored content (schema v2:
   teaching card + 3 probes + 10-12 items) for only 49 of those 181 concepts:
   A1 31/35, A2 10/39, B1 8/41, B2 0/36, C1 0/30. So 132 concepts have NO content.
 - The Linux test harness is at

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Linux test harness for the FluentFrenchIOS engine, store and tests.
+# Linux test harness for the Okiri engine, store and tests.
 #
 #   ios/tools/linuxbuild/run.sh                 # build + run every test
 #   ios/tools/linuxbuild/run.sh --filter Store  # extra args go to `swift test`
@@ -19,13 +19,13 @@
 set -u
 H="$(cd "$(dirname "$0")" && pwd)"
 IOS="$(cd "$H/../.." && pwd)"
-SRC="$IOS/FluentFrenchIOS"
-TESTS="$IOS/FluentFrenchIOSTests"
+SRC="$IOS/Okiri"
+TESTS="$IOS/OkiriTests"
 IMAGE="${HARNESS_IMAGE:-mirror.gcr.io/library/swift:6.2-noble}"
 
 mkdir -p "$H/runs"
 T="$(mktemp -d "$H/runs/run.XXXXXX")"
-mkdir -p "$T/Sources/FluentFrenchIOS" "$T/Tests/FluentFrenchIOSTests"
+mkdir -p "$T/Sources/Okiri" "$T/Tests/OkiriTests"
 cp "$H/Package.swift" "$T/Package.swift"
 
 # Frameworks with no Linux build. Their import lines become comments in place, and the
@@ -43,14 +43,14 @@ while IFS= read -r line; do
   f="${line%%#*}"; f="$(echo "$f" | xargs)"
   [ -z "$f" ] && continue
   [ -f "$SRC/$f" ] || { echo "harness: engine-files.txt names a missing file: $SRC/$f" >&2; exit 2; }
-  out="$T/Sources/FluentFrenchIOS/$(basename "$f")"
+  out="$T/Sources/Okiri/$(basename "$f")"
   sed -E "$uncomment_ui" "$SRC/$f" > "$out"
   printf '%s\n' "$networking" >> "$out"
 done < "$H/engine-files.txt"
-cp "$H/Shims.swift" "$T/Sources/FluentFrenchIOS/HarnessShims.swift"
+cp "$H/Shims.swift" "$T/Sources/Okiri/HarnessShims.swift"
 shopt -s nullglob   # FE-1: test sub-folders (FeedSim/) are copied flat, as Xcode compiles them
 for f in "$TESTS"/*.swift "$TESTS"/*/*.swift; do
-  out="$T/Tests/FluentFrenchIOSTests/$(basename "$f")"
+  out="$T/Tests/OkiriTests/$(basename "$f")"
   sed -E "$uncomment_ui" "$f" > "$out"
   printf '%s\n' "$networking" >> "$out"
 done

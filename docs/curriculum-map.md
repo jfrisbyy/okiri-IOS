@@ -1215,7 +1215,7 @@ lines and scene prompts. These are 0/234.
 
 ## Implementation list
 
-The change to apply to `ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift`, in taxonomy
+The change to apply to `ios/Okiri/Models/ConceptTaxonomy.swift`, in taxonomy
 order, level by level. It is complete: 17 level changes and 53 new concepts. No id is
 renamed or removed. The new lines are written in the file's own `c(id, name, category,
 level, prerequisites, description)` form, ready to paste.

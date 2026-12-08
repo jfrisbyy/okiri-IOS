@@ -13,7 +13,7 @@ The binding rules for work on this app, and the owner decisions that settle scop
 
 ## Scope
 
-- **`ios/FluentFrenchIOS/` is the product and the only app code to change.**
+- **`ios/Okiri/` is the product and the only app code to change.**
 - **`expo/` is the legacy React Native version, kept as reference.** Read it when it
   clarifies intent. Never modify it, and never plan changes to it.
 - `backend/` may be changed (owner decision), for example the schema comments in
@@ -87,7 +87,7 @@ estimator silently.
 2. `swiftc -parse` passes on every changed SwiftUI view, since the harness cannot
    compile views.
 3. `ios/tools/import_lint.py` and `ios/tools/foundation_lint.py` both report clean.
-4. `ios/tools/validate_foundation_content.py ios/FluentFrenchIOS/Resources/FoundationContent.json --full`
+4. `ios/tools/validate_foundation_content.py ios/Okiri/Resources/FoundationContent.json --full`
    reports OK.
 5. Commit and push at every verified checkpoint. Work that exists only in a container
    is not safe.

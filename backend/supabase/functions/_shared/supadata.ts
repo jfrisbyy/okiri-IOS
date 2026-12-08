@@ -1,6 +1,6 @@
 // supadata.ts — French transcripts from Supadata, for enrich.
 //
-// Ports the first stage of ios/FluentFrenchIOS/Services/TranscriptService.swift
+// Ports the first stage of ios/Okiri/Services/TranscriptService.swift
 // (native French captions), which is the only stage that says anything about
 // the difficulty of the SPEECH: provider-translated or AI-translated captions
 // describe a translation, not what the learner hears, so the backend never

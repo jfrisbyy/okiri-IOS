@@ -1,4 +1,4 @@
-// clip_finder.ts — a faithful port of ios/FluentFrenchIOS/Services/ClipFinder.swift.
+// clip_finder.ts — a faithful port of ios/Okiri/Services/ClipFinder.swift.
 //
 // Picks the most watchable window of a long video from its transcript. A
 // window qualifies when it

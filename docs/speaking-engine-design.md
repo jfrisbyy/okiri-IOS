@@ -1089,7 +1089,7 @@ engine keeps every fixed target-language string authored:
 **Contracts:**
 - `backend/supabase/functions/tests/fixtures/speak_session_v1.json` (words),
   `speak_assist_v1.json` and `speak_analysis_v1.json`;
-- copies under `ios/FluentFrenchIOSTests/Fixtures/`, with the FE-0 hash check.
+- copies under `ios/OkiriTests/Fixtures/`, with the FE-0 hash check.
 
 **Go/no-go:**
 - Deepgram's English-span recall must be ≥ `0.85` with span-boundary error of at most 1 word
@@ -1447,7 +1447,7 @@ volume).
 
 #### SE-14. Simulation gate (evaluation, S, 2 days; after FE-1 and SE-6)
 
-`ios/FluentFrenchIOSTests/FeedSim/SyntheticSpeaker.swift` gives synthetic learners spoken
+`ios/OkiriTests/FeedSim/SyntheticSpeaker.swift` gives synthetic learners spoken
 sessions with:
 - a true error rate per concept;
 - recogniser noise (confidence draws; substitutions on silent endings);
@@ -1662,7 +1662,7 @@ modes; the own pipeline for Lingala, Haitian Creole and Igbo as record, then rec
 **Contracts (SE-0).** `backend/supabase/functions/tests/fixtures/speak/` holds
 `session_v1.json`, `assist_v1.json` (bridge and LLM span detection), `analysis_v1.json`,
 `recap_v1.json`, `routing_v1.json` (table, cases and the two modes) and `recap_job_v1.json`.
-Byte-identical copies sit in `ios/FluentFrenchIOSTests/Fixtures/speak/` (the backend suite
+Byte-identical copies sit in `ios/OkiriTests/Fixtures/speak/` (the backend suite
 compares the bytes). Device types: `Models/SpeakSession.swift`. Backend checkers:
 `_shared/speak_contract.ts`. Departures from §2.2: fallbacks are `switches` with
 `kind: word | phrase | grammar`, `conceptId` (required for grammar) and `asked` ("how do I say");

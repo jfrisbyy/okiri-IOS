@@ -4,7 +4,7 @@
 > deferred. The app follows the phone language. Translation is by AI only: no paid human review
 > and no human engineers. Read the review costs and engineer-month sizes below in that light.
 
-Status: plan, written 7 December 2026, from a read-only audit of `ios/FluentFrenchIOS/`.
+Status: plan, written 7 December 2026, from a read-only audit of `ios/Okiri/`.
 Decision it implements: `docs/redesign-pass3-notes.md`, "Decided (8 December 2026): language scope,
 switches, discover agent". A learner's own language may be English, Mandarin Chinese, Hindi,
 Spanish, French, Arabic, Bengali, Portuguese, Russian, Urdu, Indonesian, German, Japanese, Turkish
@@ -12,7 +12,7 @@ or Vietnamese. They get the full app in that language: interface; explanations, 
 translations, Kiri and recaps; right-to-left (RTL) layout for Arabic and Urdu. English is not a
 pivot. Target languages stay Latin-script for now.
 
-All file:line references are to `ios/FluentFrenchIOS/` and were true on the audit date; other
+All file:line references are to `ios/Okiri/` and were true on the audit date; other
 agents are editing, so re-grep before acting on a line number.
 
 Terminology: "native" means the learner's own language (`LanguagePair.native`); "target" means the
@@ -35,7 +35,7 @@ it means target/native. That naming debt is part of this work.
 | Persisted data that stores English | `GapItem.englishTranslation/exampleTranslation/explanation` (301 references to `englishTranslation|exampleTranslation` in 24 files), `TranslationCache` direction `fr-en`, `ProgressSnapshot` | 2.3 |
 | English-pivot grading code | `AnswerGrader.englishDeterminers`, hint-leak check, `LessonQuestionParser` "Translate to French:" | 1.6 |
 | Direction-sensitive icons that will not flip by themselves | 29 `chevron.left/right`, `arrow.left/right` uses | 1.9 |
-| Existing tests touching language | `AppEntryTests`, `AnswerGraderTests`, etc.; nothing for locale or RTL | FluentFrenchIOSTests/ |
+| Existing tests touching language | `AppEntryTests`, `AnswerGraderTests`, etc.; nothing for locale or RTL | OkiriTests/ |
 
 The honest size: this is a cross-cutting product change, not a feature. The UI string work is large but mechanical.
 The content work is cheap in money and expensive in quality control. The hard parts are the data model
@@ -721,7 +721,7 @@ must stay untranslated (`le`, `la`, `l'`) intact.
   Pseudolanguage* scheme options give both for free: add them as test plans (`-NSDoubleLocalizedStrings YES`,
   `-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES`).
 - **RTL snapshot tests**: add `swift-snapshot-testing` (or XCTAttachment screenshots in
-  `FluentFrenchIOSUITests`) for 12 to 15 key screens (onboarding language pick, home, lesson intro, a
+  `OkiriUITests`) for 12 to 15 key screens (onboarding language pick, home, lesson intro, a
   multiple-choice question, a typed translation question, lesson complete, deck card, swipe review, read
   with word chips, profile week strip, translator, converse) in `ar` at default and AX3 Dynamic Type; Urdu
   once; plus `hi` and `bn` at AX3 for clipping; `ja` for wrapping. Run on CI for every UI change; accept

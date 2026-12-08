@@ -8,9 +8,9 @@ which reads the server-side lexicon (migration 0010). FE-6 stamps `GapItem.lemma
 `GapItem.frequencyBand` from this file at seed time and tolerates its absence.
 
     python3 -I ios/tools/stamp_foundation_lemmas.py --language fr \\
-        --content ios/FluentFrenchIOS/Resources/FoundationContent.json \\
+        --content ios/Okiri/Resources/FoundationContent.json \\
         --endpoint https://<project>.supabase.co/functions/v1/lexicon \\
-        --out ios/FluentFrenchIOS/Resources/FoundationLemmaBands.json
+        --out ios/Okiri/Resources/FoundationLemmaBands.json
 
 The app key is read from the OKIRI_LEXICON_KEY environment variable (the publishable/anon
 key; never a service key), so it is not on the command line. `--answers FILE` reads a saved

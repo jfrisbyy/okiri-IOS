@@ -8,8 +8,8 @@ and checked here. Skills are kept in taxonomy order. Run the validator afterward
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
-MAIN = os.path.join(ROOT, 'ios', 'FluentFrenchIOS', 'Resources', 'FoundationContent.json')
-TAX = os.path.join(ROOT, 'ios', 'FluentFrenchIOS', 'Models', 'ConceptTaxonomy.swift')
+MAIN = os.path.join(ROOT, 'ios', 'Okiri', 'Resources', 'FoundationContent.json')
+TAX = os.path.join(ROOT, 'ios', 'Okiri', 'Models', 'ConceptTaxonomy.swift')
 order = re.findall(r'c\("([a-z0-9-]+)", "', open(TAX, encoding='utf-8').read())
 d = json.load(open(MAIN, encoding='utf-8'))
 have = {s['id'] for s in d['skills']}

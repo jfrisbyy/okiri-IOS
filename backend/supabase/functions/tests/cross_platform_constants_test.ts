@@ -7,7 +7,7 @@ import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG } from "../_shared/config.ts";
 import { MAX_TOPICS_PER_ITEM } from "../_shared/feed_v2_contract.ts";
 
-const IOS = new URL("../../../../ios/FluentFrenchIOS/", import.meta.url);
+const IOS = new URL("../../../../ios/Okiri/", import.meta.url);
 const tuning = Deno.readTextFileSync(new URL("Services/Tuning.swift", IOS));
 const languageConfig = Deno.readTextFileSync(new URL("Models/TargetLanguageConfig.swift", IOS));
 const wire = Deno.readTextFileSync(new URL("Models/FeedWireV2.swift", IOS));

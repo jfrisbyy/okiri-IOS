@@ -23,7 +23,7 @@ const LEDGER = (args && args.priorFindingsPath) || 'docs/audit-findings.md'
 const REPO = '/home/user/okiri-IOS'
 
 const CONTEXT = `
-Repo ${REPO}, branch claude/okiri-ios-handoff-f2gnkx. The app is ios/FluentFrenchIOS/: SwiftUI,
+Repo ${REPO}, branch claude/okiri-ios-handoff-f2gnkx. The app is ios/Okiri/: SwiftUI,
 iOS 18, Swift 5 language mode, default MainActor isolation on the app target, approachable
 concurrency, MemberImportVisibility. expo/ is a legacy React Native reference: read it if it
 clarifies intent, NEVER modify it.
@@ -41,7 +41,7 @@ Tools:
 - Parse a file the harness cannot compile:
   docker run --rm -v ${REPO}/ios:/src -w /src mirror.gcr.io/library/swift:6.2-noble swiftc -parse -swift-version 5 <paths relative to ios/>
 - Import lints: python3 ios/tools/import_lint.py && python3 ios/tools/foundation_lint.py
-- Content validator: python3 ios/tools/validate_foundation_content.py ios/FluentFrenchIOS/Resources/FoundationContent.json --full
+- Content validator: python3 ios/tools/validate_foundation_content.py ios/Okiri/Resources/FoundationContent.json --full
 
 Known state, which is NOT a finding: the taxonomy has 181 concepts (A1-C1) and authored content
 covers 82 of them (all of A1 and A2, 8 of B1); the D6 concept-map surfaces, the band-gating reach rule, the D6.8 link from
@@ -63,14 +63,14 @@ Severity:
 - low: polish, a rare path, or a cost no learner would perceive.
 `
 
-const F = 'ios/FluentFrenchIOS/'
-const T = 'ios/FluentFrenchIOSTests/'
+const F = 'ios/Okiri/'
+const T = 'ios/OkiriTests/'
 const AREAS = [
   { key: 'lesson', scope: 'the lesson loop: scheduling, question building, grading, remedials, hearts, the match round, capstones, AI-written questions, and the lesson screens',
     own: [F+'Services/LessonSession.swift', F+'Services/LessonScheduler.swift', F+'Services/AnswerGrader.swift', F+'Services/LessonQuestionParser.swift', F+'Services/LessonService.swift', F+'Services/LessonAssembler.swift', F+'Services/LessonPipeline.swift', F+'Models/LessonQuestion.swift', F+'Views/Lesson/', F+'Components/GapCardView.swift',
           T+'LessonSessionTests.swift', T+'LessonSchedulerTests.swift', T+'AnswerGraderTests.swift', T+'LessonQuestionParserTests.swift', T+'LessonAssemblerTests.swift'] },
   { key: 'firstrun', scope: 'first run and the everyday screens: welcome, placement, preferences, Home, the daily plan, the deck, gaps, profile, retention, readiness gates and Kiri',
-    own: [F+'Views/WelcomeView.swift', F+'Views/AssessmentView.swift', F+'Views/PreferencesView.swift', F+'Views/HomeView.swift', F+'Views/DeckView.swift', F+'Views/GapsView.swift', F+'Views/ProfileView.swift', F+'Views/RetentionView.swift', F+'Views/KiriView.swift', F+'Views/RootView.swift', F+'Views/DiagnosticsView.swift', F+'ContentView.swift', F+'FluentFrenchIOSApp.swift',
+    own: [F+'Views/WelcomeView.swift', F+'Views/AssessmentView.swift', F+'Views/PreferencesView.swift', F+'Views/HomeView.swift', F+'Views/DeckView.swift', F+'Views/GapsView.swift', F+'Views/ProfileView.swift', F+'Views/RetentionView.swift', F+'Views/KiriView.swift', F+'Views/RootView.swift', F+'Views/DiagnosticsView.swift', F+'ContentView.swift', F+'OkiriApp.swift',
           F+'Services/HomeCopy.swift', F+'Services/DailyPlanEngine.swift', F+'Services/AssessmentService.swift', F+'Services/ActivityCredit.swift', F+'Models/Readiness.swift', F+'Models/UserPreferences.swift',
           T+'HomeGateTests.swift', T+'PlacementFlowTests.swift', T+'DailyPlanEngineTests.swift'] },
   { key: 'read', scope: 'reading and capture: the reader, live news, saving a word or phrase, tagging it to a concept, translation, tenses, idioms, accents and resources',
@@ -86,9 +86,9 @@ const AREAS = [
           T+'StoreTests.swift', T+'SnapshotReconcilerTests.swift'] },
   { key: 'engine', scope: 'the learning engine: concept selection and ranking, the taxonomy and prerequisites, Bayesian mastery, FSRS, check-ins and the retention governor, probes, placement seeding, Foundation content loading and seeding, and the headless calibration simulations',
     own: [F+'Services/ConceptSelector.swift', F+'Services/FoundationContentLoader.swift', F+'Services/FoundationSeeder.swift', F+'Services/SelectionLog.swift', F+'Models/Concept.swift', F+'Models/ConceptTaxonomy.swift', F+'Models/FSRS.swift', F+'Models/Selection.swift', F+'Models/FoundationCurriculum.swift', F+'Models/Models.swift', F+'Services/Tuning.swift',
-          T+'ConceptSelectorTests.swift', T+'Pass3EngineTests.swift', T+'FSRSTests.swift', T+'HeadlessDriver.swift', T+'HeadlessDriverTests.swift', T+'EngineFixtures.swift', T+'ConceptTaxonomyTests.swift', T+'EvidenceWeightFloorTests.swift', T+'FluentFrenchIOSTests.swift'] },
-  { key: 'compile', scope: 'compile correctness of every file the Linux harness cannot compile -- all of Views/, Components/, Theme/, ContentView.swift, FluentFrenchIOSApp.swift, and the AVFoundation and AuthenticationServices services. Read each in full and check that every type, member, initializer, Tuning constant and store API it references exists with that exact signature, and that imports satisfy MemberImportVisibility. Report only things that would fail the Xcode build or produce a new warning',
-    own: [F+'Views/', F+'Components/', F+'Theme/', F+'ContentView.swift', F+'FluentFrenchIOSApp.swift'] },
+          T+'ConceptSelectorTests.swift', T+'Pass3EngineTests.swift', T+'FSRSTests.swift', T+'HeadlessDriver.swift', T+'HeadlessDriverTests.swift', T+'EngineFixtures.swift', T+'ConceptTaxonomyTests.swift', T+'EvidenceWeightFloorTests.swift', T+'OkiriTests.swift'] },
+  { key: 'compile', scope: 'compile correctness of every file the Linux harness cannot compile -- all of Views/, Components/, Theme/, ContentView.swift, OkiriApp.swift, and the AVFoundation and AuthenticationServices services. Read each in full and check that every type, member, initializer, Tuning constant and store API it references exists with that exact signature, and that imports satisfy MemberImportVisibility. Report only things that would fail the Xcode build or produce a new warning',
+    own: [F+'Views/', F+'Components/', F+'Theme/', F+'ContentView.swift', F+'OkiriApp.swift'] },
 ]
 
 const FINDINGS = {
@@ -190,7 +190,7 @@ Your area's files (directories mean every file in them):
 ${a.own.map((p) => '- ' + p).join('\n')}
 
 Read every file in your area in full. Trace real flows against the real shipped content
-(ios/FluentFrenchIOS/Resources/FoundationContent.json) rather than sampling. Use the harness or small
+(ios/Okiri/Resources/FoundationContent.json) rather than sampling. Use the harness or small
 experiments wherever they settle a question. Number your findings ${a.key}-${ROUND}-1, ${a.key}-${ROUND}-2,
 and so on, most severe first. Report every real finding; if you have more than 10, report the 10
 most severe and say in the summary how many you left out. Quality matters more than count: each

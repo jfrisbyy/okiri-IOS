@@ -27,7 +27,7 @@
   "group": 2,
   "concept": "vowel-contrasts",
   "item": "ConceptTaxonomy.swift description 'tu / tout, les / lait'",
-  "reason": "Student finding: the concept card still shows les / lait, which the content never teaches. The pair is also unstable in current Parisian speech. I may edit only the staging file, so the lead should change the description in ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift, for example to 'tu / tout, premier / première'. Only the description changes, not the id."
+  "reason": "Student finding: the concept card still shows les / lait, which the content never teaches. The pair is also unstable in current Parisian speech. I may edit only the staging file, so the lead should change the description in ios/Okiri/Models/ConceptTaxonomy.swift, for example to 'tu / tout, premier / première'. Only the description changes, not the id."
  },
  {
   "group": 2,

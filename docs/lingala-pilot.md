@@ -1613,7 +1613,7 @@ Checked on 7 December 2026. **[V]** = read at the source; **[I]** = from memory 
 - `docs/curriculum-map.md`: structure, templates and §10 tags.
 - `docs/redesign-pass3-notes.md`: language scope, switches, mastery and captions.
 - `docs/vocabulary-frequency-plan.md`: the server-only rank rule.
-- `ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift`, `Models.swift` (`GapCategory`) and
+- `ios/Okiri/Models/ConceptTaxonomy.swift`, `Models.swift` (`GapCategory`) and
   `TargetLanguageConfig.swift`.
-- `ios/FluentFrenchIOS/Services/AnswerGrader.swift` and `SceneJudge.swift`.
+- `ios/Okiri/Services/AnswerGrader.swift` and `SceneJudge.swift`.
 - `ios/tools/language-readiness/`.

@@ -14,11 +14,11 @@ export const meta = {
 
 const REPO = '/home/user/okiri-IOS'
 const CTX = `
-Repo ${REPO}. Product is ios/FluentFrenchIOS/ ONLY. expo/ is a legacy React Native version kept
+Repo ${REPO}. Product is ios/Okiri/ ONLY. expo/ is a legacy React Native version kept
 as reference — read it freely, NEVER propose changes to it.
 
 VERIFIED STATE (do not re-derive):
-- ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift holds 181 concepts spanning A1-C1, extended
+- ios/Okiri/Models/ConceptTaxonomy.swift holds 181 concepts spanning A1-C1, extended
   from 49 in commit b67753f. Distribution by band: A1 35, A2 39, B1 41, B2 36, C1 30.
   By category: grammar 95, vocabulary 40, phrasing 19, pronunciation 15, register 12.
   GapCategory has exactly five cases: vocabulary, grammar, pronunciation, phrasing, register.

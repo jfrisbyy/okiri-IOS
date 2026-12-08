@@ -1,5 +1,5 @@
 // The ClipFinder port, tested with the same cases as the app's
-// ios/FluentFrenchIOSTests/FeedEngineTests.swift (MARK: - ClipFinder), on the
+// ios/OkiriTests/FeedEngineTests.swift (MARK: - ClipFinder), on the
 // same synthetic transcripts ("Alpha w w w."), so the two implementations are
 // held to one behaviour. Not ported: aClipWindowLoopsAndSnapsBackToItsStart
 // (player logic, device-only).

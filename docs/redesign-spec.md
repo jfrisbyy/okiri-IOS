@@ -18,7 +18,7 @@ clips from long YouTube videos and news sits at the centre.
 
 ## Ground rules (unchanged from CLAUDE.md, restated because they bind every agent)
 
-- `ios/FluentFrenchIOS/` is the only code to change. Never touch `expo/`.
+- `ios/Okiri/` is the only code to change. Never touch `expo/`.
 - Every constant lives in `Services/Tuning.swift`, named, with a one-line comment. There are
   no magic numbers in logic. Layout sizes in views (paddings, corner radii, font sizes) are
   design tokens, not engine constants. They belong in `Theme`, `Space` or `Radius`, or the

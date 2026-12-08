@@ -1,14 +1,14 @@
 // support/fixtures.ts — reads the FE-0 contract fixtures (tests only).
 //
 // The backend copy (tests/fixtures/) is the source of truth; the iOS test
-// target holds byte-identical copies (ios/FluentFrenchIOSTests/Fixtures/), and
+// target holds byte-identical copies (ios/OkiriTests/Fixtures/), and
 // both carry MANIFEST.json with each file's SHA-256 (ios/tools/sync_feed_fixtures.py).
 // Deno needs --allow-read (deno.json `test` task); the node shim provides the reads.
 
 /** The backend fixture directory. */
 export const FIXTURES_DIR = new URL("../fixtures/", import.meta.url);
 /** The iOS test target's copies. */
-export const IOS_FIXTURES_DIR = new URL("../../../../../ios/FluentFrenchIOSTests/Fixtures/", import.meta.url);
+export const IOS_FIXTURES_DIR = new URL("../../../../../ios/OkiriTests/Fixtures/", import.meta.url);
 
 /** The fixture files the contract defines (MANIFEST.json lists the same set). */
 export const FIXTURE_FILES = [

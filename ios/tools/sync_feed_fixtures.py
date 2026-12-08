@@ -4,7 +4,7 @@
 The backend copy is the source of truth:
     backend/supabase/functions/tests/fixtures/*.json
 The iOS test target holds byte-identical copies:
-    ios/FluentFrenchIOSTests/Fixtures/*.json
+    ios/OkiriTests/Fixtures/*.json
 Both directories carry the same MANIFEST.json: the fixture contract version and
 the SHA-256 of every fixture file. The Swift tests (FeedContractTests) and the
 backend tests (feed_v2_contract_test.ts) each re-hash their own copies against
@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "backend/supabase/functions/tests/fixtures"
-DST = ROOT / "ios/FluentFrenchIOSTests/Fixtures"
+DST = ROOT / "ios/OkiriTests/Fixtures"
 MANIFEST = "MANIFEST.json"
 CONTRACT_VERSION = 2
 

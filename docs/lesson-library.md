@@ -81,7 +81,7 @@ All numbers are in `CONFIG.lessonLibrary` (`MARK: Lesson library`).
 `backend/tools/pg-check/run_lesson_library_check.sh` on Postgres 17 and re-applies cleanly.
 
 **Fixture:** `tests/fixtures/lessons/library_responses.json`. It is byte-identical to
-`ios/FluentFrenchIOSTests/Fixtures/lessons/`, and a backend test checks that.
+`ios/OkiriTests/Fixtures/lessons/`, and a backend test checks that.
 
 **Device:**
 - `Models/LessonLibraryWire.swift`: wire types.

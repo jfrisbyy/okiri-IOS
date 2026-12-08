@@ -856,7 +856,7 @@ Read in this session:
   - `docs/workplan.md`;
   - `docs/feed-recommender-design.md` §5.3 and §14;
   - `docs/backend-clip-pool.md` (difficulty, `word_frequency`);
-  - `ios/FluentFrenchIOS/Services/` (`FeedRanker`, `FeedModel`, `FeedPractice`,
+  - `ios/Okiri/Services/` (`FeedRanker`, `FeedModel`, `FeedPractice`,
     `ConceptSelector`, `FoundationSeeder`, `KeyVocabulary`, `ReadingLevelEstimator`,
     `LevelProgress`, `Tuning`);
   - `State/AppStore.swift` (`capture`, `foundationSlice`);

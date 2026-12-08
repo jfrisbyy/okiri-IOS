@@ -31,7 +31,7 @@ const sum = (tags: TopicTag[]) => tags.reduce((s, t) => s + t.w, 0);
 const close = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) <= eps;
 const TREE_JSON = new URL("../_shared/topic_tree_v1.json", import.meta.url);
 const SEED_SQL = new URL("../../../seed/topics_v1.sql", import.meta.url);
-const IOS_TREE = new URL("../../../../ios/FluentFrenchIOS/Resources/FeedTopicTree.json", import.meta.url);
+const IOS_TREE = new URL("../../../../ios/Okiri/Resources/FeedTopicTree.json", import.meta.url);
 
 /** YouTube's documented topicDetails categories (Data API v3, topic IDs list). */
 const YOUTUBE_TOPIC_URLS = [

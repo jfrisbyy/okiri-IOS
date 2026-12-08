@@ -10,7 +10,7 @@
 -- must therefore be set by the database on EVERY insert and update — never by
 -- the client, and never left stale after an upsert.
 --
--- See ios/FluentFrenchIOS/Services/SnapshotReconciler.swift for the rule and
+-- See ios/Okiri/Services/SnapshotReconciler.swift for the rule and
 -- backend/types.ts (ios_progress_snapshots) for the summary.
 
 begin;

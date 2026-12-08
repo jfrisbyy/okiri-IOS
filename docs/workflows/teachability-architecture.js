@@ -16,7 +16,7 @@ export const meta = {
 
 const REPO = '/home/user/okiri-IOS'
 const CTX = `
-Repo ${REPO}. Product is ios/FluentFrenchIOS/ ONLY. expo/ is legacy reference — read it if it
+Repo ${REPO}. Product is ios/Okiri/ ONLY. expo/ is legacy reference — read it if it
 clarifies intent, NEVER propose changes to it.
 
 BINDING PROJECT RULES (from the workplan, non-negotiable):

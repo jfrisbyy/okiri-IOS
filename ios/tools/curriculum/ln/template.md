@@ -780,7 +780,7 @@ teaching card)
 - `docs/launch-languages.md`: §3;
 - `docs/curriculum-map.md`: §7, §8, §9 and the Implementation list;
 - `docs/redesign-pass3-notes.md`: the decisions of 8 December 2026;
-- `ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift` and `Models.swift` (`GapCategory`,
+- `ios/Okiri/Models/ConceptTaxonomy.swift` and `Models.swift` (`GapCategory`,
   `CEFRLevel`).
 
 ---

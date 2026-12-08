@@ -1,6 +1,6 @@
 // youtube.ts — YouTube Data API v3: admission rules (pure) and transport.
 //
-// The admission rules port ios/FluentFrenchIOS/Services/FeedSourceService.swift
+// The admission rules port ios/Okiri/Services/FeedSourceService.swift
 // (`item(from:language:fallbackTopic:)`) and YouTubeService.swift
 // (`safeVideos`, age restriction), with the pool's additions:
 //  • a Short is an embeddable, public video of 1…shortMaxSeconds whose audio is

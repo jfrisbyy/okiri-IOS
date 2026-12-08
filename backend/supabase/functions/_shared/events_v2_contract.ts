@@ -1,7 +1,7 @@
 // events_v2_contract.ts — the FROZEN measurement event contract, v2 (FE-0).
 //
 // The catalogue itself is DATA, in tests/fixtures/events_v2.json (byte-identical
-// copy under ios/FluentFrenchIOSTests/Fixtures/): every event name, its required
+// copy under ios/OkiriTests/Fixtures/): every event name, its required
 // and optional properties with a type from a closed grammar, forbidden
 // properties (search text) and owner-gated ones. This module types that file and
 // checks an event against it (pure). Build plan §4.1 is the reference.

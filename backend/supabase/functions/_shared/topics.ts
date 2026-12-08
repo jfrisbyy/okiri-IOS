@@ -5,7 +5,7 @@
 // source of truth for three copies kept identical by tests:
 //   • backend/seed/topics_v1.sql (the `topics` rows, migration 0009), rendered by
 //     topic_seed.ts and written by backend/tools/topics/sync_topic_tree.ts;
-//   • ios/FluentFrenchIOS/Resources/FeedTopicTree.json (byte-identical copy).
+//   • ios/Okiri/Resources/FeedTopicTree.json (byte-identical copy).
 //
 // Three levels: level 1 is a domain (the app's FeedTopic raw values, plus food,
 // beauty & fashion, animals & nature, history and learning the language),

@@ -680,7 +680,7 @@ numbers as read, and the tree is moving):
 | **Learn tools** | `TensesView`, `IdiomsView`, the Accent tool, `pronunciation-scoring-design.md`'s French hard sounds | French-only features | Each tool declares the languages it supports; hidden elsewhere |
 | **Search** | `0002_clip_pool_schema.sql:148–150, 535–536` (`'french'::regconfig`); `search_normalize.ts:38` (`toLocaleLowerCase("fr")`) | French stemming and lowercasing | `languages.text_search_config` (already in 0007; Lingala and most Tier 3–4 languages: `'simple'`); lowercase with the language's locale |
 | **Language lists** | `LanguagePair.swift:17` (`AppLanguage`: six languages, flags) | A fixed enum, English-only native side | Driven by the `languages` table, with the native-language side opened (French natives for Lingala) |
-| **Naming and copy** | Target `FluentFrenchIOS`; strings such as "Type it in French" (`FeedCardFlows.swift:115`) | French in names and copy | Copy takes `displayName`; the target rename is cosmetic and can wait |
+| **Naming and copy** | Target `Okiri`; strings such as "Type it in French" (`FeedCardFlows.swift:115`) | French in names and copy | Copy takes `displayName`; the target rename is cosmetic and can wait |
 
 **Proposed additions to `LanguageCapability`** (for FE-21's owner to consider) [I]:
 - split speech into `captionASR` (long-form) and `learnerASR` (short, accented), each with a

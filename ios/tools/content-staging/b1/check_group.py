@@ -12,7 +12,7 @@ Exit 0 only when all pass.
 import json, os, re, subprocess, sys, tempfile, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
-MAIN = os.path.join(ROOT, 'ios', 'FluentFrenchIOS', 'Resources', 'FoundationContent.json')
+MAIN = os.path.join(ROOT, 'ios', 'Okiri', 'Resources', 'FoundationContent.json')
 VAL = os.path.join(ROOT, 'ios', 'tools', 'validate_foundation_content.py')
 def fold(s):
     s = unicodedata.normalize('NFD', s.lower().replace('’', "'"))

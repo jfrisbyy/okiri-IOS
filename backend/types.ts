@@ -354,7 +354,7 @@ export type Database = {
       // ProgressSnapshot; its `schemaVersion` is checked by the app and rows
       // from a newer app version are never applied).
       //
-      // Reconcile rule (ios/FluentFrenchIOS/Services/SnapshotReconciler.swift):
+      // Reconcile rule (ios/Okiri/Services/SnapshotReconciler.swift):
       //   1. No row for the user            -> the device uploads its local state
       //      (first sign-in migration). This is the only time local state is
       //      pushed without comparing.

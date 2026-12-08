@@ -995,7 +995,7 @@ against the same bytes.
 **Files:**
 - `backend/supabase/functions/tests/fixtures/feed_v2_request.json` and `feed_v2_response.json`;
 - `backend/supabase/functions/tests/fixtures/events_v2.json`;
-- copies under `ios/FluentFrenchIOSTests/Fixtures/`, plus a check that they match (a small test
+- copies under `ios/OkiriTests/Fixtures/`, plus a check that they match (a small test
   that compares hashes written in a manifest);
 - `docs/feed-engine-build-plan.md` §2.2–2.3 is the reference, with an appendix of the exact
   schema added here when the package lands.
@@ -1018,14 +1018,14 @@ synthetic learners and a synthetic catalogue. **Build it first, against today's 
 baseline exists before anything changes.
 
 **Files** (test target; the product code is untouched):
-- `ios/FluentFrenchIOSTests/FeedSim/SyntheticCatalogue.swift`:
+- `ios/OkiriTests/FeedSim/SyntheticCatalogue.swift`:
   - generates N items (default 5,000) over a synthetic topic tree (12 domains × 6 level-2
     nodes), 400 creators, kinds (55% Short, 35% clip, 10% news), bands A1–C1, and durations;
   - lexical profiles: lemma ids drawn from a Zipf distribution over a synthetic 12,000-lemma
     vocabulary with the real band edges, with harder bands using higher ranks;
   - a hidden "quality" per item;
   - **no French strings**: ids and numbers only.
-- `ios/FluentFrenchIOSTests/FeedSim/SyntheticViewer.swift`, which extends the existing
+- `ios/OkiriTests/FeedSim/SyntheticViewer.swift`, which extends the existing
   `SyntheticLearner` (`HeadlessDriver.swift`) with:
   - a hidden **true taste** over level-2 nodes (1–3 strong interests plus 1 hidden interest that
     exploration should find), a true creator taste and a format preference;
@@ -1045,15 +1045,15 @@ baseline exists before anything changes.
     - **follow behaviour:** taps Follow on a "More like this?" ask with probability ∝ true
       taste;
     - **answering phased asks** truthfully with a per-archetype response rate.
-- `ios/FluentFrenchIOSTests/FeedSim/SimCandidateSource.swift`: a `FeedSources` stub that serves
+- `ios/OkiriTests/FeedSim/SimCandidateSource.swift`: a `FeedSources` stub that serves
   the catalogue. It implements the v2 source quotas in Swift (a test double of FE-7, kept in step
   by the FE-0 fixtures), and has a "v1 compatibility" mode for the baseline.
-- `ios/FluentFrenchIOSTests/FeedSim/FeedSimulationRun.swift`:
+- `ios/OkiriTests/FeedSim/FeedSimulationRun.swift`:
   - runs K sessions × C cards per archetype with seeded generators;
   - advances days through the existing `HeadlessDriver.advance(days:)`, so FSRS and the mastery
     rule apply;
   - prints a report table, as `SimulatedRun` does.
-- `ios/FluentFrenchIOSTests/FeedSimulationTests.swift`:
+- `ios/OkiriTests/FeedSimulationTests.swift`:
   - **gates**: a fast suite of about 20 s, run on every harness run;
   - a long suite (`run.sh --filter FeedSimulationLong`, 60 sim days) before every merge of
     FE-6 to FE-15.
@@ -2178,7 +2178,7 @@ differ, this appendix describes what is in the tree.
 
 | What | Backend | Device |
 |---|---|---|
-| Fixtures (the bytes both sides test) | `backend/supabase/functions/tests/fixtures/` (source of truth) | `ios/FluentFrenchIOSTests/Fixtures/` (byte-identical copies) |
+| Fixtures (the bytes both sides test) | `backend/supabase/functions/tests/fixtures/` (source of truth) | `ios/OkiriTests/Fixtures/` (byte-identical copies) |
 | Fixture files | `feed_v2_request.json`, `feed_v2_request_xx.json`, `feed_v2_response.json`, `feed_v2_response_xx.json`, `events_v2.json`, plus `MANIFEST.json` (contract version and SHA-256 per file) | same |
 | Keeping them in step | `python3 ios/tools/sync_feed_fixtures.py` (copy and rewrite both manifests), `--check` to verify | — |
 | Wire types | `_shared/feed_v2_contract.ts` (types, `FEED_CONTRACT_VERSION`, `CANDIDATE_SOURCES`, checkers `feedV2RequestProblems`, `feedV2ItemProblems`, `feedV2ResponseProblems`, `lexProblems`) | `Models/FeedWireV2.swift` (`FeedV2Request`, `FeedV2Response`, `FeedV2Item`, `FeedV2Pack`, `FeedV2NewsSummary`, and the shared value types `FeedTopicWeight`, `FeedNodeAffinity`, `FeedLexProfile`, `FeedItemPriors`, `FeedOrigin`, `FeedCandidateSource`) |
@@ -2283,7 +2283,7 @@ The app builds "Okiri summary · source: <sourceOutlet.name>" from the structure
   migrates under "fr" and its key is retired. The feed cache was already tagged by language
   code.
 - The test-only synthetic language is `TargetLanguageConfig.synthetic(_:capabilities:)` in
-  `FluentFrenchIOSTests/SyntheticLanguage.swift`. It has no data at all; `testRuns` is
+  `OkiriTests/SyntheticLanguage.swift`. It has no data at all; `testRuns` is
   `[.french, .synthetic()]`.
 
 **Backend.**
@@ -2371,7 +2371,7 @@ here is target-language text, and the tree is language-neutral: every target lan
   `sensitive`, `wikipedia` and `description`). It also holds `youtubeCategories` (a
   `videoCategoryId` → node) and `newsCategories` (the app's `NewsCategory` → node).
 - **Copies:** `backend/seed/topics_v1.sql` (the `topics` rows) and
-  `ios/FluentFrenchIOS/Resources/FeedTopicTree.json` (byte-identical). Run
+  `ios/Okiri/Resources/FeedTopicTree.json` (byte-identical). Run
   `node --experimental-strip-types --no-warnings backend/tools/topics/sync_topic_tree.ts`
   after editing the JSON; `--check` only verifies. `tests/topics_test.ts` fails when either copy
   is stale.
@@ -2500,7 +2500,7 @@ descendants; at most `feedSensitivePerWindow` per 12 cards, §2.5).
 
 **What was measured.** Today's engine, unchanged: the real `FeedModel` (and through it
 `FeedRanker`, `FeedPractice`, `FeedProving`, `MasteryRule` and the store's evidence API), run day
-by day on Linux by `FeedSimulationTests.swift` and `ios/FluentFrenchIOSTests/FeedSim/`. Ten
+by day on Linux by `FeedSimulationTests.swift` and `ios/OkiriTests/FeedSim/`. Ten
 synthetic learners (the archetypes of FE-1), a synthetic catalogue (5,000 items, 12 domains × 6
 level-2 nodes, 400 creators, 55% Shorts / 35% clips / 10% news, A1–C1, Zipf lexical profiles over
 the language's own band edges) and a stub source in **v1-compatibility mode** (the direct path:

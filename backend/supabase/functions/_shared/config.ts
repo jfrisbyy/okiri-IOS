@@ -1,6 +1,6 @@
 // config.ts — every tunable of the clip-pool backend, in one place.
 //
-// The backend's equivalent of ios/FluentFrenchIOS/Services/Tuning.swift: each
+// The backend's equivalent of ios/Okiri/Services/Tuning.swift: each
 // constant is named and carries a one-line comment, and logic elsewhere holds
 // no magic numbers. Values that mirror a Tuning constant name it, so the two
 // sides can be kept in step (MARK: Feed in Tuning.swift).

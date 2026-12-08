@@ -43,28 +43,28 @@ Five high. A whole feature was dead: the scenario guide could never be built, be
 
 ## Round 5
 
-- [high/learning] lesson-5-1 ios/FluentFrenchIOS/Services/LessonScheduler.swift:174 — A capstone strips the fill-blank hint, so a correct French answer is graded "slipped"
-- [high/ux] lesson-5-2 ios/FluentFrenchIOS/Services/Tuning.swift:98 — Three hearts over a ~14-question lesson: most lessons end early, and a hearts-out lesson advances nothing
-- [medium/learning] lesson-5-3 ios/FluentFrenchIOS/Services/LessonAssembler.swift:146 — A skill card's worked example can be a reviewed item the same lesson then fill-blanks, handing over the answer
-- [low/learning] lesson-5-4 ios/FluentFrenchIOS/Services/AnswerGrader.swift:75 — Nine shipped headwords contain "...", and the typed answer a learner would write is graded wrong
-- [low/ux] lesson-5-5 ios/FluentFrenchIOS/Services/LessonSession.swift:738 — An AI-written fill-blank's listen button reads a different sentence from the one on screen
-- [medium/learning] firstrun-5-1 ios/FluentFrenchIOS/State/AppStore.swift:487 — An abandoned or hearts-out lesson still advances the capstone cadence
-- [medium/learning] firstrun-5-2 ios/FluentFrenchIOS/State/AppStore.swift:2070 — A "Recalibrate" retake silently discards every miss on material the learner already has, while promising the opposite
-- [low/ux] firstrun-5-3 ios/FluentFrenchIOS/State/AppStore.swift:2368 — "Due now" counts prerequisite-blocked Foundation gaps that no lesson can ever offer
-- [medium/learning] read-5-1 ios/FluentFrenchIOS/Views/ContentScreens.swift:742 — Tapping a word in the article body saves the elided/capitalised surface form, so the same word becomes two different deck cards
-- [medium/ux] read-5-2 ios/FluentFrenchIOS/Services/NewsService.swift:272 — Every live story in the default feed is badged "SOCIETY", whatever it is about
-- [low/ux] read-5-3 ios/FluentFrenchIOS/Models/ResourcesData.swift:79 — Several shipped idioms are filed under a theme that has nothing to do with them, so the category filter hides them
-- [high/learning] talkmedia-5-1 ios/FluentFrenchIOS/State/AppStore.swift:2922 — Listen's line capture is the one save path with no card-size rule, so a whole dialogue line becomes a deck card
-- [low/ux] talkmedia-5-2 ios/FluentFrenchIOS/Views/SpeakView.swift:86 — Speak keeps the previous round's feedback card after the Free/Guided/Write toggle
-- [low/ux] talkmedia-5-3 ios/FluentFrenchIOS/Views/ScenariosView.swift:64 — Scenarios' bookmark is keyed by the search text, so a regenerated guide shows as already saved
-- [low/ux] store-5-1 ios/FluentFrenchIOS/State/AppStore.swift:2151 — The whole record is JSON-encoded on the MainActor 250 ms after every answer
-- [low/functionality] store-5-2 ios/FluentFrenchIOS/Services/CloudSync.swift:594 — A change made while an upload is in flight is marked as already backed up, so the background flush skips it
-- [medium/learning] engine-5-1 ios/FluentFrenchIOS/State/AppStore.swift:1264 — A concept whose first evidence comes from Speak/Converse becomes .learning with no gaps — unteachable, yet ranks first in the plan
-- [medium/ux] engine-5-2 ios/FluentFrenchIOS/State/AppStore.swift:495 — Every completed lesson re-announces the same "New skills unlocked" list
-- [medium/ux] engine-5-3 ios/FluentFrenchIOS/Services/ConceptSelector.swift:720 — A lesson item's reason claims "This unlocks X" for a skill the learner already mastered
-- [high/compile] compile-5-1 ios/FluentFrenchIOS/Services/ConverseService.swift:25 — ConverseService uses @Observable without importing Observation
-- [high/compile] compile-5-2 ios/FluentFrenchIOS/Services/ElevenLabsTTS.swift:164 — ElevenLabsTTS's NaturalVoice uses @Observable without importing Observation
-- [high/compile] compile-5-3 ios/FluentFrenchIOS/Services/VoiceRecorder.swift:16 — VoiceRecorder uses @Observable without importing Observation
+- [high/learning] lesson-5-1 ios/Okiri/Services/LessonScheduler.swift:174 — A capstone strips the fill-blank hint, so a correct French answer is graded "slipped"
+- [high/ux] lesson-5-2 ios/Okiri/Services/Tuning.swift:98 — Three hearts over a ~14-question lesson: most lessons end early, and a hearts-out lesson advances nothing
+- [medium/learning] lesson-5-3 ios/Okiri/Services/LessonAssembler.swift:146 — A skill card's worked example can be a reviewed item the same lesson then fill-blanks, handing over the answer
+- [low/learning] lesson-5-4 ios/Okiri/Services/AnswerGrader.swift:75 — Nine shipped headwords contain "...", and the typed answer a learner would write is graded wrong
+- [low/ux] lesson-5-5 ios/Okiri/Services/LessonSession.swift:738 — An AI-written fill-blank's listen button reads a different sentence from the one on screen
+- [medium/learning] firstrun-5-1 ios/Okiri/State/AppStore.swift:487 — An abandoned or hearts-out lesson still advances the capstone cadence
+- [medium/learning] firstrun-5-2 ios/Okiri/State/AppStore.swift:2070 — A "Recalibrate" retake silently discards every miss on material the learner already has, while promising the opposite
+- [low/ux] firstrun-5-3 ios/Okiri/State/AppStore.swift:2368 — "Due now" counts prerequisite-blocked Foundation gaps that no lesson can ever offer
+- [medium/learning] read-5-1 ios/Okiri/Views/ContentScreens.swift:742 — Tapping a word in the article body saves the elided/capitalised surface form, so the same word becomes two different deck cards
+- [medium/ux] read-5-2 ios/Okiri/Services/NewsService.swift:272 — Every live story in the default feed is badged "SOCIETY", whatever it is about
+- [low/ux] read-5-3 ios/Okiri/Models/ResourcesData.swift:79 — Several shipped idioms are filed under a theme that has nothing to do with them, so the category filter hides them
+- [high/learning] talkmedia-5-1 ios/Okiri/State/AppStore.swift:2922 — Listen's line capture is the one save path with no card-size rule, so a whole dialogue line becomes a deck card
+- [low/ux] talkmedia-5-2 ios/Okiri/Views/SpeakView.swift:86 — Speak keeps the previous round's feedback card after the Free/Guided/Write toggle
+- [low/ux] talkmedia-5-3 ios/Okiri/Views/ScenariosView.swift:64 — Scenarios' bookmark is keyed by the search text, so a regenerated guide shows as already saved
+- [low/ux] store-5-1 ios/Okiri/State/AppStore.swift:2151 — The whole record is JSON-encoded on the MainActor 250 ms after every answer
+- [low/functionality] store-5-2 ios/Okiri/Services/CloudSync.swift:594 — A change made while an upload is in flight is marked as already backed up, so the background flush skips it
+- [medium/learning] engine-5-1 ios/Okiri/State/AppStore.swift:1264 — A concept whose first evidence comes from Speak/Converse becomes .learning with no gaps — unteachable, yet ranks first in the plan
+- [medium/ux] engine-5-2 ios/Okiri/State/AppStore.swift:495 — Every completed lesson re-announces the same "New skills unlocked" list
+- [medium/ux] engine-5-3 ios/Okiri/Services/ConceptSelector.swift:720 — A lesson item's reason claims "This unlocks X" for a skill the learner already mastered
+- [high/compile] compile-5-1 ios/Okiri/Services/ConverseService.swift:25 — ConverseService uses @Observable without importing Observation
+- [high/compile] compile-5-2 ios/Okiri/Services/ElevenLabsTTS.swift:164 — ElevenLabsTTS's NaturalVoice uses @Observable without importing Observation
+- [high/compile] compile-5-3 ios/Okiri/Services/VoiceRecorder.swift:16 — VoiceRecorder uses @Observable without importing Observation
 
 ### Refuted in round 5
 
@@ -104,25 +104,25 @@ OPEN — no fix agent ran
 
 ## Round 7 — 19 confirmed of 24 raw, 5 refuted, 0 unverified (all fixed)
 
-- [high/compile] compile-7-1 ios/FluentFrenchIOS/Views/ContentScreens.swift:76 — SwiftUI-only view files use Foundation members with MEMBER_IMPORT_VISIBILITY on and no `import Foundation`
-- [high/functionality] store-7-1 ios/FluentFrenchIOS/Services/CloudSync.swift:437 — a cloud read issued while the lesson-end upload is still encoding can roll the device back to the pre-lesson snapshot
-- [medium/functionality] store-7-2 ios/FluentFrenchIOS/Services/CloudSync.swift:603 — clientUpdatedAt truncated to whole seconds in the row but full precision in the marker, so every sync is followed by a needless full remote-apply that re-rolls the day's plan
-- [low/functionality] store-7-3 ios/FluentFrenchIOS/State/AppStore.swift:364 — isTeachable rebuilds the whole 598-item curriculum on every call (regression from 0445cf2)
-- [low/functionality] engine-7-3 ios/FluentFrenchIOS/Services/ConceptSelector.swift:749 — the item reason asks it once per item: 9 rebuilds, ~90% of a selection's cost (same regression)
-- [medium/learning] read-7-1 ios/FluentFrenchIOS/Services/HeuristicTagger.swift:291 — theme-vocabulary triggers match the English gloss, filing a French word on a skill because its meaning contains a theme keyword
-- [medium/learning] talkmedia-7-1 ios/FluentFrenchIOS/Views/WatchPlayerView.swift:1048 — a word saved from a machine-translated Watch transcript is filed as French "seen in the wild"
-- [medium/ux] firstrun-7-1 ios/FluentFrenchIOS/Views/DeckView.swift:89 — deck header draws the stats pill on top of the title and subtitle
-- [medium/ux] firstrun-7-2 ios/FluentFrenchIOS/Views/HomeView.swift:209 — the Kiri overlay covers and swallows taps on the top-right of Home's stats card
-- [low/ux] firstrun-7-3 ios/FluentFrenchIOS/Views/GapsView.swift:183 — the same seed count is "To learn" in overviews and "active" in category rows
-- [low/functionality] firstrun-7-4 ios/FluentFrenchIOS/Views/KiriView.swift:165 — Kiri's idle-hop timer reschedules itself forever, outliving the screen
-- [low/learning] lesson-7-3 ios/FluentFrenchIOS/Services/AnswerGrader.swift:112 — "Also accepted" advertises spellings that are not French
-- [low/ux] lesson-7-4 ios/FluentFrenchIOS/Views/Lesson/LessonViewModel.swift:412 — leaving a hearts-out lesson with the X books it abandoned though the app's own rule counts it
-- [low/learning] lesson-7-5 ios/FluentFrenchIOS/Views/Lesson/LessonViewModel.swift:97 — a full-size first lesson always asks one new word that was never taught
-- [low/ux] talkmedia-7-2 ios/FluentFrenchIOS/Views/ConverseView.swift:913 — recap reports a correction as newly saved when the card was already there
-- [low/ux] talkmedia-7-3 ios/FluentFrenchIOS/Views/SpeakView.swift:140 — Speak's "saved" stat shrinks as the learner masters what they saved
-- [low/learning] read-7-2 ios/FluentFrenchIOS/Services/NewsService.swift:290 — the live level estimate glues the punctuation-less headline onto the first sentence, biasing every estimate upward
-- [low/functionality] read-7-3 ios/FluentFrenchIOS/Services/SentenceExtractor.swift:41 — a full stop followed by a closing quote duplicates punctuation in the saved context sentence
-- [low/functionality] engine-7-4 ios/FluentFrenchIOSTests/HeadlessDriverTests.swift:403 — the 60-day Foundation-pacing assertion cannot fail: it re-derives the number the harness chose
+- [high/compile] compile-7-1 ios/Okiri/Views/ContentScreens.swift:76 — SwiftUI-only view files use Foundation members with MEMBER_IMPORT_VISIBILITY on and no `import Foundation`
+- [high/functionality] store-7-1 ios/Okiri/Services/CloudSync.swift:437 — a cloud read issued while the lesson-end upload is still encoding can roll the device back to the pre-lesson snapshot
+- [medium/functionality] store-7-2 ios/Okiri/Services/CloudSync.swift:603 — clientUpdatedAt truncated to whole seconds in the row but full precision in the marker, so every sync is followed by a needless full remote-apply that re-rolls the day's plan
+- [low/functionality] store-7-3 ios/Okiri/State/AppStore.swift:364 — isTeachable rebuilds the whole 598-item curriculum on every call (regression from 0445cf2)
+- [low/functionality] engine-7-3 ios/Okiri/Services/ConceptSelector.swift:749 — the item reason asks it once per item: 9 rebuilds, ~90% of a selection's cost (same regression)
+- [medium/learning] read-7-1 ios/Okiri/Services/HeuristicTagger.swift:291 — theme-vocabulary triggers match the English gloss, filing a French word on a skill because its meaning contains a theme keyword
+- [medium/learning] talkmedia-7-1 ios/Okiri/Views/WatchPlayerView.swift:1048 — a word saved from a machine-translated Watch transcript is filed as French "seen in the wild"
+- [medium/ux] firstrun-7-1 ios/Okiri/Views/DeckView.swift:89 — deck header draws the stats pill on top of the title and subtitle
+- [medium/ux] firstrun-7-2 ios/Okiri/Views/HomeView.swift:209 — the Kiri overlay covers and swallows taps on the top-right of Home's stats card
+- [low/ux] firstrun-7-3 ios/Okiri/Views/GapsView.swift:183 — the same seed count is "To learn" in overviews and "active" in category rows
+- [low/functionality] firstrun-7-4 ios/Okiri/Views/KiriView.swift:165 — Kiri's idle-hop timer reschedules itself forever, outliving the screen
+- [low/learning] lesson-7-3 ios/Okiri/Services/AnswerGrader.swift:112 — "Also accepted" advertises spellings that are not French
+- [low/ux] lesson-7-4 ios/Okiri/Views/Lesson/LessonViewModel.swift:412 — leaving a hearts-out lesson with the X books it abandoned though the app's own rule counts it
+- [low/learning] lesson-7-5 ios/Okiri/Views/Lesson/LessonViewModel.swift:97 — a full-size first lesson always asks one new word that was never taught
+- [low/ux] talkmedia-7-2 ios/Okiri/Views/ConverseView.swift:913 — recap reports a correction as newly saved when the card was already there
+- [low/ux] talkmedia-7-3 ios/Okiri/Views/SpeakView.swift:140 — Speak's "saved" stat shrinks as the learner masters what they saved
+- [low/learning] read-7-2 ios/Okiri/Services/NewsService.swift:290 — the live level estimate glues the punctuation-less headline onto the first sentence, biasing every estimate upward
+- [low/functionality] read-7-3 ios/Okiri/Services/SentenceExtractor.swift:41 — a full stop followed by a closing quote duplicates punctuation in the saved context sentence
+- [low/functionality] engine-7-4 ios/OkiriTests/HeadlessDriverTests.swift:403 — the 60-day Foundation-pacing assertion cannot fail: it re-derives the number the harness chose
 
 ### Refuted in round 7
 

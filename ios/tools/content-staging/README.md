@@ -6,7 +6,7 @@ learner. A second specialist then reviewed it, acting on or rejecting each learn
 Every group passed `validate_foundation_content.py`, and the full merge validated as
 `OK: 82 skills, 998 items`.
 
-They are merged into `ios/FluentFrenchIOS/Resources/FoundationContent.json` by
+They are merged into `ios/Okiri/Resources/FoundationContent.json` by
 `merge_staged.py` (re-running it on the pre-merge file reproduces the shipped file byte
 for byte). The merge first broke two engine simulations, both fixed in the engine:
 

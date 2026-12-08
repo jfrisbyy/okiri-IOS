@@ -6,7 +6,7 @@
 // Source of truth: backend/supabase/functions/_shared/topic_tree_v1.json.
 // Writes (after checking the tree's integrity):
 //   • backend/seed/topics_v1.sql (rendered by _shared/topic_seed.ts);
-//   • ios/FluentFrenchIOS/Resources/FeedTopicTree.json (a byte-identical copy).
+//   • ios/Okiri/Resources/FeedTopicTree.json (a byte-identical copy).
 // --check exits 1 when either copy is out of date. The backend tests make the
 // same checks (tests/topics_test.ts).
 
@@ -18,7 +18,7 @@ import { topicTreeProblems } from "../../supabase/functions/_shared/topics.ts";
 const path = (rel: string) => fileURLToPath(new URL(rel, import.meta.url));
 const SOURCE = path("../../supabase/functions/_shared/topic_tree_v1.json");
 const SEED = path("../../seed/topics_v1.sql");
-const IOS = path("../../../ios/FluentFrenchIOS/Resources/FeedTopicTree.json");
+const IOS = path("../../../ios/Okiri/Resources/FeedTopicTree.json");
 
 const check = process.argv.includes("--check");
 const source = readFileSync(SOURCE, "utf8");

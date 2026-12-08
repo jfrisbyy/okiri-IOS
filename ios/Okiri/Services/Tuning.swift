@@ -1,0 +1,1648 @@
+//
+//  Tuning.swift
+//  Okiri
+//
+//  Live-tuning knobs gathered in ONE place. These are deliberately NOT final —
+//  the right values only reveal themselves once the loop runs on a real learner,
+//  so they live here, clearly labeled, rather than scattered through the engines.
+//
+//  Rule (engine passes): every constant the engine uses is named here with a
+//  one-line comment. No magic numbers in selection / assembly / planning logic.
+//
+
+import Foundation
+
+nonisolated enum Tuning {
+    // MARK: Lesson trigger (Prompt F)
+    /// New + due material that must accumulate before a consolidated lesson is
+    /// offered in the daily plan.
+    static let consolidatedLessonThreshold: Int = 6
+
+    // MARK: Capstone cadence (Prompt G)
+    /// Lessons completed before a capstone milestone quiz appears.
+    static let capstoneEveryNLessons: Int = 4
+    /// How many items the capstone pulls from recent material.
+    static let capstoneSize: Int = 12
+    /// Extra mastery weight applied to capstone answers (delayed mixed test = strong signal).
+    static let capstoneWeight: Double = 1.6
+
+    // MARK: Capstone selection (Pass 2 — one ranker, two modes)
+    /// Days back that count as "recent material" when the capstone gathers candidates.
+    static let capstoneRecencyDays: Double = 14
+    /// A learning concept at or above this mastery is "trending toward mastered".
+    static let capstoneTrendingMasteryFloor: Double = 0.6
+    /// Highest score `ConceptSelector.score` can give a concept, computed from its
+    /// component maxima so a bonus added later can never silently outgrow the capstone
+    /// tiers (engine-11-4): the larger of urgency + frontier fit and the governor's
+    /// multiplied urgency (it zeroes frontier), plus leverage, confusion, the stall
+    /// bonus and the larger of the lapsed / unfinished bonuses (a concept earns one).
+    /// 6.3 today. The tiers were once hand-sized against 4.8, and the lapsed bonus
+    /// (engine-8-3) quietly took a lapsed prerequisite of a stalled skill past them.
+    static let rankerScoreCeiling: Double = {
+        let w = ConceptSelectionWeights.tuning
+        let fit = max(w.urgency + w.frontier, w.urgency * governorUrgencyMultiplier)
+        return fit + w.leverage + w.confusion + stallPrerequisiteBonus
+            + max(lapsedConceptBonus, unfinishedConceptBonus)
+    }()
+    /// Lowest score `ConceptSelector.score` can give: the repeat damp at its full
+    /// penalty, every other term zero (-0.5 today, engine-11-4).
+    static let rankerScoreFloor: Double = -ConceptSelectionWeights.tuning.repeatDamp * repeatDampSameSessionPenalty
+    /// How far each capstone tier clears the ranker's full spread (engine-11-4).
+    static let capstoneTierMargin: Double = 0.2
+    /// Capstone tier bonus for any learning concept — sized above the ranker's full
+    /// score SPREAD (`rankerScoreCeiling` − `rankerScoreFloor`, 6.8 today) so learning
+    /// concepts always outrank mastered ones (engine-11-4).
+    static let capstoneLearningWeight: Double = rankerScoreCeiling - rankerScoreFloor + capstoneTierMargin
+    /// Extra capstone tier bonus for learning concepts at/above the trending floor
+    /// (same sizing rule, so trending concepts always come first).
+    static let capstoneTrendingWeight: Double = rankerScoreCeiling - rankerScoreFloor + capstoneTierMargin
+
+    // MARK: Concept ranking (Pass 2 — frontier fit)
+    /// CEFR bands BELOW the learner's own level at which frontier fit falls to zero.
+    /// Material below the learner is merely easy, so the taper down is gentle.
+    static let frontierLevelSpanBelow: Double = 3.0
+    /// CEFR bands ABOVE the learner's own level at which frontier fit falls to zero.
+    /// Material above the learner is material they cannot yet answer, so the taper up
+    /// is steep: at 1.0 a concept one whole band above the learner earns no frontier
+    /// credit at all (engine-8-1 — the term used to be one-sided, so a declared
+    /// beginner was taught B1 grammar in week two while a third of the core A1 skills
+    /// were never a lesson target in sixty days).
+    static let frontierLevelSpanAbove: Double = 1.0
+
+    // MARK: Engine — level, probes, confusion (round 10)
+    /// Highest CEFR band a blind-spot probe may open while reading is still locked.
+    /// A probe answer seeds the probed skill's whole curriculum, so probing above A1
+    /// inside Foundation taught B1 grammar to a declared beginner and inflated θ to
+    /// B1 on that material (engine-10-1). A2 arrives through the bridge at unlock.
+    static let foundationProbeMaxLevel: CEFRLevel = .A1
+    /// Lowest ability θ that reads as each CEFR band (A1 has no floor). The θ → band
+    /// map lived as literals in `ConceptSelector.level(forTheta:)` (engine-10-2 / engine-10-7).
+    static func levelThetaFloor(for level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return -.infinity
+        case .A2: return -0.4
+        case .B1: return 0.4
+        case .B2: return 1.2
+        case .C1: return 2.0
+        case .C2: return 2.6
+        }
+    }
+    /// How far θ must clear a band edge before the REPORTED band moves across it, in
+    /// either direction. θ settles near an edge for a steady learner, and a bare
+    /// threshold flipped the level badge between A2 and B1 every few days (engine-10-2).
+    static let levelHysteresis: Double = 0.1
+    /// Correct answers in a row, all given after the last mix-up, that retire a
+    /// confusion link: it stops ranking its concept and stops naming the partner (engine-10-3).
+    static let confusionClearStreak: Int = 3
+    /// Mix-ups with the same partner before the reason may say "you keep confusing";
+    /// a single one reads as having mixed them up before (engine-10-3).
+    static let confusionRepeatPicksFloor: Int = 2
+    /// Share of a skill's content items a learner must already hold before items
+    /// added to that skill later are delivered to them at launch; below it (one
+    /// placement-miss item, say) the skill waits for its own seeding path (engine-10-6).
+    /// The same share is the line below which a concept does NOT yet hold its
+    /// curriculum, so its first evidence or a probe seeds the rest (engine-11-1).
+    static let foundationTopUpSeededShare: Double = 0.5
+
+    // MARK: Engine — ranker and scheduler literals (round 11, engine-11-6)
+    /// Days overdue at which a concept's urgency saturates at 1.0 (`ConceptSelector.urgencyScore`).
+    static let urgencySaturationDays: Double = 7
+    /// Repeat-damp penalty for a concept taught this very session (multiplies the repeatDamp weight).
+    static let repeatDampSameSessionPenalty: Double = 1.0
+    /// Repeat-damp penalty for a concept taught in the previous session (none after that).
+    static let repeatDampPreviousSessionPenalty: Double = 0.5
+    /// Recall probability the FSRS scheduler aims for when it sets the next review.
+    static let fsrsRequestRetention: Double = 0.9
+    /// Floor on stability (days) inside the retrievability curve, so a tiny stability never divides by ~0.
+    static let fsrsRetrievabilityStabilityFloor: Double = 0.1
+    /// Shortest interval (days) the FSRS scheduler ever sets (about ten hours).
+    static let fsrsMinIntervalDays: Double = 0.4
+    /// Lowest and highest card difficulty on the FSRS 1…10 scale.
+    static let fsrsDifficultyRange: ClosedRange<Double> = 1...10
+    /// Recall estimate of a gap with no FSRS state and no correct streak (legacy records).
+    static let legacyRecallBase: Double = 0.4
+    /// Recall estimate added per consecutive correct answer on a gap with no FSRS state.
+    static let legacyRecallPerCorrect: Double = 0.12
+    /// Ceiling on the recall estimate of a gap with no FSRS state.
+    static let legacyRecallCeiling: Double = 0.95
+    /// IRT difficulty of the inline fallback curriculum's items (A1, `diff: okay`),
+    /// used only when the content file is missing.
+    static let fallbackCurriculumIrtDifficulty: Double = -0.9
+
+    // MARK: Lesson shape (Pass 2 — request-level sizes)
+    /// Items in a smart (Home "Learn") lesson.
+    static let lessonSize: Int = 7
+    /// Floor applied to any requested lesson size so a lesson is never degenerate.
+    static let minLessonSize: Int = 3
+    /// Items when the learner scopes a lesson themselves (deck, category, review set, pattern).
+    static let scopedLessonSize: Int = 8
+    /// Share of smart-lesson slots reserved for the target concept's own gaps.
+    static let targetRatio: Double = 0.65
+    /// Slots a smart lesson holds back for interleaved review of OTHER concepts, so
+    /// spine + check-ins can never consume the whole lesson (blocked practice only).
+    static let reviewSlotsPerLesson: Int = 2
+    /// How far ahead (days) a gap still counts as "due" for interleaved review.
+    static let dueWindowDays: Double = 3.0
+    /// Blind-spot probe cadence in sessions (0 disables probes).
+    static let probeEveryNSessions: Int = 3
+    /// Cap on teaching skill cards shown before practice.
+    static let maxConceptCards: Int = 4
+    /// Misses (FSRS lapses — wrong answers, not reviews) an overdue item needs
+    /// before its reason reads "you've missed this N×".
+    static let repeatedMissReasonFloor: Int = 2
+
+    // MARK: Instrumentation (Pass 2)
+    /// Most recent selections kept in the in-memory SelectionLog.
+    static let selectionLogCapacity: Int = 200
+
+    // MARK: Activity time crediting (Prompt E)
+    /// Minimum seconds in an activity surface before any minute is credited.
+    static let minActivitySeconds: Double = 20
+
+    // MARK: Store persistence & data safety (Package A)
+    /// Seconds a `save()` waits for further mutations before writing to disk (coalesced writes).
+    static let saveCoalesceInterval: TimeInterval = 0.25
+    /// Most recent error records kept; older ones are dropped.
+    static let errorHistoryCap: Int = 500
+    /// Days of per-day activity / lesson minute history kept (lifetime totals are kept separately).
+    static let activityHistoryDays: Int = 90
+    /// Starting IRT ability before placement (θ ≈ A2 band; Home shows "Not placed" until placement).
+    static let defaultAbilityTheta: Double = 0.2
+    /// Quiet period after the last local change before the cloud snapshot is uploaded.
+    /// Well above the gap between two answers, so a lesson uploads once at the end
+    /// (`AppStore.flushToCloud`) instead of re-sending the whole record per answer (store-2-2).
+    static let cloudPushDebounce: TimeInterval = 20
+    /// Seconds a reconcile waits for an upload that is already in flight before it
+    /// reads the row anyway. Reading past a live upload gets the pre-upload row
+    /// while that upload's sync markers describe the post-upload one (store-7-1).
+    static let cloudPushSettleTimeout: TimeInterval = 5
+    /// Seconds between polls while one cloud operation waits for another to finish.
+    static let cloudPushSettlePoll: TimeInterval = 0.05
+    /// How far apart two sync-marker timestamps may sit and still count as the same
+    /// instant. A marker round-trips through `timeIntervalSince1970` on its way to
+    /// `UserDefaults`, which loses ~1e-7 s; a millisecond absorbs that while staying
+    /// far below the gap between two real learner actions (store-8-1).
+    static let markerInstantTolerance: TimeInterval = 0.001
+    /// Seconds a foreground reconcile is skipped for after the last one finished (store-10-4).
+    static let cloudForegroundReconcileMinInterval: TimeInterval = 60
+    /// Total attempts for one reconcile read of the cloud row before it is reported as failed (store-10-4).
+    static let cloudFetchAttempts: Int = 3
+    /// Seconds before the second cloud read attempt; doubles on each further attempt (store-10-4).
+    static let cloudFetchRetryBaseDelay: TimeInterval = 0.5
+    /// Lowest IRT ability a missed answer can push the learner's estimate down to (store-10-4).
+    static let abilityThetaFloor: Double = -3
+    /// Highest IRT ability a correct answer can raise the learner's estimate to (store-10-4).
+    static let abilityThetaCeiling: Double = 3
+    /// Starting IRT ability a placement result sets for each CEFR band (store-10-4).
+    static func placementTheta(for level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return -0.8
+        case .A2: return 0.0
+        case .B1: return 0.8
+        case .B2: return 1.5
+        case .C1: return 2.2
+        case .C2: return 2.8
+        }
+    }
+    /// Fewest multiple-choice options, shown to a learner below the first threshold (store-10-4).
+    static let mcOptionCountMin: Int = 3
+    /// Ability thresholds, ascending; each one crossed adds one multiple-choice option (store-10-4).
+    static let mcOptionCountThresholds: [Double] = [-0.5, 0.8, 1.6]
+
+    // MARK: XP (Package A16 / C25)
+    /// XP awarded per correct answer.
+    static let xpPerCorrect: Int = 10
+    /// XP awarded when a lesson is completed (not abandoned).
+    static let xpPerLessonComplete: Int = 20
+    /// Extra XP awarded on top of `xpPerLessonComplete` for a finished capstone.
+    static let xpCapstoneBonus: Int = 50
+
+    // MARK: Hearts (Package A16 / C5 — hearts are real)
+    /// Hearts a lesson starts with; the lesson ends with a recap when they reach zero.
+    /// A scheduled lesson runs ~14 questions, so this has to survive a normal
+    /// beginner's miss rate — at three, a lesson at 80 % first-try accuracy ended
+    /// early more often than it finished, and an ended lesson counts for nothing.
+    static let lessonHearts: Int = 5
+    /// Whether the stepped-down remedial retry costs a heart too (it does not: the
+    /// miss it comes from already cost one, and charging twice ends the lesson on
+    /// the very item the learner is being given a second look at).
+    static let remedialMissCostsHeart: Bool = false
+    /// The capstone quiz is a delayed mixed test, not a drill: it never ends early on hearts.
+    static let capstoneHasHearts: Bool = false
+
+    // MARK: Captured-gap difficulty (Package A16 / E7)
+    /// IRT difficulty a learner-captured item gets from its CEFR level (a learner placed
+    /// at that level has ≈50 % success on it).
+    static func irtDifficulty(for level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return -0.8
+        case .A2: return 0.0
+        case .B1: return 0.8
+        case .B2: return 1.5
+        case .C1: return 2.2
+        case .C2: return 2.8
+        }
+    }
+    /// IRT difficulty bump applied on top of the level for a `.hard` capture tag.
+    static let irtHardBump: Double = 0.4
+    /// IRT difficulty bump (negative) for an `.easy` capture tag.
+    static let irtEasyBump: Double = -0.3
+    /// IRT difficulty of a Foundation content item of each band (`diff: okay`), before
+    /// the `irtHardBump` / `irtEasyBump` tag. Teaching items sit below a capture of the
+    /// same band (`irtDifficulty(for:)`), 0.6 θ apart per band. Every non-A1 skill
+    /// used to get the A2 value, so B1 grammar was scored easier than an A2 capture
+    /// while the same concept's probe was scored as B1 (engine-10-7). B1's `okay`
+    /// ceiling (b + `thetaEvidenceCeiling`) stays inside B1; only `hard` B1 items
+    /// can carry ability past it.
+    static func foundationIrtDifficulty(for level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return -1.1
+        case .A2: return -0.5
+        case .B1: return 0.1
+        case .B2: return 0.7
+        case .C1: return 1.3
+        case .C2: return 1.9
+        }
+    }
+
+    // MARK: FSRS memory model (Package B1 / B2)
+    /// Difficulty a card starts at after a `.good` first answer (the neutral point; 1…10 scale).
+    static let fsrsNeutralDifficulty: Double = 5.0
+    /// Difficulty moved per grade step away from `.good` in `FSRS.makeInitialState` (again +2 steps,
+    /// hard +1, easy −1). Every real gap starts from the `.again` value (`makeUnseenState`, difficulty 7);
+    /// its first answer then steps by `fsrsDifficultyStep` like any review (engine-10-8).
+    static let fsrsInitialDifficultyStep: Double = 1.0
+    /// Difficulty moved per grade step away from `.good` (again +2 steps, hard +1, easy −1).
+    static let fsrsDifficultyStep: Double = 0.1
+    /// Stability (days) a card starts with after its first answer, by grade — the
+    /// first answer on an unseen gap (`FSRS.review` with zero reps, engine-10-8).
+    static func fsrsInitialStability(for grade: ReviewGrade) -> Double {
+        switch grade {
+        case .again: return 0.4
+        case .hard: return 1.2
+        case .good: return 2.6
+        case .easy: return 5.8
+        }
+    }
+    /// Stability growth multiplier for a `.hard` success (below 1: a hard hit grows less).
+    static let fsrsHardPenalty: Double = 0.8
+    /// Stability growth multiplier for an `.easy` success (above 1: an easy hit grows more).
+    static let fsrsEasyBonus: Double = 1.3
+    /// Exponential scale of the growth term per point of difficulty headroom below the ceiling.
+    static let fsrsGrowthScale: Double = 0.4
+    /// Difficulty at which the growth term's headroom reaches zero (one above the 1…10 scale).
+    static let fsrsGrowthDifficultyCeiling: Double = 11
+    /// How much a success at LOW retrievability (a hard-won recall) boosts growth: 1 + w·(1 − r).
+    static let fsrsGrowthRetrievabilityWeight: Double = 2
+    /// Overall rate the growth term is applied to stability on a success.
+    static let fsrsGrowthRate: Double = 0.1
+    /// Difficulty a card drifts toward on every `.good` answer (below neutral so cards ease over time).
+    static let fsrsDifficultyMeanReversion: Double = 4.0
+    /// Fraction of the distance to `fsrsDifficultyMeanReversion` closed per `.good` answer.
+    static let fsrsDifficultyReversionRate: Double = 0.1
+    /// Base multiplier applied to stability on a lapse (`.again`) — a miss always shortens the interval.
+    static let fsrsLapseFactorBase: Double = 0.5
+    /// Per difficulty point above neutral the lapse multiplier shrinks by this fraction (harder cards lose more).
+    static let fsrsLapseDifficultyShape: Double = 0.05
+    /// A lapse when recall was already unlikely (low retrievability) is expected: the multiplier grows by up to this fraction.
+    static let fsrsLapseRetrievabilityShape: Double = 0.3
+    /// Hard cap on the lapse multiplier so post-lapse stability is always strictly below the previous value.
+    static let fsrsLapseMaxRatio: Double = 0.7
+    /// Absolute ceiling (days) on post-lapse stability. The multiplicative lapse is a
+    /// fraction of the OLD stability, so a card drilled past ~10 reviews came back
+    /// months later even though the learner had just proved they had forgotten it
+    /// (engine-8-2). A miss puts an item back inside a few days, whatever it was worth.
+    static let fsrsPostLapseMaxDays: Double = 3
+    /// Floor on stability (days) so the curve never collapses to zero.
+    static let fsrsMinStability: Double = 0.1
+
+    // MARK: Gap mastery and evidence (Package B2 / B3)
+    /// Consecutive correct answers that mark a gap mastered (the badge; it stays on the FSRS schedule).
+    static let gapMasteryStreak: Int = 5
+    /// A mastered gap is practicable again once its recall probability drops below this (or it is due).
+    static let masteredRecallFloor: Double = 0.85
+    /// IRT ability gain per correct answer, scaled by (1 − P(success)).
+    static let thetaGainOnCorrect: Double = 0.06
+    /// IRT ability loss per miss, scaled by P(success).
+    static let thetaLossOnMiss: Double = 0.05
+    /// How far above an ITEM's own IRT difficulty a correct answer on it may push ability.
+    /// Answering easy items forever is not evidence of a higher level, so the gain stops
+    /// at `item.irtDifficulty + this`; only harder material can carry the learner further.
+    static let thetaEvidenceCeiling: Double = 1.0
+    /// Concept-evidence multiplier for an item tagged `.hard` at capture.
+    static let hardItemEvidenceWeight: Double = 1.3
+    /// Concept-evidence multiplier for an item tagged `.easy` at capture.
+    static let easyItemEvidenceWeight: Double = 0.8
+
+    /// FSRS grade derived from HOW an answer was produced: recognition formats earn at
+    /// most `.hard`, multiple choice `.good`, first-try production `.easy`; a retry of
+    /// any format steps one grade down; every miss is `.again`.
+    static func gradeMapping(format: AnswerFormat, correct: Bool, firstTry: Bool) -> ReviewGrade {
+        guard correct else { return .again }
+        switch format {
+        case .match, .trueFalse:
+            return .hard
+        case .multipleChoice, .probe, .converse:
+            return firstTry ? .good : .hard
+        case .fillBlank, .arrange, .translation, .speaking:
+            return firstTry ? .easy : .good
+        }
+    }
+
+    /// Whether an answer in this format may stand as a CHECK-IN on a mastered concept.
+    /// A check-in is a deliberate probe of a skill the engine believes is held, so its
+    /// outcome is trusted twice over: a miss weighs `checkInMissWeight`, shortens the
+    /// concept's check-in interval, and enters the retention governor's window. Free
+    /// speech and conversation are improvisation under pressure — a learner slips there
+    /// on things they would never miss on a graded item — so that evidence is too noisy
+    /// to carry a check-in's authority, and booking it as one let a chatty session trip
+    /// the governor and stop new material entirely (talkmedia-6-2). Listed exhaustively
+    /// so a new format has to make this choice on purpose.
+    static func isCheckInFormat(_ format: AnswerFormat) -> Bool {
+        switch format {
+        case .speaking, .converse: return false
+        case .multipleChoice, .fillBlank, .trueFalse, .translation, .arrange, .match, .probe: return true
+        }
+    }
+
+    /// How much concept evidence one answer in a format carries (production > recognition).
+    static func formatEvidenceWeight(_ format: AnswerFormat) -> Double {
+        switch format {
+        case .trueFalse: return 0.5
+        case .match: return 0.6
+        case .multipleChoice: return 0.8
+        case .fillBlank: return 1.0
+        case .translation, .arrange: return 1.2
+        case .probe: return 1.0
+        case .speaking: return 1.0
+        case .converse: return 0.8
+        }
+    }
+
+    // MARK: Concept estimator (Pass 3 F3/F2 — Package B5)
+    /// Recency λ: before every observation the Beta evidence decays toward the (1, 1)
+    /// prior — alpha = 1 + (alpha − 1)·λ — so old answers count less than new ones.
+    static let evidenceRecency: Double = 0.85
+    /// Mastery (alpha / (alpha + beta)) at or above which a concept reads as mastered.
+    static let masteryThreshold: Double = 0.75
+    /// Raw, undecayed observations a concept needs before it can read as mastered.
+    static let minObservations: Double = 4
+    /// The evidence weight below which a concept can NEVER be mastered, however many
+    /// perfect answers it receives. `recordConceptAnswer` decays before it adds, so an
+    /// unbroken correct streak at weight w drives alpha to its fixed point
+    /// 1 + w/(1 − `evidenceRecency`) with beta at 1, and mastery converges to a
+    /// CEILING rather than climbing to 1. Setting that ceiling equal to
+    /// `masteryThreshold` and solving gives this floor; a weight at or under it makes
+    /// mastery unreachable in principle.
+    ///
+    /// Derived, never a literal, so it tracks the two constants it depends on. Every
+    /// shipped weight product clears it today (the lowest, true/false on an item
+    /// tagged easy, is 0.40 against a floor of 0.30) — but the margin is small and
+    /// invisible at the call site. It matters most for any future rule that would
+    /// SCALE evidence by how much the source is trusted: discounting a captured or
+    /// self-saved item by a factor is exactly what pushes a weak format under the
+    /// floor and makes that concept permanently unmasterable. Spend trust on
+    /// certification, selection and counting; never on this weight.
+    /// `EvidenceWeightFloorTests` holds the line.
+    static var masteryReachableWeightFloor: Double {
+        (1 - evidenceRecency) * (2 * masteryThreshold - 1) / (1 - masteryThreshold)
+    }
+
+    // MARK: Check-ins on mastered concepts (Pass 3 F4/F6 — Package B6/B7)
+    /// Evidence multiplier for a MISS on a check-in (an answer on a concept that was mastered when selected).
+    static let checkInMissWeight: Double = 2
+    /// A mastered concept is due for a check-in once any reviewed core gap's recall drops below this.
+    static let checkInRetrievability: Double = 0.8
+    /// Days until the first check-in after a concept is mastered (the adaptive interval's start).
+    static let checkInInitialDays: Double = 7
+    /// Interval multiplier after a passed check-in.
+    static let checkInGrowth: Double = 1.5
+    /// Interval divisor after a missed check-in.
+    static let checkInMissDivisor: Double = 2
+    /// Shortest check-in interval (days) a run of misses can produce.
+    static let checkInMinDays: Double = 1
+    /// Longest check-in interval (days) a run of passes can produce.
+    static let checkInMaxDays: Double = 60
+    /// Days until a placement-seeded (provisional) mastery is first verified by a check-in —
+    /// and between its verification check-ins until it has passed enough of them.
+    static let seedVerificationDays: Double = 3
+    /// Consecutive passed check-ins a provisional seed needs before it counts as verified
+    /// and joins the normal check-in ladder (one lucky multiple-choice answer is not proof).
+    static let seedVerificationPasses: Int = 3
+    /// Check-in items a smart lesson carries at most (one item per mastered concept).
+    static let checkInsPerLesson: Int = 2
+
+    // MARK: Retention governor (Pass 3 F6 — Package B8)
+    /// Rolling window of check-in outcomes the governor judges.
+    static let governorWindow: Int = 12
+    /// Check-in pass rate below which the governor engages.
+    static let governorPassFloor: Double = 0.6
+    /// Check-ins the window must hold before the governor can engage at all.
+    static let governorMinSamples: Int = 6
+    /// Urgency weight multiplier while the governor is active (frontier weight goes to 0).
+    static let governorUrgencyMultiplier: Double = 2
+
+    // MARK: Placement seeding (Pass 3 F5 — Package B9)
+    /// Items the adaptive placement asks per concept before it trusts a "knows it" read.
+    static let placementProbesPerConcept: Int = 3
+    /// Fewest placement items asked before the staircase may stop.
+    static let placementMinItems: Int = 6
+    /// Most placement items asked before the staircase stops regardless.
+    static let placementMaxItems: Int = 12
+    /// Alpha evidence a placement seed adds to a concept the learner answered every
+    /// probe on (`placementProbesPerConcept`, no miss) — blended, never hard-set; reads
+    /// as provisional mastery.
+    static let placementSeedAlpha: Double = 4
+    /// Ceiling on alpha a placement seed can raise a concept to (repeat placements stop stacking here).
+    static let placementSeedAlphaCap: Double = 9
+    /// Alpha evidence a band-INFERRED seed adds to a never-observed concept (at or below
+    /// a cleared band but not fully probed). It reads as `.learning` — a head start,
+    /// never mastery: the weight is booked as `Concept.inferredObservations`, so it
+    /// never pays toward the `minObservations` floor (engine-9-3).
+    static let placementInferredAlpha: Double = 2
+    /// Real Foundation items seeded per concept the placement missed a probe on. The
+    /// probe itself is a cloze stem, never a headword, so it can't become a card.
+    static let placementMissSeedItems: Int = 1
+
+    // MARK: Foundation pacing (Pass 3 F1 — Package B10)
+    /// Short lessons the daily plan asks of a learner whose reading is still locked.
+    static let foundationLessonsPerDay: Int = 3
+
+    // MARK: In-session concept release (Pass 3 F7 — Package B11)
+    /// Consecutive first-try correct answers on one concept after which the lesson
+    /// drops that concept's remaining items and backfills from review. Answers on
+    /// words the lesson just taught do not count (lesson-11-3).
+    static let conceptReleaseStreak: Int = 3
+
+    // MARK: Stalls (Package B14/B15)
+    /// Consecutive lessons a concept can be the target without its mastery state
+    /// changing before it counts as stalled.
+    static let stallAttempts: Int = 3
+    /// Score bonus the selector adds to the unmastered prerequisites of a stalled concept.
+    static let stallPrerequisiteBonus: Double = 1.5
+    /// Score bonus for a taught, never-mastered concept left unfinished, until mastered or stalled (engine-8-3).
+    static let unfinishedConceptBonus: Double = 0.5
+    /// Days without any evidence after which a taught, unmastered concept counts as left unfinished (engine-8-3).
+    static let unfinishedReturnDays: Double = 3
+    /// Days without any evidence after which a STALLED, unmastered concept comes back with `unfinishedConceptBonus` (engine-12-1).
+    static let stalledReturnDays: Double = 7
+    /// Score bonus for a concept that lost practice-earned mastery, until it is re-earned or stalls (engine-8-3).
+    static let lapsedConceptBonus: Double = 1.5
+
+    // MARK: Engine metrics (Package B14)
+    /// Most recent per-lesson metric snapshots kept in the MetricsLog.
+    static let metricsLogCapacity: Int = 180
+
+    // MARK: Retention analytics (Package B4)
+    /// Recall probability at or above which a reviewed gap reads as "fresh".
+    static let retentionFreshFloor: Double = 0.8
+    /// Recall probability at or above which a reviewed gap reads as "fading" (below: "at risk").
+    static let retentionFadingFloor: Double = 0.5
+    /// Average recall (0…100) at or above which gap health reads "Healthy".
+    static let gapHealthHealthyFloor: Int = 70
+    /// Average recall (0…100) at or above which gap health reads "Needs attention" (below: "At risk").
+    static let gapHealthAttentionFloor: Int = 50
+}
+
+// MARK: - Selection weights (Prompt 4) — NOT FINAL, tune live during testing
+
+/// All concept-ranking weights live here, deliberately exposed and deliberately not
+/// final. Adjust these against a real learner; do not bury them in the engine.
+/// Injectable so tests and the headless driver can pin them.
+nonisolated struct ConceptSelectionWeights {
+    var urgency: Double = 1.0       // overdue-ness of the concept's gaps
+    var leverage: Double = 0.6      // how many other concepts it unlocks
+    var frontier: Double = 0.8      // fit to the edge of current ability
+    var confusion: Double = 0.7     // pressure from active confusion links
+    var repeatDamp: Double = 0.5    // damp concepts taught very recently
+
+    static let tuning = ConceptSelectionWeights()
+}
+
+/// Lesson shape knobs the selector and assembler share. Defaults come from the
+/// named `Tuning` constants above; the struct exists so tests can override them.
+nonisolated struct LessonAssemblyConfig {
+    var lessonSize: Int = Tuning.lessonSize
+    var targetRatio: Double = Tuning.targetRatio
+    var reviewSlots: Int = Tuning.reviewSlotsPerLesson
+    var dueWindowDays: Double = Tuning.dueWindowDays
+    var probeEveryNSessions: Int = Tuning.probeEveryNSessions
+    var maxConceptCards: Int = Tuning.maxConceptCards
+
+    static let tuning = LessonAssemblyConfig()
+}
+
+// MARK: - Per-package extension blocks (concurrent editing: each package edits ONLY its own block)
+
+nonisolated extension Tuning {
+    // MARK: Package C — lesson loop constants
+    /// Correct answers a gap needs inside one lesson to count as "mastered" for the session (questions per ordinary gap).
+    static let masteryTarget: Int = 2
+    /// Consecutive correct answers (gap evidence) from which a gap is asked in production formats (translation / arrange).
+    static let productionEvidenceFloor: Int = 3
+    /// Stepped-down remedial questions a gap can get in one lesson after misses (capstones get none).
+    static let maxRemedialsPerGap: Int = 2
+    /// Seconds the AI question writer may take before the lesson falls back to the local scheduler.
+    static let lessonGenerationTimeout: TimeInterval = 10
+    /// "Show me" reveals a lesson allows before the button is spent (C12).
+    static let hintsPerLesson: Int = 3
+    /// Fewest non-probe gaps with distinct English a lesson needs before a match-the-pairs interstitial is added.
+    static let matchInterstitialMinGaps: Int = 3
+    /// Pairs in a match-the-pairs interstitial.
+    static let matchGroupSize: Int = 4
+    /// Fewest tokens an example sentence needs to be offered as arrange-the-words.
+    static let arrangeMinTokens: Int = 3
+    /// Most tokens an example sentence may have to be offered as arrange-the-words.
+    static let arrangeMaxTokens: Int = 9
+    /// Floor on multiple-choice options regardless of the ability-flexed count.
+    static let minMultipleChoiceOptions: Int = 3
+    /// Combo length from which a correct answer earns `comboMidMultiplier` XP.
+    static let comboMidStreak: Int = 3
+    /// Combo length from which a correct answer earns `comboHighMultiplier` XP.
+    static let comboHighStreak: Int = 5
+    /// XP multiplier at `comboMidStreak`.
+    static let comboMidMultiplier: Double = 1.5
+    /// XP multiplier at `comboHighStreak`.
+    static let comboHighMultiplier: Double = 2.0
+    /// A "Show me" reveal is an admitted "I don't know": recorded as a miss, never a lost heart (C12).
+    static let revealCostsHeart: Bool = false
+    /// A missed blind-spot probe diagnoses an untaught concept; it never costs a heart (C19).
+    static let probeMissCostsHeart: Bool = false
+    /// Questions between a miss and its stepped-down remedial (C6); never past the trailing probes.
+    static let remedialSpacing: Int = 2
+    /// Word cards shown in the teaching stage before practice (never-reviewed items first).
+    /// Never below the largest lesson: a lesson item without a card is a word the
+    /// learner first meets as a question, so the cap tracks the lesson sizes.
+    static let teachingWordCards: Int = max(Tuning.lessonSize, Tuning.scopedLessonSize)
+    /// A stored concept description shorter than this is "thin": the AI summary may replace it only when the content has no teaching block (C17).
+    static let thinExplanationLength: Int = 40
+    /// Seconds a "Mastered!" / "moving on" flash stays on screen during practice.
+    static let lessonFlashSeconds: Double = 1.4
+    /// First-attempt accuracy (percent) from which the completion screen praises the lesson.
+    static let lessonPraiseAccuracy: Int = 80
+    /// First-attempt accuracy (percent) from which the completion screen calls it solid work (below: "keep going").
+    static let lessonEncourageAccuracy: Int = 50
+    /// Every lesson that ended at zero hearts counts toward the day's lesson count and earns the finishing XP (it does not — see `heartsOutCompletionFraction` for the one that does).
+    static let outOfHeartsCountsAsComplete: Bool = false
+    /// Share of a lesson's scheduled questions a hearts-out recap must have answered to still count toward the day (a lesson worked almost to the end is not "nothing done today"; one abandoned early is).
+    static let heartsOutCompletionFraction: Double = 0.75
+    /// Most foreground minutes one lesson can credit (lesson time follows the activity rule: nothing under `minActivitySeconds`, rounded, capped) — C14 / D9.
+    static let lessonCreditCapMinutes: Int = 30
+}
+
+nonisolated extension Tuning {
+    // MARK: Package D-home — Home screen, daily plan, gates constants
+    // (append `static let` constants here, one-line comment each)
+    /// A single activity session can earn at most (plan target × this) minutes — a surface left open never pads the day (D9).
+    static let activityCreditCapMultiplier: Double = 2
+    /// Fewest paced lessons the plan asks for on a day once reading is unlocked (post-unlock pacing floor).
+    static let unlockedLessonsPerDayMin: Int = 1
+    /// Streak length at which Kiri celebrates (trophy pose + festive sparkles) — never below 1.
+    static let kiriCelebrationStreak: Int = 14
+    /// Streak length at which Kiri reads as happy rather than merely encouraging.
+    static let kiriHappyStreak: Int = 3
+    /// Streak length the Home greeting starts calling "momentum".
+    static let streakMomentumDays: Int = 3
+    /// Streak length the Home greeting calls a strong run.
+    static let streakStrongDays: Int = 7
+    /// Granularity the daily plan prescribes minutes in: rows are whole blocks of
+    /// this many minutes, and the plan's total never exceeds the learner's budget.
+    static let planMinuteBlock: Int = 5
+    /// Seconds a Home toast (empty-lesson headline, capture summary) stays on screen.
+    static let homeToastSeconds: Double = 2.6
+    /// How long the memoised "next Smart target" stays usable with no store mutation.
+    /// The selection itself only moves when the store changes — except for a review
+    /// falling due, which is pure clock — so this bounds how stale the Foundation
+    /// card's target name can get while Home re-renders.
+    static let smartTargetCacheSeconds: Double = 60
+
+    // firstrun-10-8: the daily plan's tilt and the readiness gate's thresholds used to
+    // be literals in DailyPlanConfig, DailyPlanEngine.categoryPrior and ReadinessConfig.
+    /// Top-ranked concepts whose modality affinities tilt the day's plan.
+    static let planTopConceptCount: Int = 6
+    /// Ceiling on how far a concept's observed gap sources can tilt it away from its category prior.
+    static let planObservedBlendMax: Double = 0.7
+    /// Gaps a concept needs before its observed gap sources dominate its category prior.
+    static let planObservedSmoothing: Double = 3.0
+    /// Share of the day spread evenly over every chosen activity, so none gets nothing (non-punitive).
+    static let planUniformFloor: Double = 0.2
+    /// Category prior: where vocabulary is best practised (share per activity, sums to 1).
+    static let planPriorVocabulary: [LearningModality: Double] = [.reading: 0.7, .listening: 0.15, .watching: 0.15]
+    /// Category prior: where grammar is best practised (share per activity, sums to 1).
+    static let planPriorGrammar: [LearningModality: Double] = [.reading: 0.7, .watching: 0.2, .speaking: 0.1]
+    /// Category prior: where pronunciation is best practised (share per activity, sums to 1).
+    static let planPriorPronunciation: [LearningModality: Double] = [.speaking: 0.5, .listening: 0.5]
+    /// Category prior: where phrasing is best practised (share per activity, sums to 1).
+    static let planPriorPhrasing: [LearningModality: Double] = [.reading: 0.4, .watching: 0.4, .speaking: 0.2]
+    /// Category prior: where register is best practised (share per activity, sums to 1).
+    static let planPriorRegister: [LearningModality: Double] = [.reading: 0.4, .watching: 0.4, .speaking: 0.2]
+    /// Verified base-concept coverage at which Reading unlocks for authentic content.
+    static let readingUnlockCoverage: Double = 0.5
+    /// Verified base-concept coverage at which Reading enters the scaffolded bridge.
+    static let readingBridgeCoverage: Double = 0.3
+    /// Verified base-concept coverage at which the higher activities open outright (a strong knower skips ahead).
+    static let higherUnlockCoverage: Double = 0.85
+    /// Demonstrated Reading minutes that open the higher activities once Reading is unlocked.
+    static let higherDemonstratedMinutes: Int = 15
+}
+
+nonisolated extension Tuning {
+    // MARK: Package D-flow — placement, preferences, deck/gap-map/retention constants
+    /// Days ahead a gap counts as "Coming up" (due within the window, not due now) — D13.
+    static let upcomingWindowDays: Double = 3
+    /// Seeded Foundation items released as due per day, in concept order (≈ two
+    /// concepts' worth); the rest stagger out day by day so day one never shows "380 due" — D3.
+    static let foundationSeedBatch: Int = 20
+    /// Days-per-week goals the preferences screen offers (D11).
+    static let weeklyGoalChoices: [Int] = [3, 4, 5, 6, 7]
+    /// Gap cards the deck previews inline before it offers "See all N" (the rest
+    /// expand in place and lazily, so a Foundation deck of several hundred cards
+    /// never renders behind the sections below it).
+    static let deckPreviewCount: Int = 12
+    /// Consecutive lowest-band misses in ONE category (vocabulary or grammar) before the
+    /// placement stops asking that category; the learner is a true beginner only when
+    /// every category has bottomed out — a weak grammar never hides a strong vocabulary (D6/B9).
+    static let placementBottomOutMisses: Int = 2
+    /// Items a band the BANK CANNOT PROBE IN FULL still needs before an all-correct
+    /// run clears it (D6/round 3). The top band holds only a couple of hand-written
+    /// items — fewer than `placementProbesPerConcept` — so without this no answer,
+    /// however strong, could ever place a learner above the highest band the content
+    /// covers. Two clean answers on the only items that exist is the bar.
+    static let placementThinBandMinItems: Int = 2
+    /// The band (A2) the placement staircase starts at (firstrun-11-8).
+    static let placementStartBand: Int = 2
+    /// The lowest staircase band, A1 in `AssessmentService.level(forBand:)` (firstrun-11-8).
+    static let placementMinBand: Int = 1
+    /// The highest staircase band, B2 in `AssessmentService.level(forBand:)` (firstrun-11-8).
+    static let placementMaxBand: Int = 4
+    /// Share of a fully probed band's items answered correctly that clears the band (firstrun-11-8).
+    static let placementBandClearRatio: Double = 0.5
+    /// Minutes a day the "light" time budget lets the plan prescribe (firstrun-10-8).
+    static let timeBudgetLightMinutes: Int = 10
+    /// Minutes a day the "standard" time budget lets the plan prescribe (firstrun-10-8).
+    static let timeBudgetStandardMinutes: Int = 20
+    /// Minutes a day the "intense" time budget lets the plan prescribe (firstrun-10-8).
+    static let timeBudgetIntenseMinutes: Int = 35
+}
+
+nonisolated extension Tuning {
+    // MARK: Package E-read — reading / capture / tagger constants
+    /// Heuristic tagger confidence (0…1) below which a captured gap is left UNTAGGED (conceptId nil) — E1.
+    static let tagConfidenceFloor: Double = 0.55
+    /// Confidence recorded when the AI matcher (not the heuristic) names an existing concept.
+    static let tagAIConfidence: Double = 0.9
+    /// Confidence recorded on a gap that created (or was folded into) a new concept.
+    static let tagNewConceptConfidence: Double = 0.7
+    /// Tagger score for a French headword that appears verbatim in a concept's content items (a content-named skill).
+    static let tagLexiconWeight: Double = 1.0
+    /// Tagger score for a keyword hit on the concept's trigger list.
+    static let tagKeywordWeight: Double = 0.75
+    /// Tagger score for a part-of-speech signal that points at the concept (sized so POS + category alone stays below the floor).
+    static let tagPartOfSpeechWeight: Double = 0.3
+    /// Tagger score for the gap and concept sharing a category (weak on its own — never enough alone).
+    static let tagCategoryWeight: Double = 0.2
+    /// Tagger score for the gap's level sitting at or next to the concept's level.
+    static let tagLevelWeight: Double = 0.1
+    /// Normalised-name token overlap (Jaccard) at or above which two concept names are near-duplicates — E3.
+    static let tagNearDuplicateSimilarity: Double = 0.6
+    /// Most words a headword may contain and still be asked in a format the learner
+    /// WRITES OUT (fill-blank, "translate to French") or arranges — also the widest
+    /// drag the reader offers. Sized to hold the bundled idiom set, whose longest
+    /// expression ("C'est la goutte d'eau qui fait déborder le vase") is nine
+    /// words — a page must never offer to save something the deck then refuses
+    /// (read-4-3).
+    static let maxCaptureWords: Int = 10
+    /// Most words a card may hold AT ALL. Wider than `maxCaptureWords` because a
+    /// whole dialogue line is worth keeping as something to recognise even when it
+    /// is too long to type back; sized to hold the longest shipped Listen line
+    /// ("Tu ne trouves pas que le télétravail brouille la frontière entre vie pro
+    /// et vie perso ?", seventeen words) — a surface must never offer a line the
+    /// deck then refuses (talkmedia-6-1).
+    static let maxCardWords: Int = 18
+    /// Fewest letters a word needs before the reader offers it as key vocabulary
+    /// (shorter words are the grammar the piece is made of, not what it teaches).
+    static let keyVocabularyMinLength: Int = 6
+    /// Most key-vocabulary chips one piece offers.
+    static let keyVocabularyCount: Int = 12
+    /// Highest curated level Reading shows while the gate is in its bridge state (E20 / D5).
+    static let readingBridgeMaxLevel: CEFRLevel = .A2
+    /// Bands away from the learner's level a piece may sit and still be "at your level" in the library.
+    static let readingLevelWindow: Int = 1
+    /// Seconds a word/phrase lookup may take before the sheet shows an explicit error (bounded spinner — E26).
+    static let glossTimeoutSeconds: TimeInterval = 12
+    /// Seconds a sentence translation may take before the translator shows an explicit error.
+    static let translateTimeoutSeconds: TimeInterval = 15
+    /// Seconds a headline fetch or search may take before the feed shows an explicit error.
+    static let newsTimeoutSeconds: TimeInterval = 10
+    /// Most offline captures the store re-translates in one pass after a gloss succeeds (E4).
+    static let pendingTranslationBatch: Int = 5
+    /// Per-term failures in a row that end a pending-translation pass: one word the
+    /// service chokes on is skipped so the rest still get their meaning, but a
+    /// service that is evidently down is not asked five times over (E4).
+    static let pendingTranslationFailureStreak: Int = 2
+    /// Entries kept in the on-device translation cache (LRU).
+    static let translationCacheLocalLimit: Int = 600
+    /// Sentences per body text (mean words/sentence) at or above which a text reads as B2 rather than B1.
+    static let readabilityB2WordsPerSentence: Double = 20
+    /// Mean words per sentence at or above which a text reads as B1 rather than A2.
+    static let readabilityB1WordsPerSentence: Double = 13
+    /// Mean words per sentence at or above which a text reads as A2 rather than A1.
+    static let readabilityA2WordsPerSentence: Double = 8
+    /// Share of long words (≥ `readabilityLongWordLength` letters) that bumps the estimate one band up.
+    static let readabilityLongWordShare: Double = 0.28
+    /// Letters from which a word counts as "long" for the readability estimate.
+    static let readabilityLongWordLength: Int = 9
+    /// Highest score keyword hits alone can reach, so only a content-lexicon hit scores a full 1.0 (read-10-10).
+    static let tagKeywordCeiling: Double = 0.95
+    /// Score each keyword hit after the first adds to `tagKeywordWeight` (read-10-10).
+    static let tagKeywordStep: Double = 0.1
+    /// Seconds the AI concept matcher may take before the on-device heuristic decides instead (read-10-10).
+    static let tagAIRequestTimeoutSeconds: TimeInterval = 20
+    /// Seconds a shared translation-cache read may take before the live service is asked instead (read-10-10).
+    static let translationCloudReadTimeoutSeconds: TimeInterval = 4
+    /// Seconds a shared translation-cache write may take before it is abandoned (read-10-10).
+    static let translationCloudWriteTimeoutSeconds: TimeInterval = 6
+    /// News cards the feed shows at first, and how many more each "Load more" adds (read-10-10).
+    static let newsFeedPageSize: Int = 8
+    /// Seconds a finger must rest on the text before a drag selects a phrase instead of scrolling (read-10-10).
+    static let readerPhraseHoldSeconds: TimeInterval = 0.16
+    /// Seconds the gloss sheet stays up after a save, so the "Saved" state is seen before it closes (read-10-10).
+    static let glossSavedDismissDelaySeconds: TimeInterval = 0.6
+}
+
+nonisolated extension Tuning {
+    // MARK: Package E-talk — converse / speaking constants
+    /// Concept ids kept from one speaking-feedback list (mistakes / strengths) — more is noise, not evidence.
+    static let speakFeedbackMaxConcepts: Int = 3
+    /// Seconds the tutor may take to answer one Converse turn before the turn fails as "service unavailable".
+    static let converseReplyTimeout: TimeInterval = 40
+    /// Seconds a Converse hint request may take before it fails.
+    static let converseHintTimeout: TimeInterval = 30
+    /// Seconds the speaking-feedback request may take before it fails.
+    static let speakFeedbackTimeout: TimeInterval = 40
+    /// Seconds a scenario survival-guide request may take before it fails.
+    static let scenarioGuideTimeout: TimeInterval = 45
+    /// Seconds a speech-to-text upload may take before it fails.
+    static let speechToTextTimeout: TimeInterval = 60
+    /// Free-speech session lengths the Speak duration selector offers, in minutes (each is a hard recording cap).
+    static let speakDurationChoicesMinutes: [Int] = [1, 2, 3, 5]
+    /// Free-speech session length selected by default, in minutes.
+    static let speakDefaultDurationMinutes: Int = 2
+    /// Hard recording cap for one guided-prompt answer, in seconds.
+    static let speakGuidedRecordingSeconds: Int = 90
+    /// Hard recording cap for one spoken Converse turn, in seconds.
+    static let converseRecordingSeconds: Int = 45
+    /// Days (including today) the Speak header's "this week" minutes cover.
+    static let speakStatsWindowDays: Int = 7
+    /// Fluency score from which speaking feedback reads as strong (green).
+    static let speakScoreStrongFloor: Int = 75
+    /// Fluency score from which speaking feedback reads as fair (amber); below is weak.
+    static let speakScoreFairFloor: Int = 50
+    /// Most deck cards one correction may leave behind when the corrected line is
+    /// too long to be a card and has to be reduced to the parts that changed — a
+    /// five-minute monologue must not flood the deck (talkmedia-4-1).
+    static let maxCorrectionCards: Int = 2
+    /// Fewest words a shortened correction card keeps, so a one-word fix ("la")
+    /// is saved with the words around it instead of on its own.
+    static let correctionCardContextWords: Int = 3
+    /// Seconds within which re-submitting the same answer for feedback counts as
+    /// the same attempt, so one attempt never books two misses (talkmedia-4-4).
+    static let speakFeedbackRepeatWindow: TimeInterval = 300
+    /// Seconds of audio a recording cut short by an interruption needs before it
+    /// is worth transcribing at all (talkmedia-4-3).
+    static let minimumUsableRecordingSeconds: Int = 3
+    /// Sampling temperature for the Converse tutor's turns — loose enough to vary a scene (talkmedia-11-8).
+    static let converseReplyTemperature: Double = 0.7
+    /// Sampling temperature for a Converse "what could I say?" hint (talkmedia-11-8).
+    static let converseHintTemperature: Double = 0.6
+    /// Sampling temperature for Speak's correction and feedback — kept low so a correction is stable (talkmedia-11-8).
+    static let speakFeedbackTemperature: Double = 0.4
+    /// Sampling temperature for a Scenarios survival guide (talkmedia-11-8).
+    static let scenarioGuideTemperature: Double = 0.4
+}
+
+nonisolated extension Tuning {
+    // MARK: Package E-media — listening / watching constants
+    /// Seconds a natural-voice clip may take to arrive before the player falls back to the built-in voice (bounded buffering — E17).
+    static let ttsFetchTimeout: TimeInterval = 12
+    /// Natural-voice clips kept on disk before the least-recently-used are trimmed.
+    static let ttsDiskCacheFiles: Int = 400
+    /// Seconds between checks of whether the one-shot voice is still producing sound, so a "playing" highlight clears when the audio ends.
+    static let voicePlaybackPollInterval: TimeInterval = 0.2
+    /// Seconds a trending-feed or search request may take before the Watch feed shows an explicit error.
+    static let videoFeedTimeout: TimeInterval = 10
+    /// Seconds one transcript request (captions, translation, backend) may take before it counts as failed.
+    static let transcriptRequestTimeout: TimeInterval = 15
+    /// Seconds the caption waterfall (every provider, plus one retry) may take before the panel shows an error — translation of English captions is budgeted separately.
+    static let transcriptTotalTimeout: TimeInterval = 45
+    /// Seconds to wait before the one retry of an empty transcript pass (transient provider hiccups).
+    static let transcriptRetryDelay: TimeInterval = 0.8
+    /// Caption lines translated per AI request when only English captions exist.
+    static let transcriptTranslationBatch: Int = 20
+    /// Most AI translation requests one transcript may make (× batch = the longest transcript translated in full); lines beyond stay English and the panel says so.
+    static let transcriptTranslationMaxBatches: Int = 40
+    /// Seconds the progressive English → French translation pass may run after captions are shown before remaining lines are left in English.
+    static let transcriptTranslationTimeout: TimeInterval = 120
+    /// Consecutive failed/unreadable translation batches before the pass stops and reports the service.
+    static let transcriptTranslationMaxConsecutiveFailures: Int = 2
+    /// Seconds the Watch skip-back / skip-forward buttons move by (must be a value SF Symbols draws: 5, 10, 15, 30, 45, 60, 75 or 90).
+    static let watchSeekStepSeconds: Double = 5
+    /// Sampling temperature for translating English caption lines into French — low, so a line reads the same each time (talkmedia-11-8).
+    static let transcriptTranslationTemperature: Double = 0.3
+    /// Seconds after the learner stops scrolling a Watch transcript before it follows the video again (talkmedia-11-8).
+    static let watchFollowAlongResumeSeconds: TimeInterval = 5
+    /// Seconds the fullscreen Watch controls stay up before they hide themselves (talkmedia-11-8).
+    static let watchControlsAutoHideSeconds: TimeInterval = 3.5
+    /// Natural-voice playback speeds a clip may be set to — the range the audio player can render (talkmedia-11-8).
+    static let voicePlaybackRateRange: ClosedRange<Float> = 0.5...2.0
+    /// Seconds of silence the system voice leaves after each Listen dialogue line (talkmedia-11-8).
+    static let dialoguePostUtteranceDelay: TimeInterval = 0.35
+    /// Natural-voice stability (0–1): steadier delivery for a learner's ear (talkmedia-11-8).
+    static let naturalVoiceStability: Double = 0.5
+    /// Natural-voice similarity boost (0–1): how closely a clip keeps the chosen voice (talkmedia-11-8).
+    static let naturalVoiceSimilarityBoost: Double = 0.8
+    /// Natural-voice style exaggeration (0–1): a little expression, never theatrical (talkmedia-11-8).
+    static let naturalVoiceStyle: Double = 0.2
+    /// Playback speed of a "Listen slowly" replay of a word or example (talkmedia-11-8).
+    static let slowVoiceRate: Float = 0.6
+    /// Fraction of the system voice's default rate used when a slow replay falls back to it (talkmedia-11-8).
+    static let slowSystemVoiceRateFactor: Float = 0.6
+    /// Videos fetched per trending-feed category (talkmedia-11-8).
+    static let trendingFeedPageSize: Int = 15
+    /// Videos fetched per Watch search (talkmedia-11-8).
+    static let videoSearchPageSize: Int = 20
+    /// Listen's playback speeds, in the order the speed button cycles through them (talkmedia-11-8).
+    static let listenPlaybackSpeeds: [(label: String, rate: Float)] = [
+        ("0.7x", 0.7), ("0.85x", 0.85), ("1x", 1.0), ("1.15x", 1.15), ("1.3x", 1.3),
+    ]
+    /// Index into `listenPlaybackSpeeds` a dialogue starts at: normal speed (talkmedia-11-8).
+    static let listenDefaultSpeedIndex: Int = 2
+    /// Watch's playback speeds, in the order the speed button cycles through them (talkmedia-11-8).
+    static let watchPlaybackSpeeds: [Double] = [0.75, 1.0, 1.25]
+    /// Index into `watchPlaybackSpeeds` a video starts at: normal speed (talkmedia-11-8).
+    static let watchDefaultSpeedIndex: Int = 1
+    /// Milliseconds between the embedded YouTube player's time/state reports to the app (talkmedia-11-8).
+    static let youTubeTimePollMilliseconds: Int = 250
+    /// Milliseconds between attempts to find the embedded YouTube player once the page loads (talkmedia-11-8).
+    static let youTubePlayerFinderMilliseconds: Int = 300
+    /// Shortest deadline `Deadline.run` will wait, so a zero or negative budget still lets a ready answer through.
+    static let deadlineMinimumSeconds: TimeInterval = 0.05
+}
+
+nonisolated extension Tuning {
+    // MARK: UX-09 — launch reconcile budget (don't block launch on the network)
+    /// Seconds a cold launch waits for the account reconcile before a learner with a readable local record enters the app (the reconcile finishes in the background).
+    static let launchReconcileBudget: TimeInterval = 2.5
+    /// Seconds a launch with nothing on the device may wait before the loading screen offers "Still syncing…" with "Continue offline".
+    static let launchOfflineOfferDelay: TimeInterval = 5
+}
+
+nonisolated extension Tuning {
+    // MARK: UX-15 — the first Home before any lesson
+    /// Minutes the header promises a first lesson takes ("about 5 minutes"): `lessonSize` items plus the teaching cards, an estimate to revisit once real lesson-minute data exists.
+    static let lessonEstimateMinutes: Int = 5
+}
+
+nonisolated extension Tuning {
+    // MARK: UX-06 — when the onboarding preferences cover may rise
+    /// Seconds the preferences cover waits after it becomes due (a lesson or a Home sheet/cover just closed) so it never presents while another presentation is still animating away.
+    static let preferencesPresentDelay: TimeInterval = 0.6
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed — the For You engine (redesign)
+    /// Owner decision: the feed is open from day one (it is the hook); until Watching unlocks it leans on level-appropriate content.
+    static let feedOpenBeforeWatchingUnlock: Bool = true
+
+    // Sources (YouTube quota: ~10,000 units a day across every user)
+    /// Longest video, in seconds, that counts as a Short (played whole, vertical).
+    static let feedShortMaxSeconds: Int = 180
+    /// Shortest video, in seconds, the feed cuts a clip from (videos between this and a Short are skipped).
+    static let feedClipSourceMinSeconds: Int = 240
+    /// Videos asked for per trending-chart call (videos.list chart=mostPopular costs 1 unit).
+    static let feedChartPageSize: Int = 20
+    /// Results asked for per Shorts search (search.list costs 100 units).
+    static let feedShortsSearchPageSize: Int = 25
+    /// Most Shorts searches one page load may spend.
+    static let feedShortsSearchesPerLoad: Int = 1
+    /// Most Shorts searches one app session may spend.
+    static let feedShortsSearchSessionCap: Int = 3
+
+    // Paging
+    /// Content cards (Shorts, clips, news) composed per page; practice cards come on top.
+    static let feedPageSize: Int = 12
+    /// Cards from the end at which the next page is composed (and fetched when the pool runs low).
+    static let feedLoadMoreThreshold: Int = 4
+    /// Fewest content cards a page aims for before cards the learner already saw may come back (a key-less feed is never empty).
+    static let feedMinimumContentCards: Int = 6
+    /// Video cards ahead of the one on screen whose transcript and clip window are prepared.
+    static let feedPrepareAhead: Int = 2
+    /// Most quick checks built per page from the learner's words.
+    static let feedQuickCheckPoolSize: Int = 12
+
+    // Composition
+    /// Content cards within which a creator may not repeat (relaxed only when nothing else is left).
+    static let feedCreatorSpacing: Int = 4
+    /// Most content cards of one kind in a row (relaxed only when nothing else is left).
+    static let feedMaxKindRun: Int = 3
+    /// Content cards between quick checks.
+    static let feedQuickCheckEvery: Int = 5
+    /// Content cards between speaking prompts.
+    static let feedSpeakPromptEvery: Int = 8
+
+    // Ranking
+    /// Weight of the learner's topic affinity (−1…1) in a card's score.
+    static let feedRankAffinityWeight: Double = 1.0
+    /// Weight of level fit (0…1) in a card's score.
+    static let feedRankLevelWeight: Double = 0.8
+    /// Weight of freshness (0…1) in a card's score.
+    static let feedRankFreshnessWeight: Double = 0.4
+    /// Level fit lost per CEFR band between a card and the learner's target band.
+    static let feedLevelFitFalloff: Double = 0.5
+    /// Bands above the learner's level that "Stretch me" aims at.
+    static let feedStretchLevelOffset: Int = 1
+    /// Level fit of a card with no stated level (YouTube) once Watching is unlocked.
+    static let feedUnknownLevelFit: Double = 0.5
+    /// Level fit of a card with no stated level before Watching unlocks (lean on level-appropriate content).
+    static let feedUnknownLevelFitBeforeUnlock: Double = 0.2
+    /// Level weight multiplier before Watching unlocks.
+    static let feedPreUnlockLevelWeightMultiplier: Double = 1.5
+    /// Hours after publication at which a card's freshness reaches 0.
+    static let feedFreshnessHorizonHours: Double = 72
+    /// Freshness of a card with no publication date.
+    static let feedUnknownFreshness: Double = 0.25
+    /// Score bonus for a video whose audio is in the feed language.
+    static let feedTargetAudioBonus: Double = 0.3
+    /// Share of candidates (0…1) that get the exploration bonus, so the feed keeps learning.
+    static let feedExplorationShare: Double = 0.15
+    /// Score bonus an exploring candidate gets.
+    static let feedExplorationBonus: Double = 0.6
+    /// Largest random jitter added to a score, so equal scores do not always land in the same order.
+    static let feedRankJitter: Double = 0.05
+    /// Topic affinity from which the "why" line names the topic.
+    static let feedWhyAffinityThreshold: Double = 0.2
+    /// Freshness from which the "why" line calls a card fresh.
+    static let feedWhyFreshThreshold: Double = 0.5
+
+    // Taste
+    /// Range a topic affinity is clamped to.
+    static let feedTasteAffinityRange: ClosedRange<Double> = -1...1
+    /// Affinity change per unit of watched fraction away from the neutral fraction.
+    static let feedTasteWatchedWeight: Double = 0.3
+    /// Watched fraction that leaves affinity unchanged (above it rises, below it falls).
+    static let feedTasteWatchedNeutralFraction: Double = 0.4
+    /// Affinity change for a fast skip.
+    static let feedTasteSkipDelta: Double = -0.1
+    /// Affinity change for a like (an unlike reverses it).
+    static let feedTasteLikeDelta: Double = 0.3
+    /// Affinity change for a save (an unsave reverses it).
+    static let feedTasteSaveDelta: Double = 0.25
+    /// Affinity change for "Not interested".
+    static let feedTasteNotInterestedDelta: Double = -0.5
+    /// Affinity change for opening the full video or article.
+    static let feedTasteOpenedFullDelta: Double = 0.2
+    /// Affinity change for looking up a subtitle word.
+    static let feedTasteLookupDelta: Double = 0.05
+    /// Affinity at or below which "Not interested" mutes the topic.
+    static let feedTasteTopicMuteThreshold: Double = -0.9
+    /// Recently seen card ids remembered.
+    static let feedSeenCap: Int = 400
+    /// Liked card ids remembered (so the heart stays filled).
+    static let feedLikedCap: Int = 500
+    /// Saved cards kept for the Profile grid.
+    static let feedSavedCap: Int = 300
+    /// Seconds on a content card under which leaving it counts as a fast skip.
+    static let feedFastSkipSeconds: TimeInterval = 2
+
+    // Clip finder
+    /// Shortest clip window, in seconds.
+    static let feedClipMinSeconds: Double = 20
+    /// Longest clip window, in seconds.
+    static let feedClipMaxSeconds: Double = 60
+    /// Clip length the scorer prefers, in seconds (also the fallback window's length).
+    static let feedClipTargetSeconds: Double = 40
+    /// Seconds at the start of a video a clip never starts in (the intro).
+    static let feedClipIntroSkipSeconds: Double = 30
+    /// Fraction of a video's length a clip never starts in, when larger than the intro seconds.
+    static let feedClipIntroSkipFraction: Double = 0.05
+    /// Seconds at the end of a video a clip never reaches (the outro).
+    static let feedClipOutroSkipSeconds: Double = 20
+    /// Slowest readable speech in a clip, in words per second.
+    static let feedClipMinWordsPerSecond: Double = 1.2
+    /// Fastest readable speech in a clip, in words per second.
+    static let feedClipMaxWordsPerSecond: Double = 3.5
+    /// Score lost per half-band of distance from the middle of the readable band.
+    static let feedClipDensityWeight: Double = 0.5
+    /// Score lost per target-length of distance from the preferred clip length.
+    static let feedClipLengthWeight: Double = 0.5
+    /// Score bonus per "?" or "!" in a window (a reaction proxy).
+    static let feedClipReactionBonus: Double = 0.1
+    /// Most reaction bonus one window can earn.
+    static let feedClipReactionBonusCap: Double = 0.4
+    /// Fraction into the video the fallback window starts at, when there is no usable transcript.
+    static let feedClipFallbackStartFraction: Double = 0.3
+    /// Seconds before a clip's start the player may sit before it is sent back to the start.
+    static let feedClipSeekTolerance: Double = 1
+    /// Seconds a subtitle line stays up after it ends, when no next line has started.
+    static let feedSubtitleHoldSeconds: Double = 1.5
+
+    // MARK: Feed UI — the For You screen (redesign)
+    /// Cards either side of the one on screen that keep a live player (1 = the next one preloads).
+    static let feedPlayerKeepDistance: Int = 1
+    /// Largest forward step, in seconds, between two playback samples counted as watching (longer is a seek or stall).
+    static let feedWatchMaxStepSeconds: Double = 2
+    /// Seconds before the player's own end a Short or clip loops back, so it never stops on the end screen.
+    static let feedLoopEndMarginSeconds: Double = 0.4
+}
+
+nonisolated extension Tuning {
+    // MARK: My words & Profile — the two tabs (redesign)
+    /// Saved feed cards the Profile grid shows before it offers "See all N".
+    static let profileSavedClipsPreview: Int = 9
+}
+
+nonisolated extension Tuning {
+    // MARK: Pass 2 rules — no hearts, no unlocks, no daily goals, level-up by lessons
+    /// Whether ordinary lessons run on hearts (pass 2: they do not — a mistake never ends or blocks a lesson).
+    static let lessonsHaveHearts: Bool = false
+    /// Whether every practice module (Reading, Listening, Speaking, Watching) is open from day one (pass 2: yes, no minute or coverage gates).
+    static let modulesOpenFromStart: Bool = true
+    /// Lowest first-attempt accuracy at which a completed full lesson counts as passed on the Learn path
+    /// (the level itself now follows proven mastery — `MasteryRule`, D6).
+    static let fullLessonPassAccuracy: Double = 0.8
+    /// Days a newly mastered concept stays the Today card's highlight.
+    static let todayHighlightDays: Int = 2
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed — pass 2 engine additions (Today, micro lessons, progress, safety, cache, shadowing)
+    /// YouTube `safeSearch` for every search the app makes ("strict" or "moderate"; owner decision: strict).
+    static let feedSafeSearch: String = "strict"
+    /// Content cards between two micro lessons (one concept's rule and 3–4 items).
+    static let feedMicroLessonEvery: Int = 6
+    /// Concepts the feed prepares micro lessons for per load (from the selector's ranking).
+    static let feedMicroLessonPoolSize: Int = 3
+    /// Fewest items a micro lesson needs; a concept with fewer usable authored items is skipped.
+    static let feedMicroLessonMinItems: Int = 3
+    /// Most items a micro lesson asks (about a minute).
+    static let feedMicroLessonMaxItems: Int = 4
+    /// Content cards between two progress cards.
+    static let feedProgressEvery: Int = 10
+    /// Days back a concept mastered through practice still earns a progress card.
+    static let feedProgressMasteredDays: Int = 7
+    /// Fewest words saved plus learned in seven days before "Your week" earns a card.
+    static let feedProgressWeekMinWords: Int = 5
+    /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
+    static let feedMaxInsertShare: Double = 0.4
+    /// Most content cards the on-device cache keeps from the last ranked page.
+    static let feedCacheMaxCards: Int = 16
+    /// Hours a cached page stays usable at launch; older caches are ignored.
+    static let feedCacheMaxAgeHours: Double = 48
+    /// Most words of a line (and of an attempt) the shadowing scorer aligns.
+    static let shadowingMaxWords: Int = 80
+    /// Score from which a "Say it" attempt reads as a match (green).
+    static let shadowingGoodScore: Double = 0.8
+    /// Score from which a "Say it" attempt reads as close (amber); below is "try again".
+    static let shadowingFairScore: Double = 0.5
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed cards — micro lessons, progress, copy the subtitle (pass 2 UI)
+    /// Longest "Say it" recording of one subtitle line, in seconds (the recorder stops itself there).
+    static let feedShadowingRecordingSeconds: Int = 15
+}
+
+nonisolated extension Tuning {
+    // MARK: Library and swipe review (pass 2)
+    /// Fewest words a saved card needs to sit under Phrases rather than Words.
+    static let libraryPhraseMinWords: Int = 2
+    /// Most cards one swipe review asks (due first, weakest first).
+    static let swipeReviewSessionSize: Int = 20
+    /// The FSRS grade a right swipe ("knew it") books; a left swipe books `.again`.
+    static let swipeReviewKnewGrade: ReviewGrade = .good
+    /// Concept-evidence weight of a self-judged swipe, lighter than an answered question.
+    static let swipeReviewEvidenceWeight: Double = 0.5
+    /// Points a released card must travel (or be flung) sideways to commit a verdict.
+    static let swipeReviewCommitDistance: Double = 110
+}
+
+nonisolated extension Tuning {
+    // MARK: Mastery rule and the feed's proving cards (D6 / D7 / D8 — "Mastery must be proven")
+    /// Different days with a correct answer a concept needs before the rule counts it mastered.
+    static let masteryProofMinDays: Int = 2
+    /// Most day keys the proof ledger keeps per evidence kind (the newest ones).
+    static let masteryProofDaysKept: Int = 4
+
+    /// The kinds of proof a CORRECT answer in this format shows (`MasteryRule`).
+    /// Picking among options — true/false included, which judges a shown pairing
+    /// rather than retrieving anything — is recognition; arranging is recall; a typed
+    /// answer is recall AND a productive use. Free speech and conversation prove
+    /// nothing through this door: a scene reply books its productive use through
+    /// `AppStore.recordProductiveUse` after the scene judge (D7), and a Say-it line
+    /// books nothing at all (pass 3: practice, not scoring). Listed exhaustively so
+    /// a new format has to make this choice on purpose.
+    static func masteryEvidence(for format: AnswerFormat) -> Set<MasteryEvidenceKind> {
+        switch format {
+        case .multipleChoice, .trueFalse, .match, .probe: return [.recognition]
+        case .arrange: return [.recall]
+        case .fillBlank, .translation: return [.recall, .productive]
+        case .speaking, .converse: return []
+        }
+    }
+
+    /// Whether the rule asks this category for a productive use (owner rule: grammar).
+    static func masteryRequiresProductiveUse(_ category: GapCategory) -> Bool {
+        switch category {
+        case .grammar: return true
+        case .vocabulary, .pronunciation, .phrasing, .register: return false
+        }
+    }
+
+    /// Whether concepts of this category must be mastered to level up. Pronunciation
+    /// stays out until phoneme-level scoring exists (D8): a transcript cannot judge articulation.
+    static func countsTowardLevel(_ category: GapCategory) -> Bool {
+        switch category {
+        case .pronunciation: return false
+        case .vocabulary, .grammar, .phrasing, .register: return true
+        }
+    }
+
+    /// Concept evidence weight of a Talk/Text scene reply the judge credits (or rejects).
+    static let sceneUseEvidenceWeight: Double = 0.8
+
+    /// Concepts the feed treats as proving targets per load (closest to mastery first).
+    static let feedProvingTargetsPerLoad: Int = 4
+    /// Typed recall items a micro lesson asks (the last of its items; the rest stay tap formats).
+    static let feedMicroLessonRecallItems: Int = 1
+    /// Most typed recall quick checks built per page from the proving targets' authored items.
+    static let feedRecallCheckPoolSize: Int = 4
+    /// Most Say-it practice cards built per page from the proving targets' authored items.
+    static let feedSayItPoolSize: Int = 3
+    /// Longest authored example sentence, in words, a Say-it card asks the learner to say.
+    static let feedSayItMaxWords: Int = 10
+    /// Lowest tagger confidence at which a learner's own word links its quick check to a concept
+    /// (content and placement tags carry no confidence and always link).
+    static let feedQuickCheckConceptTagFloor: Double = 0.8
+
+    /// Fewest letters a ONE-word target form needs before the scene judge counts it on its
+    /// own ("le" or "la" said in passing is not a use of the definite articles).
+    static let sceneJudgeMinSingleWordLetters: Int = 4
+    /// Fewest words a scene reply needs before the judge looks at it.
+    static let sceneJudgeMinReplyWords: Int = 2
+    /// Most words a framed form ("ne... pas") may wrap between its parts in a scene reply.
+    static let sceneJudgeMaxFrameGapWords: Int = 3
+    /// Seconds the optional LLM check on a scene reply may take before the pattern match stands alone.
+    static let sceneJudgeCheckTimeout: TimeInterval = 12
+    /// Sampling temperature of the LLM check on a scene reply (a yes/no judgement, kept cold).
+    static let sceneJudgeCheckTemperature: Double = 0
+
+    // MARK: Scene cards — Talk and Text in For you (pass 3: "Talk and Text cards in For you")
+    /// A Talk or Text scene may follow every this many content cards (they share one slot).
+    static let feedSceneEvery: Int = 9
+    /// Most scene cards built per page from the proving targets.
+    static let feedScenePoolSize: Int = 2
+    /// Learner replies a feed scene takes before it wraps up (a short exchange, not a call).
+    static let feedSceneMaxLearnerTurns: Int = 4
+    /// Longest spoken reply in a Talk scene, in seconds.
+    static let feedSceneRecordingSeconds: Int = 30
+    /// Turns of a scene's thread the card shows at once (the newest).
+    static let feedSceneVisibleTurns: Int = 4
+
+    // MARK: Key proxies — Supabase Edge Functions that hold every third-party key
+    /// Host the proxy URLs are built on when a build has no project URL (never contacted).
+    static let proxyUnconfiguredBase: String = "https://unconfigured.invalid"
+    /// Path of the Edge Functions under the project URL.
+    static let proxyFunctionsPath: String = "functions/v1"
+    /// Chat completions (OpenRouter).
+    static let proxyLLMFunction: String = "llm-proxy"
+    /// Text-to-speech (ElevenLabs).
+    static let proxyTTSFunction: String = "tts-proxy"
+    /// Speech-to-text (ElevenLabs Scribe).
+    static let proxySTTFunction: String = "stt-proxy"
+    /// YouTube Data API.
+    static let proxyYouTubeFunction: String = "youtube-proxy"
+    /// News search.
+    static let proxyNewsFunction: String = "news-proxy"
+    /// Caption transcripts.
+    static let proxyTranscriptFunction: String = "transcript-proxy"
+    /// The chat model every text feature asks for (the proxy's allow-list must contain it).
+    static let proxyChatModel: String = "openai/gpt-4o-mini"
+    /// The text-to-speech model every natural voice uses (the proxy's allow-list must contain it).
+    static let proxyTTSModel: String = "eleven_multilingual_v2"
+    /// Results a news search asks for (the proxy caps it at 20).
+    static let newsPageSize: Int = 20
+}
+
+nonisolated extension Tuning {
+    // MARK: Telemetry (FE-2) — the device event queue and the impression rule (build plan §4.1)
+    /// Most events the queue holds; past it the oldest are dropped (a long offline spell).
+    static let telemetryQueueCap: Int = 2_000
+    /// Queued events that make a flush due.
+    static let telemetryFlushEvery: Int = 20
+    /// Seconds after the last flush attempt at which queued events are due anyway.
+    static let telemetryFlushSeconds: TimeInterval = 30
+    /// Minutes of no events after which the next event starts a new telemetry session.
+    static let telemetrySessionIdleMinutes: Double = 30
+    /// Most events one request carries (CONFIG.events.maxBatchEvents on the server).
+    static let telemetryMaxBatchEvents: Int = 100
+    /// Days after which a queued event is dropped unsent (CONFIG.events.maxClientAgeDays: the server rejects older).
+    static let telemetryMaxEventAgeDays: Double = 30
+    /// Events recorded between two writes of the queue to disk (background and every flush also write).
+    static let telemetryPersistEvery: Int = 5
+    /// Seconds before the first retry after a failed send; doubles per failure.
+    static let telemetryRetryBaseSeconds: TimeInterval = 30
+    /// Longest wait between two retries, seconds.
+    static let telemetryRetryMaxSeconds: TimeInterval = 15 * 60
+    /// Owner decision 6 (open): whether a word tap may carry its lemma id. Off until decided.
+    static let telemetrySendsLemmaIds: Bool = false
+    /// Owner decision 6 (open): whether the daily vocabulary-size estimate is sent. Off until decided.
+    static let telemetrySendsVocabEstimate: Bool = false
+    /// The `platform` every event names.
+    static let telemetryPlatform: String = "ios"
+    /// `rankerConfigVersion` the direct (pre-pool) feed path reports: no server ranker config.
+    static let telemetryDirectRankerConfigVersion: Int = 0
+    /// Milliseconds a card must stay on screen before it counts as an impression.
+    static let feedImpressionMinMs: Double = 300
+    /// Share of a card that must be visible for its time on screen to count toward an impression.
+    static let feedImpressionMinVisibleShare: Double = 0.5
+    /// Content cards a first session needs before it counts as complete (build plan §2.8).
+    static let firstSessionCompleteContentCards: Int = 8
+    /// Learning cards answered a first session needs before it counts as complete (§2.8).
+    static let firstSessionCompleteLearningAnswers: Int = 1
+
+    // MARK: Feed engine v1 — topics (FE-4) — the topic tree's spread and per-item limits (build plan §2.4)
+    /// Share of a node's delta written to its parent; also the parent's share in the back-off read
+    /// (CONFIG.topics.parentShare on the server).
+    static let feedTasteParentShare: Double = 0.5
+    /// Grandparent's share in the back-off read (CONFIG.topics.grandShare).
+    static let feedTasteGrandShare: Double = 0.25
+    /// Most topic nodes an item carries (CONFIG.topics.maxPerItem; FeedContract.maxTopicsPerItem).
+    static let feedTopicsMaxPerItem: Int = 3
+    /// Share of another language's topic affinities a new target language starts from (§2.15).
+    static let feedTopicSeedShare: Double = 0.5
+}
+
+nonisolated extension Tuning {
+    // MARK: Vocabulary model and comprehensibility (FE-6) — the on-device known-word estimate (build plan §2.4, vocabulary plan §3.9)
+    /// A tracked lemma counts as known at this recency-weighted P(known), when its latest evidence is positive.
+    static let vocabKnownRetrievability: Double = 0.7
+    /// A band is "assumed known" (ranking only, never proof) at this posterior P(known), bands contiguous from 1.
+    static let vocabAssumedKnownBandP: Double = 0.8
+    /// Below this P(known) a lemma is a likely unknown (pre-teach and stretch path targets).
+    static let vocabLikelyUnknownP: Double = 0.5
+    /// Graded lemmas each band below the target needs before the size estimate may be shown or gate a level.
+    static let vocabEstimateMinChecks: Int = 20
+    /// Widest 80% interval, as a share of the target, at which the estimate may be shown.
+    static let vocabEstimateMaxIntervalShare: Double = 0.15
+    /// Normal quantile of the estimate's interval (80%: 1.2816).
+    static let vocabEstimateIntervalZ: Double = 1.2816
+    /// Share of a level's cumulative lemma target that must be estimated known for its vocabulary gate (FE-18).
+    static let vocabLevelGateShare: Double = 0.8
+    /// Core-track words introduced per day (FE-13's pace; FE-1's G8 gate reads it).
+    static let vocabNewWordsPerDay: Int = 10
+    /// Level prior: P(known) = 0.5 at this share of the level's cumulative lemma target.
+    static let vocabPriorTargetShare: Double = 0.5
+    /// Day one (no level yet): the midpoint is this share of the first level's target.
+    static let vocabPriorDayOneShare: Double = 0.1
+    /// Logistic slope of the prior in log-rank.
+    static let vocabPriorSlope: Double = 2.5
+    /// Ranks sampled per band to average the prior over the band.
+    static let vocabPriorSamplesPerBand: Int = 16
+    /// Pseudo-observations the level prior is worth in each band's posterior.
+    static let vocabBandPriorStrength: Double = 4
+    /// Pseudo-observations the band posterior is worth as a tracked lemma's own prior.
+    static let vocabLemmaPriorStrength: Double = 2
+    /// Weight of a tap as one "unknown" observation on the lemma (never proof, never moves a band).
+    static let vocabTapUnknownWeight: Double = 1.0
+    /// Chance a correct recognition pick was a guess (guess-corrects recognition evidence).
+    static let vocabRecognitionGuessRate: Double = 0.25
+    /// Days for a lemma observation's weight to halve, so old evidence fades back to the band.
+    static let vocabEvidenceHalfLifeDays: Double = 45
+    /// Observations kept per lemma.
+    static let vocabObservationsKept: Int = 8
+    /// Distinct days of graded correct answers a word's proof needs (recognition and recall both).
+    static let vocabProofMinDays: Int = 2
+    /// Proof days kept per kind.
+    static let vocabProofDaysKept: Int = 4
+    /// Graded misses in a row that take a word's proof back.
+    static let vocabUnproveMisses: Int = 2
+    /// Days since its last evidence within which an unproven word still counts as being learned.
+    static let vocabLearningWindowDays: Int = 21
+    /// Most lemmas tracked per language; past it the oldest unproven drop (proof is kept).
+    static let vocabTrackedLemmaCap: Int = 20_000
+    /// Band at or above which a lemma whose form is in the title counts as a known name.
+    static let vocabNameMinBand: Int = 8
+    /// Vocabulary size assumed when a language config has no band edges.
+    static let vocabFallbackVocabularySize: Int = 12_000
+    /// Coverage windows per support tier (§2.4 table): plateau, zero point, value at full coverage.
+    static let feedCoverageWindows: [SubtitleSupport: CoverageWindow] = [
+        .dual: CoverageWindow(plateauLow: 0.80, plateauHigh: 0.95, zeroAt: 0.65, valueAtFullCoverage: 0.7),
+        .targetNativeOnTap: CoverageWindow(plateauLow: 0.88, plateauHigh: 0.97, zeroAt: 0.75, valueAtFullCoverage: 0.6),
+        .target: CoverageWindow(plateauLow: 0.92, plateauHigh: 0.98, zeroAt: 0.82, valueAtFullCoverage: 0.5),
+    ]
+    /// Window for a tier missing from the table (the strictest).
+    static let feedCoverageWindowFallback = CoverageWindow(plateauLow: 0.92, plateauHigh: 0.98, zeroAt: 0.82, valueAtFullCoverage: 0.5)
+    /// Largest difficulty tolerance τ either way; positive shifts the window and the zones down.
+    static let feedDifficultyToleranceMax: Double = 0.05
+    /// Fit discount for an item with no lexical profile yet (× its band's level fit).
+    static let feedNoLexFitDiscount: Double = 0.8
+    /// Below the plateau, the lowest fit that is still "stretch" (lower is ineligible).
+    static let feedStretchMinFit: Double = 0.3
+    /// Comprehension zone (8 December): comfort at or above this estimated coverage.
+    static let feedZoneComfortCoverage: Double = 0.95
+    /// Comprehension zone: stretch at or above this estimated coverage (harder below).
+    static let feedZoneStretchCoverage: Double = 0.85
+    /// Path targets highlighted on a stretch item ("the gist plus 1–3 path targets").
+    static let feedStretchTargetsMax: Int = 3
+    /// Learning(u,i): base factor on the fit.
+    static let feedLearningFitBase: Double = 0.6
+    /// Learning(u,i): weight of the new-words share u_new on the fit.
+    static let feedLearningNewWordsWeight: Double = 0.4
+    /// Learning(u,i): bonus when the item reinforces words being learned.
+    static let feedLearningReinforceWeight: Double = 0.3
+    /// Learning(u,i): weight w_core of the core-word value u_core.
+    static let feedCoreWordWeight: Double = 0.3
+    /// u_new saturates at this many expected unknown next words.
+    static let feedNewWordsCap: Int = 5
+    /// u_core saturates at this many unproven core-band words.
+    static let feedCoreWordsCap: Int = 3
+    /// Learning lemmas an item must hold to count as reinforcement.
+    static let feedLearningReinforceMinLemmas: Int = 2
+    /// Most key words pre-taught before a clip.
+    static let preTeachWordsPerClip: Int = 3
+    /// Highest learner level that gets pre-taught key words.
+    static let preTeachMaxLevel: CEFRLevel = .A1
+    /// Days a "words proven this week" win looks back.
+    static let vocabWinsWindowDays: Int = 7
+    /// Zipf exponent of running text: how strongly a band's frequent end dominates the words met in items.
+    static let vocabTextZipfExponent: Double = 1.0
+    /// Grid steps when fitting the level curve's midpoint to the band beliefs.
+    static let vocabMidpointFitSteps: Int = 60
+    /// Probabilities are kept this far from 0 and 1 in logit space.
+    static let vocabProbabilityFloor: Double = 0.0001
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed engine v1 — learning planner and flow (FE-12) — the slot planner, the session mix and the 85% flow controller (build plan §2.7, pass 3 notes 8 December 2026)
+    // Concept targets (ConceptTargets.swift).
+    /// A concept in play counts as near mastery at this estimate or above (some proof still missing).
+    static let feedNearMasteryThreshold: Double = 0.7
+    /// A concept in play counts as weak below this estimate, after `minObservations`.
+    static let feedWeakThreshold: Double = 0.4
+    /// Teaching fit of a not-yet-met concept one band above the learner (at or below = 1).
+    static let feedLVNextBandFactor: Double = 0.5
+    /// Proven-gap signals (recent errors, "how do I say") at which the proven-gap weight is full.
+    static let feedLVProvenGapFull: Double = 3
+    /// Days of errors that count as proven-gap signals.
+    static let feedLVProvenGapWindowDays: Int = 14
+    // Learning value LV(k) (LearningSlotPlanner.swift, build plan §2.7).
+    /// Base value every learning card starts from (so casual cards fill a slot when nothing else does).
+    static let feedLVCasual: Double = 0.05
+    /// Near mastery and the card serves a missing proof kind as its main purpose.
+    static let feedLVCertNeed: Double = 1.0
+    /// Extra share of the proof terms for each further missing kind the card books at once.
+    static let feedLVExtraProofKind: Double = 0.25
+    /// Share of `feedLVCertNeed` when the card serves a missing kind only as a side effect.
+    static let feedLVCertNeedSecondary: Double = 0.5
+    static let feedLVLapsed: Double = 0.8
+    static let feedLVWeak: Double = 0.6
+    static let feedLVLearning: Double = 0.5
+    /// Lapsed, weak or learning concept: the card's main purpose is a proof kind it still misses (servable today).
+    static let feedLVServesProof: Double = 0.2
+    /// A teaching card for a level-implied unknown (× frontier fit).
+    static let feedLVTeach: Double = 0.4
+    /// Proven gaps on top (× the proven-gap weight).
+    static let feedLVProvenGap: Double = 0.3
+    static let feedLVReviews: Double = 0.5
+    /// Due reviews at which the review stack's value is full.
+    static let feedLVReviewsFull: Int = 10
+    static let feedLVTaste: Double = 0.3
+    static let feedLVGoal: Double = 0.3
+    static let feedLVContext: Double = 0.2
+    /// Shared lemmas with the card just watched that make a card "related" (context bonus).
+    static let feedLVContextMinLemmas: Int = 2
+    static let feedLVRepeatConcept: Double = -0.5
+    static let feedLVRepeatKind: Double = -0.3
+    static let feedLVProductionFatigue: Double = -0.3
+    /// Production cards in a session at which production fatigue is full.
+    static let feedLVProductionFatigueCards: Int = 3
+    /// Flow ease-off: teaching, production and typed recall cards while easing.
+    static let feedLVEaseHard: Double = -0.6
+    /// Flow cruising: a teaching card for a level-implied unknown.
+    static let feedLVStretchTeach: Double = 0.3
+    /// Core-word need by level: packs dominate early learning slots (§2.7).
+    static func feedCoreNeed(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 1.0
+        case .A2: return 0.8
+        case .B1: return 0.6
+        case .B2: return 0.4
+        case .C1, .C2: return 0.3
+        }
+    }
+    // Session mix (FeedFlow.swift; owner-approved default mix, 8 December 2026).
+    /// Learning cards as a share of all cards (Today excluded): 15–20%, more at A1, fewer later.
+    static func feedMixLearningShare(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 0.20
+        case .A2: return 0.19
+        case .B1: return 0.18
+        case .B2: return 0.17
+        case .C1: return 0.16
+        case .C2: return 0.15
+        }
+    }
+    /// Stretch content as a share of all cards (25–30%); comfort and pure taste picks take the rest (55–60%).
+    static let feedMixStretchShare: Double = 0.27
+    /// Most the learning dose moves the learning share away from the level's share, either way.
+    static let feedMixLearningShareMaxShift: Double = 0.02
+    /// Dose multiplier after `feedMixSkipsToBackOff` learning cards scrolled past unanswered in a row.
+    static let feedMixDoseDown: Double = 0.7
+    /// Dose multiplier after `feedMixAnswersToStepUp` learning cards answered in a row.
+    static let feedMixDoseUp: Double = 1.15
+    static let feedMixSkipsToBackOff: Int = 2
+    static let feedMixAnswersToStepUp: Int = 3
+    /// The learning share never falls below this (never zero).
+    static let feedMixLearningShareFloor: Double = 0.08
+    // Flow controller (the 85% rule).
+    /// Target success rate within a session.
+    static let feedFlowTargetSuccess: Double = 0.85
+    /// Cruising at target + this; struggling below target − this.
+    static let feedFlowCruiseMargin: Double = 0.10
+    /// Outcomes the success rate is read over.
+    static let feedFlowWindow: Int = 8
+    /// Outcomes needed before the rate is read.
+    static let feedFlowMinOutcomes: Int = 4
+    /// Cards that ease off after a hard card, a missed answer or a fast skip of a stretch clip.
+    static let feedFlowEaseCards: Int = 3
+    /// Cards after the one on screen that a per-swipe ease or stretch never moves (prepared, about to play).
+    static let feedFlowLockedAhead: Int = 1
+    /// Word taps on one content card that make it a hard card.
+    static let feedFlowHardWordTaps: Int = 3
+    /// A stretch or harder video left below this watched fraction counts as a miss.
+    static let feedFlowSuccessWatchedFraction: Double = 0.3
+    /// Cards within which a cruising learner gets a stretch card slipped in.
+    static let feedFlowCruiseStretchWithin: Int = 3
+    // Context tilt (inputs only).
+    /// Share of the stretch share moved to comfort at work, commuting, late at night or just after a lesson.
+    static let feedFlowComfortTilt: Double = 0.35
+    static let feedFlowLateNightStartHour: Int = 22
+    static let feedFlowLateNightEndHour: Int = 5
+    /// "Push me" (+1) raises the stretch share by this fraction; "Chill" (−1) lowers it by it.
+    static let feedFlowPushStretchBoost: Double = 0.3
+    // Comprehension checks (owner direction, 8 December 2026: rare, never after a skip, favouring stretch).
+    /// Chance the card after a watched stretch item is its comprehension check.
+    static let feedCheckChance: Double = 0.15
+    /// Multiplier on that chance for a comfort (or unknown-zone) item.
+    static let feedCheckComfortFactor: Double = 0.33
+    /// Content cards before a session's first automatic check, and between checks.
+    static let feedCheckMinGapCards: Int = 8
+    /// Automatic checks per session at most.
+    static let feedCheckMaxPerSession: Int = 2
+    /// A video must have been watched at least this far for a check to follow it.
+    static let feedCheckMinWatchedFraction: Double = 0.6
+}
+
+// MARK: - Lesson library (wave 2): the shared library client, cards and lenient grading. Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Decimals the coverage profile (P(known) per frequency band) is rounded to before it leaves the phone.
+    static let lessonLibraryCoverageDecimals: Int = 2
+    /// Bands in the coverage profile (the backend's `lessonLibrary.coverageBands`).
+    static let lessonLibraryCoverageBands: Int = 8
+    /// Most word or phrase targets one need carries (backend `lessonLibrary.maxTargets`).
+    static let lessonLibraryMaxTargets: Int = 12
+    /// Longest target, characters (backend `lessonLibrary.maxTargetChars`).
+    static let lessonLibraryMaxTargetChars: Int = 40
+    /// Most recurring-error concept ids and interest slugs sent (backend `maxErrors` / `maxInterests`).
+    static let lessonLibraryMaxErrors: Int = 8
+    static let lessonLibraryMaxInterests: Int = 8
+    /// Most seen library item ids sent, newest first (backend `maxSeen`).
+    static let lessonLibraryMaxSeenIds: Int = 400
+    /// Library items the client keeps in memory per session (by need).
+    static let lessonLibraryCacheSize: Int = 60
+    /// Comprehension checks kept ready for the feed (by item and level).
+    static let lessonLibraryCheckCacheSize: Int = 30
+    /// Longest clip window a comprehension check is asked for, seconds (backend `comprehension.maxWindowSeconds`).
+    static let lessonLibraryCheckMaxWindowSeconds: Double = 600
+    /// Longest slug (concept id, theme, interest) the server accepts (backend `lessonLibrary.maxSlugChars`).
+    static let lessonLibraryMaxSlugChars: Int = 60
+}
+
+// MARK: - Speaking engine foundations (wave 2: SE-0, SE-1, SE-5 guards, SE-6 evidence, live-call routing, Kiri's language ramp). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // SE-1 — transcript-level code-switch segmentation (docs/speaking-engine-design.md §1.5)
+    /// A native-language (or unsure) run of at most this many words may be a target-language loanword: checked before any bridge.
+    static let speakLoanwordMaxWords: Int = 2
+    /// A one-word island of the other language is `unsure` when the runs either side have at least this many words.
+    static let speakIslandNeighbourMinWords: Int = 2
+    /// A native run is "ended" after this much silence (ms) when no target-language word followed it.
+    static let speakSpanEndSilenceMs: Double = 700
+    /// Wait for the way back into the target language (ms) before asking for a bridge.
+    static let speakBridgeAfterContextMs: Double = 600
+    /// Target-language words sent before a span (current and previous sentence).
+    static let speakBridgeBeforeWords: Int = 12
+    /// Target-language words sent after a span.
+    static let speakBridgeAfterWords: Int = 3
+    /// Language ID over transcript words: a margin (mean log-probability per character, native minus target) at least this
+    /// far from 0 decides the word; closer is `unsure`.
+    static let speakLidMinMargin: Double = 0.5
+    /// Added to a language's score when the word is in that language's word list.
+    static let speakLidInListBonus: Double = 1.0
+    /// Character n-gram order of the language-ID models.
+    static let speakLidNgramOrder: Int = 3
+    /// Add-k smoothing of the n-gram counts.
+    static let speakLidSmoothingK: Double = 0.5
+    /// Words with fewer letters than this are decided only by the word lists (too short for n-grams).
+    static let speakLidMinLetters: Int = 3
+    /// Most words in one LLM span-detection request; longer transcripts are sent in sentence-aligned chunks.
+    static let speakSpanDetectionMaxWords: Int = 400
+
+    // SE-1 — the bridge picker (§1.6)
+    /// A bridge may replace at most this many of the learner's words before the span.
+    static let speakBridgeMaxReplaceBefore: Int = 2
+    /// Context words kept before the fragment in the bridge spot ("…allé **à la quincaillerie** pour…").
+    static let speakBridgeDisplayKeptWords: Int = 1
+    /// A lemma counts as known when P(known) is at least this.
+    static let speakBridgeKnownMin: Double = 0.5
+    /// A lemma being learned (`learningLemmaIds`) counts this much of a known one.
+    static let speakBridgeLearningLemmaCredit: Double = 0.5
+
+    // SE-5 — the analysis parser and guards G1–G11 (§2.2–2.4)
+    /// G4: the lowest recogniser confidence over a span and one word either side.
+    static let speakMinWordConfidence: Double = 0.80
+    /// G4's window: words either side of the span.
+    static let speakConfidenceMarginWords: Int = 1
+    /// G7: the model's confidence an issue needs to count.
+    static let speakIssueMinModelConfidence: Double = 0.7
+    /// An uncounted issue is shown only at this model confidence or more.
+    static let speakIssueShowMinConfidence: Double = 0.5
+    /// G6: phonetic keys within this many edits are a possible mishearing (wrong_word in speech).
+    static let speakNearHomophoneMaxEdits: Int = 1
+    /// G8: a concept counts only at or below the learner's band plus this many levels.
+    static let speakEvidenceMaxBandAbove: Int = 0
+    /// G10: a session needs this many final target-language words before anything in it counts.
+    static let speakMinTargetWordsForEvidence: Int = 30
+    /// A session whose median target-word confidence is below this books nothing ("hard to hear you").
+    static let speakLowQualityMedianConfidence: Double = 0.75
+    /// G11: a span reproducing a bridge shown within this many seconds is the screen's words, not the learner's.
+    static let speakAssistedWindowSeconds: Double = 90
+    /// Caps on what one analysis may report.
+    static let speakAnalysisMaxIssues: Int = 12
+    static let speakAnalysisMaxSwitches: Int = 20
+    static let speakAnalysisMaxWentWell: Int = 3
+
+    // SE-6 — evidence booking (§2.5–2.6): the same door and weight as a Talk or Text scene
+    /// Speaking evidence weight: defined AS the scene weight (a test pins them equal).
+    static let speakEvidenceWeight: Double = sceneUseEvidenceWeight
+    /// At most this many credits and misses per concept per session (a session is one occasion).
+    static let speakMaxCreditsPerConceptPerSession: Int = 1
+    static let speakMaxMissesPerConceptPerSession: Int = 1
+    /// A miss on a proven-mastered concept needs a second occasion within this many days (or two in one session).
+    static let speakLapseCorroborationDays: Double = 14
+    /// A session shorter than this (seconds of speech) gets no recap and books nothing but the day.
+    static let speakMinSecondsForRecap: Double = 20
+    /// …or with fewer target-language words than this.
+    static let speakMinTargetWordsForRecap: Int = 8
+    /// Phrase, word and concept-need targets kept per language (oldest out).
+    static let speakPhraseTargetMax: Int = 50
+    static let speakWordTargetMax: Int = 100
+    static let speakConceptNeedMax: Int = 30
+    /// Sessions whose booking is remembered for idempotence (re-analysis after "Keep talking").
+    static let speakLedgerSessionsKept: Int = 200
+
+    // Kiri's own-language → target-language ramp (pass 3, "Kiri ramps from the learner's own language")
+    /// The target-language share band per level: evidence moves Kiri inside it, the level sets it. Nil level = from zero.
+    static let kiriRampNoLevelFloor: Double = 0.0
+    static let kiriRampNoLevelCeiling: Double = 0.3
+    static func kiriRampFloor(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 0.1
+        case .A2: return 0.4
+        case .B1: return 0.7
+        case .B2, .C1, .C2: return 0.9
+        }
+    }
+    static func kiriRampCeiling(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 0.6
+        case .A2: return 0.85
+        case .B1, .B2, .C1, .C2: return 1.0
+        }
+    }
+    /// Proven phrases and productively proven concepts at which each evidence term is full.
+    static let kiriRampPhrasesForFull: Double = 40
+    static let kiriRampConceptsForFull: Double = 15
+    /// Weights of the evidence terms (phrases, concepts, recent target-language share in speaking); they sum to 1.
+    static let kiriRampPhraseWeight: Double = 0.4
+    static let kiriRampConceptWeight: Double = 0.3
+    static let kiriRampSpeakingShareWeight: Double = 0.3
+    /// Stage edges on the target share: native-led below the first, mixed below the second, target-led below the switch.
+    static let kiriRampNativeLedBelow: Double = 0.35
+    static let kiriRampMixedBelow: Double = 0.65
+    /// At or above this share Kiri speaks the target language only, and says so once.
+    static let kiriRampTargetOnlyAt: Double = 0.9
+    /// Once target-only, Kiri goes back only below the switch minus this (no flapping).
+    static let kiriRampTargetOnlyHysteresis: Double = 0.15
+}

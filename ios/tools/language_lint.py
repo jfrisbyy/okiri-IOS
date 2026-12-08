@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-APP = ROOT / "ios/FluentFrenchIOS"
+APP = ROOT / "ios/Okiri"
 BASELINE = ROOT / "ios/tools/language_lint_baseline.txt"
 
 GLOBS = ["Services/Feed*.swift", "Models/Feed*.swift"]

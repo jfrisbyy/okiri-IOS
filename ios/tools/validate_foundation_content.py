@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Validate a FoundationContent v2 file or fragment.
-Usage: python3 ios/tools/validate_foundation_content.py ios/FluentFrenchIOS/Resources/FoundationContent.json --full
+Usage: python3 ios/tools/validate_foundation_content.py ios/Okiri/Resources/FoundationContent.json --full
 Exit 0 when valid; prints one line per problem otherwise.
 --full additionally requires every taxonomy concept to be present with teaching + 3 probes.
 """
 import json, re, sys, unicodedata
 import os
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'FluentFrenchIOS'))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Okiri'))
 TAX = os.path.join(ROOT, 'Models', 'ConceptTaxonomy.swift')
 def taxonomy():
     src = open(TAX, encoding='utf-8').read()

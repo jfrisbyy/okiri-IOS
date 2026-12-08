@@ -1,6 +1,6 @@
 // types.ts — value types shared by the clip-pool functions.
 //
-// The feed contract mirrors ios/FluentFrenchIOS/Models/FeedItem.swift so the
+// The feed contract mirrors ios/Okiri/Models/FeedItem.swift so the
 // app can decode a pool candidate into a `FeedItem` without a translation
 // layer: `kind`, `topic`, `source`, `video` (videoId, durationSeconds,
 // clipStart/clipEnd, isShort, thumbnailUrl, isTargetLanguageAudio,

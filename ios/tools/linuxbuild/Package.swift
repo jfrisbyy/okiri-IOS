@@ -1,6 +1,6 @@
 // swift-tools-version: 6.2
 //
-// Linux test harness for the FluentFrenchIOS engine, store and tests.
+// Linux test harness for the Okiri engine, store and tests.
 // `run.sh` copies the product files listed in engine-files.txt (and every test file)
 // into a scratch copy of this package and runs `swift test` there, in Docker.
 //
@@ -19,17 +19,17 @@ let approachable: [SwiftSetting] = [
 ]
 
 let package = Package(
-    name: "FluentFrenchIOSHarness",
+    name: "OkiriHarness",
     targets: [
         .target(
-            name: "FluentFrenchIOS",
-            path: "Sources/FluentFrenchIOS",
+            name: "Okiri",
+            path: "Sources/Okiri",
             swiftSettings: approachable + [.defaultIsolation(MainActor.self)]
         ),
         .testTarget(
-            name: "FluentFrenchIOSTests",
-            dependencies: ["FluentFrenchIOS"],
-            path: "Tests/FluentFrenchIOSTests",
+            name: "OkiriTests",
+            dependencies: ["Okiri"],
+            path: "Tests/OkiriTests",
             swiftSettings: approachable
         ),
     ],

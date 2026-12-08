@@ -1436,14 +1436,14 @@ The recommendation is in parentheses.
   - appendices A.4 and A.6, and the FE-1 baseline.
 - `docs/speaking-engine-design.md` §3.1.
 - **Code:**
-  - `ios/FluentFrenchIOS/Services/`: `AssessmentService.swift`, `LevelProgress.swift`,
+  - `ios/Okiri/Services/`: `AssessmentService.swift`, `LevelProgress.swift`,
     `MasteryRule.swift`, `ConceptSelector.swift`, `VocabularyModel.swift`, `Tuning.swift`,
     `LearningSlotPlanner.swift`, `SpeakEvidence.swift`, `SceneJudge.swift` and
     `FoundationContentLoader.swift`.
-  - `ios/FluentFrenchIOS/State/AppStore.swift`: `recordReview`, `applyPlacement`, placement
+  - `ios/Okiri/State/AppStore.swift`: `recordReview`, `applyPlacement`, placement
     choice and level floor.
-  - `ios/FluentFrenchIOS/Models/Concept.swift`.
-  - `ios/FluentFrenchIOSTests/PlacementFlowTests.swift`.
+  - `ios/Okiri/Models/Concept.swift`.
+  - `ios/OkiriTests/PlacementFlowTests.swift`.
 - **Backend:**
   - `backend/supabase/functions/tests/fixtures/events_v2.json`;
   - `backend/migrations/0004_measurement_events.sql`, `0008_feed_measurement.sql` and

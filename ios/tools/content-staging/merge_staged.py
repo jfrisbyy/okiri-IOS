@@ -7,7 +7,7 @@ P=os.environ['OUT']
 BASE=os.environ['BASE']
 groups={1:["silent-final-consonants","accent-marks","elision","e-muet"],2:["vowel-contrasts","rhythm-and-stress","avoir-expressions","il-faut-necessity"],3:["present-ir-re-verbs","imperative","modal-verbs","venir-de-recent-past"],4:["futur-simple","etre-en-train-de","on-pronoun","depuis-pendant-il-y-a"],5:["stressed-pronouns","demonstrative-adjectives","contractions-au-du","de-after-negation"],6:["quantity-expressions","comparatives-superlatives","adverb-formation","countries-prepositions"],7:["shopping-money-vocab","travel-transport-vocab","health-vocab","daily-routine-vocab"],8:["leisure-sports-vocab","describing-people","feelings-vocab","everyday-transactions","polite-requests"]}
 exclude=set(sys.argv[1:])
-src=open(ROOT+'/ios/FluentFrenchIOS/Models/ConceptTaxonomy.swift').read()
+src=open(ROOT+'/ios/Okiri/Models/ConceptTaxonomy.swift').read()
 order=[m for m in re.findall(r'c\("([a-z0-9-]+)", "',src)]
 d=json.load(open(BASE,encoding='utf-8'))
 existing={s['id'] for s in d['skills']}

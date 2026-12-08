@@ -1599,3 +1599,28 @@ as thoroughly as possible and launch-ready, not a separate long project:
   homework, what students use and say.
 - **Social features start in the classroom:** classmates, sharing, sending items, chat, inside
   teacher-controlled class spaces with moderation; under-13s follow Okiri Kids rules.
+
+## Decided (owner, 8 December 2026, night): launch, not another beta; kid-safe voices; teacher and parent dashboards
+
+- **No separate beta stage for the redesign.** Okiri was beta-tested before; once this redesign is
+  complete it launches to real customers, and growing pains are handled as we grow slowly. It must
+  feel like a complete product at launch.
+- **Own talk pipeline switches over when comparable, not after a blind A/B win.** Same ElevenLabs
+  voice is the main thing; our own tests show response times and turn-taking in the same ballpark,
+  then a language moves to the own pipeline, rolled out gradually. (Supersedes the "beat Agents in a
+  blind test with real users" bar in `docs/live-talk-pipeline-spec.md`.)
+- **Under-18 speech uses a voice stack whose terms allow minors.** ElevenLabs will not change its
+  terms for us, so Okiri Kids (and any under-18 speaking, e.g. school teen mode) uses an open-source or
+  other licensed voice and recogniser that permits children, ideally on the device. Research picks
+  it per language.
+- **Teacher dashboard: adaptive learning the teacher steers.** Every student keeps their own
+  personalised feed at their own pace (advanced students keep moving ahead). The teacher sees rich
+  analytics per student and per class and steers the feed without the student noticing a change:
+  assign micro lessons and content, push themes, and **focus sliders** per student or group (e.g. more
+  conjugation work) with a before/after view of the effect. Class challenges, homework, optional
+  leaderboards: all the teacher's choice.
+- **A class feed with posts.** In the classroom edition, teachers and students can post to a class
+  feed (discussion posts and more) that classmates see, comment on and send things to. No private
+  messages. Everything is controlled by the teacher.
+- **Parent dashboard: the same idea, lighter.** Progress, usage, assigning, focus sliders, and a
+  family feed with posts.

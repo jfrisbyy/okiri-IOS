@@ -1377,3 +1377,27 @@ The wave 3 verifier raised three questions. Decisions:
   concept maps and briefs. The owner decides on each after `docs/languages/round4-readiness.md`.
 - **Mapping round 3** covers Dutch, Turkish, Polish, Indonesian and Vietnamese, the five listed
   languages that had no concept map yet.
+
+**Parked: Okiri Cards (owner, 8 December 2026, afternoon). Come back to this.**
+Inspired by a Lingala e-card video (greeting card in the language, hear the greeting, write a
+message, seal it, the receiver can switch the card's language and "send one back"). The owner
+likes the idea and paused it for later. The proposal to pick up:
+- **Your own voice:** the sender practises the greeting with the pronunciation scorer, then
+  records it, so the receiver hears them say it.
+- **Kiri helps with the words:** options by tone (warm, funny, respectful for elders), each with a
+  literal and natural meaning and a short culture note.
+- **The receiver learns too:** tap any word to hear it; reply in the language with suggested
+  replies (the send-back loop); a soft "learn more with Okiri" at the end.
+- **Holidays from each culture,** not only Christmas: Ethiopian Christmas and New Year, Haitian
+  Independence Day (1 January), Eid, Lunar New Year, Diwali, birthdays, "I miss you", thank you.
+- **Our own art:** the paper cut-out style B with each culture's patterns; never the look of the
+  app that inspired it.
+- **A video version:** each card exports as a 6-second vertical clip of it opening, with the
+  sender's voice, for TikTok and Instagram Stories.
+- **In the app later:** when a learner masters a phrase, Okiri suggests sending it as a card.
+- **Safeguards:** cards stored server-side behind short links (never the message in the URL),
+  messages through the existing moderation with a length cap, voice recordings deleted after
+  60 days, no account or email needed, every greeting checked like other language content.
+- **First cut when resumed:** web cards on the marketing site for a seasonal moment, in 6–8
+  languages with well-established greetings, with tracked "send one back" links and matching
+  "How do you say … in ___?" videos from the pipeline.

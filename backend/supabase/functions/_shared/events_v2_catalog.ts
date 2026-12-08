@@ -119,11 +119,11 @@ export const EVENTS_V2: Pick<EventsContractV2, "common" | "catalog"> = {
       optional: { readMs: "integer", openedOriginal: "boolean" },
     },
     follow: {
-      required: { kind: "enum:channel|outlet|topic", ref: "id", surface: "enum:card|ask|search|settings" },
+      required: { kind: "enum:channel|outlet|topic", ref: "id", surface: "enum:card|ask|search|settings|source_page" },
       optional: {},
     },
     unfollow: {
-      required: { kind: "enum:channel|outlet|topic", ref: "id", surface: "enum:card|ask|search|settings" },
+      required: { kind: "enum:channel|outlet|topic", ref: "id", surface: "enum:card|ask|search|settings|source_page" },
       optional: {},
     },
     profile_ask_shown: { required: { askId: "token", trigger: "token", dayIndex: "integer" }, optional: {} },
@@ -159,6 +159,11 @@ export const EVENTS_V2: Pick<EventsContractV2, "common" | "catalog"> = {
     playback_first_frame: {
       required: { itemId: "id", ms: "integer", preloaded: "boolean" },
       optional: {},
+    },
+    // Wave 5 (source pages): a source's page opened (a light taste signal on the device, lighter than a follow).
+    source_page_open: {
+      required: { kind: "enum:video|news|story|official", ref: "id", from: "enum:card|search|follows|page" },
+      optional: { itemId: "id", layout: "enum:shorts|shows|podcast|music|news|articles", resumed: "boolean" },
     },
   },
 };

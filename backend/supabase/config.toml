@@ -132,3 +132,15 @@ verify_jwt = false
 # key; it limits per install (x-okiri-install), per hashed IP and per day in code.
 [functions.web-search]
 verify_jwt = false
+
+# Wave 5 (source pages): source serves a channel's, outlet's or official account's page to every learner,
+# signed in or not (the public project key is enough); it limits per install (x-okiri-install) and per hashed
+# IP in code, and spends YouTube quota only inside its daily reserve (docs/feed-engine-build-plan.md, source pages).
+[functions.source]
+verify_jwt = false
+
+# Wave 5 (FE-19): remote-config serves the remote config, kill switches and the YouTube store mode to every app at
+# launch, signed in or not (the public project key is enough). It reads only `remote_config` (migration 0032) and
+# nothing about the caller; the reply is cacheable for a minute.
+[functions.remote-config]
+verify_jwt = false

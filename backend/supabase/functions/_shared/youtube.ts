@@ -409,3 +409,15 @@ export async function searchVideoIds(client: YouTubeClient, spec: SearchSpec): P
   if (!r.ok) return r;
   return { ok: true, value: (r.value.items ?? []).map((i) => i.id?.videoId).filter(isValidVideoId) };
 }
+
+/** Wave 5 (source pages): one page of a playlist (1 unit), with the token of the next page. */
+export async function playlistPage(
+  client: YouTubeClient, playlistId: string, pageToken: string | null, maxResults: number,
+): Promise<YTResult<{ ids: string[]; next: string | null }>> {
+  const params: Record<string, string> = { part: "contentDetails", playlistId, maxResults: String(Math.min(50, Math.max(1, maxResults))) };
+  if (pageToken) params.pageToken = pageToken;
+  const r = await ytGet<ListResponse<PlaylistItem>>(client, "playlistItems", params);
+  if (!r.ok) return r;
+  const ids = (r.value.items ?? []).map((i) => i.contentDetails?.videoId).filter(isValidVideoId);
+  return { ok: true, value: { ids, next: r.value.nextPageToken ?? null } };
+}

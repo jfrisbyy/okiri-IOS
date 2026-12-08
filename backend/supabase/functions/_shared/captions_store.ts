@@ -15,6 +15,7 @@ import type { Db } from "./runtime.ts";
 import { fetchNativeTranscript } from "./supadata.ts";
 import type { TranscriptSegment } from "./types.ts";
 import type { AiSubtitleRow, ReversePoolVideo } from "./reverse_captions.ts";
+import { storeModeCaptionsGuard } from "./remote_config_store.ts";
 
 /** Upserts a `video_captions` row; logs and swallows a failure (the cache is an optimisation). */
 async function upsertRow(db: Db, row: CaptionRow): Promise<void> {
@@ -77,6 +78,8 @@ export function captionsDeps(): CaptionsDeps {
     },
     trusted: (req) => isScheduler(req),
     now: () => new Date(),
+    // FE-19 store mode (migration 0032): `store_mode_allows_captions`.
+    allowsCaptions: storeModeCaptionsGuard(db).allowsCaptions,
     // Wave 5 (reverse videos): the reverse pool row and its AI subtitles (migration 0030).
     reverse: {
       async pool(videoId) {

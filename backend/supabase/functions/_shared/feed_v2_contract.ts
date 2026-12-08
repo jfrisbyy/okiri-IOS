@@ -41,6 +41,8 @@ export const CANDIDATE_SOURCES = [
   "discover",
   // Wave 5 (reverse videos): native-audio videos with checked AI target subtitles (`_shared/reverse.ts`).
   "reverse",
+  // Wave 5 (source pages): an item on a source's page (`source` function, `_shared/source_page.ts`); never in a feed page.
+  "source_page",
 ] as const;
 export type CandidateSource = typeof CANDIDATE_SOURCES[number];
 

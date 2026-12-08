@@ -17,6 +17,7 @@ import {
   parseModeration, type GuardSurface, type SafetyVerdict,
 } from "./guardrails.ts";
 import { aiConsentGate } from "./ai_consent.ts"; // AS-2: the third-party AI consent check (App Store package)
+import { storeModeRefusal } from "./remote_config.ts";
 
 export type Limit = { windowSeconds: number; max: number };
 
@@ -46,6 +47,8 @@ export interface ProxyDeps {
   /** The shared transcript cache (`transcript_cache`): one fetch serves every learner. Absent: no cache. */
   transcriptCacheGet?(endpoint: string, videoId: string, lang: string): Promise<{ status: number; body: string; fetchedAt: string } | null>;
   transcriptCachePut?(endpoint: string, videoId: string, lang: string, status: 200 | 404, body: string): Promise<void>;
+  /** FE-19 store mode (migration 0032): false = this YouTube video's caption text must not be served or fetched. Absent: allowed. */
+  allowsCaptions?(videoId: string): Promise<boolean>;
 }
 
 const CORS = {
@@ -643,6 +646,8 @@ export async function handleTranscript(req: Request, deps: ProxyDeps): Promise<R
   if (!v.ok) return fail(400, v.reason);
   const videoId = v.query.get("videoId")!;
   const lang = v.query.get("lang")!;
+  // FE-19 store mode: no caption text of a YouTube video that is not Okiri's own, cached or fetched.
+  if (deps.allowsCaptions && await storeModeRefusal(videoId, { allowsCaptions: deps.allowsCaptions })) return fail(404, "store mode");
   // A transcript is the same for every learner: one fetch serves everyone for `cacheDays` (a hit spends no credit
   // and no allowance; it is a read, like the public pool endpoints).
   const cached = await readTranscriptCache(deps, v.endpoint, videoId, lang);

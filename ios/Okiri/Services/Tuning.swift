@@ -2702,3 +2702,65 @@ nonisolated extension Tuning {
     /// Language pairs ("en-fr") where look-alikes are switched off (none: the similarity decides per pair).
     static let lookAlikeDisabledPairs: Set<String> = []
 }
+
+// MARK: - Remote config, kill switches and the YouTube store mode (wave 5, FE-19; owner, 8 December 2026: "YouTube
+// compliance stance"; docs/youtube-quota-application.md). Mirrors the backend's `REMOTE_CONFIG`; edit only inside this block.
+
+nonisolated extension Tuning {
+    // The remote config (`RemoteConfig`, `RemoteConfigStore`; function `remote-config`, migration 0032).
+    /// The function the app asks at launch and on foreground (signed in or not; the public project key).
+    static let remoteConfigFunction: String = "remote-config"
+    /// The reply contract version this build reads (the backend's REMOTE_CONFIG.version).
+    static let remoteConfigContractVersion: Int = 1
+    /// Seconds one request may take; a slow answer leaves the cached config (or the defaults) in place.
+    static let remoteConfigTimeoutSeconds: Double = 6
+    /// Seconds between two foreground refreshes when the server names none (`maxAgeSeconds` wins when sent, bounded below).
+    static let remoteConfigDefaultMaxAgeSeconds: Double = 900
+    /// Fewest seconds between two refreshes, whatever the server says (a misconfigured server cannot make the app spin).
+    static let remoteConfigMinRefreshSeconds: Double = 60
+    /// Days a cached config is still trusted offline; older, the app falls back to the defaults below.
+    static let remoteConfigCacheMaxAgeDays: Double = 30
+    /// Most new-feature flags kept from one reply.
+    static let remoteConfigMaxFeatures: Int = 64
+
+    // The device defaults (used offline with no cache, and for any key the server does not send). Every kill switch
+    // defaults to ON: a feature is only ever switched off by a server answer the app has actually received.
+    /// Kiri and AI chat (Converse, Talk and Text scenes).
+    static let remoteDefaultKiriChat: Bool = true
+    /// Speech (Speak, Say it, speak prompts, Talk scenes).
+    static let remoteDefaultSpeech: Bool = true
+    /// Smart search (the search icon on For you).
+    static let remoteDefaultSmartSearch: Bool = true
+    /// Tailored news cards in the feed (stories and discover pieces stay).
+    static let remoteDefaultNews: Bool = true
+    /// Reverse videos (native audio with AI target subtitles; always off in store mode: they are made from YouTube captions).
+    static let remoteDefaultReverseVideos: Bool = true
+    /// Okiri subtitles drawn over feed videos (outside store mode).
+    static let remoteDefaultCaptionsOverlay: Bool = true
+
+    // Store mode (`StoreMode`): YouTube videos play unobstructed with YouTube's own captions, Okiri's learning panel
+    // below the player, no Supadata or stored captions for YouTube videos, "Watch on YouTube" on every video card.
+    /// Store mode's default: OFF for the beta (owner: keep the full experience while unreleased); the server switches it.
+    static let storeModeDefault: Bool = false
+    /// An App Store (production) build is always in store mode, whatever the server says (the quota application's
+    /// pre-submission gate: "not switchable off for App Store users"). TestFlight and development builds follow the server.
+    static let storeModeForcedOnAppStore: Bool = true
+    /// The smallest side of the YouTube player in store mode, points (YouTube RMF: a viewport of at least 200×200).
+    static let storeModePlayerMinSide: Double = 200
+    /// Height kept below a Short's player for the learning panel in store mode, points (the player shrinks to leave it).
+    static let storeModePanelMinHeight: Double = 196
+    /// The label on Okiri's own subtitles under the player (English UI copy; YouTube DP III.F.2).
+    static let storeModeOkiriSubtitlesLabel: String = "Okiri subtitles"
+    /// The note under a YouTube video whose captions are YouTube's own (English UI copy).
+    static let storeModeYouTubeCaptionsNote: String = "Captions by YouTube: tap the video, then CC"
+    /// The link to the video on YouTube (English UI copy; YouTube Branding Guidelines).
+    static let storeModeWatchOnYouTubeLabel: String = "Watch on YouTube"
+
+    // The player's identity (`YouTubePlayerIdentity`, `YouTubePlayerVars`; YouTube RMF "API Client Identity").
+    /// The app's own origin when the bundle identifier cannot be read (tests, previews): the shipped bundle ID.
+    /// The real origin is always `https://<Bundle.main.bundleIdentifier>` (lower-cased).
+    static let youTubeAppOriginFallback: String = "https://app.rork.apgxcsnbqfp5hbx27xamf"
+    /// Attempts at the IFrame API host page before a player reports the API as unreachable (no direct-embed fallback:
+    /// the app never drives YouTube's page outside the IFrame API).
+    static let youTubeApiLoadAttempts: Int = 3
+}

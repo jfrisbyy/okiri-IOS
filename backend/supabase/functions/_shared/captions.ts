@@ -34,6 +34,7 @@ import type { TranscriptOutcome } from "./supadata.ts";
 import type { TranscriptSegment } from "./types.ts";
 import { reverseCaptions } from "./reverse_captions.ts";
 import type { ReverseCaptionsDeps } from "./reverse_captions.ts";
+import { storeModeRefusal } from "./remote_config.ts";
 
 /** One stored caption line (`video_captions.segments`), seconds. */
 export interface StoredSegment {
@@ -88,6 +89,8 @@ export interface CaptionsDeps {
   now(): Date;
   /** Wave 5 (reverse videos): reads for `&variant=` requests (AI target subtitles); absent = such requests get 404. */
   reverse?: ReverseCaptionsDeps;
+  /** FE-19 store mode (migration 0032): false = this YouTube video's caption text must not be served or fetched. Absent: allowed. */
+  allowsCaptions?(videoId: string): Promise<boolean>;
 }
 
 /** Global daily counter of on-demand fetches. */
@@ -212,6 +215,12 @@ export async function handleCaptions(req: Request, deps: CaptionsDeps): Promise<
     }
   } catch (e) {
     console.error(`captions: request limiter failed: ${e instanceof Error ? e.message : String(e)}`);
+  }
+
+  // FE-19 store mode: no caption text of a YouTube video that is not Okiri's own (AI subtitles included: they are
+  // made from YouTube captions). The app stops asking in store mode; this is the server's half.
+  if (deps.allowsCaptions && await storeModeRefusal(videoId, { allowsCaptions: deps.allowsCaptions })) {
+    return reply({ status: "store_mode" }, 404);
   }
 
   // Wave 5 (reverse videos): `&variant=` asks for a reverse video's checked AI subtitles in `lang`

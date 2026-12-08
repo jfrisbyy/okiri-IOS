@@ -1854,3 +1854,100 @@ export const REVERSE_CONFIG = {
     maxPerResponse: 15,
   },
 } as const;
+
+// MARK: - Source pages (wave 5; pass 3 notes, 8 December 2026: "Source pages", "Moments inside episodes",
+// "On demand, not mirrored", "Every source gets a page"). Edit only inside this block.
+// Kept outside CONFIG so this package's hunk never touches another package's lines.
+
+export const SOURCE_PAGE_CONFIG = {
+  /** The function's request contract version (`source`, `_shared/source_page.ts`). */
+  version: 1,
+  // On-demand uploads (YouTube channels only): a page exists only once someone opens it.
+  /** Hours a channel's fetched uploads list and profile stay fresh; a stale page is refreshed on open. */
+  cacheHours: 24,
+  /** Uploads asked per playlistItems.list page (1 unit per 50; the first page also gives the "latest" list). */
+  uploadsPageSize: 50,
+  /** Latest uploads shown first, and the most popular (by views among what is fetched) next. */
+  latestCount: 30,
+  popularCount: 20,
+  /** Most uploads kept per channel (pages beyond this are never fetched). */
+  maxCachedUploads: 200,
+  /** YouTube units per Pacific day kept for source pages (ledger kind `source_page`); ingest never spends what is unspent. */
+  dailyYouTubeUnits: 600,
+  /** Units one refresh of a page costs at most: channels.list + playlistItems.list + videos.list (1 each). */
+  unitsPerRefresh: 3,
+  /** Units one "more" page costs: playlistItems.list + videos.list. */
+  unitsPerMore: 2,
+  /** Request timeout of one YouTube call, ms. */
+  youtubeTimeoutMs: 8_000,
+  // Per-install and per-IP caps (anon_usage, migration 0027): opening pages is cheap, fetching costs quota.
+  /** Page opens per install / per IP: per minute and per day (cache hits included). */
+  opensPerMinute: 20,
+  opensPerDay: 400,
+  ipOpensPerMinute: 60,
+  ipOpensPerDay: 2_000,
+  /** YouTube fetches (refresh or "more") per install and per IP per day. */
+  fetchesPerDay: 30,
+  ipFetchesPerDay: 120,
+  /** First plays of a page video that is not yet in the pool, per install and per IP per day, and for everyone. */
+  playsPerDay: 25,
+  ipPlaysPerDay: 100,
+  globalPlaysPerDay: 1_500,
+  // Content.
+  /** Most pool videos read for one channel page. */
+  maxPoolVideos: 200,
+  /** Most articles on an outlet or Okiri page. */
+  maxArticles: 30,
+  /** Most official items on an official account's page. */
+  maxOfficialItems: 40,
+  /** "Easy for you": items at most this far from the learner's level (one band below = 1; one band above = aboveWeight). */
+  easyMaxDistance: 1.5,
+  /** Distance of one band ABOVE the learner's level (harder counts more than easier). */
+  aboveWeight: 1.5,
+  /** Most items in "Easy for you". */
+  easyCount: 20,
+  // Layout by source kind, worked out from its content.
+  /** Share of Shorts at or above which a channel is a Shorts creator (a Shorts grid). */
+  shortsShare: 0.6,
+  /** Share of music-category videos at or above which a channel is a music artist (songs with lyric captions). */
+  musicShare: 0.5,
+  /** Median length (s) at or above which a long-form channel is a podcast or interview show. */
+  podcastMedianSeconds: 25 * 60,
+  /** YouTube category ids of music and of talk (podcasts, interviews). */
+  musicCategoryIds: ["10"] as string[],
+  /** Topics a header names ("what it covers"). */
+  coverTopics: 3,
+  /** "Mostly A2–B1": the band range holding this central share of the page's levelled items. */
+  levelRangeShare: 0.8,
+} as const;
+
+// MARK: - Remote config, kill switches and the YouTube store mode (wave 5, FE-19; owner, 8 December 2026: "YouTube
+// compliance stance"). Mirrors the app's Tuning MARK "Remote config and store mode". Edit only inside this block.
+// Kept outside CONFIG so this package's hunk never touches another package's lines.
+
+export const REMOTE_CONFIG = {
+  /** The `remote-config` reply's contract version (the app reads only this version). */
+  version: 1,
+  /** The kill switches the app knows (the `remote_config` key → its default; true = the feature is on). */
+  switches: {
+    kiri_chat: true,
+    speech: true,
+    smart_search: true,
+    news: true,
+    reverse_videos: true,
+    captions_overlay: true,
+  } as Record<string, boolean>,
+  /** Store mode's default (off for the beta: the owner keeps the full experience while unreleased). */
+  storeMode: false,
+  /** The player identities the app knows; the first is the default. "legacy_origin" is a rollback, never in store mode. */
+  playerIdentities: ["honest", "legacy_origin"] as string[],
+  /** New-feature flags: names, at most this many. */
+  featureNamePattern: /^[a-z][a-z0-9_]{0,63}$/,
+  maxFeatures: 64,
+  /** Seconds the app may keep an answer before asking again on foreground (it always asks at launch). */
+  maxAgeSeconds: 900,
+  /** Seconds a reply may be cached by the gateway or a proxy (the function's Cache-Control). */
+  httpCacheSeconds: 60,
+  /** Seconds one function instance keeps the rows it read (store mode checks in captions and transcript-proxy too). */
+  instanceCacheSeconds: 30,
+} as const;

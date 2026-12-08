@@ -22,6 +22,7 @@
 
 import { allowance, hoursUntilReset, listCalls, pacedSearches, QuotaBudget, quotaDay, searchesThatFit } from "../_shared/quota.ts";
 import { pickQueries } from "../_shared/query_rotation.ts";
+import { sourcePageReserveLeft } from "../_shared/source_page.ts";
 import type { QueryBankRow } from "../_shared/query_rotation.ts";
 import {
   adminClient, config, deadline, finishRun, preflight, recordSpend, requireSecret, runScheduled, spentToday, startRun,
@@ -63,7 +64,8 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
   };
 
   const spent = await spentToday(db, day, "youtube");
-  const budget = new QuotaBudget(allowance("ingest", spent, cfg.quota));
+  // Wave 5 (source pages): the unspent part of the source pages' daily reserve is never ingest's.
+  const budget = new QuotaBudget(allowance("ingest", spent, cfg.quota) - sourcePageReserveLeft(spent));
   stats.allowance = budget.limit;
   const calls: Record<string, number> = {};
   const spend = (kind: Parameters<QuotaBudget["trySpend"]>[0], units: number) => {

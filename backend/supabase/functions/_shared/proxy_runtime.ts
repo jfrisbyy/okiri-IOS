@@ -3,6 +3,7 @@
 import { CONFIG } from "./config.ts";
 import { adminClient, callerUserId } from "./runtime.ts";
 import type { ProxyDeps } from "./proxy.ts";
+import { storeModeCaptionsGuard } from "./remote_config_store.ts";
 
 export function proxyDeps(): ProxyDeps {
   const db = adminClient();
@@ -67,5 +68,7 @@ export function proxyDeps(): ProxyDeps {
       });
       if (error) throw new Error(error.message);
     },
+    // FE-19 store mode (migration 0032): `store_mode_allows_captions`.
+    allowsCaptions: storeModeCaptionsGuard(db).allowsCaptions,
   };
 }

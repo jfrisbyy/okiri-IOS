@@ -130,11 +130,11 @@
       "optional": { "readMs": "integer", "openedOriginal": "boolean" }
     },
     "follow": {
-      "required": { "kind": "enum:channel|outlet|topic", "ref": "id", "surface": "enum:card|ask|search|settings" },
+      "required": { "kind": "enum:channel|outlet|topic", "ref": "id", "surface": "enum:card|ask|search|settings|source_page" },
       "optional": {}
     },
     "unfollow": {
-      "required": { "kind": "enum:channel|outlet|topic", "ref": "id", "surface": "enum:card|ask|search|settings" },
+      "required": { "kind": "enum:channel|outlet|topic", "ref": "id", "surface": "enum:card|ask|search|settings|source_page" },
       "optional": {}
     },
     "profile_ask_shown": {
@@ -179,6 +179,10 @@
     "playback_first_frame": {
       "required": { "itemId": "id", "ms": "integer", "preloaded": "boolean" },
       "optional": {}
+    },
+    "source_page_open": {
+      "required": { "kind": "enum:video|news|story|official", "ref": "id", "from": "enum:card|search|follows|page" },
+      "optional": { "itemId": "id", "layout": "enum:shorts|shows|podcast|music|news|articles", "resumed": "boolean" }
     }
   },
   "batch": {

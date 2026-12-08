@@ -49,6 +49,8 @@ import { seedTranscriptCache } from "../_shared/transcript_cache_seed.ts";
 import type { TranscriptCacheWriter } from "../_shared/transcript_cache_seed.ts";
 // Shared captions: keep the native segments enrich paid for, served to everyone (migration 0025).
 import { storeEnrichCaptions } from "../_shared/captions_store.ts";
+import { storedTranscript } from "../_shared/captions_reuse.ts";
+import type { CaptionRow } from "../_shared/captions.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
@@ -118,7 +120,8 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
     for (const v of (queue ?? []) as QueuedVideo[]) {
       // A French-variant retry can cost a second credit.
       if (timeLeft() <= 0 || creditsLeft < 2) { status = "partial"; break; }
-      const outcome = await fetchNativeTranscript(client, v.id, lang.code);
+      // Wave 5 (source pages): captions already fetched on a first play are read, never paid for twice.
+      const outcome = await storedCaptions(db, v.id, lang.code) ?? await fetchNativeTranscript(client, v.id, lang.code);
       credits += outcome.credits;
       creditsLeft -= outcome.credits;
       stats.processed = Number(stats.processed) + 1;
@@ -397,6 +400,14 @@ function difficultyColumns(d: DifficultyEstimate) {
     estimated_band: d.band,
     band_rank: d.band ? bandRank(d.band) : null,
   };
+}
+
+/** Wave 5 (source pages): the video's stored native captions as a free outcome, or null (read failures fetch as before). */
+async function storedCaptions(db: Db, videoId: string, language: string) {
+  const { data, error } = await db.from("video_captions")
+    .select("video_id, lang, segments, source, track_lang, fetched_at, expires_at").eq("video_id", videoId).eq("lang", language).maybeSingle();
+  if (error) return null;
+  return storedTranscript((data as CaptionRow | null) ?? null, new Date());
 }
 
 async function update(db: Db, id: string, columns: Record<string, unknown>): Promise<void> {

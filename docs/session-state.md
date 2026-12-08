@@ -33,3 +33,10 @@ Commit, push, fast-forward `main`, deploy migrations 0029–0035 + changed funct
 esbuild, byte-exact 15k chunks, one or two functions per deploy agent), run the post-deploy steps
 the verifier lists, update `docs/deploy-2026-12-08.md` and `docs/beta-plan.md`, tell the owner to
 rebuild. Then task #43 (vet content, not source lists).
+
+## Wave 5 deploy status (8 Dec, ~23:30 UTC) — PARTIAL, resume here
+- `main` = a481fea (wave 5, verified). Migrations **0029–0033 applied live**. **0034 and 0035 NOT applied** (apply only after news_quality and feed are deployed).
+- Functions deployed with wave 5 code: remote-config (new), consent, entitlements, ai-report, delete-install-data, delete-account, news-proxy.
+- **Still to deploy** (two container restarts killed the deploy agents): feed, enrich, lessons, pack_pregen (new), source (new), lesson_starter, news_ingest, follows, level_versions, news_quality (new), reverse (new), rewrite, discover_agent, ingest, captions, lexicon (verify_jwt true), events, refresh, search, originals, llm-proxy, tts-proxy, stt-proxy, transcript-proxy, web-search, youtube-proxy, speak-route, speak-transcribe.
+- Rebuild bundles (scratchpad may be gone): the esbuild + 15k-chunk recipe in `docs/launch-handoff.md` §8; deploy one or two functions per agent; then 0034, 0035; then the post-deploy runs in `docs/wave5-verifier.md`.
+- Live is consistent meanwhile: old function versions + additive migrations. The new app build degrades gracefully until feed/events are deployed.

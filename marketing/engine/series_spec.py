@@ -466,6 +466,7 @@ def build(script, work):
         spec["music"] = mus
 
     dump(os.path.join(work, "spec.json"), spec)
+    write_description(script, spec, work)
 
     # cut lists: TikTok parts (2-3, each ending on a cliffhanger) and the 60-90 s trial Reel
     parts, t0 = [], 0.0
@@ -488,6 +489,30 @@ def build(script, work):
           f"(longest {max(gaps):.1f}s), {len(spec['cards'])} language beats at "
           f"{beats}, {len(spec['overlays'])} overlays, "
           f"music: {spec.get('music', {}).get('bed', 'none')}; parts {[round(p['end'] - p['start']) for p in parts]} s; trial {trial_len:.0f} s")
+
+
+def write_description(script, spec, work):
+    """<work>/description.txt: chapters with timestamps and every credit, for the YouTube description."""
+    lines = [script.get("title", ""), ""]
+    for c in spec["chapters"]:
+        m, sec = divmod(int(c["start"]), 60)
+        lines.append(f"{m}:{sec:02d} {c['title']}")
+    lines += ["", "Images:"]
+    used = {p["vid"] for p in spec["panels"]}
+    for vid, v in script["visuals"].items():
+        if vid not in used:
+            continue
+        if v.get("kind") == "generated":
+            continue
+        lines.append(f"- {v.get('what', vid)}: {v.get('author', '?')}, {v.get('license', '?')}, {v.get('url', '')}")
+    if any(script["visuals"][v].get("kind") == "generated" for v in used):
+        lines.append("- Other scenes: generated illustrations of generic scenes (no real people).")
+    if spec.get("music"):
+        lines += ["", f"Music: {spec['music']['credit']} {spec['music'].get('url', '')}"]
+    voices = sorted({c.get("voice_name", "") for c in script["cast"].values()})
+    lines += ["", "Voices: ElevenLabs (" + ", ".join(v.split(" - ")[0] for v in voices if v) + ")."]
+    with open(os.path.join(work, "description.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 def main(argv):

@@ -38,15 +38,14 @@ nonisolated enum FirstOpen {
         inputs.starterStage = stage
     }
 
-    /// The first session's scripted cards come from the curated starter set (and the easy news and
-    /// discover pieces the first-open mix sends), so the composer's level mix cannot put the broader
-    /// sources ahead of it; the rest of the mix waits in the pool for the cards after the script. With
-    /// too small a starter set (not curated yet for this language and band) the whole pool is used.
+    /// The first session's scripted cards (`firstSessionScriptedCards`) come from the curated starter
+    /// set, so the composer's level mix cannot put the broader sources ahead of it; the rest of the
+    /// mix (easy news, discover pieces, trending) waits in the pool for the cards after the script.
+    /// With too small a starter set (not curated yet for this language and band) the whole pool is used.
     static func scriptedCandidates(_ pool: [FeedItem], scripted: Bool) -> [FeedItem] {
         guard scripted else { return pool }
         let starter = pool.filter { $0.starterBand != nil }
-        guard starter.count >= max(1, Tuning.firstOpenScriptedMinStarter) else { return pool }
-        return pool.filter { $0.starterBand != nil || $0.kind == .news }
+        return starter.count >= max(1, Tuning.firstOpenScriptedMinStarter) ? starter : pool
     }
 
     /// Whether the first learning card of a new learner is still to come: the first sessions, and

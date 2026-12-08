@@ -2650,10 +2650,58 @@ nonisolated extension Tuning {
     /// The highest level the first-open mix serves (the curated starter set is A1/A2); a learner placed
     /// above it gets the ordinary mix from the first request.
     static let firstOpenMaxLevel: CEFRLevel = .A2
-    /// The first session's scripted cards come from the starter set (plus easy news and discover pieces)
-    /// when the pool holds at least this many starter items; else from the whole first-open mix.
+    /// The first session's scripted cards come from the starter set when the pool holds at least this
+    /// many starter items; else from the whole first-open mix.
     static let firstOpenScriptedMinStarter: Int = 6
     /// The very first learning card of a new learner is a word pack trimmed to this many words, the
     /// most frequent first, asked as a meaning pick (`FirstOpen.easyFirstPack`).
     static let firstOpenFirstPackWords: Int = 3
+}
+
+// MARK: - Reverse videos and look-alike words (wave 5; pass 3 notes, 8 December 2026: "Native-language help",
+// "Reverse videos: how they work"). Mirrors the backend's `REVERSE_CONFIG`; edit only inside this block.
+
+nonisolated extension Tuning {
+    // The share of video cards that are reverse videos (native audio, checked AI target subtitles).
+    /// First-open stages 0, 1, 2 (`FirstOpen.stage`): the first session ~35%, then easing (REVERSE_CONFIG.feed.starterStageShares).
+    static let reverseStarterStageShares: [Double] = [0.35, 0.3, 0.25]
+    /// The share by level (owner: A1 ~25%, A2 ~15%, B1 ~5–10%, B2+ only if liked; REVERSE_CONFIG.feed.levelShares).
+    static let reverseLevelShares: [CEFRLevel: Double] = [.A1: 0.25, .A2: 0.15, .B1: 0.075, .B2: 0, .C1: 0, .C2: 0]
+    /// B2+ learners who liked reverse videos get at most this share (REVERSE_CONFIG.feed.likedShare).
+    static let reverseLikedShare: Double = 0.05
+    /// Bounds of the learner's adjustment of the level's share (the server allows up to REVERSE_CONFIG.feed.maxMultiplier).
+    static let reverseMinMultiplier: Double = 0.4
+    static let reverseMaxMultiplier: Double = 1.5
+    /// Reverse cards' worth of neutral evidence the adjustment is shrunk toward (thin evidence moves it little).
+    static let reverseMemoryPrior: Double = 6
+    /// Decay of the reverse memory per recorded reverse card (older behaviour counts less).
+    static let reverseMemoryDecay: Double = 0.97
+    /// How much a like, a completed watch and a fast skip on a reverse card move the adjustment.
+    static let reverseLikeWeight: Double = 1.0
+    static let reverseCompleteWeight: Double = 0.5
+    static let reverseSkipWeight: Double = 1.0
+    /// Fraction of a reverse video watched that counts as completed.
+    static let reverseCompletedFraction: Double = 0.8
+    /// Content cards the device share is measured over, and the most reverse cards one compose may add.
+    static let reverseShareWindow: Int = 20
+    static let reverseMaxPerCompose: Int = 4
+    /// The highest level that reads the simple subtitles (A1–A2); above it the natural version (REVERSE_CONFIG.subtitles.simpleUpTo).
+    static let reverseSimpleUpTo: CEFRLevel = .A2
+    /// After a reverse card, a target-audio video on the same topic may follow (the bridge); most bridges per compose.
+    static let reverseBridgeEnabled: Bool = true
+    static let reverseBridgeMaxPerCompose: Int = 2
+    /// The label on a reverse card's subtitles (English UI copy; REVERSE_CONFIG.subtitles.label).
+    static let reverseAISubtitlesLabel: String = "AI subtitles"
+    /// Timeout of one AI-subtitle request (`captions?…&variant=`), seconds.
+    static let reverseSubtitlesTimeout: Double = 10
+
+    // Look-alike words first (cognates such as "restaurant", "important") for early wins (`LookAlikeWords`).
+    /// Least similarity (0…1) of a target word and its native gloss to count as a look-alike.
+    static let lookAlikeMinScore: Double = 0.75
+    /// Shortest word (letters) that can be a look-alike: short function words never are.
+    static let lookAlikeMinLetters: Int = 4
+    /// Learners up to this level get look-alike words first in micro lessons and early learning cards.
+    static let lookAlikeEarlyUpTo: CEFRLevel = .A2
+    /// Language pairs ("en-fr") where look-alikes are switched off (none: the similarity decides per pair).
+    static let lookAlikeDisabledPairs: Set<String> = []
 }

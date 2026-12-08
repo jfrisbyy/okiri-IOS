@@ -552,6 +552,47 @@ struct PoolFeedTests {
         #expect(NewsRewrites.article(from: rewrite(uuid, language: "xx").rewrite, for: card, language: .french) == nil)
     }
 
+    @Test func aRewriteBringsItsPhotosSourcesAndKindToTheReader() throws {
+        let uuid = "3f0e9b2a-1c4d-4e5f-8a6b-7c8d9e0f1a2b"
+        let card = try summaryCard(storyId: uuid)
+        let json = """
+        {"rewrite":{"originalId":"\(uuid)","version":"level","targetLanguage":"fr","nativeLanguage":null,
+          "level":"B1","headline":"H","paragraphs":["P ONE","P TWO","P THREE"],
+          "images":[{"url":"https://upload.wikimedia.org/a.jpg","lead":true,"afterParagraph":null,"credit":"Ann Lee","creditUrl":"https://commons.wikimedia.org/a","alt":"A bridge","width":1200,"height":800,"origin":"wikimedia","license":"cc-by-sa-4.0"},
+                    {"url":"https://upload.wikimedia.org/b.jpg","lead":false,"afterParagraph":1,"credit":"Bo Kim","creditUrl":null,"alt":null,"width":600,"height":900,"origin":"wikimedia","license":"cc-by-4.0"}],
+          "credit":{"kind":"okiri_piece","outletName":"Fixture Outlet One","url":"https://example.com/o",
+                    "sources":[{"url":"https://en.wikipedia.org/wiki/Bridge","title":"Bridge","host":"en.wikipedia.org","shareAlike":true}],
+                    "shareAlikeNotice":true},
+          "notes":[{"code":"simplified_for_level","defaultText":"Simplified"}],"targetWordsUsed":[],"publishedAt":null,"generatedAt":"2026-12-08T00:00:00Z"},
+         "cached":true,"version":"level"}
+        """
+        let reply = try JSONDecoder().decode(NewsRewriteResponse.self, from: Data(json.utf8))
+        let article = try #require(NewsRewrites.article(from: reply.rewrite, for: card, language: .french))
+        #expect(article.kind == .discover && article.shareAlikeNotice && article.simplifiedForLevel)
+        #expect(article.images.count == 2 && article.hasInlineImages)
+        #expect(article.leadImage?.creditLine == "Photo: Ann Lee · CC BY-SA 4.0")
+        #expect(article.sources.map(\.host) == ["en.wikipedia.org"])
+        let plan = ArticleLayout.plan(paragraphs: ArticleLayout.paragraphs(from: article.body), images: article.allImages)
+        #expect(plan.inlineImages.first?.afterParagraph == 1)
+
+        let level = try #require(NewsRewrites.levelRequest(for: card, language: .french, nativeLanguageCode: "EN", level: .B2))
+        #expect(level.entitlement == "guest" && level.tailoring.level == .B2 && level.originalId == uuid
+                && level.tailoring.nativeLanguage == "en")
+        #expect(NewsRewrites.levelRequest(for: try summaryCard(storyId: "fixture-story-0001"), language: .french,
+                                          nativeLanguageCode: "en", level: .B2) == nil, "the server takes uuids only")
+    }
+
+    @Test func theLevelSwitchOpensTheStorysLevelVersion() async throws {
+        let store = EngineFixtures.store()
+        let transport = StubRewriteTransport(rewrite("3f0e9b2a-1c4d-4e5f-8a6b-7c8d9e0f1a2b"))
+        let client = NewsRewriteClient(transport: transport)
+        let card = try summaryCard(storyId: "3f0e9b2a-1c4d-4e5f-8a6b-7c8d9e0f1a2b")
+        let switched = await client.levelArticle(for: card, level: .A2, store: store, language: .french)
+        #expect(switched?.title == "PERSONAL HEADLINE" && transport.callCount == 1)
+        let none = NewsRewriteClient(transport: StubRewriteTransport(nil))
+        #expect(await none.levelArticle(for: card, level: .A2, store: store, language: .french) == nil)
+    }
+
     @Test func aGuestOpensTheSharedVersionWithoutAsking() async throws {
         let store = EngineFixtures.store()
         let transport = StubRewriteTransport(rewrite("3f0e9b2a-1c4d-4e5f-8a6b-7c8d9e0f1a2b"))

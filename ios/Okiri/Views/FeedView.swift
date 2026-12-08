@@ -810,7 +810,7 @@ private struct FeedSheetsModifier: ViewModifier {
             }
             .fullScreenCover(item: $articleToRead) { article in
                 NavigationStack {
-                    ArticleReaderView(article: article)
+                    ArticleReaderView(article: article, feedModel: model)
                 }
                 .environment(store)
             }

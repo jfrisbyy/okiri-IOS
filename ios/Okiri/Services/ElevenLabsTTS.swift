@@ -366,7 +366,7 @@ final class NaturalVoice: NSObject {
             // No voice for this language on the phone and no cloud voice: stay silent rather than read it in another
             // language's voice.
             guard route.steps.contains(.device) else {
-                owner = nil
+                self.owner = nil
                 return
             }
             FrenchSpeech.shared.speakAny(clean, language: locale, rate: synthRate(for: rate))

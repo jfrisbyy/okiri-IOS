@@ -577,6 +577,19 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         adjustTolerance(by: -Tuning.tasteToleranceTapStep * Double(count - Tuning.tasteToleranceFreeTaps), now: now)
     }
 
+    /// FE-16 (smart search, `SearchTaste`): a search raises its topics. Each node gets
+    /// `delta × w` of long-term evidence with the parent rule (no impression: a search
+    /// is not a card shown), and its level-1 domain moves the level-1 view the same way.
+    mutating func learnSearch(_ topics: [FeedTopicWeight], delta: Double, tree: FeedTopicTree, now: Date) {
+        guard delta.isFinite, delta != 0 else { return }
+        for t in topics where t.w.isFinite && t.w > 0 && tree.isTaste(t.id) {
+            applyNode(delta: delta * t.w, impressions: 0, to: t.id, tree: tree, now: now)
+            if let topic = tree.feedTopic(of: t.id), topic != .learning {
+                adjust(topic, by: delta * t.w)
+            }
+        }
+    }
+
     /// The dwell a signal reports (a fast skip as 0), nil for every other signal.
     static func dwellFraction(_ signal: FeedSignal) -> Double? {
         switch signal {

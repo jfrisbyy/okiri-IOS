@@ -301,6 +301,8 @@ nonisolated struct PoolFeedInputs: Sendable {
     /// client does not depend on how taste is stored). Nil = the per-topic taste moved
     /// onto the tree's domains, as before taste v2.
     var tasteHints: PoolTasteHints? = nil
+    /// FE-16: topic nodes recent searches raised (`SearchHistory`, ids only, never the text).
+    var searchTopics: [Int] = []
 }
 
 /// What taste contributes to a request when taste v2 provides it (FE-9).
@@ -356,7 +358,7 @@ nonisolated enum PoolFeedRequests {
             domainSamples: domainSamples,
             // Creators turned down by name are filtered on the device (`FeedTaste.allows`).
             blocked: FeedV2Blocked(topics: blockedTopics, creators: blockedCreators),
-            searchTopics: [],
+            searchTopics: Array(inputs.searchTopics.filter { $0 > 0 }.prefix(max(0, Tuning.feedSearchTopicsMax))),
             profileTopics: [],
             learningLemmaIds: Array(inputs.learningLemmaIds.filter { $0 > 0 }.prefix(FeedContract.maxLearningLemmas)),
             news: FeedV2NewsPrefs(intl: Tuning.feedPoolNewsIntl, country: Tuning.feedPoolNewsCountry,
@@ -502,7 +504,8 @@ extension AppStore {
             exclude: PoolFeedRequests.exclusions(held: held, seen: taste.recentlySeen),
             entitlement: feedEntitlement,
             countryCode: Locale.current.region?.identifier,
-            seed: PoolFeedRequests.seed(from: requestId)
+            seed: PoolFeedRequests.seed(from: requestId),
+            searchTopics: SearchHistoryStore().activeTopicIds(now: now)
         )
     }
 }

@@ -45,6 +45,13 @@ ENGINE_FILES = [
     "Services/PoolFeedService.swift",
     "Services/ProfilingAsks.swift",
     "Services/SearchHistory.swift",
+    "Services/SearchTaste.swift",               # FE-16 smart search taste signal
+    "Services/SmartSearchIntent.swift",         # smart search
+    "Services/SmartSearchRanking.swift",        # smart search
+    "Services/SmartSearchService.swift",        # smart search
+    "Services/SmartSearchModel.swift",          # smart search
+    "Services/WebPageExtractor.swift",          # smart search
+    "Models/SmartSearchModels.swift",           # smart search
     "Services/Telemetry.swift",
     "Services/TelemetryTransport.swift",
     "Services/VocabularyModel.swift",

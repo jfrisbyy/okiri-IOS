@@ -1,0 +1,229 @@
+//
+//  SmartSearchOpeners.swift
+//  Okiri
+//
+//  What a smart search row opens into, beyond the existing players:
+//    • a web page: read on the device into the app's reader (`ArticleReaderView`,
+//      tap-to-translate), or, when the page blocks extraction, the in-app browser;
+//    • a news story or post: its shared level version (`rewrite`, guests included),
+//      in the same reader; the original page in the in-app browser if that fails;
+//    • the in-app browser itself (`SmartSearchSafariView`).
+//
+
+import Foundation
+import SafariServices
+import SwiftUI
+import UIKit
+
+// MARK: - Requests
+
+struct SmartSearchWebRequest: Identifiable {
+    let id = UUID()
+    let url: String
+    let site: String
+    let title: String
+}
+
+struct SmartSearchOriginalRequest: Identifiable {
+    let id = UUID()
+    let originalId: String
+    let url: String?
+    let outlet: String?
+}
+
+struct SmartSearchWatchRequest: Identifiable {
+    let id = UUID()
+    let video: YTVideo
+    let startAt: Double?
+}
+
+// MARK: - Web page
+
+/// Loads a web result: the reader when its text can be read, the in-app browser when not.
+struct SmartSearchWebPageView: View {
+    let request: SmartSearchWebRequest
+
+    private enum Phase {
+        case loading
+        case reader(NewsArticle)
+        case browser(URL)
+        case failed
+    }
+
+    @State private var phase: Phase = .loading
+
+    var body: some View {
+        content
+            .task { await load() }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch phase {
+        case .loading:
+            SmartSearchOpeningView(title: request.title, detail: request.site)
+        case .reader(let article):
+            NavigationStack { ArticleReaderView(article: article) }
+        case .browser(let url):
+            SmartSearchSafariView(url: url)
+                .ignoresSafeArea()
+        case .failed:
+            SmartSearchOpenFailedView(message: "This page couldn't be opened.")
+        }
+    }
+
+    private func load() async {
+        guard case .loading = phase else { return }
+        guard let url = URL(string: request.url) else {
+            phase = .failed
+            return
+        }
+        switch await SmartSearchPageLoader.load(url) {
+        case .readable(let page):
+            phase = .reader(SmartSearchPageLoader.article(page, url: request.url, site: request.site,
+                                                          fallbackTitle: request.title, publishedAt: nil))
+        case .blocked:
+            phase = .browser(url)
+        }
+    }
+}
+
+// MARK: - News story or post
+
+/// Opens a shared original as its level version; the original page if that fails.
+struct SmartSearchOriginalView: View {
+    let request: SmartSearchOriginalRequest
+    let title: String
+
+    @Environment(AppStore.self) private var store
+
+    private enum Phase {
+        case loading
+        case reader(NewsArticle)
+        case browser(URL)
+        case failed
+    }
+
+    @State private var phase: Phase = .loading
+
+    var body: some View {
+        content
+            .task { await load() }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch phase {
+        case .loading:
+            SmartSearchOpeningView(title: title, detail: request.outlet)
+        case .reader(let article):
+            NavigationStack { ArticleReaderView(article: article) }
+        case .browser(let url):
+            SmartSearchSafariView(url: url)
+                .ignoresSafeArea()
+        case .failed:
+            SmartSearchOpenFailedView(message: "This story couldn't be opened right now.")
+        }
+    }
+
+    private func load() async {
+        guard case .loading = phase else { return }
+        let level = store.learnerLevel
+        let rewriteRequest = SmartSearchOriginals.request(
+            originalId: request.originalId, targetLanguage: store.currentTargetLanguage.code,
+            nativeLanguage: store.currentLanguagePair.native.code, level: level, entitlement: store.feedEntitlement)
+        let transport = SupabaseNewsRewriteTransport(timeoutSeconds: Tuning.smartSearchPageTimeoutSeconds)
+        if let reply = await transport.rewrite(rewriteRequest),
+           let article = SmartSearchOriginals.article(from: reply.rewrite, fallbackOutlet: request.outlet, requestedLevel: level) {
+            phase = .reader(article)
+        } else if let raw = request.url, let url = URL(string: raw), url.scheme?.lowercased() == "https" {
+            phase = .browser(url)
+        } else {
+            phase = .failed
+        }
+    }
+}
+
+// MARK: - Shared pieces
+
+/// "Opening…" with the row's title, and a way out.
+struct SmartSearchOpeningView: View {
+    let title: String
+    let detail: String?
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: Space.lg) {
+            HStack {
+                Spacer(minLength: 0)
+                GlassCircleButton(systemImage: "xmark", accessibilityLabel: "Close") { dismiss() }
+            }
+            Spacer(minLength: 0)
+            ProgressView()
+                .tint(Theme.text)
+            Text(title)
+                .scaledFont(18, weight: .semibold)
+                .foregroundStyle(Theme.text)
+                .multilineTextAlignment(.center)
+            if let detail {
+                Text(detail)
+                    .scaledFont(14)
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(Space.xl)
+        .background(AuraBackground())
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Opening \(title)")
+    }
+}
+
+/// An honest dead end with a way out.
+struct SmartSearchOpenFailedView: View {
+    let message: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: Space.lg) {
+            Image(systemName: "exclamationmark.triangle")
+                .scaledFont(36, weight: .semibold)
+                .foregroundStyle(Theme.warningText)
+                .accessibilityHidden(true)
+            Text(message)
+                .scaledFont(17, weight: .semibold)
+                .foregroundStyle(Theme.text)
+                .multilineTextAlignment(.center)
+            Button("Close") { dismiss() }
+                .buttonStyle(.okiriGlass)
+        }
+        .padding(Space.xl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(AuraBackground())
+    }
+}
+
+// MARK: - In-app browser
+
+/// SFSafariViewController: the page as the site serves it, inside the app. "Done" closes it.
+struct SmartSearchSafariView: UIViewControllerRepresentable {
+    let url: URL
+    @Environment(\.dismiss) private var dismiss
+
+    func makeCoordinator() -> Coordinator { Coordinator(onDone: { dismiss() }) }
+
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        let controller = SFSafariViewController(url: url)
+        controller.dismissButtonStyle = .close
+        controller.delegate = context.coordinator
+        return controller
+    }
+
+    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
+
+    final class Coordinator: NSObject, SFSafariViewControllerDelegate {
+        let onDone: () -> Void
+        init(onDone: @escaping () -> Void) { self.onDone = onDone }
+        func safariViewControllerDidFinish(_ controller: SFSafariViewController) { onDone() }
+    }
+}

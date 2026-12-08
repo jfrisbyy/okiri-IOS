@@ -5,6 +5,8 @@ These are the owner's decisions of 7 December 2026, queued for the pass after pa
 
 ## Decided: smart search
 
+**Status:** built 8 December 2026 (books left as a follow-up). See docs/smart-search.md.
+
 **Top bar.** The level ring (opens Learn) is on the left and the avatar (opens Profile) is on
 the right. In the middle is **a single glass search icon** with no label. Tapping it expands
 the icon into the search field (a short width animation), and the search screen fades in.

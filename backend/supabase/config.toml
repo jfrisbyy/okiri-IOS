@@ -5,7 +5,8 @@
 #   • ingest / enrich / refresh accept only the scheduler's x-okiri-cron-secret header;
 #   • feed is public pool data (any caller);
 #   • search and events read the caller's session token when there is one
-#     (search goes live only for a signed-in learner; events take the user id from it).
+#     (search goes live for a signed-in learner, or a signed-out install within its per-install and
+#     per-IP caps — smart search; events take the user id from it).
 #   • the key proxies (*-proxy, gemini-live-token) require a signed-in user's JWT in code (callerUserId refuses the anon key).
 # This also keeps the functions working after the move from the legacy anon key
 # to publishable keys, which the gateway's JWT check does not understand.
@@ -90,4 +91,9 @@ verify_jwt = false
 # FE-22: follows syncs a signed-in learner's own follow list (callerUserId in code; guests get 401
 # and keep their follows on the device).
 [functions.follows]
+verify_jwt = false
+
+# Smart search (docs/smart-search.md): web-search serves signed-out learners with the anon/publishable
+# key; it limits per install (x-okiri-install), per hashed IP and per day in code.
+[functions.web-search]
 verify_jwt = false

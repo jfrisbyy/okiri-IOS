@@ -127,3 +127,11 @@ Services/MicroPackService.swift     # FE-13 track and pack client, the shelf the
 Services/SafetyGuard.swift          # wave 3 guardrails: the proxy's safety verdict, declined and crisis notices, crisis resources
 Services/GraderLanguageRules.swift  # wave 3 night decisions: strict homophones and spoken forms for typed answers, per language
 Services/PronunciationPolicy.swift  # wave 3 night decisions: MMS Practice-level pronunciation scoring in every language, never toward level-up
+Models/SmartSearchModels.swift       # smart search: row kinds, targets, top answer, the three sources' wire shapes
+Services/SmartSearchIntent.swift     # smart search: intent classifier (translation, meaning, concept, library, topic)
+Services/SmartSearchRanking.swift    # smart search: one merged list, Best match, filter, on-device Library and lesson rows
+Services/SearchHistory.swift         # FE-16 on-device search history and search topics (clearable)
+Services/SearchTaste.swift           # FE-16 search as a taste signal (topics from opened or shown rows)
+Services/WebPageExtractor.swift      # smart search: a web page's text for the reader, or blocked → in-app browser
+Services/SmartSearchService.swift    # smart search: signed-out requests to search, web-search, originals; page loader
+Services/SmartSearchModel.swift      # smart search: the screen's state, order of work and taste signal

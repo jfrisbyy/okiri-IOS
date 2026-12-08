@@ -380,6 +380,21 @@ Deno.test("reverse job: no allowance → no YouTube call; the LLM budget ends th
   assertEquals(b.subtitles.filter((s) => s.status === "failed").length, 0, "a budget stop is not the video's failure");
 });
 
+Deno.test("reverse job: store mode (or an unreadable remote config) pauses the subtitle stage; ingest still runs", async () => {
+  for (const storeMode of [() => Promise.resolve(true), () => Promise.reject(new Error("db down"))]) {
+    const h = fakePorts({ storeMode });
+    const stats = await runReverseJob(h.ports, { natives: [EN], targets: [LANGUAGES.fr, XX], ...COSTS });
+    assertEquals(stats.transcripts, 0, "no caption text is fetched in store mode");
+    assertEquals(h.subtitles.length, 0);
+    assertEquals(h.counters.get("supadata_credits") ?? 0, 0);
+    assertEquals(stats.note, "store mode: subtitles paused");
+    assert(h.stored.length > 0, "the reverse pool still fills");
+  }
+  const off = fakePorts({ storeMode: () => Promise.resolve(false) });
+  const stats = await runReverseJob(off.ports, { natives: [EN], targets: [LANGUAGES.fr], ...COSTS });
+  assertEquals(stats.transcripts, 2);
+});
+
 Deno.test("reverse native configs: songs excluded, natives distinct from every target, names are English UI copy", () => {
   for (const native of Object.values(REVERSE_CONFIG.natives)) {
     assert(reverseNative(native.code) !== null);

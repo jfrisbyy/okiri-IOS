@@ -1,6 +1,6 @@
 # Session state: how to resume if the session stops (updated 8 December 2026, night)
 
-This file exists so nothing in flight is lost if usage runs out or the container is reclaimed.
+**Start with `docs/launch-handoff.md`** (the whole product, rules and wave briefs). This file exists so nothing in flight is lost if usage runs out or the container is reclaimed.
 The repository is the only durable store; the scratchpad and running agents are not.
 
 ## Branches

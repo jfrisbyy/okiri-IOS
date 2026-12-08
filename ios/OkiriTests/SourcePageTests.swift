@@ -146,6 +146,11 @@ struct SourcePageTests {
             let reverse = try #require(page.allEntries.first { $0.videoId == vid(4) })
             #expect(reverse.reverse && reverse.level == nil && SourcePageText.level(of: reverse) == nil)
             #expect(SourcePageText.reverseBadge(native: "en", target: language.code) == "EN → \(language.code.uppercased())")
+            // Reverse videos off (kill switch or store mode): the page lists none, as the feed composes none.
+            let noReverse = try #require(SourcePageModel.build(ref: ref(), wire: wire, language: language, learnerLevel: .A2,
+                                                               allowsReverse: false))
+            #expect(!noReverse.allEntries.contains { $0.reverse })
+            #expect(noReverse.allEntries.contains { $0.videoId == vid(1) })
         }
     }
 

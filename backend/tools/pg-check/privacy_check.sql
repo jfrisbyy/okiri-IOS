@@ -32,6 +32,11 @@ begin
     (now(), b, 'otx-b-1', 'tx-b-1', 'converted', 'Production', 4990);
   insert into public.user_seen (user_id, language, item_id, first_seen, last_seen) values
     (a, 'fr', 'yt:abcdefghijk', now(), now()), (a, 'xx', 'yt:abcdefghijk', now(), now());
+  -- Per-learner daily counters (wave 5 integration): A's go, B's and the service-wide ones stay.
+  insert into public.daily_counters (kind, day, used) values
+    ('tts_chars:' || a::text, current_date, 120), ('tts_standard_chars:' || a::text, current_date, 80),
+    ('tts_chars:' || b::text, current_date, 40), ('tts_chars', current_date, 160)
+  on conflict do nothing;
 end $$;
 
 -- The registry explains both financial tables (and nothing is uncovered).
@@ -76,6 +81,11 @@ begin
   if (v ->> 'unlinked:public.store_subscriptions')::int <> 2 then raise exception 'subscription unlinked count %', v; end if;
   if v ? 'public.revenue_events' or v ? 'public.store_subscriptions' then raise exception 'the sweep touched a financial table: %', v; end if;
   if (v ->> 'public.user_seen')::int <> 2 then raise exception 'the sweep still runs (fr and xx rows): %', v; end if;
+  if (v ->> 'public.daily_counters')::int <> 2 then raise exception 'A''s per-learner counters: %', v; end if;
+  if exists (select 1 from public.daily_counters where kind like '%:' || a::text) then raise exception 'A''s counters remain'; end if;
+  if (select count(*) from public.daily_counters where kind in ('tts_chars:' || b::text, 'tts_chars')) <> 2 then
+    raise exception 'B''s or the service-wide counters were touched';
+  end if;
   -- A second run unlinks nothing more and does not fail.
   v := public.delete_user_data(a);
   if (v ->> 'unlinked:public.revenue_events')::int <> 0 or (v ->> 'unlinked:public.store_subscriptions')::int <> 0 then

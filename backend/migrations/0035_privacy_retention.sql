@@ -64,6 +64,13 @@ begin
   get diagnostics v_n = row_count;
   v := v || jsonb_build_object('public.rewrite_usage', v_n);
 
+  -- Wave 5 integration: per-learner daily counters carry the user id in their kind (`tts_chars:<uuid>`,
+  -- `tts_standard_chars:<uuid>`, `tts_premium_chars:<uuid>`, `lesson_user:<uuid>`, `news_demand:<uuid>`).
+  -- They hold no content, only a count, but they name the account, so they go with it.
+  delete from public.daily_counters where kind like '%:' || p_user::text;
+  get diagnostics v_n = row_count;
+  v := v || jsonb_build_object('public.daily_counters', v_n);
+
   -- Tables a later migration adds (0026 unplayable_reports, 0027 anon_usage), keyed by the same installs.
   if to_regclass('public.unplayable_reports') is not null then
     execute 'delete from public.unplayable_reports where install_id = any($1)' using v_installs;

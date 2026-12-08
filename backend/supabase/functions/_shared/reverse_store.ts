@@ -10,6 +10,7 @@ import type { ReverseNativeConfig } from "./config.ts";
 import { meteredLlm } from "./originals_runtime.ts";
 import { capFrom } from "./proxy.ts";
 import { allowance, quotaDay } from "./quota.ts";
+import { storeModeOn } from "./remote_config.ts";
 import type { ReverseJobPorts, WorkRow } from "./reverse_job.ts";
 import { adminClient, config, deadline, recordSpend, requireSecret, spentToday } from "./runtime.ts";
 import type { Db } from "./runtime.ts";
@@ -38,6 +39,13 @@ export function reversePorts(db: Db = adminClient()): ReverseJobPorts {
   return {
     now,
     timeLeft,
+    async storeMode() {
+      const { data, error } = await db.rpc("remote_config_snapshot");
+      if (error) throw new Error(`remote_config_snapshot failed: ${error.message}`);
+      const raw = (data ?? {}) as { version?: unknown; values?: unknown };
+      const values = raw.values && typeof raw.values === "object" && !Array.isArray(raw.values) ? raw.values as Record<string, unknown> : {};
+      return storeModeOn({ version: Number(raw.version) || 0, values });
+    },
     async youtubeAllowance() {
       const spent = await spentToday(db, quotaDay(now(), cfg.quota.resetTimeZone), "youtube");
       const own = Number((spent as Record<string, number>).reverse ?? 0);

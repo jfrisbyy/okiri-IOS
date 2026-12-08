@@ -89,6 +89,11 @@ export interface ReverseJobPorts {
   saveSubtitles(row: AiSubtitleWrite): Promise<void>;
   /** The metered LLM, or null when no key is configured (subtitles wait). */
   llm: LlmClient | null;
+  /**
+   * FE-19 store mode (remote config, migration 0032): true while YouTube caption text may not be fetched or turned
+   * into subtitles. The subtitle stage is skipped then; a read failure counts as on (fail closed). Absent: off.
+   */
+  storeMode?(): Promise<boolean>;
 }
 
 export interface ReverseJobInput {
@@ -136,6 +141,19 @@ export async function runReverseJob(ports: ReverseJobPorts, input: ReverseJobInp
   if (units > 0) await ports.recordYouTube(units, ytCalls);
   stats.units = units;
 
+  let storeMode = false;
+  if (ports.storeMode) {
+    try {
+      storeMode = await ports.storeMode();
+    } catch (e) {
+      console.error(`reverse: store mode read failed: ${e instanceof Error ? e.message : String(e)}`);
+      storeMode = true;
+    }
+  }
+  if (storeMode) {
+    stats.note = "store mode: subtitles paused";
+    return stats;
+  }
   for (const native of input.natives) {
     if (ports.timeLeft() <= 0 || stats.budgetStop === true) break;
     await subtitles(ports, native, cfg, input, stats);

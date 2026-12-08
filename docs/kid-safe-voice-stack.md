@@ -34,6 +34,8 @@ earlier Okiri doc (named); [I] inferred or estimated. Not legal advice.
 - **Fox consistency** comes from a character bible, one director, a language-free sound kit and
   (optionally) voice conversion, not from a vendor feature (§6).
 
+---
+
 **Scope:** the 44 launch languages in `content-sources/by-language/README.md` (fr es pt-BR it ca
 gl ro de nl en sv nb da fi af hu pl cs sk hr ru el tr ja ko zh hi ar id ms vi tl ceb sw ln ht jam
 pcm so tw kea ha am zu). It builds on `okiri-kids-spec.md` (§2.1 COPPA audio exception, §3 no AI

@@ -256,8 +256,7 @@ The app does this by itself. If a learner can't use the app:
 These are places where the policy is written conservatively because the code can't settle them, or where a
 decision is still yours:
 
-- **Supabase region:** the policy says data may be processed in the United States and other countries. Name the
-  region if you want to be specific (Supabase dashboard → Project Settings → General).
+- **Supabase region:** answered. The project is in us-east-1 (Northern Virginia, USA), and the policy now says so.
 - **AI provider retention:** OpenRouter's "don't route to providers that store prompts" option is not switched on
   in the code yet (submission kit, Owner decision 12). ElevenLabs' retention depends on your plan. The policy only
   says providers handle data under their own terms. Tighten it once these are set.

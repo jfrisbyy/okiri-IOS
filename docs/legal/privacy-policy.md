@@ -367,7 +367,8 @@ language level. We disclosed them only to the service providers in section 6, fo
 
 ## 12. International transfers {#transfers}
 
-We and our providers may process your data outside your country, including in the United States. Where the law
+Our database and server functions are hosted in the United States (Northern Virginia). We and our providers may
+process your data outside your country, including in the United States. Where the law
 requires it, we rely on safeguards such as the European Commission's Standard Contractual Clauses and the UK
 addendum, or on the provider's certification under the EU-US Data Privacy Framework.
 

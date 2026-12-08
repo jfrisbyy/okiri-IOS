@@ -2,10 +2,15 @@
 //  ContentScreens.swift
 //  Okiri
 //
-//  Editorial reading surfaces: a hero-image article reader with structured
-//  body parsing, reliable tap-to-translate AND press-and-hold phrase selection,
-//  a live-translation gloss popover, and a key-vocabulary section. Shared by
-//  both curated library pieces and live news articles.
+//  Editorial reading surfaces, set like a magazine (December 2026 overhaul): a
+//  full-bleed lead photo (or, with none, a text-first outlet masthead), a serif
+//  headline and standfirst, a byline with the outlet, date, reading time and level,
+//  then the body with a drop cap, inline photos where the original placed them, a
+//  pull quote and section breaks for long pieces, and a magazine footer of sources
+//  and credits. Every word stays tappable to translate, and press-and-hold builds a
+//  phrase; read-aloud, the level switch, save, share and follow sit around the text.
+//  Shared by curated library pieces and news summaries, discover pieces and stories.
+//  The page pieces live in ArticleMagazineViews.swift; the page plan in ArticleLayout.
 //
 
 import Foundation
@@ -18,42 +23,116 @@ struct ReaderView: View {
     var body: some View {
         WordReader(
             title: piece.title,
-            subtitle: "\(piece.region.label) · \(piece.minutes) min read",
             level: piece.level,
             tint: piece.tint,
-            categoryLabel: piece.category.label,
             text: piece.body,
-            sourceTab: "read"
+            sourceTab: "read",
+            meta: ArticleMeta(
+                kicker: piece.category.label,
+                standfirst: piece.subtitle,
+                masthead: ReaderCopy.libraryMasthead,
+                creditLabel: ReaderCopy.libraryCredit,
+                regionLabel: piece.region.label,
+                regionEmoji: piece.region.flag,
+                readingMinutes: piece.minutes
+            )
         )
     }
 }
 
+/// English UI copy of the reader.
+enum ReaderCopy {
+    static let libraryMasthead = "Okiri Library"
+    static let libraryCredit = "Curated reading"
+}
+
 // MARK: - News article reader
 
+/// A news summary, discover piece or story. Opened from the feed it carries the card
+/// (`feedModel`): save, share, follow the outlet, and the level switch (the story's
+/// shared level version at another level). It also brings the original's inline photos
+/// and sources when the card carried only the lead (`Tuning.articleFetchMediaOnOpen`).
 struct ArticleReaderView: View {
     let article: NewsArticle
+    /// The feed the article was opened from; nil from Read (no card to save or follow).
+    var feedModel: FeedModel? = nil
+
+    @Environment(AppStore.self) private var store
+    @State private var rewrites = NewsRewriteClient()
+    /// The level version shown in place of the opened article (nil: the opened one).
+    @State private var version: NewsArticle? = nil
+    /// A version fetched for its photos and sources (the text shown stays the opened one's).
+    @State private var media: NewsArticle? = nil
+    @State private var pendingLevel: CEFRLevel? = nil
+    @State private var failedLevel: CEFRLevel? = nil
+
+    private var current: NewsArticle {
+        let shown = version ?? article
+        guard let media, !shown.hasInlineImages else { return shown }
+        return shown.withMedia(from: media)
+    }
+
+    private var feedContext: ArticleFeedContext? {
+        guard let feedModel, let item = feedModel.item(id: article.id) else { return nil }
+        return ArticleFeedContext(model: feedModel, item: item)
+    }
+
+    private var levelSwitch: ArticleLevelSwitch? {
+        guard let context = feedContext,
+              NewsRewrites.levelRequest(for: context.item, language: context.model.language,
+                                        nativeLanguageCode: store.currentLanguagePair.native.code,
+                                        level: current.level) != nil else { return nil }
+        return ArticleLevelSwitch(current: current.level, pending: pendingLevel, failed: failedLevel,
+                                  onSelect: { selectLevel($0) })
+    }
+
     var body: some View {
         WordReader(
-            title: article.title,
-            // The source and its publication date; none for a sample that was never
-            // published (read-10-6, wave 2). An Okiri summary reads "Okiri summary ·
-            // <outlet> · <date>" (FE-8).
-            subtitle: article.creditLine(),
-            level: article.level,
-            levelLabel: article.levelLabel,
-            tint: article.category.map { Color(hex: $0.hex) } ?? Theme.primary,
-            categoryLabel: article.category?.label,
-            regionLabel: article.region?.label,
-            regionEmoji: article.region?.emoji,
-            imageUrl: article.imageUrl,
-            imageCredit: article.imageUrl == nil ? nil : article.imageCredit,
-            summary: article.contextSummary,
-            text: article.body,
+            title: current.title,
+            level: current.level,
+            levelLabel: current.levelLabel,
+            tint: current.category.map { Color(hex: $0.hex) } ?? Theme.primary,
+            text: current.body,
             sourceTab: "read",
-            sourceUrl: article.url,
-            sourceName: article.source,
-            isExcerpt: article.isExcerpt
+            meta: ArticleMeta(article: current),
+            feed: feedContext,
+            levelSwitch: levelSwitch
         )
+        .task { await loadMedia() }
+    }
+
+    /// A card carries only its lead photo: ask for the story's level version once, for the
+    /// photos inside the text and the sources. Silent on any failure.
+    private func loadMedia() async {
+        guard Tuning.articleFetchMediaOnOpen, media == nil, article.images.isEmpty,
+              let context = feedContext else { return }
+        media = await rewrites.levelArticle(for: context.item, level: article.level, store: store,
+                                            language: context.model.language)
+    }
+
+    /// The level switch: the opened article for its own level, else the story's shared
+    /// level version, fetched. The narration stops (its text is about to change).
+    private func selectLevel(_ level: CEFRLevel) {
+        guard level != current.level, pendingLevel == nil, let context = feedContext else { return }
+        Haptics.tap()
+        NaturalVoice.shared.stop()
+        failedLevel = nil
+        if level == article.level {
+            version = nil
+            return
+        }
+        pendingLevel = level
+        Task {
+            let fetched = await rewrites.levelArticle(for: context.item, level: level, store: store,
+                                                      language: context.model.language)
+            pendingLevel = nil
+            if let fetched {
+                version = fetched
+                if media == nil, fetched.hasInlineImages { media = fetched }
+            } else {
+                failedLevel = level
+            }
+        }
     }
 }
 
@@ -74,6 +153,9 @@ private struct ContentBlock: Identifiable {
     let kind: BlockKind
     let number: Int?
     let tokens: [Token]
+    /// The paragraph (`ArticleLayout.paragraphs(from:)`) the block belongs to: what
+    /// `afterParagraph` counts and the page plan places photos after.
+    let paragraph: Int
 }
 
 /// What the gloss popover should look up.
@@ -83,19 +165,10 @@ private struct GlossTarget: Identifiable {
     let context: String
 }
 
-// MARK: - Reader layout
-
-/// Drawing values for the reader (design tokens, not engine constants).
+/// Drawing values for the reader's cards and the word sheet (design tokens; the
+/// page's own type and spacing are in Theme/Magazine.swift).
 private enum ReaderLayout {
-    static let heroHeight: CGFloat = 320
-    /// Serif body and heading sizes: the reader is set like a book page.
-    static let bodySize: CGFloat = 19
-    static let headingSize: CGFloat = 23
-    static let wordSpacing: CGFloat = 5
-    static let lineSpacing: CGFloat = 10
-    static let blockSpacing: CGFloat = 20
     static let cardRadius: CGFloat = 22
-    static let bulletTopInset: CGFloat = 11
 }
 
 // MARK: - Word-tappable reader core
@@ -107,36 +180,27 @@ struct WordReader: View {
     /// Body text is sized per block, so the reader needs a `Font` value rather
     /// than the `.scaledFont` modifier (one environment read for every word).
     @Environment(\.sizeCategory) private var sizeCategory
-    /// 1 at the default text size; the hero image and the round chrome grow
-    /// with it so scaled text keeps its designed proportions.
+    /// At accessibility text sizes the drop cap gives way to plain text.
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// 1 at the default text size; round chrome grows with it so scaled text keeps
+    /// its designed proportions.
     @ScaledMetric private var typeScale: CGFloat = 1
 
-    /// The hero grows with the text size but stops before it swallows the screen.
-    private var heroScale: CGFloat { min(max(typeScale, 1), 1.6) }
-
     let title: String
-    var subtitle: String? = nil
     /// The level captures from this text are filed under (E7).
     let level: CEFRLevel
-    /// What the level pill says — "≈ B1" when the level is an estimate.
+    /// What the level chip says — "≈ B1" when the level is an estimate.
     var levelLabel: String? = nil
     let tint: Color
-    var categoryLabel: String? = nil
-    var regionLabel: String? = nil
-    var regionEmoji: String? = nil
-    var imageUrl: String? = nil
-    /// The image's credit ("Image: <outlet>"), shown over the hero (FE-8).
-    var imageCredit: String? = nil
-    var summary: String? = nil
     let text: String
     let sourceTab: String
-    /// The story's web address, when there is one to send the reader to.
-    var sourceUrl: String? = nil
-    /// Who published it — named in the excerpt note and the source link.
-    var sourceName: String? = nil
-    /// True when `text` is the opening excerpt a news service hands out rather
-    /// than the whole piece; the reader says so instead of implying it is all.
-    var isExcerpt: Bool = false
+    /// Everything the page prints around the words: kicker, standfirst, masthead,
+    /// photos, sources, the original's link.
+    var meta = ArticleMeta()
+    /// The feed card the article came from (save, share telemetry, follow).
+    var feed: ArticleFeedContext? = nil
+    /// Read the story at another level, when it offers that.
+    var levelSwitch: ArticleLevelSwitch? = nil
 
     // Selection state
     @State private var target: GlossTarget? = nil
@@ -149,6 +213,8 @@ struct WordReader: View {
     /// drag could sweep paragraphs into one "word").
     @State private var anchorSpan: ClosedRange<Int>? = nil
     @State private var tokenFrames: [Int: CGRect] = [:]
+    /// The photo open full screen.
+    @State private var zoomed: ArticleImage? = nil
 
     private var blocks: [ContentBlock] { Self.parse(text) }
     /// The words this piece offers to look up and save. The rule lives in the
@@ -160,189 +226,135 @@ struct WordReader: View {
     /// walked toward white until it reads (labels, chips, the source link).
     private var tintText: Color { Theme.readableOnTint(tint) }
 
-    var body: some View {
-        ZStack(alignment: .top) {
-            Theme.background.ignoresSafeArea()
+    /// The page plan: the lead photo and the body's paragraphs, photos, pull quote and breaks.
+    private var plan: ArticlePlan {
+        ArticleLayout.plan(paragraphs: ArticleLayout.paragraphs(from: text), images: meta.images)
+    }
 
+    private var minutes: Int { meta.readingMinutes ?? ArticleLayout.readingMinutes(text, level: level) }
+
+    var body: some View {
+        let page = plan
+        let pageBlocks = blocks
+        return ZStack(alignment: .top) {
+            Theme.background.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: Space.lg) {
-                    hero
-                    VStack(alignment: .leading, spacing: Space.lg) {
-                        meta
-                        if let summary, !summary.isEmpty { contextBox(summary) }
-                        if blocks.isEmpty {
-                            emptyBody
-                        } else {
-                            hintRow
-                            articleBody
-                            if isExcerpt { excerptNote }
-                            keyVocabSection
-                        }
-                        if !savedTerms.isEmpty { savedFooter }
-                        Color.clear.frame(height: 24)
-                    }
-                    .padding(.horizontal, Space.xl)
+                VStack(alignment: .leading, spacing: 0) {
+                    opening(page.lead)
+                    pageBody(page, blocks: pageBlocks)
                 }
             }
             .scrollIndicators(.hidden)
-            .ignoresSafeArea(edges: .top)
+            .ignoresSafeArea(edges: page.lead == nil ? [] : .top)
 
             if selectionMode { selectionHint }
-            backButton
+            ArticleTopBar(title: title, shareURL: meta.sourceLink, feed: feed, onBack: close)
         }
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         // The story is read aloud from inside this screen; leaving it must not
         // leave a five-paragraph narration playing over the rest of the app.
         .onDisappear { NaturalVoice.shared.stop() }
-        .sheet(item: $target) { t in
-            GlossSheet(
-                term: t.term,
-                context: t.context,
-                sourceTab: sourceTab,
-                sourceLevel: level,
-                // Under its own key here; the sheet adds the deck's article forms
-                // ("le matin" for "matin") once the gloss shows the meanings agree
-                // (read-10-5, read-11-5).
-                alreadySaved: savedTerms.contains(t.term.lowercased())
-                    || KeyVocabulary.isSaved(t.term, in: store.savedHeadwordKeys())
-            ) {
-                savedTerms.insert(t.term.lowercased())
-            }
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
-            .presentationContentInteraction(.scrolls)
+        .sheet(item: $target) { t in glossSheet(t) }
+        .fullScreenCover(item: $zoomed) { image in ArticleImageViewer(image: image) }
+    }
+
+    private func close() {
+        Haptics.tap()
+        dismiss()
+    }
+
+    private func glossSheet(_ t: GlossTarget) -> some View {
+        GlossSheet(
+            term: t.term,
+            context: t.context,
+            sourceTab: sourceTab,
+            sourceLevel: level,
+            // Under its own key here; the sheet adds the deck's article forms
+            // ("le matin" for "matin") once the gloss shows the meanings agree
+            // (read-10-5, read-11-5).
+            alreadySaved: savedTerms.contains(t.term.lowercased())
+                || KeyVocabulary.isSaved(t.term, in: store.savedHeadwordKeys())
+        ) {
+            savedTerms.insert(t.term.lowercased())
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+        .presentationContentInteraction(.scrolls)
+    }
+
+    // MARK: Opening
+
+    /// The photo and the title block, or (with no photo) the outlet's masthead and a
+    /// larger title: an elegant text-first page, never an empty box.
+    @ViewBuilder
+    private func opening(_ lead: ArticleImage?) -> some View {
+        if let lead {
+            ArticleHeroView(image: lead, tint: tint) { zoomed = lead }
+                .frame(maxWidth: .infinity)
+            ArticleCreditLine(image: lead)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .articleColumn()
+                .padding(.top, Space.xs)
+            titleBlock(textFirst: false)
+                .padding(.top, Space.md)
+        } else {
+            ArticleMastheadView(masthead: meta.masthead ?? meta.sourceName ?? ReaderCopy.libraryMasthead,
+                                creditLabel: meta.creditLabel, regionLabel: meta.regionLabel,
+                                regionEmoji: meta.regionEmoji, tint: tint)
+                .articleColumn()
+                .padding(.top, MagazineSpace.topBarClearance)
+            titleBlock(textFirst: true)
+                .padding(.top, Space.xl)
         }
     }
 
-    // MARK: Hero
-
-    private var hero: some View {
-        Theme.backgroundTertiary
-            .frame(height: ReaderLayout.heroHeight * heroScale)
-            .overlay {
-                if let imageUrl, let url = URL(string: imageUrl) {
-                    AsyncImage(url: url) { img in
-                        img.resizable().aspectRatio(contentMode: .fill)
-                    } placeholder: {
-                        LinearGradient(colors: [tint.opacity(0.85), tint], startPoint: .topLeading, endPoint: .bottomTrailing)
-                            .overlay {
-                                Image(systemName: "newspaper.fill").scaledFont(44).foregroundStyle(.white.opacity(0.5))
-                                    .accessibilityHidden(true)
-                            }
-                    }
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-                } else {
-                    LinearGradient(colors: [tint.opacity(0.9), tint], startPoint: .topLeading, endPoint: .bottomTrailing)
-                        .overlay {
-                            Image(systemName: "book.pages.fill").scaledFont(50).foregroundStyle(.white.opacity(0.4))
-                                .accessibilityHidden(true)
-                        }
-                }
-            }
-            .overlay {
-                LinearGradient(colors: [.black.opacity(0.4), .clear, Theme.background.opacity(0.6), Theme.background],
-                               startPoint: .top, endPoint: .bottom)
-                .allowsHitTesting(false)
-            }
-            .overlay(alignment: .bottomLeading) {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 6) {
-                        if let categoryLabel {
-                            Text(categoryLabel.uppercased())
-                                .scaledFont(10, weight: .bold).foregroundStyle(.white)
-                                .padding(.horizontal, 8).padding(.vertical, 4)
-                                .background(tint).clipShape(.capsule)
-                        }
-                        Text(levelLabel ?? level.rawValue)
-                            .scaledFont(10, weight: .bold).foregroundStyle(.white)
-                            .padding(.horizontal, 8).padding(.vertical, 4)
-                            .glassSurface(in: Capsule())
-                        if let regionLabel {
-                            HStack(spacing: 3) {
-                                if let regionEmoji { Text(regionEmoji).scaledFont(10) }
-                                Text(regionLabel).scaledFont(10, weight: .semibold).foregroundStyle(.white)
-                            }
-                            .padding(.horizontal, 8).padding(.vertical, 4)
-                            .glassSurface(in: Capsule())
-                        }
-                    }
-                    .accessibilityElement(children: .combine)
-                    Text(title)
-                        .scaledSerifDisplay(30, weight: .bold).foregroundStyle(.white)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .shadow(color: .black.opacity(0.4), radius: 8, y: 2)
-                        .accessibilityAddTraits(.isHeader)
-                    if let subtitle {
-                        Text(subtitle).scaledFont(13, weight: .medium).foregroundStyle(.white.opacity(0.85))
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .padding(.horizontal, Space.xl).padding(.bottom, 20)
-            }
-            .overlay(alignment: .topTrailing) {
-                if let imageCredit {
-                    Text(imageCredit)
-                        .scaledFont(11, weight: .semibold).foregroundStyle(.white.opacity(0.9))
-                        .lineLimit(1)
-                        .padding(.horizontal, 8).padding(.vertical, 4)
-                        .glassSurface(in: Capsule())
-                        .padding(.top, 64).padding(.trailing, Space.lg)
-                }
-            }
-            .clipped()
+    private func titleBlock(textFirst: Bool) -> some View {
+        VStack(alignment: .leading, spacing: MagazineSpace.header) {
+            ArticleTitleBlock(title: title, kicker: meta.kicker, standfirst: meta.standfirst,
+                              tint: tint, textFirst: textFirst)
+            ArticleBylineRow(masthead: meta.masthead, publishedLabel: meta.publishedLabel, minutes: minutes,
+                             levelLabel: levelLabel ?? level.rawValue, tint: tint, levelSwitch: levelSwitch)
+            if let failed = levelSwitch?.failed { levelFailure(failed) }
+            if !blocks.isEmpty { ArticleListenControl(text: text, tint: tint) }
+            Rectangle().fill(MagazineColor.rule).frame(height: MagazineSpace.ruleWeight)
+                .accessibilityHidden(true)
+        }
+        .articleColumn()
     }
 
-    private var backButton: some View {
-        HStack {
-            GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back") {
-                Haptics.tap()
-                dismiss()
-            }
-            .accessibilityHint("Returns to the previous screen")
-            Spacer()
-            // Nothing to read aloud when the story arrived without text.
-            if !blocks.isEmpty {
-                SpeakButton(text: text, size: 44)
-            }
-        }
-        .padding(.horizontal, Space.lg)
-        .padding(.top, 8)
+    private func levelFailure(_ failed: CEFRLevel) -> some View {
+        Label("The \(failed.rawValue) version isn't ready yet. Try again in a moment.",
+              systemImage: "exclamationmark.circle")
+            .scaledFont(MagazineType.byline, weight: .medium)
+            .foregroundStyle(Theme.warningText)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
-    // MARK: Meta + hints
+    // MARK: Page body
 
-    private var meta: some View {
-        HStack(spacing: 8) {
-            Pill(text: levelLabel ?? level.rawValue, color: tint, filled: true)
-            if let categoryLabel { Pill(text: categoryLabel, color: tint) }
-            Spacer()
+    @ViewBuilder
+    private func pageBody(_ page: ArticlePlan, blocks pageBlocks: [ContentBlock]) -> some View {
+        if pageBlocks.isEmpty {
+            emptyBody.articleColumn().padding(.top, Space.xl)
+        } else {
+            hintRow.articleColumn().padding(.top, Space.lg).padding(.bottom, Space.xl)
+            articleBody(page, blocks: pageBlocks)
+            if meta.isExcerpt { excerptNote.articleColumn().padding(.bottom, Space.xl) }
+            keyVocabSection.articleColumn()
         }
-    }
-
-    private func contextBox(_ text: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label("Context", systemImage: "text.alignleft")
-                .scaledFont(12, weight: .bold).foregroundStyle(tintText)
-            Text(text).scaledFont(15, weight: .medium).foregroundStyle(Theme.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .accessibilityElement(children: .combine)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.lg)
-        .background(tint.opacity(0.1))
-        .clipShape(.rect(cornerRadius: ReaderLayout.cardRadius))
-        .overlay(alignment: .leading) {
-            Rectangle().fill(tint).frame(width: 3).clipShape(.rect(cornerRadius: 2))
-        }
+        if !savedTerms.isEmpty { savedFooter.articleColumn().padding(.top, Space.xl) }
+        ArticleFooterView(meta: meta, tint: tint, feed: feed)
+            .articleColumn()
+            .padding(.top, Space.section)
+            .padding(.bottom, Space.xxl * 2)
     }
 
     private var hintRow: some View {
         HStack(spacing: 6) {
             Image(systemName: "hand.tap.fill").scaledFont(11).foregroundStyle(tintText)
                 .accessibilityHidden(true)
-            Text("Tap any word to translate · Drag across up to \(Tuning.maxCaptureWords) words for a phrase")
+            Text("Tap any word to translate · Hold and drag across up to \(Tuning.maxCaptureWords) words for a phrase")
                 .scaledFont(12, weight: .medium).foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -355,7 +367,7 @@ struct WordReader: View {
     /// curated pieces are complete and have no "elsewhere" to point at.
     @ViewBuilder
     private var sourceLink: some View {
-        if let sourceUrl, let url = URL(string: sourceUrl) {
+        if let url = meta.sourceLink {
             Link(destination: url) {
                 HStack(spacing: 6) {
                     Text("Read the full story").scaledFont(14, weight: .semibold)
@@ -367,7 +379,7 @@ struct WordReader: View {
                 .frame(minHeight: Theme.minimumHitTarget)
                 .glassSurface(in: Capsule(), tint: tint, interactive: true)
             }
-            .accessibilityLabel(sourceName.map { "Read the full story at \($0)" } ?? "Read the full story")
+            .accessibilityLabel(meta.sourceName.map { "Read the full story at \($0)" } ?? "Read the full story")
             .accessibilityHint("Opens the original article outside the app")
         }
     }
@@ -377,7 +389,7 @@ struct WordReader: View {
     private var excerptNote: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             Label(
-                "This is the opening excerpt \(sourceName ?? "the news service") shares — the story continues on their site.",
+                "This is the opening excerpt \(meta.sourceName ?? "the news service") shares — the story continues on their site.",
                 systemImage: "text.append"
             )
             .scaledFont(13, weight: .medium).foregroundStyle(Theme.textSecondary)
@@ -412,14 +424,16 @@ struct WordReader: View {
 
     // MARK: Body
 
-    private var articleBody: some View {
+    private func articleBody(_ page: ArticlePlan, blocks pageBlocks: [ContentBlock]) -> some View {
         // The deck's headwords, read ONCE for the whole body: a word saved in an
         // earlier session is underlined the first time this story is opened, and
         // the per-word test stays a set lookup (read-6-3).
         let savedKeys = store.savedHeadwordKeys()
-        return VStack(alignment: .leading, spacing: ReaderLayout.blockSpacing) {
-            ForEach(blocks) { block in
-                blockView(block, savedKeys: savedKeys)
+        let byParagraph = Dictionary(grouping: pageBlocks, by: \.paragraph)
+        let lastBlockId = pageBlocks.last?.id
+        return VStack(alignment: .leading, spacing: 0) {
+            ForEach(page.segments) { segment in
+                segmentView(segment, blocks: byParagraph, lastBlockId: lastBlockId, savedKeys: savedKeys)
             }
         }
         .coordinateSpace(.named("reader"))
@@ -430,43 +444,140 @@ struct WordReader: View {
     }
 
     @ViewBuilder
-    private func blockView(_ block: ContentBlock, savedKeys: Set<String>) -> some View {
+    private func segmentView(_ segment: ArticleSegment, blocks byParagraph: [Int: [ContentBlock]],
+                             lastBlockId: Int?, savedKeys: Set<String>) -> some View {
+        switch segment {
+        case .paragraph(let index):
+            paragraphView(byParagraph[index] ?? [], lastBlockId: lastBlockId, savedKeys: savedKeys)
+                .articleColumn()
+                .padding(.bottom, MagazineSpace.paragraph)
+        case .figure(let image, let style):
+            figure(image, style: style)
+                .padding(.top, MagazineSpace.figure / 2 - MagazineSpace.paragraph / 2)
+                .padding(.bottom, MagazineSpace.figure)
+        case .pullQuote(let quote):
+            ArticlePullQuoteView(text: quote, tint: tint)
+                .articleColumn()
+                .padding(.bottom, MagazineSpace.paragraph)
+        case .sectionBreak:
+            ArticleSectionBreak(tint: tint)
+                .padding(.bottom, MagazineSpace.paragraph)
+        }
+    }
+
+    @ViewBuilder
+    private func figure(_ image: ArticleImage, style: ArticleFigureStyle) -> some View {
+        let view = ArticleFigureView(image: image, style: style, tint: tint) { zoomed = image }
+        switch style {
+        case .fullWidth:
+            view.frame(maxWidth: MagazineSpace.wideMeasure).frame(maxWidth: .infinity)
+        case .inset:
+            view.containerRelativeFrame(.horizontal) { width, _ in
+                min(width - 2 * MagazineSpace.gutter, MagazineSpace.measure) * MagazineSpace.insetFigureWidth
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    private func paragraphView(_ paragraphBlocks: [ContentBlock], lastBlockId: Int?, savedKeys: Set<String>) -> some View {
+        VStack(alignment: .leading, spacing: MagazineSpace.paragraph / 2) {
+            ForEach(paragraphBlocks) { block in
+                blockView(block, endMark: block.id == lastBlockId, savedKeys: savedKeys)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func blockView(_ block: ContentBlock, endMark: Bool, savedKeys: Set<String>) -> some View {
         switch block.kind {
         case .heading:
-            HStack(alignment: .top, spacing: 10) {
-                RoundedRectangle(cornerRadius: 2).fill(tint).frame(width: 4)
-                tokenFlow(block, size: ReaderLayout.headingSize, weight: .bold, color: Theme.text, savedKeys: savedKeys)
-            }
-            .padding(.top, 4)
+            tokenFlow(block, size: MagazineType.heading, weight: .bold, color: Theme.text, endMark: false, savedKeys: savedKeys)
+                .padding(.top, Space.sm)
+                .accessibilityAddTraits(.isHeader)
         case .bullet:
             HStack(alignment: .top, spacing: 10) {
-                Circle().fill(tint).frame(width: 6, height: 6).padding(.top, ReaderLayout.bulletTopInset)
-                tokenFlow(block, size: ReaderLayout.bodySize, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+                Circle().fill(tint).frame(width: 6, height: 6).padding(.top, 11)
+                    .accessibilityHidden(true)
+                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.text, endMark: endMark, savedKeys: savedKeys)
             }
         case .numbered:
             HStack(alignment: .top, spacing: 10) {
                 Text("\(block.number ?? 1)")
                     .scaledFont(13, weight: .bold).foregroundStyle(.white)
                     .frame(width: 22 * Theme.chromeScale(typeScale), height: 22 * Theme.chromeScale(typeScale)).background(tint).clipShape(.circle)
-                tokenFlow(block, size: ReaderLayout.bodySize, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.text, endMark: endMark, savedKeys: savedKeys)
             }
         case .paragraph:
-            tokenFlow(block, size: ReaderLayout.bodySize, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+            if let cap = dropCap(for: block) {
+                dropCapFlow(block, cap: cap, endMark: endMark, savedKeys: savedKeys)
+            } else {
+                tokenFlow(block, size: MagazineType.body, weight: .regular, color: Theme.text, endMark: endMark, savedKeys: savedKeys)
+            }
         }
+    }
+
+    /// The drop cap of the article's first block, when it is a paragraph that opens on a
+    /// letter and is long enough; never at accessibility text sizes (the cap would crowd
+    /// out the words beside it).
+    private func dropCap(for block: ContentBlock) -> (cap: String, rest: String)? {
+        guard block.id == 0, !dynamicTypeSize.isAccessibilitySize, let first = block.tokens.first else { return nil }
+        return ArticleLayout.dropCap(for: first.text, paragraphWords: block.tokens.count)
+    }
+
+    private func bodyFont(_ size: CGFloat, weight: Font.Weight) -> Font {
+        Theme.scaledFontValue(size, weight: weight, design: .serif, for: sizeCategory)
     }
 
     private func tokenFlow(_ block: ContentBlock, size: CGFloat, weight: Font.Weight, color: Color,
-                           savedKeys: Set<String>) -> some View {
-        FlowLayout(spacing: ReaderLayout.wordSpacing, lineSpacing: ReaderLayout.lineSpacing) {
+                           endMark: Bool, savedKeys: Set<String>) -> some View {
+        FlowLayout(spacing: MagazineSpace.wordSpacing, lineSpacing: MagazineSpace.lineSpacing) {
             ForEach(block.tokens) { token in
-                tokenView(token, blockId: block.id, size: size, weight: weight, color: color,
-                          savedKeys: savedKeys)
+                tokenView(token, shown: token.text, size: size, weight: weight, color: color, savedKeys: savedKeys)
             }
+            if endMark { endMarkView(size: size) }
         }
     }
 
+    /// The first paragraph with its drop cap: the cap is the first word's first letter
+    /// (tapping it looks the whole word up, as the word does), the word goes on without it.
+    private func dropCapFlow(_ block: ContentBlock, cap: (cap: String, rest: String), endMark: Bool,
+                             savedKeys: Set<String>) -> some View {
+        let first = block.tokens[0]
+        return DropCapFlowLayout(spacing: MagazineSpace.wordSpacing, lineSpacing: MagazineSpace.lineSpacing,
+                                 gap: MagazineSpace.dropCapGap) {
+            dropCapLetter(cap.cap, token: first)
+            tokenView(first, shown: cap.rest, size: MagazineType.body, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+            ForEach(block.tokens.dropFirst()) { token in
+                tokenView(token, shown: token.text, size: MagazineType.body, weight: .regular, color: Theme.text, savedKeys: savedKeys)
+            }
+            if endMark { endMarkView(size: MagazineType.body) }
+        }
+    }
+
+    private func dropCapLetter(_ letter: String, token: Token) -> some View {
+        Text(letter)
+            .font(Theme.scaledFontValue(MagazineType.body * MagazineType.dropCapScale, weight: .bold, design: .serif,
+                                        for: sizeCategory, relativeTo: Theme.textStyle(forSize: MagazineType.body)))
+            .foregroundStyle(isHighlighted(token.id) ? Theme.text : tintText)
+            .lineLimit(1)
+            .fixedSize()
+            .padding(.top, -MagazineType.body * 0.35)
+            .contentShape(.rect)
+            .onTapGesture { handleTap(token: token) }
+            .accessibilityHidden(true)
+    }
+
+    /// The small square that closes a magazine article, set after the last word.
+    private func endMarkView(size: CGFloat) -> some View {
+        Text("■")
+            .font(bodyFont(size * 0.6, weight: .regular))
+            .foregroundStyle(tint)
+            .padding(.top, size * 0.3)
+            .accessibilityHidden(true)
+    }
+
     @ViewBuilder
-    private func tokenView(_ token: Token, blockId: Int, size: CGFloat, weight: Font.Weight, color: Color,
+    private func tokenView(_ token: Token, shown: String, size: CGFloat, weight: Font.Weight, color: Color,
                            savedKeys: Set<String>) -> some View {
         // The word as the deck would keep it, so the underline below marks a
         // saved word wherever it is met: "l'énergie" in the body and the
@@ -484,8 +595,8 @@ struct WordReader: View {
         let saved = lookupable && (savedTerms.contains(headword.lowercased())
                                    || KeyVocabulary.isSaved(headword, in: savedKeys))
         let bg: Color = highlighted ? tint.opacity(0.3) : (saved ? Theme.primaryLight : .clear)
-        let wordView = Text(token.text)
-            .font(Theme.scaledFontValue(size, weight: weight, design: .serif, for: sizeCategory))
+        let wordView = Text(shown)
+            .font(bodyFont(size, weight: weight))
             .foregroundStyle(highlighted ? Theme.text : color)
             .padding(.horizontal, 2.5).padding(.vertical, 1)
             .background(bg)
@@ -504,10 +615,12 @@ struct WordReader: View {
                     )
                 }
             }
+            // A word shown without its drop-cap letter is still read as the whole word.
+            .accessibilityLabel(token.text)
         // Each word is its own control: VoiceOver announces it as a button and
         // says what activating it does.
         let control = wordView
-            .onTapGesture { handleTap(token: token, blockId: blockId) }
+            .onTapGesture { handleTap(token: token) }
             .accessibilityAddTraits(.isButton)
             .accessibilityHint("Opens the translation")
         // The underline that marks a saved word gets said in words — but only
@@ -536,34 +649,37 @@ struct WordReader: View {
                 SectionHeader(title: "Key Vocabulary", trailing: "\(keyVocab.count) words")
                 FlowLayout(spacing: 8, lineSpacing: 8) {
                     ForEach(keyVocab, id: \.self) { word in
-                        let saved = savedTerms.contains(word.lowercased())
-                            || KeyVocabulary.isSaved(word, in: savedKeys)
-                        Button {
-                            Haptics.tap()
-                            present(term: word)
-                        } label: {
-                            HStack(spacing: 5) {
-                                Text(word).scaledFont(14, weight: .semibold)
-                                Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
-                                    .scaledFont(12)
-                                    .accessibilityHidden(true)
-                            }
-                            .foregroundStyle(saved ? Theme.successText : tintText)
-                            .padding(.horizontal, 12).padding(.vertical, 8)
-                            .background(saved ? Theme.successLight : tint.opacity(0.14))
-                            .clipShape(.capsule)
-                            .overlay(Capsule().stroke(saved ? Theme.success.opacity(0.3) : tint.opacity(0.3), lineWidth: 0.5))
-                            .frame(minHeight: Theme.minimumHitTarget)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(word)
-                        .accessibilityValue(saved ? "Saved to \(HomeCopy.myWordsTitle)" : "")
-                        .accessibilityHint(saved ? "Opens the word again" : "Opens the translation and lets you save it")
+                        keyVocabChip(word, saved: savedTerms.contains(word.lowercased())
+                                     || KeyVocabulary.isSaved(word, in: savedKeys))
                     }
                 }
             }
-            .padding(.top, 6)
+            .padding(.top, Space.sm)
         }
+    }
+
+    private func keyVocabChip(_ word: String, saved: Bool) -> some View {
+        Button {
+            Haptics.tap()
+            present(term: word)
+        } label: {
+            HStack(spacing: 5) {
+                Text(word).scaledFont(14, weight: .semibold)
+                Image(systemName: saved ? "checkmark.circle.fill" : "plus.circle")
+                    .scaledFont(12)
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(saved ? Theme.successText : tintText)
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(saved ? Theme.successLight : tint.opacity(0.14))
+            .clipShape(.capsule)
+            .overlay(Capsule().stroke(saved ? Theme.success.opacity(0.3) : tint.opacity(0.3), lineWidth: 0.5))
+            .frame(minHeight: Theme.minimumHitTarget)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(word)
+        .accessibilityValue(saved ? "Saved to \(HomeCopy.myWordsTitle)" : "")
+        .accessibilityHint(saved ? "Opens the word again" : "Opens the translation and lets you save it")
     }
 
     private var savedFooter: some View {
@@ -600,7 +716,7 @@ struct WordReader: View {
 
     // MARK: Gesture handlers
 
-    private func handleTap(token: Token, blockId: Int) {
+    private func handleTap(token: Token) {
         present(term: token.text, opensSentence: token.opensSentence, at: token.id)
     }
 
@@ -755,16 +871,22 @@ struct WordReader: View {
     // MARK: - Parsing helpers
 
     /// Split a body into structured blocks, assigning a global running id to
-    /// every word token so phrase selection can join a contiguous range.
+    /// every word token so phrase selection can join a contiguous range. Each block
+    /// is one line and remembers its paragraph (`ArticleLayout.paragraphs(from:)`), so
+    /// the page plan can set photos between paragraphs.
     fileprivate static func parse(_ text: String) -> [ContentBlock] {
-        let lines = text
-            .components(separatedBy: "\n")
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .filter { !$0.isEmpty }
+        let lines: [(paragraph: Int, text: String)] = ArticleLayout.paragraphs(from: text)
+            .enumerated()
+            .flatMap { index, paragraph in
+                paragraph.components(separatedBy: "\n")
+                    .map { $0.trimmingCharacters(in: .whitespaces) }
+                    .filter { !$0.isEmpty }
+                    .map { (paragraph: index, text: $0) }
+            }
         var blocks: [ContentBlock] = []
         var tokenId = 0
         var blockId = 0
-        for line in lines {
+        for (paragraph, line) in lines {
             var kind: BlockKind = .paragraph
             var number: Int? = nil
             var content = line
@@ -791,7 +913,7 @@ struct WordReader: View {
                 tokens.append(Token(id: tokenId, text: word.text, opensSentence: word.opensSentence))
                 tokenId += 1
             }
-            blocks.append(ContentBlock(id: blockId, kind: kind, number: number, tokens: tokens))
+            blocks.append(ContentBlock(id: blockId, kind: kind, number: number, tokens: tokens, paragraph: paragraph))
             blockId += 1
         }
         return blocks

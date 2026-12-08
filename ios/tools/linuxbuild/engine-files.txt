@@ -127,3 +127,4 @@ Services/MicroPackService.swift     # FE-13 track and pack client, the shelf the
 Services/SafetyGuard.swift          # wave 3 guardrails: the proxy's safety verdict, declined and crisis notices, crisis resources
 Services/GraderLanguageRules.swift  # wave 3 night decisions: strict homophones and spoken forms for typed answers, per language
 Services/PronunciationPolicy.swift  # wave 3 night decisions: MMS Practice-level pronunciation scoring in every language, never toward level-up
+Models/ArticleLayout.swift          # magazine reader page plan (photos by afterParagraph, pull quote, section breaks, credits, reading time)

@@ -2025,3 +2025,58 @@ nonisolated extension Tuning {
     /// Pronunciation scores never count toward level-up (server: `countsTowardLevel`).
     static let pronunciationCountsTowardLevel: Bool = false
 }
+
+// MARK: - Magazine article reader (December 2026): where photos, the pull quote and section breaks go, reading time, zoom, read-aloud speeds. Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Width over height a photo is drawn at when the source gave no size (3:2, a camera's own).
+    static let articleImageDefaultAspect: Double = 1.5
+    /// Narrowest a photo is drawn (a tall portrait is cropped to 4:5 rather than filling the screen).
+    static let articleImageMinAspect: Double = 0.8
+    /// Widest a photo is drawn (a panorama is cropped to 2.4:1 rather than becoming a sliver).
+    static let articleImageMaxAspect: Double = 2.4
+    /// A photo narrower than this (width over height) is set inset in the text column rather than full width.
+    static let articleInsetFigureMaxAspect: Double = 1.05
+    /// Most inline photos one article shows (more would turn the piece into a gallery).
+    static let articleMaxInlineImages: Int = 6
+
+    /// Paragraphs a piece needs before it gets a pull quote.
+    static let articlePullQuoteMinParagraphs: Int = 5
+    /// Words a piece needs before it gets a pull quote.
+    static let articlePullQuoteMinWords: Int = 160
+    /// Shortest sentence (in words) that makes a pull quote.
+    static let articlePullQuoteMinSentenceWords: Int = 8
+    /// Longest sentence (in words) that makes a pull quote; longer ones read as a paragraph.
+    static let articlePullQuoteMaxSentenceWords: Int = 32
+
+    /// Paragraphs a piece needs before it is broken into sections.
+    static let articleSectionBreakMinParagraphs: Int = 9
+    /// A section break after every this many paragraphs of a long piece.
+    static let articleSectionBreakEvery: Int = 4
+
+    /// Words the first paragraph needs before it opens with a drop cap.
+    static let articleDropCapMinWords: Int = 12
+
+    /// Words a learner reads per minute at each level, for the "N min read" line.
+    static let articleReadingWordsPerMinute: [CEFRLevel: Double] = [
+        .A1: 60, .A2: 80, .B1: 110, .B2: 140, .C1: 170, .C2: 200,
+    ]
+    /// Words per minute when the level is not in the table.
+    static let articleReadingWordsPerMinuteFallback: Double = 110
+
+    /// Largest zoom of a photo in the full-screen viewer.
+    static let articleImageMaxZoom: Double = 4
+    /// Zoom a double tap jumps to in the full-screen viewer.
+    static let articleImageDoubleTapZoom: Double = 2.5
+
+    /// The read-aloud speeds the reader offers, slowest first (labels are UI copy).
+    static let articleReadAloudSpeeds: [(label: String, rate: Float)] = [
+        ("0.75×", 0.75), ("1×", 1.0), ("1.25×", 1.25),
+    ]
+    /// Index into `articleReadAloudSpeeds` the reader starts at: normal speed.
+    static let articleReadAloudDefaultSpeedIndex: Int = 1
+
+    /// Ask for the story's level version when a summary opens without its inline photos, so
+    /// the photos the original carries (and its sources) appear. Off: only what the card carries.
+    static let articleFetchMediaOnOpen: Bool = true
+}

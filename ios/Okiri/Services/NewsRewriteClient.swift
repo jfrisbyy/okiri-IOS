@@ -38,17 +38,24 @@ nonisolated struct NewsRewriteRequest: Codable, Hashable, Sendable {
     let entitlement: String
 }
 
-nonisolated struct NewsRewriteImage: Decodable, Hashable, Sendable {
-    let url: String
-    let lead: Bool?
-    let credit: String?
-    let origin: String?
-}
+/// A rewrite's image (`OriginalImage`): lead or inline, with its credit, licence, size and
+/// the paragraph it follows. Read leniently (`ArticleImageWire`).
+typealias NewsRewriteImage = ArticleImageWire
 
 nonisolated struct NewsRewriteCredit: Decodable, Hashable, Sendable {
     let kind: String
     let outletName: String?
     let url: String?
+    /// The pages the facts came from (discover pieces, sourced news); absent on older answers.
+    var sources: [ArticleSourceWire]? = nil
+    /// True when a source is share-alike text (CC BY-SA): the reader prints the notice.
+    var shareAlikeNotice: Bool? = nil
+}
+
+/// A note the app words itself (`notes[].code`), e.g. "simplified_for_level".
+nonisolated struct NewsRewriteNote: Decodable, Hashable, Sendable {
+    let code: String
+    static let simplifiedForLevel = "simplified_for_level"
 }
 
 /// One rewrite (`originals_types.ts` `Rewrite`), the fields the reader uses.
@@ -63,6 +70,7 @@ nonisolated struct NewsRewrite: Decodable, Hashable, Sendable {
     let images: [NewsRewriteImage]?
     let credit: NewsRewriteCredit
     let publishedAt: String?
+    var notes: [NewsRewriteNote]? = nil
 }
 
 nonisolated struct NewsRewriteResponse: Decodable, Hashable, Sendable {
@@ -125,16 +133,39 @@ nonisolated enum NewsRewrites {
         guard !paragraphs.isEmpty, !headline.isEmpty else { return nil }
         let outlet = rewrite.credit.outletName?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty ?? credit.outletName
         let lead = rewrite.images?.first { $0.lead == true && $0.url.hasPrefix("https://") }
-        let image = lead.map { FeedV2NewsImage(url: $0.url, credit: $0.credit ?? "", creditUrl: nil,
-                                              origin: $0.origin ?? FeedNewsCredit.outletImageOrigin, license: "source") }
+        let image = lead.map { FeedV2NewsImage(url: $0.url, credit: $0.credit ?? "", creditUrl: $0.creditUrl,
+                                              origin: $0.origin ?? FeedNewsCredit.outletImageOrigin,
+                                              license: $0.license ?? "source") }
         let rewritten = FeedNewsCredit(storyId: credit.storyId, outletId: credit.outletId, outletName: outlet,
                                        originalUrl: rewrite.credit.url ?? credit.originalUrl,
                                        summaryLevel: rewrite.level ?? credit.summaryLevel,
                                        sourceLanguage: credit.sourceLanguage, bucket: credit.bucket,
                                        image: image ?? credit.image)
         let published = rewrite.publishedAt.flatMap(parseDate) ?? item.publishedAt
-        return PoolFeedDecoding.newsArticle(id: item.id, title: headline, text: paragraphs.joined(separator: "\n\n"),
-                                            credit: rewritten, topic: item.topic, publishedAt: published)
+        var article = PoolFeedDecoding.newsArticle(id: item.id, title: headline, text: paragraphs.joined(separator: "\n\n"),
+                                                   credit: rewritten, topic: item.topic, publishedAt: published)
+        // Magazine reader: every photo in its place, the sources, the kind of piece.
+        article.images = (rewrite.images ?? []).compactMap { $0.image(outletCredit: outlet) }
+        article.kind = ArticleKind.fromCreditKind(rewrite.credit.kind) ?? .news
+        article.sources = (rewrite.credit.sources ?? []).compactMap { $0.source }
+        article.shareAlikeNotice = rewrite.credit.shareAlikeNotice == true || article.sources.contains { $0.shareAlike }
+        article.simplifiedForLevel = (rewrite.notes ?? []).contains { $0.code == NewsRewriteNote.simplifiedForLevel }
+        return article
+    }
+
+    /// The SHARED LEVEL VERSION of a summary card's story at `level`, asked under a guest
+    /// claim (the server answers a guest with the level version, written once per story,
+    /// language and level, and shared by everyone). Used for the reader's level switch and to
+    /// bring a card's inline photos. Nil for a card the server cannot take (no uuid story id,
+    /// no native language).
+    static func levelRequest(for item: FeedItem, language: FeedLanguage, nativeLanguageCode: String,
+                             level: CEFRLevel) -> NewsRewriteRequest? {
+        guard item.kind == .news, let credit = item.newsCredit, isUUID(credit.storyId) else { return nil }
+        let native = nativeLanguageCode.lowercased()
+        guard !native.isEmpty else { return nil }
+        let tailoring = NewsRewriteTailoring(targetLanguage: language.code, nativeLanguage: native, level: level)
+        return NewsRewriteRequest(originalId: credit.storyId.lowercased(), tailoring: tailoring,
+                                  entitlement: PoolFeedEntitlement.guest.rawValue)
     }
 
     static func isUUID(_ s: String) -> Bool { UUID(uuidString: s) != nil }
@@ -177,6 +208,16 @@ final class NewsRewriteClient {
         guard let reply = await transport.rewrite(request),
               let personal = NewsRewrites.article(from: reply.rewrite, for: item, language: language) else { return item.article }
         return personal
+    }
+
+    /// The story's shared level version at `level` as the reader's article; nil when the card
+    /// has no story the server can take, or on any failure (the reader keeps what it shows).
+    func levelArticle(for item: FeedItem, level: CEFRLevel, store: AppStore, language: FeedLanguage) async -> NewsArticle? {
+        guard let request = NewsRewrites.levelRequest(for: item, language: language,
+                                                      nativeLanguageCode: store.currentLanguagePair.native.code,
+                                                      level: level),
+              let reply = await transport.rewrite(request) else { return nil }
+        return NewsRewrites.article(from: reply.rewrite, for: item, language: language)
     }
 
     /// The concepts a personal rewrite leans on: lapsed and weak first, then the ones

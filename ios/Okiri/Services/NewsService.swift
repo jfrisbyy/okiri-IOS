@@ -48,6 +48,47 @@ nonisolated struct NewsArticle: Identifiable, Hashable {
     var okiriSummaryOutlet: String? = nil
     /// FE-8: the lead image's credit ("Image: <outlet>"), nil when there is no image.
     var imageCredit: String? = nil
+    /// Magazine reader: every photo of the piece with its credit (lead and inline, each
+    /// inline one placed by `afterParagraph`). Empty when only `imageUrl` is known.
+    var images: [ArticleImage] = []
+    /// What the piece is: a news summary, a discover piece or a story.
+    var kind: ArticleKind = .news
+    /// The pages the piece was written from (discover pieces, sourced news).
+    var sources: [ArticleSourceRef] = []
+    /// True when a source is share-alike text: the footer carries the attribution notice.
+    var shareAlikeNotice: Bool = false
+    /// True when the server notes the text was simplified for the level (A1–B1).
+    var simplifiedForLevel: Bool = false
+
+    /// The lead photo: the one `images` marks, else the card's `imageUrl` with its credit.
+    var leadImage: ArticleImage? {
+        if let lead = ArticleLayout.lead(in: images) { return lead }
+        guard let imageUrl, imageUrl.hasPrefix("https://") else { return nil }
+        // The card's credit line says whose photo it is: "Image: <outlet>" is the outlet's own.
+        let credit = imageCredit ?? ""
+        let outletPhoto = credit.isEmpty || credit.hasPrefix("\(FeedNewsCredit.imageCreditLabel):")
+        return ArticleImage(url: imageUrl, isLead: true, credit: credit,
+                            origin: outletPhoto ? FeedNewsCredit.outletImageOrigin : "stock", license: "source")
+    }
+
+    /// Every photo the reader lays out: `images`, with the card's lead added when the list has none.
+    var allImages: [ArticleImage] {
+        guard ArticleLayout.lead(in: images) == nil, let lead = leadImage else { return images }
+        return [lead] + images
+    }
+
+    /// True when the reader knows of photos inside the text, not only a lead.
+    var hasInlineImages: Bool { images.contains { !$0.isLead && $0.isLoadable } }
+
+    /// A copy carrying another version's photos, sources and kind (the text stays this one's).
+    func withMedia(from other: NewsArticle) -> NewsArticle {
+        var copy = self
+        if !other.images.isEmpty { copy.images = other.images }
+        if !other.sources.isEmpty { copy.sources = other.sources }
+        copy.shareAlikeNotice = shareAlikeNotice || other.shareAlikeNotice
+        copy.kind = other.kind
+        return copy
+    }
 
     /// The credit line the cards and the reader print: "Okiri summary · <outlet> ·
     /// <date>" for an Okiri summary, "<source> · <date>" otherwise; no date when the

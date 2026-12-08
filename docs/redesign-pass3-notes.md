@@ -1164,3 +1164,20 @@ effects (template v2). Story and news use real images of the real subject, with 
 mode: **English source → target language.** A viral clip or news story English speakers
 already know is shown in English, then shown as you'd naturally say it in the target
 language, explained conversationally.
+
+**Social videos: follow-ups (owner, 8 December 2026).**
+- **Hooks.** For viral clips, the clip itself is the hook. Other types open with an on-screen hook
+  in the first second. Render 2–3 hook versions per video and learn which works per account.
+- **Loops.** Make videos loop. Experiment with ending some on a question for the comments
+  against the clean loop.
+- **No app UI in videos.** End on the Okiri logo and tagline only. Viewers find the app
+  themselves, so the content stays genuinely useful and never feels like an ad.
+- **New types:**
+  - how the dub said it (famous English film lines in the official target-language dub);
+  - photo and carousel posts;
+  - sports commentary of famous moments, including English calls adapted into the target
+    language (for example a famous English play-by-play line, but in French);
+  - pronunciation traps.
+- **Automation goal:** post automatically to each language's Instagram and TikTok accounts,
+  with automated checks instead of manual approval. How far this goes is to be decided: see
+  the plan in the reply.

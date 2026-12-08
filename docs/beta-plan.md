@@ -34,3 +34,19 @@ next wave. A check-in that recurs about every 2 hours catches anything that stal
 - **NewsAPI is retired (owner, 8 December).** News comes only from search, through OpenRouter.
   Wave 4 removes the old `news-proxy` path (`NewsService`, `Tuning.proxyNewsFunction`) once
   FE-8 serves v2 news. `NEWSAPI_KEY` is not set.
+
+## Added 8 December (morning): specs now, then built in waves 4–5
+These were not covered before. Specs are being written now; engine waves 4–5 build them:
+- **Monetization** (`docs/monetization-spec.md`): StoreKit 2, paywall and trial, App Store
+  Server Notifications writing `user_entitlements`, regional pricing.
+- **App Store submission and legal** (`docs/app-store-submission-kit.md`, `docs/legal/*-draft.md`):
+  TestFlight, age rating, privacy label from a code audit, account deletion, draft privacy
+  policy and terms.
+- **Retention** (`docs/retention-lifecycle-spec.md`): push via APNs and Supabase, lifecycle
+  email, referral, share cards.
+- **Beta ops** (`docs/beta-ops-spec.md`): tester recruitment per language, in-app feedback with
+  automatic triage into the fix rounds, crash and error monitoring without ad SDKs, cost
+  guardrails.
+- **Security and cost-abuse audit** of the live backend (`docs/security-audit-2026-12-08.md`).
+  Findings marked "before beta" go into wave 4.
+- **Official Okiri accounts in the feed** (task #35).

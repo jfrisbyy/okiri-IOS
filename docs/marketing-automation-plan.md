@@ -1,0 +1,125 @@
+# Marketing automation plan and analytics map
+
+Owner-run for the first two months, then possibly an agency (owner decision, 8 December 2026).
+This document describes:
+- what runs on its own, and on what schedule;
+- what needs the owner;
+- how every useful number is tracked.
+
+Related documents: `docs/social-posting-services.md` (Upload-Post), `docs/growth-plan.md`,
+`docs/redesign-pass3-notes.md` (the marketing decisions) and `.claude/skills/social-*` (the
+video and carousel skills).
+
+## 1. The parts
+
+| Part | What it does | Runs on |
+|---|---|---|
+| **Scout** | Finds material for each language: viral clips, news (the app's own news pipeline), discover stories, film dubs, famous sports moments, the frequency-list phrase backlog, and questions in comments | Scheduled cloud task |
+| **Studio** | Turns material into videos (six types plus dubs, sports and pronunciation traps), carousels, phrase pages and newsletter issues, with 2–3 hook versions | The social pipeline (`marketing/`) |
+| **Checker** | Two independent language reviews, a fact check, a sensitive-topic filter, a rights tier, frame-by-frame QA, a duplicate check | Inside Studio; nothing publishes without passing |
+| **Review page** | Shows one day's batch per account. Approve or reject each item, or the whole batch, in one tap | A private web page |
+| **Publisher** | Schedules approved items to TikTok, Instagram and YouTube Shorts through Upload-Post at each account's best times, sets the AI and branded-content flags, and blocks duplicates with an idempotency key | Scheduled task |
+| **Listener** | Watches Reddit, Quora and post comments for questions Okiri answers, and drafts helpful replies | Scheduled task |
+| **Site** | `okiri.app` with a folder per language: phrase pages, frequency lists, the vocabulary quiz, tracked links | Static hosting, rebuilt by the pipeline |
+| **ASO kit** | Keywords per storefront, custom product pages per language, screenshots, in-app events | Prepared by the pipeline; the owner uploads |
+| **Analytics** | Collects every number in §5 into one weekly report and a live dashboard | Supabase plus a scheduled task |
+| **Guard** | Pauses an account and alerts the owner on a takedown, copyright claim, login expiry or a spike of "this is wrong" comments | Webhooks from Upload-Post plus checks |
+
+## 2. Daily cycle (times in the owner's time zone; adjustable)
+
+| Time | What happens | Owner input |
+|---|---|---|
+| 05:00 | **Scout** gathers material per active language. Yesterday's comment questions become comment-reply candidates. | None |
+| 06:00 | **Studio** makes each account's posts: about 2 videos and 1 carousel each, with hook versions. **Checker** runs every check. Failures are dropped or redone. | None |
+| 07:00 | **The review page is ready.** A notification says "Today: 9 items across 3 accounts". | **Stage 1:** approve the batch (~5–10 min). **Stage 2:** only news and flagged items (~2 min). |
+| Through the day | **Publisher** posts each item at its account's best time. Posts are staggered across accounts so they never look like spam. | None |
+| 08:00 | **Listener digest:** 5–15 Reddit and Quora threads with a drafted reply each. | Post the replies you like, yourself (~10–15 min). Nothing posts to Reddit automatically. |
+| 09:00 | **Site:** 10–20 new phrase pages per language pass the checks and go live. A random sample is flagged for you to spot-check. | None (optional spot-check) |
+| Continuous | **Guard** watches post status and comments. | Only when alerted |
+| Daily (stage 2) | **Newsletter:** a daily phrase email goes out. | None |
+
+## 3. Weekly cycle (Monday morning)
+
+| What | Output | Owner input |
+|---|---|---|
+| **Performance report** | Per account, type and hook: views, completion rate, shares, saves, follows, profile visits, link clicks, App Store page views, installs, sign-ups, trials, paying users. What worked, what didn't. | Read (~10 min) |
+| **Mix tuning** | Automatically shifts each account's type mix, hooks and posting times towards what worked, within limits. | None |
+| **Promotion proposals** | The top 2–3 posts per account to promote, with a suggested budget and the expected cost per install. | **Approve the spend** |
+| **ASO check** | Keyword rankings per storefront, and proposed keyword and screenshot changes. | Approve. Keyword-field changes ship with the next app version; promotional text and custom product pages can change any time. |
+| **Search report** | Google Search Console impressions and clicks per page. Weak pages get rewritten automatically. | None |
+| **Health** | Account status, logins about to expire, credits and spend against budget. | Re-log a login if asked |
+
+## 4. Monthly cycle
+
+- **Strategy review:** a one-page summary of what grew, what didn't, cost per install by channel, and recommendations. Owner: ~30–60 min.
+- **New language accounts** go live as languages launch in the app. Owner: create the accounts and log in once.
+- **Quality audit:** 20 random published pieces per language re-checked in depth. Any miss tightens the checks.
+- **App version:** batch the keyword and screenshot updates into the month's app release, and plan in-app events.
+- **Outreach batch:** press and community targets (diaspora media, student associations, newsletters) with drafted pitches. Owner sends them.
+
+## 5. Analytics map: every number we track
+
+### 5.1 The funnel, end to end
+
+```
+Post seen ─► profile visit ─► link click ─► App Store page view ─► install ─► first session
+   ─► first save (sign-up) ─► trial ─► paid ─► still learning at day 7 / day 30
+```
+
+| Stage | Metrics | Source | How it's attributed |
+|---|---|---|---|
+| Reach | Views, watch time, completion, shares, saves, comments, follows, profile visits | Upload-Post analytics API (TikTok, Instagram, Shorts) | Per post, so per account, type and hook |
+| Click | Link clicks | Our redirect `okiri.app/go/<account>` (logged, then sent on to the App Store) | Per account and channel |
+| Store | App Store impressions, product page views, conversion rate, downloads by source (search, browse, web referrer, app referrer, campaign) | App Store Connect analytics (campaign links `ct=<account>`, custom product page per language), pulled by its reporting API | Per campaign and page |
+| Search ads | Taps, installs, cost per install by keyword | Apple Ads reporting, plus AdServices attribution in the app | Per keyword |
+| Install source (in the app) | "Where did you hear about Okiri?", asked once and optional during onboarding, plus the AdServices token for Apple Ads installs | Our events (v2) | Per user, privacy-safe |
+| Activation | First video watched, first word tapped, first card answered, first lesson started, minutes in the first session | Events v2 (already built) | Per install source |
+| Sign-up | Account created at first save | Supabase auth plus events | Per source |
+| Revenue | Trial start, conversion, renewals, cancellations, refunds, revenue | App Store Server Notifications → a Supabase function | Per source and plan |
+| Retention | Day 1, 7 and 30 retention, weekly active learners, sessions per week | Events v2 | Per source and language |
+| Learning proof | Concepts mastered, words proven, placement progress over time | The engine (proven mastery, FE-6) | Per language and level; feeds "proof Okiri works" claims |
+| Product health | Feed mix (comfort / stretch / learning), skip rate, flow success, crashes | Events v2, FE-1 metrics, crash logs | Per release |
+| Cost | Per video (voice, AI, images), LLM spend, tools, ad spend | Vendor usage plus our logs | Cost per install, customer acquisition cost and payback per channel |
+
+### 5.2 The few numbers that matter most
+- **North star:** weekly active learners: people who did at least 3 learning moments in a week.
+- **Growth:** installs per week by channel, and the cost per install where money is spent.
+- **Money:** trial-to-paid rate and revenue per install, by channel.
+- **Proof:** concepts mastered per active learner per week.
+
+### 5.3 Privacy choices
+- **No advertising SDKs and no tracking across apps (IDFA).** So no "Allow tracking?" prompt and a clean privacy label.
+- **Attribution is aggregate and privacy-safe:** App Store campaign links, Apple's AdServices token for Apple Ads, our own redirect counts, and the optional "where did you hear about us?" question. If we later advertise heavily on TikTok or Meta, add AdAttributionKit then.
+- **Account deletion removes the learner's events,** as the beta plan already requires.
+
+### 5.4 Where you see it
+- **A private growth dashboard,** live, built on the data in Supabase: the funnel, channels, retention, revenue, learning proof and costs.
+- **The Monday report:** the same numbers with commentary and recommended changes.
+
+## 6. What needs the owner
+
+| How often | Task | Time |
+|---|---|---|
+| Once | Buy the domain. Create email aliases, a password manager and 2FA. Create the social accounts and use them by hand for a few days. Sign up to Upload-Post and connect each account. Set up App Store Connect campaign links and custom product pages (pipeline-prepared). Verify the site in Google Search Console. Add the API keys through the secure forms. | A few hours, spread out |
+| Daily (stage 1) | Approve the batch; post the Reddit and Quora replies you like | ~15–25 min |
+| Daily (stage 2) | Approve news and flagged items; post replies | ~10 min |
+| Weekly | Read the report; approve promotion spend and ASO changes | ~20–30 min |
+| Monthly | Strategy review; send outreach pitches; ship the ASO changes with the app release | ~1 h |
+| When alerted | A paused account, a takedown, an expired login | Minutes |
+
+**Never needs you:** scouting, making, checking, scheduling and posting approved items, new phrase pages, the newsletter (stage 2), mix tuning, reports and monitoring.
+
+## 7. Build order
+
+1. **Analytics foundation** (no domain needed):
+   - App Store Server Notifications;
+   - the onboarding "where did you hear about us?" question;
+   - AdServices attribution;
+   - the funnel tables and views in Supabase;
+   - the dashboard.
+2. **ASO kit:** keywords per storefront, custom product page copy, screenshots from the pipeline.
+3. **Publisher and review page,** Upload-Post integration (needs the accounts and the key).
+4. **Listener digest.**
+5. **The domain, then:** the site skeleton, tracked links `okiri.app/go/...`, the vocabulary quiz, then phrase pages, starting with Lingala and Haitian Creole.
+6. Shorts, Pinterest and the newsletter.
+7. **Stage 2 automation,** once three weeks of stage 1 show the checks miss almost nothing.

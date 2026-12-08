@@ -1,9 +1,9 @@
 // speak_contract.ts — the speaking engine's wire contracts (SE-0, wave 2). Pure: no Deno or npm imports.
 //
-// One session shape for every pipeline (a streaming provider, ElevenLabs Agents' post-call transcript, or the
-// speech worker's batch pass): indexed words with a language tag, a confidence, times and a state. The bridge
-// and LLM span detection (speak-assist), the post-session analysis (speak-analyze), the recap, the routing table
-// and the record-then-recap job all live here. The fixtures under tests/fixtures/speak/ pin the bytes; the iOS
+// One session shape for every recogniser (a live streaming provider, ElevenLabs Agents' post-call transcript, or the
+// speech worker's chunks): indexed words with a language tag, a confidence, times and a state. The bridge and LLM
+// span detection (speak-assist), the post-session analysis (speak-analyze), the recap card, the routing table and
+// speak-transcribe's chunk results all live here. The fixtures under tests/fixtures/speak/ pin the bytes; the iOS
 // twin is Models/SpeakSession.swift. Nothing here names a language: codes are data.
 
 import { CEFR_BANDS } from "./config.ts";
@@ -24,14 +24,17 @@ export interface SpokenWordWire {
 
 export type SpeakMode = "speech" | "writing" | "call";
 export type SpeakActivity = "journal" | "kiriCall" | "scenario";
-export type SpeakRoute = "elevenLabsAgent" | "ownPipelineLive" | "recordThenRecap" | "unavailable";
-export type SpeakRecogniser = "agent" | "providerStreaming" | "workerLive" | "workerBatch" | "none";
+export type SpeakRoute = "elevenLabsAgent" | "ownPipeline" | "unavailable";
+/** The transcript's writer: the agent platform, or one of the journal's three tiers (docs/speaking-engine-design.md §11). */
+export type SpeakTier = "liveTagged" | "liveTarget" | "chunked";
+export type SpeakRecogniser = "agent" | SpeakTier | "none";
 export type SwitchKind = "word" | "phrase" | "grammar";
 export type IssueType = "grammar" | "obligatory_context" | "wrong_word" | "register" | "unnatural" | "spelling";
 
 export const SPEAK_MODES: readonly SpeakMode[] = ["speech", "writing", "call"];
 export const SPEAK_ACTIVITIES: readonly SpeakActivity[] = ["journal", "kiriCall", "scenario"];
-export const SPEAK_ROUTES: readonly SpeakRoute[] = ["elevenLabsAgent", "ownPipelineLive", "recordThenRecap", "unavailable"];
+export const SPEAK_ROUTES: readonly SpeakRoute[] = ["elevenLabsAgent", "ownPipeline", "unavailable"];
+export const SPEAK_TIERS: readonly SpeakTier[] = ["liveTagged", "liveTarget", "chunked"];
 export const SWITCH_KINDS: readonly SwitchKind[] = ["word", "phrase", "grammar"];
 export const ISSUE_TYPES: readonly IssueType[] = ["grammar", "obligatory_context", "wrong_word", "register", "unnatural", "spelling"];
 const SEVERITIES = ["blocks_meaning", "noticeable", "minor"];
@@ -229,16 +232,48 @@ export function recapProblems(x: unknown, version: number): string[] {
   return out;
 }
 
-/** The record-then-recap job status (recap_job_v1.json). */
-export function recapJobStatusProblems(x: unknown, version: number): string[] {
-  if (!isObj(x)) return ["status: not an object"];
+export const CHUNK_STATUSES = ["queued", "running", "done", "failed", "missing"] as const;
+export type ChunkStatus = typeof CHUNK_STATUSES[number];
+
+/** One chunk's result in a speak-transcribe answer (transcribe_v1.json): words only when done, times chunk-relative. */
+export function transcribeChunkProblems(x: unknown): string[] {
+  if (!isObj(x)) return ["chunk: not an object"];
   const out: string[] = [];
-  if (x.v !== version || !["queued", "running", "done", "failed"].includes(x.status as string)) out.push("status: v or status");
+  if (!isInt(x.seq)) out.push("chunk.seq: not an index");
+  if (!CHUNK_STATUSES.includes(x.status as ChunkStatus)) out.push("chunk.status: unknown");
+  if (x.status === "missing") {
+    if (x.start !== null || x.end !== null) out.push("chunk: a missing chunk has no times");
+  } else if (!isNum(x.start) || !isNum(x.end) || (x.end as number) < (x.start as number)) {
+    out.push("chunk: bad times");
+  }
   if (x.status === "done") {
-    out.push(...wordsProblems(x.words));
+    out.push(...wordsProblems(x.words, `chunk ${x.seq} words`));
     out.push(...sentencesProblems(x.sentences, Array.isArray(x.words) ? x.words.length : 0));
   } else if (x.words !== null || x.sentences !== null) {
-    out.push("status: words only when done");
+    out.push("chunk: words only when done");
+  }
+  return out;
+}
+
+/** A speak-transcribe status answer (transcribe_v1.json): chunks in seq order, `missing` only after done. */
+export function transcribeStatusProblems(x: unknown, version: number): string[] {
+  if (!isObj(x)) return ["status: not an object"];
+  const out: string[] = [];
+  if (x.v !== version) out.push("status: v");
+  if (!isStr(x.sessionId)) out.push("status.sessionId: missing");
+  if (typeof x.done !== "boolean") out.push("status.done: not a boolean");
+  if (!isNullOr(x.lastSeq, isInt)) out.push("status.lastSeq: not an index or null");
+  if (x.done === true && x.lastSeq === null) out.push("status: done names the last seq");
+  if (!isIntArray(x.missing)) out.push("status.missing: not indices");
+  else if (x.done !== true && (x.missing as number[]).length > 0) out.push("status: missing only after done");
+  if (!Array.isArray(x.chunks)) return [...out, "status.chunks: not an array"];
+  let last = -1;
+  for (const c of x.chunks as unknown[]) {
+    out.push(...transcribeChunkProblems(c));
+    if (isObj(c) && isInt(c.seq)) {
+      if ((c.seq as number) <= last) out.push("status.chunks: not in seq order");
+      last = c.seq as number;
+    }
   }
   return out;
 }

@@ -38,7 +38,7 @@ nonisolated enum SpeakFixtures {
             i += sentenceLength
         }
         return SpeakSession(id: id, language: language, nativeLanguage: "en", level: level, mode: mode,
-                            activity: .journal, route: .ownPipelineLive, startedAt: start, words: words,
+                            activity: .journal, route: .ownPipeline, startedAt: start, words: words,
                             sentences: sentences, bridges: bridges, audioSeconds: audioSeconds)
     }
 

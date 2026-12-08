@@ -1093,40 +1093,56 @@ export const CONFIG = {
     },
   },
 
-  // MARK: Speaking engine (wave 2) — live-call routing, the own pipeline's record-then-recap path for the
-  // languages ElevenLabs Agents does not accept, and the two speaking modes. Edit only inside this block.
+  // MARK: Speaking engine (wave 2) — one journal path (owner, 8 December 2026: speech → transcript → the LLM span
+  // detector finds the native-language parts and the gaps), the per-language recogniser choice, speak-transcribe's
+  // chunked transcription during the session, and the two speaking modes. Edit only inside this block.
   speak: {
     /** Version of the speaking contracts (fixtures under tests/fixtures/speak/, Models/SpeakSession.swift). */
     contractVersion: 1,
-    /** Live-call routing (pass 3, 8 December 2026), served to the phone by speak-route so it changes without a release. */
+    /** Routing, served to the phone by speak-route so it changes without a release. */
     routing: {
       /** Bumped on any change; the phone keeps the last table it saw. */
-      version: 1,
+      version: 2,
       /** ElevenLabs Agents' accepted conversation languages, checked 8 December 2026 by creating test agents. Lingala (ln),
        *  Haitian Creole (ht) and Igbo (ig) were rejected. "Accepted" is not quality: Yoruba, Wolof, Somali and Zulu
-       *  recognition must be measured before relying on it (docs/african-languages.md). */
+       *  recognition must be measured before relying on it (docs/african-languages.md). Calls and scenarios only. */
       agentLanguages: ["fr", "es", "pt", "it", "de", "nl", "pl", "cs", "vi", "tr", "id", "sv", "no", "da", "fi", "ro", "tl", "hu",
         "ca", "ha", "sw", "yo", "zu", "so", "wo"] as string[],
-      /** The streaming recogniser's code-switching set (Deepgram Nova-3 `multi`, docs/speaking-engine-design.md §1.3): the
-       *  journal shows live bridges when the target AND the learner's language are both in it. */
-      codeSwitchStreamingLanguages: ["en", "es", "fr", "de", "hi", "ru", "pt", "ja", "it", "nl"] as string[],
-      /** Languages the speech worker serves live (a warm GPU). Empty: hosting is deferred until these languages have learners. */
-      workerLiveLanguages: [] as string[],
-      /** Languages the speech worker serves in batch (speech-worker/config/worker.toml [asr.languages]): record, then recap. */
-      workerBatchLanguages: ["ln", "ht", "ig", "sw"] as string[],
+      /** THE per-language choice: which recogniser writes the transcript, and whether live. Span finding is the same LLM
+       *  path in every tier (docs/speaking-engine-design.md §11).
+       *   • liveTagged — live, per-word language tags (Deepgram Nova-3 `multi`, its 10-language code-switching set). The
+       *     tags only make live bridges faster, and only when the learner's language is liveTagged too; any other pair
+       *     runs as liveTarget.
+       *   • liveTarget — live, target language only (Swahili: Deepgram Nova-3 `sw`, §11.4).
+       *   • chunked — Okiri's speech worker, chunk by chunk during the session through speak-transcribe (no hosting
+       *     for live yet). */
+      recognisers: {
+        en: "liveTagged", es: "liveTagged", fr: "liveTagged", de: "liveTagged", hi: "liveTagged", ru: "liveTagged",
+        pt: "liveTagged", ja: "liveTagged", it: "liveTagged", nl: "liveTagged",
+        sw: "liveTarget",
+        ln: "chunked", ht: "chunked", ig: "chunked",
+      } as Record<string, "liveTagged" | "liveTarget" | "chunked">,
     },
-    /** speak-recap: the phone's recording → the speech worker's batch captioning → words in the session contract. */
-    recap: {
-      /** Per signed-in user: submissions in each window (polls are not counted). */
-      limits: [{ windowSeconds: 60, max: 4 }, { windowSeconds: 86_400, max: 10 }] as { windowSeconds: number; max: number }[],
-      /** Largest recording accepted, bytes (10 minutes of AAC at 24 kbps is about 1.8 MB; headroom for other encoders). */
-      maxAudioBytes: 12_000_000,
-      /** Longest session, seconds (the journal's hard cap). */
+    /** speak-transcribe: audio chunks uploaded while the learner speaks → the speech worker → words in the session
+     *  contract. The limits are a SAFETY CAP against a bug or abuse looping a recording, never a product limit. */
+    transcribe: {
+      /** Per signed-in learner, counted per SESSION (the first chunk of a new session id), never per chunk or poll:
+       *  a burst cap normal use cannot reach, and about 30 sessions a day. */
+      limits: [{ windowSeconds: 60, max: 10 }, { windowSeconds: 86_400, max: 30 }] as { windowSeconds: number; max: number }[],
+      /** Longest session, seconds (the journal's hard cap): no chunk may end after it. */
       maxSessionSeconds: 600,
-      /** How long a poll ticket stays valid, seconds. */
-      ticketTtlSeconds: 3_600,
+      /** Longest chunk accepted, seconds (the phone plans 10–20 s: Tuning.speakTranscribeChunk*Seconds). */
+      maxChunkSeconds: 30,
+      /** Largest chunk accepted, bytes (20 s of AAC at 24 kbps is about 60 kB; 20 s of 16 kHz PCM16 WAV is 640 kB). */
+      maxChunkBytes: 2_000_000,
+      /** Most chunks one session may send (600 s at the 10 s minimum is 60, plus headroom for the final short one). */
+      maxChunksPerSession: 120,
+      /** Most chunk results one poll may ask for. */
+      maxSeqsPerPoll: 20,
+      /** A session takes chunks for this long after it opened, seconds; its rows may be pruned after it. */
+      sessionTtlSeconds: 3_600,
       /** When the phone should poll again, seconds. */
-      pollAfterSeconds: 3,
+      pollAfterSeconds: 2,
       /** Upstream timeout per worker call, ms. */
       timeoutMs: 20_000,
       /** Environment variables holding the worker's base URL and its bearer token (never in the app). */

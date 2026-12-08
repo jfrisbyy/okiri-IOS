@@ -43,3 +43,17 @@ Deno.test("band edges of every shipped language agree on device and server (FE-2
     assertEquals(edges, lang.bandEdges, code);
   }
 });
+
+Deno.test("speak-transcribe: the phone's chunks fit the server's safety caps (one journal path, chunked tier)", () => {
+  const t = CONFIG.speak.transcribe;
+  assertEquals(swiftNumber(tuning, "speakTranscribeMaxSessionSeconds"), t.maxSessionSeconds);
+  assertEquals(swiftNumber(tuning, "speakTranscribeMaxChunkBytes"), t.maxChunkBytes);
+  assertEquals(swiftNumber(tuning, "speakTranscribeMaxChunksPerSession"), t.maxChunksPerSession);
+  assertEquals(swiftNumber(tuning, "speakTranscribeMaxSeqsPerPoll"), t.maxSeqsPerPoll);
+  const min = swiftNumber(tuning, "speakTranscribeChunkMinSeconds");
+  const max = swiftNumber(tuning, "speakTranscribeChunkMaxSeconds");
+  assert(min >= 10 && max <= 20 && min <= swiftNumber(tuning, "speakTranscribeChunkTargetSeconds"), "about 10–20 s per chunk");
+  assert(max <= t.maxChunkSeconds, "the longest planned chunk is accepted");
+  assert(Math.ceil(t.maxSessionSeconds / min) + 1 <= t.maxChunksPerSession, "a full session fits the chunk cap");
+  assert(/static let speakTranscribeFunction: String = "speak-transcribe"/.test(tuning));
+});

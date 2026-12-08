@@ -2,7 +2,7 @@
 //  SpeakRoutingTests.swift
 //  OkiriTests
 //
-//  Live-call routing, the two speaking modes as a config contract, and Kiri's
+//  Routing (one recogniser choice per language), the two speaking modes as a config contract, and Kiri's
 //  own-language → target-language ramp (pass 3, 8 December 2026). The routing
 //  table comes from the shared fixture (the server's copy of the same table is
 //  pinned to CONFIG.speak.routing by the backend suite). The ramp is a pure
@@ -45,15 +45,34 @@ struct SpeakRoutingTests {
         #expect(SpeakRouting.resolve(language: "fr-FR", nativeLanguage: "en_US", activity: .journal, table: t) == base)
     }
 
-    @Test func aWarmWorkerMakesTheOwnPipelineLive() throws {
+    @Test func liveBridgesOnlyWhereTheRecogniserTagsBothLanguagesOfThePair() throws {
         let t = try table()
-        let warm = SpeakRoutingTable(version: t.version + 1, agentLanguages: t.agentLanguages,
-                                     codeSwitchStreamingLanguages: t.codeSwitchStreamingLanguages,
-                                     workerLiveLanguages: ["ln"], workerBatchLanguages: t.workerBatchLanguages)
-        #expect(SpeakRouting.resolve(language: "ln", nativeLanguage: "fr", activity: .kiriCall, table: warm)
-                == SpeakRouteDecision(route: .ownPipelineLive, recogniser: .workerLive, liveBridges: false))
-        #expect(SpeakRouting.resolve(language: "ln", nativeLanguage: "fr", activity: .journal, table: warm)
-                == SpeakRouteDecision(route: .ownPipelineLive, recogniser: .workerLive, liveBridges: true))
+        #expect(SpeakRouting.resolve(language: "fr", nativeLanguage: "en", activity: .journal, table: t)
+                == SpeakRouteDecision(route: .ownPipeline, recogniser: .liveTagged, liveBridges: true))
+        // A pair the code-switching recogniser cannot tag runs target-only: no live bridges,
+        // the native spans come from the transcript as the session goes.
+        #expect(SpeakRouting.resolve(language: "fr", nativeLanguage: "zh", activity: .journal, table: t)
+                == SpeakRouteDecision(route: .ownPipeline, recogniser: .liveTarget, liveBridges: false))
+        #expect(SpeakRouting.resolve(language: "sw", nativeLanguage: "en", activity: .journal, table: t)
+                == SpeakRouteDecision(route: .ownPipeline, recogniser: .liveTarget, liveBridges: false))
+        #expect(SpeakRouting.resolve(language: "ln", nativeLanguage: "fr", activity: .journal, table: t)
+                == SpeakRouteDecision(route: .ownPipeline, recogniser: .chunked, liveBridges: false))
+        // Every journal route is the same own pipeline: only the recogniser differs.
+        for code in t.recognisers.keys {
+            #expect(SpeakRouting.resolve(language: code, nativeLanguage: "en", activity: .journal, table: t).route == .ownPipeline, "\(code)")
+        }
+    }
+
+    @Test func aLanguageChangesTierByConfigAlone() throws {
+        let t = try table()
+        var recognisers = t.recognisers
+        recognisers["ln"] = .liveTarget   // live hosting for Lingala, the day it exists
+        let hosted = SpeakRoutingTable(version: t.version + 1, agentLanguages: t.agentLanguages, recognisers: recognisers)
+        #expect(SpeakRouting.resolve(language: "ln", nativeLanguage: "fr", activity: .journal, table: hosted)
+                == SpeakRouteDecision(route: .ownPipeline, recogniser: .liveTarget, liveBridges: false))
+        #expect(SpeakRouting.resolve(language: "ln", nativeLanguage: "fr", activity: .kiriCall, table: hosted) == .unavailable,
+                "a call off the agent platform needs the speech worker's languages")
+        #expect(SpeakRouting.resolve(language: "ln", nativeLanguage: "fr", activity: .kiriCall, table: t).recogniser == .chunked)
     }
 
     // MARK: The two modes
@@ -83,7 +102,7 @@ struct SpeakRoutingTests {
         #expect(scenario.languageMix == nil && scenario.mission == mission && scenario.rules.targetLanguageOnly)
         let lingala = try #require(SpeakCallConfig.make(mode: .coach, language: "ln", nativeLanguage: "fr", level: nil, table: t,
                                                         ramp: nil, previousStage: nil, mission: nil))
-        #expect(lingala.route == .recordThenRecap)
+        #expect(lingala.route == .ownPipeline)
         for config in TargetLanguageConfig.testRuns where config.code == "xx" {
             #expect(SpeakCallConfig.make(mode: .coach, language: config.code, nativeLanguage: "en", level: .A1, table: t,
                                          ramp: nil, previousStage: nil, mission: nil) == nil, "no route: the feature is off")

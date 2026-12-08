@@ -1,23 +1,24 @@
 // Speaking engine contracts (SE-0, wave 2): the shared fixtures under fixtures/speak/ are byte-identical in the iOS
-// test target, every fixture conforms, the malformed cases are refused, and live-call routing resolves every fixture
-// case from CONFIG.speak.routing exactly as the phone does. Placeholder tokens only; French and the synthetic "xx".
+// test target, every fixture conforms, the malformed cases are refused, and routing (one per-language recogniser choice)
+// resolves every fixture case from CONFIG.speak.routing exactly as the phone does. Placeholder tokens only; French and the synthetic "xx".
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG } from "../_shared/config.ts";
 import {
   analysisProblems,
   bridgeProblems,
-  recapJobStatusProblems,
   recapProblems,
   segmentProblems,
   sessionProblems,
   type SpeakActivity,
+  SPEAK_TIERS,
+  transcribeStatusProblems,
 } from "../_shared/speak_contract.ts";
-import { baseLanguage, resolveRoute, routeConfigBody, routingTable } from "../_shared/speak_route.ts";
+import { baseLanguage, languagesInTier, resolveRoute, routeConfigBody, routingTable } from "../_shared/speak_route.ts";
 import { fixtureBytes, fixtureJson, IOS_FIXTURES_DIR } from "./support/fixtures.ts";
 
 const V = CONFIG.speak.contractVersion;
-const FILES = ["session_v1.json", "assist_v1.json", "analysis_v1.json", "recap_v1.json", "routing_v1.json", "recap_job_v1.json"];
+const FILES = ["session_v1.json", "assist_v1.json", "analysis_v1.json", "recap_v1.json", "routing_v1.json", "transcribe_v1.json"];
 // deno-lint-ignore no-explicit-any
 const clone = (x: any) => JSON.parse(JSON.stringify(x));
 
@@ -76,12 +77,17 @@ Deno.test("analysis pairs conform; a hallucinated span or a grammar switch witho
   assert(problems.some((p) => p.startsWith("uses[0]")));
 });
 
-Deno.test("recaps and record-then-recap job states conform; a recap never opens on an error and never has a score", () => {
+Deno.test("recap cards and transcribe states conform; a recap never opens on an error and never has a score", () => {
   for (const r of fixtureJson("speak/recap_v1.json").recaps) assertEquals(recapProblems(r, V), []);
-  const job = fixtureJson("speak/recap_job_v1.json");
-  for (const c of job.cases) assertEquals(recapJobStatusProblems(c.status, V), [], c.language);
-  assertEquals(recapJobStatusProblems(job.pending, V), []);
-  assertEquals(recapJobStatusProblems(job.failed, V), []);
+  const job = fixtureJson("speak/transcribe_v1.json");
+  assertEquals(transcribeStatusProblems(job.running, V), []);
+  assertEquals(transcribeStatusProblems(job.done, V), []);
+  const early = clone(job.running);
+  early.missing = [0];
+  assert(transcribeStatusProblems(early, V).some((p) => p.includes("missing only after done")));
+  const wordsTooSoon = clone(job.running);
+  wordsTooSoon.chunks[0].words = [];
+  assert(transcribeStatusProblems(wordsTooSoon, V).some((p) => p.includes("words only when done")));
   const bad = clone(fixtureJson("speak/recap_v1.json").recaps[0]);
   bad.items.reverse();
   bad.score = 80;
@@ -90,7 +96,7 @@ Deno.test("recaps and record-then-recap job states conform; a recap never opens 
   assert(problems.some((p) => p.includes("never a score")));
 });
 
-Deno.test("live-call routing: the fixture's table IS CONFIG.speak.routing and every case resolves as the phone resolves it", () => {
+Deno.test("routing: the fixture's table IS CONFIG.speak.routing and every case resolves as the phone resolves it", () => {
   const doc = fixtureJson("speak/routing_v1.json");
   assertEquals(doc.table, routingTable());
   for (const c of doc.cases) {
@@ -101,24 +107,39 @@ Deno.test("live-call routing: the fixture's table IS CONFIG.speak.routing and ev
   assertEquals(routeConfigBody(), { v: V, table: doc.table, modes: doc.modes });
 });
 
-Deno.test("live-call routing rules: the agents' 25 languages, the own pipeline for ln / ht / ig, the journal never on agents", () => {
+Deno.test("routing rules: one recogniser choice per language; the agents for calls; the journal never on agents", () => {
   const t = routingTable();
   assertEquals(t.agentLanguages.length, 25);
   for (const code of ["ln", "ht", "ig"]) {
     assert(!t.agentLanguages.includes(code), code);
+    assertEquals(t.recognisers[code], "chunked", code);
     for (const activity of ["kiriCall", "scenario", "journal"] as SpeakActivity[]) {
-      assertEquals(resolveRoute(code, "en", activity, t).route, "recordThenRecap", `${code}/${activity}`);
+      assertEquals(resolveRoute(code, "en", activity, t), { route: "ownPipeline", recogniser: "chunked", liveBridges: false }, `${code}/${activity}`);
     }
   }
+  assertEquals(t.recognisers.sw, "liveTarget", "Swahili: a live target-language recogniser (design §11.4)");
   for (const code of t.agentLanguages) assert(resolveRoute(code, "en", "journal", t).route !== "elevenLabsAgent", code);
+  // Live bridges only where the recogniser tags both languages of the pair; every other pair runs target-only.
+  for (const [code, tier] of Object.entries(t.recognisers)) {
+    for (const native of ["en", "zh"]) {
+      if (code === native) continue;
+      const d = resolveRoute(code, native, "journal", t);
+      assertEquals(d.route, "ownPipeline");
+      assertEquals(d.liveBridges, tier === "liveTagged" && t.recognisers[native] === "liveTagged", `${code}/${native}`);
+      assertEquals(d.recogniser, tier === "liveTagged" && !d.liveBridges ? "liveTarget" : tier, `${code}/${native}`);
+    }
+  }
   for (const activity of ["kiriCall", "scenario", "journal"] as SpeakActivity[]) {
     assertEquals(resolveRoute("xx", "en", activity, t).route, "unavailable");
   }
   assertEquals(baseLanguage(" fr-FR "), "fr");
   assertEquals(resolveRoute("fr_CA", "en-US", "journal", t), resolveRoute("fr", "en", "journal", t));
-  // Every routed code is a plain ISO 639 code, and no language is both warm and batch-only twice.
-  for (const list of [t.agentLanguages, t.codeSwitchStreamingLanguages, t.workerLiveLanguages, t.workerBatchLanguages]) {
-    assert(list.every((c) => /^[a-z]{2,3}$/.test(c)));
-    assertEquals(new Set(list).size, list.length);
+  // Every routed code is a plain ISO 639 code with a known tier, and each tier lists its languages once.
+  assert(t.agentLanguages.every((c) => /^[a-z]{2,3}$/.test(c)));
+  assertEquals(new Set(t.agentLanguages).size, t.agentLanguages.length);
+  for (const [code, tier] of Object.entries(t.recognisers)) {
+    assert(/^[a-z]{2,3}$/.test(code), code);
+    assert(SPEAK_TIERS.includes(tier), `${code}: ${tier}`);
   }
+  assertEquals(languagesInTier("chunked", t).sort(), ["ht", "ig", "ln"]);
 });

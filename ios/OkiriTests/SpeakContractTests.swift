@@ -5,8 +5,9 @@
 //  SE-0: the speaking-engine contracts decode the shared fixtures
 //  (`Fixtures/speak/`, byte-identical with the backend's — the backend suite
 //  compares the bytes), re-encode without loss, and both languages (French and the
-//  synthetic "xx") are covered. Routing and the two speaking modes resolve on the
-//  phone exactly as the fixture (and the server) says.
+//  synthetic "xx") are covered. Routing (one recogniser choice per language), the
+//  chunked-transcription states and the two speaking modes resolve on the phone
+//  exactly as the fixture (and the server) says.
 //
 
 import Foundation
@@ -86,7 +87,7 @@ struct SpeakContractTests {
             let words = c.request.words.map { SpokenWord(index: $0.i, text: $0.w, start: Double($0.i), end: Double($0.i) + 0.5,
                                                          confidence: $0.c, lang: $0.l) }
             let session = SpeakSession(id: c.request.sessionId, language: c.request.language, nativeLanguage: c.request.nativeLanguage,
-                                       level: c.request.level, mode: c.request.mode, activity: .journal, route: .ownPipelineLive,
+                                       level: c.request.level, mode: c.request.mode, activity: .journal, route: .ownPipeline,
                                        startedAt: SpeakFixtures.start, words: words, sentences: c.request.sentences)
             let valid = SpeakAnalysisParser.validated(c.response, session: session,
                                                       knownConceptIds: Set(c.request.concepts.map(\.id)),
@@ -97,7 +98,7 @@ struct SpeakContractTests {
         #expect(kinds == [.word, .phrase, .grammar])
     }
 
-    @Test func recapAndRecapJobDecode() throws {
+    @Test func recapCardsAndTranscribeStatesDecode() throws {
         struct Recaps: Decodable { let v: Int; let recaps: [SpeakRecap] }
         let recaps = try decoder().decode(Recaps.self, from: try #require(FeedContractFixtures.data("speak/recap_v1.json")))
         for recap in recaps.recaps {
@@ -105,15 +106,22 @@ struct SpeakContractTests {
             #expect(recap.items.count <= 4)
             #expect(try roundTrips(recap))
         }
-        struct Case: Decodable { let language: String; let status: SpeakRecapJobStatus }
-        struct Jobs: Decodable { let v: Int; let submit: SpeakRecapSubmit; let cases: [Case]; let pending: SpeakRecapJobStatus; let failed: SpeakRecapJobStatus }
-        let jobs = try decoder().decode(Jobs.self, from: try #require(FeedContractFixtures.data("speak/recap_job_v1.json")))
-        #expect(jobs.submit.status == .queued)
-        #expect(jobs.pending.words == nil && jobs.failed.status == .failed)
-        for c in jobs.cases {
-            let words = try #require(c.status.words)
+        struct Chunk: Decodable { let seq: Int; let start: Double; let end: Double; let result: SpeakTranscribeChunkResult }
+        struct File: Decodable {
+            let v: Int; let sessionId: String; let accepted: SpeakTranscribeAccepted; let duplicate: SpeakTranscribeAccepted
+            let chunks: [Chunk]; let running: SpeakTranscribeStatus; let done: SpeakTranscribeStatus
+        }
+        let file = try decoder().decode(File.self, from: try #require(FeedContractFixtures.data("speak/transcribe_v1.json")))
+        #expect(!file.accepted.duplicate && file.duplicate.duplicate && file.accepted.seq == file.duplicate.seq)
+        #expect(!file.running.done && file.running.missing.isEmpty && file.running.chunks.allSatisfy { $0.words == nil })
+        #expect(file.done.done && file.done.lastSeq == 2 && file.done.missing == [2])
+        #expect(file.done.chunks.map(\.status) == [.done, .done, .missing])
+        for c in file.chunks {
+            let words = try #require(c.result.words)
             #expect(words.allSatisfy { $0.lang == .target && $0.state == .final })
-            #expect(c.status.sentences?.last?.last == words.count - 1)
+            #expect(c.result.sentences?.last?.last == words.count - 1)
+            #expect(c.result.start == c.start && c.result.end == c.end)
+            #expect(try roundTrips(c.result))
         }
     }
 
@@ -132,10 +140,12 @@ struct SpeakContractTests {
         }
         #expect(file.modes.coach == .coach)
         #expect(file.modes.inCharacter == .inCharacter)
-        // Every language the agents platform rejected is served by the own pipeline (record, then recap).
+        // Every language the agents platform rejected is served by the own pipeline, chunk by chunk.
         for code in ["ln", "ht", "ig"] {
             #expect(!file.table.agentLanguages.contains(code))
-            #expect(SpeakRouting.resolve(language: code, nativeLanguage: "en", activity: .kiriCall, table: file.table).route == .recordThenRecap)
+            #expect(file.table.tier(for: code) == .chunked)
+            #expect(SpeakRouting.resolve(language: code, nativeLanguage: "en", activity: .kiriCall, table: file.table)
+                    == SpeakRouteDecision(route: .ownPipeline, recogniser: .chunked, liveBridges: false))
         }
     }
 }

@@ -16,6 +16,9 @@ checked by the spike in SE-0). Repository facts were read in this session.
 **Nothing here changes code.** A build workflow is editing `ios/` and `backend/` now. File
 names are a plan.
 
+**Update, 8 December 2026:** §11 (one journal path) replaces the journal's routing and the
+record-then-recap path; read it first.
+
 **The owner's clarification** (`redesign-pass3-notes.md`, "Uninterrupted, with quiet help
 only for English") is built in throughout:
 - the session is free and uninterrupted: nothing pauses, nothing asks for a tap, and no error
@@ -1651,6 +1654,125 @@ The recommendation is in parentheses.
 
 ---
 
+## 11. One journal path (owner, 8 December 2026)
+
+**This section replaces** the journal's routing in §1.3–§1.4 and Appendix W2 ("Routing and
+modes", "Record, then recap"). The rest of the design (bridges, analysis, guards, evidence,
+recap card, storage) is unchanged. The owner's direction: "it literally just needs to be written
+to a transcript, and then an llm follows that transcript and identifies the gap or the part that
+is spoken in native language … why are we over complicating this."
+
+### 11.1 The path
+
+Speech → transcript → the LLM span detector (`speak-assist` `segment`, `CodeSwitchSpanDetector`)
+finds the native-language parts and the gaps → the analysis. It is the same in every language.
+The detector is **always** asked, over the whole transcript, and runs **as the session goes**:
+each complete sentence is sent once (`SpanDetectionParser.incrementalRequests`), and the spans
+found during the session are passed to the final pass (`known`, `sentThrough`) so nothing is
+sent twice. Per-word language tags, where a recogniser gives them, are only a hint that makes the
+live bridge faster; the LLM's spans outrank them. Language ID over the words stays only as the
+fallback when the detector cannot answer (offline).
+
+### 11.2 One per-language choice: which recogniser writes the transcript
+
+`CONFIG.speak.routing.recognisers` (served by `speak-route`, routing table version 2; mirrored by
+`SpeakRoutingTable` and pinned by `routing_v1.json`) maps each target language to one tier:
+
+| Tier | What writes the transcript | Live bridges | Languages now |
+|---|---|---|---|
+| **liveTagged** | Live, per-word language tags (Deepgram Nova-3 `multi`, the 10-language code-switching set) | Yes, when the learner's language is liveTagged too. Any other pair (French for a Mandarin speaker) runs as liveTarget | en, es, fr, de, hi, ru, pt, ja, it, nl |
+| **liveTarget** | Live, target language only | No: native spans come from the transcript as it grows | **sw** |
+| **chunked** | Okiri's speech worker, chunk by chunk during the session (`speak-transcribe`, §11.3) | No | ln, ht, ig (until live hosting exists) |
+
+Kiri calls and scenarios: ElevenLabs Agents where it accepts the language; otherwise the own
+pipeline where the speech worker serves the language (chunked); otherwise unavailable. Moving a
+language between tiers is a config change, with no release.
+
+### 11.3 Chunked transcription during the session (`speak-transcribe`)
+
+It replaces "record, then recap". The phone cuts the audio while the learner speaks
+(`SpeakChunkPlanner`: at the first pause of ≥ 0.3 s once a chunk holds 15 s, never under 10 s,
+never over 20 s, else at the quietest stretch; all in `Tuning.speakTranscribe*`) and uploads each
+chunk at once. The server hands each chunk to the worker's captioning as it arrives, so the words,
+the native spans and the analysis are ready almost as soon as the learner stops.
+
+The contract (`_shared/speak_transcribe.ts`, fixture `speak/transcribe_v1.json`, Swift types in
+`Models/SpeakSession.swift`):
+- **chunk:** multipart `{v, sessionId, seq, language, consent, start, end, file}` → 202
+  `{status: "accepted", duplicate: false}`;
+- **idempotent re-send:** the same `(sessionId, seq)` with the same bytes (SHA-256) → 200
+  `{duplicate: true}` with no second worker job; other bytes for that seq → 409;
+- **poll:** JSON `{v, op: "poll", sessionId, seqs}` → each chunk's status, and its words when done
+  (chunk-relative times; `SpeakChunkMerger` shifts them by `start` and re-indexes);
+- **done:** JSON `{v, op: "done", sessionId, lastSeq, seqs?}` → the same status plus `missing`, the
+  seqs up to `lastSeq` never received. The phone re-sends those; a chunk that fails
+  `Tuning.speakTranscribeMaxSendAttempts` times becomes a gap, never a wait.
+
+The store (`backend/migrations/0017_speak_transcribe.sql`, **for review, not applied**) keeps job
+ids, byte digests and times per (learner, session), never audio or words; rows are pruned after
+the session's 1-hour TTL. The phone side is pure (`SpeakChunkPlanner`, `SpeakChunkMerger`,
+`SpeakTranscribeLedger`) behind a thin `SpeakTranscribeTransport`.
+
+**Limits are a safety cap only** (`CONFIG.speak.transcribe`): counted per **session** (the first
+chunk of a new session id), never per chunk or poll; 30 sessions a day and 10 a minute per
+learner; a session of at most 600 s, 120 chunks, 30 s and 2 MB per chunk. This supersedes the
+daily cap of 5 in §9 item 14 for this endpoint (a product limit, if any, belongs to the
+entitlement, not to transcription).
+
+### 11.4 Live recognisers by language (checked 8 December 2026)
+
+[V] = read in the vendor's documentation on 8 December 2026; [I] = inferred.
+
+| Language (wave) | Tier | Live options | Why |
+|---|---|---|---|
+| French, Spanish, English, Portuguese, German, Italian (A–B); Dutch (C) | liveTagged | Deepgram Nova-3 `multi`: per-word `language` in streaming [V]; all in the 10-language `multi` set [V] | Unchanged |
+| **Swahili (A)** | **liveTarget** | **Deepgram Nova-3 `sw`**: in Nova-3's monolingual list [V]; Nova-3 runs "in batch or streaming" [V], `sw` streaming not stated per language [I]; words carry times and confidence as every Deepgram result does [I]. Alternatives: Azure `sw-KE` and `sw-TZ` real-time [V]; AWS Transcribe `sw-KE`/`TZ`/`UG`/`RW`/`BI` streaming (not in 5 regions) [V]; ElevenLabs Scribe v3 Live "90+ languages", pointing to the same list as batch, where Swahili is "High accuracy" [V], realtime Swahili not stated [I]. Not: Deepgram's 55-language multilingual set (no Swahili) [V]; AssemblyAI streaming (32 languages, no Swahili) [V]; Google Chirp 3 (streams, but no word timestamps or word confidence in streaming [V], which the guards need, §1.2) | A suitable live recogniser exists, so Swahili leaves the worker. Deepgram first: the same client and grant token as liveTagged with `language=sw`; SE-0 confirms `sw` streaming and measures WER, with Azure `sw-KE` as the fallback |
+| Lingala (A, pilot) | chunked | None live: not on Deepgram, AssemblyAI or AWS [V]; Azure only through LLM Speech (batch) [V]; Google lists `ln-CD` on `chirp`/`chirp_2` [V], streaming not checked [I]; Scribe lists Lingala (batch, no accuracy bucket) [V] | Own worker until hosting |
+| Haitian Creole (B) | chunked | **AWS Transcribe `ht-HT` streaming** [V] (not in 5 regions); nothing else live: not Deepgram, AssemblyAI, Google or Scribe [V]; Azure LLM Speech batch only [V] | Kept in chunked per the owner's decision; AWS is a possible liveTarget (§11.6) |
+| Igbo (priority) | chunked | Google `ig-NG` on `chirp_2` [V], streaming not checked [I]; Scribe lists Igbo at 25–50% WER (batch) [V]; Azure LLM Speech batch only [V]; not on Deepgram, AssemblyAI or AWS [V] | Own worker until hosting |
+| Turkish, Polish, Indonesian, Vietnamese (C) | none yet | Deepgram Nova-3 monolingual lists all four, and its 55-language multilingual set includes them [V] | Not routed for the journal yet; each can join liveTarget (or liveTagged once the 55-language set is measured) by config |
+
+Sources: Deepgram [models and languages](https://developers.deepgram.com/docs/models-languages-overview),
+[code switching](https://developers.deepgram.com/docs/multilingual-code-switching); ElevenLabs
+[speech to text](https://elevenlabs.io/docs/overview/capabilities/speech-to-text),
+[models](https://elevenlabs.io/docs/overview/models),
+[realtime language options](https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/realtime/language-options),
+[Scribe v3](https://elevenlabs.io/blog/scribe-v3); AssemblyAI
+[multilingual streaming](https://www.assemblyai.com/docs/universal-streaming/multilingual-transcription);
+Google [Speech-to-Text languages](https://docs.cloud.google.com/speech-to-text/docs/languages),
+[Chirp 3](https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3); Azure
+[language support](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=stt);
+AWS [Transcribe languages](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html).
+
+### 11.5 What was removed
+
+- The route `recordThenRecap` and the separate record-then-recap branch; `ownPipelineLive` is now
+  `ownPipeline`, the one path.
+- The recognisers `providerStreaming`, `workerLive` and `workerBatch`, and the table lists
+  `codeSwitchStreamingLanguages`, `workerLiveLanguages` and `workerBatchLanguages` (now the one
+  `recognisers` map).
+- `speak-recap` and `_shared/speak_recap.ts`, its poll tickets (HMAC over learner and job: the
+  store replaces them), `CONFIG.speak.recap`, `recap_job_v1.json`, `SpeakRecapJobStatus` and
+  `SpeakRecapSubmit`. All renamed to **speak-transcribe** (`_shared/speak_transcribe.ts`,
+  `CONFIG.speak.transcribe`, `transcribe_v1.json`, `SpeakTranscribe*`). "Recap" now means only
+  the recap card.
+- The segmenter's "ask the LLM only when something is undecided" rule.
+- The per-recording limits (4 a minute, 10 a day, counted per upload).
+
+### 11.6 Still open for the owner
+
+1. **Haitian Creole live?** AWS Transcribe streams `ht-HT`. Moving it to liveTarget is one config
+   line, but adds a vendor and its accuracy is unmeasured. (Recommended: keep chunked until SE-0
+   measures it against the worker on the CMU set.)
+2. **Widen liveTagged?** Deepgram now says Nova-3 multilingual covers 55 languages, including zh
+   and hi, which would give live bridges to pairs like French for a Mandarin speaker. The `multi`
+   option is still described with the 10. (Recommended: keep the 10 until SE-0 measures one new pair.)
+3. **Wave C journal:** route Turkish, Polish, Indonesian and Vietnamese as liveTarget now, or wait
+   for their launch. (Recommended: at their launch.)
+4. **Apply migration 0017** (speak-transcribe's store) when the chunked tier goes live.
+
+---
+
 ## Appendix W2. Wave 2 foundations, as landed (8 December 2026)
 
 Built for review; nothing deployed. It implements SE-0's contracts, SE-1's pure parts, SE-5's
@@ -1661,7 +1783,8 @@ modes; the own pipeline for Lingala, Haitian Creole and Igbo as record, then rec
 
 **Contracts (SE-0).** `backend/supabase/functions/tests/fixtures/speak/` holds
 `session_v1.json`, `assist_v1.json` (bridge and LLM span detection), `analysis_v1.json`,
-`recap_v1.json`, `routing_v1.json` (table, cases and the two modes) and `recap_job_v1.json`.
+`recap_v1.json`, `routing_v1.json` (table, cases and the two modes) and `recap_job_v1.json` (now
+`transcribe_v1.json`, §11).
 Byte-identical copies sit in `ios/OkiriTests/Fixtures/speak/` (the backend suite
 compares the bytes). Device types: `Models/SpeakSession.swift`. Backend checkers:
 `_shared/speak_contract.ts`. Departures from §2.2: fallbacks are `switches` with
@@ -1687,7 +1810,7 @@ rules, identity elsewhere), `Services/SpeakAnalysisParser.swift`,
 `sceneUseEvidenceWeight`. The streak counts a session of at least `speakMinSecondsForRecap`
 (§2.5); §1.8's "the day counts" for shorter sessions was not followed.
 
-**Routing and modes.** `CONFIG.speak.routing` is the source of truth, served by `speak-route`;
+**Routing and modes** (routing replaced by §11). `CONFIG.speak.routing` is the source of truth, served by `speak-route`;
 `Services/SpeakRouting.swift` and `_shared/speak_route.ts` resolve identically (pinned by the
 fixture). The phone holds no language list: with no table, nothing is routed. The journal goes
 live with bridges only when the recogniser code-switches between both languages of the pair,
@@ -1698,9 +1821,10 @@ standard guardrails of 8 December 2026, night); `SpeakCallConfig.make` assembles
 concepts, recent target share) moves Kiri inside it, target-only past
 `kiriRampTargetOnlyAt` with hysteresis and a one-time announcement.
 
-**Record, then recap.** `speak-recap` (`_shared/speak_recap.ts`) takes the recording, hands it
+**Record, then recap** (removed: replaced by chunked transcription during the session,
+`speak-transcribe`, §11.3). `speak-recap` (`_shared/speak_recap.ts`) took the recording, handed it
 to the speech worker's `/v1/captions/jobs/upload` as `learner_speech` (kept only with training
-consent) and returns a learner-bound, expiring ticket; polling it returns the words in the
+consent) and returned a learner-bound, expiring ticket; polling it returned the words in the
 session shape (target-tagged, final, heard text for corrected words, one sentence per caption
 segment). Secrets: `OKIRI_SPEECH_URL`, `OKIRI_SPEECH_TOKEN`. `speech-worker/config/worker.toml`
 gained the `hat` and `ibo` adapters.

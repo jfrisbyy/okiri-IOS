@@ -2,22 +2,25 @@
 //  SpeakRouting.swift
 //  Okiri
 //
-//  Which pipeline runs a speaking activity in a language (pass 3, "voice models and
-//  live-call routing", 8 December 2026), and the two speaking modes as a config
-//  contract ("two different speaking modes").
+//  Which recogniser writes a speaking activity's transcript (pass 3, "voice models
+//  and live-call routing", simplified by the owner on 8 December 2026: "it
+//  literally just needs to be written to a transcript, and then an llm follows
+//  that transcript and identifies the gap or the part that is spoken in native
+//  language"), and the two speaking modes as a config contract.
 //
-//  Routing:
-//   • Kiri calls and scenarios: ElevenLabs Agents for every language it accepts as a
-//     conversation language; otherwise Okiri's own pipeline — live where the speech
-//     worker is hosted warm for the language, else record-then-recap (no warm GPU yet
-//     for Lingala, Haitian Creole and Igbo: "speaking in those languages is
-//     record-then-recap").
-//   • The journal always uses the own pipeline, because it needs code-switch
-//     detection: streaming with live bridges when the recogniser code-switches between
-//     the target and the learner's language; streaming without live bridges when it
-//     covers only the target (the spans are found after the session); otherwise the
-//     worker, live or batch.
-//   • Anything else is `unavailable`: the feature is simply off for that language.
+//  ONE path: speech → transcript → LLM span detection (the same in every tier).
+//  The only per-language choice is the recogniser (`SpeakTier`):
+//   • liveTagged — live, with per-word language tags. The tags only make live
+//     bridges faster, and only when the learner's own language is liveTagged too
+//     (the recogniser code-switches between the pair); any other pair runs as
+//     liveTarget.
+//   • liveTarget — live, target language only: no live bridges; the native spans
+//     come from the transcript as it grows.
+//   • chunked — Okiri's speech worker, chunk by chunk during the session
+//     (`speak-transcribe`, SpeakTranscribe.swift): no live bridges.
+//  Kiri calls and scenarios: ElevenLabs Agents where it accepts the language, else
+//  the own pipeline where the speech worker serves it (chunked). Anything else is
+//  `unavailable`: the feature is simply off for that language.
 //
 //  The table is the SERVER's (`CONFIG.speak.routing`, served by `speak-route`), so
 //  routing changes without a release; the phone holds no language list. Offline,
@@ -30,34 +33,50 @@ import Foundation
 
 // MARK: - Routing
 
+/// Which recogniser writes a language's transcript, and whether live.
+nonisolated enum SpeakTier: String, Codable, CaseIterable, Hashable, Sendable {
+    /// Live, with per-word language tags (a code-switching streaming recogniser).
+    case liveTagged
+    /// Live, target language only.
+    case liveTarget
+    /// The speech worker, chunk by chunk during the session.
+    case chunked
+}
+
 /// The routing table, as `speak-route` serves it.
 nonisolated struct SpeakRoutingTable: Codable, Hashable, Sendable {
     let version: Int
-    /// Languages ElevenLabs Agents accepts as a conversation language.
+    /// Languages ElevenLabs Agents accepts as a conversation language (calls and scenarios).
     let agentLanguages: [String]
-    /// Languages the streaming recogniser code-switches between (both of a pair must be in it for live bridges).
-    let codeSwitchStreamingLanguages: [String]
-    /// Languages the speech worker serves live (a warm GPU). Empty until hosting is decided.
-    let workerLiveLanguages: [String]
-    /// Languages the speech worker serves in batch (record, then recap).
-    let workerBatchLanguages: [String]
+    /// THE per-language choice: the tier whose recogniser writes the transcript.
+    let recognisers: [String: SpeakTier]
 
     /// No table (offline, not fetched yet): nothing is routed.
-    static let empty = SpeakRoutingTable(version: 0, agentLanguages: [], codeSwitchStreamingLanguages: [],
-                                         workerLiveLanguages: [], workerBatchLanguages: [])
+    static let empty = SpeakRoutingTable(version: 0, agentLanguages: [], recognisers: [:])
+
+    /// The tier of a language (region tags resolve like their base), nil when none.
+    func tier(for code: String) -> SpeakTier? {
+        let base = SpeakRouting.normalised(code)
+        return recognisers.first { SpeakRouting.normalised($0.key) == base }?.value
+    }
 }
 
-/// What recognises the learner on a route.
+/// What writes the learner's transcript on a route.
 nonisolated enum SpeakRecogniser: String, Codable, Hashable, Sendable {
     /// ElevenLabs Agents' own recognition (its post-call transcript feeds the analysis).
     case agent
-    /// A streaming provider from the phone (code-switching where the pair allows).
-    case providerStreaming
-    /// The speech worker, chunked live.
-    case workerLive
-    /// The speech worker's batch captioning on the recording.
-    case workerBatch
+    case liveTagged
+    case liveTarget
+    case chunked
     case none
+
+    init(_ tier: SpeakTier) {
+        switch tier {
+        case .liveTagged: self = .liveTagged
+        case .liveTarget: self = .liveTarget
+        case .chunked: self = .chunked
+        }
+    }
 }
 
 nonisolated struct SpeakRouteDecision: Hashable, Sendable {
@@ -73,39 +92,26 @@ nonisolated enum SpeakRouting {
     static func resolve(language rawLanguage: String, nativeLanguage rawNative: String, activity: SpeakActivity,
                         table: SpeakRoutingTable) -> SpeakRouteDecision {
         let language = normalised(rawLanguage)
-        let native = normalised(rawNative)
-        let has = { (list: [String], code: String) in list.contains { normalised($0) == code } }
+        let tier = table.tier(for: language)
         switch activity {
         case .kiriCall, .scenario:
-            if has(table.agentLanguages, language) {
+            if table.agentLanguages.contains(where: { normalised($0) == language }) {
                 return SpeakRouteDecision(route: .elevenLabsAgent, recogniser: .agent, liveBridges: false)
             }
-            if has(table.workerLiveLanguages, language) {
-                return SpeakRouteDecision(route: .ownPipelineLive, recogniser: .workerLive, liveBridges: false)
-            }
-            if has(table.workerBatchLanguages, language) {
-                return SpeakRouteDecision(route: .recordThenRecap, recogniser: .workerBatch, liveBridges: false)
-            }
-            return .unavailable
+            // Outside the agent platform a call runs on Okiri's own speech worker, where it serves the language.
+            return tier == .chunked ? SpeakRouteDecision(route: .ownPipeline, recogniser: .chunked, liveBridges: false) : .unavailable
         case .journal:
-            let streams = has(table.codeSwitchStreamingLanguages, language)
-            if streams && has(table.codeSwitchStreamingLanguages, native) {
-                return SpeakRouteDecision(route: .ownPipelineLive, recogniser: .providerStreaming, liveBridges: true)
+            guard let tier else { return .unavailable }
+            if tier == .liveTagged {
+                // Per-word tags exist only when the recogniser code-switches between the pair.
+                let pair = table.tier(for: rawNative) == .liveTagged
+                return SpeakRouteDecision(route: .ownPipeline, recogniser: pair ? .liveTagged : .liveTarget, liveBridges: pair)
             }
-            if has(table.workerLiveLanguages, language) {
-                return SpeakRouteDecision(route: .ownPipelineLive, recogniser: .workerLive, liveBridges: true)
-            }
-            if has(table.workerBatchLanguages, language) {
-                return SpeakRouteDecision(route: .recordThenRecap, recogniser: .workerBatch, liveBridges: false)
-            }
-            if streams {
-                return SpeakRouteDecision(route: .ownPipelineLive, recogniser: .providerStreaming, liveBridges: false)
-            }
-            return .unavailable
+            return SpeakRouteDecision(route: .ownPipeline, recogniser: SpeakRecogniser(tier), liveBridges: false)
         }
     }
 
-    private static func normalised(_ code: String) -> String {
+    static func normalised(_ code: String) -> String {
         let base = code.trimmingCharacters(in: .whitespaces).lowercased()
         return String(base.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? Substring(base))
     }

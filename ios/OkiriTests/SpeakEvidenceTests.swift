@@ -189,7 +189,7 @@ struct SpeakEvidenceTests {
             _ = s.recordSpeakSession(session, analysis: analysis(session, switches: switches), matches: [], now: now)
             #expect(s.speakEvidenceLedger(language: config.code).wordTargets.first?.timesNeeded == 1)
             let next = SpeakSession(id: "s-2", language: config.code, nativeLanguage: "en", level: .A2, mode: .speech, activity: .journal,
-                                route: .ownPipelineLive, startedAt: now, words: session.words, sentences: session.sentences, audioSeconds: 120)
+                                route: .ownPipeline, startedAt: now, words: session.words, sentences: session.sentences, audioSeconds: 120)
             _ = s.recordSpeakSession(next, analysis: analysis(next, switches: switches), matches: [], now: now + day)
             #expect(s.speakEvidenceLedger(language: config.code).wordTargets.first?.timesNeeded == 2)
             #expect(s.speakEvidenceLedger(language: config.code).conceptNeeds.first?.timesNeeded == 2)
@@ -269,7 +269,7 @@ struct SpeakEvidenceTests {
         var words = SpeakFixtures.words(specs)
         for i in words.indices { words[i].confidence = confidences[i] }
         let session = SpeakSession(id: id, language: config.code, nativeLanguage: "en", level: .A2, mode: .speech, activity: .journal,
-                                   route: .ownPipelineLive, startedAt: now, words: words,
+                                   route: .ownPipeline, startedAt: now, words: words,
                                    sentences: (0..<sentences).map { SpeakWordRange($0 * 6, $0 * 6 + 5) }, audioSeconds: 120)
         var issues: [SpeakIssue] = []
         var matches: [SpeakMatch] = []

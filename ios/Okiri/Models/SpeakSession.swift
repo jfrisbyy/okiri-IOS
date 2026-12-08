@@ -4,10 +4,11 @@
 //
 //  SE-0: the speaking engine's contracts (docs/speaking-engine-design.md §1–§2,
 //  pass 3 notes of 8 December 2026). One session is a journal, a Kiri call or a
-//  scenario mission; whatever recognised it (a streaming provider, ElevenLabs
-//  Agents' post-call transcript, or the speech worker's batch pass for Lingala,
-//  Haitian Creole and Igbo), it arrives in ONE shape: indexed words with a
-//  language tag, a recogniser confidence, times and a state.
+//  scenario mission; whatever wrote its transcript (a live streaming provider,
+//  ElevenLabs Agents' post-call transcript, or the speech worker chunk by chunk
+//  for Lingala, Haitian Creole and Igbo), it arrives in ONE shape: indexed words
+//  with a language tag, a recogniser confidence, times and a state. Then the
+//  same LLM span detection finds the native-language parts and the gaps.
 //
 //  The wire shapes are pinned by the fixtures under
 //  `backend/supabase/functions/tests/fixtures/speak/` (byte-identical copies in
@@ -182,7 +183,7 @@ nonisolated enum SpeakMode: String, Codable, Hashable, Sendable {
 
 /// What the learner is doing: each activity routes differently (`SpeakRouting`).
 nonisolated enum SpeakActivity: String, Codable, CaseIterable, Hashable, Sendable {
-    /// The uninterrupted speaking journal: own pipeline only (it needs code-switch detection).
+    /// The uninterrupted speaking journal: own pipeline only (transcript, then LLM span detection).
     case journal
     /// A call with Kiri (coach mode).
     case kiriCall
@@ -192,13 +193,11 @@ nonisolated enum SpeakActivity: String, Codable, CaseIterable, Hashable, Sendabl
 
 /// Which pipeline runs a session (pass 3, "voice models and live-call routing").
 nonisolated enum SpeakRoute: String, Codable, Hashable, Sendable {
-    /// ElevenLabs Agents, for every language it accepts as a conversation language.
+    /// ElevenLabs Agents, for every language it accepts as a conversation language (calls only).
     case elevenLabsAgent
-    /// Okiri's own pipeline, live: streaming recognition (and live bridges where the pair allows).
-    case ownPipelineLive
-    /// Okiri's own pipeline without live recognition: record on the phone, then the
-    /// speech worker's batch pass and the recap (Lingala, Haitian Creole, Igbo for now).
-    case recordThenRecap
+    /// Okiri's own pipeline: ONE path. A recogniser writes the transcript (live, or
+    /// chunk by chunk during the session); LLM span detection finds the native parts.
+    case ownPipeline
     /// No pipeline serves this language for this activity yet: the feature is off for it.
     case unavailable
 }
@@ -647,26 +646,74 @@ nonisolated struct SpeakRecap: Codable, Hashable, Sendable {
     let mission: SpeakMissionOutcome?
 }
 
-// MARK: - Record, then recap (the speech worker's batch pass)
+// MARK: - Chunked transcription during the session (speak-transcribe)
 
-/// What `speak-recap` answers while the worker transcribes a recording.
-nonisolated struct SpeakRecapJobStatus: Codable, Hashable, Sendable {
-    nonisolated enum Status: String, Codable, Hashable, Sendable { case queued, running, done, failed }
+/// The audio of one chunk the phone uploads while the learner speaks (multipart
+/// fields; the file travels beside them). `start`/`end` are seconds from the session start.
+nonisolated struct SpeakTranscribeChunkUpload: Hashable, Sendable {
     var v: Int = SpeakSession.contractVersion
-    let status: Status
+    let sessionId: String
+    let seq: Int
+    let language: String
+    /// "training" (the worker may keep the clip) or "none".
+    let consent: String
+    let start: Double
+    let end: Double
+}
+
+/// The answer to a chunk upload: accepted (a re-send of the same bytes is a duplicate).
+nonisolated struct SpeakTranscribeAccepted: Codable, Hashable, Sendable {
+    var v: Int = SpeakSession.contractVersion
+    let sessionId: String
+    let seq: Int
+    let status: String
+    let duplicate: Bool
+    let pollAfterSeconds: Double
+}
+
+/// A poll, or the final "done" (which names the last seq): JSON to `speak-transcribe`.
+nonisolated struct SpeakTranscribeStatusRequest: Codable, Hashable, Sendable {
+    nonisolated enum Op: String, Codable, Hashable, Sendable { case poll, done }
+    var v: Int = SpeakSession.contractVersion
+    let op: Op
+    let sessionId: String
+    /// The chunks whose results the phone still needs (at most `Tuning.speakTranscribeMaxSeqsPerPoll`).
+    let seqs: [Int]
+    /// `done` only.
+    let lastSeq: Int?
+}
+
+/// One chunk's state on the server.
+nonisolated enum SpeakTranscribeChunkStatus: String, Codable, Hashable, Sendable {
+    case queued, running, done, failed
+    /// Never received (only `done` can say a chunk is missing for good).
+    case missing
+}
+
+/// One chunk's result. Times are CHUNK-relative (`SpeakChunkMerger` shifts them by
+/// `start`); the words are tagged target (the worker ran the target model; LLM span
+/// detection finds the native parts), final, with the heard text of any word an LLM
+/// corrected (the learner is judged on what was heard).
+nonisolated struct SpeakTranscribeChunkResult: Codable, Hashable, Sendable {
+    let seq: Int
+    let start: Double?
+    let end: Double?
+    let status: SpeakTranscribeChunkStatus
     let durationSeconds: Double?
     let model: String?
-    /// The words in the session shape: tagged target (the worker ran the target model;
-    /// SE-1's segmenter re-tags native spans), final, with the heard text of any word
-    /// an LLM corrected (the learner is judged on what was heard).
     let words: [SpokenWord]?
     let sentences: [SpeakWordRange]?
 }
 
-/// The submit answer: an opaque ticket bound to the learner, to poll with.
-nonisolated struct SpeakRecapSubmit: Codable, Hashable, Sendable {
+/// What a poll or "done" answers.
+nonisolated struct SpeakTranscribeStatus: Codable, Hashable, Sendable {
     var v: Int = SpeakSession.contractVersion
-    let status: SpeakRecapJobStatus.Status
-    let ticket: String
+    let sessionId: String
+    /// The phone said "done".
+    let done: Bool
+    let lastSeq: Int?
+    /// After done: the seqs up to `lastSeq` the server never received (re-send them).
+    let missing: [Int]
     let pollAfterSeconds: Double
+    let chunks: [SpeakTranscribeChunkResult]
 }

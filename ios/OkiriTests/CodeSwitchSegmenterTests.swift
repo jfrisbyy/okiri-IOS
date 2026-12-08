@@ -137,14 +137,19 @@ struct CodeSwitchSegmenterTests {
         #expect(runs(spans) == ["t0-1", "n2-3", "t4-4"])
     }
 
-    @Test func theDetectorIsAskedOnlyWhenSomethingIsUndecided() async {
+    @Test func theDetectorIsAlwaysAskedWhateverWroteTheTranscript() async {
         for config in TargetLanguageConfig.testRuns {
-            let decided = SpeakFixtures.session(SpeakFixtures.words([("w0", .target), ("w1", .target), ("n2", .native), ("n3", .native)]),
-                                                language: config.code)
-            let detector = StubSpanDetector([])
-            _ = await CodeSwitchSegmenter.segment(session: decided, options: .init(tagsAreEvidence: true), languageID: nil, detector: detector)
-            #expect(detector.calls == 0, "\(config.code): a code-switching recogniser decided every word")
+            // A code-switching recogniser tagged every word: the LLM still reads the transcript (one path),
+            // and its spans outrank the tags.
+            let tagged = SpeakFixtures.session(SpeakFixtures.words([("w0", .target), ("w1", .target), ("n2", .native), ("n3", .native)]),
+                                               language: config.code)
+            let detector = StubSpanDetector([DetectedSpan(range: SpeakWordRange(1, 3), lang: .native, said: "w1 n2 n3")])
+            let fromTags = await CodeSwitchSegmenter.segment(session: tagged, options: .init(tagsAreEvidence: true), languageID: nil,
+                                                             detector: detector)
+            #expect(detector.calls == 1, "\(config.code): the span detector reads every transcript")
+            #expect(runs(fromTags.spans) == ["t0-0", "n1-3"])
 
+            // A target-only transcript (live target-only or chunked): the same call finds the native span.
             let mono = SpeakFixtures.session(SpeakFixtures.words([("w0", .target), ("w1", .target), ("y2", .target), ("y3", .target)]),
                                              language: config.code)
             let model = StubSpanDetector([DetectedSpan(range: SpeakWordRange(2, 3), lang: .native, said: "y2 y3")])
@@ -153,7 +158,47 @@ struct CodeSwitchSegmenterTests {
             #expect(model.calls == 1)
             #expect(runs(result.spans) == ["t0-1", "n2-3"])
             #expect(result.words.map(\.lang) == [.target, .target, .native, .native], "the words are re-tagged for the analysis")
+
+            // Offline (no answer): the tags are the fallback.
+            let offline = await CodeSwitchSegmenter.segment(session: tagged, options: .init(tagsAreEvidence: true), languageID: nil,
+                                                            detector: NoSpanDetector())
+            #expect(runs(offline.spans) == ["t0-1", "n2-3"])
         }
+    }
+
+    @Test func spansFoundDuringTheSessionAreNotAskedForAgain() async {
+        let words = SpeakFixtures.words([("w0", .target), ("y1", .target), ("w2", .target), ("w3", .target), ("y4", .target), ("w5", .target)])
+        var session = SpeakFixtures.session(words, language: "xx", sentenceLength: 3)
+        session.sentences = [SpeakWordRange(0, 2), SpeakWordRange(3, 5)]
+        let known = [DetectedSpan(range: SpeakWordRange(1, 1), lang: .native, said: "y1")]
+        let detector = StubSpanDetector([DetectedSpan(range: SpeakWordRange(4, 4), lang: .native, said: "y4")])
+        let result = await CodeSwitchSegmenter.segment(session: session, options: .init(tagsAreEvidence: false), languageID: nil,
+                                                       detector: detector, known: known, sentThrough: 3)
+        #expect(detector.calls == 1)
+        #expect(runs(result.spans) == ["t0-0", "n1-1", "t2-3", "n4-4", "t5-5"])
+    }
+
+    @Test func spanDetectionRunsAsTheTranscriptGrowsSentenceBySentence() {
+        // Three sentences; the last is still open while the session goes on.
+        var words = SpeakFixtures.words(SpeakFixtures.targetWords(9))
+        let sentences = [SpeakWordRange(0, 2), SpeakWordRange(3, 5), SpeakWordRange(6, 8)]
+        let first = SpanDetectionParser.incrementalRequests(sessionId: "s", language: "xx", nativeLanguage: "en", words: words,
+                                                            sentences: sentences, sentThrough: 0, sessionEnded: false)
+        #expect(first.requests.flatMap(\.words).map(\.i) == Array(0...5), "complete sentences only")
+        #expect(first.sentThrough == 6)
+        let again = SpanDetectionParser.incrementalRequests(sessionId: "s", language: "xx", nativeLanguage: "en", words: words,
+                                                            sentences: sentences, sentThrough: first.sentThrough, sessionEnded: false)
+        #expect(again.requests.isEmpty && again.sentThrough == 6, "nothing is sent twice")
+        // A volatile word holds its sentence back, even at the end.
+        words[7].state = .volatile
+        let held = SpanDetectionParser.incrementalRequests(sessionId: "s", language: "xx", nativeLanguage: "en", words: words,
+                                                           sentences: sentences, sentThrough: 6, sessionEnded: true)
+        #expect(held.requests.isEmpty)
+        words[7].state = .final
+        let last = SpanDetectionParser.incrementalRequests(sessionId: "s", language: "xx", nativeLanguage: "en", words: words,
+                                                           sentences: sentences, sentThrough: 6, sessionEnded: true)
+        #expect(last.requests.flatMap(\.words).map(\.i) == [6, 7, 8])
+        #expect(last.sentThrough == 9)
     }
 
     @Test func longTranscriptsAreSentInSentenceAlignedChunks() {

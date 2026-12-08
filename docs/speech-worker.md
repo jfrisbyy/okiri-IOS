@@ -429,7 +429,8 @@ Recommendation:
 2. **Hosting now:** a CPU VM or Modal scale-to-zero for batch captions only. Recommended:
    Modal; it is cheapest at low volume and the GPU is there when live Lingala needs it.
 3. **Live Lingala speaking:** defer the warm GPU (about $400–600 a month) until Lingala has
-   learners. Until then, Lingala speaking is record-then-recap.
+   learners. Until then, Lingala speaking is transcribed chunk by chunk during the session
+   (`speak-transcribe`, `speaking-engine-design.md` §11).
 4. **Learner consent wording** for `consent_scope = 'training'`: opt-in, per learner, with
    deletion honoured (the store already deletes audio).
 5. **Feed-clip captions as training data:** YouTube clips' licences rarely allow training.

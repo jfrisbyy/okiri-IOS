@@ -1,24 +1,30 @@
 {
   "v": 1,
-  "note": "Live-call routing (pass 3, 8 December 2026) and the two speaking modes as a config contract (with the standard AI guardrails of 8 December 2026, night). `table` must equal CONFIG.speak.routing (the server is the source of truth and serves it from speak-route); every case must resolve the same on the phone and the server. Agents = ElevenLabs Agents (accepted conversation languages, checked 8 December 2026). The journal always uses Okiri's own pipeline. Lingala, Haitian Creole and Igbo have no warm GPU yet: record, then recap.",
+  "note": "Routing as a config contract (pass 3, 8 December 2026, simplified the same day to ONE journal path: speech → transcript → the LLM span detector finds the native-language parts and the gaps) and the two speaking modes (with the standard AI guardrails of 8 December 2026, night). `table` must equal CONFIG.speak.routing (the server is the source of truth and serves it from speak-route); every case must resolve the same on the phone and the server. `recognisers` is the one per-language choice: liveTagged (live, per-word language tags: live bridges when the learner's language is liveTagged too, else it runs as liveTarget), liveTarget (live, target language only), chunked (the speech worker, chunk by chunk during the session). Agents = ElevenLabs Agents (accepted conversation languages, checked 8 December 2026), for calls and scenarios only.",
   "table": {
-    "version": 1,
+    "version": 2,
     "agentLanguages": ["fr", "es", "pt", "it", "de", "nl", "pl", "cs", "vi", "tr", "id", "sv", "no", "da", "fi", "ro", "tl", "hu", "ca", "ha", "sw", "yo", "zu", "so", "wo"],
-    "codeSwitchStreamingLanguages": ["en", "es", "fr", "de", "hi", "ru", "pt", "ja", "it", "nl"],
-    "workerLiveLanguages": [],
-    "workerBatchLanguages": ["ln", "ht", "ig", "sw"]
+    "recognisers": {
+      "en": "liveTagged", "es": "liveTagged", "fr": "liveTagged", "de": "liveTagged", "hi": "liveTagged", "ru": "liveTagged",
+      "pt": "liveTagged", "ja": "liveTagged", "it": "liveTagged", "nl": "liveTagged",
+      "sw": "liveTarget",
+      "ln": "chunked", "ht": "chunked", "ig": "chunked"
+    }
   },
   "cases": [
     { "language": "fr", "nativeLanguage": "en", "activity": "kiriCall", "route": "elevenLabsAgent", "recogniser": "agent", "liveBridges": false },
     { "language": "fr", "nativeLanguage": "en", "activity": "scenario", "route": "elevenLabsAgent", "recogniser": "agent", "liveBridges": false },
-    { "language": "fr", "nativeLanguage": "en", "activity": "journal", "route": "ownPipelineLive", "recogniser": "providerStreaming", "liveBridges": true },
-    { "language": "fr", "nativeLanguage": "zh", "activity": "journal", "route": "ownPipelineLive", "recogniser": "providerStreaming", "liveBridges": false },
+    { "language": "fr", "nativeLanguage": "en", "activity": "journal", "route": "ownPipeline", "recogniser": "liveTagged", "liveBridges": true },
+    { "language": "fr", "nativeLanguage": "zh", "activity": "journal", "route": "ownPipeline", "recogniser": "liveTarget", "liveBridges": false },
+    { "language": "en", "nativeLanguage": "es", "activity": "journal", "route": "ownPipeline", "recogniser": "liveTagged", "liveBridges": true },
+    { "language": "en", "nativeLanguage": "zh", "activity": "journal", "route": "ownPipeline", "recogniser": "liveTarget", "liveBridges": false },
     { "language": "sw", "nativeLanguage": "en", "activity": "kiriCall", "route": "elevenLabsAgent", "recogniser": "agent", "liveBridges": false },
-    { "language": "sw", "nativeLanguage": "en", "activity": "journal", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
-    { "language": "ln", "nativeLanguage": "fr", "activity": "kiriCall", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
-    { "language": "ln", "nativeLanguage": "en", "activity": "journal", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
-    { "language": "ht", "nativeLanguage": "en", "activity": "scenario", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
-    { "language": "ig", "nativeLanguage": "en", "activity": "journal", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
+    { "language": "sw", "nativeLanguage": "en", "activity": "journal", "route": "ownPipeline", "recogniser": "liveTarget", "liveBridges": false },
+    { "language": "ln", "nativeLanguage": "fr", "activity": "kiriCall", "route": "ownPipeline", "recogniser": "chunked", "liveBridges": false },
+    { "language": "ln", "nativeLanguage": "en", "activity": "journal", "route": "ownPipeline", "recogniser": "chunked", "liveBridges": false },
+    { "language": "ht", "nativeLanguage": "en", "activity": "scenario", "route": "ownPipeline", "recogniser": "chunked", "liveBridges": false },
+    { "language": "ig", "nativeLanguage": "en", "activity": "journal", "route": "ownPipeline", "recogniser": "chunked", "liveBridges": false },
+    { "language": "hi", "nativeLanguage": "en", "activity": "kiriCall", "route": "unavailable", "recogniser": "none", "liveBridges": false },
     { "language": "wo", "nativeLanguage": "fr", "activity": "journal", "route": "unavailable", "recogniser": "none", "liveBridges": false },
     { "language": "xx", "nativeLanguage": "en", "activity": "kiriCall", "route": "unavailable", "recogniser": "none", "liveBridges": false },
     { "language": "xx", "nativeLanguage": "en", "activity": "journal", "route": "unavailable", "recogniser": "none", "liveBridges": false }

@@ -8,13 +8,18 @@
 //  per-word language tags. A multilingual recogniser writes English words as
 //  English, and a language-ID / LLM pass over the transcript marks the spans").
 //
-//  Three kinds of evidence, strongest first:
+//  ONE path (owner, 8 December 2026): whatever recogniser wrote the transcript,
+//  the LLM span detector reads it and finds the native-language parts and the
+//  gaps. It is always asked; the rest is what it outranks, or the fallback when
+//  it cannot answer (offline, a failure):
 //   1. LLM span detection (`CodeSwitchSpanDetector`, an interface; the
 //      `speak-assist` `segment` mode implements it server-side). Its spans are
-//      validated by echo (`SpanDetectionParser`) before they are believed.
-//   2. The recogniser's own per-word tags, when the recogniser tags languages
-//      (`Options.tagsAreEvidence`; a monolingual pass such as the speech worker's
-//      target model does not).
+//      validated by echo (`SpanDetectionParser`) before they are believed. During
+//      a live or chunked session it runs as the transcript grows, sentence by
+//      complete sentence (`SpanDetectionParser.incrementalRequests`).
+//   2. The recogniser's own per-word tags, when it tags languages (the liveTagged
+//      tier, `Options.tagsAreEvidence`): a hint that makes live bridges faster,
+//      never a replacement for (1).
 //   3. Language ID over the transcript's words (`TranscriptLanguageID`):
 //      character n-gram models and word lists for the target and the native
 //      language, built from frequency data the caller supplies. Nothing here
@@ -181,17 +186,40 @@ nonisolated enum SpanDetectionParser {
         return kept
     }
 
+    /// The requests for the complete sentences not sent yet, as the transcript grows
+    /// (live or chunk by chunk): sentences from word `sentThrough` on whose words are
+    /// all settled (no volatile word), except the last one while the session goes on
+    /// (it may still grow). Returns the requests and the new `sentThrough`.
+    static func incrementalRequests(sessionId: String, language: String, nativeLanguage: String, words: [SpokenWord],
+                                    sentences: [SpeakWordRange], sentThrough: Int,
+                                    sessionEnded: Bool) -> (requests: [SpanDetectionRequest], sentThrough: Int) {
+        let open = sentences.filter { $0.first >= sentThrough && $0.last < words.count }.sorted { $0.first < $1.first }
+        var ready: [SpeakWordRange] = []
+        for (k, sentence) in open.enumerated() {
+            if !sessionEnded && k == open.count - 1 && sentence.last == words.count - 1 { break }
+            if words[sentence.first...sentence.last].contains(where: { $0.state == .volatile }) { break }
+            ready.append(sentence)
+        }
+        guard let last = ready.last else { return ([], sentThrough) }
+        let slice = Array(words[sentThrough...last.last])
+        let requests = Self.requests(sessionId: sessionId, language: language, nativeLanguage: nativeLanguage,
+                                     words: slice, sentences: ready)
+        return (requests, last.last + 1)
+    }
+
     /// The request for a run of words (at most `Tuning.speakSpanDetectionMaxWords`, cut
-    /// at a sentence end where one falls inside the limit).
+    /// at a sentence end where one falls inside the limit). `words` may be a later part
+    /// of the transcript: sentences are word indices, positions are offset by the first word's.
     static func requests(sessionId: String, language: String, nativeLanguage: String, words: [SpokenWord],
                          sentences: [SpeakWordRange]) -> [SpanDetectionRequest] {
         let limit = max(1, Tuning.speakSpanDetectionMaxWords)
+        let base = words.first?.index ?? 0
         var out: [SpanDetectionRequest] = []
         var start = 0
         while start < words.count {
             var end = min(words.count, start + limit)
             if end < words.count,
-               let cut = sentences.map({ $0.last + 1 }).filter({ $0 > start && $0 < end }).max() {
+               let cut = sentences.map({ $0.last + 1 - base }).filter({ $0 > start && $0 < end }).max() {
                 end = cut
             }
             out.append(SpanDetectionRequest(sessionId: sessionId, language: language, nativeLanguage: nativeLanguage,
@@ -327,18 +355,21 @@ nonisolated enum CodeSwitchSegmenter {
         return out
     }
 
-    /// Segment with LLM span detection on top: the detector is asked only when some
-    /// words are undecided or the recogniser's tags are not evidence, and its spans
-    /// count only after `SpanDetectionParser` validates them.
+    /// The one path: the LLM span detector reads the whole transcript (in every tier;
+    /// spans already found during the session can be passed in `known` and their words
+    /// are not sent again), its spans count after `SpanDetectionParser` validates them,
+    /// and the recogniser's tags and language ID fill in only what it left undecided.
     static func segment(session: SpeakSession, options: Options, languageID: TranscriptLanguageID?,
-                        detector: any CodeSwitchSpanDetector) async -> (spans: [CodeSwitchSpan], words: [SpokenWord]) {
-        let first = labels(words: session.words, options: options, languageID: languageID)
-        let needsModel = !options.tagsAreEvidence || first.contains { $0.lang == .unsure }
-        var detected: [DetectedSpan] = []
-        if needsModel {
+                        detector: any CodeSwitchSpanDetector, known: [DetectedSpan] = [],
+                        sentThrough: Int = 0) async -> (spans: [CodeSwitchSpan], words: [SpokenWord]) {
+        var detected = SpanDetectionParser.valid(SpanDetectionResponse(spans: known), words: session.words)
+        let from = min(max(0, sentThrough), session.words.count)
+        if from < session.words.count {
+            let rest = Array(session.words[from...])
+            let sentences = session.sentences.filter { $0.first >= from }
             for request in SpanDetectionParser.requests(sessionId: session.id, language: session.language,
                                                         nativeLanguage: session.nativeLanguage,
-                                                        words: session.words, sentences: session.sentences) {
+                                                        words: rest, sentences: sentences) {
                 if let response = await detector.detectSpans(request) {
                     detected += SpanDetectionParser.valid(response, words: session.words)
                 }

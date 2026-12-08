@@ -100,12 +100,13 @@ Services/FeedFlow.swift             # FE-12 session mix, 85% flow controller, zo
 Models/LessonLibraryWire.swift      # wave 2 lesson library wire shapes (need, learner context, items, outcomes)
 Services/LessonLibrary.swift        # wave 2 library items → cards and gaps, lenient grading, requests
 Services/LessonLibraryClient.swift  # wave 2 lesson library client (transport, cache, ready comprehension checks)
-Models/SpeakSession.swift           # wave 2 speaking engine SE-0 contracts (session, spans, bridge, analysis, recap, recap job)
+Models/SpeakSession.swift           # wave 2 speaking engine SE-0 contracts (session, spans, bridge, analysis, recap card, transcribe chunks)
 Services/CodeSwitchSegmenter.swift  # wave 2 SE-1 transcript-level code-switch segmenter (language ID + LLM span detection interface)
 Services/BridgePicker.swift         # wave 2 SE-1 bridge picker by known-word coverage, request context, display
 Services/PhoneticKey.swift          # wave 2 SE-5 per-language phonetic keys (G5/G6)
 Services/SpeakAnalysisParser.swift  # wave 2 SE-5 analysis re-validation
 Services/SpeechEvidenceGuard.swift  # wave 2 SE-5 guards G1–G11
 Services/SpeakEvidence.swift        # wave 2 SE-6 evidence booking, switch targets, ledger, store glue
-Services/SpeakRouting.swift         # wave 2 live-call routing and the coach / in-character mode contract
+Services/SpeakRouting.swift         # wave 2 routing (one recogniser tier per language) and the coach / in-character mode contract
 Services/KiriLanguageRamp.swift     # wave 2 Kiri's own-language → target-language ramp
+Services/SpeakTranscribe.swift      # one journal path: chunked transcription during the session (planner, merger, ledger, transport)

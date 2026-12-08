@@ -1559,6 +1559,35 @@ nonisolated extension Tuning {
     /// Most words in one LLM span-detection request; longer transcripts are sent in sentence-aligned chunks.
     static let speakSpanDetectionMaxWords: Int = 400
 
+    // One journal path (owner, 8 December 2026): chunked transcription during the session (`speak-transcribe`,
+    // the chunked tier; docs/speaking-engine-design.md §11). The server's caps are backend CONFIG.speak.transcribe.
+    /// The Edge Function the phone uploads chunks to.
+    static let speakTranscribeFunction: String = "speak-transcribe"
+    /// Audio level frames the chunk planner reads (seconds per frame).
+    static let speakTranscribeFrameSeconds: Double = 0.1
+    /// A chunk is cut at the first pause once it holds this many seconds of audio…
+    static let speakTranscribeChunkTargetSeconds: Double = 15
+    /// …never shorter than this (except the session's last chunk)…
+    static let speakTranscribeChunkMinSeconds: Double = 10
+    /// …and never longer than this: with no pause by then, it is cut at the quietest stretch.
+    static let speakTranscribeChunkMaxSeconds: Double = 20
+    /// A pause is at least this long (seconds) of frames below the silence level.
+    static let speakTranscribeMinPauseSeconds: Double = 0.3
+    /// Frames below this level (dBFS) are silence. A last chunk with no louder frame is not sent.
+    static let speakTranscribeSilenceDb: Double = -40
+    /// The longest session the server transcribes (backend `transcribe.maxSessionSeconds`).
+    static let speakTranscribeMaxSessionSeconds: Double = 600
+    /// The largest chunk the server accepts (backend `transcribe.maxChunkBytes`).
+    static let speakTranscribeMaxChunkBytes: Int = 2_000_000
+    /// The most chunks one session may send (backend `transcribe.maxChunksPerSession`).
+    static let speakTranscribeMaxChunksPerSession: Int = 120
+    /// The most chunk results one poll may ask for (backend `transcribe.maxSeqsPerPoll`).
+    static let speakTranscribeMaxSeqsPerPoll: Int = 20
+    /// Sends of one chunk (network failures, or "missing" after done) before it is given up as a gap.
+    static let speakTranscribeMaxSendAttempts: Int = 3
+    /// Seconds one upload or poll may take.
+    static let speakTranscribeTimeout: TimeInterval = 30
+
     // SE-1 — the bridge picker (§1.6)
     /// A bridge may replace at most this many of the learner's words before the span.
     static let speakBridgeMaxReplaceBefore: Int = 2

@@ -70,9 +70,9 @@ verify_jwt = false
 [functions.originals]
 verify_jwt = false
 
-# Wave 2 speaking engine: speak-recap requires a signed-in user's JWT in code (callerUserId);
+# Wave 2 speaking engine: speak-transcribe requires a signed-in user's JWT in code (callerUserId);
 # speak-route serves read-only routing configuration (no key, no learner data).
-[functions.speak-recap]
+[functions.speak-transcribe]
 verify_jwt = false
 
 [functions.speak-route]

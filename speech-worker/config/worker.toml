@@ -48,7 +48,7 @@ fr = { adapter = "fra", adapter_path = "" }
 en = { adapter = "eng", adapter_path = "" }
 sw = { adapter = "swh", adapter_path = "" }
 # Haitian Creole and Igbo: rejected by ElevenLabs Agents (8 December 2026), so speaking in
-# them goes through this worker (record, then recap: backend speak-recap).
+# them goes through this worker (chunk by chunk during the session: backend speak-transcribe).
 ht = { adapter = "hat", adapter_path = "" }
 ig = { adapter = "ibo", adapter_path = "" }
 

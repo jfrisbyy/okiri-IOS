@@ -225,3 +225,39 @@ re-checked monthly):
   - 1 article.
 - **Newsletter:** at most 1 a day per language list (or a weekly digest option).
 - **Reddit:** human only, 1–3 helpful contributions.
+
+## 10. Volumes decided (owner, 8 December 2026)
+
+**Per account per day.** These are the starting points; strict analytics per format then adjust
+them.
+- **TikTok:** 6 videos plus 2 photo carousels. Brand-new accounts ramp up from about 3 to 6
+  over their first two weeks, so they aren't flagged as spam.
+- **Instagram:** 3 Reels plus 1 carousel to followers. On top of that, a high volume of
+  **trial Reels**, which are shown only to non-followers. The owner's idea is up to about 50; we
+  start lower and scale from the data (see the reply).
+  - Trial Reels are the testing ground. Winners are shared to the main grid, then go to Shorts,
+    then become promotion candidates.
+- **YouTube Shorts:** 1–2 days behind Instagram and TikTok. Only the best performers are posted,
+  picked from analytics.
+- **Pinterest:** 10 pins, spread out.
+- **Site:** about 20 pages per language per day, and every page must be worth something. There
+  are no single-phrase pages: substantial page types only (below). Discover articles are the
+  centrepiece.
+- **Newsletter:** 1 a day.
+- **Reddit and Quora:** later; then about 25 suggested threads a day to comment on.
+
+**Discover articles and the app:** the marketing pipeline runs separately, but its articles can
+later seed or serve as a foundation for the app's discover pieces.
+
+**Site page types** (a daily mix per language of about 20):
+- 2 discover articles (graded, with a level switch);
+- 6 "ways to say" pages: one meaning, 5–10 real ways to say it from casual to formal, with audio,
+  examples and common mistakes;
+- 3 word or slang deep dives (every use of a core word, or an idiom with its origin);
+- 2 scenario guides (a dialogue with audio, key phrases, a mini quiz);
+- 2 clip breakdowns (an embedded video, line by line);
+- 1 grammar-in-real-speech page (e.g. *on* vs *nous*);
+- 1 comparison or culture page (e.g. France vs Québec, holidays);
+- 1 daily game;
+- 1 quiz or tool;
+- 1 teacher resource or data page (weekly cadence, rotating).

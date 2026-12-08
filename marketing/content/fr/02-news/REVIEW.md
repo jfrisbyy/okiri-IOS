@@ -39,3 +39,13 @@ The script, the voice take and the teaching moment are unchanged. The on-screen 
 | Chalk number « 6 » | narration « Il y en a six. » |
 | Chalk « ? » | punctuation only, over « Et vous, vous les trouvez comment ? » |
 | Report crop | the France 2 banner and Claire Tabouret's name caption are cropped out; her name stays in our own caption |
+
+## Variant copy (variants.json, 2026-12-09)
+The copy sidecar adds trial-Reel hooks, an end-card question and the post caption. All English on screen; every French span is copied from a line reviewed above (checked by `variants/cli.py copy-check`). No spoken lines, so no new voice take. Each variant built from it is checked by both language reviewers again.
+
+| Where | Line | Verdict |
+|---|---|---|
+| hooks.question | Why are Notre-Dame's new windows **controversial**? | ✅ Supported by voice 7–8 (« ils font polémique »). It does not say why, so it claims nothing new. |
+| hooks.bold_claim | Notre-Dame just unveiled **six** new stained-glass windows | ✅ Six windows, unveiled on 7 December (voice 2–3, franceinfo). "just" is true for a post within 48 h; news expires in 24–48 h anyway. |
+| ending_question | « Un vitrail »… and two of them? Write the plural | ✅ « Un vitrail » is copied from voice 1; the answer « des vitraux » is in voice 1. |
+| caption | Notre-Dame : six nouveaux vitraux / The news in easy French: « un vitrail », « des vitraux ». Source: franceinfo, 07/12/2026. / #learnfrench #frenchlanguage #frenchlesson #frenchnews | ✅ Title is the reviewed script title; « un vitrail », « des vitraux » from voice 1; source and date as on screen. |

@@ -1,0 +1,27 @@
+{
+ "_doc": "Copy sidecar (variants/prompts/variant_copy.md): the few new lines trial-Reel variants need, plus the post caption. English on screen; any French is copied exactly from the reviewed lines of script.json. Reviewed in REVIEW.md, section 'Variant copy', and by both language reviewers with every variant item (hook, end card, post caption).",
+ "hooks": {
+  "question": {
+   "text": "How do you say “ain't nobody got time” in **French**?",
+   "voice": null
+  },
+  "bold_claim": {
+   "text": "Word for word sounds **wrong**. Here's the real French",
+   "voice": null
+  }
+ },
+ "ending_question": {
+  "text": "What do **you** say when you're fed up?",
+  "voice": null
+ },
+ "caption": {
+  "title": "Ain't nobody got time for that → « J'ai pas que ça à faire ! »",
+  "text": "Word for word, « Personne n'a le temps pour ça » sounds like a subtitle. What you'd actually hear: « J'ai pas que ça à faire ! »",
+  "hashtags": [
+   "#learnfrench",
+   "#frenchlanguage",
+   "#frenchlesson",
+   "#spokenfrench"
+  ]
+ }
+}

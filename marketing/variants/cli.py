@@ -7,6 +7,8 @@
   python3 -I marketing/variants/cli.py build <dir>/<variant id> --parent-workdir <W> --out-workdir <W2>
          [--take take.mp3 --take-words take.words.json] [--render out.mp4]
       links the parent's prepared media and voice, runs engine/build_spec.py on the variant
+  python3 -I marketing/variants/cli.py copy-check <script.json> ...
+      checks each copy sidecar (content/<lang>/<nn-type>/variants.json) against its script and REVIEW.md
   python3 -I marketing/variants/cli.py carousel <script.json> --out <dir> [--size 1080x1350 ...]
       one deck.json per size; render each with variants/carousel/render.mjs
 
@@ -23,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from checks.common import load_config, load_json, load_language  # noqa: E402
 from variants.build import build_variant, item_descriptor, run_render  # noqa: E402
 from variants.carousel import build_deck  # noqa: E402
-from variants.derive import derive_variants, load_copy, plan_from_order  # noqa: E402
+from variants.derive import check_copy, derive_variants, load_copy, plan_from_order  # noqa: E402
 
 
 def write(path, data):
@@ -54,6 +56,8 @@ def main(argv=None):
     b.add_argument("--take")
     b.add_argument("--take-words")
     b.add_argument("--render")
+    k = sub.add_parser("copy-check")
+    k.add_argument("scripts", nargs="+")
     c = sub.add_parser("carousel")
     c.add_argument("script")
     c.add_argument("--out", required=True)
@@ -68,7 +72,7 @@ def main(argv=None):
         if a.trial:
             t = load_json(a.trial)
             plan = plan_from_order(t.get("trial", t))
-        res = derive_variants(script, vc, lang, plan=plan, n=a.n, copy_=load_copy(a.script, vc))
+        res = derive_variants(script, vc, lang, plan=plan, n=a.n, copy_=load_copy(a.script, vc, script))
         manifest = {"parent": res["parent"], "skipped": res["skipped"], "variants": []}
         for v in res["variants"]:
             vdir = os.path.join(a.out, v["id"])
@@ -98,6 +102,19 @@ def main(argv=None):
         write(os.path.join(a.out_workdir, "item.json"), item_descriptor(meta, a.out_workdir, video))
         print(f"{meta['id']}: {spec}" + (f" -> {video}" if video else ""))
         return 0
+    if a.cmd == "copy-check":
+        bad = 0
+        for sp in a.scripts:
+            script = load_json(os.path.abspath(sp))
+            side = os.path.join(os.path.dirname(os.path.abspath(sp)), vc["copy_sidecar"])
+            if not os.path.exists(side):
+                print(f"{sp}: no copy sidecar")
+                continue
+            rv = review_of(sp)
+            probs = check_copy(script, load_json(side), open(rv, encoding="utf-8").read() if rv else "")
+            bad += bool(probs)
+            print(f"{sp}: " + ("ok" if not probs else "; ".join(probs)))
+        return 1 if bad else 0
     if a.cmd == "carousel":
         script = load_json(os.path.abspath(a.script))
         lang = load_language(script["lang"])

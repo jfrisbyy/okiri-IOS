@@ -15,7 +15,8 @@ const DAY = "2026-12-09";
 // Reviewed French from content/fr (teaching moment + hook already passed REVIEW.md), reused as fixtures.
 function reviewedFrFinds(ctx) {
   const dir = path.join(MARKETING_DIR, "content", "fr");
-  return fs.readdirSync(dir).sort().map((sub) => {
+  // short videos only: content/fr/series/ holds long-form episodes (one folder deeper)
+  return fs.readdirSync(dir).sort().filter((sub) => fs.existsSync(path.join(dir, sub, "script.json"))).map((sub) => {
     const s = JSON.parse(fs.readFileSync(path.join(dir, sub, "script.json"), "utf8"));
     const hook = s.events.find((e) => e.type === "hook");
     return {

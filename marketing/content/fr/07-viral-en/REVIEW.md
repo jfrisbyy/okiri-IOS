@@ -47,3 +47,13 @@
 > [curious] How would a French person say that? Word for word: « Personne n'a le temps pour ça ». It's correct… but it sounds like a subtitle, not like someone who's fed up. What you'd actually hear is: « J'ai pas que ça à faire ! » Literally, I don't only have that to do. In other words: I've got better things to do. And the missing « ne » keeps it casual, a bit like her ain't. [chuckles] So next time something's a hassle: « J'ai pas que ça à faire ! »
 
 The first sentence is in the take but not used in the cut: the tap card already asks "In French?".
+
+## Variant copy (variants.json, 2026-12-09)
+The copy sidecar adds trial-Reel hooks, an end-card question and the post caption. All English on screen; every French span is copied from a line reviewed above (checked by `variants/cli.py copy-check`). No spoken lines, so no new voice take. Each variant built from it is checked by both language reviewers again.
+
+| Where | Line | Verdict |
+|---|---|---|
+| hooks.question | How do you say “ain't nobody got time” in **French**? | ✅ The English line is the clip line; the answer is voice 3. No new French. |
+| hooks.bold_claim | Word for word sounds **wrong**. Here's the real French | ✅ Voice 1–3 say the word-for-word line sounds like a subtitle. "wrong" is softened on screen by the video's own hedge ("It's correct… but"). Kept: it is a claim about naturalness, not grammar. |
+| ending_question | What do **you** say when you're fed up? | ✅ English only; invites viewers to answer, the video already gave the French. |
+| caption | Ain't nobody got time for that → « J'ai pas que ça à faire ! » / Word for word, « Personne n'a le temps pour ça » sounds like a subtitle. What you'd actually hear: « J'ai pas que ça à faire ! » / #learnfrench #frenchlanguage #frenchlesson #spokenfrench | ✅ Both French lines are voice 1 and voice 3 verbatim. |

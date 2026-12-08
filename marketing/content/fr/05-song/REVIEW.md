@@ -36,3 +36,13 @@ The script, the voice take and the teaching moment are unchanged. The on-screen 
 | Card « **Qui dit** vacances **dit** soleil. » | the v1 card note, already reviewed |
 | Chalk « le taf » → work, « les thunes » → money (no strike-through: the slang is not wrong) | the v1 chip and narration line 8 |
 | Chalk « alors, on danse » | narration line 9 and the song title |
+
+## Variant copy (variants.json, 2026-12-09)
+The copy sidecar adds trial-Reel hooks, an end-card question and the post caption. All English on screen; every French span is copied from a line reviewed above (checked by `variants/cli.py copy-check`). No spoken lines, so no new voice take. Each variant built from it is checked by both language reviewers again.
+
+| Where | Line | Verdict |
+|---|---|---|
+| hooks.question | What does « Qui dit études dit travail » **mean**? | ✅ « Qui dit études dit travail » is the lyric line shown (voice 2). Answered in voice 5. |
+| hooks.bold_claim | Stromae hid a whole French **pattern** in one line | ✅ Voice 3 calls it "a real French pattern". No new French. |
+| ending_question | « Qui dit vacances dit… » Finish it your way | ✅ « Qui dit vacances dit… » is voice 6 cut before its last word; the viewer completes it. No new French from us. |
+| caption | Stromae, « Alors on danse » : « Qui dit… dit… » / « Qui dit études dit travail. » A real French pattern: studies mean work. Two lines quoted for teaching. / #learnfrench #frenchlanguage #frenchlesson #frenchmusic | ✅ The lyric line and its gloss are voice 2 and 5; still at most two lyric lines (only one quoted). |

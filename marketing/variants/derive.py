@@ -17,8 +17,9 @@ from this code: alternative hooks and questions come from the copy sidecar
 variant goes through the language gate like any item.
 """
 import copy
+import re
 
-from checks.common import load_json
+from checks.common import load_json, norm_words
 
 VIDEO_AXES = ("hook", "cut", "format", "ending")
 SPOILS = {"understand": {"card_first"}}  # the reveal is the point of the type
@@ -274,6 +275,7 @@ def derive_one(script, spec, cfg, copy_, lang_cfg, soft=(), variant_id=None):
         "kind": "carousel" if deck else "video",
         "reuse_voice": True, "needs_voice": needs, "voice_chars": sum(x["chars"] for x in needs),
         "caption_credits": credits,
+        **({"caption": copy_["caption"]} if copy_.get("caption") else {}),
         "script": None if deck else cur, "deck": deck,
     }, None
 
@@ -324,6 +326,83 @@ def plan_from_order(trial):
     return plan
 
 
-def load_copy(script_path, cfg):
+COPY_MAX_CHARS = 70
+TARGET_SPAN = re.compile(r"«\s*([^»]+?)\s*»")
+
+
+def reviewed_corpus(script):
+    """Normalised target-language text the author's review already covers: voice lines, clip
+    captions, card phrases and rows, swaps, scribbles, the title."""
+    parts = [script.get("title", "")]
+    parts += [ln.get("text", "") + " " + ln.get("display", "") for ln in script.get("voice", {}).get("lines", [])]
+    for b in script.get("beats", []):
+        for c in b.get("captions", []):
+            parts += [c.get("text", c.get("fr", "")) or "", c.get("sub", c.get("en", "")) or ""]
+    for e in script.get("events", []):
+        parts += [str(e.get(k, "")) for k in ("phrase", "text", "sub", "en")]
+        for k in ("rows", "items", "notes"):
+            for r in e.get(k, []) or []:
+                parts += [str(r.get(x, "")) for x in ("text", "from", "to", "fr", "en", "phrase")]
+    return " " + norm_words(" ".join(parts)) + " "
+
+
+def copy_lines(copy_):
+    """(where, text) of every line a sidecar adds."""
+    out = []
+    for k, h in (copy_.get("hooks") or {}).items():
+        if isinstance(h, dict):
+            out += [(f"hooks.{k}.text", h.get("text")), (f"hooks.{k}.sub", h.get("sub")), (f"hooks.{k}.voice", h.get("voice"))]
+    q = copy_.get("ending_question") or {}
+    out += [("ending_question.text", q.get("text")), ("ending_question.voice", q.get("voice"))]
+    cap = copy_.get("caption") or {}
+    out += [(f"caption.{k}", cap.get(k)) for k in ("title", "text", "alt")]
+    out += [("caption.hashtags", " ".join(cap.get("hashtags") or []))]
+    return [(w, t) for w, t in out if t]
+
+
+def check_copy(script, copy_, review_text=""):
+    """Problems with a copy sidecar (empty list = fine). Offline rules; the two language
+    reviewers still read every line with each variant item:
+      - on-screen hooks and the ending question: English, at most 70 characters, one **mark**;
+      - every « target-language » span is copied from the script's reviewed lines;
+      - the author's REVIEW.md has a 'Variant copy' section that lists each hook and question."""
+    problems = []
+    corpus = reviewed_corpus(script)
+    rv = norm_words(review_text or "")
+    has_section = "variant copy" in (review_text or "").lower()
+    if copy_ and not has_section:
+        problems.append("REVIEW.md has no 'Variant copy' section for this sidecar")
+    for where, text in copy_lines(copy_):
+        onscreen = where.endswith(".text") and not where.startswith("caption")
+        if onscreen and len(text.replace("**", "")) > COPY_MAX_CHARS:
+            problems.append(f"{where}: longer than {COPY_MAX_CHARS} characters")
+        if text.count("**") > 2:
+            problems.append(f"{where}: more than one **marked** word")
+        for span in TARGET_SPAN.findall(text):
+            n = norm_words(span.rstrip("…. "))
+            if n and f" {n} " not in corpus:
+                problems.append(f"{where}: « {span} » is not in the script's reviewed lines")
+        if has_section and onscreen and norm_words(text) not in rv:
+            problems.append(f"{where}: not listed in REVIEW.md 'Variant copy'")
+    return problems
+
+
+def load_copy(script_path, cfg, script=None):
+    """The copy sidecar beside the script, or {} when there is none or it fails check_copy
+    (then the hook/ending axes that need it are skipped with the reason)."""
     import os
-    return load_json(os.path.join(os.path.dirname(script_path), cfg["copy_sidecar"]), {}) or {}
+    d = os.path.dirname(script_path)
+    c = load_json(os.path.join(d, cfg["copy_sidecar"]), {}) or {}
+    if not c or script is None:
+        return c
+    rp = os.path.join(d, "REVIEW.md")
+    review = ""
+    if os.path.exists(rp):
+        with open(rp, encoding="utf-8") as f:
+            review = f.read()
+    problems = check_copy(script, c, review)
+    if problems:
+        import sys
+        print("copy sidecar refused: " + "; ".join(problems[:4]), file=sys.stderr)
+        return {}
+    return c

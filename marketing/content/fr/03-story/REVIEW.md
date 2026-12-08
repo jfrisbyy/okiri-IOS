@@ -53,3 +53,13 @@ The script, the voice take and the teaching moment are unchanged. The on-screen 
 | Chalk « 13 > 10 » | narration « Mbappé s'arrête à dix buts » against the 13-goal record (fact table) |
 | Archive crop | the Sudinfo title banner is cropped out |
 | Photo of Fontaine in April 2016 (Georges Biard, CC BY-SA 3.0) under « Aujourd'hui, son record tient toujours. » | a later-life portrait of the real subject; it came through on the 2026-12-08 retry. « Aujourd'hui » refers to the record, not to the photo's date. The 1960 André Cros photo is still blocked (429) |
+
+## Variant copy (variants.json, 2026-12-09)
+The copy sidecar adds trial-Reel hooks, an end-card question and the post caption. All English on screen; every French span is copied from a line reviewed above (checked by `variants/cli.py copy-check`). No spoken lines, so no new voice take. Each variant built from it is checked by both language reviewers again.
+
+| Where | Line | Verdict |
+|---|---|---|
+| hooks.question | Who scored **13** goals in one World Cup? | ✅ 13 goals in the 1958 World Cup (voice 0, 5). A question, no new French. |
+| hooks.bold_claim | **13** goals in six matches. Still the World Cup record | ✅ 13 goals in six matches (voice 5); the record still stands (voice 14). "still" mirrors « tient toujours ». This item stays blocked until its single-source facts are fixed (runbook §7.6). |
+| ending_question | « Toujours » usually means always. What does it mean **here**? | ✅ « Toujours » is voice 15; « still » is the gloss already reviewed for voice 14. |
+| caption | Just Fontaine : 13 buts en une Coupe du monde / A true story in easy French: « marquer un but », « se casser la jambe », and « toujours » meaning still. / #learnfrench #frenchlanguage #frenchlesson #frenchstories | ✅ Title is the script title; « marquer un but » (voice 6), « se casser la jambe » (voice 11), « toujours » (voice 15). |

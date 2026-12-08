@@ -1180,6 +1180,27 @@
       "alerts": 180
     }
   },
+  "review": {
+    "_doc": "The owner's morning review page (marketing/review): the day's produced items per account -> approvals -> publish requests (pipeline/requests.mjs). Same hosting model as the idea board: a static page plus a local endpoint (review/server.mjs) with a file fallback.",
+    "out_dir": "out/review",
+    "state_dir_live": "state",
+    "state_dir_dry": "out/review/state",
+    "token_env": "OKIRI_REVIEW_TOKEN",
+    "server_host": "127.0.0.1",
+    "server_port": 8788,
+    "platforms": {
+      "video": [
+        "tiktok",
+        "instagram"
+      ],
+      "variant": [
+        "instagram_trial"
+      ],
+      "carousel": [
+        "instagram"
+      ]
+    }
+  },
   "analytics": {
     "_doc": "Analytics, winners, format performance, promotion proposals and reports (marketing/analytics/). Reads publisher posts; pulls metrics through the Upload-Post adapter (mock by default). Nothing here is language-specific.",
     "collect": {

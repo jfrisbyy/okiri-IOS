@@ -17,6 +17,8 @@ export OKIRI_EXAMPLES_DIR=<scratch>/social-examples   # engine output: review-qu
 export OKIRI_RENDER_WORKROOT=<scratch>/render          # their render workdirs (spec.json, voice, media)
 npm run daily -- --day 2026-12-09 --langs fr,es        # node pipeline/daily.mjs …; add --fast to skip media work
 ```
+(`OKIRI_EXAMPLES_DIR` / `OKIRI_RENDER_WORKROOT` are read before the secret scrubber runs; until 9 December they
+were silently dropped and the rehearsal produced nothing. `--examples` / `--workroot` do the same.)
 
 The rehearsal runs every package in order on a simulated clock: scout, board, simulated picks, cutoff, Studio,
 variants, carousels, checks, schedule, site, pins, newsletter, fast lane, posts, analytics and the weekly report.
@@ -30,9 +32,15 @@ What it guarantees:
   the mock judge mode, so the live publisher would refuse it twice over.
 - **Nothing reaches git.** State and output go to `out/pipeline-dry-run/<day>/`.
 
+The Studio stage writes a check item per produced video with its post caption inside (from the copy sidecar
+`content/<lang>/<nn-type>/variants.json`), the variants get their 2–3 trial Reels from the same sidecar, and the
+schedule stage goes through the review page: `out/pipeline-dry-run/<day>/review/review-<day>.html` is built, a
+simulated owner approves everything approvable, and `review/approvals.mjs` turns the approvals into publish requests.
+The posts and analytics stages then decide trial winners and route them to the grid and TikTok.
+
 It prints one line per stage and writes `summary.json`. Run it after any change to a package, and as the smoke test
-before switching anything to live. Tests: `npm run test:all`. This runs all five suites: ideas, publish+analytics,
-site+newsletter, checks+variants (Python) and pipeline.
+before switching anything to live. Tests: `npm run test:all`. This runs all six suites: ideas, publish+analytics,
+site+newsletter, checks+variants+engine sound (Python), review and pipeline.
 
 `daily.mjs` refuses `--live`. Live days run step by step, as below. Each step can be resumed: state is in
 `marketing/state/`, committed.
@@ -79,11 +87,21 @@ order, in rank order (spares only when something fails):
 4. Check every item: `python3 -I checks/cli.py check …` with `OKIRI_JUDGE_MODE=live`. Only items whose reports say
    `publishable: true` go on.
 
-**Morning publish, 07:00** (skill `social-publish`)
-- The owner approves on the review page.
-- Each approved item becomes publish requests (`contracts/publish-request.schema.json`).
-  - `pipeline/requests.mjs` has the builders.
-  - The caption must be part of the checked item (`check-item.schema.json` → `caption`).
+**Morning publish, 07:00** (skills `social-publish`; review page: `marketing/review/`)
+- Studio writes each produced item's check item with its caption inside (`check-item.schema.json` → `caption`,
+  from the copy sidecar), checks it live, and lists the day's items in an entries file.
+- Build the review page and serve it (same model as the board: static page + endpoint + file fallback):
+```bash
+node review/run.mjs build --day <today> --entries <entries.json> --live   # out/review/batch-<day>.json + review-<day>.html
+node review/run.mjs serve --live                                          # /review/<day>, previews, POST /approvals
+```
+- Send the owner `…/review/<day>#token=<OKIRI_REVIEW_TOKEN>`. Per account: video (or slides), caption, hashtags,
+  check results; approve or reject per item, per account or everything approvable. Items that are not
+  publishable (failed gates, mock reviews, no caption, expired) cannot be approved. A caption edited after its check
+  is refused. If the endpoint is unreachable the page downloads `approvals-<day>.json`:
+  `node review/run.mjs import-approvals <file> --live`.
+- Every POST rewrites `out/review/requests-<day>.json` through the `pipeline/requests.mjs` builders (owner
+  approval, order_mode live only from live, publishable reports). Then:
 ```bash
 node publish/run.mjs enqueue <requests.json> --live
 node publish/run.mjs schedule --live          # caps, best-time slots, idempotency keys, AI + brand flags
@@ -119,6 +137,11 @@ node publish/run.mjs comments --live                 # comment spike check (the 
 
 Each scheduled task ends by committing `marketing/state/` (compact JSON/JSONL), so the next ephemeral session
 resumes from it.
+
+**Long-form series** (skill `social-series`; plan §12): one explainer and one story episode, phased in. Script +
+`REVIEW.md` first, then one ElevenLabs take per take id (no retries, ~3–3.5k credits per 4–5 min episode), then
+`engine/series_run.sh` → full episode (YouTube), TikTok parts, the trial-Reel cut, the check sheet. Music beds:
+`python3 -I engine/music.py fetch` once per machine (CC0, sha256-checked).
 
 ## 2. Weekly (Monday 06:00)
 
@@ -174,8 +197,8 @@ Notes:
 - **Morning (~5–10 min, stage 1):** approve the day's batch on the review page.
   - News and anything `owner_review_required` (death, politics, crime, war, violence, tragedy) always need you, in
     stage 2 as well.
-  - Until the review page exists, the engine's `review-queue.html` and `python3 -I engine/queue.py approve <id>` are
-    the approval.
+  - The review page (`node review/run.mjs serve --live`, link `…/review/<day>#token=…`) is the approval; the
+    engine's `review-queue.html` remains a per-render preview.
 - **Weekly:** read the Monday report and approve promotion spend.
 - **Monthly:** strategy review; any language or facts misses from the audit.
 - **When alerted:** a paused account, a takedown, a copyright claim or an expired login.
@@ -200,6 +223,7 @@ names the variables.
 | **Site hosting** | `OKIRI_SITE_BASE_URL` (the domain). The deploy itself is the Cloudflare Pages or Vercel Git integration, or their CLI token in the hosting account, not in this repo. The `/api/*` worker (`site/endpoints/worker.mjs`) needs a Supabase sink and the newsletter subscriber wired when deployed. | site |
 | App Store links | `OKIRI_APP_STORE_ID`, `OKIRI_APP_STORE_PROVIDER_TOKEN` (campaign links `ct=<lang>-<channel>`) | site `/go/` pages |
 | Ideas scouts | `OKIRI_NEWS_SEARCH_URL` + `OKIRI_NEWS_SEARCH_TOKEN`; `OKIRI_DISCOVER_URL` + `OKIRI_DISCOVER_TOKEN`; `OKIRI_IDEAS_PICKS_TOKEN` (board picks endpoint) | ideas |
+| Review page | `OKIRI_REVIEW_TOKEN` (bearer for POST /approvals and preview media) | `review/server.mjs` |
 | Rehearsal only | `OKIRI_EXAMPLES_DIR`, `OKIRI_RENDER_WORKROOT` (not secrets) | `pipeline/daily.mjs` |
 
 Network hosts a live environment needs:
@@ -215,6 +239,7 @@ Network hosts a live environment needs:
 1. **Domain.** Buy it (plan: `okiri.app`). Then:
    - set `OKIRI_SITE_BASE_URL`;
    - set up hosting (Cloudflare Pages or Vercel);
+   - (also decide where the review endpoint runs: `review/server.mjs`, like the picks endpoint)
    - verify the site in Google Search Console.
 
    Until then the site builds in preview only, and pins have no real link.
@@ -239,12 +264,14 @@ Network hosts a live environment needs:
    - Whether trial-Reel winners are re-posted, which is the current default, or graduated by Instagram
      (`SHARE_TO_FOLLOWERS_IF_LIKED`).
 5. **Still to build (not owner tasks, listed so nothing is assumed):**
-   - the review page that turns approvals into publish requests, with captions inside the checked item;
+   - ~~the review page that turns approvals into publish requests~~ built 9 December (`marketing/review/`);
    - the Listener digest;
    - the Shorts cutter;
    - a Supabase adapter for the state store;
    - the funnel tables the weekly report reads (`analytics/funnel/<week>`).
-6. **Content gaps found by the gates (French):**
+6. **Long-form pilots (9 December):** both need the two live language reviewers; the Haitian Revolution episode also
+   needs a native Haitian Creole reviewer (the ⚠ in its `REVIEW.md` blocks it) and the owner (sensitive topic).
+7. **Content gaps found by the gates (French):**
    - 02-news: each article fact has one source; two are needed.
    - 03-story: three facts are single-source, and the spoken line "Se casser la jambe." is missing from `REVIEW.md`.
    - 05-song: the open ⚠ on lyric line 2 in `REVIEW.md`.

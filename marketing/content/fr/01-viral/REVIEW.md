@@ -35,3 +35,13 @@ The script, the voice take and the teaching moment are unchanged. The on-screen 
 | Chalk swap « tu es » → « t'es », « tu as » → « t'as » | narration line 3–4 |
 | Card « No **ne** »; row « tu n'as pas » → « t'as pas » | the v1 card note, already reviewed |
 | Card « Non mais allô, quoi ! » | the v1 chip, already reviewed |
+
+## Variant copy (variants.json, 2026-12-09)
+The copy sidecar adds trial-Reel hooks, an end-card question and the post caption. All English on screen; every French span is copied from a line reviewed above (checked by `variants/cli.py copy-check`). No spoken lines, so no new voice take. Each variant built from it is checked by both language reviewers again.
+
+| Where | Line | Verdict |
+|---|---|---|
+| hooks.question | Why does France **still** quote this line? | ✅ The script says France still quotes it (voice 0). Question form, no new French. |
+| hooks.bold_claim | This 2013 TV line became a French **catchphrase** | ✅ « Non mais allô, quoi » is a well-known catchphrase (voice 5 says it became the French way of saying "are you serious?"). No new French. |
+| ending_question | How would you say « tu es » out loud? | ✅ « tu es » is copied from voice 2; the answer (« t'es ») is in voice 3. |
+| caption | « Non mais allô, quoi » and the squashed « t'es » / In class you learn « tu es », « tu as ». Out loud they get squashed: « t'es », « t'as ». The line France has quoted since 2013. / #learnfrench #frenchlanguage #frenchlesson #spokenfrench | ✅ Every French span is copied from voice 1–3; "since 2013" matches the hook and voice 0. |

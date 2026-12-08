@@ -24,3 +24,13 @@ The script, the voice take and the teaching moment are unchanged. The on-screen 
 | Chalk swap « Nous allons au cinéma. » → « On va au ciné. » | the v1 card rows, already reviewed |
 | Kinetic « il / elle », « on va », « on mange », « on y va ? » | narration line 5 |
 | Card « **On** se voit demain ? » | the v1 « Try it » card, already reviewed |
+
+## Variant copy (variants.json, 2026-12-09)
+The copy sidecar adds trial-Reel hooks, an end-card question and the post caption. All English on screen; every French span is copied from a line reviewed above (checked by `variants/cli.py copy-check`). No spoken lines, so no new voice take. Each variant built from it is checked by both language reviewers again.
+
+| Where | Line | Verdict |
+|---|---|---|
+| hooks.question | Do French people **really** say « nous allons »? | ✅ « nous allons » is copied from voice 0. The video answers it with the hedge "in a normal conversation". |
+| hooks.bold_claim | In everyday French, « on » does the job of **we** | ✅ Hedged ("everyday"), matching voice 3. « on » from voice 3. |
+| ending_question | Say « Nous allons au cinéma. » the everyday way | ✅ « Nous allons au cinéma. » is voice 0 verbatim; the answer « On va au ciné. » is voice 2. |
+| caption | « Nous allons » → « On va » / Totally correct in class: « Nous allons au cinéma. » In a normal conversation: « On va au ciné. » / #learnfrench #frenchlanguage #frenchlesson #spokenfrench | ✅ Both French lines are voice 0 and voice 2 verbatim; "totally correct" is voice 1. |

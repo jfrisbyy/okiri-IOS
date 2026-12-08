@@ -34,7 +34,10 @@ import { fileURLToPath } from "node:url";
 
 import { installOfflineGuard, offlineEnv, secretEnvNames, startTrapProxy } from "./offline.mjs";
 import { loadExamples, matchOrder, refinish } from "./produce.mjs";
-import { carouselRequest, pinRequest, variantRequests, videoRequests } from "./requests.mjs";
+import { pinRequest } from "./requests.mjs";
+import { buildBatch, entryFrom, writeBatch } from "../review/batch.mjs";
+import { writeReviewPage } from "../review/page.mjs";
+import { applyApprovals, requestsFromDecisions, summarize as summarizeReview } from "../review/approvals.mjs";
 
 import * as ideas from "../ideas/pipeline.mjs";
 import { writeBoardFiles } from "../ideas/board.mjs";
@@ -120,6 +123,32 @@ export function reviewedCaption(scriptFile) {
   return hook ? hook.text.replace(/\*\*/g, "").trim() : null;
 }
 
+/**
+ * The post caption for a produced item: the copy sidecar's reviewed caption
+ * (content/<lang>/<nn-type>/variants.json, checked by variants/cli.py copy-check), else the hook
+ * line on screen. It is written into the check item so both language reviewers see it.
+ */
+export function itemCaption(scriptFile) {
+  const side = path.join(path.dirname(scriptFile), "variants.json");
+  if (fs.existsSync(side)) {
+    const c = readJson(side).caption;
+    if (c && (c.title || c.text)) return c;
+  }
+  const t = reviewedCaption(scriptFile);
+  return t ? { title: t, text: t } : null;
+}
+
+/** A check-item descriptor (contracts/check-item.schema.json) with the caption inside. */
+function writeItem(file, fields) {
+  writeJson(file, Object.fromEntries(Object.entries(fields).filter(([, v]) => v != null)));
+  return file;
+}
+
+/** The music bed a rendered example used (from its spec), or null. */
+function specMusic(workdir) {
+  try { return readJson(path.join(workdir, "spec.json")).music?.bed ?? null; } catch { return null; }
+}
+
 function brief(rep) {
   return { id: rep.id, type: rep.type, status: rep.status, publishable: rep.publishable, owner_review_required: !!rep.owner_review_required, promotable: !!rep.promotable, mode: rep.mode, reasons: (rep.reasons ?? []).slice(0, 4) };
 }
@@ -139,7 +168,10 @@ export async function runDay(opts = {}) {
   const log = opts.log ?? ((m) => console.error(m));
   const summary = { day: D, mode: "dry-run", out: outDir, stages: {}, errors: [], network: {} };
 
-  // ---- offline guard + environment
+  // ---- offline guard + environment. The examples and workroot env vars end in _env in config, so the
+  // secret scrubber would remove them: read them first.
+  const examplesDir = opts.examples ?? process.env[cfg.examples_dir_env] ?? null;
+  const workroot = opts.workroot ?? process.env[cfg.render_workroot_env] ?? null;
   const guard = installOfflineGuard();
   const trap = await startTrapProxy();
   const langs0 = assembleLanguages({ marketingDir, cfg, outDir, codes: opts.langs ?? null });
@@ -166,8 +198,6 @@ export async function runDay(opts = {}) {
   };
 
   try {
-    const examplesDir = opts.examples ?? process.env[cfg.examples_dir_env] ?? null;
-    const workroot = opts.workroot ?? process.env[cfg.render_workroot_env] ?? null;
     const langCodes = Object.keys(loadPublishLanguages(langs0.dir));
     summary.languages = langCodes;
     summary.fixture_languages = langs0.fixtureCodes;
@@ -250,7 +280,13 @@ export async function runDay(opts = {}) {
         if (it.video && !fast) extra.push("--video", it.video);
         if (it.example.workdir) extra.push("--workdir", it.example.workdir, "--spec", path.join(it.example.workdir, "spec.json"));
         if (!fullCheck) extra.push("--pre-render");
-        it.report = runCheck(it.example.script, { outFile: path.join(dir, `${it.example.id}.json`), extra });
+        const s = readJson(it.example.script);
+        it.caption = itemCaption(it.example.script);
+        it.itemFile = writeItem(path.join(outDir, "items", `${it.example.id}.item.json`), {
+          id: it.example.id, lang: it.lang, type: s.type, format: "video", group: s.group ?? s.id, idea_id: it.idea.idea_id,
+          script: it.example.script, review: path.join(path.dirname(it.example.script), "REVIEW.md"), caption: it.caption,
+        });
+        it.report = runCheck(it.itemFile, { outFile: path.join(dir, `${it.example.id}.json`), extra });
         it.pre_render = !fullCheck;
         reports.push(it.report);
       }
@@ -313,7 +349,11 @@ export async function runDay(opts = {}) {
             const rr = spawnSync("node", ["variants/carousel/render.mjs", deckFile, sdir, it.example.workdir], { cwd: marketingDir, encoding: "utf8", env: process.env, maxBuffer: 16 << 20 });
             if (rr.status === 0) { slides = readJson(path.join(sdir, "slides.json")).slides; res.rendered++; } else res.skipped.push(`${deck.id}: render failed: ${(rr.stderr || "").trim().split("\n").pop()}`);
           }
-          const rep = runCheck(deckFile, { outFile: path.join(outDir, "checks", `${deck.id}.json`), extra: slides.length ? ["--slides", ...slides] : ["--pre-render"] });
+          const deckItem = writeItem(path.join(outDir, "items", `${deck.id}.item.json`), {
+            id: deck.id, lang: it.lang, type: "carousel", format: "carousel", group: deck.group ?? it.example.id, parent: it.example.id,
+            deck: deckFile, caption: it.caption ? { ...it.caption, alt: it.caption.alt ?? it.caption.title } : null,
+          });
+          const rep = runCheck(deckItem, { outFile: path.join(outDir, "checks", `${deck.id}.json`), extra: slides.length ? ["--slides", ...slides] : ["--pre-render"] });
           reports.push(rep);
           decks.push({ parent: it, platform, deck, deckFile, slides, report: rep });
         }
@@ -327,29 +367,40 @@ export async function runDay(opts = {}) {
     const pctx = makePublishContext({ mode: "dry-run", store: new FileStore(stateDir), langs: loadPublishLanguages(langs0.dir), now: () => clock, env, outDir: path.join(outDir, "publish"), log: () => {} });
     pctx.reportsDir = path.join(outDir, "analytics", "reports");
     const allRequests = [];
+    let reviewInfo = null;
     await stage("schedule", async () => {
       const profiles = await ensureProfiles(pctx);
       const reqs = [];
       const noCaption = [];
       const now = clock;
+      // The owner's review page (marketing/review): every produced item with its preview, caption and
+      // check results; a simulated owner approves everything approvable; approvals -> requests.
+      const rcfg = allCfg.review;
+      const entries = [];
       for (const it of produced) {
-        if (it.report.status !== "pass" || !it.video || (it.pre_render && !fast)) continue;
-        const title = reviewedCaption(it.example.script);
-        if (!title) { noCaption.push(it.example.id); continue; }
-        reqs.push(...videoRequests(it.report, { video: it.video, title, duration: it.duration, channels: cfg.channels.video, day: D, now, idea: it.idea }));
+        if (!it.video || (it.pre_render && !fast)) { if (it.report.status === "pass") noCaption.push(`${it.example.id}: not rendered/checked on the render`); continue; }
+        entries.push(entryFrom({ report: it.report, kind: "video", platforms: cfg.channels.video, media: { video: it.video }, duration: it.duration, idea: { ...it.idea, expires_at: it.idea.card?.expires_at ?? null }, musicBed: it.example.workdir ? specMusic(it.example.workdir) : null, standIn: it.stand_in, now }));
       }
       for (const v of variantItems) {
-        if (v.report.status !== "pass" || !v.parent.video) continue;
-        const vtitle = reviewedCaption(path.join(outDir, "variants-work", v.variant.id, "script.json")) ?? reviewedCaption(v.parent.example.script);
-        if (!vtitle) { noCaption.push(v.variant.id); continue; }
-        reqs.push(...variantRequests(v.report, { video: v.parent.video, title: vtitle, duration: v.parent.duration, day: D, now, idea: v.parent.idea, variant: v.variant }));
+        if (!v.parent.video) continue;
+        entries.push(entryFrom({ report: v.report, kind: "variant", platforms: rcfg.platforms.variant, media: { video: v.parent.video }, duration: v.parent.duration, idea: { ...v.parent.idea, expires_at: v.parent.idea.card?.expires_at ?? null }, variant: v.variant, standIn: true, now }));
       }
       for (const d of decks) {
-        if (d.report.status !== "pass" || !d.slides.length) continue;
-        const ctitle = reviewedCaption(d.parent.example.script);
-        if (!ctitle) { noCaption.push(d.deck.id); continue; }
-        reqs.push(carouselRequest(d.report, { platform: d.platform, photos: d.slides, title: ctitle, alt: ctitle, day: D, now, idea: d.parent.idea }));
+        if (!d.slides.length) continue;
+        entries.push(entryFrom({ report: d.report, kind: "carousel", platforms: [d.platform], media: { photos: d.slides }, idea: d.parent.idea, now }));
       }
+      const accounts = Object.fromEntries(Object.entries(pctx.langs).map(([k, l]) => [k, { handle: l.handle ?? null, name: l.name ?? k }]));
+      const batch = buildBatch({ day: D, mode: "dry-run", entries, accounts, now });
+      const reviewDir = path.join(outDir, "review");
+      writeBatch(reviewDir, batch);
+      const page = writeReviewPage(reviewDir, batch, { endpoint: "" });
+      const approvals = { schema: "okiri.approvals/1", batch_id: D, client: "dry-run simulated owner", decisions: entries.filter((e) => e.approvable).map((e) => ({ id: e.id, action: "approve", at: new Date(now).toISOString() })) };
+      const reviewStore = new FileStore(path.join(stateDir, "review-state"));
+      const applied = await applyApprovals(reviewStore, batch, approvals, { now });
+      const fromReview = requestsFromDecisions(batch, applied.decisions, { now });
+      reqs.push(...fromReview.requests);
+      for (const e of entries.filter((x) => !x.approvable && x.report.status === "pass")) noCaption.push(`${e.id}: ${e.not_approvable_because.join("; ")}`);
+      reviewInfo = { page: path.relative(outDir, page), ...summarizeReview(batch, applied.decisions), skipped: fromReview.skipped };
       for (const r of reqs) {
         const v = validateAgainst("publish-request.schema.json", r);
         if (v.length) throw new Error(`request ${r.id} breaks contracts/publish-request.schema.json: ${v.slice(0, 3).join("; ")}`);
@@ -359,7 +410,7 @@ export async function runDay(opts = {}) {
       const r = await publishDay(pctx, D);
       return {
         profiles: profiles.map((p) => `${p.lang}: ${p.username}${p.error ? ` (${p.error})` : ""}`),
-        requests: reqs.length, no_reviewed_caption: noCaption, queued: q.added.length, rejected: q.rejected,
+        review: reviewInfo, requests: reqs.length, not_approvable: noCaption, queued: q.added.length, rejected: q.rejected,
         scheduled: r.scheduled.length, by_account: count(r.scheduled, (s) => s.account),
         held: r.held.map((h) => `${h.id}: ${h.reason}`), blocked: r.blocked.map((b) => `${b.id}: ${b.reason}`),
         deferred: r.deferred.map((x) => `${x.id}: ${x.reason}`), errors: r.errors,

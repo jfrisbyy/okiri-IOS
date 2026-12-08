@@ -1,0 +1,27 @@
+{
+ "_doc": "Copy sidecar (variants/prompts/variant_copy.md): the few new lines trial-Reel variants need, plus the post caption. English on screen; any French is copied exactly from the reviewed lines of script.json. Reviewed in REVIEW.md, section 'Variant copy', and by both language reviewers with every variant item (hook, end card, post caption).",
+ "hooks": {
+  "question": {
+   "text": "Why are Notre-Dame's new windows **controversial**?",
+   "voice": null
+  },
+  "bold_claim": {
+   "text": "Notre-Dame just unveiled **six** new stained-glass windows",
+   "voice": null
+  }
+ },
+ "ending_question": {
+  "text": "« Un vitrail »… and two of them? Write the plural",
+  "voice": null
+ },
+ "caption": {
+  "title": "Notre-Dame : six nouveaux vitraux",
+  "text": "The news in easy French: « un vitrail », « des vitraux ». Source: franceinfo, 07/12/2026.",
+  "hashtags": [
+   "#learnfrench",
+   "#frenchlanguage",
+   "#frenchlesson",
+   "#frenchnews"
+  ]
+ }
+}

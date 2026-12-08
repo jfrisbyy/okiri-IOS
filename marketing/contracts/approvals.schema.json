@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/approvals.schema.json",
+  "title": "Review approvals",
+  "description": "What the review page sends (POST /approvals on the review endpoint) or exports as a file for `node review/run.mjs import-approvals`. The last decision per entry wins; sending the same payload twice is harmless. Approvals of entries that are not approvable are ignored with a reason.",
+  "type": "object",
+  "required": ["schema", "batch_id", "decisions"],
+  "properties": {
+    "schema": { "const": "okiri.approvals/1" },
+    "batch_id": { "type": "string" },
+    "sent_at": { "type": "string" },
+    "client": { "type": "string" },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "action"],
+        "properties": {
+          "id": { "type": "string", "description": "review-batch entry id" },
+          "action": { "enum": ["approve", "reject"] },
+          "note": { "type": "string" },
+          "at": { "type": "string" }
+        }
+      }
+    }
+  }
+}

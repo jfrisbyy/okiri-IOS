@@ -126,6 +126,8 @@ def item_descriptor(variant, out_workdir, video=None):
          "script": os.path.join(out_workdir, "script.json"), "workdir": out_workdir}
     if variant.get("review"):
         d["review"] = variant["review"]
+    if variant.get("caption"):  # the copy sidecar's reviewed post caption, checked with the variant
+        d["caption"] = variant["caption"]
     if video:
         d["video"] = video
     return d

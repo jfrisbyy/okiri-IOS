@@ -33,5 +33,8 @@ OKIRI_EXAMPLES_DIR=<scratch>/social-examples OKIRI_RENDER_WORKROOT=<scratch>/ren
 ## Rules
 - Never pass `--live` to `daily.mjs` (it refuses). Live steps run one by one, per the runbook.
 - Do not loosen a gate to make the rehearsal pass. A failing item in the summary is information: report it.
-- Captions only from reviewed text: the dry run uses the hook line on screen. Real captions go into the check item
-  (`caption`) so both reviewers see them.
+- Captions only from reviewed text: the copy sidecar's caption (`content/<lang>/<nn-type>/variants.json`, listed in
+  `REVIEW.md` → "Variant copy", checked by `variants/cli.py copy-check`), else the hook line on screen. It is written
+  into the check item (`caption`) so both reviewers see it, and the review page refuses a caption changed later.
+- Approvals go through the review page code (`marketing/review/`): batch → page → approvals → `requestsFromDecisions`
+  → `pipeline/requests.mjs`. The rehearsal writes `review/review-<day>.html` and simulates the owner's approvals.

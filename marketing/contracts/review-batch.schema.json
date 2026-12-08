@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/review-batch.schema.json",
+  "title": "Review batch",
+  "description": "The day's produced items per account, as the owner's review page shows them (marketing/review). Writer: review/batch.mjs (the Studio session, or the dry-run day). Each entry is one checked item (a video, a trial variant, a carousel deck) with its preview media, the caption from its check item, its check results and the platforms it would go to. Readers: review/page.mjs (the page), review/approvals.mjs (approvals -> publish requests through pipeline/requests.mjs).",
+  "type": "object",
+  "required": ["schema", "id", "day", "mode", "accounts"],
+  "properties": {
+    "schema": { "const": "okiri.review-batch/1" },
+    "id": { "type": "string", "description": "YYYY-MM-DD (the posting day)" },
+    "day": { "type": "string" },
+    "mode": { "enum": ["dry-run", "live"], "description": "dry-run batches never produce live requests" },
+    "created_at": { "type": "string" },
+    "accounts": {
+      "type": "object",
+      "description": "lang code -> {handle, name, entries}",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["entries"],
+        "properties": {
+          "handle": { "type": ["string", "null"] },
+          "name": { "type": ["string", "null"] },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "lang", "type", "format", "platforms", "media", "caption", "report", "approvable"],
+              "properties": {
+                "id": { "type": "string", "description": "The check report id (= publish request item_id)" },
+                "kind": { "enum": ["video", "variant", "carousel"] },
+                "lang": { "type": "string" },
+                "type": { "type": "string" },
+                "format": { "enum": ["video", "carousel"] },
+                "title": { "type": ["string", "null"] },
+                "group": { "type": ["string", "null"] },
+                "item": { "type": ["string", "null"], "description": "The checked item file (its caption is what posts)" },
+                "caption_sha": { "type": ["string", "null"], "description": "sha256 of the caption as it was checked; a changed caption cannot be approved" },
+                "platforms": { "type": "array", "items": { "type": "string" } },
+                "media": { "type": "object", "properties": { "video": { "type": "string" }, "photos": { "type": "array", "items": { "type": "string" } } } },
+                "duration_s": { "type": ["number", "null"] },
+                "caption": { "type": ["object", "null"] },
+                "report": { "type": "object", "description": "check report: status, publishable, owner_review_required, promotable, rights_tier, mode, reasons, gates [{gate, status, reasons}]" },
+                "approvable": { "type": "boolean" },
+                "not_approvable_because": { "type": "array", "items": { "type": "string" } },
+                "idea": { "type": ["object", "null"], "description": "{idea_id, rank, lane, expires_at}" },
+                "variant": { "type": ["object", "null"], "description": "{id, label, dims, caption_credits}" },
+                "music_bed": { "type": ["string", "null"] },
+                "stand_in": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

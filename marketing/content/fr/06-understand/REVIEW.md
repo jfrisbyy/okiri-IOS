@@ -35,3 +35,13 @@ The script, the voice take and the teaching moment are unchanged. The on-screen 
 |---|---|
 | Prompt with « poser un lapin » handwritten and circled | the v1 prompt, already reviewed |
 | Answer card with sparkles | the v1 answer card, unchanged |
+
+## Variant copy (variants.json, 2026-12-09)
+The copy sidecar adds trial-Reel hooks, an end-card question and the post caption. All English on screen; every French span is copied from a line reviewed above (checked by `variants/cli.py copy-check`). No spoken lines, so no new voice take. Each variant built from it is checked by both language reviewers again.
+
+| Where | Line | Verdict |
+|---|---|---|
+| hooks.question | « Poser un lapin »: to put down a **rabbit**? | ✅ Voice 1 verbatim, including the literal gloss. |
+| hooks.bold_claim | French has a **rabbit** idiom for being stood up | ✅ Voice 4 and 6: it means to stand someone up. No new French. |
+| ending_question | Has anyone ever **stood you up**? Tell us below | ✅ English only; a comment prompt. Note: card_first is never used for this type (it spoils the answer). |
+| caption | Can you understand this? « Poser un lapin » / Guess first, then watch the answer. From Les Bronzés font du ski (1979). / #learnfrench #frenchlanguage #frenchlesson #frenchidioms | ✅ « Poser un lapin » is voice 1; the film title as credited on the end card. |

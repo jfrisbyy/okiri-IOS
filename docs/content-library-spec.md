@@ -38,7 +38,7 @@ estimated. Licence readings are not legal advice.
 | What runs it? | Idempotent, resumable ingest jobs: Edge Functions for discovery, rights and small fetches; the media worker for archives, EPUB, images and audio. Per-host politeness with Retry-After; a checkpoint row per job. |
 | What does a takedown do? | Withdraws the source item and, through the lineage table, **every derived asset**: cards, TTS, level versions, renders, feed items, Kids copies, official items. 48-hour target; content hash blocklisted so re-ingest cannot bring it back. |
 | Storefronts? | Availability is computed per storefront from the rights record (Spain life + 80, Mexico life + 100, France war extensions…). An unknown storefront gets the most restrictive answer. |
-| Catalogue today | 13 manifests, metadata only, about 75,000 rows across 30+ launch languages (§3.4 and the catalogue README). |
+| Catalogue today | 13 manifests, metadata only, about 72,000 rows covering 40 of the 44 launch languages (§3.4; exact counts in the catalogue README). |
 | Build | 9 packages, LB-0 to LB-8, about 30–40 engineering days, replacing RD-1/RD-2's storage half and feeding RD, K1 and the feed (§11). |
 
 ---
@@ -218,9 +218,9 @@ only. Counts are rows kept after the filters stated there.
 | `hindawi.jsonl` | 1,745 | ar | The Gothenburg corpus (PD or CC BY 4.0 per colophon) |
 | `wolne_lektury.jsonl` | 7,693 (1,703 with audio) | pl | The API catalogue with author death years (translators not listed: `unknown`) |
 | `kb_adl.jsonl` | 253 | da | KB's Public Domain Mark dataset (metadata CSV only) |
-| `african_storybook.jsonl` | ASB_ROWS | sw zu am af ha so tw ln pcm kea | Back cover read per book; CC BY only (NC and unlabelled refused) |
+| `african_storybook.jsonl` | see the README (the back-cover run was still going; the survey measured 1,587 CC BY in these languages) | sw zu am af ha so tw ln pcm kea | Back cover read per book; CC BY only (NC and unlabelled refused) |
 | `global_storybooks.jsonl` | 326 | ht jam sw so am af fr es pl el zu pcm tw ha | Story page read; CC BY only (121 NC refused) |
-| `kalliope.jsonl` | KALLIOPE_ROWS | da nb sv | Work-level rows of poets who died by 1955 |
+| `kalliope.jsonl` | 1,149 | da nb sv | Work-level rows of poets who died by 1955 |
 
 Not catalogued, with the reason: StoryWeaver (its search endpoint is for counts only and carries no
 per-item licence; wait for the partner export, outreach #4), Let's Read and Bloom (JavaScript
@@ -252,7 +252,7 @@ $0.09 per GB uncached and $0.03 cached; database $0.125 per GB over 8 GB.
 | With 300 LibriVox books | ~75 GB | still inside the included 100 GB |
 | At 200 GB | 200 GB | ≈ $2.10 over the included storage |
 | Database share | ~3 GB | inside the included 8 GB |
-| Egress: a listener streams 20 min of audio a day (~10 MB) | 1,000 daily listeners ≈ 300 GB a month | ≈ $1.50–4.50 a month over the included 250 GB; at 10,000 listeners ≈ $90–270, the point to move audio to R2 |
+| Egress: a listener streams 20 min of audio a day (~10 MB) | 1,000 daily listeners ≈ 300 GB a month | ≈ $1.50–4.50 a month over the included 250 GB; at 10,000 listeners ≈ $80–250, the point to move audio to R2 |
 
 ---
 
@@ -356,6 +356,7 @@ A licence change found by the monthly source re-check (a story turning NC, a pag
 opens a withdrawal automatically. The yearly rule re-run only adds works; it never withdraws.
 
 ---
+
 ## 7. The transformation catalogue
 
 Every surface format is a recipe: input atoms, generation and check steps, cost, and the
@@ -369,7 +370,7 @@ composer kind it maps to. Recipes only read flags; a recipe that needs AI refuse
 |---|---|---|---|---|
 | **Quote card** | 1–3 `line` or a `quote` atom (verbatim); optional "Easier:" line from the paragraph's A1–A2 level version | Quote selection (hook, self-contained, fame) from the chapter analysis; safety and spoiler gates; never re-worded; template render | Selection ≈ $0.0005 a candidate; render ≈ $0 (CPU) | Feed `excerpt`, subtype `quote` (Read §1.1) |
 | **Page card** (passage) | 1–6 `paragraph` atoms; their level versions | Excerpt scoring (Read §4.1); span rewrite per level with the faithfulness and language judges; lex per level | ≈ $0.001 an excerpt for four levels | Feed `excerpt`, subtype `passage` |
-| **Image-with-caption card** | 1 `image` atom + its caption (source text only) + optional 1–2 `line`/`paragraph` atoms | The image's own tier checked (L5); caption verbatim or a level version; crop to 4:5 with a safe-area check; no generated captions | ≈ $0 + storage | Feed `excerpt`, subtype `picture` (new subtype; old clients skip unknown subtypes) |
+| **Image-with-caption card** | 1 `image` atom + its caption (source text only) + optional 1–2 `line`/`paragraph` atoms | The image's own tier checked (L5); caption verbatim or a level version; crop to 4:5 with a safe-area check; no generated captions | ≈ $0 + storage | Feed `excerpt`, subtype `picture` (new subtype; LB-0 adds the rule that clients skip an unknown subtype, as they skip an unknown kind) |
 | **Read-along snippet** (audio snippet) | `paragraph` atoms + an `alignment` over an `audio_span`, or a `tts` derivative | Alignment confidence ≥ threshold; LibriVox preamble dropped; native narrator preferred; else cached TTS of the level version | Alignment ≈ $0 (CPU); TTS ≈ $0.002–0.005 a snippet once, shared | Feed `excerpt`, subtype `readAlong` |
 | **Comic strip** | 2–6 `panel` atoms with bubbles | Bubble text from the source (SVG layers, transcriptions); `bubble_levels` only where `may_rewrite`; panel crops from the page image | ≈ $0.0003 a bubble level set | Feed `comic` (Read §5) |
 | **Rhyme card** | The `line` atoms of a rhyme, proverb, pantun or chengyu; Okiri's own recording as an `audio_span` | Text from a cited PD edition only (L20); a literal gloss line per line (native language, checked generation); two independent target-language reviews | Gloss ≈ $0.0005; recording: owner's budget | Feed `excerpt`, subtype `rhyme` (new subtype); Kids rhyme page |

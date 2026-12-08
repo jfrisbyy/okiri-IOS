@@ -24,6 +24,8 @@ struct OkiriApp: App {
             ContentView()
                 .environment(auth)
                 .environment(store)
+                // Task #41: the voice router reads the active language and plan from this store.
+                .task { VoiceRoutingState.bind(store) }
                 // Warm one YouTube player at launch (the IFrame API loads once), so the
                 // feed's first video is as fast as the rest (docs/unavailable-videos.md).
                 // FE-19: the cached remote config first (store mode decides the player's

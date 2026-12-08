@@ -1951,3 +1951,57 @@ export const REMOTE_CONFIG = {
   /** Seconds one function instance keeps the rows it read (store mode checks in captions and transcript-proxy too). */
   instanceCacheSeconds: 30,
 } as const;
+
+// MARK: - Text-to-speech routing and the shared audio cache (wave 5, task #41; docs/tts-routing.md,
+// docs/costs-and-pricing.md §2.3, pass-3 notes "ElevenLabs is the voice, used carefully"). Mirrors the app's Tuning
+// MARK "Text-to-speech routing". Edit only inside this block. Kept outside CONFIG so this package's hunk never touches
+// another package's lines; the legacy tts-proxy request (no `tier`) still runs CONFIG.proxy.tts unchanged.
+
+export const TTS_ROUTING_CONFIG = {
+  /** The tiers a routed request may name (`tier` in the tts-proxy body). The device picks one (`VoiceRouter`); the
+   *  server checks it may: `shared` = a fixed line voiced once and stored for everyone; `standard` = per-learner text
+   *  on the cheap model, never stored; `premium` = per-learner text on the quality model (premium Kiri, Max only). */
+  tiers: ["shared", "standard", "premium"] as string[],
+  /** Models per tier. The quality model voices what is paid once (shared lines) and premium Kiri; the cheap, fast
+   *  model ($0.04 per 1,000 characters, half the quality model's $0.08) voices per-learner text on demand. */
+  models: {
+    quality: "eleven_multilingual_v2",
+    cheap: "eleven_flash_v2_5",
+    /** For a language neither model above lists (e.g. Lingala, Haitian Creole, Yoruba, and the synthetic "xx"). */
+    wide: "eleven_v3",
+  },
+  /** Languages the cheap model speaks (ElevenLabs Flash v2.5). Elsewhere `standard` uses the quality or wide model. */
+  cheapModelLanguages: [
+    "en", "ja", "zh", "de", "hi", "fr", "ko", "pt", "it", "es", "id", "nl", "tr", "fil", "pl", "sv", "bg", "ro", "ar",
+    "cs", "el", "fi", "hr", "ms", "sk", "da", "ta", "uk", "ru", "hu", "no", "nb", "vi",
+  ] as string[],
+  /** Languages the quality model speaks (ElevenLabs Multilingual v2). Elsewhere the wide model is used. */
+  qualityModelLanguages: [
+    "en", "ja", "zh", "de", "hi", "fr", "ko", "pt", "it", "es", "id", "nl", "tr", "fil", "pl", "sv", "bg", "ro", "ar",
+    "cs", "el", "fi", "hr", "ms", "sk", "da", "ta", "uk", "ru",
+  ] as string[],
+  /** A routed request's language: a base ISO 639 code (the device sends the target language's code). */
+  languagePattern: /^[a-z]{2,3}$/,
+  /** The public Storage bucket that holds shared lines (migration 0033). Objects are read straight from
+   *  `/storage/v1/object/public/<bucket>/<path>` by every app, signed in or not; only this function writes. */
+  bucket: "tts-cache",
+  /** The cache generation: part of every path and of the key. Bump it to re-voice every line (a model or voice
+   *  change); old objects are simply never read again. Mirrors Tuning.ttsSharedCacheVersion. */
+  cacheVersion: "v1",
+  /** Largest object kept, bytes (a 1,000-character line is about 0.1 MB of MP3; the bucket's limit matches). */
+  maxObjectBytes: 2_000_000,
+  /** Cache-Control on a stored line (immutable: the path is its content's hash). */
+  objectCacheControlSeconds: 31_536_000,
+  /** Characters of speech per voice minute (docs/costs-and-pricing.md §2.4), for the premium allowance. */
+  charsPerVoiceMinute: 360,
+  /** Daily character caps per tier for the whole service (counters `tts_chars_<tier>`), inside CONFIG.proxy.tts's
+   *  global cap. 0 switches the tier off (the server's kill switch); each can be replaced by its secret below. */
+  globalDailyChars: { shared: 300_000, standard: 300_000, premium: 60_000 } as Record<string, number>,
+  /** Edge Function secrets that replace a tier's global cap without a redeploy (a whole number; "0" = tier off). */
+  capSecrets: { shared: "TTS_SHARED_DAILY_CHARS", standard: "TTS_STANDARD_DAILY_CHARS", premium: "TTS_PREMIUM_DAILY_CHARS" } as Record<string, string>,
+  /** Plans that may use the standard tier (per-learner cloud voice): every plan but free (the paid layer). */
+  standardNeedsPaidPlan: true,
+  /** Characters a day one account may voice on the standard tier (counter `tts_standard_chars:<user>`; about 4 minutes
+   *  of audio, ≤ $0.06 a day at $0.04 per 1,000). Past it the device uses its own voice. Mirrors Tuning.ttsStandardUserDailyChars. */
+  standardUserDailyChars: 1_500,
+} as const;

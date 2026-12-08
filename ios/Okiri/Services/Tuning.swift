@@ -2785,3 +2785,51 @@ nonisolated extension Tuning {
     /// Load the next uploads page when this close to the end of the last section.
     static let sourcePageMoreThreshold: Int = 4
 }
+
+// MARK: Text-to-speech routing (wave 5, task #41; docs/tts-routing.md, docs/costs-and-pricing.md §2.3; pass 3 notes
+// "ElevenLabs is the voice, used carefully"). Mirrors the backend's TTS_ROUTING_CONFIG; edit only inside this block.
+
+nonisolated extension Tuning {
+    // Tiers (`VoiceTier.wireName`; the tts-proxy `tier` values).
+    static let ttsTierShared: String = "shared"
+    static let ttsTierStandard: String = "standard"
+    static let ttsTierPremium: String = "premium"
+
+    // The shared audio cache: fixed lines voiced once, stored in Supabase Storage, read by every app straight from the
+    // public bucket (signed in or not). The path is `<version>/<lang>/<voice>/<sha256>.mp3` (`SharedLineKey`).
+    /// The public Storage bucket (backend TTS_ROUTING_CONFIG.bucket; migration 0033).
+    static let ttsSharedCacheBucket: String = "tts-cache"
+    /// The cache generation (backend TTS_ROUTING_CONFIG.cacheVersion): bumped there and here to re-voice every line.
+    static let ttsSharedCacheVersion: String = "v1"
+    /// Storage's public object path under the project URL.
+    static let ttsStoragePublicPath: String = "storage/v1/object/public"
+    /// Seconds a read of a stored line may take before the next step (a miss must not hold a tap for long).
+    static let ttsSharedReadTimeout: TimeInterval = 4
+
+    // The router's thresholds (`VoiceRouter`).
+    /// Longest text the cloud voices take, characters (the proxy's CONFIG.proxy.tts.maxTextChars); longer is device-only.
+    static let ttsCloudMaxChars: Int = 1_000
+    /// A word or short phrase: at most this many characters (word taps, pack words, glosses).
+    static let ttsShortTextMaxChars: Int = 24
+    /// The device voice quality good enough for a word or short phrase.
+    static let ttsDeviceQualityForShortText: DeviceVoiceQuality = .enhanced
+    /// The device voice quality good enough for a sentence (only Apple's premium voices sound natural on sentences).
+    static let ttsDeviceQualityForSentences: DeviceVoiceQuality = .premium
+    /// Languages whose basic (compact) Apple voice is still clear on a word or short phrase. Elsewhere a basic voice
+    /// counts as no decent voice, and the line goes to the cloud (or stays silent rather than mispronounced).
+    static let ttsBasicVoiceAcceptableLanguages: Set<String> = ["en", "fr", "es", "de", "it", "pt", "nl"]
+    /// Per-learner characters a day on the cheap cloud voice (backend TTS_ROUTING_CONFIG.standardUserDailyChars). The
+    /// device stops asking for the rest of the UTC day after the server says the allowance is spent.
+    static let ttsStandardUserDailyChars: Int = 1_500
+    /// Characters of speech per voice minute (premium allowance in characters = minutes × this).
+    static let ttsCharsPerVoiceMinute: Double = 360
+
+    // Remote kill switches: `features` names in the remote config (`RemoteConfig.feature`). Each defaults ON; the owner
+    // turns one off by sending it false (e.g. {"features": {"tts_cloud": false}}). The server has its own per-tier caps.
+    /// Every cloud voice (shared-line voicing, the cheap and the premium voice). Stored lines are still read.
+    static let ttsRemoteFeatureCloud: String = "tts_cloud"
+    /// Reading and voicing shared lines.
+    static let ttsRemoteFeatureSharedCache: String = "tts_shared_cache"
+    /// The premium voice (premium Kiri).
+    static let ttsRemoteFeaturePremium: String = "tts_premium"
+}

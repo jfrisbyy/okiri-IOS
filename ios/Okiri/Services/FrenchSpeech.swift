@@ -43,7 +43,8 @@ final class FrenchSpeech {
         stop()
         Self.activatePlaybackSession()
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: language)
+        // Task #41: the best installed voice (premium or enhanced when the learner has downloaded one).
+        utterance.voice = DeviceVoices.best(for: language) ?? AVSpeechSynthesisVoice(language: language)
         utterance.rate = rate
         utterance.pitchMultiplier = 1.0
         synthesizer.speak(utterance)

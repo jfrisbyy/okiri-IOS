@@ -40,6 +40,7 @@ actor ElevenLabsTTS {
 
     private var cache: [String: Data] = [:]
     private var inFlight: [String: Task<NaturalVoiceFetch, Never>] = [:]
+    private var routedInFlight: [String: Task<RoutedVoiceFetch, Never>] = [:]
 
     private let cacheDir: URL = {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
@@ -81,6 +82,98 @@ actor ElevenLabsTTS {
     func audio(for text: String, voice: NaturalVoiceID) async -> Data? {
         if case .audio(let data) = await fetch(text, voice: voice) { return data }
         return nil
+    }
+
+    // MARK: - Routed fetch (wave 5, task #41: VoiceRouter's cloud steps)
+
+    /// The memory and disk key of a routed clip: a shared line by its Storage path (the same for every learner), a
+    /// per-learner clip by tier, language, voice and text.
+    nonisolated static func routedKey(_ text: String, voice: NaturalVoiceID, tier: VoiceTier, language: String) -> String {
+        let normalized = SharedLineKey.normalize(text)
+        if tier == .sharedLine {
+            return "shared|" + SharedLineKey.path(language: language, voice: voice.rawValue, text: normalized)
+        }
+        return "\(tier.rawValue)|\(SharedLineKey.languageCode(language))|\(voice.rawValue)|\(normalized)"
+    }
+
+    /// True when the shared line is already on this phone (memory or disk): free and instant.
+    func hasSharedLine(_ text: String, voice: NaturalVoiceID, language: String) -> Bool {
+        let key = Self.routedKey(text, voice: voice, tier: .sharedLine, language: language)
+        if cache[key] != nil { return true }
+        return FileManager.default.fileExists(atPath: fileURL(for: key).path)
+    }
+
+    /// One cloud step of a route. A shared line is read from the public bucket first (no token, no characters spent)
+    /// and voiced through the proxy only when `voiceShared` allows it; a per-learner tier goes to the proxy. Every clip
+    /// is kept on the phone, so a repeat tap never leaves it.
+    func fetchRouted(_ text: String, voice: NaturalVoiceID, tier: VoiceTier, language: String, voiceShared: Bool) async -> RoutedVoiceFetch {
+        let normalized = SharedLineKey.normalize(text)
+        guard tier != .device, !normalized.isEmpty else { return .unavailable(.serviceError) }
+        let lang = SharedLineKey.languageCode(language)
+        let key = Self.routedKey(normalized, voice: voice, tier: tier, language: lang)
+        if let cached = cache[key] { return .audio(cached) }
+        if let disk = readDisk(key) {
+            cache[key] = disk
+            return .audio(disk)
+        }
+        if let existing = routedInFlight[key] { return await existing.value }
+        let task = Task<RoutedVoiceFetch, Never> {
+            if tier == .sharedLine {
+                let path = SharedLineKey.path(language: lang, voice: voice.rawValue, text: normalized)
+                if let stored = await Self.readStored(path: path) { return .audio(stored) }
+                guard voiceShared else { return .unavailable(ProxyClient.isAvailable ? .serviceError : .noKey) }
+            }
+            return await Self.voice(normalized, voice: voice, tier: tier, language: lang)
+        }
+        routedInFlight[key] = task
+        let result = await task.value
+        routedInFlight[key] = nil
+        if case .audio(let data) = result {
+            cache[key] = data
+            writeDisk(key, data)
+        }
+        return result
+    }
+
+    /// A stored shared line from the public bucket, or nil (a miss, offline, or no project).
+    private static func readStored(path: String) async -> Data? {
+        guard ProxyClient.isAvailable,
+              let url = SharedLineKey.publicURL(projectURL: Config.EXPO_PUBLIC_SUPABASE_URL, path: path) else { return nil }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = Tuning.ttsSharedReadTimeout
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              let http = response as? HTTPURLResponse, http.statusCode == 200, !data.isEmpty else { return nil }
+        let type = http.value(forHTTPHeaderField: "Content-Type")?.lowercased() ?? ""
+        return type.hasPrefix("audio/") || type.isEmpty ? data : nil
+    }
+
+    /// The proxy voices a routed request (`tier`): a shared line is stored for everyone on the way.
+    private static func voice(_ text: String, voice: NaturalVoiceID, tier: VoiceTier, language: String) async -> RoutedVoiceFetch {
+        guard let wire = tier.wireName else { return .unavailable(.serviceError) }
+        let payload: [String: Any] = [
+            "text": text,
+            "voice_id": voice.rawValue,
+            "lang": language,
+            "tier": wire,
+            "voice_settings": [
+                "stability": Tuning.naturalVoiceStability,
+                "similarity_boost": Tuning.naturalVoiceSimilarityBoost,
+                "style": Tuning.naturalVoiceStyle,
+                "use_speaker_boost": true,
+            ],
+        ]
+        guard let request = await ProxyClient.post(Tuning.proxyTTSFunction, json: payload, accept: "audio/mpeg",
+                                                   timeout: Tuning.ttsFetchTimeout) else { return .unavailable(.noKey) }
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard let http = response as? HTTPURLResponse else { return .unavailable(.serviceError) }
+            if RoutedVoiceFetch.isRefusal(statusCode: http.statusCode, body: data) { return .refused }
+            if let failure = MediaServiceFailure.classify(statusCode: http.statusCode) { return .unavailable(failure) }
+            guard !data.isEmpty else { return .unavailable(.serviceError) }
+            return .audio(data)
+        } catch {
+            return .unavailable(MediaServiceFailure.classify(error))
+        }
     }
 
     // MARK: - Disk cache
@@ -209,7 +302,11 @@ final class NaturalVoice: NSObject {
     ///   - rate: playback speed (1.0 normal, `Tuning.slowVoiceRate` for a slow replay).
     ///   - fallbackLanguage: BCP-47 language for the system-voice fallback.
     ///   - owner: identifies the control that started this utterance.
-    func speak(_ text: String, voice: NaturalVoiceID = .female, rate: Float = 1.0, fallbackLanguage: String = "fr-FR", owner: UUID? = nil) {
+    ///   - surface: where the line is spoken from; the voice router (`VoiceRouter`, task #41) picks the voice by it.
+    ///     The default (`.personal`) never stores the text.
+    /// The language is `fallbackLanguage` when given, else the active target language's speech locale.
+    func speak(_ text: String, voice: NaturalVoiceID = .female, rate: Float = 1.0, fallbackLanguage: String? = nil,
+               surface: VoiceSurface = .personal, owner: UUID? = nil) {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
         // A tap on a speaker mid-recording would end the capture (talkmedia-10-8).
         guard !clean.isEmpty, !isCapturing else { return }
@@ -219,31 +316,67 @@ final class NaturalVoice: NSObject {
         let current = token
         let key = "\(voice.rawValue)|\(clean)"
         loadingKey = key
+        // Task #41: route by cost. The phone's own voice when it is good enough; a stored shared line for fixed content;
+        // the cheap cloud voice for a per-learner sentence; the premium voice only for premium Kiri.
+        let context = VoiceRoutingState.current
+        let locale = fallbackLanguage ?? context.ttsLocale ?? context.languageCode
+        let language = SharedLineKey.languageCode(locale)
+        let now = Date()
+        let request = VoiceRouteRequest(surface: surface, languageCode: language, textLength: clean.count,
+                                        device: DeviceVoices.quality(for: locale), access: context.access,
+                                        switches: VoiceSwitches(RemoteConfigState.current),
+                                        standardExhausted: allowance.isSpent(.cloudStandard, now: now),
+                                        premiumExhausted: allowance.isSpent(.cloudPremium, now: now))
         Task {
-            let fetched = await Deadline.run(seconds: Tuning.ttsFetchTimeout) {
-                await ElevenLabsTTS.shared.fetch(clean, voice: voice)
+            var routed = request
+            if surface.isFixedContent {
+                routed.sharedLineOnDevice = await ElevenLabsTTS.shared.hasSharedLine(clean, voice: voice, language: language)
+            }
+            let route = VoiceRouter.route(routed)
+            var reason: SystemVoiceReason = context.access.signedIn ? .serviceError : .noKey
+            for step in route.steps where step != .device {
+                guard current == token else { return }
+                let wait = step == .sharedLine && !route.voicesSharedLine ? Tuning.ttsSharedReadTimeout : Tuning.ttsFetchTimeout
+                let fetched = await Deadline.run(seconds: wait) {
+                    await ElevenLabsTTS.shared.fetchRouted(clean, voice: voice, tier: step, language: language,
+                                                           voiceShared: route.voicesSharedLine)
+                }
+                guard current == token else { return }
+                switch fetched {
+                case .audio(let data)?:
+                    loadingKey = nil
+                    if play(data, rate: rate) {
+                        source = .natural
+                        isSpeaking = true
+                        watchPlayback(for: current)
+                        return
+                    }
+                    reason = .serviceError
+                case .refused?:
+                    allowance.markSpent(step, now: Date())
+                case .unavailable(let failure)?:
+                    reason = SystemVoiceReason(failure)
+                case nil:
+                    reason = .serviceError
+                }
             }
             guard current == token else { return }
             loadingKey = nil
-            switch fetched {
-            case .audio(let data)?:
-                if play(data, rate: rate) {
-                    source = .natural
-                    isSpeaking = true
-                    watchPlayback(for: current)
-                    return
-                }
-                source = .system(.serviceError)
-            case .unavailable(let failure)?:
-                source = .system(SystemVoiceReason(failure))
-            case nil:
-                source = .system(.serviceError)
+            source = .system(reason)
+            // No voice for this language on the phone and no cloud voice: stay silent rather than read it in another
+            // language's voice.
+            guard route.steps.contains(.device) else {
+                owner = nil
+                return
             }
-            FrenchSpeech.shared.speakAny(clean, language: fallbackLanguage, rate: synthRate(for: rate))
+            FrenchSpeech.shared.speakAny(clean, language: locale, rate: synthRate(for: rate))
             isSpeaking = true
             watchPlayback(for: current)
         }
     }
+
+    /// The tiers the server said are spent today (task #41): not asked again until the UTC day turns.
+    @ObservationIgnored private var allowance = VoiceAllowanceMemory()
 
     /// Polls until the utterance `watched` started has stopped making sound, then
     /// clears `isSpeaking`. A newer utterance (or `stop()`) bumps the token and

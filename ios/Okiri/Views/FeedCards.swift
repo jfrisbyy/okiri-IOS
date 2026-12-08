@@ -335,6 +335,25 @@ private struct FeedPlayerDriver: ViewModifier {
     }
 }
 
+// MARK: - Poster fade
+
+/// The instant poster (docs/unavailable-videos.md): a card's web view stays invisible
+/// over its thumbnail until the video's first real frame, then cross-fades in; a video
+/// the player refused never shows (YouTube's error page is never on screen).
+private struct FeedPosterFade: ViewModifier {
+    let controller: YouTubePlayerController
+
+    private var visible: Bool {
+        FeedPlayerPolicy.showsVideo(hasFrame: controller.hasFrame, failed: controller.failure != nil)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(visible ? 1 : 0)
+            .animation(.easeOut(duration: Tuning.feedPosterFadeSeconds), value: visible)
+    }
+}
+
 // MARK: - Remote image
 
 /// A remote image filling its frame, with a gradient while it loads or when
@@ -394,7 +413,7 @@ struct FeedShortCard: View {
             if let controller {
                 YouTubeEmbedView(controller: controller)
                     .allowsHitTesting(false)
-                    .opacity(controller.isReady ? 1 : 0)
+                    .modifier(FeedPosterFade(controller: controller))
                     .modifier(FeedPlayerDriver(controller: controller, window: item.playWindow, shouldPlay: shouldPlay,
                                                onPlaybackChange: onPlaybackChange, onTimeSample: onTimeSample))
                     .accessibilityElement()
@@ -402,12 +421,17 @@ struct FeedShortCard: View {
             }
             if preparation == .unavailable {
                 FeedUnavailableNotice()
-            } else if controller?.isReady != true {
+            } else if spinner {
                 ProgressView().tint(.white).controlSize(.large)
             }
         }
         .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
         .accessibilityAction(named: Text("Pause or play"), onSingleTap)
+    }
+
+    private var spinner: Bool {
+        FeedPlayerPolicy.showsSpinner(shouldPlay: shouldPlay, hasFrame: controller?.hasFrame ?? false,
+                                      failed: controller?.failure != nil)
     }
 }
 
@@ -452,7 +476,7 @@ struct FeedClipCard: View {
             if let controller, let window = item.playWindow {
                 YouTubeEmbedView(controller: controller)
                     .allowsHitTesting(false)
-                    .opacity(controller.isReady ? 1 : 0)
+                    .modifier(FeedPosterFade(controller: controller))
                     .modifier(FeedPlayerDriver(controller: controller, window: window, shouldPlay: shouldPlay,
                                                onPlaybackChange: onPlaybackChange, onTimeSample: onTimeSample))
                     .accessibilityElement()
@@ -460,7 +484,7 @@ struct FeedClipCard: View {
             }
             if preparation == .unavailable {
                 FeedUnavailableNotice()
-            } else if controller?.isReady != true {
+            } else if spinner {
                 ProgressView().tint(.white).controlSize(.large)
             }
         }
@@ -474,6 +498,11 @@ struct FeedClipCard: View {
         .clipShape(RoundedRectangle(cornerRadius: Layout.embedRadius, style: .continuous))
         .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
         .accessibilityAction(named: Text("Pause or play"), onSingleTap)
+    }
+
+    private var spinner: Bool {
+        FeedPlayerPolicy.showsSpinner(shouldPlay: shouldPlay, hasFrame: controller?.hasFrame ?? false,
+                                      failed: controller?.failure != nil)
     }
 
     @ViewBuilder

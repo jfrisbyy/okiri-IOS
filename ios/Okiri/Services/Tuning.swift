@@ -1071,6 +1071,30 @@ nonisolated extension Tuning {
     static let feedWatchMaxStepSeconds: Double = 2
     /// Seconds before the player's own end a Short or clip loops back, so it never stops on the end screen.
     static let feedLoopEndMarginSeconds: Double = 0.4
+
+    // MARK: Instant scrolling and unavailable videos (docs/unavailable-videos.md)
+    /// Reusable YouTube players the feed keeps (the card on screen, the next, the previous):
+    /// each loads the IFrame API once and switches videos by id. More costs memory (~40 MB each).
+    static let feedPlayerPoolSize: Int = 3
+    /// Video cards ahead of the one on screen that get a player when the pool has room (the
+    /// first is primed, the rest cued).
+    static let feedPlayerPreloadAhead: Int = 2
+    /// Prime the next card: load it muted and pause on its first frame, so a swipe only calls
+    /// play, and an unavailable video reports its error before the learner reaches it.
+    static let feedPlayerPrimesNext: Bool = true
+    /// Seconds the poster (the card's thumbnail) takes to cross-fade into the playing video.
+    static let feedPosterFadeSeconds: Double = 0.18
+    /// Longest swipe-to-first-frame wait reported (longer: paused or backgrounded, not a load).
+    static let feedFirstFrameMaxMilliseconds: Int = 30_000
+    /// Most video ids the device remembers as unplayable (never shown again, sent as exclusions).
+    static let feedUnplayableCap: Int = 500
+    /// Page origin of the YouTube player host page and the embed's `origin` (the referrer
+    /// YouTube sees). Today's direct embed already used this origin.
+    static let youTubeEmbedOrigin: String = "https://www.youtube.com"
+    /// Seconds the IFrame API may take to come up before a player falls back to the direct embed.
+    static let youTubeApiReadyTimeoutSeconds: Double = 8
+    /// Seconds a direct-embed (fallback) player may take to find its video before it counts as failed.
+    static let youTubeDirectLoadTimeoutSeconds: Double = 15
 }
 
 nonisolated extension Tuning {

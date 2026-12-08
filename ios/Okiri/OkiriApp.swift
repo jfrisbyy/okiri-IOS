@@ -22,6 +22,9 @@ struct OkiriApp: App {
             ContentView()
                 .environment(auth)
                 .environment(store)
+                // Warm one YouTube player at launch (the IFrame API loads once), so the
+                // feed's first video is as fast as the rest (docs/unavailable-videos.md).
+                .task { YouTubePlayerPool.shared.warmUp() }
         }
     }
 }

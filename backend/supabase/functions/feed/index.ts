@@ -30,6 +30,12 @@
 // FE-22: a signed-in caller's stored follows (`user_follows`, the `follows` function)
 // are merged into the request's; the `follows` source is round-robin across them, and
 // followed channels' follower-only items are served to their followers only.
+//
+// 0026 (docs/unavailable-videos.md): the learner's country — the request's optional
+// `country`, else `news.countryCode` (the device region), else a platform country header
+// (`cf-ipcountry`, …), else none — goes to `feed_v2_eligible`, which drops videos YouTube
+// blocks there and videos learners reported unplayable (`unplayable_reports`). No country
+// means no region filtering, exactly as before.
 
 import { bandWindow, mutedTopics, parseFeedRequest, selectCandidates, toFeedItem } from "../_shared/feed_select.ts";
 import type { CandidateRow } from "../_shared/feed_select.ts";
@@ -45,6 +51,7 @@ import type { FollowRow } from "../_shared/follows.ts";
 import { mayRecordNewsDemand } from "../_shared/news_guard.ts";
 import { officialParams, withOfficialItems } from "../_shared/official_accounts.ts";
 import type { OfficialCandidateRow } from "../_shared/official_accounts.ts";
+import { availabilityParams, learnerCountry } from "../_shared/availability.ts";
 
 /** The v2 path (FE-7). */
 async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config): Promise<Response> {
@@ -57,10 +64,12 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   // another device counts at once); a read failure serves the request's follows alone.
   const request = userId ? withStoredFollows(parsed.value, await storedFollows(db, userId, parsed.value.language), cfg.feedV2) : parsed.value;
   const plan = planRequest(TOPIC_TREE, request, lang, userId, cfg.feedV2, cfg.feed, cfg.stats);
+  // 0026: region availability and learners' unplayable reports (read by feed_v2_eligible).
+  const poolParams = { ...plan.params, ...availabilityParams(learnerCountry(request, req.headers, cfg.availability), cfg.availability) };
 
   const wantsPool = Object.entries(plan.params.limits).some(([, n]) => (n ?? 0) > 0);
   const [pool, news] = await Promise.all([
-    wantsPool ? db.rpc("feed_candidates_v2", { p: plan.params }) : Promise.resolve({ data: [], error: null }),
+    wantsPool ? db.rpc("feed_candidates_v2", { p: poolParams }) : Promise.resolve({ data: [], error: null }),
     plan.news ? db.rpc("news_candidates_v2", { p: plan.news }) : Promise.resolve({ data: [], error: null }),
   ]);
   if (pool.error) {

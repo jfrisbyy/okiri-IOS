@@ -88,6 +88,8 @@ private struct FeedWatchRequest: Identifiable {
     let id = UUID()
     let video: YTVideo
     let startAt: Double?
+    /// The card it was opened from ("Next video" moves past it if the video will not play).
+    var cardId: String? = nil
 }
 
 /// What the details sheet asked for, run once it has closed.
@@ -98,35 +100,33 @@ private enum FeedPendingAction {
 
 // MARK: - Player cache
 
-/// The live players, keyed by card id, and how much of each card was watched.
-/// Which players live is `FeedPlayerPolicy`'s call; this only holds them.
+/// The cards' players and how much of each card was watched. The players come from
+/// the shared pool of reusable web views (`YouTubePlayerPool`, docs/unavailable-videos.md):
+/// which cards hold one is `FeedPlayerPoolPlan`'s call (the card on screen, the next
+/// one primed, the previous one), and a swipe only plays an already-loaded video.
 @MainActor
 private final class FeedPlayerCache {
-    private var controllers: [String: YouTubePlayerController] = [:]
+    let pool = YouTubePlayerPool.shared
     private var meters: [String: FeedWatchMeter] = [:]
 
-    /// The card's player, created (paused, at its window's start) when the
-    /// card may have one.
+    /// The card's player, when the pool gave it one (read in the view body: the pool is
+    /// observed, so a card re-renders when it gains or loses its player).
     func controller(for item: FeedItem) -> YouTubePlayerController? {
-        if let existing = controllers[item.id] { return existing }
-        guard FeedPlayerPolicy.canCreatePlayer(for: item), let video = item.video else { return nil }
-        let controller = YouTubePlayerController(videoId: video.videoId, autoplay: false,
-                                                 startAt: FeedPlayerPolicy.playerStart(for: item))
-        controllers[item.id] = controller
-        return controller
+        pool.controller(for: item.id)
     }
 
-    /// Tear down every player not in `ids`.
-    func keepOnly(_ ids: Set<String>) {
-        for (id, controller) in controllers where !ids.contains(id) {
-            controller.tearDown()
-            controllers[id] = nil
-        }
+    /// Hand the pool's players to the cards around `currentIndex`.
+    func sync(_ items: [FeedItem], currentIndex: Int) {
+        pool.sync(FeedPlayerPoolPlan.wanted(in: items, currentIndex: currentIndex), items: items)
     }
 
     func removeAll() {
-        keepOnly([])
+        pool.releaseAll()
         meters = [:]
+    }
+
+    func forget(id: String) {
+        meters[id] = nil
     }
 
     func observe(id: String, time: Double, isPlaying: Bool) {
@@ -151,6 +151,8 @@ private struct FeedScreen: View {
 
     @State private var model: FeedModel
     @State private var players = FeedPlayerCache()
+    /// Swipe to first frame, for `playback_first_frame` (docs/unavailable-videos.md).
+    @State private var firstFrame = FeedFirstFrameClock()
     /// The page the scroll view is on.
     @State private var currentId: String?
     /// The card last reported as on screen (kept even if the feed drops it).
@@ -263,12 +265,11 @@ private struct FeedScreen: View {
         let insets = FeedChromeInsets(top: safe.top + Layout.topBar,
                                       bottom: safe.bottom + Layout.pillRow,
                                       safeBottom: safe.bottom)
-        let retained = retainedIds
         let keys = savedKeys
         return ScrollView(.vertical) {
             LazyVStack(spacing: 0) {
                 ForEach(model.items) { item in
-                    page(item, insets: insets, retained: retained, savedKeys: keys)
+                    page(item, insets: insets, savedKeys: keys)
                         .containerRelativeFrame([.horizontal, .vertical])
                         .id(item.id)
                 }
@@ -289,23 +290,21 @@ private struct FeedScreen: View {
     /// One page: the Today card (pinned first, drawn here as the home's card), or
     /// any other card through `FeedCardPage`.
     @ViewBuilder
-    private func page(_ item: FeedItem, insets: FeedChromeInsets, retained: Set<String>,
-                      savedKeys: Set<String>) -> some View {
+    private func page(_ item: FeedItem, insets: FeedChromeInsets, savedKeys: Set<String>) -> some View {
         if item.kind == .today, let today = liveToday ?? item.today {
             TodayCardPage(today: today, ring: store.levelRingBadge, showsDueCount: store.showsDueCount,
                           insets: insets, actions: todayActions)
         } else {
-            cardPage(item, insets: insets, retained: retained, savedKeys: savedKeys)
+            cardPage(item, insets: insets, savedKeys: savedKeys)
         }
     }
 
-    private func cardPage(_ item: FeedItem, insets: FeedChromeInsets, retained: Set<String>,
-                          savedKeys: Set<String>) -> some View {
+    private func cardPage(_ item: FeedItem, insets: FeedChromeInsets, savedKeys: Set<String>) -> some View {
         let isCurrent = item.id == currentId
         return FeedCardPage(
             item: item,
             model: model,
-            controller: retained.contains(item.id) ? players.controller(for: item) : nil,
+            controller: players.controller(for: item),
             shouldPlay: FeedPlayerPolicy.shouldPlay(isCurrent: isCurrent, screenVisible: screenActive,
                                                     overlayPresented: isOverlayPresented, userPaused: userPaused),
             isUserPaused: isCurrent && userPaused && item.kind.isVideo,
@@ -333,10 +332,6 @@ private struct FeedScreen: View {
     private var currentIndex: Int {
         guard let currentId else { return 0 }
         return model.items.firstIndex { $0.id == currentId } ?? 0
-    }
-
-    private var retainedIds: Set<String> {
-        FeedPlayerPolicy.retainedIds(in: model.items, currentIndex: currentIndex)
     }
 
     /// What subtitles highlight as saved: the deck's headwords and this session's.
@@ -474,7 +469,8 @@ private struct FeedScreen: View {
                 openURL(url)
             },
             onNotInterested: { item in notInterested(item) },
-            onWordSaved: { outcome in noteSaved(outcome) }
+            onWordSaved: { outcome in noteSaved(outcome) },
+            onWatchNext: { cardId in watchNext(after: cardId) }
         )
     }
 
@@ -514,7 +510,12 @@ private struct FeedScreen: View {
                 if correct { Haptics.success() } else { Haptics.error() }
             },
             playbackChanged: { playing in
-                if playing { model.playbackDidStart() } else { model.playbackDidStop() }
+                if playing {
+                    model.playbackDidStart()
+                    firstFrameShown()
+                } else {
+                    model.playbackDidStop()
+                }
             },
             timeSample: { id, time, playing in
                 players.observe(id: id, time: time, isPlaying: playing)
@@ -580,6 +581,9 @@ private struct FeedScreen: View {
     // MARK: Events
 
     private func initialLoad() async {
+        players.pool.onFailure = { cardId, failure, preloaded in
+            videoUnavailable(cardId: cardId, failure: failure, preloaded: preloaded)
+        }
         await model.load()
         if currentId == nil, let first = model.items.first {
             currentId = first.id
@@ -601,13 +605,16 @@ private struct FeedScreen: View {
             }
         }
         shownItem = nil
+        firstFrame.cancel()
         guard let new, let item = model.item(id: new) else {
-            players.keepOnly(retainedIds)
+            preloadRetained()
             return
         }
         shownItem = item
+        if item.kind.isVideo {
+            firstFrame.cardShown(item.id, at: Date(), preloaded: players.pool.isPrimed(item.id))
+        }
         model.cardDidAppear(item)
-        players.keepOnly(retainedIds)
         preloadRetained()
         let index = currentIndex
         Task {
@@ -617,12 +624,41 @@ private struct FeedScreen: View {
         }
     }
 
-    /// Start loading the players the policy keeps (the next card's included),
-    /// before the lazy stack draws their pages.
+    /// Hand the pool's players to the cards around the one on screen (the next one is
+    /// primed), before the lazy stack draws their pages.
     private func preloadRetained() {
-        for id in retainedIds {
-            if let item = model.item(id: id) { _ = players.controller(for: item) }
+        players.sync(model.items, currentIndex: currentIndex)
+    }
+
+    /// The card on screen started playing: how long the swipe waited for video.
+    private func firstFrameShown() {
+        guard let id = currentId, let item = model.item(id: id),
+              let measured = firstFrame.playing(id, at: Date()) else { return }
+        model.playbackFirstFrame(item, milliseconds: measured.milliseconds, preloaded: measured.preloaded)
+    }
+
+    /// A player refused its video (docs/unavailable-videos.md). The owner's rule: never
+    /// display an unavailable video. On screen, the feed moves to the next card at once
+    /// (the failed card leaves, so the next one is already in its place, and YouTube's
+    /// error page was never visible: the embed only shows from its first real frame);
+    /// ahead, the card is dropped before the learner reaches it.
+    private func videoUnavailable(cardId: String, failure: PlaybackFailure, preloaded: Bool) {
+        guard let item = model.item(id: cardId) else { return }
+        players.forget(id: cardId)
+        if cardId == currentId {
+            firstFrame.cancel()
+            shownItem = nil   // no exit report for a card that never played
+            let next = FeedPlayerPolicy.nextId(after: cardId, in: model.items)
+            model.playbackUnavailable(item, code: failure.code, preloaded: false)
+            currentId = next
+            if next == nil {
+                let index = max(0, model.items.count - 1)
+                Task { await model.loadMoreIfNeeded(currentIndex: index) }
+            }
+        } else {
+            model.playbackUnavailable(item, code: failure.code, preloaded: preloaded)
         }
+        preloadRetained()
     }
 
     private func togglePause() {
@@ -669,7 +705,8 @@ private struct FeedScreen: View {
         guard let video = current.fullVideo else { return }
         Haptics.tap()
         model.openedFull(current)
-        watchRequest = FeedWatchRequest(video: video, startAt: FeedPlayerPolicy.fullVideoStart(for: current))
+        watchRequest = FeedWatchRequest(video: video, startAt: FeedPlayerPolicy.fullVideoStart(for: current),
+                                        cardId: current.id)
     }
 
     private func readArticle(_ item: FeedItem) {
@@ -699,6 +736,15 @@ private struct FeedScreen: View {
         detailsItem = nil
         model.notInterested(item)
         if let next = FeedPlayerPolicy.nextId(after: item.id, in: model.items) {
+            withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { currentId = next }
+        }
+    }
+
+    /// Watch's "Next video" (the full video would not play): close it and move to the
+    /// card after the one it was opened from.
+    private func watchNext(after cardId: String?) {
+        watchRequest = nil
+        if let next = FeedPlayerPolicy.nextId(after: cardId ?? currentId, in: model.items) {
             withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { currentId = next }
         }
     }
@@ -739,6 +785,8 @@ private struct FeedSheetsModifier: ViewModifier {
     let onOpenOriginal: (FeedItem, URL) -> Void
     let onNotInterested: (FeedItem) -> Void
     let onWordSaved: (CaptureOutcome) -> Void
+    /// "Next video" on Watch's unavailable state: close Watch, move past the card it came from.
+    let onWatchNext: (String?) -> Void
 
     func body(content: Content) -> some View {
         content
@@ -756,7 +804,8 @@ private struct FeedSheetsModifier: ViewModifier {
                     .presentationDetents([.medium, .large])
             }
             .fullScreenCover(item: $watchRequest) { request in
-                WatchPlayerView(video: request.video, startAt: request.startAt)
+                WatchPlayerView(video: request.video, startAt: request.startAt,
+                                onNextVideo: { onWatchNext(request.cardId) })
                     .environment(store)
             }
             .fullScreenCover(item: $articleToRead) { article in

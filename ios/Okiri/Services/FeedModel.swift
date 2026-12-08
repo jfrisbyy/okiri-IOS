@@ -886,6 +886,44 @@ final class FeedModel {
         }
     }
 
+    // MARK: - Unavailable videos (docs/unavailable-videos.md)
+
+    /// The player refused a card's video (IFrame API `onError`), on screen or while it was
+    /// preloaded ahead. The owner's rule: an unavailable video is never displayed. Every card
+    /// of that video leaves the feed wherever it is (the view has already moved past one on
+    /// screen), it is remembered as unplayable and reported once (`AppStore.recordUnplayable`).
+    /// The card gets no exit signal or dwell: the learner did nothing to it.
+    func playbackUnavailable(_ item: FeedItem, code: Int, preloaded: Bool, now: Date = Date()) {
+        guard let videoId = item.video?.videoId else { return }
+        store.recordUnplayable(itemId: item.id, videoId: videoId, code: code, surface: .feed, preloaded: preloaded,
+                               language: language.code, now: now)
+        for card in items where card.video?.videoId == videoId {
+            appearedAt[card.id] = nil
+            scenes.end(card.id)
+        }
+        removeCards(ofVideo: videoId)
+    }
+
+    /// `playback_first_frame`: a swipe waited `milliseconds` for video on `item`.
+    func playbackFirstFrame(_ item: FeedItem, milliseconds: Int, preloaded: Bool, now: Date = Date()) {
+        emit(TelemetryEvents.playbackFirstFrame(itemId: item.id, milliseconds: milliseconds, preloaded: preloaded), now: now)
+    }
+
+    /// Remove every card (and pooled candidate) of `videoId`. Cards up to the one now on
+    /// screen stay where they are; the tail after it is repaired as `drop` does.
+    private func removeCards(ofVideo videoId: String) {
+        pool.removeAll { $0.video?.videoId == videoId }
+        var first: Int?
+        while let index = items.firstIndex(where: { $0.video?.videoId == videoId }) {
+            preparation[items[index].id] = .unavailable
+            items.remove(at: index)
+            if index < currentIndex { currentIndex -= 1 }
+            first = min(first ?? index, index)
+        }
+        guard let first else { return }
+        repairTail(from: min(items.count, max(first, currentIndex + 1)))
+    }
+
     // MARK: - Card lifecycle
 
     /// A card came on screen: it counts as seen. A level-up card moves the level

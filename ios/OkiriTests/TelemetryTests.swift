@@ -386,6 +386,9 @@ struct TelemetryTests {
             TelemetryEvents.searchSubmit(intent: "video", resultCount: 14, topicIds: [1203, 12]),
             TelemetryEvents.feedReset(),
             TelemetryEvents.levelUp(level: .A2, path: "feed", vocabularyGate: false),
+            TelemetryEvents.playbackUnavailable(itemId: item.id, videoId: item.video?.videoId ?? "", code: 150,
+                                                surface: .feed, country: "us", preloaded: true),
+            TelemetryEvents.playbackFirstFrame(itemId: item.id, milliseconds: 180, preloaded: false),
         ]
         for (i, record) in records.enumerated() { telemetry.record(record, now: t0.addingTimeInterval(Double(i))) }
         _ = await telemetry.flush(now: t0.addingTimeInterval(60))

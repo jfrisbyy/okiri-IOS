@@ -192,6 +192,10 @@ nonisolated enum TelemetryEventName: String, CaseIterable, Hashable, Sendable {
     case firstSessionStart = "first_session_start"
     case firstSessionComplete = "first_session_complete"
     case levelUp = "level_up"
+    /// The YouTube player refused a video (IFrame API `onError`; docs/unavailable-videos.md).
+    case playbackUnavailable = "playback_unavailable"
+    /// Swipe to first frame: ms from a video card coming on screen to its player PLAYING.
+    case playbackFirstFrame = "playback_first_frame"
 }
 
 /// The privacy allowlist: which properties each event may carry. The ONLY place a
@@ -232,6 +236,8 @@ nonisolated enum TelemetryCatalog {
         .firstSessionStart: ["starterBand"],
         .firstSessionComplete: ["starterBand", "bandAtEnd"],
         .levelUp: ["level", "path", "vocabularyGate"],
+        .playbackUnavailable: ["itemId", "videoId", "code", "surface", "country", "preloaded"],
+        .playbackFirstFrame: ["itemId", "ms", "preloaded"],
     ]
 
     /// Names that never leave the device on ANY event, whatever an allowlist says:
@@ -571,6 +577,29 @@ nonisolated enum TelemetryEvents {
         if let path { p["path"] = .string(path) }
         if let vocabularyGate { p["vocabularyGate"] = .string(vocabularyGate ? "on" : "off") }
         return TelemetryRecord(name: .levelUp, properties: p)
+    }
+
+    /// `playback_unavailable`: the player's error `code` (2, 5, 100, 101, 150, 153…) for a
+    /// video on a feed card or in Watch. `country` is the device region when it is an ISO
+    /// alpha-2 code (the server falls back to its own header); the server turns repeated
+    /// reports into feed exclusions (`unplayable_reports`).
+    static func playbackUnavailable(itemId: String, videoId: String, code: Int, surface: PlaybackSurface,
+                                    country: String? = nil, preloaded: Bool? = nil) -> TelemetryRecord {
+        var p: TelemetryProperties = [
+            "itemId": .string(TelemetryCatalog.wireId(itemId)), "videoId": .string(TelemetryCatalog.wireId(videoId)),
+            "code": .int(code), "surface": .string(surface.rawValue),
+        ]
+        if let country = PlaybackAvailability.countryCode(country) { p["country"] = .string(country) }
+        if let preloaded { p["preloaded"] = .bool(preloaded) }
+        return TelemetryRecord(name: .playbackUnavailable, properties: p)
+    }
+
+    /// `playback_first_frame`: how long a swipe waited for video (`preloaded`: the player was
+    /// primed before the card came on screen).
+    static func playbackFirstFrame(itemId: String, milliseconds: Int, preloaded: Bool) -> TelemetryRecord {
+        TelemetryRecord(name: .playbackFirstFrame, properties: [
+            "itemId": .string(TelemetryCatalog.wireId(itemId)), "ms": .int(max(0, milliseconds)), "preloaded": .bool(preloaded),
+        ])
     }
 }
 

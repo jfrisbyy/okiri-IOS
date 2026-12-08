@@ -62,6 +62,7 @@ const COUNTRY = /^[A-Z]{2}$/;
 const REQUEST_KEYS = new Set([
   "v", "requestId", "language", "nativeLanguage", "level", "stretch", "kinds", "follows", "topics", "domainSamples", "blocked",
   "searchTopics", "profileTopics", "learningLemmaIds", "news", "starter", "exclude", "limit", "seed", "arms", "entitlement",
+  "country",
 ]);
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -171,6 +172,8 @@ export function parseFeedRequestV2(
     }
   }
   const entitlement: EntitlementTier = (ENTITLEMENT_TIERS as readonly unknown[]).includes(r.entitlement) ? r.entitlement as EntitlementTier : "guest";
+  // 0026: an optional explicit country; anything malformed reads as absent.
+  const country = typeof r.country === "string" && COUNTRY.test(r.country.trim().toUpperCase()) ? r.country.trim().toUpperCase() : null;
 
   return {
     ok: true,
@@ -196,6 +199,7 @@ export function parseFeedRequestV2(
       seed,
       arms,
       entitlement,
+      country,
     },
   };
 }

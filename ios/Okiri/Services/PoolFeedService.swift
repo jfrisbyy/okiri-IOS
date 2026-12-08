@@ -398,6 +398,11 @@ nonisolated enum PoolFeedRequests {
         exclusions(held + seen.reversed())
     }
 
+    /// The videos the player refused on this device, newest first, as pool item ids ("yt:<id>").
+    static func unplayableExclusions(_ taste: FeedTaste) -> [String] {
+        taste.unplayableVideoIds.reversed().map { "yt:\($0)" }
+    }
+
     static func isItemId(_ id: String) -> Bool {
         guard !id.isEmpty, id.utf8.count <= 128 else { return false }
         return id.unicodeScalars.allSatisfy { s in
@@ -519,7 +524,10 @@ extension AppStore {
             level: learnerLevel,
             taste: taste,
             learningLemmaIds: lemmas,
-            exclude: PoolFeedRequests.exclusions(held: held, seen: taste.recentlySeen),
+            // Unplayable videos (the player refused them here) go right after the held cards,
+            // so the server never sends them back (docs/unavailable-videos.md).
+            exclude: PoolFeedRequests.exclusions(held: held + PoolFeedRequests.unplayableExclusions(taste),
+                                                 seen: taste.recentlySeen),
             entitlement: feedEntitlement,
             countryCode: Locale.current.region?.identifier,
             seed: PoolFeedRequests.seed(from: requestId),

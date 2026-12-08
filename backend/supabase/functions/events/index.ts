@@ -19,10 +19,17 @@
 // The user id comes ONLY from a verified session token; without one the events
 // are stored as anonymous (install id only) — the first session happens before
 // sign-in.
+//
+// 0026 (docs/unavailable-videos.md): newly stored `playback_unavailable` events also
+// become `unplayable_reports` rows (record_unplayable_reports), keyed by video, install,
+// country and code; the event's own country, else the request's country header. The
+// feed stops serving a video once enough distinct installs reported it
+// (CONFIG.availability). A failure there is logged and never fails the batch.
 
 import { eventsV2Options, validateBatch } from "../_shared/events_validation.ts";
 import { adminClient, callerUserId, config, json, preflight } from "../_shared/runtime.ts";
 import { seenUpdates } from "../_shared/user_seen.ts";
+import { headerCountry, unplayableReports } from "../_shared/availability.ts";
 
 Deno.serve(async (req) => {
   const pre = preflight(req);
@@ -55,9 +62,15 @@ Deno.serve(async (req) => {
       console.error(`events insert failed: ${error.message}`);
       return json({ error: "could not store events" }, 503);
     }
+    // Only rows inserted now: a repeated event id comes back from nowhere, so it is never counted twice.
+    const inserted = new Set((data ?? []).map((r: { event_id: string | null }) => r.event_id).filter((id) => id !== null));
+    const reports = unplayableReports(result.rows.filter((r) => r.event_id !== null && inserted.has(r.event_id)),
+      headerCountry(req.headers, cfg.availability), cfg.availability);
+    if (reports.length > 0) {
+      const recorded = await db.rpc("record_unplayable_reports", { p_rows: reports });
+      if (recorded.error) console.error(`unplayable report failed: ${recorded.error.message}`);
+    }
     if (userId) {
-      // Only rows inserted now: a repeated event id comes back from nowhere, so it is never counted twice.
-      const inserted = new Set((data ?? []).map((r: { event_id: string | null }) => r.event_id).filter((id) => id !== null));
       const updates = seenUpdates(result.rows.filter((r) => r.event_id !== null && inserted.has(r.event_id)),
         cfg.stats.completionThreshold);
       if (updates.length > 0) {

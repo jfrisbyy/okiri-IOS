@@ -231,6 +231,35 @@ export const CONFIG = {
     searchUsageRetentionDays: 7,
   },
 
+  // MARK: Availability (0026, docs/unavailable-videos.md) — never serve a video the learner cannot play.
+  availability: {
+    /** Distinct installs whose report excludes a video (per country, or everywhere for `globalCodes`). */
+    reportMinInstalls: 2,
+    /** Days a report counts after its last occurrence. */
+    reportWindowDays: 30,
+    /**
+     * IFrame-API error codes that exclude a video EVERYWHERE once reported by `reportMinInstalls`
+     * installs, from any country: 100 (removed or private). 101 and 150 (embedding not allowed)
+     * are per-country only, because YouTube also answers 101/150 for a region block, and a block
+     * in one country must not hide a video where it plays (lead's decision, 8 Dec 2026).
+     */
+    globalCodes: [100] as number[],
+    /** Codes that exclude a video for the reporting country once `reportMinInstalls` installs there report them. */
+    countryCodes: [2, 100, 101, 150] as number[],
+    /**
+     * Every code the app reports (2 bad id, 5 HTML5 player error, 100, 101, 150, 153 player
+     * configuration). 5 and 153 are stored for diagnosis but exclude nothing: they are the
+     * device's or the embed's problem, not the video's.
+     */
+    knownCodes: [2, 5, 100, 101, 150, 153] as number[],
+    /** Request headers that may carry the caller's country (first ISO alpha-2 value wins; "XX"/"T1" mean unknown). */
+    countryHeaders: ["cf-ipcountry", "x-country", "x-vercel-ip-country", "x-appengine-country"] as string[],
+    /** Most report rows one events batch may write. */
+    maxReportsPerBatch: 20,
+    /** Most videos one `refresh?backfill=regions` run re-fetches (the pool is ~700; 50 per unit). */
+    backfillMaxVideos: 5_000,
+  },
+
   // MARK: Feed — v1 candidate heuristic; the ranking proper stays on device (FeedRanker).
   feed: {
     /** Default candidates returned per page. */

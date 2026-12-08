@@ -171,6 +171,14 @@
     "level_up": {
       "required": {},
       "optional": { "level": "band", "path": "enum:lessons|feed|mixed", "vocabularyGate": "enum:on|off" }
+    },
+    "playback_unavailable": {
+      "required": { "itemId": "id", "videoId": "id", "code": "integer", "surface": "enum:feed|watch" },
+      "optional": { "country": "token", "preloaded": "boolean" }
+    },
+    "playback_first_frame": {
+      "required": { "itemId": "id", "ms": "integer", "preloaded": "boolean" },
+      "optional": {}
     }
   },
   "batch": {
@@ -435,6 +443,30 @@
         "sessionId": "fixture-session-0001",
         "clientTs": "2026-12-07T10:11:00.000Z",
         "properties": { "targetLanguage": "fr", "level": "A2", "path": "feed", "vocabularyGate": "off" }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000025",
+        "name": "playback_unavailable",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:11:30.000Z",
+        "properties": {
+          "targetLanguage": "fr",
+          "itemId": "yt:fixtureVid1",
+          "videoId": "fixtureVid1",
+          "code": 150,
+          "surface": "feed",
+          "country": "US",
+          "preloaded": true
+        }
+      },
+      {
+        "eventId": "a0000000-0000-4000-8000-000000000026",
+        "name": "playback_first_frame",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:11:40.000Z",
+        "properties": { "targetLanguage": "fr", "itemId": "yt:fixtureVid2", "ms": 180, "preloaded": true }
       },
       {
         "eventId": "b0000000-0000-4000-8000-000000000001",

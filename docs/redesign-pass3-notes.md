@@ -1651,3 +1651,19 @@ as thoroughly as possible and launch-ready, not a separate long project:
     posts, photos, videos);
   - teacher ↔ student messages are two-way for all ages, also a teacher setting.
   (Safe defaults for under-13 classes stay on until a teacher changes them.)
+
+## Decided (owner, 8 December 2026, late night): colleges use full Okiri with a class layer
+
+- **Pre-college (elementary, middle and high school) runs on Okiri Kids' settings.** Colleges and
+  universities use the full adult Okiri.
+- **One account, two layers for college students.** The personal feed stays the learner's own full
+  Okiri (adult content included, their own settings and subscription). A class membership adds a
+  class layer on top: assignments, the class feed, live class mode, and the professor's focus
+  boosts. Professor restrictions apply to the class layer only (class feed, assigned content, live
+  mode); they never strip the learner's personal feed.
+- **Privacy between the layers:** professors see class-related activity and progress only, never the
+  learner's personal viewing or listening history.
+- **Billing:** a student who already subscribes isn't charged twice (the class access extends or
+  credits their subscription); class-only students are offered a student plan when the term ends,
+  keeping their progress.
+- **Under-18 college students** (dual enrolment, early college) get the teen settings automatically.

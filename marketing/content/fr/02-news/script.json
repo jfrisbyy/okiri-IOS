@@ -33,8 +33,14 @@
       "kind": "video",
       "file": "${DOWNLOADS}/news/f2-report.mp4",
       "url": "https://www.franceinfo.fr/culture/patrimoine/incendie-de-notre-dame-de-paris/reouverture/les-nouveaux-vitraux-de-notre-dame-de-paris-devoiles-en-presence-d-emmanuel-macron_8318520.html",
-      "what": "France 2 JT 13h report embedded in the article (127 s); used muted as event footage",
-      "credit": "Vidéo: France 2 / franceinfo"
+      "what": "France 2 JT 13h report embedded in the article (127 s); used muted as event footage; cropped to the top 610 px so the France 2 banner and name captions (e.g. Claire Tabouret's) are out of frame",
+      "credit": "Vidéo: France 2 / franceinfo",
+      "crop": [
+        0,
+        0,
+        1280,
+        610
+      ]
     }
   },
   "voice": {
@@ -42,45 +48,411 @@
     "voice_name": "Georges - Bilingual Warm Storyteller",
     "model": "eleven_v4",
     "lines": [
-      {"text": "À Paris, Notre-Dame a de nouveaux vitraux.", "en": "In Paris, Notre-Dame has new stained-glass windows.", "caption": "target", "key": "vitraux", "id": "kw"},
-      {"text": "[pause] Un vitrail… des vitraux.", "caption": "none"},
-      {"text": "[pause] Il y en a six.", "en": "There are six of them.", "caption": "target"},
-      {"text": "Ils ont été dévoilés lundi 7 décembre,", "en": "They were unveiled on Monday, 7 December,", "caption": "target"},
-      {"text": "et le président Emmanuel Macron était là.", "en": "and President Emmanuel Macron was there.", "caption": "target"},
-      {"text": "C'est l'artiste française Claire Tabouret qui les a imaginés.", "en": "The French artist Claire Tabouret designed them.", "caption": "target"},
-      {"text": "Ensemble, ils racontent une histoire de la Bible : la Pentecôte.", "en": "Together, they tell a story from the Bible: Pentecost.", "caption": "target"},
-      {"text": "Mais ces vitraux ne plaisent pas à tout le monde :", "en": "But not everyone likes these windows:", "caption": "target"},
-      {"text": "depuis des mois, ils font polémique.", "en": "they've been controversial for months.", "caption": "target"},
-      {"text": "[pause] Et vous, vous les trouvez comment ?", "en": "And you — what do you make of them?", "caption": "target"}
+      {
+        "text": "À Paris, Notre-Dame a de nouveaux vitraux.",
+        "en": "In Paris, Notre-Dame has new stained-glass windows.",
+        "caption": "target",
+        "key": "vitraux",
+        "id": "kw"
+      },
+      {
+        "text": "[pause] Un vitrail… des vitraux.",
+        "caption": "none"
+      },
+      {
+        "text": "[pause] Il y en a six.",
+        "en": "There are six of them.",
+        "caption": "target"
+      },
+      {
+        "text": "Ils ont été dévoilés lundi 7 décembre,",
+        "en": "They were unveiled on Monday, 7 December,",
+        "caption": "target"
+      },
+      {
+        "text": "et le président Emmanuel Macron était là.",
+        "en": "and President Emmanuel Macron was there.",
+        "caption": "target"
+      },
+      {
+        "text": "C'est l'artiste française Claire Tabouret qui les a imaginés.",
+        "en": "The French artist Claire Tabouret designed them.",
+        "caption": "target"
+      },
+      {
+        "text": "Ensemble, ils racontent une histoire de la Bible : la Pentecôte.",
+        "en": "Together, they tell a story from the Bible: Pentecost.",
+        "caption": "target"
+      },
+      {
+        "text": "Mais ces vitraux ne plaisent pas à tout le monde :",
+        "en": "But not everyone likes these windows:",
+        "caption": "target"
+      },
+      {
+        "text": "depuis des mois, ils font polémique.",
+        "en": "they've been controversial for months.",
+        "caption": "target"
+      },
+      {
+        "text": "[pause] Et vous, vous les trouvez comment ?",
+        "en": "And you — what do you make of them?",
+        "caption": "target"
+      }
     ]
   },
-  "layout": {"captionSize": 54},
   "beats": [
-    {"id": "open", "dur": 2.3, "media": {"src": "photo", "fit": "frame", "zoom": [1.0, 1.05]}},
-    {"id": "b0", "voice": [0, 0], "pad": [0.1, 0.7], "media": {"src": "report", "from": 12.0, "fit": "frame", "volume": 0}},
-    {"id": "b1", "voice": [1, 1], "pad": [0.3, 2.0], "media": {"src": "report", "from": 69.0, "fit": "frame", "volume": 0}},
-    {"id": "b2", "voice": [2, 4], "pad": [0.3, 0.3], "media": {"src": "report", "from": 21.0, "fit": "frame", "volume": 0}},
-    {"id": "b3", "voice": [5, 5], "pad": [0.2, 0.3], "media": {"src": "report", "from": 63.0, "fit": "frame", "volume": 0}},
-    {"id": "b4", "voice": [6, 6], "pad": [0.2, 0.3], "media": {"src": "report", "from": 72.5, "fit": "frame", "volume": 0}},
-    {"id": "b5", "voice": [7, 8], "pad": [0.2, 0.3], "media": {"src": "report", "from": 33.0, "fit": "frame", "volume": 0}},
-    {"id": "b6", "voice": [9, 9], "pad": [0.2, 1.0], "media": {"src": "photo", "fit": "frame", "zoom": [1.05, 1.12]}},
-    {"id": "end", "dur": 2.6, "media": {"src": "photo", "fit": "frame", "zoom": [1.12, 1.14]}}
+    {
+      "id": "open",
+      "dur": 2.3,
+      "media": {
+        "src": "photo",
+        "fit": "framed",
+        "frame": "rect"
+      }
+    },
+    {
+      "id": "b0",
+      "voice": [
+        0,
+        0
+      ],
+      "pad": [
+        0.1,
+        0.7
+      ],
+      "media": [
+        {
+          "src": "report",
+          "from": 0.5,
+          "volume": 0
+        },
+        {
+          "src": "report",
+          "from": 15.0,
+          "volume": 0,
+          "at": {
+            "beat": "b0",
+            "word": "nouveaux",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "voice": [
+        1,
+        1
+      ],
+      "pad": [
+        0.3,
+        2.0
+      ],
+      "media": [
+        {
+          "src": "report",
+          "from": 69.0,
+          "volume": 0
+        },
+        {
+          "src": "report",
+          "from": 82.0,
+          "volume": 0,
+          "at": {
+            "beat": "b1",
+            "word": "des",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "voice": [
+        2,
+        4
+      ],
+      "pad": [
+        0.3,
+        0.3
+      ],
+      "media": [
+        {
+          "src": "report",
+          "from": 21.0,
+          "volume": 0
+        },
+        {
+          "src": "report",
+          "from": 9.0,
+          "volume": 0,
+          "at": {
+            "beat": "b2",
+            "word": "Ils",
+            "n": 1,
+            "dt": 0.0
+          }
+        },
+        {
+          "src": "report",
+          "from": 26.0,
+          "volume": 0,
+          "at": {
+            "beat": "b2",
+            "word": "président",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "voice": [
+        5,
+        5
+      ],
+      "pad": [
+        0.2,
+        0.3
+      ],
+      "media": [
+        {
+          "src": "report",
+          "from": 62.5,
+          "volume": 0,
+          "focus": [
+            0.38,
+            0.42
+          ]
+        },
+        {
+          "src": "report",
+          "from": 51.0,
+          "volume": 0,
+          "at": {
+            "beat": "b3",
+            "word": "qui",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "voice": [
+        6,
+        6
+      ],
+      "pad": [
+        0.2,
+        0.3
+      ],
+      "media": [
+        {
+          "src": "report",
+          "from": 74.0,
+          "volume": 0
+        },
+        {
+          "src": "report",
+          "from": 78.0,
+          "volume": 0,
+          "at": {
+            "beat": "b4",
+            "word": "Bible:",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "voice": [
+        7,
+        8
+      ],
+      "pad": [
+        0.2,
+        0.3
+      ],
+      "media": [
+        {
+          "src": "report",
+          "from": 99.0,
+          "volume": 0
+        },
+        {
+          "src": "report",
+          "from": 105.0,
+          "volume": 0,
+          "at": {
+            "beat": "b5",
+            "word": "depuis",
+            "n": 1,
+            "dt": 0.0
+          },
+          "focus": [
+            0.47,
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "voice": [
+        9,
+        9
+      ],
+      "pad": [
+        0.2,
+        1.0
+      ],
+      "media": [
+        {
+          "src": "photo",
+          "fit": "framed",
+          "frame": "rect"
+        },
+        {
+          "src": "report",
+          "from": 42.0,
+          "volume": 0,
+          "at": {
+            "beat": "b6",
+            "word": "trouvez",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 2.6,
+      "media": {
+        "src": "photo"
+      }
+    }
   ],
   "events": [
-    {"type": "hook", "start": 0, "end": {"beat": "b0", "end": true}, "text": "Les infos, en **français facile**", "sub": "Notre-Dame : six nouveaux vitraux"},
-    {"type": "source", "start": 0.2, "end": {"beat": "b6", "end": true}, "outlet": "franceinfo", "text": "Publié le 07/12/2026"},
-    {"type": "tap", "caption": "kw", "at": {"beat": "b0", "end": true, "dt": -0.45}, "hold": 0.5},
-    {"type": "card", "origin_caption": "kw",
-     "start": {"beat": "b0", "end": true, "dt": -0.25}, "end": {"beat": "b1", "end": true, "dt": -0.1},
-     "kicker": "Le mot",
-     "phrase": "un vitr**ail** → des vitr**aux**",
-     "en": "a stained-glass window → stained-glass windows",
-     "notes": [
-       {"at": {"beat": "b1", "word": "vitraux.", "edge": "end"}, "text": "Same family: un trav**ail** → des trav**aux**", "en": "work → works (roadworks, renovations)"}
-     ]
+    {
+      "type": "hook",
+      "start": 0,
+      "end": {
+        "beat": "b0",
+        "end": true
+      },
+      "text": "Les infos, en **français facile**",
+      "sub": "Notre-Dame : six nouveaux vitraux",
+      "big": 2.3
     },
-    {"type": "endcard", "start": {"beat": "end", "t": 0}, "end": {"beat": "end", "end": true},
-     "text": "The news, in French you **understand**.",
-     "credits": ["Source: franceinfo, « Les nouveaux vitraux de Notre-Dame de Paris dévoilés en présence d'Emmanuel Macron », publié le 07/12/2026", "Image: franceinfo · Vidéo: France 2 / franceinfo"]}
+    {
+      "type": "source",
+      "start": 0.2,
+      "end": {
+        "beat": "b6",
+        "end": true
+      },
+      "outlet": "franceinfo",
+      "text": "Publié le 07/12/2026"
+    },
+    {
+      "type": "tap",
+      "caption": "kw",
+      "at": {
+        "beat": "b0",
+        "end": true,
+        "dt": -0.45
+      },
+      "hold": 0.5
+    },
+    {
+      "type": "card",
+      "origin_caption": "kw",
+      "start": {
+        "beat": "b0",
+        "end": true,
+        "dt": -0.25
+      },
+      "end": {
+        "beat": "b1",
+        "end": true,
+        "dt": -0.1
+      },
+      "kicker": "Le mot",
+      "phrase": "un vitr**ail** → des vitr**aux**",
+      "en": "a stained-glass window → stained-glass windows",
+      "notes": [
+        {
+          "at": {
+            "beat": "b1",
+            "word": "vitraux.",
+            "edge": "end"
+          },
+          "text": "Same family: un trav**ail** → des trav**aux**",
+          "en": "work → works (roadworks, renovations)"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "start": {
+        "beat": "b2",
+        "word": "six.",
+        "n": 1,
+        "dt": -0.05
+      },
+      "end": {
+        "beat": "b2",
+        "word": "Ils",
+        "n": 1,
+        "dt": 0.5
+      },
+      "text": "6"
+    },
+    {
+      "type": "scribble",
+      "start": {
+        "beat": "b6",
+        "word": "Et",
+        "n": 1,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "b6",
+        "end": true,
+        "dt": -0.1
+      },
+      "text": "?",
+      "size": 260,
+      "color": "accent",
+      "circle": false,
+      "sparkles": true,
+      "top": 520,
+      "dim": false
+    },
+    {
+      "type": "endcard",
+      "start": {
+        "beat": "end",
+        "t": 0
+      },
+      "end": {
+        "beat": "end",
+        "end": true
+      },
+      "text": "The news, in French you **understand**.",
+      "credits": [
+        "Source: franceinfo, « Les nouveaux vitraux de Notre-Dame de Paris dévoilés en présence d'Emmanuel Macron », publié le 07/12/2026",
+        "Image: franceinfo · Vidéo: France 2 / franceinfo"
+      ]
+    }
   ]
 }

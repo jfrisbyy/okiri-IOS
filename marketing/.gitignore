@@ -14,3 +14,6 @@ out/
 .remotion/
 __pycache__/
 *.pyc
+
+# exception: the three small template sound effects (sources in assets/CREDITS.md)
+!assets/sfx/*.mp3

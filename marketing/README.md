@@ -4,21 +4,27 @@ This folder makes the short vertical videos that the per-language accounts post:
 
 ```
 marketing/
-  src/                 Remotion template (one template for all six types)
-    SocialVideo.jsx      layers: media → credits → overlays → captions → cards → brand → end card
-    components/          Media (frame/cover, Ken Burns), Captions (FR+EN, narrator subs),
-                         Tap (fingertip + ripple), Card (expands from the tapped line), Overlays
-    theme.js             colours (#FF6A1A accent on #0D0D0F), type sizes, TikTok/Reels safe zone
+  src/                 Remotion template v2 (one full-bleed template for all six types)
+    SocialVideo.jsx      layers: footage → doodle overlays → captions (+ tap) → glass cards → header → end card
+    components/          Media (full-bleed camera: shots, punch-ins, Ken Burns, framed photos, transitions),
+                         Captions (big FR + EN, karaoke, narrator phrases), Tap (fingertip + ripple),
+                         Card (dark-glass panel that expands from the tapped word),
+                         Doodle (chalk strokes: circle, underline, strike, arrow, sparkles, frames, handwriting),
+                         Overlays (header, hook, swap, scribble, kinetic, prompt, countdown, number, end card)
+    theme.js             colours (#FF6A1A accent), fonts, safe zones, caption sizes, motion cadence
   engine/              the shared engine, one script per step
     transcribe.py        2  word-level transcript (faster-whisper large-v3) of a clip or a voice take
-    prep_media.py        1b normalise clips/images (crop, 1080 wide, 30 fps, H.264/AAC), freeze frames
+    prep_media.py        1b normalise clips/images (crop, 1280 px tall, 30 fps, H.264/AAC), freeze frames
+    focus.py             1c face track per clip (OpenCV Haar), so the 9:16 crop follows the subject
     align.py             6b script text ← recogniser timings for the narration take
-    build_spec.py        7a beats + anchors → absolute spec.json
+    build_spec.py        7a beats + anchors → absolute spec.json: shots, punch-ins, transitions, SFX
     render.mjs           7b Remotion render, 1080×1920, 30 fps, H.264 + AAC
-    check.sh             QA frame sheet with the safe zone drawn in
-    contact_sheet.sh     batch contact sheet, 3 frames per video
+    stills.mjs           QA: render single frames before a full render
+    check.sh             QA frame sheet with the safe zones drawn in
+    contact_sheet.sh     batch contact sheet, N frames per video
     queue.py             9  review queue (json + html beside the videos)
     run.sh               steps 1b → 9 for one script
+  assets/sfx/          pop, whoosh, tick (small MP3s; sources in assets/CREDITS.md)
   content/<lang>/<nn-type>/
     script.json          the authored video: sources (with URL, credit, licence), voice lines, beats, events
     REVIEW.md            the accuracy pass: every French line and claim, with its source and verdict
@@ -32,22 +38,39 @@ How to make a video, and the tone rules, are in the Claude Code skills:
 ## Quick start
 
 ```bash
-cd marketing && npm install          # remotion 4.0.250, react 18.3.1, @fontsource/inter
-python3 -m pip install faster-whisper yt-dlp
+cd marketing && npm install          # remotion 4.0.250, react 18.3.1, @fontsource/inter + caveat
+python3 -m pip install faster-whisper yt-dlp "opencv-python-headless==4.11.0.86"   # OpenCV 5 dropped the Haar cascades
 export DOWNLOADS=/abs/scratch/downloads OUT=/abs/scratch/social-examples WORKROOT=/abs/scratch/render
 engine/run.sh content/fr/01-viral/script.json /abs/scratch/voice/01-viral.mp3 01-viral
 ```
 
 - Rendering uses the local headless Chromium (`/opt/pw-browsers/...`, or set `REMOTION_BROWSER`).
-- A 30 s video takes about 2.5 min on 4 cores.
+- A 30 s video takes about 3 min on 4 cores.
+- `node engine/stills.mjs <workdir> <outdir> 4.0 10.6 …` renders single frames, so you can check a layout before the full render.
 - `npx remotion studio src/index.jsx` previews the template. Pass a `spec.json` as props.
+
+## Two directions
+- **Target-language source** (the default): real French material, explained.
+- **English source → French adaptation** (`"source_language": "en"` in `script.json`, Viral and News): a line English speakers already know, shown in English. Then comes what a French speaker would actually say, revealed big in chalk, with why the word-for-word version sounds wrong. Example: `content/fr/07-viral-en/`.
+
+Both directions use the same engine and the same accuracy review. In the adaptation direction, the French is ours, so every rendering and every claim goes in `REVIEW.md`.
+
+## The look (template v2)
+The full rules, with the reasons for them, are in `.claude/skills/social-engine/SKILL.md` → "Template v2 style rules". In short:
+- **Full-bleed.** Footage fills 1080×1920 edge to edge. A virtual camera crops landscape sources to 9:16 and follows the face (`focus.py`), or a hand-set `focus` per segment. `fit: "framed"` puts a photo or a very low-res clip in a hand-drawn frame over a blurred copy of itself. There are no empty bands.
+- **Something changes every 1.5–3 s:** a cut to another framing (wide / mid / tight), a punch-in on an emphasis word, a Ken Burns move on stills, or a whip, flash or zoom between footage segments. `build_spec.py` derives all of it from the beats and word timings and prints the longest hold.
+- **The tap and the card sit over the footage.** The finger lands on the caption word, a chalk circle draws round it, and a dark-glass card expands from it. The footage keeps moving behind, darkened and blurred.
+- **Chalk doodles in sync with the words:** circle, underline, strike-through, arrow, sparkles, frames, and handwritten phrases (`swap`, `scribble`, `number`, `kinetic`, chalk `countdown`). They are white, with the accent #FF6A1A on the key item.
+- **Captions** are big, bold and centred in the lower-middle, with a dark stroke. The target language is the main line and English sits smaller beneath. Word-by-word highlighting where word times exist.
+- **Safe zones** (`theme.safe`): nothing we write goes above y 220, below y 1490 or right of x 948 (the action column). The header (brand, title chip, source, credit) is small and stacked top-left.
+- **Sound:** a soft pop on taps, a whoosh on transitions and a tick on countdowns, all well under the voice.
 
 ## Rules that are not negotiable
 - **French is never invented.** On-screen French comes from the clip's audio, a real lyric, a real quote, or our own narration. Our own narration must pass the accuracy check written in `REVIEW.md`.
 - **News** shows the outlet and the article's publish date, never the date we fetched it. The narration paraphrases the article and never copies it.
 - **Songs** show at most two lyric lines.
 - **No mascot.** No AI likeness of a real person. Story and News use real images of the real subject, with credits. Generated visuals are only for subjects that are not real, as in the phrase type.
-- **Nothing heavy goes in git.** Downloads, renders and voice takes live outside the repo; see `.gitignore`.
+- **Nothing heavy goes in git.** Downloads, renders and voice takes live outside the repo; see `.gitignore`. The only binaries in git are the three small SFX in `assets/sfx/` (under 20 KB each).
 
 ## Licence note
 Remotion is free for individuals and for companies of up to 3 people. Larger companies need a Remotion company licence. Check this before the team grows.

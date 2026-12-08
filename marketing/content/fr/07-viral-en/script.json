@@ -1,0 +1,436 @@
+{
+  "id": "fr-07-viral-en",
+  "type": "viral",
+  "lang": "fr",
+  "source_language": "en",
+  "langLabel": "FR",
+  "handle": "@okirifr",
+  "title": "Ain't nobody got time for that → J'ai pas que ça à faire !",
+  "teaching_moment": "Adapting a famous English line: « J'ai pas que ça à faire ! » (I've got better things to do) is what a French speaker says where English says \"Ain't nobody got time for that\"; the word-for-word « Personne n'a le temps pour ça » sounds translated. Plus: the dropped « ne » marks casual speech.",
+  "facts": [
+    {
+      "claim": "Kimberly 'Sweet Brown' Wilkins, interviewed by KFOR-TV (News Channel 4, Oklahoma City) after an apartment fire; aired April 2012",
+      "source": "https://en.wikipedia.org/wiki/Sweet_Brown ; https://www.wptv.com/news/national/oklahoma-woman-gives-instantly-viral-tv-interview-after-escaping-apartment-fire ; https://thenextweb.com/news/youve-got-time-for-this (published 16 April 2012)"
+    }
+  ],
+  "sources": {
+    "clip": {
+      "kind": "video",
+      "file": "${DOWNLOADS}/viral-en/x85q6da.mp4",
+      "url": "https://www.dailymotion.com/video/x85q6da",
+      "what": "KFOR News Channel 4 (Oklahoma City) report, April 2012: Sweet Brown after escaping an apartment fire; re-upload titled \"Ain't Nobody Got Time for That!-Original\"",
+      "crop": [
+        0,
+        0,
+        618,
+        300
+      ],
+      "freezes": [
+        25.6
+      ],
+      "credit": "Clip: KFOR News 4, Oklahoma City (2012)"
+    }
+  },
+  "voice": {
+    "voice_id": "pxxFz70W05uxgTBQoVxE",
+    "voice_name": "Georges - Bilingual Warm Storyteller",
+    "model": "eleven_v4",
+    "lines": [
+      {
+        "text": "[curious] How would a French person say that?"
+      },
+      {
+        "text": "Word for word: « Personne n'a le temps pour ça »."
+      },
+      {
+        "text": "It's correct… but it sounds like a subtitle, not like someone who's fed up."
+      },
+      {
+        "text": "What you'd actually hear is: « J'ai pas que ça à faire ! »"
+      },
+      {
+        "text": "Literally, I don't only have that to do. In other words: I've got better things to do."
+      },
+      {
+        "text": "And the missing « ne » keeps it casual, a bit like her ain't."
+      },
+      {
+        "text": "[chuckles] So next time something's a hassle: « J'ai pas que ça à faire ! »"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "clip",
+      "dur": 12.0,
+      "media": {
+        "src": "clip",
+        "from": 15.0,
+        "volume": [
+          [
+            0,
+            1
+          ],
+          [
+            11.8,
+            1
+          ],
+          [
+            12.0,
+            0
+          ]
+        ]
+      },
+      "captions": [
+        {
+          "t": [
+            0.1,
+            1.6
+          ],
+          "text": "Then I ran out."
+        },
+        {
+          "t": [
+            1.65,
+            3.9
+          ],
+          "text": "I didn't grab no shoes or nothing, Jesus."
+        },
+        {
+          "t": [
+            4.1,
+            6.1
+          ],
+          "text": "I ran for my life."
+        },
+        {
+          "t": [
+            6.25,
+            8.1
+          ],
+          "text": "And then the smoke got me."
+        },
+        {
+          "t": [
+            8.15,
+            9.6
+          ],
+          "text": "I got bronchitis."
+        },
+        {
+          "id": "key",
+          "t": [
+            10.3,
+            12.0
+          ],
+          "key": "Ain't nobody got time for that.",
+          "until": {
+            "beat": "explain",
+            "t": 0.5
+          },
+          "text": "Ain't nobody got time for that."
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "voice": [
+        1,
+        6
+      ],
+      "pad": [
+        2.0,
+        0.5
+      ],
+      "media": [
+        {
+          "src": "clip",
+          "from": 5.8,
+          "volume": 0
+        },
+        {
+          "src": "clip",
+          "from": 16.5,
+          "volume": 0,
+          "at": {
+            "beat": "explain",
+            "word": "What",
+            "n": 1,
+            "dt": 0.0
+          }
+        },
+        {
+          "src": "clip",
+          "from": 9.0,
+          "volume": 0,
+          "at": {
+            "beat": "explain",
+            "word": "Literally,",
+            "n": 1,
+            "dt": 0.0
+          }
+        },
+        {
+          "src": "clip",
+          "from": 19.0,
+          "volume": 0,
+          "at": {
+            "beat": "explain",
+            "word": "And",
+            "n": 1,
+            "dt": 0.0
+          }
+        },
+        {
+          "src": "clip",
+          "from": 12.0,
+          "volume": 0,
+          "at": {
+            "beat": "explain",
+            "word": "So",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "dur": 2.0,
+      "media": {
+        "src": "clip",
+        "from": 25.0,
+        "volume": [
+          [
+            0,
+            1
+          ],
+          [
+            1.85,
+            1
+          ],
+          [
+            2.0,
+            0
+          ]
+        ]
+      },
+      "captions": [
+        {
+          "id": "replaycap",
+          "t": [
+            0.1,
+            2.0
+          ],
+          "text": "Ain't nobody got time for that.",
+          "sub": "≈ J'ai pas que ça à faire !"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 2.4,
+      "media": {
+        "src": "clip",
+        "freeze": 25.6
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "hook",
+      "start": 0,
+      "end": {
+        "beat": "clip",
+        "end": true
+      },
+      "text": "The internet's favourite excuse… **in French**",
+      "big": 2.6
+    },
+    {
+      "type": "source",
+      "start": 0.3,
+      "end": {
+        "beat": "clip",
+        "t": 5.0
+      },
+      "outlet": "KFOR News 4",
+      "text": "Oklahoma City · April 2012"
+    },
+    {
+      "type": "tap",
+      "caption": "key",
+      "at": {
+        "beat": "clip",
+        "end": true,
+        "dt": -0.3
+      },
+      "hold": 0.6
+    },
+    {
+      "type": "card",
+      "origin_caption": "key",
+      "start": {
+        "beat": "clip",
+        "end": true,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "word": "Word",
+        "n": 1,
+        "dt": -0.15
+      },
+      "kicker": "In French?",
+      "phrase": "Ain't nobody got time for **that**.",
+      "en": "How would a French person say it?"
+    },
+    {
+      "type": "swap",
+      "layout": "stack",
+      "label": [
+        "Word for word",
+        "What you'd actually hear"
+      ],
+      "start": {
+        "beat": "explain",
+        "word": "Word",
+        "n": 1,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "word": "Literally,",
+        "n": 1,
+        "dt": -0.15
+      },
+      "fromSize": 84,
+      "toSize": 124,
+      "top": 450,
+      "items": [
+        {
+          "from": "Personne n'a le temps pour ça",
+          "to": "J'ai pas que ça\nà faire !",
+          "at": {
+            "beat": "explain",
+            "word": "Personne",
+            "n": 1,
+            "dt": 0.0
+          },
+          "toAt": {
+            "beat": "explain",
+            "word": "J'ai",
+            "n": 1,
+            "dt": -0.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "start": {
+        "beat": "explain",
+        "word": "Literally,",
+        "n": 1,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "word": "And",
+        "n": 1,
+        "dt": -0.15
+      },
+      "kicker": "Literally",
+      "phrase": "I don't only have **that** to do",
+      "en": "= I've got better things to do",
+      "notes": [
+        {
+          "at": {
+            "beat": "explain",
+            "word": "better",
+            "n": 1,
+            "dt": 0.0
+          },
+          "text": "**J'ai pas que ça à faire !**"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "start": {
+        "beat": "explain",
+        "word": "And",
+        "n": 1,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "word": "So",
+        "n": 1,
+        "dt": -0.15
+      },
+      "kicker": "Casual, like her “ain't”",
+      "rows": [
+        {
+          "at": {
+            "beat": "explain",
+            "word": "ne",
+            "n": 1,
+            "dt": 0.1
+          },
+          "from": "je n'ai pas",
+          "to": "j'ai pas"
+        }
+      ]
+    },
+    {
+      "type": "scribble",
+      "start": {
+        "beat": "explain",
+        "word": "J'ai",
+        "n": 2,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "end": true,
+        "dt": -0.1
+      },
+      "text": [
+        "J'ai pas que ça",
+        "à faire !"
+      ],
+      "size": 150,
+      "color": "accent",
+      "underline": true,
+      "top": 470,
+      "stagger": 0.45
+    },
+    {
+      "type": "replay",
+      "start": {
+        "beat": "replay",
+        "t": 0
+      },
+      "end": {
+        "beat": "replay",
+        "end": true
+      }
+    },
+    {
+      "type": "endcard",
+      "start": {
+        "beat": "end",
+        "t": 0
+      },
+      "end": {
+        "beat": "end",
+        "end": true
+      },
+      "text": "Lines you know, in **real** French.",
+      "credits": [
+        "Clip: KFOR News 4, Oklahoma City (April 2012), via Dailymotion"
+      ]
+    }
+  ]
+}

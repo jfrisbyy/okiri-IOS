@@ -7,21 +7,44 @@
   "title": "Just Fontaine : 13 buts en une Coupe du monde",
   "teaching_moment": "marquer un but · se casser la jambe (la, not sa) · toujours = still",
   "facts": [
-    {"claim": "Born 18 August 1933 in Marrakech, Morocco", "source": "https://fr.wikipedia.org/wiki/Just_Fontaine"},
-    {"claim": "1958 World Cup in Sweden: 13 goals in 6 matches, a single-tournament record; France finished third", "source": "https://fr.wikipedia.org/wiki/Just_Fontaine ; https://inside.fifa.com/en/news/fontaine-s-record-13-goal-haul-2837513"},
-    {"claim": "Double fracture of the left leg 20 March 1960 (v Sochaux), again 1 January 1961 (v Limoges)", "source": "https://fr.wikipedia.org/wiki/Just_Fontaine"},
-    {"claim": "Last match July 1962, aged 28", "source": "https://fr.wikipedia.org/wiki/Just_Fontaine ; https://olympics.com/en/news/french-legend-just-fontaine-dies"},
-    {"claim": "Kylian Mbappé top scorer of the 2026 World Cup with 10 goals; record still stands", "source": "https://www.dhnet.be/dernieres-depeches/2026/07/20/coupe-du-monde-2026-kylian-mbappe-finit-meilleur-buteur-du-tournoi-avec-10-buts-G74BFB6BMFFQLL3MBRPVV3LKZ4/"}
+    {
+      "claim": "Born 18 August 1933 in Marrakech, Morocco",
+      "source": "https://fr.wikipedia.org/wiki/Just_Fontaine"
+    },
+    {
+      "claim": "1958 World Cup in Sweden: 13 goals in 6 matches, a single-tournament record; France finished third",
+      "source": "https://fr.wikipedia.org/wiki/Just_Fontaine ; https://inside.fifa.com/en/news/fontaine-s-record-13-goal-haul-2837513"
+    },
+    {
+      "claim": "Double fracture of the left leg 20 March 1960 (v Sochaux), again 1 January 1961 (v Limoges)",
+      "source": "https://fr.wikipedia.org/wiki/Just_Fontaine"
+    },
+    {
+      "claim": "Last match July 1962, aged 28",
+      "source": "https://fr.wikipedia.org/wiki/Just_Fontaine ; https://olympics.com/en/news/french-legend-just-fontaine-dies"
+    },
+    {
+      "claim": "Kylian Mbappé top scorer of the 2026 World Cup with 10 goals; record still stands",
+      "source": "https://www.dhnet.be/dernieres-depeches/2026/07/20/coupe-du-monde-2026-kylian-mbappe-finit-meilleur-buteur-du-tournoi-avec-10-buts-G74BFB6BMFFQLL3MBRPVV3LKZ4/"
+    }
   ],
   "sources": {
     "archive": {
       "kind": "video",
       "file": "${DOWNLOADS}/story/x6l9iba.mp4",
       "url": "https://www.dailymotion.com/video/x6l9iba",
-      "what": "Sudinfo, « Les belles histoires de l'oncle Philippe » #25 « Les 13 buts de Fontaine… dont 4 en consolation (1958) » — archive photos of the 1958 World Cup and of Fontaine later in life; used muted",
+      "what": "Sudinfo, « Les belles histoires de l'oncle Philippe » #25 « Les 13 buts de Fontaine… dont 4 en consolation (1958) » — archive photos of the 1958 World Cup and of Fontaine later in life; used muted; cropped to the top 246 px so the Sudinfo title banner stays out of frame",
       "license": "rights with the original agencies / Sudinfo; used as a real clip like the other clip-based types",
       "credit": "Archive: Sudinfo (Dailymotion)",
-      "freezes": [41.0]
+      "freezes": [
+        41.0
+      ],
+      "crop": [
+        0,
+        0,
+        512,
+        246
+      ]
     },
     "panini": {
       "kind": "image",
@@ -30,69 +53,677 @@
       "author": "Panini ('Mexico 70' sticker album)",
       "license": "Public domain (as tagged on Wikimedia Commons)",
       "credit": "Image: Panini / Wikimedia Commons (public domain)"
+    },
+    "portrait2016": {
+      "kind": "image",
+      "file": "${DOWNLOADS}/story-wm/fontaine_2016_biard.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Just_Fontaine_2016.jpg",
+      "what": "Just Fontaine in April 2016, at the recording of « Vivement dimanche»",
+      "author": "Georges Biard",
+      "license": "CC BY-SA 3.0",
+      "credit": "Photo: Georges Biard, CC BY-SA 3.0, via Wikimedia Commons"
     }
   },
   "wanted_but_blocked": [
-    {"url": "https://commons.wikimedia.org/wiki/File:17.1.60._Foot._Simon_(TFC)_et_Just_Fontaine_(Reims)_(1960)_-_53Fi6501_(Fontaine).jpg", "author": "André Cros (Fonds André Cros, Archives municipales de Toulouse)", "license": "CC BY-SA 4.0", "why": "1960 Reims photo for the injury beat; upload.wikimedia.org answered 429 to every request from this environment"},
-    {"url": "https://commons.wikimedia.org/wiki/File:Just_Fontaine_2016.jpg", "author": "Georges Biard", "license": "CC BY-SA 3.0", "why": "later-life portrait; same 429"}
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:17.1.60._Foot._Simon_(TFC)_et_Just_Fontaine_(Reims)_(1960)_-_53Fi6501_(Fontaine).jpg",
+      "author": "André Cros (Fonds André Cros, Archives municipales de Toulouse)",
+      "license": "CC BY-SA 4.0",
+      "why": "1960 Reims photo for the injury beat; upload.wikimedia.org answered 429 to every request from this environment; retried on 2026-12-08 through Special:FilePath with a descriptive User-Agent, 10 spaced attempts, still 429"
+    }
   ],
   "voice": {
     "voice_id": "pxxFz70W05uxgTBQoVxE",
     "voice_name": "Georges - Bilingual Warm Storyteller",
     "model": "eleven_v4",
     "lines": [
-      {"text": "Treize buts. En une seule Coupe du monde.", "en": "Thirteen goals. In a single World Cup.", "caption": "target"},
-      {"text": "[pause] Il s'appelle Just Fontaine.", "en": "His name is Just Fontaine.", "caption": "target"},
-      {"text": "Il est né en 1933, à Marrakech, au Maroc.", "en": "He was born in 1933, in Marrakech, Morocco.", "caption": "target"},
-      {"text": "En 1958, il part en Suède avec l'équipe de France,", "en": "In 1958, he goes to Sweden with the French team,", "caption": "target"},
-      {"text": "pour la Coupe du monde.", "en": "for the World Cup.", "caption": "target"},
-      {"text": "Et là… en six matchs, il marque treize buts.", "en": "And then… in six matches, he scores thirteen goals.", "caption": "target", "key": "marque", "id": "t1"},
-      {"text": "[pause] Marquer un but.", "caption": "none"},
-      {"text": "[pause] La France finit troisième.", "en": "France finishes third.", "caption": "target"},
-      {"text": "Mais lui, il entre dans l'histoire.", "en": "But he goes down in history.", "caption": "target"},
-      {"text": "Deux ans plus tard, il se casse la jambe.", "en": "Two years later, he breaks his leg.", "caption": "target", "key": "se casse la jambe.", "id": "t2"},
-      {"text": "Puis encore une fois, l'année suivante.", "en": "Then again, the following year.", "caption": "target"},
-      {"text": "[pause] Se casser la jambe.", "caption": "none"},
-      {"text": "[pause] En 1962, il arrête sa carrière de joueur.", "en": "In 1962, he ends his playing career.", "caption": "target"},
-      {"text": "Il a seulement vingt-huit ans.", "en": "He's only twenty-eight.", "caption": "target"},
-      {"text": "Aujourd'hui, son record tient toujours.", "en": "Today, his record still stands.", "caption": "target", "key": "toujours.", "id": "t3"},
-      {"text": "[pause] Toujours.", "caption": "none"},
-      {"text": "[pause] En 2026, même Kylian Mbappé s'arrête à dix buts.", "en": "In 2026, even Kylian Mbappé stopped at ten.", "caption": "target"}
+      {
+        "text": "Treize buts. En une seule Coupe du monde.",
+        "en": "Thirteen goals. In a single World Cup.",
+        "caption": "target"
+      },
+      {
+        "text": "[pause] Il s'appelle Just Fontaine.",
+        "en": "His name is Just Fontaine.",
+        "caption": "target"
+      },
+      {
+        "text": "Il est né en 1933, à Marrakech, au Maroc.",
+        "en": "He was born in 1933, in Marrakech, Morocco.",
+        "caption": "target"
+      },
+      {
+        "text": "En 1958, il part en Suède avec l'équipe de France,",
+        "en": "In 1958, he goes to Sweden with the French team,",
+        "caption": "target"
+      },
+      {
+        "text": "pour la Coupe du monde.",
+        "en": "for the World Cup.",
+        "caption": "target"
+      },
+      {
+        "text": "Et là… en six matchs, il marque treize buts.",
+        "en": "And then… in six matches, he scores thirteen goals.",
+        "caption": "target",
+        "key": "marque",
+        "id": "t1"
+      },
+      {
+        "text": "[pause] Marquer un but.",
+        "caption": "none"
+      },
+      {
+        "text": "[pause] La France finit troisième.",
+        "en": "France finishes third.",
+        "caption": "target"
+      },
+      {
+        "text": "Mais lui, il entre dans l'histoire.",
+        "en": "But he goes down in history.",
+        "caption": "target"
+      },
+      {
+        "text": "Deux ans plus tard, il se casse la jambe.",
+        "en": "Two years later, he breaks his leg.",
+        "caption": "target",
+        "key": "se casse la jambe.",
+        "id": "t2"
+      },
+      {
+        "text": "Puis encore une fois, l'année suivante.",
+        "en": "Then again, the following year.",
+        "caption": "target"
+      },
+      {
+        "text": "[pause] Se casser la jambe.",
+        "caption": "none"
+      },
+      {
+        "text": "[pause] En 1962, il arrête sa carrière de joueur.",
+        "en": "In 1962, he ends his playing career.",
+        "caption": "target"
+      },
+      {
+        "text": "Il a seulement vingt-huit ans.",
+        "en": "He's only twenty-eight.",
+        "caption": "target"
+      },
+      {
+        "text": "Aujourd'hui, son record tient toujours.",
+        "en": "Today, his record still stands.",
+        "caption": "target",
+        "key": "toujours.",
+        "id": "t3"
+      },
+      {
+        "text": "[pause] Toujours.",
+        "caption": "none"
+      },
+      {
+        "text": "[pause] En 2026, même Kylian Mbappé s'arrête à dix buts.",
+        "en": "In 2026, even Kylian Mbappé stopped at ten.",
+        "caption": "target"
+      }
     ]
   },
-  "layout": {"captionSize": 54},
   "beats": [
-    {"id": "s0", "voice": [0, 0], "pad": [0.4, 0.4], "media": {"src": "archive", "from": 12.0, "fit": "frame", "volume": 0}},
-    {"id": "s1", "voice": [1, 2], "pad": [0.2, 0.3], "media": {"src": "panini", "fit": "frame", "zoom": [1.0, 1.12], "focus": [0.5, 0.3]}},
-    {"id": "s2", "voice": [3, 4], "pad": [0.2, 0.3], "media": {"src": "archive", "from": 16.0, "fit": "frame", "volume": 0}},
-    {"id": "s3", "voice": [5, 5], "pad": [0.2, 0.5], "media": {"src": "archive", "from": 28.0, "fit": "frame", "volume": 0}},
-    {"id": "s4", "voice": [6, 6], "pad": [0.3, 1.0], "media": {"src": "archive", "from": 32.0, "fit": "frame", "volume": 0}},
-    {"id": "s5", "voice": [7, 7], "pad": [0.3, 0.2], "media": {"src": "archive", "from": 36.0, "fit": "frame", "volume": 0}},
-    {"id": "s6", "voice": [8, 8], "pad": [0.2, 0.3], "media": {"src": "archive", "from": 12.5, "fit": "frame", "volume": 0}},
-    {"id": "s7", "voice": [9, 9], "pad": [0.2, 0.5], "media": {"src": "archive", "freeze": 41.0, "fit": "frame", "zoom": [1.05, 1.15], "focus": [0.45, 0.5]}},
-    {"id": "s8", "voice": [10, 11], "pad": [0.2, 1.4], "media": {"src": "archive", "freeze": 41.0, "fit": "frame", "zoom": [1.15, 1.25], "focus": [0.45, 0.5], "fadeIn": 0}},
-    {"id": "s9", "voice": [12, 13], "pad": [0.2, 0.3], "media": {"src": "panini", "fit": "frame", "zoom": [1.15, 1.0], "focus": [0.5, 0.3]}},
-    {"id": "s10", "voice": [14, 14], "pad": [0.2, 0.5], "media": {"src": "archive", "from": 54.0, "fit": "frame", "volume": 0}},
-    {"id": "s11", "voice": [15, 15], "pad": [0.3, 1.0], "media": {"src": "archive", "from": 55.5, "fit": "frame", "volume": 0}},
-    {"id": "s12", "voice": [16, 16], "pad": [0.3, 0.8], "media": {"src": "archive", "from": 46.5, "fit": "frame", "volume": 0}},
-    {"id": "end", "dur": 3.0, "media": {"src": "panini", "fit": "frame", "zoom": [1.0, 1.04], "focus": [0.5, 0.3]}}
+    {
+      "id": "s0",
+      "voice": [
+        0,
+        0
+      ],
+      "pad": [
+        0.4,
+        0.4
+      ],
+      "media": [
+        {
+          "src": "archive",
+          "from": 28.0,
+          "volume": 0
+        },
+        {
+          "src": "archive",
+          "from": 36.5,
+          "volume": 0,
+          "at": {
+            "beat": "s0",
+            "word": "En",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "voice": [
+        1,
+        2
+      ],
+      "pad": [
+        0.2,
+        0.3
+      ],
+      "media": [
+        {
+          "src": "panini",
+          "fit": "framed",
+          "frame": "oval"
+        },
+        {
+          "src": "archive",
+          "from": 9.5,
+          "volume": 0,
+          "at": {
+            "beat": "s1",
+            "word": "est",
+            "n": 1,
+            "dt": 0.0
+          }
+        },
+        {
+          "src": "panini",
+          "at": {
+            "beat": "s1",
+            "word": "Marrakech,",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "voice": [
+        3,
+        4
+      ],
+      "pad": [
+        0.2,
+        0.3
+      ],
+      "media": [
+        {
+          "src": "archive",
+          "from": 16.5,
+          "volume": 0
+        },
+        {
+          "src": "archive",
+          "from": 21.0,
+          "volume": 0,
+          "fit": "framed",
+          "at": {
+            "beat": "s2",
+            "word": "avec",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "voice": [
+        5,
+        5
+      ],
+      "pad": [
+        0.2,
+        0.5
+      ],
+      "media": [
+        {
+          "src": "archive",
+          "from": 27.0,
+          "volume": 0
+        },
+        {
+          "src": "archive",
+          "from": 30.0,
+          "volume": 0,
+          "at": {
+            "beat": "s3",
+            "word": "il",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "voice": [
+        6,
+        6
+      ],
+      "pad": [
+        0.3,
+        1.0
+      ],
+      "media": {
+        "src": "archive",
+        "from": 32.0,
+        "volume": 0
+      }
+    },
+    {
+      "id": "s5",
+      "voice": [
+        7,
+        7
+      ],
+      "pad": [
+        0.3,
+        0.2
+      ],
+      "media": {
+        "src": "archive",
+        "from": 37.0,
+        "volume": 0
+      }
+    },
+    {
+      "id": "s6",
+      "voice": [
+        8,
+        8
+      ],
+      "pad": [
+        0.2,
+        0.3
+      ],
+      "media": {
+        "src": "archive",
+        "from": 12.0,
+        "volume": 0
+      }
+    },
+    {
+      "id": "s7",
+      "voice": [
+        9,
+        9
+      ],
+      "pad": [
+        0.2,
+        0.5
+      ],
+      "media": {
+        "src": "archive",
+        "freeze": 41.0,
+        "focus": [
+          0.45,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "voice": [
+        10,
+        11
+      ],
+      "pad": [
+        0.2,
+        1.4
+      ],
+      "media": [
+        {
+          "src": "archive",
+          "freeze": 41.0,
+          "focus": [
+            0.45,
+            0.5
+          ],
+          "transition": "cut"
+        },
+        {
+          "src": "archive",
+          "from": 38.0,
+          "volume": 0,
+          "at": {
+            "beat": "s8",
+            "word": "Se",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "voice": [
+        12,
+        13
+      ],
+      "pad": [
+        0.2,
+        0.3
+      ],
+      "media": [
+        {
+          "src": "panini",
+          "fit": "framed",
+          "frame": "oval"
+        },
+        {
+          "src": "archive",
+          "from": 13.5,
+          "volume": 0,
+          "at": {
+            "beat": "s9",
+            "word": "Il",
+            "n": 2,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "voice": [
+        14,
+        14
+      ],
+      "pad": [
+        0.2,
+        0.5
+      ],
+      "media": [
+        {
+          "src": "portrait2016",
+          "fit": "framed",
+          "frame": "oval"
+        },
+        {
+          "src": "archive",
+          "from": 47.0,
+          "volume": 0,
+          "focus": [
+            0.6,
+            0.38
+          ],
+          "at": {
+            "beat": "s10",
+            "word": "record"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "voice": [
+        15,
+        15
+      ],
+      "pad": [
+        0.3,
+        1.0
+      ],
+      "media": {
+        "src": "archive",
+        "from": 54.0,
+        "volume": 0
+      }
+    },
+    {
+      "id": "s12",
+      "voice": [
+        16,
+        16
+      ],
+      "pad": [
+        0.3,
+        0.8
+      ],
+      "media": [
+        {
+          "src": "archive",
+          "from": 28.5,
+          "volume": 0
+        },
+        {
+          "src": "panini",
+          "fit": "framed",
+          "frame": "oval",
+          "at": {
+            "beat": "s12",
+            "word": "dix",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 3.0,
+      "media": {
+        "src": "panini"
+      }
+    }
   ],
   "events": [
-    {"type": "hook", "start": 0, "end": {"beat": "s1", "end": true}, "text": "The record **nobody** has beaten since 1958", "sub": "Une histoire en français facile"},
-    {"type": "tap", "caption": "t1", "at": {"beat": "s3", "end": true, "dt": -0.35}, "hold": 0.4},
-    {"type": "card", "origin_caption": "t1", "start": {"beat": "s3", "end": true, "dt": -0.15}, "end": {"beat": "s4", "end": true, "dt": -0.1},
-     "kicker": "Le mot", "phrase": "**marquer** un but", "en": "to score a goal",
-     "notes": [{"at": {"beat": "s4", "word": "but.", "edge": "end"}, "text": "il **marque** = he scores", "en": "un but = a goal"}]},
-    {"type": "tap", "caption": "t2", "at": {"beat": "s7", "end": true, "dt": -0.35}, "hold": 0.4},
-    {"type": "card", "origin_caption": "t2", "start": {"beat": "s7", "end": true, "dt": -0.15}, "end": {"beat": "s8", "end": true, "dt": -0.1},
-     "kicker": "Le mot", "phrase": "il se casse **la** jambe", "en": "he breaks his leg",
-     "notes": [{"at": {"beat": "s8", "word": "jambe.", "edge": "end"}, "text": "**la** jambe, not « sa jambe »: the **se** already says whose leg", "en": "same with je me lave **les** mains"}]},
-    {"type": "tap", "caption": "t3", "at": {"beat": "s10", "end": true, "dt": -0.35}, "hold": 0.4},
-    {"type": "card", "origin_caption": "t3", "start": {"beat": "s10", "end": true, "dt": -0.15}, "end": {"beat": "s11", "end": true, "dt": -0.1},
-     "kicker": "Le mot", "phrase": "**toujours**", "en": "here: still (not « always »)",
-     "notes": [{"at": {"beat": "s11", "word": "Toujours.", "edge": "end"}, "text": "Tu es **toujours** là ?", "en": "Are you still there?"}]},
-    {"type": "endcard", "start": {"beat": "end", "t": 0}, "end": {"beat": "end", "end": true},
-     "text": "Real stories, in French you **understand**.",
-     "credits": ["Archive: Sudinfo, « Les belles histoires de l'oncle Philippe » (Dailymotion)", "Image: Panini 'Mexico 70' sticker · Wikimedia Commons (public domain)"]}
+    {
+      "type": "hook",
+      "start": 0,
+      "end": {
+        "beat": "s1",
+        "end": true
+      },
+      "text": "The record **nobody** has beaten since 1958",
+      "sub": "Une histoire en français facile",
+      "big": 1.9
+    },
+    {
+      "type": "number",
+      "start": {
+        "beat": "s0",
+        "word": "une",
+        "n": 1,
+        "dt": 0.05
+      },
+      "end": {
+        "beat": "s0",
+        "end": true
+      },
+      "text": "13"
+    },
+    {
+      "type": "scribble",
+      "start": {
+        "beat": "s2",
+        "word": "1958,",
+        "n": 1,
+        "dt": -0.05
+      },
+      "end": {
+        "beat": "s2",
+        "word": "avec",
+        "n": 1,
+        "dt": -0.1
+      },
+      "text": "1958",
+      "size": 190,
+      "color": "accent",
+      "underline": true,
+      "sparkles": false,
+      "top": 560
+    },
+    {
+      "type": "tap",
+      "caption": "t1",
+      "at": {
+        "beat": "s3",
+        "end": true,
+        "dt": -0.35
+      },
+      "hold": 0.4
+    },
+    {
+      "type": "card",
+      "origin_caption": "t1",
+      "start": {
+        "beat": "s3",
+        "end": true,
+        "dt": -0.15
+      },
+      "end": {
+        "beat": "s4",
+        "end": true,
+        "dt": -0.1
+      },
+      "kicker": "Le mot",
+      "phrase": "**marquer** un but",
+      "en": "to score a goal",
+      "notes": [
+        {
+          "at": {
+            "beat": "s4",
+            "word": "but.",
+            "edge": "end"
+          },
+          "text": "il **marque** = he scores",
+          "en": "un but = a goal"
+        }
+      ]
+    },
+    {
+      "type": "tap",
+      "caption": "t2",
+      "at": {
+        "beat": "s7",
+        "end": true,
+        "dt": -0.35
+      },
+      "hold": 0.4
+    },
+    {
+      "type": "card",
+      "origin_caption": "t2",
+      "start": {
+        "beat": "s7",
+        "end": true,
+        "dt": -0.15
+      },
+      "end": {
+        "beat": "s8",
+        "end": true,
+        "dt": -0.1
+      },
+      "kicker": "Le mot",
+      "phrase": "il se casse **la** jambe",
+      "en": "he breaks his leg",
+      "notes": [
+        {
+          "at": {
+            "beat": "s8",
+            "word": "jambe.",
+            "edge": "end"
+          },
+          "text": "**la** jambe, not « sa jambe »: the **se** already says whose leg",
+          "en": "same with je me lave **les** mains"
+        }
+      ]
+    },
+    {
+      "type": "scribble",
+      "start": {
+        "beat": "s9",
+        "word": "vingt-huit",
+        "n": 1,
+        "dt": -0.05
+      },
+      "end": {
+        "beat": "s9",
+        "end": true,
+        "dt": -0.1
+      },
+      "text": "28",
+      "size": 230,
+      "color": "accent",
+      "circle": true,
+      "sparkles": false,
+      "top": 540
+    },
+    {
+      "type": "tap",
+      "caption": "t3",
+      "at": {
+        "beat": "s10",
+        "end": true,
+        "dt": -0.35
+      },
+      "hold": 0.4
+    },
+    {
+      "type": "card",
+      "origin_caption": "t3",
+      "start": {
+        "beat": "s10",
+        "end": true,
+        "dt": -0.15
+      },
+      "end": {
+        "beat": "s11",
+        "end": true,
+        "dt": -0.1
+      },
+      "kicker": "Le mot",
+      "phrase": "**toujours**",
+      "en": "here: still (not « always »)",
+      "notes": [
+        {
+          "at": {
+            "beat": "s11",
+            "word": "Toujours.",
+            "edge": "end"
+          },
+          "text": "Tu es **toujours** là ?",
+          "en": "Are you still there?"
+        }
+      ]
+    },
+    {
+      "type": "scribble",
+      "start": {
+        "beat": "s12",
+        "word": "dix",
+        "n": 1,
+        "dt": -0.05
+      },
+      "end": {
+        "beat": "s12",
+        "end": true,
+        "dt": -0.1
+      },
+      "text": "13 > 10",
+      "size": 200,
+      "color": "accent",
+      "underline": true,
+      "top": 520,
+      "dimAmount": 0.3
+    },
+    {
+      "type": "endcard",
+      "start": {
+        "beat": "end",
+        "t": 0
+      },
+      "end": {
+        "beat": "end",
+        "end": true
+      },
+      "text": "Real stories, in French you **understand**.",
+      "credits": [
+        "Archive: Sudinfo, « Les belles histoires de l'oncle Philippe » (Dailymotion)",
+        "Image: Panini 'Mexico 70' sticker · Wikimedia Commons (public domain)",
+        "Photo (2016): Georges Biard, CC BY-SA 3.0, via Wikimedia Commons"
+      ]
+    }
   ]
 }

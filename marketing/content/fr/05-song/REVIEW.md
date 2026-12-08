@@ -24,3 +24,15 @@ The card repeats the first of these two lines. No other lyric line appears anywh
 - Read back correctly: « Qui dit… dit », « Qui dit vacances dit soleil », « alors, on danse », *taf*.
 - *Thunes* came back as « thune », which is the same sound.
 - The recogniser skipped « Stromae, Alors on danse » and « Qui dit études dit travail ». Their timings were interpolated between the neighbouring words. They sit inside the narration slice, so nothing is cut.
+
+## Template v2 presentation (2026-12-08)
+The script, the voice take and the teaching moment are unchanged. The on-screen text that v2 adds (chalk doodles, kinetic words, the split cards) introduces no new French: every item comes from a line already reviewed above.
+
+| On screen | Comes from |
+|---|---|
+| Card « **Qui dit** études **dit** travail » | lyric line 1 (unchanged) |
+| Chalk « Qui dit X, dit Y » | the pattern named in narration line 4 (« Qui dit… dit… »), with X and Y as placeholders |
+| Kinetic « who says studies, says work » / « = studies mean work » | narration lines 5–6 (English) |
+| Card « **Qui dit** vacances **dit** soleil. » | the v1 card note, already reviewed |
+| Chalk « le taf » → work, « les thunes » → money (no strike-through: the slang is not wrong) | the v1 chip and narration line 8 |
+| Chalk « alors, on danse » | narration line 9 and the song title |

@@ -25,36 +25,263 @@
     "voice_name": "Georges - Bilingual Warm Storyteller",
     "model": "eleven_v4",
     "lines": [
-      {"text": "[warmly] At school, you learned: « Nous allons au cinéma. »"},
-      {"text": "Totally correct."},
-      {"text": "But in a normal conversation, French people say: « On va au ciné. »"},
-      {"text": "« On » is the everyday way to say « we »."},
-      {"text": "And the verb works like « il » or « elle »: « on va », « on mange », « on y va ? »"},
-      {"text": "So next time, try this: « On se voit demain ? »"}
+      {
+        "text": "[warmly] At school, you learned: « Nous allons au cinéma. »"
+      },
+      {
+        "text": "Totally correct."
+      },
+      {
+        "text": "But in a normal conversation, French people say: « On va au ciné. »"
+      },
+      {
+        "text": "« On » is the everyday way to say « we »."
+      },
+      {
+        "text": "And the verb works like « il » or « elle »: « on va », « on mange », « on y va ? »"
+      },
+      {
+        "text": "So next time, try this: « On se voit demain ? »"
+      }
     ]
   },
   "beats": [
-    {"id": "p0", "voice": [0, 1], "pad": [0.5, 0.3], "media": {"src": "cinema", "fit": "cover", "zoom": [1.0, 1.08], "focus": [0.35, 0.45]}},
-    {"id": "p1", "voice": [2, 4], "pad": [0.2, 0.5], "media": {"src": "cinema", "fit": "cover", "zoom": [1.08, 1.2], "focus": [0.3, 0.5], "fadeIn": 0}},
-    {"id": "p2", "voice": [5, 5], "pad": [0.3, 1.2], "media": {"src": "cafe", "fit": "cover", "zoom": [1.0, 1.1], "focus": [0.5, 0.6]}},
-    {"id": "end", "dur": 2.4, "media": {"src": "cafe", "fit": "cover", "zoom": [1.1, 1.12], "focus": [0.5, 0.6], "fadeIn": 0}}
+    {
+      "id": "p0",
+      "voice": [
+        0,
+        1
+      ],
+      "pad": [
+        0.5,
+        0.3
+      ],
+      "media": {
+        "src": "cinema",
+        "center": [
+          0.38,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "p1",
+      "voice": [
+        2,
+        4
+      ],
+      "pad": [
+        0.2,
+        0.5
+      ],
+      "media": [
+        {
+          "src": "cinema",
+          "center": [
+            0.55,
+            0.5
+          ],
+          "transition": "cut"
+        },
+        {
+          "src": "cafe",
+          "at": {
+            "beat": "p1",
+            "word": "And",
+            "n": 1,
+            "dt": 0.0
+          },
+          "center": [
+            0.5,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "voice": [
+        5,
+        5
+      ],
+      "pad": [
+        0.3,
+        1.2
+      ],
+      "media": [
+        {
+          "src": "cafe",
+          "fit": "framed",
+          "frame": "rect",
+          "center": [
+            0.5,
+            0.55
+          ]
+        },
+        {
+          "src": "cafe",
+          "at": {
+            "beat": "p2",
+            "word": "On",
+            "n": 1,
+            "dt": 0.0
+          },
+          "center": [
+            0.5,
+            0.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 2.4,
+      "media": {
+        "src": "cinema",
+        "center": [
+          0.4,
+          0.45
+        ]
+      }
+    }
   ],
   "events": [
-    {"type": "hook", "start": 0, "end": {"beat": "p1", "end": true}, "text": "How French people **actually** say « we »"},
-    {"type": "card", "start": {"beat": "p0", "t": 0.15}, "end": {"beat": "p1", "end": true, "dt": -0.1}, "dimAmount": 0.45,
-     "kicker": "How you'd actually say it",
-     "rows": [
-       {"stack": true, "label": "Textbook", "from": "Nous allons au cinéma.", "at": {"beat": "p0", "word": "Nous"},
-        "toLabel": "Real life", "to": "**On** va au **ciné**.", "toAt": {"beat": "p1", "word": "On", "n": 1}}
-     ],
-     "notes": [
-       {"at": {"beat": "p1", "word": "On", "n": 2}, "text": "**on** = the everyday « we »", "en": "ciné = short for cinéma"},
-       {"at": {"beat": "p1", "word": "like"}, "text": "verb like il / elle: on **va** · on **mange** · on y **va** ?"}
-     ]},
-    {"type": "card", "start": {"beat": "p2", "word": "try"}, "end": {"beat": "p2", "end": true, "dt": -0.1}, "dimAmount": 0.35,
-     "kicker": "Try it", "phrase": "**On** se voit demain ?", "en": "See you tomorrow?"},
-    {"type": "endcard", "start": {"beat": "end", "t": 0}, "end": {"beat": "end", "end": true},
-     "text": "French the way people **actually** say it.",
-     "credits": ["Visuals: generated (no real people or places depicted)"]}
+    {
+      "type": "hook",
+      "start": 0,
+      "end": {
+        "beat": "p1",
+        "end": true
+      },
+      "text": "How French people **actually** say « we »",
+      "big": 1.7
+    },
+    {
+      "type": "swap",
+      "layout": "stack",
+      "label": [
+        "Textbook",
+        "Real life"
+      ],
+      "start": {
+        "beat": "p0",
+        "word": "Nous",
+        "n": 1,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "p1",
+        "word": "And",
+        "n": 1,
+        "dt": -0.15
+      },
+      "fromSize": 96,
+      "toSize": 140,
+      "top": 470,
+      "items": [
+        {
+          "from": "Nous allons au cinéma.",
+          "to": "On va au ciné.",
+          "at": {
+            "beat": "p0",
+            "word": "Nous",
+            "n": 1,
+            "dt": 0.0
+          },
+          "toAt": {
+            "beat": "p1",
+            "word": "On",
+            "n": 1,
+            "dt": -0.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "kinetic",
+      "start": {
+        "beat": "p1",
+        "word": "like",
+        "n": 1,
+        "dt": -0.05
+      },
+      "end": {
+        "beat": "p1",
+        "end": true,
+        "dt": -0.1
+      },
+      "top": 520,
+      "items": [
+        {
+          "text": "il / elle",
+          "at": {
+            "beat": "p1",
+            "word": "il",
+            "n": 1,
+            "dt": 0.0
+          },
+          "size": 76,
+          "box": true
+        },
+        {
+          "text": "on **va**",
+          "at": {
+            "beat": "p1",
+            "word": "on",
+            "n": 3,
+            "dt": 0.0
+          }
+        },
+        {
+          "text": "on **mange**",
+          "at": {
+            "beat": "p1",
+            "word": "on",
+            "n": 4,
+            "dt": 0.0
+          }
+        },
+        {
+          "text": "on y **va** ?",
+          "at": {
+            "beat": "p1",
+            "word": "on",
+            "n": 5,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "start": {
+        "beat": "p2",
+        "word": "try"
+      },
+      "end": {
+        "beat": "p2",
+        "end": true,
+        "dt": -0.1
+      },
+      "dimAmount": 0.35,
+      "kicker": "Try it",
+      "phrase": "**On** se voit demain ?",
+      "en": "See you tomorrow?"
+    },
+    {
+      "type": "endcard",
+      "start": {
+        "beat": "end",
+        "t": 0
+      },
+      "end": {
+        "beat": "end",
+        "end": true
+      },
+      "text": "French the way people **actually** say it.",
+      "credits": [
+        "Visuals: generated (no real people or places depicted)"
+      ]
+    }
   ]
 }

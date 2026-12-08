@@ -2,27 +2,41 @@ import React from 'react';
 import {theme, contentWidth} from '../theme.js';
 import {clamp, easeOut, lerp, window01} from '../lib/anim.js';
 import {Finger} from './Tap.jsx';
+import {DoodleBox} from './Doodle.jsx';
 
 const C = theme.color;
+const Z = theme.zone;
 
-const tokenOpacity = (t, w, karaoke) => {
-  if (!karaoke || !w || w.start == null) return 1;
-  if (t >= w.start - 0.02) return 1;
-  return 0.5;
+// Readable over any footage: a dark stroke painted under the fill, plus a soft shadow.
+export const outline = (px = 10) => ({
+  WebkitTextStroke: `${px}px rgba(0,0,0,0.82)`,
+  paintOrder: 'stroke fill',
+  textShadow: '0 4px 22px rgba(0,0,0,0.7)',
+});
+
+const autoSize = (text, base) => {
+  const n = String(text).length;
+  if (n > 46) return Math.round(base * 0.78);
+  if (n > 34) return Math.round(base * 0.86);
+  return base;
 };
 
-// Target-language caption: big bold line + smaller English line. Optional tappable key phrase.
-export const TargetCaption = ({cap, t, top}) => {
-  const o = window01(t, cap.start, cap.end, 0.18, 0.18);
+const enter = (t, start) => {
+  const k = easeOut(clamp((t - start) / 0.18));
+  return {transform: `translateY(${lerp(22, 0, k)}px) scale(${lerp(0.94, 1, k)})`};
+};
+
+// Target-language caption: big bold line (karaoke when word times exist) + smaller English line.
+// The tappable key phrase gets the fingertip, a ripple and a chalk circle drawn round it.
+export const TargetCaption = ({cap, t}) => {
+  const o = window01(t, cap.start, cap.end, 0.12, 0.15);
   if (o <= 0) return null;
-  const tokens = cap.tokens; // [{w, start, end, key:boolean}]
+  const tokens = cap.tokens;
   const tapAt = cap.tapAt;
   const tapped = tapAt != null && t >= tapAt;
-  const keyGlow = tapAt != null ? clamp((t - tapAt) / 0.2) : 0;
   const hint = tapAt != null && t < tapAt ? 0.5 + 0.5 * Math.sin((t - cap.start) * 6) : 0;
-  const rise = lerp(18, 0, easeOut(clamp((t - cap.start) / 0.25)));
+  const size = cap.size || autoSize(cap.fr, theme.caption.target);
 
-  // group key tokens into one span so the finger and highlight sit on the phrase
   const parts = [];
   let i = 0;
   while (i < tokens.length) {
@@ -34,34 +48,37 @@ export const TargetCaption = ({cap, t, top}) => {
       parts.push({key: false, run: [tokens[i++]]});
     }
   }
+  // a long key phrase wraps over lines: circle the whole line block instead of the inline span
+  const keyText = tokens.filter((x) => x.key).map((x) => x.w).join(' ');
+  const blockKey = tapAt != null && keyText.length > 16;
+  const wordStyle = (w) => {
+    if (!cap.karaoke || w.start == null) return {};
+    if (t < w.start - 0.02) return {opacity: 0.5};
+    const k = clamp((t - w.start) / 0.12);
+    return {display: 'inline-block', transform: `scale(${lerp(1.06, 1, easeOut(k))})`};
+  };
   return (
     <div
       style={{
         position: 'absolute',
         left: theme.safe.left,
         width: contentWidth,
-        top,
+        bottom: theme.height - (cap.bottom ?? Z.captionBottom),
         opacity: o,
-        transform: `translateY(${rise}px)`,
         textAlign: 'center',
+        ...enter(t, cap.start),
       }}
     >
-      <div
-        style={{
-          fontSize: cap.size || theme.caption.target,
-          fontWeight: 800,
-          lineHeight: 1.18,
-          color: C.text,
-          letterSpacing: -0.5,
-          textShadow: '0 3px 14px rgba(0,0,0,0.75)',
-        }}
-      >
+      <div style={{position: 'relative', display: 'inline-block', fontSize: size, fontWeight: 800, lineHeight: 1.14, color: C.text, letterSpacing: -0.5, ...outline(size > 64 ? 11 : 9)}}>
+        {blockKey ? <DoodleBox kind="circle" t={t} at={tapAt + 0.05} dur={0.45} color={C.accent} width={8} pad={[18, 30]} /> : null}
+        {blockKey ? <Finger t={t} at={tapAt} /> : null}
         {parts.map((p, pi) => {
+          // the space sits outside each word span: inside an inline-block it would be trimmed
           const words = p.run.map((w, wi) => (
-            <span key={wi} style={{opacity: tokenOpacity(t, w, cap.karaoke)}}>
-              {w.w}
+            <React.Fragment key={wi}>
+              <span style={wordStyle(w)}>{w.w}</span>
               {wi < p.run.length - 1 ? ' ' : ''}
-            </span>
+            </React.Fragment>
           ));
           const sep = pi < parts.length - 1 ? ' ' : '';
           if (!p.key) return <React.Fragment key={pi}>{words}{sep}</React.Fragment>;
@@ -70,23 +87,22 @@ export const TargetCaption = ({cap, t, top}) => {
               <span
                 style={{
                   position: 'relative',
-                  display: 'inline',
-                  padding: '0 6px',
-                  margin: '0 -6px',
-                  borderRadius: 12,
-                  background: `rgba(255,106,26,${0.92 * keyGlow})`,
-                  color: tapped ? '#fff' : C.text,
-                  boxDecorationBreak: 'clone',
-                  WebkitBoxDecorationBreak: 'clone',
+                  display: blockKey ? 'inline' : 'inline-block',
+                  color: tapped ? C.accentLight : C.text,
                   textDecoration: tapped ? 'none' : 'underline',
                   textDecorationStyle: 'dotted',
                   textDecorationColor: `rgba(255,106,26,${0.55 + 0.45 * hint})`,
-                  textDecorationThickness: 5,
-                  textUnderlineOffset: 10,
+                  textDecorationThickness: 6,
+                  textUnderlineOffset: 12,
                 }}
               >
                 {words}
-                {tapAt != null ? <Finger t={t} at={tapAt} /> : null}
+                {tapAt != null && !blockKey ? (
+                  <span style={{position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, display: 'block'}}>
+                    <DoodleBox kind="circle" t={t} at={tapAt + 0.05} dur={0.4} color={C.accent} width={8} pad={[14, 26]} />
+                  </span>
+                ) : null}
+                {tapAt != null && !blockKey ? <Finger t={t} at={tapAt} /> : null}
               </span>
               {sep}
             </React.Fragment>
@@ -94,69 +110,60 @@ export const TargetCaption = ({cap, t, top}) => {
         })}
       </div>
       {cap.en ? (
-        <>
-          <div style={{width: 44, height: 4, borderRadius: 2, background: C.accent, margin: '18px auto 14px'}} />
-          <div
-            style={{
-              fontSize: theme.caption.english,
-              fontWeight: 500,
-              fontStyle: 'italic',
-              lineHeight: 1.25,
-              color: C.muted,
-              textShadow: '0 2px 10px rgba(0,0,0,0.8)',
-            }}
-          >
-            {cap.en}
-          </div>
-        </>
+        <div
+          style={{
+            marginTop: 16,
+            fontSize: theme.caption.english,
+            fontWeight: 600,
+            lineHeight: 1.22,
+            color: 'rgba(255,255,255,0.92)',
+            ...outline(7),
+          }}
+        >
+          {cap.en}
+        </div>
       ) : null}
     </div>
   );
 };
 
-// Narrator subtitles (English narration with French inside « »): French words in accent colour.
+// Narrator subtitles: short phrases, word-by-word, French words in the accent colour.
 export const VoiceCaption = ({cap, t}) => {
-  const o = window01(t, cap.start, cap.end, 0.12, 0.12);
+  const o = window01(t, cap.start, cap.end, 0.08, 0.1);
   if (o <= 0) return null;
+  const size = theme.caption.voice;
   return (
     <div
       style={{
         position: 'absolute',
         left: theme.safe.left,
         width: contentWidth,
-        top: cap.top,
+        bottom: theme.height - (cap.bottom ?? Z.captionBottom - 20),
         opacity: o,
         textAlign: 'center',
+        ...enter(t, cap.start),
       }}
     >
-      <span
-        style={{
-          display: 'inline',
-          fontSize: theme.caption.voice,
-          fontWeight: 650,
-          lineHeight: 1.42,
-          color: C.text,
-          background: 'rgba(12,12,14,0.62)',
-          padding: '6px 16px',
-          borderRadius: 14,
-          boxDecorationBreak: 'clone',
-          WebkitBoxDecorationBreak: 'clone',
-        }}
-      >
-        {cap.words.map((w, i) => (
-          <span
-            key={i}
-            style={{
-              color: w.fr ? '#FF8A4A' : C.text,
-              fontWeight: w.fr ? 800 : 650,
-              opacity: t >= w.start - 0.03 ? 1 : 0.42,
-            }}
-          >
-            {w.w}
-            {i < cap.words.length - 1 ? ' ' : ''}
-          </span>
-        ))}
-      </span>
+      <div style={{fontSize: size, fontWeight: 800, lineHeight: 1.2, letterSpacing: -0.4, ...outline(10)}}>
+        {cap.words.map((w, i) => {
+          const on = t >= w.start - 0.03;
+          const k = clamp((t - w.start) / 0.12);
+          return (
+            <span
+              key={i}
+              style={{
+                display: 'inline-block',
+                color: w.fr ? C.accentLight : C.text,
+                opacity: on ? 1 : 0.45,
+                transform: on ? `scale(${lerp(1.06, 1, easeOut(k))})` : 'none',
+                marginRight: i < cap.words.length - 1 ? '0.36em' : 0,
+              }}
+            >
+              {w.w}
+            </span>
+          );
+        })}
+      </div>
     </div>
   );
 };
@@ -164,7 +171,7 @@ export const VoiceCaption = ({cap, t}) => {
 export const CaptionTrack = ({spec, t}) => (
   <>
     {(spec.captions || []).map((c, i) => (
-      <TargetCaption key={`c${i}`} cap={c} t={t} top={c.top ?? spec.layout.captionTop} />
+      <TargetCaption key={`c${i}`} cap={c} t={t} />
     ))}
     {(spec.voiceCaptions || []).map((c, i) => (
       <VoiceCaption key={`v${i}`} cap={c} t={t} />

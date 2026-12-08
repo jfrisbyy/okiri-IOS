@@ -25,3 +25,13 @@ Voice lines 0–1 ("This is Nabilla…", "Listen: …") were generated but cut f
 
 ## Narration (as generated, eleven_v4, voice Georges)
 > [curious] This is Nabilla, French reality TV, 2013… and France still quotes it. Listen: « T'es une fille, t'as pas de shampoing ? » In class, you learn « tu es », « tu as ». Out loud? They get squashed: « t'es », « t'as ». And the « ne »? In everyday speech, it just disappears. [chuckles] And « Non mais allô, quoi » became the French way of saying: hello?! Are you serious?
+
+## Template v2 presentation (2026-12-08)
+The script, the voice take and the teaching moment are unchanged. The on-screen text that v2 adds (chalk doodles, kinetic words, the split cards) introduces no new French: every item comes from a line already reviewed above.
+
+| On screen | Comes from |
+|---|---|
+| Card « **T'es** une fille, **t'as** pas de shampoing ? » | the clip line (unchanged) |
+| Chalk swap « tu es » → « t'es », « tu as » → « t'as » | narration line 3–4 |
+| Card « No **ne** »; row « tu n'as pas » → « t'as pas » | the v1 card note, already reviewed |
+| Card « Non mais allô, quoi ! » | the v1 chip, already reviewed |

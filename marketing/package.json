@@ -10,6 +10,7 @@
     "queue": "node engine/queue.mjs"
   },
   "dependencies": {
+    "@fontsource/caveat": "5.1.0",
     "@fontsource/inter": "5.1.0",
     "@remotion/bundler": "4.0.250",
     "@remotion/cli": "4.0.250",

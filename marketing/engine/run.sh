@@ -6,6 +6,7 @@
 #     marketing/engine/run.sh content/fr/01-viral/script.json /abs/voice/01-viral.mp3 01-viral
 #
 #   1. prep_media.py   normalise clips/images into $WORKROOT/<id>/
+#   1c. focus.py       face track per clip, so the 9:16 crop follows the subject
 #   2. transcribe.py   time the narration take
 #   3. align.py        script words <- recogniser timings
 #   4. build_spec.py   beats + anchors -> absolute spec.json
@@ -27,6 +28,8 @@ work="$WORKROOT/$id"
 mkdir -p "$work" "$OUT"
 
 python3 -I "$here/prep_media.py" "$script" "$work"
+python3 -I "$here/focus.py" "$work"
+mkdir -p "$work/sfx" && cp "$root/assets/sfx/"*.mp3 "$work/sfx/"
 if [ -n "$voice" ]; then
   if ! cmp -s "$voice" "$work/voice.mp3"; then
     cp "$voice" "$work/voice.mp3"
@@ -44,7 +47,7 @@ ffmpeg -v error -y -i "$work/raw.mp4" -c:v copy \
   -af "acompressor=threshold=-26dB:ratio=3:attack=5:release=250:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9" \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT/$name.mp4"
 dur="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["duration"])' "$work/spec.json")"
-times="$(python3 -I -c "d=$dur; print(' '.join(f'{d*k/9:.2f}' for k in range(1,10)))")"
+times="$(python3 -I -c "d=$dur; print(' '.join(f'{d*k/11:.2f}' for k in range(1,11)))")"
 # shellcheck disable=SC2086
 "$here/check.sh" "$OUT/$name.mp4" "$work/check.png" $times
 python3 -I "$here/queue.py" add "$script" "$OUT/$name.mp4" "$work/spec.json"

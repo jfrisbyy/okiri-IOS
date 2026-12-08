@@ -30,11 +30,10 @@ Load `social-engine` first. Worked example: `marketing/content/fr/04-phrase/`, *
 
    Never put an English word inside « ».
 4. **Beats and card.**
-   - Images use `fit: "cover"` with Ken Burns.
-   - **Card 1** opens 0.15 s into the video and stays open through the explanation. It has:
-     - `rows: [{stack: true, label: "Textbook", from: "...", at: <word>, toLabel: "Real life", to: "**On** va au **ciné**.", toAt: <word>}]`. The textbook line is struck through when the real one lands.
-     - notes timed to the narration.
-   - **Card 2**, "Try it", holds the take-home phrase and its EN gloss on the second image.
+   - Images are full-bleed with automatic Ken Burns shots; set `center` per segment to aim the crop. Alternate the two images (and a `framed` shot) so the picture changes every 2–3 s.
+   - **Chalk `swap`** (`layout: "stack"`, `label: ["Textbook", "Real life"]`): the textbook line is handwritten on its narration word, struck through, an arrow drawn, and the real line written in orange when the narrator says it.
+   - **`kinetic`** words pop in on the narration for the "how it behaves" examples (« on va », « on mange », « on y va ? »).
+   - **Card**, "Try it", a glass card that holds the take-home phrase and its EN gloss on the second image.
    - Add a `hook`: "How French people **actually** say « we »".
    - End with the `endcard`; its credit says the visuals are generated.
 5. **Accuracy check.** Write `REVIEW.md`, then voice, then `run.sh`.

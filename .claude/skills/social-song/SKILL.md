@@ -27,8 +27,14 @@ Load `social-engine` first. Worked example: `marketing/content/fr/05-song/`, Str
      - Captions for both lines: line 1 with an EN gloss, line 2 with `id: "key"`, `key` = the whole line, `until` into explain.
      - Volume keyframes fade the song in and out.
    - **Tap** at the clip end.
-   - **Card:** `kicker: "The pattern"`, phrase line 1 with `**marks**` on the pattern, `en`, notes ("word for word…", your own natural example sentence), and a `chip` for the slang.
-   - **`explain`:** the narration over the continuing song at volume about 0.07.
+   - **Explain as short moments (template v2), each on its narration words:**
+     - a `card` from the tapped line: `kicker: "The pattern"`, line 1 with `**marks**` on the pattern, `en`;
+     - a chalk `scribble` of the bare pattern (« Qui dit X, dit Y »);
+     - `kinetic` words for the word-for-word gloss;
+     - a second `card` for your own natural example sentence;
+     - a `swap` with `strike: false` for the slang (« le taf » → work, « les thunes » → money);
+     - a closing `scribble` of the title line.
+   - **`explain`:** the narration over the continuing song at volume about 0.07, as a list of segments that alternate `framed` (the cover art or video in a drawn frame) and full-bleed.
    - **`end`:** about 2.4 s of the chorus with the end card. Credit the artist, song and year.
    - Add a `hook`: "What is Stromae **actually** saying?", with `sub` = song and year.
 6. **Narration.** English with the French inside « ». About 20–24 s. You may drop the intro lines if the hook already says it.

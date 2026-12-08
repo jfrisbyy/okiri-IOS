@@ -1,6 +1,6 @@
 ---
 name: social-news
-description: Make an Okiri "News in <language>" short (30–45 s). A real, current news story is retold simply in the target language at A2–B1 level, with target-language captions and English subtitles. It uses the outlet's own article photo (credited "Image: <outlet>") and real footage of the event, shows the outlet and the article's publish date, and taps one key word. Use it when given a target language, optionally with a topic or an article URL.
+description: Make an Okiri "News in <language>" short (30–45 s). A real, current news story is retold simply in the target language at A2–B1 level, with target-language captions and English subtitles. It uses the outlet's own article photo (credited "Image: <outlet>") and real footage of the event, shows the outlet and the article's publish date, and taps one key word. With `source_language: en`, an English news story the viewers already know is adapted instead: its English headline or quote is shown, then how the target-language press or a native speaker would put it. Use it when given a target language, optionally with a topic or an article URL.
 ---
 
 # News in French (30–45 s)
@@ -10,6 +10,16 @@ Load `social-engine` first. Worked example: `marketing/content/fr/02-news/`, fra
 ## Inputs
 - The target language.
 - Optionally a topic or an article URL. With neither, find a story from the last 48 hours.
+- `source_language` (optional, default = the target language). Set it to `en` for the **adaptation mode** below.
+
+## Adaptation mode (`source_language: en`)
+An English-language story the viewers already know (a big UK/US headline, a famous quote from a press conference) is shown in English, then adapted.
+- **Source:** the English outlet's article (outlet and publish date shown, as usual) and real footage. Credit both.
+- **Captions:** the English headline or quote is the main line while it is on screen (`text`, optional `sub`). Then one or two sentences retell the story in simple target-language narration with `caption: "target"` and EN subtitles, exactly as in the default mode.
+- **The teaching moment is the adaptation of one English phrase from the story:** how the target-language press would write the headline, or how a native speaker would say the quote. Typical cases: an English idiom with no literal equivalent, a headline word that changes register, a false friend.
+  - Reveal it big with a chalk `swap` (word for word → what you'd read or hear) and explain it in two or three short lines.
+  - Say why the literal version sounds wrong, fairly: "correct but sounds translated" when it is grammatical.
+- **Accuracy:** every target-language rendering, the literal version, the back-gloss and every claim about usage go through the independent native-level review in `REVIEW.md`. Facts still need the article (and a second source for anything not in it). Never present our adaptation as a quote from a target-language outlet unless one actually wrote it. If one did, cite it.
 
 ## Steps
 1. **Find the article.**
@@ -26,14 +36,16 @@ Load `social-engine` first. Worked example: `marketing/content/fr/02-news/`, fra
 4. **Narration** in the target language, A2–B1:
    - Short sentences in the present or passé composé, with common words.
    - **Paraphrase. Never copy a sentence from the article.**
-   - One voice line per caption. Split long sentences across two lines; about 45 characters or fewer reads well at caption size 54.
+   - One voice line per caption. Split long sentences across two lines; about 45 characters or fewer reads well (captions auto-shrink after 34 characters).
    - Each line has `caption: "target"`, `en`, and optionally `key` + `id` for the tapped word.
    - Add a spoken repetition of the tapped word as its own line with `caption: "none"`, e.g. « Un vitrail… des vitraux. ». The card opens over it.
    - End with a question to the viewer: « Et vous, vous les trouvez comment ? ».
 5. **Beats.**
-   - `open` lasts 2.3 s on the article photo. Add a `hook` such as "Les infos, en **français facile**" and a `sub` with the headline.
-   - Next come one beat per one to three lines, each over a matching footage shot with `volume: 0`.
-   - The last beat goes back on the photo, followed by the `endcard`.
+   - Crop the report's banner and name captions away with the source `crop` (v2 shows footage full-bleed).
+   - `open` lasts 2.3 s on the article photo, `fit: "framed"`. Add a `hook` such as "Les infos, en **français facile**" and a `sub` with the headline.
+   - Next come one beat per one to three lines. Each beat's `media` is a list of two or three matching footage shots with `volume: 0`, changing on narration words (`at`), so the picture changes every 2–3 s.
+   - Mark a number in the story with a chalk `number` (« six » → 6).
+   - The last beat goes back on the photo (framed), followed by the `endcard`.
    - The credits name the article title, outlet, publish date, image and video.
    - Add a `source` event that runs the whole video, with `outlet` and `text: "Publié le …"`.
 6. **One tap.**

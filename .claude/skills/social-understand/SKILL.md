@@ -22,11 +22,11 @@ Load `social-engine` first. Worked example: `marketing/content/fr/06-understand/
      - The **key caption has no `en`.** That is the point: the viewer must guess.
      - Give it `id: "key"`, `key` = the idiom, and `until` = end of the `ask` beat.
    - **Tap** on the key line at the clip end.
-   - **`ask`:** the voice asks the question over a `freeze`, with:
+   - **`ask`:** the voice asks the question over the clip continuing muted (not a freeze), with:
      - a `dim`;
-     - a `prompt` overlay at top 520, with `text: "What does **<idiom>** mean?"` and `sub: "Comment your guess before the answer ↓"`.
-   - **`count`:** 2.6 s with no voice, and a `countdown` placed under the caption (top ≈ 1210).
-   - **`reveal`:** the voice gives the meaning. A `card` with `kicker: "Answer"` gives the idiom with `**marks**` and the meaning in `en`, plus notes:
+     - a `prompt` overlay at top 470, with `text: "What does **<idiom>** mean?"` and `sub: "Comment your guess before the answer ↓"`. The idiom is handwritten in orange chalk and circled.
+   - **`count`:** 2.6 s with no voice, and a chalk `countdown` (top ≈ 1000). Each number ticks.
+   - **`reveal`:** the voice gives the meaning. A `card` with `variant: "reveal"` (sparkles) and `kicker: "Answer"` gives the idiom with `**marks**` and the meaning in `en`, plus notes:
      - the clip line with its EN meaning;
      - "Literally: « … »".
    - **`end`:** the end card, "Got it right? Follow for **one** a day.", with the film or show credit.

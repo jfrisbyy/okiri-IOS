@@ -27,3 +27,11 @@ How the key line « Je peux pas lui poser un lapin » was confirmed:
 - The rest of his sentence, « …ça serait dur… », was not clear enough, so it is not shown.
 
 **Narration:** short English only, built from voice lines 1–2, 4 and 6. Lines 0, 3 and 5 were cut to keep the video near 20 s, because the on-screen prompt already says "comment".
+
+## Template v2 presentation (2026-12-08)
+The script, the voice take and the teaching moment are unchanged. The on-screen text that v2 adds (chalk doodles, kinetic words, the split cards) introduces no new French: every item comes from a line already reviewed above.
+
+| On screen | Comes from |
+|---|---|
+| Prompt with « poser un lapin » handwritten and circled | the v1 prompt, already reviewed |
+| Answer card with sparkles | the v1 answer card, unchanged |

@@ -41,3 +41,15 @@
 | Card: toujours = still · Tu es **toujours** là ? = Are you still there? | | ✅ The example is unambiguous. We avoided « il pleut toujours », which can also mean "it always rains". |
 
 **Note for the owner:** the image under "il se casse la jambe" is a 1958 match still. No photo of the 1960 injury was reachable. Swap in the André Cros 1960 Reims photo when Commons is reachable.
+
+## Template v2 presentation (2026-12-08)
+The script, the voice take and the teaching moment are unchanged. The on-screen text that v2 adds (chalk doodles, kinetic words, the split cards) introduces no new French: every item comes from a line already reviewed above.
+
+| On screen | Comes from |
+|---|---|
+| Chalk « 13 » | narration « Treize buts » |
+| Chalk « 1958 » | narration « En 1958 » |
+| Chalk « 28 » | narration « vingt-huit ans » |
+| Chalk « 13 > 10 » | narration « Mbappé s'arrête à dix buts » against the 13-goal record (fact table) |
+| Archive crop | the Sudinfo title banner is cropped out |
+| Photo of Fontaine in April 2016 (Georges Biard, CC BY-SA 3.0) under « Aujourd'hui, son record tient toujours. » | a later-life portrait of the real subject; it came through on the 2026-12-08 retry. « Aujourd'hui » refers to the record, not to the photo's date. The 1960 André Cros photo is still blocked (429) |

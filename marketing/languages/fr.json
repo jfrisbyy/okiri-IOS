@@ -18,12 +18,22 @@
     "story": "fr (A2–B1), FR captions + EN subtitles",
     "phrase": "en (French quoted inside « »)",
     "song": "en (French quoted inside « »)",
-    "understand": "en, minimal"
+    "understand": "en, minimal",
+    "viral (source_language en)": "en (French adaptation inside « »), English clip captions",
+    "news (source_language en)": "en headline/quote shown, then fr (A2–B1) retelling + the adaptation explained in en"
   },
   "typography": {
     "quotes": "« » with spaces inside in the voice script; captions drop them and colour the French instead",
     "space_before": "French captions keep the space before ? ! : ;"
   },
-  "sources_that_worked": ["dailymotion.com (yt-dlp)", "franceinfo.fr article video (yt-dlp francetv)", "Wikimedia Commons (when not rate limited)"],
-  "sources_that_failed_here": ["youtube.com: bot check / 429 from the shared egress", "upload.wikimedia.org: 429 from the shared egress"]
+  "sources_that_worked": [
+    "dailymotion.com (yt-dlp)",
+    "franceinfo.fr article video (yt-dlp francetv)",
+    "Wikimedia Commons (when not rate limited)",
+    "commons.wikimedia.org Special:FilePath?width=1600 with a descriptive User-Agent (1 of 2 files after ~10 spaced attempts)"
+  ],
+  "sources_that_failed_here": [
+    "youtube.com: bot check / 429 from the shared egress",
+    "upload.wikimedia.org: 429 from the shared egress"
+  ]
 }

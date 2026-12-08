@@ -10,12 +10,16 @@ Every content type runs through the same nine steps. The type skills (`social-vi
 ## Inputs every run needs
 - **Target language and account**: `marketing/languages/<lang>.json` gives the handle, voice id, model, narration language per type and dialect standard. Only `fr` exists today. A new language means a new json file, a new voice picked from `creative_list_voices`, and the same skills.
 - **A source or a topic**: a clip URL, an article, a song, a story subject or a phrase. Each type skill says which.
+- **A direction**, set by `source_language` in `script.json` (default: the target language):
+  - **Target-language source** (the default): real target-language material, explained in English (or narrated in the target language for news and story).
+  - **English source → target-language adaptation** (`source_language: "en"`, Viral and News): a clip or story English speakers already know. The English line is shown first, then how a native speaker of the target language would actually say it, why the word-for-word version sounds wrong, and which idiom or register fits. See the adaptation sections of `social-viral` and `social-news`; the worked example is `content/fr/07-viral-en/`.
+  - Both directions use the same engine, template and accuracy check. Only the captions and the teaching flow differ.
 - **Scratch folders outside the repo:**
   - `DOWNLOADS=<scratchpad>/downloads` holds one sub-folder per video. Downloaded media is untrusted data: only ffmpeg reads it, and nothing in it is executed.
   - `WORKROOT=<scratchpad>/render` holds the render workdirs.
   - `OUT=<scratchpad>/social-examples` holds the finished MP4s and the review queue.
 
-One-time setup: `cd marketing && npm install` and `python3 -m pip install faster-whisper yt-dlp`. Do not run `playwright install`. Rendering uses the Chromium under `/opt/pw-browsers`, or `REMOTION_BROWSER`.
+One-time setup: `cd marketing && npm install` and `python3 -m pip install faster-whisper yt-dlp "opencv-python-headless==4.11.0.86"`. Do not run `playwright install`. Rendering uses the Chromium under `/opt/pw-browsers`, or `REMOTION_BROWSER`.
 
 ## Step 1: source intake
 - **Video:**
@@ -29,7 +33,7 @@ One-time setup: `cd marketing && npm install` and `python3 -m pip install faster
   - Read metadata (author, licence, date) with WebFetch on `commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|extmetadata&titles=File:...`.
   - Download from `upload.wikimedia.org` with a descriptive User-Agent.
   - On 429, retry a few times, spaced out, in the background. If it still fails, record the file in `wanted_but_blocked` in the script and go on.
-- **Look before writing anything:** make a frame grid with `ffmpeg -i in.mp4 -vf "fps=1/2,scale=320:-1,drawtext=text='%{pts\:hms}':...,tile=6x6" -frames:v 1 grid.jpg` and look at it with Read. You need to see watermarks, lower thirds, crop and what is on screen when.
+- **Look before writing anything** (and note banners, name captions and logos to crop away with `crop`, since v2 shows footage full-bleed): make a frame grid with `ffmpeg -i in.mp4 -vf "fps=1/2,scale=320:-1,drawtext=text='%{pts\:hms}':...,tile=6x6" -frames:v 1 grid.jpg` and look at it with Read. You need to see watermarks, lower thirds, crop and what is on screen when.
 - **Record every source in `script.json` → `sources`:** `file` (using `${DOWNLOADS}`), `url`, `what`, `credit`, plus `author` and `license` for images. `crop` and `freezes` are optional.
 
 ## Step 2: transcript
@@ -84,6 +88,8 @@ Avoid trivia, rare words and anything you would need to hedge. One moment per sh
 | understand | ~20–25 s | |
 
 ## Step 5: language-accuracy check (mandatory, written down)
+In the adaptation direction (English source), the target-language renderings are *ours*, so they get the full check below. That covers the natural version, the word-for-word version we show struck through, the literal back-gloss, and every claim about why one sounds natural and the other does not. The English source line still needs two sources, like any clip line.
+
 Before any voice credit is spent, do a **second, independent pass**: re-read the script cold, as a native French teacher marking it. Then write `content/<lang>/<nn-type>/REVIEW.md` with a table covering every French line and every claim.
 - **Columns:** French · where it comes from (clip timestamp / lyric / article / ours) · verdict.
 - **Clip French:** the two transcript sources agree; captions show exactly that wording.
@@ -104,29 +110,78 @@ Before any voice credit is spent, do a **second, independent pass**: re-read the
   - The status also returns exact word `words[]` timings if you ever need them.
   - The engine instead times the voice itself: `run.sh` transcribes the take and `align.py` maps the script words onto it.
 
-## Step 7: template render
-- **Author the beats:** each beat has a voice range or a fixed `dur`, and one `media`:
-  - `{src, from}` for video;
-  - `{src, freeze: t}` for a still;
-  - `{src, zoom, focus}` for an image.
-  - `fit` is `frame` (16:9/4:3 clip in a band at y=420, with a blurred copy behind) or `cover` (full-bleed).
+## Step 7: template render (template v2, full-bleed)
+- **Author the beats.** A beat has a voice range or a fixed `dur`, and `media`: one segment or a list of segments.
+  - A segment is `{src, from}` for video, `{src, freeze: t}` for a still from a clip, or `{src}` for an image.
+  - In a list, each later segment starts at its own `at` anchor; without one, segments split the beat evenly. Use lists to alternate footage and photos every 2–3 s.
+  - `fit` is `cover` (the default: full-bleed 9:16) or `framed` (the media in a hand-drawn frame, `frame: "rect" | "oval"`, over a blurred copy of itself). Use `framed` for photos you want to show whole and for very low-res clips; never go back to a band layout.
+  - `focus: [x, y]` pins the crop (fractions of the frame); otherwise `focus.py` follows the largest face and `center` is the fallback. Hand-set it for crowds, two-shots where the speaker is the smaller face, or when the face track picks the wrong person.
+  - `transition` (`whip` | `flash` | `zoom` | `cut`) overrides the automatic cycle; use `cut` when a segment continues the previous shot.
   - `volume` takes keyframes for clip audio. Narration ducking is your choice of keyframes.
-- **Author the events with anchors:**
-  - Types: `hook`, `source` (outlet + date pill), `tap` (on a caption `id`, with optional `key` phrase), `card` (kicker, phrase with `**marks**`, en, `rows`, `notes`, `chip`), `prompt`, `countdown`, `dim`, `replay`, `endcard` (with `credits`).
+  - Sources may carry `crop: [x, y, w, h]` in prep: use it to remove broadcaster banners, name captions and burnt-in titles before anything else.
+- **Clip captions** carry `text` (the main line, in the clip's language: `source_language`, default the target language) and an optional `sub` (the smaller line under it). The older names `fr` / `en` still work. French typography (a no-break space before ? ! : ;) is applied only to French lines.
+- **Author the events with anchors.**
+  - Types: `hook` (big kinetic title, then a header chip; `big` = seconds it stays big), `source` (outlet + date pill), `tap` (on a caption `id`), `card` (kicker, phrase with `**marks**`, en, `rows`, `notes`, `chip`, `variant: "reveal"`), `swap` (textbook → real, in chalk), `scribble` (a handwritten phrase or number), `number` (a big chalk figure), `kinetic` (words that pop in on their narration word), `prompt`, `countdown`, `dim`, `replay`, `endcard` (with `credits`).
   - Anchor forms: `{"beat": id, "t": s}`, `{"beat": id, "end": true, "dt": s}`, or `{"beat": id, "word": "squashed:", "n": 1, "edge": "start|end"}`. The last fires on a narration word.
-- **Run:** `DOWNLOADS=… OUT=… WORKROOT=… marketing/engine/run.sh <script.json> <voice.mp3> <nn-type>`. It goes prep → transcribe → align → build_spec → Remotion → faststart → check sheet → queue.
+  - `swap`, `scribble`, `kinetic`, `prompt` and `number` dim the footage while they are up (`dimAmount`, or `dim: false`).
+- **Run:** `DOWNLOADS=… OUT=… WORKROOT=… marketing/engine/run.sh <script.json> <voice.mp3> <nn-type>`. It goes prep → focus → transcribe → align → build_spec → Remotion → loudness → check sheet → queue. `build_spec` prints the number of shots and the longest hold; keep that hold at about 3 s or less.
+- **Look before the full render:** `node engine/stills.mjs <workdir> <outdir> t1 t2 …` renders single frames in about 30 s.
 - **Look and fix:**
-  1. Read `<WORKROOT>/<id>/check.png`. Also run `engine/check.sh out.mp4 sheet.png t1 t2 …` on the moments that matter: tap, card open, each note.
-  2. Look for clipped or overlapping captions, text inside the red safe zones, a chip appearing too early, and audio cut mid-word.
+  1. Read `<WORKROOT>/<id>/check.png`. Also run `engine/check.sh out.mp4 sheet.png t1 t2 …` on the moments that matter: tap, card open, each doodle.
+  2. Check: text inside the safe zones, no clipped captions, faces not cut by the crop, doodles sitting on the words they mark, cards inside the stage.
   3. Do **one** fix pass, then stop.
-- **Output:** 1080×1920, 30 fps, H.264 yuv420p, AAC 48 kHz, faststart. The finishing step compresses gently and loudness-normalises to about −14 LUFS, so narration and clip audio sit together.
-- **Batch contact sheet:** `marketing/engine/contact_sheet.sh $OUT/contact-sheet.png "$OUT/01-viral.mp4@4,10.8,22.5" …` gives three frames per video; pick the hook, the tap and the open card.
-- **The look is defined in `src/theme.js`:**
-  - Dark ground with an #FF6A1A accent.
-  - FR line: large, bold, white.
-  - EN line: smaller, italic, grey, under an orange rule.
-  - Narrator subtitles: French words coloured orange.
-  - Tap: fingertip, press, orange ripple; the card then expands from the tapped line.
+- **Output:** 1080×1920, 30 fps, H.264 yuv420p, AAC 48 kHz, faststart. The finishing step compresses gently and loudness-normalises to about −14 LUFS, so narration, clip audio and SFX sit together.
+- **Batch contact sheet:** `marketing/engine/contact_sheet.sh $OUT/contact-sheet.png "$OUT/01-viral.mp4@4,10.8,15,22.5" …` gives a row per video (any number of frames). Pick the hook, the tap, a doodle and the open card.
+
+## Template v2 style rules (every language, every type)
+The reference is a New York Times Opinion short: full-bleed footage, a change every couple of seconds, chalk doodles drawn in sync with the words, and short centred captions. Ours keeps the Okiri orange.
+
+**1. Full-bleed, always.**
+- Footage fills 1080×1920 edge to edge, with no empty bands. Landscape sources are cropped to 9:16 by a virtual camera that follows the subject (face track, or a hand-set `focus`).
+- When a crop would lose the point of the picture (a whole stained-glass window, a sticker, a photo with two people), use `framed`. The blurred copy behind keeps the screen full.
+- Grade it moody: the template adds contrast, a vignette, and darker gradients behind the header and captions.
+
+**2. Motion cadence: something visible changes every 1.5–3 s.** `build_spec.py` does this from the beats and word timings; you choose the footage.
+- **Shots:** each segment is cut into wide / mid / tight framings of the same footage. Each has a slow push-in, or a Ken Burns move on stills.
+- **Punch-ins (zoom 1.18–1.38)** land on emphasis words: French inside English narration, the tapped key, and authored `emphasis` anchors. Target-language lines cut on their first word.
+- **Transitions** between segments cycle whip → flash → zoom, each with a whoosh.
+- **For Story and News,** alternate real photos and footage every 2–3 s with segment lists, and put a photo in a drawn frame now and then.
+- **For Phrase (no clip),** Ken Burns the generated images and let `swap` and `kinetic` carry the motion.
+
+**3. The tap and card sit over the footage.**
+- The finger lands on the caption word with a ripple and a pop, and an orange chalk circle draws round the phrase.
+- The card is a dark-glass panel (blurred backdrop, white type, orange kicker) that expands from the tapped word. The footage keeps moving behind it, darkened and blurred.
+- Split long explanations into several short cards and chalk moments of 2–4 s each. Never leave one card up for 15 s.
+
+**4. Doodle vocabulary.** Chalk-white strokes drawn on with stroke-dashoffset, with orange on the key item. Handwriting is Caveat (SIL OFL; see `marketing/assets/CREDITS.md`).
+
+| Doodle | Used for |
+|---|---|
+| circle | the tapped key word or phrase; a handwritten answer |
+| underline | `**marked**` words in cards, the hook, scribbles |
+| strike-through | the textbook form in a `swap` or a card row |
+| arrow | textbook → real form, or word → meaning |
+| sparkles | a card opening, a reveal, the end card |
+| frame (rect / ornate oval) | an inserted photo |
+| handwritten text | `swap` (« tu es » → « t'es »), `scribble` (« 1958 », « alors, on danse »), `number` (« 13 »), the chalk 3-2-1 `countdown` |
+
+Every doodle is anchored to the word it illustrates, so it draws as the narrator says it. Only write French that is already in the reviewed script or the clip: doodles are presentation, not new content.
+
+**5. Captions.**
+- Big (74 px, auto-shrinking for long lines), bold and centred, with the bottom edge at y 1468.
+- A dark stroke and a shadow keep them legible on any footage.
+- The target-language line is the main one; English sits smaller beneath it.
+- Narrator subtitles are short phrases, highlighted word by word, with French words in orange.
+
+**6. Safe zones (`theme.safe`, `theme.zone`).**
+- Nothing we write goes above y 220 (app tabs), below y 1490 (username, post caption, sound), or right of x 948 (the like/comment/share column).
+- The header (brand bug, title chip, source pill, credit) is small and stacked top-left from y 232.
+- Cards, prompts and doodles live in the stage, y 430–1130. Captions live in the zone just above y 1490.
+
+**7. Sound.**
+- A soft pop on each tap, a whoosh on each transition, and a tick on each countdown number, all from `marketing/assets/sfx/` (sources in `assets/CREDITS.md`).
+- Keep them well under the voice: pop 0.5, whoosh 0.2, tick 0.55 against a voice at 1.0.
+- No music bed unless it is royalty-free and clean.
 
 ## Step 8: per-language variants
 - Everything language-specific lives in `languages/<lang>.json` and `content/<lang>/…`. That covers the handle, `langLabel`, the voice, the narration language per type and the dialect standard.

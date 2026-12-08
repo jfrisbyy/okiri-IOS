@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Contact sheet for a batch: one row per video, three frames per row.
+# Contact sheet for a batch: one row per video, any number of frames per row.
 #   marketing/engine/contact_sheet.sh <out.png> <video.mp4>[@t1,t2,t3] ...
-# Without @times, frames are taken at 22%, 50% and 78% of the duration.
+# Without @times, frames are taken at 15%, 38%, 62% and 85% of the duration.
 set -euo pipefail
 out="$1"; shift
 tmp="$(mktemp -d)"
@@ -10,7 +10,7 @@ for arg in "$@"; do
   v="${arg%@*}"
   if [[ "$arg" == *@* ]]; then IFS=, read -r -a ts <<< "${arg#*@}"; else
     d="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v")"
-    ts=($(python3 -I -c "d=$d; print(*[f'{d*k:.2f}' for k in (0.22,0.5,0.78)])"))
+    ts=($(python3 -I -c "d=$d; print(*[f'{d*k:.2f}' for k in (0.15,0.38,0.62,0.85)])"))
   fi
   name="$(basename "$v" .mp4)"
   i=0
@@ -20,8 +20,8 @@ for arg in "$@"; do
       "$tmp/r${r}_${i}.png"
     i=$((i+1))
   done
-  ffmpeg -v error -y -i "$tmp/r${r}_0.png" -i "$tmp/r${r}_1.png" -i "$tmp/r${r}_2.png" \
-    -filter_complex "[0][1][2]hstack=inputs=3" "$tmp/row$(printf %02d $r).png"
+  ins=(); for k in $(seq 0 $((i-1))); do ins+=(-i "$tmp/r${r}_$k.png"); done
+  ffmpeg -v error -y "${ins[@]}" -filter_complex "hstack=inputs=$i" "$tmp/row$(printf %02d $r).png"
   r=$((r+1))
 done
 ffmpeg -v error -y -pattern_type glob -i "$tmp/row*.png" -vf "tile=2x$(( (r + 1) / 2 )):padding=10:color=0x0D0D0F" -frames:v 1 "$out"

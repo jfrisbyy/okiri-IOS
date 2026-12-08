@@ -30,3 +30,12 @@ Every narration sentence is our own A2-level wording of facts in the article. No
 - "they replace Viollet-le-Duc windows": that comes from France 24, not from the franceinfo article on screen.
 
 **Pronunciation check:** the recogniser read back the whole narration word for word.
+
+## Template v2 presentation (2026-12-08)
+The script, the voice take and the teaching moment are unchanged. The on-screen text that v2 adds (chalk doodles, kinetic words, the split cards) introduces no new French: every item comes from a line already reviewed above.
+
+| On screen | Comes from |
+|---|---|
+| Chalk number « 6 » | narration « Il y en a six. » |
+| Chalk « ? » | punctuation only, over « Et vous, vous les trouvez comment ? » |
+| Report crop | the France 2 banner and Claire Tabouret's name caption are cropped out; her name stays in our own caption |

@@ -15,3 +15,12 @@
 
 **Pronunciation check:** the recogniser read back « nous allons au cinéma », « on va au ciné », « on va, on mange, on y va », « on se voit demain ».
 **Script lesson for next time:** « we » was written inside French quotation marks, so the voice may say it like French *oui*. The two sound almost the same, and with English forced the recogniser hears "we". Next time, leave English words outside « ».
+
+## Template v2 presentation (2026-12-08)
+The script, the voice take and the teaching moment are unchanged. The on-screen text that v2 adds (chalk doodles, kinetic words, the split cards) introduces no new French: every item comes from a line already reviewed above.
+
+| On screen | Comes from |
+|---|---|
+| Chalk swap « Nous allons au cinéma. » → « On va au ciné. » | the v1 card rows, already reviewed |
+| Kinetic « il / elle », « on va », « on mange », « on y va ? » | narration line 5 |
+| Card « **On** se voit demain ? » | the v1 « Try it » card, already reviewed |

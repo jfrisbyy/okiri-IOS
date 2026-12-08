@@ -38,9 +38,11 @@ Load `social-engine` first. Worked example: `marketing/content/fr/03-story/`, Ju
      - the next voice line repeats the word or phrase with `caption: "none"`;
      - a `card` opens over that repetition, with `kicker: "Le mot"`, the phrase, `en` and one note with an unambiguous example.
 5. **Beats.** One beat per one or two lines, each with matching real media.
-   - Archive clips use `{src, from, fit: frame, volume: 0}`.
-   - Photos use `{src, fit: frame, zoom, focus}` for a slow Ken Burns.
+   - Each beat's `media` is a list that cuts between real photos and archive footage every 2–3 s (`at` anchors on narration words).
+   - Archive clips use `{src, from, volume: 0}` (full-bleed); crop burnt-in titles away with the source `crop`.
+   - Photos use `{src}` for full-bleed Ken Burns, or `{src, fit: "framed", frame: "oval"}` for a portrait in a drawn frame. Use the frame now and then, not every time.
    - Stills taken from video use `freeze`.
+   - Write the story's numbers in chalk: a `number` for the headline figure (13), `scribble` for dates and ages (« 1958 », 28) on their narration word.
    - Add a `hook` over the first two beats, in English, curiosity-led: "The record **nobody** has beaten since 1958". Its `sub` should promise French: "Une histoire en français facile".
    - The `endcard` credits list every image's author and licence, or the archive channel.
 6. **Accuracy check.** Write `REVIEW.md` with a fact table (claim → sources) and a language table (FR → EN → verdict). Then voice, then `run.sh`.

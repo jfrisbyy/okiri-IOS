@@ -6,7 +6,10 @@
   "handle": "@okirifr",
   "title": "Stromae — « Qui dit études dit travail »",
   "teaching_moment": "the « Qui dit X dit Y » pattern (X means / comes with Y), plus slang taf (work) and thunes (money)",
-  "lyrics_shown": ["Qui dit études dit travail,", "Qui dit taf te dit les thunes"],
+  "lyrics_shown": [
+    "Qui dit études dit travail,",
+    "Qui dit taf te dit les thunes"
+  ],
   "lyrics_check": "Timed with the recogniser on a band-passed copy of the audio (30.9-32.5 s, 32.6-34.8 s of the upload); wording as published for Stromae, « Alors on danse » (2009, album Cheese). Only these two lines appear on screen.",
   "sources": {
     "song": {
@@ -14,7 +17,12 @@
       "file": "${DOWNLOADS}/song/x2ou74z.mp4",
       "url": "https://www.dailymotion.com/video/x2ou74z",
       "what": "Stromae, « Alors on danse » (2009) — fan upload titled 'clip officiel' showing the single's cover art with the audio; first 75 s downloaded",
-      "crop": [120, 78, 400, 250],
+      "crop": [
+        120,
+        78,
+        400,
+        250
+      ],
       "credit": "Song: Stromae, « Alors on danse » (2009)"
     }
   },
@@ -23,44 +31,394 @@
     "voice_name": "Georges - Bilingual Warm Storyteller",
     "model": "eleven_v4",
     "lines": [
-      {"text": "[curious] Stromae, « Alors on danse »."},
-      {"text": "You know the song… but do you know what he's saying?"},
-      {"text": "« Qui dit études dit travail. »"},
-      {"text": "« Qui dit… dit… » is a real French pattern."},
-      {"text": "Word for word: who says studies, says work."},
-      {"text": "In other words: studies mean work."},
-      {"text": "You'll hear it all the time: « Qui dit vacances dit soleil. »"},
-      {"text": "And « taf » and « thunes » in the next line? Slang for work, and money."},
-      {"text": "[chuckles] So… alors, on danse."}
+      {
+        "text": "[curious] Stromae, « Alors on danse »."
+      },
+      {
+        "text": "You know the song… but do you know what he's saying?"
+      },
+      {
+        "text": "« Qui dit études dit travail. »"
+      },
+      {
+        "text": "« Qui dit… dit… » is a real French pattern."
+      },
+      {
+        "text": "Word for word: who says studies, says work."
+      },
+      {
+        "text": "In other words: studies mean work."
+      },
+      {
+        "text": "You'll hear it all the time: « Qui dit vacances dit soleil. »"
+      },
+      {
+        "text": "And « taf » and « thunes » in the next line? Slang for work, and money."
+      },
+      {
+        "text": "[chuckles] So… alors, on danse."
+      }
     ]
   },
   "beats": [
     {
       "id": "clip",
       "dur": 6.45,
-      "media": {"src": "song", "from": 28.5, "fit": "frame", "volume": [[0, 0.0], [0.4, 1], [6.2, 1], [6.45, 0.25]]},
+      "media": {
+        "src": "song",
+        "from": 28.5,
+        "fit": "framed",
+        "frame": "rect",
+        "volume": [
+          [
+            0,
+            0.0
+          ],
+          [
+            0.4,
+            1
+          ],
+          [
+            6.2,
+            1
+          ],
+          [
+            6.45,
+            0.25
+          ]
+        ]
+      },
       "captions": [
-        {"t": [2.35, 4.05], "fr": "Qui dit études dit travail,", "en": "Studies mean work,"},
-        {"id": "key", "t": [4.1, 6.45], "fr": "Qui dit taf te dit les thunes", "en": "a job means money", "key": "Qui dit taf te dit les thunes", "until": {"beat": "explain", "t": 0.5}}
+        {
+          "t": [
+            2.35,
+            4.05
+          ],
+          "fr": "Qui dit études dit travail,",
+          "en": "Studies mean work,"
+        },
+        {
+          "id": "key",
+          "t": [
+            4.1,
+            6.45
+          ],
+          "fr": "Qui dit taf te dit les thunes",
+          "en": "a job means money",
+          "key": "Qui dit taf te dit les thunes",
+          "until": {
+            "beat": "explain",
+            "t": 0.5
+          }
+        }
       ]
     },
-    {"id": "explain", "voice": [2, 8], "pad": [0.7, 0.6], "media": {"src": "song", "from": 34.95, "fit": "frame", "volume": [[0, 0.25], [0.6, 0.07]], "fadeIn": 0}},
-    {"id": "end", "dur": 2.4, "media": {"src": "song", "from": 62.0, "fit": "frame", "volume": [[0, 0.0], [0.5, 0.5], [2.0, 0.5], [2.4, 0]]}}
+    {
+      "id": "explain",
+      "voice": [
+        2,
+        8
+      ],
+      "pad": [
+        0.7,
+        0.6
+      ],
+      "media": [
+        {
+          "src": "song",
+          "from": 34.95,
+          "volume": [
+            [
+              0,
+              0.25
+            ],
+            [
+              0.6,
+              0.07
+            ]
+          ]
+        },
+        {
+          "src": "song",
+          "from": 40.0,
+          "fit": "framed",
+          "frame": "rect",
+          "volume": 0.07,
+          "at": {
+            "beat": "explain",
+            "word": "Word",
+            "n": 1,
+            "dt": 0.0
+          }
+        },
+        {
+          "src": "song",
+          "from": 46.0,
+          "volume": 0.07,
+          "at": {
+            "beat": "explain",
+            "word": "You'll",
+            "n": 1,
+            "dt": 0.0
+          }
+        },
+        {
+          "src": "song",
+          "from": 52.0,
+          "fit": "framed",
+          "frame": "rect",
+          "volume": 0.07,
+          "at": {
+            "beat": "explain",
+            "word": "And",
+            "n": 1,
+            "dt": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 2.4,
+      "media": {
+        "src": "song",
+        "from": 62.0,
+        "volume": [
+          [
+            0,
+            0.0
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            2.0,
+            0.5
+          ],
+          [
+            2.4,
+            0
+          ]
+        ]
+      }
+    }
   ],
   "events": [
-    {"type": "hook", "start": 0, "end": {"beat": "clip", "end": true}, "text": "What is Stromae **actually** saying?", "sub": "« Alors on danse » (2009)"},
-    {"type": "tap", "caption": "key", "at": {"beat": "clip", "end": true, "dt": -0.3}, "hold": 0.5},
-    {"type": "card", "origin_caption": "key", "start": {"beat": "clip", "end": true, "dt": -0.1}, "end": {"beat": "explain", "end": true, "dt": -0.1},
-     "kicker": "The pattern",
-     "phrase": "**Qui dit** études **dit** travail",
-     "en": "Studies mean work.",
-     "notes": [
-       {"at": {"beat": "explain", "word": "Word"}, "text": "word for word: « who says studies, says work »"},
-       {"at": {"beat": "explain", "word": "Qui", "n": 3}, "text": "**Qui dit** vacances **dit** soleil.", "en": "Holidays mean sunshine."}
-     ],
-     "chip": {"at": {"beat": "explain", "word": "taf"}, "fr": "le **taf** · les **thunes**", "en": "work · money (slang)"}},
-    {"type": "endcard", "start": {"beat": "end", "t": 0}, "end": {"beat": "end", "end": true},
-     "text": "Understand the songs you **already** love.",
-     "credits": ["Song: Stromae, « Alors on danse » (2009) · two lines quoted for teaching"]}
+    {
+      "type": "hook",
+      "start": 0,
+      "end": {
+        "beat": "clip",
+        "end": true
+      },
+      "text": "What is Stromae **actually** saying?",
+      "sub": "« Alors on danse » (2009)"
+    },
+    {
+      "type": "tap",
+      "caption": "key",
+      "at": {
+        "beat": "clip",
+        "end": true,
+        "dt": -0.3
+      },
+      "hold": 0.5
+    },
+    {
+      "type": "card",
+      "origin_caption": "key",
+      "start": {
+        "beat": "clip",
+        "end": true,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "word": "Qui",
+        "n": 2,
+        "dt": -0.15
+      },
+      "kicker": "The pattern",
+      "phrase": "**Qui dit** études **dit** travail",
+      "en": "Studies mean work."
+    },
+    {
+      "type": "scribble",
+      "start": {
+        "beat": "explain",
+        "word": "Qui",
+        "n": 2,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "word": "Word",
+        "n": 1,
+        "dt": -0.12
+      },
+      "text": [
+        "Qui dit X,",
+        "dit Y"
+      ],
+      "size": 150,
+      "color": "accent",
+      "underline": true,
+      "top": 500,
+      "stagger": 0.5
+    },
+    {
+      "type": "kinetic",
+      "start": {
+        "beat": "explain",
+        "word": "Word",
+        "n": 1,
+        "dt": -0.05
+      },
+      "end": {
+        "beat": "explain",
+        "word": "You'll",
+        "n": 1,
+        "dt": -0.12
+      },
+      "top": 520,
+      "items": [
+        {
+          "text": "who says **studies**,",
+          "at": {
+            "beat": "explain",
+            "word": "who",
+            "n": 1,
+            "dt": 0.0
+          },
+          "size": 78
+        },
+        {
+          "text": "says **work**.",
+          "at": {
+            "beat": "explain",
+            "word": "says",
+            "n": 2,
+            "dt": 0.0
+          },
+          "size": 78
+        },
+        {
+          "text": "= studies **mean** work",
+          "at": {
+            "beat": "explain",
+            "word": "mean",
+            "n": 1,
+            "dt": 0.0
+          },
+          "size": 66,
+          "box": true
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "start": {
+        "beat": "explain",
+        "word": "You'll",
+        "n": 1,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "word": "And",
+        "n": 1,
+        "dt": -0.12
+      },
+      "kicker": "You'll hear it all the time",
+      "phrase": "**Qui dit** vacances **dit** soleil.",
+      "en": "Holidays mean sunshine."
+    },
+    {
+      "type": "swap",
+      "strike": false,
+      "start": {
+        "beat": "explain",
+        "word": "And",
+        "n": 1,
+        "dt": -0.05
+      },
+      "end": {
+        "beat": "explain",
+        "word": "So…",
+        "n": 1,
+        "dt": -0.1
+      },
+      "fromSize": 130,
+      "toSize": 120,
+      "items": [
+        {
+          "from": "le taf",
+          "to": "work",
+          "at": {
+            "beat": "explain",
+            "word": "taf",
+            "n": 1,
+            "dt": 0.0
+          },
+          "toAt": {
+            "beat": "explain",
+            "word": "work,",
+            "n": 1,
+            "dt": -0.3
+          }
+        },
+        {
+          "from": "les thunes",
+          "to": "money",
+          "at": {
+            "beat": "explain",
+            "word": "thunes",
+            "n": 1,
+            "dt": 0.0
+          },
+          "toAt": {
+            "beat": "explain",
+            "word": "money.",
+            "n": 1,
+            "dt": -0.3
+          }
+        }
+      ]
+    },
+    {
+      "type": "scribble",
+      "start": {
+        "beat": "explain",
+        "word": "alors,",
+        "n": 1,
+        "dt": -0.1
+      },
+      "end": {
+        "beat": "explain",
+        "end": true,
+        "dt": -0.1
+      },
+      "text": "alors, on danse",
+      "size": 140,
+      "color": "accent",
+      "underline": true,
+      "top": 560
+    },
+    {
+      "type": "endcard",
+      "start": {
+        "beat": "end",
+        "t": 0
+      },
+      "end": {
+        "beat": "end",
+        "end": true
+      },
+      "text": "Understand the songs you **already** love.",
+      "credits": [
+        "Song: Stromae, « Alors on danse » (2009) · two lines quoted for teaching"
+      ]
+    }
   ]
 }

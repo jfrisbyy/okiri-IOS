@@ -50,3 +50,11 @@ These were not covered before. Specs are being written now; engine waves 4–5 b
 - **Security and cost-abuse audit** of the live backend (`docs/security-audit-2026-12-08.md`).
   Findings marked "before beta" go into wave 4.
 - **Official Okiri accounts in the feed** (task #35).
+- **Security hotfix first (from docs/security-audit-2026-12-08.md),** before any other wave 4
+  work:
+  - C1: global caps, tighter per-user caps, a TTS character budget, Supadata translate off, and
+    YouTube units counted in the ledger;
+  - H3 and H4: the `lessons` patch (guests reuse only; outcomes need a user and count once per
+    user), then run `lesson_starter`;
+  - H5: before the news cron is scheduled;
+  - a repo migration file mirroring `security_hardening_20261208`.

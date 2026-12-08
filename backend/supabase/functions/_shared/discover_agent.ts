@@ -1,7 +1,9 @@
 // discover_agent.ts — the personal discovery engine's server half.
 //
 // From AGGREGATED interest buckets (topic + learner count + weight; no user
-// ids, no personal data; buckets under the k-anonymity floor are ignored) it:
+// ids, no personal data; buckets under the k-anonymity floor are ignored;
+// while too few real buckets exist, an editorial cold-start seed from config
+// tops the run up, after the real buckets) it:
 //   1. ideates evergreen subjects (recipes, history snippets, places,
 //      inventions, trivia) per interest topic, avoiding subjects already covered;
 //   2. researches each through a web-search model (Perplexity via OpenRouter);
@@ -48,6 +50,8 @@ export interface DiscoverDeps {
 export interface DiscoverStats {
   buckets: number;
   ignoredSmallBuckets: number;
+  /** Editorial cold-start seed buckets added this run (not derived from learners). */
+  seedBuckets: number;
   subjects: number;
   researched: number;
   pieces: number;
@@ -75,6 +79,66 @@ export function usableBuckets(buckets: InterestBucket[]): { usable: InterestBuck
   }
   usable.sort((a, b) => b.weight - a.weight || b.learners - a.learners);
   return { usable: usable.slice(0, CONFIG.discover.maxBucketsPerRun), ignored };
+}
+
+export interface ColdStartOptions {
+  /** Below this many real buckets the seed tops the run up (0 = off). */
+  whenBelow: number;
+  /** Real + seed buckets the top-up aims for. */
+  topUpTo: number;
+  /** Weight given to seed buckets. */
+  weight: number;
+  /** Seed per target language. */
+  seed: Record<string, { topic: string; storyGenre: string | null }[]>;
+  /** Target languages whose seed is used. */
+  languages: string[];
+}
+
+function defaultColdStart(): ColdStartOptions {
+  const D = CONFIG.discover;
+  return {
+    whenBelow: D.coldStartWhenBucketsBelow, topUpTo: D.coldStartTopUpTo, weight: D.coldStartSeedWeight, seed: D.coldStartSeed,
+    languages: Object.keys(CONFIG.languages),
+  };
+}
+
+/**
+ * Editorial seed buckets to add after the real (k-anonymous) ones, or none when enough real buckets exist.
+ * Seed buckets carry no learner count (they are not derived from learners) and a weight below any real one.
+ * The window rotates by run slot (runEveryHours), so successive runs cover different topics.
+ */
+export function coldStartBuckets(real: InterestBucket[], now: Date, opts: ColdStartOptions = defaultColdStart()): InterestBucket[] {
+  if (opts.whenBelow <= 0 || real.length >= opts.whenBelow) return [];
+  const need = Math.min(opts.topUpTo, CONFIG.discover.maxBucketsPerRun) - real.length;
+  if (need <= 0) return [];
+  const topics = new Set<string>(CONFIG.newsTagging.topics);
+  const genres = new Set<string>(CONFIG.discover.storyGenres);
+  const key = (b: { topic: string; storyGenre: string | null }) => `${b.topic}|${b.storyGenre ?? ""}`;
+  const seen = new Set<string>();
+  const pool: { topic: string; storyGenre: string | null }[] = [];
+  for (const lang of opts.languages) {
+    for (const s of opts.seed[lang] ?? []) {
+      if (!topics.has(s.topic) || (s.storyGenre !== null && !genres.has(s.storyGenre)) || seen.has(key(s))) continue;
+      seen.add(key(s));
+      pool.push(s);
+    }
+  }
+  if (pool.length === 0) return [];
+  const taken = new Set(real.map(key));
+  const slot = Math.floor(now.getTime() / (CONFIG.discover.runEveryHours * 3_600_000));
+  const start = (slot * Math.max(opts.topUpTo, 1)) % pool.length;
+  const out: InterestBucket[] = [];
+  for (let i = 0; i < pool.length && out.length < need; i++) {
+    const s = pool[(start + i) % pool.length];
+    if (taken.has(key(s))) continue;
+    out.push({ topic: s.topic, storyGenre: s.storyGenre, learners: 0, weight: opts.weight });
+  }
+  return out;
+}
+
+/** Provenance tag: whether a row came from real (aggregated) learner interest or the editorial cold-start seed. */
+function interestOf(b: InterestBucket): string {
+  return b.learners > 0 ? "learners" : "cold_start_seed";
 }
 
 /** Piece genre for a topic (rotates through the closed list; stable per subject index). */
@@ -154,13 +218,17 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
   const now = deps.now();
   const day = utcDayOf(now);
   const stats: DiscoverStats = {
-    buckets: 0, ignoredSmallBuckets: 0, subjects: 0, researched: 0, pieces: 0, stories: 0, droppedOverlap: 0, droppedUnsupported: 0,
+    buckets: 0, ignoredSmallBuckets: 0, seedBuckets: 0, subjects: 0, researched: 0, pieces: 0, stories: 0, droppedOverlap: 0, droppedUnsupported: 0,
     droppedFewSources: 0, droppedDuplicate: 0, stopped: null,
   };
   const { usable, ignored } = usableBuckets(await deps.store.interestBuckets());
   stats.buckets = usable.length;
   stats.ignoredSmallBuckets = ignored;
-  if (usable.length === 0) return stats;
+  // Real interest first; the editorial seed only fills in behind it while there are too few real buckets.
+  const seed = coldStartBuckets(usable, now);
+  stats.seedBuckets = seed.length;
+  const runBuckets = [...usable, ...seed];
+  if (runBuckets.length === 0) return stats;
 
   const recent = [
     ...(await deps.store.recentForDedupe("discover", D.repeatWindowDays, now)),
@@ -181,7 +249,7 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
   };
 
   try {
-    for (const bucket of usable) {
+    for (const bucket of runBuckets) {
       if (written >= maxPieces || stats.stopped) break;
       const wantStory = bucket.storyGenre !== null && deps.random() < Math.max(D.storyShare, 0);
       if (wantStory) {
@@ -199,7 +267,7 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
         const row: Omit<OriginalRow, "id"> = {
           kind: "story", language, headline: story.headline, excerpt: story.excerpt, body: story.paragraphs.join("\n\n").slice(0, CONFIG.originals.maxBodyChars),
           fullText: true, images: stock ? [stock.image] : [], topics: [bucket.topic], topicIds: topicNodesFor([bucket.topic]), countries: [], genre,
-          provenance: { origin: "okiri_story", outletId: null, outletName: null, url: null, sources: [], model: res.model, params: { genre, theme: bucket.topic } },
+          provenance: { origin: "okiri_story", outletId: null, outletName: null, url: null, sources: [], model: res.model, params: { genre, theme: bucket.topic, interest: interestOf(bucket) } },
           canonicalUrl: null, publishedAt: now.toISOString(), fetchedAt: now.toISOString(),
           expiresAt: new Date(now.getTime() + CONFIG.originals.storyMaxAgeDays * 86_400_000).toISOString(),
         };
@@ -264,7 +332,7 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
           images, topics: [bucket.topic], topicIds: topicNodesFor([bucket.topic]), countries: [], genre,
           provenance: {
             origin: "web_research", outletId: null, outletName: null, url: sources[0]?.url ?? null, sources, model: res.model,
-            params: { subject: fold(subject), genre, topic: bucket.topic, researchModel: research.model },
+            params: { subject: fold(subject), genre, topic: bucket.topic, researchModel: research.model, interest: interestOf(bucket) },
           },
           canonicalUrl: null, publishedAt: now.toISOString(), fetchedAt: now.toISOString(),
           expiresAt: new Date(now.getTime() + CONFIG.originals.discoverMaxAgeDays * 86_400_000).toISOString(),

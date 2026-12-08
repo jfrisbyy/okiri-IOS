@@ -229,6 +229,10 @@ learners add no per-learner generation at all.
 1. **Search result images.** Decided (8 December 2026): the outlet's own photo is the default lead
    of a news card, credited "Image: <outlet>" (`newsSearch.returnImages` true); stock only when the
    search has no image for the story's page. Set it to false for stock only.
+   Wave 5 (task #39): the search returned no images live, so the `news_quality` job now takes the
+   article's own preview image (og:image, robots.txt obeyed, hotlinked, never stored) before stock;
+   also the page-shape, tone, relevance and topic-variety rules and the owner's outlet switches.
+   See `docs/news-quality.md`.
 2. **Does the rewrite cache count as storing a per-learner version?** It holds a paid learner's
    result for 24 h keyed by original + tailoring hash, with no user id, so a retry is free. Decided
    (8 December 2026): the 24-hour cache stays (`rewrite.cacheTtlHours`).

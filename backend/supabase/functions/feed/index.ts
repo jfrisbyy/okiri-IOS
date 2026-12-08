@@ -41,6 +41,11 @@
 // the first-open mix (by `starterStage`); Okiri's discover pieces are a source (`discover_candidates_v2`),
 // merged after assembly like the official items; a first-session page's news leaves out stories
 // whose `tone_ok` is false and stories on sensitive topics (`original_tone_flags`).
+//
+// Wave 5 (task #39, migration 0034, docs/news-quality.md): news candidates are judged stories only,
+// gentle (`tone_ok`) for A1 and first sessions, ranked by freshness and relevance with at most
+// `topicCap` per topic (`newsQualityParams`); article items carry the stored headline-sandwich lines
+// (`nativeHeadline`, `targetLine`) from `original_lines`.
 
 import { bandWindow, mutedTopics, parseFeedRequest, selectCandidates, toFeedItem } from "../_shared/feed_select.ts";
 import type { CandidateRow } from "../_shared/feed_select.ts";

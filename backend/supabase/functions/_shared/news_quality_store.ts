@@ -39,7 +39,10 @@ export async function readHeadlineLines(db: Db, originalIds: string[], languages
 }
 
 export class SupabaseNewsQuality implements NewsQualityStore {
-  constructor(private readonly db: Db) {}
+  private readonly db: Db;
+  constructor(db: Db) {
+    this.db = db;
+  }
 
   async unjudged(limit: number): Promise<StoryForVerdict[]> {
     const { data, error } = await this.db.from("originals").select("id, headline, body, provenance")

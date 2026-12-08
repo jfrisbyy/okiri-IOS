@@ -1,0 +1,29 @@
+{
+  "lang": "fr",
+  "label": "FR",
+  "name": "French",
+  "audience": "English speakers",
+  "handle": "@okirifr",
+  "standard": "standard European French (France). Avoid Belgian/Swiss/Québec-only vocabulary (septante, nonante, char…) unless the clip itself uses it.",
+  "voice": {
+    "voice_id": "pxxFz70W05uxgTBQoVxE",
+    "voice_name": "Georges - Bilingual Warm Storyteller",
+    "why": "One narrator for the whole account. Moves naturally between English and French, so the same voice does English explanations with French inside « » and learner-level French narration (news, story).",
+    "model": "eleven_v4",
+    "generations_count": 1
+  },
+  "narration_language": {
+    "viral": "en (French quoted inside « »)",
+    "news": "fr (A2–B1), FR captions + EN subtitles",
+    "story": "fr (A2–B1), FR captions + EN subtitles",
+    "phrase": "en (French quoted inside « »)",
+    "song": "en (French quoted inside « »)",
+    "understand": "en, minimal"
+  },
+  "typography": {
+    "quotes": "« » with spaces inside in the voice script; captions drop them and colour the French instead",
+    "space_before": "French captions keep the space before ? ! : ;"
+  },
+  "sources_that_worked": ["dailymotion.com (yt-dlp)", "franceinfo.fr article video (yt-dlp francetv)", "Wikimedia Commons (when not rate limited)"],
+  "sources_that_failed_here": ["youtube.com: bot check / 429 from the shared egress", "upload.wikimedia.org: 429 from the shared egress"]
+}

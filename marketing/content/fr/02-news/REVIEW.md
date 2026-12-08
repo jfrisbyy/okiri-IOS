@@ -1,0 +1,32 @@
+# 02 · News in French: Notre-Dame's six new stained-glass windows
+
+**Output:** `02-news.mp4`, about 38.5 s
+**Article:** franceinfo, « Les nouveaux vitraux de Notre-Dame de Paris dévoilés en présence d'Emmanuel Macron ». **Publié le 07/12/2026 at 16:35** (`article:published_time` 2026-12-07T16:35:47+01:00). The date on screen is this publish date, not the date we fetched it.
+**URL:** https://www.franceinfo.fr/culture/patrimoine/incendie-de-notre-dame-de-paris/reouverture/les-nouveaux-vitraux-de-notre-dame-de-paris-devoiles-en-presence-d-emmanuel-macron_8318520.html
+**Visuals:**
+- The article's own lead image, credited "Image: franceinfo".
+- The France 2 JT 13h report embedded in the article, played muted as event footage and credited "Vidéo: France 2 / franceinfo".
+**Teaching moment:** *un vitrail → des vitraux*, tapped on the first caption.
+
+## Paraphrase, not copy
+Every narration sentence is our own A2-level wording of facts in the article. No sentence of the article is reused.
+
+| # | Narration (FR) | EN subtitle | Fact in article | Verdict |
+|---|---|---|---|---|
+| 1 | À Paris, Notre-Dame a de nouveaux vitraux. | In Paris, Notre-Dame has new stained-glass windows. | six nouveaux vitraux dévoilés | ✅ *de* before a plural adjective is correct. |
+| 2 | Un vitrail… des vitraux. | (card) | — | ✅ |
+| 3 | Il y en a six. | There are six of them. | six | ✅ |
+| 4 | Ils ont été dévoilés lundi 7 décembre, | They were unveiled on Monday, 7 December, | dévoilés lundi 7 décembre | ✅ |
+| 5 | et le président Emmanuel Macron était là. | and President Emmanuel Macron was there. | « en présence d'Emmanuel Macron », the first to see them | ✅ |
+| 6 | C'est l'artiste française Claire Tabouret qui les a imaginés. | The French artist Claire Tabouret designed them. | og:image alt: « Imaginés par l'artiste Claire Tabouret » | ✅ The agreement *imaginés* (masculine plural, COD placed before) is correct. |
+| 7 | Ensemble, ils racontent une histoire de la Bible : la Pentecôte. | Together, they tell a story from the Bible: Pentecost. | six tableaux qui racontent la Pentecôte | ✅ |
+| 8 | Mais ces vitraux ne plaisent pas à tout le monde : | But not everyone likes these windows: | polémique | ✅ |
+| 9 | depuis des mois, ils font polémique. | they've been controversial for months. | « avait suscité la polémique pendant plusieurs mois ». France 24 the same day: « suscitent la controverse ». | ✅ *faire polémique* is idiomatic. |
+| 10 | Et vous, vous les trouvez comment ? | And you, what do you make of them? | — | ✅ Natural spoken question. |
+| Card | un vitr**ail** → des vitr**aux** · un trav**ail** → des trav**aux** | | | ✅ We present this as a small family of words, not as a rule, because most *-ail* nouns take *-s* (détails). |
+
+**Dropped during review:**
+- "120 m²": true, but one number too many for 35 s at learner level.
+- "they replace Viollet-le-Duc windows": that comes from France 24, not from the franceinfo article on screen.
+
+**Pronunciation check:** the recogniser read back the whole narration word for word.

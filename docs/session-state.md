@@ -1,43 +1,20 @@
-# Session state: how to resume if the session stops (updated 8 December 2026, night)
+# Okiri session state · 8 December 2026
 
-**Start with `docs/launch-handoff.md`** (the whole product, rules and wave briefs). This file exists so nothing in flight is lost if usage runs out or the container is reclaimed.
-The repository is the only durable store; the scratchpad and running agents are not.
+Read [the launch handoff](launch-handoff.md) for product decisions, [the verifier](wave5-verifier.md) for the release checks, and [the deploy record](deploy-2026-12-08.md) for production details.
 
-## Branches
-- `main` = last VERIFIED state (Rork builds from it): 7da6a0a (wave 4 + today's fixes).
-- `claude/okiri-ios-handoff-f2gnkx` = working branch. Commits titled "WIP checkpoint (unverified)"
-  hold in-progress wave work saved so it survives a stop; they are NOT verified and must not be
-  fast-forwarded to `main` until the wave's verifier passes.
+## Resume here
 
-## In flight at the last checkpoint
-- **Wave 5** (workflow run `wf_096bc3d6-688`, script under the session's workflows/scripts): eight
-  packages (first open + sign-up, card overhaul + headline sandwich, reverse videos + cognates,
-  source pages, store mode + remote config, TTS routing, news quality + content seeding, privacy
-  follow-ups), then a verifier. Migrations reserved: 0029–0035. If the run died: resume it with
-  `resumeFromRunId`; finished packages replay from cache. If the run is gone, the WIP checkpoint
-  has the files: run the verifier step alone (its prompt is in the script).
-- **Editor pass** on the three video scripts (quatre-vingts, Corbeau et Renard, Haiti part 1): if
-  lost, re-run per `.claude/skills/social-engine/SKILL.md` "Editor pass".
-- **Content plan synthesis**: `docs/content-sources/by-language/README.md` and
-  `backend/seed/content_seeds/*.json` from the five committed surveys.
-- **Pricing, family, classroom and content-cost study**: `docs/pricing-family-classroom.md`.
+The verified Wave 5 baseline is `a481fea`. Rork subsequently fixed the ElevenLabs build on `main` at `28268f7`. This working branch incorporates that build fix and the deployment notes through `7c1dfd6`. Use the current Git refs and Supabase migration history when resuming.
 
-## Live jobs to clean up (Supabase cron)
-- `captions-backfill-once` (`*/2 0-1 * * *`): remove after the 9 Dec 02:00 UTC run
-  (`select cron.unschedule('captions-backfill-once')`).
-- `lesson-starter-fr-tonight` (`*/20 19-23 * * *`): remove after 9 Dec 00:00 UTC.
-- Reminders scheduled for 02:15 and 02:20 UTC on 9 Dec do both checks.
+- All 35 Wave 5 Edge Functions were active in the Okiri production project. Confirmed the final four individually (feed v12, enrich v11, lessons v11, source v2). The three legacy conversation/token functions were outside the rollout.
+- Migrations 0029 through 0035 are recorded live. Both news-quality scheduling and all four retention schedules are active. The owner explicitly approved 0035. The data-coverage check returned zero uncovered entries.
+- The first news-quality run completed: 59 classified, 20 passed, 11 gentle, 18 ready headline lines, 11 line-generation failures. A French A2 candidate query returned 4 distinct French-country/international news candidates. The A1 discover query returned 9 candidates.
+- Guest HTTP smoke checks passed for a French v2 first-open feed (20 cards), the official source page, remote configuration and speech routing. The remote config returned store mode off and honest player identity. Release-build behavior and playback on hardware still need verification.
+- The caption change in this branch withholds a transcript when the permission check fails or returns a non-boolean result. Both endpoint paths have regression coverage. The full repository Node backend test shim passed 647 tests.
 
-## After wave 5 verifies
-Commit, push, fast-forward `main`, deploy migrations 0029–0035 + changed functions (bundles via
-esbuild, byte-exact 15k chunks, one or two functions per deploy agent), run the post-deploy steps
-the verifier lists, update `docs/deploy-2026-12-08.md` and `docs/beta-plan.md`, tell the owner to
-rebuild. Then task #43 (vet content, not source lists).
+## Next checks
 
-## Wave 5 deploy status (8 Dec, ~23:30 UTC) — PARTIAL, resume here
-- `main` = a481fea (wave 5, verified). Migrations **0029–0033 applied live**. **0034 and 0035 NOT applied** (apply only after news_quality and feed are deployed).
-- Functions deployed with wave 5 code: remote-config (new), consent, entitlements, ai-report, delete-install-data, delete-account, news-proxy.
-- **Still to deploy** (two container restarts killed the deploy agents; discover_agent v10 and follows v9 did land): feed, enrich, lessons, pack_pregen (new), source (new), lesson_starter, news_ingest, level_versions, news_quality (new), reverse (new), rewrite, ingest, captions, lexicon (verify_jwt true), events, refresh, search, originals, llm-proxy, tts-proxy, stt-proxy, transcript-proxy, web-search, youtube-proxy, speak-route, speak-transcribe.
-- Rebuild bundles (scratchpad may be gone): the esbuild + 15k-chunk recipe in `docs/launch-handoff.md` §8; deploy one or two functions per agent; then 0034, 0035; then the post-deploy runs in `docs/wave5-verifier.md`.
-- Live is consistent meanwhile: old function versions + additive migrations. The new app build degrades gracefully until feed/events are deployed.
-- **Some deploy agents survived the restarts and are still landing functions** (seen: level_versions v9, reverse v1, ingest v11, follows v9, discover_agent v10). The list above is out of date: before resuming, run `list_edge_functions` and redeploy only functions whose `updated_at` is before 1796772000000 (8 Dec ~23:00 UTC), plus any wave-5 new function that's missing (pack_pregen, source, news_quality).
+1. Check the deploy record for the caption endpoint versions. Exercise signed-in TTS and a guest-to-account merge on a test device. Confirm third-party YouTube uses the release player and owned content keeps its learning features.
+2. Load the pinned French Lexique 4.15 archive via `backend/tools/lexicon/seed_lexicon.sh fr` and generate starter packs. Production had zero French lemmas at this check. Check reverse-subtitle coverage, the empty story catalogue, caption backfill and headline-line failures.
+3. Follow up the one-off `captions-backfill-once` and `lesson-starter-fr-tonight` jobs at their documented cutoffs. Then check the first scheduled retention runs. No recurring Claude session is assumed to be active.
+4. Resume Wave 6 in the launch handoff. Full launch scope includes both apps, 44 languages, the teacher, parent and owner dashboards. The December 18 submission target still needs an actual iOS build and device verification.

@@ -43,7 +43,7 @@ export function storeModeCaptionsGuard(db: Db): { allowsCaptions(videoId: string
       if (hit && now - hit.at < REMOTE_CONFIG.instanceCacheSeconds * 1000) return hit.allowed;
       const { data, error } = await db.rpc("store_mode_allows_captions", { p_video_id: videoId });
       if (error) throw new Error(`store_mode_allows_captions failed: ${error.message}`);
-      const allowed = data !== false;
+      const allowed = data === true;
       if (allowCache.size >= ALLOW_CACHE_MAX) allowCache.clear();
       allowCache.set(videoId, { at: now, allowed });
       return allowed;

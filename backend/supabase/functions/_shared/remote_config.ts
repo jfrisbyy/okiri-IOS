@@ -125,9 +125,7 @@ export async function handleRemoteConfig(req: Request, deps: RemoteConfigDeps, c
 
 /**
  * The store-mode guard `captions` and `transcript-proxy` share: true when caption text for `videoId` must NOT be
- * served or fetched (store mode is on and the video is not Okiri's own). A failing check refuses only while store
- * mode is known to be on; when even the switch cannot be read the guard lets the request through (the beta default is
- * off, and the app does not ask in store mode).
+ * served or fetched (store mode is on and the video is not Okiri's own). If the check is unavailable, withhold caption text until ownership or permission can be verified.
  */
 export async function storeModeRefusal(
   videoId: string,
@@ -137,6 +135,6 @@ export async function storeModeRefusal(
     return !(await deps.allowsCaptions(videoId));
   } catch (e) {
     console.error(`store mode check failed for ${videoId}: ${e instanceof Error ? e.message : String(e)}`);
-    return false;
+    return true;
   }
 }

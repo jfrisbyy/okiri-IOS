@@ -112,11 +112,11 @@ function guard(storeMode: boolean, owned: string[] = [ORIGINAL]) {
   };
 }
 
-Deno.test("store mode guard: refuses third-party videos only while on; a failing check lets the request through", async () => {
+Deno.test("store mode guard: refuses third-party videos only while on; withholds captions when the check fails", async () => {
   assertEquals(await storeModeRefusal(VID, guard(false)), false);
   assertEquals(await storeModeRefusal(VID, guard(true)), true);
   assertEquals(await storeModeRefusal(ORIGINAL, guard(true)), false);
-  assertEquals(await storeModeRefusal(VID, { allowsCaptions: () => Promise.reject(new Error("db down")) }), false);
+  assertEquals(await storeModeRefusal(VID, { allowsCaptions: () => Promise.reject(new Error("db down")) }), true);
 });
 
 function captionsDeps(lang: string, allows: CaptionsDeps["allowsCaptions"]) {
@@ -194,4 +194,21 @@ Deno.test("store mode guard: transcript-proxy refuses a third-party video before
   assertEquals((await handleTranscript(new Request(`https://x/fn?endpoint=transcript&videoId=${VID}&lang=fr`), off.deps)).status, 200);
   assertEquals(off.calls.length, 1);
   assert(CONFIG.proxy.transcript.baseUrl.length > 0);
+});
+
+Deno.test("both caption endpoints withhold text before reading caches or calling providers when permission is unavailable", async () => {
+  const unavailable = () => Promise.reject(new Error("permission unavailable"));
+  const captions = captionsDeps("fr", unavailable);
+  const proxy = proxyDeps(unavailable);
+  let cacheReads = 0;
+  captions.deps.cached = () => { cacheReads++; return Promise.resolve(null); };
+  proxy.deps.transcriptCacheGet = () => { cacheReads++; return Promise.resolve(null); };
+
+  const cachedCaptions = await handleCaptions(new Request(`https://x/captions?videoId=${VID}&lang=fr`), captions.deps);
+  const transcript = await handleTranscript(new Request(`https://x/fn?endpoint=transcript&videoId=${VID}&lang=fr`), proxy.deps);
+  assertEquals(cachedCaptions.status, 404);
+  assertEquals(transcript.status, 404);
+  assertEquals(cacheReads, 0);
+  assertEquals(captions.fetched, []);
+  assertEquals(proxy.calls, []);
 });

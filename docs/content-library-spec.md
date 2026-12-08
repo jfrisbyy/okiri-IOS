@@ -38,7 +38,7 @@ estimated. Licence readings are not legal advice.
 | What runs it? | Idempotent, resumable ingest jobs: Edge Functions for discovery, rights and small fetches; the media worker for archives, EPUB, images and audio. Per-host politeness with Retry-After; a checkpoint row per job. |
 | What does a takedown do? | Withdraws the source item and, through the lineage table, **every derived asset**: cards, TTS, level versions, renders, feed items, Kids copies, official items. 48-hour target; content hash blocklisted so re-ingest cannot bring it back. |
 | Storefronts? | Availability is computed per storefront from the rights record (Spain life + 80, Mexico life + 100, France war extensions…). An unknown storefront gets the most restrictive answer. |
-| Catalogue today | 13 manifests, metadata only, about 72,000 rows covering 40 of the 44 launch languages (§3.4; exact counts in the catalogue README). |
+| Catalogue today | 13 manifests, metadata only, 71,437 rows covering 40 of the 44 launch languages (§3.4; per-language counts in the catalogue README). |
 | Build | 9 packages, LB-0 to LB-8, about 30–40 engineering days, replacing RD-1/RD-2's storage half and feeding RD, K1 and the feed (§11). |
 
 ---
@@ -218,7 +218,7 @@ only. Counts are rows kept after the filters stated there.
 | `hindawi.jsonl` | 1,745 | ar | The Gothenburg corpus (PD or CC BY 4.0 per colophon) |
 | `wolne_lektury.jsonl` | 7,693 (1,703 with audio) | pl | The API catalogue with author death years (translators not listed: `unknown`) |
 | `kb_adl.jsonl` | 253 | da | KB's Public Domain Mark dataset (metadata CSV only) |
-| `african_storybook.jsonl` | see the README (the back-cover run was still going; the survey measured 1,587 CC BY in these languages) | sw zu am af ha so tw ln pcm kea | Back cover read per book; CC BY only (NC and unlabelled refused) |
+| `african_storybook.jsonl` | 1,902 (125 NC refused) | sw zu am af ha so tw ln pcm kea | Back cover read per book; CC BY only (NC and unlabelled refused) |
 | `global_storybooks.jsonl` | 326 | ht jam sw so am af fr es pl el zu pcm tw ha | Story page read; CC BY only (121 NC refused) |
 | `kalliope.jsonl` | 1,149 | da nb sv | Work-level rows of poets who died by 1955 |
 

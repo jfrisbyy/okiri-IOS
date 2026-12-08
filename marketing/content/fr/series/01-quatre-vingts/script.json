@@ -215,21 +215,6 @@
    "reuse_of_r1": "t15"
   },
   {
-   "id": "t13",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "In France you'll hear « quatre-vingt-dix-sept ». In Brussels or Lausanne, « nonante-sept ».",
-     "v": [
-      "g_cafe",
-      "g_brussels",
-      "g_alps"
-     ]
-    }
-   ],
-   "reuse_of_r1": "t18"
-  },
-  {
    "id": "t14",
    "speaker": "narrator",
    "lines": [
@@ -568,7 +553,7 @@
  },
  "parts": [
   {
-   "end_after": "t13",
+   "end_after": "t12",
    "cliff": "Part 2: who started it?"
   }
  ],
@@ -579,7 +564,7 @@
   ],
   [
    "t10",
-   "t13"
+   "t12"
   ],
   [
    "t20",
@@ -758,14 +743,14 @@
   "by": "independent cold read (fresh-context editor subagent: read the script before the author's REVIEW.md, then the social-engine editor checklist)",
   "at": "2026-12-08",
   "words_before": 307,
-  "words_after": 250,
+  "words_after": 236,
   "time_to_point_s": {
    "before": 8.2,
    "after": 8.2
   },
   "duration_s": {
    "before": 130.8,
-   "after": 113.0,
+   "after": 107.8,
    "how": "after: revision-1 takes cut word-exactly at 1.1x (reuse-takes, local ffmpeg) plus planning-rate estimates for the 3 new takes"
   },
   "flagged": [
@@ -775,6 +760,7 @@
    "t06 'And then… eighty.' (drumroll pause; France's line and its subtitle already land it)",
    "t09 'Now cross the border into Belgium.' (signpost: the chapter card and the map do it)",
    "t11 'One word each, like « trente » or « quarante ».' (explains Belgium's « C'est simple, non ? » right after she says it)",
+   "t13 'In France you'll hear « quatre-vingt-dix-sept ». In Brussels or Lausanne, « nonante-sept ».' (a mid-episode summary echoing the opener's number; the end recap does this job)",
    "t24 '[warmly] Follow for more episodes of Why French Is Like That.' (generic CTA; the end card carries the brand)",
    "kept: t08 'And ninety?' (a self-answered question, but short, reused audio and it is the only spoken 90)"
   ],
@@ -788,9 +774,9 @@
    "t11",
    "t18",
    "t24",
+   "t13 (part 1 now ends on the Swiss huitante line)",
    "the Gauls gloss 'the Celtic people who lived here before the Romans'"
   ],
-  "cut_waived": "second cold pass on revision 2, which had already cut 40 % (516 -> 307 words); 18.6 % more here, and every remaining line carries a number, a fact or the 81 trap (t14 'Counting in twenties is old.' stays because t15's 'it' needs it)",
   "previous": {
    "by": "second pass by the authoring session with the social-engine editor checklist (no fresh subagent was available here); a fresh-context cold read is still recommended before the 282 credits are spent",
    "at": "2026-12-08",

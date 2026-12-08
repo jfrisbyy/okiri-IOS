@@ -7,6 +7,10 @@ description: Make an Okiri "Story" short (45–60 s). An interesting true story,
 
 Load `social-engine` first. Worked example: `marketing/content/fr/03-story/`, Just Fontaine, 13 goals at the 1958 World Cup.
 
+**Writing and pacing** (`social-engine` → "Writing and pacing") apply: the hook on screen and the first line by 3 s,
+a change of picture every 1.5–3 s, no line that neither tells the story nor teaches, no stock lines ("Plot twist:",
+"Little did he know", "The rest is history"), and an **editor pass** before the voice.
+
 ## Inputs
 - A subject: a person, an event or a place with a story arc. That means a hook number or fact, a rise, a twist, and today.
 - The target language.
@@ -45,7 +49,11 @@ Load `social-engine` first. Worked example: `marketing/content/fr/03-story/`, Ju
    - Write the story's numbers in chalk: a `number` for the headline figure (13), `scribble` for dates and ages (« 1958 », 28) on their narration word.
    - Add a `hook` over the first two beats, in English, curiosity-led: "The record **nobody** has beaten since 1958". Its `sub` should promise French: "Une histoire en français facile".
    - The `endcard` credits list every image's author and licence, or the archive channel.
-6. **Accuracy check.** Write `REVIEW.md` with a fact table (claim → sources) and a language table (FR → EN → verdict). Then voice, then `run.sh`.
+6. **Accuracy check.** Write `REVIEW.md` with a fact table (claim → sources) and a language table (FR → EN → verdict).
+7. **Editor pass** (`social-engine` → "Editor pass"): a separate cold read that cuts 20–30 % of the words, rewrites or
+   deletes anything that sounds AI-written, and checks the time to the point; record `editor_pass` in `script.json`
+   and run `checks/cli.py check <script> --pre-render` (pacing gate). Then voice, then `run.sh`. The music bed is
+   always on; a sting marks a card opening (rate-limited, automatic).
 
 ## Tone
 - **Good:**

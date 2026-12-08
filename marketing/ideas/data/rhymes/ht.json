@@ -1,0 +1,151 @@
+{
+ "_doc": "Rhymes & tales backlog for Haitian Creole (skill social-rhyme). Bigelow's 1877 collection prints the proverbs in a French-based spelling; the source line is shown as printed (copied from the page scan, the OCR below is only a pointer) and the modern-orthography version is ours, so every item keeps the ⚠ native-review block until a native speaker confirms. Bigelow's own commentary is 19th-century and sometimes ties a proverb to slavery: such items are flagged for the owner.",
+ "lang": "ht",
+ "items": [
+  {
+   "id": "sak-vid",
+   "kind": "proverb",
+   "title": "Sac qui vide pas connait rété debout.",
+   "title_en": "An empty sack can't stand up.",
+   "author": "traditional Haitian proverb, collected by John Bigelow (1854, printed 1877)",
+   "source": {
+    "url": "https://archive.org/details/witandwisdomhay00bigegoog",
+    "edition": "John Bigelow, The Wit and Wisdom of the Haytians, Scribner & Armstrong, New York, 1877",
+    "license": "public domain (1877; archive.org possible-copyright-status NOT_IN_COPYRIGHT)",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "archive.org metadata and OCR read in this session; 'reading' is our reading of the garbled OCR: confirm every letter against the page scan before scripting",
+    "page": "107",
+    "number": "LXXXIII",
+    "ocr_line": "Sao qui vide pas connait r£t£ debout.",
+    "reading": "Sac qui vide pas connait rété debout.",
+    "text_checked": false
+   },
+   "modern_spelling": {
+    "text": "Sak vid pa kanpe.",
+    "status": "ours: ⚠ native review required (1877 French-based spelling vs modern Kreyòl orthography)"
+   },
+   "melody": null,
+   "performance": "spoken",
+   "level": "A2",
+   "sensitivity": [
+    "slavery"
+   ],
+   "note_en": "Hunger first, then work. Bigelow calls it the hungry slave's reply when reproached for idleness.",
+   "status": "candidate"
+  },
+  {
+   "id": "mapou-kajou",
+   "kind": "proverb",
+   "title": "Tout bois cé bois, main mapou pas cajou.",
+   "title_en": "All wood is wood, but mapou is not mahogany.",
+   "author": "traditional Haitian proverb, collected by John Bigelow (1854, printed 1877)",
+   "source": {
+    "url": "https://archive.org/details/witandwisdomhay00bigegoog",
+    "edition": "John Bigelow, The Wit and Wisdom of the Haytians, Scribner & Armstrong, New York, 1877",
+    "license": "public domain (1877; archive.org possible-copyright-status NOT_IN_COPYRIGHT)",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "archive.org metadata and OCR read in this session; 'reading' is our reading of the garbled OCR: confirm every letter against the page scan before scripting",
+    "page": "76",
+    "number": "XXXVIII",
+    "ocr_line": "Tout bois cfi bois, main mapou pas cajou.",
+    "reading": "Tout bois cé bois, main mapou pas cajou.",
+    "text_checked": false
+   },
+   "modern_spelling": {
+    "text": "Tout bwa se bwa, men mapou pa kajou.",
+    "status": "ours: ⚠ native review required (1877 French-based spelling vs modern Kreyòl orthography)"
+   },
+   "melody": null,
+   "performance": "spoken",
+   "level": "A2",
+   "sensitivity": [],
+   "note_en": "Everyone is good for something, not everyone for everything.",
+   "status": "candidate"
+  },
+  {
+   "id": "travay-pa-mal",
+   "kind": "proverb",
+   "title": "Travai pas mal ; cé ziez qui capons.",
+   "title_en": "Work isn't hard; it's the eyes that are cowards.",
+   "author": "traditional Haitian proverb, collected by John Bigelow (1854, printed 1877)",
+   "source": {
+    "url": "https://archive.org/details/witandwisdomhay00bigegoog",
+    "edition": "John Bigelow, The Wit and Wisdom of the Haytians, Scribner & Armstrong, New York, 1877",
+    "license": "public domain (1877; archive.org possible-copyright-status NOT_IN_COPYRIGHT)",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "archive.org metadata and OCR read in this session; 'reading' is our reading of the garbled OCR: confirm every letter against the page scan before scripting",
+    "page": "103",
+    "number": "LXXXI",
+    "ocr_line": "Travai pas mal ; ce ziez qui capons.",
+    "reading": "Travai pas mal ; cé ziez qui capons.",
+    "text_checked": false
+   },
+   "modern_spelling": {
+    "text": "Travay pa mal, se je ki kapon.",
+    "status": "ours: ⚠ native review required (1877 French-based spelling vs modern Kreyòl orthography)"
+   },
+   "melody": null,
+   "performance": "spoken",
+   "level": "A2",
+   "sensitivity": [],
+   "note_en": "A big job looks worse than it is.",
+   "status": "candidate"
+  },
+  {
+   "id": "makak-bwa",
+   "kind": "proverb",
+   "title": "Macaque connaite qui bois li ca monter.",
+   "title_en": "The monkey knows which tree it can climb.",
+   "author": "traditional Haitian proverb, collected by John Bigelow (1854, printed 1877)",
+   "source": {
+    "url": "https://archive.org/details/witandwisdomhay00bigegoog",
+    "edition": "John Bigelow, The Wit and Wisdom of the Haytians, Scribner & Armstrong, New York, 1877",
+    "license": "public domain (1877; archive.org possible-copyright-status NOT_IN_COPYRIGHT)",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "archive.org metadata and OCR read in this session; 'reading' is our reading of the garbled OCR: confirm every letter against the page scan before scripting",
+    "page": "63",
+    "number": "XXX",
+    "ocr_line": "Macaque connaite qui bois li ca monter.",
+    "reading": "Macaque connaite qui bois li ca monter.",
+    "text_checked": false
+   },
+   "modern_spelling": {
+    "text": "Makak konnen ki bwa l ap monte.",
+    "status": "ours: ⚠ native review required (1877 French-based spelling vs modern Kreyòl orthography)"
+   },
+   "melody": null,
+   "performance": "spoken",
+   "level": "A2",
+   "sensitivity": [
+    "slavery"
+   ],
+   "note_en": "Know who you can push around. Bigelow ties it to slavery.",
+   "status": "candidate"
+  },
+  {
+   "id": "bouki-malis",
+   "kind": "folk_tale",
+   "title": "Bouki ak Malis",
+   "title_en": "Bouki and Malice",
+   "author": "traditional Haitian folk tales",
+   "source": {
+    "url": null,
+    "edition": "no public-domain printed source verified yet (E. C. Parsons, Folk-Lore of the Antilles, 1933-1943: US copyright status not checked)",
+    "license": null,
+    "verified": false,
+    "verified_on": null,
+    "how": "unverified: find a public-domain edition before scripting"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "A2",
+   "sensitivity": [],
+   "note_en": "The trickster pair every Haitian child knows. Blocked until a public-domain text is found.",
+   "status": "needs_source"
+  }
+ ]
+}

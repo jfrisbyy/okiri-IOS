@@ -22,13 +22,6 @@
    "voice_name": "Georges - Bilingual Warm Storyteller",
    "lang": "en"
   },
-  "learner": {
-   "name": "Learner",
-   "voice_id": "YY7fzZmDizFQQv8XPAIY",
-   "voice_name": "Kelsey - Young, Kind and Approachable",
-   "lang": "en",
-   "color": "#5B6CFF"
-  },
   "france": {
    "name": "France",
    "voice_id": "qbcUCuBjo1M1zPB7flaB",
@@ -74,33 +67,16 @@
   },
   {
    "id": "c5",
-   "title": "Why France kept it"
-  },
-  {
-   "id": "c6",
    "title": "One last trap"
   },
   {
-   "id": "c7",
+   "id": "c6",
    "title": "Recap"
   }
  ],
  "takes": [
   {
    "id": "t01",
-   "speaker": "learner",
-   "lines": [
-    {
-     "text": "Okay. Your phone number. I'm ready.",
-     "v": [
-      "g_phone"
-     ]
-    }
-   ],
-   "chapter": "c1"
-  },
-  {
-   "id": "t02",
    "speaker": "france",
    "lines": [
     {
@@ -111,61 +87,34 @@
       "g_cafe"
      ]
     }
-   ]
+   ],
+   "chapter": "c1",
+   "reuse_of_r1": "t02"
   },
   {
-   "id": "t03",
-   "speaker": "learner",
-   "lines": [
-    {
-     "text": "Wait. Four… twenty… ten… seven?",
-     "v": [
-      "g_phone"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t04",
+   "id": "t02",
    "speaker": "narrator",
    "lines": [
     {
-     "text": "[chuckles] Welcome to French numbers.",
-     "v": [
-      "g_phone"
-     ]
-    },
-    {
-     "text": "In French, ninety-seven isn't one word. It's a little maths problem: « quatre-vingt-dix-sept ».",
+     "text": "« Quatre-vingt-dix-sept » is ninety-seven: four twenties, plus ten, plus seven.",
      "v": [
       "g_fingers",
       "g_market"
      ]
     },
     {
-     "text": "Four times twenty, plus ten, plus seven.",
-     "v": [
-      "g_fingers"
-     ]
-    },
-    {
-     "text": "So why does French count like this? And why do Belgium and Switzerland think France is making it harder than it needs to be?",
+     "text": "So why does France count like this, when Belgium and Switzerland say it more simply?",
      "v": [
       "c_map_be",
       "g_brussels",
       "g_alps"
-     ]
-    },
-    {
-     "text": "Let's find out.",
-     "v": [
-      "c_map_ch"
-     ]
+     ],
+     "point": true
     }
    ]
   },
   {
-   "id": "t05",
+   "id": "t03",
    "speaker": "narrator",
    "lines": [
     {
@@ -173,26 +122,13 @@
      "v": [
       "g_market"
      ]
-    },
-    {
-     "text": "« Vingt », « trente », « quarante », « cinquante », « soixante ».",
-     "v": [
-      "g_fingers",
-      "g_scribe"
-     ]
-    },
-    {
-     "text": "Twenty, thirty, forty, fifty, sixty. Then seventy arrives… and French just keeps going from sixty.",
-     "v": [
-      "g_scribe",
-      "g_cafe"
-     ]
     }
    ],
-   "chapter": "c2"
+   "chapter": "c2",
+   "reuse_of_r1": "t05"
   },
   {
-   "id": "t06",
+   "id": "t04",
    "speaker": "france",
    "lines": [
     {
@@ -203,10 +139,11 @@
       "g_cafe"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t06"
   },
   {
-   "id": "t07",
+   "id": "t05",
    "speaker": "narrator",
    "lines": [
     {
@@ -214,30 +151,21 @@
      "v": [
       "g_market",
       "g_scribe"
-     ]
+     ],
+     "pace": "slow"
     },
     {
      "text": "all the way up to sixty-nineteen: « soixante-dix-neuf ».",
      "v": [
       "g_fingers"
-     ]
+     ],
+     "pace": "slow"
     }
-   ]
+   ],
+   "reuse_of_r1": "t07"
   },
   {
-   "id": "t08",
-   "speaker": "learner",
-   "lines": [
-    {
-     "text": "Okay. Weird, but I can live with that.",
-     "v": [
-      "g_phone"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t09",
+   "id": "t06",
    "speaker": "narrator",
    "lines": [
     {
@@ -246,10 +174,11 @@
       "g_market"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t09"
   },
   {
-   "id": "t10",
+   "id": "t07",
    "speaker": "france",
    "lines": [
     {
@@ -260,10 +189,11 @@
       "g_market"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t10"
   },
   {
-   "id": "t11",
+   "id": "t08",
    "speaker": "narrator",
    "lines": [
     {
@@ -272,17 +202,13 @@
       "g_fingers",
       "g_scribe"
      ]
-    },
-    {
-     "text": "Which is how a phone number turns into a maths test.",
-     "v": [
-      "g_phone"
-     ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t11",
+   "tempo": 1.15
   },
   {
-   "id": "t12",
+   "id": "t09",
    "speaker": "narrator",
    "lines": [
     {
@@ -293,10 +219,11 @@
      ]
     }
    ],
-   "chapter": "c3"
+   "chapter": "c3",
+   "reuse_of_r1": "t12"
   },
   {
-   "id": "t13",
+   "id": "t10",
    "speaker": "belgium",
    "lines": [
     {
@@ -307,25 +234,24 @@
       "g_brussels"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t13"
   },
   {
-   "id": "t14",
+   "id": "t11",
    "speaker": "narrator",
    "lines": [
     {
-     "text": "In Belgium and Switzerland, seventy is « septante » and ninety is « nonante ». One word each, just like thirty, forty and fifty.",
+     "text": "One word each, like « trente » or « quarante ».",
      "v": [
       "g_brussels",
-      "c_map_be",
-      "c_map_ch",
-      "g_alps"
+      "c_map_ch"
      ]
     }
    ]
   },
   {
-   "id": "t15",
+   "id": "t12",
    "speaker": "switzerland",
    "lines": [
     {
@@ -333,46 +259,17 @@
      "en": "And here, in the canton of Vaud, eighty is huitante.",
      "v": [
       "g_alps"
-     ]
+     ],
+     "info": true,
+     "cue": "sting"
     }
-   ]
+   ],
+   "reuse_of_r1": "t15"
   },
   {
-   "id": "t16",
-   "speaker": "france",
-   "lines": [
-    {
-     "text": "Huitante ? Jamais de la vie.",
-     "en": "Huitante? Not on your life.",
-     "v": [
-      "g_cafe"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t17",
-   "speaker": "belgium",
-   "lines": [
-    {
-     "text": "Nonante-sept. Voilà. Pas besoin de calculatrice.",
-     "en": "Ninety-seven. There. No calculator needed.",
-     "v": [
-      "g_brussels"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t18",
+   "id": "t13",
    "speaker": "narrator",
    "lines": [
-    {
-     "text": "So the same number has two names, and both are real French.",
-     "v": [
-      "c_map_be"
-     ]
-    },
     {
      "text": "In France you'll hear « quatre-vingt-dix-sept ». In Brussels or Lausanne, « nonante-sept ».",
      "v": [
@@ -381,19 +278,26 @@
       "g_alps"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t18"
   },
   {
-   "id": "t19",
+   "id": "t14",
    "speaker": "narrator",
    "lines": [
     {
-     "text": "So where does four-times-twenty come from? Here's the twist: counting in twenties is old.",
+     "text": "Counting in twenties is old.",
      "v": [
-      "g_scribe",
-      "g_market"
+      "g_scribe"
      ]
-    },
+    }
+   ],
+   "chapter": "c4"
+  },
+  {
+   "id": "t15",
+   "speaker": "narrator",
+   "lines": [
     {
      "text": "Medieval French used it a lot more than modern French does. Paris even has a hospital named after a number.",
      "v": [
@@ -402,10 +306,10 @@
      ]
     }
    ],
-   "chapter": "c4"
+   "reuse_of_r1": "t19"
   },
   {
-   "id": "t20",
+   "id": "t16",
    "speaker": "france",
    "lines": [
     {
@@ -416,10 +320,11 @@
       "c_quinzevingts"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t20"
   },
   {
-   "id": "t21",
+   "id": "t17",
    "speaker": "narrator",
    "lines": [
     {
@@ -428,13 +333,26 @@
       "c_louis9",
       "c_quinzevingts"
      ]
-    },
+    }
+   ],
+   "reuse_of_r1": "t21"
+  },
+  {
+   "id": "t18",
+   "speaker": "narrator",
+   "lines": [
     {
-     "text": "So where did the twenties come from in the first place? Honestly… nobody knows for sure.",
+     "text": "Where the twenties came from is less clear.",
      "v": [
       "g_scribe"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "speaker": "narrator",
+   "lines": [
     {
      "text": "One popular theory points to the Gauls, the Celtic people who lived here before the Romans: Celtic languages count in twenties. But nobody can prove it, and linguists still argue about it.",
      "v": [
@@ -449,67 +367,13 @@
       "c_lincoln"
      ]
     }
-   ]
-  },
-  {
-   "id": "t22",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "Either way, in France the twenties stuck: « soixante-dix », « quatre-vingts », « quatre-vingt-dix ». That's standard French in France today, and it's what French schools teach.",
-     "v": [
-      "g_scribe",
-      "c_map_ch",
-      "g_cafe",
-      "g_market"
-     ]
-    },
-    {
-     "text": "Belgium and Switzerland went with the simpler words.",
-     "v": [
-      "g_brussels",
-      "g_alps"
-     ]
-    }
    ],
-   "chapter": "c5"
+   "reuse_of_r1": "t21"
   },
   {
-   "id": "t23",
-   "speaker": "france",
-   "lines": [
-    {
-     "text": "Bon. On garde quatre-vingts. C'est plus élégant.",
-     "en": "Right. We're keeping quatre-vingts. It's more elegant.",
-     "v": [
-      "g_cafe"
-     ],
-     "key": "On garde"
-    }
-   ]
-  },
-  {
-   "id": "t24",
-   "speaker": "learner",
-   "lines": [
-    {
-     "text": "It is not more elegant.",
-     "v": [
-      "g_phone"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t25",
+   "id": "t20",
    "speaker": "narrator",
    "lines": [
-    {
-     "text": "One last trap before you go.",
-     "v": [
-      "g_fingers"
-     ]
-    },
     {
      "text": "Twenty-one is « vingt et un », with « et ». Seventy-one is « soixante et onze », with « et » too.",
      "v": [
@@ -524,10 +388,11 @@
      ]
     }
    ],
-   "chapter": "c6"
+   "chapter": "c5",
+   "reuse_of_r1": "t25"
   },
   {
-   "id": "t26",
+   "id": "t21",
    "speaker": "france",
    "lines": [
     {
@@ -538,10 +403,11 @@
       "g_cafe"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t26"
   },
   {
-   "id": "t27",
+   "id": "t22",
    "speaker": "narrator",
    "lines": [
     {
@@ -551,10 +417,11 @@
       "g_fingers"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t27"
   },
   {
-   "id": "t28",
+   "id": "t23",
    "speaker": "narrator",
    "lines": [
     {
@@ -567,44 +434,15 @@
      "text": "« Soixante-dix ». « Quatre-vingts ». « Quatre-vingt-dix-sept ». « Septante », « nonante ». And « soixante et onze ».",
      "v": [
       "g_market"
-     ]
-    },
-    {
-     "text": "Now, let's try that phone number again.",
-     "v": [
-      "g_phone"
-     ]
+     ],
+     "pace": "slow"
     }
    ],
-   "chapter": "c7"
+   "chapter": "c6",
+   "reuse_of_r1": "t28"
   },
   {
-   "id": "t29",
-   "speaker": "france",
-   "lines": [
-    {
-     "text": "Zéro six, quatre-vingt-dix-sept, soixante-dix-huit.",
-     "en": "Zero six, ninety-seven, seventy-eight.",
-     "v": [
-      "g_phone"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t30",
-   "speaker": "learner",
-   "lines": [
-    {
-     "text": "Zero six… ninety-seven… seventy-eight. Got it!",
-     "v": [
-      "g_phone"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t31",
+   "id": "t24",
    "speaker": "narrator",
    "lines": [
     {
@@ -613,12 +451,13 @@
       "c_map_ch"
      ]
     }
-   ]
+   ],
+   "reuse_of_r1": "t31"
   }
  ],
  "cards": [
   {
-   "after": "t06",
+   "after": "t04",
    "kicker": "70",
    "phrase": "**soixante**-dix",
    "en": "sixty + ten",
@@ -642,7 +481,7 @@
    ]
   },
   {
-   "after": "t10",
+   "after": "t07",
    "kicker": "80",
    "phrase": "quatre-**vingts**",
    "en": "four twenties: 4 × 20",
@@ -655,7 +494,7 @@
    ]
   },
   {
-   "after": "t13",
+   "after": "t10",
    "kicker": "Belgium · Switzerland",
    "phrase": "**septante** · **nonante**",
    "en": "70 · 90",
@@ -668,14 +507,14 @@
    ]
   },
   {
-   "after": "t20",
+   "after": "t16",
    "kicker": "Paris",
    "phrase": "les **Quinze-Vingts**",
    "en": "15 × 20 = 300",
    "dur": 4.2
   },
   {
-   "after": "t26",
+   "after": "t21",
    "kicker": "The « et » trap",
    "phrase": "quatre-vingt-**un**",
    "en": "81: no « et », no « s »",
@@ -702,26 +541,13 @@
      "strike": false
     }
    ]
-  },
-  {
-   "after": "t23",
-   "kicker": "Verb",
-   "phrase": "**on garde**",
-   "en": "we're keeping (garder = to keep)",
-   "dur": 4.0,
-   "notes": [
-    {
-     "text": "**on** = we",
-     "en": "everyday spoken French"
-    }
-   ]
   }
  ],
  "fx": [
   {
    "type": "scribble",
-   "take": "t04",
-   "word": "Four",
+   "take": "t02",
+   "word": "four",
    "n": 1,
    "text": "4 × 20 + 10 + 7",
    "dur": 3.0,
@@ -729,7 +555,7 @@
   },
   {
    "type": "number",
-   "take": "t07",
+   "take": "t05",
    "word": "Sixty-ten.",
    "text": "60 + 10",
    "sub": "soixante-dix",
@@ -737,7 +563,7 @@
   },
   {
    "type": "number",
-   "take": "t11",
+   "take": "t08",
    "word": "twenties.",
    "text": "4 × 20",
    "sub": "quatre-vingts",
@@ -745,7 +571,7 @@
   },
   {
    "type": "scribble",
-   "take": "t21",
+   "take": "t17",
    "word": "Fifteen",
    "n": 1,
    "text": "15 × 20 = 300",
@@ -754,7 +580,7 @@
   },
   {
    "type": "scribble",
-   "take": "t21",
+   "take": "t19",
    "word": "score",
    "n": 2,
    "text": "score = 20",
@@ -763,7 +589,7 @@
   },
   {
    "type": "scribble",
-   "take": "t21",
+   "take": "t19",
    "word": "eighty-seven.",
    "text": "4 × 20 + 7 = 87",
    "dur": 2.4,
@@ -771,7 +597,7 @@
   }
  ],
  "recap": {
-  "take": "t28",
+  "take": "t23",
   "kicker": "Recap",
   "title": "5 phrases from this episode",
   "items": [
@@ -813,26 +639,22 @@
  },
  "parts": [
   {
-   "end_after": "t11",
-   "cliff": "Part 2: Belgium enters the chat"
-  },
-  {
-   "end_after": "t21",
-   "cliff": "Part 3: the last trap"
+   "end_after": "t13",
+   "cliff": "Part 2: who started it?"
   }
  ],
  "trial": [
   [
    "t01",
-   "t04"
+   "t08"
   ],
   [
    "t09",
-   "t11"
+   "t13"
   ],
   [
-   "t12",
-   "t17"
+   "t20",
+   "t21"
   ]
  ],
  "visuals": {
@@ -979,7 +801,8 @@
    "claim": "A popular theory links French counting by twenties to Celtic (Gaulish) influence; unproven",
    "sources": [
     "https://en.wikipedia.org/wiki/Vigesimal",
-    "https://fr.wikipedia.org/wiki/Syst%C3%A8me_vig%C3%A9simal"
+    "https://fr.wikipedia.org/wiki/Syst%C3%A8me_vig%C3%A9simal",
+    "https://www.guichetdusavoir.org/question/voir/140911"
    ]
   },
   {
@@ -989,5 +812,49 @@
     "https://www.loc.gov/exhibits/gettysburg-address/"
    ]
   }
- ]
+ ],
+ "revision": 2,
+ "revision_notes": "Rev. 2 (owner feedback, 8 Dec 2026): faster, the point by ~9 s, no back-and-forth openers or quips. See REVIEW.md, 'Revision 2'.",
+ "voice_tempo": 1.1,
+ "pacing": {
+  "gap_s": 0.2,
+  "chapter_gap_s": 0.9,
+  "card_pause_s": 0.7,
+  "shot_max_s": 2.8
+ },
+ "sfx": {
+  "cue_gap_s": 8
+ },
+ "editor_pass": {
+  "by": "second pass by the authoring session with the social-engine editor checklist (no fresh subagent was available here); a fresh-context cold read is still recommended before the 282 credits are spent",
+  "at": "2026-12-08",
+  "words_before": 516,
+  "words_after": 307,
+  "time_to_point_s": {
+   "before": 48.9,
+   "after": 8.2
+  },
+  "flagged": [
+   "t04 'In French, ninety-seven isn't one word. It's a little maths problem' (the 'not X, it's Y' template)",
+   "t04 'Welcome to French numbers.' / 'Let's find out.' (signposts)",
+   "t01-t03 learner/France/learner back-and-forth (10.6 s before any teaching)",
+   "t08 'Okay. Weird, but I can live with that.' (a character agreeing, no information)",
+   "t11 'Which is how a phone number turns into a maths test.' (a quip restating the hook)",
+   "t16 'Huitante ? Jamais de la vie.' and t17 'Pas besoin de calculatrice.' (everyone sassy, 10 s of dialogue)",
+   "t19 'Here's the twist:' (signpost)",
+   "t22-t24 'On garde quatre-vingts. C'est plus élégant.' / 'It is not more elegant.' (stock comeback)",
+   "t29-t30 the phone-number callback ending on 'Got it!' (over-neat callback)"
+  ],
+  "rewritten": [
+   "t02 (new): the number explained in one line, then the episode's question as the point",
+   "t11 (new): 'One word each, like « trente » or « quarante ».' replaces 20 s of narration on septante/nonante",
+   "t14 + t18 (new): two short bridges replacing 'Here's the twist' and 'Honestly… nobody knows for sure'"
+  ],
+  "cut": [
+   "the learner character",
+   "chapter 'Why France kept it' (no second source for a reason, so it only repeated the map)",
+   "the decades list (vingt … soixante)",
+   "the callback ending"
+  ]
+ }
 }

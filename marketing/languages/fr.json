@@ -42,6 +42,17 @@
       "allô allô",
       "nous nous",
       "vous vous"
+    ],
+    "banned_phrases": [
+      {
+        "id": "fr_not_x_its_y",
+        "pattern": "\\b(?:ce n'est pas|c'est pas|ce n'était pas|c'était pas)\\b[^.!?;]{0,50}[.,;:\u2014\u2013-]\\s*(?:c'est|c'était)\\b",
+        "why": "the 'Ce n'est pas X, c'est Y' template (French form of 'That's not X, that's Y')",
+        "level": "fail"
+      }
+    ],
+    "agree_openers": [
+      "^\\s*(?:exactement|tout à fait|absolument|c'est vrai|oui,? et)\\b[,.!]?\\s+\\S+(?:\\s+\\S+){2,}"
     ]
   }
 }

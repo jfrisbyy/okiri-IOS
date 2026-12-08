@@ -7,6 +7,8 @@ description: Make an Okiri "Can you understand this?" short (~20–25 s). A real
 
 Load `social-engine` first. Worked example: `marketing/content/fr/06-understand/`, *Les Bronzés font du ski* (1979), « Je peux pas lui poser un lapin ».
 
+Its **Writing and pacing** rules and the **editor pass** (before the voice) apply here too: the point on screen by 3 s, every line teaches, advances or lands, no AI-tell punchlines; `checks/cli.py check <script> --pre-render` runs the pacing gate.
+
 ## Inputs
 - A clip where someone uses an idiom or expression whose literal meaning is misleading, so a learner guesses wrong. Examples: *poser un lapin*, *avoir le cafard*, *coûter les yeux de la tête*. Film scenes, interviews and reality TV all work.
 - The target language.

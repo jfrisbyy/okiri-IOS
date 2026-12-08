@@ -7,6 +7,8 @@ description: Make an Okiri "Viral moment" short (~30–45 s). A known or viral c
 
 Load `social-engine` first. It holds the steps, commands, voice, accuracy rules and output paths. Worked example: `marketing/content/fr/01-viral/` (Nabilla, « Non mais allô, quoi », 2013).
 
+Its **Writing and pacing** rules and the **editor pass** (before the voice) apply here too: the point on screen by 3 s, every line teaches, advances or lands, no AI-tell punchlines; `checks/cli.py check <script> --pre-render` runs the pacing gate.
+
 ## Inputs
 - A clip that people in the target country actually know: a reality-TV line, an interview, a meme, a sports moment. The URL can come from any platform. Use the Dailymotion fallback if YouTube refuses.
 - The target language, which gives the account, voice and dialect from `marketing/languages/<lang>.json`.

@@ -12,7 +12,7 @@ row to the store (checks/reports).
 """
 from checks.common import iso, load_config, load_language, now_utc
 from checks.item import claims as item_claims
-from checks.gates import duplicates, facts, language, parent, rights, rubric, sensitivity, technical, typespec
+from checks.gates import duplicates, facts, language, pacing, parent, rights, rubric, sensitivity, technical, typespec
 from checks.gates.base import Ctx, result
 from checks.judges import judge_mode, make_judges
 from checks.media import MediaProbe
@@ -20,7 +20,7 @@ from checks.store import default_store
 
 GATES = {"language": language.run, "facts": facts.run, "sensitivity": sensitivity.run, "rights": rights.run,
          "technical": technical.run, "duplicates": duplicates.run, "type": typespec.run, "parent": parent.run,
-         "rubric": rubric.run}
+         "rubric": rubric.run, "pacing": pacing.run}
 LAST = ("rubric",)  # the rubric reads the other gates
 REPORTS = "checks/reports"
 
@@ -60,6 +60,7 @@ def run_checks(item, cfg=None, store=None, judges=None, mode=None, deep=False, n
     par = ctx.results.get("parent", {}).get("data", {})
     rd = ctx.results.get("rights", {}).get("data", {}) or par
     sd = ctx.results.get("sensitivity", {}).get("data", {})
+    td = ctx.results.get("type", {}).get("data", {})  # e.g. a rhyme whose origin is violent or offensive
     require_live = cfg["judges"].get("require_live_to_publish", True)
     if "language" in ctx.results:
         publishable = status == "pass" and (bool(lang_live) or not require_live)
@@ -72,7 +73,7 @@ def run_checks(item, cfg=None, store=None, judges=None, mode=None, deep=False, n
         "checked_at": iso(now), "mode": judges.get("mode", "custom"), "deep": deep, "pre_render": pre_render,
         "status": status, "publishable": publishable,
         "owner_review_required": bool(sd.get("owner_review_required") or par.get("owner_review_required")
-                                      or tcfg.get("never_auto")),
+                                      or td.get("owner_review_required") or tcfg.get("never_auto")),
         "promotable": bool(rd.get("promotable")) and status == "pass",
         "rights_tier": rd.get("rights_tier"),
         "topics": sd.get("topics", []),

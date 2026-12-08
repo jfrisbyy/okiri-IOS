@@ -11,7 +11,18 @@ cut lists.
   python3 -I marketing/engine/series_spec.py prep <script.json> <workdir>
       visuals -> <workdir>/img/<id>.jpg, pre-cropped and pre-scaled so the render needs no filters
   python3 -I marketing/engine/series_spec.py build <script.json> <workdir>
-      -> <workdir>/spec.json (+ music.m4a) and <workdir>/cuts.json (TikTok parts, trial-Reel ranges)
+      -> <workdir>/spec.json (+ music.m4a), <workdir>/cuts.json (TikTok parts, trial-Reel ranges),
+         description.txt and captions.vtt (every caption with its English line, for YouTube / the app)
+  python3 -I marketing/engine/series_spec.py reuse-takes <script.json> <old script.json> [<old workdir> <workdir>]
+      a re-edit reuses the voice takes it can: every take whose lines are, word for word, a run of
+      consecutive lines of an old take by the same voice is cut from the old audio (and sped up by
+      voice_tempo); without workdirs it only prints the plan and the credits the rest still needs
+
+Also used for rhymes (skill social-rhyme): the same takes, cards, chalk and music, with
+"chapter_cards": false (chapters stay as the chip) and a faster panel cadence ("pacing").
+Script knobs (all optional): "pacing" {gap_s, chapter_gap_s, card_pause_s, lead_s, shot_max_s},
+"voice_tempo" (1.0-1.15: ffmpeg atempo on every imported or reused take, pitch kept),
+"chapter_cards", "sfx" {cues, cue_gap_s}, a line's "cue": "sting" | "riser".
 
 The script (content/<lang>/series/<nn-slug>/script.json) holds the cast (one ElevenLabs voice per
 character, each speaking their own language), chapters, takes (one take = one generation: a run of
@@ -30,7 +41,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from align import align_words, matched_mask, norm, tokenize_script  # noqa: E402
-from build_spec import SFX, WHOOSH_PEAK, chunk_voice, french_spacing, make_caption, sfx  # noqa: E402
+from build_spec import SFX, WHOOSH_PEAK, chunk_voice, french_spacing, make_caption, plan_cues, sfx  # noqa: E402
 
 W, H = 1080, 1920
 COVER_W, COVER_H = 1188, 2112  # 10% over the frame, room for Ken Burns
@@ -44,6 +55,18 @@ FADE_S = 0.25
 CAPTION_BOTTOM = 1330
 WHOOSH_GAP_S = 15.0
 DOODLE_DIM = 0.42
+
+
+def pace(script, key, default):
+    return (script.get("pacing") or {}).get(key, default)
+
+
+def tempo_of(script, take=None):
+    """voice_tempo of the script, or a take's own "tempo" (one slow take sped up a little more)."""
+    t = float((take or {}).get("tempo") or script.get("voice_tempo", 1.0) or 1.0)
+    if not 0.8 <= t <= 1.2:
+        raise SystemExit(f"voice_tempo {t} out of range (0.8-1.2): regenerate the take instead")
+    return t
 
 
 def load(p):
@@ -97,9 +120,13 @@ def import_take(script, work, take_id, mp3, words_json=None):
     d = os.path.join(work, "takes")
     os.makedirs(d, exist_ok=True)
     dst = os.path.join(d, f"{take_id}.mp3")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", dst], check=True)
+    tempo = tempo_of(script, tk)
+    af = ["-af", f"atempo={tempo:.4f}"] if abs(tempo - 1.0) > 1e-3 else []
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, *af, "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", dst], check=True)
     if words_json:
         rec = rec_words(words_json)
+        if af:  # TTS timings are for the original speed
+            rec = [dict(w, start=w["start"] / tempo, end=w["end"] / tempo) for w in rec]
     else:
         lang = script["cast"][tk["speaker"]].get("lang", "en")
         tr = os.path.join(d, f"{take_id}.transcript.json")
@@ -111,6 +138,82 @@ def import_take(script, work, take_id, mp3, words_json=None):
     words = repair_timing(words, matched_mask(take_text(tk), rec), speech_bounds(dst, dur))
     dump(os.path.join(d, f"{take_id}.words.json"), {"duration": dur, "matched": matched, "total": len(words), "words": words})
     print(f"{take_id}: {dur:.2f}s, {matched}/{len(words)} words timed")
+
+
+def line_slices(take, words):
+    """The take's words split per line (same tokenizer as align.py)."""
+    out, i = [], 0
+    for ln in take["lines"]:
+        n = len(tokenize_script(ln["text"]))
+        out.append((i, i + n))
+        i += n
+    return out
+
+
+def find_reuse(script, old):
+    """{new take id: (old take id, first line, last line)} for every take whose lines are a run of
+    consecutive lines of an old take spoken by the same voice, word for word."""
+    plan = {}
+    for tk in script["takes"]:
+        vid = script["cast"][tk["speaker"]]["voice_id"]
+        texts = [ln["text"] for ln in tk["lines"]]
+        for otk in old["takes"]:
+            if old["cast"][otk["speaker"]]["voice_id"] != vid:
+                continue
+            ot = [ln["text"] for ln in otk["lines"]]
+            for i in range(len(ot) - len(texts) + 1):
+                if ot[i:i + len(texts)] == texts:
+                    plan[tk["id"]] = (otk["id"], i, i + len(texts) - 1)
+                    break
+            if tk["id"] in plan:
+                break
+    return plan
+
+
+def reuse_takes(script, old, old_work=None, work=None):
+    plan = find_reuse(script, old)
+    old_tempo = float(old.get("voice_tempo", 1.0) or 1.0)
+    ratio = tempo_of(script) / old_tempo
+    rows, need = [], 0
+    for tk in script["takes"]:
+        txt = take_text(tk)
+        if tk["id"] in plan:
+            o, a, b = plan[tk["id"]]
+            rows.append({"take": tk["id"], "reuse": f"{o} lines {a}-{b}", "chars": 0})
+        else:
+            need += len(txt)
+            rows.append({"take": tk["id"], "reuse": None, "chars": len(txt), "text": txt})
+    if old_work and work:
+        if os.path.abspath(old_work) == os.path.abspath(work):
+            raise SystemExit("the old workdir must differ from the new one (move the old one aside first)")
+        d = os.path.join(work, "takes")
+        os.makedirs(d, exist_ok=True)
+        for tk in script["takes"]:
+            if tk["id"] not in plan:
+                continue
+            o, a, b = plan[tk["id"]]
+            otk = next(t for t in old["takes"] if t["id"] == o)
+            ratio = tempo_of(script, tk) / tempo_of(old, otk)
+            wj = load(os.path.join(old_work, "takes", f"{o}.words.json"))
+            ws = wj["words"]
+            sl = line_slices(otk, ws)
+            i0, i1 = sl[a][0], sl[b][1]
+            seg = ws[i0:i1]
+            prev = ws[i0 - 1] if i0 > 0 else None
+            nxt = ws[i1] if i1 < len(ws) else None
+            a0 = max((prev["end"] + 0.02) if prev else 0.0, seg[0]["start"] - 0.08)
+            a1 = min((nxt["start"] - 0.02) if nxt else wj["duration"], seg[-1]["end"] + 0.18)
+            dst = os.path.join(d, f"{tk['id']}.mp3")
+            af = f"afade=t=in:d=0.012,afade=t=out:st={max(0.0, a1 - a0 - 0.03):.3f}:d=0.03"
+            if abs(ratio - 1.0) > 1e-3:
+                af += f",atempo={ratio:.4f}"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a0:.3f}", "-to", f"{a1:.3f}", "-i", os.path.join(old_work, "takes", f"{o}.mp3"),
+                            "-af", af, "-ac", "1", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "160k", dst], check=True)
+            words = [dict(w, start=round((w["start"] - a0) / ratio, 3), end=round((w["end"] - a0) / ratio, 3)) for w in seg]
+            dump(os.path.join(d, f"{tk['id']}.words.json"), {"duration": round((a1 - a0) / ratio, 3), "matched": len(words), "total": len(words),
+                                                            "words": words, "reused_from": {"take": o, "lines": [a, b], "tempo_ratio": round(ratio, 4)}})
+    return {"takes": rows, "reused": len(plan), "new": len(script["takes"]) - len(plan), "chars_to_generate": need,
+            "tempo_ratio": round(ratio, 4)}
 
 
 def speech_bounds(mp3, dur):
@@ -232,18 +335,23 @@ class Takes:
         self.items, self.chapters = {}, []
         chap = {c["id"]: c for c in script["chapters"]}
         cards_after = {c["after"] for c in script.get("cards", [])}
-        t = LEAD_S
+        t = pace(script, "lead_s", LEAD_S)
+        gap_s = pace(script, "gap_s", GAP_S)
+        chapter_gap = pace(script, "chapter_gap_s", CHAPTER_GAP_S)
+        card_pause = pace(script, "card_pause_s", CARD_PAUSE_S)
+        cards_on = script.get("chapter_cards", True)
         n_ch = 0
         self.audio = []
         for k, tk in enumerate(script["takes"]):
             if tk.get("chapter"):
                 n_ch += 1
                 c = chap[tk["chapter"]]
-                if n_ch > 1:
+                card = n_ch > 1 and cards_on
+                if card:
                     t += 0.2
-                self.chapters.append({"n": n_ch, "id": c["id"], "title": c["title"], "start": round(t, 3), "card": n_ch > 1})
-                if n_ch > 1:
-                    t += CHAPTER_GAP_S
+                self.chapters.append({"n": n_ch, "id": c["id"], "title": c["title"], "start": round(t, 3), "card": card})
+                if card:
+                    t += chapter_gap
             wj = load(os.path.join(work, "takes", f"{tk['id']}.words.json"))
             words = wj["words"]
             a0 = max(0.0, words[0]["start"] - 0.06)
@@ -258,9 +366,9 @@ class Takes:
                 i += n
             self.audio.append({"src": f"takes/{tk['id']}.mp3", "start": round(t, 3), "from": round(a0, 3), "to": round(a1, 3), "volume": 1})
             self.items[tk["id"]] = {"take": tk, "start": round(t, 3), "end": round(t + a1 - a0, 3), "words": tw, "lines": lines, "k": k}
-            t += (a1 - a0) + GAP_S
+            t += (a1 - a0) + gap_s
             if tk["id"] in cards_after:
-                t += CARD_PAUSE_S
+                t += card_pause
         self.end = t
 
     def anchor(self, a):
@@ -293,6 +401,8 @@ def plan_panels(script, tl, vmeta, duration):
     """One panel every 2-4 s: each line's visuals share its time; a long slot is re-framed
     (same still, new Ken Burns); a line without visuals continues the previous list."""
     slots = []
+    shot_max = pace(script, "shot_max_s", SHOT_MAX_S)
+    shot_min = min(SHOT_MIN_S, shot_max / 2)
     prev_list, cursor = None, 0
     order = list(tl.items.values())
     for i, it in enumerate(order):
@@ -313,10 +423,13 @@ def plan_panels(script, tl, vmeta, duration):
                 nxt = order[i + 1]["lines"][0][0]["start"] - 0.1
             end = nxt if nxt is not None else duration
             vis = [v for v in vis if v in vmeta] or [None]
+            # a short line keeps only as many stills as fit (each at least shot_min), so the extra
+            # ones are dropped instead of merging into the previous still as a long hold
+            vis = vis[:max(1, min(len(vis), int((end - start) // shot_min)))]
             span = (end - start) / len(vis)
             for vi, v in enumerate(vis):
                 s0 = start + vi * span
-                n = max(1, math.ceil(span / SHOT_MAX_S))
+                n = max(1, math.ceil(span / shot_max))
                 for k in range(n):
                     slots.append({"v": v, "start": s0 + k * span / n, "end": s0 + (k + 1) * span / n})
     if not slots:
@@ -326,7 +439,7 @@ def plan_panels(script, tl, vmeta, duration):
     # merge slivers into the previous panel
     merged = []
     for s in slots:
-        if merged and (s["end"] - s["start"] < SHOT_MIN_S):
+        if merged and (s["end"] - s["start"] < shot_min):
             merged[-1]["end"] = s["end"]
             continue
         if merged:
@@ -357,7 +470,7 @@ def build(script, work):
     cast = script["cast"]
     endcard_s = 4.2
     duration = round(tl.end + 0.3 + endcard_s, 3)
-    spec = {"composition": "Series", "id": script["id"], "type": "series", "format": script.get("format"),
+    spec = {"composition": "Series", "id": script["id"], "type": script.get("type", "series"), "format": script.get("format"),
             "lang": script["lang"], "handle": script.get("handle", "@okiri"), "langLabel": script.get("langLabel", script["lang"].upper()),
             "duration": duration, "banner": script.get("banner", {}), "chapters": tl.chapters,
             "audio": list(tl.audio), "captions": [], "voiceCaptions": [], "speakers": [], "cards": [], "overlays": [],
@@ -455,18 +568,31 @@ def build(script, work):
             kept.append(t)
             spec["audio"].append(sfx("whoosh", t - WHOOSH_PEAK + 0.1, 0.14))
     spec["sfx"] = {"whooshes": [round(k, 2) for k in kept], "whoosh_gap_s": WHOOSH_GAP_S, "pops": len(taps)}
+    # audio cues: authored line cues first, then a riser into the recap, then a sting on each card
+    cands = [(1, cd["start"], "sting") for cd in spec["cards"]]
+    if r:
+        cands.append((2, spec["recap"]["start"], "riser"))
+    for it in tl.items.values():
+        for li, ln in enumerate(it["take"]["lines"]):
+            if ln.get("cue") and it["lines"][li]:
+                cands.append((3, it["lines"][li][0]["start"], ln["cue"]))
+    cue_audio, cues = plan_cues(cands, kept, script)
+    spec["audio"] += cue_audio
+    spec["sfx"]["cues"] = cues
 
     # music bed, levelled to the narrator and ducked under every voice
     from music import plan as music_plan
     narr = [t for t in tl.items.values() if t["take"]["speaker"] == "narrator"]
     longest = max(narr, key=lambda t: t["end"] - t["start"]) if narr else None
-    mus = music_plan(script, work, duration, all_words, kind=f"series_{script.get('format', 'story')}",
+    kind = "rhyme" if script.get("type") == "rhyme" else f"series_{script.get('format', 'story')}"
+    mus = music_plan(script, work, duration, all_words, kind=kind,
                      voice_file=f"takes/{longest['take']['id']}.mp3" if longest else "voice.mp3")
     if mus and not mus.get("missing"):
         spec["music"] = mus
 
     dump(os.path.join(work, "spec.json"), spec)
     write_description(script, spec, work)
+    write_vtt(spec, work)
 
     # cut lists: TikTok parts (2-3, each ending on a cliffhanger) and the 60-90 s trial Reel
     parts, t0 = [], 0.0
@@ -489,6 +615,32 @@ def build(script, work):
           f"(longest {max(gaps):.1f}s), {len(spec['cards'])} language beats at "
           f"{beats}, {len(spec['overlays'])} overlays, "
           f"music: {spec.get('music', {}).get('bed', 'none')}; parts {[round(p['end'] - p['start']) for p in parts]} s; trial {trial_len:.0f} s")
+
+
+def _vtt_time(t):
+    h, rem = divmod(max(0.0, t), 3600)
+    m, sec = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{sec:06.3f}"
+
+
+def write_vtt(spec, work):
+    """<work>/captions.vtt: every caption (narrator subtitles and character lines with their English
+    line) as WebVTT, for the YouTube caption track and the in-app item. The burnt-in captions stay
+    the reference; this file only repeats them."""
+    cues = []
+    for c in spec.get("voiceCaptions", []):
+        cues.append((c["start"], c["end"], " ".join(w["w"] for w in c["words"])))
+    for c in spec.get("captions", []):
+        main = c.get("fr") or " ".join(tok.get("w", "") for tok in c.get("tokens", []))
+        sub = c.get("en")
+        cues.append((c["start"], c["end"], main + (f"\n{sub}" if sub else "")))
+    lines = ["WEBVTT", ""]
+    for a, b, txt in sorted(cues):
+        if b - a < 0.05 or not txt.strip():
+            continue
+        lines += [f"{_vtt_time(a)} --> {_vtt_time(b)}", txt.strip(), ""]
+    with open(os.path.join(work, "captions.vtt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
 
 
 def write_description(script, spec, work):
@@ -523,6 +675,10 @@ def main(argv):
         return 0
     if cmd == "import-take":
         import_take(load(argv[1]), argv[2], argv[3], argv[4], argv[5] if len(argv) > 5 else None)
+        return 0
+    if cmd == "reuse-takes":
+        rep = reuse_takes(load(argv[1]), load(argv[2]), argv[3] if len(argv) > 3 else None, argv[4] if len(argv) > 4 else None)
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
         return 0
     if cmd == "prep":
         prep(load(argv[1]), argv[2])

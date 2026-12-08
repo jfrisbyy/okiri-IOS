@@ -11,6 +11,7 @@
 //   node publish/run.mjs comments                        poll recent posts' comments (spike detector)
 //   node publish/run.mjs profiles                        one Upload-Post profile per language + connect links
 //   node publish/run.mjs serve                           the guard webhook server
+//   node publish/run.mjs official <post_id>               (re)write a published post to the app as an official item
 //   node publish/run.mjs prune
 
 import fs from "node:fs";
@@ -20,6 +21,7 @@ import { dayInZone } from "./config.mjs";
 import { enqueue, publishDay, syncStatus, prune, ensureProfiles, QUEUE, POSTS } from "./publisher.mjs";
 import { loadAccounts, killState, setKill, pauseAccount, resumeAccount } from "./accounts.mjs";
 import { killAll, scanComments, incident, raiseAlert } from "./guard.mjs";
+import { recordOfficial, withdrawOfficial } from "./official.mjs";
 import { capacity } from "./caps.mjs";
 import { serve } from "./server.mjs";
 
@@ -94,8 +96,17 @@ export async function main(argv, opts = {}) {
       if (!post) throw new Error(`no post ${postId}`);
       if (kind === "takedown") post.status = "removed";
       post.incident = kind;
+      if (kind === "takedown") await withdrawOfficial(ctx, post);
       await ctx.store.put(POSTS, post);
       return incident(ctx, { kind, lang: post.lang, platform: post.platform, post_id: post.id, message: `${kind}: ${reason}` });
+    }
+    case "official": {
+      const post = await ctx.store.get(POSTS, rest[0]);
+      if (!post) throw new Error(`no post ${rest[0]}`);
+      if (post.status !== "published") throw new Error(`post ${post.id} is ${post.status}, not published`);
+      const r = await recordOfficial(ctx, post);
+      await ctx.store.put(POSTS, post);
+      return r;
     }
     case "comments": return scanComments(ctx);
     case "profiles": return ensureProfiles(ctx);

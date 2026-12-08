@@ -34,7 +34,7 @@
         "type": "object",
         "required": ["gate", "status", "reasons", "warnings", "data"],
         "properties": {
-          "gate": {"enum": ["language", "facts", "sensitivity", "rights", "technical", "duplicates", "rubric", "type", "parent"]},
+          "gate": {"enum": ["language", "facts", "sensitivity", "rights", "pacing", "technical", "duplicates", "rubric", "type", "parent"]},
           "status": {"enum": ["pass", "fail", "skip"]},
           "reasons": {"type": "array", "items": {"type": "string"}},
           "warnings": {"type": "array", "items": {"type": "string"}},

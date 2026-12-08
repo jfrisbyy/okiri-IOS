@@ -6,6 +6,10 @@ description: Make an Okiri long-form series episode (4–10 min, faceless, verti
 # Okiri long-form series
 
 Plan: `docs/marketing-automation-plan.md` §12 (owner decisions: faceless; one explainer and one story format).
+**Writing and pacing** (`social-engine` → "Writing and pacing" and "Editor pass") apply in full: the point by 10 s,
+no dialogue run over 6–8 s without new information, narrator 165–185 wpm, no AI-tell punchlines, an editor pass
+before any voice credit. The explainer pilot was re-edited to these rules (revision 2: 243 s → ≈ 131 s, the point
+at 8 s instead of ≈ 25–49 s); read its `REVIEW.md` for what was cut and why.
 Pilots: `marketing/content/fr/series/01-quatre-vingts/` (explainer) and `02-haiti-part1/` (story). Code:
 `engine/series_spec.py`, `engine/series_run.sh`, `engine/series_cut.mjs`, `src/Series.jsx`, `engine/music.py`.
 
@@ -27,8 +31,10 @@ Pilots: `marketing/content/fr/series/01-quatre-vingts/` (explainer) and `02-hait
   closer than 15 s.
 - **Recap**: "5 phrases from this episode/story" fills in as the narrator reads them.
 - **End card** with credits; the full credit list goes in the YouTube description.
-- **Music**: CC0 bed per format (`assets/music/beds.json`: `series_explainer`, `series_story`), ducked ~24 dB
-  under every voice. Never copyrighted music.
+- **Music and cues**: a CC0 bed is always on (`assets/music/beds.json`: `series_explainer`, `series_story`), ducked
+  ~24 dB under every voice. On top, rate-limited cues (our own sounds, `engine/sfx_synth.py`): a soft sting on each
+  card, a riser into the recap, and `"cue": "sting" | "riser"` on a line for a reveal; at most one per 8 s and never
+  on a whoosh (`"sfx": {"cue_gap_s": N}` or `{"cues": false}`). Never copyrighted music or sounds.
 
 ## Script (`content/<lang>/series/<nn-slug>/script.json`)
 - `cast`: one entry per speaker with `voice_id` (from `creative_list_voices` only), `lang` (`en`, `fr`, `ht`…),
@@ -41,17 +47,29 @@ Pilots: `marketing/content/fr/series/01-quatre-vingts/` (explainer) and `02-hait
 - `cards`, `fx`, `recap`, `endcard`, `parts` (`end_after` + `cliff` text, 2–3 parts), `trial` (take ranges for a
   60–90 s cut), `visuals` (file, kind `archival` | `generated`, author, licence, url, `fit`, `focus`).
 - Narration: English with French in « » for explainers and story-time; no English inside « ».
+- Pacing fields: the promise line carries `"point": true`; a line that adds a fact in dialogue may carry
+  `"info": true`; a deliberate list `"pace": "slow"`; `"pacing": {"gap_s", "chapter_gap_s", "card_pause_s",
+  "shot_max_s"}` tightens the timeline (revision 2 of the pilot: 0.2 / 0.9 / 0.7 / 2.8); `"voice_tempo"` (1.05–1.15)
+  speeds every take up on import, a take's `"tempo"` one take; `"editor_pass"` records the editor's cut.
+- Characters are not there to be sassy: one understated, character-true line beats a comeback in every exchange.
+  Prefer the narrator teaching the next fact over two characters trading quips.
 
 ## Steps
 1. **Facts** (two sources each, read in this session; say which ones could not be reached) and **French** (every
-   line, card and recap item) in `REVIEW.md`, then a second cold pass as a native-level teacher, **before any
-   voice credit**. Any other language (e.g. Haitian Creole) keeps lines minimal and well attested (proverbs,
+   line, card and recap item) in `REVIEW.md`, then a second cold pass as a native-level teacher, **then the editor
+   pass** (`social-engine` → "Editor pass": cut 20–30 % of the words, rewrite or delete every AI-sounding line, check
+   the time to the point; record `editor_pass`), and `checks/cli.py check <script> --pre-render` with the pacing gate
+   passing, **before any voice credit**. Any other language (e.g. Haitian Creole) keeps lines minimal and well attested (proverbs,
    documented texts), with a ⚠ in `REVIEW.md` until a native reviewer confirms; the ⚠ keeps the item blocked.
 2. **Voices**: `python3 -I engine/series_spec.py voice-plan <script>` lists each take, voice and character count
    (= credits on `eleven_v4`). Create one flow per episode and call `creative_generate_speech` once per take with
    `generations_count: 1`; **never retry a paid call**. Poll several sessions at once
    (`creative_get_flow_run_status` takes up to 20) and download each `media[].url` into the scratchpad.
    Budget: about 3–3.5k credits per 4–5 minute episode.
+   **A re-edit reuses the old takes it can:** `python3 -I engine/series_spec.py reuse-takes <new script> <old script>
+   [<old workdir> <new workdir>]` cuts every take whose lines are, word for word, a run of consecutive lines of an
+   old take by the same voice (and applies `voice_tempo`); without workdirs it prints the plan and the characters the
+   new takes still need. Takes live only in the scratchpad, so note in `REVIEW.md` where they are.
 3. **Time the takes**: transcribe each take once (one model load for all: `faster-whisper base`), then
    `series_spec.py import-take <script> <work> <take> <mp3> <transcript.json>`. Words the recogniser misses
    (numbers become digits, other languages) are spread over the voiced audio (`repair_timing`).
@@ -64,8 +82,10 @@ Pilots: `marketing/content/fr/series/01-quatre-vingts/` (explainer) and `02-hait
    `engine/contact_sheet.sh $OUT/series-contact-sheet.png "$OUT/08-series-explainer.mp4@…" …`.
 6. **Look and fix once**: `engine/stills.mjs <work> <dir> t…` at the hook, a tap/card, a framed portrait, the
    recap and each part end.
-7. **Check**: `python3 -I checks/cli.py check <script> --video <mp4> --workdir <work>`; story episodes on
-   death, slavery, war or violence are always `owner_review_required`.
+7. **Check**: `python3 -I checks/cli.py check <script> --video <mp4> --workdir <work>` (the pacing gate re-checks
+   the measured speaking rate per take and the longest visual hold); story episodes on death, slavery, war or
+   violence are always `owner_review_required`. `build` also writes `captions.vtt` (every caption with its English
+   line) for the YouTube caption track.
 
 ## Rules
 - Faceless: no host, no mascot, no AI likeness of a real person.

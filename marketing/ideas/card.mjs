@@ -4,8 +4,8 @@
 
 import crypto from "node:crypto";
 
-export const TYPES = ["viral", "news", "story", "phrase", "song", "understand", "dub", "sports", "pronunciation"];
-export const SCOUTS = ["viral", "news", "discover", "dubs", "sports", "pronunciation", "frequency", "calendar", "comments"];
+export const TYPES = ["viral", "news", "story", "phrase", "song", "understand", "dub", "sports", "pronunciation", "rhyme"];
+export const SCOUTS = ["viral", "news", "discover", "dubs", "sports", "pronunciation", "frequency", "calendar", "comments", "rhymes"];
 export const FRESHNESS = ["news", "trend", "evergreen"];
 export const STATUSES = ["new", "boarded", "picked", "starred", "skipped", "kept", "ordered", "posted", "expired"];
 export const AUDIO_THIRD_PARTY = ["none", "speech", "music"];
@@ -129,7 +129,8 @@ export function buildCard(find, pitch, check, cfg, now = Date.now()) {
     rights_tier: rights,
     audio,
     promotable: isPromotable(rights, audio, cfg),
-    sensitivity: sensitivityFlags(englishText, pitch.sensitivity, cfg),
+    // the pitcher's flags plus the scout's own (e.g. a rhyme whose origin is violent: ideas/data/rhymes)
+    sensitivity: sensitivityFlags(englishText, [...(pitch.sensitivity ?? []), ...(find.flags ?? [])], cfg),
     freshness,
     found_at: new Date(now).toISOString(),
     expires_at: expiryOf(freshness, find, cfg, now),

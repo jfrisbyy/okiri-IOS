@@ -5,6 +5,7 @@
 import crypto from "node:crypto";
 import { iso, hash, PLATFORMS } from "./config.mjs";
 import { pauseAccount, resumeAccount, langForProfile, setKill, killState } from "./accounts.mjs";
+import { recordOfficial, withdrawOfficial } from "./official.mjs";
 
 const ALERTS = "guard/alerts";
 const DELIVERIES = "guard/deliveries";
@@ -122,6 +123,11 @@ export async function markPublished(ctx, post, { url = null, platform_post_id = 
   post.published_at = at ?? iso(ctx.now);
   post.url = url ?? post.url ?? null;
   post.platform_post_id = platform_post_id ?? post.platform_post_id ?? null;
+  // the YouTube upload of an in-app item becomes an official Okiri item in the app (publish/official.mjs)
+  if (post.official) {
+    const r = await recordOfficial(ctx, post);
+    post.official_result = { written: r.written, skip: r.skip ?? null, error: r.error ?? null };
+  }
   await ctx.store.put(POSTS, post);
   await ctx.store.append(PUBLISHED, publishedRecord(post));
   return post;
@@ -173,6 +179,7 @@ async function onIncidentEvent(ctx, ev) {
   if (post) {
     post.status = kind === "takedown" ? "removed" : post.status;
     post.incident = kind;
+    if (kind === "takedown") await withdrawOfficial(ctx, post);
     await ctx.store.put(POSTS, post);
   }
   const lang = post?.lang ?? langForProfile(ctx, ev.profile_username);

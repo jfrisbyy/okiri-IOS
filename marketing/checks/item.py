@@ -155,7 +155,7 @@ def collect_texts(item, lang_cfg):
                 add(n.get("text"), "mixed", f"event:{et}:note")
             if e.get("chip"):
                 add(e["chip"].get("text"), "mixed", f"event:{et}:chip")
-        if s.get("type") == "series":  # long-form: takes of a cast, each speaking their own language
+        if s.get("takes"):  # long-form series and rhymes: takes of a cast, each speaking their own language
             cast = s.get("cast", {})
             for tk in s.get("takes", []):
                 tl = cast.get(tk.get("speaker"), {}).get("lang", "en")
@@ -184,6 +184,11 @@ def collect_texts(item, lang_cfg):
             for it in (s.get("recap") or {}).get("items", []):
                 add(it.get("text"), "target", "recap")
                 add(it.get("en"), "en", "recap:en")
+            m = s.get("meaning") or {}  # rhymes: what it really means (English), shown on the meaning card
+            if isinstance(m, dict):
+                add(m.get("en"), "en", "meaning:en")
+            elif m:
+                add(m, "en", "meaning:en")
     d = item.get("deck_data")
     if d:
         for i, sl in enumerate(d.get("slides", [])):
@@ -246,6 +251,11 @@ def sources(item):
     out = [dict(v, id=k) for k, v in (s.get("sources") or {}).items()]
     # long-form series: every still is a source (archival with author + licence, or generated)
     out += [dict(v, id=k, credit=v.get("credit") or v.get("author")) for k, v in (s.get("visuals") or {}).items()]
+    # rhymes: the public-domain text and, when sung, the melody (each with its source and licence)
+    for key in ("text_source", "melody"):
+        v = s.get(key)
+        if isinstance(v, dict) and (v.get("url") or v.get("license")):
+            out.append(dict(v, id=key, credit=v.get("credit") or v.get("edition") or v.get("title")))
     d = item.get("deck_data") or {}
     out += [dict(v, id=k) for k, v in (d.get("sources") or {}).items()]
     out += [dict(v) for v in item.get("sources", [])] if isinstance(item.get("sources"), list) else []

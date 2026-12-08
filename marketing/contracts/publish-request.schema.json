@@ -12,7 +12,7 @@
     "lang": { "type": "string" },
     "platform": { "enum": ["tiktok", "instagram", "instagram_trial", "youtube_shorts", "pinterest"] },
     "format": { "enum": ["video", "carousel", "pin"] },
-    "type": { "type": "string", "description": "Content type: viral news story phrase song understand dub sports pronunciation carousel pin short" },
+    "type": { "type": "string", "description": "Content type: viral news story series rhyme phrase song understand dub sports pronunciation carousel pin short" },
     "idea_id": { "type": ["string", "null"] },
     "variant_id": { "type": ["string", "null"], "description": "Trial variant id (production order entry.trial.variants[].variant_id)" },
     "order_day": { "type": ["string", "null"] },
@@ -63,6 +63,21 @@
     "priority": { "type": "number", "description": "Higher first (routed winners use 10)" },
     "rank": { "type": "number" },
     "privacy_level": { "enum": ["PUBLIC_TO_EVERYONE", "SELF_ONLY", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR"], "description": "TikTok only; SELF_ONLY for the first smoke test" },
-    "cover_ms": { "type": "number" }
+    "cover_ms": { "type": "number" },
+    "official": {
+      "type": ["object", "null"],
+      "description": "In-app official item (publish/official.mjs; contract backend/migrations/0023_official_items.sql). Set by the review page from the script's official block, on the YouTube request only. Written to the app once the post is live, when in_app is true and the type is in config publish.official.in_app_types.",
+      "properties": {
+        "in_app": { "type": "boolean" },
+        "account": { "enum": ["okiri", "news", "sports", "stories"] },
+        "title": { "type": "string", "description": "The item's reviewed target-language title (<= 200 characters)" },
+        "level": { "enum": ["A1", "A2", "B1", "B2", "C1", "C2", null] },
+        "topics": { "type": "array", "items": { "type": "object", "required": ["id", "w"], "properties": { "id": { "type": "string" }, "w": { "type": "number" } } } },
+        "channel_id": { "type": ["string", "null"] },
+        "thumbnail_url": { "type": ["string", "null"] },
+        "expires_at": { "type": ["string", "null"] },
+        "target_language_audio": { "type": "boolean" }
+      }
+    }
   }
 }

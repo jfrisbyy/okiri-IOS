@@ -1,0 +1,90 @@
+{
+ "_doc": "Rhymes & tales backlog for Spanish (skill social-rhyme). Sources opened on es.wikisource in this session; copy the text verbatim from the page (the 1882 Samaniego edition keeps its period spelling).",
+ "lang": "es",
+ "items": [
+  {
+   "id": "lechera",
+   "kind": "fable",
+   "title": "La lechera",
+   "title_en": "The Milkmaid",
+   "author": "Félix María de Samaniego (Fábulas, 1781-1784)",
+   "source": {
+    "url": "https://es.wikisource.org/wiki/La_lechera",
+    "edition": "es.wikisource, La lechera (Samaniego)",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched; opening lines read"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "The milkmaid's daydream and the broken jug; Spain's version of the milk-jug fable.",
+   "status": "candidate"
+  },
+  {
+   "id": "cigarra-hormiga",
+   "kind": "fable",
+   "title": "La cigarra y la hormiga",
+   "title_en": "The Cicada and the Ant",
+   "author": "Félix María de Samaniego",
+   "source": {
+    "url": "https://es.wikisource.org/wiki/La_cigarra_y_la_hormiga_(Samaniego)",
+    "edition": "Fábulas de Samaniego, Garnier Hermanos, Paris, 1882 (ill. J. J. Grandville)",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched (marked 'no corregido' on Wikisource: check the line against the scan)"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Pairs with the French La Fontaine item: same fable, two languages.",
+   "status": "candidate"
+  },
+  {
+   "id": "burro-flautista",
+   "kind": "fable",
+   "title": "El burro flautista",
+   "title_en": "The Flute-Playing Donkey",
+   "author": "Tomás de Iriarte, Fábulas literarias (1782)",
+   "source": {
+    "url": "https://es.wikisource.org/wiki/El_burro_flautista",
+    "edition": "Fábulas literarias, Imprenta Real, Madrid, 1782 (fábula VIII)",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched; validated text"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "A donkey plays a flute by accident: luck is not skill.",
+   "status": "candidate"
+  },
+  {
+   "id": "lobo-perro-flaco",
+   "kind": "fable",
+   "title": "El lobo y el perro flaco",
+   "title_en": "The Wolf and the Skinny Dog",
+   "author": "Félix María de Samaniego",
+   "source": {
+    "url": "https://es.wikisource.org/wiki/El_lobo_y_el_perro_flaco",
+    "edition": "es.wikisource, El lobo y el perro flaco (Samaniego)",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched; opening read"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "A bird in the hand: the wolf lets the thin dog go to fatten up and never sees him again.",
+   "status": "candidate"
+  }
+ ]
+}

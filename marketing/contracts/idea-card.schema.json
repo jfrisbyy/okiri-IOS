@@ -8,8 +8,8 @@
   "properties": {
     "id": { "type": "string", "description": "<lang>-<scout>-<hash of dedupe_key>" },
     "lang": { "type": "string", "description": "Target language code, as in languages/<code>.json" },
-    "type": { "enum": ["viral", "news", "story", "phrase", "song", "understand", "dub", "sports", "pronunciation"] },
-    "scout": { "enum": ["viral", "news", "discover", "dubs", "sports", "pronunciation", "frequency", "calendar", "comments"] },
+    "type": { "enum": ["viral", "news", "story", "phrase", "song", "understand", "dub", "sports", "pronunciation", "rhyme"] },
+    "scout": { "enum": ["viral", "news", "discover", "dubs", "sports", "pronunciation", "frequency", "calendar", "comments", "rhymes"] },
     "source_language": { "type": "string", "description": "lang, or \"en\" for the English-source adaptation direction" },
     "source": {
       "type": "object",

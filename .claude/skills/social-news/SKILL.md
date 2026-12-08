@@ -7,6 +7,8 @@ description: Make an Okiri "News in <language>" short (30–45 s). A real, curre
 
 Load `social-engine` first. Worked example: `marketing/content/fr/02-news/`, franceinfo, Notre-Dame's new stained-glass windows, published 07/12/2026.
 
+Its **Writing and pacing** rules and the **editor pass** (before the voice) apply here too: the point on screen by 3 s, every line teaches, advances or lands, no AI-tell punchlines; `checks/cli.py check <script> --pre-render` runs the pacing gate.
+
 ## Inputs
 - The target language.
 - Optionally a topic or an article URL. With neither, find a story from the last 48 hours.

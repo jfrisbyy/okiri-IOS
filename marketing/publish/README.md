@@ -13,6 +13,8 @@ publish/
   caps.mjs        caps per platform per account per day (+ TikTok new-account ramp, trial-Reel capacity, rolling limits)
   planner.mjs     slots at each account's best times, even spread for pins and trial Reels, staggered across accounts
   guard.mjs       webhook handler, incidents (pause + alert), comment-spike detector, kill switch
+  official.mjs    in-app official items: a live YouTube post of an in-app type (rhyme) -> rpc/upsert_official_item
+                  (contract backend/migrations/0023_official_items.sql; dry-run logs publisher/official; takedown -> withdrawn)
   accounts.mjs    account pause/resume and the kill switch state
   notify.mjs      alert notifier (file by default; webhook URL from an env var in live mode)
   server.mjs      the webhook as a tiny node:http server

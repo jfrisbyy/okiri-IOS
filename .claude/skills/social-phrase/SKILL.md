@@ -7,6 +7,8 @@ description: Make an Okiri "How you'd actually say it" short (15–30 s) with no
 
 Load `social-engine` first. Worked example: `marketing/content/fr/04-phrase/`, *Nous allons au cinéma* → *On va au ciné*.
 
+Its **Writing and pacing** rules and the **editor pass** (before the voice) apply here too: the point on screen by 3 s, every line teaches, advances or lands, no AI-tell punchlines; `checks/cli.py check <script> --pre-render` runs the pacing gate.
+
 ## Inputs
 - A real-usage gap, i.e. what natives say instead of the textbook form. Examples: *on* for *nous*, *ça* for *cela*, *chais pas*, *il caille*, *t'inquiète*, *c'est chaud*.
 - The target language.

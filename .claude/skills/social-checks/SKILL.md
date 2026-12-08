@@ -28,7 +28,7 @@ python3 -I checks/cli.py check <item.json>                                    # 
 - Warnings never fail an item. The review page shows them.
 
 ## 2. The gates, per type
-Each type lists its gates in `checks.content_types` (viral both directions, news, story, phrase, song, understand, dub, sports, pronunciation, carousel, pin, short).
+Each type lists its gates in `checks.content_types` (viral both directions, news, story, series, rhyme, phrase, song, understand, dub, sports, pronunciation, carousel, pin, short).
 
 | Gate | Fails when | Notes |
 |---|---|---|
@@ -36,10 +36,11 @@ Each type lists its gates in `checks.content_types` (viral both directions, news
 | facts | a claim has fewer than 2 independent sources (2 different sites) | news, story, sports. Claims come from `claims[]`/`facts[]`, and for news from `article.facts_used` plus `article.corroboration[fact]` for the second source. |
 | sensitivity | a blocked topic | Never-auto topics pass but set `owner_review_required`. Keywords are English, on English fields; per-language terms go in `languages/<code>.json` → `sensitive_terms` only after review. Live mode adds the classifier prompt. |
 | rights | a source has no URL, licence or generator record, or no credit | Tiers `original < licensed < clip_commentary < copyrighted_music` (same names as the idea board). The item takes its riskiest source; carousels and Shorts inherit the parent's type. |
+| pacing | AI-tell phrases (the "That's not X, that's Y" template, "Plot twist:", "Imagine…" openers, explained puns, a character agreeing then adding a fact); the point later than 3 s (short) / 10 s (long-form); a dialogue run over 8 s without new information; a measured take under 145 wpm (narrator) / 130 (characters); a visual hold over 4 s (short) / 5 s (long-form); a series or rhyme without a current editor pass that cut ≥ 20 % | Rules: `social-engine` → "Writing and pacing" and "Editor pass"; thresholds `checks.pacing`; `checks/gates/pacing.py`. Runs on the script before the voice (estimated timings) and on the takes and spec after. Softer misses (signposts like "Here's the twist", a run over 6 s, under 160 / 145 wpm, a hold over 3 s, a callback, a bed turned off) warn. |
 | technical | file, size, codec, fps, duration (type range and spec), loudness (−14 LUFS ±1.5, true peak ≤ −1), black or flat sampled frames, text boxes outside the safe zones (from the render spec), captions out of sync, taps outside their caption | Softness (upscaling over 2× / 3×) only warns. Carousels: 5–7 slides, 1080×1350 or 1080×1920, JPEG/WebP ≤ 20 MB, element boxes inside the slide's safe area. Pins: 2:3, ≥ 1000 px wide. |
 | duplicates | the same clip range or the same taught phrase, same language and format, within `clip_days` / `phrase_days` | An idea's variants, carousel and pin share a `group` and never count against each other. |
 | rubric | mean < `pass_mean` or any criterion < `pass_min` | hook, clarity, accuracy, pacing, 1–5, against `checks/golden/<lang>.json`. A language without its own golden set uses other languages' examples of the type as structure references. |
-| type | the type's own rules | song ≤ 2 lyric lines; news shows outlet and publish date and is ≤ 48 h old; understand hides the key line's subtitle until the reveal; credits on the end card for third-party material; pins within Pinterest limits and linking to `okiri.app`. |
+| type | the type's own rules | rhyme: a cited public-domain text (never from memory), performed verbatim and in order by our own voice, a literal gloss per line, the meaning and an origin fact, a sung melody public domain with our own arrangement, a sensitive origin → owner review; song ≤ 2 lyric lines; news shows outlet and publish date and is ≤ 48 h old; understand hides the key line's subtitle until the reveal; credits on the end card for third-party material; pins within Pinterest limits and linking to `okiri.app`. |
 | parent | a Short's parent did not pass | Shorts inherit language, facts, rights and sensitivity from the parent's report. |
 
 ## 3. Trial-Reel variants

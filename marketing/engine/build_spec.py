@@ -36,6 +36,9 @@ big moments only, at most one per WHOOSH_GAP_S (15 s; "sfx": {"whoosh_gap_s": N}
               "section": true, or a reveal (card variant "reveal")
   priority 1  any other change of beat (the next part of the story)
   never       ordinary cuts inside a beat, and any segment with "whoosh": false
+Cues (owner, 8 Dec): a soft sting when a card opens (reveal cards first) and, in the series and
+rhymes, a riser into the recap and on authored "cue" lines; our own synthesised sounds
+(engine/sfx_synth.py), at most one per CUE_GAP_S (8 s), never on top of a whoosh (plan_cues).
 News, story and phrase (and the long-form series) get a CC0 music bed ducked under the voice
 (engine/music.py, assets/music/beds.json); viral, song and understand never do. Nothing here is
 language-specific.
@@ -49,9 +52,13 @@ import unicodedata
 W, H = 1080, 1920
 SHOT_MIN, SHOT_TARGET, SHOT_MAX = 1.5, 2.4, 3.0
 STAGE_TOP, STAGE_BOTTOM = 430, 1130
-SFX = {"pop": ("sfx/pop.mp3", 0.32, 0.3), "whoosh": ("sfx/whoosh.mp3", 1.25, 0.16), "tick": ("sfx/tick.mp3", 0.27, 0.5)}
+SFX = {"pop": ("sfx/pop.mp3", 0.32, 0.3), "whoosh": ("sfx/whoosh.mp3", 1.25, 0.16), "tick": ("sfx/tick.mp3", 0.27, 0.5),
+       "sting": ("sfx/sting.mp3", 0.94, 0.6), "riser": ("sfx/riser.mp3", 1.23, 0.5)}
 WHOOSH_GAP_S = 15.0
 WHOOSH_PEAK = 0.45  # seconds into whoosh.mp3 where it peaks; aligned to the cut
+RISER_PEAK = 1.14  # seconds into riser.mp3 where it peaks; it lands on the moment it announces
+CUE_GAP_S = 8.0  # audio cues (sting, riser): at most one per 8 s, never within 1.5 s of a whoosh
+CUE_CLEAR_OF_WHOOSH_S = 1.5
 TRANSITIONS = ["whip", "flash", "zoom"]
 
 
@@ -284,6 +291,25 @@ def frame_box(sw, sh, shape, tilt):
 def sfx(name, t, vol=None):
     src, dur, v = SFX[name]
     return {"src": src, "start": round(max(0.0, t), 3), "from": 0, "to": dur, "volume": vol if vol is not None else v}
+
+
+def plan_cues(cands, whooshes, script):
+    """Audio cues (owner, 8 Dec 2026: music and cues help, rate-limited). cands: (priority, t, name)
+    with name sting (a card opens, a reveal) or riser (lands on t). Highest priority first, then
+    time; at most one per CUE_GAP_S ("sfx": {"cue_gap_s": N}), never within CUE_CLEAR_OF_WHOOSH_S of
+    a whoosh; "sfx": {"cues": false} turns them off. Returns (audio entries, kept times)."""
+    cfg = script.get("sfx") or {}
+    if cfg.get("cues") is False:
+        return [], []
+    gap = cfg.get("cue_gap_s", CUE_GAP_S)
+    kept = []
+    for pri, t, name in sorted(cands, key=lambda x: (-x[0], x[1])):
+        if name not in ("sting", "riser"):
+            continue
+        if all(abs(t - k) >= gap for k, _ in kept) and all(abs(t - w) >= CUE_CLEAR_OF_WHOOSH_S for w in whooshes):
+            kept.append((t, name))
+    audio = [sfx(name, t - RISER_PEAK if name == "riser" else t - 0.02) for t, name in sorted(kept)]
+    return audio, [{"t": round(t, 2), "cue": name} for t, name in sorted(kept)]
 
 
 def resolve_items(items, at):
@@ -534,6 +560,11 @@ def main():
             kept.append(t)
             spec["audio"].append(sfx("whoosh", t - WHOOSH_PEAK, vol))
     spec["sfx"] = {"whooshes": sorted(round(k, 2) for k in kept), "whoosh_gap_s": gap}
+    # cues: a sting when a card opens (reveal cards first), rate-limited
+    cands = [(2 if c.get("variant") == "reveal" else 1, c["start"], "sting") for c in spec["cards"]]
+    cue_audio, cues = plan_cues(cands, kept, script)
+    spec["audio"] += cue_audio
+    spec["sfx"]["cues"] = cues
 
     # ---------- music bed (news, story, phrase; never viral, song, understand) ----------
     from music import plan as music_plan

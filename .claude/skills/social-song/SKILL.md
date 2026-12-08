@@ -7,6 +7,8 @@ description: Make an Okiri "What are they singing?" short (~30 s). A clip of a w
 
 Load `social-engine` first. Worked example: `marketing/content/fr/05-song/`, Stromae « Alors on danse », « Qui dit études dit travail ».
 
+Its **Writing and pacing** rules and the **editor pass** (before the voice) apply here too: the point on screen by 3 s, every line teaches, advances or lands, no AI-tell punchlines; `checks/cli.py check <script> --pre-render` runs the pacing gate.
+
 ## Inputs
 - A song that viewers already know or will recognise: big hits, TikTok-viral tracks.
 - The target language.

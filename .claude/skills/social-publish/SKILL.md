@@ -55,6 +55,12 @@ committed state to `marketing/state/`.
    3 deferred (caps)".
 5. Later in the day (or rely on the webhook): `node publish/run.mjs sync --live` and
    `node publish/run.mjs comments --live`.
+6. **In-app official items** (`publish/official.mjs`; contract `backend/migrations/0023_official_items.sql`): when a
+   YouTube post whose request carries `official: {in_app: true, title, level, topics}` is confirmed live, the
+   publisher writes it to the app through `rpc/upsert_official_item` (live: `OKIRI_SUPABASE_URL` and
+   `OKIRI_SUPABASE_SERVICE_ROLE_KEY`; dry-run: the store log `publisher/official`). Only types in
+   `publish.official.in_app_types` (rhyme today) are written automatically; a takedown re-writes the row as
+   withdrawn; `node publish/run.mjs official <post_id> --live` retries one after an `official_item_failed` alert.
 
 ## Daily: analytics (evening, before the idea board)
 1. `node analytics/run.mjs daily --live`: collects metrics, decides trial winners, routes winners to the grid and

@@ -12,7 +12,7 @@
 
 Inputs from other packages: the production order's `entry.trial` (ideas, `production-order.schema.json`) is the variant plan (`variants/derive.py plan_from_order`).
 
-Shared names, same as `ideas.md`: rights tiers `original < licensed < clip_commentary < copyrighted_music`; trial axes and values from config `ideas.trial.dimensions` (variants supports hook `cold_open | question | bold_claim`, cut `fast`, format `card_first | carousel`, ending `loop | question`; `split_screen` is skipped: template v2 has no split layout). Content types: `viral news story phrase song understand dub sports pronunciation carousel pin short`.
+Shared names, same as `ideas.md`: rights tiers `original < licensed < clip_commentary < copyrighted_music`; trial axes and values from config `ideas.trial.dimensions` (variants supports hook `cold_open | question | bold_claim`, cut `fast`, format `card_first | carousel`, ending `loop | question`; `split_screen` is skipped: template v2 has no split layout). Content types: `viral news story series rhyme phrase song understand dub sports pronunciation carousel pin short`. Gates: `language facts sensitivity rights pacing technical duplicates rubric type parent` (pacing: `checks/gates/pacing.py`, thresholds `checks.pacing`).
 
 Publishing rules the report encodes:
 - Publish only `publishable: true` items. Mock-judge reports are never publishable.

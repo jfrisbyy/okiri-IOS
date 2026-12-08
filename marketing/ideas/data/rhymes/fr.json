@@ -1,0 +1,291 @@
+{
+ "_doc": "Rhymes & tales backlog for French (skill social-rhyme; scout ideas/scouts/rhymes.mjs). Each item names a public-domain source checked by hand: source.verified true means the page was opened and the work found on it on verified_on; the text itself is copied verbatim from that page when the item is scripted, never written from memory. sensitivity lists flags (config ideas.sensitivity.flags) for violent, sexual or otherwise sensitive origins or content: flagged items go to the owner and are never auto-filled. title is the work's own title as printed in the source.",
+ "lang": "fr",
+ "items": [
+  {
+   "id": "corbeau-renard",
+   "kind": "fable",
+   "title": "Le Corbeau et le Renard",
+   "title_en": "The Crow and the Fox",
+   "author": "Jean de La Fontaine, Fables (first collection 1668)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/Le_Corbeau_et_le_Renard",
+    "edition": "Fables, Bernardin-Béchet, Paris, 1874 (p. 30-31)",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "linked from the 1874 edition's contents page on Wikisource, fetched in this session"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Flattery and a dropped cheese; the moral is still quoted. Every line checked against the 1874 edition in this session (pilot: content/fr/rhyme/01-corbeau-renard).",
+   "status": "pilot",
+   "text_checked": true
+  },
+  {
+   "id": "cigale-fourmi",
+   "kind": "fable",
+   "title": "La Cigale et la Fourmi",
+   "title_en": "The Cicada and the Ant",
+   "author": "Jean de La Fontaine, Fables (first collection 1668)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/La_Cigale_et_la_Fourmi",
+    "edition": "Fables, Bernardin-Béchet, Paris, 1874 (p. 29-30)",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "linked from the 1874 edition's contents page on Wikisource, fetched in this session"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "The first fable of Book I: the singer who forgot to save. Text read on the page in this session.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "lievre-tortue",
+   "kind": "fable",
+   "title": "Le Lièvre et la Tortue",
+   "title_en": "The Hare and the Tortoise",
+   "author": "Jean de La Fontaine, Fables (first collection 1668)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/Le_Li%C3%A8vre_et_la_Tortue",
+    "edition": "Fables, Bernardin-Béchet, Paris, 1874",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "linked from the 1874 edition's contents page on Wikisource, fetched in this session"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "« Rien ne sert de courir ; il faut partir à point »: the opening line is the moral.",
+   "status": "candidate"
+  },
+  {
+   "id": "rat-ville-champs",
+   "kind": "fable",
+   "title": "Le Rat de ville et le Rat des champs",
+   "title_en": "The Town Rat and the Country Rat",
+   "author": "Jean de La Fontaine, Fables (first collection 1668)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/Le_Rat_de_Ville,_et_le_Rat_des_Champs",
+    "edition": "Fables, Bernardin-Béchet, Paris, 1874",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "linked from the 1874 edition's contents page on Wikisource, fetched in this session"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "A2",
+   "sensitivity": [],
+   "note_en": "A fancy dinner interrupted; city life versus a quiet meal.",
+   "status": "candidate"
+  },
+  {
+   "id": "laitiere-pot",
+   "kind": "fable",
+   "title": "La Laitière et le Pot au lait",
+   "title_en": "The Milkmaid and the Milk Jug",
+   "author": "Jean de La Fontaine, Fables (first collection 1668)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/La_Laiti%C3%A8re_et_le_Pot_au_lait",
+    "edition": "Fables, Bernardin-Béchet, Paris, 1874",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "linked from the 1874 edition's contents page on Wikisource, fetched in this session"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "Counting your chickens before they hatch, French style (Perrette).",
+   "status": "candidate"
+  },
+  {
+   "id": "grenouille-boeuf",
+   "kind": "fable",
+   "title": "La Grenouille qui se veut faire aussi grosse que le Bœuf",
+   "title_en": "The Frog Who Wanted to Be as Big as the Ox",
+   "author": "Jean de La Fontaine, Fables (first collection 1668)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/La_Grenouille_qui_se_veut_faire_aussi_grosse_que_le_B%C5%93uf",
+    "edition": "Fables, Bernardin-Béchet, Paris, 1874",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "linked from the 1874 edition's contents page on Wikisource, fetched in this session"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "death"
+   ],
+   "note_en": "Short (10 lines) and funny; the frog bursts at the end.",
+   "status": "candidate"
+  },
+  {
+   "id": "loup-agneau",
+   "kind": "fable",
+   "title": "Le Loup et l'Agneau",
+   "title_en": "The Wolf and the Lamb",
+   "author": "Jean de La Fontaine, Fables (first collection 1668)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/Le_Loup_et_l%E2%80%99Agneau",
+    "edition": "Fables, Bernardin-Béchet, Paris, 1874",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "linked from the 1874 edition's contents page on Wikisource, fetched in this session"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "violence"
+   ],
+   "note_en": "« La raison du plus fort est toujours la meilleure »; the wolf eats the lamb at the end.",
+   "status": "candidate"
+  },
+  {
+   "id": "au-clair-de-la-lune",
+   "kind": "song",
+   "title": "Au clair de la lune",
+   "title_en": "By the Light of the Moon",
+   "author": "traditional (18th century)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Au_clair_de_la_lune_(chanson)",
+    "edition": "Wikisource editions page; words in Chansons populaires de France (1865) and Chansons populaires enfantines (Amand Girard)",
+    "license": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "editions page fetched; open the chosen edition and copy its words verbatim"
+   },
+   "melody": {
+    "status": "traditional, public domain",
+    "source": "https://imslp.org/wiki/Au_clair_de_la_lune_(Anonymous)",
+    "verified": false,
+    "arrangement": "ours"
+   },
+   "performance": "sung",
+   "level": "A2",
+   "sensitivity": [
+    "sexual"
+   ],
+   "note_en": "Verse 1 is the lullaby everyone knows. Later verses are often read as innuendo (hedge: a reading, not a fact): perform verse 1 only unless the owner decides otherwise.",
+   "status": "candidate"
+  },
+  {
+   "id": "frere-jacques",
+   "kind": "song",
+   "title": "Frère Jacques",
+   "title_en": "Brother John",
+   "author": "traditional round (18th century)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Rondes_populaires_enfantines/Fr%C3%A8re_Jacques",
+    "edition": "Rondes populaires enfantines, Amand Girard, Paris (p. 35)",
+    "license": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched; the words sit in the score on that page: copy them from the page scan, not from memory"
+   },
+   "melody": {
+    "status": "traditional, public domain",
+    "source": "https://fr.wikisource.org/wiki/Rondes_populaires_enfantines/Fr%C3%A8re_Jacques",
+    "verified": true,
+    "arrangement": "ours"
+   },
+   "performance": "sung",
+   "level": "A1",
+   "sensitivity": [],
+   "note_en": "Sleepy brother, morning bells (« matines »: the early prayers, not 'morning'). Who wrote it is debated: hedge any attribution; two sources needed.",
+   "status": "candidate"
+  },
+  {
+   "id": "pont-avignon",
+   "kind": "song",
+   "title": "Sur le pont d'Avignon",
+   "title_en": "On the Bridge of Avignon",
+   "author": "traditional (chanson de jeu)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Sur_le_pont_d%E2%80%99Avignon_(Weckerlin_1870)",
+    "edition": "Chansons et rondes enfantines, ed. Jean-Baptiste Weckerlin, Garnier, Paris, 1870 (p. 20)",
+    "license": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched; Weckerlin's notes on variants read"
+   },
+   "melody": {
+    "status": "traditional, public domain",
+    "source": "https://fr.wikisource.org/wiki/Sur_le_pont_d%E2%80%99Avignon_(Weckerlin_1870)",
+    "verified": true,
+    "arrangement": "ours"
+   },
+   "performance": "sung",
+   "level": "A1",
+   "sensitivity": [],
+   "note_en": "A mimed dance song; Weckerlin (1870) lists the gestures (« les abbés font comm' ça »). The real bridge is famously unfinished: a fact for the origin beat, two sources.",
+   "status": "candidate"
+  },
+  {
+   "id": "il-etait-une-bergere",
+   "kind": "song",
+   "title": "Il était une bergère",
+   "title_en": "There Was a Shepherdess",
+   "author": "traditional",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Chansons_populaires_enfantines/Il_%C3%A9tait_une_berg%C3%A8re",
+    "edition": "Chansons populaires enfantines, Amand Girard, Paris (p. 28-30)",
+    "license": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched; text read"
+   },
+   "melody": {
+    "status": "traditional, public domain",
+    "source": "https://fr.wikisource.org/wiki/Chansons_populaires_enfantines/Il_%C3%A9tait_une_berg%C3%A8re",
+    "verified": true,
+    "arrangement": "ours"
+   },
+   "performance": "sung",
+   "level": "A2",
+   "sensitivity": [
+    "violence"
+   ],
+   "note_en": "« Ron, ron, ron, petit patapon »: the cat steals the cheese and, in the later verses, the shepherdess kills it. Owner decides.",
+   "status": "candidate"
+  },
+  {
+   "id": "petit-chaperon-rouge",
+   "kind": "folk_tale",
+   "title": "Le petit Chaperon rouge",
+   "title_en": "Little Red Riding Hood",
+   "author": "Charles Perrault (1697)",
+   "source": {
+    "url": "https://fr.wikisource.org/wiki/Contes_de_Perrault_(%C3%A9d._1902)/Le_petit_Chaperon_rouge",
+    "edition": "Les Contes de Perrault, ed. Pierre Féron, Casterman, Tournai, 1902 (p. 5-6)",
+    "license": "public domain (text); Wikisource transcription CC BY-SA 4.0",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "page fetched; opening read"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "violence",
+    "sexual"
+   ],
+   "note_en": "Perrault's version ends with the wolf eating the girl, and his verse moral warns girls about 'wolves' (men). Prose: an excerpt plus the moral. Owner decides.",
+   "status": "candidate"
+  }
+ ]
+}

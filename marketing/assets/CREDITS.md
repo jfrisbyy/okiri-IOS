@@ -8,7 +8,7 @@
 - The OFL allows use in videos with no attribution on screen.
 
 ## Sound effects: `sfx/`
-All three were generated for Okiri with the ElevenLabs sound-effects model (`eleven_text_to_sound_v2`) on 2026-12-08, in the flow "okiri social SFX v2". Each was trimmed to one hit with ffmpeg and saved as mono 96 kb/s MP3. Sounds generated on a paid ElevenLabs plan may be used commercially, with no attribution.
+The first three were generated for Okiri with the ElevenLabs sound-effects model (`eleven_text_to_sound_v2`) on 2026-12-08, in the flow "okiri social SFX v2". Each was trimmed to one hit with ffmpeg and saved as mono 96 kb/s MP3. Sounds generated on a paid ElevenLabs plan may be used commercially, with no attribution.
 
 | File | Use | Prompt |
 |---|---|---|
@@ -16,7 +16,18 @@ All three were generated for Okiri with the ElevenLabs sound-effects model (`ele
 | `whoosh.mp3` (1.25 s, peaks at 0.45 s) | transitions between footage segments (whip, zoom, flash) | "A quick airy whoosh swipe transition for a video cut, smooth and subtle, under half a second, no music." |
 | `tick.mp3` (0.27 s) | each number of the countdown | "A single crisp clock tick, dry wooden tick for a countdown, very short, no echo." |
 
-Levels are set in `engine/build_spec.py` (`SFX`): pop 0.3, whoosh 0.16 (0.1 on a flash), tick 0.5. The voice stays at 1.0.
+**Our own cues** (owner, 8 Dec 2026: music and audio cues on reveals help), synthesised with ffmpeg by
+`engine/sfx_synth.py` (no samples, no third-party audio: the expressions in that file are the whole recipe, so
+nothing to license or credit):
+
+| File | Use |
+|---|---|
+| `sting.mp3` (0.94 s) | a soft two-note chime when a card opens or on a reveal (`"cue": "sting"` on a series or rhyme line) |
+| `riser.mp3` (1.23 s, peaks at 1.14 s) | a short swell that lands on a reveal, the recap, or the start of a rhyme's performance (`"cue": "riser"`) |
+
+Levels are set in `engine/build_spec.py` (`SFX`): pop 0.3, whoosh 0.16 (0.1 on a flash), tick 0.5, sting 0.6, riser 0.5
+(both cue files are mastered quieter than the pop). The voice stays at 1.0. Cues are rate-limited (`plan_cues`: at most
+one per 8 s, never within 1.5 s of a whoosh; `"sfx": {"cues": false}` turns them off).
 Since 9 December 2026 (owner feedback) whooshes mark big moments only: a reveal, a section change, at most one per 15 s
 (`engine/build_spec.py`, "Sound"). Ordinary cuts are silent.
 

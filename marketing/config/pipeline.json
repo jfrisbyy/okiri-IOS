@@ -96,7 +96,8 @@
         "minors",
         "sexual",
         "drugs",
-        "war"
+        "war",
+        "slavery"
       ],
       "keywords": {
         "politics": [
@@ -245,7 +246,8 @@
         "pronunciation",
         "frequency",
         "calendar",
-        "comments"
+        "comments",
+        "rhymes"
       ],
       "per_scout_max": 8,
       "mock_per_scout": 4,
@@ -304,6 +306,12 @@
         "type": "phrase",
         "file": "state/comments/{lang}.jsonl",
         "min_likes": 0
+      },
+      "rhymes": {
+        "_doc": "Rhymes & tales backlog (skill social-rhyme): the language's own nursery rhymes, songs, fables, poems, proverbs and folk tales, each with a public-domain source checked by hand. Evergreen; a cursor walks the list. Only items with verified sources and no open sensitivity flag are pitched; flagged ones go to the owner.",
+        "type": "rhyme",
+        "file": "ideas/data/rhymes/{lang}.json",
+        "per_run": 2
       }
     },
     "llm": {
@@ -448,6 +456,7 @@
           "language",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -465,6 +474,7 @@
           "facts",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -484,6 +494,7 @@
           "facts",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -497,7 +508,7 @@
       "series": {
         "format": "video",
         "duration_s": [
-          180,
+          90,
           660
         ],
         "gates": [
@@ -505,11 +516,30 @@
           "facts",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "type"
         ],
-        "_doc": "Long-form series episodes (skill social-series): 4-10 min; no rubric until a golden set exists"
+        "_doc": "Long-form series episodes (skill social-series): as long as the content needs, 1.5-10 min (owner, 8 Dec 2026: faster pacing, no padding); no rubric until a golden set exists"
+      },
+      "rhyme": {
+        "format": "video",
+        "duration_s": [
+          40,
+          95
+        ],
+        "gates": [
+          "language",
+          "facts",
+          "sensitivity",
+          "rights",
+          "pacing",
+          "technical",
+          "duplicates",
+          "type"
+        ],
+        "_doc": "Rhymes & tales (skill social-rhyme): a public-domain rhyme, song, fable, poem, proverb or folk tale performed, glossed, explained and placed, 45-90 s; the same video is the in-app official item (Okiri Stories). No rubric until a golden set exists."
       },
       "phrase": {
         "format": "video",
@@ -521,6 +551,7 @@
           "language",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -537,6 +568,7 @@
           "language",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -554,6 +586,7 @@
           "language",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -570,6 +603,7 @@
           "language",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -587,6 +621,7 @@
           "facts",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -603,6 +638,7 @@
           "language",
           "sensitivity",
           "rights",
+          "pacing",
           "technical",
           "duplicates",
           "rubric",
@@ -658,6 +694,121 @@
         "width": 1080,
         "height": 1920
       }
+    },
+    "pacing": {
+      "_doc": "Writing and pacing gate (checks/gates/pacing.py; rules in .claude/skills/social-engine/SKILL.md, 'Writing and pacing'; owner, 8 Dec 2026: faster, to the point, no AI-sounding punchlines). Runs on the script before any voice credit (estimated timings at rates_wpm) and again after the voice (measured take timings and the built spec). long_types use the long-form limits; every other video type the short ones.",
+      "long_types": [
+        "series"
+      ],
+      "rates_wpm": {
+        "_doc": "Planning rates for the estimate before the voice exists (words split on spaces and hyphens, audio tags removed).",
+        "narrator": 175,
+        "character": 165,
+        "target_narration": 150,
+        "performance": 140
+      },
+      "min_wpm": {
+        "_doc": "Measured floor per take (takes with at least min_words_for_rate words; lines marked pace: slow and performances are reported, not failed). Below fail -> fail; below warn -> warning.",
+        "narrator": {
+          "fail": 145,
+          "warn": 160
+        },
+        "character": {
+          "fail": 130,
+          "warn": 145
+        }
+      },
+      "min_words_for_rate": 10,
+      "time_to_point_s": {
+        "short": 3.0,
+        "long": 10.0
+      },
+      "first_beat_s": {
+        "_doc": "Warning only: the first tapped key or card.",
+        "short": 20.0,
+        "long": 30.0
+      },
+      "dialogue_run_s": {
+        "_doc": "Consecutive character lines (not the narrator, not a performance) without a new key, card, chalk diagram or info: true line.",
+        "warn": 6.0,
+        "fail": 8.0
+      },
+      "max_hold_s": {
+        "_doc": "Longest time with no visual change in the built spec. Over the value: warning; over value + 1 s: fail.",
+        "short": 3.0,
+        "long": 4.0
+      },
+      "editor_pass": {
+        "_doc": "The independent editor pass (skill social-engine, 'Editor pass') records editor_pass {by, at, words_before, words_after, flagged, rewritten, cut} in the script. required: types where a missing or stale record fails; elsewhere it is a warning.",
+        "required": [
+          "series",
+          "rhyme"
+        ],
+        "min_cut": 0.2,
+        "stale_tolerance": 0.04
+      },
+      "banned": [
+        {
+          "id": "not_x_its_y",
+          "pattern": "\\b(?:isn't|is not|wasn't|was not|aren't|are not|(?:that|it|this)(?:'s| is| was) not)\\b[^.!?;]{0,50}[.,;:\u2014\u2013-]\\s*(?:it|that|this|they|he|she)(?:'s| is| was|'re| are)\\b",
+          "why": "the 'That's not X, that's Y' template (owner's example: 'that's not a number, that's a pin code')",
+          "level": "fail"
+        },
+        {
+          "id": "plot_twist",
+          "pattern": "\\bplot twist\\b",
+          "why": "'Plot twist:' is a stock AI line",
+          "level": "fail"
+        },
+        {
+          "id": "sink_in",
+          "pattern": "\\blet that sink in\\b",
+          "why": "stock AI line",
+          "level": "fail"
+        },
+        {
+          "id": "imagine_opener",
+          "pattern": "^\\s*(?:\\[[^\\]]*\\]\\s*)?imagine\\b",
+          "why": "rhetorical 'Imagine...' opener",
+          "level": "fail"
+        },
+        {
+          "id": "explained_pun",
+          "pattern": "\\b(?:get it\\?|see what (?:i|we) did there|pun intended|no pun intended)",
+          "why": "a pun explained after the fact",
+          "level": "fail"
+        },
+        {
+          "id": "stock_hype",
+          "pattern": "\\b(?:buckle up|you won't believe|mind[- ]?blown|game[- ]?changer|but wait,? there's more|the rest is history|little did (?:he|she|they|we|i) know|who knew\\?)",
+          "why": "stock hype phrase",
+          "level": "fail"
+        },
+        {
+          "id": "here_is_the_twist",
+          "pattern": "\\bhere's the (?:twist|kicker|catch|thing)\\b",
+          "why": "signpost instead of the point; say the thing",
+          "level": "warn"
+        },
+        {
+          "id": "filler_signpost",
+          "pattern": "\\b(?:let's (?:find out|dive in|get into it|break it down)|without further ado|fun fact|in a nutshell|spoiler alert)\\b",
+          "why": "filler signpost: cut it",
+          "level": "warn"
+        },
+        {
+          "id": "welcome_to",
+          "pattern": "^\\s*(?:\\[[^\\]]*\\]\\s*)?welcome to\\b",
+          "why": "'Welcome to...' opener delays the point",
+          "level": "warn"
+        }
+      ],
+      "agree_then_fact": {
+        "_doc": "A character line that opens by agreeing and then adds a fact (an AI dialogue tic). Matched on character lines only; English here, other languages in languages/<code>.json checks.agree_openers.",
+        "pattern": "^\\s*(?:\\[[^\\]]*\\]\\s*)?(?:exactly|indeed|that's right|absolutely|precisely|yes,? and|so true|true that)\\b[,.!]?\\s+\\S+(?:\\s+\\S+){2,}",
+        "level": "fail"
+      },
+      "callback_overlap": 0.7
     },
     "language": {
       "reviewers": [
@@ -1206,6 +1357,42 @@
       "posts": 60,
       "queue_done": 7,
       "alerts": 180
+    },
+    "official": {
+      "_doc": "In-app official items (plan section 13; contract: backend/migrations/0023_official_items.sql, docs/feed-engine-build-plan.md task #35 appendix). When a post on a platform listed here is confirmed live, publish/official.mjs writes it to the app through rpc/upsert_official_item (live: the env vars named here; dry-run: the store log publisher/official). A takedown re-writes it as withdrawn. Only requests that carry an official block with in_app true are written; in_app_types limits which types may go in-app automatically.",
+      "enabled": true,
+      "platforms": [
+        "youtube_shorts"
+      ],
+      "accounts": {
+        "rhyme": "stories",
+        "story": "stories",
+        "series": "stories",
+        "news": "news",
+        "sports": "sports"
+      },
+      "default_account": "okiri",
+      "in_app_types": [
+        "rhyme"
+      ],
+      "in_app_rights_tiers": [
+        "original",
+        "licensed",
+        "clip_commentary"
+      ],
+      "levels": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ],
+      "short_max_s": 180,
+      "url_env": "OKIRI_SUPABASE_URL",
+      "key_env": "OKIRI_SUPABASE_SERVICE_ROLE_KEY",
+      "rpc_path": "/rest/v1/rpc/upsert_official_item",
+      "timeout_ms": 20000
     }
   },
   "review": {

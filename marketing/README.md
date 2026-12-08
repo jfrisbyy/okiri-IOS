@@ -24,10 +24,12 @@ marketing/
     contact_sheet.sh     batch contact sheet, N frames per video
     queue.py             9  review queue (json + html beside the videos)
     run.sh               steps 1b → 9 for one script
-  assets/sfx/          pop, whoosh, tick (small MP3s; sources in assets/CREDITS.md)
+  assets/sfx/          pop, whoosh, tick, and our own synthesised sting and riser cues (engine/sfx_synth.py);
+                       small MP3s, sources in assets/CREDITS.md
   assets/music/        beds.json: the CC0 music beds (fetched by engine/music.py, never committed)
-  engine/series_*.py   long-form series: spec + voice plan (series_spec.py), render (series_run.sh), TikTok parts
-                       and trial cut (series_cut.mjs); composition src/Series.jsx (skill: social-series)
+  engine/series_*.py   long-form series: spec + voice plan + take reuse for re-edits (series_spec.py), render
+                       (series_run.sh), TikTok parts and trial cut (series_cut.mjs); composition src/Series.jsx
+                       (skill: social-series). Also renders "Rhymes & tales" (skill: social-rhyme)
   review/              the owner's morning review page: produced items -> approvals -> publish requests
                        (review/run.mjs build|serve|import-approvals|requests; contracts/review-batch, approvals)
   content/<lang>/<nn-type>/
@@ -37,11 +39,12 @@ marketing/
   ideas/               scout, evening idea board, backlog + auto-fill, taste model, trial-Reels plan (ideas/README.md;
                        daily run: .claude/skills/social-ideas; contracts: contracts/ideas.md)
   publish/             Upload-Post publisher (caps, best-time slots, AI + brand flags, idempotency) and the guard
-                       (webhooks, pauses, comment spikes, kill switch) (publish/README.md; skill: social-publish)
+                       (webhooks, pauses, comment spikes, kill switch); official.mjs writes live YouTube posts of
+                       in-app types (rhymes) to the app as official Okiri items (publish/README.md; skill: social-publish)
   analytics/           post metrics, trial winners -> grid / TikTok / Shorts / promotion, format performance,
                        promotion proposals, Monday report, monthly one-pager (analytics/README.md; contracts/publish.md)
-  checks/ variants/    per-type quality gates, trial-Reel variants, carousels, monthly audit, format retirement
-                       (skill: social-checks; contracts/checks.md)
+  checks/ variants/    per-type quality gates (incl. the writing-and-pacing gate), trial-Reel variants, carousels,
+                       monthly audit, format retirement (skill: social-checks; contracts/checks.md)
   site/ newsletter/    per-language website, pins, daily phrase email (skills: social-site, social-newsletter)
   engage/              engagement digest: posts by other accounts + 3 checked brand comments each, for the owner to
                        post BY HAND (no posting code); voice per account in config/voice/<lang>.json (DRAFT)
@@ -54,7 +57,9 @@ marketing/
 
 How to make a video, and the tone rules, are in the Claude Code skills:
 - `.claude/skills/social-engine/SKILL.md`, shared by all types
-- `.claude/skills/social-{viral,news,story,phrase,song,understand}/SKILL.md`, one per type
+- `.claude/skills/social-{viral,news,story,phrase,song,understand,series,rhyme}/SKILL.md`, one per type
+- Writing and pacing (every format): `social-engine` → "Writing and pacing" and "Editor pass", checked by
+  `checks/gates/pacing.py`
 
 ## Quick start
 
@@ -84,14 +89,14 @@ The full rules, with the reasons for them, are in `.claude/skills/social-engine/
 - **Chalk doodles in sync with the words:** circle, underline, strike-through, arrow, sparkles, frames, and handwritten phrases (`swap`, `scribble`, `number`, `kinetic`, chalk `countdown`). They are white, with the accent #FF6A1A on the key item.
 - **Captions** are big, bold and centred in the lower-middle, with a dark stroke. The target language is the main line and English sits smaller beneath. Word-by-word highlighting where word times exist.
 - **Safe zones** (`theme.safe`): nothing we write goes above y 220, below y 1490 or right of x 948 (the action column). The header (brand, title chip, source, credit) is small and stacked top-left.
-- **Sound:** a quiet pop on taps and a tick on countdowns; a whoosh only on big moments (at most one per 15 s); a CC0 music bed ducked ~24 dB under the voice for news, story, phrase and the long-form series, never for viral, song or understand (`engine/music.py`, `assets/music/beds.json`).
+- **Sound:** a quiet pop on taps and a tick on countdowns; a whoosh only on big moments (at most one per 15 s); a soft sting when a card opens and a riser on reveals (our own sounds, at most one cue per 8 s); a CC0 music bed always on, ducked ~24 dB under the voice, for news, story, phrase, the long-form series and rhymes, never for viral, song or understand (`engine/music.py`, `assets/music/beds.json`).
 
 ## Rules that are not negotiable
 - **French is never invented.** On-screen French comes from the clip's audio, a real lyric, a real quote, or our own narration. Our own narration must pass the accuracy check written in `REVIEW.md`.
 - **News** shows the outlet and the article's publish date, never the date we fetched it. The narration paraphrases the article and never copies it.
 - **Songs** show at most two lyric lines.
 - **No mascot.** No AI likeness of a real person. Story and News use real images of the real subject, with credits. Generated visuals are only for subjects that are not real, as in the phrase type.
-- **Nothing heavy goes in git.** Downloads, renders, voice takes and music beds live outside the repo; see `.gitignore`. The only binaries in git are the three small SFX in `assets/sfx/` (under 20 KB each).
+- **Nothing heavy goes in git.** Downloads, renders, voice takes and music beds live outside the repo; see `.gitignore`. The only binaries in git are the small SFX in `assets/sfx/` (under 20 KB each).
 
 ## Licence note
 Remotion is free for individuals and for companies of up to 3 people. Larger companies need a Remotion company licence. Check this before the team grows.

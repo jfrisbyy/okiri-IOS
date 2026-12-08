@@ -8,5 +8,6 @@ import pronunciation from "./pronunciation.mjs";
 import frequency from "./frequency.mjs";
 import calendar from "./calendar.mjs";
 import comments from "./comments.mjs";
+import rhymes from "./rhymes.mjs";
 
-export const SCOUT_REGISTRY = { viral, news, discover, dubs, sports, pronunciation, frequency, calendar, comments };
+export const SCOUT_REGISTRY = { viral, news, discover, dubs, sports, pronunciation, frequency, calendar, comments, rhymes };

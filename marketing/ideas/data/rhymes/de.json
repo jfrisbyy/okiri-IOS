@@ -1,0 +1,71 @@
+{
+ "_doc": "Rhymes & tales backlog for German (skill social-rhyme). Each Grimm tale has several editions on de.wikisource (1812-1857); pick one edition page and copy its text verbatim.",
+ "lang": "de",
+ "items": [
+  {
+   "id": "bremer-stadtmusikanten",
+   "kind": "folk_tale",
+   "title": "Die Bremer Stadtmusikanten",
+   "title_en": "The Town Musicians of Bremen",
+   "author": "Brüder Grimm, Kinder- und Hausmärchen (KHM 27)",
+   "source": {
+    "url": "https://de.wikisource.org/wiki/Die_Bremer_Stadtmusikanten",
+    "edition": "de.wikisource editions page (1819-1857 editions)",
+    "license": "public domain (text); Wikisource transcription",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "editions page fetched"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "A2",
+   "sensitivity": [],
+   "note_en": "Four old animals scare off robbers; prose, so an excerpt plus the ending.",
+   "status": "candidate"
+  },
+  {
+   "id": "rumpelstilzchen",
+   "kind": "folk_tale",
+   "title": "Rumpelstilzchen",
+   "title_en": "Rumpelstiltskin",
+   "author": "Brüder Grimm, Kinder- und Hausmärchen (KHM 55)",
+   "source": {
+    "url": "https://de.wikisource.org/wiki/Rumpelstilzchen",
+    "edition": "de.wikisource editions page (1812 first edition to 1857)",
+    "license": "public domain (text); Wikisource transcription",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "editions page fetched"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "violence"
+   ],
+   "note_en": "« Ach, wie gut, dass niemand weiß … »: the rhyme inside the tale. The 1857 ending has him tear himself in two: owner decides.",
+   "status": "candidate"
+  },
+  {
+   "id": "hase-igel",
+   "kind": "folk_tale",
+   "title": "Der Hase und der Igel",
+   "title_en": "The Hare and the Hedgehog",
+   "author": "Brüder Grimm, Kinder- und Hausmärchen (KHM 187)",
+   "source": {
+    "url": "https://de.wikisource.org/wiki/Der_Hase_und_der_Igel",
+    "edition": "de.wikisource editions page (1843-1857 editions)",
+    "license": "public domain (text); Wikisource transcription",
+    "verified": true,
+    "verified_on": "2026-12-08",
+    "how": "editions page fetched"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [],
+   "note_en": "« Ick bün all hier! »: Grimm printed it in Low German, so the famous line is dialect; that is the hook, and the High German gloss is ours (two language reviews).",
+   "status": "candidate"
+  }
+ ]
+}

@@ -32,7 +32,7 @@ test("every scout yields valid mock finds in dry-run for fr and es, without touc
   for (const lang of ["fr", "es"]) {
     const http = makeHttp({ mode: "dry-run" });
     for (const [name, scout] of Object.entries(SCOUT_REGISTRY)) {
-      const finds = await scout.find(ctxFor(lang, { http, cfg: cfg({ scouts: { frequency: { file: "nope/{lang}.json" }, calendar: { file: "nope/{lang}.json" }, comments: { file: "nope/{lang}.jsonl" } } }) }));
+      const finds = await scout.find(ctxFor(lang, { http, cfg: cfg({ scouts: { frequency: { file: "nope/{lang}.json" }, calendar: { file: "nope/{lang}.json" }, comments: { file: "nope/{lang}.jsonl" }, rhymes: { file: "nope/{lang}.json" } } }) }));
       assert.ok(finds.length > 0, `${name} ${lang}`);
       for (const f of finds) {
         assert.equal(f.lang, lang);
@@ -126,4 +126,36 @@ test("pronunciation live asks the LLM adapter for traps", async () => {
   const finds = await SCOUT_REGISTRY.pronunciation.find(ctxFor("es", { mode: "live", llm, http: makeHttp({ mode: "live", fetchImpl: async () => { throw new Error("no"); } }) }));
   assert.equal(finds.length, cfg().scouts.pronunciation.per_run);
   assert.equal(finds[0].rights_tier, "original");
+});
+
+test("rhymes: verified public-domain items only, a wrapping cursor, sensitivity flags carried", async () => {
+  const store = new MemoryStore();
+  const c = ctxFor("fr", { store });
+  const data = JSON.parse(fs.readFileSync(path.join(MARKETING_DIR, "ideas", "data", "rhymes", "fr.json"), "utf8"));
+  const { pitchable } = await import("../scouts/rhymes.mjs");
+  const ok = pitchable(data.items);
+  assert.ok(ok.length >= 8, "French has 8-12 verified candidates");
+  for (const it of data.items) {
+    assert.match(it.source.url ?? "", /^https:\/\//, it.id);
+    assert.match(it.source.license ?? "", /public domain/, it.id);
+  }
+  const seen = new Set();
+  const first = (await SCOUT_REGISTRY.rhymes.find(c)).map((f) => f.key);
+  assert.deepEqual((await SCOUT_REGISTRY.rhymes.find(c)).map((f) => f.key), first, "same day, same items");
+  for (let i = 0; i < Math.ceil(ok.length / c.cfg.scouts.rhymes.per_run) + 1; i++) {
+    c.day = `2026-12-${String(10 + i).padStart(2, "0")}`;
+    for (const f of await SCOUT_REGISTRY.rhymes.find(c)) {
+      assert.equal(f.type, "rhyme");
+      assert.equal(f.freshness, "evergreen");
+      assert.ok(!f.mock);
+      assert.ok(!/[«»]/.test(f.source.title), "English title only before the language check");
+      seen.add(f.rhyme.id);
+      if (f.rhyme.id === "loup-agneau") assert.deepEqual(f.flags, ["violence"]);
+    }
+  }
+  assert.equal(seen.size, ok.length, "the cursor walks every item and wraps");
+  const ht = JSON.parse(fs.readFileSync(path.join(MARKETING_DIR, "ideas", "data", "rhymes", "ht.json"), "utf8"));
+  assert.ok(ht.items.some((it) => it.source.verified === false), "unverified items stay in the file");
+  assert.ok(pitchable(ht.items).every((it) => it.source.verified === true));
+  assert.ok(ht.items.filter((it) => it.kind === "proverb").every((it) => /native review/.test(it.modern_spelling.status)));
 });

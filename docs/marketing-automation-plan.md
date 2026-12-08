@@ -331,6 +331,10 @@ recap: "5 phrases from this story".
 
 **Cost:** about 6–10k voice credits per episode; start with 1–2 per week on the main accounts.
 
+**Pacing (owner, 8 December 2026):** episodes are as long as their content, never padded: the point by ~10 s, no
+dialogue back-and-forth without new information, no AI-sounding punchlines, an editor pass before any voice credit
+(§15). The explainer pilot went from 243 s to ≈ 131 s.
+
 **Decided (owner, 8 December 2026):**
 - Long-form is faceless.
 - The pilots are "Why French counts 4×20" (explainer) and "The Haitian Revolution, Part 1"
@@ -383,3 +387,38 @@ drafts and checks; it has no posting code at all.
 account: tap the option you like (edit it if you want), Copy, "Open in TikTok/Instagram", paste and post, then tap
 Posted; or Skip. Paste interesting TikToks you see during the day with `node engage/run.mjs paste` (or ask the
 session), and they come first the next day.
+
+## 15. Rhymes & tales, and faster, less AI-sounding videos (owner, 8 December 2026)
+
+**Pacing and writing, every format** (feedback on the series pilots: the paper cut-out look works, the pacing and
+the punchlines do not). The rules live in `.claude/skills/social-engine/SKILL.md` ("Writing and pacing", "Editor
+pass") and are enforced by the pacing gate (`marketing/checks/gates/pacing.py`, thresholds `checks.pacing`):
+- the point lands by ~3 s in a short and ~10 s in long-form; never 25–30 s of set-up;
+- no dialogue exchange runs past 6–8 s without new information; every line teaches, advances or genuinely lands;
+- narrator 165–185 wpm (fail under 145 measured), a visual change every 1.5–3 s in shorts;
+- no AI-tell punchlines ("That's not X, that's Y", "Plot twist:", "Imagine…", explained puns, agree-then-add-a-fact,
+  over-neat callbacks); fewer jokes that are better: specific, observational, character-true, understated;
+- an independent **editor pass** after the language review and before any voice credit cuts 20–30 % of our words,
+  rewrites or deletes AI-sounding lines and checks the time to the point; recorded in the script;
+- a CC0 music bed is always on for formats with our own audio, plus rate-limited cues (a sting on card opens, a
+  riser on reveals; our own synthesised sounds).
+- The explainer pilot was re-edited (revision 2): 243 s → ≈ 131 s, the point at ≈ 8 s, 20 of 24 voice takes reused
+  from revision 1 (sped up 1.1×), 4 new takes ≈ 282 credits.
+
+**Rhymes & tales** (skill `social-rhyme`): each language's own nursery rhymes, songs, fables, poems, proverbs and folk
+tales, 45–90 s, in the paper cut-out style: a hook, the piece performed with target-language captions and a literal
+gloss per line, what it really means, where it comes from (two sources, hedged).
+- **One asset, two uses:** posted to TikTok / Reels / Shorts and, from its YouTube upload, written into the app as an
+  official Okiri item on the Okiri Stories account (`publish/official.mjs` → `rpc/upsert_official_item`, §13 and
+  migration 0023). No separate app build.
+- **Rights:** public-domain or traditional texts and melodies only, copied verbatim from a cited source (Wikisource,
+  Gutenberg, archive.org, a national library), never from memory; our own performance; never a commercial recording;
+  source and licence recorded per item. Sung pieces need a public-domain melody and our own arrangement.
+- **Language:** the sourced text is never rewritten; the glosses, meaning and narration go through the two language
+  reviews; non-standard languages keep the ⚠ native-review block.
+- **Sensitive origins** (violence, sexual content, slavery) go to the owner one by one.
+- **Backlog:** `marketing/ideas/data/rhymes/<lang>.json` (French 12 verified candidates; Haitian Creole, Spanish and
+  German 3–5 each), pitched by the `rhymes` scout. Pilot: *Le Corbeau et le Renard* (≈ 80 s, ≈ 1,025 voice credits and
+  ≈ 11 image credits when produced).
+- **Open:** Shorts are capped at 60 s in the publisher config (YouTube allows 3 min); how sung pieces are performed;
+  how to handle sensitive classics.

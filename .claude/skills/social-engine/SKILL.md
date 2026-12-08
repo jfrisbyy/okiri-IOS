@@ -5,7 +5,7 @@ description: Shared engine for Okiri's per-language social videos (TikTok/Reels/
 
 # Okiri social engine
 
-Every content type runs through the same nine steps. The type skills (`social-viral`, `social-news`, `social-story`, `social-phrase`, `social-song`, `social-understand`) say what is specific. This file says how each step works. Code lives in `marketing/`; read `marketing/README.md` for the map.
+Every content type runs through the same nine steps. The type skills (`social-viral`, `social-news`, `social-story`, `social-phrase`, `social-song`, `social-understand`, the long-form `social-series` and `social-rhyme`) say what is specific. This file says how each step works, and the **Writing and pacing** rules below apply to every one of them. Code lives in `marketing/`; read `marketing/README.md` for the map.
 
 ## Inputs every run needs
 - **Target language and account**: `marketing/languages/<lang>.json` gives the handle, voice id, model, narration language per type and dialect standard. Only `fr` exists today. A new language means a new json file, a new voice picked from `creative_list_voices`, and the same skills.
@@ -64,7 +64,8 @@ Avoid trivia, rare words and anything you would need to hedge. One moment per sh
   - Sound like a creator talking to one friend about something that just happened.
   - Open on the moment, not on a lesson.
   - Explain *why* people say it ("out loud they get squashed").
-  - End on a payoff or a callback.
+  - End on a payoff: one more example, a use for it this week. A callback only when it adds something new (never a
+    neat echo of the opening line; see "Writing and pacing").
   - Contractions are fine. Audio tags are fine, sparingly: `[curious]`, `[warmly]`, `[chuckles]`.
 
 **Good examples:**
@@ -86,6 +87,72 @@ Avoid trivia, rare words and anything you would need to hedge. One moment per sh
 | phrase | 15–30 s | |
 | song | ~30 s | |
 | understand | ~20–25 s | |
+| rhyme | 45–90 s | the piece itself takes most of it |
+| series | as long as the content needs (1.5–10 min) | never padded |
+
+## Writing and pacing (every format; owner, 8 December 2026)
+The owner likes the look but found the videos slow and some punchlines corny and AI-sounding (his example: "that's
+not a number, that's a pin code"; the quatre-vingts pilot spent ~25 s on back-and-forth before the point). These
+rules are checked by `marketing/checks/gates/pacing.py` (thresholds in `config/pipeline.json` → `checks.pacing`) on
+the script before any voice credit, and again on the takes and the built spec.
+
+**Get to the point.**
+- The point (what this video teaches or promises) lands by **3 s in a short** (the hook on screen, or the line
+  marked `"point": true`) and by **10 s in long-form** (mark the line `"point": true`). A hook or a short story is fine;
+  30 s of set-up before the point never is. *Gate: fails over the limit.*
+- The first language beat (a tapped key or a card; in a rhyme, the performance) comes by ~20 s in a short and ~30 s in
+  long-form. *Gate: warning.*
+- No dialogue exchange runs longer than **6–8 s without new information**: a key, a card, a chalk diagram, or a line
+  you mark `"info": true` because it really adds a fact. *Gate: warning over 6 s, fail over 8 s.*
+- Every line must **teach, advance or genuinely land a joke**. If it does none, cut it.
+
+**Speed.**
+- Narrator **165–185 words per minute**, characters **155–185**; learner-level target-language narration (news,
+  story) 140–155; a performed rhyme 140–160. Words are counted split on hyphens (« quatre-vingt-dix-sept » is four).
+  *Gate, on measured takes of 10+ words:* narrator warning under 160, fail under 145; characters warning under 145,
+  fail under 130. A deliberate list (numbers, the recap) is marked `"pace": "slow"` and only reported.
+- Write for speed: short sentences, one idea each, few commas, no "…" unless the pause is the beat, no audio tag on
+  every line. Our voice connector has no speed setting, so a take that is still slow is sped up on import with
+  `"voice_tempo": 1.05–1.15` (ffmpeg `atempo`, pitch kept; a take's own `"tempo"` for one slow take) instead of
+  being regenerated.
+- **A visual change every 1.5–3 s in shorts** (longest hold: warning over 3 s, fail over 4 s), every 2–4 s in
+  long-form (warning over 4 s). `build_spec.py` / `series_spec.py` print the longest hold; series and rhymes can
+  tighten it with `"pacing": {"shot_max_s": 2.6}`.
+
+**Banned AI tells** (each is a regex in `checks.pacing.banned`; target-language forms in
+`languages/<code>.json` → `checks.banned_phrases`):
+- The "That's not X, that's Y" / "It isn't X. It's Y" template, in any language (« Ce n'est pas X, c'est Y »). *Fail.*
+- "Plot twist:", "Let that sink in", "Buckle up", "You won't believe", "mind-blown", "game-changer", "But wait,
+  there's more", "The rest is history", "Little did they know", "Who knew?". *Fail.*
+- A pun explained after the fact ("Get it?", "pun intended"). *Fail.*
+- A rhetorical "Imagine…" opener. *Fail on the first line.*
+- A character who agrees, then adds a fact ("Exactly, and…", « Exactement, et… »). *Fail.*
+- Signposts instead of the point: "Here's the twist/thing/kicker", "Let's find out", "Let's dive in", "Fun fact",
+  "Welcome to…". *Warning: cut them.*
+- Not machine-checkable, so the editor pass looks for them: over-neat callbacks (the last line echoing the first;
+  the gate warns when it can see it), everyone being sassy, every exchange ending on a quip, characters explaining
+  the joke, a moral at the end of every scene.
+
+**What good comedy looks like here.** Specific and observational (a real French phone number read in pairs), true
+to the character (a Belgian saying « C'est simple, non ? » once, not every country trading comebacks), understated,
+culturally accurate, and rare: **fewer jokes that are better**. A punchline must be earned by the scene and specific
+to it; if it would fit any video, cut it. When in doubt, teach the next fact instead.
+
+## Editor pass (every format, after the facts and language review, before any voice credit)
+A separate, cold read of the whole script for pace and voice, not facts. Prefer a fresh subagent that gets only the
+script and this checklist (not the author's notes or REVIEW.md); if none is available, do it as a second pass with
+the checklist and say so in `REVIEW.md`.
+1. **Cut 20–30 % of our words** (the performed text of a rhyme and quoted clip lines are not ours to cut). Delete
+   before you rephrase.
+2. **Flag every line that sounds AI-written** (the banned list above, and anything that would fit any video) and
+   rewrite it plainly or delete it.
+3. **Check the time to the point** and the dialogue runs (the gate prints both).
+4. Record it in `script.json`:
+   `"editor_pass": {"by", "at", "words_before", "words_after", "flagged": [...], "rewritten": [...], "cut": [...]}`.
+   The gate fails a series or rhyme without it, when `words_after` no longer matches the script (stale), or when
+   less than 20 % was cut (`"cut_waived": "<why>"` turns that into a warning); other formats get a warning.
+5. Run `python3 -I marketing/checks/cli.py check <script.json> --pre-render`; the pacing gate must pass before the
+   voice is generated.
 
 ## Step 5: language-accuracy check (mandatory, written down)
 In the adaptation direction (English source), the target-language renderings are *ours*, so they get the full check below. That covers the natural version, the word-for-word version we show struck through, the literal back-gloss, and every claim about why one sounds natural and the other does not. The English source line still needs two sources, like any clip line.
@@ -101,6 +168,9 @@ Before any voice credit is spent, do a **second, independent pass**: re-read the
 - **Glosses:** the English subtitle means what the French means in context. *Rendez-vous* can be "a date".
 - **After the voice is generated**, read the narration transcript back (step 6). Note any word the recogniser heard differently; it is usually a pronunciation problem.
 - If anything stays doubtful, choose a different teaching moment.
+
+## Step 5b: editor pass
+See **Editor pass** above. It comes after the facts and language review and before step 6.
 
 ## Step 6: voice (ElevenLabs connector)
 - **Load the tools first:** ToolSearch `select:mcp__Elevenlabs_MCP__creative_generate_speech,mcp__Elevenlabs_MCP__creative_get_flow_run_status,mcp__Elevenlabs_MCP__creative_list_voices,mcp__Elevenlabs_MCP__account_get_usage`.
@@ -178,13 +248,20 @@ Every doodle is anchored to the word it illustrates, so it draws as the narrator
 - The header (brand bug, title chip, source pill, credit) is small and stacked top-left from y 232.
 - Cards, prompts and doodles live in the stage, y 430–1130. Captions live in the zone just above y 1490.
 
-**7. Sound.** (owner feedback, 9 Dec 2026: a whoosh on every transition was distracting)
+**7. Sound.** (owner feedback: a whoosh on every transition was distracting; and, 8 Dec 2026, music and audio cues
+on reveals help a lot, especially in the series and rhymes)
 - **Whooshes mark big moments only**, at most one per 15 s (`build_spec.py`, `WHOOSH_GAP_S`; a script can set
   `"sfx": {"whoosh_gap_s": N}`). Priority: a segment authored `"whoosh": true`, the first segment of a beat marked
   `"section": true`, or a reveal card; then other beat changes. Ordinary cuts are silent; `"whoosh": false` mutes one.
 - **Quiet pops** on taps (0.3; 0.18 on a swap landing), a tick on each countdown number (0.5), voice at 1.0.
-- **Music beds** (CC0 only, `assets/music/beds.json`, credits in `assets/CREDITS.md`): news, story and phrase get a
-  bed by default; viral, song and understand never do (the clip has its own audio). `engine/music.py` levels the bed
+- **Cues, rate-limited** (`build_spec.plan_cues`): a soft **sting** when a card opens (reveal cards first) and a
+  **riser** that lands on a reveal, the recap or the start of a rhyme's performance; in the series and rhymes a line
+  can ask for one with `"cue": "sting" | "riser"`. At most one cue per 8 s (`"sfx": {"cue_gap_s": N}`), never
+  within 1.5 s of a whoosh; `"sfx": {"cues": false}` turns them off. The sounds are our own, synthesised by
+  `engine/sfx_synth.py` (no samples): only our own or CC0 audio, ever.
+- **Music beds are standard** (CC0 only, `assets/music/beds.json`, credits in `assets/CREDITS.md`): every format with
+  our own audio (news, story, phrase, series, rhyme) always has a bed; turning it off needs `"music_off_reason"`
+  (the pacing gate warns otherwise). Viral, song and understand never do (the clip has its own audio). `engine/music.py` levels the bed
   to the narration and ducks it to about 24 dB under any voice or clip audio (17 dB under in pauses). Override with
   `"music": {"bed": "<id>"}` or turn it off with `"music": false`. Fetch the beds once per machine:
   `DOWNLOADS=… python3 -I engine/music.py fetch` (sha256-checked, never in git).

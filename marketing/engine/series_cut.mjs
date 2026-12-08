@@ -48,8 +48,8 @@ const LOUD = 'loudnorm=I=-14:TP=-1.5:LRA=9';
 const color = spec.banner?.color;
 const outputs = [];
 
-// TikTok parts
-const parts = cuts.parts;
+// TikTok parts (a video with a single part, e.g. a rhyme, is posted whole: no part files, no PART 1/1 chip)
+const parts = cuts.parts.length > 1 ? cuts.parts : [];
 for (const p of parts) {
   const chip = await still(path.join(ovDir, `part${p.n}-chip.png`), {kind: 'partchip', n: p.n, of: p.of, color});
   const dur = p.end - p.start;

@@ -92,6 +92,7 @@ export function buildPost(ctx, req, attempt = 1) {
     caption: req.caption,
     caption_credits: req.caption_credits ?? [],
     cover_ms: req.cover_ms,
+    official: req.official ?? undefined,
     created_at: iso(ctx.now),
     status: "planned",
   };

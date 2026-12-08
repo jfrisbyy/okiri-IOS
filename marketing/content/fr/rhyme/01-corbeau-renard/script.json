@@ -1,0 +1,620 @@
+{
+ "id": "fr-r01-corbeau-renard",
+ "lang": "fr",
+ "type": "rhyme",
+ "format": "rhyme",
+ "kind": "fable",
+ "handle": "@okirifr",
+ "langLabel": "FR",
+ "title": "Le Corbeau et le Renard (La Fontaine, 1668)",
+ "level": "B1",
+ "teaching_moment": "La Fontaine's Le Corbeau et le Renard performed whole, glossed literally line by line; the moral « tout flatteur vit aux dépens de celui qui l'écoute » (vivre aux dépens de quelqu'un = to live at someone's expense); « ramage » = birdsong",
+ "banner": {
+  "series": "Rhymes & tales",
+  "title": "La Fontaine · Le Corbeau et le Renard",
+  "color": "#2E7D5B"
+ },
+ "chapter_cards": false,
+ "pacing": {
+  "gap_s": 0.15,
+  "card_pause_s": 0.6,
+  "shot_max_s": 2.6,
+  "max_hold_s": 3.0
+ },
+ "voice_tempo": 1.0,
+ "music": {
+  "bed": "story-warm"
+ },
+ "sfx": {
+  "cue_gap_s": 6
+ },
+ "text_source": {
+  "title": "Le Corbeau et le Renard",
+  "author": "Jean de La Fontaine",
+  "edition": "Fables, Bernardin-Béchet, Libraire-Éditeur, Paris, 1874, Livre I, fable II (p. 30-31)",
+  "url": "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/Le_Corbeau_et_le_Renard",
+  "license": "public domain (La Fontaine died 1695; first published 1668)",
+  "transcription_license": "Wikisource transcription, CC BY-SA 4.0 (credited on the end card)",
+  "retrieved": "2026-12-08",
+  "how": "rendered page fetched with curl in this session; lines copied byte for byte (no-break spaces kept here, plain spaces in the takes)",
+  "from_memory": false,
+  "excerpt": false,
+  "text": [
+   "Maître corbeau, sur un arbre perché,",
+   "Tenait en son bec un fromage.",
+   "Maître renard, par l’odeur alléché,",
+   "Lui tint à peu près ce langage :",
+   "Hé ! bonjour, monsieur du corbeau.",
+   "Que vous êtes joli ! que vous me semblez beau !",
+   "Sans mentir, si votre ramage",
+   "Se rapporte à votre plumage,",
+   "Vous êtes le phénix des hôtes de ces bois.",
+   "À ces mots le corbeau ne se sent pas de joie ;",
+   "Et, pour montrer sa belle voix,",
+   "Il ouvre un large bec, laisse tomber sa proie.",
+   "Le renard s’en saisit, et dit : Mon bon monsieur,",
+   "Apprenez que tout flatteur",
+   "Vit aux dépens de celui qui l’écoute :",
+   "Cette leçon vaut bien un fromage, sans doute.",
+   "Le corbeau, honteux et confus,",
+   "Jura, mais un peu tard, qu’on ne l’y prendrait plus."
+  ]
+ },
+ "performance": {
+  "mode": "recited",
+  "recording": "ours",
+  "voices": "ElevenLabs: the account narrator recites the narrative lines, a second French voice speaks the fox",
+  "rhythm": "verse rhythm, a short breath at each line end, brisk (about 150-160 wpm)"
+ },
+ "melody": null,
+ "sensitivity": {
+  "origin_flag": false,
+  "notes": "No violence or offensive content: a fox tricks a crow out of a cheese."
+ },
+ "meaning": {
+  "en": "Flatterers live off the people who listen to them: when someone praises you, ask what they want.",
+  "card": "t05"
+ },
+ "cast": {
+  "narrator": {
+   "name": "Narrator",
+   "voice_id": "pxxFz70W05uxgTBQoVxE",
+   "voice_name": "Georges - Bilingual Warm Storyteller",
+   "lang": "en"
+  },
+  "reciter": {
+   "name": "La fable",
+   "voice_id": "pxxFz70W05uxgTBQoVxE",
+   "voice_name": "Georges - Bilingual Warm Storyteller",
+   "lang": "fr",
+   "color": "#2E7D5B",
+   "langTag": "FR · 1668"
+  },
+  "fox": {
+   "name": "Le renard",
+   "voice_id": "qbcUCuBjo1M1zPB7flaB",
+   "voice_name": "Victor - Punchy French Ad & Social",
+   "lang": "fr",
+   "color": "#D9622B",
+   "langTag": "FR · 1668"
+  }
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "Rhymes & tales"
+  },
+  {
+   "id": "c2",
+   "title": "The fable"
+  },
+  {
+   "id": "c3",
+   "title": "What it means"
+  },
+  {
+   "id": "c4",
+   "title": "Where it's from"
+  }
+ ],
+ "takes": [
+  {
+   "id": "t01",
+   "speaker": "narrator",
+   "chapter": "c1",
+   "lines": [
+    {
+     "text": "Generations of French kids learned this fable by heart.",
+     "v": [
+      "g_book"
+     ],
+     "point": true
+    },
+    {
+     "text": "Here it is, line by line.",
+     "v": [
+      "g_crow_tree",
+      "g_fox_below"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t02",
+   "speaker": "reciter",
+   "chapter": "c2",
+   "perform": true,
+   "lines": [
+    {
+     "text": "Maître corbeau, sur un arbre perché,",
+     "en": "Master crow, perched on a tree,",
+     "perform": true,
+     "v": [
+      "g_crow_tree"
+     ],
+     "cue": "riser"
+    },
+    {
+     "text": "Tenait en son bec un fromage.",
+     "en": "Held a cheese in his beak.",
+     "perform": true,
+     "v": [
+      "g_cheese_beak"
+     ]
+    },
+    {
+     "text": "Maître renard, par l’odeur alléché,",
+     "en": "Master fox, lured by the smell,",
+     "perform": true,
+     "v": [
+      "g_fox_sniff"
+     ]
+    },
+    {
+     "text": "Lui tint à peu près ce langage :",
+     "en": "Spoke to him more or less like this:",
+     "perform": true,
+     "v": [
+      "g_fox_below"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "speaker": "fox",
+   "perform": true,
+   "lines": [
+    {
+     "text": "Hé ! bonjour, monsieur du corbeau.",
+     "en": "Hey! Good day, Mister Crow.",
+     "perform": true,
+     "v": [
+      "g_fox_bows"
+     ]
+    },
+    {
+     "text": "Que vous êtes joli ! que vous me semblez beau !",
+     "en": "How pretty you are! How handsome you seem to me!",
+     "perform": true,
+     "v": [
+      "g_fox_bows",
+      "g_crow_tree"
+     ]
+    },
+    {
+     "text": "Sans mentir, si votre ramage",
+     "en": "Honestly, if your song",
+     "perform": true,
+     "v": [
+      "g_crow_preen"
+     ]
+    },
+    {
+     "text": "Se rapporte à votre plumage,",
+     "en": "Matches your feathers,",
+     "perform": true,
+     "v": [
+      "g_crow_preen"
+     ]
+    },
+    {
+     "text": "Vous êtes le phénix des hôtes de ces bois.",
+     "en": "You are the phoenix of the dwellers of these woods.",
+     "perform": true,
+     "v": [
+      "g_forest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "speaker": "reciter",
+   "perform": true,
+   "lines": [
+    {
+     "text": "À ces mots le corbeau ne se sent pas de joie ;",
+     "en": "At these words the crow is beside himself with joy;",
+     "perform": true,
+     "v": [
+      "g_crow_puffed"
+     ]
+    },
+    {
+     "text": "Et, pour montrer sa belle voix,",
+     "en": "And, to show off his beautiful voice,",
+     "perform": true,
+     "v": [
+      "g_crow_sings"
+     ]
+    },
+    {
+     "text": "Il ouvre un large bec, laisse tomber sa proie.",
+     "en": "He opens his beak wide, lets his prey fall.",
+     "perform": true,
+     "v": [
+      "g_cheese_falls"
+     ]
+    },
+    {
+     "text": "Le renard s’en saisit, et dit : Mon bon monsieur,",
+     "en": "The fox grabs it, and says: My good sir,",
+     "perform": true,
+     "v": [
+      "g_fox_cheese"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "speaker": "fox",
+   "perform": true,
+   "lines": [
+    {
+     "text": "Apprenez que tout flatteur",
+     "en": "Learn that every flatterer",
+     "perform": true,
+     "v": [
+      "g_fox_cheese"
+     ]
+    },
+    {
+     "text": "Vit aux dépens de celui qui l’écoute :",
+     "en": "Lives at the expense of the one who listens to him:",
+     "perform": true,
+     "v": [
+      "g_fox_cheese"
+     ],
+     "key": "aux dépens"
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "speaker": "fox",
+   "perform": true,
+   "lines": [
+    {
+     "text": "Cette leçon vaut bien un fromage, sans doute.",
+     "en": "This lesson is well worth a cheese, no doubt.",
+     "perform": true,
+     "v": [
+      "g_fox_leaves"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "speaker": "reciter",
+   "perform": true,
+   "lines": [
+    {
+     "text": "Le corbeau, honteux et confus,",
+     "en": "The crow, ashamed and embarrassed,",
+     "perform": true,
+     "v": [
+      "g_crow_ashamed"
+     ]
+    },
+    {
+     "text": "Jura, mais un peu tard, qu’on ne l’y prendrait plus.",
+     "en": "Swore, but a little late, that he'd never be caught that way again.",
+     "perform": true,
+     "v": [
+      "g_crow_ashamed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "When someone flatters you, ask what they want.",
+     "v": [
+      "g_fox_leaves",
+      "g_crow_ashamed"
+     ]
+    },
+    {
+     "text": "« Ramage » is birdsong; « plumage », feathers.",
+     "v": [
+      "g_crow_preen"
+     ]
+    }
+   ],
+   "chapter": "c3"
+  },
+  {
+   "id": "t09",
+   "speaker": "narrator",
+   "chapter": "c4",
+   "lines": [
+    {
+     "text": "La Fontaine published it in 1668.",
+     "v": [
+      "g_book"
+     ]
+    },
+    {
+     "text": "The story is older: the Latin poet Phaedrus told it, and it's among the fables credited to Aesop.",
+     "v": [
+      "g_scroll",
+      "g_forest"
+     ]
+    },
+    {
+     "text": "Follow for more rhymes and tales.",
+     "v": [
+      "g_crow_tree"
+     ]
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "after": "t05",
+   "kicker": "What it really means",
+   "phrase": "vivre **aux dépens** de quelqu'un",
+   "en": "to live at someone's expense",
+   "dur": 4.2,
+   "notes": [
+    {
+     "text": "**tout flatteur**",
+     "en": "every flatterer"
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "type": "scribble",
+   "take": "t08",
+   "word": "ramage",
+   "n": 1,
+   "text": "ramage = birdsong",
+   "dur": 1.8,
+   "size": 110
+  },
+  {
+   "type": "scribble",
+   "take": "t08",
+   "word": "plumage,",
+   "n": 1,
+   "text": "plumage = feathers",
+   "dur": 1.8,
+   "size": 110,
+   "top": 760
+  },
+  {
+   "type": "number",
+   "take": "t09",
+   "word": "1668.",
+   "text": "1668",
+   "sub": "Fables, livre I",
+   "dur": 2.0
+  }
+ ],
+ "endcard": {
+  "text": "Real French, **explained**.",
+  "credits": [
+   "Text: Jean de La Fontaine, Fables (1668), public domain; from Wikisource (éd. 1874), CC BY-SA 4.0",
+   "Performance: Okiri (ElevenLabs voices)",
+   "Illustrations: generated, paper cut-out style, no real people",
+   "Music: Komiku, CC0"
+  ]
+ },
+ "parts": [],
+ "official": {
+  "in_app": true,
+  "account": "stories",
+  "title": "Le Corbeau et le Renard, de La Fontaine",
+  "level": "B1",
+  "topics": [],
+  "target_language_audio": true
+ },
+ "visuals": {
+  "g_crow_tree": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_crow_tree.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a black crow perched on an oak branch, a round yellow cheese in its beak; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_cheese_beak": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_cheese_beak.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "close-up of a crow's beak holding a wedge of cheese; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_fox_sniff": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_fox_sniff.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a red fox at the foot of a tree, nose up, sniffing the air; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_fox_below": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_fox_below.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a red fox looking up at a crow on a branch, sly smile; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_fox_bows": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_fox_bows.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a red fox bowing theatrically with one paw on its chest; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_crow_preen": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_crow_preen.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a crow puffing its glossy feathers, proud pose; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_forest": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_forest.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a deep green forest clearing with birds and small animals watching; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_crow_puffed": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_crow_puffed.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a crow swelling with pride, eyes closed, chest out; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_crow_sings": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_crow_sings.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a crow opening its beak wide to sing, musical notes made of paper; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_cheese_falls": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_cheese_falls.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a round cheese falling through the air from a branch; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_fox_cheese": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_fox_cheese.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a red fox holding a cheese in its mouth, looking pleased; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_fox_leaves": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_fox_leaves.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a red fox trotting away into the forest with a cheese; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_crow_ashamed": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_crow_ashamed.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "a crow hunched on a branch, head down, embarrassed; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_book": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_book.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "an old leather-bound book open on a desk, blank decorative pages, a quill; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  },
+  "g_scroll": {
+   "file": "${DOWNLOADS}/rhyme/01-corbeau-renard/generated/g_scroll.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield (image)",
+   "prompt": "an ancient rolled scroll and a clay oil lamp, blank parchment; paper cut-out collage, layered textured construction paper, soft drop shadows, warm muted palette, storybook framing, vertical 9:16; no people, no readable text"
+  }
+ },
+ "wanted_archival": [
+  {
+   "what": "an illustration of Le Corbeau et le Renard from a public-domain edition (J. J. Grandville 1838, or Gustave Doré 1868)",
+   "where": "Wikimedia Commons, category 'Le Corbeau et le Renard'",
+   "status": "not searched in this session (Commons rate-limits this egress); would replace g_book with a real period image"
+  }
+ ],
+ "facts": [
+  {
+   "claim": "La Fontaine published Le Corbeau et le Renard in 1668, in his first collection of fables (Fables choisies mises en vers)",
+   "origin": true,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Le_Corbeau_et_le_Renard",
+    "https://www.larousse.fr/encyclopedie/oeuvre/Fables/118912"
+   ]
+  },
+  {
+   "claim": "It is the second fable of Book I",
+   "origin": true,
+   "sources": [
+    "https://fr.wikisource.org/wiki/Fables_de_La_Fontaine_(%C3%A9d._1874)/Le_Corbeau_et_le_Renard",
+    "https://en.wikipedia.org/wiki/The_Fox_and_the_Crow_(Aesop)"
+   ]
+  },
+  {
+   "claim": "The story is older: the Latin poet Phaedrus told it (I, 13), and it is among the fables credited to Aesop (hedged: 'credited to')",
+   "origin": true,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Le_Corbeau_et_le_Renard",
+    "https://www.larousse.fr/encyclopedie/oeuvre/Fables/118912"
+   ]
+  },
+  {
+   "claim": "Generations of French children learned it by heart (school recitation of the Fables)",
+   "sources": [
+    "https://en.wikipedia.org/wiki/The_Fox_and_the_Crow_(Aesop)",
+    "https://www.rtbf.be/article/pourquoi-lit-on-encore-les-fables-de-la-fontaine-a-l-ecole-11423116"
+   ]
+  },
+  {
+   "claim": "« ramage » means birdsong (the song of small birds)",
+   "sources": [
+    "https://fr.wiktionary.org/wiki/ramage",
+    "https://www.larousse.fr/dictionnaires/francais/ramage/66231"
+   ]
+  }
+ ],
+ "editor_pass": {
+  "by": "second pass by the authoring session with the social-engine editor checklist (no fresh subagent was available here); a fresh-context cold read is recommended before any credit",
+  "at": "2026-12-08",
+  "words_before": 81,
+  "words_after": 58,
+  "flagged": [
+   "t01 'A crow, a fox, and a cheese.' (the pictures already say it)",
+   "t08 'The fox's trick is a rhyme: ...' (cute framing; say what the words mean)",
+   "t09 'as the second fable of his first book' (true but slows the ending; kept on screen as 'Fables, livre I')",
+   "t09 'the Roman poet Phaedrus' -> 'the Latin poet' (more exact)"
+  ],
+  "rewritten": [
+   "t08 line 2",
+   "t09 lines 1-2"
+  ],
+  "cut": [
+   "t01 line 2 opening",
+   "t09 'second fable' clause"
+  ],
+  "checks": {
+   "time_to_point": "hook line at 0.35 s; the fable starts at about 4 s",
+   "banned_phrases": "none",
+   "dialogue_runs": "none (performance lines are the sourced text)"
+  }
+ }
+}

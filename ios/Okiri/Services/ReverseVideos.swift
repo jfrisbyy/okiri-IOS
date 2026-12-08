@@ -248,7 +248,7 @@ nonisolated enum ReverseSubtitles {
             let text = seg.text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !text.isEmpty, seg.start.isFinite, seg.duration.isFinite else { return nil }
             return TranscriptSegment(id: seg.id ?? "ai-\(videoId)-\(index)", text: text, start: max(0, seg.start),
-                                     duration: max(0, seg.duration))
+                                     duration: max(0, seg.duration), language: .target(code: lang))
         }
     }
 

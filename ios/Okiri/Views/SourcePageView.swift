@@ -497,7 +497,8 @@ struct SourcePageView: View {
         switch fetch {
         case .page(let wire):
             if let page = SourcePageModel.build(ref: request.ref, wire: wire, language: model.language,
-                                                learnerLevel: model.sourcePageLevel, opening: request.opening) {
+                                                learnerLevel: model.sourcePageLevel, opening: request.opening,
+                                                allowsReverse: model.sourcePageAllowsReverse) {
                 phase = .page(page)
                 layout = page.layout
                 resumed = page.resume != nil
@@ -523,7 +524,8 @@ struct SourcePageView: View {
         loadingMore = false
         guard case .page(let wire) = fetch,
               let next = SourcePageModel.build(ref: request.ref, wire: wire, language: model.language,
-                                               learnerLevel: model.sourcePageLevel, opening: request.opening),
+                                               learnerLevel: model.sourcePageLevel, opening: request.opening,
+                                               allowsReverse: model.sourcePageAllowsReverse),
               case .page(let current) = phase else { return }
         phase = .page(current.appending(next))
     }

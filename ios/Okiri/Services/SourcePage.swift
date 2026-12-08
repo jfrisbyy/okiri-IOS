@@ -152,11 +152,15 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
 
     /// The page for `wire`, or nil when the answer is for another version, language or source.
     static func build(ref: SourceRef, wire: SourcePageWire, language: FeedLanguage, learnerLevel: CEFRLevel,
-                      opening: FeedItem? = nil, tree: FeedTopicTree = .bundled) -> SourcePageModel? {
+                      opening: FeedItem? = nil, tree: FeedTopicTree = .bundled,
+                      allowsReverse: Bool = true) -> SourcePageModel? {
         guard wire.v == SourcePageWire.version, wire.language == language.code,
               wire.kind == ref.kind.rawValue, wire.id.lowercased() == ref.id.lowercased() else { return nil }
         let layout = SourcePageLayout(rawValue: wire.layout) ?? (ref.kind == .news ? .news : .shows)
+        // Wave 5 integration: reverse videos are off under the `reverse_videos` kill switch and in store mode (their
+        // subtitles come from YouTube captions), so the page lists none then, as the feed composes none.
         let entries = wire.episodes.compactMap { entry(from: $0, language: language, learnerLevel: learnerLevel, tree: tree) }
+            .filter { allowsReverse || !$0.reverse }
         let byId = Dictionary(entries.map { ($0.videoId, $0) }, uniquingKeysWith: { a, _ in a })
         let articles = wire.articles.compactMap { PoolFeedDecoding.item(from: $0, language: language, tree: tree) }
             .filter { $0.article != nil }

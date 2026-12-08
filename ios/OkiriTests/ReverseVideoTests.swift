@@ -148,6 +148,7 @@ struct ReverseVideoTests {
             ]
             let data = try JSONSerialization.data(withJSONObject: body)
             let lines = ReverseSubtitles.lines(statusCode: 200, data: data, lang: language.code, videoId: "AAAAAAAAAAA")
+            #expect(lines.allSatisfy { $0.language == .target(code: language.code) }, "AI lines are tagged with the feed language")
             #expect(lines.map(\.text) == ["Alpha w1"] && lines.first?.start == 1 && lines.first?.duration == 2)
             #expect(ReverseSubtitles.lines(statusCode: 200, data: data, lang: language.code == "xx" ? "fr" : "xx", videoId: "AAAAAAAAAAA").isEmpty,
                     "lines in another language are no lines")

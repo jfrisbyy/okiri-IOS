@@ -47,13 +47,45 @@ pacing", and the editor pass); `checks/gates/pacing.py` now enforces the measura
 - **The decades list** (« vingt », « trente » … « soixante ») and the duplicate septante/nonante narration: the card and
   one new line (« One word each, like « trente » or « quarante » ») carry it.
 
+## Revision 2b: independent editor pass (cold read, 8 December 2026)
+
+A fresh-context editor read the script before this file, as a viewer scrolling TikTok, then applied the
+`social-engine` checklist. It found revision 2 at ≈ 131 s, with the hook and point fine (the phone number at 0.3 s,
+« quatre-vingt-dix-sept » explained at 3.6 s, the question at 8.2 s). The drag was later: a slow walk through
+60 → 80 that re-explained the opener, transitions that only announced the next line, and an 11-second hedge on the
+Gauls. Revision 2b: **307 → 250 words (−18.6 %), ≈ 131 s → ≈ 113 s**; the time to the point is unchanged (8.2 s) and
+the first card is at 15 s (was 18 s).
+
+| Line (revision 2) | Why | Now |
+|---|---|---|
+| t03 "Up to sixty, French is perfectly normal." | Throwaway set-up, a little glib; the chapter card already marks the turn. | Cut: chapter c2 opens on France's « Soixante-dix. ». |
+| t06 "And then… eighty." | A drumroll pause; France's line and its subtitle land it. | Cut. |
+| t09 "Now cross the border into Belgium." | A signpost the chapter card and the map already give. | Cut: the map moves to Belgium's line. |
+| t11 "One word each, like « trente » or « quarante »." | It explains Belgium's « C'est simple, non ? » right after she says it. The card shows *septante · nonante* while Switzerland goes straight on to *huitante*. | Cut (it was a new take: −47 credits). |
+| t18 "Where the twenties came from is less clear." | It announces what the next line says. | Cut (new take: −43 credits). |
+| t19 "One popular theory points to the Gauls, the Celtic people who lived here before the Romans: Celtic languages count in twenties. But nobody can prove it, and linguists still argue about it." | 11 s, the longest line; two hedges saying the same thing read like a committee. | Rewritten, same hedge: "One popular theory points to the Gauls: Celtic languages count in twenties. Nobody has proved it." (new take t19; the Lincoln line is now its own reused take t19b) |
+| t24 "[warmly] Follow for more episodes of Why French Is Like That." | A generic CTA; the end card carries the brand. | Cut. |
+
+**Kept on purpose:** the point line (careful hedge: Belgium keeps *quatre-vingts*, hence "more simply"); « C'est simple,
+non ? » (the one character-true line); "sixty-ten … sixty-nineteen" (specific and genuinely funny, not a quip);
+t08 "And ninety?" (a self-answered question, but short, reused, and the only spoken 90); t14 "Counting in twenties is
+old." (t15's "it" needs it); the Lincoln line (a hook for English speakers, with its chalk sum).
+**No French changed.** *trente · quarante* left the script with t11; no card or recap used them. Every French line,
+card and recap item below is unchanged. Trial cut: `[t09, t13]` → `[t10, t13]`; the part break is unchanged (after t13).
+Pacing gate: pass (cut under 20 % waived in `editor_pass.cut_waived`, since revision 2 had already cut 40 %). On the
+reused takes the longest dialogue run is 2.8 s, every narrator take is ≥ 145 wpm apart from the two deliberate lists (t05, the recap; `pace: slow`), and t08 is at 146 (a warning).
+
 ## Voice: reuse, speed and credits (no credits spent in this task)
-- **20 of 24 takes reuse revision 1's audio**, cut word-exactly from the old takes and sped up 1.1× with ffmpeg
+- **Revision 2: 20 of 24 takes reused revision 1's audio**, cut word-exactly from the old takes and sped up 1.1× with ffmpeg
   `atempo` (pitch kept; t08 1.15×): `python3 -I engine/series_spec.py reuse-takes <this script> <revision 1 script>
   <old workdir> <new workdir>`. Revision 1's script is in git (`git show c7bb07a:marketing/content/fr/series/01-quatre-vingts/script.json`)
   and its takes are on disk in this session's scratchpad (`render/fr-s01-quatre-vingts/takes/`); they are not in git,
   so a later session without them must regenerate every take (1,863 characters ≈ 1.9k credits).
-- **4 new takes, 282 characters ≈ 282 credits** (narrator voice): t02 (164), t11 (47), t14 (28), t18 (43). Generate them
+- **Revision 2b: 16 of 19 takes reuse revision 1's audio** (checked with `reuse-takes` against
+  `git show c7bb07a:…/script.json` and cut locally into `<scratchpad>/render/qv-r3/takes/`, no credits).
+  **3 new takes, 289 characters ≈ 289 credits** (narrator voice): t02 (164), t14 (28), t19 (97, the rewritten Gauls
+  line). t11 and t18 are no longer needed. The earlier list (t02, t11, t14, t18: 282) is superseded. Without the old
+  takes on disk, regenerating all of revision 2b costs 1,529 characters ≈ 1.5k credits. Generate them
   with `generations_count: 1`, import with `series_spec.py import-take` (voice_tempo 1.1 applies), then `series_run.sh`.
 
 ## Accuracy pass: every French line
@@ -66,7 +98,6 @@ pacing", and the editor pass); `checks/gates/pacing.py` now enforces the measura
 | Quatre-vingts. | t07 (France) | ✅ « s » because nothing follows. |
 | quatre-vingt-dix | t08 | ✅ 90, no « s » (a number follows). |
 | Septante, nonante. C'est simple, non ? | t10 (Belgium) | ✅ Natural spoken French; question by intonation with « non ? ». |
-| trente · quarante | t11 (new) | ✅ 30 · 40, one word each, as septante · nonante are. |
 | Et chez nous, dans le canton de Vaud, quatre-vingts, c'est huitante. | t12 (Switzerland) | ✅ Spoken dislocation (« quatre-vingts, c'est huitante ») is natural. Gloss fits. |
 | nonante-sept | t13 | ✅ |
 | Les Quinze-Vingts. Quinze fois vingt : trois cents. | t16 (France) | ✅ Name of the hospital (capitalised, hyphen); « trois cents » with « s » (nothing follows). French spacing before « : ». |
@@ -81,6 +112,9 @@ France count like this, when Belgium and Switzerland say it more simply?" ✅ (h
 so the line says "more simply", not "differently for every number"); "One word each, like « trente » or « quarante »."
 ✅; "Counting in twenties is old." ✅ (two sources below); "Where the twenties came from is less clear." ✅ (matches the
 hedge that follows). No absolute claims about usage.
+
+Revision 2b English: "One popular theory points to the Gauls: Celtic languages count in twenties. Nobody has proved
+it." ✅ (the same claim and hedge as the fact row below: a theory, not proven). t11 and t18 were cut.
 
 ## Facts (two sources each)
 | Claim | Sources | Verdict |
@@ -102,7 +136,7 @@ generated illustrations (Higgsfield) are generic scenes only, with no real perso
 
 ## Status
 - Author's pass and the second, independent cold pass: done for revision 1 and repeated on every line of revision 2.
-- Editor pass: done by the authoring session as a second pass with the checklist (no fresh subagent was available).
-  A fresh-context editor read is recommended before the 282 credits are spent.
+- Editor pass: done by the authoring session for revision 2, then an independent cold read (revision 2b, above).
+  The fresh-context read the earlier status asked for is done; next come the 289 credits for the 3 new takes.
 - **Still required before posting:** the two live language reviewers (`checks/cli.py check … --mode live`, needs
   `ANTHROPIC_API_KEY`), the 4 new takes, the render, and the owner's review.

@@ -78,7 +78,8 @@ export function reverseAdmitContext(
     now,
     admitUncertainAudioClips: false,
     // Everything longer than the reverse maximum falls "between bands": reverse videos are played whole.
-    durations: { shortMaxSeconds: cfg.maxDurationSeconds, clipSourceMinSeconds: Number.MAX_SAFE_INTEGER, clipSourceMaxSeconds: 0 },
+    // (AdmitContext types the bands as CONFIG's literals; `admit` only compares them as numbers.)
+    durations: { shortMaxSeconds: cfg.maxDurationSeconds, clipSourceMinSeconds: Number.MAX_SAFE_INTEGER, clipSourceMaxSeconds: 0 } as unknown as AdmitContext["durations"],
     descriptionMaxChars: CONFIG.ingest.descriptionMaxChars,
   };
 }
@@ -201,7 +202,12 @@ export function reverseParams(
     metadataDays,
     seed: req.seed,
     limit: slots * Math.max(1, cfg.feed.overFetch),
-    ...availability,
+    // Only the availability fields (the caller may pass its whole pool parameters).
+    country: availability.country,
+    unplayableMinInstalls: availability.unplayableMinInstalls,
+    unplayableDays: availability.unplayableDays,
+    unplayableGlobalCodes: [...availability.unplayableGlobalCodes],
+    unplayableCountryCodes: [...availability.unplayableCountryCodes],
   };
 }
 

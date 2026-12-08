@@ -1,6 +1,6 @@
 # Rhymes & tales · Pilot 1: *Le Corbeau et le Renard* (La Fontaine, 1668)
 
-**Output:** `10-rhyme-corbeau.mp4` (≈ 80 s, 1080×1920), posted to TikTok / Reels and, as a YouTube upload, written
+**Output:** `10-rhyme-corbeau.mp4` (≈ 75–80 s after the independent editor pass, 1080×1920), posted to TikTok / Reels and, as a YouTube upload, written
 into the app as an official Okiri item (Okiri Stories) through `publish/official.mjs`.
 **Format:** rhyme (skill `social-rhyme`): hook (English narration) → the fable performed whole in French with a literal
 English gloss under every line → what it really means → where it comes from → end card. Paper cut-out illustrations.
@@ -45,10 +45,11 @@ Every line is the source text; the English is ours and goes through the two lang
 | 18 | Jura, mais un peu tard, qu'on ne l'y prendrait plus. | Swore, but a little late, that he'd never be caught that way again. | ✅ « on ne l'y prendrait plus » = he would not be caught (at it) again. |
 
 **Our own French on screen:** card « vivre **aux dépens** de quelqu'un » ✅ (standard idiom; « quelqu'un » placeholder) and
-note « tout flatteur » ✅ (from line 14); chalk « ramage = birdsong », « plumage = feathers » ✅; number sub « Fables,
+note « tout flatteur » ✅ (from line 14); number sub « Fables,
 livre I » ✅ (the collection and the book; lower-case « livre » as a common noun); in-app title « Le Corbeau et le
 Renard, de La Fontaine » ✅ (the work's title + « de » for the author, standard).
-**Narration (English with French in « »):** « Ramage » is birdsong; « plumage », feathers ✅.
+**Narration (English with French in « »):** none since the independent editor pass (the « Ramage » / « plumage » line
+and its two chalk scribbles were cut; « ramage » is still glossed "song" under line 7).
 
 ## Facts (two independent sources each)
 | Claim (as said) | Sources | Verdict |
@@ -61,31 +62,50 @@ Renard, de La Fontaine » ✅ (the work's title + « de » for the author, stand
 
 All pages above were fetched and read in this session (8 December 2026).
 
-## Editor pass (before any credit)
-Done by the authoring session as a second pass with the checklist (`social-engine` → "Editor pass"); a fresh-context
-cold read is recommended before generating. Draft → final: 81 → 58 words of our own (−28 %); the performed text is
+## Editor pass 1 (authoring session, before any credit)
+Done by the authoring session as a second pass with the checklist (`social-engine` → "Editor pass"). The fresh-context
+cold read it recommended is done: see "Independent editor pass" below. Draft → final: 81 → 58 words of our own (−28 %); the performed text is
 never cut. Cut: "A crow, a fox, and a cheese." (the pictures say it); "The fox's trick is a rhyme: …" (cute framing,
 replaced by what the two words mean); "as the second fable of his first book" (kept on screen only); "Roman poet" →
-"Latin poet". No banned pattern, no dialogue run, the point at 0.35 s, the fable from ≈ 4 s.
+"Latin poet". No banned pattern, no dialogue run, the point at 0.35 s, the fable from ≈ 6 s (≈ 4 s after the independent pass).
+
+## Independent editor pass (cold read, 8 December 2026)
+A fresh-context editor read the script before this file, as a viewer scrolling TikTok, then applied the
+`social-engine` checklist. **Our words: 58 → 38 (−34 %); the performed text is untouched (all 18 lines, verbatim).
+The estimate goes from ≈ 87 s to ≈ 80 s (planning rates, end card included), and the fable now starts at ≈ 4 s
+instead of ≈ 6 s.** The hook is still at 0.35 s.
+
+| Line | Why | Now |
+|---|---|---|
+| t01 "Here it is, line by line." | A signpost that held the fable back by 2 s; the captions and glosses show it is line by line. | Cut. |
+| t08 "« Ramage » is birdsong; « plumage », feathers." | It repeats the gloss viewers read under line 7 forty seconds earlier, and « ramage » is a rare literary word (not something to use this week). | Cut, with its two chalk scribbles. |
+| t09 "Follow for more rhymes and tales." | A generic CTA. This same video is also the in-app item (Okiri Stories), where "follow" means nothing. | Cut. |
+| t09 "…and it's among the fables credited to Aesop." | Wordy. | "…and it's credited to Aesop." (same hedge, same two sources) |
+
+**Kept:** the hook "Generations of French kids learned this fable by heart." (plain, sourced, and it says why this
+one); the one meaning line "When someone flatters you, ask what they want." (the format asks for one; it is concrete,
+not a moral lecture); "La Fontaine published it in 1668." with the chalk year. No French changed: the card
+(*vivre aux dépens de quelqu'un*, *tout flatteur*) and the in-app title are untouched. The pacing gate passes.
 
 ## Sensitivity
 No violent or offensive content or origin (a fox tricks a crow out of a cheese). `sensitivity.origin_flag` false.
 
 ## Voice and visual plan (no credits spent)
-- **Voice:** 9 takes, 1,025 characters ≈ **1,025 ElevenLabs credits** (`series_spec.py voice-plan`), one generation
-  each (`generations_count: 1`): narrator Georges for the hook, meaning and origin (339 chars) and the recited lines
-  (≈ 390 chars); Victor for the fox's lines (≈ 300 chars). Direct the performance with the text alone (punctuation,
+- **Voice:** 9 takes, **901 characters ≈ 901 ElevenLabs credits** after the editor pass (was 1,025;
+  `series_spec.py voice-plan`), one generation each (`generations_count: 1`): narrator Georges for the hook, meaning
+  and origin (215 chars) and the recited lines (≈ 390 chars); Victor for the fox's lines (≈ 290 chars). No take has
+  been recorded yet (the `rhyme-preview` workdir holds timing placeholders only), so nothing is reused or lost. Direct the performance with the text alone (punctuation,
   line breaks) and at most one tag such as `[storytelling]`; no tag inside a verse line, since the verbatim check
   strips tags but the voice reads them as direction. If a take comes out under the pacing floor, raise
   `voice_tempo` (≤ 1.15) rather than regenerating.
 - **Pictures:** 15 generated paper cut-out scenes, prompts in `script.json` → `visuals` ≈ **11 Higgsfield credits**
   (0.75 each at 9:16, quoted in this session). Optional: one public-domain period illustration (Grandville 1838 or
   Doré 1868) from Wikimedia Commons to replace `g_book` (`wanted_archival`; not searched: Commons rate-limits this egress).
-- **Estimated length:** ≈ 82 s (spec built from planning-rate placeholders: narrator 175 wpm, verse 155 wpm).
-  Over 60 s, so the YouTube Short (the in-app item) is refused by today's `youtube_shorts.max_duration_s` (60): see
-  the open question in `social-rhyme`.
+- **Estimated length:** ≈ 75–80 s (was ≈ 82 s from the planning-rate placeholder spec; ≈ 80 s by the pacing gate's
+  estimate with the end card). The YouTube Short (the in-app item) is now allowed: the publisher caps a rhyme's Short
+  at 90 s (`publish.platforms.youtube_shorts.max_duration_s_by_type.rhyme`; other types keep 60 s).
 
 ## Status
-- Rights, verbatim text, facts, language (author's pass and a second cold pass), editor pass: done.
+- Rights, verbatim text, facts, language (author's pass and a second cold pass), both editor passes (author's and independent): done.
 - **Still required:** the two live language reviewers, the owner's review, voices, pictures, the render, then
   `checks/cli.py check … --video … --workdir …`.

@@ -1487,3 +1487,18 @@ as thoroughly as possible and launch-ready, not a separate long project:
   region-blocked or reported unplayable, in the target language or a reverse video); rejected
   channels get no page; pending channels show only checked videos. Web pages from search link out
   to their site; no catalogue.
+
+**Reverse videos: how they work (owner agreed, 8 December, evening).** Wave 5 first package.
+- **Source:** familiar content from the learner's *native* region (trending charts and searches in
+  that language: viral moments, famous scenes, trailers, sports moments, well-known creators), with
+  native captions. No songs (lyric translation rights).
+- **Subtitles, once per video, shared:** native captions (1 Supadata credit) → translated line by
+  line, timings kept, in two versions: **simple** (A1–A2: short sentences, frequent words, cognates
+  where natural) and **natural** (B1+). A checker confirms each line is faithful and correct;
+  labelled "AI subtitles"; stored in `video_captions`. Every word tappable; a small "EN → FR" badge;
+  no native subtitle line.
+- **Share of video cards** (then adjusted per learner by skips and likes, within bounds): first
+  session ~35%, A1 ~25%, A2 ~15%, B1 ~5–10%, B2+ only if liked. A reverse video can be followed by
+  a target-audio clip on the same topic (the bridge).
+- **Feed:** a `reverse` pool source per native language with its own quota, using the existing
+  "native audio, target subtitles" fields. Cost about 1 credit plus 1–3 cents of LLM per video, once.

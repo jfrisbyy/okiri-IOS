@@ -1284,3 +1284,28 @@ Russian, Arabic and Greek join the launch list. This completes the launch list.
   - the feed stays one language at a time;
   - the last-used language opens on launch;
   - the account syncs every language's state.
+
+**Round 1 language decisions, taken under the owner's delegated discretion (8 December, to verify).**
+- **Spelling and variety:**
+  - Jamaican Patwa: everyday spelling, with JLU as the pronunciation layer;
+  - Nigerian Pidgin: BBC Pidgin spelling;
+  - Cape Verdean: ALUPEC, Santiago variety;
+  - Twi: Asante spellings;
+  - Somali: dh/r both accepted;
+  - Catalan: Central, with Valencian as a selectable variety;
+  - Taglish and Bislish: taught as real registers. The English words natives use are accepted
+    and never required.
+- **Display names:** "Tagalog (Filipino)", "Jamaican Patwa (Patois)", "Cebuano (Bisaya)",
+  "Catalan" (Valencian as a named variety).
+- **Quality tiers:** Somali, Twi and Cape Verdean on the tier-3 review queue, with no beta label.
+- **Recognition-only exemptions:** granted for the listed grammar concepts, as for Lingala.
+- **Speech:**
+  - one shared turn-based call loop for languages ElevenLabs Agents rejects (jam, pcm, kea, tw,
+    ht, ln);
+  - Okiri's own pronunciation scorer on Omnilingual (Apache-2.0);
+  - live-recogniser entries set from the bake-off results.
+- **Heritage learners** (jam, tl, so, tw, kea): a short heritage level check instead of starting
+  at A1.
+- **Build order:** tl before ceb; jam with pcm (a shared harness and spelling normaliser).
+- **Not adopted:** the briefs' recommendation of paid native reviewers per language conflicts
+  with the owner's "no native/volunteer reviewers" decision. It is left for the owner.

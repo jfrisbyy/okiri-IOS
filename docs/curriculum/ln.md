@@ -1049,15 +1049,17 @@ teaching card)
 
 ## Implementation list
 
-The `ln` concept list, in the `c(id, name, category, level, prerequisites, description)` form
-of `ConceptTaxonomy.swift`, ready to paste.
+The `ln` concept list, one block per level in the `can-do.md` §4 format
+(`id | name | category | level | prerequisites | can-do ids | description`). Each row maps
+one-to-one onto `Concept(id:name:category:cefrLevel:prerequisites:description:)`; the can-do
+ids are the extra field the per-language bundle needs.
 
 **Where it goes.** All 207 concepts are new. Lingala has no taxonomy in the tree, so
 there are no level changes, renames or removals to apply. The lines belong in Lingala's
 concept bundle, loaded by language code (`language-expansion.md` §4.4), **not** in the French
 `ConceptTaxonomy.swift` array. Until a bundle format exists, a `LingalaConceptTaxonomy` enum
-mirroring `ConceptTaxonomy.all`, with the same local `c(...)` helper, takes them unchanged.
-Descriptions drop the Markdown italics used in the tables.
+mirroring `ConceptTaxonomy.all` can take the rows unchanged through the same local `c(...)`
+helper. Descriptions drop the Markdown italics used in the tables.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
@@ -1071,452 +1073,239 @@ Descriptions drop the Markdown italics used in the tables.
 
 ### A1 (43 concepts)
 
-```swift
-            // MARK: ln A1: Breakthrough (docs/curriculum/ln.md)
-            c("noun-classes-and-plurals", "Noun classes & plurals", .grammar, .A1, [],
-              "Nouns belong to classes marked by a prefix, and each class pairs a singular prefix with a plural one (mo-/ba-, mo-/mi-, li-/ma-, lo-/ma-, e-/bi- and others). The plural prefixes are ba-, mi-, ma- and bi-. Class 9/10 nouns have no singular/plural distinction."),
-            c("subject-markers", "Subject prefixes", .grammar, .A1, [],
-              "The subject prefix on every verb, by person and number. In the third person, animate and inanimate subjects take different prefixes. A pronoun subject is normally just the prefix."),
-            c("independent-pronouns", "Independent pronouns", .grammar, .A1, ["subject-markers"],
-              "The free pronouns, used for emphasis, after na and as objects. The third person splits animate and inanimate. There is no polite \"you\": the plural is only rarely used to address one person. Short forms of \"I\" and \"it\" are frequent in fast speech."),
-            c("infinitive-ko", "Infinitive (ko-)", .grammar, .A1, [],
-              "The infinitive (ko- + root + final vowel): the dictionary form, and the form after \"want to\", \"go to\" and the auxiliaries."),
-            c("copula-to-be", "\"To be\"", .grammar, .A1, ["subject-markers"],
-              "One verb \"to be\" for identity, description and location. It can be left out only in the present. In everyday speech it is usually contracted (the short -za forms)."),
-            c("having-and-there-is", "Having & \"there is\"", .grammar, .A1, ["copula-to-be", "preposition-na"],
-              "\"Have\" is \"be with\": there is no verb for owning. What exists is stated with no dummy subject."),
-            c("present-perfect-i", "The -í form (state now, result now)", .grammar, .A1, ["subject-markers"],
-              "The high-tone -í form. On a verb of state it gives the present state (\"I know\", \"I am afraid\"); on an action verb, a past action whose result holds now, with the present result in the foreground. Taught as the central everyday form."),
-            c("progressive-be-ko", "Progressive (\"be\" + infinitive, -zo-)", .grammar, .A1, ["copula-to-be", "infinitive-ko"],
-              "\"Is doing\": \"be\" + infinitive, and its contracted -zo- form, which dominates in spontaneous speech."),
-            c("future-ko", "Future (-ko-)", .grammar, .A1, ["subject-markers"],
-              "The future with -ko- before the root: the only tense marker before the root in Kinshasa Lingala. (The formal register also uses it for the present; that is B1 recognition.)"),
-            c("negation-te", "Negation (té)", .grammar, .A1, ["present-perfect-i"],
-              "Negating with the particle té after the verb and its object. The tense form stays the same in the negative."),
-            c("questions-lingala", "Questions", .grammar, .A1, ["subject-markers"],
-              "Yes/no questions by intonation alone. Question words for who, what, where, when, how, how many and why, at the start of the sentence or in place. \"When\" and \"how\" are built on nouns meaning \"moment\" and \"manner\"; \"how\" also has a one-word form."),
-            c("connective-ya", "Connective ya (\"of\")", .grammar, .A1, ["noun-classes-and-plurals"],
-              "\"Of\" phrases with the owned thing first: noun + ya + noun. In Kinshasa Lingala ya does not change for noun class. The same pattern builds descriptions (a colour, the sex of an animal)."),
-            c("possessive-na-pronoun", "Possessives with pronouns", .grammar, .A1, ["connective-ya", "independent-pronouns"],
-              "\"My\", \"your\", \"our\": noun + na + independent pronoun, the default. ya + pronoun is used for a stand-alone \"mine\" or \"ours\", and before the noun for contrast."),
-            c("demonstratives-lingala", "This & that", .grammar, .A1, ["noun-classes-and-plurals"],
-              "A two-way contrast. The demonstrative follows the noun; placed before it, it marks contrast (\"this one, not that one\"). The same stems serve as pronouns, with a plural prefix."),
-            c("adjectives-after-noun", "Adjectives", .grammar, .A1, ["noun-classes-and-plurals"],
-              "Adjectives follow the noun. Some change for plural; none changes for noun class in Kinshasa Lingala. Many qualities are said with verbs or ya phrases instead."),
-            c("preposition-na", "The preposition na", .grammar, .A1, [],
-              "The all-purpose na: \"with\", \"and\" between nouns (never between clauses), \"at/in/to/from\" and \"by\" (the agent). It is optional after verbs of motion. There is no separate \"into\" or \"out of\": the verb carries the direction."),
-            c("no-articles-specific-reference", "No articles", .grammar, .A1, ["noun-classes-and-plurals"],
-              "There are no articles. \"One\" and \"other\" after a noun mark \"a certain\"; context supplies definiteness."),
-            c("imperative-lingala", "Imperative", .grammar, .A1, ["subject-markers"],
-              "Telling someone to do something: the bare imperative, the plural form, and softening it."),
-            c("everyday-vocab", "Everyday vocabulary", .vocabulary, .A1, [],
-              "Core words for daily life, people and things."),
-            c("numbers-time", "Numbers & time", .vocabulary, .A1, [],
-              "Lingala numbers, which follow the noun, and the French numbers Kinshasa speakers use for prices, times, dates and phone numbers."),
-            c("family-vocab", "Family", .vocabulary, .A1, [],
-              "Family and extended-kin terms, including those also used as respectful titles."),
-            c("food-drink-vocab", "Food & drink", .vocabulary, .A1, [],
-              "Everyday Congolese foods, drinks and meals."),
-            c("home-vocab", "The home", .vocabulary, .A1, [],
-              "The house, the compound and everyday objects."),
-            c("body-vocab", "The body", .vocabulary, .A1, [],
-              "Body parts. One word covers \"hand\" and \"arm\", one \"finger\" and \"toe\" (disambiguated with ya when needed), and one \"body hair\" and \"feather\"."),
-            c("colors-vocab", "Colours", .vocabulary, .A1, ["connective-ya"],
-              "A few basic colour terms. Most other colours are named with a ya phrase (\"the colour of …\") or a French loan."),
-            c("market-money-vocab", "Market & money", .vocabulary, .A1, ["numbers-time"],
-              "Market goods, prices, money and quantities."),
-            c("places-transport-vocab", "Places & transport", .vocabulary, .A1, [],
-              "Places in town, getting about by taxi, bus and motorbike, and directions."),
-            c("days-and-time-words", "Days & time words", .vocabulary, .A1, ["numbers-time"],
-              "Days, parts of the day and time words. One word serves for both \"yesterday\" and \"tomorrow\", and the verb's tense tells which."),
-            c("common-verbs", "Common verbs", .vocabulary, .A1, ["infinitive-ko"],
-              "The most frequent verbs, learnt in the infinitive. Some cover two English or French meanings (one verb for \"hear\" and \"smell\")."),
-            c("quality-words", "Describing words", .vocabulary, .A1, ["adjectives-after-noun"],
-              "The small set of true adjectives, and the frequent words used to describe people and things."),
-            c("two-level-tones", "High & low tone", .pronunciation, .A1, [],
-              "Lingala has a high and a low tone, used for both word meaning and grammar. Falling and rising tones are combinations of the two and never contrast with them. Everyday writing does not mark tone, so it is learnt by ear."),
-            c("lexical-tone-pairs", "Words that differ by tone", .pronunciation, .A1, ["two-level-tones"],
-              "Hearing and saying words that differ only in tone, starting from the attested pairs."),
-            c("vowels-and-open-syllables", "Vowels & open syllables", .pronunciation, .A1, [],
-              "Five pure vowels in Kinshasa Lingala, with no nasal vowels, no schwa and no long vowels. Syllables are consonant + vowel units, with no final consonants and no clusters."),
-            c("prenasalised-consonants", "mb, nd, ng, nz", .pronunciation, .A1, ["vowels-and-open-syllables"],
-              "The prenasalised mb, nd, ng and (less often) nz, each one sound at the start of a syllable."),
-            c("question-intonation", "Question intonation", .pronunciation, .A1, ["questions-lingala", "two-level-tones"],
-              "The melody that turns a statement into a yes/no question, since there is no question particle."),
-            c("introducing-yourself", "Introducing yourself", .phrasing, .A1, ["subject-markers", "copula-to-be", "possessive-na-pronoun", "greetings-politeness"],
-              "Name, origin, where you live, family and the languages you speak."),
-            c("likes-wants-needs", "Likes, wants & needs", .phrasing, .A1, ["infinitive-ko", "present-perfect-i"],
-              "Saying what you like, want and need. One frequent verb covers \"like\" and \"want\" (and \"love\"); \"want to\" takes the infinitive."),
-            c("everyday-transactions", "Everyday transactions", .phrasing, .A1, ["market-money-vocab", "questions-lingala"],
-              "Buying at the market or a shop, paying, and taking a taxi."),
-            c("simple-online-posts", "Simple posts & forms", .phrasing, .A1, ["introducing-yourself"],
-              "A short post, greeting or reaction in a group chat, and a simple form."),
-            c("relaying-simple-information", "Passing on simple information", .phrasing, .A1, ["numbers-time"],
-              "Passing on a price, time, name or place from a sign or another person."),
-            c("greetings-politeness", "Greetings & politeness", .register, .A1, [],
-              "Greetings, asking after someone's health and family, thanks and leave-taking."),
-            c("respectful-address", "Respectful address", .register, .A1, ["greetings-politeness", "family-vocab"],
-              "With no polite pronoun, respect comes from kinship titles and terms for elders and strangers, and from how one greets and asks."),
-            c("french-in-lingala-awareness", "French inside Lingala", .register, .A1, [],
-              "Recognising that French words, numbers and phrases inside Lingala speech are normal in Kinshasa, and that their share varies with the speaker and setting."),
+```concepts
+noun-classes-and-plurals | Noun classes & plurals | grammar | A1 | - | cando.a1.grammar | Nouns belong to classes marked by a prefix, and each class pairs a singular prefix with a plural one (mo-/ba-, mo-/mi-, li-/ma-, lo-/ma-, e-/bi- and others). The plural prefixes are ba-, mi-, ma- and bi-. Class 9/10 nouns have no singular/plural distinction.
+subject-markers | Subject prefixes | grammar | A1 | - | cando.a1.grammar | The subject prefix on every verb, by person and number. In the third person, animate and inanimate subjects take different prefixes. A pronoun subject is normally just the prefix.
+independent-pronouns | Independent pronouns | grammar | A1 | subject-markers | cando.a1.grammar, cando.a1.speaking | The free pronouns, used for emphasis, after na and as objects. The third person splits animate and inanimate. There is no polite "you": the plural is only rarely used to address one person. Short forms of "I" and "it" are frequent in fast speech.
+infinitive-ko | Infinitive (ko-) | grammar | A1 | - | cando.a1.grammar | The infinitive (ko- + root + final vowel): the dictionary form, and the form after "want to", "go to" and the auxiliaries.
+copula-to-be | "To be" | grammar | A1 | subject-markers | cando.a1.grammar | One verb "to be" for identity, description and location. It can be left out only in the present. In everyday speech it is usually contracted (the short -za forms).
+having-and-there-is | Having & "there is" | grammar | A1 | copula-to-be, preposition-na | cando.a1.grammar | "Have" is "be with": there is no verb for owning. What exists is stated with no dummy subject.
+present-perfect-i | The -í form (state now, result now) | grammar | A1 | subject-markers | cando.a1.grammar | The high-tone -í form. On a verb of state it gives the present state ("I know", "I am afraid"); on an action verb, a past action whose result holds now, with the present result in the foreground. Taught as the central everyday form.
+progressive-be-ko | Progressive ("be" + infinitive, -zo-) | grammar | A1 | copula-to-be, infinitive-ko | cando.a1.grammar | "Is doing": "be" + infinitive, and its contracted -zo- form, which dominates in spontaneous speech.
+future-ko | Future (-ko-) | grammar | A1 | subject-markers | cando.a1.grammar | The future with -ko- before the root: the only tense marker before the root in Kinshasa Lingala. (The formal register also uses it for the present; that is B1 recognition.)
+negation-te | Negation (té) | grammar | A1 | present-perfect-i | cando.a1.grammar | Negating with the particle té after the verb and its object. The tense form stays the same in the negative.
+questions-lingala | Questions | grammar | A1 | subject-markers | cando.a1.grammar | Yes/no questions by intonation alone. Question words for who, what, where, when, how, how many and why, at the start of the sentence or in place. "When" and "how" are built on nouns meaning "moment" and "manner"; "how" also has a one-word form.
+connective-ya | Connective ya ("of") | grammar | A1 | noun-classes-and-plurals | cando.a1.grammar | "Of" phrases with the owned thing first: noun + ya + noun. In Kinshasa Lingala ya does not change for noun class. The same pattern builds descriptions (a colour, the sex of an animal).
+possessive-na-pronoun | Possessives with pronouns | grammar | A1 | connective-ya, independent-pronouns | cando.a1.grammar | "My", "your", "our": noun + na + independent pronoun, the default. ya + pronoun is used for a stand-alone "mine" or "ours", and before the noun for contrast.
+demonstratives-lingala | This & that | grammar | A1 | noun-classes-and-plurals | cando.a1.grammar | A two-way contrast. The demonstrative follows the noun; placed before it, it marks contrast ("this one, not that one"). The same stems serve as pronouns, with a plural prefix.
+adjectives-after-noun | Adjectives | grammar | A1 | noun-classes-and-plurals | cando.a1.grammar | Adjectives follow the noun. Some change for plural; none changes for noun class in Kinshasa Lingala. Many qualities are said with verbs or ya phrases instead.
+preposition-na | The preposition na | grammar | A1 | - | cando.a1.grammar | The all-purpose na: "with", "and" between nouns (never between clauses), "at/in/to/from" and "by" (the agent). It is optional after verbs of motion. There is no separate "into" or "out of": the verb carries the direction.
+no-articles-specific-reference | No articles | grammar | A1 | noun-classes-and-plurals | cando.a1.grammar | There are no articles. "One" and "other" after a noun mark "a certain"; context supplies definiteness.
+imperative-lingala | Imperative | grammar | A1 | subject-markers | cando.a1.grammar | Telling someone to do something: the bare imperative, the plural form, and softening it.
+everyday-vocab | Everyday vocabulary | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Core words for daily life, people and things.
+numbers-time | Numbers & time | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening, cando.a1.mediation | Lingala numbers, which follow the noun, and the French numbers Kinshasa speakers use for prices, times, dates and phone numbers.
+family-vocab | Family | vocabulary | A1 | - | cando.a1.speaking, cando.a1.vocabulary | Family and extended-kin terms, including those also used as respectful titles.
+food-drink-vocab | Food & drink | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Everyday Congolese foods, drinks and meals.
+home-vocab | The home | vocabulary | A1 | - | cando.a1.vocabulary | The house, the compound and everyday objects.
+body-vocab | The body | vocabulary | A1 | - | cando.a1.vocabulary | Body parts. One word covers "hand" and "arm", one "finger" and "toe" (disambiguated with ya when needed), and one "body hair" and "feather".
+colors-vocab | Colours | vocabulary | A1 | connective-ya | cando.a1.vocabulary | A few basic colour terms. Most other colours are named with a ya phrase ("the colour of …") or a French loan.
+market-money-vocab | Market & money | vocabulary | A1 | numbers-time | cando.a1.vocabulary | Market goods, prices, money and quantities.
+places-transport-vocab | Places & transport | vocabulary | A1 | - | cando.a1.vocabulary | Places in town, getting about by taxi, bus and motorbike, and directions.
+days-and-time-words | Days & time words | vocabulary | A1 | numbers-time | cando.a1.vocabulary | Days, parts of the day and time words. One word serves for both "yesterday" and "tomorrow", and the verb's tense tells which.
+common-verbs | Common verbs | vocabulary | A1 | infinitive-ko | cando.a1.vocabulary | The most frequent verbs, learnt in the infinitive. Some cover two English or French meanings (one verb for "hear" and "smell").
+quality-words | Describing words | vocabulary | A1 | adjectives-after-noun | cando.a1.vocabulary | The small set of true adjectives, and the frequent words used to describe people and things.
+two-level-tones | High & low tone | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | Lingala has a high and a low tone, used for both word meaning and grammar. Falling and rising tones are combinations of the two and never contrast with them. Everyday writing does not mark tone, so it is learnt by ear.
+lexical-tone-pairs | Words that differ by tone | pronunciation | A1 | two-level-tones | cando.a1.phonology | Hearing and saying words that differ only in tone, starting from the attested pairs.
+vowels-and-open-syllables | Vowels & open syllables | pronunciation | A1 | - | cando.a1.phonology | Five pure vowels in Kinshasa Lingala, with no nasal vowels, no schwa and no long vowels. Syllables are consonant + vowel units, with no final consonants and no clusters.
+prenasalised-consonants | mb, nd, ng, nz | pronunciation | A1 | vowels-and-open-syllables | cando.a1.phonology | The prenasalised mb, nd, ng and (less often) nz, each one sound at the start of a syllable.
+question-intonation | Question intonation | pronunciation | A1 | questions-lingala, two-level-tones | cando.a1.phonology, cando.a1.interaction | The melody that turns a statement into a yes/no question, since there is no question particle.
+introducing-yourself | Introducing yourself | phrasing | A1 | subject-markers, copula-to-be, possessive-na-pronoun, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, origin, where you live, family and the languages you speak.
+likes-wants-needs | Likes, wants & needs | phrasing | A1 | infinitive-ko, present-perfect-i | cando.a1.speaking, cando.a1.interaction | Saying what you like, want and need. One frequent verb covers "like" and "want" (and "love"); "want to" takes the infinitive.
+everyday-transactions | Everyday transactions | phrasing | A1 | market-money-vocab, questions-lingala | cando.a1.interaction, cando.a1.listening | Buying at the market or a shop, paying, and taking a taxi.
+simple-online-posts | Simple posts & forms | phrasing | A1 | introducing-yourself | cando.a1.online, cando.a1.writing | A short post, greeting or reaction in a group chat, and a simple form.
+relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time | cando.a1.mediation, cando.a1.reading | Passing on a price, time, name or place from a sign or another person.
+greetings-politeness | Greetings & politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening | Greetings, asking after someone's health and family, thanks and leave-taking.
+respectful-address | Respectful address | register | A1 | greetings-politeness, family-vocab | cando.a1.interaction | With no polite pronoun, respect comes from kinship titles and terms for elders and strangers, and from how one greets and asks.
+french-in-lingala-awareness | French inside Lingala | register | A1 | - | cando.a1.listening, cando.a1.interaction | Recognising that French words, numbers and phrases inside Lingala speech are normal in Kinshasa, and that their share varies with the speaker and setting.
 ```
 
 ### A2 (41 concepts)
 
-```swift
-            // MARK: ln A2: Waystage (docs/curriculum/ln.md)
-            c("past-aki", "Past (-ákí)", .grammar, .A2, ["present-perfect-i"],
-              "The past form -ákí for completed events, as against -í, which puts the present result in the foreground. Extensions sit between the root and the past marker. Finer past distinctions are left to B2."),
-            c("habitual-aka", "Habitual (-aka)", .grammar, .A2, ["present-perfect-i", "progressive-be-ko"],
-              "The habitual -aka: repeated, discontinuous habits and states (as against the continuous state of -í), and how things are usually called or done. A habit limited in time can take the progressive."),
-            c("past-progressive", "Past progressive", .grammar, .A2, ["past-aki", "progressive-be-ko"],
-              "\"Was doing\": \"be\" in the past + infinitive."),
-            c("subjunctive-hortative", "Subjunctive", .grammar, .A2, ["imperative-lingala", "two-level-tones"],
-              "The form for \"let's\", \"so that\", wishes, soft commands and \"want someone to\". It differs from other forms by a high tone on the subject prefix, so it is taught with audio. After \"want\" with the same subject, the infinitive or the subjunctive."),
-            c("prohibitive", "\"Don't …\"", .grammar, .A2, ["imperative-lingala", "negation-te"],
-              "Prohibitions: the infinitive followed by té."),
-            c("objects-after-the-verb", "Objects after the verb", .grammar, .A2, ["independent-pronouns"],
-              "Objects as nouns or independent pronouns after the verb (Kinshasa Lingala has no object prefixes), and both orders of recipient and thing after \"give\"."),
-            c("supplementary-ba-plural", "Supplementary ba- (definite plural)", .grammar, .A2, ["noun-classes-and-plurals", "no-articles-specific-reference"],
-              "Adding ba- to a singular or plural noun for a specific or definite plural, never for \"any\". Not added to nouns whose own prefix is already ba-. Very frequent with French loans."),
-            c("associative-plural-ba", "ba- + name (\"X and co.\")", .grammar, .A2, ["supplementary-ba-plural"],
-              "ba- before a person's name for \"that person and their group\"."),
-            c("relative-clauses-lingala", "Relative clauses", .grammar, .A2, ["demonstratives-lingala"],
-              "Relative clauses after the noun, introduced by a particle identical to \"this\" or by nothing, with a gap for subjects and objects and a resumptive pronoun with na for instruments."),
-            c("comparison-surpass", "Comparing with \"surpass\"", .grammar, .A2, ["adjectives-after-noun"],
-              "Comparing with the verb \"surpass\": as the main verb, or as an infinitive after the adjective (preferred when the phrases are long). The adjective itself does not change."),
-            c("ability-and-obligation", "Can & must", .grammar, .A2, ["infinitive-ko"],
-              "Two verbs for \"can\": ability from circumstances (also \"may, might\") versus knowing how. \"Must / have to\" with an impersonal \"it is necessary\" and the subjunctive, and the French faut heard in speech."),
-            c("reflexive-mi", "Reflexive (-mí-)", .grammar, .A2, ["subject-markers"],
-              "The reflexive prefix -mí- before the root (\"oneself\"), distinct from the intensifier \"himself\"."),
-            c("applicative-el", "Applicative (-el-)", .grammar, .A2, ["infinitive-ko", "objects-after-the-verb"],
-              "The -el- extension: doing something for or to someone, at or on a place, or for a purpose; rarely with an instrument."),
-            c("causative-is", "Causative (-is-)", .grammar, .A2, ["infinitive-ko"],
-              "The -is- extension: making or letting someone do something. Many frequent verbs are causatives whose meaning has drifted."),
-            c("reciprocal-an", "Reciprocal (-an-)", .grammar, .A2, ["infinitive-ko"],
-              "The -an- extension for \"each other\"."),
-            c("indefinites-and-negation", "Someone, nothing, not yet", .grammar, .A2, ["negation-te", "no-articles-specific-reference"],
-              "\"Someone\" and \"something\" are a generic noun + \"one\"; with té they mean \"nobody\" and \"nothing\". \"Not yet\" with nanu … té; \"never\" and \"no longer\"."),
-            c("ordinals-and-dates", "Ordinals & dates", .grammar, .A2, ["connective-ya", "numbers-time"],
-              "Ordinals as ya + cardinal, with \"first\" special; and dates."),
-            c("french-nouns-in-lingala", "French nouns in Lingala", .grammar, .A2, ["supplementary-ba-plural", "french-in-lingala-awareness"],
-              "French nouns inside Lingala: the ba- plural, Lingala modifiers after them, and their pronunciation."),
-            c("degree-words", "Very, too, a bit", .grammar, .A2, ["adjectives-after-noun"],
-              "Degree words follow the adjective, except mwâ (\"a bit\"), which comes before it. In speech mwâ also comes before nouns, meaning \"a little, a small\"."),
-            c("inclusory-conjunction", "\"Marie and I\" as \"we with Marie\"", .grammar, .A2, ["independent-pronouns", "preposition-na"],
-              "Joining a pronoun and a noun: a plural pronoun + na + the other person (\"we with Marie\" for \"Marie and I\"), alongside the plain pronoun-and-noun pattern."),
-            c("health-vocab", "Health", .vocabulary, .A2, ["body-vocab"],
-              "Illness, the doctor and the pharmacy."),
-            c("daily-routine-vocab", "Daily routine", .vocabulary, .A2, ["common-verbs"],
-              "The day's routine and household tasks."),
-            c("travel-directions-vocab", "Travel & directions", .vocabulary, .A2, ["places-transport-vocab"],
-              "Travel in and out of town, directions and landmarks."),
-            c("describing-people", "Describing people", .vocabulary, .A2, ["quality-words"],
-              "Appearance and character."),
-            c("feelings-vocab", "Feelings", .vocabulary, .A2, ["present-perfect-i"],
-              "Emotions and states, many of them verbs of state in the -í form."),
-            c("leisure-music-sport-vocab", "Music, sport & going out", .vocabulary, .A2, [],
-              "Music, dance, football and going out."),
-            c("jobs-vocab", "Jobs", .vocabulary, .A2, [],
-              "Jobs and workplaces, many of them French words."),
-            c("weather-nature-vocab", "Weather & nature", .vocabulary, .A2, [],
-              "Weather, the rainy and dry seasons, the river and animals. Rain \"falls\" or \"hits\"; the sex of an animal is given with a ya phrase."),
-            c("grammatical-tone", "Tone that carries grammar", .pronunciation, .A2, ["two-level-tones", "subjunctive-hortative"],
-              "Hearing and keeping apart forms that differ only by tone, starting with the subjunctive against the -í form."),
-            c("french-sounds-in-loanwords", "French sounds in loanwords", .pronunciation, .A2, ["vowels-and-open-syllables"],
-              "Sounds found only in loans and names (the trilled or French r, sh, zh), and the social meaning of a more French-like pronunciation."),
-            c("open-and-close-e-o", "Open & close e and o", .pronunciation, .A2, ["vowels-and-open-syllables"],
-              "Kinshasa Lingala has five vowels; north-western and formal Lingala, and dictionaries, add open ɛ and ɔ. Recognising both systems, and the Kinshasa tendency to raise close o towards u."),
-            c("everyday-connectors", "Everyday connectors", .phrasing, .A2, ["negation-te", "preposition-na"],
-              "\"And\", \"but\", \"because\", \"so\", \"then\" and \"when\". Clauses are joined by juxtaposition or pé, never by na. The French mais and donc are frequent in speech."),
-            c("invitations-and-arrangements", "Invitations & arrangements", .phrasing, .A2, ["subjunctive-hortative", "future-ko", "days-and-time-words"],
-              "Suggesting, accepting, declining, and fixing a time and place."),
-            c("bargaining", "Bargaining", .phrasing, .A2, ["everyday-transactions", "comparison-surpass"],
-              "Haggling at the market: offers, counter-offers, and closing the deal politely."),
-            c("mobile-money-and-online-transactions", "Mobile money & online orders", .phrasing, .A2, ["everyday-transactions"],
-              "Paying, transferring and ordering by phone or online."),
-            c("relaying-the-main-point", "Passing on the main point", .phrasing, .A2, ["relaying-simple-information", "everyday-connectors"],
-              "Passing on the main point of a short text or announcement, including one heard in French."),
-            c("group-task-language", "Working on a task together", .phrasing, .A2, ["invitations-and-arrangements"],
-              "Asking what others think, suggesting and agreeing in a shared task."),
-            c("polite-requests", "Polite requests", .register, .A2, ["subjunctive-hortative", "respectful-address"],
-              "Softening a request with the subjunctive, titles and courtesy phrases."),
-            c("informal-messages", "Text messages", .register, .A2, ["simple-online-posts"],
-              "Texting conventions: spelling variation, abbreviations, French mixed in."),
-            c("spoken-contractions", "Contractions of everyday speech", .register, .A2, ["copula-to-be", "progressive-be-ko", "independent-pronouns"],
-              "Recognising and using the contractions of everyday Kinshasa speech: the short copula, -zo-, the short pronouns, and the short forms of \"and, also\" and \"because\". In the WAXAL sample the short copula outnumbers the full one about three to one."),
-            c("vocatives-clicks-and-interjections", "Calling, clicks & interjections", .register, .A2, ["greetings-politeness"],
-              "Calling someone with the optional vocative particle after the name; the dental click (disapproval, \"no\") and the bilabial click (to get attention)."),
+```concepts
+past-aki | Past (-ákí) | grammar | A2 | present-perfect-i | cando.a2.grammar | The past form -ákí for completed events, as against -í, which puts the present result in the foreground. Extensions sit between the root and the past marker. Finer past distinctions are left to B2.
+habitual-aka | Habitual (-aka) | grammar | A2 | present-perfect-i, progressive-be-ko | cando.a2.grammar | The habitual -aka: repeated, discontinuous habits and states (as against the continuous state of -í), and how things are usually called or done. A habit limited in time can take the progressive.
+past-progressive | Past progressive | grammar | A2 | past-aki, progressive-be-ko | cando.a2.grammar | "Was doing": "be" in the past + infinitive.
+subjunctive-hortative | Subjunctive | grammar | A2 | imperative-lingala, two-level-tones | cando.a2.grammar | The form for "let's", "so that", wishes, soft commands and "want someone to". It differs from other forms by a high tone on the subject prefix, so it is taught with audio. After "want" with the same subject, the infinitive or the subjunctive.
+prohibitive | "Don't …" | grammar | A2 | imperative-lingala, negation-te | cando.a2.grammar | Prohibitions: the infinitive followed by té.
+objects-after-the-verb | Objects after the verb | grammar | A2 | independent-pronouns | cando.a2.grammar | Objects as nouns or independent pronouns after the verb (Kinshasa Lingala has no object prefixes), and both orders of recipient and thing after "give".
+supplementary-ba-plural | Supplementary ba- (definite plural) | grammar | A2 | noun-classes-and-plurals, no-articles-specific-reference | cando.a2.grammar | Adding ba- to a singular or plural noun for a specific or definite plural, never for "any". Not added to nouns whose own prefix is already ba-. Very frequent with French loans.
+associative-plural-ba | ba- + name ("X and co.") | grammar | A2 | supplementary-ba-plural | cando.a2.grammar | ba- before a person's name for "that person and their group".
+relative-clauses-lingala | Relative clauses | grammar | A2 | demonstratives-lingala | cando.a2.grammar | Relative clauses after the noun, introduced by a particle identical to "this" or by nothing, with a gap for subjects and objects and a resumptive pronoun with na for instruments.
+comparison-surpass | Comparing with "surpass" | grammar | A2 | adjectives-after-noun | cando.a2.grammar | Comparing with the verb "surpass": as the main verb, or as an infinitive after the adjective (preferred when the phrases are long). The adjective itself does not change.
+ability-and-obligation | Can & must | grammar | A2 | infinitive-ko | cando.a2.grammar | Two verbs for "can": ability from circumstances (also "may, might") versus knowing how. "Must / have to" with an impersonal "it is necessary" and the subjunctive, and the French faut heard in speech.
+reflexive-mi | Reflexive (-mí-) | grammar | A2 | subject-markers | cando.a2.grammar | The reflexive prefix -mí- before the root ("oneself"), distinct from the intensifier "himself".
+applicative-el | Applicative (-el-) | grammar | A2 | infinitive-ko, objects-after-the-verb | cando.a2.grammar | The -el- extension: doing something for or to someone, at or on a place, or for a purpose; rarely with an instrument.
+causative-is | Causative (-is-) | grammar | A2 | infinitive-ko | cando.a2.grammar | The -is- extension: making or letting someone do something. Many frequent verbs are causatives whose meaning has drifted.
+reciprocal-an | Reciprocal (-an-) | grammar | A2 | infinitive-ko | cando.a2.grammar | The -an- extension for "each other".
+indefinites-and-negation | Someone, nothing, not yet | grammar | A2 | negation-te, no-articles-specific-reference | cando.a2.grammar | "Someone" and "something" are a generic noun + "one"; with té they mean "nobody" and "nothing". "Not yet" with nanu … té; "never" and "no longer".
+ordinals-and-dates | Ordinals & dates | grammar | A2 | connective-ya, numbers-time | cando.a2.grammar, cando.a2.reading, cando.a2.writing | Ordinals as ya + cardinal, with "first" special; and dates.
+french-nouns-in-lingala | French nouns in Lingala | grammar | A2 | supplementary-ba-plural, french-in-lingala-awareness | cando.a2.grammar | French nouns inside Lingala: the ba- plural, Lingala modifiers after them, and their pronunciation.
+degree-words | Very, too, a bit | grammar | A2 | adjectives-after-noun | cando.a2.grammar, cando.a2.speaking | Degree words follow the adjective, except mwâ ("a bit"), which comes before it. In speech mwâ also comes before nouns, meaning "a little, a small".
+inclusory-conjunction | "Marie and I" as "we with Marie" | grammar | A2 | independent-pronouns, preposition-na | cando.a2.grammar | Joining a pronoun and a noun: a plural pronoun + na + the other person ("we with Marie" for "Marie and I"), alongside the plain pronoun-and-noun pattern.
+health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Illness, the doctor and the pharmacy.
+daily-routine-vocab | Daily routine | vocabulary | A2 | common-verbs | cando.a2.vocabulary, cando.a2.speaking | The day's routine and household tasks.
+travel-directions-vocab | Travel & directions | vocabulary | A2 | places-transport-vocab | cando.a2.vocabulary | Travel in and out of town, directions and landmarks.
+describing-people | Describing people | vocabulary | A2 | quality-words | cando.a2.vocabulary, cando.a2.speaking | Appearance and character.
+feelings-vocab | Feelings | vocabulary | A2 | present-perfect-i | cando.a2.vocabulary | Emotions and states, many of them verbs of state in the -í form.
+leisure-music-sport-vocab | Music, sport & going out | vocabulary | A2 | - | cando.a2.vocabulary | Music, dance, football and going out.
+jobs-vocab | Jobs | vocabulary | A2 | - | cando.a2.vocabulary | Jobs and workplaces, many of them French words.
+weather-nature-vocab | Weather & nature | vocabulary | A2 | - | cando.a2.vocabulary | Weather, the rainy and dry seasons, the river and animals. Rain "falls" or "hits"; the sex of an animal is given with a ya phrase.
+grammatical-tone | Tone that carries grammar | pronunciation | A2 | two-level-tones, subjunctive-hortative | cando.a2.phonology | Hearing and keeping apart forms that differ only by tone, starting with the subjunctive against the -í form.
+french-sounds-in-loanwords | French sounds in loanwords | pronunciation | A2 | vowels-and-open-syllables | cando.a2.phonology | Sounds found only in loans and names (the trilled or French r, sh, zh), and the social meaning of a more French-like pronunciation.
+open-and-close-e-o | Open & close e and o | pronunciation | A2 | vowels-and-open-syllables | cando.a2.phonology | Kinshasa Lingala has five vowels; north-western and formal Lingala, and dictionaries, add open ɛ and ɔ. Recognising both systems, and the Kinshasa tendency to raise close o towards u.
+everyday-connectors | Everyday connectors | phrasing | A2 | negation-te, preposition-na | cando.a2.writing, cando.a2.speaking | "And", "but", "because", "so", "then" and "when". Clauses are joined by juxtaposition or pé, never by na. The French mais and donc are frequent in speech.
+invitations-and-arrangements | Invitations & arrangements | phrasing | A2 | subjunctive-hortative, future-ko, days-and-time-words | cando.a2.interaction, cando.a2.online | Suggesting, accepting, declining, and fixing a time and place.
+bargaining | Bargaining | phrasing | A2 | everyday-transactions, comparison-surpass | cando.a2.interaction | Haggling at the market: offers, counter-offers, and closing the deal politely.
+mobile-money-and-online-transactions | Mobile money & online orders | phrasing | A2 | everyday-transactions | cando.a2.online | Paying, transferring and ordering by phone or online.
+relaying-the-main-point | Passing on the main point | phrasing | A2 | relaying-simple-information, everyday-connectors | cando.a2.mediation, cando.a2.reading | Passing on the main point of a short text or announcement, including one heard in French.
+group-task-language | Working on a task together | phrasing | A2 | invitations-and-arrangements | cando.a2.mediation, cando.a2.online | Asking what others think, suggesting and agreeing in a shared task.
+polite-requests | Polite requests | register | A2 | subjunctive-hortative, respectful-address | cando.a2.interaction | Softening a request with the subjunctive, titles and courtesy phrases.
+informal-messages | Text messages | register | A2 | simple-online-posts | cando.a2.writing, cando.a2.online | Texting conventions: spelling variation, abbreviations, French mixed in.
+spoken-contractions | Contractions of everyday speech | register | A2 | copula-to-be, progressive-be-ko, independent-pronouns | cando.a2.grammar, cando.a2.listening | Recognising and using the contractions of everyday Kinshasa speech: the short copula, -zo-, the short pronouns, and the short forms of "and, also" and "because". In the WAXAL sample the short copula outnumbers the full one about three to one.
+vocatives-clicks-and-interjections | Calling, clicks & interjections | register | A2 | greetings-politeness | cando.a2.interaction | Calling someone with the optional vocative particle after the name; the dental click (disapproval, "no") and the bilabial click (to get attention).
 ```
 
 ### B1 (35 concepts)
 
-```swift
-            // MARK: ln B1: Threshold (docs/curriculum/ln.md)
-            c("passive-am", "Passive (-am-)", .grammar, .B1, ["applicative-el", "preposition-na"],
-              "The passive extension -am-, with the agent introduced by na. Some passives are everyday words (\"be born\")."),
-            c("agentless-neuter", "Neuter -an- (no agent)", .grammar, .B1, ["passive-am", "reciprocal-an"],
-              "The neuter use of -an-: the subject is affected and no agent can be named (\"be known\", \"be visible\"). Same form as the reciprocal."),
-            c("impersonal-they", "Impersonal \"they\"", .grammar, .B1, ["passive-am"],
-              "The non-promotional passive: an active verb with the third-person plural \"they\" (people in general), the agent introduced by na."),
-            c("reversive-ol", "Reversive verbs (-ol-)", .grammar, .B1, ["causative-is"],
-              "Verbs that undo another verb's action (open from close, and similar pairs), learnt as lexical pairs rather than as a productive rule."),
-            c("combined-extensions", "Two extensions together", .grammar, .B1, ["applicative-el", "causative-is", "reflexive-mi", "passive-am"],
-              "Two extensions on one verb and their order; reflexive + causative for \"get oneself …-ed\"; the passive inside the progressive."),
-            c("focus-nde", "Focus with a highlighter (ndé)", .grammar, .B1, ["relative-clauses-lingala"],
-              "Putting a noun phrase in focus with a highlighter after it (ndé, or a noun used as a highlighter). A focused subject stays in place; a focused object moves to the front."),
-            c("additive-focus-pe", "\"Also, too\" (pé)", .grammar, .B1, ["focus-nde", "independent-pronouns"],
-              "\"Also\" and \"too\" with pé before or after the word in focus. To put \"also\" on the subject, the subject must be said as a pronoun."),
-            c("if-clauses", "If-clauses", .grammar, .B1, ["future-ko", "past-aki"],
-              "Real conditions with sókí (also \"whether\"), and hypothetical ones; French si in speech."),
-            c("that-clauses-and-reported-speech", "Reported speech & that-clauses", .grammar, .B1, ["everyday-connectors"],
-              "Reporting what someone said, thought or knows, with the complementiser or without it; direct quotation is common; no tense shift in reporting. \"Seem\" is said with \"think\"."),
-            c("time-and-purpose-clauses", "Time & purpose clauses", .grammar, .B1, ["subjunctive-hortative", "everyday-connectors"],
-              "\"When\", \"before\", \"after\", \"until\"; \"so that\" with the subjunctive."),
-            c("imminence-and-volition", "About to & nearly", .grammar, .B1, ["future-ko", "likes-wants-needs"],
-              "\"About to\", \"nearly\" and \"on the point of\", and how they overlap with \"want\"."),
-            c("noun-derivation-and-class-shifts", "Nouns from verbs; class shifts", .grammar, .B1, ["noun-classes-and-plurals", "applicative-el"],
-              "Making nouns from verbs with class prefixes (agent, abstract, instrument), and the shifts of meaning when a noun moves class."),
-            c("french-verbs-in-lingala", "French verbs in Lingala", .grammar, .B1, ["french-nouns-in-lingala", "past-aki"],
-              "French verbs inside Lingala verb frames: which tense and aspect forms carry them, and how."),
-            c("iconic-reduplication", "Repeating for intensity", .grammar, .B1, ["common-verbs"],
-              "Repeating a word or root for intensity or repetition (\"be very drunk\"); reduplication has only these iconic uses."),
-            c("experiencer-constructions", "Liking & hurting: who is the subject", .grammar, .B1, ["causative-is", "health-vocab", "likes-wants-needs"],
-              "Who is the subject of feelings and pain: \"I like X\" or \"X pleases me\" (a causative); \"I feel pain in the head\" or \"the head hurts me\"."),
-            c("work-and-study-vocab", "Work & study", .vocabulary, .B1, ["jobs-vocab"],
-              "Work, school and university."),
-            c("technology-phone-vocab", "Phones & the internet", .vocabulary, .B1, [],
-              "Phones, the internet and social media, much of it French."),
-            c("news-and-public-life-vocab", "News & public life", .vocabulary, .B1, ["formal-register"],
-              "Politics, society and events as named in news broadcasts."),
-            c("music-and-lyrics-vocab", "Music & lyrics", .vocabulary, .B1, ["leisure-music-sport-vocab"],
-              "The vocabulary of rumba and gospel songs."),
-            c("church-and-religion-vocab", "Church & religion", .vocabulary, .B1, [],
-              "Church vocabulary, for recognition: much public and broadcast Lingala is religious."),
-            c("housing-and-admin-vocab", "Housing & admin", .vocabulary, .B1, ["home-vocab"],
-              "Renting, services, offices and simple forms."),
-            c("tone-in-connected-speech", "Tone in connected speech", .pronunciation, .B1, ["grammatical-tone"],
-              "How tones spread and stay stable across words in fast speech."),
-            c("expressing-opinion", "Giving opinions", .phrasing, .B1, ["that-clauses-and-reported-speech"],
-              "Giving and asking for opinions, agreeing and disagreeing."),
-            c("sequencing-a-story", "Telling events in order", .phrasing, .B1, ["past-aki", "time-and-purpose-clauses"],
-              "Telling events in order, with time links."),
-            c("cause-and-consequence", "Cause & consequence", .phrasing, .B1, ["everyday-connectors"],
-              "Reasons and results beyond the basic connectors."),
-            c("complaints-and-problems", "Complaints & problems", .phrasing, .B1, ["polite-requests", "past-aki"],
-              "Explaining what is wrong and asking for it to be put right."),
-            c("hopes-plans-ambitions", "Hopes, plans & ambitions", .phrasing, .B1, ["future-ko", "if-clauses"],
-              "Wishes, intentions and plans."),
-            c("online-comments-and-replies", "Comments & replies online", .phrasing, .B1, ["expressing-opinion", "informal-messages"],
-              "Commenting on posts and replying in some detail."),
-            c("summarising-a-short-text", "Summarising a short text", .phrasing, .B1, ["relaying-the-main-point", "that-clauses-and-reported-speech"],
-              "Passing on the information in a clear text on a familiar subject."),
-            c("checking-understanding", "Checking understanding", .phrasing, .B1, ["questions-lingala", "group-task-language"],
-              "Repeating back, asking for clarification, confirming."),
-            c("informal-go-between", "Helping two people understand each other", .phrasing, .B1, ["that-clauses-and-reported-speech"],
-              "Passing on, in Lingala, what someone said in French or another language, for a listener who could not follow it."),
-            c("spoken-fillers", "Fillers & discourse words", .phrasing, .B1, ["spoken-contractions"],
-              "The fillers and discourse words of Kinshasa talk (\"like this\", \"so\", \"only\", \"really\", and French bon and donc) and what each does."),
-            c("formal-register", "Formal register (recognition)", .register, .B1, ["noun-classes-and-plurals", "future-ko", "spoken-contractions"],
-              "Recognising the formal register of news, church and print: fuller noun-class concord, -ko- for the present as well as the future, full rather than contracted forms, and formal word choice."),
-            c("spoken-vs-written-lingala", "Spoken & written Lingala", .register, .B1, ["informal-messages", "spoken-contractions"],
-              "How the written language varies: spelling variants, no tone marks, contractions written or not."),
-            c("code-switching-norms", "French in Lingala: the basic norms", .register, .B1, ["french-verbs-in-lingala"],
-              "When mixing French in is natural, when it is marked, and how it signals social position and closeness."),
+```concepts
+passive-am | Passive (-am-) | grammar | B1 | applicative-el, preposition-na | cando.b1.grammar | The passive extension -am-, with the agent introduced by na. Some passives are everyday words ("be born").
+agentless-neuter | Neuter -an- (no agent) | grammar | B1 | passive-am, reciprocal-an | cando.b1.grammar | The neuter use of -an-: the subject is affected and no agent can be named ("be known", "be visible"). Same form as the reciprocal.
+impersonal-they | Impersonal "they" | grammar | B1 | passive-am | cando.b1.grammar | The non-promotional passive: an active verb with the third-person plural "they" (people in general), the agent introduced by na.
+reversive-ol | Reversive verbs (-ol-) | grammar | B1 | causative-is | cando.b1.grammar | Verbs that undo another verb's action (open from close, and similar pairs), learnt as lexical pairs rather than as a productive rule.
+combined-extensions | Two extensions together | grammar | B1 | applicative-el, causative-is, reflexive-mi, passive-am | cando.b1.grammar | Two extensions on one verb and their order; reflexive + causative for "get oneself …-ed"; the passive inside the progressive.
+focus-nde | Focus with a highlighter (ndé) | grammar | B1 | relative-clauses-lingala | cando.b1.grammar | Putting a noun phrase in focus with a highlighter after it (ndé, or a noun used as a highlighter). A focused subject stays in place; a focused object moves to the front.
+additive-focus-pe | "Also, too" (pé) | grammar | B1 | focus-nde, independent-pronouns | cando.b1.grammar | "Also" and "too" with pé before or after the word in focus. To put "also" on the subject, the subject must be said as a pronoun.
+if-clauses | If-clauses | grammar | B1 | future-ko, past-aki | cando.b1.grammar, cando.b1.speaking | Real conditions with sókí (also "whether"), and hypothetical ones; French si in speech.
+that-clauses-and-reported-speech | Reported speech & that-clauses | grammar | B1 | everyday-connectors | cando.b1.grammar | Reporting what someone said, thought or knows, with the complementiser or without it; direct quotation is common; no tense shift in reporting. "Seem" is said with "think".
+time-and-purpose-clauses | Time & purpose clauses | grammar | B1 | subjunctive-hortative, everyday-connectors | cando.b1.grammar | "When", "before", "after", "until"; "so that" with the subjunctive.
+imminence-and-volition | About to & nearly | grammar | B1 | future-ko, likes-wants-needs | cando.b1.grammar | "About to", "nearly" and "on the point of", and how they overlap with "want".
+noun-derivation-and-class-shifts | Nouns from verbs; class shifts | grammar | B1 | noun-classes-and-plurals, applicative-el | cando.b1.grammar | Making nouns from verbs with class prefixes (agent, abstract, instrument), and the shifts of meaning when a noun moves class.
+french-verbs-in-lingala | French verbs in Lingala | grammar | B1 | french-nouns-in-lingala, past-aki | cando.b1.grammar | French verbs inside Lingala verb frames: which tense and aspect forms carry them, and how.
+iconic-reduplication | Repeating for intensity | grammar | B1 | common-verbs | cando.b1.grammar | Repeating a word or root for intensity or repetition ("be very drunk"); reduplication has only these iconic uses.
+experiencer-constructions | Liking & hurting: who is the subject | grammar | B1 | causative-is, health-vocab, likes-wants-needs | cando.b1.grammar | Who is the subject of feelings and pain: "I like X" or "X pleases me" (a causative); "I feel pain in the head" or "the head hurts me".
+work-and-study-vocab | Work & study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Work, school and university.
+technology-phone-vocab | Phones & the internet | vocabulary | B1 | - | cando.b1.vocabulary | Phones, the internet and social media, much of it French.
+news-and-public-life-vocab | News & public life | vocabulary | B1 | formal-register | cando.b1.vocabulary, cando.b1.listening | Politics, society and events as named in news broadcasts.
+music-and-lyrics-vocab | Music & lyrics | vocabulary | B1 | leisure-music-sport-vocab | cando.b1.vocabulary, cando.b1.listening | The vocabulary of rumba and gospel songs.
+church-and-religion-vocab | Church & religion | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.listening | Church vocabulary, for recognition: much public and broadcast Lingala is religious.
+housing-and-admin-vocab | Housing & admin | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, services, offices and simple forms.
+tone-in-connected-speech | Tone in connected speech | pronunciation | B1 | grammatical-tone | cando.b1.phonology | How tones spread and stay stable across words in fast speech.
+expressing-opinion | Giving opinions | phrasing | B1 | that-clauses-and-reported-speech | cando.b1.speaking, cando.b1.online | Giving and asking for opinions, agreeing and disagreeing.
+sequencing-a-story | Telling events in order | phrasing | B1 | past-aki, time-and-purpose-clauses | cando.b1.speaking, cando.b1.writing | Telling events in order, with time links.
+cause-and-consequence | Cause & consequence | phrasing | B1 | everyday-connectors | cando.b1.speaking, cando.b1.writing | Reasons and results beyond the basic connectors.
+complaints-and-problems | Complaints & problems | phrasing | B1 | polite-requests, past-aki | cando.b1.interaction | Explaining what is wrong and asking for it to be put right.
+hopes-plans-ambitions | Hopes, plans & ambitions | phrasing | B1 | future-ko, if-clauses | cando.b1.speaking | Wishes, intentions and plans.
+online-comments-and-replies | Comments & replies online | phrasing | B1 | expressing-opinion, informal-messages | cando.b1.online | Commenting on posts and replying in some detail.
+summarising-a-short-text | Summarising a short text | phrasing | B1 | relaying-the-main-point, that-clauses-and-reported-speech | cando.b1.mediation, cando.b1.reading | Passing on the information in a clear text on a familiar subject.
+checking-understanding | Checking understanding | phrasing | B1 | questions-lingala, group-task-language | cando.b1.interaction, cando.b1.mediation | Repeating back, asking for clarification, confirming.
+informal-go-between | Helping two people understand each other | phrasing | B1 | that-clauses-and-reported-speech | cando.b1.mediation | Passing on, in Lingala, what someone said in French or another language, for a listener who could not follow it.
+spoken-fillers | Fillers & discourse words | phrasing | B1 | spoken-contractions | cando.b1.interaction | The fillers and discourse words of Kinshasa talk ("like this", "so", "only", "really", and French bon and donc) and what each does.
+formal-register | Formal register (recognition) | register | B1 | noun-classes-and-plurals, future-ko, spoken-contractions | cando.b1.listening, cando.b1.reading | Recognising the formal register of news, church and print: fuller noun-class concord, -ko- for the present as well as the future, full rather than contracted forms, and formal word choice.
+spoken-vs-written-lingala | Spoken & written Lingala | register | B1 | informal-messages, spoken-contractions | cando.b1.reading, cando.b1.writing | How the written language varies: spelling variants, no tone marks, contractions written or not.
+code-switching-norms | French in Lingala: the basic norms | register | B1 | french-verbs-in-lingala | cando.b1.interaction, cando.b1.listening | When mixing French in is natural, when it is marked, and how it signals social position and closeness.
 ```
 
 ### B2 (41 concepts)
 
-```swift
-            // MARK: ln B2: Vantage (docs/curriculum/ln.md)
-            c("verb-doubling-focus", "Focus by repeating the verb", .grammar, .B2, ["focus-nde", "infinitive-ko"],
-              "Contrastive focus on the action: the verb repeated as an infinitive (\"she LENT it, she didn't GIVE it\"). Not possible in time clauses."),
-            c("clefts-and-highlighters", "Clefts & highlighters", .grammar, .B2, ["focus-nde", "relative-clauses-lingala"],
-              "The full focus system: subject and object clefts, the \"it is … that\" pattern built on the inanimate pronoun + ndé, and choosing between highlighters."),
-            c("topic-fronting", "Fronting a topic", .grammar, .B2, ["focus-nde", "objects-after-the-verb"],
-              "Moving a topic to the front and leaving a pronoun in its place, as distinct from focus; the contrastive pronoun-first possessive."),
-            c("advanced-relative-clauses", "Relatives on instruments, places & times", .grammar, .B2, ["relative-clauses-lingala", "applicative-el"],
-              "Relatives on instruments, places and times (a resumptive na + pronoun, or an applicative verb), headless relatives (\"the one who\", \"what\"), and relatives inside relatives."),
-            c("counterfactual-conditions", "Unreal conditions & \"even if\"", .grammar, .B2, ["if-clauses", "past-aki"],
-              "Unreal and past-unreal conditions (\"if I had known …\") and \"even if\" with ata."),
-            c("reported-questions-and-commands", "Reported questions & commands", .grammar, .B2, ["that-clauses-and-reported-speech", "subjunctive-hortative"],
-              "Indirect questions (with sókí \"whether\" or a question word) and reported commands and requests with the subjunctive."),
-            c("extension-stacking", "Three extensions: meaning & order", .grammar, .B2, ["combined-extensions", "passive-am", "reciprocal-an"],
-              "Combinations and what they mean together: applicative + passive (the beneficiary as subject), causative + applicative, reciprocal + applicative, causative + passive; which orders occur."),
-            c("aspect-choice-present", "-í, -aka or progressive?", .grammar, .B2, ["habitual-aka", "progressive-be-ko", "present-perfect-i"],
-              "Choosing among -í, -aka and the progressive for present reference: continuous state, discontinuous habit, or a habit limited in time, and what each says about the speaker's view."),
-            c("past-distinctions", "Finer past distinctions", .grammar, .B2, ["past-aki", "habitual-aka"],
-              "Recognising the finer past distinctions speakers and grammars make: a past habitual (\"used to\"), recent versus remote past, and a past before the past, some carried by tone. Recognition only."),
-            c("unmarked-verb-form", "The bare form: a certain future", .grammar, .B2, ["future-ko", "subjunctive-hortative"],
-              "The unmarked verb form with no tense marker, which signals an unconditional future, and how it differs from -ko- and from the subjunctive."),
-            c("aspectual-auxiliaries", "Begin, finish, still, already", .grammar, .B2, ["infinitive-ko", "indefinites-and-negation"],
-              "Aspect with auxiliary verbs + infinitive: begin, finish (\"have finished\", \"not finished yet\"), keep on; \"still\" and \"already\"."),
-            c("infinitives-as-nouns", "Infinitives used as nouns", .grammar, .B2, ["infinitive-ko", "noun-derivation-and-class-shifts"],
-              "The infinitive as a noun (subject, object, after ya), and verb-derived abstract nouns in argument."),
-            c("formal-morphology-recognition", "Following formal Lingala in full", .grammar, .B2, ["formal-register", "combined-extensions"],
-              "Understanding news and church Lingala without being thrown by class concord on adjectives, connectives and demonstratives, or by -ko- for the present."),
-            c("news-and-media-vocab", "News & media", .vocabulary, .B2, ["news-and-public-life-vocab"],
-              "The vocabulary of news bulletins: politics, security, health campaigns, the economy, sport results; much of it French in a Lingala frame."),
-            c("society-politics-vocab", "Society & politics", .vocabulary, .B2, ["news-and-public-life-vocab"],
-              "Government, elections, rights, the churches in public life, and social questions."),
-            c("business-and-economy-vocab", "Business & economy", .vocabulary, .B2, ["market-money-vocab", "work-and-study-vocab"],
-              "Trade, prices, wages, the informal economy and mobile money at a discussion level."),
-            c("word-building", "Word building with class prefixes", .vocabulary, .B2, ["noun-derivation-and-class-shifts"],
-              "Class prefixes as a word-building system (abstract, agent, place and manner nouns, the diminutive mwâ), and guessing a new word from root + prefix."),
-            c("lexicalised-extensions", "Extended verbs as words of their own", .vocabulary, .B2, ["combined-extensions"],
-              "Extended verbs whose meaning has drifted from the base, learnt as lemmas linked to it."),
-            c("arts-culture-vocab", "Arts & culture", .vocabulary, .B2, ["music-and-lyrics-vocab"],
-              "Rumba and gospel, theatre, dance, fashion and the sape, film and TV."),
-            c("spoken-reductions", "Fast-speech reductions", .pronunciation, .B2, ["tone-in-connected-speech", "spoken-contractions"],
-              "Fast Kinshasa speech: contractions, dropped syllables and vowels merging across words, as heard in talk shows and theatre."),
-            c("emphatic-prosody", "Emphasis on top of tone", .pronunciation, .B2, ["tone-in-connected-speech"],
-              "Stress and pitch for emphasis and contrast (as in verb-doubling focus) while keeping lexical tones distinct."),
-            c("variety-pronunciation", "Other varieties' pronunciation", .pronunciation, .B2, ["open-and-close-e-o"],
-              "Hearing Brazzaville, north-western and formal pronunciations: seven vowels, less raising of close o, and the more French-like phonology of educated speakers."),
-            c("argument-connectors", "Argument connectors", .phrasing, .B2, ["cause-and-consequence", "expressing-opinion"],
-              "Linking an argument (in addition, however, therefore, on the other hand, finally), with both Lingala connectors and the French ones Kinshasa speakers use."),
-            c("structuring-an-argument", "Structuring an argument", .phrasing, .B2, ["argument-connectors"],
-              "Building an argument: claim, reasons, example, conclusion."),
-            c("hedging-and-nuance", "Hedging", .phrasing, .B2, ["that-clauses-and-reported-speech", "ability-and-obligation"],
-              "Softening claims: \"I think that …\" (there is no \"seem\"), the ability verb for \"may, might\", \"a bit\" and \"maybe\"."),
-            c("polite-disagreement", "Disagreeing politely", .phrasing, .B2, ["hedging-and-nuance", "respectful-address"],
-              "Disagreeing without giving offence, especially with older or senior people."),
-            c("concession-and-opposition", "Conceding & contrasting", .phrasing, .B2, ["argument-connectors", "counterfactual-conditions"],
-              "Conceding a point and contrasting two ideas: \"even if\", \"although\", \"whereas\", \"however\"."),
-            c("narrating-with-tense-shifts", "Keeping a story's time frame", .phrasing, .B2, ["sequencing-a-story", "aspect-choice-present"],
-              "Keeping a story's time frame: the past for events, habitual and progressive for background, -í for results that matter now; quoting speech directly."),
-            c("reformulating", "Reformulating", .phrasing, .B2, ["checking-understanding"],
-              "Saying something again in other words, to clarify or simplify."),
-            c("following-news-broadcasts", "Following a news bulletin", .phrasing, .B2, ["news-and-media-vocab", "formal-morphology-recognition"],
-              "How a Lingala news bulletin is built (headlines, reports, quoted officials, French sound bites), and following its main points at broadcast speed."),
-            c("call-in-and-talk-show-talk", "Call-ins & talk shows", .phrasing, .B2, ["expressing-opinion", "spoken-fillers"],
-              "Taking part in radio and TV call-ins and talk shows: greeting the host, taking and holding the floor, making a point on air."),
-            c("everyday-idioms", "Everyday idioms", .phrasing, .B2, ["feelings-vocab", "body-vocab"],
-              "Figurative expressions of daily talk, many built on body parts (heart, stomach, head, eyes) and on \"eat\", \"see\" and \"hear\"."),
-            c("proverbs-recognition", "Recognising proverbs", .phrasing, .B2, ["everyday-idioms"],
-              "Noticing that a proverb is being used, the formulas that introduce one, and getting its gist. Proverbs as a category of Lingala speech."),
-            c("relaying-detailed-arguments", "Relaying a text's arguments", .phrasing, .B2, ["summarising-a-short-text", "reformulating"],
-              "Passing on the detailed information and arguments of a longer text or talk."),
-            c("facilitating-a-discussion", "Facilitating a discussion", .phrasing, .B2, ["checking-understanding", "polite-disagreement"],
-              "Inviting reactions, asking people to expand, building on their ideas and keeping a disagreement civil."),
-            c("online-collaboration", "Collaborating online", .phrasing, .B2, ["online-comments-and-replies", "polite-disagreement"],
-              "Coordinating a group task in a chat thread: linking to others' contributions and sorting out misunderstandings."),
-            c("french-to-lingala-mediation", "French information, passed on in Lingala", .phrasing, .B2, ["informal-go-between", "news-and-media-vocab"],
-              "Passing on official, medical or administrative information heard or read in French, in Lingala a listener can follow: an everyday Kinshasa go-between task."),
-            c("broadcast-and-church-register", "Broadcast & church Lingala", .register, .B2, ["formal-register", "church-and-religion-vocab"],
-              "Understanding formal Lingala in news, sermons and announcements (full forms, concord, Bible-derived vocabulary, careful pronunciation) and how it differs from street Lingala."),
-            c("kinshasa-street-register", "Kinshasa street Lingala", .register, .B2, ["spoken-contractions", "code-switching-norms"],
-              "Following fast, informal Kinshasa talk: dense French insertion, contractions, nicknames and the commonest slang words."),
-            c("code-switching-in-practice", "When French is natural, when it is not", .register, .B2, ["code-switching-norms"],
-              "When French insertion is unmarked (numbers, times, technical, school and work topics, discourse words) and when it is marked: whole French clauses with an elder in an informal setting, or in a rural or church setting, can sound distant or showy."),
-            c("respect-and-indirectness", "Respect & indirectness", .register, .B2, ["polite-requests", "respectful-address"],
-              "Deference to elders, in-laws and authorities through indirectness, titles and the subjunctive; refusing and criticising without loss of face."),
+```concepts
+verb-doubling-focus | Focus by repeating the verb | grammar | B2 | focus-nde, infinitive-ko | cando.b2.grammar | Contrastive focus on the action: the verb repeated as an infinitive ("she LENT it, she didn't GIVE it"). Not possible in time clauses.
+clefts-and-highlighters | Clefts & highlighters | grammar | B2 | focus-nde, relative-clauses-lingala | cando.b2.grammar | The full focus system: subject and object clefts, the "it is … that" pattern built on the inanimate pronoun + ndé, and choosing between highlighters.
+topic-fronting | Fronting a topic | grammar | B2 | focus-nde, objects-after-the-verb | cando.b2.grammar | Moving a topic to the front and leaving a pronoun in its place, as distinct from focus; the contrastive pronoun-first possessive.
+advanced-relative-clauses | Relatives on instruments, places & times | grammar | B2 | relative-clauses-lingala, applicative-el | cando.b2.writing, cando.b2.grammar | Relatives on instruments, places and times (a resumptive na + pronoun, or an applicative verb), headless relatives ("the one who", "what"), and relatives inside relatives.
+counterfactual-conditions | Unreal conditions & "even if" | grammar | B2 | if-clauses, past-aki | cando.b2.grammar | Unreal and past-unreal conditions ("if I had known …") and "even if" with ata.
+reported-questions-and-commands | Reported questions & commands | grammar | B2 | that-clauses-and-reported-speech, subjunctive-hortative | cando.b2.grammar | Indirect questions (with sókí "whether" or a question word) and reported commands and requests with the subjunctive.
+extension-stacking | Three extensions: meaning & order | grammar | B2 | combined-extensions, passive-am, reciprocal-an | cando.b2.grammar | Combinations and what they mean together: applicative + passive (the beneficiary as subject), causative + applicative, reciprocal + applicative, causative + passive; which orders occur.
+aspect-choice-present | -í, -aka or progressive? | grammar | B2 | habitual-aka, progressive-be-ko, present-perfect-i | cando.b2.grammar | Choosing among -í, -aka and the progressive for present reference: continuous state, discontinuous habit, or a habit limited in time, and what each says about the speaker's view.
+past-distinctions | Finer past distinctions | grammar | B2 | past-aki, habitual-aka | cando.b2.grammar | Recognising the finer past distinctions speakers and grammars make: a past habitual ("used to"), recent versus remote past, and a past before the past, some carried by tone. Recognition only.
+unmarked-verb-form | The bare form: a certain future | grammar | B2 | future-ko, subjunctive-hortative | cando.b2.grammar | The unmarked verb form with no tense marker, which signals an unconditional future, and how it differs from -ko- and from the subjunctive.
+aspectual-auxiliaries | Begin, finish, still, already | grammar | B2 | infinitive-ko, indefinites-and-negation | cando.b2.grammar | Aspect with auxiliary verbs + infinitive: begin, finish ("have finished", "not finished yet"), keep on; "still" and "already".
+infinitives-as-nouns | Infinitives used as nouns | grammar | B2 | infinitive-ko, noun-derivation-and-class-shifts | cando.b2.grammar | The infinitive as a noun (subject, object, after ya), and verb-derived abstract nouns in argument.
+formal-morphology-recognition | Following formal Lingala in full | grammar | B2 | formal-register, combined-extensions | cando.b2.grammar | Understanding news and church Lingala without being thrown by class concord on adjectives, connectives and demonstratives, or by -ko- for the present.
+news-and-media-vocab | News & media | vocabulary | B2 | news-and-public-life-vocab | cando.b2.vocabulary, cando.b2.listening | The vocabulary of news bulletins: politics, security, health campaigns, the economy, sport results; much of it French in a Lingala frame.
+society-politics-vocab | Society & politics | vocabulary | B2 | news-and-public-life-vocab | cando.b2.vocabulary, cando.b2.reading | Government, elections, rights, the churches in public life, and social questions.
+business-and-economy-vocab | Business & economy | vocabulary | B2 | market-money-vocab, work-and-study-vocab | cando.b2.vocabulary | Trade, prices, wages, the informal economy and mobile money at a discussion level.
+word-building | Word building with class prefixes | vocabulary | B2 | noun-derivation-and-class-shifts | cando.b2.vocabulary | Class prefixes as a word-building system (abstract, agent, place and manner nouns, the diminutive mwâ), and guessing a new word from root + prefix.
+lexicalised-extensions | Extended verbs as words of their own | vocabulary | B2 | combined-extensions | cando.b2.vocabulary | Extended verbs whose meaning has drifted from the base, learnt as lemmas linked to it.
+arts-culture-vocab | Arts & culture | vocabulary | B2 | music-and-lyrics-vocab | cando.b2.vocabulary | Rumba and gospel, theatre, dance, fashion and the sape, film and TV.
+spoken-reductions | Fast-speech reductions | pronunciation | B2 | tone-in-connected-speech, spoken-contractions | cando.b2.phonology | Fast Kinshasa speech: contractions, dropped syllables and vowels merging across words, as heard in talk shows and theatre.
+emphatic-prosody | Emphasis on top of tone | pronunciation | B2 | tone-in-connected-speech | cando.b2.phonology | Stress and pitch for emphasis and contrast (as in verb-doubling focus) while keeping lexical tones distinct.
+variety-pronunciation | Other varieties' pronunciation | pronunciation | B2 | open-and-close-e-o | cando.b2.phonology | Hearing Brazzaville, north-western and formal pronunciations: seven vowels, less raising of close o, and the more French-like phonology of educated speakers.
+argument-connectors | Argument connectors | phrasing | B2 | cause-and-consequence, expressing-opinion | cando.b2.writing, cando.b2.speaking | Linking an argument (in addition, however, therefore, on the other hand, finally), with both Lingala connectors and the French ones Kinshasa speakers use.
+structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing, cando.b2.speaking | Building an argument: claim, reasons, example, conclusion.
+hedging-and-nuance | Hedging | phrasing | B2 | that-clauses-and-reported-speech, ability-and-obligation | cando.b2.speaking, cando.b2.interaction | Softening claims: "I think that …" (there is no "seem"), the ability verb for "may, might", "a bit" and "maybe".
+polite-disagreement | Disagreeing politely | phrasing | B2 | hedging-and-nuance, respectful-address | cando.b2.interaction | Disagreeing without giving offence, especially with older or senior people.
+concession-and-opposition | Conceding & contrasting | phrasing | B2 | argument-connectors, counterfactual-conditions | cando.b2.speaking, cando.b2.writing | Conceding a point and contrasting two ideas: "even if", "although", "whereas", "however".
+narrating-with-tense-shifts | Keeping a story's time frame | phrasing | B2 | sequencing-a-story, aspect-choice-present | cando.b2.speaking | Keeping a story's time frame: the past for events, habitual and progressive for background, -í for results that matter now; quoting speech directly.
+reformulating | Reformulating | phrasing | B2 | checking-understanding | cando.b2.interaction, cando.b2.mediation | Saying something again in other words, to clarify or simplify.
+following-news-broadcasts | Following a news bulletin | phrasing | B2 | news-and-media-vocab, formal-morphology-recognition | cando.b2.listening | How a Lingala news bulletin is built (headlines, reports, quoted officials, French sound bites), and following its main points at broadcast speed.
+call-in-and-talk-show-talk | Call-ins & talk shows | phrasing | B2 | expressing-opinion, spoken-fillers | cando.b2.interaction, cando.b2.listening | Taking part in radio and TV call-ins and talk shows: greeting the host, taking and holding the floor, making a point on air.
+everyday-idioms | Everyday idioms | phrasing | B2 | feelings-vocab, body-vocab | cando.b2.listening, cando.b2.speaking | Figurative expressions of daily talk, many built on body parts (heart, stomach, head, eyes) and on "eat", "see" and "hear".
+proverbs-recognition | Recognising proverbs | phrasing | B2 | everyday-idioms | cando.b2.listening, cando.b2.reading | Noticing that a proverb is being used, the formulas that introduce one, and getting its gist. Proverbs as a category of Lingala speech.
+relaying-detailed-arguments | Relaying a text's arguments | phrasing | B2 | summarising-a-short-text, reformulating | cando.b2.mediation | Passing on the detailed information and arguments of a longer text or talk.
+facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | checking-understanding, polite-disagreement | cando.b2.mediation, cando.b2.interaction | Inviting reactions, asking people to expand, building on their ideas and keeping a disagreement civil.
+online-collaboration | Collaborating online | phrasing | B2 | online-comments-and-replies, polite-disagreement | cando.b2.online | Coordinating a group task in a chat thread: linking to others' contributions and sorting out misunderstandings.
+french-to-lingala-mediation | French information, passed on in Lingala | phrasing | B2 | informal-go-between, news-and-media-vocab | cando.b2.mediation | Passing on official, medical or administrative information heard or read in French, in Lingala a listener can follow: an everyday Kinshasa go-between task.
+broadcast-and-church-register | Broadcast & church Lingala | register | B2 | formal-register, church-and-religion-vocab | cando.b2.listening, cando.b2.reading | Understanding formal Lingala in news, sermons and announcements (full forms, concord, Bible-derived vocabulary, careful pronunciation) and how it differs from street Lingala.
+kinshasa-street-register | Kinshasa street Lingala | register | B2 | spoken-contractions, code-switching-norms | cando.b2.listening, cando.b2.interaction | Following fast, informal Kinshasa talk: dense French insertion, contractions, nicknames and the commonest slang words.
+code-switching-in-practice | When French is natural, when it is not | register | B2 | code-switching-norms | cando.b2.interaction | When French insertion is unmarked (numbers, times, technical, school and work topics, discourse words) and when it is marked: whole French clauses with an elder in an informal setting, or in a rural or church setting, can sound distant or showy.
+respect-and-indirectness | Respect & indirectness | register | B2 | polite-requests, respectful-address | cando.b2.interaction | Deference to elders, in-laws and authorities through indirectness, titles and the subjunctive; refusing and criticising without loss of face.
 ```
 
 ### C1 (29 concepts)
 
-```swift
-            // MARK: ln C1: Effective operational proficiency (docs/curriculum/ln.md)
-            c("narrative-aspect-control", "Tense & aspect across a narrative", .grammar, .C1, ["narrating-with-tense-shifts", "past-distinctions"],
-              "Controlling tense and aspect across a long narrative: foreground and background, flashbacks, present forms used for vividness."),
-            c("information-structure-control", "Steering emphasis", .grammar, .C1, ["clefts-and-highlighters", "topic-fronting", "verb-doubling-focus"],
-              "Choosing word order, topic, focus and verb doubling to steer emphasis across extended speech."),
-            c("formal-concord-production", "Producing formal concord", .grammar, .C1, ["formal-morphology-recognition"],
-              "Producing formal concord and -ko- for the present in prepared text (a speech, an announcement, a letter) when the setting calls for it."),
-            c("clause-chaining", "Long sentences in speech", .grammar, .C1, ["time-and-purpose-clauses", "advanced-relative-clauses"],
-              "Long sentences in speech: consecutive verbs with no connector (take … and give), juxtaposed clauses, and embedded relative and purpose clauses."),
-            c("modality-nuance", "Degrees of certainty & obligation", .grammar, .C1, ["hedging-and-nuance", "unmarked-verb-form"],
-              "Degrees of certainty and obligation: the epistemic use of the ability verb, necessity, the unconditional future, wishes with the subjunctive."),
-            c("ideophones-and-expressive-words", "Ideophones & expressive words", .vocabulary, .C1, ["everyday-idioms"],
-              "Ideophones and expressive adverbs that paint sound, manner and intensity; recognising them and their register."),
-            c("kinshasa-slang-lexicon", "Kinshasa slang", .vocabulary, .C1, ["kinshasa-street-register"],
-              "Common slang of Kinshasa streets and youth: the words, their sources (French, English, other Congolese languages, inversion) and how fast they date. Recognition, sparing use."),
-            c("lingala-varieties-lexicon", "Words that differ by variety", .vocabulary, .C1, ["variety-pronunciation"],
-              "Lexical differences between Kinshasa, Brazzaville and north-western Lingala."),
-            c("synonym-precision", "Near-synonyms & doublets", .vocabulary, .C1, ["word-building", "lexicalised-extensions"],
-              "Near-synonyms and Lingala/French doublets: choosing the word for precision and effect."),
-            c("academic-and-administrative-lingala", "Lingala of school, health & offices", .vocabulary, .C1, ["news-and-media-vocab", "society-politics-vocab"],
-              "The thin Lingala of school, health, courts and administration: mostly French terms in a Lingala frame, plus the Lingala coinages that exist."),
-            c("expressive-intonation", "Expressive intonation", .pronunciation, .C1, ["emphatic-prosody"],
-              "Intonation for irony, surprise, anger, teasing and the storyteller's voice, without losing tone contrasts."),
-            c("french-accented-lingala", "Hearing French-accented Lingala", .pronunciation, .C1, ["french-sounds-in-loanwords", "variety-pronunciation"],
-              "How educated and francophone speakers' Lingala sounds (French r, vowel quality, French stress) and how it is read socially; recognising it without copying it."),
-            c("proverbs-in-use", "Using proverbs", .phrasing, .C1, ["proverbs-recognition", "respect-and-indirectness"],
-              "Using a proverb to advise, rebuke or close an argument; quoting only its first half; who may use proverbs with whom."),
-            c("figurative-language-of-songs", "The language of songs", .phrasing, .C1, ["music-and-lyrics-vocab", "everyday-idioms"],
-              "The figurative language of rumba and gospel lyrics and libanga (names called out in songs): following them, and quoting lyrics in talk."),
-            c("oral-storytelling-conventions", "Telling a tale", .phrasing, .C1, ["narrating-with-tense-shifts", "spoken-fillers"],
-              "Telling a tale or anecdote the Kinshasa way: openings and closings, audience participation, voices for characters, repetition for effect."),
-            c("debate-and-persuasion", "Debating", .phrasing, .C1, ["structuring-an-argument", "polite-disagreement"],
-              "Arguing a case at length, rebutting and persuading."),
-            c("wordplay-and-humour", "Banter & humour", .phrasing, .C1, ["everyday-idioms", "kinshasa-street-register"],
-              "Teasing, banter, puns and the comic styles of théâtre populaire."),
-            c("media-commentary", "Discussing the news", .phrasing, .C1, ["following-news-broadcasts", "debate-and-persuasion"],
-              "Discussing the news: summarising a report, separating fact from opinion, comparing how a Lingala and a French outlet told it."),
-            c("public-speaking-and-ceremony", "Speaking at ceremonies", .phrasing, .C1, ["respect-and-indirectness", "structuring-an-argument"],
-              "Speaking at weddings, mourning gatherings, church and community meetings: forms of address, openings, thanks and closings."),
-            c("written-cohesion", "Writing longer Lingala texts", .phrasing, .C1, ["structuring-an-argument", "spoken-vs-written-lingala"],
-              "Writing a longer Lingala text (a post, letter or article) that hangs together, with consistent spelling choices. Long written Lingala is rare, so models are few."),
-            c("synthesis-of-sources", "Synthesising sources", .phrasing, .C1, ["relaying-detailed-arguments", "written-cohesion"],
-              "Combining several sources (in Lingala and French) into one coherent account in Lingala."),
-            c("steering-a-discussion", "Steering a discussion", .phrasing, .C1, ["facilitating-a-discussion", "debate-and-persuasion"],
-              "Weighing viewpoints, summarising and tactfully steering a group towards a conclusion."),
-            c("explaining-cultural-references", "Explaining cultural references", .phrasing, .C1, ["proverbs-recognition", "facilitating-a-discussion"],
-              "Explaining a proverb, a song reference or a Kinshasa custom to an outsider, and heading off a misunderstanding."),
-            c("register-switching", "Switching register", .register, .C1, ["broadcast-and-church-register", "kinshasa-street-register"],
-              "Moving between street, neutral and formal Lingala within one conversation as the audience or topic changes."),
-            c("youth-language-awareness", "Indoubil & youth registers", .register, .C1, ["kinshasa-slang-lexicon"],
-              "Indoubil and the later Kinshasa youth registers (Langila, Yabacrâne): origins, who uses them, their typical processes (inversion, borrowing, shifts of meaning). Recognition only."),
-            c("code-switching-as-strategy", "Switching as a move", .register, .C1, ["code-switching-in-practice"],
-              "Switching to French for authority, quotation, precision, emphasis or distance, and back to Lingala for solidarity and humour; reading these moves in others."),
-            c("strong-language-awareness", "Strong language & euphemism", .register, .C1, ["kinshasa-street-register"],
-              "Insults and taboo words, euphemism around death, sex and illness, and how strong each is. Recognition, and when not to use them."),
-            c("online-tone-and-register", "Tone online", .register, .C1, ["online-collaboration", "register-switching"],
-              "Lingala online: spelling choices, Lingala/French mixing in comments, and reading the tone of a message."),
-            c("political-speech-register", "Political speech", .register, .C1, ["broadcast-and-church-register", "debate-and-persuasion"],
-              "The register of political speeches and rallies: slogans, call and response, proverbs and religious allusion."),
+```concepts
+narrative-aspect-control | Tense & aspect across a narrative | grammar | C1 | narrating-with-tense-shifts, past-distinctions | cando.c1.grammar | Controlling tense and aspect across a long narrative: foreground and background, flashbacks, present forms used for vividness.
+information-structure-control | Steering emphasis | grammar | C1 | clefts-and-highlighters, topic-fronting, verb-doubling-focus | cando.c1.grammar | Choosing word order, topic, focus and verb doubling to steer emphasis across extended speech.
+formal-concord-production | Producing formal concord | grammar | C1 | formal-morphology-recognition | cando.c1.grammar | Producing formal concord and -ko- for the present in prepared text (a speech, an announcement, a letter) when the setting calls for it.
+clause-chaining | Long sentences in speech | grammar | C1 | time-and-purpose-clauses, advanced-relative-clauses | cando.c1.grammar | Long sentences in speech: consecutive verbs with no connector (take … and give), juxtaposed clauses, and embedded relative and purpose clauses.
+modality-nuance | Degrees of certainty & obligation | grammar | C1 | hedging-and-nuance, unmarked-verb-form | cando.c1.grammar | Degrees of certainty and obligation: the epistemic use of the ability verb, necessity, the unconditional future, wishes with the subjunctive.
+ideophones-and-expressive-words | Ideophones & expressive words | vocabulary | C1 | everyday-idioms | cando.c1.vocabulary | Ideophones and expressive adverbs that paint sound, manner and intensity; recognising them and their register.
+kinshasa-slang-lexicon | Kinshasa slang | vocabulary | C1 | kinshasa-street-register | cando.c1.vocabulary, cando.c1.listening | Common slang of Kinshasa streets and youth: the words, their sources (French, English, other Congolese languages, inversion) and how fast they date. Recognition, sparing use.
+lingala-varieties-lexicon | Words that differ by variety | vocabulary | C1 | variety-pronunciation | cando.c1.vocabulary, cando.c1.listening | Lexical differences between Kinshasa, Brazzaville and north-western Lingala.
+synonym-precision | Near-synonyms & doublets | vocabulary | C1 | word-building, lexicalised-extensions | cando.c1.vocabulary, cando.c1.writing | Near-synonyms and Lingala/French doublets: choosing the word for precision and effect.
+academic-and-administrative-lingala | Lingala of school, health & offices | vocabulary | C1 | news-and-media-vocab, society-politics-vocab | cando.c1.vocabulary, cando.c1.reading | The thin Lingala of school, health, courts and administration: mostly French terms in a Lingala frame, plus the Lingala coinages that exist.
+expressive-intonation | Expressive intonation | pronunciation | C1 | emphatic-prosody | cando.c1.phonology | Intonation for irony, surprise, anger, teasing and the storyteller's voice, without losing tone contrasts.
+french-accented-lingala | Hearing French-accented Lingala | pronunciation | C1 | french-sounds-in-loanwords, variety-pronunciation | cando.c1.phonology | How educated and francophone speakers' Lingala sounds (French r, vowel quality, French stress) and how it is read socially; recognising it without copying it.
+proverbs-in-use | Using proverbs | phrasing | C1 | proverbs-recognition, respect-and-indirectness | cando.c1.speaking, cando.c1.interaction | Using a proverb to advise, rebuke or close an argument; quoting only its first half; who may use proverbs with whom.
+figurative-language-of-songs | The language of songs | phrasing | C1 | music-and-lyrics-vocab, everyday-idioms | cando.c1.listening, cando.c1.speaking | The figurative language of rumba and gospel lyrics and libanga (names called out in songs): following them, and quoting lyrics in talk.
+oral-storytelling-conventions | Telling a tale | phrasing | C1 | narrating-with-tense-shifts, spoken-fillers | cando.c1.speaking | Telling a tale or anecdote the Kinshasa way: openings and closings, audience participation, voices for characters, repetition for effect.
+debate-and-persuasion | Debating | phrasing | C1 | structuring-an-argument, polite-disagreement | cando.c1.speaking, cando.c1.interaction | Arguing a case at length, rebutting and persuading.
+wordplay-and-humour | Banter & humour | phrasing | C1 | everyday-idioms, kinshasa-street-register | cando.c1.listening | Teasing, banter, puns and the comic styles of théâtre populaire.
+media-commentary | Discussing the news | phrasing | C1 | following-news-broadcasts, debate-and-persuasion | cando.c1.speaking, cando.c1.mediation | Discussing the news: summarising a report, separating fact from opinion, comparing how a Lingala and a French outlet told it.
+public-speaking-and-ceremony | Speaking at ceremonies | phrasing | C1 | respect-and-indirectness, structuring-an-argument | cando.c1.speaking | Speaking at weddings, mourning gatherings, church and community meetings: forms of address, openings, thanks and closings.
+written-cohesion | Writing longer Lingala texts | phrasing | C1 | structuring-an-argument, spoken-vs-written-lingala | cando.c1.writing | Writing a longer Lingala text (a post, letter or article) that hangs together, with consistent spelling choices. Long written Lingala is rare, so models are few.
+synthesis-of-sources | Synthesising sources | phrasing | C1 | relaying-detailed-arguments, written-cohesion | cando.c1.writing, cando.c1.mediation | Combining several sources (in Lingala and French) into one coherent account in Lingala.
+steering-a-discussion | Steering a discussion | phrasing | C1 | facilitating-a-discussion, debate-and-persuasion | cando.c1.mediation | Weighing viewpoints, summarising and tactfully steering a group towards a conclusion.
+explaining-cultural-references | Explaining cultural references | phrasing | C1 | proverbs-recognition, facilitating-a-discussion | cando.c1.mediation | Explaining a proverb, a song reference or a Kinshasa custom to an outsider, and heading off a misunderstanding.
+register-switching | Switching register | register | C1 | broadcast-and-church-register, kinshasa-street-register | cando.c1.speaking, cando.c1.interaction | Moving between street, neutral and formal Lingala within one conversation as the audience or topic changes.
+youth-language-awareness | Indoubil & youth registers | register | C1 | kinshasa-slang-lexicon | cando.c1.listening | Indoubil and the later Kinshasa youth registers (Langila, Yabacrâne): origins, who uses them, their typical processes (inversion, borrowing, shifts of meaning). Recognition only.
+code-switching-as-strategy | Switching as a move | register | C1 | code-switching-in-practice | cando.c1.interaction | Switching to French for authority, quotation, precision, emphasis or distance, and back to Lingala for solidarity and humour; reading these moves in others.
+strong-language-awareness | Strong language & euphemism | register | C1 | kinshasa-street-register | cando.c1.listening | Insults and taboo words, euphemism around death, sex and illness, and how strong each is. Recognition, and when not to use them.
+online-tone-and-register | Tone online | register | C1 | online-collaboration, register-switching | cando.c1.online | Lingala online: spelling choices, Lingala/French mixing in comments, and reading the tone of a message.
+political-speech-register | Political speech | register | C1 | broadcast-and-church-register, debate-and-persuasion | cando.c1.listening, cando.c1.speaking | The register of political speeches and rallies: slogans, call and response, proverbs and religious allusion.
 ```
 
 ### C2 (18 concepts)
 
-```swift
-            // MARK: ln C2: Mastery (docs/curriculum/ln.md)
-            c("dual-grammar-control", "Two grammars under control", .grammar, .C2, ["formal-concord-production", "information-structure-control"],
-              "Consistent control of both systems (Kinshasa reduced concord and formal concord), switching between them without mixing them by accident, even while attention is on content."),
-            c("headline-and-announcement-style", "Headline & announcement style", .grammar, .C2, ["infinitives-as-nouns", "following-news-broadcasts"],
-              "The compressed, noun-heavy style of headlines, captions and announcements in Lingala media."),
-            c("connotation-and-nuance", "Connotation", .vocabulary, .C2, ["synonym-precision"],
-              "The social and emotional charge of near-synonyms and Lingala/French doublets: respectful, blunt, dated, churchly, street."),
-            c("archaic-and-religious-lexicon", "Older & religious words", .vocabulary, .C2, ["broadcast-and-church-register"],
-              "Older missionary and Bible vocabulary met in hymns, sermons and older print; recognised, not produced."),
-            c("prosody-for-precision", "Prosody for precision", .pronunciation, .C2, ["expressive-intonation"],
-              "Using tone, pitch and rhythm together to make fine points of meaning clear."),
-            c("allusion-and-wordplay", "Allusion & play on proverbs", .phrasing, .C2, ["proverbs-in-use", "wordplay-and-humour", "figurative-language-of-songs"],
-              "Twisted proverbs, allusions to songs, sermons and politics, and jokes that need shared Kinshasa references."),
-            c("fine-modification", "Finer shades of meaning", .phrasing, .C2, ["hedging-and-nuance", "modality-nuance"],
-              "Degree words, limiting clauses and modal nuance that pin a claim down exactly."),
-            c("self-repair-and-restructuring", "Restructuring mid-sentence", .phrasing, .C2, ["reformulating", "spoken-fillers"],
-              "Backtracking and rebuilding a sentence around a difficulty so smoothly that the listener hardly notices."),
-            c("genre-conventions", "Genres & their structure", .phrasing, .C2, ["public-speaking-and-ceremony", "written-cohesion"],
-              "How a sermon, a news bulletin, a mourning speech, a song dedication and a theatre scene are built, and producing those a non-professional would."),
-            c("writing-for-broadcast", "Writing for broadcast", .phrasing, .C2, ["genre-conventions", "formal-concord-production", "media-commentary"],
-              "Writing a news item, announcement or communiqué in broadcast Lingala."),
-            c("explaining-how-a-text-works", "Explaining how a text works", .phrasing, .C2, ["synthesis-of-sources", "media-commentary"],
-              "Explaining how a report, sermon or speech presents its facts and arguments: its slant, register, understatement and irony."),
-            c("building-consensus", "Building consensus", .phrasing, .C2, ["steering-a-discussion"],
-              "Guiding a discussion of complex topics towards agreement, linking and weighing contributions."),
-            c("managing-online-friction", "Handling friction online", .phrasing, .C2, ["online-tone-and-register"],
-              "Anticipating and defusing misunderstandings, friction and emotional reactions online."),
-            c("social-meaning-of-variation", "What speech says about the speaker", .register, .C2, ["register-switching", "code-switching-as-strategy"],
-              "What French share, contractions, vowel quality and slang signal about a speaker's class, age, origin and attitude."),
-            c("institutional-and-diplomatic-register", "Institutional language", .register, .C2, ["political-speech-register", "formal-concord-production"],
-              "The language of official statements, communiqués and formal public addresses in Lingala, euphemism included."),
-            c("cross-cultural-mediation", "Mediating between cultures", .register, .C2, ["explaining-cultural-references", "social-meaning-of-variation"],
-              "Mediating between Lingala speakers and people from another community, allowing for sociocultural and sociolinguistic differences."),
-            c("mediating-between-varieties", "Mediating between varieties", .register, .C2, ["lingala-varieties-lexicon", "register-switching"],
-              "Mediating between Kinshasa Lingala and other varieties (Brazzaville, north-western, formal written) and their audiences."),
-            c("code-switching-native-control", "French insertion like a Kinshasa speaker", .register, .C2, ["code-switching-as-strategy", "social-meaning-of-variation"],
-              "Matching how much French, and what kind, to the listener and setting as a Kinshasa speaker would, including knowing when not to switch at all."),
+```concepts
+dual-grammar-control | Two grammars under control | grammar | C2 | formal-concord-production, information-structure-control | cando.c2.grammar | Consistent control of both systems (Kinshasa reduced concord and formal concord), switching between them without mixing them by accident, even while attention is on content.
+headline-and-announcement-style | Headline & announcement style | grammar | C2 | infinitives-as-nouns, following-news-broadcasts | cando.c2.grammar | The compressed, noun-heavy style of headlines, captions and announcements in Lingala media.
+connotation-and-nuance | Connotation | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | The social and emotional charge of near-synonyms and Lingala/French doublets: respectful, blunt, dated, churchly, street.
+archaic-and-religious-lexicon | Older & religious words | vocabulary | C2 | broadcast-and-church-register | cando.c2.vocabulary, cando.c2.reading | Older missionary and Bible vocabulary met in hymns, sermons and older print; recognised, not produced.
+prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Using tone, pitch and rhythm together to make fine points of meaning clear.
+allusion-and-wordplay | Allusion & play on proverbs | phrasing | C2 | proverbs-in-use, wordplay-and-humour, figurative-language-of-songs | cando.c2.listening, cando.c2.reading | Twisted proverbs, allusions to songs, sermons and politics, and jokes that need shared Kinshasa references.
+fine-modification | Finer shades of meaning | phrasing | C2 | hedging-and-nuance, modality-nuance | cando.c2.interaction, cando.c2.speaking | Degree words, limiting clauses and modal nuance that pin a claim down exactly.
+self-repair-and-restructuring | Restructuring mid-sentence | phrasing | C2 | reformulating, spoken-fillers | cando.c2.interaction, cando.c2.speaking | Backtracking and rebuilding a sentence around a difficulty so smoothly that the listener hardly notices.
+genre-conventions | Genres & their structure | phrasing | C2 | public-speaking-and-ceremony, written-cohesion | cando.c2.writing | How a sermon, a news bulletin, a mourning speech, a song dedication and a theatre scene are built, and producing those a non-professional would.
+writing-for-broadcast | Writing for broadcast | phrasing | C2 | genre-conventions, formal-concord-production, media-commentary | cando.c2.writing | Writing a news item, announcement or communiqué in broadcast Lingala.
+explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | synthesis-of-sources, media-commentary | cando.c2.mediation | Explaining how a report, sermon or speech presents its facts and arguments: its slant, register, understatement and irony.
+building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation | Guiding a discussion of complex topics towards agreement, linking and weighing contributions.
+managing-online-friction | Handling friction online | phrasing | C2 | online-tone-and-register | cando.c2.online | Anticipating and defusing misunderstandings, friction and emotional reactions online.
+social-meaning-of-variation | What speech says about the speaker | register | C2 | register-switching, code-switching-as-strategy | cando.c2.listening, cando.c2.mediation | What French share, contractions, vowel quality and slang signal about a speaker's class, age, origin and attitude.
+institutional-and-diplomatic-register | Institutional language | register | C2 | political-speech-register, formal-concord-production | cando.c2.writing, cando.c2.online | The language of official statements, communiqués and formal public addresses in Lingala, euphemism included.
+cross-cultural-mediation | Mediating between cultures | register | C2 | explaining-cultural-references, social-meaning-of-variation | cando.c2.mediation | Mediating between Lingala speakers and people from another community, allowing for sociocultural and sociolinguistic differences.
+mediating-between-varieties | Mediating between varieties | register | C2 | lingala-varieties-lexicon, register-switching | cando.c2.mediation | Mediating between Kinshasa Lingala and other varieties (Brazzaville, north-western, formal written) and their audiences.
+code-switching-native-control | French insertion like a Kinshasa speaker | register | C2 | code-switching-as-strategy, social-meaning-of-variation | cando.c2.interaction | Matching how much French, and what kind, to the listener and setting as a Kinshasa speaker would, including knowing when not to switch at all.
 ```
 
 **Companion changes needed**

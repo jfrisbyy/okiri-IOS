@@ -123,3 +123,57 @@ Post seen ─► profile visit ─► link click ─► App Store page view ─�
 5. **The domain, then:** the site skeleton, tracked links `okiri.app/go/...`, the vocabulary quiz, then phrase pages, starting with Lingala and Haitian Creole.
 6. Shorts, Pinterest and the newsletter.
 7. **Stage 2 automation,** once three weeks of stage 1 show the checks miss almost nothing.
+
+## 8. The content system (owner, 8 December 2026)
+
+**Kept separate from the app.** Marketing content never feeds the app's lessons or feed.
+
+**Social posting per account per day:** make 6–8 videos, rotating the styles; post the best
+3–4 plus 1 carousel. The rest go to YouTube Shorts, Pinterest, promotion candidates, comment
+replies and the backlog. Raise the volume per account from the data.
+
+**One teaching moment, many uses** (they link to each other):
+- the video;
+- the carousel;
+- the site page (with the video embedded);
+- the Pinterest pin;
+- the newsletter item.
+
+**Added to the site each day, per language:**
+- 15–20 phrase and word pages;
+- 1 scenario page (dialogue with audio, the key phrases, a mini quiz);
+- 1 daily challenge game with a shareable result grid;
+- discover articles (below);
+- quizzes on a rotation.
+
+**Web quizzes:** fun and searchable, specific to each language. Personality quizzes ("which
+French city are you?"), accent guessing, real-or-made-up words, "you already know N words",
+proverb quizzes, name pronunciation, and useful tools. Every result ends in a shareable card.
+
+**Discover articles:** the discover pipeline's stories (e.g. the football legend) become site
+articles:
+- real images with credits;
+- one page with a level switch (A1 → native) and a bilingual toggle;
+- tap-a-word translation;
+- audio narration;
+- the short video embedded;
+- a word list and a quiz at the end.
+
+These are graded readers ("easy French stories").
+
+**"How do you say…?":** the site's search box records what people ask. Every answered question
+becomes a public page with:
+- a direct answer at the top;
+- audio and real examples;
+- structured data.
+
+That is what Google and AI answer engines (ChatGPT search, Perplexity, AI Overviews) find and
+cite. Questions we can't answer yet become the next day's pages.
+
+**Also agreed:**
+- data stories for press and backlinks;
+- the holiday and event calendar;
+- free resources for teachers (heritage-language schools first);
+- weekly YouTube compilations;
+- automated longer YouTube breakdowns: a viral clip line by line, a news broadcast explained,
+  a graded story in slow speech.

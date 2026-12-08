@@ -261,3 +261,25 @@ later seed or serve as a foundation for the app's discover pieces.
 - 1 daily game;
 - 1 quiz or tool;
 - 1 teacher resource or data page (weekly cadence, rotating).
+
+## 11. Trial Reels as the format lab (owner, 8 December 2026)
+
+Instagram trial Reels (shown to non-followers only) are used to test formats rather than to
+post more ideas. Each day about 10–15 picked ideas each get 2–3 variants: a different hook, cut,
+format or ending (loop or question). That gives about 30–35 trial Reels. The variants mostly
+reuse one narration track, so the extra voice cost is small.
+
+The winners per idea, and the patterns across ideas, feed:
+- the main grid;
+- TikTok;
+- Shorts;
+- promotion;
+- the idea scorer.
+
+**Build the whole pipeline now,** with checks and audits specific to each content type: videos,
+carousels, site page types, quizzes and games, articles, the newsletter, pins and Shorts.
+
+**The Expo app is retired.** Its three legacy Supabase functions (`converse`, `gemini-converse`,
+`gemini-live-token`) were replaced on 8 December by stubs that require auth and return 410
+Gone. The MCP has no delete call, so the owner can delete them in the dashboard. The Gemini key
+the old token function exposed must be rotated.

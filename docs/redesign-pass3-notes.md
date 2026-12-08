@@ -1328,3 +1328,19 @@ Russian, Arabic and Greek join the launch list. This completes the launch list.
     share-alike, CAMeL GPL server-only, OpenCorpora, Aksharantar);
   - paid native reviewers (again recommended);
   - where the lang-nlp service runs.
+
+## Speech recognition base model (decided under delegated discretion, 2026-12-08)
+
+Source: `docs/omnilingual-vs-mms.md` (bake-off on FLEURS, WAXAL and Nigerian Pidgin test sets).
+
+- **Base model:** Omnilingual `omniASR_CTC_1B_v2` (Apache-2.0) becomes the speech worker's base for
+  captions, alignment and pronunciation scoring in every language without a vendor route. It
+  replaces MMS-1b-all (CC-BY-NC), so nothing non-commercial sits under a paid product.
+- **Lingala:** MMS stays for Lingala captions only while Okiri is pre-commercial (11.6 vs 15.9 WER).
+  The plan is to fine-tune Omni 1B on Okiri's own Lingala corrections and then drop MMS.
+- **Vendors stay first** where they exist (Swahili, Tagalog, Catalan, Somali); Omnilingual is the
+  fallback and the pronunciation scorer.
+- **Newly reachable:** Nigerian Pidgin, Twi/Akan and Patwa, each gated on a real-learner speech
+  test before launch (no proper Patwa test set exists yet).
+- **Hosting:** batch captions run on CPU; live chunked recognition needs a GPU. The LLM-ASR
+  variant must be measured on a GPU before the production model is final.

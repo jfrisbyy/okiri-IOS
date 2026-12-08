@@ -1,0 +1,38 @@
+{
+  "_help": [
+    "The owner-specific values for the okiri.app website and the legal pages.",
+    "Replace each {{...}} value with the real one, then run: node web/build.mjs",
+    "The build refuses to run while any {{...}} value is left. Use --draft to preview with them highlighted.",
+    "These values are PUBLIC: they appear on the Privacy Policy and Terms pages.",
+    "See _examples below for the format, and docs/launch-kit/owner-setup.md for help choosing."
+  ],
+
+  "legal_name": "{{LEGAL_NAME}}",
+  "entity_description": "{{ENTITY_DESCRIPTION}}",
+  "mailing_address": "{{MAILING_ADDRESS}}",
+  "support_email": "{{SUPPORT_EMAIL}}",
+  "privacy_email": "{{PRIVACY_EMAIL}}",
+  "governing_law": "{{GOVERNING_LAW}}",
+  "effective_date": "{{EFFECTIVE_DATE}}",
+  "last_updated": "",
+
+  "app_name": "Okiri",
+  "site_url": "https://okiri.app",
+  "tagline": "Learn a language from real videos.",
+  "pitch": "Scroll short videos from native speakers. Tap any word to learn it. Practise speaking with Kiri, your AI tutor.",
+  "app_store_url": "",
+  "testflight_url": "",
+
+  "_examples": {
+    "legal_name": "Jane Doe   (individual)   or   Okiri LLC   (company)",
+    "entity_description": "an individual developer based in California, USA   or   a Delaware limited liability company",
+    "mailing_address": "PO Box 1234, Austin, TX 78701, USA   (one line; a PO box or registered-agent address is fine)",
+    "support_email": "support@okiri.app",
+    "privacy_email": "privacy@okiri.app",
+    "governing_law": "the State of Texas, USA",
+    "effective_date": "15 January 2027",
+    "last_updated": "leave empty to use effective_date",
+    "app_store_url": "https://apps.apple.com/app/id0000000000   (empty until the app is live: the page shows 'Coming soon')",
+    "testflight_url": "https://testflight.apple.com/join/XXXXXXXX   (empty hides the beta link)"
+  }
+}

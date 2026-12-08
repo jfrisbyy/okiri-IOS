@@ -1,0 +1,158 @@
+// The user-data registry check (AS-1a; docs/app-store-submission-kit.md §5.3): every table column that can
+// identify a learner must be covered by `delete_user_data` (migration 0021). This scans EVERY migration (and the
+// speech worker's schema) on each run, so a table another package adds later fails here until it is covered:
+//   • a uuid `user_id` column is covered by the function's sweep (any table in public or speech);
+//   • any other learner column (a foreign key to auth.users not named user_id, an install id, a `subject`,
+//     an owner/account/device reference, an email) must be in the explicit list, which must equal the
+//     `explicit` list in `user_data_coverage()` (the same rule, checked live by the pg-check).
+// The live check (backend/tools/pg-check/account_deletion_check.sql) runs the function on a seeded database.
+
+import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
+
+const MIGRATIONS = new URL("../../../migrations/", import.meta.url);
+const SPEECH_SQL = new URL("../../../../speech-worker/sql/", import.meta.url);
+
+/** The learner columns delete_user_data handles by name (schema.table.column), besides the user_id sweep. */
+const EXPLICIT = [
+  "public.events.install_id",
+  "public.rewrite_usage.subject",
+  "public.account_deletions.retry_user_id",
+  "public.ios_progress_snapshots.user_id",
+  "speech.clips.user_id",
+];
+
+const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email)$|user_id$|install_id$|learner_id$/;
+
+interface Column {
+  file: string;
+  table: string;
+  column: string;
+  type: string;
+  authFk: boolean;
+}
+
+function sqlFiles(dir: URL): { name: string; text: string }[] {
+  let entries: { name: string; isFile: boolean }[];
+  try {
+    entries = [...Deno.readDirSync(dir)];
+  } catch {
+    return [];
+  }
+  return entries.filter((e) => e.isFile && e.name.endsWith(".sql")).map((e) => e.name).sort()
+    .map((name) => ({ name, text: Deno.readTextFileSync(new URL(name, dir)) }));
+}
+
+function stripComments(sql: string): string {
+  return sql.replace(/--[^\n]*/g, "");
+}
+
+/** Splits at top-level commas (outside parentheses and quotes). */
+function splitTop(body: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let quote = false;
+  let cur = "";
+  for (const ch of body) {
+    if (ch === "'") quote = !quote;
+    if (!quote) {
+      if (ch === "(") depth++;
+      if (ch === ")") depth--;
+      if (ch === "," && depth === 0) {
+        out.push(cur);
+        cur = "";
+        continue;
+      }
+    }
+    cur += ch;
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+
+const CONSTRAINT = /^(primary|foreign|unique|check|constraint|exclude|like)\b/i;
+
+/** Columns of every `create table` and `alter table … add column` in a migration. */
+export function learnerColumns(file: string, sql: string): Column[] {
+  const text = stripComments(sql);
+  const cols: Column[] = [];
+  const create = /create\s+table\s+(?:if\s+not\s+exists\s+)?([a-z_][a-z0-9_]*\.)?([a-z_][a-z0-9_]*)\s*\(/gi;
+  let m: RegExpExecArray | null;
+  while ((m = create.exec(text)) !== null) {
+    const table = `${(m[1] ?? "public.").toLowerCase()}${m[2].toLowerCase()}`;
+    let depth = 1;
+    let i = create.lastIndex;
+    for (; i < text.length && depth > 0; i++) {
+      if (text[i] === "(") depth++;
+      if (text[i] === ")") depth--;
+    }
+    const body = text.slice(create.lastIndex, i - 1);
+    for (const raw of splitTop(body)) {
+      const def = raw.trim().replace(/\s+/g, " ");
+      if (!def) continue;
+      if (CONSTRAINT.test(def)) {
+        const fk = /foreign key \(([^)]*)\) references auth\.users/i.exec(def);
+        if (fk) for (const c of fk[1].split(",")) cols.push({ file, table, column: c.trim().toLowerCase(), type: "uuid", authFk: true });
+        continue;
+      }
+      const [name, type = ""] = def.split(" ");
+      cols.push({ file, table, column: name.replace(/"/g, "").toLowerCase(), type: type.toLowerCase(), authFk: /references auth\.users/i.test(def) });
+    }
+  }
+  const alter = /alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?([a-z_][a-z0-9_]*\.)?([a-z_][a-z0-9_]*)\s+add\s+column\s+(?:if\s+not\s+exists\s+)?([a-z_][a-z0-9_]*)\s+([a-z0-9_]+)([^;,]*)/gi;
+  while ((m = alter.exec(text)) !== null) {
+    const table = `${(m[1] ?? "public.").toLowerCase()}${m[2].toLowerCase()}`;
+    cols.push({ file, table, column: m[3].toLowerCase(), type: m[4].toLowerCase(), authFk: /references auth\.users/i.test(m[5]) });
+  }
+  return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column));
+}
+
+function covered(c: Column): boolean {
+  if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
+  return c.column === "user_id" && c.type === "uuid";
+}
+
+const files = [...sqlFiles(MIGRATIONS), ...sqlFiles(SPEECH_SQL).map((f) => ({ ...f, name: `speech-worker/${f.name}` }))];
+
+Deno.test("registry: the scan sees the known learner tables", () => {
+  assert(files.length >= 20, "the migrations are readable");
+  const all = files.flatMap((f) => learnerColumns(f.name, f.text));
+  const tables = new Set(all.map((c) => c.table));
+  for (const t of ["public.events", "public.user_seen", "public.user_follows", "public.proxy_usage", "public.rewrite_usage",
+    "public.user_consents", "public.ai_reports", "public.speak_transcribe_sessions", "public.lesson_outcome_votes", "speech.clips"]) {
+    assert(tables.has(t), `${t} is found by the scan`);
+  }
+});
+
+Deno.test("registry: every learner column in every migration is covered by delete_user_data", () => {
+  const uncovered = files.flatMap((f) => learnerColumns(f.name, f.text)).filter((c) => !covered(c));
+  assertEquals(
+    uncovered.map((c) => `${c.file}: ${c.table}.${c.column} (${c.type}${c.authFk ? ", references auth.users" : ""})`),
+    [],
+    "name the learner column user_id (uuid) so the sweep covers it, or handle it explicitly in delete_user_data and add it to " +
+      "EXPLICIT here and to the explicit list in user_data_coverage()",
+  );
+});
+
+Deno.test("registry: the explicit list matches user_data_coverage() and delete_user_data handles each one", () => {
+  const sql = stripComments(Deno.readTextFileSync(new URL("0021_app_store_blockers.sql", MIGRATIONS)));
+  const block = /explicit\(s, t, col, how\) as \(values([\s\S]*?)\n\s*\)\n/.exec(sql);
+  assert(block, "the explicit list is in 0021");
+  const listed = [...block[1].matchAll(/\('([a-z_]+)', '([a-z_]+)', '([a-z_]+)'/g)].map((m) => `${m[1]}.${m[2]}.${m[3]}`).sort();
+  assertEquals(listed, [...EXPLICIT].sort());
+  const fn = /create or replace function public\.delete_user_data[\s\S]*?\n\$\$;/.exec(sql)?.[0] ?? "";
+  assert(/delete from public\.events\s+where user_id = p_user or \(user_id is null and install_id = any\(v_installs\)\)/.test(fn));
+  assert(fn.includes("delete from public.rewrite_usage where subject = any(v_subjects)"));
+  assert(fn.includes("delete from public.ios_progress_snapshots where user_id::text = $1::text"), "the snapshot table predates the migrations");
+  assert(fn.includes("delete from speech.clips"));
+  assert(fn.includes("c.column_name = 'user_id'") && fn.includes("c.data_type = 'uuid'"), "the sweep");
+});
+
+Deno.test("registry: the parser catches a learner column that is not named user_id", () => {
+  const sql = `create table if not exists public.push_tokens (
+    learner uuid not null references auth.users (id) on delete cascade,
+    device_token text not null, primary key (learner, device_token));
+    alter table public.extra add column if not exists owner_id uuid references auth.users (id);
+    create table public.ok (user_id uuid not null, x text, check (x <> ''));`;
+  const cols = learnerColumns("x.sql", sql).filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`);
+  assertEquals(cols, ["public.push_tokens.learner", "public.push_tokens.device_token", "public.extra.owner_id"]);
+});

@@ -41,6 +41,8 @@ nonisolated enum FeedContract {
 /// The server source that nominated a candidate (§2.2), carried in `origin.source`.
 nonisolated enum FeedCandidateSource: String, Codable, CaseIterable, Hashable, Sendable {
     case follows, interest, adjacent, trending, fresh, explore, search, vocab, starter, news, packs
+    /// Task #35: an official Okiri account's item, merged after assembly on its own cap.
+    case official
 }
 
 // MARK: - Shared value types (wire and FeedItem v2)
@@ -315,6 +317,8 @@ nonisolated struct FeedV2Item: Codable, Hashable, Sendable {
     let sensitive: Bool
     let channelId: String?
     let learnerFriendly: Bool
+    /// Task #35: set on an official Okiri account's item; nil otherwise (absent on the wire).
+    var official: FeedV2Official? = nil
 
     /// The content kind, nil for a kind this build does not know (skip the item).
     var contentKind: FeedKind? {

@@ -244,8 +244,9 @@ struct CoreWordsGateTests {
     /// Answers a pack card or a pack-word check from the learner's truth, through the calls the card views make.
     private static func answer(_ shown: FeedItem, model: FeedModel, store: AppStore, learner: SimWordLearner, at t: Date) {
         let item = model.item(id: shown.id) ?? shown
-        if MicroPackFlow.isPackCard(item), let lesson = item.microLesson {
-            learner.meet(item.lex?.lemmaIds ?? [])
+        if PackReview.isReviewCard(item) || MicroPackFlow.isPackCard(item), let lesson = item.microLesson {
+            // FE-15: a graded review card is answered like a pack's drill (no intro).
+            if MicroPackFlow.isPackCard(item) { learner.meet(item.lex?.lemmaIds ?? []) }
             for (i, question) in lesson.items.enumerated() {
                 let lemma = store.gaps.first { $0.id == question.gapId }?.lemmaId
                 if let typed = question.typed {

@@ -16,6 +16,8 @@ export class MemoryOriginals implements OriginalsStore {
   buckets: InterestBucket[] = [];
   stockCache = new Map<string, unknown[]>();
   newsSources = new Map<string, NewsSource>();
+  /** H5: outlets the owner approved (`news_sources.approved`). */
+  approvedOutlets = new Set<string>();
   /** Demand counters by kind: ref → hits. */
   demand: Record<"country" | "outlet" | "topic", Map<string, number>> = { country: new Map(), outlet: new Map(), topic: new Map() };
   private n = 0;
@@ -27,6 +29,10 @@ export class MemoryOriginals implements OriginalsStore {
   }
   sources(limit: number): Promise<NewsSource[]> {
     return Promise.resolve([...this.newsSources.values()].sort((a, b) => b.stories - a.stories || a.id.localeCompare(b.id)).slice(0, limit));
+  }
+  outletStanding(ids: string[]): Promise<{ id: string; stories: number; approved: boolean }[]> {
+    return Promise.resolve(ids.filter((id) => this.newsSources.has(id) || this.approvedOutlets.has(id))
+      .map((id) => ({ id, stories: this.newsSources.get(id)?.stories ?? 0, approved: this.approvedOutlets.has(id) })));
   }
   newsDemand(kind: "country" | "outlet" | "topic", _sinceDays: number, limit: number): Promise<{ ref: string; hits: number }[]> {
     return Promise.resolve([...this.demand[kind].entries()].map(([ref, hits]) => ({ ref, hits }))
@@ -108,6 +114,19 @@ export class MemoryCaps implements CapStore {
   recordLlm(_day: string, task: string, microUsd: number): Promise<void> {
     this.spent += microUsd;
     this.llmCalls.push({ task, microUsd });
+    return Promise.resolve();
+  }
+  /** M2: the atomic reservation (one pool here: tests set `spent` to exhaust it). */
+  reserveLlm(_day: string, task: string, microUsd: number, budget: number): Promise<boolean> {
+    if (this.spent + microUsd > budget) return Promise.resolve(false);
+    this.spent += microUsd;
+    this.llmCalls.push({ task, microUsd });
+    return Promise.resolve(true);
+  }
+  settleLlm(_day: string, task: string, deltaMicroUsd: number): Promise<void> {
+    this.spent = Math.max(0, this.spent + deltaMicroUsd);
+    const last = [...this.llmCalls].reverse().find((c) => c.task === task);
+    if (last) last.microUsd = Math.max(0, last.microUsd + deltaMicroUsd);
     return Promise.resolve();
   }
 }

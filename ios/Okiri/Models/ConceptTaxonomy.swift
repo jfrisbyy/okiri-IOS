@@ -32,7 +32,9 @@ nonisolated enum ConceptTaxonomy {
     private static let all: [Concept] = {
         func c(_ id: String, _ name: String, _ cat: GapCategory, _ lvl: CEFRLevel,
                _ prereqs: [String], _ desc: String) -> Concept {
-            Concept(id: id, name: name, category: cat, cefrLevel: lvl, prerequisites: prereqs, description: desc)
+            var concept = Concept(id: id, name: name, category: cat, cefrLevel: lvl, prerequisites: prereqs, description: desc)
+            concept.productive = !ConceptTaxonomy.recognitionOnlyIds.contains(id)
+            return concept
         }
 
         return [
@@ -621,12 +623,21 @@ nonisolated enum ConceptTaxonomy {
             updated.cefrLevel = entry.cefrLevel
             updated.prerequisites = entry.prerequisites
             updated.description = entry.description
+            updated.productive = entry.productive
             return updated
         }
         let present = Set(stored.map { $0.id })
         result.append(contentsOf: all.filter { !present.contains($0.id) })
         return result
     }
+
+    /// Recognition-only concepts of this map (the per-concept `productive` flag, wave 4;
+    /// owner, 8 December 2026: "a grammar form that is correct but rarely produced in real
+    /// native speech is taught for recognition only … French passé simple"). Read, never
+    /// spoken: the written narrative past and the other literary tenses. Mastered on
+    /// recognition and comprehension evidence (`MasteryRule`); never asked for in production.
+    /// Writing in those tenses is its own, productive concept (`written-narrative-tenses`).
+    static let recognitionOnlyIds: Set<String> = ["passe-simple", "literary-tenses"]
 
     /// The A1 base concepts that define "the basics" — used as the coverage proxy
     /// for the readiness gate and as the Foundation track's spine. Only vocabulary,

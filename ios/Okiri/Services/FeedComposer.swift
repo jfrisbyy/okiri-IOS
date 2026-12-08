@@ -1,0 +1,354 @@
+//
+//  FeedComposer.swift
+//  Okiri
+//
+//  FE-11: the composition rules of For you (build plan §2.5) and the exploration
+//  slots (§2.4 item 6), as pure functions over scored candidates. `FeedRanker.compose`
+//  asks the composer which candidate fills each content slot and books what it
+//  placed; `FeedModel` recomposes everything after the locked cards on every swipe
+//  (§2.6), so these rules hold across the whole projected tail, not one page.
+//
+//  For each content slot the highest-V candidate that keeps every rule wins. When
+//  nothing qualifies the soft rules relax in a fixed order:
+//    1. the level mix (coverage classes per 12 content cards);
+//    2. the domain share and the news share (and the sensitive-theme cap);
+//    3. the topic run (level-2 node);
+//    4. the kind run;
+//  creator spacing never relaxes. FE-12's wanted comprehension zone relaxes first
+//  inside each level, as before.
+//
+//  Exploration is slot based: about `feedExplorationSlotShare` of content slots, at most
+//  `feedExplorationPerPage` per `feedDomainWindowCards`, never in the first
+//  `feedExplorationNoEarlyCards` cards and never two in a row. A bored learner
+//  (`feedBoredSkipRun` fast skips in a row) gets an exploration slot next, in the
+//  comfort zone. An exploration slot takes the best candidate the server nominated
+//  as explore or adjacent, or whose domain the bandit knows little about; its "why"
+//  line says so honestly.
+//
+//  View-free and language-agnostic: nodes and domains are the tree's ids (or the
+//  card's `FeedTopic` when no tree resolves it), never names.
+//
+
+import Foundation
+
+// MARK: - Facts the rules read
+
+/// What the composition rules need to know about one candidate, worked out once per
+/// recompose from the scorer's value and the topic tree.
+nonisolated struct FeedComposerFacts: Hashable, Sendable {
+    /// The level-2 node the topic run counts ("n:<id>"); empty when no tree node resolves
+    /// (the topic run is a level-2 rule: a bare `FeedTopic` never makes a run).
+    var nodeKey: String
+    /// The level-1 domain the domain window counts ("d:<id>", or "t:<FeedTopic>").
+    var domainKey: String
+    /// FE-6's coverage class (nil: no lexical profile).
+    var coverageClass: CoverageClass? = nil
+    /// The topic node (or an ancestor) is flagged sensitive, or the card is.
+    var sensitive: Bool = false
+    /// The card comes from something the learner follows (half weight in the domain window).
+    var followed: Bool = false
+    /// May fill an exploration slot: nominated as explore or adjacent, or its domain has
+    /// little bandit evidence.
+    var explorable: Bool = false
+    var isNews: Bool = false
+    /// The card's creator key, worked out once (creator spacing reads it on every check).
+    var creatorKey: String = ""
+}
+
+/// One scored candidate as the composer sees it.
+nonisolated struct FeedComposerCandidate: Sendable {
+    var item: FeedItem
+    var score: FeedScore
+    /// FE-12's comprehension zone (nil: unknown, or no plan).
+    var zone: FeedSlotZone? = nil
+    var facts: FeedComposerFacts
+}
+
+/// The session state the composer reads beyond the cadence.
+nonisolated struct FeedComposerContext: Hashable, Sendable {
+    /// "Stretch me" is on: the level mix leans to stretch.
+    var stretchMode: Bool = false
+    /// Level-1 domains with positive long-term affinity (the domain cap applies from 3).
+    var positiveDomains: Int = Int.max
+    /// `feedBoredSkipRun` fast skips in a row: the next slot explores, in comfort.
+    var bored: Bool = false
+    /// Too-hard signals: prefer the comfort and easy classes.
+    var struggling: Bool = false
+}
+
+/// One content card the composer placed, as the window rules remember it.
+nonisolated struct FeedComposerMark: Hashable, Sendable {
+    var nodeKey: String
+    var domainKey: String
+    var coverageClass: CoverageClass?
+    var sensitive: Bool
+    var followed: Bool
+    var exploration: Bool
+    var isNews: Bool
+}
+
+// MARK: - Composer
+
+nonisolated enum FeedComposer {
+    // MARK: Facts
+
+    /// The facts of one candidate: its level-2 node and domain from the tree (the
+    /// heaviest resolved node; a niche counts as its parent topic), else the card's
+    /// `FeedTopic`; its coverage class from the value; whether it is sensitive,
+    /// followed, and explorable.
+    static func facts(for item: FeedItem, value: FeedValue?, tree: FeedTopicTree,
+                      taste: (any TasteScoring)?, followed: Bool) -> FeedComposerFacts {
+        let resolved = tree.count > 0 ? tree.resolve(item.topics, fallback: nil) : []
+        let top = resolved.max { $0.w != $1.w ? $0.w < $1.w : $0.id > $1.id }
+        var nodeKey = ""
+        var domainKey = "t:\(item.topic.rawValue)"
+        var domainId: Int? = nil
+        var sensitive = item.sensitive
+        if let top {
+            let level2 = (tree.depth(of: top.id) ?? 1) >= 3 ? (tree.parent(of: top.id) ?? top.id) : top.id
+            nodeKey = "n:\(level2)"
+            domainId = tree.level1(of: top.id)
+            if let domainId { domainKey = "d:\(domainId)" }
+            sensitive = sensitive || tree.isSensitive(top.id)
+        } else if tree.count > 0, let root = tree.level1Node(for: item.topic) {
+            domainId = root
+            domainKey = "d:\(root)"
+        }
+        let source = item.origin?.candidateSource
+        var explorable = source == .explore || source == .adjacent
+        if !explorable, let domainId, let taste { explorable = taste.hasLowEvidence(domain: domainId) }
+        return FeedComposerFacts(nodeKey: nodeKey, domainKey: domainKey,
+                                 coverageClass: value?.comprehension.coverageClass,
+                                 sensitive: sensitive, followed: followed, explorable: explorable,
+                                 isNews: item.kind == .news, creatorKey: item.source.creatorKey)
+    }
+
+    // MARK: Exploration slots
+
+    /// Whether the next content slot is an exploration slot.
+    static func isExplorationSlot(_ state: FeedCadence, context: FeedComposerContext) -> Bool {
+        let content = state.contentCards
+        guard content >= max(0, Tuning.feedExplorationNoEarlyCards) else { return false }
+        if state.recentMarks.last?.exploration == true { return false }
+        let window = state.recentMarks.suffix(max(1, Tuning.feedDomainWindowCards))
+        guard window.filter(\.exploration).count < max(0, Tuning.feedExplorationPerPage) else { return false }
+        if context.bored { return true }
+        return Double(state.explorationCards) < Tuning.feedExplorationSlotShare * Double(content + 1) - 1e-9
+    }
+
+    // MARK: Rules
+
+    /// The level mix's caps per window: easy and stretch coverage classes may hold at
+    /// most these shares of the last `feedDomainWindowCards` content cards (comfort
+    /// fills the rest). "Stretch me" moves the caps to the stretch mode.
+    static func levelMixCap(_ cls: CoverageClass, stretchMode: Bool) -> Double {
+        switch cls {
+        case .comfort: return 1
+        case .easy: return stretchMode ? Tuning.feedLevelMixStretchModeEasy : Tuning.feedLevelMixEasy
+        case .stretch, .ineligible: return stretchMode ? Tuning.feedLevelMixStretchModeStretch : Tuning.feedLevelMixStretch
+        }
+    }
+
+    /// The window counts every rule reads, worked out once per slot (FE-11's recompose budget:
+    /// a slot may look at many candidates; each check is then a lookup).
+    struct Window {
+        var easy = 0
+        var stretch = 0
+        var sensitive = 0
+        var domains: [String: Double] = [:]
+        var nodes: [String: Int] = [:]
+        /// The node the last `feedTopicRunMax` cards share, if they all do.
+        var runNode: String? = nil
+        var newsCards = 0
+        var contentCards = 0
+
+        init(_ state: FeedCadence) {
+            let half = Tuning.feedFollowDomainWeight
+            for m in state.recentMarks.suffix(max(1, Tuning.feedDomainWindowCards) - 1) {
+                if m.coverageClass == .easy { easy += 1 }
+                if m.coverageClass == .stretch || m.coverageClass == .ineligible { stretch += 1 }
+                if m.sensitive { sensitive += 1 }
+                domains[m.domainKey, default: 0] += m.followed ? half : 1
+            }
+            for m in state.recentMarks.suffix(max(1, Tuning.feedNodeWindowCards) - 1) where !m.nodeKey.isEmpty {
+                nodes[m.nodeKey, default: 0] += 1
+            }
+            let run = max(1, Tuning.feedTopicRunMax)
+            let tail = state.recentMarks.suffix(run)
+            if tail.count == run, let first = tail.first?.nodeKey, !first.isEmpty, tail.allSatisfy({ $0.nodeKey == first }) {
+                runNode = first
+            }
+            newsCards = state.newsCards
+            contentCards = state.contentCards
+        }
+    }
+
+    static func levelMixOK(_ f: FeedComposerFacts, state: FeedCadence, context: FeedComposerContext) -> Bool {
+        levelMixOK(f, window: Window(state), context: context)
+    }
+
+    static func levelMixOK(_ f: FeedComposerFacts, window w: Window, context: FeedComposerContext) -> Bool {
+        guard let cls = f.coverageClass, cls != .comfort else { return true }
+        if context.struggling && cls == .stretch { return false }
+        let same = cls == .easy ? w.easy : w.stretch
+        let window = Double(max(1, Tuning.feedDomainWindowCards))
+        return Double(same + 1) <= max(1, levelMixCap(cls, stretchMode: context.stretchMode) * window)
+    }
+
+    static func domainOK(_ f: FeedComposerFacts, state: FeedCadence, context: FeedComposerContext) -> Bool {
+        domainOK(f, window: Window(state), context: context)
+    }
+
+    static func domainOK(_ f: FeedComposerFacts, window w: Window, context: FeedComposerContext) -> Bool {
+        guard context.positiveDomains >= Tuning.feedDomainCapMinPositiveDomains else { return true }
+        let held = w.domains[f.domainKey] ?? 0
+        let window = Double(max(1, Tuning.feedDomainWindowCards))
+        return held + (f.followed ? Tuning.feedFollowDomainWeight : 1) <= Tuning.feedDomainWindowShareMax * window + 1e-9
+    }
+
+    /// News at most `feedNewsShareMax` of content cards; the first one is free (a page may
+    /// open on news), and the cap holds only while enough other cards are left to fill the
+    /// slots (`othersCanFill`), so it never empties a page.
+    static func newsOK(_ f: FeedComposerFacts, state: FeedCadence, othersCanFill: Bool = true) -> Bool {
+        newsOK(f, window: Window(state), othersCanFill: othersCanFill)
+    }
+
+    static func newsOK(_ f: FeedComposerFacts, window w: Window, othersCanFill: Bool = true) -> Bool {
+        guard f.isNews, !f.followed, othersCanFill else { return true }
+        let allowed = max(1, Int((Tuning.feedNewsShareMax * Double(w.contentCards + 1) + 1e-9).rounded(.down)))
+        return w.newsCards < allowed
+    }
+
+    static func sensitiveOK(_ f: FeedComposerFacts, state: FeedCadence) -> Bool {
+        sensitiveOK(f, window: Window(state))
+    }
+
+    static func sensitiveOK(_ f: FeedComposerFacts, window w: Window) -> Bool {
+        guard f.sensitive else { return true }
+        return w.sensitive < max(0, Tuning.feedSensitivePerWindow)
+    }
+
+    /// At most `feedTopicRunMax` in a row from one level-2 node, and at most
+    /// `feedNodeWindowMax` of the last `feedNodeWindowCards` (so a window always spans
+    /// several nodes, however strong one interest is).
+    static func topicRunOK(_ f: FeedComposerFacts, state: FeedCadence) -> Bool {
+        topicRunOK(f, window: Window(state))
+    }
+
+    static func topicRunOK(_ f: FeedComposerFacts, window w: Window) -> Bool {
+        guard !f.nodeKey.isEmpty else { return true }
+        if w.runNode == f.nodeKey { return false }
+        return (w.nodes[f.nodeKey] ?? 0) < max(1, Tuning.feedNodeWindowMax)
+    }
+
+    /// The best candidate for the next content slot, or nil when every one would break
+    /// creator spacing (unless `lastResort`, when the best-ranked one is taken).
+    /// `exploration`: only explorable candidates are looked at first; when none keeps the
+    /// rules the slot is an ordinary one. `exempt` items (followed: FE-22's guaranteed
+    /// share) are never held back by the news and domain rules.
+    static func nextIndex(in candidates: [FeedComposerCandidate], state: FeedCadence, wanted: FeedSlotZone?,
+                          context: FeedComposerContext, exploration: Bool = false, lastResort: Bool = false,
+                          slotsLeft: Int = Int.max, zoneFirm: Bool = false,
+                          exempt: (FeedItem) -> Bool = { _ in false }) -> Int? {
+        guard !candidates.isEmpty else { return nil }
+        let othersCanFill = candidates.lazy.filter { !$0.facts.isNews }.count >= min(slotsLeft, candidates.count)
+        let recentCreators = Set(state.recentCreators.suffix(max(0, Tuning.feedCreatorSpacing - 1)))
+        let runKind = trailingRunKind(state.recentKinds)
+        func spaced(_ c: FeedComposerCandidate) -> Bool {
+            !recentCreators.contains(c.facts.creatorKey.isEmpty ? c.item.source.creatorKey : c.facts.creatorKey)
+        }
+        func varied(_ c: FeedComposerCandidate) -> Bool { runKind == nil || c.item.kind != runKind }
+        let zoneSteps: [Int] = wanted == nil ? [2] : [0, 1, 2]
+        func zoned(_ c: FeedComposerCandidate, _ step: Int) -> Bool {
+            guard let wanted else { return true }
+            return FeedFlow.zoneRank(c.zone, wanted: wanted) <= step
+        }
+        let window = Window(state)
+        func rules(_ c: FeedComposerCandidate, _ level: Int) -> Bool {
+            let f = c.facts
+            let free = exempt(c.item)
+            let mix = level >= 1 || levelMixOK(f, window: window, context: context)
+            let share = level >= 2 || free || (domainOK(f, window: window, context: context)
+                                                && newsOK(f, window: window, othersCanFill: othersCanFill)
+                                                && sensitiveOK(f, window: window))
+            let topic = level >= 3 || topicRunOK(f, window: window)
+            let kind = level >= 4 || varied(c)
+            return mix && share && topic && kind
+        }
+        let passes: [Bool] = exploration ? [true, false] : [false]
+        func find(_ explorePass: Bool, _ level: Int, _ step: Int) -> Int? {
+            candidates.firstIndex { c in
+                (!explorePass || c.facts.explorable) && zoned(c, step) && spaced(c) && rules(c, level)
+            }
+        }
+        for explorePass in passes {
+            if zoneFirm {
+                // Easing off (FE-12): the comfort zone holds until every other soft rule has relaxed.
+                for step in zoneSteps {
+                    if explorePass && step > 0 { break }   // exploring never leaves the comfort zone while easing
+                    for level in 0..<5 {
+                        if let i = find(explorePass, level, step) { return i }
+                        if explorePass && level >= 1 { break }
+                    }
+                }
+                continue
+            }
+            for level in 0..<5 {
+                for step in zoneSteps {
+                    if let i = find(explorePass, level, step) { return i }
+                }
+                // An exploration slot never relaxes its rules to explore: it becomes ordinary.
+                if explorePass && level >= 1 { break }
+            }
+        }
+        return lastResort ? 0 : nil
+    }
+
+    /// Book a placed content card into the composer's memory.
+    static func book(_ c: FeedComposerCandidate, exploration: Bool, into state: inout FeedCadence) {
+        state.recentMarks.append(FeedComposerMark(nodeKey: c.facts.nodeKey, domainKey: c.facts.domainKey,
+                                                  coverageClass: c.facts.coverageClass, sensitive: c.facts.sensitive,
+                                                  followed: c.facts.followed, exploration: exploration,
+                                                  isNews: c.facts.isNews))
+        let keep = max(Tuning.feedDomainWindowCards, Tuning.feedTopicRunMax, Tuning.feedNodeWindowCards, 1)
+        if state.recentMarks.count > keep { state.recentMarks.removeFirst(state.recentMarks.count - keep) }
+        if c.facts.isNews { state.newsCards += 1 }
+        if exploration { state.explorationCards += 1 }
+    }
+
+    /// The kind that has run `Tuning.feedMaxKindRun` times at the tail, if any.
+    static func trailingRunKind(_ kinds: [FeedKind]) -> FeedKind? {
+        guard Tuning.feedMaxKindRun > 0, kinds.count >= Tuning.feedMaxKindRun, let last = kinds.last else { return nil }
+        return kinds.suffix(Tuning.feedMaxKindRun).allSatisfy { $0 == last } ? last : nil
+    }
+
+    // MARK: Tail
+
+    /// The content cards of a recomposed tail: how many content slots to fill after the
+    /// locked cards (at least `feedRecomposeMinContent`, so a swipe never empties the
+    /// projected tail).
+    static func tailContentTarget(removedContent: Int) -> Int {
+        max(removedContent, Tuning.feedRecomposeMinContent)
+    }
+}
+
+// MARK: - Tap calibration (§2.6 step 1)
+
+/// The word taps a watched card drew against the taps FE-6's estimate expected for it.
+/// Fewer taps than expected means the learner knows more than the estimate (τ up: the
+/// window moves down, so items the estimate rates a little harder come in); more taps
+/// means less (τ down). The step is small and bounded, so one card never swings the feed;
+/// over a session the noise cancels and the bias does not. It moves the selection only:
+/// no word becomes known, and a missing tap is never proof (owner, 8 December 2026).
+nonisolated enum FeedTapCalibration {
+    static func toleranceDelta(observedTaps: Int, expectedUnknownTypes: Double, watchedFraction: Double) -> Double {
+        guard expectedUnknownTypes.isFinite, watchedFraction.isFinite,
+              watchedFraction >= Tuning.feedTapCalibrationMinWatched else { return 0 }
+        let expected = min(Tuning.feedTapCalibrationExpectedCap,
+                           Tuning.feedTapCalibrationTapsPerUnknownType * max(0, expectedUnknownTypes)
+                              * max(Tuning.feedTapCalibrationMinWatched, min(1, watchedFraction)))
+        let gap = expected - Double(max(0, observedTaps))
+        let step = max(-Tuning.feedTapCalibrationMaxStep, min(Tuning.feedTapCalibrationMaxStep, Tuning.feedTapCalibrationGain * gap))
+        return abs(step) < 1e-9 ? 0 : step
+    }
+}

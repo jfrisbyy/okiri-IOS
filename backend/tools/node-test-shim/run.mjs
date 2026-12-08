@@ -9,6 +9,8 @@ globalThis.Deno = {
   // File reads for the FE-0 fixture tests (Deno needs --allow-read, see deno.json).
   readFileSync: (path) => new Uint8Array(readFileSync(path)),
   readTextFileSync: (path) => readFileSync(path, "utf8"),
+  // Directory listing (the user-data registry test scans backend/migrations).
+  readDirSync: (path) => readdirSync(path, { withFileTypes: true }).map((d) => ({ name: d.name, isFile: d.isFile(), isDirectory: d.isDirectory() })),
 };
 const dir = process.argv[2];
 let pass = 0, fail = 0;

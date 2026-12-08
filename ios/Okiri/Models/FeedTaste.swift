@@ -577,6 +577,10 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         adjustTolerance(by: -Tuning.tasteToleranceTapStep * Double(count - Tuning.tasteToleranceFreeTaps), now: now)
     }
 
+    /// FE-11: the tap calibration's τ move (`FeedTapCalibration`): word taps against the
+    /// taps the estimate expects. Selection only; it never marks a word known.
+    mutating func calibrateTolerance(by delta: Double, now: Date) { adjustTolerance(by: delta, now: now) }
+
     /// The dwell a signal reports (a fast skip as 0), nil for every other signal.
     static func dwellFraction(_ signal: FeedSignal) -> Double? {
         switch signal {

@@ -2,7 +2,7 @@
 //  ReadView.swift
 //  Okiri
 //
-//  Live French news feed + curated library. The screen honours the reading
+//  News (Okiri summaries from the v2 pool, FE-14; NewsAPI is retired) + curated library. The screen honours the reading
 //  gate (`store.readiness(for: .reading)`): locked → the unlock condition;
 //  bridge (`.foundation`) → only short curated pieces at or below
 //  `Tuning.readingBridgeMaxLevel`; unlocked → feed + library sorted by closeness
@@ -25,6 +25,9 @@ final class ReadModel {
     var displayLimit = Tuning.newsFeedPageSize
     /// The level the feed is sorted around (the learner's level at load time).
     var sortLevel: CEFRLevel = .B1
+    /// FE-14: the learner state Read's news-only pool request is built from (the view sets it);
+    /// nil = the app-written samples (NewsAPI is retired).
+    @ObservationIgnored var newsInputs: (() -> PoolFeedInputs)? = nil
 
     var articles: [NewsArticle] { result?.articles ?? [] }
     var failure: NewsFailure? { result?.failure }
@@ -86,7 +89,9 @@ final class ReadModel {
         let q = query.trimmingCharacters(in: .whitespaces)
         guard !q.isEmpty else { search = .idle; return }
         search = .loading
-        let outcome = await NewsService.search(q)
+        // FE-14: a search over the stories in hand (the pool's, or the samples).
+        let outcome = newsInputs == nil ? await NewsService.search(q)
+            : PoolNewsService.search(q, in: articles, unavailable: failure ?? .serviceError)
         guard token == searchToken else { return }
         switch outcome {
         case .results(let articles): search = .results(articles)
@@ -108,7 +113,12 @@ final class ReadModel {
         if reset { displayLimit = Tuning.newsFeedPageSize }
         sortLevel = level
         isLoading = true
-        let fetched = await NewsService.fetch(category: category)
+        let fetched: NewsFeedResult
+        if let make = newsInputs {   // FE-14: Okiri summaries from the pool
+            fetched = await PoolNewsService.fetch(inputs: make(), category: category)
+        } else {
+            fetched = await NewsService.fetch(category: category)
+        }
         guard token == loadToken else { return }
         result = fetched
         isLoading = false
@@ -192,6 +202,7 @@ struct ReadView: View {
             .navigationDestination(for: ReadingPiece.self) { ReaderView(piece: $0) }
         }
         .task {
+            if model.newsInputs == nil { model.newsInputs = { [store] in store.readNewsInputs() } }   // FE-14
             if readiness == .unlocked, model.result == nil { await model.load(level: level) }
             // Words saved offline / without a key wait for a meaning (E4). Retry
             // whenever the tab opens, not only after the next word sheet — the

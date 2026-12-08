@@ -298,31 +298,10 @@ struct FeedSimulationTests {
         return (day, needs)
     }
 
-    /// One recompose of `recomposeCandidates` candidates through `FeedRanker.compose`
-    /// (the median of 5), in ms. Debug build: FE-11 checks the release build.
-    static func recomposeMillis() -> Double {
-        let catalogue = SimWorld.french
-        let source = SimCandidateSource(catalogue: catalogue, mode: .v1Compatibility, dayZero: EngineFixtures.now)
-        let candidates = catalogue.items.prefix(FeedSimGates.recomposeCandidates).map { item -> FeedItem in
-            FeedItem(id: item.feedId, kind: item.kind, topic: item.topic, level: item.kind == .news ? item.band : nil,
-                            title: "sim-title-\(item.index)",
-                            source: FeedSource(creator: catalogue.creators[item.creator].name, platform: .youtube, url: nil),
-                            publishedAt: source.date(ofDay: item.publishDay))
-        }
-        let context = FeedRankContext(level: .A2, taste: FeedTaste(), now: EngineFixtures.now, watchingUnlocked: true,
-                                      language: .french)
-        let clock = ContinuousClock()
-        var samples: [Double] = []
-        for i in 0..<5 {
-            var ranker = FeedRanker(seed: UInt64(i))
-            let start = clock.now
-            _ = ranker.compose(candidates: candidates, quickChecks: [], speakPrompts: [], context: context,
-                               maxContent: Tuning.feedPageSize)
-            let d = clock.now - start
-            samples.append(Double(d.components.seconds) * 1_000 + Double(d.components.attoseconds) / 1e15)
-        }
-        return samples.sorted()[samples.count / 2]
-    }
+    /// FE-11: one recompose of `recomposeCandidates` scored candidates through the real
+    /// composer (taste v2 on the synthetic tree, FE-6's basis, the slot plan): the median,
+    /// in ms. `FeedRecomposeBudget` asserts it in the harness's release build.
+    static func recomposeMillis() -> Double { FeedRecomposeBench.millis() }
 
     // MARK: Gate evaluation
 
@@ -372,7 +351,7 @@ struct FeedSimulationTests {
                                 && earlyMediaMin >= min(FeedSimBaseline.mediaShareMin, FeedSimGates.mediaShareMin),
                              detail: "comfort mean \(pct(earlyComfort)) vs baseline \(pct(FeedSimBaseline.comfortShareA1ToB1)); below floor max \(pct(early.map(\.belowFloorShare).max())); media min \(pct(earlyMediaMin))"))
         gates.append(SimGate(id: "G3", text: "A1–B1: ≥ \(Int(FeedSimGates.comfortShareMin * 100))% of video impressions in the comfort window, ≤ \(Int(FeedSimGates.belowFloorMax * 100))% below the floor",
-                             expectedToFailUntil: "FE-13",
+                             expectedToFailUntil: "FE-6 calibration from graded evidence (wave 5)",
                              passed: early.allSatisfy { $0.comfortShare >= FeedSimGates.comfortShareMin && $0.belowFloorShare <= FeedSimGates.belowFloorMax },
                              detail: "comfort mean \(pct(SimReport.mean(early) { $0.comfortShare })), min \(pct(early.map(\.comfortShare).min())); below floor mean \(pct(SimReport.mean(early) { $0.belowFloorShare })), max \(pct(early.map(\.belowFloorShare).max()))"))
 
@@ -382,7 +361,7 @@ struct FeedSimulationTests {
         // FE-9's taste v2 holds its component gate (G4·FE-9, TasteRecallGateTests); the feed-level
         // recall also needs FE-11's exploration slots and per-swipe re-rank, and FE-15's first session.
         gates.append(SimGate(id: "G4", text: "taste recall ≥ \(FeedSimGates.tasteRecallSession1) by content card 15 of session 1 and ≥ \(FeedSimGates.tasteRecallFromSession3) from session 3",
-                             expectedToFailUntil: "FE-11",
+                             expectedToFailUntil: "a reachable G4 bar (owner; FE-11 appendix)",
                              passed: s1.allSatisfy { $0 >= FeedSimGates.tasteRecallSession1 } && !s3.isEmpty && s3.allSatisfy { $0 >= FeedSimGates.tasteRecallFromSession3 },
                              detail: "session 1 mean \(pct(SimReport.mean(french) { $0.tasteRecallSession1To15 })), min \(pct(s1.min())); session 3+ mean \(pct(s3.isEmpty ? nil : s3.reduce(0, +) / Double(s3.count))), min \(pct(s3.min()))"))
 
@@ -390,7 +369,7 @@ struct FeedSimulationTests {
         let explorers = eclectic ?? french.filter { $0.archetype == .b2Eclectic }
         let hits = explorers.filter { ($0.hiddenInterestHitSession ?? Int.max) <= FeedSimGates.explorationSessions }.count
         gates.append(SimGate(id: "G5", text: "exploration hit within \(FeedSimGates.explorationSessions) sessions for ≥ \(Int(FeedSimGates.explorationLearnerShare * 100))% of eclectic learners",
-                             expectedToFailUntil: "FE-11",
+                             expectedToFailUntil: "FE-11 long suite (wave 5)",
                              passed: !explorers.isEmpty && Double(hits) / Double(explorers.count) >= FeedSimGates.explorationLearnerShare,
                              detail: "\(hits)/\(explorers.count) eclectic runs found it; first hits \(explorers.map { $0.hiddenInterestHitSession.map(String.init) ?? "never" })"))
 
@@ -412,18 +391,22 @@ struct FeedSimulationTests {
                              passed: nearMastery.day != nil,
                              detail: nearMastery.day.map { "proven on day \($0)" } ?? "still missing \(nearMastery.needs.map(\.rawValue))"))
 
-        // 8. Core lemmas proven per week.
+        // 8. Core lemmas proven per week (FE-15: FE-13's track runs inside the main run, and pack
+        // words get graded review cards — recognition, then recall on a later day).
+        let a1a2 = french.filter { ($0.archetype.spec.level?.order ?? 0) <= CEFRLevel.A2.order }
+        let coreBar = FeedSimGates.coreLemmaWeekFactor * Double(Tuning.vocabNewWordsPerDay) * 7
+        let coreRates = a1a2.map(\.coreLemmasProvenPerWeek)
         gates.append(SimGate(id: "G8", text: "A1/A2: core lemmas proven per week ≥ \(FeedSimGates.coreLemmaWeekFactor) × vocabNewWordsPerDay × 7",
-                             expectedToFailUntil: "FE-13",
-                             passed: false,
-                             detail: "this run wires no core track (FE-13's feed-only component run, CoreWordsGateTests, reports 5–8 a week against the bar): 0 lemmas proven here; true words learned per week (taps) mean \(SimReport.num(SimReport.mean(french) { $0.learnedWordsPerWeek }, 1))"))
+                             expectedToFailUntil: "FE-15 long suite",
+                             passed: !coreRates.isEmpty && coreRates.allSatisfy { $0 >= coreBar },
+                             detail: "bar \(SimReport.num(coreBar, 1)); per A1/A2 learner \(a1a2.map { "\($0.archetype.spec.number):\(SimReport.num($0.coreLemmasProvenPerWeek, 1))" }.joined(separator: " ")); pack cards \(french.map(\.packCards).reduce(0, +)), review cards \(french.map(\.packReviews).reduce(0, +))"))
 
         // 9. v1 beats the baseline.
         let recallNow = SimReport.mean(french) { $0.tasteRecallFromSession3 } ?? 0
         let comfortNow = SimReport.mean(early) { $0.comfortShare } ?? 0
         let mediaNow = french.map(\.mediaShareMin).min() ?? 0
         gates.append(SimGate(id: "G9", text: "v1 beats the baseline on taste recall and comfort-window share without losing media share",
-                             expectedToFailUntil: "FE-11",
+                             expectedToFailUntil: nil,
                              passed: recallNow > FeedSimBaseline.tasteRecallFromSession3 + 0.05
                                 && comfortNow > FeedSimBaseline.comfortShareA1ToB1 + 0.05
                                 && mediaNow >= min(FeedSimBaseline.mediaShareMin, FeedSimGates.mediaShareMin),
@@ -438,7 +421,7 @@ struct FeedSimulationTests {
         gates.append(SimGate(id: "G10", text: "follow share delivered within ±\(FeedSimGates.followShareTolerance) whenever unseen follow items exist",
                              expectedToFailUntil: nil,
                              passed: !measured.isEmpty && (worstFollow ?? 1) <= FeedSimGates.followShareTolerance,
-                             detail: "\(all.map(\.follows).reduce(0, +)) follows from \(intents) intents; \(measured.count) runs measured over \(measured.map(\.followSessions).reduce(0, +)) sessions; shares \(measured.map { pct($0.followShare) }.joined(separator: ",")); worst distance \(SimReport.num(worstFollow))"))
+                             detail: "\(all.map(\.follows).reduce(0, +)) follows from \(intents) intents; supplies at session start \(all.filter { !$0.followSupplies.isEmpty }.map { "\($0.archetype.spec.number)\($0.languageCode):\($0.followSupplies)" }.joined(separator: " ")); \(measured.count) runs measured over \(measured.map(\.followSessions).reduce(0, +)) sessions; shares \(measured.map { pct($0.followShare) }.joined(separator: ",")); worst distance \(SimReport.num(worstFollow))"))
 
         // 11. Asks.
         let firstOpen = all.map(\.asksInFirst6Cards).reduce(0, +)
@@ -446,10 +429,7 @@ struct FeedSimulationTests {
                              expectedToFailUntil: nil,
                              passed: firstOpen == 0 && all.allSatisfy { $0.sessions == 0 || $0.asksShown <= FeedSimGates.maxAsksPerSession * $0.sessions },
                              detail: "asks in the first 6 cards: \(firstOpen); asks shown: \(all.map(\.asksShown).reduce(0, +))"))
-        gates.append(SimGate(id: "G11b", text: "profileCompleteness ≥ \(FeedSimGates.profileCompletenessDay7) by day 7 for ≥ \(Int(FeedSimGates.profileCompleteLearnerShare * 100))% of answering archetypes",
-                             expectedToFailUntil: "FE-23",
-                             passed: false,
-                             detail: "no profiling asks or profileCompleteness yet"))
+        gates.append(SimAsks.g11b(all))   // FE-23: asserted where runs reach day 7 (ProfilingGateTests, the long suite)
 
         // 12. The synthetic language degrades and passes what needs no target-language data.
         let xxOK = synthetic.allSatisfy { $0.emptySessions == 0 && $0.conceptCardsShown == 0 && $0.contentCards > 0
@@ -497,20 +477,24 @@ struct FeedSimulationTests {
         let successes = french.compactMap(\.flowSuccessMean)
         let successMean = successes.isEmpty ? nil : successes.reduce(0, +) / Double(successes.count)
         gates.append(SimGate(id: "G17", text: "session success within \(FeedSimGates.flowSuccessTarget) ± \(FeedSimGates.flowSuccessBand) for every placed French archetype (the 85% rule)",
-                             expectedToFailUntil: "FE-11",
+                             expectedToFailUntil: nil,
                              passed: !placedSuccess.isEmpty && placedSuccess.allSatisfy(inBand),
-                             detail: "mean \(pct(successMean)), placed learners \(pct(placedSuccess.min()))–\(pct(placedSuccess.max()))"))
+                             detail: "mean \(pct(successMean)), placed learners \(pct(placedSuccess.min()))–\(pct(placedSuccess.max())) (\(french.filter { $0.archetype.spec.level != nil }.map { "\($0.archetype.spec.number):\(pct($0.flowSuccessMean))" }.joined(separator: " ")))"))
         gates.append(SimGate(id: "G17b", text: "session success within \(FeedSimGates.flowSuccessTarget) ± \(FeedSimGates.flowSuccessBand) for the true beginner",
-                             expectedToFailUntil: "FE-15",
+                             expectedToFailUntil: "FE-15 starter curation",
                              passed: !beginnerSuccess.isEmpty && beginnerSuccess.allSatisfy(inBand),
                              detail: "true beginner \(pct(beginnerSuccess.min())); the band window holds nothing a 60-word learner follows comfortably"))
 
         // 13. Recompose budget.
+        // FE-11: asserted in the release build by `FeedRecomposeBudget` (FeedComposerTests.swift:
+        // `run.sh -c release -Xswiftc -enable-testing --filter FeedRecomposeBudget`); here, in the debug
+        // build, the composer's time and the main-actor per-swipe path are reported.
+        let swipeMean = SimReport.mean(french) { $0.recomposes > 0 ? $0.recomposeMillisMean : nil }
         gates.append(SimGate(id: "G13", text: "recompose ≤ \(FeedSimGates.recomposeBudgetMillis) ms for \(FeedSimGates.recomposeCandidates) candidates (release build)",
                              expectedToFailUntil: nil,
                              passed: recomposeMillis <= FeedSimGates.recomposeBudgetMillis,
-                             detail: "today's compose of \(FeedSimGates.recomposeCandidates) candidates: \(SimReport.num(recomposeMillis, 2)) ms in the harness's debug build; per-swipe recompose does not exist yet",
-                             reportOnly: "asserted by FE-11 in the harness's release build"))
+                             detail: "composer, \(FeedSimGates.recomposeCandidates) scored candidates: \(SimReport.num(recomposeMillis, 2)) ms in the harness's debug build; per-swipe recompose on the main actor (FeedModel, debug): mean \(SimReport.num(swipeMean, 1)) ms over \(french.map(\.recomposes).reduce(0, +)) swipes",
+                             reportOnly: "asserted by FeedRecomposeBudget in the harness's release build"))
         return gates
     }
 
@@ -545,7 +529,7 @@ struct FeedSimulationTests {
         lines.append("diversity: nodes per 20 content \(SimReport.num(SimReport.mean(french) { $0.distinctNodesPer20Mean }, 1)), worst Gini \(SimReport.num(french.map(\.creatorGiniMax).max())), longest domain run \(french.map(\.longestDomainRun).max() ?? 0)")
         lines.append("mastery: concepts newly proven \(french.map(\.provenNew).reduce(0, +)) over \(french.count) runs; proving cards opened/filled \(french.map(\.certNeedOpened).reduce(0, +))/\(french.map(\.certNeedFilled).reduce(0, +))")
         lines.append("negative: fast-skip \(pct(SimReport.mean(french) { $0.fastSkipRate })), not interested \(pct(SimReport.mean(french) { $0.notInterestedRate }))")
-        lines.append("cost: compose mean \(SimReport.num(SimReport.mean(french) { $0.composeMillisMean }, 1)) ms (debug), fetches per session \(SimReport.num(SimReport.mean(french) { $0.fetchesPerSession }, 1))")
+        lines.append("cost: compose mean \(SimReport.num(SimReport.mean(french) { $0.composeMillisMean }, 1)) ms (debug), per-swipe recompose mean \(SimReport.num(SimReport.mean(french) { $0.recomposeMillisMean }, 1)) ms over \(french.map(\.recomposes).reduce(0, +)) recomposes (debug, main actor), fetches per session \(SimReport.num(SimReport.mean(french) { $0.fetchesPerSession }, 1))")
         lines.append("xx: media min \(pct(synthetic.map(\.mediaShareMin).min())), empty sessions \(synthetic.map(\.emptySessions).reduce(0, +)), concept cards \(synthetic.map(\.conceptCardsShown).reduce(0, +)), comfort \(pct(SimReport.mean(synthetic) { $0.comfortShare }))")
         if !v2.isEmpty {
             lines.append("reference, the engine on the direct path (v1): recall s3+ \(pct(SimReport.mean(v2) { $0.tasteRecallFromSession3 })), A1–B1 comfort \(pct(SimReport.mean(v2.filter { $0.archetype.isA1ToB1 }) { $0.comfortShare })), below floor \(pct(SimReport.mean(v2.filter { $0.archetype.isA1ToB1 }) { $0.belowFloorShare })), news share \(pct(SimReport.mean(v2) { $0.newsShare }))")

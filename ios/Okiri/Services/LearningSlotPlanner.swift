@@ -92,6 +92,7 @@ nonisolated struct LearningCardCandidate: Hashable, Sendable {
         switch item.kind {
         case .microLesson:
             if let pack = MicroPackFlow.candidate(item) { return pack }   // FE-13: word, phrase and scenario packs
+            if let review = PackReview.candidate(item) { return review }   // FE-15: graded review of pack words
             guard let lesson = item.microLesson else { return nil }
             var evidence: Set<MasteryEvidenceKind> = [.recognition]
             if lesson.items.contains(where: { $0.isTyped }) { evidence.formUnion([.recall, .productive]) }
@@ -227,6 +228,11 @@ nonisolated enum LearningSlotPlanner {
 
     /// Whether a candidate may fill a slot at all (hard rules).
     static func isEligible(_ k: LearningCardCandidate, targets: [String: ConceptTarget]) -> Bool {
+        // The productive flag (wave 4): a concept natives only recognise is never asked for in production.
+        if let conceptId = k.conceptId, targets[conceptId]?.recognitionOnly == true,
+           k.kind == .recallCheck || k.kind.isProduction {
+            return false
+        }
         // Recall is offered on a later day than recognition.
         if k.kind == .recallCheck, let conceptId = k.conceptId, let t = targets[conceptId],
            t.missingEvidence.contains(.recall), !t.recallAllowedToday {

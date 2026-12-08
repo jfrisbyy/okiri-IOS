@@ -115,6 +115,7 @@ export type RejectReason =
   | "not_embeddable"
   | "not_public"
   | "age_restricted"
+  | "made_for_kids" // AS-7 Y9: YouTube Developer Policies III.E.4.j
   | "live_or_no_duration"
   | "between_bands"
   | "too_long"

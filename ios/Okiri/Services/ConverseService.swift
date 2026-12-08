@@ -67,8 +67,9 @@ nonisolated enum TalkModelClient {
         guard hasKey else { return .failure(.noKey) }
         // Signed out reads as "no key": the learner has no session to call the proxy with.
         let guardValue = mode.flatMap { TalkSafety.guardValue(for: $0) }
+        // Every talk surface sends the learner's own words (AS-2): the consent gate applies.
         guard let request = await ProxyClient.chat(messages: messages, temperature: temperature, timeout: timeout,
-                                                   guard: guardValue) else {
+                                                   guard: guardValue, learnerContent: true) else {
             return .failure(.noKey)
         }
 

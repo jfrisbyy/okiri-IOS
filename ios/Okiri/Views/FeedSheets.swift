@@ -182,6 +182,9 @@ struct FeedSettingsSheet: View {
                 cardTypes
                 levelSection
                 FollowingSection(model: model)
+                NewsPreferencesSection()   // FE-14
+                LearnerProfileSection(model: model)   // FE-17/FE-23: every answer editable, Kiri's memory
+                FeedContextSection()   // context signals (wave 4)
                 learnedSection
             }
             .padding(.horizontal, Space.xl)

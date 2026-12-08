@@ -233,15 +233,24 @@ nonisolated struct SpeakTranscribeLedger: Hashable, Sendable {
     }
 
     mutating func noteSent(seq: Int, result: SpeakTranscribeSendResult) {
-        attempts[seq, default: 0] += 1
         switch result {
         case .accepted:
+            attempts[seq, default: 0] += 1
             acknowledged.insert(seq)
         case .refused:
+            attempts[seq, default: 0] += 1
             merger.giveUp(seq: seq)     // the server will never take it (too big, out of range): a gap
         case .failed:
+            attempts[seq, default: 0] += 1
             if attempts[seq, default: 0] >= Tuning.speakTranscribeMaxSendAttempts { merger.giveUp(seq: seq) }
+        case .offline:
+            break                       // nothing reached the server: no attempt is spent, the chunk waits for the network
         }
+    }
+
+    /// Seqs given up (never received, refused, or failed past their attempts): the transcript's gaps.
+    var gaps: [Int] {
+        merger.resolved.values.filter { $0.status == .failed && ($0.words ?? []).isEmpty }.map(\.seq).sorted()
     }
 
     mutating func noteDone(lastSeq: Int) {
@@ -277,6 +286,26 @@ nonisolated enum SpeakTranscribeSendResult: Hashable, Sendable {
     case refused(status: Int)
     /// A network failure or a 5xx: worth another try.
     case failed
+    /// No network path: nothing was sent, so no attempt is spent (wave 4, offline handling).
+    case offline
+
+    /// The result for an HTTP answer (nil status: no answer at all). Pure, so the
+    /// classification is tested: 2xx accepted; 401 (a token that expired mid-session),
+    /// 408, 429 and 5xx worth another try; any other 4xx is refused for good (a gap).
+    static func classify(statusCode: Int?, duplicate: Bool = false, offline: Bool = false) -> SpeakTranscribeSendResult {
+        if offline { return .offline }
+        guard let statusCode else { return .failed }
+        if (200..<300).contains(statusCode) { return .accepted(duplicate: duplicate) }
+        if [401, 408, 429].contains(statusCode) || statusCode >= 500 { return .failed }
+        return (400..<500).contains(statusCode) ? .refused(status: statusCode) : .failed
+    }
+
+    /// URL errors that mean "no network path" rather than "the server failed".
+    static func isOffline(_ error: Error) -> Bool {
+        guard let code = (error as? URLError)?.code else { return false }
+        return [.notConnectedToInternet, .networkConnectionLost, .cannotFindHost, .cannotConnectToHost,
+                .dataNotAllowed, .internationalRoamingOff, .dnsLookupFailed].contains(code)
+    }
 }
 
 nonisolated protocol SpeakTranscribeTransport: Sendable {
@@ -318,15 +347,16 @@ nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
         request.timeoutInterval = Tuning.speakTranscribeTimeout
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         request.httpBody = SpeakTranscribeMultipart.body(chunk, audio: audio, boundary: boundary)
-        guard let signed = await ProxyClient.authorized(request),
-              let reply = try? await URLSession.shared.data(for: signed),
-              let http = reply.1 as? HTTPURLResponse else { return .failed }
-        let data = reply.0
-        if (200..<300).contains(http.statusCode) {
-            let reply = try? JSONDecoder().decode(SpeakTranscribeAccepted.self, from: data)
-            return .accepted(duplicate: reply?.duplicate ?? false)
+        // No session (signed out) or no AI consent: refused, never retried into a loop (AS-2).
+        guard let signed = await ProxyClient.authorized(request) else { return .refused(status: 401) }
+        do {
+            let (data, response) = try await URLSession.shared.data(for: signed)
+            guard let http = response as? HTTPURLResponse else { return .failed }
+            let duplicate = (try? JSONDecoder().decode(SpeakTranscribeAccepted.self, from: data))?.duplicate ?? false
+            return SpeakTranscribeSendResult.classify(statusCode: http.statusCode, duplicate: duplicate)
+        } catch {
+            return SpeakTranscribeSendResult.classify(statusCode: nil, offline: SpeakTranscribeSendResult.isOffline(error))
         }
-        return (400..<500).contains(http.statusCode) && http.statusCode != 429 ? .refused(status: http.statusCode) : .failed
     }
 
     func status(_ request: SpeakTranscribeStatusRequest) async -> SpeakTranscribeStatus? {
@@ -348,11 +378,21 @@ nonisolated struct ProxySpeakTranscribeTransport: SpeakTranscribeTransport {
 
 /// Drives the ledger with a transport: send each chunk as it closes, poll for
 /// results, and finish with "done" (re-sending what the server never got). The
-/// caller owns the clock: it calls `refresh()` when it wants results.
+/// caller owns the clock: it calls `refresh()` when it wants results, or
+/// `finishAndWait` once the session ends (wave 4: retries with backoff, offline
+/// handling, a bounded wait that hands back what is ready and can be resumed).
 actor SpeakTranscribeUploader {
     private(set) var ledger: SpeakTranscribeLedger
     private var audio: [Int: Data] = [:]
     private let transport: any SpeakTranscribeTransport
+    /// When the server last asked to be polled again, seconds.
+    private(set) var pollAfterSeconds: Double = Tuning.speakTranscribeDefaultPollSeconds
+    /// Calls in a row that reached nothing (a failed or offline send, an unanswered poll): the backoff's input.
+    private(set) var consecutiveFailures = 0
+    /// The last send went nowhere for want of a network path.
+    private(set) var isOffline = false
+    /// The last chunk refused for good (its HTTP status), for the learner-facing outcome.
+    private(set) var lastRefusal: Int?
 
     init(sessionId: String, language: String, consent: String, transport: any SpeakTranscribeTransport = ProxySpeakTranscribeTransport()) {
         self.ledger = SpeakTranscribeLedger(sessionId: sessionId, language: language, consent: consent)
@@ -366,12 +406,27 @@ actor SpeakTranscribeUploader {
         await sendPending()
     }
 
-    /// Sends every planned chunk not yet accepted (retries after a failure).
+    /// Sends every planned chunk not yet accepted (retries after a failure). Offline,
+    /// it stops at the first chunk that could not leave: the rest wait for the network.
     func sendPending() async {
         for seq in ledger.toSend {
             guard let upload = ledger.upload(for: seq), let data = audio[seq] else { continue }
             let result = await transport.send(upload, audio: data)
             ledger.noteSent(seq: seq, result: result)   // the audio is kept until complete: "missing" may ask again
+            switch result {
+            case .accepted:
+                consecutiveFailures = 0
+                isOffline = false
+            case .refused(let status):
+                lastRefusal = status
+            case .failed:
+                consecutiveFailures += 1
+                isOffline = false
+            case .offline:
+                consecutiveFailures += 1
+                isOffline = true
+                return
+            }
         }
     }
 
@@ -380,11 +435,15 @@ actor SpeakTranscribeUploader {
     func refresh() async -> (words: [SpokenWord], sentences: [SpeakWordRange]) {
         await sendPending()
         let seqs = ledger.toPoll
-        if !seqs.isEmpty || ledger.lastSeq != nil {
+        if !seqs.isEmpty || (ledger.lastSeq != nil && !ledger.isComplete) {
             let op: SpeakTranscribeStatusRequest.Op = ledger.lastSeq != nil && !ledger.serverDone ? .done : .poll
             if let status = await transport.status(SpeakTranscribeStatusRequest(op: op, sessionId: ledger.sessionId, seqs: seqs,
                                                                                lastSeq: op == .done ? ledger.lastSeq : nil)) {
                 ledger.apply(status)
+                pollAfterSeconds = status.pollAfterSeconds > 0 ? status.pollAfterSeconds : Tuning.speakTranscribeDefaultPollSeconds
+                consecutiveFailures = 0
+            } else {
+                consecutiveFailures += 1
             }
         }
         if ledger.isComplete { audio.removeAll() }
@@ -399,5 +458,35 @@ actor SpeakTranscribeUploader {
         return await refresh()
     }
 
+    /// The session ended: says "done", then polls (with backoff after failures) until
+    /// every chunk is resolved or `maxWait` seconds pass. Never a wait without end: past
+    /// the wait it returns what is ready (`complete == false`), and calling it again later
+    /// (the network is back) picks up where it stopped; nothing is sent twice.
+    func finishAndWait(maxWait: Double = Tuning.speakTranscribeFinishWaitSeconds,
+                       sleep: @Sendable (Double) async -> Void = SpeakTranscribeUploader.sleep) async -> SpeakTranscriptResult {
+        if ledger.lastSeq == nil { await finish() } else { await refresh() }
+        var waited = 0.0
+        while !ledger.isComplete, ledger.lastSeq != nil, waited < maxWait, !Task.isCancelled {
+            let delay = SpeakTranscribeBackoff.delay(consecutiveFailures: consecutiveFailures, pollAfter: pollAfterSeconds)
+            let step = max(0.01, min(delay, maxWait - waited))
+            await sleep(step)
+            waited += step
+            await refresh()
+        }
+        return result
+    }
+
+    /// The transcript as it stands, with its completeness and gaps.
+    var result: SpeakTranscriptResult {
+        let merged = ledger.merger.merged()
+        return SpeakTranscriptResult(words: merged.words, sentences: merged.sentences, complete: ledger.isComplete,
+                                     gaps: ledger.gaps, chunks: ledger.planned.count, offline: isOffline, refusedStatus: lastRefusal)
+    }
+
     var isComplete: Bool { ledger.isComplete }
+
+    /// The real clock's sleep (tests pass a virtual one).
+    static let sleep: @Sendable (Double) async -> Void = { seconds in
+        try? await Task.sleep(nanoseconds: UInt64(max(0, seconds) * 1_000_000_000))
+    }
 }

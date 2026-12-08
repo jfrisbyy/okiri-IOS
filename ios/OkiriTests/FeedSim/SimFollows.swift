@@ -42,6 +42,12 @@ nonisolated enum SimFollows {
     /// Follows the heavy follower makes after one session at most.
     static let followsPerSession = 3
 
-    /// Unseen follow items a session needs to fill the share over a session of `cards` cards.
-    static func needed(cards: Int) -> Int { Int((Double(cards) * Tuning.feedFollowShare).rounded(.up)) }
+    /// Unseen follow items a session needs to fill the share over a session of `cards` cards. The
+    /// share is of CONTENT cards (§2.5), so the measure counts the content a session holds at the
+    /// learning target (FE-11's fix: counting every card asked for more follow items than the share
+    /// can use, and on the tree path no session qualified).
+    static func needed(cards: Int) -> Int {
+        let content = Double(cards) * (1 - FeedSimGates.learningTarget(.A2))
+        return Int((content * Tuning.feedFollowShare).rounded(.up))
+    }
 }

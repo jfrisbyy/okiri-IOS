@@ -127,3 +127,34 @@ Services/MicroPackService.swift     # FE-13 track and pack client, the shelf the
 Services/SafetyGuard.swift          # wave 3 guardrails: the proxy's safety verdict, declined and crisis notices, crisis resources
 Services/GraderLanguageRules.swift  # wave 3 night decisions: strict homophones and spoken forms for typed answers, per language
 Services/PronunciationPolicy.swift  # wave 3 night decisions: MMS Practice-level pronunciation scoring in every language, never toward level-up
+Services/FeedComposer.swift         # FE-11 composition rules (§2.5), exploration slots, the per-swipe recompose tail
+Services/PackReview.swift           # FE-15 graded review of pack words (recognition, then recall on a later day) as one card
+Services/FirstSession.swift         # FE-15 first session: starter bands, script order, behavioural band-up, bandit population priors
+Services/FeedContext.swift          # wave 4 context signals: buckets, per-learner context memory, the tilt the composer applies
+Services/FeedConnectivityMonitor.swift # wave 4 context signals: the network path as unmetered, metered, constrained or offline
+Models/LearnerLanguages.swift       # task #36 several target languages per learner: parked records, the language list, the switcher, what may be added
+Models/PrivacyConsent.swift         # AS-2 App Store: the AI consent and legal acceptance on the device, the consent gate at ProxyClient, the consent sync
+Services/AccountDeletion.swift      # AS-1b App Store: account / guest data deletion flow, wire, transport, the device wipe after the server confirms
+Services/LegalLinks.swift           # AS-3 App Store: Settings → Legal links, the first screen's agreement line, the AI consent copy
+Services/AIReport.swift             # AS-2 App Store: "Report this reply" (reason, hash, optional text) and its client
+Models/Entitlement.swift            # MZ-7 monetization: plans, status, paid features, allowances, the server row, the resolved state
+Services/EntitlementResolver.swift  # MZ-7 server row + StoreKit + the beta build → one EntitlementState
+Services/FeatureGate.swift          # MZ-7 the one gate for paid taps (the YouTube rule: never a paywall on a video surface)
+Services/PaywallPolicy.swift        # MZ-7 headlines, the plan line, open-week messages, remote-config clamps, arms
+Services/EntitlementClient.swift    # MZ-7 the `entitlements` get: request, transport, the persisted store, AppStore.entitlement
+Models/NotificationPrefs.swift      # RL-1 notification settings, ask state and the device ledger
+Services/NotifyPolicy.swift         # RL-1 caps, quiet hours, gap and fatigue (shared fixture with the server)
+Services/NotificationPlanner.swift  # RL-1 the local plan (streak saver + review due, weekly recap), habitual time, the soft-ask rule
+Services/NotificationCopy.swift     # RL-1 English notification copy, the guilt lint and length budgets
+Services/RetentionNotifications.swift # RL-1 the observable notification state and the AppStore adapter
+Models/OfficialAccounts.swift       # task #35 official Okiri accounts: the card credit, the follow ref, the composer share cap
+Models/NewsPreferences.swift        # FE-14 news mix (emphasis, country, learned drift) per language
+Services/PoolNewsService.swift      # FE-14 Read news from the v2 pool, search in hand, the preferences store
+Models/LearnerProfile.swift         # FE-17 goals, declared interests, level self-report, Kiri facts, memory settings, account merge
+Services/ProfilePriors.swift        # FE-17 profile → P(t) priors, the planner's goalMatch, scenario themes
+Services/KiriMemory.swift           # FE-17 the Kiri memory interface: remember, forget, the prompt context behind consent
+Services/LearnerProfileStore.swift  # FE-17 the observable per-language profile store and the AppStore adapter (account sync)
+Services/ProfilingAsks.swift        # FE-23 the ask catalogue, the scheduler, profileCompleteness, English copy
+Services/FeedProfiling.swift        # FE-17/FE-23 inside FeedModel: priors on requests and composes, ask cards, answers
+Services/SpeakTranscriptClient.swift # wave 4 speaking device client: the speak-route table client, the transcript plan per tier, backoff, the result
+Services/VideoSpeedScrub.swift      # wave 4 speed scrub sideways on every video: gesture → rate, the 1× snap, remembered speeds, caption replay

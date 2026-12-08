@@ -59,7 +59,8 @@ export interface LlmResponse {
   searchResults?: SearchResultRef[];
   /** Result images, when asked for and returned. */
   images?: SearchImageRef[];
-  usage: { promptTokens: number; completionTokens: number };
+  /** Tokens, and the real cost when the provider reports it (OpenRouter `usage.cost`, asked for with `usage.include`; M2). */
+  usage: { promptTokens: number; completionTokens: number; costMicroUsd?: number };
 }
 
 export interface LlmClient {
@@ -101,6 +102,8 @@ export class OpenRouterClient implements LlmClient {
       messages: [{ role: "system", content: req.system }, { role: "user", content: req.user }],
       temperature: CONFIG.llm.temperature[req.task],
       max_tokens: CONFIG.llm.maxTokens[req.task],
+      // M2: the reply carries the call's real cost, which MeteredLlm books instead of the estimate.
+      usage: { include: true },
     };
     // Search models do not take response_format; their JSON is requested in the prompt.
     if (req.json && req.task !== "research") body.response_format = { type: "json_object" };
@@ -177,8 +180,19 @@ export function parseCompletion(data: unknown, model: string): LlmResponse {
     citations: [...new Set(urls)],
     searchResults,
     images,
-    usage: { promptTokens: Number(d?.usage?.prompt_tokens) || 0, completionTokens: Number(d?.usage?.completion_tokens) || 0 },
+    usage: replyTokens(d?.usage),
   };
+}
+
+/** Token counts and, when present, the real cost in micro-USD (`usage.cost` is in USD credits). */
+function replyTokens(
+  // deno-lint-ignore no-explicit-any
+  u: any,
+): LlmResponse["usage"] {
+  const usage: LlmResponse["usage"] = { promptTokens: Number(u?.prompt_tokens) || 0, completionTokens: Number(u?.completion_tokens) || 0 };
+  const cost = u?.cost === undefined || u?.cost === null ? NaN : Number(u.cost);
+  if (Number.isFinite(cost) && cost >= 0) usage.costMicroUsd = Math.round(cost * 1_000_000);
+  return usage;
 }
 
 /** Pulls a JSON object out of a model reply (fenced or surrounded by prose). Returns null when none parses. */

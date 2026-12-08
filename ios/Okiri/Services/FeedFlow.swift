@@ -111,6 +111,8 @@ nonisolated struct FeedContextSignals: Hashable, Sendable {
     var justAfterLesson: Bool = false
     /// "Chill" (−1) … "Push me" (+1); 0 = default.
     var push: Double = 0
+    /// Wave 4 context signals: motion, with motion permission (`.unknown` until gathered).
+    var motion: FeedMotion = .unknown
 
     /// A context in which the feed leans toward comfort.
     var tiltsToComfort: Bool {
@@ -554,6 +556,12 @@ nonisolated struct FeedSlotPlan: Sendable {
     var zones: any FeedZoneEstimating
     var targets: [String: ConceptTarget] = [:]
     var profile: LearningPlannerProfile
+    /// FE-15: no learning card before this many content cards (the first session's word pack
+    /// comes after its first clips).
+    var firstLearningAfter: Int = 0
+    /// FE-11: the zone estimate reads the scorer's own basis, so a candidate's zone is the one
+    /// its value already worked out (no second coverage pass per recompose).
+    var zonesFromScorer: Bool = false
 
     /// The plan the store and flow state call for (`FeedModel` builds it per compose).
     static func make(level: CEFRLevel, flow: FeedFlowState, context: FeedContextSignals,

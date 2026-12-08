@@ -2578,7 +2578,7 @@ packages named).
 | G9 v1 beats the baseline (recall, comfort, media) | equal by definition | expected to fail until FE-11 |
 | G10 follow share within ±0.05 | no follows | expected to fail until FE-22 |
 | G11a no asks in the first 6 cards, ≤ 1 per session | 0 asks | asserted |
-| G11b profileCompleteness ≥ 0.75 by day 7 | none | expected to fail until FE-23 |
+| G11b profileCompleteness ≥ 0.75 by day 7 | none | asserted since FE-23 (wave 4): `ProfilingGateTests`, 7 sim days; report-only in the 3-day fast suite |
 | G12 `xx`: no crash, no empty feed, no concept cards, media gate holds | holds | asserted |
 | G13 recompose ≤ 5 ms for 200 candidates | 2.4–6.2 ms debug | reported only; FE-11 asserts it in a release build |
 
@@ -3447,3 +3447,524 @@ has"). Server-enforced in `llm-proxy`; details in `docs/backend-key-proxies.md`,
   can be reused by `rewrite_service` and the discover agent; not wired yet.
 - A near-miss hint for "avais" vs "n'avais" needs a verdict that carries a hint.
 - Item-specific colloquial alternatives (te rappelles, amener for things) need a `spoken` content field.
+
+## Appendix (task #36). Several target languages per learner, as landed (wave 4, 8 December 2026)
+
+Owner decision: each language is like its own account; delegated defaults (one subscription, one
+streak, shared native language, one language in the feed at a time, last-used language opens,
+the account syncs every language).
+
+**Device.**
+- `Models/LearnerLanguages.swift` (pure): `LanguageRecord` (everything the store keeps per
+  language: cards, concepts, errors, θ and latched band, placement, session and lesson counters,
+  practice minutes, bests, check-ins, unlocks, metrics, passes, saved clips, saved scenario guides,
+  the displayed level when parked), `LearnerLanguages` (codes in the order added, plus the active
+  one), `LanguageOffer` (what "Learn a new language" may offer: the store's registry, today
+  `TargetLanguageConfig.shipped`, minus learned languages and the native one) and
+  `LanguageSwitcherMenu` (rows, actions, copy).
+- `AppStore` keeps the ACTIVE language's record in its live properties and under the keys every
+  earlier build used; the others are parked under `ff.languageRecords.v1`, the list under
+  `ff.learnerLanguages.v1`. `switchTargetLanguage(to:)` parks the active record and installs the
+  chosen one (fresh the first time); taste, vocabulary, follows, speaking ledger, level holds,
+  pack cursors and context memory were already keyed by language and follow the active code.
+  `currentTargetLanguage` now reads the active code. Refused for a language not offered, during a
+  lesson, or under a load error. `AppStore(persistence:languageRegistry:)` lets tests run "xx".
+- Global, never parked: the practice days (one streak), XP, preferences, the language pair's
+  native side, the account. The subscription is per user on the server (`user_entitlements`), so
+  it covers every language by construction.
+- **Migration:** a save without `ff.learnerLanguages.v1` is the first language's record (the
+  pair's target, else `legacySaveLanguageCode`). Nothing moves, so nothing can be lost; tested.
+- `GapItem.language` (ISO code) is stamped by `save()` on every card of a language other than the
+  authored content's; nil means the authored-content language (every older card), so a save never
+  rewrites a French card. `AnswerGrader.grade` and
+  `acceptedForms` default to the card's language's rules (`GraderLanguageRules.rules(forGap:)`),
+  and `LenientGrading` passes them on; a card without a language is the authored content's.
+- The bundled curriculum (one language's) never seeds or refreshes another language's record
+  (`activeLanguageHasAuthoredContent` guards `foundationSlice` and the seeded-card refresh).
+- **Account sync:** `ProgressSnapshot` gains `activeLanguage`, `learnerLanguages` and `languages`
+  (the parked records, without device metrics). The top-level fields stay the active language's,
+  so earlier builds read the row as before. Applying a row first parks this device's record when
+  it runs another language, then lays the row on its active language; the row's parked records
+  win per language, a language only this device has is kept, and an earlier build's row (no
+  language fields) never costs a parked language. No server change, so no migration (number 0021 went to the App Store package when wave 4 was integrated).
+- **Views:** the top-right avatar is a `Menu` (`LanguageSwitcherButton`: languages with level,
+  active checked; "Learn a new language"; "Open profile"). `AddLanguageView` lists the ready
+  languages (the rest "Coming soon"); choosing one switches to a fresh record, and the root then
+  runs the existing onboarding for it (the placement choice for a signed-in learner; a guest
+  starts at A1 as with the first language). `AppHomeView` rebuilds the feed on a switch
+  (`.id(activeLanguageCode)`).
+- Tests: `MultiLanguageTests` (switching and isolation of cards, mastery, placement, Library,
+  vocabulary, follows, taste and the feed, from French and from "xx"; the one streak; migration;
+  tolerant decoding; the grader per language; account round trip and an earlier build's row;
+  sign-out; the switcher and the offer).
+
+**Known seams (not done):**
+- The placement test's probes and the concept taxonomy are the authored-content language's; a
+  second shipped language needs its own concept map and probes (wave 7) before "Take a placement
+  test" is offered in it. Only French ships today, so the switcher offers no second language in
+  the app yet.
+- Kiri's memory of a language (FE-17) must key by the active code when it lands.
+- A row written by an older build after a newer one drops the parked records on the account (the
+  device keeps its own copy); every beta tester runs the new build.
+
+## Appendix (wave 4). App Store blockers, as landed (8 December 2026)
+
+Packages AS-1a, AS-1b, AS-2, AS-3 and AS-7 Y9 of `docs/app-store-submission-kit.md` (Y3 documented for the owner,
+Y4 untouched). The full record, with deploy notes and what was not done, is the kit's appendix "as built in wave 4".
+In short:
+- **Migration 0021** (additive): `account_deletions`, `user_consents`, `ai_reports`, `delete_user_data` (explicit
+  deletes plus a sweep of every uuid `user_id` table, so new tables are covered), `delete_install_data`,
+  `delete_user_recordings`, `user_data_coverage()`, and the daily deletion retry. A separate
+  `0024_app_store_mfk_purge.OWNER_APPROVAL_REQUIRED.sql` purges made-for-kids videos already in the pool.
+- **Functions:** `delete-account`, `delete-install-data`, `consent` and `ai-report`. `llm-proxy` and `stt-proxy` gain
+  the consent check: 403 `consent_required` for learner-content calls, with the `AI_CONSENT_ENFORCE=off` kill switch.
+  Sign in with Apple revocation is inert until the `APPLE_*` secrets are set.
+- **Device:** `AIConsentGate` in `ProxyClient.authorized` (nothing with the learner's words is signed before consent),
+  `AIConsentSheet`, Profile → "Privacy and legal", Profile → "Delete account" or "Delete my data", "Report this
+  reply" in `ConverseView`, the agreement footer, `PrivacyInfo.xcprivacy`, a language-neutral microphone string, and
+  `ios/tools/privacy_manifest_lint.py` (run by `run.sh`).
+- **Language rule:** nothing here is per language except `ai_reports.language`. The tests run the report path and
+  the MFK rule for French and "xx". No FE-1 simulation gate belongs to this package.
+- **Tests:** backend `account_deletion_test`, `apple_auth_test`, `ai_consent_test`, `ai_reports_test`,
+  `user_data_registry_test` and `youtube_rules_test` (MFK); pg-check `run_account_deletion_check.sh`; Swift
+  `AccountDeletionTests` and `PrivacyConsentTests`.
+
+## Appendix (wave 4). Monetization beta slice and local-notification retention, as landed (8 December 2026)
+
+Packages MZ-1, MZ-4 (`get` and the beta grant) and MZ-7 of `docs/monetization-spec.md`, and RL-1 of
+`docs/retention-lifecycle-spec.md` (local notifications only; no APNs). One subscription covers every target language:
+nothing in either package is keyed by language. No StoreKit and no paywall UI this wave (MZ-8, wave 5).
+
+**Monetization, backend.**
+- **Migration 0022** (`0022_store_entitlements.sql`, additive, for review): `user_entitlements` gains `plan`, `status`,
+  `will_renew`, `product_id`, `original_transaction_id`, `storefront`, `in_intro_offer` and widens `source`;
+  new `entitlement_grants`, `open_week_claims`, `store_subscriptions`, `store_notifications`, `revenue_events`,
+  `store_storefront_groups` (all service role only); `store_product_plan`, `entitlement_plan`,
+  `recompute_user_entitlement` (the ONE writer of `user_entitlements`, AC2), `ensure_beta_grant` and
+  `end_beta_grants`. Existing owner/promo rows are copied into grants and re-derived. `entitlement_tier()` is
+  unchanged, so a beta, open-week, trial, grace or owner row reads `paid` to feed v2, rewrite and lessons.
+- `_shared/entitlement_derive.ts` (pure mirror of the SQL rule), `store_ports.ts`, `store_memory.ts`,
+  `store_supabase.ts`, `store_runtime.ts`, `entitlements_api.ts`; `MONETIZATION_CONFIG` in `_shared/config.ts`.
+- **Function `entitlements`** (`verify_jwt = false`, authorises in code; signed-in learners only): `get` returns the
+  §7.4 body. While `MONETIZATION_CONFIG.entitlements.betaAllOpen` is on (default; the `OKIRI_BETA_ALL_OPEN` secret
+  set to `off` stops it without a redeploy) a `get` adds the learner's open-ended `beta` grant once. `sync` and
+  `startOpenWeek` answer 501 until wave 5. 60 calls per user per hour; 503 on any database or limiter failure (never
+  "paid" on an error). Ending the beta: secret off, then `select public.end_beta_grants();` (AC7; grants are ended,
+  never deleted).
+- **Shared fixture** `tests/fixtures/entitlements/cases_v1.json` (18 cases), read byte-identically by the Deno test,
+  the iOS resolver tests and the new pg-check `backend/tools/pg-check/run_entitlements_check.sh`, which runs every case
+  through the real SQL plus the copy, the beta on/off, refusals and access checks.
+
+**Monetization, device (MZ-7).** `Models/Entitlement.swift`, `Services/EntitlementResolver.swift`,
+`Services/FeatureGate.swift` (the YouTube rule: a video surface only ever gets the inline hint, proven over every
+feature × plan × surface), `Services/PaywallPolicy.swift` (headlines, plan line, open-week messages, remote-config
+clamps, arms), `Services/EntitlementClient.swift` (`get` only; `EntitlementStore`, persisted and bound to its
+account). `AppStore.entitlement` replaces the old "account = free" tier: `feedEntitlement` is now `entitlement.tier`.
+The beta build (`Tuning.paywallAllOpen`) shows every signed-in learner as "Okiri Beta" (Profile → Account,
+`PlanStatusRow`); guests stay guests. `EntitlementRefresh` asks the server at launch, sign-in and foreground (at most
+every 15 minutes).
+
+**Retention RL-1 (local only).** `Models/NotificationPrefs.swift`, `Services/NotifyPolicy.swift` (caps, quiet hours,
+gap, fatigue; shared fixture `fixtures/notify/policy_cases_v1.json` for the server's RL-3 later),
+`Services/NotificationPlanner.swift` (streak saver merged with review due, review due alone, the weekly recap from
+proven figures only; habitual time; never on the install day, in quiet hours or within 2 h of the app being open;
+DST-safe wall-clock triggers; the soft-ask rule), `Services/NotificationCopy.swift` (English, no target-language text,
+guilt lint and length budgets), `Services/RetentionNotifications.swift`, `Services/NotificationScheduler.swift`
+(UserNotifications, iOS only) and `Views/NotificationViews.swift` (`RetentionLifecycle` on the home view, the soft ask
+sheet after a learning win on a second day or a 3-day streak, never at launch and never under a cover; Profile →
+Settings → Notifications). Every constant is in `Tuning` (Retention block).
+
+**Not done (wave 5):** StoreKit, the paywall and Plus card UI and the gates at each paid entry point (MZ-8); `sync`,
+`startOpenWeek`, the Apple JWS verifier and `store-notifications` (MZ-2, MZ-3); plan allowances in the key proxies
+(MZ-6); the notification tap routes to the 1-minute card and the review (RL-2); remote push (RL-3/RL-4); the five
+other native languages' copy (RL-6, monetization D12); `delete_user_data` keeping `revenue_events` with a null user
+(§10.2) before MZ-3 writes the first row. No FE-1 simulation gate belongs to these packages.
+
+## Appendix (FE-14 device, task #35). Tailored news on the device, NewsAPI retired, and the official Okiri accounts, as landed (wave 4, 8 December 2026)
+
+### FE-14 on the device; NewsAPI removed
+
+Owner (8 December): NewsAPI is retired; news comes only from search through OpenRouter, served by the v2 pool
+(FE-7, FE-8). `NEWSAPI_KEY` is not set.
+
+- **Device, NewsAPI gone.** `NewsService` makes no network call: the `news-proxy` request, the NewsAPI decoder and
+  `Tuning.proxyNewsFunction`, `newsPageSize` and `newsTimeoutSeconds` are removed. `NewsService` keeps the article
+  model, the credit line, the dates and the app-written samples. The feed's direct path carries the samples only in a
+  build with no backend (`NewsService.feedMayUseSamples`); a configured build gets news from the pool alone, so the
+  live beta never shows an invented story. (`TargetLanguageConfig.newsQueries` / `newsApiLanguage` are now unused; they
+  go with FE-20 so this wave does not touch the multi-language package's config.)
+- **Backend.** `news-proxy/index.ts` is a 410 stub (`_shared/retired_function.ts`, `NEWS_PROXY_RETIRED` in config): no
+  key, no upstream call; a preflight still answers. `handleNews` stays in `proxy.ts` (the security package's file)
+  until that package removes it. The lead redeploys `news-proxy` to replace the live one.
+- **The news mix** (`Models/NewsPreferences.swift`, `NewsPreferenceStore` in `Services/PoolNewsService.swift`, per
+  language under `ff.newsPrefs.v1`, reset with the record): an emphasis per bucket (Less · Normal · More over
+  `feedNewsMixDefault` 0.4 / 0.3 / 0.3, weights `feedNewsEmphasisWeights`), the country (the device region unless the
+  learner picks one), and what the learner's signals taught: an EWMA per bucket (`feedNewsMixLearnRate`; a read past
+  `feedNewsMixReadFraction`, like, save, share or open is +1; a fast skip or "not interested" is −1), which moves each
+  bucket by at most `feedNewsMixDrift` (0.15) from the stated mix, never below 0, summing to 1. `FeedModel.record`
+  feeds it on every signal on a news card. `PoolFeedInputs.newsPrefs` puts the effective mix and country in every
+  v2 request (`news`); without preferences the request keeps FE-8's defaults.
+- **Settings:** "News" in Feed preferences (`Views/NewsPreferencesView.swift`, in `FeedSettingsSheet` after
+  "Following"): a segmented Less/Normal/More per bucket and a "My country" menu (system region names). Outlets are the
+  learner's follows (FE-22).
+- **Read** (Learn → Read): `PoolNewsService.fetch` asks the pool for news only (kinds `["news"]`, nothing excluded,
+  no starter set, `readNewsPoolLimit` 30, `readNewsTimeoutSeconds` 6), decodes with `PoolFeedDecoding`, so every story is
+  the shared level version credited "Okiri summary · <outlet> · <date>" with its original linked; a failure shows the
+  samples with the reason. Search runs over the stories on screen (`PoolNewsService.search`; there is no server news
+  search).
+- **Acceptance** "a 0.2 / 0.6 / 0.2 learner sees about 60% country news": the device sends that mix (Less / More /
+  Less gives 0.21 / 0.63 / 0.16, tested) and the server's `newsSplit` divides the news quota by it (FE-7's tests).
+  There is no FE-1 gate for FE-14; the simulation's v2 double does not model news buckets.
+- **Tests:** `NewsAndOfficialTests` (French and "xx"): no NewsAPI call, the mix and its drift band, the country,
+  every request carrying the language's own mix (no leak across languages), learning through `FeedModel`,
+  persistence and reset, Read from the pool (echo transport on both fixtures), failures and search.
+
+### Task #35: official Okiri accounts in the feed
+
+Owner (marketing plan §13): finished marketing content surfaces in the app from official Okiri accounts split into
+sections (Okiri, Okiri News, Okiri Sports, Okiri Stories), shown in the feed like any creator, with their own taste
+signal. Delegated: clearly labelled as Okiri's own, followable, never over-dominating.
+
+**The content contract (for the marketing side).** Migration **0023_official_items.sql** (additive, for review;
+checked on Postgres 17 by `backend/tools/pg-check/run_official_check.sh`, French and "xx", applied twice):
+
+| Field (`upsert_official_item(p)` JSON key) | Meaning |
+|---|---|
+| `language` | Target-language code (must exist in `languages`) |
+| `marketingItemId` | The check report id (`published-item.schema.json` `item_id`); with `language`, the key. A re-publish updates in place |
+| `account` | `okiri`, `news`, `sports` or `stories`. Mapping from the marketing type: news → news, sports → sports, story and series → stories, everything else → okiri (`OFFICIAL_CONFIG.typeAccounts`) |
+| `marketingType` | The marketing type, for reporting |
+| `videoId`, `channelId` | The YouTube upload on Okiri's own channel (11-character id; `UC…` channel, optional). One item per video and language |
+| `durationSeconds`, `isShort` | Shorts play whole; a longer video (a series episode) is a clip the device windows |
+| `title` | The item's own reviewed title, as published (target-language text comes only from the marketing pipeline's reviewed output) |
+| `thumbnailUrl` | Optional, https |
+| `level` | The level the item was made for (A1…C2), or null |
+| `topics` | Topic-tree nodes `[{id, w}]` (FE-4), or `[]` |
+| `targetLanguageAudio` | Default true |
+| `rightsTier` | The check report's tier. The app serves `original`, `licensed` and `clip_commentary` (`OFFICIAL_CONFIG.inAppRightsTiers`); `copyrighted_music` stays out |
+| `inApp` | The marketing side's own gate: true only for an item that passed every check |
+| `status` | `live` or `withdrawn` (a takedown; stamped `withdrawn_at`) |
+| `publishedAt`, `expiresAt` | Not served before `publishedAt` or after `expiresAt` |
+
+Writer: the marketing publisher with the service role, after a post is confirmed live on YouTube (`marketing/` is
+not changed in this wave; the publisher calls `rpc/upsert_official_item` when it is wired). Readers: `feed` only.
+RLS on, no client access; both functions are service-role only.
+
+**Server.** `_shared/official_accounts.ts` (pure) and a small hunk in `feed/index.ts`: after assembly the page gains up
+to `floor(limit × shareMax)` official items (0.04; 0.08 when the learner follows an account; at most 8), from
+`official_candidates(p)` (live, in-app, not expired, an allowed tier, a kind and level the request accepts — level −2 …
++1 — not excluded, not seen by this learner within 30 days, never once completed; followed accounts first, then
+round-robin across accounts, newest first). Each is a valid v2 video item with `source.creator` = the account's name,
+`origin.source = "official"` (added to `CANDIDATE_SOURCES` and `FeedCandidateSource`; older builds decode the origin as
+a string and keep the item) and `official {account, name, followRef}`. A page at its limit gives up its tail; every
+propensity is recomputed so they sum to 1. A read failure, or the migration not applied yet, serves the page without
+them. Config: `OFFICIAL_CONFIG` (its own block at the end of `config.ts`).
+
+**Following.** An account is an `outlet` follow with a reserved ref under okiri.app (`okiri.app`, `news.okiri.app`,
+`sports.okiri.app`, `stories.okiri.app`), so FE-22's list, sync, SQL constraint and request field take it unchanged.
+News search never searches these domains (H5: demand alone never makes an outlet searchable).
+
+**Device.** `Models/OfficialAccounts.swift`: `FeedOfficialCredit` (decoded only for an okiri.app ref and an "Okiri…"
+name), the follow handle (never the YouTube channel), the taste key (the account is a creator of its own; on the card
+and on the wire), the cache keeps it (`CachedFeedV2.official`), spacing and "not interested" group by
+`official:<ref>`. `OfficialShare.candidates` filters what one compose sees (`FeedModel.compose`, one hunk): at most
+`feedOfficialMaxPerCompose` (1) official card per compose, and only while official cards are under
+`feedOfficialShareMax` (0.10; 0.20 when the learner follows one) of the last `feedOfficialShareWindow` (20) content
+cards; followed accounts first. The video card shows a "By Okiri" glass pill (checkmark seal) next to the source pill
+"Okiri Sports · YouTube".
+
+**Tests.** Backend `tests/official_accounts_test.ts` (accounts and refs, slots, the SQL plan, the wire item against the
+contract checker, the order, the merge with dedupe, room and propensities, the retired proxy; French and "xx"); the
+pg-check above; device `NewsAndOfficialTests` (decode from both fixtures with the badge, the follow handle and the taste
+key, a non-okiri ref refused, the cache, following, the share cap, and a whole session through `FeedModel` within the
+cap).
+
+**Not done / open.**
+- The marketing publisher does not write `official_items` yet (marketing/ was out of scope): until it does, no
+  official item appears. Article-format items (site pages, discover articles) are not in the contract (`format` is
+  `video` only); adding them needs a reader-card mapping.
+- Owner decision: the in-app rights tiers (`clip_commentary` included, `copyrighted_music` excluded) and the share caps.
+- The live `news-proxy` keeps its old code until the lead redeploys the stub; `handleNews` and `CONFIG.proxy.news` are
+  the security package's to remove.
+- No FE-1 gate belongs to either package; none moved.
+
+## Appendix (FE-17, FE-23). Profile priors, the Kiri memory interface and progressive profiling, as landed (wave 4, 8 December 2026)
+
+**Where it lives** (device, view-free except the views named; constants in `Tuning`, MARK "Feed engine v1 — profile
+priors and Kiri memory (FE-17) and progressive profiling (FE-23)").
+- `Models/LearnerProfile.swift` (pure): `LearnerGoal` (travel, work, studies, family, culture, exams; each names topic-tree
+  slugs and scenario themes, never a language), `LevelSelfReport` (none yet / some / a lot → A1 / A2 / B1),
+  `KiriFact` (`{label, topicIds, scenarioPackIds, weight, createdAt, expiresAt, source: kiri|learner|journal|ask}`, a
+  linear fade over the last `kiriFactFadeShare` of its life, nothing once expired), `LearnerProfile` (goals or "skipped",
+  declared interests, the self-report, the facts with tombstones, `ProfilingState`), `KiriMemorySettings` (Kiri may use
+  its memory; journals opt-in, off by default) and `LearnerProfileBook` (every language plus the settings). Tolerant
+  decoding; `merged(with:)` is newest-wins per field group, fact by fact, a tombstone beats any copy no newer than it.
+- `Services/ProfilePriors.swift` (pure): profile → P(t) (goals at `profileGoalWeight` 0.3, declared interests at
+  `profileDeclaredInterestWeight` 0.5, facts at weight × fade; strongest per node, never above 1, at most
+  `profilePriorRequestTopics` 12) and the planner's `goalTopics` (goal and fact nodes with their descendants, so a scenario
+  pack tagged with a level-2 node under a goal's domain matches) plus scenario-theme matches (`goalMatch`).
+- `Services/KiriMemory.swift`: the interface. `remember` validates a proposal (tree nodes or slugs, a one-line label within
+  `kiriFactLabelMaxChars`, 1…`kiriFactMaxDays` days), refuses with memory off or a journal fact without the opt-in, keeps
+  at most `kiriMemoryMaxFacts` (20; the soonest to expire goes). `promptContext` gives the labels and goals Kiri may put in
+  its prompt only with the memory setting AND the AI consent, read through the `KiriMemoryConsent` protocol
+  (`PrivacyStoreKiriConsent` adapts the App Store package's `PrivacyStore`). The engine reads ids, weights and dates only,
+  on the device. "Tell Kiri" quick facts (`KiriQuickFact`) let the learner add one before Kiri is built.
+- `Services/LearnerProfileStore.swift`: the observable store (`ff.learnerProfile.v1`, per language) and the AppStore adapter
+  (`learnerProfiles`, `learnerProfile`, `setLearnerGoals`, `setLevelSelfReport`, `removeDeclaredInterest`,
+  `rememberKiriFact`, `forgetKiriFact`, `forgetAllKiriFacts`, `setKiriMemory`, `profilePriors`, `kiriPromptContext`,
+  `profilingFeedState`, `profileCompleteness`). Every learner change calls `save()`, so it reaches the account.
+- `Services/ProfilingAsks.swift` (pure): the six asks of §2.14 with field, trigger token, surface, value of information and
+  cooldown; `ProfilingState` (history per ask, asks per day, persisted in the profile); `ProfilingSession`; `nextAsk`
+  (≤ 1 per session, ≤ 2 per day, days 1–7, then only "More like this?" every 3 days; never before `profilingQuietCards`
+  content cards of a session; a skipped ask returns once after 2 days; highest value wins: level 0.7 while the band is
+  wide, goals 0.6 from day 2, news 0.5 when the feed carries news (0.1 otherwise), follow topic 0.4, country 0.35,
+  "More like this?" 0.3 + 0.1 in a low-evidence domain); `profileCompleteness` (taste, news, level, goals, a quarter each);
+  English copy.
+- `Services/FeedProfiling.swift` and small hunks in `FeedModel` (stored `profiling`; `cardDidAppear` /
+  `cardDidDisappear` hooks before the recompose; the pool request; `applyFollows` refreshes P(t); the slot plan's
+  `goalTopics`; `placeProfilingCard` and `profilingStore` in an extension at the end of FeedModel.swift). An ask is its own
+  card (kind `.progress`, id `ask:<askId>:<n>`, no progress moment) placed two after the card that ended, i.e. after the
+  card now on screen: never over a playing video, never before playback, inside the locked cards so the recompose keeps
+  it; it is not media. Answers write through the owners: goals and the self-report (profile), "More like this? · Yes"
+  (declared interests), "Follow <creator>" and "Follow <topic>" (`FeedModel.follow`, FE-22), the news mix (FE-14's
+  `NewsPreferenceStore`), "No news" (the feed's hidden kinds). Scrolling past is a skip. Telemetry `profile_ask_shown`,
+  `_answered` (an enumerated token) and `_skipped`, as catalogued in FE-0.
+- `PoolFeedInputs.profileTopics` fills the request's `profileTopics` (the server already validates and uses them); a learner
+  not yet placed who said "some" or "a lot" gets that band as the request's level (never lowered).
+- `ProgressSnapshot.learnerProfile` (optional) carries the book in the account row, merged on apply; reset and sign-out clear
+  the device copy.
+- Views: `Views/LearnerProfileViews.swift`: `FeedProfilingAskCard` (FeedCards' `.progress` case shows it for an ask card),
+  `LearnerProfileSection` ("About you" in Feed settings after News: goals, the self-report until a placement, declared
+  interests, Kiri's memory) and `KiriMemorySheet` (each fact deletable, "Forget everything", the two switches, "Tell Kiri").
+  Parse-checked only.
+
+**Decisions taken while building (for review).**
+- **Where Kiri's memory lives (owner decision 9):** on the device and in the learner's own account row (the progress
+  snapshot), with labels the learner can read and delete; the engine and the feed request get ids only. No new table, no
+  migration, no function: "everything is stored in the learner's account" with what is already deployed. Account deletion
+  removes it (`delete_user_data` deletes `ios_progress_snapshots`); a server-side table can follow when Kiri's server brain
+  needs it.
+- **Every surface is a card for now.** The end-of-card chip, the "why" line action and the news sheet of §2.14 are drawn as
+  the ask card one card after the moment; the goals ask moves to a Kiri message with the Kiri build.
+- **Quiet cards in every session**, not only the first (stricter than §2.14; it keeps first moments of any sitting clean).
+- **"Skip" on the goals ask counts as answered** (§2.14: "goals set or skipped"); scrolling past is only a skip.
+
+**FE-1.** G11b is asserted by `FeedSim/ProfilingGateTests.swift`: every archetype for 7 sim days × 24 cards, French and
+`xx`, the viewer answering the engine's ask cards truthfully at its response rate (`SimAsks`). Seed 1: 18 of 18 answering
+runs at ≥ 0.75 by day 7 (six at exactly 0.75: usually news not yet set); 137 asks shown, none in the first 6 cards of a
+session, at most one per session; the never-answering learner is asked 7 times and answers none. In the 3-day fast suite
+G11b is report-only (no run reaches day 7) and G11a still passes with asks now shown (none early, at most one per session). The long suite
+measures and asserts G11b too. FE-17's acceptance is tested at the component level (`ProfileAndProfilingTests`): a
+"travel, 14 days" fact raises travel content's taste read, travel scenario packs (goalMatch) and the request's
+`profileTopics` for 14 days, then nothing.
+
+**Not done / open.**
+- Kiri itself (its conversation, fact extraction from chats and journals, its messages) is the Kiri build; it calls
+  `rememberKiriFact` and `kiriPromptContext`.
+- Scenario packs are not yet requested by theme from the lesson library; goals reach the planner through topic nodes
+  (`goalTopics`) and the themes are ready (`LearnerGoal.scenarioThemes`, `ProfilePriorSet.goalMatch(scenario:)`).
+- "Take a placement test" is not an answer on the level card (the card says the test is in Learn).
+- The views are parse-checked only; they need a real Xcode build.
+
+## Appendix (FE-11, FE-15, context signals). Composer and per-swipe re-rank, the first session, and the feed's context, as landed (wave 4, 8 December 2026)
+
+**Where it lives** (device, view-free; Tuning `MARK: Feed engine v1 — composition (FE-11)`, `MARK: First session and the
+graded review of pack words (FE-15)` and `MARK: Context signals (wave 4)`, each its own block at the end of `Tuning.swift`).
+- `Services/FeedComposer.swift` (pure): every §2.5 rule as a check over `FeedComposerFacts` (level-2 node, level-1 domain,
+  FE-6 coverage class, sensitive, followed, explorable, news, creator key, worked out once per compose): the level mix per
+  12 content cards (easy ≤ 20%, stretch ≤ 10%; "Stretch me" 10% / 40%), the domain window (≤ 40% of 12 once 3 domains are
+  liked; followed items at half weight, `feedFollowDomainWeight`), the news share (≤ 25% of content; followed outlets
+  exempt), one sensitive item per 12, the topic run (≤ 2 in a row from one level-2 node, and ≤ 4 of any 20), the kind run;
+  relaxed in that order, creator spacing never. Exploration is slot-based (15% of content slots, ≤ 2 per 12, never in the
+  first 2 cards, never two in a row; a bored learner explores next, in comfort), filled by what the server nominated as
+  explore/adjacent or a domain the bandit knows little about; its "why" line says "Something new" only then.
+  `FeedRanker.compose` keeps its signature (new parameters default) and asks the composer for every content slot.
+- **Per-swipe re-rank** (`FeedModel`, MARK "FE-11: the per-swipe recompose"): when a content card leaves, everything after
+  the next `feedLockedAhead` (2) cards goes back to its pool and is re-scored and re-composed with the taste, session, flow
+  and follows as they stand (`recomposeTail`); the insert pools and concept targets are read again only after an answer or
+  every `feedRecomposeInputsEveryCards` (6) swipes (`FeedComposeInputs`), and the vocabulary basis keeps its per-item
+  comprehension cache between pages (`FeedComprehensionCache`). The pool is refilled as it runs low (§2.6 step 5).
+  `feedPerSwipeRecompose` is the kill switch.
+- **Tap calibration** (§2.6 step 1, `FeedTapCalibration`, new this wave): the word taps a watched card drew are read against
+  the taps FE-6's estimate expected (about one per 8 expected unknown word types, capped at 3) and move τ by at most 0.006 a
+  card; it replaces FE-9's flat "taps beyond 2" rule for cards with a lexical profile. Selection only: no word becomes known
+  and a missing tap is never proof (owner, 8 December).
+- `Services/FirstSession.swift` (pure) and `FeedModel` (MARK "FE-15"): no question at first open; the starter band from the
+  placed level (a declared beginner: the beginner band); the first request asks the starter set (`starter: true`) and races
+  `firstSessionCardBudgetMs` (1 s), Okiri's own cards (Today, a word pack) first if it loses; the script orders the starter
+  items (3 broad-appeal openers, then one card per domain, never two from one domain in a row); the first learning card
+  waits for `firstSessionPackAfterCard` (3) content cards; the behavioural band-up (3 signals: a clip completed with no word
+  looked up, the first pack aced; at most one band a session); the bandit's population prior from the candidates' band
+  priors (§2.8 item 5). "First session complete" is FE-2's `FirstSessionTracker` (8 content cards and 1 learning card).
+- **An uncurated starter set never empties a first page** (found this wave; a live-beta bug otherwise): with nothing tagged
+  `starter_band`, a starter request returned 0 items, the client rested the pool for 5 minutes and the whole first session
+  ran on the fallback. Server: `FIRST_SESSION_CONFIG.starterFallbackSources` (trending, fresh, explore) are over-fetched for a
+  starter request, so unfilled starter slots flow to them (`feed_v2_select.planRequest`; `tests/first_session_starter_test.ts`).
+  Device: `PoolFeedService.poolFirst` asks once more without `starter` when a starter page comes back empty, before any
+  circuit (`FirstSessionTests.anUncuratedStarterSetAsksAgainWithoutRestingThePool`). Needs the `feed` function redeployed.
+- `Services/PackReview.swift` (pure; wave 3 follow-up "a graded review path for pack words"): pack words due a graded check
+  are grouped into review cards of up to 5 (`packreview:<day>:<lemma>`, a micro-lesson card, so no new view): a meaning pick
+  until a word is recognised, a typed recall from its own gap on a later day; same-day recognition for words met today in a
+  pack the learner saw. The planner sees the card as the review stack with its lemmas; the flow books it as one outcome.
+- `Services/FeedContext.swift` and `Services/FeedConnectivityMonitor.swift` (context signals, pass 3 notes "the feed knows the
+  learner's context"): the bucket (daypart × weekend × place × motion; place and motion only as labels the app sets with
+  permission, none gathered yet), a decayed per-bucket memory per language on the device (learning answered vs skipped,
+  content completed vs skipped per kind), and the tilt the composer applies: the learning share ×(1 ± 0.3) and a small value
+  bias per kind from this learner's own history there (shrunk to neutral while thin); a long sitting leans to comfort; a
+  metered or Low Data connection leans away from long clips; offline asks nothing new; in a moving vehicle no card that needs
+  reading or typing. Never a restriction. **Feed settings → "Fit the feed to the moment"** (`FeedContextSection`,
+  `FeedContextPreference`): off, the feed neither reads the moment nor learns context habits; "Reset what it learned" also
+  forgets them.
+
+**Performance (G13).** Profiled in the harness's release build: the composer's 200-candidate compose spent most of its time
+moving large `FeedItem` values in two sorts and rebuilding the seen list per insert pool; sorting through indices and one
+seen set per compose took it from 15.8 ms to **2.7 ms** (release; G13 ≤ 5 ms is asserted by `FeedRecomposeBudget`). The whole
+per-swipe path on the main actor (`thePerSwipeRecomposeOnTheMainActorFitsTheBudget`, one simulated session): median **5.0 ms**
+in release (7.4 ms before), held to the device budget `feedRecomposeBudgetMs` (8 ms); p90 about 70 ms, the swipe after an
+answer that re-reads the store's insert pools (proving targets, recall checks, pack words). Debug: about 21 ms median (it was
+about 300 ms per compose before the per-swipe cache). Measured on a loaded build machine.
+
+**The wave 3 follow-ups.**
+- The simulation runs on the real topic-tree path: every session's `FeedModel` gets the synthetic tree with real node ids
+  (`SimTasteTree`), pool items carry their node, and the v2 double reads the request's taste hints (`SimRequestHints`: the
+  nodes and their affinity, the bandit's domain samples, blocked topics and creators) for its interest, adjacent and explore
+  sources, as the server does. The starter request gets the double's starter set (≤ 45 s Shorts per domain at the band).
+- G10 on that path: measured over sessions that begin with follows and enough followed items the engine could serve; asserted.
+- FE-13's track runs inside the main FE-1 run (`SimCorePacks`), with the graded review cards, so G8 is measured there.
+- The simulation's first-page race is off (`firstCardBudgetMs = 0`): the stub answers at once, and a loaded harness could
+  otherwise lose the wall-clock race and change the run.
+
+**FE-1, fast suite** (French, seed 1, pool path; wave 3 as landed in brackets: FE-10/FE-22 appendices, the follow-ups note).
+
+| Metric | Wave 4 |
+|---|---|
+| A1–B1 comfort window (video impressions) | **70.5%** (61.8%); below the floor 0.0% (0.0%); lowest learner 54.2% |
+| Session success (85% rule) | mean 84.9%, placed learners 78.7–92.2% (88.3%, 83.5–96.6%); true beginner 62.6% (67.2%) |
+| Learning share | mean 18.4%, worst deviation 0.04 (19.0%, 0.03) |
+| Media share | min 74.4%, mean 79.1% (74.4%, 80.3%) |
+| News share of content | 17.8% all, 16.3% B1/B2 (22.7%, 19.5%) |
+| Taste recall (true top-3 level-2 nodes) | session 1 cards 1–15 6.0%, sessions 3+ **11.1%** (tree path before FE-11: 4.7%; wave-1 baseline 5.4%) |
+| Diversity | 13.2 nodes per 20, worst Gini 0.30, longest domain run 5 (12.4, 0.35, 6) |
+| Fast skips | 13.8% (16.9%) |
+| Core lemmas proven a week, A1/A2 | 0–21 (bar 42); 50 pack cards and 70 review cards over the run (not measured in the main run before) |
+| Recompose | composer 2.7 ms release; per swipe 5.0 ms median release (9 ms debug composer, no per-swipe path) |
+| `xx` | media min 97.4%, 0 empty sessions, 0 concept cards |
+
+Run-to-run spread today (four full runs while other wave-4 packages landed): A1–B1 comfort 69.5–70.9%, recall from session 3
+6.6–14.0% (one session of about 32 content cards is measured).
+
+**Gates.**
+- **G9 asserted** (v1 beats the baseline: recall 11.1% vs 5.4%, comfort 70.5% vs 28.9%, media kept). **G17 asserted** (placed
+  learners within 0.85 ± 0.10 with channel ids on the wire). **G13 asserted** in release (`FeedRecomposeBudget`).
+- G1, G2, G6, G7, G10, G11a, G12, G14, G15 and G16 still pass.
+- **G3 pending ("FE-6 calibration from graded evidence").** The losses are the estimate, not the composition: for most A2
+  learners the impressions that miss the window are truly *easy* (the learner knows more frequent words than the level prior
+  says) while the engine saw them as comfort; the true beginner is the reverse. The composer's own easy cap is not binding
+  (tried at 8%: no change). The tap calibration helps learners whose taps are informative (the B1 learners: 72.9% → 77.9%)
+  but cannot fix the frequent-word bias, because taps fall on rare words. Graded word evidence (packs, review cards) moves the
+  band beliefs; in 3 sim days it is about 30 words, all in band 1.
+- **G4 pending ("a reachable G4 bar", owner).** As written it cannot pass in any no-question cold start: 50% of the first 15
+  cards in 3 of 72 nodes with nothing known; and from session 3 the node window (≤ 4 of 20 per node, G6) caps 3 nodes at
+  60%, while the inventory ceiling in this world is 45.2% (G4·FE-9). Proposal: assert recall from session 3 ≥ 1.5× the
+  wave-1 baseline and ≥ 25% of the oracle ceiling, and drop the session-1 bar for a first-session-specific one
+  (domains spanned).
+- **G5 pending ("FE-11 long suite").** One eclectic run of 3 sessions in the fast suite; the long suite has 5 seeds.
+- **G8 pending ("FE-15 long suite").** A 3-day run can prove only words met on days 0–1 (proof needs two days), and the bar
+  (60% of 10 words a day proven) needs almost every learning slot to be a pack or a review: today 0–21 a week.
+- **G17b pending ("FE-15 starter curation").** The true beginner (about 60 words) has nothing comfortable in the band window;
+  the starter set and the beginner band need content a beginner follows (owner curation, generated beginner clips).
+
+**Decisions taken while building (for review).**
+- The level mix stays §2.5's (comfort 70 / easy 20 / stretch 10 by FE-6 class); FE-12's stretch zone is served from the
+  comfort window's lower edge. Note that G3 (≥ 75% comfort) is stricter than the mix allows at its caps.
+- FE-23's ask cards are inserted just after the next card (inside the locked cards) by design; the locked-cards test allows
+  them and checks that locked cards are never removed or reordered.
+- The per-swipe main-actor path is held to the device budget (8 ms); G13's 5 ms is the composer's Linux proxy.
+
+**Not done / open.**
+- The owner's `starter_review_queue` view (§FE-15 backend) needs a migration number; none was assigned to this package. Until
+  the owner tags starter items, the first session runs on the fallback sources above.
+- Place and motion are not gathered (permissions, clustering on the device): `FeedModel.contextSignals` takes them when the
+  app sets them; the hands-free car mode is a later package.
+- p90 of the per-swipe path (the store reads after an answer) and the long suite (G5, G8 at 60 days) were not run here.
+- `PreTeach.swift` (pre-teach card for beginners, §2.8 item 3) was not built.
+
+## Appendix (wave 4). The speaking device client, speed scrub sideways and the per-concept `productive` flag, as landed (8 December 2026)
+
+**The speaking device client (one journal transcript path).** `Services/SpeakTranscriptClient.swift` (engine):
+- `SpeakRouteClient` reads the routing table from the deployed `speak-route` (`GET`, verify_jwt off), keeps the last one in
+  UserDefaults (`Tuning.speakRouteCacheKey`), re-fetches after `speakRouteRefreshSeconds` (6 h), and falls back to the cached
+  table, however old, when the fetch fails. With nothing ever fetched it is `.empty` (version 0, "not known yet").
+- `SpeakTranscriptPlan.journal` picks the recogniser per tier: `chunked` (ln, ht, ig) uploads chunks during the session through
+  `speak-transcribe`; `liveTagged`/`liveTarget` run live once the streaming client exists (`Tuning.speakLiveStreamingAvailable`,
+  false: speak-token is not built), and until then are transcribed right after the session through `stt-proxy` (§1.9 of the
+  speaking design). A language the known table does not route is `unavailable`; an unknown table never switches the journal off.
+- `SpeakTranscribeUploader` (in `SpeakTranscribe.swift`) gained offline handling and a bounded end: `.offline` sends spend no
+  attempt and stop the queue; `finishAndWait` says "done" and polls at the server's `pollAfterSeconds`, backing off after
+  failures (1 s × 2ⁿ⁻¹, capped at 8 s), for at most `speakTranscribeFinishWaitSeconds` (45 s); then it hands back what is ready
+  (`SpeakTranscriptResult.complete == false`) and a later call resumes with nothing sent twice. Sends are classified by
+  `SpeakTranscribeSendResult.classify` (401/408/429/5xx retried, other 4xx a gap). `SpeakTranscriptResult.outcome` maps to the
+  existing `TranscriptionOutcome` (offline, signed out, service down, nothing heard).
+- Device glue (iOS only): `SpeakChunkedCapture` meters the recorder at `speakTranscribeFrameSeconds`, feeds `SpeakChunkPlanner`
+  and rolls over to a new file at each cut (inside the pause it found), uploading the finished file at once; `VoiceRecorder`
+  takes the plan through `prepareTranscript(_:)` and returns the chunked words from `stopAndTranscribe`. `SpeakView` (free and
+  guided speaking) reads the plan from the cached table on the mic tap and refreshes the table on appear.
+- Tests: `SpeakClientTests` (fixture `speak/routing_v1.json` and `speak/transcribe_v1.json`, French and `xx`).
+
+**Speed scrub sideways on every video.** `Services/VideoSpeedScrub.swift` (engine, pure): the axis lock (vertical stays the
+pager's), the rate over 0.5×–1.5× (`Tuning.videoScrubRates`) with a wider 1× snap, ticks, labels, the remembered speed per
+language and level (`VideoSpeedMemory`, the level's default from `TargetLanguageConfig.support`, so A1 starts at 0.75×) and
+`VideoCaptionReplay` (tap a caption line: back to its start, inside the clip). Views: `Views/VideoSpeedScrubViews.swift`
+(`.videoSpeedScrub(controller)`, with "Slower"/"Faster" accessibility actions) on the feed's Shorts and clips and on Watch
+(portrait and fullscreen); Watch's speed pill reads the player's real rate and remembers it; the feed's caption words and line
+go back to the line on tap (a word still opens its sheet). Tests: `VideoSpeedScrubTests`.
+
+**The per-concept `productive` flag.** `Concept.productive` (taxonomy-owned, refreshed on load, never encoded);
+`ConceptTaxonomy.recognitionOnlyIds` = `passe-simple`, `literary-tenses`. `MasteryRule.missingProof(…, productive:)`: a
+recognition-only concept needs recognition on two days, no recall and no productive use; `needs`, `isMastered`, the hysteresis
+hold, `ConceptTargets` and so the level (`LevelProgress` reads the rule) follow it. `LearningSlotPlanner.isEligible` never offers
+a recall check or a production card (scene, speaking prompt, Say it) on a recognition-only concept. The mastery display:
+`Concept.production` (recognition only / used it yourself / recognised, not yet used) on the Library tile's status line while
+learning, and always for a recognition-only concept. Tests: `ProductiveFlagTests`.
+
+**Not done / open.**
+- The live streaming client (speak-token, Deepgram) is not built; French journals use `stt-proxy` after the session (one-line
+  text, no word times) until it is.
+- The chunked tier needs the speech worker's secrets (`OKIRI_SPEECH_URL`, `OKIRI_SPEECH_TOKEN`); without them speak-transcribe
+  answers 503 and the session ends as "service unavailable" after the retries. A session left incomplete offline is resumable
+  in memory only (not across an app restart).
+- The chunked capture's roll-over and the scrub gesture are parse-checked only here; they need a device run (Rork).
+- Remembered speeds are device-local (not in the account sync). Other languages' recognition-only concepts (the
+  `docs/curriculum/*.md` "recognition only" rows) get the flag when their concept maps reach the device.
+
+## Appendix (wave 4). Integration verification (8 December 2026)
+
+The eight wave 4 packages were checked together in one tree. What changed at integration:
+
+- **Migrations renumbered** so the numbers are unique and run 0020 → 0023 with no gap (the
+  multi-language package needed no migration, so 0021 was free):
+  `0020_security_hardening.sql`, `0021_app_store_blockers.sql` (was 0022),
+  `0022_store_entitlements.sql` (was 0023), `0023_official_items.sql` (was 0024), and the
+  destructive, owner-only `0024_app_store_mfk_purge.OWNER_APPROVAL_REQUIRED.sql` (was 0022) last.
+  Every reference (pg-checks, tests, comments, docs, the data notes inside 0022) moved with them.
+  All four additive files were applied in order on one fresh Postgres 17 database after
+  0002–0019; the account-deletion check then passed, `user_data_coverage()` lists every learner
+  column (lesson votes, consents, AI reports, grants, open-week claims, store subscriptions,
+  revenue events, follows, entitlements) as covered, and a beta grant plus its derived
+  entitlement are deleted with the account.
+- **enrich seeds the shared transcript cache** (`_shared/transcript_cache_seed.ts`): the native
+  captions enrich already pays for are written into `transcript_cache` in the reply shape the app
+  reads from transcript-proxy, so the app's first view of an enriched pool video is a cache hit
+  (no Supadata credit, no per-user allowance). Without it the 60-credit proxy day and the 60-a-day
+  per-user transcript allowance would break captions for an active tester.
+- **View fix:** `LearnerProfileViews.swift` declared a private `FlowChips` while `SpeakView.swift`
+  declares an internal one; the private one is now `GoalFlowChips`, so the Xcode build cannot hit
+  an ambiguous type.
+
+FE-1 fast suite on the combined tree (topic-tree path, 3 days × 40 cards, French and xx):
+media share min 74.4%; learning share 18.4% (worst deviation 0.04); A1–B1 comfort 70.5% (lowest
+learner 54.2%), below floor 0%; session success 84.9% (placed 78.7–92.2%, true beginner 62.6%);
+taste recall 6.0% session 1, 11.1% from session 3; news share 17.8%; 13.2 nodes per 20, Gini 0.30;
+fast skips 13.8%. Gates: G1, G2, G3a, G4 (component), G6, G7, G9, G10, G11a, G12, G14, G15, G16,
+G17 pass; G11b passes in ProfilingGateTests (18/18); G13 is asserted in the release build only;
+G3, G4 (absolute), G5, G8 and G17b stay pending for the reasons in the FE-11 appendix.

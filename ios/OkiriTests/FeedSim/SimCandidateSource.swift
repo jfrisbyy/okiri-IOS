@@ -151,7 +151,9 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
         case .v1Compatibility: return v1Batch(request)
         case .v2Quotas:
             // FE-8: the page goes through the wire and the app's own decoder (SimWireBridge).
-            let batch = v2Batch()
+            // FE-11 (wave 3 follow-up): the double reads the request's taste hints (node ids of
+            // the synthetic tree, the bandit's samples, what is blocked), as the real server does.
+            let batch = v2Batch(hints: request.pool)
             let origins = originById
             return SimWireBridge.throughWire(batch, language: request.language, level: context.level,
                                              origin: { origins[$0] })
@@ -266,14 +268,35 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
 
     // MARK: v2 double
 
-    private func v2Batch() -> FeedSourceBatch {
-        let ctx = context
+    private func starterBatch(level: CEFRLevel) -> FeedSourceBatch {
+        var out: [FeedItem] = []
+        for item in starterSet(level: level) where !context.seen.contains(item.feedId) {
+            originById[item.feedId] = .starter
+            var card = feedItem(item, topic: item.topic, level: item.band)
+            card.topics = [FeedTopicWeight(id: SimTasteTree.nodeId(item.node), w: 1)]
+            card.lex = catalogue.lexProfile(item)
+            card.starterBand = item.band
+            out.append(card)
+        }
+        var batch = FeedSourceBatch()
+        batch.items = out
+        return batch
+    }
+
+    private func v2Batch(hints request: FeedV2Request? = nil) -> FeedSourceBatch {
+        var ctx = context
+        // FE-15: the first session's first request asks the starter set (§2.8).
+        if request?.starter == true { return starterBatch(level: request?.level ?? ctx.level) }
+        // FE-11: with a tree-path request, the server sees nodes, not the level-1 view.
+        let hints = request.map(SimRequestHints.init) ?? SimRequestHints()
+        if hints.hasTopics { ctx.domainAffinity = hints.domainAffinity }
         let levelOrder = ctx.level.order
         let low = max(0, levelOrder - Self.v2BandBelow)
         let high = levelOrder + Self.v2BandAbove + (ctx.stretch ? 1 : 0)
         var taken = Set<String>()
         func eligible(_ item: SimItem) -> Bool {
             item.publishDay <= ctx.day && !ctx.seen.contains(item.feedId) && !taken.contains(item.feedId)
+                && !hints.blocks(item)
                 && (item.kind == .news || (item.band.order >= low && item.band.order <= high))
         }
         let positive = ctx.domainAffinity.filter { $0.value > 0 }.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }
@@ -300,6 +323,8 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
                 taken.insert(item.feedId)
                 originById[item.feedId] = source
                 var feedItem = feedItem(truth, topic: truth.topic, level: level)
+                // FE-11: the item's node of the synthetic tree, as a pool item carries its topics.
+                feedItem.topics = [FeedTopicWeight(id: SimTasteTree.nodeId(truth.node), w: 1)]
                 feedItem.lex = catalogue.lexProfile(truth)   // FE-10: the pool's lexical profile (ids and bands only)
                 if item.kind == .news { feedItem.publishedAt = date(ofDay: ctx.day).addingTimeInterval(-Self.hashUniform(item.index, 3) * 24 * 3_600) }
                 out.append(feedItem)
@@ -314,6 +339,21 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
                 let followed = Set(ctx.followedCreators)
                 picked = catalogue.items.filter { followed.contains($0.creator) && eligible($0) }
                     .sorted { $0.publishDay != $1.publishDay ? $0.publishDay > $1.publishDay : $0.index < $1.index }
+            case .adjacent where hints.hasTopics:
+                // §2.2: siblings of the top level-2 nodes the learner has not engaged with.
+                let near = hints.adjacentNodes()
+                picked = videos.filter { near.contains($0.node) && eligible($0) }.sorted { $0.quality > $1.quality }
+            case .explore where !hints.domainSamples.isEmpty:
+                // §2.2: domains whose bandit sample is high and whose evidence is low (not in the
+                // learner's top nodes), above the domain's median quality.
+                let domains = hints.exploreDomains()
+                picked = videos.filter { domains.contains($0.domain) && $0.quality > 0 && eligible($0) }
+                    .sorted { a, b in
+                        let ra = domains.firstIndex(of: a.domain) ?? 99, rb = domains.firstIndex(of: b.domain) ?? 99
+                        if ra != rb { return ra < rb }
+                        return Self.hashUniform(a.index, Int(ctx.day)) > Self.hashUniform(b.index, Int(ctx.day))
+                    }
+                picked = Self.roundRobin(picked, by: { $0.domain })
             case .adjacent:
                 let count = SimTopicTree.domainCount
                 var near = Set<Int>()
@@ -348,13 +388,20 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
         // Interest takes its own quota plus everything unfilled.
         let othersWant = quotas.filter { $0.0 != .interest }.map { Int((Double(Self.v2Limit) * $0.1).rounded(.down)) }.reduce(0, +)
         let interestWant = max(0, Self.v2Limit - othersWant) + carry
-        let interest = videos.filter { positiveDomains.contains($0.domain) && eligible($0) }
-            .sorted { a, b in
-                let sa = (ctx.domainAffinity[a.domain] ?? 0) + 0.5 * a.quality + 0.5 * fresh(a)
-                let sb = (ctx.domainAffinity[b.domain] ?? 0) + 0.5 * b.quality + 0.5 * fresh(b)
-                return sa != sb ? sa > sb : a.index < b.index
-            }
-        var chosen = Array(interest.prefix(interestWant))
+        var chosen: [SimItem]
+        if hints.hasTopics {
+            // §2.2: items tagged with the request's top nodes (or their children), sampled in
+            // proportion to affinity; within a node, smoothed quality × freshness.
+            chosen = hints.interest(videos.filter(eligible), want: interestWant, fresh: fresh)
+        } else {
+            let interest = videos.filter { positiveDomains.contains($0.domain) && eligible($0) }
+                .sorted { a, b in
+                    let sa = (ctx.domainAffinity[a.domain] ?? 0) + 0.5 * a.quality + 0.5 * fresh(a)
+                    let sb = (ctx.domainAffinity[b.domain] ?? 0) + 0.5 * b.quality + 0.5 * fresh(b)
+                    return sa != sb ? sa > sb : a.index < b.index
+                }
+            chosen = Array(interest.prefix(interestWant))
+        }
         if chosen.count < interestWant {
             // Nothing learned yet: the remainder is trending.
             let picked = Set(chosen.map { $0.index })
@@ -378,5 +425,46 @@ extension SyntheticCatalogue {
         return SimItem(index: item.index, kind: item.kind, node: item.node, creator: item.creator, band: band,
                        durationSeconds: item.durationSeconds, quality: item.quality, publishDay: item.publishDay,
                        ranks: lex.ranks, counts: lex.counts, learnerFriendly: item.learnerFriendly)
+    }
+}
+
+extension SimCandidateSource {
+    /// FE-15: the starter set the owner curates per starter band (§2.8 item 2): per domain,
+    /// `starterItemsPerDomain` Shorts of at most 45 s at the band, learner-friendly first, then the
+    /// best quality (a proven completion record). Tagged `starterBand` on the wire.
+    static let starterMaxSeconds = 45
+
+    func starterSet(level: CEFRLevel) -> [SimItem] {
+        let band: CEFRLevel = level.order <= CEFRLevel.A1.order ? .A1 : (level == .A2 ? .A2 : .B1)
+        var out: [SimItem] = []
+        for domain in 0..<SimTopicTree.domainCount {
+            let items = catalogue.items.filter {
+                $0.kind == .short && $0.domain == domain && $0.band == band && $0.durationSeconds <= Self.starterMaxSeconds
+                    && $0.publishDay <= 0
+            }.sorted { a, b in
+                if a.learnerFriendly != b.learnerFriendly { return a.learnerFriendly }
+                return a.quality != b.quality ? a.quality > b.quality : a.index < b.index
+            }
+            out += items.prefix(Tuning.starterItemsPerDomain)
+        }
+        return out
+    }
+
+    /// Interleave items by a key, keeping each key's own order (one domain after another).
+    static func roundRobin(_ items: [SimItem], by key: (SimItem) -> Int) -> [SimItem] {
+        var groups: [Int: [SimItem]] = [:]
+        var order: [Int] = []
+        for item in items {
+            let k = key(item)
+            if groups[k] == nil { order.append(k) }
+            groups[k, default: []].append(item)
+        }
+        var out: [SimItem] = []
+        var depth = 0
+        while out.count < items.count {
+            for k in order where depth < groups[k]!.count { out.append(groups[k]![depth]) }
+            depth += 1
+        }
+        return out
     }
 }

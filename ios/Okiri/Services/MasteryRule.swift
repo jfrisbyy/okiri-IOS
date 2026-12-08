@@ -11,6 +11,9 @@
 //   • for a grammar concept, at least one productive use: a typed answer, or
 //     correct use in a Talk/Text scene (`SceneJudge`). Say it is practice, not
 //     scoring (pass 3): it proves nothing.
+//   • a recognition-only concept (`Concept.productive == false`, the concept map's
+//     flag; wave 4) is mastered on recognition alone, on two days: no recall and no
+//     productive use are asked of a form natives do not produce.
 //  Watching never counts: only graded answers write proof.
 //
 //  This is the ONE place the rule lives. Both paths — full lessons and the
@@ -118,18 +121,22 @@ nonisolated struct MasteryProof: Codable, Hashable, Sendable {
 nonisolated enum MasteryRule {
     /// The proof requirements `proof` still misses for a concept of `category`, in
     /// the order a learner can meet them. Empty when the proof is complete.
-    static func missingProof(_ proof: MasteryProof, category: GapCategory) -> [MasteryRequirement] {
+    /// `productive` is the concept map's flag (wave 4; owner, 8 December 2026): a
+    /// recognition-only concept (`productive == false`) is mastered on recognition and
+    /// comprehension evidence, so it needs neither recall nor a productive use — only
+    /// recognition on `Tuning.masteryProofMinDays` days.
+    static func missingProof(_ proof: MasteryProof, category: GapCategory, productive: Bool = true) -> [MasteryRequirement] {
         var missing: [MasteryRequirement] = []
         if !proof.has(.recognition) { missing.append(.recognition) }
-        if !proof.has(.recall) { missing.append(.recall) }
-        if Tuning.masteryRequiresProductiveUse(category) && !proof.has(.productive) { missing.append(.productive) }
+        if productive && !proof.has(.recall) { missing.append(.recall) }
+        if productive && Tuning.masteryRequiresProductiveUse(category) && !proof.has(.productive) { missing.append(.productive) }
         if proof.correctDays.count < max(1, Tuning.masteryProofMinDays) { missing.append(.anotherDay) }
         return missing
     }
 
     /// Whether the proof alone satisfies the rule for a concept of `category`.
-    static func isProven(_ proof: MasteryProof, category: GapCategory) -> Bool {
-        missingProof(proof, category: category).isEmpty
+    static func isProven(_ proof: MasteryProof, category: GapCategory, productive: Bool = true) -> Bool {
+        missingProof(proof, category: category, productive: productive).isEmpty
     }
 
     /// Whether the estimate side of the rule is met: at the earn line
@@ -145,13 +152,14 @@ nonisolated enum MasteryRule {
         var needs: [MasteryRequirement] = []
         if !estimateHolds(concept) { needs.append(.estimate) }
         if concept.isProvisional { needs.append(.verification) }
-        return needs + missingProof(concept.proof, category: concept.category)
+        return needs + missingProof(concept.proof, category: concept.category, productive: concept.productive)
     }
 
     /// THE mastery rule: the estimate is at the earn line or the mastery is held, it is
     /// not an unverified placement guess, and the learner has proven it.
     static func isMastered(_ concept: Concept) -> Bool {
-        estimateHolds(concept) && !concept.isProvisional && isProven(concept.proof, category: concept.category)
+        estimateHolds(concept) && !concept.isProvisional
+            && isProven(concept.proof, category: concept.category, productive: concept.productive)
     }
 }
 
@@ -174,5 +182,38 @@ nonisolated extension Concept {
     var masteryStatus: MasteryStatus {
         if isProvenMastered { return .mastered }
         return provenAt != nil ? .slipping : .learning
+    }
+}
+
+// MARK: - Produced, not only recognised (wave 4: the productive flag on the mastery display)
+
+/// Whether the learner has produced a concept, not only recognised it.
+nonisolated enum ConceptProduction: String, Hashable, Sendable {
+    /// Natives only recognise it: production is never asked for.
+    case recognitionOnly
+    /// A productive use or a recall landed (typed, a scene, speech).
+    case produced
+    /// Recognised so far, never produced.
+    case recognisedOnly
+    /// No correct answer yet.
+    case notYet
+
+    /// A short line for the mastery display; nil when there is nothing to say.
+    var label: String? {
+        switch self {
+        case .recognitionOnly: return "Recognition only"
+        case .produced: return "Used it yourself"
+        case .recognisedOnly: return "Recognised, not yet used"
+        case .notYet: return nil
+        }
+    }
+}
+
+nonisolated extension Concept {
+    /// Produced, only recognised, or recognition-only by the concept map.
+    var production: ConceptProduction {
+        if !productive { return .recognitionOnly }
+        if proof.has(.productive) || proof.has(.recall) { return .produced }
+        return proof.has(.recognition) ? .recognisedOnly : .notYet
     }
 }

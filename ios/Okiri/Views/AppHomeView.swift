@@ -47,11 +47,15 @@ struct AppHomeView: View {
     @State private var refreshToken = 0
     @State private var banner: HomeBanner? = nil
     @State private var bannerTask: Task<Void, Never>? = nil
+    /// Task #36: "Learn a new language" is up, and the language chosen in it (switched to
+    /// once the sheet is down).
+    @State private var showAddLanguage = false
+    @State private var chosenLanguage: String? = nil
 
     init() {}
 
     /// One of the home's own covers is over the feed.
-    private var isCovered: Bool { showLearn || showProfile || activeLesson != nil }
+    private var isCovered: Bool { showLearn || showProfile || activeLesson != nil || showAddLanguage }
 
     /// Any presentation on screen, reported to the store so the onboarding
     /// preferences ask waits for it to close (UX-06).
@@ -59,10 +63,20 @@ struct AppHomeView: View {
 
     var body: some View {
         FeedView(home: homeActions)
+            .id(store.activeLanguageCode)   // task #36: a language switch builds the feed afresh
             .overlay(alignment: .top) { bannerView }
+            .sheet(isPresented: $showAddLanguage, onDismiss: addLanguageClosed) {
+                AddLanguageView(onChoose: { code in
+                    chosenLanguage = code
+                    showAddLanguage = false
+                }, onClose: { showAddLanguage = false })
+                .environment(store)
+            }
             .modifier(AppHomePresentations(store: store, showLearn: $showLearn, showProfile: $showProfile,
                                            activeLesson: $activeLesson, onDismiss: coverClosed))
             .modifier(PlanRefresh(store: store))
+            .modifier(EntitlementRefresh(store: store))   // MZ-7: the plan from the `entitlements` function
+            .modifier(RetentionLifecycle(store: store, covered: isPresenting))   // RL-1: local notifications and the soft ask
             .onChange(of: isPresenting, initial: true) { _, presenting in
                 store.setHomePresenting(presenting)
             }
@@ -87,6 +101,7 @@ struct AppHomeView: View {
             isCovered: isCovered,
             openLearn: { showLearn = true },
             openProfile: { showProfile = true },
+            addLanguage: { showAddLanguage = true },
             start: { start($0) },
             overlayChanged: { feedOverlay = $0 }
         )
@@ -105,6 +120,15 @@ struct AppHomeView: View {
     }
 
     private func coverClosed() {
+        refreshToken += 1
+    }
+
+    /// Task #36: the add-a-language sheet is down; switch to the chosen language. A learner
+    /// with an account who has not placed in it then gets the placement choice (`AppEntry`).
+    private func addLanguageClosed() {
+        defer { chosenLanguage = nil }
+        guard let code = chosenLanguage else { return }
+        if store.switchTargetLanguage(to: code) { Haptics.success() }
         refreshToken += 1
     }
 

@@ -12,6 +12,7 @@ import {
 import { handleLlm } from "../_shared/proxy.ts";
 import type { ProxyDeps } from "../_shared/proxy.ts";
 import { fixtureBytes, fixtureJson, IOS_FIXTURES_DIR } from "./support/fixtures.ts";
+import { budgetStub } from "./support/budget_stub.ts";
 
 type Msg = { role: string; content: string };
 type Sent = { model: string; temperature: number; max_tokens: number; messages: Msg[] };
@@ -39,6 +40,7 @@ function harness(opts: { reply?: string; verdict?: unknown; moderationStatus?: n
       return Promise.resolve(new Response(JSON.stringify({ choices: [{ message: { content: opts.reply ?? "<reply>" } }] }), { status: 200 }));
     }) as typeof fetch,
     now: () => new Date("2026-12-08T22:00:00Z"),
+    ...budgetStub().deps,
   };
   return { deps, sent, consumed };
 }
@@ -175,7 +177,7 @@ Deno.test("proxy: a guarded request gets the section first, then one classifier 
     assertEquals(h.sent.length, 2);
     assertEquals(h.sent[0].messages[0], { role: "system", content: safetySection(surface as "coach" | "inCharacter") });
     assertEquals(h.sent[0].messages.slice(1), body(surface, "<learner>").messages);
-    assertEquals(Object.keys(h.sent[0]).sort(), ["max_tokens", "messages", "model", "temperature"], "guard never goes upstream");
+    assertEquals(Object.keys(h.sent[0]).sort(), ["max_tokens", "messages", "model", "temperature", "usage"], "guard never goes upstream");
     const mod = h.sent[1];
     assertEquals(mod.temperature, 0);
     assertEquals(mod.model, CONFIG.guardrails.moderation.model);

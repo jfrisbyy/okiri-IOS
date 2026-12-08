@@ -42,7 +42,10 @@ nonisolated enum AnswerGrader {
     /// read "Ma la mère est gentille."; "Je bois de _____." wants "l'eau" — "eau"
     /// would read "Je bois de eau."
     static func grade(typed: String, against gap: GapItem, expected: String, kind: QuestionKind,
-                      rules: GraderLanguageRules = .authoredContent) -> AnswerVerdict {
+                      rules explicitRules: GraderLanguageRules? = nil) -> AnswerVerdict {
+        // Task #36: the card's own language's rules (the active language's, for every card
+        // on the active record), unless a caller names the rules.
+        let rules = explicitRules ?? GraderLanguageRules.rules(forGap: gap)
         let typedNorm = normalize(typed)
         guard !typedNorm.isEmpty else { return .incorrect }
 
@@ -125,7 +128,8 @@ nonisolated enum AnswerGrader {
     ///   • outside a fill-blank, a FRAGMENT of the headword (see `isHeadwordFragment`)
     ///     — "fini" for "il a fini", "aille" for "que j'aille" (lesson-11-2).
     static func acceptedForms(for gap: GapItem, expected: String, kind: QuestionKind,
-                              rules: GraderLanguageRules = .authoredContent) -> [(display: String, normalized: String)] {
+                              rules explicitRules: GraderLanguageRules? = nil) -> [(display: String, normalized: String)] {
+        let rules = explicitRules ?? GraderLanguageRules.rules(forGap: gap)   // task #36: the card's language
         var raw: [String] = [expected]
         raw.append(contentsOf: (gap.acceptedAnswers ?? []).filter {
             kind == .fillBlank ? fitsBlank($0, gap: gap, expected: expected)

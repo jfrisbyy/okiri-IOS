@@ -7,6 +7,7 @@ import {
 } from "../_shared/proxy.ts";
 import type { ProxyDeps } from "../_shared/proxy.ts";
 import { CONFIG } from "../_shared/config.ts";
+import { budgetStub } from "./support/budget_stub.ts";
 
 const SECRETS: Record<string, string> = {
   OPENROUTER_API_KEY: "sk-or-SECRET", ELEVENLABS_API_KEY: "xi-SECRET", YOUTUBE_API_KEY: "yt-SECRET",
@@ -32,6 +33,7 @@ function harness(opts: { user?: string | null; allow?: boolean; limiterThrows?: 
       return Promise.resolve(new Response(u.json !== undefined ? JSON.stringify(u.json) : u.body ?? null, { status: u.status }));
     }) as typeof fetch,
     now: () => new Date("2026-03-01T10:20:30Z"),
+    ...budgetStub().deps,
   };
   return { deps, calls, consumed };
 }
@@ -79,7 +81,8 @@ Deno.test("llm: forwards only allow-listed fields with the secret key and return
   await expectNoSecret(res);
   assertEquals(await res.json(), { choices: [{ message: { content: "bonjour" } }] });
   const sent = JSON.parse(String(h.calls[0].init.body));
-  assertEquals(Object.keys(sent).sort(), ["max_tokens", "messages", "model", "temperature"]);
+  assertEquals(Object.keys(sent).sort(), ["max_tokens", "messages", "model", "temperature", "usage"]);
+  assertEquals(sent.usage, { include: true }, "the real cost is asked for (M2)");
   assertEquals(sent.max_tokens, 99);
   assertEquals(h.calls[0].url, CONFIG.proxy.llm.url);
   assertEquals((h.calls[0].init.headers as Record<string, string>).authorization, "Bearer sk-or-SECRET");
@@ -271,10 +274,10 @@ Deno.test("news: a request that names no language is for the default target lang
 
 Deno.test("transcript: videoId and lang are validated, text=false is forced, 404 means no captions", async () => {
   const h = harness({ upstream: { status: 200, json: { content: [], lang: "fr" } } });
-  const res = await handleTranscript(get("endpoint=transcript%2Ftranslate&videoId=dQw4w9WgXcQ&lang=fr&text=true"), h.deps);
+  const res = await handleTranscript(get("endpoint=transcript&videoId=dQw4w9WgXcQ&lang=fr&text=true"), h.deps);
   assertEquals(res.status, 200);
   const url = new URL(h.calls[0].url);
-  assertEquals(url.pathname, "/v1/youtube/transcript/translate");
+  assertEquals(url.pathname, "/v1/youtube/transcript");
   assertEquals(url.searchParams.get("text"), "false");
   assertEquals((h.calls[0].init.headers as Record<string, string>)["x-api-key"], "sd-SECRET");
   for (const qs of [

@@ -12,6 +12,11 @@ struct OkiriApp: App {
     @State private var auth = AuthManager()
     @State private var store = AppStore()
 
+    init() {
+        // RL-1: the notification delegate is set before launch finishes, so a tap that opened the app is seen.
+        NotificationScheduler.installDelegate()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

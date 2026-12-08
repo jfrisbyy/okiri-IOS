@@ -1,0 +1,570 @@
+{
+  "v": 1,
+  "note": "The notification policy (docs/retention-lifecycle-spec.md \u00a75.1). Read by ios/OkiriTests/NotificationPlannerTests.swift (byte-identical copy in ios/OkiriTests/Fixtures/notify) and by the server's notify_policy.ts when RL-3 lands. Edit here, then copy.",
+  "cases": [
+    {
+      "name": "an evening nudge on an empty ledger",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "allow"
+    },
+    {
+      "name": "21:30 is inside quiet hours",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T20:30:00Z"
+      },
+      "expect": "quietHours"
+    },
+    {
+      "name": "07:00 is inside quiet hours (the window wraps midnight)",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [],
+      "candidate": {
+        "type": "weekly_recap",
+        "fireAt": "2026-12-10T06:00:00Z"
+      },
+      "expect": "quietHours"
+    },
+    {
+      "name": "one nudge a day",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "review_due",
+          "at": "2026-12-10T08:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "nudgeCap"
+    },
+    {
+      "name": "one content notification a day",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "stories_episode",
+          "at": "2026-12-10T08:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "weekly_recap",
+        "fireAt": "2026-12-10T17:00:00Z"
+      },
+      "expect": "contentCap"
+    },
+    {
+      "name": "Fewer: one in total a day",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "fewer",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "stories_episode",
+          "at": "2026-12-10T08:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "dailyCap"
+    },
+    {
+      "name": "five in a rolling week",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "stories_episode",
+          "at": "2026-12-05T09:00:00Z",
+          "opened": true,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-06T09:00:00Z",
+          "opened": true,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-07T09:00:00Z",
+          "opened": true,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-08T09:00:00Z",
+          "opened": true,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-09T09:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "weekly_recap",
+        "fireAt": "2026-12-10T17:00:00Z"
+      },
+      "expect": "weeklyCap"
+    },
+    {
+      "name": "Fewer: three in a rolling week",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "fewer",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "stories_episode",
+          "at": "2026-12-06T09:00:00Z",
+          "opened": true,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-07T09:00:00Z",
+          "opened": true,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-08T09:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "weekly_recap",
+        "fireAt": "2026-12-10T17:00:00Z"
+      },
+      "expect": "weeklyCap"
+    },
+    {
+      "name": "three hours between any two",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "stories_episode",
+          "at": "2026-12-10T16:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "minGap"
+    },
+    {
+      "name": "three unopened in a row: nudges every other day",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-07T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-08T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-09T18:00:00Z",
+          "opened": false,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "everyOtherDay"
+    },
+    {
+      "name": "three unopened, no nudge yesterday: allowed",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-06T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-07T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-08T09:00:00Z",
+          "opened": false,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "allow"
+    },
+    {
+      "name": "five unopened in a row: nudges off",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "weekly_recap",
+          "at": "2026-11-29T17:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-02T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-04T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-06T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-08T18:00:00Z",
+          "opened": false,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "fatigueNudgesOff"
+    },
+    {
+      "name": "five unopened in a row: the recap still goes",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-01T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-02T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-03T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-04T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-05T18:00:00Z",
+          "opened": false,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "weekly_recap",
+        "fireAt": "2026-12-10T17:00:00Z"
+      },
+      "expect": "allow"
+    },
+    {
+      "name": "an open ends the fatigue run",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-06T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-07T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-08T18:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-09T18:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "allow"
+    },
+    {
+      "name": "Fewer: nudges every other day",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "fewer",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-09T18:00:00Z",
+          "opened": true,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "everyOtherDay"
+    },
+    {
+      "name": "service is exempt from caps",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-10T17:00:00Z",
+          "opened": false,
+          "planned": false
+        },
+        {
+          "type": "stories_episode",
+          "at": "2026-12-10T09:00:00Z",
+          "opened": false,
+          "planned": false
+        }
+      ],
+      "candidate": {
+        "type": "billing_problem",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "allow"
+    },
+    {
+      "name": "service never in quiet hours",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [],
+      "candidate": {
+        "type": "billing_problem",
+        "fireAt": "2026-12-10T22:00:00Z"
+      },
+      "expect": "quietHours"
+    },
+    {
+      "name": "planned entries count against caps, never toward fatigue",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-07T18:00:00Z",
+          "opened": false,
+          "planned": true
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-08T18:00:00Z",
+          "opened": false,
+          "planned": true
+        },
+        {
+          "type": "streak_saver",
+          "at": "2026-12-09T18:00:00Z",
+          "opened": false,
+          "planned": true
+        }
+      ],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "allow"
+    },
+    {
+      "name": "a planned nudge today takes the day's nudge",
+      "timeZone": "Europe/Paris",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [
+        {
+          "type": "streak_saver",
+          "at": "2026-12-10T11:00:00Z",
+          "opened": false,
+          "planned": true
+        }
+      ],
+      "candidate": {
+        "type": "review_due",
+        "fireAt": "2026-12-10T18:00:00Z"
+      },
+      "expect": "nudgeCap"
+    },
+    {
+      "name": "New York, DST start day, 19:00 local",
+      "timeZone": "America/New_York",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-03-08T23:00:00Z"
+      },
+      "expect": "allow"
+    },
+    {
+      "name": "New York, DST end day, 21:15 local is quiet",
+      "timeZone": "America/New_York",
+      "prefs": {
+        "frequency": "normal",
+        "quietStartMinute": 1260,
+        "quietEndMinute": 510
+      },
+      "ledger": [],
+      "candidate": {
+        "type": "streak_saver",
+        "fireAt": "2026-11-02T02:15:00Z"
+      },
+      "expect": "quietHours"
+    }
+  ]
+}

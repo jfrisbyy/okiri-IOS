@@ -395,6 +395,13 @@ final class SyntheticViewer {
         return r
     }
 
+    /// A word joins the true vocabulary (pack learning).
+    func learnWord(_ rank: Int) {
+        guard rank >= 0, rank < known.count, !known[rank] else { return }
+        known[rank] = true
+        learnedWords += 1
+    }
+
     private func poisson(_ lambda: Double) -> Int {
         guard lambda > 0 else { return 0 }
         let limit = exp(-lambda)
@@ -485,4 +492,39 @@ final class SyntheticViewer {
 
     /// A uniform draw from the viewer's stream (runner timing jitter).
     func uniform(in range: ClosedRange<Double>) -> Double { rng.uniform(in: range) }
+}
+
+// MARK: - Pack words (FE-15: core packs in the main run)
+
+extension SimBehaviour {
+    /// A pack's intro and drill teach an unknown word this often.
+    static let packIntroLearn = 0.5
+    /// A known word is answered right this often (a slip otherwise); recall a little less.
+    static let knownWordRecognition = 0.95
+    static let knownWordRecall = 0.9
+    /// An unknown word typed right by luck.
+    static let unknownWordRecall = 0.03
+    /// A meaning pick has three options: a guess is right a third of the time.
+    static let wordPickGuessRate = 1.0 / 3.0
+    /// The feedback after an answer teaches an unknown word this often.
+    static let wordFeedbackLearn = 0.3
+}
+
+extension SyntheticViewer {
+    /// A pack's words, met in its intro (the true vocabulary may grow).
+    func meetWords(ranks: [Int]) {
+        for rank in ranks where !isKnown(rank) && rng.uniform() < SimBehaviour.packIntroLearn { learnWord(rank) }
+    }
+
+    /// A graded answer on one word, from the true vocabulary: a tap (meaning pick, with the
+    /// guess floor) or a typed recall. The feedback may teach the word.
+    func answerWord(rank: Int?, recall: Bool) -> Bool {
+        guard let rank else { return rng.uniform() < (recall ? SimBehaviour.unknownWordRecall : SimBehaviour.wordPickGuessRate) }
+        let known = isKnown(rank)
+        let p = known ? (recall ? SimBehaviour.knownWordRecall : SimBehaviour.knownWordRecognition)
+            : (recall ? SimBehaviour.unknownWordRecall : SimBehaviour.wordPickGuessRate)
+        let ok = rng.uniform() < p
+        if !known && rng.uniform() < SimBehaviour.wordFeedbackLearn { learnWord(rank) }
+        return ok
+    }
 }

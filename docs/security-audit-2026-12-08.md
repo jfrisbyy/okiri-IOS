@@ -643,3 +643,34 @@ Other checks:
 | `/graphql/v1` | `pg_graphql extension is not enabled` |
 | `/storage/v1/bucket` | `[]` |
 | `/auth/v1/settings` | signup open, email confirmation on, only the email provider |
+
+---
+
+## Hotfix status (engine wave 4, 8 December 2026)
+
+Code for the "Fix before beta" items that need code. Migration **0020_security_hardening.sql**
+(for review; additive and idempotent). Apply it **before** redeploying the functions below:
+until it runs, the proxies answer 503 "rate limiter unavailable" (they fail closed).
+
+| Item | What changed | Where |
+|---|---|---|
+| C1 | Global daily caps per provider (`llm_calls` 20,000; `tts_chars` 500,000; `stt_calls` 5,000 and `stt_bytes` 1.5 GB; `news_calls` 1,000; `supadata_credits` 60), tighter per-user caps (LLM 20/min and 300/day, TTS 200/day plus 15,000 characters, STT 100/day plus 40 MB, YouTube search 10/day and list 300/day, transcripts 60/day), smaller request sizes (LLM 24,000 characters in, 1,500 tokens out with an 800 default; TTS 1,000 characters; STT 6 MB). Supadata `transcript/translate` is off; if re-enabled it is limited to short pool videos priced per minute and 2 per account. All budgets fail closed. A shared `transcript_cache` makes one Supadata credit serve every learner (a cache hit costs no credit and no allowance), so captions keep working under the 60-credit day. Four caps can be raised from Edge Function secrets without a redeploy (`CONFIG.security.proxyCapSecrets`). | `_shared/proxy.ts`, `_shared/proxy_runtime.ts`, `CONFIG.proxy.*`, 0020 parts 2 and 6 |
+| M1 | `youtube-proxy` reserves its units in `quota_ledger` (kind `proxy`, 2,000 units, inside the day's ceiling). `transcript-proxy` and the lessons' clip checks book Supadata credits in `quota_ledger` (kinds `proxy`, `lessons`), and `enrich` now subtracts every kind from its day. | `proxy.ts`, `lesson_store.ts`, `enrich/index.ts` |
+| M2 | `MeteredLlm` reserves the estimate atomically before the call (`try_reserve_llm_spend`, an advisory lock per day) and books the real cost OpenRouter reports (`usage.include`) afterwards. `llm-proxy` books under its own task `proxy` with its own $20/day sub-budget (reserved from the request size, settled to the real cost, the classifier call included), so learners' chat cannot starve the backend's $5. | `metered_llm.ts`, `llm.ts`, `originals_store.ts`, `proxy.ts`, 0020 part 3 |
+| H3 | Guests reuse only: no generation and no source fetch (a guest's comprehension check matches on its source ref alone); a core pack is never generated for a guest. Every signed-in learner's generation counts against `lesson_user:<id>` (`sharedUserDailyCap` 10 for free, `userDailyCap` 40 for paid) before the global cap. Clip sources must be ready pool videos. | `lesson_library.ts`, `lesson_store.ts` |
+| H4 | `op:"outcome"` needs a signed-in learner (401 `sign_in_required`) and counts once per (item, learner) (`claim_lesson_outcome`); a repeat answers the item's current status and changes nothing. `retireReports` is 5. | `lessons/index.ts`, `lesson_library.ts`, 0020 part 4 |
+| H5 | Feed v2 records news demand only for signed-in callers, once per learner per day. `news_ingest` narrows a search to an outlet's domain only when the owner approved it (`news_sources.approved`, `CONFIG.security.newsOutlets.allowedDomains`) or Okiri's own unsteered searches already cited it 3 times; demand or follows alone never do. | `_shared/news_guard.ts`, `feed/index.ts`, `news_ingest.ts`, 0020 part 5 |
+| H2, M3, L1 | Already live (`security_hardening_20261208`); mirrored in 0020 part 1, guarded so it also applies to a fresh database. | 0020 part 1 |
+
+Tests: `backend/supabase/functions/tests/security_hotfix_test.ts` (cap exhaustion per provider,
+fail-closed budgets, the transcript cache, the LLM ledger, guest paths, outcome auth and dedupe,
+the outlet allow-list, the migration's shape), with French and `xx` where keyed by language.
+
+**Redeploy after 0020:** `llm-proxy`, `tts-proxy`, `stt-proxy`, `youtube-proxy`,
+`transcript-proxy`, `lessons`, `lesson_starter`, `feed`, `news_ingest`, `enrich`, `rewrite`,
+`level_versions` and `discover_agent` (the last four for the atomic LLM budget). `news-proxy` only
+if it is kept (NewsAPI is retired). Not `gemini-live-token` (the live 410 stub stays) and not
+`speak-transcribe` or `speak-route` (they only import `proxy.ts` helpers whose behaviour is unchanged).
+
+**Still open:** H1 key rotation and L2 (owner); the provider-side hard limits (step 1); running
+`lesson_starter` so guests have a library; M3 throttling, M4, M5, L3–L6 (launch).

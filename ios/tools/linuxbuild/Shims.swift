@@ -107,6 +107,8 @@ nonisolated struct PostgrestResponse<T: Sendable>: Sendable {
 nonisolated struct NWPath: Sendable {
     enum Status: Sendable { case satisfied, unsatisfied, requiresConnection }
     var status: Status { .satisfied }
+    var isExpensive: Bool { false }   // FeedConnectivityMonitor.swift (context signals)
+    var isConstrained: Bool { false }
 }
 
 nonisolated final class NWPathMonitor: @unchecked Sendable {

@@ -41,11 +41,17 @@ nonisolated struct TasteSnapshot: TasteScoring {
     /// so taste still works at the domain grain without a loaded tree.
     private let levelOne: [FeedTopic: Double]
     private let blockedCreatorKeys: [String]
+    /// FE-15: population priors p_d per domain (`TasteReadContext.domainPriors`).
+    private let domainPriors: [Int: Double]
+    /// FE-11: per-node reads, worked out once per snapshot (a recompose scores ~200 items
+    /// over a few dozen nodes; the snapshot never changes, so a node's reads never do).
+    private let memo = TasteSnapshotMemo()
 
     init(taste: FeedTaste, session: FeedSession? = nil, context: TasteReadContext = TasteReadContext(),
          tree: FeedTopicTree, now: Date) {
         self.tree = tree
         self.now = now
+        domainPriors = context.domainPriors
         var long = taste.decayedNodes(now: now)
         for id in context.followedTopics where tree.contains(id) {
             long[id] = max(long[id] ?? 0, Tuning.tasteFollowTopicFloor)
@@ -103,32 +109,46 @@ nonisolated struct TasteSnapshot: TasteScoring {
 
     // MARK: TasteScoring
 
+    /// FE-11: one node's reads (the back-off over long-term, session and profile, whether it or
+    /// an ancestor is followed, its level-2 and level-1 nodes, its evidence), memoised.
+    private func nodeRead(_ id: Int) -> TasteNodeRead {
+        if let hit = memo.get(id) { return hit }
+        let read = TasteNodeRead(
+            long: FeedTopicSpread.backOff(id, in: tree) { longTerm[$0] ?? 0 },
+            session: FeedTopicSpread.backOff(id, in: tree) { sessionNodes[$0] ?? 0 },
+            profile: FeedTopicSpread.backOff(id, in: tree) { profile[$0] ?? 0 },
+            followed: ([id] + tree.ancestors(of: id)).contains { followedTopics.contains($0) },
+            level2: (tree.depth(of: id) ?? 1) >= 3 ? (tree.parent(of: id) ?? id) : id,
+            level1: tree.level1(of: id),
+            evidence: (nodeWeights[id] ?? 0) + Tuning.feedTasteParentShare * (tree.parent(of: id).flatMap { nodeWeights[$0] } ?? 0))
+        memo.set(id, read)
+        return read
+    }
+
     func score(_ item: TasteItemFeatures) -> TasteScore {
         let nodes = tree.resolve(item.topics, fallback: item.fallbackTopic)
-        func read(_ map: [Int: Double]) -> Double {
-            map.isEmpty ? 0 : FeedTopicSpread.itemAffinity(nodes, in: tree) { map[$0] ?? 0 }
+        let reads = nodes.map { ($0.w, nodeRead($0.id)) }
+        func read(_ map: [Int: Double], _ value: (TasteNodeRead) -> Double) -> Double {
+            map.isEmpty ? 0 : min(1, max(-1, reads.reduce(0) { $0 + $1.0 * value($1.1) }))
         }
         var s = TasteScore()
         // No node this tree knows (no tree loaded, or a direct-path card of an unknown
         // domain): the level-1 view of the item's `FeedTopic` stands in.
-        s.longTerm = nodes.isEmpty ? min(1, max(-1, item.fallbackTopic.flatMap { levelOne[$0] } ?? 0)) : read(longTerm)
-        s.session = read(sessionNodes)
-        s.profile = read(profile)
+        s.longTerm = nodes.isEmpty ? min(1, max(-1, item.fallbackTopic.flatMap { levelOne[$0] } ?? 0)) : read(longTerm, \.long)
+        s.session = read(sessionNodes, \.session)
+        s.profile = read(profile, \.profile)
         s.combined = min(1, max(-1, s.longTerm + Tuning.feedSessionAffinityWeight * s.session
                                 + Tuning.feedProfileAffinityWeight * s.profile))
         s.followedCreator = !item.followKeys.isDisjoint(with: followedCreators)
         s.creator = s.followedCreator ? 1 : (item.hasCreator ? (creators[item.creatorKey] ?? 0) : 0)
         s.format = formats[item.kind] ?? 0
         s.music = item.isMusic ? music.appetite : 0
-        s.followedTopic = nodes.contains { n in ([n.id] + tree.ancestors(of: n.id)).contains { followedTopics.contains($0) } }
-        let level2 = Set(nodes.map { (tree.depth(of: $0.id) ?? 1) >= 3 ? (tree.parent(of: $0.id) ?? $0.id) : $0.id })
+        s.followedTopic = reads.contains { $0.1.followed }
         s.nearBlocked = !s.followedCreator
-            && (!level2.isDisjoint(with: nearBlockedNodes) || (item.hasCreator && nearBlockedCreators.contains(item.creatorKey)))
-        s.domain = nodes.max { $0.w != $1.w ? $0.w < $1.w : $0.id > $1.id }.flatMap { tree.level1(of: $0.id) }
-        s.evidence = nodes.reduce(0) { sum, n in
-            sum + n.w * ((nodeWeights[n.id] ?? 0)
-                         + Tuning.feedTasteParentShare * (tree.parent(of: n.id).flatMap { nodeWeights[$0] } ?? 0))
-        }
+            && (reads.contains { nearBlockedNodes.contains($0.1.level2) }
+                || (item.hasCreator && nearBlockedCreators.contains(item.creatorKey)))
+        s.domain = nodes.max { $0.w != $1.w ? $0.w < $1.w : $0.id > $1.id }.flatMap { nodeRead($0.id).level1 }
+        s.evidence = reads.reduce(0) { $0 + $1.0 * $1.1.evidence }
         return s
     }
 
@@ -149,7 +169,7 @@ nonisolated struct TasteSnapshot: TasteScoring {
     /// The domain's posterior: the learned evidence on the population prior.
     func posterior(_ domain: Int) -> (alpha: Double, beta: Double) {
         let s = Tuning.feedBanditPriorStrength
-        let p = min(1, max(0, Tuning.tasteBanditPriorCompletion))
+        let p = min(1, max(0, domainPriors[domain] ?? Tuning.tasteBanditPriorCompletion))   // FE-15: p_d
         let learned = bandit[domain] ?? TasteBeta()
         return (1 + s * p + learned.successes, 1 + s * (1 - p) + learned.failures)
     }
@@ -229,5 +249,35 @@ nonisolated struct TasteSnapshot: TasteScoring {
             if log(max(1e-300, u)) < 0.5 * x * x + d * (1 - v + log(v)) { return d * v }
         }
         return d
+    }
+}
+
+// MARK: - FE-11: per-node reads, memoised per snapshot
+
+/// One node's taste reads (`TasteSnapshot.nodeRead`).
+nonisolated struct TasteNodeRead: Sendable {
+    let long: Double
+    let session: Double
+    let profile: Double
+    let followed: Bool
+    let level2: Int
+    let level1: Int?
+    let evidence: Double
+}
+
+/// The memo a snapshot shares across its copies (a snapshot is immutable, so a node's reads
+/// are too). Locked: a snapshot is `Sendable` and may be read from any context.
+nonisolated final class TasteSnapshotMemo: @unchecked Sendable {
+    private var reads: [Int: TasteNodeRead] = [:]
+    private let lock = NSLock()
+
+    func get(_ id: Int) -> TasteNodeRead? {
+        lock.lock(); defer { lock.unlock() }
+        return reads[id]
+    }
+
+    func set(_ id: Int, _ read: TasteNodeRead) {
+        lock.lock(); defer { lock.unlock() }
+        reads[id] = read
     }
 }

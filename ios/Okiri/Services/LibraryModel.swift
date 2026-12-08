@@ -167,17 +167,31 @@ nonisolated struct LibraryConcept: Identifiable, Hashable, Sendable {
     let passedFullLesson: Bool
     /// Cards of this concept the learner has met.
     let metCards: Int
+    /// Produced, not only recognised (wave 4, the productive flag); `.notYet` says nothing.
+    var production: ConceptProduction = .notYet
 
-    /// The tile's status line: "Mastered · Full lesson passed".
+    /// The tile's status line: "Mastered · Full lesson passed", "Learning · Used it yourself".
     var statusLine: String {
-        passedFullLesson ? "\(status.label) · \(LibraryCopy.fullLessonPassed)" : status.label
+        var parts = [status.label]
+        if passedFullLesson { parts.append(LibraryCopy.fullLessonPassed) }
+        if let line = productionLine { parts.append(line) }
+        return parts.joined(separator: " · ")
     }
 
     /// What VoiceOver reads for the tile.
     var spoken: String {
         var parts = [name, level.rawValue, status.label]
         if passedFullLesson { parts.append(LibraryCopy.fullLessonPassed) }
+        if let line = productionLine { parts.append(line) }
         return parts.joined(separator: ", ")
+    }
+
+    /// The production line where it says something: always for a recognition-only
+    /// concept, and while learning (used yourself yet, or only recognised). A mastered
+    /// concept's proof already includes its productive use.
+    var productionLine: String? {
+        if production == .recognitionOnly { return production.label }
+        return status == .learning ? production.label : nil
     }
 }
 
@@ -236,7 +250,8 @@ extension LibraryCatalog {
                     status: LibraryConceptStatus.of(concept),
                     mastery: concept.observationCount > 0 ? concept.mastery : 0,
                     passedFullLesson: passed.contains(concept.id),
-                    metCards: metCards[concept.id] ?? 0))
+                    metCards: metCards[concept.id] ?? 0,
+                    production: concept.production))
             }
         }
         return out

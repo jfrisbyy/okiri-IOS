@@ -43,6 +43,8 @@ struct WelcomeView: View {
                 Spacer()
                 SignInButtons()
                 footnote
+                LegalAgreementFooter()   // AS-3: the same agreement line as the first screen
+                    .padding(.top, Space.md)
             }
             .padding(.horizontal, Layout.gutter)
             .padding(.bottom, Layout.bottomInset)

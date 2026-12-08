@@ -1,0 +1,416 @@
+//
+//  FeedComposerTests.swift
+//  OkiriTests
+//
+//  FE-11: the composer's rules (build plan §2.5), exploration slots (§2.4 item 6)
+//  and the per-swipe recompose (§2.6), over seeded pools of synthetic candidates
+//  (ids, node ids and numbers only: no target-language text). French and the
+//  synthetic language "xx".
+//
+//  `FeedRecomposeBudget` measures one recompose of 200 scored candidates; it is
+//  asserted (≤ 5 ms) only in an optimised build:
+//    ios/tools/linuxbuild/run.sh -c release -Xswiftc -enable-testing --filter FeedRecomposeBudget
+//
+
+import Foundation
+import Testing
+@testable import Okiri
+
+// MARK: - Fixtures
+
+enum ComposerFixtures {
+    /// A pool of `count` candidates from the synthetic catalogue, as the pool's wire
+    /// carries them: the item's node, its lexical profile, an origin.
+    static func candidates(_ catalogue: SyntheticCatalogue, count: Int, seed: UInt64, band: CEFRLevel = .A2) -> [FeedItem] {
+        var rng = SeededGenerator(seed: seed)
+        let sources: [FeedCandidateSource] = [.interest, .interest, .interest, .adjacent, .trending, .fresh, .explore, .news]
+        let eligible = catalogue.items.filter { $0.kind == .news || abs($0.band.order - band.order) <= 1 }
+        var out: [FeedItem] = []
+        var used = Set<Int>()
+        while out.count < count && used.count < eligible.count {
+            let item = eligible[Int(rng.uniform() * Double(eligible.count)) % eligible.count]
+            guard used.insert(item.index).inserted else { continue }
+            out.append(feedItem(item, catalogue: catalogue, source: sources[out.count % sources.count]))
+        }
+        return out
+    }
+
+    static func feedItem(_ item: SimItem, catalogue: SyntheticCatalogue, source: FeedCandidateSource) -> FeedItem {
+        let creator = catalogue.creators[item.creator]
+        var f = FeedItem(id: item.feedId, kind: item.kind, topic: item.topic, level: item.band,
+                         title: "sim-title-\(item.index)",
+                         source: FeedSource(creator: creator.name, platform: item.kind == .news ? .news : .youtube, url: nil),
+                         publishedAt: EngineFixtures.now.addingTimeInterval(-Double(item.index % 20) * 3_600))
+        if item.kind.isVideo {
+            f.video = FeedVideo(videoId: item.videoId, durationSeconds: item.durationSeconds, isShort: item.kind == .short,
+                                thumbnailUrl: "", isTargetLanguageAudio: true, requiresTargetTranscript: false)
+        }
+        f.topics = [FeedTopicWeight(id: SimTasteTree.nodeId(item.node), w: 1)]
+        f.lex = catalogue.lexProfile(item)
+        f.origin = FeedOrigin(source: source.rawValue, score: 0.5, propensity: 0.1)
+        return f
+    }
+
+    /// A taste that has seen a few sessions: likes on two nodes, skips elsewhere.
+    static func taste(_ catalogue: SyntheticCatalogue, liked: [Int], now: Date) -> FeedTaste {
+        var taste = FeedTaste()
+        for item in catalogue.items.prefix(400) where item.kind.isVideo {
+            let features = SimTasteTree.features(item, catalogue: catalogue)
+            let card = FeedItem(id: item.feedId, kind: item.kind, topic: item.topic, level: nil, title: "sim",
+                                source: FeedSource(creator: catalogue.creator(of: item).name, platform: .youtube, url: nil))
+            let signal: FeedSignal = liked.contains(item.node) ? .watched(fraction: 1) : .skippedFast
+            taste.record(signal, item: card, features: features, fit: TasteFitClass(.comfort), tree: SimTasteTree.tree, now: now)
+            if liked.contains(item.node) {
+                taste.record(.liked, item: card, features: features, fit: TasteFitClass(.comfort), tree: SimTasteTree.tree, now: now)
+            }
+        }
+        return taste
+    }
+
+    static func context(_ language: TargetLanguageConfig, taste: FeedTaste, now: Date, level: CEFRLevel = .A2) -> FeedRankContext {
+        var context = FeedRankContext(level: level, taste: taste, now: now, watchingUnlocked: true, language: language)
+        let vocabulary = VocabularySnapshot.prior(config: language, level: level)
+        context.scoring = FeedScoringInputs(taste: TasteSnapshot(taste: taste, tree: SimTasteTree.tree, now: now),
+                                            tree: SimTasteTree.tree, vocabulary: vocabulary,
+                                            comprehension: Comprehensibility.context(config: language, level: level),
+                                            profiles: [:], config: .tuning, flowSuccess: nil)
+        // A swipe's recompose reads the basis's cache (filled by the compose before it).
+        context.scoring?.comprehensionCache = FeedComprehensionCache()
+        return context
+    }
+
+    static func plan(_ context: FeedRankContext, language: TargetLanguageConfig) -> FeedSlotPlan {
+        let scoring = context.scoring!
+        let zones = FeedValueZoneEstimator(snapshot: scoring.vocabulary!, context: scoring.comprehension!, language: language,
+                                           profiles: [:], fallback: FeedLevelZoneEstimator(level: context.level))
+        var plan = FeedSlotPlan.make(level: context.level, flow: FeedFlowState(), context: FeedContextSignals(hour: 12),
+                                     zones: zones, targets: [:], profile: LearningPlannerProfile(level: context.level))
+        plan.zonesFromScorer = true   // the same basis as the scorer's, as in the app
+        return plan
+    }
+
+    static func facts(_ item: FeedItem) -> FeedComposerFacts {
+        FeedComposer.facts(for: item, value: nil, tree: SimTasteTree.tree, taste: nil, followed: false)
+    }
+}
+
+// MARK: - Rules
+
+@MainActor
+struct FeedComposerTests {
+    @Test(arguments: TargetLanguageConfig.testRuns)
+    func everyRuleHoldsOverSeededPoolsOrRelaxesInOrder(_ language: TargetLanguageConfig) {
+        let catalogue = SimWorld.catalogue(for: language)
+        let now = EngineFixtures.now
+        let taste = ComposerFixtures.taste(catalogue, liked: [SimTopicTree.node(domain: 0, slot: 0), SimTopicTree.node(domain: 1, slot: 1)], now: now)
+        let context = ComposerFixtures.context(language, taste: taste, now: now)
+        let plan = ComposerFixtures.plan(context, language: language)
+        var topicRunBreaks = 0, newsOver = 0, exploreEarly = 0, exploreAdjacent = 0, exploreOverCap = 0, spacingBreaks = 0
+        var pagesWithExploration = 0
+        for seed in 0..<60 {   // 60 pools × a session of 4 pages
+            let pool = ComposerFixtures.candidates(catalogue, count: 150, seed: UInt64(seed + 1))
+            var ranker = FeedRanker(seed: UInt64(seed))
+            var cadence = FeedCadence()
+            var shown: [FeedItem] = []
+            var marks: [FeedComposerMark] = []
+            for _ in 0..<4 {
+                let page = ranker.compose(candidates: pool, quickChecks: [], speakPrompts: [], context: context,
+                                          cadence: cadence, maxContent: Tuning.feedPageSize,
+                                          excluding: Set(shown.map(\.id)), plan: plan)
+                cadence = page.cadence
+                for item in page.items where item.kind.isContent {
+                    shown.append(item)
+                    if let mark = page.marks[item.id] { marks.append(mark) }
+                }
+            }
+            let content = shown.filter { $0.kind.isContent }
+            #expect(marks.count == content.count)
+            // Topic run: never more than feedTopicRunMax in a row from one level-2 node.
+            for i in Tuning.feedTopicRunMax..<marks.count {
+                let run = marks[(i - Tuning.feedTopicRunMax)...i]
+                if Set(run.map(\.nodeKey)).count == 1 { topicRunBreaks += 1 }
+            }
+            // News share: never above the cap at any point (followed outlets aside).
+            var news = 0
+            for (i, m) in marks.enumerated() {
+                if m.isNews { news += 1 }
+                // The first one is free; then at most the share (FeedComposer.newsOK).
+                if news > max(1, Int((Tuning.feedNewsShareMax * Double(i + 1) + 1e-9).rounded(.down))) { newsOver += 1 }
+            }
+            // Exploration slots: never in the first cards, never adjacent, ≤ feedExplorationPerPage per window.
+            for (i, m) in marks.enumerated() where m.exploration {
+                if i < Tuning.feedExplorationNoEarlyCards { exploreEarly += 1 }
+                if i > 0 && marks[i - 1].exploration { exploreAdjacent += 1 }
+                let window = marks[max(0, i - Tuning.feedDomainWindowCards + 1)...i]
+                if window.filter(\.exploration).count > Tuning.feedExplorationPerPage { exploreOverCap += 1 }
+            }
+            if marks.contains(where: \.exploration) { pagesWithExploration += 1 }
+            // Creator spacing never relaxes.
+            for i in 1..<content.count {
+                let recent = content[max(0, i - Tuning.feedCreatorSpacing + 1)..<i].map(\.source.creatorKey)
+                if recent.contains(content[i].source.creatorKey) { spacingBreaks += 1 }
+            }
+        }
+        #expect(topicRunBreaks == 0, "topic run broken \(topicRunBreaks) times")
+        #expect(newsOver == 0, "news share exceeded \(newsOver) times")
+        #expect(exploreEarly == 0 && exploreAdjacent == 0 && exploreOverCap == 0,
+                "exploration slots: early \(exploreEarly), adjacent \(exploreAdjacent), over cap \(exploreOverCap)")
+        #expect(pagesWithExploration > 50, "exploration slots are used: \(pagesWithExploration)/60")
+        #expect(spacingBreaks == 0)
+    }
+
+    @Test func theDomainWindowHoldsUnlessFewDomainsAreLiked() {
+        let tree = SimTasteTree.tree
+        var state = FeedCadence()
+        let sports = FeedComposerFacts(nodeKey: "n:\(SimTasteTree.nodeId(0))", domainKey: "d:\(SimTasteTree.domainId(0))")
+        let cap = Int((Tuning.feedDomainWindowShareMax * Double(Tuning.feedDomainWindowCards)).rounded(.down))
+        for i in 0..<cap {
+            var f = sports
+            f.nodeKey = "n:\(SimTasteTree.nodeId(i % 6))"
+            state.recentMarks.append(FeedComposerMark(nodeKey: f.nodeKey, domainKey: f.domainKey, coverageClass: nil,
+                                                      sensitive: false, followed: false, exploration: false, isNews: false))
+        }
+        let many = FeedComposerContext(positiveDomains: 5)
+        #expect(!FeedComposer.domainOK(sports, state: state, context: many))
+        #expect(FeedComposer.domainOK(sports, state: state, context: FeedComposerContext(positiveDomains: 2)),
+                "fewer than 3 liked domains: the cap does not apply")
+        var followed = sports
+        followed.followed = true
+        // Followed items count at half weight: a followed card still fits under the cap.
+        var halfState = FeedCadence()
+        for _ in 0..<cap { halfState.recentMarks.append(FeedComposerMark(nodeKey: "x", domainKey: sports.domainKey, coverageClass: nil, sensitive: false, followed: true, exploration: false, isNews: false)) }
+        #expect(FeedComposer.domainOK(followed, state: halfState, context: many))
+        #expect(tree.count > 0)
+    }
+
+    @Test func theLevelMixCapsEasyAndStretchPerWindow() {
+        var state = FeedCadence()
+        let window = Tuning.feedDomainWindowCards
+        let easyCap = Int(Tuning.feedLevelMixEasy * Double(window))
+        for _ in 0..<easyCap {
+            state.recentMarks.append(FeedComposerMark(nodeKey: "a", domainKey: "b", coverageClass: .easy, sensitive: false,
+                                                      followed: false, exploration: false, isNews: false))
+        }
+        var easy = FeedComposerFacts(nodeKey: "n", domainKey: "d")
+        easy.coverageClass = .easy
+        var comfort = easy
+        comfort.coverageClass = .comfort
+        #expect(!FeedComposer.levelMixOK(easy, state: state, context: FeedComposerContext()))
+        #expect(FeedComposer.levelMixOK(comfort, state: state, context: FeedComposerContext()))
+        var stretch = easy
+        stretch.coverageClass = .stretch
+        #expect(FeedComposer.levelMixOK(stretch, state: FeedCadence(), context: FeedComposerContext()))
+        #expect(!FeedComposer.levelMixOK(stretch, state: FeedCadence(), context: FeedComposerContext(struggling: true)),
+                "struggling: no below-window card")
+    }
+
+    @Test func aBoredLearnerGetsAnExplorationSlotNext() {
+        var state = FeedCadence()
+        state.contentCards = 5
+        state.explorationCards = 1
+        for _ in 0..<5 { state.recentMarks.append(FeedComposerMark(nodeKey: "a", domainKey: "b", coverageClass: nil, sensitive: false, followed: false, exploration: false, isNews: false)) }
+        #expect(!FeedComposer.isExplorationSlot(state, context: FeedComposerContext()))
+        #expect(FeedComposer.isExplorationSlot(state, context: FeedComposerContext(bored: true)))
+        var early = FeedCadence()
+        early.contentCards = 1
+        #expect(!FeedComposer.isExplorationSlot(early, context: FeedComposerContext(bored: true)), "never in the first cards")
+    }
+
+    @Test func theSensitiveCapIsOnePerWindow() {
+        var state = FeedCadence()
+        var f = FeedComposerFacts(nodeKey: "n", domainKey: "d")
+        f.sensitive = true
+        #expect(FeedComposer.sensitiveOK(f, state: state))
+        state.recentMarks.append(FeedComposerMark(nodeKey: "n", domainKey: "d", coverageClass: nil, sensitive: true,
+                                                  followed: false, exploration: false, isNews: false))
+        #expect(!FeedComposer.sensitiveOK(f, state: state))
+    }
+}
+
+// MARK: - Per-swipe recompose
+
+@MainActor
+struct FeedRecomposeTests {
+    private func model(_ language: TargetLanguageConfig, archetype: SimArchetype = .a2MusicFood)
+        -> (FeedModel, SimCandidateSource, AppStore) {
+        let store = EngineFixtures.store()
+        let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: language), mode: .v2Quotas, dayZero: EngineFixtures.now)
+        var context = SimRequestContext(day: 1, level: .A2)
+        context.domainAffinity = [:]
+        source.setContext(context)
+        let model = FeedModel(store: store, language: language, sources: source.feedSources, seed: 7)
+        model.tasteTree = SimTasteTree.tree
+        return (model, source, store)
+    }
+
+    @Test(arguments: TargetLanguageConfig.testRuns)
+    func lockedCardsNeverChangeAndTheTailFollowsTheSwipe(_ language: TargetLanguageConfig) async throws {
+        let (model, _, _) = model(language)
+        var t = EngineFixtures.now
+        await model.load(now: t)
+        #expect(model.items.contains { $0.kind.isContent })
+        var recomposed = 0
+        for position in 0..<20 {
+            guard position < model.items.count else { break }
+            let item = model.items[position]
+            model.cardDidAppear(item, now: t)
+            let locked = Array(model.items.prefix(position + 1 + Tuning.feedLockedAhead).map(\.id))
+            let before = model.recomposeMillis.count
+            t = t.addingTimeInterval(item.kind.isContent ? 1 : 3)
+            model.cardDidDisappear(item, watchedSeconds: item.kind.isVideo ? 0.5 : nil, now: t)   // a fast skip
+            if model.recomposeMillis.count > before { recomposed += 1 }
+            else if item.kind.isContent { print("FE-11 no recompose at \(position): \(model.lastRecomposeSkip ?? "-"), items \(model.items.count)") }
+            // No comprehension-check source here, so nothing but FE-23's profiling asks (inserted
+            // just after the next card by design) may be slotted in: the locked cards stay put, in order.
+            let isAsk = { (id: String) in id.hasPrefix(ProfilingCards.idPrefix) }
+            let lockedNow = model.items.map(\.id).filter { !isAsk($0) }.prefix(locked.filter { !isAsk($0) }.count)
+            #expect(Array(lockedNow) == locked.filter { !isAsk($0) }, "locked cards stay put")
+            #expect(Set(model.items.map(\.id)).count == model.items.count, "no card twice")
+            await model.loadMoreIfNeeded(currentIndex: position + 1, now: t)
+        }
+        #expect(recomposed > 5, "content swipes recompose the tail (\(recomposed))")
+    }
+
+    @Test func notInterestedLeavesTheTailAtOnce() async throws {
+        let (model, _, store) = model(.french)
+        let t = EngineFixtures.now
+        await model.load(now: t)
+        let first = try #require(model.items.first { $0.kind.isContent })
+        model.cardDidAppear(first, now: t)
+        model.notInterested(first, now: t.addingTimeInterval(2))
+        let creator = first.source.creatorKey
+        let upcoming = model.items.dropFirst((model.items.firstIndex { $0.id == first.id } ?? 0) + 1)
+        #expect(!upcoming.contains { $0.source.creatorKey == creator && $0.kind.isContent })
+        #expect(!store.feedTaste.allows(first))
+    }
+
+    @Test func theMediaShareHoldsAfterEveryRecompose() async throws {
+        let (model, _, _) = model(.french)
+        var t = EngineFixtures.now
+        await model.load(now: t)
+        var position = 0
+        while position < 40 && position < model.items.count {
+            let item = model.items[position]
+            model.cardDidAppear(item, now: t)
+            t = t.addingTimeInterval(item.kind.isContent ? 20 : 2)
+            model.cardDidDisappear(item, watchedSeconds: item.kind.isVideo ? 20 : nil, now: t)
+            position += 1
+            await model.loadMoreIfNeeded(currentIndex: position, now: t)
+            let counted = model.items.filter { $0.kind != .today }
+            let media = Double(counted.filter { $0.kind.isContent }.count) / Double(max(1, counted.count))
+            #expect(media >= 1 - Tuning.feedMaxInsertShare / (1 + Tuning.feedMaxInsertShare) - 0.02,
+                    "media share \(media) after a recompose")
+        }
+    }
+}
+
+// MARK: - The recompose budget (G13)
+
+/// FE-11's budget: one recompose of `FeedSimGates.recomposeCandidates` scored candidates
+/// through the real composer, with taste v2, FE-6's vocabulary basis and the slot plan.
+enum FeedRecomposeBench {
+    /// Median of `runs` recomposes, ms (the first run warms up and is dropped).
+    @MainActor
+    static func millis(runs: Int = 7) -> Double {
+        let language = TargetLanguageConfig.french
+        let catalogue = SimWorld.french
+        let now = EngineFixtures.now
+        let taste = ComposerFixtures.taste(catalogue, liked: [SimTopicTree.node(domain: 1, slot: 0), SimTopicTree.node(domain: 6, slot: 2)], now: now)
+        let context = ComposerFixtures.context(language, taste: taste, now: now)
+        let plan = ComposerFixtures.plan(context, language: language)
+        let candidates = ComposerFixtures.candidates(catalogue, count: FeedSimGates.recomposeCandidates, seed: 11)
+        let clock = ContinuousClock()
+        var samples: [Double] = []
+        for i in 0...runs {
+            var ranker = FeedRanker(seed: UInt64(i))
+            let start = clock.now
+            _ = ranker.compose(candidates: candidates, quickChecks: [], speakPrompts: [], context: context,
+                               maxContent: Tuning.feedRecomposeMinContent, plan: plan)
+            let d = clock.now - start
+            if i > 0 { samples.append(Double(d.components.seconds) * 1_000 + Double(d.components.attoseconds) / 1e15) }
+        }
+        return samples.sorted()[samples.count / 2]
+    }
+
+    static var isOptimised: Bool {
+        #if DEBUG
+        return false
+        #else
+        return true
+        #endif
+    }
+}
+
+@MainActor
+struct FeedRecomposeBudget {
+    @Test func recomposeOf200CandidatesFitsTheBudget() {
+        let ms = FeedRecomposeBench.millis()
+        print("G13 recompose of \(FeedSimGates.recomposeCandidates) candidates: \(String(format: "%.2f", ms)) ms (\(FeedRecomposeBench.isOptimised ? "release" : "debug") build)")
+        if FeedRecomposeBench.isOptimised {
+            #expect(ms <= FeedSimGates.recomposeBudgetMillis, "G13: \(ms) ms > \(FeedSimGates.recomposeBudgetMillis) ms")
+        }
+    }
+
+    /// The whole per-swipe path on the main actor (`FeedModel.recomposeTail`: the tail back to its
+    /// pools, a fresh taste snapshot, the scorer and the composer), measured in one simulated
+    /// session on the pool path. Reported in every build; in release the median is held to the
+    /// device budget (`Tuning.feedRecomposeBudgetMs`, iPhone 12 class): G13's 5 ms is the
+    /// composer's own proxy above. The tail of the distribution is the swipe after an answer,
+    /// which reads the store's insert pools again (reported, not asserted).
+    @Test func thePerSwipeRecomposeOnTheMainActorFitsTheBudget() async {
+        let config = SimRunConfig(language: .french, mode: .v2Quotas, days: 1, cardsPerSession: 40, seed: 1)
+        let sim = FeedSimulation(archetype: .a2MusicFood, catalogue: SimWorld.french, config: config)
+        await sim.run()
+        let samples = sim.sessions.flatMap(\.recomposeMillis).sorted()
+        #expect(samples.count >= 10, "the session recomposed on its swipes")
+        guard !samples.isEmpty else { return }
+        let median = samples[samples.count / 2]
+        let p90 = samples[min(samples.count - 1, Int(Double(samples.count) * 0.9))]
+        print("G13 per-swipe recompose on the main actor: median \(String(format: "%.2f", median)) ms, p90 \(String(format: "%.2f", p90)) ms over \(samples.count) swipes (\(FeedRecomposeBench.isOptimised ? "release" : "debug") build)")
+        if FeedRecomposeBench.isOptimised {
+            #expect(median <= Tuning.feedRecomposeBudgetMs, "per swipe: median \(median) ms > \(Tuning.feedRecomposeBudgetMs) ms")
+        }
+    }
+}
+
+// MARK: - Tap calibration (§2.6 step 1)
+
+@MainActor
+struct FeedTapCalibrationTests {
+    @Test func fewerTapsThanExpectedRaiseTauAndMoreLowerIt() {
+        // 24 expected unknown types at about one tap per 8: three taps expected on a full watch.
+        let quiet = FeedTapCalibration.toleranceDelta(observedTaps: 0, expectedUnknownTypes: 24, watchedFraction: 1)
+        let busy = FeedTapCalibration.toleranceDelta(observedTaps: 6, expectedUnknownTypes: 8, watchedFraction: 1)
+        let matched = FeedTapCalibration.toleranceDelta(observedTaps: 1, expectedUnknownTypes: 8, watchedFraction: 1)
+        #expect(quiet > 0, "no taps where three were expected: the learner knows more")
+        #expect(busy < 0, "more taps than expected: the learner knows less")
+        #expect(matched == 0, "taps as expected: no move")
+        #expect(abs(quiet) <= Tuning.feedTapCalibrationMaxStep && abs(busy) <= Tuning.feedTapCalibrationMaxStep, "one card never swings τ")
+    }
+
+    @Test func aBarelyWatchedCardTeachesNothingAndExpectationsAreCapped() {
+        #expect(FeedTapCalibration.toleranceDelta(observedTaps: 0, expectedUnknownTypes: 40,
+                                                  watchedFraction: Tuning.feedTapCalibrationMinWatched / 2) == 0)
+        #expect(FeedTapCalibration.toleranceDelta(observedTaps: 0, expectedUnknownTypes: .nan, watchedFraction: 1) == 0)
+        let huge = FeedTapCalibration.toleranceDelta(observedTaps: Int(Tuning.feedTapCalibrationExpectedCap), expectedUnknownTypes: 10_000, watchedFraction: 1)
+        #expect(huge == 0, "a card can only be expected to draw `feedTapCalibrationExpectedCap` taps")
+    }
+
+    /// τ stays within its range however one-sided the taps are, and the move is the learner's
+    /// own (a feed in French never moves another language's τ: taste is per language).
+    @Test(arguments: TargetLanguageConfig.testRuns)
+    func tauStaysInRange(_ language: TargetLanguageConfig) {
+        var taste = FeedTaste()
+        for _ in 0..<200 {
+            taste.calibrateTolerance(by: FeedTapCalibration.toleranceDelta(observedTaps: 0, expectedUnknownTypes: 30, watchedFraction: 1),
+                                     now: EngineFixtures.now)
+        }
+        #expect(taste.difficultyTolerance <= Tuning.feedToleranceRange.upperBound + 1e-12)
+        for _ in 0..<400 {
+            taste.calibrateTolerance(by: FeedTapCalibration.toleranceDelta(observedTaps: 3, expectedUnknownTypes: 0, watchedFraction: 1),
+                                     now: EngineFixtures.now)
+        }
+        #expect(taste.difficultyTolerance >= Tuning.feedToleranceRange.lowerBound - 1e-12)
+        #expect(!language.code.isEmpty)
+    }
+}

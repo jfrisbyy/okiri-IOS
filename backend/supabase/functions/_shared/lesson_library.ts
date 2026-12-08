@@ -8,6 +8,11 @@
 // free learners get SHARED items only — the library's best fit for their need, or a generic
 // variant (concept, level, native language; no personal targets, errors or interests) generated
 // for everyone. Per-learner items are a paid feature, within a per-learner daily cap.
+//
+// Security (audit H3/H4, 8 December 2026): a guest (no account) only ever REUSES saved items: no
+// generation (no LLM spend) and no fresh source text (no Supadata spend; a guest's comprehension
+// check is matched on its source ref alone). Every signed-in learner's generation counts against a
+// per-learner daily cap. An outcome needs a signed-in learner and counts once per learner and item.
 
 import { CEFR_BANDS, CONFIG } from "./config.ts";
 import type { CefrBand } from "./config.ts";
@@ -255,6 +260,22 @@ export async function generateItem(
 // ---------------------------------------------------------------------------
 // The request path
 
+/**
+ * H3: whether this caller may cause a fresh item. Guests never do (`no_shared_item`: they reuse only). A signed-in
+ * learner spends their own daily allowance first (`lesson_user:<id>`: `userDailyCap` for personal items,
+ * `sharedUserDailyCap` otherwise), then the service's. Null when generation may go ahead.
+ */
+async function generationAllowed(
+  deps: LibraryDeps, userId: string | null, personal: boolean, cfg: LibCfg,
+): Promise<{ ok: false; error: "no_shared_item" | "user_cap" | "global_cap" } | null> {
+  if (userId === null) return { ok: false, error: "no_shared_item" };
+  const day = utcDayOf(deps.now());
+  const userCap = personal ? cfg.generation.userDailyCap : cfg.generation.sharedUserDailyCap;
+  if (!(await deps.caps.consumeGlobal(`lesson_user:${userId}`, day, userCap))) return { ok: false, error: "user_cap" };
+  if (!(await deps.caps.consumeGlobal("lesson_generate", day, cfg.generation.dailyCap))) return { ok: false, error: "global_cap" };
+  return null;
+}
+
 /** One need answered: the best library fit, or a new checked item. */
 export async function getItem(
   deps: LibraryDeps,
@@ -262,7 +283,7 @@ export async function getItem(
   caller: { tier: "guest" | "free" | "paid"; userId: string | null },
 ): Promise<GetOutcome> {
   const cfg = deps.cfg ?? CONFIG.lessonLibrary;
-  if (req.need.packId) return await getCorePackItem(deps, req, cfg);
+  if (req.need.packId) return await getCorePackItem(deps, req, cfg, caller);
   const personal = personalAllowed(caller.tier, caller.userId, cfg);
   const need = req.need;
   const learner: LearnerContext = personal ? req.learner : { ...req.learner, recurringErrors: [] };
@@ -270,7 +291,11 @@ export async function getItem(
   // A comprehension check is keyed by its source AND the text it was written from.
   let sourceText: string | null = null;
   let source: LibrarySource | null = null;
-  if (need.source !== null) {
+  const guest = caller.userId === null;
+  if (need.source !== null && guest) {
+    // H3: a guest never causes a source fetch; any saved check for this exact source ref will do.
+    source = { kind: need.source.kind, ref: sourceRef(need.source), textHash: "" };
+  } else if (need.source !== null) {
     const raw = await deps.sources.text(need.source, need.language, need.level);
     const text = raw?.trim().slice(0, cfg.maxSourceChars) ?? "";
     if (text.split(/\s+/).filter(Boolean).length < cfg.comprehension.minSourceWords) return { ok: false, error: "source_unavailable" };
@@ -282,7 +307,7 @@ export async function getItem(
     language: need.language, type: need.type, levels: levelsAround(need.level), conceptId: need.conceptId,
     targets: need.targets, sourceRef: source?.ref ?? null, limit: cfg.fit.candidateLimit,
   });
-  const candidates = source ? all.filter((c) => c.item.source?.textHash === source!.textHash) : all;
+  const candidates = source && !guest ? all.filter((c) => c.item.source?.textHash === source!.textHash) : all;
   const { best, fit } = bestFit(need, learner, candidates, !personal, !personal, cfg);
   if (best && fit) {
     await deps.store.markServed(best.item.id);
@@ -291,11 +316,8 @@ export async function getItem(
 
   const genNeed = generationNeed(need, personal);
   if (genNeed === null) return { ok: false, error: "no_shared_item" };
-  const day = utcDayOf(deps.now());
-  if (!(await deps.caps.consumeGlobal("lesson_generate", day, cfg.generation.dailyCap))) return { ok: false, error: "global_cap" };
-  if (personal && caller.userId !== null && !(await deps.caps.consumeGlobal(`lesson_user:${caller.userId}`, day, cfg.generation.userDailyCap))) {
-    return { ok: false, error: "user_cap" };
-  }
+  const capped = await generationAllowed(deps, caller.userId, personal, cfg);
+  if (capped) return capped;
   const isPersonal = personal && (genNeed.targets.length > 0 || learner.recurringErrors.length > 0);
   const made = await generateItem(deps, {
     need: genNeed, nativeLanguage: itemNativeLanguage(genNeed, cfg), recurringErrors: personal ? learner.recurringErrors : [],
@@ -312,11 +334,12 @@ export async function getItem(
  * generated for everyone, which must teach every lemma of the pack. The answer carries the pack's
  * lemma map so the device books each drill answer as evidence on the right word.
  */
-async function getCorePackItem(deps: LibraryDeps, req: GetRequest, cfg: LibCfg): Promise<GetOutcome> {
+async function getCorePackItem(deps: LibraryDeps, req: GetRequest, cfg: LibCfg, caller: { userId: string | null }): Promise<GetOutcome> {
   const need = req.need;
   if (!deps.corePacks || !need.packId) return { ok: false, error: "pack_not_found" };
   const pack = await resolveCorePack(deps.corePacks, need.language, need.packId);
   if (!pack) return { ok: false, error: "pack_not_found" };
+  const userId = caller.userId;
   const packNeed: LessonNeed = { ...need, conceptId: null, theme: null, source: null, targets: pack.lemmas.map((l) => l.target) };
   const shared: LearnerContext = { ...req.learner, recurringErrors: [], seenItemIds: [] };
   const all = await deps.store.candidates({
@@ -328,7 +351,8 @@ async function getCorePackItem(deps: LibraryDeps, req: GetRequest, cfg: LibCfg):
     await deps.store.markServed(best.item.id);
     return { ok: true, item: best.item, reused: true, fit: fit.score, pack: packLemmaMap(pack) };
   }
-  if (!(await deps.caps.consumeGlobal("lesson_generate", utcDayOf(deps.now()), cfg.generation.dailyCap))) return { ok: false, error: "global_cap" };
+  const capped = await generationAllowed(deps, userId, false, cfg);
+  if (capped) return capped;
   const made = await generateItem(deps, {
     need: packNeed, nativeLanguage: itemNativeLanguage(packNeed, cfg), recurringErrors: [], sourceText: null, source: null, personal: false,
     packId: pack.packId, extraProblems: (item) => corePackProblems(item, pack),
@@ -336,6 +360,30 @@ async function getCorePackItem(deps: LibraryDeps, req: GetRequest, cfg: LibCfg):
   if (!made.ok) return made;
   await deps.store.markServed(made.item.id);
   return { ok: true, item: made.item, reused: false, fit: null, pack: packLemmaMap(pack) };
+}
+
+/** H4: the once-per-learner claim on an item's outcome (`claim_lesson_outcome`, migration 0020). */
+export interface OutcomeVotes {
+  /** True only for this learner's first outcome on an existing item. Throws when the store fails. */
+  claim(itemId: string, userId: string): Promise<boolean>;
+}
+
+export type UserOutcome = { ok: true; status: ItemStatus; counted: boolean } | { ok: false; error: "sign_in_required" | "not_found" };
+
+/**
+ * H4: an outcome from a signed-in learner, counted once per learner and item. A repeat is answered with the item's
+ * current status and changes nothing (the device's report() only needs a 2xx); a guest gets `sign_in_required`.
+ */
+export async function recordUserOutcome(
+  deps: Pick<LibraryDeps, "store" | "cfg">, votes: OutcomeVotes, userId: string | null, itemId: string, outcome: ItemOutcome,
+): Promise<UserOutcome> {
+  if (userId === null) return { ok: false, error: "sign_in_required" };
+  if (!(await votes.claim(itemId, userId))) {
+    const existing = await deps.store.get(itemId);
+    return existing ? { ok: true, status: existing.item.status, counted: false } : { ok: false, error: "not_found" };
+  }
+  const status = await recordItemOutcome(deps, itemId, outcome);
+  return status === null ? { ok: false, error: "not_found" } : { ok: true, status, counted: true };
 }
 
 /** Records one outcome and moves the variant's status (promoted, retired) when the outcomes say so. */
@@ -453,6 +501,22 @@ export class MemoryLessonLibrary implements LessonLibraryStore {
         !i.personal && i.status !== "retired") n++;
     }
     return Promise.resolve(n);
+  }
+}
+
+/** Outcome claims in memory (tests): one per (item, user), only for items the store holds. */
+export class MemoryOutcomeVotes implements OutcomeVotes {
+  votes = new Set<string>();
+  private store: LessonLibraryStore;
+  constructor(store: LessonLibraryStore) {
+    this.store = store;
+  }
+  async claim(itemId: string, userId: string): Promise<boolean> {
+    if (!(await this.store.get(itemId))) return false;
+    const key = `${itemId}|${userId}`;
+    if (this.votes.has(key)) return false;
+    this.votes.add(key);
+    return true;
   }
 }
 

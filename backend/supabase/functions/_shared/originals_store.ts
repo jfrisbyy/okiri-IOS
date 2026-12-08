@@ -41,6 +41,14 @@ export class SupabaseOriginals implements OriginalsStore {
     return (data ?? []).map((r: any) => ({ id: r.id, name: r.name, stories: Number(r.stories), lastSeen: r.last_seen }));
   }
 
+  async outletStanding(ids: string[]): Promise<{ id: string; stories: number; approved: boolean }[]> {
+    if (ids.length === 0) return [];
+    const { data, error } = await this.db.from("news_sources").select("id, stories, approved").in("id", ids);
+    if (error) throw new Error(`news_sources standing read failed: ${error.message}`);
+    // deno-lint-ignore no-explicit-any
+    return (data ?? []).map((r: any) => ({ id: String(r.id), stories: Number(r.stories) || 0, approved: r.approved === true }));
+  }
+
   async newsDemand(kind: "country" | "outlet" | "topic", sinceDays: number, limit: number): Promise<{ ref: string; hits: number }[]> {
     const { data, error } = await this.db.rpc("news_demand_top", { p_since_days: sinceDays, p_kind: kind, p_limit: limit });
     if (error) throw new Error(`news_demand_top failed: ${error.message}`);
@@ -151,6 +159,17 @@ export class SupabaseCaps implements CapStore {
       p_day: day, p_task: task, p_micro_usd: microUsd, p_prompt_tokens: promptTokens, p_completion_tokens: completionTokens,
     });
     if (error) console.error(`record_llm_usage failed: ${error.message}`);
+  }
+  async reserveLlm(day: string, task: LlmTask, microUsd: number, budget: number): Promise<boolean> {
+    const { data, error } = await this.db.rpc("try_reserve_llm_spend", { p_day: day, p_task: task, p_micro_usd: microUsd, p_budget: budget });
+    if (error) throw new Error(`try_reserve_llm_spend failed: ${error.message}`);
+    return data === true;
+  }
+  async settleLlm(day: string, task: LlmTask, deltaMicroUsd: number, promptTokens: number, completionTokens: number): Promise<void> {
+    const { error } = await this.db.rpc("settle_llm_spend", {
+      p_day: day, p_task: task, p_delta_micro_usd: deltaMicroUsd, p_prompt_tokens: promptTokens, p_completion_tokens: completionTokens,
+    });
+    if (error) console.error(`settle_llm_spend failed: ${error.message}`);
   }
 }
 

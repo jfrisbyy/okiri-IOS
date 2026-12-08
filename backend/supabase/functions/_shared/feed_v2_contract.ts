@@ -35,6 +35,8 @@ export const FEED_CONTRACT_VERSION = 2;
 export const CANDIDATE_SOURCES = [
   "follows", "interest", "adjacent", "trending", "fresh", "explore",
   "search", "vocab", "starter", "news", "packs",
+  // Task #35: the official Okiri accounts (`_shared/official_accounts.ts`), merged after assembly on their own cap.
+  "official",
 ] as const;
 export type CandidateSource = typeof CANDIDATE_SOURCES[number];
 
@@ -244,6 +246,15 @@ export interface FeedV2Item {
   sensitive: boolean;
   channelId: string | null;
   learnerFriendly: boolean;
+  /** Task #35: set on an official Okiri account's item (its `source.creator` is the account's name); absent otherwise. */
+  official?: FeedOfficialAccount;
+}
+
+/** Task #35: which official Okiri account an item comes from, and the ref a learner follows it by (an `outlet` follow). */
+export interface FeedOfficialAccount {
+  account: string;
+  name: string;
+  followRef: string;
 }
 
 /** A learning pack the core track (or a scenario match) offers; not media, listed apart from items. */

@@ -74,6 +74,19 @@ nonisolated struct ProgressSnapshot: Codable, Sendable {
     /// by a per-lemma merge, never a replace (`AppStore.mergeAccountVocabulary`).
     /// Optional: rows from earlier builds carry none, and the device keeps its own.
     var vocabulary: LanguageKeyed<VocabularyModel>? = nil
+    /// FE-17: every language's learner profile (goals, interests, the level self-report, the phased
+    /// asks' history) and Kiri's memory with its settings. Merged on apply (newest wins per field
+    /// group, fact by fact, forgotten facts stay forgotten). Optional: earlier rows carry none.
+    var learnerProfile: LearnerProfileBook? = nil
+    /// Task #36 (several target languages per learner): the language the top-level record
+    /// above belongs to. Nil on rows from earlier builds, whose record is the authored-content
+    /// language's (`LanguageOffer.authoredContentLanguageCode`).
+    var activeLanguage: String? = nil
+    /// Every target language the learner learns, in the order added. Nil on earlier rows.
+    var learnerLanguages: [String]? = nil
+    /// The records of the learner's OTHER languages (`LanguageRecord`), keyed by code. Applied
+    /// per language, newest wins as for the top-level record; absent → the device keeps its own.
+    var languages: LanguageKeyed<LanguageRecord>? = nil
 }
 
 nonisolated extension ProgressSnapshot {
@@ -102,6 +115,7 @@ nonisolated extension ProgressSnapshot {
             && (checkInHistory ?? []).isEmpty
             && savedScenarios == nil
             && (vocabulary?.values.values.allSatisfy { $0.trackedCount == 0 } ?? true)
+            && (languages?.values.values.allSatisfy { $0.holdsNoLearnerActivity } ?? true)   // task #36
     }
 }
 

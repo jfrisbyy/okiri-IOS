@@ -193,6 +193,8 @@ struct WatchPlayerView: View {
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
                     .frame(maxWidth: .infinity)
                     .background(Color.black)
+                    // Wave 4: scrub sideways for speed (the embed's own chrome is hidden, so the layer takes nothing from it).
+                    .overlay(Color.clear.contentShape(Rectangle()).videoSpeedScrub(controller))
                     .accessibilityElement()
                     .accessibilityLabel("Video: \(video.title)")
                 if let seg = activeSegment {
@@ -716,6 +718,7 @@ private struct FullscreenPlayerView: View {
             Color.clear
                 .contentShape(Rectangle())
                 .onTapGesture { toggleControls() }
+                .videoSpeedScrub(controller)   // wave 4: scrub sideways for speed
                 .accessibilityLabel(controlsVisible ? "Hide controls" : "Show controls")
                 .accessibilityAddTraits(.isButton)
 
@@ -914,6 +917,7 @@ private struct PlayerScrubber: View {
 
 /// Skip-back / play-pause / skip-forward row with a playback-speed pill.
 private struct PlayerButtons: View {
+    @Environment(AppStore.self) private var store
     let controller: YouTubePlayerController
     @Binding var speedIndex: Int
     let speeds: [Double]
@@ -966,14 +970,14 @@ private struct PlayerButtons: View {
 
     private func cycleSpeed() {
         Haptics.tap()
-        speedIndex = (speedIndex + 1) % speeds.count
-        controller.setRate(speeds[speedIndex])
+        // Wave 4: the pill follows the player's real rate (a sideways scrub may have set one off the list).
+        let next = VideoSpeedScrub.next(after: controller.playbackRate, in: speeds)
+        speedIndex = speeds.firstIndex(of: next) ?? speedIndex
+        controller.setRate(next)
+        VideoSpeedStore.shared.remember(next, language: store.currentTargetLanguage, level: store.learnerLevel)
     }
 
-    private var speedLabel: String {
-        let s = speeds[speedIndex]
-        return s == 1.0 ? "1x" : (s == 0.75 ? "¾x" : "1¼x")
-    }
+    private var speedLabel: String { VideoSpeedScrub.label(controller.playbackRate) }
 }
 
 // MARK: - Floating subtitle

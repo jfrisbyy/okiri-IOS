@@ -226,7 +226,7 @@ final class MicroPackService {
         let learner = LessonLibraryRequests.learner(coverageByBand: snapshot.textBandKnown, recurringErrors: [],
                                                     interests: [], seenItemIds: [])
         let request = CorePackGetRequest(requestId: UUID().uuidString.lowercased(),
-                                         entitlement: PoolFeedEntitlement.tier(isGuest: store.isGuest).rawValue,
+                                         entitlement: store.feedEntitlement.rawValue,
                                          need: CorePackNeed(language: language.code, nativeLanguage: native,
                                                             level: store.learnerLevel, packId: ref.packId),
                                          learner: learner)

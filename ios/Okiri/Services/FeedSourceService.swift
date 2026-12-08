@@ -21,7 +21,9 @@
 //     videos are skipped.
 //  With no key the curated fallbacks answer (`WatchCatalog.curated`,
 //  `NewsService.curated`), so the feed is never empty. Every parameter comes
-//  from a `FeedLanguage`.
+//  from a `FeedLanguage`. FE-14: NewsAPI is retired, so this path carries the
+//  app-written sample stories only in a build with no backend; live news comes
+//  from the pool alone.
 //
 
 import Foundation
@@ -97,7 +99,8 @@ nonisolated enum FeedSourceService {
             ? language.chartCategoryIds
             : language.chartCategoryIds.filter { request.chartTokens[chartKey($0)] != nil }
         let queries = shortsQueries(language: language, offset: request.shortsQueryOffset, count: request.shortsSearches)
-        let newsCategory = newsCategory(language: language, page: request.page)
+        // FE-14: NewsAPI is retired; a configured build gets news from the pool only.
+        let newsCategory = NewsService.feedMayUseSamples ? newsCategory(language: language, page: request.page) : nil
 
         enum Part: Sendable {
             case chart(String, String?, Result<YTPage, MediaServiceFailure>)
@@ -172,7 +175,7 @@ nonisolated enum FeedSourceService {
         var batch = FeedSourceBatch()
         batch.videoFailure = .noKey
         var all: [FeedItem] = request.page == 0 ? curatedVideoItems(language: request.language) : []
-        if let category = newsCategory(language: request.language, page: request.page) {
+        if NewsService.feedMayUseSamples, let category = newsCategory(language: request.language, page: request.page) {
             let result = await NewsService.fetch(category: category, language: request.language)
             all += items(from: result.articles)
             batch.newsFailure = result.failure

@@ -273,6 +273,8 @@ private struct ConverseCallView: View {
     /// The tutor's lines are not read aloud on their own while muted; tapping a
     /// line's speaker still plays it.
     @State private var tutorMuted = false
+    /// AS-2: the reply the learner long-pressed to report.
+    @State private var reportReply: ChatTurn? = nil
 
     /// Design values for the call screen (not engine constants).
     private enum Layout {
@@ -323,6 +325,9 @@ private struct ConverseCallView: View {
             Button("Not now", role: .cancel) {}
         } message: {
             Text(MicAvailability.permissionDenied.message(typedAlternative: "type your reply here"))
+        }
+        .sheet(item: $reportReply) { turn in
+            AIReportSheet(language: store.activeLanguageCode, surface: .inCharacter, reply: turn.french)
         }
     }
 
@@ -435,6 +440,10 @@ private struct ConverseCallView: View {
             .padding(.horizontal, 14).padding(.top, Space.md).padding(.bottom, 2)
             .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous),
                           tint: isTutor ? nil : accent.opacity(0.75))
+            .contextMenu {
+                // AS-2: "Report this reply" on the AI's lines.
+                if isTutor { AIReportMenuItem { reportReply = turn } }
+            }
             if isTutor { Spacer(minLength: 40) }
         }
         .transition(reduceMotion

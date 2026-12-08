@@ -5,6 +5,7 @@
 import type { CefrBand } from "./config.ts";
 import type { NewsSource, OriginalKind, OriginalRow, OriginalSummary } from "./originals_types.ts";
 import type { LlmTask } from "./llm.ts";
+import type { OutletStanding } from "./news_guard.ts";
 
 export interface OriginalFilter {
   kinds?: OriginalKind[];
@@ -25,6 +26,8 @@ export interface OriginalsStore {
   recordSource(id: string, name: string): Promise<void>;
   /** Outlets seen in results, most cited first (the follow picker; FE-7, no curated catalogue). */
   sources(limit: number): Promise<NewsSource[]>;
+  /** H5: what Okiri knows of these outlet domains (stories cited, the owner's approval); unknown ids are left out. */
+  outletStanding?(ids: string[]): Promise<OutletStanding[]>;
   /** Anonymous request demand for news (feed v2 counts it): the most requested refs of a kind. */
   newsDemand(kind: "country" | "outlet" | "topic", sinceDays: number, limit: number): Promise<{ ref: string; hits: number }[]>;
   /** Canonical URLs + headlines of non-expired originals of a kind, for dedupe. */
@@ -66,6 +69,11 @@ export interface CapStore {
   spentMicroUsd(day: string): Promise<number>;
   /** Adds a call to the LLM ledger. */
   recordLlm(day: string, task: LlmTask, microUsd: number, promptTokens: number, completionTokens: number): Promise<void>;
+  /** M2 (security audit): atomically books `microUsd` for one call when the day's backend spend stays within `budget`;
+   *  false when it would not. MeteredLlm uses it when present (check-then-spend otherwise). Throws on failure. */
+  reserveLlm?(day: string, task: LlmTask, microUsd: number, budget: number): Promise<boolean>;
+  /** M2: corrects a reservation to the real cost (`deltaMicroUsd` may be negative) and adds the tokens. */
+  settleLlm?(day: string, task: LlmTask, deltaMicroUsd: number, promptTokens: number, completionTokens: number): Promise<void>;
 }
 
 export interface CachedRewrite {

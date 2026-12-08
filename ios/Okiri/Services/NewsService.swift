@@ -2,12 +2,13 @@
 //  NewsService.swift
 //  Okiri
 //
-//  Live headlines in the target language via NewsAPI.org, through the Supabase
-//  `news-proxy` function (the key stays on the server). Every
-//  call answers with a typed result so the feed can tell "live", "curated because
-//  there is no key / no network / the service failed" and "search found nothing"
-//  apart and render each honestly (E22, E26). Live articles get an ESTIMATED
-//  level (`ReadingLevelEstimator`) — never a hard-coded one (E20).
+//  The news article model, its credit line and dates, and the app-written sample
+//  stories. NewsAPI is retired (owner, 8 December 2026): live news reaches the app
+//  only from the v2 pool, as Okiri summaries of search-sourced stories rewritten at
+//  the learner's level (`PoolFeedService` for the feed, `PoolNewsService` for Read).
+//  Nothing here calls the network any more; `fetch` and `search` answer with the
+//  samples (for a build with no backend) under a typed reason, so the screens still
+//  tell "curated, and why" apart from "search found nothing" (E22, E26).
 //
 
 import Foundation
@@ -216,66 +217,22 @@ nonisolated enum NewsSearchResult: Hashable {
 // MARK: - Service
 
 nonisolated enum NewsService {
-    /// Live news needs the key proxy (the NewsAPI key lives on the server).
-    static var hasKey: Bool { ProxyClient.isAvailable }
+    /// NewsAPI is retired: no build has a live headline service of its own any more.
+    static let hasKey = false
 
-    /// Live stories for a category, in `language` (its NewsAPI terms and language
-    /// parameter, FE-21); the curated samples when there is no key or no answer.
+    /// The app-written samples for a category, as the curated stand-in: `.notConfigured`
+    /// (a build with no backend; the pool is the only live news source).
     static func fetch(category: NewsCategory, language: TargetLanguageConfig = .default) async -> NewsFeedResult {
-        guard hasKey else { return .curated(curated(for: category), reason: .notConfigured) }
-        guard let terms = language.newsQueries[category], let newsLanguage = language.newsApiLanguage else {
-            return .curated(curated(for: category), reason: .serviceError)
-        }
-        guard let request = await request(query: terms, language: newsLanguage, sortBy: "publishedAt") else {
-            return .curated(curated(for: category), reason: .notConfigured)
-        }
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-                return .curated(curated(for: category), reason: .serviceError)
-            }
-            let decoded = try JSONDecoder().decode(NewsAPIResponse.self, from: data)
-            let articles = decoded.articles.compactMap { $0.toArticle(category: category) }
-            // An empty live answer is a service gap, not "no news in France today".
-            return articles.isEmpty ? .curated(curated(for: category), reason: .serviceError) : .live(articles)
-        } catch {
-            let reason: NewsFailure = NetworkErrors.isOffline(error) ? .offline : .serviceError
-            return .curated(curated(for: category), reason: reason)
-        }
+        .curated(curated(for: category), reason: .notConfigured)
     }
 
+    /// Whether the feed's direct path may carry the samples: only in a build with no backend.
+    /// A configured build (the live beta) gets news from the pool alone, never invented stories.
+    static var feedMayUseSamples: Bool { !ProxyClient.isAvailable }
+
+    /// A search over the samples (a build with no backend): matches by title or summary.
     static func search(_ query: String, language: TargetLanguageConfig = .default) async -> NewsSearchResult {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty else { return .noResults }
-        guard hasKey else {
-            // No live search: match against the curated set so the box still does something honest.
-            let local = curated(for: .all).filter { $0.title.localizedCaseInsensitiveContains(q) || $0.summary.localizedCaseInsensitiveContains(q) }
-            return local.isEmpty ? .failed(.notConfigured) : .results(local)
-        }
-        guard let newsLanguage = language.newsApiLanguage else { return .failed(.serviceError) }
-        guard let request = await request(query: q, language: newsLanguage, sortBy: "relevancy") else { return .failed(.notConfigured) }
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return .failed(.serviceError) }
-            let decoded = try JSONDecoder().decode(NewsAPIResponse.self, from: data)
-            let results = decoded.articles.compactMap { $0.toArticle(category: .all) }
-            return results.isEmpty ? .noResults : .results(results)
-        } catch {
-            return .failed(NetworkErrors.isOffline(error) ? .offline : .serviceError)
-        }
-    }
-
-    /// The signed request to the `news-proxy` function; nil when the build has no
-    /// Supabase project or nobody is signed in (the key never leaves the server).
-    /// `language` is the target language's NewsAPI code (`TargetLanguageConfig
-    /// .newsApiLanguage`, FE-21); the proxy accepts only codes in its config.
-    private static func request(query: String, language: String, sortBy: String) async -> URLRequest? {
-        await ProxyClient.get(Tuning.proxyNewsFunction, query: [
-            URLQueryItem(name: "q", value: query),
-            URLQueryItem(name: "language", value: language),
-            URLQueryItem(name: "sortBy", value: sortBy),
-            URLQueryItem(name: "pageSize", value: String(Tuning.newsPageSize)),
-        ], timeout: Tuning.newsTimeoutSeconds)
+        PoolNewsService.search(query, in: curated(for: .all), unavailable: .notConfigured)
     }
 
     // MARK: - Curated fallback headlines
@@ -308,47 +265,5 @@ nonisolated enum NewsService {
         if category == .all { return base }
         let filtered = base.filter { $0.category == category }
         return filtered.isEmpty ? base : filtered
-    }
-}
-
-// MARK: - Decoding
-
-nonisolated struct NewsAPIResponse: Decodable {
-    let articles: [NewsAPIArticle]
-}
-
-nonisolated struct NewsAPIArticle: Decodable {
-    let title: String?
-    let description: String?
-    let content: String?
-    let url: String?
-    let urlToImage: String?
-    let publishedAt: String?
-    struct Src: Decodable { let name: String? }
-    let source: Src?
-
-    func toArticle(category: NewsCategory) -> NewsArticle? {
-        guard let title, !title.isEmpty, title != "[Removed]" else { return nil }
-        let formatter = ISO8601DateFormatter()
-        // No readable date is no date, not "Just now" (read-10-6).
-        let date = formatter.date(from: publishedAt ?? "")
-        let summary = (description ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        // No readable text means a blank reader — drop the headline instead (E22).
-        guard let text = ArticleText.body(content: content, description: description) else { return nil }
-        return NewsArticle(
-            id: NewsArticle.id(url: url, title: title, source: source?.name),
-            title: title,
-            summary: summary,
-            source: source?.name ?? "Actualités",
-            category: category == .all ? nil : category,
-            region: ReadRegionGroup.forSource(name: source?.name, url: url),
-            imageUrl: urlToImage,
-            publishedAt: date,
-            body: text,
-            url: url,
-            level: ReadingLevelEstimator.estimateArticle(summary: summary, body: text),
-            isLevelEstimated: true,
-            isExcerpt: true
-        )
     }
 }

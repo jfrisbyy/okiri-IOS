@@ -752,8 +752,6 @@ nonisolated extension Tuning {
     static let glossTimeoutSeconds: TimeInterval = 12
     /// Seconds a sentence translation may take before the translator shows an explicit error.
     static let translateTimeoutSeconds: TimeInterval = 15
-    /// Seconds a headline fetch or search may take before the feed shows an explicit error.
-    static let newsTimeoutSeconds: TimeInterval = 10
     /// Most offline captures the store re-translates in one pass after a gloss succeeds (E4).
     static let pendingTranslationBatch: Int = 5
     /// Per-term failures in a row that end a pending-translation pass: one word the
@@ -1244,16 +1242,12 @@ nonisolated extension Tuning {
     static let proxySTTFunction: String = "stt-proxy"
     /// YouTube Data API.
     static let proxyYouTubeFunction: String = "youtube-proxy"
-    /// News search.
-    static let proxyNewsFunction: String = "news-proxy"
     /// Caption transcripts.
     static let proxyTranscriptFunction: String = "transcript-proxy"
     /// The chat model every text feature asks for (the proxy's allow-list must contain it).
     static let proxyChatModel: String = "openai/gpt-4o-mini"
     /// The text-to-speech model every natural voice uses (the proxy's allow-list must contain it).
     static let proxyTTSModel: String = "eleven_multilingual_v2"
-    /// Results a news search asks for (the proxy caps it at 20).
-    static let newsPageSize: Int = 20
 }
 
 nonisolated extension Tuning {
@@ -2024,4 +2018,405 @@ nonisolated extension Tuning {
     static let pronunciationDefaultScorer: String = "mms"
     /// Pronunciation scores never count toward level-up (server: `countsTowardLevel`).
     static let pronunciationCountsTowardLevel: Bool = false
+}
+
+// MARK: - Feed engine v1 — composition (FE-11): the composer's rules, exploration slots and the per-swipe recompose (build plan §2.4 item 6, §2.5, §2.6). Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Upcoming cards a recompose never touches: the next card and the one after it are
+    /// prepared and playing; everything beyond them is re-scored and re-composed per swipe.
+    static let feedLockedAhead: Int = 2
+    /// Content slots a recompose fills after the locked cards at least (the projected tail).
+    static let feedRecomposeMinContent: Int = 6
+    /// At most this many content cards in a row from one level-2 topic node.
+    static let feedTopicRunMax: Int = 2
+    /// The window (content cards) the domain share, the level mix, the sensitive cap and the
+    /// exploration cap count over.
+    static let feedDomainWindowCards: Int = 12
+    /// No level-1 domain above this share of the window, unless fewer than
+    /// `feedDomainCapMinPositiveDomains` domains have positive affinity.
+    static let feedDomainWindowShareMax: Double = 0.4
+    /// The domain cap applies once the learner likes at least this many domains.
+    static let feedDomainCapMinPositiveDomains: Int = 3
+    /// Followed items count at this weight in the domain window (a sports follower can still
+    /// get a sports-heavy feed).
+    static let feedFollowDomainWeight: Double = 0.5
+    /// News summaries at most this share of content cards, at every level (summaries are
+    /// written at the learner's level; the feed is not a news feed). Followed outlets are exempt.
+    static let feedNewsShareMax: Double = 0.25
+    /// The level mix per window, by FE-6 coverage class: easy (above the comfort window) and
+    /// stretch (below it) at most these shares; comfort fills the rest. FE-12's stretch zone
+    /// (owner mix, 25–30% stretch) is served from the comfort window's lower edge first.
+    static let feedLevelMixEasy: Double = 0.2
+    static let feedLevelMixStretch: Double = 0.1
+    /// The level mix with "Stretch me" on.
+    static let feedLevelMixStretchModeEasy: Double = 0.1
+    static let feedLevelMixStretchModeStretch: Double = 0.4
+    /// Items on a sensitive topic node at most this many per window.
+    static let feedSensitivePerWindow: Int = 1
+    /// One level-2 node at most this many of the last `feedNodeWindowCards` content cards (FE-1 G6:
+    /// at least 6 distinct nodes per 20, while a strong interest still fills a good share).
+    static let feedNodeWindowMax: Int = 4
+    static let feedNodeWindowCards: Int = 20
+    /// Exploration slots: this share of content slots (§2.4 item 6) …
+    static let feedExplorationSlotShare: Double = 0.15
+    /// … at most this many per window …
+    static let feedExplorationPerPage: Int = 2
+    /// … and never in the first this-many content cards of a session (nor two in a row).
+    static let feedExplorationNoEarlyCards: Int = 2
+    /// A recompose of 200 candidates must take at most this long on an iPhone 12 class
+    /// device (the harness's release-build proxy asserts 5 ms).
+    static let feedRecomposeBudgetMs: Double = 8
+    /// Off: the feed composes page by page as before FE-11 (a kill switch; keep on).
+    static let feedPerSwipeRecompose: Bool = true
+    /// The insert pools and the vocabulary basis are read from the store again after an
+    /// answer, or after this many content swipes (a recompose otherwise reuses them).
+    static let feedRecomposeInputsEveryCards: Int = 6
+    /// Tap calibration (§2.6 step 1): word taps against the taps the estimate expects move τ.
+    static let feedTapCalibrationEnabled: Bool = true
+    /// Taps per expected unknown word type (FE-10's load assumption: about one tap per 8).
+    static let feedTapCalibrationTapsPerUnknownType: Double = 0.125
+    /// Expected taps are capped here (few learners tap more on one card, however hard).
+    static let feedTapCalibrationExpectedCap: Double = 3
+    /// Cards watched below this share teach nothing about taps.
+    static let feedTapCalibrationMinWatched: Double = 0.3
+    /// τ per tap of difference, and the largest move one card makes.
+    static let feedTapCalibrationGain: Double = 0.003
+    static let feedTapCalibrationMaxStep: Double = 0.006
+}
+
+// MARK: - First session and the graded review of pack words (FE-15) (build plan §2.8; wave 3 follow-ups). Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Words one graded pack-review card holds (each a meaning pick or a typed recall).
+    static let packReviewWordsPerCard: Int = 5
+    /// Fewer pack words due than this stay single checks instead of a review card.
+    static let packReviewMinWords: Int = 2
+    /// Review cards offered to the planner per compose.
+    static let packReviewCardsMax: Int = 3
+    /// Pack words due a graded check, read per compose (cards × words, with room for singles).
+    static let packReviewPoolWords: Int = 16
+    /// A review card is one flow outcome: a success when at least this share was right.
+    static let packReviewFlowSuccessShare: Double = 0.5
+
+    /// The first session (§2.8): broad-appeal openers after Today …
+    static let firstSessionOpeners: Int = 3
+    /// … a word pack after this many content cards (beginner band) …
+    static let firstSessionPackAfterCard: Int = 3
+    /// … and the starter request races this budget on a fresh install; Okiri's own cards
+    /// (Today, a word pack) show first when it loses.
+    static let firstSessionCardBudgetMs: Double = 1_000
+    /// Starter items per domain the server keeps per starter band (owner curation).
+    static let starterItemsPerDomain: Int = 3
+    /// Signals that the learner is well above the starter band before it moves up one band
+    /// within the session (at most one band a session).
+    static let firstSessionBandUpSignals: Int = 3
+    /// A content card counts toward a band-up when completed with at most this many word taps.
+    static let firstSessionBandUpMaxTaps: Int = 0
+    /// A first pack answered at this share correct or better counts as a band-up signal.
+    static let firstSessionBandUpPackShare: Double = 1.0
+    /// The bandit's population prior strength (§2.8 item 5: Beta(1 + s·p_d, 1 + s·(1 − p_d))).
+    static let firstSessionBanditPriorStrength: Double = 5
+    /// Fewest candidates of a domain with server priors before their mean completion is used as p_d.
+    static let firstSessionBanditPriorMinItems: Int = 3
+    /// Content cards of a first session ordered by the script (after them the engine takes over).
+    static let firstSessionScriptedCards: Int = 12
+    /// A clip watched to at least this share of its window counts as completed (band-up signal).
+    static let firstSessionCompletedFraction: Double = 0.9
+}
+
+// MARK: - Context signals (wave 4): time of day, the sitting's length, the connection, place and motion (pass 3 notes, 8 December 2026). Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Every context count loses this share per new event (old habits fade).
+    static let feedContextDecayPerEvent: Double = 0.005
+    /// Context buckets kept per language (the thinnest go first).
+    static let feedContextBucketCap: Int = 48
+    /// Evidence a bucket needs before its own rates count fully (shrinks toward the learner's overall).
+    static let feedContextShrinkEvidence: Double = 8
+    /// The learning share moves at most this much up or down in a context (×(1 ± this)).
+    static let feedContextLearningTiltMax: Double = 0.3
+    /// Value bias per content kind: gain on (completion here − overall), capped.
+    static let feedContextKindBiasGain: Double = 1.0
+    static let feedContextKindBiasMax: Double = 0.3
+    /// On a metered or constrained (Low Data Mode) connection long clips lean down.
+    static let feedContextMeteredClipBias: Double = -0.1
+    static let feedContextConstrainedClipBias: Double = -0.3
+    /// A sitting this long leans to comfort (less stretch).
+    static let feedContextLongSessionMinutes: Double = 25
+}
+
+// MARK: - App Store blockers (wave 4: AS-1b account deletion, AS-2 AI consent, AS-3 legal links; docs/app-store-submission-kit.md). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // AS-3: legal and support links. Placeholders on okiri.app until the owner buys the domain and the
+    // pages are published (kit §8, AS-9); YouTube's and Google's are their real pages (YouTube III.A.1/2).
+    static let legalPrivacyPolicyURL: String = "https://okiri.app/privacy"
+    static let legalTermsURL: String = "https://okiri.app/terms"
+    static let legalSupportURL: String = "https://okiri.app/support"
+    static let legalYouTubeTermsURL: String = "https://www.youtube.com/t/terms"
+    static let legalGooglePrivacyURL: String = "https://policies.google.com/privacy"
+    /// The version of the Terms and Privacy Policy the Welcome footer asks the learner to accept
+    /// (`PrivacyConsents.legalAcceptedVersion`). Bump it when either changes materially.
+    static let legalTermsVersion: Int = 1
+
+    // AS-2: the third-party AI consent (kit §4.6). Must equal APP_STORE_CONFIG.aiConsent.currentVersion and
+    // learnerContentHeader on the server (checked by backend tests/ai_consent_test.ts).
+    static let aiConsentVersion: Int = 1
+    static let aiConsentLearnerContentHeader: String = "x-okiri-learner-content"
+    /// The consent function (record, withdraw, read).
+    static let aiConsentFunction: String = "consent"
+    static let aiConsentTimeout: TimeInterval = 15
+    /// The audio-training opt-in (18+, off by default) is not offered until the speech worker can delete a
+    /// learner's recordings (AS-1c) and keep them (speech hosting is deferred, pass-3 notes 8 December).
+    static let aiTrainingConsentOffered: Bool = false
+
+    // AS-2: "Report this reply".
+    static let aiReportFunction: String = "ai-report"
+    static let aiReportTimeout: TimeInterval = 15
+    /// The reply text sent when the learner ticks "include the message" is cut to this many characters.
+    static let aiReportMaxMessageChars: Int = 4_000
+
+    // AS-1b: account and guest data deletion.
+    static let deleteAccountFunction: String = "delete-account"
+    static let deleteInstallDataFunction: String = "delete-install-data"
+    /// Deletion waits for the server; a slow answer is not a failure the learner should retry at once.
+    static let deleteAccountTimeout: TimeInterval = 45
+    /// What the sheet promises when a step is still finishing (the server's APP_STORE_CONFIG.deletion.finishingWithinDays).
+    static let deleteAccountFinishingDays: Int = 7
+}
+
+// MARK: - Monetization device layer (wave 4: MZ-7 entitlement, feature gate, paywall policy; docs/monetization-spec.md). Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// The `entitlements` function and its contract version (backend MONETIZATION_CONFIG.entitlements; checked by
+    /// backend tests/entitlements_api_test.ts).
+    static let entitlementsFunction: String = "entitlements"
+    static let entitlementsContractVersion: Int = 1
+    static let entitlementsTimeoutSeconds: Double = 12
+    /// The app asks the server at launch, at sign-in and on foreground, at most this often.
+    static let entitlementsRefreshMinSeconds: TimeInterval = 15 * 60
+    /// Device-only tolerance when reading a server expiry (§8: never trust local time for grace beyond this).
+    static let entitlementClockSkewSeconds: TimeInterval = 10 * 60
+    /// The beta build is all open (D6, `paywall.allOpen`): every signed-in learner reads as the `beta` plan on the
+    /// device, and the server's `entitlements` get grants the matching `beta` row. FE-19 remote config replaces this.
+    static let paywallAllOpen: Bool = true
+    /// Remote-config defaults for the `paywall` section (§5.4), and its clamps.
+    static let paywallEnabled: Bool = true
+    static let paywallOpenWeekDays: Int = 7
+    static let paywallOpenWeekDaysRange: ClosedRange<Int> = 5...10
+    static let paywallStoreKitTrialOnAnnual: Bool = true
+    static let paywallShowMax: Bool = true
+    static let paywallShowFamily: Bool = true
+    static let paywallRecapCardOnDay7: Bool = false
+    /// The free learning taste (D4): shared-library learning cards and on-device glosses a day, and their clamps.
+    static let paywallFreeLearningCardsPerDay: Int = 2
+    static let paywallFreeLearningCardsRange: ClosedRange<Int> = 0...6
+    static let paywallFreeGlossesPerDay: Int = 5
+    static let paywallFreeGlossesRange: ClosedRange<Int> = 0...20
+    /// The open-week day the "days left" message shows (day 5 of 7), counted from the grant's start.
+    static let paywallOpenWeekReminderDay: Int = 5
+}
+
+// MARK: - Retention: local notifications (wave 4: RL-1 beta slice; docs/retention-lifecycle-spec.md §3, §5, §6). Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// The streak saver needs at least this streak (§3.2).
+    static let notifyStreakMin: Int = 2
+    /// Habitual time: the median local minute of learning moments over this many days, rounded to this step,
+    /// minus the lead; the default with fewer data points than the minimum.
+    static let notifyHabitLookbackDays: Int = 14
+    static let notifyHabitRoundMinutes: Int = 15
+    static let notifyHabitLeadMinutes: Int = 30
+    static let notifyHabitMinSamples: Int = 4
+    static let notifyDefaultNudgeMinute: Int = 19 * 60
+    /// The nudge window: never before this local minute, and at least this long before local midnight.
+    static let notifyNudgeEarliestMinute: Int = 17 * 60
+    static let notifyNudgeBeforeMidnightMinutes: Int = 120
+    /// No nudge within this long after the app was last in the foreground.
+    static let notifyForegroundQuietSeconds: TimeInterval = 2 * 3600
+    /// Review due: at least this many due, and no review for this many days.
+    static let notifyReviewDueMin: Int = 5
+    static let notifyReviewIdleDays: Int = 2
+    /// The weekly recap: weekday (1 = Sunday, Gregorian) and local minute.
+    static let notifyRecapWeekday: Int = 1
+    static let notifyRecapMinute: Int = 18 * 60
+    /// Caps (§5.1), Normal and Fewer.
+    static let notifyNudgesPerDay: Int = 1
+    static let notifyContentPerDay: Int = 1
+    static let notifyTotalPerDay: Int = 2
+    static let notifyTotalPerDayFewer: Int = 1
+    static let notifyRollingWeek: Int = 5
+    static let notifyRollingWeekFewer: Int = 3
+    static let notifyMinGapSeconds: TimeInterval = 3 * 3600
+    /// Fatigue: this many delivered in a row with none opened → nudges every other day; the second → nudges off.
+    static let notifyFatigueEveryOtherDay: Int = 3
+    static let notifyFatigueNudgesOff: Int = 5
+    /// Quiet hours default (local minutes from midnight): 21:00–08:30.
+    static let notifyQuietStartMinute: Int = 21 * 60
+    static let notifyQuietEndMinute: Int = 8 * 60 + 30
+    /// The planner looks this many days ahead and keeps at most this many pending requests (iOS keeps 64).
+    static let notifyPlanHorizonDays: Int = 7
+    static let notifyMaxPending: Int = 20
+    /// Ledger sizes kept on the device.
+    static let notifyLearningMomentsKept: Int = 200
+    static let notifyLedgerKept: Int = 60
+    /// Two learning moments closer than this count once (a lesson's answers are one moment).
+    static let notifyLearningMomentMergeSeconds: TimeInterval = 10 * 60
+    /// The soft permission ask (§6.1): asked at most this many times, at least this many days apart; the first ask
+    /// needs a learning win on a second distinct day (or this streak); each re-ask needs a higher streak.
+    static let notifyAskMaxTimes: Int = 3
+    static let notifyAskMinDaysApart: Int = 7
+    static let notifyAskStreakTrigger: Int = 3
+    static let notifyAskReaskStreaks: [Int] = [3, 7]
+    /// Copy budgets (§7): title and body characters.
+    static let notifyTitleMaxChars: Int = 40
+    static let notifyBodyMaxChars: Int = 120
+    /// Identifier prefix of every local request Okiri plans (the scheduler replaces only these).
+    static let notifyRequestPrefix: String = "okiri.local."
+}
+
+nonisolated extension Tuning {
+    // MARK: Tailored news on the device and official Okiri accounts (wave 4: FE-14, task #35). Edit only inside this block.
+    // NewsAPI is retired (owner, 8 December 2026): news reaches the app only from the v2 pool.
+
+    /// The news mix a learner starts with (§2.9): international, their country, their interests (sums to 1).
+    static let feedNewsMixDefault: (intl: Double, country: Double, interests: Double) = (0.4, 0.3, 0.3)
+    /// How far learned behaviour may move each bucket's share away from the stated mix (± this, §2.9 "Feedback").
+    static let feedNewsMixDrift: Double = 0.15
+    /// How fast a bucket's engagement estimate follows each signal on one of its stories (0…1, an EWMA rate).
+    static let feedNewsMixLearnRate: Double = 0.1
+    /// A news card read at least this far counts as engagement for its bucket; below it, leaving is neutral.
+    static let feedNewsMixReadFraction: Double = 0.5
+    /// The emphasis a learner can give a bucket in Settings (Less · Normal · More), as weights before normalising.
+    static let feedNewsEmphasisWeights: (less: Double, normal: Double, more: Double) = (0.5, 1.0, 2.0)
+    /// Read (Learn → Read): news items asked of the pool in one load.
+    static let readNewsPoolLimit: Int = 30
+    /// Read: seconds the pool may take before the screen shows the curated stories with a banner.
+    static let readNewsTimeoutSeconds: Double = 6
+
+    /// Most of the recent content window official Okiri cards may take (task #35: never over-dominating).
+    static let feedOfficialShareMax: Double = 0.10
+    /// The share when the learner follows at least one official account.
+    static let feedOfficialShareMaxFollowed: Double = 0.20
+    /// Recent content cards the official share is measured over (and the page a compose fills).
+    static let feedOfficialShareWindow: Int = 20
+    /// At most this many official cards are offered to one compose.
+    static let feedOfficialMaxPerCompose: Int = 1
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed engine v1 — profile priors and Kiri memory (FE-17) and progressive profiling (FE-23). Edit only inside this block.
+    // Build plan §2.11 and §2.14. The profile and Kiri's memory are kept per target language and
+    // travel in the learner's account (pass 3, wave 2: "everything is stored in the learner's account").
+
+    /// Profile prior P(t) of a node a stated goal points at (FE-17).
+    static let profileGoalWeight: Double = 0.3
+    /// Profile prior of a declared interest (a "More like this?" yes, a topic picked in Settings).
+    static let profileDeclaredInterestWeight: Double = 0.5
+    /// Declared interests kept per language (oldest drop first).
+    static let profileDeclaredInterestsMax: Int = 24
+    /// Most profile nodes a feed request carries (`profileTopics`), strongest first.
+    static let profilePriorRequestTopics: Int = 12
+    /// A Kiri fact lasts this long when nothing says otherwise.
+    static let kiriFactDefaultDays: Int = 30
+    /// The prior a Kiri fact gives its nodes (before its fade).
+    static let kiriFactDefaultWeight: Double = 0.5
+    /// The last share of a fact's life over which its weight fades linearly to 0 (0 = a hard stop at expiry).
+    static let kiriFactFadeShare: Double = 0.25
+    /// Facts Kiri may hold per language (the oldest expire first when it is full): small and learner-visible.
+    static let kiriMemoryMaxFacts: Int = 20
+    /// Characters a fact's learner-visible label may hold.
+    static let kiriFactLabelMaxChars: Int = 80
+    /// Longest a fact may last.
+    static let kiriFactMaxDays: Int = 365
+    /// Forgotten facts are remembered as tombstones this long, so another device's copy never brings one back.
+    static let kiriForgottenRetentionDays: Int = 180
+
+    /// Days 1…this of a learner's first week get the phased asks (§2.14).
+    static let profilingWindowDays: Int = 7
+    static let profilingMaxAsksPerSession: Int = 1
+    static let profilingMaxAsksPerDay: Int = 2
+    /// No ask before this many content cards have left the screen in a session (the first open included).
+    static let profilingQuietCards: Int = 6
+    /// A skipped ask may come back once, this many days later; then never.
+    static let profilingRetryAfterDays: Int = 2
+    /// After the first week only "More like this?" stays, at most once per this many days.
+    static let profilingLateAskEvery: Int = 3
+    /// "More like this?": a content card watched at least this far (or looped).
+    static let profilingLongWatchFraction: Double = 0.8
+    /// "What news do you want?": the first news card read at least this many seconds (or opened).
+    static let profilingNewsReadSeconds: Double = 15
+    /// `profileCompleteness` a learner should reach by day 7 (the FE-1 G11b bar).
+    static let profilingCompletenessTarget: Double = 0.75
+    /// "What do you want <language> for?" from this day of the first week (day 1 is the first open).
+    static let profilingGoalsFromDay: Int = 2
+    /// "More like this?" also when this many items of one creator were completed (all time).
+    static let profilingCreatorCompletions: Int = 2
+    /// "Follow <topic>?" when one level-2 node was completed this many times in a session.
+    static let profilingTopicCompletions: Int = 3
+    /// "How much do you already know?" after this many comfortable completions, or this many too-hard signals.
+    static let profilingLevelEasyCompletions: Int = 2
+    static let profilingLevelTooHardSignals: Int = 2
+    /// A domain counts toward completeness once its bandit holds this much evidence.
+    static let profilingDomainEvidenceMin: Double = 3
+    /// Domains with evidence that make the taste part of completeness whole (when nothing is followed).
+    static let profilingCompletenessDomains: Int = 3
+    /// Value of information per ask (the expected change in the feed if answered); the highest due ask wins.
+    static let profilingValueGoals: Double = 0.6
+    static let profilingValueLevel: Double = 0.7
+    static let profilingValueNews: Double = 0.5
+    /// The news ask's value when the learner's feed carries no news (it still fills the profile).
+    static let profilingValueNewsNoShare: Double = 0.1
+    static let profilingValueNewsCountry: Double = 0.35
+    static let profilingValueFollowTopic: Double = 0.4
+    static let profilingValueMoreLikeThis: Double = 0.3
+    /// Added to "More like this?" when the card's domain has little bandit evidence.
+    static let profilingValueLowEvidenceBonus: Double = 0.1
+}
+
+// MARK: - Speaking device client, speed scrub and the productive flag (wave 4: the chunked transcribe transport and routing client; scrub sideways on every video; per-concept `productive`). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // The speaking device client (docs/speaking-engine-design.md §11; CONFIG.speak).
+    /// The function that serves the routing table (`CONFIG.speak.routing`, verify_jwt off).
+    static let speakRouteFunction: String = "speak-route"
+    /// A cached routing table is re-fetched after this many seconds (the server bumps `version` on change).
+    static let speakRouteRefreshSeconds: Double = 6 * 3600
+    /// Timeout of the routing-table fetch, seconds.
+    static let speakRouteTimeout: TimeInterval = 10
+    /// UserDefaults key of the last routing table the device saw.
+    static let speakRouteCacheKey: String = "okiri.speak.routeTable.v1"
+    /// The live streaming recogniser client (speak-token) is on the device. Until it is, a live-tier
+    /// language's transcript is written right after the session through stt-proxy (§1.9).
+    static let speakLiveStreamingAvailable: Bool = false
+    /// Poll interval when the server named none, seconds (`CONFIG.speak.transcribe.pollAfterSeconds`).
+    static let speakTranscribeDefaultPollSeconds: Double = 2
+    /// Backoff after failures in a row: base × 2^(n−1), capped (seconds).
+    static let speakTranscribeBackoffBaseSeconds: Double = 1
+    static let speakTranscribeBackoffMaxSeconds: Double = 8
+    /// How long the end of a session waits for the last chunks' words before handing back what is ready.
+    static let speakTranscribeFinishWaitSeconds: Double = 45
+}
+
+nonisolated extension Tuning {
+    // Speed scrub sideways on every video (pass 3 notes, "Speed controls everywhere"; music follow-ups).
+    /// The rates a sideways scrub lands on: the YouTube player's supported rates from 0.5× to 1.5×.
+    static let videoScrubRates: [Double] = [0.5, 0.75, 1.0, 1.25, 1.5]
+    /// One step per this share of the video's width.
+    static let videoScrubStepFraction: Double = 0.16
+    /// 1× holds for this many extra steps on each side (the snap to 1×).
+    static let videoScrubDetentSteps: Double = 0.5
+    /// A drag picks an axis once it has moved this far (points)...
+    static let videoScrubEngagePoints: Double = 14
+    /// ...and is this many times longer along it than across it.
+    static let videoScrubAxisRatio: Double = 1.6
+    /// The speed indicator stays this long after the finger lifts, seconds.
+    static let videoScrubIndicatorSeconds: Double = 0.9
+    /// UserDefaults key of the remembered speeds (per language and level).
+    static let videoSpeedMemoryKey: String = "okiri.video.speedMemory.v1"
+    /// "Go back to this line" starts this many seconds before the line...
+    static let videoCaptionReplayLeadIn: Double = 0.3
+    /// ...and never closer than this to a clip window's end (so the loop does not fire at once).
+    static let videoCaptionReplayEndGuard: Double = 0.5
 }

@@ -177,7 +177,9 @@ nonisolated extension FeedItem {
     /// first. Labels come from the server (names) and the topic tree (node labels).
     func followHandles(in tree: FeedTopicTree = .bundled) -> [FeedFollowHandle] {
         var out: [FeedFollowHandle] = []
-        if kind.isVideo, let channelId, !channelId.isEmpty {
+        if let official {   // Task #35: an official account is followed as itself, never as its YouTube channel
+            out.append(official.handle)
+        } else if kind.isVideo, let channelId, !channelId.isEmpty {
             out.append(FeedFollowHandle(kind: .channel, ref: channelId, label: source.creator))
         }
         if let newsCredit, !newsCredit.outletId.isEmpty {

@@ -95,6 +95,15 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
     /// is mastered again, and for a concept that never slipped.
     var slippedAt: Date? = nil
 
+    // MARK: The productive flag (wave 4; owner, 8 December 2026: "real usage defines the target")
+    /// Natives actually produce this concept. False for a recognition-only concept (a
+    /// form that is correct but rarely produced in real speech, such as French passé
+    /// simple): it is mastered on recognition and comprehension evidence, the rule asks
+    /// for no recall or productive use (`MasteryRule`), and the planner never asks the
+    /// learner to produce it. Owned by the language's concept map (`ConceptTaxonomy`),
+    /// refreshed on every load like the other taxonomy fields, so it is never encoded.
+    var productive: Bool = true
+
     // MARK: Derived (computed, never stored)
 
     var mastery: Double { alpha / (alpha + beta) }
@@ -150,7 +159,7 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
             return
         }
         if meetsEarnLine {
-            holdsMastery = MasteryRule.isProven(proof, category: category)
+            holdsMastery = MasteryRule.isProven(proof, category: category, productive: productive)
             answersSinceEarnLine = 0
             if holdsMastery { slippedAt = nil }
             return

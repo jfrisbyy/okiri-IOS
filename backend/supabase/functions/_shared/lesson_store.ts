@@ -11,7 +11,7 @@ import type { CefrBand } from "./config.ts";
 import type { Db } from "./runtime.ts";
 import type { ItemOutcome, ItemStatus, LibraryItem, LibraryItemType, NeedSource } from "./lesson_contract.ts";
 import type { Candidate } from "./lesson_fit.ts";
-import type { CandidateQuery, JudgeOutcome, LessonLibraryStore, Rejection, SourceTexts } from "./lesson_library.ts";
+import type { CandidateQuery, JudgeOutcome, LessonLibraryStore, OutcomeVotes, Rejection, SourceTexts } from "./lesson_library.ts";
 import type { ItemStats } from "./lesson_quality.ts";
 import type { CapStore } from "./originals_ports.ts";
 import { SupabaseLevelVersions } from "./originals_store.ts";
@@ -106,6 +106,11 @@ export class SupabaseLessonLibrary implements LessonLibraryStore {
  * the learner's level, or a clip window cut from the video's native captions (Supadata, within
  * CONFIG.lessonLibrary.comprehension.transcriptDailyCap fetches a day). The device's copy is never
  * trusted for a shared item.
+ *
+ * Security (audit H3, M1): a clip must be a ready pool video (never an arbitrary YouTube id), and each
+ * fetch also spends one credit of the shared Supadata day (`supadata_credits`, with transcript-proxy)
+ * and is booked in `quota_ledger` (kind `lessons`), where enrich counts the day's spend. Guests never
+ * reach this (lesson_library.ts matches their checks on the source ref alone).
  */
 export class SupabaseSourceTexts implements SourceTexts {
   private db: Db;
@@ -124,7 +129,14 @@ export class SupabaseSourceTexts implements SourceTexts {
     const key = Deno.env.get("SUPADATA_API_KEY")?.trim();
     if (!key) return null;
     const cfg = CONFIG.lessonLibrary.comprehension;
-    if (!(await this.caps.consumeGlobal("lesson_transcript", utcDayOf(this.now()), cfg.transcriptDailyCap))) return null;
+    const { data: pooled, error } = await this.db.from("videos").select("id").eq("id", source.videoId).eq("pool_status", "ready").maybeSingle();
+    if (error) throw new Error(`videos read failed: ${error.message}`);
+    if (!pooled) return null;
+    const day = utcDayOf(this.now());
+    if (!(await this.caps.consumeGlobal("lesson_transcript", day, cfg.transcriptDailyCap))) return null;
+    if (!(await this.caps.consumeGlobal("supadata_credits", day, CONFIG.proxy.transcript.globalDailyCredits))) return null;
+    const { error: booked } = await this.db.rpc("record_quota_usage", { p_day: day, p_provider: "supadata", p_kind: "lessons", p_units: 1, p_calls: 1 });
+    if (booked) console.error(`record_quota_usage failed for supadata/lessons: ${booked.message}`);
     const outcome = await fetchNativeTranscript({ key, timeoutMs: CONFIG.enrich.requestTimeoutMs }, source.videoId, language);
     if (outcome.kind !== "segments") return null;
     const lines = outcome.segments
@@ -132,5 +144,18 @@ export class SupabaseSourceTexts implements SourceTexts {
       .map((s) => s.text.trim())
       .filter(Boolean);
     return lines.length ? lines.join(" ") : null;
+  }
+}
+
+/** H4: the once-per-learner outcome claim (`claim_lesson_outcome`, migration 0020). */
+export class SupabaseOutcomeVotes implements OutcomeVotes {
+  private db: Db;
+  constructor(db: Db) {
+    this.db = db;
+  }
+  async claim(itemId: string, userId: string): Promise<boolean> {
+    const { data, error } = await this.db.rpc("claim_lesson_outcome", { p_item_id: itemId, p_user_id: userId });
+    if (error) throw new Error(`claim_lesson_outcome failed: ${error.message}`);
+    return data === true;
   }
 }

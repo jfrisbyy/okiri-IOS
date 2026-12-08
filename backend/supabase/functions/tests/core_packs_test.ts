@@ -170,7 +170,9 @@ Deno.test("core packs: one shared item per pack for every tier, generated once a
     const h = harness();
     h.deps.corePacks = fixtureLexicon(language);
     const packId = corePackId(language, [101, 102, 103, 104]);
-    const first = await getItem(h.deps, req(need(language, packId)), GUEST);
+    // H3: a guest reuses only; the first item is made for a signed-in learner (or lesson_starter).
+    assertEquals(await getItem(h.deps, req(need(language, packId)), GUEST), { ok: false, error: "no_shared_item" });
+    const first = await getItem(h.deps, req(need(language, packId)), FREE);
     assert(first.ok, `${language}: ${JSON.stringify(first)}`);
     assert(!first.reused && first.item.packId === packId && !first.item.personal && first.item.type === "word_pack");
     assertEquals(first.pack?.lemmas.map((l) => [l.lemmaId, l.target]), [[101, "tgt-a"], [102, "tgt-b"], [103, "tgt-c"], [104, "tgt-d"]]);
@@ -210,7 +212,7 @@ Deno.test("core packs: the rule check and the pack match read the item's entries
     const h = harness();
     h.deps.corePacks = fixtureLexicon(language);
     const packId = corePackId(language, [101, 102, 103, 104]);
-    const got = await getItem(h.deps, req(need(language, packId)), GUEST);
+    const got = await getItem(h.deps, req(need(language, packId)), FREE);
     assert(got.ok);
     const pack = (await resolveCorePack(h.deps.corePacks, language, packId))!;
     assertEquals(corePackProblems(got.item, pack), []);

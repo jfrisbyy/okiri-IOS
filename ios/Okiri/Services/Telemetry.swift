@@ -898,6 +898,13 @@ final class Telemetry {
         persist()
     }
 
+    /// AS-1b: the account was deleted, or a guest deleted their data. The install id the server's rows
+    /// were keyed by is retired with them: a new one starts, the queue and the first-session markers go.
+    func resetInstall(makeInstallId: () -> String = { UUID().uuidString.lowercased() }) {
+        state = TelemetryState(installId: makeInstallId())
+        persist()
+    }
+
     /// Write the queue now.
     func persist() {
         recordsSinceSave = 0

@@ -261,6 +261,7 @@ nonisolated extension FollowList {
         let creators = followedCreators
         if let channel = item.channelId, creators.contains(channel) { return true }
         if let outlet = item.newsCredit?.outletId, creators.contains(outlet) { return true }
+        if let official = item.official?.followRef, creators.contains(official) { return true }   // task #35
         let topics = followedTopics
         guard !topics.isEmpty else { return false }
         return item.topics.contains { t in ([t.id] + tree.ancestors(of: t.id)).contains { topics.contains($0) } }
@@ -270,6 +271,7 @@ nonisolated extension FollowList {
     func followedCreatorHandle(of item: FeedItem) -> FeedFollowHandle? {
         if let channel = item.channelId, let e = entries[Self.key(.channel, channel)], !e.removed { return e.handle }
         if let outlet = item.newsCredit?.outletId, let e = entries[Self.key(.outlet, outlet)], !e.removed { return e.handle }
+        if let official = item.official?.followRef, let e = entries[Self.key(.outlet, official)], !e.removed { return e.handle }
         return nil
     }
 }

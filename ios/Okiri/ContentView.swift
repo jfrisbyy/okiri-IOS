@@ -129,6 +129,11 @@ struct ContentView: View {
                     LoadNoticeBanner(message: notice) { store.acknowledgeLoadNotices() }
                 }
             }
+            // AS-2: the one-time AI disclosure, raised when an action would send the learner's words first. It is
+            // presented over the top-most screen (Kiri and the scenes are full-screen covers), not from here.
+            .onChange(of: AIConsentCenter.shared.isAsking) { _, asking in
+                if asking { AIConsentPresenter.present() } else { AIConsentPresenter.dismiss() }
+            }
     }
 
     /// The signed-in screens ahead of the app: the account-switch question,
@@ -217,6 +222,7 @@ struct ContentView: View {
             if auth.didSignOutExplicitly {
                 cloud.setUser(nil)
                 store.clearForSignOut()
+                PrivacyStore.shared.clearPersonal()   // AS-2: consents are the person's, not the device's
             } else {
                 // The session ended on its own. Wiping here would destroy every
                 // answer since the last successful upload, so the record — and the
@@ -232,7 +238,9 @@ struct ContentView: View {
         hadUser = true
         // A different learner on this device starts from a clean record; the
         // same learner keeps everything that has not been uploaded yet.
-        store.beginSession(userId: uid)
+        if store.beginSession(userId: uid) {
+            PrivacyStore.shared.clearPersonal()   // AS-2: another learner took over the device
+        }
         store.cloud = cloud
         // Uploads stay disabled until the reconcile has applied or pushed:
         // `cloud.setUser` is effectively called by the reconcile on success.

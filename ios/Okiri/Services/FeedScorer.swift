@@ -127,6 +127,9 @@ nonisolated struct FeedScoringInputs: Sendable {
     /// The flow controller's recent success rate (FE-12), nil before it has one: it
     /// moves the load budget toward the 85% rule.
     var flowSuccess: Double?
+    /// FE-11: per-item comprehension for this vocabulary basis, shared by the recomposes
+    /// that read the same snapshot and context (a swipe moves taste, not the basis).
+    var comprehensionCache: FeedComprehensionCache? = nil
 
     init(taste: (any TasteScoring)? = nil, tree: FeedTopicTree = .empty, vocabulary: VocabularySnapshot? = nil,
          comprehension: ComprehensionContext? = nil, profiles: [String: FeedLexProfile] = [:],
@@ -159,6 +162,8 @@ nonisolated struct FeedScorer: Sendable {
     let config: RankerConfig
     /// The share of cards that may be "hard" this compose (the 85% rule's failure budget).
     let loadBudget: Double
+    /// FE-11: the basis's per-item comprehension cache (nil: computed each time).
+    let comprehensionCache: FeedComprehensionCache?
 
     /// One scorer per recompose: the snapshots are taken (or derived) here, once.
     /// `needsVocabulary` false (no candidate carries a lexical profile) skips deriving
@@ -180,6 +185,7 @@ nonisolated struct FeedScorer: Sendable {
         profiles = inputs.profiles
         config = inputs.config
         loadBudget = Self.loadBudget(flowSuccess: inputs.flowSuccess, config: inputs.config)
+        comprehensionCache = inputs.comprehensionCache
     }
 
     /// The failure budget a card's P̂hard is aimed at: the config's budget
@@ -310,7 +316,11 @@ nonisolated struct FeedScorer: Sendable {
     /// FE-9's taste of the item, or the level-1 stand-in.
     func tasteScore(_ item: FeedItem) -> TasteScore {
         if let taste {
-            return taste.score(TasteItemFeatures(item: item, tree: tree))
+            // FE-11: an item's features never change; the basis cache keeps them across swipes.
+            if let features = comprehensionCache?.features(item.id) { return taste.score(features) }
+            let features = TasteItemFeatures(item: item, tree: tree)
+            comprehensionCache?.storeFeatures(item.id, features)
+            return taste.score(features)
         }
         var s = TasteScore()
         let a = min(1, max(-1, legacyTaste.affinity(for: item.topic)))
@@ -354,13 +364,19 @@ nonisolated struct FeedScorer: Sendable {
     /// explore candidate.
     func value(_ item: FeedItem, explorationSlot: Bool = false) -> FeedValue {
         let c = config
-        let comp = assess(item)
+        let cached = comprehensionCache?.entry(item.id)
+        let comp = cached?.comprehension ?? assess(item)
         let t = tasteScore(item)
         var predictions = predict(item, taste: t, fit: comp.fit)
-        let lexProfile = comp.coverage == nil ? nil : lex(for: item)
-        predictions.hard = hardProbability(load: lexProfile.map {
-            Self.expectedUnknownTypes(lex: $0, snapshot: snapshot, title: item.title)
-        })
+        let unknownTypes: Double?
+        if let cached {
+            unknownTypes = cached.unknownTypes
+        } else {
+            let lexProfile = comp.coverage == nil ? nil : lex(for: item)
+            unknownTypes = lexProfile.map { Self.expectedUnknownTypes(lex: $0, snapshot: snapshot, title: item.title) }
+            comprehensionCache?.store(item.id, comprehension: comp, unknownTypes: unknownTypes)
+        }
+        predictions.hard = hardProbability(load: unknownTypes)
         let engaged = engagement(predictions)
         var neutralTaste = TasteScore()
         neutralTaste.nearBlocked = t.nearBlocked
@@ -471,4 +487,34 @@ nonisolated struct FeedValueZoneEstimator: FeedZoneEstimating {
 /// their interests. Raw values are the wire's `news.bucket`.
 nonisolated enum FeedNewsBucket: String, Hashable, Sendable, CaseIterable {
     case intl, country, interests
+}
+
+// MARK: - FE-11: the per-basis comprehension cache
+
+/// Per-item comprehension and expected unknown word types for ONE vocabulary snapshot and
+/// comprehension context: the per-swipe recomposes between two full composes share it, so
+/// a swipe re-scores taste without re-reading every lexical profile. A new basis gets a new
+/// cache. Main-actor use only (the feed model's compose path); `@unchecked Sendable` so the
+/// scorer value type can carry the reference.
+nonisolated final class FeedComprehensionCache: @unchecked Sendable {
+    struct Entry {
+        let comprehension: ItemComprehension
+        let unknownTypes: Double?
+    }
+    private var entries: [String: Entry] = [:]
+    private var featureEntries: [String: TasteItemFeatures] = [:]
+
+    init() {}
+
+    func features(_ id: String) -> TasteItemFeatures? { featureEntries[id] }
+
+    func storeFeatures(_ id: String, _ features: TasteItemFeatures) { featureEntries[id] = features }
+
+    func entry(_ id: String) -> Entry? { entries[id] }
+
+    func store(_ id: String, comprehension: ItemComprehension, unknownTypes: Double?) {
+        entries[id] = Entry(comprehension: comprehension, unknownTypes: unknownTypes)
+    }
+
+    var count: Int { entries.count }
 }

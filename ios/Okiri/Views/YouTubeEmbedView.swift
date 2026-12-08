@@ -25,6 +25,8 @@ final class YouTubePlayerController {
     var isPlaying = false
     var currentTime: Double = 0
     var duration: Double = 0
+    /// The rate last asked of the player (wave 4: the speed scrub and the speed pill read it).
+    private(set) var playbackRate: Double = 1
 
     let videoId: String
     /// Whether the embed starts playing as soon as it loads. The For You feed
@@ -47,7 +49,10 @@ final class YouTubePlayerController {
         currentTime = max(0, time)
         evaluate("if(p&&p.seekTo) p.seekTo(\(max(0, time)), true);")
     }
-    func setRate(_ rate: Double) { evaluate("if(p&&p.setPlaybackRate) p.setPlaybackRate(\(rate));") }
+    func setRate(_ rate: Double) {
+        playbackRate = rate
+        evaluate("if(p&&p.setPlaybackRate) p.setPlaybackRate(\(rate));")
+    }
     func togglePlay() { isPlaying ? pause() : play() }
 
     /// Keep playback inside `window` (a feed clip, or a Short's whole length):

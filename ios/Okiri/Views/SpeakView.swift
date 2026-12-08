@@ -72,6 +72,8 @@ struct SpeakView: View {
     /// Bumped whenever a round is left; a transcript that lands under a newer
     /// round is dropped even if its task handle was lost (talkmedia-10-6).
     @State private var roundToken = 0
+    /// Wave 4: which recogniser writes this round's transcript (the routing table's tier).
+    @State private var transcriptPlan: SpeakTranscriptPlan? = nil
     @FocusState private var writeFocused: Bool
 
     enum Mode { case free, guided, write }
@@ -124,6 +126,8 @@ struct SpeakView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        // Wave 4: keep the speak-route table fresh, so the mic tap reads it without waiting.
+        .task { _ = await SpeakRouteClient.shared.table() }
         .onDisappear {
             NaturalVoice.shared.stop()
             recorder.cancel()
@@ -901,6 +905,17 @@ struct SpeakView: View {
         NaturalVoice.shared.stop()
         let cap = mode == .free ? SpeakRecordingCap.seconds(forMinutes: selectedDuration) : Tuning.speakGuidedRecordingSeconds
         Task {
+            // One journal path (wave 4): the routing table picks the recogniser; chunked
+            // languages upload while the learner speaks, the rest transcribe on stop.
+            let plan = SpeakTranscriptPlan.journal(language: store.activeLanguageCode,
+                                                   nativeLanguage: store.currentLanguagePair.native.code,
+                                                   table: await SpeakRouteClient.shared.cachedTable())
+            guard plan.isAvailable else {
+                micNotice = SpeakTranscriptCopy.unavailable
+                return
+            }
+            transcriptPlan = plan
+            recorder.prepareTranscript(plan)
             let result = await recorder.start(maxSeconds: cap)
             if case .failure(let failure) = result {
                 switch failure {
@@ -921,7 +936,7 @@ struct SpeakView: View {
         let promptText = currentPromptText
         let round = roundToken
         transcribeTask = Task {
-            let outcome = await recorder.stopAndTranscribe(language: "fra")
+            let outcome = await recorder.stopAndTranscribe(language: transcriptPlan?.language ?? "fra")
             // The round this answer belonged to was left while it transcribed
             // (talkmedia-10-6).
             guard !Task.isCancelled, round == roundToken else { return }

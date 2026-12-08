@@ -36,7 +36,7 @@ nonisolated enum SimWireBridge {
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: response),
               let decoded = try? PoolFeedDecoding.response(from: data),
-              let page = PoolFeedDecoding.page(decoded, request: nil, language: language, tree: .empty) else { return batch }
+              let page = PoolFeedDecoding.page(decoded, request: nil, language: language, tree: SimTasteTree.tree) else { return batch }
         var out = batch
         out.items = page.items
         out.pool = page.info
@@ -48,12 +48,13 @@ nonisolated enum SimWireBridge {
         let iso = ISO8601DateFormatter()
         var wire: [String: Any] = [
             "v": FeedContract.version, "id": item.id, "kind": item.kind.rawValue, "language": language.code,
-            "topic": item.topic.rawValue, "topics": [] as [Any],
+            // FE-11: the item's nodes of the synthetic tree (the real topic-tree path).
+            "topic": item.topic.rawValue, "topics": item.topics.map { ["id": $0.id, "w": $0.w] as [String: Any] },
             "level": item.level.map { $0.rawValue as Any } ?? NSNull(), "levelIsEstimate": false, "title": item.title,
             "publishedAt": item.publishedAt.map { iso.string(from: $0) as Any } ?? NSNull(),
             "difficulty": NSNull(), "lex": item.lex.map(lexJSON) ?? NSNull(), "priors": NSNull(),
             "origin": ["source": source, "score": 0.5, "propensity": propensity],
-            "starterBand": NSNull(), "sensitive": false, "learnerFriendly": false,
+            "starterBand": item.starterBand.map { $0.rawValue as Any } ?? NSNull(), "sensitive": false, "learnerFriendly": false,
             // FE-22: a pool video carries its channel id (follows and taste key creators by it).
             "channelId": item.video == nil ? NSNull() : (SimFollows.channelId(creatorName: item.source.creator).map { $0 as Any } ?? NSNull()),
         ]

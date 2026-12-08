@@ -65,6 +65,8 @@ nonisolated struct ConceptTargetInput: Hashable, Sendable {
     let hasMaterial: Bool
     /// Proven-gap signals: recent errors, "how do I say" moments (≥ 0).
     var gapSignals: Double = 0
+    /// The concept map's productive flag (wave 4): false for a recognition-only concept.
+    var productive: Bool = true
 }
 
 /// One concept the planner may aim a learning card at.
@@ -86,6 +88,8 @@ nonisolated struct ConceptTarget: Hashable, Sendable {
     let frontierFit: Double
     /// Proven-gap weight, 0…1 (`gapSignals` ÷ `Tuning.feedLVProvenGapFull`, capped).
     let gapWeight: Double
+    /// Natives only recognise it (the productive flag, wave 4): no card asks the learner to produce it.
+    var recognitionOnly: Bool = false
 
     /// A level-implied unknown (no evidence yet): taught before any evidence exists.
     var isLevelImplied: Bool { targetClass == .frontier }
@@ -114,7 +118,7 @@ nonisolated enum ConceptTargets {
     /// beyond the next step on the path).
     static func target(for input: ConceptTargetInput, learnerLevel: CEFRLevel, today: String) -> ConceptTarget? {
         guard !input.needs.isEmpty else { return nil }
-        let missingRule = MasteryRule.missingProof(input.proof, category: input.category)
+        let missingRule = MasteryRule.missingProof(input.proof, category: input.category, productive: input.productive)
         var missing: Set<MasteryEvidenceKind> = []
         for need in missingRule {
             switch need {
@@ -154,7 +158,8 @@ nonisolated enum ConceptTargets {
                              lastEvidenceDay: input.proof.correctDays.max(),
                              recallAllowedToday: recallAllowed,
                              frontierFit: frontierFit,
-                             gapWeight: min(1, max(0, input.gapSignals) / full))
+                             gapWeight: min(1, max(0, input.gapSignals) / full),
+                             recognitionOnly: !input.productive)
     }
 
     /// The level-implied unknowns to teach next, lowest level first (then id), at most `limit`.
@@ -197,7 +202,8 @@ extension AppStore {
                                lapsed: concept.lapsedAt != nil || (concept.provenAt != nil && !concept.isProvenMastered),
                                prerequisitesMet: concept.prerequisites.allSatisfy { mastered.contains($0) },
                                hasMaterial: withMaterial.contains(concept.id) || teachable.contains(concept.id),
-                               gapSignals: signals[concept.id] ?? 0)
+                               gapSignals: signals[concept.id] ?? 0,
+                               productive: concept.productive)
         }
         return ConceptTargets.build(inputs, learnerLevel: learnerLevel, today: dayKey(now))
     }

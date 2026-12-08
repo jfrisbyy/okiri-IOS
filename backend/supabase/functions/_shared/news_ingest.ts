@@ -23,6 +23,7 @@ import type { CapStore, OriginalsStore } from "./originals_ports.ts";
 import type { OriginalImage, OriginalRow } from "./originals_types.ts";
 import { hostOf, isHttpsUrl } from "./originals_types.ts";
 import { isSourceLanguage } from "./languages.ts";
+import { filterOutletDemand } from "./news_guard.ts";
 import { newsSearchPrompt } from "./prompts.ts";
 import type { NewsSearchDesk } from "./prompts.ts";
 import { pickStockImage, stockQuery } from "./stock_images.ts";
@@ -84,8 +85,10 @@ export async function planNewsSearches(store: OriginalsStore, now: Date, cfg: Ne
   for (const c of await store.newsDemand("country", cfg.demandWindowDays, cfg.maxCountrySearchesPerRun)) {
     if (/^[A-Z]{2}$/.test(c.ref)) desks.push({ kind: "country", country: c.ref, topicLabel: null, domains: [] });
   }
-  const outlets = (await store.newsDemand("outlet", cfg.demandWindowDays, cfg.maxOutletSearchesPerRun * cfg.maxDomainsPerSearch))
+  const requested = (await store.newsDemand("outlet", cfg.demandWindowDays, cfg.maxOutletSearchesPerRun * cfg.maxDomainsPerSearch))
     .map((o) => o.ref).filter((d) => /^[a-z0-9][a-z0-9.-]{0,98}[a-z0-9]$/.test(d) && d.includes("."));
+  // H5 (security audit): demand alone never makes an outlet searchable; only approved or organically cited ones.
+  const outlets = await filterOutletDemand(store, requested);
   for (let i = 0; i < outlets.length; i += cfg.maxDomainsPerSearch) {
     desks.push({ kind: "outlet", country: null, topicLabel: null, domains: outlets.slice(i, i + cfg.maxDomainsPerSearch) });
   }

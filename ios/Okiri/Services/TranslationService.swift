@@ -106,8 +106,9 @@ nonisolated enum TranslationService {
 
         guard hasKey else { return .unavailable(.notConfigured) }
         let system = "You are a professional \(source.englishName)→\(target.englishName) translator. Translate the user's text naturally and idiomatically into \(target.englishName). Reply with ONLY the translation — no quotes, no notes, no extra text."
+        // The learner's own typed text (Translator, scenario requests): the AI consent applies (AS-2).
         guard let request = await ProxyClient.chat(system: system, user: clean, temperature: 0.3,
-                                                   timeout: Tuning.translateTimeoutSeconds) else {
+                                                   timeout: Tuning.translateTimeoutSeconds, learnerContent: true) else {
             return .unavailable(.notConfigured)
         }
         do {

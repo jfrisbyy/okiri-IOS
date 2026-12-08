@@ -40,6 +40,8 @@ nonisolated enum ProxyClient {
     /// project key the gateway expects) attached, or nil when nobody is signed in.
     static func authorized(_ request: URLRequest) async -> URLRequest? {
         guard let token = await SupabaseManager.accessToken() else { return nil }
+        // AS-2 (App Store 5.1.2(i)): nothing the learner wrote or said leaves before they allow the AI services.
+        guard await AIConsentGate.admit(request, token: token) else { return nil }
         var signed = request
         signed.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         signed.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
@@ -56,7 +58,8 @@ nonisolated enum ProxyClient {
     }
 
     /// A signed JSON POST to a proxy function.
-    static func post(_ name: String, json: [String: Any], accept: String? = nil, timeout: TimeInterval) async -> URLRequest? {
+    static func post(_ name: String, json: [String: Any], accept: String? = nil, timeout: TimeInterval,
+                     headers: [String: String] = [:]) async -> URLRequest? {
         guard let url = functionURL(name),
               let body = try? JSONSerialization.data(withJSONObject: json) else { return nil }
         var request = URLRequest(url: url)
@@ -64,6 +67,7 @@ nonisolated enum ProxyClient {
         request.timeoutInterval = timeout
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if let accept { request.setValue(accept, forHTTPHeaderField: "Accept") }
+        for (field, value) in headers { request.setValue(value, forHTTPHeaderField: field) }
         request.httpBody = body
         return await authorized(request)
     }
@@ -72,10 +76,17 @@ nonisolated enum ProxyClient {
     /// allow-listed models; the reply is `{"choices":[{"message":{"content":…}}]}`.
     /// `guard` (wave 3 guardrails) names the surface — "coach" (Kiri) or "inCharacter"
     /// (a scene character) — so the proxy applies the safety section and moderation.
+    /// `learnerContent` (AS-2) marks a call that carries the learner's own words (a guarded call always
+    /// does): it needs the AI consent, on the device (`AIConsentGate`) and on the server.
     static func chat(messages: [[String: String]], temperature: Double, timeout: TimeInterval,
-                     guard guardValue: String? = nil) async -> URLRequest? {
+                     guard guardValue: String? = nil, learnerContent: Bool = false) async -> URLRequest? {
         await post(Tuning.proxyLLMFunction, json: chatPayload(messages: messages, temperature: temperature, guard: guardValue),
-                   timeout: timeout)
+                   timeout: timeout, headers: learnerContentHeaders(guard: guardValue, learnerContent: learnerContent))
+    }
+
+    /// The AS-2 marker header for a call with the learner's own words, else none.
+    static func learnerContentHeaders(guard guardValue: String?, learnerContent: Bool) -> [String: String] {
+        guardValue != nil || learnerContent ? [Tuning.aiConsentLearnerContentHeader: "1"] : [:]
     }
 
     /// The `llm-proxy` body: the allow-listed model, the messages, the temperature and, when
@@ -87,8 +98,9 @@ nonisolated enum ProxyClient {
     }
 
     /// A `{system, user}` chat request.
-    static func chat(system: String, user: String, temperature: Double, timeout: TimeInterval) async -> URLRequest? {
+    static func chat(system: String, user: String, temperature: Double, timeout: TimeInterval,
+                     learnerContent: Bool = false) async -> URLRequest? {
         await chat(messages: [["role": "system", "content": system], ["role": "user", "content": user]],
-                   temperature: temperature, timeout: timeout)
+                   temperature: temperature, timeout: timeout, learnerContent: learnerContent)
     }
 }

@@ -61,6 +61,12 @@ cp -R "$SRC/Resources" "$T/Resources"
 # on the Mac). Copied outside the test target so SwiftPM sees no unhandled resources.
 if [ -d "$TESTS/Fixtures" ]; then cp -R "$TESTS/Fixtures" "$T/Fixtures"; fi
 
+# AS-3: the privacy manifest lint (host Python, a second) runs with every harness run; a problem fails the run.
+if command -v python3 >/dev/null 2>&1 && ! python3 "$IOS/tools/privacy_manifest_lint.py" > "$T/privacy_lint.txt" 2>&1; then
+  cat "$T/privacy_lint.txt"; echo "--- exit=1  privacy manifest lint failed (ios/tools/privacy_manifest_lint.py)"
+  rm -rf "$T/Sources" "$T/Tests" "$T/Resources" "$T/Fixtures"
+  exit 1
+fi
 docker run --rm -v "$T":/work -w /work "$IMAGE" swift test "$@" > "$T/log.txt" 2>&1
 code=$?
 grep -E "error:|warning:|✘|Test run with|Build complete|Fatal error" "$T/log.txt" | grep -v '^\s*|' | sort -u | head -80

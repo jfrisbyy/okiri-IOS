@@ -87,6 +87,8 @@ struct SimSessionRecord: Sendable {
     /// cards the engine could serve then (`FeedModel.followSupply`).
     var followsAtStart = false
     var followItemsAtStart = 0
+    /// FE-11: wall time of each per-swipe recompose (`FeedModel.recomposeMillis`), ms.
+    var recomposeMillis: [Double] = []
 
     var content: [SimCardRecord] { cards.filter { $0.isContent } }
     /// Cards that count toward the shares: everything but Today.
@@ -119,10 +121,17 @@ final class FeedSimulation {
     private(set) var lessonsRun = 0
     /// Learned words (true vocabulary) at the end of each day.
     private(set) var learnedWordsByDay: [Int] = []
+    /// FE-23: `profileCompleteness` at the end of each day.
+    private(set) var completenessByDay: [Double] = []
     /// Runs after the placement, before day 0 (gate set-ups).
     var prepare: ((AppStore, SyntheticViewer) -> Void)? = nil
     /// FE-10: runs on each session's `FeedModel` before it loads (tuning sweeps: e.g. a `RankerConfig`).
     var configureModel: ((FeedModel) -> Void)? = nil
+    /// FE-15: FE-13's core-words track over the catalogue's lemmas, wired into every session.
+    private(set) var packs: SimCorePacks
+    /// FE-15: pack cards, review cards and single pack-word checks shown.
+    private(set) var packCardsShown = 0
+    private(set) var packReviewsShown = 0
 
     init(archetype: SimArchetype, catalogue: SyntheticCatalogue, config: SimRunConfig) {
         self.config = config
@@ -132,6 +141,7 @@ final class FeedSimulation {
         viewer = SyntheticViewer(archetype: archetype, catalogue: catalogue, seed: config.seed)
         source = SimCandidateSource(catalogue: catalogue, mode: config.mode, dayZero: dayZero)
         store = EngineFixtures.store()
+        packs = SimCorePacks(store: store, language: config.language, catalogue: catalogue)
     }
 
     private var offersConcepts: Bool { config.language.readiness.offersConceptCards }
@@ -170,6 +180,8 @@ final class FeedSimulation {
             viewer.dayPasses()
             provenByDay.append(store.provenConceptIds)
             learnedWordsByDay.append(viewer.learnedWords)
+            completenessByDay.append(store.profileCompleteness(language: config.language.code, now: dayStart.addingTimeInterval(86_399),
+                                                                taste: store.feedTaste))   // FE-23
         }
     }
 
@@ -205,6 +217,16 @@ final class FeedSimulation {
         // FE-12: comprehension checks from a synthetic source (ids and tokens only),
         // where the language offers concept cards.
         if offersConcepts { model.comprehensionChecks = SimChecks.source }
+        // FE-11 (wave 3 follow-up): the real topic-tree path. The bundled tree is empty on
+        // Linux, so taste, the scorer and follows would run on the level-1 fallback the
+        // iPhone never uses; the synthetic tree carries real node ids instead.
+        model.tasteTree = SimTasteTree.tree
+        packs.clock = start
+        model.microPacks = packs.source()   // FE-15: the core-words track in the main run
+        // FE-15: the stub source answers at once, so the first page never loses its 1 s race; the
+        // wall-clock race is off here so a loaded harness cannot change the run (FirstSessionTests
+        // covers a lost race).
+        model.firstCardBudgetMs = 0
         configureModel?(model)
         let fetchesBefore = source.fetchCount
         let level = store.learnerLevel
@@ -234,6 +256,7 @@ final class FeedSimulation {
             }
             cards.append(record)
             position += 1
+            packs.clock = t
             source.setContext(context(at: t))
             let before = model.items.count
             let started = clock.now
@@ -248,6 +271,7 @@ final class FeedSimulation {
                                        easeTriggers: model.flowState.easeTriggers)
         session.followsAtStart = followsAtStart
         session.followItemsAtStart = followSupplyAtStart
+        session.recomposeMillis = model.recomposeMillis
         sessions.append(session)
     }
 
@@ -330,7 +354,13 @@ final class FeedSimulation {
         let isLearning = FeedFlow.isLearning(item)
         let engaged = isLearning && viewer.engagesWithLearningCard()
         let now = t
-        if engaged {
+        let wordCard = MicroPackFlow.isPackCard(item) || PackReview.isReviewCard(item) || MicroPackFlow.isPackWordCheck(item)
+        if MicroPackFlow.isPackCard(item) { packCardsShown += 1 }
+        if PackReview.isReviewCard(item) { packReviewsShown += 1 }
+        if engaged && wordCard {
+            // FE-15: pack words are answered from the viewer's true vocabulary.
+            (answered, correct) = answerWords(item, model: model, now: now)
+        } else if engaged {
             if let lesson = item.microLesson {
                 viewer.teach(lesson.conceptId)
                 var allRight = true
@@ -372,6 +402,7 @@ final class FeedSimulation {
                 correct = ok
             }
         }
+        if ProfilingCards.isAskCard(item) { answered = SimAsks.answer(item, model: model, viewer: viewer, now: now) }   // FE-23
         let dwell = engaged ? viewer.uniform(in: 15...40) : (isLearning ? 1.0 : 2.0)
         t = t.addingTimeInterval(dwell)
         model.cardDidDisappear(item, watchedSeconds: nil, now: t)
@@ -384,6 +415,41 @@ final class FeedSimulation {
 
     /// What a learner types or says when they get it wrong: a token, not a word.
     static let wrongAnswer = "zzq"
+
+    /// FE-15: a pack card (intro, then its drill), a graded review card or a single pack-word
+    /// check, answered through the calls the card views make, from the true vocabulary.
+    private func answerWords(_ item: FeedItem, model: FeedModel, now: Date) -> (answered: Bool, correct: Bool) {
+        func rank(_ lemmaId: Int?) -> Int? { lemmaId.flatMap { packs.rankOf[$0] } }
+        func lemma(ofGap id: String) -> Int? { store.gaps.first { $0.id == id }?.lemmaId }
+        if let lesson = item.microLesson {
+            if MicroPackFlow.isPackCard(item) { viewer.meetWords(ranks: (item.lex?.lemmaIds ?? []).compactMap { rank($0) }) }
+            var allRight = true
+            for (i, question) in lesson.items.enumerated() {
+                let r = rank(lemma(ofGap: question.gapId))
+                if let typed = question.typed {
+                    let ok = viewer.answerWord(rank: r, recall: true)
+                    model.answerMicroLessonTyped(item, itemIndex: i, typed: ok ? typed.answer : Self.wrongAnswer, now: now)
+                    allRight = allRight && ok
+                } else if !question.options.isEmpty {
+                    let ok = viewer.answerWord(rank: r, recall: false)
+                    model.answerMicroLesson(item, itemIndex: i, optionIndex: ok ? question.correctIndex : (question.correctIndex + 1) % question.options.count, now: now)
+                    allRight = allRight && ok
+                }
+            }
+            return (true, allRight)
+        }
+        guard let check = item.quickCheck else { return (false, false) }
+        let r = rank(item.lex?.lemmaIds.first ?? lemma(ofGap: check.gapId))
+        if let recall = check.recall {
+            let ok = viewer.answerWord(rank: r, recall: true)
+            model.answerRecallCheck(item, typed: ok ? recall.answer : Self.wrongAnswer, now: now)
+            return (true, ok)
+        }
+        guard !check.options.isEmpty else { return (false, false) }
+        let ok = viewer.answerWord(rank: r, recall: false)
+        model.answerQuickCheck(item, optionIndex: ok ? check.correctIndex : (check.correctIndex + 1) % check.options.count, now: now)
+        return (true, ok)
+    }
 
 }
 
@@ -468,6 +534,15 @@ struct SimMetrics: Sendable {
     // Cost
     let composeMillisMean: Double
     let composeMillisMax: Double
+    /// FE-11: per-swipe recomposes (the main-actor path), ms: mean and count.
+    let recomposeMillisMean: Double
+    let recomposes: Int
+    /// FE-15: core lemmas (the track's) proven per sim week, and the pack and review cards shown.
+    let coreLemmasProvenPerWeek: Double
+    let packCards: Int
+    let packReviews: Int
+    /// FE-22/FE-11: the follow items the engine could serve at the start of each session that began with follows.
+    let followSupplies: [Int]
     let fetchesPerSession: Double
 
     // Flow (FE-12)
@@ -632,6 +707,13 @@ struct SimMetrics: Sendable {
         let composes = sessions.flatMap { $0.composeMillis }
         composeMillisMean = composes.isEmpty ? 0 : composes.reduce(0, +) / Double(composes.count)
         composeMillisMax = composes.max() ?? 0
+        let recomposeTimes = sessions.flatMap { $0.recomposeMillis }
+        recomposes = recomposeTimes.count
+        recomposeMillisMean = recomposeTimes.isEmpty ? 0 : recomposeTimes.reduce(0, +) / Double(recomposeTimes.count)
+        coreLemmasProvenPerWeek = sim.config.days > 0 ? Double(sim.packs.provenServed) * 7 / Double(sim.config.days) : 0
+        packCards = sim.packCardsShown
+        packReviews = sim.packReviewsShown
+        followSupplies = sessions.filter(\.followsAtStart).map(\.followItemsAtStart)
         fetchesPerSession = sessions.isEmpty ? 0 : Double(sessions.map { $0.fetches }.reduce(0, +)) / Double(sessions.count)
 
         // Flow (FE-12): the controller's windows judged against what was shown.
@@ -704,9 +786,10 @@ struct SimMetrics: Sendable {
         followSessions = qualifying.count
         followShare = sim.config.mode == .v2Quotas && !followContent.isEmpty
             ? Double(followContent.filter(\.followed).count) / Double(followContent.count) : nil
-        asksShown = 0
-        asksInFirst6Cards = 0
-        profileCompletenessDay7 = nil
+        let asks = SimAsks.counts(sessions)   // FE-23
+        asksShown = asks.shown
+        asksInFirst6Cards = asks.early
+        profileCompletenessDay7 = sim.completenessByDay.count >= 7 ? sim.completenessByDay[6] : nil
     }
 }
 

@@ -5,7 +5,8 @@
 //  The displayed level and the level-up rule. A learner levels up automatically
 //  when every concept of their band that counts toward the level is MASTERED
 //  under the rule (`MasteryRule`: two days, recognition and recall, a
-//  productive use for grammar) — whichever path supplied the evidence: full
+//  productive use for grammar; recognition alone for a concept the concept map
+//  marks recognition-only, `Concept.productive`) — whichever path supplied the evidence: full
 //  lessons, the For you feed's proving cards, or both (owner decisions D6, and
 //  "Levelling up and the two paths" in docs/redesign-pass3-notes.md). There is
 //  no separate exam. Pronunciation concepts stay out of the requirement until

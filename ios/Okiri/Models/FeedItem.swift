@@ -574,6 +574,8 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     var newsCredit: FeedNewsCredit? = nil
     /// Tagged music by the topic tree (YouTube's music category also reads as `topic == .music`).
     var isMusicTagged: Bool = false
+    /// Task #35: the official Okiri account a card comes from (shown "By Okiri"); nil for everything else.
+    var official: FeedOfficialCredit? = nil
 
     /// The time window the card plays: a clip's window, a Short's whole length.
     var playWindow: ClipWindow? {

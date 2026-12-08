@@ -79,6 +79,9 @@ nonisolated struct TasteItemFeatures: Hashable, Sendable {
         var follow: Set<String> = []
         if !item.kind.isContent {
             key = ""
+        } else if let official = item.official {   // task #35: the account is a creator of its own
+            key = official.tasteKey
+            follow.insert(key)
         } else if let outlet {
             key = outlet
             follow.insert(outlet)
@@ -105,7 +108,10 @@ nonisolated struct TasteItemFeatures: Hashable, Sendable {
         let named = FeedSource.key(for: wire.source.creator)
         let key: String
         var follow: Set<String> = []
-        if let outlet, !outlet.isEmpty {
+        if let official = wire.official.flatMap({ FeedOfficialCredit($0) }) {   // task #35
+            key = official.tasteKey
+            follow.insert(key)
+        } else if let outlet, !outlet.isEmpty {
             key = outlet
             follow.insert(outlet)
         } else if wire.source.feedPlatform == .okiri {
@@ -168,6 +174,9 @@ nonisolated struct TasteReadContext: Hashable, Sendable {
     var followedTopics: Set<Int> = []
     /// The profile layer P(t): node → weight 0…1.
     var profileTopics: [FeedTopicWeight] = []
+    /// FE-15: the domain bandit's population prior p_d per level-1 node (the server's
+    /// smoothed completion at the band); a domain missing here keeps the flat prior.
+    var domainPriors: [Int: Double] = [:]
 
     init(followedCreators: Set<String> = [], followedTopics: Set<Int> = [], profileTopics: [FeedTopicWeight] = []) {
         self.followedCreators = followedCreators

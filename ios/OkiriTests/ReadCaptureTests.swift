@@ -1504,13 +1504,14 @@ struct ReadCaptureTests {
         #expect(!samples.isEmpty)
         #expect(samples.allSatisfy { $0.publishedAt == nil && $0.timeAgo == nil },
                 "a sample was never published, so no '4h ago'")
-        let undated = NewsAPIArticle(title: "Titre", description: "Résumé.", content: "Le texte.", url: "https://example.fr/a",
-                                     urlToImage: nil, publishedAt: nil, source: .init(name: "Exemple"))
-            .toArticle(category: .all)
+        // FE-14: live stories are pool summaries now (NewsAPI is retired); the same date rules hold.
+        let credit = FeedNewsCredit(storyId: "s1", outletId: "example.com", outletName: "Example",
+                                    originalUrl: "https://example.com/a", summaryLevel: .A2, sourceLanguage: "en", bucket: "intl")
+        let undated: NewsArticle? = PoolFeedDecoding.newsArticle(id: "news:s1:fr:A2", title: "T", text: "P.", credit: credit,
+                                                                 topic: nil, publishedAt: nil)
         #expect(undated?.publishedAt == nil && undated?.timeAgo == nil, "no readable date is not 'Just now'")
-        let dated = NewsAPIArticle(title: "Titre", description: "Résumé.", content: "Le texte.", url: "https://example.fr/b",
-                                   urlToImage: nil, publishedAt: "2026-01-01T10:00:00Z", source: .init(name: "Exemple"))
-            .toArticle(category: .all)
+        let dated: NewsArticle? = PoolFeedDecoding.newsArticle(id: "news:s1:fr:A2", title: "T", text: "P.", credit: credit,
+                                                               topic: nil, publishedAt: ISO8601DateFormatter().date(from: "2026-01-01T10:00:00Z"))
         #expect(dated?.timeAgo != nil)
         // Wave 2: cards print the source's own date; none for a sample or an undated story.
         #expect(samples.allSatisfy { $0.publishedLabel == nil })

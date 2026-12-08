@@ -1,0 +1,475 @@
+{
+  "v": 1,
+  "note": "Shared by backend tests/entitlement_derive_test.ts, the pg-check (run_entitlements_check.sh) and ios/OkiriTests/EntitlementResolverTests.swift (byte-identical copy in ios/OkiriTests/Fixtures/entitlements). Edit here, then copy.",
+  "now": "2026-12-10T12:00:00.000Z",
+  "liteStorefronts": [
+    "IND"
+  ],
+  "cases": [
+    {
+      "name": "nothing at all is free",
+      "grants": [],
+      "subscriptions": [],
+      "expect": {
+        "tier": "free",
+        "plan": "free",
+        "status": "none",
+        "source": "store",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "the beta grant opens everything, open-ended",
+      "grants": [
+        {
+          "kind": "beta",
+          "plan": "beta",
+          "starts_at": "2026-12-01T00:00:00.000Z",
+          "ends_at": null
+        }
+      ],
+      "subscriptions": [],
+      "expect": {
+        "tier": "paid",
+        "plan": "beta",
+        "status": "active",
+        "source": "beta",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "owner beats the store (the owner grant's own plan)",
+      "grants": [
+        {
+          "kind": "owner",
+          "plan": "plus",
+          "starts_at": "2026-12-01T00:00:00.000Z",
+          "ends_at": null
+        }
+      ],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1000",
+          "product_id": "app.okiri.max.annual",
+          "storefront": "USA",
+          "expires_at": "2027-01-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "plus",
+        "status": "active",
+        "source": "owner",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "grace keeps access until the grace end",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1001",
+          "product_id": "app.okiri.plus.monthly",
+          "storefront": "USA",
+          "expires_at": "2026-12-09T00:00:00.000Z",
+          "grace_expires_at": "2026-12-25T00:00:00.000Z",
+          "auto_renew": true,
+          "in_billing_retry": true,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "plus",
+        "status": "grace",
+        "source": "store",
+        "expires_at": "2026-12-25T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "billing retry after grace loses access",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1002",
+          "product_id": "app.okiri.plus.monthly",
+          "storefront": "USA",
+          "expires_at": "2026-11-20T00:00:00.000Z",
+          "grace_expires_at": "2026-12-06T00:00:00.000Z",
+          "auto_renew": true,
+          "in_billing_retry": true,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "free",
+        "plan": "free",
+        "status": "billing_retry",
+        "source": "store",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "open week then a StoreKit trial: the trial's Plus ranks higher",
+      "grants": [
+        {
+          "kind": "open_week",
+          "plan": "open_week",
+          "starts_at": "2026-12-01T00:00:00.000Z",
+          "ends_at": "2026-12-13T00:00:00.000Z"
+        }
+      ],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1003",
+          "product_id": "app.okiri.plus.annual",
+          "storefront": "USA",
+          "expires_at": "2026-12-17T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": true,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "plus",
+        "status": "trial",
+        "source": "store",
+        "expires_at": "2026-12-17T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "plus bought in a group C storefront is lite",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1004",
+          "product_id": "app.okiri.plus.annual",
+          "storefront": "IND",
+          "expires_at": "2027-06-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "lite",
+        "status": "active",
+        "source": "store",
+        "expires_at": "2027-06-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "a refund revokes at once",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1005",
+          "product_id": "app.okiri.plus.annual",
+          "storefront": "USA",
+          "expires_at": "2027-06-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": "2026-12-09T10:00:00.000Z",
+          "last_signed_at": "2026-12-09T10:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "free",
+        "plan": "free",
+        "status": "revoked",
+        "source": "store",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "a family member gets family",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1006",
+          "product_id": "app.okiri.family.annual",
+          "storefront": "USA",
+          "expires_at": "2027-03-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "family",
+        "status": "active",
+        "source": "store",
+        "expires_at": "2027-03-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "an expired promo grant gives nothing",
+      "grants": [
+        {
+          "kind": "promo",
+          "plan": "plus",
+          "starts_at": "2026-12-01T00:00:00.000Z",
+          "ends_at": "2026-12-05T00:00:00.000Z"
+        }
+      ],
+      "subscriptions": [],
+      "expect": {
+        "tier": "free",
+        "plan": "free",
+        "status": "none",
+        "source": "store",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "two subscriptions: the higher plan wins",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1007",
+          "product_id": "app.okiri.plus.annual",
+          "storefront": "USA",
+          "expires_at": "2027-12-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        },
+        {
+          "original_transaction_id": "1008",
+          "product_id": "app.okiri.max.monthly",
+          "storefront": "USA",
+          "expires_at": "2026-12-30T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "max",
+        "status": "active",
+        "source": "store",
+        "expires_at": "2026-12-30T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "a tie goes to the later expiry",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1009",
+          "product_id": "app.okiri.plus.monthly",
+          "storefront": "USA",
+          "expires_at": "2026-12-20T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        },
+        {
+          "original_transaction_id": "1010",
+          "product_id": "app.okiri.plus.annual.p2",
+          "storefront": "USA",
+          "expires_at": "2027-12-20T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "plus",
+        "status": "active",
+        "source": "store",
+        "expires_at": "2027-12-20T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "an open week alone reads as a trial",
+      "grants": [
+        {
+          "kind": "open_week",
+          "plan": "open_week",
+          "starts_at": "2026-12-01T00:00:00.000Z",
+          "ends_at": "2026-12-15T00:00:00.000Z"
+        }
+      ],
+      "subscriptions": [],
+      "expect": {
+        "tier": "paid",
+        "plan": "open_week",
+        "status": "trial",
+        "source": "open_week",
+        "expires_at": "2026-12-15T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "a grant that has not started gives nothing yet",
+      "grants": [
+        {
+          "kind": "promo",
+          "plan": "plus",
+          "starts_at": "2026-12-20T00:00:00.000Z",
+          "ends_at": null
+        }
+      ],
+      "subscriptions": [],
+      "expect": {
+        "tier": "free",
+        "plan": "free",
+        "status": "none",
+        "source": "store",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "an unknown product grants nothing",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1011",
+          "product_id": "com.example.other.annual",
+          "storefront": "USA",
+          "expires_at": "2027-01-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "free",
+        "plan": "free",
+        "status": "expired",
+        "source": "store",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "beta ranks above max",
+      "grants": [
+        {
+          "kind": "beta",
+          "plan": "beta",
+          "starts_at": "2026-12-01T00:00:00.000Z",
+          "ends_at": null
+        }
+      ],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1012",
+          "product_id": "app.okiri.max.annual",
+          "storefront": "USA",
+          "expires_at": "2027-01-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "beta",
+        "status": "active",
+        "source": "beta",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "an ended beta grant falls back to the store",
+      "grants": [
+        {
+          "kind": "beta",
+          "plan": "beta",
+          "starts_at": "2026-12-01T00:00:00.000Z",
+          "ends_at": "2026-12-09T00:00:00.000Z"
+        }
+      ],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1013",
+          "product_id": "app.okiri.plus.annual",
+          "storefront": "USA",
+          "expires_at": "2027-01-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": true,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "paid",
+        "plan": "plus",
+        "status": "active",
+        "source": "store",
+        "expires_at": "2027-01-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "expired, not renewed",
+      "grants": [],
+      "subscriptions": [
+        {
+          "original_transaction_id": "1014",
+          "product_id": "app.okiri.plus.monthly",
+          "storefront": "USA",
+          "expires_at": "2026-12-01T00:00:00.000Z",
+          "grace_expires_at": null,
+          "auto_renew": false,
+          "in_billing_retry": false,
+          "in_intro_offer": false,
+          "revoked_at": null,
+          "last_signed_at": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "expect": {
+        "tier": "free",
+        "plan": "free",
+        "status": "expired",
+        "source": "store",
+        "expires_at": null
+      }
+    }
+  ]
+}

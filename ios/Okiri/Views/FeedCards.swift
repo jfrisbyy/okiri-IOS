@@ -105,6 +105,7 @@ struct FeedCardPage: View {
     var body: some View {
         ZStack {
             card
+                .videoSpeedScrub(item.kind.isVideo ? controller : nil)   // wave 4: scrub sideways for speed
             scrims
             heartBurst
             if isUserPaused { pausedGlyph }
@@ -157,7 +158,11 @@ struct FeedCardPage: View {
                                 onAnswer: { itemIndex, option in actions.answerMicro(item, itemIndex, option) },
                                 onAnswerTyped: { itemIndex, text in actions.answerTyped(item, itemIndex, text) })
         case .progress:
-            FeedProgressCard(item: item, insets: insets, onDoubleTap: doubleTap, onOpenPath: actions.openLearn)
+            if let ask = model.profilingAsk(for: item) {   // FE-23: a phased ask is its own card
+                FeedProfilingAskCard(item: item, ask: ask, model: model, insets: insets)
+            } else {
+                FeedProgressCard(item: item, insets: insets, onDoubleTap: doubleTap, onOpenPath: actions.openLearn)
+            }
         case .talkScene, .textScene:
             if let scene = item.scene, scene.mode == .talk {
                 FeedTalkSceneCard(item: item, scene: scene, scenes: model.scenes, insets: insets, onDoubleTap: doubleTap)
@@ -233,6 +238,11 @@ struct FeedCardPage: View {
                 // FE-8: music videos carry a small "Music" label (owner, 8 December 2026).
                 if let type = item.contentType, let label = type.label {
                     FeedContentTypeLabel(label: label, systemImage: type.systemImage)
+                }
+                // Task #35: an official Okiri account's card is labelled as Okiri's own.
+                if let official = item.official {
+                    FeedContentTypeLabel(label: FeedOfficialCredit.badge, systemImage: "checkmark.seal.fill")
+                        .accessibilityLabel("\(FeedOfficialCredit.badge), \(official.name)")
                 }
                 Spacer(minLength: 0)
                 if item.kind.isVideo, let controller {
@@ -919,10 +929,16 @@ struct FeedSubtitleView: View {
     var body: some View {
         let time = controller.currentTime
         if let line = model.subtitle(for: item, at: time) {
-            FeedSubtitleLine(line: line, time: time, savedKeys: savedKeys, onWord: onWord)
+            FeedSubtitleLine(line: line, time: time, savedKeys: savedKeys, onWord: onWord, onReplay: replay)
                 .id(line.id)
                 .reducedMotionTransition(.opacity)
         }
+    }
+
+    /// Wave 4: tapping a caption word or line goes back to that line, on every video.
+    private func replay(_ line: TranscriptSegment) {
+        Haptics.tap()
+        controller.seek(to: VideoCaptionReplay.seekTarget(lineStart: line.start, window: item.playWindow))
     }
 }
 
@@ -931,6 +947,7 @@ private struct FeedSubtitleLine: View {
     let time: Double
     let savedKeys: Set<String>
     let onWord: (String, String) -> Void
+    var onReplay: (TranscriptSegment) -> Void = { _ in }
 
     private var tokens: [String] { TranscriptCapture.tokens(of: line.text) }
 
@@ -943,6 +960,9 @@ private struct FeedSubtitleLine: View {
             }
         }
         .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+        .onTapGesture { onReplay(line) }
+        .accessibilityAction(named: Text("Replay this line")) { onReplay(line) }
     }
 
     private func word(_ token: String, index: Int, spoken: Bool) -> some View {
@@ -954,7 +974,10 @@ private struct FeedSubtitleLine: View {
             .foregroundStyle(saved ? Theme.primaryText : (spoken ? Color.white : Color.white.opacity(Layout.subtitleDim)))
             .shadow(color: .black.opacity(0.85), radius: 6, y: 1)
             .contentShape(Rectangle())
-            .onTapGesture { if lookupable { onWord(headword, line.text) } }
+            .onTapGesture {
+                onReplay(line)
+                if lookupable { onWord(headword, line.text) }
+            }
             .accessibilityAddTraits(lookupable ? .isButton : [])
             .accessibilityHint(lookupable ? (saved ? HomeCopy.savedToMyWords : "Look up this word") : "")
     }

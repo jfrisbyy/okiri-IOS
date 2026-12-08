@@ -239,20 +239,22 @@ nonisolated enum LenientGrading {
     /// exact form and grades `.hard`.
     static func grade(_ typed: String, prompt: FeedTypedPrompt, gap: GapItem) -> AnswerVerdict {
         let verdict = AnswerGrader.grade(typed: typed, against: gap, expected: prompt.answer, kind: prompt.kind)
-        guard !verdict.countsAsCorrect, isCloseEnough(typed, prompt: prompt) else { return verdict }
+        guard !verdict.countsAsCorrect,
+              isCloseEnough(typed, prompt: prompt, rules: .rules(forGap: gap)) else { return verdict }   // task #36
         return .closeEnough(expected: prompt.answer)
     }
 
     /// A listed close-enough form (case, quotes and accents folded), or — in a
     /// fill-blank — the whole word around the blank with the answer in it ("vas-y"
     /// typed into "_____-y"). Never anything that does not contain the answer.
-    static func isCloseEnough(_ typed: String, prompt: FeedTypedPrompt) -> Bool {
+    static func isCloseEnough(_ typed: String, prompt: FeedTypedPrompt,
+                              rules: GraderLanguageRules = .authoredContent) -> Bool {
         let t = AnswerGrader.fold(AnswerGrader.normalize(typed))
         guard !t.isEmpty else { return false }
         let answerKey = AnswerGrader.spellingKey(prompt.answer)
         guard !answerKey.isEmpty, AnswerGrader.spellingKey(typed).contains(answerKey) else { return false }
-        // A swapped strict homophone ("ou" for "où") is another word, never close enough (wave 3).
-        let rules = GraderLanguageRules.authoredContent
+        // A swapped strict homophone ("ou" for "où") is another word, never close enough (wave 3);
+        // the rules are the card's language's (task #36).
         let typedNorm = AnswerGrader.normalize(typed)
         for form in prompt.closeEnough where AnswerGrader.fold(AnswerGrader.normalize(form)) == t
             && !rules.swapsHomophone(AnswerGrader.normalize(form), typedNorm) {

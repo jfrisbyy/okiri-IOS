@@ -207,6 +207,11 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
     var lemmaId: Int? = nil
     /// FE-6: the lemma's frequency band (1…8). Never a rank (pass 3).
     var frequencyBand: Int? = nil
+    /// The target language this card belongs to (ISO code; task #36, several languages per
+    /// learner). Stamped by the store on every card of a language other than the authored
+    /// content's; nil means the authored-content language (every card from before languages
+    /// were recorded is one). The grader reads the language's rules from it (`GraderLanguageRules`).
+    var language: String? = nil
 
     /// Explicit keys so the tolerant decoder below and the synthesized encoder agree.
     enum CodingKeys: String, CodingKey {
@@ -218,6 +223,7 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
         case isProbe, blankForm, acceptedAnswers, isTestable, tagConfidence, needsTranslation
         case probeOptions, probePrompt, contentFingerprint, contentItemId
         case lemmaId, frequencyBand
+        case language
     }
 
     /// The mastery badge (`Tuning.gapMasteryStreak` consecutive correct). A badge,
@@ -332,6 +338,7 @@ nonisolated extension GapItem {
         contentItemId = try c.decodeIfPresent(String.self, forKey: .contentItemId)
         lemmaId = try? c.decodeIfPresent(Int.self, forKey: .lemmaId)
         frequencyBand = try? c.decodeIfPresent(Int.self, forKey: .frequencyBand)
+        language = try? c.decodeIfPresent(String.self, forKey: .language)
     }
 }
 

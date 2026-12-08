@@ -13,7 +13,7 @@
 //
 // Language-agnostic: the request names its target language; nothing here names one.
 
-import { CEFR_BANDS, CONFIG } from "./config.ts";
+import { CEFR_BANDS, CONFIG, FIRST_SESSION_CONFIG } from "./config.ts";
 import type { CefrBand, LanguageConfig } from "./config.ts";
 import {
   CONTENT_KINDS, ENTITLEMENT_TIERS, FEED_CONTRACT_VERSION, isLanguageCode, MAX_LEARNING_LEMMAS, MAX_REQUEST_TOPICS, MAX_TOPICS_PER_ITEM,
@@ -410,6 +410,10 @@ export interface PlannedRequest {
   news: NewsParams | null;
 }
 
+/** FE-15: the pool sources a starter request falls back to (`FIRST_SESSION_CONFIG`). */
+const starterFallback: PoolSource[] = FIRST_SESSION_CONFIG.starterFallbackSources
+  .filter((s): s is PoolSource => (POOL_SOURCES as readonly string[]).includes(s) && s !== "starter");
+
 /** Everything the server sends to the database for one request. */
 export function planRequest(
   tree: TopicTree,
@@ -439,6 +443,10 @@ export function planRequest(
     // `interest` also absorbs every unfilled slot, so it over-fetches for the whole page.
     const slots = s === "interest" ? Math.max(q, req.limit - (quotas.news ?? 0)) : q;
     if (slots > 0) limits[s] = slots * cfg.overFetchFactor;
+  }
+  // FE-15: a starter set not curated yet (or short) fills from these sources, never an empty first page.
+  if (req.starter) {
+    for (const s of starterFallback) limits[s] = Math.max(limits[s] ?? 0, req.limit * cfg.overFetchFactor);
   }
   const newsSlots = newsSplit(quotas.news ?? 0, req.news);
   const outlets = uniq([...req.follows.outlets, ...req.news.outlets]);

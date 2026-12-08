@@ -295,6 +295,9 @@ private struct FeedSceneThread: View {
     let conceptName: String
     /// Character lines can be replayed (Talk).
     let speakable: Bool
+    @Environment(AppStore.self) private var store
+    /// AS-2: the character line the learner long-pressed to report.
+    @State private var reportReply: ChatTurn? = nil
 
     private var turns: [ChatTurn] {
         state?.visibleTurns() ?? [ChatTurn(role: .tutor, french: opening.opening, english: opening.openingEnglish,
@@ -310,6 +313,9 @@ private struct FeedSceneThread: View {
                     learnerBubble(turn)
                 }
             }
+        }
+        .sheet(item: $reportReply) { turn in
+            AIReportSheet(language: store.activeLanguageCode, surface: .inCharacter, reply: turn.french)
         }
     }
 
@@ -330,6 +336,7 @@ private struct FeedSceneThread: View {
             .padding(Space.md)
             .glassSurface(in: RoundedRectangle(cornerRadius: Layout.bubbleRadius, style: .continuous))
             .accessibilityElement(children: .combine)
+            .contextMenu { AIReportMenuItem { reportReply = turn } }   // AS-2: "Report this reply"
             if speakable {
                 GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Hear it again") {
                     NaturalVoice.shared.speak(turn.french)

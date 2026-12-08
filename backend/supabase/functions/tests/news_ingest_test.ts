@@ -80,6 +80,7 @@ Deno.test("a followed outlet narrows the search to its domain, and results off t
     ? [story(1, { url: "https://sports.espn.com/a-1", outlet: "ESPN" }), story(2, { url: "https://other.example.com/b" })]
     : []));
   s.store.demand.outlet.set("espn.com", 9);
+  s.store.approvedOutlets.add("espn.com"); // H5: demand alone never narrows a search
   const stats = await runNewsIngest(s.deps);
   const outletCall = s.stub.calls.find((c) => c.search?.domains?.length);
   assertEquals(outletCall?.search?.domains, ["espn.com"]);
@@ -92,7 +93,10 @@ Deno.test("a followed outlet narrows the search to its domain, and results off t
 Deno.test("the plan: international first, then requested countries, outlets (batched) and domains, capped", async () => {
   const store = new MemoryOriginals();
   store.demand.country.set("US", 10).set("FR", 3).set("bad", 99);
-  for (const [i, d] of ["a.com", "b.com", "c.com", "d.com", "e.com"].entries()) store.demand.outlet.set(d, 10 - i);
+  for (const [i, d] of ["a.com", "b.com", "c.com", "d.com", "e.com"].entries()) {
+    store.demand.outlet.set(d, 10 - i);
+    store.approvedOutlets.add(d); // H5: only approved (or organically cited) outlets become desks
+  }
   store.demand.topic.set("12", 5).set("999999", 4);
   const desks = await planNewsSearches(store, NOW);
   assertEquals(desks.slice(0, CONFIG.newsSearch.intlSearchesPerRun).every((d) => d.kind === "intl"), true);

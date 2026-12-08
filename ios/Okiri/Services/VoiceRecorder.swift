@@ -34,6 +34,10 @@ final class VoiceRecorder {
 
     private var recorder: AVAudioRecorder?
     private var fileURL: URL?
+    /// Wave 4: the plan for the next recording's transcript (`prepareTranscript`), and the
+    /// chunked capture while a `chunked`-tier session records (one journal transcript path).
+    @ObservationIgnored private var pendingTranscript: (plan: SpeakTranscriptPlan, sessionId: String, consent: String)?
+    @ObservationIgnored private var chunked: SpeakChunkedCapture?
     private var countdown: Task<Void, Never>?
     private var interruptionObserver: NSObjectProtocol?
 
@@ -98,6 +102,7 @@ final class VoiceRecorder {
             NaturalVoice.shared.beginCapture(by: self)
             recorder = rec
             fileURL = url
+            startChunkedCapture(recorder: rec, url: url, settings: settings)
             isRecording = true
             stoppedAtCap = false
             interruptedSeconds = nil
@@ -167,6 +172,7 @@ final class VoiceRecorder {
 
     /// Stops the audio recorder, keeping the file for transcription.
     private func stopRecorder() {
+        chunked?.stopMetering()
         countdown?.cancel()
         countdown = nil
         stopObservingInterruptions()
@@ -186,6 +192,15 @@ final class VoiceRecorder {
     func stopAndTranscribe(language: String? = nil) async -> TranscriptionOutcome {
         if isRecording { stopRecorder() }
         stoppedAtCap = false
+        if let capture = chunked {
+            // The chunked tier: the chunks are already up; "done" and the last words.
+            chunked = nil
+            fileURL = nil
+            isTranscribing = true
+            let result = await capture.finish()
+            isTranscribing = false
+            return result.outcome
+        }
         guard let url = fileURL else { return .nothingHeard }
         fileURL = nil
         isTranscribing = true
@@ -195,8 +210,33 @@ final class VoiceRecorder {
         return outcome
     }
 
+    /// Wave 4: how the NEXT recording is transcribed (the session's plan from the routing
+    /// table, `SpeakTranscriptPlan.journal`). A `chunked` plan uploads chunks while the
+    /// learner speaks (`SpeakChunkedCapture`); any other plan keeps the one-file path.
+    /// Used by the next `start` only.
+    func prepareTranscript(_ plan: SpeakTranscriptPlan?, sessionId: String = UUID().uuidString, consent: String = "none") {
+        pendingTranscript = plan.map { ($0, sessionId, consent) }
+    }
+
+    private func startChunkedCapture(recorder rec: AVAudioRecorder, url: URL, settings: [String: Any]) {
+        chunked?.cancel()
+        chunked = nil
+        let prepared = pendingTranscript
+        pendingTranscript = nil
+        guard let pending = prepared, pending.plan.source == .chunked else { return }
+        let capture = SpeakChunkedCapture(plan: pending.plan, sessionId: pending.sessionId, consent: pending.consent,
+                                          settings: settings, recorder: rec, fileURL: url) { [weak self] rolled, rolledURL in
+            self?.recorder = rolled
+            self?.fileURL = rolledURL
+        }
+        chunked = capture
+        capture.begin()
+    }
+
     /// Cancels recording without transcribing.
     func cancel() {
+        chunked?.cancel()
+        chunked = nil
         stopRecorder()
         stoppedAtCap = false
         interruptedSeconds = nil

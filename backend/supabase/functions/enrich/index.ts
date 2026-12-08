@@ -45,6 +45,8 @@ import { profileColumns, rareShareOf, segmentsLookupForms, segmentsProfile } fro
 import type { LexicalProfile } from "../_shared/lemmatise.ts";
 import { LexiconCache, lexiconReady } from "../_shared/lexicon_store.ts";
 import type { RarityInput } from "../_shared/difficulty.ts";
+import { seedTranscriptCache } from "../_shared/transcript_cache_seed.ts";
+import type { TranscriptCacheWriter } from "../_shared/transcript_cache_seed.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
@@ -96,7 +98,8 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
       return stats;
     }
     const client: SupadataClient = { key, timeoutMs: cfg.enrich.requestTimeoutMs };
-    const spentCredits = (await spentToday(db, day, "supadata")).transcript ?? 0;
+    // M1 (security audit): every kind counts (transcript-proxy books `proxy`, the lessons' checks `lessons`).
+    const spentCredits = Object.values(await spentToday(db, day, "supadata")).reduce((a, n) => a + Math.max(0, Number(n) || 0), 0);
     let creditsLeft = cfg.enrich.dailyTranscriptCap - spentCredits;
     stats.creditsLeftAtStart = creditsLeft;
     if (creditsLeft <= 0) return stats;
@@ -124,6 +127,7 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
           const rankOf = hasFrequencyList ? await frequencyRanks(db, lang.code, outcome.segments) : undefined;
           const result = await analyse(v, outcome.segments, rankOf, cfg, lex);
           topicHeads.set(v.id, transcriptHead(outcome.segments, cfg.topics.classifierTranscriptWords)); // FE-4
+          await seedTranscriptCache(cacheWriter(db), v.id, lang.code, outcome.segments, outcome.lang, new Date()); // C1: the app's first view is a cache hit
           await update(db, v.id, {
             pool_status: "ready",
             requires_target_transcript: false,
@@ -230,6 +234,16 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
     await finishRun(db, runId, status, stats);
   }
   return stats;
+}
+
+/** The shared transcript cache (migration 0020), written through the service-role client. */
+function cacheWriter(db: Db): TranscriptCacheWriter {
+  return {
+    async upsertTranscriptCache(row) {
+      const { error } = await db.from("transcript_cache").upsert(row, { onConflict: "endpoint,video_id,lang" });
+      if (error) throw new Error(error.message);
+    },
+  };
 }
 
 /** FE-5: a language's loaded lexicon, as enrich uses it. */
@@ -343,6 +357,7 @@ async function backfillProfiles(
     if (outcome.kind === "segments") {
       const window = v.clip_start !== null && v.clip_end !== null ? { start: v.clip_start, end: v.clip_end } : null;
       const result = await analyse(v, outcome.segments, undefined, cfg, lex, { window, method: v.clip_method });
+      await seedTranscriptCache(cacheWriter(db), v.id, lang.code, outcome.segments, outcome.lang, new Date()); // C1
       await update(db, v.id, {
         lexicon_backfill_at: attemptedAt,
         ...difficultyColumns(result.difficulty),

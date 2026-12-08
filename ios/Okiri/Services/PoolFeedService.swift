@@ -210,8 +210,10 @@ nonisolated enum PoolFeedDecoding {
             return nil
         }
         let platform = wire.source.feedPlatform ?? (kind == .news ? .okiri : .youtube)
-        let source = FeedSource(creator: wire.source.creator, platform: platform, url: wire.source.url,
-                                groupKey: credit.map { "outlet:\($0.outletId)" })
+        // Task #35: an official Okiri account's card is grouped (spacing, "not interested") by its account.
+        let official = kind.isVideo ? wire.official.flatMap { FeedOfficialCredit($0) } : nil
+        let source = FeedSource(creator: official?.name ?? wire.source.creator, platform: platform, url: wire.source.url,
+                                groupKey: credit.map { "outlet:\($0.outletId)" } ?? official.map { "official:\($0.followRef)" })
         var item = FeedItem(id: id, kind: kind, topic: topic, level: wire.level, title: title, source: source,
                             publishedAt: publishedAt, video: video, article: article)
         item.topics = Array(wire.topics.filter { $0.w.isFinite && $0.w > 0 }.prefix(FeedContract.maxTopicsPerItem))
@@ -224,6 +226,7 @@ nonisolated enum PoolFeedDecoding {
         item.channelId = wire.channelId
         item.learnerFriendly = wire.learnerFriendly
         item.newsCredit = credit
+        item.official = official
         item.isMusicTagged = kind.isVideo && (topic == .music || wire.topics.contains { tree.feedTopic(of: $0.id) == .music })
         return item
     }
@@ -272,7 +275,7 @@ nonisolated enum PoolFeedDecoding {
 nonisolated enum PoolFeedEntitlement: String, Codable, Hashable, Sendable {
     case guest, free, paid
 
-    /// No purchase flow exists yet: an account is "free", no account is "guest".
+    /// The tier from the account and the plan (`EntitlementState.tier` is the app's source; this stays for tests).
     static func tier(isGuest: Bool, isPaid: Bool = false) -> PoolFeedEntitlement {
         if isGuest { return .guest }
         return isPaid ? .paid : .free
@@ -301,6 +304,12 @@ nonisolated struct PoolFeedInputs: Sendable {
     /// client does not depend on how taste is stored). Nil = the per-topic taste moved
     /// onto the tree's domains, as before taste v2.
     var tasteHints: PoolTasteHints? = nil
+    /// FE-15: the first session's first request asks the starter set (§2.8).
+    var starter: Bool = false
+    /// FE-14: the learner's news preferences for this language (mix, country); nil = the default mix.
+    var newsPrefs: NewsPreferences? = nil
+    /// FE-17: the profile layer P(t) (goals, declared interests, Kiri facts), node → 0…1, strongest first.
+    var profileTopics: [FeedTopicWeight] = []
 }
 
 /// What taste contributes to a request when taste v2 provides it (FE-9).
@@ -357,11 +366,13 @@ nonisolated enum PoolFeedRequests {
             // Creators turned down by name are filtered on the device (`FeedTaste.allows`).
             blocked: FeedV2Blocked(topics: blockedTopics, creators: blockedCreators),
             searchTopics: [],
-            profileTopics: [],
+            profileTopics: Array(inputs.profileTopics.filter { $0.id > 0 && $0.w.isFinite }
+                .map { FeedTopicWeight(id: $0.id, w: min(1, max(0, $0.w))) }.prefix(FeedContract.maxRequestTopics)),   // FE-17
             learningLemmaIds: Array(inputs.learningLemmaIds.filter { $0 > 0 }.prefix(FeedContract.maxLearningLemmas)),
-            news: FeedV2NewsPrefs(intl: Tuning.feedPoolNewsIntl, country: Tuning.feedPoolNewsCountry,
+            news: inputs.newsPrefs?.wire(deviceRegion: country, outlets: inputs.follows.outlets)   // FE-14
+                ?? FeedV2NewsPrefs(intl: Tuning.feedPoolNewsIntl, country: Tuning.feedPoolNewsCountry,
                                   interests: Tuning.feedPoolNewsInterests, countryCode: country, outlets: inputs.follows.outlets),
-            starter: false,
+            starter: inputs.starter,
             exclude: exclusions(inputs.exclude),
             limit: max(1, inputs.limit),
             seed: inputs.seed,
@@ -443,9 +454,17 @@ nonisolated enum PoolFeedService {
                 batch.poolFailure = failure
                 return batch
             }
-            guard enabled, let wire = request.pool else { return await fallback(.disabled) }
+            guard enabled, var wire = request.pool else { return await fallback(.disabled) }
             guard circuit.allows(clock()) else { return await fallback(.skipped) }
-            switch await transport.fetch(wire) {
+            var answer = await transport.fetch(wire)
+            // FE-15: a starter set not curated yet answers empty; ask once more as an ordinary
+            // request instead of resting the pool on a learner's very first page.
+            if wire.starter, case .response(let response) = answer,
+               PoolFeedDecoding.page(response, request: wire, language: request.language, tree: tree)?.items.isEmpty ?? false {
+                wire.starter = false
+                answer = await transport.fetch(wire)
+            }
+            switch answer {
             case .failed(let failure):
                 circuit.failed(at: clock())
                 return await fallback(failure)
@@ -482,8 +501,9 @@ nonisolated enum PoolFeedService {
 // MARK: - Store adapter
 
 extension AppStore {
-    /// The tier a feed request claims (no purchase flow yet: account = free).
-    var feedEntitlement: PoolFeedEntitlement { PoolFeedEntitlement.tier(isGuest: isGuest) }
+    /// The tier a feed request claims: MZ-7's resolved entitlement (`AppStore.entitlement`, EntitlementClient.swift).
+    /// The server only ever lowers it to what it verifies (FE-7 `effectiveTier`).
+    var feedEntitlement: PoolFeedEntitlement { entitlement.tier }
 
     /// FE-8: what a pool request for `language` is built from. `held` are the ids the
     /// feed already holds (on screen and unshown); the seen list follows them. The
@@ -502,7 +522,8 @@ extension AppStore {
             exclude: PoolFeedRequests.exclusions(held: held, seen: taste.recentlySeen),
             entitlement: feedEntitlement,
             countryCode: Locale.current.region?.identifier,
-            seed: PoolFeedRequests.seed(from: requestId)
+            seed: PoolFeedRequests.seed(from: requestId),
+            newsPrefs: newsPreferences.preferences(language: language.code)   // FE-14
         )
     }
 }

@@ -184,6 +184,37 @@ final class FeedModel {
     @ObservationIgnored private var lineReplays: [String: Int] = [:]
     /// FE-9: the seeded draw for the domain bandit's request samples.
     @ObservationIgnored private var tasteRandom: LessonRandom
+    /// FE-11: the insert pools and concept targets of the last full compose, reused by the
+    /// per-swipe recompose (they change with answers, not with a swipe).
+    @ObservationIgnored private var composeInputs: FeedComposeInputs? = nil
+    /// FE-11: each composed content card's mark for the composer's window rules.
+    @ObservationIgnored private var composerMarks: [String: FeedComposerMark] = [:]
+    /// FE-11: wall time of each per-swipe recompose this session, ms (measurement only).
+    @ObservationIgnored private(set) var recomposeMillis: [Double] = []
+    /// FE-11: an answer since the inputs were read (they are read again before the next recompose).
+    @ObservationIgnored private var composeInputsStale = false
+    /// FE-11: content swipes since the inputs were read.
+    @ObservationIgnored private var swipesSinceInputs = 0
+    /// FE-15: the learner's first session in this language (nil once it is not the first).
+    @ObservationIgnored private(set) var firstSession: FirstSessionState? = nil
+    /// FE-15: the first request lost its race against `firstCardBudgetMs` (Okiri's cards showed first).
+    @ObservationIgnored private(set) var firstSessionRaceLost = false
+    /// FE-15: the first request's budget on a fresh install (tests may shorten it; 0 = no race).
+    @ObservationIgnored var firstCardBudgetMs: Double = Tuning.firstSessionCardBudgetMs
+    /// Context signals (wave 4): what this learner does in each context (device only, per
+    /// language), the connection (the app's monitor; tests set it), and when this sitting began.
+    @ObservationIgnored private(set) var contextMemory = FeedContextMemory()
+    @ObservationIgnored var connectivity: FeedConnectivity? = nil
+    @ObservationIgnored private var sittingStartedAt: Date? = nil
+    @ObservationIgnored private(set) var contextTilt = FeedContextTilt.neutral
+    /// FE-11: the comprehension cache of the current vocabulary basis (a new basis, a new cache).
+    @ObservationIgnored private var comprehensionCache = FeedComprehensionCache()
+    /// FE-11: per-swipe recompose on (`Tuning.feedPerSwipeRecompose`); tests may switch it off.
+    @ObservationIgnored var recomposesPerSwipe: Bool = Tuning.feedPerSwipeRecompose
+    /// FE-11: why the last content swipe did not recompose (nil when it did; diagnostics).
+    @ObservationIgnored private(set) var lastRecomposeSkip: String? = nil
+    /// FE-23: this sitting's phased asks (FeedProfiling.swift; the history lives in the profile).
+    @ObservationIgnored var profiling = FeedProfilingState()
 
     /// `language` nil = the store's current target language (FE-21); tests pass a config.
     init(store: AppStore, language: FeedLanguage? = nil, sources: FeedSources = .live, seed: UInt64? = nil,
@@ -249,6 +280,8 @@ final class FeedModel {
     func load(now: Date = Date()) async {
         store.follows.syncIfDue(language: language.code, now: now)   // FE-22: the account's follows, when due
         microPacks.refresh(language, now)   // FE-13: refill the pack shelf in the background
+        beginFirstSessionIfNeeded()   // FE-15
+        beginContext(now: now)   // context signals
         await loadFirstPage(now: now, useCache: true)
     }
 
@@ -276,7 +309,11 @@ final class FeedModel {
                 pool = []
             }
         }
-        await fetchPage(now: now)
+        if firstSession != nil && firstCardBudgetMs > 0 {
+            await raceFirstPage(now: now)   // FE-15: Okiri's own cards first if the starter set is slow
+        } else {
+            await fetchPage(now: now)
+        }
         composePage(now: now)
         hasLoaded = true
         isExhausted = !items.contains { $0.kind.isContent }
@@ -305,6 +342,7 @@ final class FeedModel {
         flowState = FeedFlowState()
         tapsOnCard = [:]
         flowWindows = []
+        composerMarks = [:]   // FE-11
         scenes.reset()
         currentIndex = 0
         isExhausted = false
@@ -317,7 +355,10 @@ final class FeedModel {
     func loadMoreIfNeeded(currentIndex index: Int, now: Date = Date()) async {
         currentIndex = max(0, index)
         guard hasLoaded, !isLoading, !isExhausted else { return }
-        guard index >= items.count - Tuning.feedLoadMoreThreshold else { return }
+        let nearEnd = index >= items.count - Tuning.feedLoadMoreThreshold
+        // FE-11: with the per-swipe recompose the tail never runs short while the pool has
+        // cards, so the pool is refilled as it runs low (§2.6 step 5), not only at the end.
+        guard nearEnd || (recomposesPerSwipe && lastFetchUsedPool) else { return }
         let before = items.count
         let taste = store.feedTaste
         let usable = pool.filter { taste.allows($0) && !taste.hasSeen($0.id) }.count
@@ -325,6 +366,7 @@ final class FeedModel {
         // `feedCandidateRefetchBelow` usable ones are left (the direct path: a page).
         let refetchBelow = lastFetchUsedPool ? max(Tuning.feedPageSize, Tuning.feedCandidateRefetchBelow) : Tuning.feedPageSize
         if usable < refetchBelow { await fetchPage(now: now) }
+        guard nearEnd else { return }
         composePage(now: now)
         if items.count == before { isExhausted = true }
         saveCache(now: now)
@@ -347,6 +389,11 @@ final class FeedModel {
             let held = items.filter { $0.kind.isContent }.map(\.id) + pool.map(\.id)
             var inputs = store.poolFeedInputs(language: language, requestId: requestId, held: held, now: now)
             inputs.follows = followList.wireFollows   // FE-22: the server's follows source and followed outlets
+            applyProfile(to: &inputs, now: now)   // FE-17: profile nodes; a stated band for a learner not yet placed
+            if let first = firstSession {   // FE-15: the starter set first, at the band the session reads
+                inputs.starter = request.page == 0
+                if first.band.level.order > inputs.level.order { inputs.level = first.band.level }
+            }
             applyFollows()
             // FE-9: taste v2's hints (merged nodes with the liked music genres, the bandit's
             // samples, what is blocked), once the topic tree is loaded.
@@ -373,6 +420,9 @@ final class FeedModel {
         for item in fresh { requestIds[item.id] = requestId }
         lastFetchUsedPool = batch.pool != nil
         adoptLexProfiles(fresh)
+        // FE-15: the domain bandit's population prior from the candidates' band priors.
+        let priors = FirstSession.banditPriors(pool, tree: tasteTree)
+        if !priors.isEmpty { tasteContext.domainPriors.merge(priors) { _, new in new } }
         recordFeedRequest(requestId: batch.pool?.requestId ?? requestId, batch: batch, latency: latency, now: now)
     }
 
@@ -414,6 +464,16 @@ final class FeedModel {
                                       watchingUnlocked: isWatchingUnlocked, language: language)
         lastComposedAt = now
         context.scoring = scoringInputs(now: now)   // FE-10: one taste and one vocabulary snapshot per compose
+        let inputs = buildComposeInputs(now: now)
+        composeInputs = inputs
+        compose(context: context, inputs: inputs, maxContent: Tuning.feedPageSize, now: now)
+    }
+
+    /// The insert pools and concept targets one compose reads from the store (FE-11: kept
+    /// for the per-swipe recomposes until an answer or `feedRecomposeInputsEveryCards` swipes).
+    private func buildComposeInputs(now: Date) -> FeedComposeInputs {
+        composeInputsStale = false
+        swipesSinceInputs = 0
         // Proving cards first (D6): typed recall checks and Say-it lines for the
         // concepts closest to mastery, then the casual cards the feed always had.
         // FE-21: a language without a concept map gets no concept cards, and one
@@ -422,7 +482,17 @@ final class FeedModel {
         let targets = readiness.offersConceptCards ? store.feedProvingTargets(now: now) : []
         let recall = store.feedRecallChecks(targets: targets, now: now, language: language, rng: &insertRandom)
         let sayIts = readiness.offersProduction ? store.feedSayItCards(targets: targets, now: now, language: language) : []
-        let quick = recall + store.feedPackWordChecks(now: now, language: language)   // FE-13: graded checks on pack words
+        // FE-13: graded checks on pack words; FE-15: grouped into graded review cards (a remainder stays single).
+        let day = store.vocabularyDay(now)
+        var due = store.feedPackWordChecks(now: now, language: language, limit: Tuning.packReviewPoolWords)
+        if store.currentTargetLanguage.code == language.code {   // FE-15: today's pack words, recognised the same day
+            let taste = store.feedTaste
+            due += PackReview.sameDayChecks(gaps: store.gaps, model: store.vocabularyModel, day: day, calendar: store.calendar,
+                                            seenPack: { taste.hasSeen($0) }, language: language,
+                                            limit: max(0, Tuning.packReviewPoolWords - due.count))
+        }
+        let packWords = PackReview.split(due, day: day, language: language)
+        let quick = recall + packWords.singles
             + (readiness.offersConceptCards
             ? FeedInserts.quickChecks(from: store.gaps, language: language,
                                       limit: Tuning.feedQuickCheckPoolSize, rng: &insertRandom)
@@ -434,14 +504,37 @@ final class FeedModel {
         let progress = progressCards(now: now)
         // Talk and Text scenes on the same proving targets (pass 3).
         let sceneCards = store.feedSceneCards(targets: targets, now: now, language: language)
-        let composition = ranker.compose(candidates: pool, quickChecks: quick, speakPrompts: speak,
-                                         context: context, cadence: cadence, maxContent: Tuning.feedPageSize,
+        let conceptTargets = readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:]
+        return FeedComposeInputs(quick: quick, speak: speak, progress: progress, scenes: sceneCards,
+                                 conceptTargets: conceptTargets, reviews: packWords.cards)
+    }
+
+    /// FE-11: one composition from the pool with the given insert pools, appended to `items`.
+    private func compose(context: FeedRankContext, inputs: FeedComposeInputs, maxContent: Int, now: Date,
+                         afterContent: Bool = false) {
+        var context = context
+        var plan = slotPlan(now: now, targets: inputs.conceptTargets)
+        // Context signals: this learner's habits here, the connection, the sitting's length.
+        contextTilt = currentContextTilt(now: now)
+        plan.mix = contextTilt.apply(to: plan.mix)
+        context.kindBias = contextTilt.kindBias
+        plan.zonesFromScorer = zoneEstimator == nil && !lexProfiles.isEmpty   // FE-11: one coverage pass
+        if let first = firstSession {   // FE-15: the scripted first session
+            if first.isScripted { context.scriptRank = FirstSession.scriptOrder(pool, tree: tasteTree) }
+            plan.firstLearningAfter = Tuning.firstSessionPackAfterCard
+        }
+        // Task #35: official Okiri cards only within their share of the recent feed.
+        let candidates = OfficialShare.candidates(pool, shown: items, follows: followList)
+        let composition = ranker.compose(candidates: candidates, quickChecks: inputs.quick, speakPrompts: inputs.speak,
+                                         context: context, cadence: cadence, maxContent: maxContent,
                                          excluding: Set(items.map { $0.id }),
-                                         today: todayCard, microLessons: microPool, progress: progress,
-                                         scenes: sceneCards, plan: slotPlan(now: now),
-                                         follows: FollowShare(list: followList, tree: tasteTree, feed: items))
+                                         today: todayCard, microLessons: microPool + inputs.reviews, progress: inputs.progress,
+                                         scenes: inputs.scenes, plan: plan,
+                                         follows: FollowShare(list: followList, tree: tasteTree, feed: items),
+                                         afterContent: afterContent)
         items += composition.items
         cadence = composition.cadence
+        composerMarks.merge(composition.marks) { _, new in new }
         let used = Set(composition.items.map { $0.id })
         pool.removeAll { used.contains($0.id) }
         microPool.removeAll { used.contains($0.id) }
@@ -455,6 +548,7 @@ final class FeedModel {
     func scoringInputs(now: Date) -> FeedScoringInputs {
         let basis = comprehensionBasis(now: now)
         composeBasis = basis
+        comprehensionCache = FeedComprehensionCache()   // FE-11: a new basis, a new cache
         return FeedScoringInputs(taste: tasteSnapshot(now: now), tree: tasteTree, vocabulary: basis.snapshot,
                                  comprehension: basis.context, profiles: lexProfiles, config: rankerConfig,
                                  flowSuccess: flowState.successes + flowState.failures >= max(1, Tuning.feedFlowMinOutcomes)
@@ -501,14 +595,14 @@ final class FeedModel {
     }
 
     /// What the composer needs from FE-12 for one page.
-    private func slotPlan(now: Date) -> FeedSlotPlan {
+    private func slotPlan(now: Date, targets cached: [String: ConceptTarget]? = nil) -> FeedSlotPlan {
         let level = store.learnerLevel
-        let targets = language.readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:]
+        let targets = cached ?? (language.readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:])
         // FE-13: the core-word term reads FE-6's snapshot of this compose (unproven share of a pack's lemmas).
         let snapshot = composeBasis?.snapshot
         return FeedSlotPlan.make(level: level, flow: flowState, context: context(at: now), zones: zones,
                                  targets: targets,
-                                 profile: LearningPlannerProfile(level: level,
+                                 profile: LearningPlannerProfile(level: level, goalTopics: profileGoalTopics(now: now),   // FE-17
                                                                  unprovenShare: snapshot.map { s in { @Sendable ids in s.unprovenShare(of: ids) } }))
     }
 
@@ -595,6 +689,7 @@ final class FeedModel {
         cadence.recentKinds = tail.map { $0.kind }
         // FE-10: the diversity window follows the feed too.
         cadence.recentTopics = items.filter { $0.kind.isContent }.suffix(max(1, Tuning.feedValueDomainWindowCards)).map(\.topic)
+        resyncComposerMemory()   // FE-11
     }
 
     /// Recount the composer's counters from the feed (after cards left it).
@@ -804,6 +899,7 @@ final class FeedModel {
         store.feedTaste = taste
         persist()
         cardVisibilityChanged(item, visibleShare: 1, now: now)
+        profilingCardAppeared(item, now: now)   // FE-23
     }
 
     /// FE-2: the view reports how much of a card is visible (0…1). A card that stays
@@ -832,8 +928,17 @@ final class FeedModel {
         // FE-12: the flow controller reads what just happened.
         if current.kind.isContent {
             contentLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now)
+            firstSessionContentLeft(current, watchedSeconds: watchedSeconds)   // FE-15
+            calibrateFromTaps(current, signal: signal, watchedSeconds: watchedSeconds, now: now)   // FE-11
+            contextContentLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now)   // context signals
+            profilingContentLeft(current, signal: signal, watchedSeconds: watchedSeconds, dwell: dwell, now: now)   // FE-23
+            recomposeTail(after: current, now: now)   // FE-11: re-score and re-compose the unlocked tail
         } else {
             learningLeft(current)
+            firstSessionLearningLeft(current)   // FE-15
+            packReviewLeft(current)   // FE-15
+            contextLearningLeft(current, now: now)   // context signals
+            profilingCardLeft(current, answered: hasAnswer(current), now: now)   // FE-23
         }
     }
 
@@ -879,6 +984,7 @@ final class FeedModel {
         store.feedTaste = taste
         persist()
         if let action = FeedCardAction(signal) { recordAction(action, on: item, now: now) }
+        store.newsPreferences.record(signal, on: item, language: language.code)   // FE-14: the news mix learns
     }
 
     func isLiked(_ item: FeedItem) -> Bool { store.feedTaste.isLiked(item.id) }
@@ -1083,6 +1189,7 @@ final class FeedModel {
         let list = followList
         tasteContext.followedCreators = list.followedCreators
         tasteContext.followedTopics = list.followedTopics
+        applyProfilePriors(now: profilingNow)   // FE-17: the profile layer P(t)
     }
 
     // MARK: - Taste v2 (FE-9)
@@ -1120,7 +1227,11 @@ final class FeedModel {
         let fit = TasteFitClass(zone: zones.zone(for: item))
         let taps = tapsOnCard[item.id] ?? 0
         var taste = store.feedTaste
-        taste.learnWordTaps(taps, fit: fit, now: now)
+        // FE-11: a card with a lexical profile reads its taps against the estimate instead
+        // (`calibrateFromTaps`); the flat rule stays for cards without one.
+        if !(Tuning.feedTapCalibrationEnabled && (item.lex ?? lexProfiles[item.id])?.isWellFormed == true) {
+            taste.learnWordTaps(taps, fit: fit, now: now)
+        }
         if taste != store.feedTaste {
             store.feedTaste = taste
             persist()
@@ -1253,7 +1364,7 @@ final class FeedModel {
               microLessonChoices[item.id]?[itemIndex] == nil else { return nil }
         microLessonChoices[item.id, default: [:]][itemIndex] = optionIndex
         let correct = question.isCorrect(optionIndex)
-        recordFlow(.answer(correct: correct), onScreen: items.firstIndex { $0.id == item.id })
+        if !PackReview.isReviewCard(item) { recordFlow(.answer(correct: correct), onScreen: items.firstIndex { $0.id == item.id }) }   // FE-15: a review card is one flow outcome
         recordLearningAnswer(item, correct: correct, format: question.kind.answerFormat, conceptId: lesson.conceptId, now: now)
         store.recordAnswer(gapId: question.gapId, correct: correct, format: question.kind.answerFormat,
                            firstTry: true, isCheckIn: false, now: now)
@@ -1280,7 +1391,7 @@ final class FeedModel {
               let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
         let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
         microLessonTyped[item.id, default: [:]][itemIndex] = FeedTypedAnswer(text: text, verdict: verdict)
-        recordFlow(.answer(correct: verdict.countsAsCorrect), onScreen: items.firstIndex { $0.id == item.id })
+        if !PackReview.isReviewCard(item) { recordFlow(.answer(correct: verdict.countsAsCorrect), onScreen: items.firstIndex { $0.id == item.id }) }   // FE-15
         recordLearningAnswer(item, correct: verdict.countsAsCorrect, format: prompt.kind.answerFormat,
                              conceptId: lesson.conceptId, now: now)
         recordTyped(verdict, prompt: prompt, gap: gap, text: text, now: now)
@@ -1351,6 +1462,7 @@ final class FeedModel {
         taste.reset()
         store.feedTaste = taste
         tasteSession = FeedSession()
+        resetContextMemory()   // context signals: the habits per context go too
         persist()
         emit(TelemetryEvents.feedReset(), now: now)
     }
@@ -1436,6 +1548,7 @@ final class FeedModel {
 
     /// `learning_card_answer` for one graded answer (a micro lesson reports each item).
     private func recordLearningAnswer(_ item: FeedItem, correct: Bool, format: AnswerFormat, conceptId: String?, now: Date) {
+        composeInputsStale = true   // FE-11: the next recompose reads the store again
         checkImpression(item, now: now)
         let latency = appearedAt[item.id].map { max(0, now.timeIntervalSince($0)) }
         emit(TelemetryEvents.learningCardAnswer(
@@ -1461,4 +1574,293 @@ final class FeedModel {
             || sayItResults[item.id] != nil
             || (scenes.state(for: item)?.learnerTurns ?? 0) > 0
     }
+}
+
+// MARK: - FE-11: the per-swipe recompose (build plan §2.6)
+
+/// The insert pools and concept targets of one full compose (FE-11): the expensive store
+/// reads happen once per page, and every per-swipe recompose reuses them.
+nonisolated struct FeedComposeInputs: Sendable {
+    var quick: [FeedItem]
+    var speak: [FeedItem]
+    var progress: [FeedItem]
+    var scenes: [FeedItem]
+    var conceptTargets: [String: ConceptTarget]
+    /// FE-15: graded review cards on pack words (micro-lesson cards).
+    var reviews: [FeedItem] = []
+}
+
+extension FeedModel {
+    /// After a content card leaves: everything after the next `Tuning.feedLockedAhead` cards
+    /// (prepared and playing) goes back to its pool and is re-scored and re-composed with
+    /// the taste, session, flow and follows as they stand now. The insert pools and the
+    /// vocabulary basis are the last full compose's (they move with answers, not swipes);
+    /// the taste snapshot is fresh. Swipe animations are never blocked: the view only reads
+    /// `items`, and the locked cards never change.
+    fileprivate func recomposeTail(after left: FeedItem, now: Date) {
+        guard recomposesPerSwipe, hasLoaded, !isLoading, composeInputs != nil,
+              let leftIndex = items.firstIndex(where: { $0.id == left.id }) else {
+            lastRecomposeSkip = "not ready (loaded \(hasLoaded), loading \(isLoading), inputs \(composeInputs != nil))"
+            return
+        }
+        swipesSinceInputs += 1
+        // Everything after the locked cards is recomposed; a tail the flow controller (or a
+        // prune) left short is filled back up to `feedRecomposeMinContent` content cards.
+        let start = min(items.count, max(leftIndex, currentIndex) + 1 + max(0, Tuning.feedLockedAhead))
+        let started = ContinuousClock.now
+        let tail = Array(items[start...])
+        let removedContent = tail.filter { $0.kind.isContent }.count
+        lastRecomposeSkip = nil
+        items.removeSubrange(start...)
+        var pooled = Set(pool.map(\.id))
+        var pooledLessons = Set(microPool.map(\.id))
+        for card in tail {
+            if card.kind.isContent {
+                if pooled.insert(card.id).inserted { pool.append(card) }
+            } else if card.kind == .microLesson, !FeedFlow.isComprehensionCheck(card), !PackReview.isReviewCard(card),
+                      pooledLessons.insert(card.id).inserted {
+                microPool.append(card)
+            }
+        }
+        rebuildCadence()
+        var context = FeedRankContext(level: store.learnerLevel, taste: store.feedTaste, now: now,
+                                      watchingUnlocked: isWatchingUnlocked, language: language)
+        let inputs: FeedComposeInputs
+        if composeInputsStale || swipesSinceInputs >= max(1, Tuning.feedRecomposeInputsEveryCards) || composeInputs == nil {
+            // An answer moved the store (proving targets, pack words due): read the insert pools
+            // again. The vocabulary basis stays the page's, so a card's zone does not flip between
+            // the compose that chose it and the moment it shows (a page refreshes it).
+            applyFollows()
+            mergeMicroPacks(now: now)
+            inputs = buildComposeInputs(now: now)
+            composeInputs = inputs
+        } else {
+            inputs = composeInputs!
+        }
+        context.scoring = recomposeScoringInputs(now: now)
+        compose(context: context, inputs: inputs,
+                maxContent: FeedComposer.tailContentTarget(removedContent: removedContent), now: now,
+                afterContent: items.last?.kind.isContent ?? false)
+        let d = ContinuousClock.now - started
+        recomposeMillis.append(Double(d.components.seconds) * 1_000 + Double(d.components.attoseconds) / 1e15)
+    }
+
+    /// §2.6 step 1: the word taps a watched card drew against the taps the estimate expected
+    /// (`FeedTapCalibration`) move τ, so a learner who knows more (or less) than the vocabulary
+    /// estimate thinks gets items in their real comfort window. Selection only: no word is
+    /// marked known, and a missing tap is never proof.
+    fileprivate func calibrateFromTaps(_ item: FeedItem, signal: FeedSignal?, watchedSeconds: Double?, now: Date) {
+        guard Tuning.feedTapCalibrationEnabled, signal != .skippedFast, let basis = composeBasis,
+              let lex = item.lex ?? lexProfiles[item.id], lex.isWellFormed else { return }
+        let fraction: Double
+        if item.kind.isVideo {
+            guard let watchedSeconds else { return }
+            fraction = item.watchedFraction(seconds: watchedSeconds)
+        } else {
+            fraction = 1
+        }
+        let expected = FeedScorer.expectedUnknownTypes(lex: lex, snapshot: basis.snapshot, title: item.title)
+        let delta = FeedTapCalibration.toleranceDelta(observedTaps: tapsOnCard[item.id] ?? 0,
+                                                      expectedUnknownTypes: expected, watchedFraction: fraction)
+        guard delta != 0 else { return }
+        var taste = store.feedTaste
+        taste.calibrateTolerance(by: delta, now: now)
+        if taste != store.feedTaste {
+            store.feedTaste = taste
+            persist()
+        }
+    }
+
+    /// The scorer's inputs for a recompose: a fresh taste snapshot (the swipe just taught
+    /// it), the last compose's vocabulary basis (answers move it; a page refreshes it).
+    private func recomposeScoringInputs(now: Date) -> FeedScoringInputs {
+        guard let basis = composeBasis else { return scoringInputs(now: now) }
+        var inputs = FeedScoringInputs(taste: tasteSnapshot(now: now), tree: tasteTree, vocabulary: basis.snapshot,
+                                       comprehension: basis.context, profiles: lexProfiles, config: rankerConfig,
+                                       flowSuccess: flowState.successes + flowState.failures >= max(1, Tuning.feedFlowMinOutcomes)
+                                          ? flowState.sessionSuccessRate : nil)
+        inputs.comprehensionCache = comprehensionCache   // same basis: reuse what the last compose assessed
+        return inputs
+    }
+
+    /// The composer's counters and memory, rebuilt from the cards that stay in the feed.
+    private func rebuildCadence() {
+        recountCadence()
+        var planner = LearningPlannerSession()
+        for item in items where FeedFlow.isLearning(item) {
+            if let candidate = LearningCardCandidate.from(item) { planner.shown(candidate) }
+        }
+        cadence.planner = planner
+        cadence.todayPlaced = cadence.todayPlaced || items.contains { $0.kind == .today }
+    }
+
+    /// FE-11: the composer's window memory follows the feed as it stands.
+    fileprivate func resyncComposerMemory() {
+        let content = items.filter { $0.kind.isContent }
+        let window = max(Tuning.feedDomainWindowCards, Tuning.feedTopicRunMax, Tuning.feedNodeWindowCards, 1)
+        cadence.recentMarks = content.suffix(window).compactMap { composerMarks[$0.id] }
+        cadence.newsCards = content.filter { $0.kind == .news }.count
+        cadence.explorationCards = content.filter { composerMarks[$0.id]?.exploration == true }.count
+    }
+}
+
+// MARK: - FE-15: the first session (build plan §2.8)
+
+extension FeedModel {
+    /// A feed with nothing ever seen in this language starts the scripted first session at
+    /// the learner's starter band (a declared beginner: the beginner band).
+    fileprivate func beginFirstSessionIfNeeded() {
+        guard firstSession == nil, !hasLoaded, FirstSession.isFirstSession(taste: store.feedTaste) else { return }
+        firstSession = FirstSessionState(band: FirstSessionBand(level: store.learnerLevel))
+    }
+
+    /// The starter request races `firstCardBudgetMs`: when it loses, Okiri's own cards (Today
+    /// and a word pack from the shelf) show at once and the starter set follows behind them.
+    fileprivate func raceFirstPage(now: Date) async {
+        let done = FirstSessionRace()
+        let fetching = Task {
+            await self.fetchPage(now: now)
+            done.finished = true
+        }
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: .milliseconds(Int64(max(0, firstCardBudgetMs))))
+        while !done.finished && clock.now < deadline {
+            try? await Task.sleep(nanoseconds: Self.raceTickNanoseconds)
+        }
+        if !done.finished {
+            firstSessionRaceLost = true
+            showOkiriCardsFirst(now: now)
+        }
+        await fetching.value
+    }
+
+    /// How often the race looks at the starter request (10 ms).
+    nonisolated static let raceTickNanoseconds: UInt64 = 10_000_000
+
+    /// Today and the first word pack on the shelf, before any content (a lost race).
+    private func showOkiriCardsFirst(now: Date) {
+        guard items.isEmpty else { return }
+        mergeMicroPacks(now: now)
+        var first: [FeedItem] = []
+        if let todayCard { first.append(todayCard) }
+        if let pack = microPool.first(where: MicroPackFlow.isPackCard) {
+            first.append(pack)
+            microPool.removeAll { $0.id == pack.id }
+        }
+        guard !first.isEmpty else { return }
+        items = first
+        cadence.todayPlaced = todayCard != nil
+        recountCadence()
+    }
+
+    /// A content card of the first session left: a completed clip with no word looked up is a
+    /// sign the band is too low; heavy word taps say it is right.
+    fileprivate func firstSessionContentLeft(_ item: FeedItem, watchedSeconds: Double?) {
+        guard firstSession != nil else { return }
+        let taps = tapsOnCard[item.id] ?? 0
+        let completed = item.kind.isVideo && (watchedSeconds.map { item.watchedFraction(seconds: $0) } ?? 0) >= Tuning.firstSessionCompletedFraction
+        if taps >= Tuning.feedFlowHardWordTaps { firstSession?.struggled() }
+        firstSession?.contentLeft(completed: completed, wordTaps: taps)
+    }
+
+    /// FE-15: a graded review card counts as ONE flow outcome when it leaves (at least
+    /// `packReviewFlowSuccessShare` right is a success), not one per word: a review of words
+    /// met yesterday is practice, and must not read as a string of failures.
+    fileprivate func packReviewLeft(_ item: FeedItem) {
+        guard PackReview.isReviewCard(item) else { return }
+        let score = microLessonScore(for: item)
+        guard score.answered > 0 else { return }
+        let share = Double(score.correct) / Double(score.answered)
+        recordFlow(.answer(correct: share >= Tuning.packReviewFlowSuccessShare), onScreen: items.firstIndex { $0.id == item.id })
+    }
+
+    /// The first pack card of the first session left: aced, it is a band-up signal.
+    fileprivate func firstSessionLearningLeft(_ item: FeedItem) {
+        guard firstSession != nil, MicroPackFlow.isPackCard(item) else { return }
+        let score = microLessonScore(for: item)
+        guard score.answered > 0 else { return }
+        if score.correct < score.answered { firstSession?.struggled() }
+        firstSession?.packScored(correct: score.correct, total: score.total)
+    }
+}
+
+// MARK: - Context signals (wave 4; pass 3 notes, 8 December 2026)
+
+extension FeedModel {
+    /// The learner's context memory for this language and the sitting's start.
+    fileprivate func beginContext(now: Date) {
+        if sittingStartedAt == nil { sittingStartedAt = now }
+        if let defaults = store.feedCache.defaults { contextMemory = FeedContextMemory.load(language: language.code, defaults: defaults) }
+        if connectivity == nil { FeedConnectivityMonitor.shared.start() }
+    }
+
+    /// The context bucket of this moment (the place and motion labels only with permission:
+    /// `contextSignals`, set by the app).
+    func contextKey(now: Date) -> FeedContextKey {
+        FeedContextKey(date: now, calendar: store.calendar, place: contextSignals.place, motion: contextSignals.motion)
+    }
+
+    /// The tilt for this moment (`FeedContextTilt.make`).
+    fileprivate func currentContextTilt(now: Date) -> FeedContextTilt {
+        guard contextEnabled else { return .neutral }   // the learner's switch
+        let minutes = sittingStartedAt.map { max(0, now.timeIntervalSince($0)) / 60 } ?? 0
+        return FeedContextTilt.make(memory: contextMemory, key: contextKey(now: now),
+                                    connectivity: connectivity ?? FeedConnectivityMonitor.shared.connectivity,
+                                    sessionMinutes: minutes)
+    }
+
+    /// The learner's "Fit the feed to the moment" switch (`FeedContextPreference`).
+    var contextEnabled: Bool { FeedContextPreference.isEnabled(defaults: store.feedCache.defaults ?? .standard) }
+
+    fileprivate func contextContentLeft(_ item: FeedItem, signal: FeedSignal?, watchedSeconds: Double?, now: Date) {
+        guard contextEnabled else { return }
+        let completed: Bool
+        if item.kind.isVideo {
+            completed = (watchedSeconds.map { item.watchedFraction(seconds: $0) } ?? 0) >= Tuning.firstSessionCompletedFraction
+        } else {
+            completed = signal != .skippedFast
+        }
+        contextMemory.contentCard(kind: item.kind, completed: completed, in: contextKey(now: now))
+        saveContextMemory()
+    }
+
+    fileprivate func contextLearningLeft(_ item: FeedItem, now: Date) {
+        guard contextEnabled, FeedFlow.isLearning(item), isAnswerable(item) else { return }
+        contextMemory.learningCard(answered: hasAnswer(item), in: contextKey(now: now))
+        saveContextMemory()
+    }
+
+    private func saveContextMemory() {
+        if let defaults = store.feedCache.defaults { contextMemory.save(language: language.code, defaults: defaults) }
+    }
+
+    /// "Reset what it learned" also forgets the context habits.
+    func resetContextMemory() {
+        contextMemory = FeedContextMemory()
+        if let defaults = store.feedCache.defaults { FeedContextMemory.reset(language: language.code, defaults: defaults) }
+    }
+}
+
+// MARK: - FE-23 Progressive profiling: the ask card's place (the rest is FeedProfiling.swift)
+
+extension FeedModel {
+    /// The store, for the profile and the asks (FeedProfiling.swift).
+    var profilingStore: AppStore { store }
+
+    /// Put an ask card right after the card on screen: the learner meets it when the card they
+    /// are on ends, so it is never over a playing video and never before playback. Inside the
+    /// locked cards, so a recompose keeps it. False when the feed is not ready or already holds it.
+    func placeProfilingCard(_ card: FeedItem, after left: FeedItem) -> Bool {
+        guard hasLoaded, !items.contains(where: { $0.id == card.id }) else { return false }
+        let anchor = max(currentIndex, items.firstIndex(where: { $0.id == left.id }) ?? currentIndex)
+        let index = min(items.count, anchor + 2)
+        items.insert(card, at: index)
+        return true
+    }
+}
+
+/// FE-15: whether the starter request has answered (read by the race on the main actor).
+@MainActor
+final class FirstSessionRace {
+    var finished = false
 }

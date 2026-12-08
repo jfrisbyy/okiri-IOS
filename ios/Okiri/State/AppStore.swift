@@ -271,6 +271,18 @@ final class AppStore {
     /// FE-22 block below). The store itself is observable; this handle is not.
     @ObservationIgnored fileprivate var followStoreHandle: FollowStore? = nil
 
+    // MARK: - FE-17 Learner profile stored state (edit only inside this block)
+    /// Every language's learner profile and Kiri's memory, built on first use (`learnerProfiles`,
+    /// Services/LearnerProfileStore.swift). The store itself is observable; this handle is not.
+    @ObservationIgnored var learnerProfileStoreHandle: LearnerProfileStore? = nil
+    /// The defaults domain the profile lives in (nil for an in-memory store).
+    var learnerProfileDefaults: UserDefaults? { persistence }
+
+    // MARK: - FE-14 News preferences stored state (edit only inside this block)
+    /// Every language's news preferences (mix, country, what the learner's signals taught), built on
+    /// first use (`newsPreferences`, FE-14 block below).
+    @ObservationIgnored fileprivate var newsPreferenceStoreHandle: NewsPreferenceStore? = nil
+
     // MARK: - FE-18 Vocabulary in level-up stored state (edit only inside this block)
     /// Per language, the highest displayed level the vocabulary part has let through (nil = not
     /// read yet). Bands below it always hold, so a word that regresses never lowers the level.
@@ -282,6 +294,25 @@ final class AppStore {
     /// Every language's speaking-evidence ledger (`SpeakEvidenceLedger`), loaded on first
     /// use (nil = not read yet). Device-only, written through on each booking.
     @ObservationIgnored fileprivate var speakEvidenceLedgersStore: LanguageKeyed<SpeakEvidenceLedger>? = nil
+
+    // MARK: - Monetization stored state (MZ-7; edit only inside this block)
+    /// The entitlement store (the server's last `entitlements` row, persisted), built on first use
+    /// (`entitlements`, Services/EntitlementClient.swift). The store itself is observable; this handle is not.
+    @ObservationIgnored var entitlementStoreHandle: EntitlementStore? = nil
+    /// The defaults domain the entitlement row lives in (nil for an in-memory store).
+    var entitlementDefaults: UserDefaults? { persistence }
+
+    // MARK: - Multi-language stored state (task #36; edit only inside this block)
+    /// The learner's target languages and the active one. The live properties above hold
+    /// the ACTIVE language's record (under the keys every earlier build used); the other
+    /// languages' records wait in `parkedLanguageRecords` (multi-language block below).
+    var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode)
+    /// Every non-active language's record, keyed by code.
+    @ObservationIgnored fileprivate var parkedLanguageRecords = LanguageKeyed<LanguageRecord>()
+    /// The parked records or the language list changed since the last write.
+    @ObservationIgnored fileprivate var learnerLanguagesDirty = false
+    /// The languages this store may run on: the shipped configs (tests add "xx").
+    let languageRegistry: [TargetLanguageConfig]
 
     // MARK: - Pass 2 rules stored state (languages, guest, level-up)
     /// The learner's own language and the one they learn; nil until onboarding asks.
@@ -381,8 +412,10 @@ final class AppStore {
     /// a relaunch drops under a minute per modality, an undercount, never an overcount.
     @ObservationIgnored var activityCreditCarrySeconds: [String: TimeInterval] = [:]
 
-    init(persistence: UserDefaults? = .standard) {
+    init(persistence: UserDefaults? = .standard,
+         languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped) {
         self.persistence = persistence
+        self.languageRegistry = languageRegistry   // task #36
         load()
     }
 
@@ -2038,6 +2071,8 @@ final class AppStore {
             }
         }
 
+        // Task #36: which language the live keys hold, before anything reads the active language.
+        loadLearnerLanguages(from: defaults, decoder: decoder)
         switch decodeArray(GapItem.self, key: gapsKey, defaults: defaults, decoder: decoder) {
         case .absent: gaps = []
         case .decoded(let items):
@@ -2236,7 +2271,11 @@ final class AppStore {
             journeyStartedAt: journeyStartedAt,
             savedScenarios: savedScenariosData,
             latchedLevel: latchedLevel.rawValue,
-            vocabulary: vocabularyForAccount
+            vocabulary: vocabularyForAccount,
+            learnerProfile: learnerProfiles.forAccount,   // FE-17: profile, asks and Kiri's memory
+            activeLanguage: learnerLanguages.active,            // task #36
+            learnerLanguages: learnerLanguages.codes,
+            languages: languagesForAccount
         )
     }
 
@@ -2245,7 +2284,8 @@ final class AppStore {
     /// real content file (`seededContentFile`); the inline fallback must never
     /// overwrite what the learner was seeded with.
     private func refreshedSeededGaps(_ items: [GapItem], now: Date = Date()) -> [GapItem] {
-        guard let file = seededContentFile else { return items }
+        // Task #36: the bundled content is one language's; another language's cards are never refreshed from it.
+        guard activeLanguageHasAuthoredContent, let file = seededContentFile else { return items }
         return FoundationContentLoader.refreshSeeded(items, content: FoundationContentLoader.gaps(from: file, now: now),
                                                      now: now)
     }
@@ -2285,6 +2325,7 @@ final class AppStore {
         // older build, or by a device that had not saved since its content update,
         // otherwise put the pre-correction headword, example and blank back on
         // this device until the next cold launch (engine-10-6).
+        prepareAccountLanguages(for: snapshot)   // task #36: the row's top-level record is its active language's
         gaps = FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(snapshot.gaps))
         concepts = snapshot.concepts
         errors = snapshot.errors
@@ -2322,6 +2363,8 @@ final class AppStore {
         if let scenarios = snapshot.savedScenarios { savedScenariosData = scenarios }
         // Wave 2: the account's vocabulary merges in per lemma (absent on old rows → keep).
         if let vocabulary = snapshot.vocabulary { mergeAccountVocabulary(vocabulary) }
+        if let book = snapshot.learnerProfile { learnerProfiles.mergeAccount(book) }   // FE-17
+        finishAccountLanguages(from: snapshot)   // task #36: the other languages' records and the list
         // A row written before a taxonomy change carries the old levels: the
         // taxonomy wins for every id it defines, the learner's evidence is the row's.
         syncConceptsWithTaxonomy()
@@ -2385,6 +2428,9 @@ final class AppStore {
         resetVocabularyModels()   // FE-6: a learner's words go with their record
         resetSpeakEvidenceLedgers()   // wave 2 speaking: the speaking ledger goes with the record
         resetFollows()   // FE-22: the follow list goes with the record (the account keeps its copy)
+        resetNewsPreferences()   // FE-14: the news mix and what it learned go with the record
+        resetLearnerProfiles()   // FE-17: the profile and Kiri's memory go with the record (the account keeps its copy)
+        resetLearnerLanguages()   // task #36: the other languages' records go with the record
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]
@@ -2672,6 +2718,7 @@ final class AppStore {
         // Every persisted change passes through here, so this is the one place that
         // can retire a render-time memo (`nextSmartTargetConcept`, firstrun-9-3).
         mutationGeneration &+= 1
+        stampGapLanguages()   // task #36: every card carries its language
         if pushToCloud {
             localUpdatedAt = Date()
             pendingCloudPush = true
@@ -2789,6 +2836,7 @@ final class AppStore {
             defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
         }
         if let data = try? encoder.encode(savedFeedItems) { defaults.set(data, forKey: savedFeedItemsKey) }
+        writeLearnerLanguages(to: defaults, encoder: encoder)   // task #36
         if let languagePair, let data = try? encoder.encode(languagePair) {
             defaults.set(data, forKey: languagePairKey)
         } else {
@@ -3179,6 +3227,8 @@ extension AppStore {
     /// placement captured as missed items (`excludedHeadwords`).
     func foundationSlice(conceptIds: [String], excludedHeadwords: Set<String> = [],
                          existingIds: Set<String> = [], now: Date = Date()) -> [GapItem] {
+        // Task #36: the bundled curriculum is one language's; it never seeds another's record.
+        guard activeLanguageHasAuthoredContent else { return [] }
         let slice = FoundationSeeder.slice(from: foundationContent(now), conceptIds: conceptIds,
                                            excludedHeadwords: excludedHeadwords, existingIds: existingIds)
         return FoundationSeeder.staggered(slice, batch: Tuning.foundationSeedBatch, now: now, calendar: calendar)
@@ -4051,6 +4101,7 @@ extension AppStore {
     func chooseLanguages(native: AppLanguage, target: AppLanguage) -> Bool {
         guard let pair = LanguagePair.resolve(native: native, target: target) else { return false }
         languagePair = pair
+        adoptChosenTargetLanguage(pair.target.code)   // task #36: the learner's language list follows
         switchFeedTasteToCurrentLanguage()   // FE-21: each target language keeps its own taste
         // A device choice, not learner progress: it never bumps the sync clock.
         save(pushToCloud: false)
@@ -4221,7 +4272,7 @@ extension AppStore {
     /// The target language the app runs on: the chosen pair's, or the default's
     /// before any choice. Every feed surface builds from this config.
     var currentTargetLanguage: TargetLanguageConfig {
-        TargetLanguageConfig.config(for: currentLanguagePair.target) ?? .default
+        languageConfig(code: learnerLanguages.active) ?? .default   // task #36: the active language
     }
 
     /// Every language's feed taste, the current one included (what is persisted).
@@ -4545,6 +4596,24 @@ extension AppStore {
     }
 }
 
+// MARK: - FE-14 News preferences (edit only inside this block)
+
+extension AppStore {
+    /// Every language's news preferences, persisted in the store's defaults domain (in memory for
+    /// an in-memory store). Device-only.
+    var newsPreferences: NewsPreferenceStore {
+        if let handle = newsPreferenceStoreHandle { return handle }
+        let made = NewsPreferenceStore(defaults: persistence)
+        newsPreferenceStoreHandle = made
+        return made
+    }
+
+    fileprivate func resetNewsPreferences() {
+        newsPreferenceStoreHandle?.reset()
+        if newsPreferenceStoreHandle == nil { persistence?.removeObject(forKey: NewsPreferenceStore.defaultsKey) }
+    }
+}
+
 // MARK: - FE-18 Vocabulary in level-up (edit only inside this block)
 
 extension AppStore {
@@ -4617,5 +4686,296 @@ extension AppStore {
     fileprivate func resetVocabularyLevelHolds() {
         vocabularyLevelHoldsStore = LanguageKeyed()
         persistence?.removeObject(forKey: Self.vocabularyLevelHoldsKey)
+    }
+}
+
+// MARK: - Multiple target languages per learner (task #36; edit only inside this block)
+
+extension AppStore {
+    /// Defaults key of the learner's language list (`LearnerLanguages`).
+    static let learnerLanguagesKey = "ff.learnerLanguages.v1"
+    /// Defaults key of the other languages' parked records (`LanguageKeyed<LanguageRecord>`).
+    static let languageRecordsKey = "ff.languageRecords.v1"
+
+    // MARK: Reading
+
+    /// The code of the language the app runs on.
+    var activeLanguageCode: String { learnerLanguages.active }
+
+    /// The config of a language this store may run on, nil when it has none.
+    func languageConfig(code: String) -> TargetLanguageConfig? {
+        let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
+        return languageRegistry.first { $0.code == wanted }
+    }
+
+    /// True when the learner learns `code` (active or parked).
+    func isLearning(_ code: String) -> Bool { learnerLanguages.contains(code) }
+
+    /// What "Learn a new language" may offer: the ready languages not learned yet.
+    var addableTargetLanguages: [TargetLanguageConfig] {
+        LanguageOffer.addable(registry: languageRegistry, learned: learnerLanguages,
+                              nativeCode: currentLanguagePair.native.code)
+    }
+
+    /// One parked language's record (nil for the active language or one not learned).
+    func parkedLanguageRecord(_ code: String) -> LanguageRecord? { parkedLanguageRecords[code] }
+
+    /// The drop-down the top-right avatar opens.
+    var languageSwitcherMenu: LanguageSwitcherMenu {
+        var levels: [String: String] = [:]
+        for code in learnerLanguages.parkedCodes {
+            if let level = parkedLanguageRecords[code]?.displayLevel { levels[code] = level }
+        }
+        levels[learnerLanguages.active] = certifiedLevel.rawValue
+        return LanguageSwitcherMenu.make(languages: learnerLanguages, levels: levels,
+                                         label: { [languageRegistry] code in
+                                             languageRegistry.first { $0.code == code }?.displayName
+                                         })
+    }
+
+    /// True when the active language is the one the bundled curriculum is written in.
+    var activeLanguageHasAuthoredContent: Bool {
+        learnerLanguages.active == LanguageOffer.authoredContentLanguageCode
+    }
+
+    // MARK: Switching
+
+    /// Switch the whole app to `code`: the active language's record is parked and `code`'s
+    /// comes back (a fresh one the first time: "Learn a new language"). The feed, Learn,
+    /// Library, level, mastery, vocabulary, taste and follows all follow, because each reads
+    /// the active record or keys by the active language. The streak, XP, preferences, the
+    /// native language and the subscription are the learner's and stay. Refused (false)
+    /// for a language that is not offered, during a lesson, or while the record on this
+    /// device could not be read. True when `code` is (now) the active language.
+    @discardableResult
+    func switchTargetLanguage(to code: String, now: Date = Date()) -> Bool {
+        let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
+        if wanted == learnerLanguages.active { return true }
+        guard loadError == nil, !isLessonInProgress,
+              LanguageOffer.isOffered(wanted, registry: languageRegistry) else { return false }
+        swapActiveLanguage(to: wanted, now: now)
+        // Account state: the language list and the parked record travel with the row.
+        save()
+        flush()
+        return true
+    }
+
+    /// Onboarding chose `code` as the language to learn. A first pick before anything was
+    /// learned relabels the empty record; otherwise it is a switch.
+    fileprivate func adoptChosenTargetLanguage(_ code: String) {
+        guard code != learnerLanguages.active else { return }
+        if isLearning(code) || !makeLanguageRecord(now: Date()).holdsNoLearnerActivity {
+            _ = switchTargetLanguage(to: code)
+        } else {
+            learnerLanguages.relabelActive(as: code)
+            learnerLanguagesDirty = true
+        }
+    }
+
+    /// Park the active record and install `code`'s (or a fresh one). No save.
+    fileprivate func swapActiveLanguage(to code: String, now: Date) {
+        var parked = parkedLanguageRecords
+        parked[learnerLanguages.active] = makeLanguageRecord(now: now)
+        let incoming = parked[code] ?? LanguageRecord()
+        parked[code] = nil
+        parkedLanguageRecords = parked
+        learnerLanguages.activate(code)
+        learnerLanguagesDirty = true
+        installLanguageRecord(incoming, now: now)
+        syncLanguagePairTarget()
+        switchFeedTasteToCurrentLanguage()   // FE-21: the taste follows the active language
+        foundationLemmaBandsCache = nil      // FE-6: the bands are the language's
+    }
+
+    /// The active language's record as it stands (what a switch parks).
+    fileprivate func makeLanguageRecord(now: Date) -> LanguageRecord {
+        var record = LanguageRecord()
+        record.gaps = gaps
+        record.concepts = concepts
+        record.errors = errors
+        record.abilityTheta = abilityTheta
+        record.latchedLevel = latchedLevel.rawValue
+        record.hasCompletedAssessment = hasCompletedAssessment
+        record.assessedLevel = assessedLevel.rawValue
+        record.sessionIndex = sessionIndex
+        record.activityProgress = activityProgress
+        record.lifetimeMinutes = lifetimeMinutes
+        record.lessonMinutes = lessonMinutes
+        record.totalLessonMinutes = totalLessonMinutes
+        record.lessonsCompletedByDay = lessonsCompletedByDay
+        record.gapsSinceLastLesson = gapsSinceLastLesson
+        record.lessonsSinceCapstone = lessonsSinceCapstone
+        record.personalBests = personalBests
+        record.checkInHistory = checkInHistory
+        record.unlockedModalities = Array(unlockedModalities).sorted()
+        record.metricsLog = metricsLog
+        record.journeyStartedAt = journeyStartedAt
+        record.fullLessonPasses = fullLessonPasses
+        record.savedFeedItems = savedFeedItems
+        record.savedScenarios = savedScenariosData
+        record.displayLevel = certifiedLevel.rawValue
+        record.parkedAt = now
+        return record
+    }
+
+    /// Make `record` the live state. The caller has already made its language active.
+    fileprivate func installLanguageRecord(_ record: LanguageRecord, now: Date) {
+        // The same content refresh as `load()` (only for the authored-content language).
+        gaps = activeLanguageHasAuthoredContent
+            ? FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(record.gaps, now: now))
+            : record.gaps
+        concepts = record.concepts ?? ConceptTaxonomy.seed()
+        syncConceptsWithTaxonomy()
+        errors = record.errors
+        abilityTheta = record.abilityTheta
+        latchedLevel = ConceptSelector.level(forTheta: record.abilityTheta,
+                                             previous: record.latchedLevel.flatMap { CEFRLevel(rawValue: $0) })
+        hasCompletedAssessment = record.hasCompletedAssessment
+        assessedLevel = CEFRLevel(rawValue: record.assessedLevel) ?? .A1
+        sessionIndex = record.sessionIndex
+        activityProgress = record.activityProgress
+        lifetimeMinutes = record.lifetimeMinutes
+        lessonMinutes = record.lessonMinutes
+        totalLessonMinutes = record.totalLessonMinutes
+        lessonsCompletedByDay = record.lessonsCompletedByDay
+        gapsSinceLastLesson = record.gapsSinceLastLesson
+        lessonsSinceCapstone = record.lessonsSinceCapstone
+        personalBests = record.personalBests
+        checkInHistory = Array(record.checkInHistory.suffix(Tuning.governorWindow))
+        unlockedModalities = Set(record.unlockedModalities)
+        metricsLog = record.metricsLog ?? MetricsLog()
+        journeyStartedAt = record.journeyStartedAt
+        fullLessonPasses = record.fullLessonPasses
+        savedFeedItems = record.savedFeedItems
+        savedScenariosData = record.savedScenarios
+        // Device-local and transient state belongs to the language that was active.
+        dailyPlanOfRecord = nil
+        dailyPlanDayKey = nil
+        pendingLevelUp = nil
+        selectionLog = SelectionLog()
+        activityCreditCarrySeconds = [:]
+        translationAttempts = [:]
+        reconcileLifetimeMinutes()
+        pruneHistory(now: now)
+        refreshUnlocks(now: now)
+    }
+
+    /// Keep the pair's target in step with the active language when the picker has a case
+    /// for it (the native side is shared by every language).
+    fileprivate func syncLanguagePairTarget() {
+        guard let target = AppLanguage.allCases.first(where: { $0.code == learnerLanguages.active }) else { return }
+        let native = languagePair?.native ?? LanguagePair.default.native
+        if languagePair?.target != target { languagePair = LanguagePair(native: native, target: target) }
+    }
+
+    /// Stamp every card on the live record that has no language with the active one
+    /// (`save()` calls this, so every card the store creates in another language carries it).
+    /// A card without a language is the authored-content language's — every card saved
+    /// before languages were recorded is — so that language's cards are left as they are:
+    /// a save never rewrites a card the learner did not touch.
+    fileprivate func stampGapLanguages() {
+        guard !activeLanguageHasAuthoredContent, gaps.contains(where: { $0.language == nil }) else { return }
+        let code = learnerLanguages.active
+        for index in gaps.indices where gaps[index].language == nil {
+            gaps[index].language = code
+        }
+    }
+
+    // MARK: Account sync
+
+    /// The other languages' records for the account row; nil while there are none, so a
+    /// single-language row looks as it did before.
+    var languagesForAccount: LanguageKeyed<LanguageRecord>? {
+        guard !parkedLanguageRecords.languageCodes.isEmpty else { return nil }
+        var out = LanguageKeyed<LanguageRecord>()
+        for code in parkedLanguageRecords.languageCodes {
+            guard var record = parkedLanguageRecords[code] else { continue }
+            record.metricsLog = nil   // device diagnostics, never account state (as for the active record)
+            out[code] = record
+        }
+        return out
+    }
+
+    /// Before an account row is applied: its top-level record is ITS active language's.
+    /// When this device runs another language, that record is parked first (so it is never
+    /// overwritten) and the row's language becomes active, with whatever this device holds
+    /// for it as the base the row's fields land on.
+    fileprivate func prepareAccountLanguages(for snapshot: ProgressSnapshot) {
+        let incoming = (snapshot.activeLanguage ?? LanguageOffer.authoredContentLanguageCode)
+            .trimmingCharacters(in: .whitespaces).lowercased()
+        guard !incoming.isEmpty, incoming != learnerLanguages.active else { return }
+        swapActiveLanguage(to: incoming, now: Date())
+    }
+
+    /// After an account row is applied: its other languages' records replace this device's
+    /// per language (the row is the newer record, as for the top-level one); a language
+    /// only this device holds is kept. Rows from earlier builds carry none: the device keeps
+    /// its own. The list is the union, in the row's order first.
+    fileprivate func finishAccountLanguages(from snapshot: ProgressSnapshot) {
+        var parked = parkedLanguageRecords
+        if let account = snapshot.languages {
+            for code in account.languageCodes where code != learnerLanguages.active {
+                guard var record = account[code] else { continue }
+                if record.metricsLog == nil { record.metricsLog = parked[code]?.metricsLog }   // device-only
+                parked[code] = record
+            }
+        }
+        parked[learnerLanguages.active] = nil
+        parkedLanguageRecords = parked
+        let ordered = (snapshot.learnerLanguages ?? []) + learnerLanguages.codes + parked.languageCodes
+        learnerLanguages = LearnerLanguages(active: learnerLanguages.active, others: ordered)
+        learnerLanguagesDirty = true
+        syncLanguagePairTarget()
+        switchFeedTasteToCurrentLanguage()
+        foundationLemmaBandsCache = nil
+    }
+
+    // MARK: Persistence
+
+    /// Read the language list and the parked records. A save from before several languages
+    /// existed has neither: its live record is the first language's (the chosen pair's
+    /// target, or the language every earlier save was made in), and nothing moves.
+    fileprivate func loadLearnerLanguages(from defaults: UserDefaults, decoder: JSONDecoder) {
+        if let data = defaults.data(forKey: Self.learnerLanguagesKey),
+           let stored = try? decoder.decode(LearnerLanguages.self, from: data) {
+            learnerLanguages = stored
+        } else {
+            let pair = defaults.data(forKey: languagePairKey).flatMap { try? decoder.decode(LanguagePair.self, from: $0) }
+            learnerLanguages = .migrating(legacyActive: pair?.target.code ?? TargetLanguageConfig.legacySaveLanguageCode)
+        }
+        if let data = defaults.data(forKey: Self.languageRecordsKey) {
+            if let keyed = try? decoder.decode(LanguageKeyed<LanguageRecord>.self, from: data) {
+                parkedLanguageRecords = keyed
+            } else {
+                // Never lose a language: the unreadable blob is kept beside its key.
+                preserveCorrupt(data, key: Self.languageRecordsKey, in: defaults)
+            }
+        }
+        // A parked record under the active code (left by a write interrupted between two
+        // keys) is older than the live keys, which hold that language: the live record wins.
+        if parkedLanguageRecords[learnerLanguages.active] != nil {
+            parkedLanguageRecords[learnerLanguages.active] = nil
+        }
+        learnerLanguages = learnerLanguages.union(parkedLanguageRecords.languageCodes)
+    }
+
+    /// Write the list and the parked records when they changed (the coalesced write calls this).
+    fileprivate func writeLearnerLanguages(to defaults: UserDefaults, encoder: JSONEncoder) {
+        guard learnerLanguagesDirty else { return }
+        learnerLanguagesDirty = false
+        if let data = try? encoder.encode(learnerLanguages) { defaults.set(data, forKey: Self.learnerLanguagesKey) }
+        if parkedLanguageRecords.languageCodes.isEmpty {
+            defaults.removeObject(forKey: Self.languageRecordsKey)
+        } else if let data = try? encoder.encode(parkedLanguageRecords) {
+            defaults.set(data, forKey: Self.languageRecordsKey)
+        }
+    }
+
+    /// A reset, sign-out or another learner taking over: the other languages' records go
+    /// with the record; the active language stays (like the language pair, a device choice).
+    fileprivate func resetLearnerLanguages() {
+        parkedLanguageRecords = LanguageKeyed()
+        learnerLanguages = LearnerLanguages(active: learnerLanguages.active)
+        learnerLanguagesDirty = true
     }
 }

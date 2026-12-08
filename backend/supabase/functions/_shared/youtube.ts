@@ -128,6 +128,8 @@ export function admit(item: YTVideoItem, ctx: AdmitContext): Admission {
   const privacy = item.status?.privacyStatus ?? null;
   if (privacy !== null && privacy !== "public") return { ok: false, id, reason: "not_public" };
   if (isAgeRestricted(item)) return { ok: false, id, reason: "age_restricted" };
+  // AS-7 Y9 (YouTube Developer Policies III.E.4.j): made-for-kids videos never enter the pool, at ingest or in live search.
+  if (item.status?.madeForKids === true) return { ok: false, id, reason: "made_for_kids" };
   const live = item.snippet.liveBroadcastContent;
   const duration = isoDurationSeconds(item.contentDetails?.duration);
   if (duration <= 0 || (live !== undefined && live !== "none")) return { ok: false, id, reason: "live_or_no_duration" };
@@ -198,6 +200,7 @@ export function stillAllowed(item: YTVideoItem | undefined): { ok: true } | { ok
   const privacy = item.status?.privacyStatus;
   if (privacy !== undefined && privacy !== "public") return { ok: false, reason: "not_public" };
   if (isAgeRestricted(item)) return { ok: false, reason: "age_restricted" };
+  if (item.status?.madeForKids === true) return { ok: false, reason: "made_for_kids" }; // AS-7 Y9: dropped at the refresh
   return { ok: true };
 }
 

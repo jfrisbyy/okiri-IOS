@@ -24,8 +24,8 @@
 // `exclude` lists. News items are the SHARED level version of a story (one per
 // original per language and level, for every tier); stories in the news quota with
 // no version yet are queued for the `level_versions` job. The request's news
-// countries, outlets and top domains are counted anonymously (`news_demand`) for
-// the search planner. v1 requests (no "v") are unchanged until FE-20.
+// countries, outlets and top domains are counted without a user id (`news_demand`) for
+// the search planner: for signed-in callers only, once per learner per day (H5). v1 requests (no "v") are unchanged until FE-20.
 //
 // FE-22: a signed-in caller's stored follows (`user_follows`, the `follows` function)
 // are merged into the request's; the `follows` source is round-robin across them, and
@@ -42,6 +42,9 @@ import { TOPIC_TREE } from "../_shared/topics.ts";
 import type { Config } from "../_shared/config.ts";
 import { fromDbRows, orderFollowRows, withStoredFollows } from "../_shared/follows.ts";
 import type { FollowRow } from "../_shared/follows.ts";
+import { mayRecordNewsDemand } from "../_shared/news_guard.ts";
+import { officialParams, withOfficialItems } from "../_shared/official_accounts.ts";
+import type { OfficialCandidateRow } from "../_shared/official_accounts.ts";
 
 /** The v2 path (FE-7). */
 async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config): Promise<Response> {
@@ -66,17 +69,21 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   }
   if (news.error) console.error(`news_candidates_v2 failed: ${news.error.message}`); // the page is served without news
 
-  const { response, missingVersions } = buildResponse(
+  const built = buildResponse(
     TOPIC_TREE, request, plan, orderFollowRows((pool.data ?? []) as PoolCandidateRow[]), news.error ? [] : (news.data ?? []) as NewsCandidateRow[],
     lang.lexiconVersion, cfg.feedV2, cfg.stats,
   );
+  const missingVersions = built.missingVersions;
+  // Task #35: the official Okiri accounts' items on their own small cap (a failure serves the page without them).
+  const response = withOfficialItems(TOPIC_TREE, built.response, await officialRows(db, request, userId), request);
   const sideEffects: PromiseLike<unknown>[] = [];
   if (missingVersions.length > 0) {
     sideEffects.push(db.rpc("queue_level_versions", {
       p_language: request.language, p_level: request.level, p_original_ids: missingVersions.slice(0, cfg.levelVersions.maxQueuePerRequest),
     }));
   }
-  if (request.kinds.includes("news")) {
+  // H5 (security audit): demand is counted for signed-in learners only, once per learner per day.
+  if (request.kinds.includes("news") && await mayRecordNewsDemand(userId, new Date().toISOString().slice(0, 10), countDaily(db))) {
     sideEffects.push(db.rpc("record_news_demand", {
       p_language: request.language, p_country: request.news.countryCode,
       p_outlets: [...new Set([...request.news.outlets, ...request.follows.outlets])], p_topics: demandTopics(TOPIC_TREE, request),
@@ -86,6 +93,32 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
     if (r.status === "rejected") console.error(`feed v2 side effect failed: ${String(r.reason)}`);
   }
   return json(response, 200, { "cache-control": "private, no-store" });
+}
+
+/** Task #35: the official accounts' candidate rows for this request (none on a read failure or no room). */
+async function officialRows(db: Db, request: Parameters<typeof officialParams>[0], userId: string | null): Promise<OfficialCandidateRow[]> {
+  const p = officialParams(request, userId);
+  if (!p) return [];
+  try {
+    const { data, error } = await db.rpc("official_candidates", { p });
+    if (error) {
+      console.error(`official_candidates failed: ${error.message}`);
+      return [];
+    }
+    return (data ?? []) as OfficialCandidateRow[];
+  } catch (e) {
+    console.error(`official_candidates failed: ${String(e)}`);
+    return [];
+  }
+}
+
+/** One unit of a global daily counter (`consume_daily_counter`); throws when the counter fails. */
+function countDaily(db: Db) {
+  return async (kind: string, day: string, cap: number): Promise<boolean> => {
+    const { data, error } = await db.rpc("consume_daily_counter", { p_kind: kind, p_day: day, p_cap: cap });
+    if (error) throw new Error(error.message);
+    return data === true;
+  };
 }
 
 /** FE-22: the learner's active follows for one target language (none on a read failure). */

@@ -91,3 +91,27 @@ verify_jwt = false
 # and keep their follows on the device).
 [functions.follows]
 verify_jwt = false
+
+# App Store blockers (wave 4, docs/app-store-submission-kit.md): each authorises in code.
+#   • delete-account: a signed-in learner's own JWT (callerUserId), or the scheduler's x-okiri-cron-secret for the
+#     daily retry; it must keep working for a session whose user is being deleted, so the gateway check stays off.
+#   • delete-install-data: anonymous by design (a guest's "Delete my data"; the random install id is the proof),
+#     rate-limited per IP in code.
+#   • consent and ai-report: a signed-in learner's JWT in code (callerUserId refuses the anon key).
+[functions.delete-account]
+verify_jwt = false
+
+[functions.delete-install-data]
+verify_jwt = false
+
+[functions.consent]
+verify_jwt = false
+
+[functions.ai-report]
+verify_jwt = false
+
+# Monetization (wave 4, MZ-4; docs/monetization-spec.md §7.4): entitlements reads a signed-in learner's own
+# entitlement and, during the beta, adds the all-open beta grant. It authorises in code (callerUserId refuses the
+# anon key and anonymous users), like follows and consent.
+[functions.entitlements]
+verify_jwt = false

@@ -48,6 +48,9 @@ struct LanguagePickView: View {
                     .padding(.top, Space.lg)
                 optionList
                 footer
+                // AS-3 (YouTube III.A.1/2): choosing a language is the "continue" this line names.
+                LegalAgreementFooter()
+                    .padding(.bottom, Space.md)
             }
             .padding(.horizontal, Layout.gutter)
         }
@@ -220,6 +223,7 @@ struct LanguagePickView: View {
             step = .target
         case .target:
             if store.chooseLanguages(native: native, target: option.language) {
+                PrivacyStore.shared.acceptLegal()   // AS-3: the agreement footer's "continue"
                 Haptics.success()
             }
         }

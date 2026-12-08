@@ -3,8 +3,8 @@
 // POST /functions/v1/lessons   (contract: _shared/lesson_contract.ts, v1)
 //   { "v": 1, "op": "get", "requestId", "entitlement"?, "need": {...}, "learner": {...} }
 //     → 200 { v, requestId, item, reused, fit }
-//   { "v": 1, "op": "outcome", "itemId", "outcome": {...} }
-//     → 200 { v, itemId, status }
+//   { "v": 1, "op": "outcome", "itemId", "outcome": {...} }          (signed-in only; counted once per learner)
+//     → 200 { v, itemId, status }   · 401 { error: "sign_in_required" } · 404 not_found · 503 unavailable
 //   { "v": 1, "op": "track", "language", "band", "after"?, "limit"? }          (FE-13)
 //     → 200 { v, language, band, packs: [{ packId, kind, band, ordinal, lemmaIds }], next }
 //   headers: Authorization: Bearer <user session>   (optional: guests need none)
@@ -20,6 +20,9 @@
 // saved for the next learner with the same need. Guests and free learners get shared items only
 // (the best library fit, or a generic variant made for everyone); a paid learner (verified on the
 // server, never from the claim) may get personal items within a daily cap.
+// Security (audit H3/H4, 8 December 2026): a guest only reuses saved items (no generation, no source fetch:
+// `no_shared_item` until a signed-in learner or `lesson_starter` has made one); every signed-in learner's
+// generation counts against a daily cap; an outcome needs a signed-in learner and counts once per item.
 // Errors: 400 bad request · 404 { error: "no_shared_item" | "not_found" } · 422 source_unavailable ·
 //         429 { error: "user_cap" | "global_cap" } · 503 budget · 502 generation_failed.
 //
@@ -29,9 +32,10 @@ import { adminClient, callerUserId, json, preflight } from "../_shared/runtime.t
 import { CONFIG } from "../_shared/config.ts";
 import { isNativeLanguage, isTargetLanguage } from "../_shared/languages.ts";
 import { parseRequest } from "../_shared/lesson_contract.ts";
-import { getItem, recordItemOutcome } from "../_shared/lesson_library.ts";
+import { getItem, recordUserOutcome } from "../_shared/lesson_library.ts";
 import type { GetOutcome } from "../_shared/lesson_library.ts";
 import { libraryDeps } from "../_shared/lesson_runtime.ts";
+import { SupabaseOutcomeVotes } from "../_shared/lesson_store.ts";
 import { SupabaseEntitlements } from "../_shared/originals_store.ts";
 import { effectiveTier } from "../_shared/entitlements.ts";
 import { trackPage } from "../_shared/core_packs.ts";
@@ -80,8 +84,16 @@ Deno.serve(async (req) => {
     return json({ v: CONFIG.lessonLibrary.contractVersion, language: r.language, band: r.band, packs: page.packs, next: page.next });
   }
   if (r.op === "outcome") {
-    const status = await recordItemOutcome(deps, r.itemId, r.outcome);
-    return status === null ? json({ error: "not_found" }, 404) : json({ v: CONFIG.lessonLibrary.contractVersion, itemId: r.itemId, status });
+    // H4: only a signed-in learner's outcome counts, once per item (the app's report() tolerates a refusal).
+    let result;
+    try {
+      result = await recordUserOutcome(deps, new SupabaseOutcomeVotes(db), await callerUserId(req, db), r.itemId, r.outcome);
+    } catch (e) {
+      console.error(`lesson outcome failed: ${e instanceof Error ? e.message : String(e)}`);
+      return json({ error: "unavailable" }, 503);
+    }
+    if (!result.ok) return json({ error: result.error }, result.error === "sign_in_required" ? 401 : 404);
+    return json({ v: CONFIG.lessonLibrary.contractVersion, itemId: r.itemId, status: result.status });
   }
   const userId = await callerUserId(req, db);
   const tier = effectiveTier(r.entitlement, await new SupabaseEntitlements(db).tierOf(userId));

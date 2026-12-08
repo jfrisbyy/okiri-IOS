@@ -71,6 +71,11 @@ struct ProfileView: View {
     @State private var showForceSignOutConfirm = false
     @State private var showResetConfirm = false
     @State private var showFeedSettings = false
+    /// AS-2/AS-3: Privacy and legal; AS-1b: delete account (or a guest's data).
+    @State private var showPrivacyLegal = false
+    @State private var showDeleteAccount = false
+    /// RL-1: Settings → Notifications.
+    @State private var showNotifications = false
     /// Built on first use: the feed settings sheet and saved-card removal go
     /// through the feed's own model, which persists them.
     @State private var feedModel: FeedModel? = nil
@@ -133,6 +138,12 @@ struct ProfileView: View {
             }
             .fullScreenCover(isPresented: $showLibrary) {
                 DeckView(onClose: { showLibrary = false }).environment(store)
+            }
+            .sheet(isPresented: $showPrivacyLegal) { PrivacyLegalView() }
+            .sheet(isPresented: $showNotifications) { NotificationSettingsView() }
+            .sheet(isPresented: $showDeleteAccount) {
+                DeleteAccountSheet(isGuest: store.isGuest, usesSignInWithApple: auth.signedInWithApple)
+                    .environment(store).environment(auth)
             }
         }
     }
@@ -464,6 +475,18 @@ struct ProfileView: View {
                             hint: placed ? "Retake the level check. It can only raise your level." : "Take the placement check.") {
                     showAssessment = true
                 }
+                rowDivider
+                settingsRow(icon: "hand.raised.fill", tint: Theme.secondary,
+                            title: "Privacy and legal", subtitle: "AI services, privacy policy, terms, support",
+                            hint: "Opens your privacy choices and the legal links") {
+                    showPrivacyLegal = true
+                }
+                rowDivider
+                settingsRow(icon: "bell.fill", tint: Theme.indigo,
+                            title: "Notifications", subtitle: "Streak reminders, reviews, quiet hours",
+                            hint: "Opens your notification settings") {
+                    showNotifications = true
+                }
             }
             .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
         }
@@ -508,12 +531,14 @@ struct ProfileView: View {
     private var accountSection: some View {
         VStack(alignment: .leading, spacing: Space.md) {
             SectionHeader(title: "Account")
+            PlanStatusRow()   // MZ-7: the plan ("Okiri Beta" in the beta build)
             if store.isGuest {
                 guestAccountButton
             } else {
                 syncCard
                 signOutButton
             }
+            deleteDataButton
         }
         .confirmationDialog("Sign out of your account?", isPresented: $showSignOutConfirm, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) {
@@ -575,6 +600,25 @@ struct ProfileView: View {
             .pressable()
             .disabled(auth.isSigningOut)
             .accessibilityHint("Backs up your progress, then signs you out")
+    }
+
+    /// AS-1b: "Delete account" (or a guest's "Delete my data"): destructive text, not a big red button.
+    private var deleteDataButton: some View {
+        Button {
+            Haptics.select(); showDeleteAccount = true
+        } label: {
+            Text(store.isGuest ? AccountDeletionCopy.guestTitle : AccountDeletionCopy.deleteButton)
+                .scaledFont(15, weight: .semibold)
+                .foregroundStyle(Theme.errorText)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16)
+                .minimumHitTarget()
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(auth.isSigningOut)
+        .accessibilityHint(store.isGuest ? "Explains what is deleted, then deletes your data after you confirm"
+                                         : "Explains what is deleted, then deletes your account after you confirm")
     }
 
     /// Backup status card driven by `CloudSync.syncState`.

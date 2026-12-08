@@ -33,8 +33,10 @@ struct FeedHomeActions {
     var isCovered: Bool = false
     /// Top-left level ring.
     var openLearn: () -> Void
-    /// Top-right avatar.
+    /// Top-right avatar: "Open profile" in its language drop-down (task #36).
     var openProfile: () -> Void
+    /// The avatar drop-down's "Learn a new language" (task #36).
+    var addLanguage: () -> Void = {}
     /// A Today card start: continue the lesson, mix it up, review.
     var start: (LearnStart) -> Void
     /// The feed's own sheets and covers came or went (for `AppStore.setHomePresenting`).
@@ -390,12 +392,10 @@ private struct FeedScreen: View {
         HStack {
             levelRingButton(home)
             Spacer(minLength: 0)
-            GlassCircleButton(systemImage: "person.crop.circle.fill", accessibilityLabel: "Profile",
-                              size: Layout.ringButton) {
-                Haptics.tap()
-                home.openProfile()
-            }
-            .accessibilityHint("Opens your profile, settings and feed preferences")
+            // Task #36: the avatar opens the language switcher (languages, "Learn a new
+            // language", "Open profile"); a switch rebuilds this screen (`AppHomeView`).
+            LanguageSwitcherButton(store: store, size: Layout.ringButton,
+                                   onLearnNewLanguage: home.addLanguage, onOpenProfile: home.openProfile)
         }
     }
 

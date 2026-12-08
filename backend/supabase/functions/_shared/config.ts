@@ -721,45 +721,63 @@ export const CONFIG = {
   proxy: {
     /** Chat completions (OpenRouter). */
     llm: {
-      limits: [{ windowSeconds: 60, max: 20 }, { windowSeconds: 86_400, max: 600 }] as { windowSeconds: number; max: number }[],
+      // C1 (security audit, 8 December 2026): tighter per-user caps. 20/min stays for the transcript translation fallback
+      // (batches of 20 lines, sent back to back); 300/day ≈ $0.40 per account at the size caps below.
+      limits: [{ windowSeconds: 60, max: 20 }, { windowSeconds: 86_400, max: 300 }] as { windowSeconds: number; max: number }[],
+      /** C1: calls the whole service may make per UTC day (global counter `llm_calls`). */
+      globalDaily: 20_000,
       /** The only models a caller may ask for. */
       allowedModels: ["openai/gpt-4o-mini"] as string[],
       /** Messages per request. */
       maxMessages: 60,
-      /** Characters over all messages. */
-      maxTotalChars: 60_000,
-      /** Upper bound a caller may set for max_tokens (also the default). */
-      maxOutputTokens: 4_000,
+      /** Characters over all messages (C1: 60,000 before; a long scene thread stays well under this). */
+      maxTotalChars: 24_000,
+      /** Upper bound a caller may set for max_tokens. */
+      maxOutputTokens: 1_500,
+      /** max_tokens when the caller sends none (the app sends none). */
+      defaultOutputTokens: 800,
       /** Upstream timeout, ms. */
       timeoutMs: 45_000,
       url: "https://openrouter.ai/api/v1/chat/completions",
     },
     /** Text-to-speech (ElevenLabs). */
     tts: {
-      limits: [{ windowSeconds: 60, max: 30 }, { windowSeconds: 86_400, max: 800 }] as { windowSeconds: number; max: number }[],
+      limits: [{ windowSeconds: 60, max: 20 }, { windowSeconds: 86_400, max: 200 }] as { windowSeconds: number; max: number }[],
+      /** C1: characters one account may synthesise per UTC day (counter `tts_chars:<user>`; ≈ $1.20). */
+      userDailyChars: 15_000,
+      /** C1: characters the whole service may synthesise per UTC day (counter `tts_chars`; ≈ $40 at $0.08 per 1,000). */
+      globalDailyChars: 500_000,
       /** Voice ids the app uses (NaturalVoiceID). */
       allowedVoices: ["21m00Tcm4TlvDq8ikWAM", "pNInz6obpgDQGcFmaJgB", "EXAVITQu4vr4xnSDxMaL"] as string[],
       allowedModels: ["eleven_multilingual_v2"] as string[],
-      /** Characters per clip. */
-      maxTextChars: 2_500,
+      /** Characters per clip (C1: 2,500 before; a longer text falls back to the device voice). */
+      maxTextChars: 1_000,
       timeoutMs: 30_000,
       baseUrl: "https://api.elevenlabs.io/v1/text-to-speech",
     },
     /** Speech-to-text (ElevenLabs Scribe; scribe_v1 is deprecated, scribe_v2 is its successor). */
     stt: {
-      limits: [{ windowSeconds: 60, max: 12 }, { windowSeconds: 86_400, max: 300 }] as { windowSeconds: number; max: number }[],
+      limits: [{ windowSeconds: 60, max: 6 }, { windowSeconds: 86_400, max: 100 }] as { windowSeconds: number; max: number }[],
+      /** C1: audio bytes one account may upload per UTC day (counter `stt_bytes:<user>`). */
+      userDailyBytes: 40_000_000,
+      /** C1: transcriptions the whole service may run per UTC day (counter `stt_calls`). */
+      globalDailyCalls: 5_000,
+      /** C1: audio bytes the whole service may upload per UTC day (counter `stt_bytes`; integer column, < 2^31). */
+      globalDailyBytes: 1_500_000_000,
       allowedModels: ["scribe_v2"] as string[],
       /** Model the proxy asks for (the client never chooses). */
       model: "scribe_v2",
-      /** Largest upload, bytes. */
-      maxAudioBytes: 10_000_000,
+      /** Largest upload, bytes (C1: 10 MB before; 6 MB covers the 5-minute free-speech recording in AAC). */
+      maxAudioBytes: 6_000_000,
       timeoutMs: 45_000,
       url: "https://api.elevenlabs.io/v1/speech-to-text",
     },
     /** YouTube Data API: list calls are cheap (1 unit), search.list costs 100 units, so it has a tighter cap. */
     youtube: {
-      listLimits: [{ windowSeconds: 60, max: 30 }, { windowSeconds: 86_400, max: 1_000 }] as { windowSeconds: number; max: number }[],
-      searchLimits: [{ windowSeconds: 60, max: 6 }, { windowSeconds: 86_400, max: 60 }] as { windowSeconds: number; max: number }[],
+      listLimits: [{ windowSeconds: 60, max: 30 }, { windowSeconds: 86_400, max: 300 }] as { windowSeconds: number; max: number }[],
+      searchLimits: [{ windowSeconds: 60, max: 3 }, { windowSeconds: 86_400, max: 10 }] as { windowSeconds: number; max: number }[],
+      /** M1: units the proxy may book per (Pacific) quota day in `quota_ledger` (kind `proxy`), inside the day's ceiling. */
+      proxyKindCapUnits: 2_000,
       allowedEndpoints: ["videos", "search"] as string[],
       allowedParts: ["snippet", "contentDetails", "statistics", "status", "topicDetails"] as string[],
       allowedSafeSearch: ["strict", "moderate"] as string[],
@@ -773,7 +791,9 @@ export const CONFIG = {
     },
     /** News search (NewsAPI). */
     news: {
-      limits: [{ windowSeconds: 60, max: 10 }, { windowSeconds: 86_400, max: 200 }] as { windowSeconds: number; max: number }[],
+      limits: [{ windowSeconds: 60, max: 10 }, { windowSeconds: 86_400, max: 50 }] as { windowSeconds: number; max: number }[],
+      /** C1: calls the whole service may make per UTC day (counter `news_calls`). */
+      globalDaily: 1_000,
       allowedLanguages: ["fr", "en", "es", "de", "it", "pt"] as string[],
       allowedSortBy: ["publishedAt", "relevancy"] as string[],
       maxPageSize: 20,
@@ -783,8 +803,26 @@ export const CONFIG = {
     },
     /** Transcripts (Supadata). */
     transcript: {
-      limits: [{ windowSeconds: 60, max: 12 }, { windowSeconds: 86_400, max: 300 }] as { windowSeconds: number; max: number }[],
-      allowedEndpoints: ["transcript", "transcript/translate"] as string[],
+      limits: [{ windowSeconds: 60, max: 6 }, { windowSeconds: 86_400, max: 60 }] as { windowSeconds: number; max: number }[],
+      // C1: the 3,000-credit plan is about 100 credits a day, shared with enrich and lessons. A translated minute costs
+      // 30 credits, so translation does not fit this plan at all: off for the beta (the app degrades to English captions
+      // or its own LLM translation). The translate settings below apply only if it is re-enabled on a bigger plan.
+      allowedEndpoints: ["transcript"] as string[],
+      /** C1: Supadata credits the proxy and the lessons' clip checks may spend per UTC day (counter `supadata_credits`). */
+      globalDailyCredits: 60,
+      /** Translations one account may request per UTC day (only when translate is allowed). */
+      translateUserDaily: 2,
+      /** Longest pool video, seconds, that may be translated (only when translate is allowed). */
+      translateMaxSeconds: 300,
+      /** Supadata credits per started minute of a translated video. */
+      translateCreditsPerMinute: 30,
+      /** Days a fetched transcript is served from `transcript_cache` to every learner (one credit per video, not per view;
+       *  storing transcripts is allowed: pass-3 notes, "Transcripts are stored on the server"). */
+      cacheDays: 30,
+      /** Days a "no captions" answer is cached (captions are sometimes added later). */
+      negativeCacheDays: 3,
+      /** Largest reply kept in the cache, characters (a longer one is served but not kept; 0020's check matches). */
+      maxCachedBytes: 2_000_000,
       timeoutMs: 30_000,
       baseUrl: "https://api.supadata.ai/v1/youtube",
     },
@@ -1048,8 +1086,8 @@ export const CONFIG = {
       promoteAt: 0.8,
       /** Quality below which a variant is retired (never served again). */
       retireBelow: 0.45,
-      /** Reports that retire a variant at once, whatever its quality. */
-      retireReports: 3,
+      /** Reports that retire a variant at once, whatever its quality (H4: 3 before; each signed-in account counts once). */
+      retireReports: 5,
       /** Quality bonus a promoted variant gets in fit scoring. */
       promotedBonus: 0.05,
     },
@@ -1070,6 +1108,8 @@ export const CONFIG = {
       dailyCap: 3_000,
       /** Fresh personal items one paid learner may cause per UTC day (counter `lesson_user:<id>`). */
       userDailyCap: 40,
+      /** H3: fresh shared items one signed-in free learner may cause per UTC day (same counter). Guests never generate. */
+      sharedUserDailyCap: 10,
       /** Tiers whose needs may be personal (targets, recurring errors, interests); everyone else gets shared items. */
       personalTiers: ["paid"] as string[],
     },
@@ -1293,6 +1333,45 @@ export const CONFIG = {
     /** Pronunciation scores never count toward level-up. */
     countsTowardLevel: false,
   },
+  // MARK: Security hotfix (wave 4; docs/security-audit-2026-12-08.md C1, M2, H5). Edit only inside this block.
+  // The key proxies' own caps (C1, M1) live in `proxy` above; this block holds what is new and shared.
+  security: {
+    /** M2: the LLM daily budget as a real ceiling (atomic reservation before each call, the real cost booked after). */
+    llmBudget: {
+      /** llm-proxy's own sub-budget per UTC day in `llm_ledger` (task `proxy`), micro-USD ($20). Backend tasks keep
+       *  costCaps.llmDailyBudgetMicroUsd for themselves, so learners' chat can never starve lessons, news or level versions. */
+      proxyDailyMicroUsd: 20_000_000,
+      /** The `llm_ledger` task the proxy books under (the only task outside the backend pool). */
+      proxyTask: "proxy",
+      /** Reservation price, micro-USD per 1,000 prompt tokens (gpt-4o-mini, $0.15 per M; docs/costs-and-pricing.md). */
+      promptMicroUsdPer1k: 150,
+      /** Reservation price, micro-USD per 1,000 completion tokens ($0.60 per M). */
+      completionMicroUsdPer1k: 600,
+      /** Characters per token assumed when reserving (conservative for Latin text). */
+      charsPerToken: 3,
+      /** Prompt tokens the server adds before a guarded call (the safety section), reserved on top. */
+      guardPromptTokens: 1_200,
+      /** Reservation for the one moderation classifier call a guarded request makes. */
+      moderationMicroUsd: 400,
+    },
+    /** H5: the outlets a news search may narrow to (news_ingest's outlet desks). Demand alone never makes an outlet eligible. */
+    newsOutlets: {
+      /** Owner-approved outlet domains, always eligible (the owner can also set `news_sources.approved`). */
+      allowedDomains: [] as string[],
+      /** An outlet Okiri's own unsteered searches (international, country, topic) cited at least this often is eligible. */
+      minOrganicStories: 3,
+    },
+    /** H5: news demand is counted for signed-in learners only, this many times per learner per UTC day (`news_demand:<user>`). */
+    newsDemandPerUserDaily: 1,
+    /** Edge Function secrets that replace a proxy's global cap without a redeploy (a whole number; anything else is ignored).
+     *  For the owner after a plan change: e.g. more Supadata credits, a larger ElevenLabs or OpenRouter allowance. */
+    proxyCapSecrets: {
+      supadataCredits: "SUPADATA_PROXY_DAILY_CREDITS",
+      ttsGlobalChars: "TTS_GLOBAL_DAILY_CHARS",
+      llmGlobalCalls: "LLM_PROXY_GLOBAL_DAILY_CALLS",
+      llmProxyMicroUsd: "LLM_PROXY_DAILY_BUDGET_MICRO_USD",
+    },
+  },
 } as const;
 
 export type Config = typeof CONFIG;
@@ -1323,3 +1402,166 @@ export function loadConfig(getEnv: (name: string) => string | undefined): Config
   }
   return copy as Config;
 }
+
+// MARK: - App Store blockers (wave 4: AS-1a account deletion, AS-2 AI consent and reports). Edit only inside this block.
+// Kept outside CONFIG so this package's hunk never touches another package's lines (docs/app-store-submission-kit.md).
+
+export const APP_STORE_CONFIG = {
+  /** AS-1a: delete-account and delete-install-data. */
+  deletion: {
+    /** delete-account calls per user per hour (kit §5.4: `rateLimit(..., "delete", { perHour: 5 })`). */
+    perUserHourly: 5,
+    /** delete-install-data calls per IP per UTC day (counter `delete_install:<ip hash>`), and for the whole service. */
+    perIpDaily: 10,
+    globalInstallDaily: 5_000,
+    /** Largest request body, bytes. */
+    maxBodyBytes: 4_096,
+    /** Storage objects removed per call (Supabase storage `remove` takes a list). */
+    storageBatch: 100,
+    /** The bucket kept recordings live in (speech-worker/sql/speech_data.supabase.sql). */
+    speechBucket: "speech-audio",
+    /** The speech worker's per-user delete endpoint (AS-1c) is called only when this is on. It is off until AS-1c ships:
+     *  no recording is kept before the training opt-in is offered, so there is nothing on the worker to delete.
+     *  The secret OKIRI_SPEECH_DELETE_ENABLED = "on" turns it on without a redeploy. */
+    speechWorkerEnabled: false,
+    speechWorkerSecret: "OKIRI_SPEECH_DELETE_ENABLED",
+    speechWorkerTimeoutMs: 15_000,
+    /** An unfinished deletion is retried daily for this many days, then marked failed (and logged for the owner). */
+    retryDays: 7,
+    /** A pending row younger than this is still being worked on by its own request: the retry leaves it alone. */
+    retryMinAgeMinutes: 15,
+    /** Rows one retry run picks up. */
+    retryBatch: 25,
+    /** The pepper for the audit row's user hash (a secret; the hash still works, unpeppered, when it is unset). */
+    hashPepperSecret: "ACCOUNT_DELETION_PEPPER",
+    /** The promise the app shows when a step is still finishing (kit §5.5: "within 7 days"). */
+    finishingWithinDays: 7,
+  },
+  /** AS-1a: Sign in with Apple token revocation (_shared/apple_auth.ts). Inert until the four secrets are set. */
+  apple: {
+    secrets: { teamId: "APPLE_TEAM_ID", keyId: "APPLE_KEY_ID", privateKey: "APPLE_PRIVATE_KEY", clientId: "APPLE_CLIENT_ID" },
+    tokenUrl: "https://appleid.apple.com/auth/token",
+    revokeUrl: "https://appleid.apple.com/auth/revoke",
+    audience: "https://appleid.apple.com",
+    /** Lifetime of the client-secret JWT, seconds (Apple allows up to six months; one call needs minutes). */
+    clientSecretTtlSeconds: 300,
+    timeoutMs: 10_000,
+    /** Largest authorization code accepted from the app. */
+    maxCodeChars: 512,
+  },
+  /** AS-2: the third-party AI consent the key proxies check (kit §4.6). */
+  aiConsent: {
+    /** The consent text's version the app shows; rows below `minVersion` no longer count. */
+    currentVersion: 1,
+    minVersion: 1,
+    /** The server check is on; the secret AI_CONSENT_ENFORCE = "off" turns it off without a redeploy (rollout kill switch). */
+    enforce: true,
+    enforceSecret: "AI_CONSENT_ENFORCE",
+    /** The header the app sets on a call that carries the learner's own words (a guarded call always counts). */
+    learnerContentHeader: "x-okiri-learner-content",
+    /** consent function calls per user per hour. */
+    perUserHourly: 30,
+    maxBodyBytes: 2_048,
+  },
+  /** AS-2: "Report this reply" (the ai-report function, table ai_reports). */
+  aiReports: {
+    perUserDaily: 20,
+    maxMessageChars: 4_000,
+    maxBodyBytes: 12_288,
+    surfaces: ["coach", "inCharacter", "journal", "lesson", "other"] as string[],
+    reasons: ["unsafe", "inappropriate", "wrong", "offensive", "other"] as string[],
+  },
+} as const;
+
+// MARK: - Monetization (wave 4: MZ-1 derivation, MZ-4 `entitlements` get and the beta grant; docs/monetization-spec.md). Edit only inside this block.
+// Kept outside CONFIG so this package's hunk never touches another package's lines.
+
+export const MONETIZATION_CONFIG = {
+  entitlements: {
+    /** Contract version of the `entitlements` function's request and response. */
+    version: 1,
+    /** The beta runs all open (D6): a signed-in learner's `get` adds an open-ended `beta` grant once
+     *  (`ensure_beta_grant`). The secret OKIRI_BETA_ALL_OPEN = "off" stops new grants without a redeploy;
+     *  `select public.end_beta_grants()` then ends the live ones (migration 0022). */
+    betaAllOpen: true,
+    betaAllOpenSecret: "OKIRI_BETA_ALL_OPEN",
+    /** entitlements calls per user per hour (get is cheap; the app asks at launch, sign-in and foreground). */
+    perUserHourly: 60,
+    maxBodyBytes: 2_048,
+    /** Ops the function knows. `sync` and `startOpenWeek` land in wave 5 (MZ-2, MZ-4) and answer 501 until then. */
+    ops: ["get", "sync", "startOpenWeek"] as string[],
+    liveOps: ["get"] as string[],
+  },
+  /** Plan ranking for the derivation (owner > beta > max > family > plus > lite > open_week; §7.2). */
+  planRank: { owner: 7, beta: 6, max: 5, family: 4, plus: 3, lite: 2, open_week: 1, free: 0 } as Record<string, number>,
+  /** Storefronts whose Plus is the Lite plan (group C, §12.2). The SQL reads `store_storefront_groups`; this list is
+   *  the memory store's and the tests' copy. Empty until the owner approves D9. */
+  liteStorefronts: [] as string[],
+  /** Per-plan daily allowances shown to the learner (§3.3). Display only in wave 4; MZ-6 (wave 5) enforces them in the
+   *  key proxies. `null` = no cap ("cached, no cap"); never shown as "unlimited". */
+  allowances: {
+    free:      { rewrites: 0, voiceMinutes: 0, premiumVoiceMinutes: 0, journals: 0, pronunciation: 0, webSearches: 0, sceneTurns: 0 },
+    open_week: { rewrites: 6, voiceMinutes: 2, premiumVoiceMinutes: 0, journals: 0.3, pronunciation: 10, webSearches: 2, sceneTurns: 12 },
+    plus:      { rewrites: 10, voiceMinutes: 4, premiumVoiceMinutes: 0, journals: 0.6, pronunciation: 20, webSearches: 3, sceneTurns: 20 },
+    family:    { rewrites: 10, voiceMinutes: 4, premiumVoiceMinutes: 0, journals: 0.6, pronunciation: 20, webSearches: 3, sceneTurns: 20 },
+    max:       { rewrites: 20, voiceMinutes: 15, premiumVoiceMinutes: 3, journals: 2, pronunciation: 40, webSearches: 10, sceneTurns: 40 },
+    lite:      { rewrites: 4, voiceMinutes: 0, premiumVoiceMinutes: 0, journals: 0, pronunciation: 0, webSearches: 2, sceneTurns: 12 },
+    /** The beta and owner plans run under Plus allowances (the beta is all open, not uncapped; C1 caps still apply). */
+    beta:      { rewrites: 10, voiceMinutes: 4, premiumVoiceMinutes: 0, journals: 0.6, pronunciation: 20, webSearches: 3, sceneTurns: 20 },
+    owner:     { rewrites: 20, voiceMinutes: 15, premiumVoiceMinutes: 3, journals: 2, pronunciation: 40, webSearches: 10, sceneTurns: 40 },
+  } as Record<string, Record<string, number>>,
+} as const;
+
+// MARK: - First session (wave 4: FE-15; build plan §2.8). Edit only inside this block.
+// Kept outside CONFIG so this package's hunk never touches another package's lines.
+
+export const FIRST_SESSION_CONFIG = {
+  /** A first-session request (`starter: true`) gives the starter set every slot. Until the owner has
+   *  curated a starter set for the language and band (videos.starter_band), its unfilled slots flow
+   *  to these sources (in `feedV2.fillOrder`'s order), each over-fetched for the whole page, so a
+   *  first session never opens on an empty page (which would rest the pool and fall back). */
+  starterFallbackSources: ["trending", "fresh", "explore"] as string[],
+} as const;
+
+// MARK: - Official Okiri accounts and the retired NewsAPI path (wave 4: task #35, FE-14). Edit only inside this block.
+// Kept outside CONFIG so this package's hunk never touches another package's lines.
+
+export const OFFICIAL_CONFIG = {
+  /** The official accounts, by key. `name` is English brand copy (never target-language text); `followRef` is the
+   *  reserved outlet id a learner follows the account by (FE-22 follows, kind `outlet`). Every ref is under okiri.app,
+   *  which news search never searches (H5: demand alone never makes an outlet searchable). */
+  accounts: {
+    okiri: { name: "Okiri", followRef: "okiri.app" },
+    news: { name: "Okiri News", followRef: "news.okiri.app" },
+    sports: { name: "Okiri Sports", followRef: "sports.okiri.app" },
+    stories: { name: "Okiri Stories", followRef: "stories.okiri.app" },
+  } as Record<string, { name: string; followRef: string }>,
+  /** The domain every official follow ref sits under. */
+  followDomain: "okiri.app",
+  /** Share of a v2 response's slots official items may take (the device caps what is shown again,
+   *  `Tuning.feedOfficialShareMax`). Floored; 150 slots → 6. */
+  shareMax: 0.04,
+  /** The share when the learner follows at least one official account. */
+  followedShareMax: 0.08,
+  /** Never more than this many official items in one response, whatever the limit. */
+  maxPerResponse: 8,
+  /** Rows asked of `official_candidates` per slot (followed accounts first, then the newest). */
+  overFetchFactor: 3,
+  /** Rights tiers (the marketing check report's `rights_tier`) that may appear in the app. Copyrighted music is
+   *  left out: the owner can widen this list (open decision in the build plan's task #35 appendix). */
+  inAppRightsTiers: ["original", "licensed", "clip_commentary"] as string[],
+  /** Band window around the learner's level, as the pool's (level − 2 … level + 1); unlevelled items always pass. */
+  bandBelow: 2,
+  bandAbove: 1,
+  /** Not shown again to a signed-in learner who saw it within this many days. */
+  seenWindowDays: 30,
+  /** Marketing types → account (the contract in the build plan's task #35 appendix). Unlisted types go to `okiri`. */
+  typeAccounts: { news: "news", sports: "sports", story: "stories", series: "stories" } as Record<string, string>,
+} as const;
+
+export const NEWS_PROXY_RETIRED = {
+  /** NewsAPI is retired (owner, 8 December 2026): `news-proxy` answers 410 Gone. News comes from the v2 pool. */
+  status: 410,
+  error: "news-proxy is retired: news comes from the feed (v2 pool)",
+  replacement: "feed",
+} as const;

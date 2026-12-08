@@ -154,3 +154,30 @@ Deno.test("chart parameters, batching and uploads playlists", () => {
   assertEquals(uploadsPlaylistFor(CHANNEL), "UU" + "a".repeat(22));
   assertEquals(uploadsPlaylistFor("not-a-channel"), null);
 });
+
+// AS-7 Y9 (YouTube Developer Policies III.E.4.j): made-for-kids videos are excluded at ingest, in live
+// search (both go through admit) and at the refresh (stillAllowed), in French and the synthetic "xx".
+function madeForKids(base: YTVideoItem, value: boolean | undefined): YTVideoItem {
+  return { ...base, status: { ...base.status, madeForKids: value } };
+}
+
+Deno.test("made-for-kids videos never enter the pool and leave it at the refresh (fr, xx)", () => {
+  for (const language of ["fr", "xx"]) {
+    const clip = item({ duration: "PT10M", audio: language });
+    const short = item({ duration: "PT45S", audio: language });
+    const c = ctx({ language, source: "user_search", sourceRef: null }); // live search admits through the same rules
+    assertEquals(admit(madeForKids(clip, true), c), { ok: false, id: "abcdefghijk", reason: "made_for_kids" });
+    assertEquals(admit(madeForKids(short, true), c), { ok: false, id: "abcdefghijk", reason: "made_for_kids" });
+    // false or absent (YouTube omits it for some videos) is admitted as before
+    const admitted = admit(madeForKids(clip, false), c);
+    assert(admitted.ok);
+    if (admitted.ok) assertEquals(admitted.row.made_for_kids, false);
+    assert(admit(madeForKids(clip, undefined), c).ok);
+    // an approved channel does not vouch for made-for-kids content
+    const approved = ctx({ language, approvedTargetChannels: new Set([CHANNEL]) });
+    assertEquals(admit(madeForKids(item({ duration: "PT45S" }), true), approved).ok, false);
+    // the refresh drops a stored video that YouTube now marks made-for-kids
+    assertEquals(stillAllowed(madeForKids(clip, true)), { ok: false, reason: "made_for_kids" });
+    assertEquals(stillAllowed(madeForKids(clip, false)), { ok: true });
+  }
+});

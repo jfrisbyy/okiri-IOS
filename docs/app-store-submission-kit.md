@@ -1071,3 +1071,110 @@ four, except `ProfileView.swift` (B only) and `proxy.ts` (C only).
 - The player sends the app's own Referer.
 - MFK videos are excluded.
 - §4.3 is entered in ASC and matches the manifest.
+
+---
+
+## Appendix: as built in wave 4 (8 December 2026; packages AS-1a, AS-1b, AS-2, AS-3, AS-7 Y9, Y3 documented)
+
+Everything below is code in the tree, tested on both sides. Nothing is deployed or applied by the package;
+the lead deploys after review.
+
+### Server (AS-1a, AS-2, Y9)
+
+| Piece | Where | Notes |
+|---|---|---|
+| Migration (additive) | `backend/migrations/0021_app_store_blockers.sql` | `account_deletions`, `user_consents`, `ai_reports`; `delete_user_data`, `delete_install_data`, `delete_user_recordings`, `user_data_coverage()`; a daily `account-deletion-retry` pg_cron job (created only where pg_cron and pg_net exist). Service role only. Numbered 0021 (0019 and 0020 were taken when this was built). |
+| Migration (destructive, **OWNER APPROVAL REQUIRED**) | `backend/migrations/0024_app_store_mfk_purge.OWNER_APPROVAL_REQUIRED.sql` | Purges made-for-kids videos already in the pool at once. Without it they leave as the daily refresh reaches them. |
+| `delete_user_data` | 0021 | Explicit deletes (events by user and the anonymous rows of the user's installs; `rewrite_usage` by subject; `ios_progress_snapshots`, compared as text because its live type is unknown; `speech.clips` rows, returning the bucket object names), then a **sweep of every base table in `public` and `speech` with a uuid `user_id` column**, so a table added later is covered by construction. One transaction. |
+| Registry check | `tests/user_data_registry_test.ts` (every run) and `backend/tools/pg-check/run_account_deletion_check.sh` (Docker) | The static test scans every migration and the speech schema: a learner column not named `user_id` (a foreign key to `auth.users`, an install id, an owner/account/device reference, an email) fails until it is handled explicitly. The pg-check seeds two users and a guest across every learner table, deletes one, and asserts zero rows left, the others untouched, and `user_data_coverage()` with nothing uncovered. |
+| `delete-account` | `functions/delete-account`, `_shared/account_deletion.ts` | Order: audit row → Apple revocation (never blocking) → `delete_user_data` → storage objects → speech worker (off until AS-1c: `OKIRI_SPEECH_DELETE_ENABLED`) → `auth.admin.deleteUser` (hard) → audit row done. A data failure deletes nothing and answers 503. A later-step failure answers `finishing` (7 days) and the daily retry finishes it, then gives up after 7 days with a log line for the owner. The audit row keeps a peppered hash (`ACCOUNT_DELETION_PEPPER`, optional) and drops the user id once done. 5 calls an hour per user. |
+| `delete-install-data` | `functions/delete-install-data` | Anonymous (a guest's "Delete my data"): events with no user and that install id. 10 calls per IP per day, 5,000 for the service; fails closed. |
+| Sign in with Apple revocation | `_shared/apple_auth.ts` | ES256 client secret via WebCrypto; `/auth/token` then `/auth/revoke`. **Inert until the owner sets** `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (the .p8, newlines may be escaped), `APPLE_CLIENT_ID` (the bundle ID). |
+| AI consent check | `_shared/ai_consent.ts`; hook in `_shared/proxy.ts` (one line in `handleLlm` after validation, one in `handleStt` after the session check); `llm-proxy` and `stt-proxy` wrap their deps with `withAiConsent` (`_shared/app_store_runtime.ts`) | A call carrying the learner's own words (a guarded Kiri/scene call, the `x-okiri-learner-content: 1` header, every STT upload) needs a live `third_party_ai` row, or gets `403 {"error":"consent_required"}`. A caption translation or clip tagging needs none. Kill switch: the secret `AI_CONSENT_ENFORCE=off`. |
+| `consent` function | `functions/consent` | Grant, withdraw, status. `audio_training` needs `adult: true`. |
+| `ai-report` function | `functions/ai-report`, `_shared/ai_reports.ts` | Reason and SHA-256 of the reply; the text only when the learner ticks "Include the message". 20 a day per user. |
+| Y9 made-for-kids | `_shared/youtube.ts` `admit()` and `stillAllowed()`, reason `made_for_kids` | Ingest and live search both go through `admit()`; the refresh drops stored ones. Tests in `youtube_rules_test.ts` (fr and xx). |
+
+Every new function has `verify_jwt = false` in `config.toml` and authorises in code, and is in `deno.json`'s check task.
+
+### Device (AS-1b, AS-2, AS-3)
+
+- **Profile → Settings → "Privacy and legal"** (`PrivacyLegalView`): the AI services toggle, then Privacy Policy, Terms,
+  YouTube Terms of Service, Google Privacy Policy, Help and support, and the version. Each link opens in Safari, two taps
+  from Profile. The URLs are in `Tuning` (placeholders on `okiri.app` until the domain exists).
+- **Profile → Account → "Delete account"** (guests: "Delete my data"), `DeleteAccountSheet` over `AccountDeletionFlow`:
+  what goes, what stays, the timing, the subscription note with "Manage subscription", one confirmation, Apple's sheet
+  again for a SIWA account (cancel still deletes). Nothing is wiped before the server confirms. After it: the feed
+  cache, the caches folder (voice audio), privacy choices and the telemetry queue go, the install id is replaced, and
+  cloud sync is cut at once (`CloudSync.setUser(nil)`), and when the sheet closes the session ends locally **without
+  the backup upload** (`AuthManager.endSessionAfterDeletion`). The record is cleared by `clearForSignOut` and the app
+  carries on as a fresh guest (the app is guest-first; there is no sign-in wall to land on). A guest's record is
+  reset in place.
+- **The AI consent sheet** (`AIConsentSheet`, the kit's copy) is presented over the top-most screen
+  (`AIConsentPresenter`; Kiri and the scenes are full-screen covers) when `AIConsentGate`, run
+  inside `ProxyClient.authorized`, refuses a call that would carry the learner's words. So no such call is signed before
+  consent, whichever surface makes it (Kiri, scenes, scene hints, recaps and judges via `TalkModelClient`, the
+  translator and scenario requests, speech-to-text). After "Allow" the learner repeats the action. The grant is
+  recorded on the server once per account, before the first call.
+- **Where consent lives:** `PrivacyStore` (its own defaults key), not `UserPreferences`. `AppStore.preferences` is nil
+  until the onboarding asks for practice preferences, and setting it early would skip that ask. Consent is per person:
+  it is cleared on an explicit sign-out or when another account takes over the device, and the server's
+  `user_consents` row is what follows an account across devices.
+- **"Report this reply"**: a long-press on a character's line in `ConverseView` (Talk and Text scenes) and in the
+  feed's scene cards (`FeedSceneCards`) opens `AIReportSheet`.
+- **The first screen's agreement line** (`LegalAgreementFooter`, Y1/Y2) is on the language screen and on Welcome.
+  Choosing the target language records `legalAcceptedVersion` (`Tuning.legalTermsVersion`).
+- **`PrivacyInfo.xcprivacy`** mirrors §4.3. The Okiri target is a synchronized folder, so the file is bundled without
+  a project-file change. `ios/tools/privacy_manifest_lint.py` runs at the start of every harness run: it checks
+  required-reason APIs against the code, no tracking, the collected types against §4.3's rows, every
+  `NS*UsageDescription` key, and that the microphone string names no language.
+- **The microphone string** is now language-neutral (§4.5 item 5). Its translations into the six interface languages
+  are left to the native-language package (no target-language text is invented here).
+
+### Y3 (embed origin and user agent): documented, not changed
+
+The kit's replacement (a `Referer: https://<bundle-id>` request or a `loadHTMLString` page with that `baseURL`, the same
+`origin`, and no `customUserAgent`) is the compliant shape. It is not a **safe** change for this week's beta:
+- it has not been measured on a device, and the kit itself makes dropping the user agent conditional on measurement;
+- YouTube's embed rejects some WebView configurations with player errors (configuration error 152/153 class) when the
+  referrer or origin does not match what it expects, and this would break every video in the feed;
+- the Referer is the bundle ID, which is still Owner decision 2 (it changes if the app moves to `app.okiri.ios`).
+
+**For the owner,** in one device session after the bundle ID is final:
+1. In `YouTubeEmbedView.setupWebView`, load `URLRequest(url:)` with `Referer: https://<bundle-id>` and
+   `origin=https://<bundle-id>` in `embedURL`.
+2. Play a Short, a clip and a music video.
+3. Then remove `customUserAgent` and play the same three again.
+4. Keep whichever of steps 2 and 3 plays, and record the result here. The caption overlay (Y4) is Owner decision 5 and
+   was not touched.
+
+### Not done in this package (for the next wave or the owner)
+
+- **AS-1c** (the speech worker's per-user delete endpoint). The worker step is behind `OKIRI_SPEECH_DELETE_ENABLED`,
+  off by default. No recording is kept before the training opt-in is offered.
+- **The training opt-in UI** (`Tuning.aiTrainingConsentOffered = false`), "Delete my recordings" in Settings, and the
+  `speak-transcribe` check of `audio_training` before `consent = 'training'`. The server side of the recordings scope
+  is in `delete-account`.
+- **`apple-notifications`** (SIWA server-to-server events; needed for Korea). Not built.
+- **`prune_events`** and the 25-month retention job (Owner decision 10). Not built: a destructive retention job waits
+  for the owner.
+- **OpenRouter `provider.data_collection: "deny"`** (Owner decision 12) is a change in `validateLlm`, which belongs to
+  the security package's `proxy.ts`. Not made here.
+- **Knowing a subscriber on the device:** the app cannot tell yet (the monetization package lands StoreKit), so the
+  subscription note shows to every signed-in learner (`hasStoreSubscription: nil`).
+- **Existing installs** that chose a language before this build have no `legalAcceptedVersion`. The footer shows on
+  the screens a new install sees; a one-time re-acceptance prompt for existing installs was not added.
+- **A UI test** (Profile → Delete account → confirm → Welcome) needs the Xcode UI test target. The flow's state
+  machine is tested on Linux (`AccountDeletionTests`).
+
+### Deploy notes for the lead
+
+1. Apply `0021_app_store_blockers.sql`.
+2. Deploy `delete-account`, `delete-install-data`, `consent`, `ai-report`, `llm-proxy` and `stt-proxy`. The last two
+   gain the consent check.
+3. The secrets: the four `APPLE_*` (when the owner has the key) and `ACCOUNT_DELETION_PEPPER` (any long random
+   string; optional).
+4. **Order matters for live testers:** an app build without the consent sheet gets 403 on Kiri and speech once the
+   proxies are redeployed. Either ship the build first, or set `AI_CONSENT_ENFORCE=off` until it is out, then remove
+   it.
+5. The MFK purge only with the owner's go-ahead.

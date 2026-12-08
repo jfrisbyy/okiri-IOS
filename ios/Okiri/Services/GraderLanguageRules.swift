@@ -48,6 +48,13 @@ nonisolated struct GraderLanguageRules: Hashable, Sendable {
         registry[language.trimmingCharacters(in: .whitespaces).lowercased()] ?? .none
     }
 
+    /// The rules for a card: its own language's (task #36: every card on the active
+    /// language's record carries that language), or the authored content's for a card from
+    /// before languages were recorded.
+    static func rules(forGap gap: GapItem) -> GraderLanguageRules {
+        gap.language.map { rules(for: $0) } ?? authoredContent
+    }
+
     /// The rules of the shipped authored lessons (FoundationContent.json is the French
     /// course), which every grader call without an explicit language uses.
     static var authoredContent: GraderLanguageRules { rules(for: TargetLanguageConfig.french.code) }

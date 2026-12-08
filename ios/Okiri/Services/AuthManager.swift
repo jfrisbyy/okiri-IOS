@@ -179,6 +179,17 @@ final class AuthManager {
         user = nil
     }
 
+    // MARK: - After account deletion (AS-1b)
+
+    /// The account is gone on the server: end the session on this device only, WITHOUT the backup upload
+    /// (`beforeSignOut`), which would write the deleted learner's record back. It counts as the learner's own
+    /// sign-out, so the coordinator clears the device record (`AppStore.clearForSignOut`, which never uploads).
+    func endSessionAfterDeletion() async {
+        didSignOutExplicitly = true
+        try? await client?.auth.signOut(scope: .local)
+        user = nil
+    }
+
     // MARK: - Helpers
 
     private func isCancellation(_ error: Error) -> Bool {

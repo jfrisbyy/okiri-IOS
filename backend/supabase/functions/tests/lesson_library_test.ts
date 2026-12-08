@@ -319,7 +319,7 @@ Deno.test("a comprehension check is written once per source window and level fro
     const ref = "clip:vid00000001:30-90";
     const h = harness(undefined, { texts: { [ref]: SOURCE_TEXT } });
     const n = need(language, { type: "comprehension_check", conceptId: null, source: { kind: "clip", videoId: "vid00000001", start: 30, end: 90 } });
-    const first = await getItem(h.deps, req(n), GUEST);
+    const first = await getItem(h.deps, req(n), FREE);
     assert(first.ok && !first.reused, JSON.stringify(first));
     if (!first.ok) continue;
     assertEquals(first.item.source?.ref, ref);
@@ -346,7 +346,7 @@ Deno.test("from B1 a comprehension check is written in the target language with 
     const h = harness(undefined, { texts: { [ref]: SOURCE_TEXT } });
     const n = need(language, { type: "comprehension_check", level: "B2", conceptId: null, source: { kind: "article", originalId: "0b0b0b0b-0000-4000-8000-000000000009" } });
     assertEquals(itemNativeLanguage(n), null);
-    const first = await getItem(h.deps, req(n), GUEST);
+    const first = await getItem(h.deps, req(n), FREE);
     assert(first.ok && first.item.nativeLanguage === null && first.item.questions.every((q) => q.promptLanguage === "target"));
     const other = await getItem(h.deps, req({ ...n, nativeLanguage: "hi" }), GUEST);
     assert(other.ok && other.reused, "one target-only check serves learners of every native language");

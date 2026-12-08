@@ -1370,10 +1370,10 @@ The wave 3 verifier raised three questions. Decisions:
   counting error made when the list was written (it matches the 49-row candidate ranking in
   `language-expansion.md`, not the owner's picks). No language was dropped. The specs that copied
   "49" (monetization, beta ops, App Store kit) are corrected when the list settles.
-- **Added:** Hausa and Oromo join the launch list (43 named).
-- **Under measured review:** Amharic, Yoruba and Tigrinya (Yoruba had been "off for now"). Languages
-  round 4 measures speech recognition, AI text quality and voices for all five, surveys what is
-  available online to close each gap, and writes their concept maps and briefs. The owner decides
-  on the three after `docs/languages/round4-readiness.md`.
+- **The launch list stays at 41 named languages.**
+- **Under measured review (not yet on the list):** Amharic, Yoruba, Tigrinya, Hausa and Oromo
+  (Yoruba had been "off for now"). Languages round 4 measures speech recognition, AI text quality
+  and voices for all five, surveys what is available online to close each gap, and writes their
+  concept maps and briefs. The owner decides on each after `docs/languages/round4-readiness.md`.
 - **Mapping round 3** covers Dutch, Turkish, Polish, Indonesian and Vietnamese, the five listed
   languages that had no concept map yet.

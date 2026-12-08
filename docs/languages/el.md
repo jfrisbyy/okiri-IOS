@@ -234,7 +234,7 @@ reviewer's sign-off before it enters the allowlist.**
 
 | Category | Channel (URL) | Notes [I] |
 |---|---|---|
-| **Public broadcaster** | ERT (https://www.youtube.com/@ERTofficial, page name "Ert Official"), ERT World (https://www.youtube.com/@ERTWorld), ERT Kids (https://www.youtube.com/@ertkids) | Public TV; ERT Kids for A2 listening; confirm the ERT channel is official |
+| **Public broadcaster** | ERT (official channel: https://www.youtube.com/@ert, verified, ~763K subscribers), ERT World (https://www.youtube.com/@ERTWorld) | Public TV. Correction (8 Dec): `@ertkids` is NOT ERT (a private child's channel) and must never be seeded; see `docs/content-sources/by-language/slavic-greek-turkish.md` |
 | **News and talk** | SKAI.gr (https://www.youtube.com/@skaigr), CNN Greece (https://www.youtube.com/@cnngreece), Η ΚΑΘΗΜΕΡΙΝΗ (https://www.youtube.com/@kathimerini), protothema (https://www.youtube.com/@protothema), ertnews (https://www.youtube.com/@ertnews) | B2; confirm ertnews is ERT's |
 | **Commercial TV** | ANT1 TV (https://www.youtube.com/@ant1tv), Alpha TV Greece (https://www.youtube.com/@alphatv), OPEN (https://www.youtube.com/@openTVgr), StarTvGreece (https://www.youtube.com/@startvgr) | Series, comedy, cooking; B1–C1 |
 | **Learning (real speech)** | Easy Greek (https://www.youtube.com/@EasyGreekVideos) | Street interviews with subtitles; A2–B1; the best early real-speech source |

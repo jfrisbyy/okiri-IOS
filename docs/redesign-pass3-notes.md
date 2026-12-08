@@ -1218,3 +1218,17 @@ in this order:
 
 No bought followers or views; paid promotion goes through the platforms' own tools. The domain
 is not bought yet. Estimated tool cost is about $100–200 a month, before promotion spend.
+
+**Languages and video follow-ups (owner, 8 December 2026, morning).**
+- **Eight more launch languages, fully launch-level with no "beta" label:** Tagalog, Jamaican
+  Patois, Somali, Twi, Nigerian Pidgin, Catalan, Cape Verdean Creole and Cebuano. They join
+  Waves A–C and Haitian Creole and Lingala. Lingala and Haitian Creole also lose the beta label.
+  - Each gets the full treatment: a concept map, a frequency plan, content sources and routing.
+  - Where live speaking or pronunciation feedback is less exact, a different route is fine.
+  - Every language should be just as immersive, with as much content.
+- **Speech:** test Meta's Omnilingual ASR (Apache-2.0) against MMS.
+- **Videos:**
+  - far fewer whoosh sounds: only on a big moment, at the editor's discretion;
+  - royalty-free background music in some types, especially news and discover stories;
+  - explore longer-form series in the style of story creators. The owner will send reference
+    videos.

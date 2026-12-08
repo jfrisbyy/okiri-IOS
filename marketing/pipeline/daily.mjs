@@ -351,7 +351,8 @@ export async function runDay(opts = {}) {
           }
           const deckItem = writeItem(path.join(outDir, "items", `${deck.id}.item.json`), {
             id: deck.id, lang: it.lang, type: "carousel", format: "carousel", group: deck.group ?? it.example.id, parent: it.example.id,
-            deck: deckFile, caption: it.caption ? { ...it.caption, alt: it.caption.alt ?? it.caption.title } : null,
+            deck: deckFile, review: deck.review ?? path.join(path.dirname(it.example.script), "REVIEW.md"),
+            caption: it.caption ? { ...it.caption, alt: it.caption.alt ?? it.caption.title } : null,
           });
           const rep = runCheck(deckItem, { outFile: path.join(outDir, "checks", `${deck.id}.json`), extra: slides.length ? ["--slides", ...slides] : ["--pre-render"] });
           reports.push(rep);

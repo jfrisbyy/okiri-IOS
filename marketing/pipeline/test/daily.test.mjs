@@ -68,6 +68,13 @@ test("a full dry-run day: every stage runs, nothing reaches the network, committ
   assert.ok(s.stages["checks:videos"].results.every((x) => x.mode === "mock"));
   // the phrase item passed its gates and was scheduled on the mock Upload-Post, then published and measured
   assert.ok(s.stages.schedule.scheduled >= 2, JSON.stringify(s.stages.schedule));
+  // approvals go through the review page: batch + page written, simulated owner, captions from the copy sidecar
+  const rv = s.stages.schedule.review;
+  assert.ok(rv && fs.existsSync(path.join(s.out, rv.page)), JSON.stringify(rv));
+  assert.equal(rv.approved, rv.approvable);
+  const batch = JSON.parse(fs.readFileSync(path.join(s.out, "review", "batch-2026-12-09.json"), "utf8"));
+  const phrase = batch.accounts.fr.entries.find((e) => e.id === "fr-04-phrase");
+  assert.ok(phrase.approvable && phrase.caption.hashtags.length, JSON.stringify(phrase));
   assert.ok(Object.keys(s.stages.schedule.by_account).every((k) => k.startsWith("fr/")));
   assert.ok(s.stages.analytics.collected.measured >= 2);
   assert.ok(s.stages.analytics.post_performance >= 1);

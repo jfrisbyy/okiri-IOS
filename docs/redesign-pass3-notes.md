@@ -1436,3 +1436,18 @@ likes the idea and paused it for later. The proposal to pick up:
 - **No** dual subtitles: they defeat the point of tapping to find out what you don't know.
 - **No** context line on videos: not scalable.
 - Interface labels stay in the native language.
+
+**Launch list: Hausa, Amharic and isiZulu added (owner, 8 December 2026, late afternoon).** The list
+now names **44** target languages. The three get the same treatment as every other launch language,
+as thoroughly as possible and launch-ready, not a separate long project:
+- **Hausa** (`ha`) and **isiZulu** (`zu`): Latin script; they join wave 7's language plumbing
+  (TargetLanguageConfig, readiness, routing, frequency lists, content sources, flags) and the
+  per-language audits, like the others.
+- **Amharic** (`am`): joins wave 6's non-Latin foundation as an **Ethiopic (fidel) script pack**
+  (script track, reading aid, homophone-letter folding in grading, word-piece re-join for
+  recognition, fonts, input), then wave 7 like the rest.
+- The effort estimates in the round 4 and 4b briefs assumed a human team; the waves build them.
+- Still open for the owner, from the briefs: a one-off paid linguist check per language
+  (recommended, not a blocker), and the voice choice per language.
+- Yoruba stays next in line behind its two gates (tone check, voice listening test); Oromo,
+  Tigrinya, Kikongo and Fula are on hold with the unblock conditions in their briefs.

@@ -140,7 +140,7 @@ export function bandRank(band: CefrBand | null | undefined): number {
  */
 export function easeDistance(item: CefrBand, learner: CefrBand, aboveWeight: number = SOURCE_PAGE_CONFIG.aboveWeight): number {
   const d = bandRank(item) - bandRank(learner);
-  return d > 0 ? d * aboveWeight : -d;
+  return d > 0 ? d * aboveWeight : Math.abs(d);
 }
 
 /** "Mostly A2–B1": the bands holding the central `share` of the levelled items; null with none. */

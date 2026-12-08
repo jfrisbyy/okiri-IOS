@@ -473,6 +473,22 @@
         "properties": { "targetLanguage": "fr", "itemId": "yt:fixtureVid2", "ms": 180, "preloaded": true }
       },
       {
+        "eventId": "a0000000-0000-4000-8000-000000000027",
+        "name": "source_page_open",
+        "installId": "11111111-2222-4333-8444-555555555555",
+        "sessionId": "fixture-session-0001",
+        "clientTs": "2026-12-07T10:12:00.000Z",
+        "properties": {
+          "targetLanguage": "fr",
+          "kind": "video",
+          "ref": "UCaaaaaaaaaaaaaaaaaaaaaa",
+          "from": "card",
+          "itemId": "yt:fixtureVid2",
+          "layout": "shows",
+          "resumed": true
+        }
+      },
+      {
         "eventId": "b0000000-0000-4000-8000-000000000001",
         "name": "feed_request",
         "installId": "99999999-8888-4777-8666-555555555555",

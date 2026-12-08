@@ -179,6 +179,8 @@ private struct FeedScreen: View {
     @State private var liveToday: FeedToday?
     /// Smart search is open over the feed (SmartSearchLauncher.swift).
     @State private var searchOpen = false
+    /// Wave 5 (source pages): the page a card's creator, channel or outlet name opened.
+    @State private var sourcePage: SourcePageRequest?
 
     private let home: FeedHomeActions?
 
@@ -200,6 +202,7 @@ private struct FeedScreen: View {
     private var isOverlayPresented: Bool {
         detailsItem != nil || showSettings || wordSelection != nil || watchRequest != nil
             || articleToRead != nil || speakPrompt != nil || shadowingRequest != nil || searchOpen
+            || sourcePage != nil
     }
 
     /// The card on screen may play: the feed is visible, the app is active and
@@ -236,6 +239,7 @@ private struct FeedScreen: View {
         }
         .onChange(of: home?.refreshToken ?? 0) { _, _ in refreshToday() }
         .modifier(sheets)
+        .modifier(SourcePagePresentation(request: $sourcePage, model: model, store: store))   // wave 5: source pages
     }
 
     // MARK: Content
@@ -550,8 +554,17 @@ private struct FeedScreen: View {
                     onReveal: { model.revealSayIt(item) },
                     onHeard: { transcript in model.recordSayItAttempt(item, transcript: transcript) })
             },
-            revealSayIt: { item in model.revealSayIt(item) }
+            revealSayIt: { item in model.revealSayIt(item) },
+            onOpenSource: { ref in openSource(ref) }
         )
+    }
+
+    /// Wave 5 (source pages): a card's creator, channel or outlet name opens its page; the card on
+    /// screen is the one tapped (its clip offers "Keep watching from here").
+    private func openSource(_ ref: SourceRef) {
+        let current = currentId.flatMap { model.item(id: $0) }
+        let opening = current.flatMap { SourceRef.of($0)?.key == ref.key ? $0 : nil }
+        sourcePage = SourcePageRequest(ref: ref, opening: opening, origin: .card)
     }
 
     /// "See your path" on a progress card: Learn, when the feed is the home.

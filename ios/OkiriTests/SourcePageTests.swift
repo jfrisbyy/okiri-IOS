@@ -79,7 +79,7 @@ struct SourcePageTests {
            {"videoId":"\(vid(4))","title":"Familiar 4","thumbnailUrl":"","durationSeconds":90,"isShort":true,
             "publishedAt":"2026-11-30T10:00:00Z","viewCount":2000000,"level":null,"levelIsEstimate":false,
             "levelPending":false,"inPool":true,"reverse":true,"topic":"film","moments":[],"item":null},
-           {"videoId":"bad","title":"Broken","durationSeconds":0}
+           {"videoId":"bad","durationSeconds":"none"}
          ],
          "articles":[],
          "sections":[{"id":"easy","ids":["\(vid(1))"]},{"id":"latest","ids":["\(vid(3))","\(vid(2))","\(vid(1))","\(vid(4))"]},

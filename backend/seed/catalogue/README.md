@@ -42,11 +42,11 @@ what the listing says; it gives nothing a head start.
 
 ## Files and counts
 
-13 files, 70,625 rows, 35.7 MB. Validated: every line parses as JSON and has every field (0 bad lines), every language is a launch code, and no (collection, id) repeats (0 duplicates).
+13 files, 70,735 rows, 35.7 MB. Validated: every line parses as JSON and has every field (0 bad lines), every language is a launch code, and no (collection, id) repeats (0 duplicates).
 
 | File | Rows | Strict true | Strict unknown | Strict false | n/a (licence-based) | Kids guess | With audio | Storefront-blocked | MB |
 |---|---|---|---|---|---|---|---|---|---|
-| `african_storybook.jsonl` | 1,090 | 0 | 0 | 0 | 1,090 | 1,090 | 6 | 0 | 0.62 |
+| `african_storybook.jsonl` | 1,200 | 0 | 0 | 0 | 1,200 | 1,200 | 6 | 0 | 0.69 |
 | `aozora_bunko.jsonl` | 4,449 | 4,449 | 0 | 0 | 0 | 367 | 0 | 3,480 | 2.90 |
 | `dbnl_pd.jsonl` | 7,447 | 4,393 | 3,048 | 6 | 0 | 1,358 | 0 | 67 | 3.70 |
 | `global_storybooks.jsonl` | 326 | 0 | 0 | 0 | 326 | 326 | 207 | 0 | 0.20 |
@@ -59,7 +59,7 @@ what the listing says; it gives nothing a head start.
 | `project_gutenberg_en.jsonl` | 13,638 | 13,638 | 0 | 0 | 0 | 2,917 | 0 | 1,573 | 6.39 |
 | `standard_ebooks.jsonl` | 1,551 | 581 | 665 | 305 | 0 | 0 | 0 | 527 | 0.84 |
 | `wolne_lektury.jsonl` | 7,693 | 0 | 7,535 | 158 | 0 | 627 | 1,703 | 2,431 | 4.41 |
-| **Total** | **70,625** | | | | | | | | **35.7** |
+| **Total** | **70,735** | | | | | | | | **35.7** |
 
 ### Per launch language
 
@@ -107,7 +107,7 @@ what the listing says; it gives nothing a head start.
 | ar | 1,751 | Hindawi 1,745, LV 5, PG 1 |
 | el | 283 | PG 218, LV 36, GS 29 |
 | ha | 4 | GS 4 |
-| am | 137 | ASb 108, GS 29 |
+| am | 247 | ASb 218, GS 29 |
 | zu | 392 | ASb 373, GS 19 |
 
 Languages with no rows have no catalogue-able open listing today; their content comes from
@@ -130,7 +130,7 @@ on 429 or 503, and stop a source that blocks you.
 | `hindawi.jsonl` | `https://api.researchdata.se/dataset/2024-145/1/file/documentation/metadata.tsv` (SND dataset 2024-145, CC BY 4.0, sha256 `078a2762…2bd1`) | Every row (1,745). The corpus keeps only books whose original and translation are PD or CC BY 4.0; which of the two is per colophon, so `strict_pd_pass` is `unknown`. Translators are Hindawi's (named in the colophon, not the TSV). Kids guess: category `children.stories` |
 | `kb_adl.jsonl` | Metadata CSV inside `https://loar.kb.dk/server/api/core/bitstreams/039e07ee-b9ba-48f8-8ff5-dee1acefdfc9/content` (`public_domain_adl_dataset.zip`, 36 MB, Public Domain Mark 1.0; record https://loar.kb.dk/handle/1902/49121) | Only `adl_dataset_metadata.csv` was kept (the zip and its TEI texts were deleted after reading); `year` is the edition's, so a year after 1930 with a death by 1955 is `unknown` |
 | `wolne_lektury.jsonl` | `https://wolnelektury.pl/api/books/`, `https://wolnelektury.pl/api/audiobooks/`, `https://wolnelektury.pl/api/authors/` and each `https://wolnelektury.pl/api/authors/<slug>/` (579 requests, 1.2 s apart) for the death date (`Zm.`) | Every book (7,693, incl. parts of collections). Translators and first publication are not in the list, so a work whose authors died by 1955 is `unknown`; a later death is `false` but still usable under WL's own CC BY-SA / FAL edition licence (tier B). Kids guess: genre or title with *dla dzieci*, *bajka*, *baśń*, *kołysanka*, *wyliczanka*, *rymowanka* |
-| `african_storybook.jsonl` | Book list `https://www.africanstorybook.org/booklistjs.php` (one request), then each book's back cover by `POST https://www.africanstorybook.org/read/readbook.php` with `id=<id>&d=0&a=0`, one every 1.3 s, in the order sw, zu, am, af, ha, so, tw (Asante, Akuapem, Fante), ln, pcm, kea, pt, ar, fr, en | The back cover gives the credits (author, translator, illustrator) and the licence line. Kept: CC BY (and BY-SA) only; NC, ND and no licence are refused (L8) and not written. Result on 8 December 2026: 5,816 books listed in these 14 languages; back covers read for 1,156; **1,090 kept** (CC BY), 66 refused as NC, 0 refused with no licence line or ND; 4,660 not read yet (this run stopped after the 10 African and Creole languages; pt, ar, fr and en are read by re-running the fetch, which resumes from `backcovers.jsonl`). Per language: sw 609 kept / 24 NC / 0 none or ND; zu 373 kept / 40 NC / 0 none or ND; am 108 kept / 2 NC / 0 none or ND / 186 not read; af 0 kept / 0 NC / 0 none or ND / 248 not read; ha 0 kept / 0 NC / 0 none or ND / 141 not read; so 0 kept / 0 NC / 0 none or ND / 92 not read; tw 0 kept / 0 NC / 0 none or ND / 154 not read; ln 0 kept / 0 NC / 0 none or ND / 27 not read; pcm 0 kept / 0 NC / 0 none or ND / 18 not read; kea 0 kept / 0 NC / 0 none or ND / 5 not read; pt-BR 0 kept / 0 NC / 0 none or ND / 221 not read; ar 0 kept / 0 NC / 0 none or ND / 66 not read; fr 0 kept / 0 NC / 0 none or ND / 317 not read; en 0 kept / 0 NC / 0 none or ND / 3185 not read. No back cover carried audio |
+| `african_storybook.jsonl` | Book list `https://www.africanstorybook.org/booklistjs.php` (one request), then each book's back cover by `POST https://www.africanstorybook.org/read/readbook.php` with `id=<id>&d=0&a=0`, one every 1.3 s, in the order sw, zu, am, af, ha, so, tw (Asante, Akuapem, Fante), ln, pcm, kea, pt, ar, fr, en | The back cover gives the credits (author, translator, illustrator) and the licence line. Kept: CC BY (and BY-SA) only; NC, ND and no licence are refused (L8) and not written. Result on 8 December 2026: 5,816 books listed in these 14 languages; back covers read for 1,273; **1,200 kept** (CC BY), 73 refused as NC, 0 refused with no licence line or ND; 4,543 not read yet (this run stopped after the 10 African and Creole languages; pt, ar, fr and en are read by re-running the fetch, which resumes from `backcovers.jsonl`). Per language: sw 609 kept / 24 NC / 0 none or ND; zu 373 kept / 40 NC / 0 none or ND; am 218 kept / 9 NC / 0 none or ND / 69 not read; af 0 kept / 0 NC / 0 none or ND / 248 not read; ha 0 kept / 0 NC / 0 none or ND / 141 not read; so 0 kept / 0 NC / 0 none or ND / 92 not read; tw 0 kept / 0 NC / 0 none or ND / 154 not read; ln 0 kept / 0 NC / 0 none or ND / 27 not read; pcm 0 kept / 0 NC / 0 none or ND / 18 not read; kea 0 kept / 0 NC / 0 none or ND / 5 not read; pt-BR 0 kept / 0 NC / 0 none or ND / 221 not read; ar 0 kept / 0 NC / 0 none or ND / 66 not read; fr 0 kept / 0 NC / 0 none or ND / 317 not read; en 0 kept / 0 NC / 0 none or ND / 3185 not read. No back cover carried audio |
 | `global_storybooks.jsonl` | Story lists `<site>/stories/<code>/` and story pages `<site>/stories/<code>/<NNNN>/` (1.2 s apart) on `https://global-asp.github.io/storybooks-{haiti,jamaica,nigeria,ghana,french,spanish,poland,ellada,italian,portuguese,romanian,catalan,germany}` and `https://storybooksafricanlanguages.net` (sw, so, am, zu, af; `ln` answered 404) | Credits and licence from the page colophon; audio = the page has an `.mp3` and not "currently not available". Kept: CC BY / BY-SA only. Result: 447 story pages read across 15 language lists; **326 kept** (CC BY 3.0 or 4.0) and 121 refused (CC BY-NC 3.0). The lists for `it`, `pt`, `ro`, `ca`, `de` (global-asp.github.io) and `ln` (storybooksafricanlanguages.net) answered 404 on 8 December 2026: those sites may use other paths; re-check by hand. Audio among kept stories: sw 29, so 29, am 28, af 29, fr 29, es 29, pl 29, zu 5; none in ht, jam, pcm, ha, tw, el |
 | `kalliope.jsonl` | `https://kalliope.org/da/poets/{dk,no,se}/name`, then `https://kalliope.org/da/works/<poet>` for each poet who died by 1955 (1.3 s apart); data from the pages' `__NEXT_DATA__` JSON | One row per published work (collection), not per poem; `first_published` from the work's year. Result: 591 poets listed (dk, no, se); 561 died by 1955 and their works pages were read; **1,149 works** with text (da 1,011, nb 63, sv 75); strict `true` 660, `unknown` 431 (no work year), `false` 58 (first published after 1930). Kalliope's own transcriptions are treated as PD text (tier A); see the library spec's owner decision 9 |
 

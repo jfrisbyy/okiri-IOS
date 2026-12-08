@@ -2005,3 +2005,116 @@ export const TTS_ROUTING_CONFIG = {
    *  of audio, ≤ $0.06 a day at $0.04 per 1,000). Past it the device uses its own voice. Mirrors Tuning.ttsStandardUserDailyChars. */
   standardUserDailyChars: 1_500,
 } as const;
+
+// MARK: - News quality, images and first-open content seeding (wave 5, task #39; docs/news-quality.md). Edit only
+// inside this block. Kept outside CONFIG so this package's hunk never touches another package's lines.
+
+export const NEWS_QUALITY_CONFIG = {
+  /** Version of the classifier prompt and rules, stored with every verdict (`originals.classifier_version`). */
+  classifierVersion: 1,
+  /** The `news_quality` job (every `runEveryMinutes`; migration 0034 schedules it). */
+  job: { runBudgetMs: 110_000, runEveryMinutes: 10 },
+  classifier: {
+    /** Stories per classifier call (CONFIG.llm.maxTokens.classify = 200 fits about four short verdicts). */
+    batchSize: 4,
+    /** Stories one run classifies at most. */
+    maxPerRun: 60,
+    /** Classifier calls per UTC day (global counter `news_classify`). */
+    dailyCap: 400,
+    /** A story below this relevance (0–1: how interesting and accessible to a general audience of language learners) is not served. */
+    minRelevance: 0.35,
+    /** Page kinds the classifier may name; only `servedKinds` are served (homepages, roundups, listings, press releases are not stories). */
+    kinds: ["article", "explainer", "opinion", "roundup", "listing", "press_release", "other"] as string[],
+    servedKinds: ["article", "explainer"] as string[],
+    /** Why a story's tone is not OK for a first session or A1 (closed list; `none` = OK). Such stories are served from A2 up. */
+    toneReasons: ["none", "violence", "war", "terrorism", "crime", "disaster", "death", "abuse", "self_harm", "graphic"] as string[],
+  },
+  /** Page-shape rules applied before anything is stored (pure, no model call). */
+  url: {
+    /** Hosts that are not news articles: social posts, video sites, search and link aggregators. */
+    nonNewsHosts: [
+      "bsky.app", "x.com", "twitter.com", "facebook.com", "instagram.com", "tiktok.com", "youtube.com", "youtu.be", "reddit.com",
+      "t.me", "linkedin.com", "threads.net", "news.google.com", "google.com", "bing.com", "duckduckgo.com", "wikipedia.org",
+    ] as string[],
+    /** Path patterns of section fronts, topic and tag pages, pagination and archives (case-insensitive regex sources). */
+    listingPathPatterns: [
+      "^/?$", "^/(?:[a-z]{2}(?:-[a-z]{2})?)/?$", "/topics?/", "/tags?/", "/page/\\d+", "/section", "newssection", "/archive",
+      "/category/", "/latest/?$", "/news/?$", "/world/?$", "/live/?$",
+    ] as string[],
+  },
+  /**
+   * The owner's outlet lists (docs/news-quality.md, "Outlets"). Starts EMPTY: Okiri approves no outlet on its own.
+   * `preferredDomains` rank a little higher (and may be searched as followed outlets, like CONFIG.security.newsOutlets);
+   * `blockedDomains` are never stored or served. The same switches live per domain in `news_sources.approved` /
+   * `news_sources.blocked` (migration 0034), which the owner can set without a deploy.
+   */
+  outlets: { preferredDomains: [] as string[], blockedDomains: [] as string[] },
+  /** Ranking inside `news_candidates_v2` (migration 0034 reads these from the request's news params). */
+  ranking: {
+    freshnessWeight: 0.6,
+    relevanceWeight: 0.4,
+    /** Added for an owner-approved outlet. */
+    approvedBonus: 0.15,
+    /** Most stories per primary topic node in one request (variety; followed outlets are exempt). */
+    topicCap: 2,
+    /** Serve stories the classifier has not judged yet (false: only judged stories; the job runs every 10 minutes). */
+    allowUnclassified: false,
+    /** Levels whose news is gentle: only stories judged `tone_ok` (first sessions are gentle too, `first_open.gentleNews`). */
+    gentleLevels: ["A1"] as string[],
+  },
+  /** The article's own lead image (og:image), hotlinked with "Image: <outlet>" (docs/news-quality.md, "Images"). */
+  image: {
+    /** Honest user agent (never a browser's); robots.txt groups for `robotsAgent` and `*` are obeyed. */
+    userAgent: "OkiriBot/1.0 (+https://okiri.app/bot)",
+    robotsAgent: "okiribot",
+    fetchTimeoutMs: 5_000,
+    /** Bytes of the article read at most (the <head> is enough). */
+    maxHtmlBytes: 262_144,
+    maxRobotsBytes: 65_536,
+    /** Check the image answers without a Referer (as the app loads it), so a hotlink-protected image is never used. */
+    verifyImage: true,
+    /** Stories one run looks up, and lookups in flight at once. */
+    maxPerRun: 30,
+    concurrency: 6,
+    /** Hours before a story whose lookup found nothing is tried again (never more than once a day). */
+    retryHours: 24,
+  },
+  /** First-open seeding: shared level versions written before anyone asks (the `level_versions` job writes the queue). */
+  seed: {
+    /** Levels seeded for every configured feed language (CONFIG.languages). */
+    levels: ["A1", "A2"] as string[],
+    kinds: ["news", "discover", "story"] as string[],
+    /** Originals queued per language and level per run. */
+    maxPerRun: 30,
+  },
+  /** The headline sandwich: `nativeHeadline` (per native language) and `targetLine` (one short A1 line per target language). */
+  lines: {
+    /** Native languages lines are written for (English today; add codes as native languages launch). */
+    natives: ["en"] as string[],
+    promptVersion: 1,
+    /** Originals one run writes lines for, and the day's cap (global counter `headline_lines`). */
+    maxPerRun: 20,
+    dailyCap: 600,
+    /** The target line's longest length, words (A1: one short sentence). */
+    targetLineMaxWords: 12,
+    /** The native headline's longest length, words. */
+    nativeHeadlineMaxWords: 16,
+    /** Judge every line for faithfulness, like level versions (CONFIG.rewrite.judgeFaithfulness). */
+    judge: true,
+  },
+} as const;
+
+// MARK: - Core pack pre-generation for first open (wave 5, task #39; docs/news-quality.md "Packs"). Edit only inside this block.
+
+export const PACK_PREGEN_CONFIG = {
+  /** Frequency bands pre-generated, the first packs of each (a guest only ever reuses saved packs: lessons H3/H4). */
+  bands: [1, 2] as number[],
+  packsPerBand: 12,
+  /** Native languages each pack is written for. */
+  natives: ["en"] as string[],
+  /** The level a band's pack is written at (the device asks with the learner's level; `levelsAround` matches neighbours). */
+  levelByBand: { 1: "A1", 2: "A1", 3: "A2", 4: "A2", 5: "B1", 6: "B1", 7: "B2" } as Record<number, string>,
+  /** Packs generated per run at most, and the run's time budget. */
+  maxPerRun: 24,
+  runBudgetMs: 110_000,
+} as const;

@@ -9,7 +9,7 @@ radio/make_corpus.py), tokenises with lntext, and writes:
 and adds a "radio" block to summary.json (curves, noise proxies, prompt-skew fall-out).
 
 All inputs are untrusted text. The ASR transcripts carry roughly 12-30% word errors, which frequency
-counts tolerate better than the text does: see docs/lingala-frequency.md section 9.
+counts tolerate better than the text does: see docs/lingala-frequency.md section 8.
 """
 import collections
 import glob

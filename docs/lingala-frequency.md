@@ -31,6 +31,9 @@ the app").
   head of the list is full of colour and clothing words. Treat the numbers as an upper bound for
   conversation and the head of the list as a **draft that real conversation must correct**
   (see §7 and §6).
+- **Radio update (§8):** 7.5 h of Lingala radio, transcribed with MMS (CC BY 4.0 source audio), is now a fourth
+  source. A WAXAL-ranked top 500 covers 43% of radio against 86% of WAXAL; 121 of the 131 prompt-skew
+  words leave the top 500 of the new balanced ranking. The radio is news, not conversation.
 
 ---
 
@@ -456,3 +459,169 @@ To reproduce (the raw folder holds `waxal_*.json`, `fleurs_*.tsv`, `fw_*.json`):
   noise, as `curriculum/ln.md` §9 already said.
 - **Licences:** WAXAL and Lexique are share-alike. Keep the list server-side, or ship it with
   CC BY-SA 4.0 and attribution. Not legal advice.
+
+---
+
+## 8. Radio transcripts (added 8 December 2026)
+
+**Why.** §7 said WAXAL is picture description, not conversation, and that real speech must correct the
+head of the list. This section adds 7.5 hours of Lingala radio, transcribed by MMS, as a fourth source
+(WAXAL, FLEURS, web, **radio**). It is a correction for the *prompt* skew. It is **not** conversation:
+it is news bulletins (§8.1).
+
+### 8.1 Sources: what was used and what was skipped
+
+| Source | Terms read | Decision |
+|---|---|---|
+| **Congolese Speech Radio Corpus (CSRC)**, Lingala part, 274 h (187.6 h from a broadcaster's archive, 86.4 h of Creative-Commons YouTube clips, paper Table 5) | **CC BY 4.0** on the Mendeley record (DOI 10.17632/28x8tc9n9k.1; Kimanuka, wa Maina, Büyük 2023, Data in Brief). The record notes that third-party content may need further permission. The paper says the authors hold written agreements with the broadcasters | **Used.** Read through the Hugging Face repackaging `BantuLanguagesInitiative/CSRC` (CC BY 4.0, already VAD-chunked, quality-scored). The Mendeley file link sat behind a Cloudflare bot challenge and was not used. The repackaging is third-party: its card says it is not the original repository |
+| **Radio Okapi site** (radiookapi.net, "Journal lingala", MP3 per bulletin) | `robots.txt` allows the episode pages (crawl delay 10 s). The About page, the charter and the episode pages state **no reuse licence** | **Skipped: terms unclear.** (The CSRC audio is largely these bulletins by file name, but it comes under the dataset's own licence.) |
+| **VOA Lingala** | `lingala.voanews.com` could not be reached from the build environment and no terms page was read. Third-party pages say VOA output "may" be public domain as a US government work | **Skipped: terms unconfirmed.** Worth rechecking from another network |
+| **YouTube audio** | Downloading breaks YouTube's terms | **Not downloaded by this work.** The CSRC's YouTube-origin clips reach us only through its CC BY dataset |
+| Mozilla Data Collective Lingala TTS, WAXAL, FLEURS, LRSC | NOODL-1.0 / CC BY-SA / CC BY / CC BY: all read or studio speech, not radio | Not added here (WAXAL and FLEURS already in) |
+
+**What the audio is.** 329 separate recordings dated 2015-06 to 2022-09, mostly evening (829 chunks) and
+morning (219) "journal lingala" bulletins. Newsreader speech plus short interview clips. Formal news
+register. Chunks are 6-30 s (the corpus's own VAD and chunking; `quality_score` 3 only).
+
+### 8.2 How it was transcribed
+
+- **Model:** `facebook/mms-1b-all` with the `lin` adapter, greedy CTC, CPU, one chunk at a time
+  (`ios/tools/frequency/ln/radio/transcribe_csrc.py`). About 0.27 s of compute per second of audio.
+  The weights are CC-BY-NC 4.0: the transcripts and counts are for pre-commercial research use, as in
+  `lingala-pilot.md`.
+- **Sample:** every 6th Lingala chunk of eight spread-out shards (37, 41, 45, 49, 53, 57, 61, 65) so that
+  dates and bulletins mix. 8.21 h in 1,184 chunks. This is about 3% of the 274 h available.
+- **Confidence per chunk:** `conf_mean` is the mean maximum softmax probability over non-blank frames.
+  `conf_min10` (mean of the lowest 10% of frames) and `blank_frac` are stored too.
+- **Calibration** (`radio/calibrate_conf.py`, `data/radio/calibration.json`): the same pipeline on 100 WAXAL
+  test clips with reference text gives **28.6% WER** (the literature figure is 28.9%). By confidence:
+
+  | `conf_mean` band | Clips | WER |
+  |---|---|---|
+  | 0.19-0.90 (lowest 10%) | 10 | **65%** |
+  | 0.91-0.94 | 15 + 25 | 31-32% |
+  | 0.95-0.96 | 25 | 28% |
+  | 0.96-0.98 | 25 | 12% |
+  | Kept, `conf_mean` >= 0.90 | 91 | **25.1%** |
+
+  The gate is **`conf_mean` >= 0.90 and at least 3 words**. It dropped 99 of 1,184 chunks (8.4%),
+  leaving **1,085 chunks, 7.50 h, 62,502 words**. This is a small calibration set on picture speech; broadcast
+  speech is cleaner than WAXAL in the signal but harder in vocabulary (names, French terms), so the
+  true radio WER is not known. Expect roughly the 12-30% range.
+- **Stored:** `data/radio/radio_transcripts.jsonl.gz` (182 KB): text, confidence, recording id, file name,
+  date, slot, start offset. `PROVENANCE.md` and `radio_stats.json` sit beside it. No audio is committed.
+  Downloads were kept in a scratch folder outside the repo and read only by `python3 -I` scripts.
+
+### 8.3 What the radio corpus looks like
+
+| | WAXAL | Radio |
+|---|---|---|
+| Running words | 499,081 | 62,502 |
+| Word types | 19,078 | 11,831 |
+| Types seen once | | 7,930 (67%) |
+| Radio words whose form also occurs in WAXAL, FLEURS or the web | | 88.4% |
+| French-loan share of words | | 2.8% |
+| Words per minute | | about 140 |
+
+The long tail is much noisier than WAXAL's: two thirds of radio types occur once, a mix of names, news
+vocabulary and ASR errors. 11.6% of radio words are forms found in no other source. The head is far more
+trustworthy than the tail.
+
+### 8.4 Coverage curves (share of running words covered by the top N forms)
+
+Own list = ranked on that corpus and measured on it. Forms, not stems.
+
+| List → corpus | Top 50 | 100 | 250 | 500 | 1000 |
+|---|---|---|---|---|---|
+| WAXAL own | 57.9% | 68.1% | 80.1% | 86.1% | 90.6% |
+| **Radio own** | **37.2%** | **45.0%** | **57.0%** | **65.8%** | **73.5%** |
+| WAXAL + radio pooled counts, own | 54.7% | 64.2% | 75.6% | 81.9% | 86.8% |
+| Web own (news text) | 30.0% | 36.6% | 47.1% | 56.4% | 65.7% |
+| WAXAL list → radio | 28.6% | 31.5% | 38.1% | 43.2% | 49.0% |
+| Radio list → WAXAL | 39.0% | 43.1% | 49.8% | 58.8% | 62.3% |
+| Old balanced list (§5) → radio | 30.3% | 35.5% | 41.7% | 49.5% | 56.4% |
+| **New balanced v2 list → radio** | 34.1% | 41.7% | 52.7% | 60.4% | 67.5% |
+| New balanced v2 list → WAXAL | 50.1% | 56.3% | 63.4% | 71.6% | 79.3% |
+| New balanced v2 list → FLEURS | 46.3% | 55.3% | 65.2% | 72.0% | 78.0% |
+| New balanced v2 list → web | 26.7% | 31.8% | 38.8% | 44.4% | 51.3% |
+
+Reading it:
+- **The WAXAL head was a prompt artefact, as feared.** A WAXAL-ranked top 500 covers 86% of WAXAL but only
+  **43% of radio**. A radio-ranked top 500 covers 66% of radio and 59% of WAXAL.
+- **Radio speech is lexically wider than picture description.** Its own top 100 covers 45% against WAXAL's
+  68%, and its top 1,000 covers 73.5% against 90.6%. Part of that gap is ASR noise spreading counts over
+  misspellings; part is real (news talks about more different things).
+- **No list covers all genres.** The balanced v2 list gives up about 15 points on WAXAL (86% → 72% at
+  500) to gain about 11 on radio (49% → 60% against the old balanced list). This is the price of not
+  being tied to one genre. The v2 list is not meant to maximise any one corpus.
+- **Pooling raw counts does not fix the skew.** WAXAL has eight times the words, so 125 of its 131
+  prompt-skew words stay in the pooled top 500. Per-million weighting with a cap does (§8.5).
+
+### 8.5 Prompt-skew words and the proposed balanced ranking
+
+The 131 forms flagged `prompt-skew` in `top500_forms.tsv` (§4) are those whose per-million rate in WAXAL
+is at least 15 times the best of FLEURS and the web.
+
+| Where | How many of the 131 are still in its top 500 |
+|---|---|
+| WAXAL own | 131 |
+| WAXAL + radio, pooled counts | 125 |
+| Radio own | **4** |
+| **Balanced v2** | **10** (*awa, balakisi, balabala, tomoni, pembeni, buku, motane, langi, elenge, kisi*) |
+
+**121 of 131 prompt-skew words leave the top 500** under balanced v2. 268 of the old top 500 forms stay.
+The new top 500 shares 346 forms with the radio top 500 and 239 with the WAXAL top 500.
+
+**Balanced v2** (`balanced_v2_top1000_forms.tsv`, built by `radio_freq.py`):
+
+    score(w) = 0.30·WAXAL + 0.35·radio + 0.20·web + 0.15·FLEURS        (each in occurrences per million words)
+
+with each source's contribution capped at 4× the best of the other three sources (floor 20 per million),
+so a word one source loves and the others lack cannot rank high. A form needs to occur in two or more
+sources, or 20+ times in one. Radio and web are both news, so together they hold 0.55: the list tilts
+towards news. That is a deliberate hedge, not a finding that learners need news words first.
+
+**Proposed use for the core-words track** (a draft, to review with the CEFR hints):
+1. **Take ranks 1-150 of balanced v2 as the first tier.** They are mostly function words and core verbs that
+   occur in several sources (*ya, na, eza/ezali, oyo, yango, te, mpe, moko, bato, kati, kasi, biso...*).
+2. **Drop French function words** (*le, du, des, les, de, pour, tu*): they are in the list because radio
+   and the web code-switch. They carry the `fr-loan` tag. Keep French content loans (*société,
+   démocratique*, names of institutions) but as a separate loan tier, as in §6.
+3. **Split by the `skew` column.** About 43 of the top 500 are `news-skew` (*bokengi, misolo, bokutani,
+   mambi, boyangeli, kivu...*): teach them for recognition (reading, listening to the news register), not
+   production, and at B1. Five are `picture-skew`: teach only when a picture-led pack needs them.
+4. **Re-rank by stem**, as in §6, to count *ezali, bazali, eza* once.
+5. **Leave domains of daily life to Okiri's captions.** Neither WAXAL, news nor the web has shopping,
+   greetings or family talk. This ranking fixes the picture skew; it does not add conversation.
+6. **Rebuild as Okiri's captions arrive,** with a fifth source column and the radio weight lowered.
+
+### 8.6 Caveats
+
+- **ASR noise.** MMS errors at about 12-30% WER on broadcast speech (measured 25-29% on WAXAL here). Wrong
+  words are spread over many spellings, so each is rare and the **tail is noise** (67% of types are
+  singletons). The **head is robust**: frequency counts tolerate substitution errors better than reading
+  the transcript does, because a common word is mostly recognised and its errors are scattered, but
+  common words can also be *over*-produced by the model's language prior. Do not use the transcripts as
+  reference text, and do not count words in the tail.
+- **Register.** News bulletins: names of places, ministries and politicians, and numbers. Not conversation.
+- **Sample size.** 7.5 h is 3% of the CSRC's Lingala audio. The ranking is stable in the head and moves
+  in the tail with more audio. The script is resumable; the cost is CPU time only.
+- **Spelling.** MMS writes Lingala in the style of its training text, not a standard orthography.
+  Radio forms that appear in neither WAXAL nor the web (*etuka* is in the radio top 25 and is one
+  example) were not checked against audio or a speaker; check them by ear before teaching any.
+- **Licences.** CSRC: CC BY 4.0, attribute Kimanuka et al. 2023 and the Hugging Face repackaging. MMS
+  weights: CC BY-NC 4.0, so the transcripts are pre-commercial research data. The lists stay server-side.
+  Not legal advice.
+
+### 8.7 To reproduce
+
+    # scratch folders outside the repo; all downloads are untrusted data
+    python3 -I ios/tools/frequency/ln/fetch_raw.py RAW LEXDIR
+    bash ios/tools/frequency/ln/radio/run_batch.sh WORK MMS_DIR "37 41 45 49 53 57 61 65" 6   # needs mms-1b-all in MMS_DIR
+    python3 -I ios/tools/frequency/ln/radio/make_corpus.py --in WORK/out --out ios/tools/frequency/ln/data/radio --min-conf 0.90
+    python3 -I ios/tools/frequency/ln/build_ln_frequency.py --raw RAW --lexique LEXDIR/Lexique4.15.txt --out OUT \
+        --radio ios/tools/frequency/ln/data/radio --radio-min-conf 0.90
+
+New files in `ios/tools/frequency/ln/data/`: `radio_top500_forms.tsv`, `balanced_v2_top1000_forms.tsv`,
+`radio_phrases_2gram_top200.tsv`, `radio_vs_waxal_skew.tsv`, and the extended `summary.json` (blocks
+`radio` and `radio_curves`).

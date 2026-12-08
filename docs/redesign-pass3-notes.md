@@ -1156,3 +1156,11 @@ sprite sheet, `KiriMood` and its streak settings. No screen still showed it. The
 feature stays. Marketing uses a consistent narrator voice per language account, not a character.
 Note for later: the app icon is a fleur-de-lis, a French symbol, which a multi-language app will
 probably want to replace.
+
+**Social videos (owner, 8 December 2026).** No character or mascot; one narrator voice per
+language account. Full-screen portrait, dynamic: something changes every 1.5–3 s, with
+hand-drawn doodles drawn on in sync with the words, cards over the footage, and light sound
+effects (template v2). Story and news use real images of the real subject, with credits. New
+mode: **English source → target language.** A viral clip or news story English speakers
+already know is shown in English, then shown as you'd naturally say it in the target
+language, explained conversationally.

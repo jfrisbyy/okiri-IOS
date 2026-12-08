@@ -1555,3 +1555,24 @@ as thoroughly as possible and launch-ready, not a separate long project:
   pin code" kind) or anything that sounds AI-written; a background music bed and audio cues on
   reveals as standard. An independent editor pass and automatic checks enforce this before any
   voice credit is spent.
+
+## Decided (owner, 8 December 2026, night): Okiri Kids, a Read section, and every language used to the fullest
+
+- **Okiri Kids is planned now and released alongside Okiri.** A separate kids app on the same code
+  base: kid-friendly media, stories, news, Rhymes & tales, mini games, and things kids already know
+  (official cartoon uploads, embedded only). Build starts once the Okiri beta is proven; because the
+  two share the engine, Kids can ship soon after. **Alignment rule:** every new Okiri feature or spec
+  gets a "Kids impact" note (reuse, adapt, or exclude), so the two never drift apart. Spec:
+  `docs/okiri-kids-spec.md`.
+- **Read section and personal library.** Book excerpt cards in the feed (a few striking lines or a
+  passage at the learner's level, designed to stop the scroll); tap through to the book; "Add to my
+  library" keeps it in the Profile; the whole book is rewritten at the learner's level (public-domain
+  and CC books only), with the original always available, tap-to-learn on every word, and audio
+  where it exists. Comics and manga too. Spec: `docs/read-and-library-spec.md`.
+- **Every language gets its own culture's content, not a French template.** For each launch language
+  find what that culture offers and what's legally usable (Japanese: official anime channels,
+  Aozora Bunko, kamishibai, rakugo; each language its own equivalents): books, audiobooks, comics,
+  folk tales and rhymes, official video channels, news seeds for the auto-vetted news agent, podcasts,
+  kids' content. Survey: `docs/content-sources/by-language/`.
+- **More media types are the goal:** attention spans are short, so variety (short and long video,
+  news, excerpts, books, audio, comics, rhymes, games) is a feature in itself.

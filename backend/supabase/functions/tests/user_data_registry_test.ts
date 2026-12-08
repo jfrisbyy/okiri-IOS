@@ -20,6 +20,8 @@ const EXPLICIT = [
   "public.anon_usage.subject",
   "public.account_deletions.retry_user_id",
   "public.ios_progress_snapshots.user_id",
+  "public.conversation_sessions.user_id",
+  "public.profiles.id",
   "speech.clips.user_id",
 ];
 
@@ -150,6 +152,7 @@ Deno.test("registry: the explicit list matches user_data_coverage() and delete_u
   assert(guest.includes("delete from public.unplayable_reports where install_id = $1"), "a guest's install reports");
   assert(guest.includes("delete from public.anon_usage where subject = $1"), "a guest's signed-out allowance rows");
   assert(fn.includes("delete from public.ios_progress_snapshots where user_id::text = $1::text"), "the snapshot table predates the migrations");
+  assert(fn.includes("delete from public.conversation_sessions where user_id::text = $1::text"), "the legacy conversation table (0028)");
   assert(fn.includes("delete from speech.clips"));
   assert(fn.includes("c.column_name = 'user_id'") && fn.includes("c.data_type = 'uuid'"), "the sweep");
 });

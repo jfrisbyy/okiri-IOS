@@ -42,7 +42,8 @@ for f in 0014_feed_candidates_v2.sql 0016_lesson_library.sql 0017_speak_transcri
   psql_run -f "/migrations/$f"
 done
 for i in 1 2; do echo "apply 0021_app_store_blockers.sql ($i)"; psql_run -f /migrations/0021_app_store_blockers.sql; done
-for f in 0025_video_captions.sql 0026_video_availability.sql 0027_smart_search.sql 0021_app_store_blockers.sql; do
+for f in 0025_video_captions.sql 0026_video_availability.sql 0027_smart_search.sql 0021_app_store_blockers.sql \
+         0028_deletion_coverage_legacy.sql; do
   echo "apply $f"
   psql_run -f "/migrations/$f"
 done

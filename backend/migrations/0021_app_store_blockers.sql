@@ -144,6 +144,13 @@ begin
     v := v || jsonb_build_object('public.ios_progress_snapshots', v_n);
   end if;
 
+  -- The legacy conversation table also predates the migrations: its user_id is text with no FK.
+  if to_regclass('public.conversation_sessions') is not null then
+    execute 'delete from public.conversation_sessions where user_id::text = $1::text' using p_user;
+    get diagnostics v_n = row_count;
+    v := v || jsonb_build_object('public.conversation_sessions', v_n);
+  end if;
+
   -- Kept recordings: the storage object names go back to the Edge Function, which removes them
   -- from the speech-audio bucket; the rows go here (they are `on delete set null`, which would orphan them).
   if to_regclass('speech.clips') is not null then
@@ -289,6 +296,8 @@ as $$
     ('public', 'anon_usage', 'subject', 'i:<install> subjects of the user''s installs (0027; guarded; ip:<hash> rows identify no one)'),
     ('public', 'account_deletions', 'retry_user_id', 'the deletion audit itself; cleared on completion'),
     ('public', 'ios_progress_snapshots', 'user_id', 'explicit, compared as text (created outside the migrations)'),
+    ('public', 'conversation_sessions', 'user_id', 'explicit, compared as text (legacy table, created outside the migrations)'),
+    ('public', 'profiles', 'id', 'on delete cascade from auth.users (legacy table, created outside the migrations)'),
     ('speech', 'clips', 'user_id', 'rows and bucket objects (explicit)')
   )
   select c.s, c.t, c.col,

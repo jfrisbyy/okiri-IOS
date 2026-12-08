@@ -2,18 +2,13 @@
 //  HomeCopy.swift
 //  Okiri
 //
-//  Home-screen wording and Kiri's mood, decided from REAL learner data (D12/D19):
+//  Home-screen wording, decided from REAL learner data (D12/D19):
 //  a zero streak is never celebrated, "Not placed" shows before placement, and
 //  (pass 2) nothing is measured against a daily goal. Kept out of the view so
 //  the rules are testable and the view stays presentation-only.
 //
 
 import Foundation
-
-/// Kiri's pose. Presentation (the sprite cell) is mapped in `KiriView`.
-nonisolated enum KiriMood: Hashable {
-    case idle, happy, encouraging, celebrating
-}
 
 nonisolated enum HomeCopy {
     /// Fixed labels for the two due numbers (D13) — every screen uses these and nothing else.
@@ -176,15 +171,6 @@ nonisolated enum HomeCopy {
         guard lessonsToday > 0 else { return counted ? "Lesson done" : "Progress saved" }
         if counted && lessonsToday == 1 { return "First lesson today — done" }
         return "\(lessonsToday) lesson\(lessonsToday == 1 ? "" : "s") today"
-    }
-
-    /// Kiri's pose from real data: celebrating only on a long streak, happy on
-    /// momentum, encouraging once anything happened today, idle otherwise.
-    static func kiriMood(streak: Int, lessonsToday: Int) -> KiriMood {
-        if streak >= Tuning.kiriCelebrationStreak { return .celebrating }
-        if streak >= Tuning.kiriHappyStreak { return .happy }
-        if streak >= 1 || lessonsToday > 0 { return .encouraging }
-        return .idle
     }
 
     /// The header badge: the ONE displayed level, or "Not placed" before placement (D12).

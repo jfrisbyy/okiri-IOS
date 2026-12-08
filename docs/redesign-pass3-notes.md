@@ -1150,3 +1150,9 @@ direction).**
   send only the ≤ 20 learning lemma ids.
 - **Unchanged, as decided:** the 24-hour personal-rewrite cache, the per-level learning share
   and the news search budget.
+
+**No mascot (owner, 8 December 2026).** The fox mascot is removed: `KiriView`, the `KiriPoses`
+sprite sheet, `KiriMood` and its streak settings. No screen still showed it. The AI tutor
+feature stays. Marketing uses a consistent narrator voice per language account, not a character.
+Note for later: the app icon is a fleur-de-lis, a French symbol, which a multi-language app will
+probably want to replace.

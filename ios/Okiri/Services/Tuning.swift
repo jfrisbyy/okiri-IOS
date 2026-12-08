@@ -621,10 +621,6 @@ nonisolated extension Tuning {
     static let activityCreditCapMultiplier: Double = 2
     /// Fewest paced lessons the plan asks for on a day once reading is unlocked (post-unlock pacing floor).
     static let unlockedLessonsPerDayMin: Int = 1
-    /// Streak length at which Kiri celebrates (trophy pose + festive sparkles) — never below 1.
-    static let kiriCelebrationStreak: Int = 14
-    /// Streak length at which Kiri reads as happy rather than merely encouraging.
-    static let kiriHappyStreak: Int = 3
     /// Streak length the Home greeting starts calling "momentum".
     static let streakMomentumDays: Int = 3
     /// Streak length the Home greeting calls a strong run.

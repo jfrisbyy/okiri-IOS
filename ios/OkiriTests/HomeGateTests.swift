@@ -488,15 +488,6 @@ struct HomeGateTests {
         }
     }
 
-    @Test func kiriMoodComesFromRealData() {
-        #expect(HomeCopy.kiriMood(streak: 0, lessonsToday: 0) == .idle)
-        #expect(HomeCopy.kiriMood(streak: 0, lessonsToday: 1) == .encouraging)
-        #expect(HomeCopy.kiriMood(streak: 1, lessonsToday: 0) == .encouraging)
-        #expect(HomeCopy.kiriMood(streak: Tuning.kiriHappyStreak, lessonsToday: 0) == .happy)
-        #expect(HomeCopy.kiriMood(streak: Tuning.kiriCelebrationStreak, lessonsToday: 0) == .celebrating)
-        #expect(Tuning.kiriCelebrationStreak >= 1 && Tuning.kiriHappyStreak >= 1, "never celebrate a zero streak")
-    }
-
     @Test func reviewAndCaptureLabels() {
         #expect(HomeCopy.gapsToReview(1, practised: 1) == "1 to review")
         #expect(HomeCopy.gapsToReview(3, practised: 3) == "3 to review")

@@ -207,7 +207,7 @@ extension Theme {
         reduceMotion ? .opacity : transition
     }
 
-    /// Ceiling on how far decorative chrome (icon circles, tiles, mascot wells)
+    /// Ceiling on how far decorative chrome (icon circles, tiles)
     /// grows with the text size. Text itself is never capped, but a 44 pt circle
     /// scaled by the full accessibility curve (up to ~3.1x) would push every
     /// neighbouring control off screen, so containers stop here and their glyphs

@@ -1676,3 +1676,11 @@ as thoroughly as possible and launch-ready, not a separate long project:
   matches ElevenLabs' 18+ terms for the adult app.)
 - **Next pipeline to plan: school and university outreach** (teachers, professors, departments),
   separate from the social pipeline.
+- **Teacher newsletter (owner, 8 Dec late night):** every outreach email also invites teachers to a
+  free weekly newsletter (a free worksheet, a classroom activity, a timely topic, an Okiri tip), built
+  on the existing newsletter pipeline with double opt-in. It is the education funnel's lead magnet.
+- **Proposed school pricing structure (to confirm with the research pass):** an annual platform fee
+  (never a one-time lifetime fee) plus a per-student price, a one-off onboarding fee, lower rates for
+  elementary, multi-year discounts. Universities choose institution-paid (platform fee + per student)
+  or student-paid (smaller platform fee + a per-semester student access price, direct or through the
+  campus bookstore / inclusive-access programmes).

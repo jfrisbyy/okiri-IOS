@@ -1582,3 +1582,20 @@ as thoroughly as possible and launch-ready, not a separate long project:
   and a light rigged format for interactive in-app moments, with a storyline (the fox visits each
   language's world and learns alongside the child). Scripted lines only: never an open-ended AI
   chat with children. Name to decide.
+
+## Owner direction (8 December 2026, night): pricing v2, schools, dashboards, classroom social
+
+- **ElevenLabs voices on every plan.** No "premium voice" tier: the voice matters for everyone. Plans
+  differ by how much live talk they include, since talk is the cost driver.
+- **Three plans proposed by the owner:** about $14.99 (very limited live talk), $19.99 (a set number
+  of talk minutes), $34.99 "unlimited" (unlimited talk and live, plus perks). Final numbers, minutes,
+  fair use and perks come from `docs/pricing-family-classroom.md` §0b.
+- **Live talk moves to Okiri's own pipeline** (speech-to-text, the model, then ElevenLabs text-to-speech)
+  instead of ElevenLabs' agents product, if §0b confirms it keeps the same ElevenLabs voices at
+  about a third of the cost per minute. (Recommended; the owner's voice rule holds either way.)
+- **Schools are a profit opportunity:** price teacher, school and district plans against school
+  competitors, not consumer apps.
+- **Web dashboards:** `okiri.app/teacher`, `okiri.app/parent` (and the Kids parent view): analytics,
+  homework, what students use and say.
+- **Social features start in the classroom:** classmates, sharing, sending items, chat, inside
+  teacher-controlled class spaces with moderation; under-13s follow Okiri Kids rules.

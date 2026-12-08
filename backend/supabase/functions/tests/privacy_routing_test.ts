@@ -171,6 +171,9 @@ Deno.test("0035: the jobs and SQL defaults use PRIVACY_CONFIG.retention", () => 
   assertEquals(jobs.get("okiri-prune-proxy-usage")?.trim(), `select public.prune_proxy_usage(interval '${r.proxyUsageDays} days')`);
   assertEquals(jobs.get("okiri-prune-account-deletions")?.trim(), `select public.prune_account_deletions(${r.accountDeletionsDays})`);
   assert(sql.includes(`prune_account_deletions(p_older_than_days integer default ${r.accountDeletionsDays})`), "the function default");
+  assertEquals(jobs.get("okiri-prune-unplayable-reports")?.trim(), `select public.prune_unplayable_reports(${r.unplayableReportsDays})`);
+  assert(sql.includes(`prune_unplayable_reports(p_older_than_days integer default ${r.unplayableReportsDays})`));
+  assertEquals(r.unplayableReportsDays, CONFIG.availability.reportWindowDays, "a report is kept exactly as long as it counts");
   // Only closed audit rows go: an open one still holds the id the daily retry needs.
   assert(/status in \('done', 'failed'\)/.test(sql));
 });

@@ -2144,5 +2144,7 @@ export const PRIVACY_CONFIG = {
     proxyUsageDays: 3,
     /** The deletion audit (account_deletions: a one-way hash, never the id once done), days (about 3 years). */
     accountDeletionsDays: 1_095,
+    /** "Would not play" reports (0026: install id, country), days after their last occurrence (= CONFIG.availability.reportWindowDays). */
+    unplayableReportsDays: 30,
   },
 } as const;

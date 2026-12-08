@@ -4,7 +4,8 @@
 -- appAccountToken), deletes user A, then asserts: A's financial rows are KEPT and unlinked (user_id and
 -- app_account_token null), B's are untouched, the answer reports them as unlinked, the registry explains both
 -- tables; the three prune jobs are scheduled exactly once (0035 was applied twice); prune_account_deletions
--- removes only closed audit rows past the retention; prune_speak_transcribe and prune_proxy_usage clear old rows.
+-- removes only closed audit rows past the retention; prune_speak_transcribe, prune_proxy_usage and
+-- prune_unplayable_reports clear old rows.
 -- Learner rows are tagged with French and the synthetic "xx" language where a language applies.
 
 \set ON_ERROR_STOP 1
@@ -97,6 +98,10 @@ begin
         and command like '%public.prune_account_deletions(1095)%') <> 1 then
     raise exception 'account-deletions prune job missing';
   end if;
+  if (select count(*) from cron.job where jobname = 'okiri-prune-unplayable-reports'
+        and command like '%public.prune_unplayable_reports(30)%') <> 1 then
+    raise exception 'unplayable-reports prune job missing';
+  end if;
 end $$;
 
 -- The prunes do what the jobs ask.
@@ -127,12 +132,19 @@ begin
   insert into public.proxy_usage (user_id, service, window_start, window_secs, calls) values
     (b, 'llm', now() - interval '5 days', 3600, 1), (b, 'llm', date_trunc('hour', now()), 3600, 1);
   if public.prune_proxy_usage(interval '3 days') <> 1 then raise exception 'prune_proxy_usage'; end if;
+  delete from public.unplayable_reports;
+  insert into public.unplayable_reports (video_id, install_id, country, code, first_at, last_at) values
+    ('abcdefghijk', 'c1c1c1c1-0000-4000-8000-0000000000c1', 'FR', 150, now() - interval '40 days', now() - interval '31 days'),
+    ('abcdefghijk', 'd1d1d1d1-0000-4000-8000-0000000000d1', 'FR', 150, now() - interval '40 days', now() - interval '2 days');
+  if public.prune_unplayable_reports(30) <> 1 then raise exception 'prune_unplayable_reports'; end if;
+  if (select count(*) from public.unplayable_reports) <> 1 then raise exception 'a report inside the window was pruned'; end if;
 end $$;
 
 -- Grants: service role only.
 do $$
 begin
-  if has_function_privilege('anon', 'public.prune_account_deletions(integer)', 'execute')
+  if has_function_privilege('anon', 'public.prune_unplayable_reports(integer)', 'execute')
+     or has_function_privilege('anon', 'public.prune_account_deletions(integer)', 'execute')
      or has_function_privilege('authenticated', 'public.prune_account_deletions(integer)', 'execute') then
     raise exception 'prune_account_deletions must be service role only';
   end if;

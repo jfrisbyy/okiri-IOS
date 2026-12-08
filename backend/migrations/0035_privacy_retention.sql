@@ -2,7 +2,7 @@
 --
 -- FOR REVIEW: applied only by the lead / owner. Additive and re-runnable: no table, column or row of learner data
 -- is dropped by applying it. Two functions are redefined (delete_user_data and user_data_coverage, from the LIVE
--- version in 0028), one is added (prune_account_deletions), and four daily jobs are scheduled. Depends on 0013
+-- version in 0028), two are added (prune_account_deletions, prune_unplayable_reports), and four daily jobs are scheduled. Depends on 0013
 -- (proxy_usage), 0017 (speak_transcribe_*), 0021 (account_deletions) and 0022 (revenue_events,
 -- store_subscriptions); apply after 0028.
 --
@@ -18,10 +18,13 @@
 --      deletion is done) is kept about 3 years (PRIVACY_CONFIG.retention.accountDeletionsDays = 1095), long enough
 --      to prove a deletion against a complaint or a regulator's question, then deleted. Only closed rows
 --      (done / failed) go; an open row (pending, worker_pending) still holds the id the daily retry needs.
---   4. Daily jobs for the cleanup functions that existed but never ran (live check 8 Dec 2026: no cron.job named
+--   4. prune_unplayable_reports(p_older_than_days): the "would not play" reports (0026: video, install id, country,
+--      error code) count only for CONFIG.availability.reportWindowDays (30) after their last occurrence; older rows
+--      only kept an install id and a country, so they are deleted (PRIVACY_CONFIG.retention.unplayableReportsDays).
+--   5. Daily jobs for the cleanup functions that existed but never ran (live check 8 Dec 2026: no cron.job named
 --      them): prune_speak_transcribe (0017; 1 day = PRIVACY_CONFIG.retention.speakTranscribeHours) and
---      prune_proxy_usage (0013; 3 days = proxyUsageDays), and the new prune_account_deletions. Guarded on
---      cron.schedule existing, so a database without pg_cron applies the rest.
+--      prune_proxy_usage (0013; 3 days = proxyUsageDays), and the new prune_account_deletions and
+--      prune_unplayable_reports. Guarded on cron.schedule existing, so a database without pg_cron applies the rest.
 
 begin;
 
@@ -223,7 +226,32 @@ revoke execute on function public.prune_account_deletions(integer) from public, 
 grant execute on function public.prune_account_deletions(integer) to service_role;
 
 -- ---------------------------------------------------------------------------
--- 4. The daily jobs (unscheduled first, so re-running is safe). 03:47–03:59 UTC, clear of the other jobs.
+-- 4. prune_unplayable_reports: reports past the availability window
+
+-- p_older_than_days defaults to PRIVACY_CONFIG.retention.unplayableReportsDays (30 = CONFIG.availability.reportWindowDays).
+create or replace function public.prune_unplayable_reports(p_older_than_days integer default 30)
+returns integer
+language plpgsql
+set search_path = public
+as $$
+declare
+  v_n integer := 0;
+begin
+  if to_regclass('public.unplayable_reports') is null then
+    return 0;
+  end if;
+  execute 'delete from public.unplayable_reports where last_at < now() - make_interval(days => greatest($1, 1))'
+    using p_older_than_days;
+  get diagnostics v_n = row_count;
+  return v_n;
+end;
+$$;
+
+revoke execute on function public.prune_unplayable_reports(integer) from public, anon, authenticated;
+grant execute on function public.prune_unplayable_reports(integer) to service_role;
+
+-- ---------------------------------------------------------------------------
+-- 5. The daily jobs (unscheduled first, so re-running is safe). 03:47–04:05 UTC, clear of the other jobs.
 
 do $$
 begin
@@ -232,13 +260,16 @@ begin
     return;
   end if;
   perform cron.unschedule(jobname) from cron.job
-   where jobname in ('okiri-prune-speak-transcribe', 'okiri-prune-proxy-usage', 'okiri-prune-account-deletions');
+   where jobname in ('okiri-prune-speak-transcribe', 'okiri-prune-proxy-usage', 'okiri-prune-account-deletions',
+                     'okiri-prune-unplayable-reports');
   -- PRIVACY_CONFIG.retention.speakTranscribeHours = 24 (prune_speak_transcribe's own default, 0017).
   perform cron.schedule('okiri-prune-speak-transcribe', '47 3 * * *', $c$select public.prune_speak_transcribe(interval '24 hours')$c$);
   -- PRIVACY_CONFIG.retention.proxyUsageDays = 3 (prune_proxy_usage's own default, 0013).
   perform cron.schedule('okiri-prune-proxy-usage', '53 3 * * *', $c$select public.prune_proxy_usage(interval '3 days')$c$);
   -- PRIVACY_CONFIG.retention.accountDeletionsDays = 1095.
   perform cron.schedule('okiri-prune-account-deletions', '59 3 * * *', $c$select public.prune_account_deletions(1095)$c$);
+  -- PRIVACY_CONFIG.retention.unplayableReportsDays = 30.
+  perform cron.schedule('okiri-prune-unplayable-reports', '5 4 * * *', $c$select public.prune_unplayable_reports(30)$c$);
 end
 $$;
 
@@ -248,4 +279,4 @@ commit;
 --   select * from public.user_data_coverage() where not covered;                         -- no rows
 --   select jobname, schedule, command from cron.job where jobname like 'okiri-prune-%';  -- the three new jobs listed
 --   select public.prune_speak_transcribe(interval '24 hours'), public.prune_proxy_usage(interval '3 days'),
---          public.prune_account_deletions(1095);                                          -- counts, no error
+--          public.prune_account_deletions(1095), public.prune_unplayable_reports(30);     -- counts, no error

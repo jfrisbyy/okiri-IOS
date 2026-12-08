@@ -1667,3 +1667,12 @@ as thoroughly as possible and launch-ready, not a separate long project:
   credits their subscription); class-only students are offered a student plan when the term ends,
   keeping their progress.
 - **Under-18 college students** (dual enrolment, early college) get the teen settings automatically.
+
+## Decided (owner, 8 December 2026, late night): two apps only
+
+- **Okiri is 18+. Okiri Kids is everyone under 18, high school included.** No third app ("Okiri
+  Class") and no under-18 mode inside Okiri. High-school students use Okiri Kids with its settings
+  for their age band; colleges and adult programmes use Okiri with the class layer. (This also
+  matches ElevenLabs' 18+ terms for the adult app.)
+- **Next pipeline to plan: school and university outreach** (teachers, professors, departments),
+  separate from the social pipeline.

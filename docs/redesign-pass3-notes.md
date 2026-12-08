@@ -1538,3 +1538,20 @@ as thoroughly as possible and launch-ready, not a separate long project:
   and then skipped; a channel whose videos keep passing is polled more often. The owner can still
   block a channel; "rejected" means blocked. The pending/approved review queue stops gating the feed.
 - **Order:** built right after wave 5 lands (wave 5's news package is editing news ingest now).
+
+## Decided (owner, 8 December 2026, night): "Rhymes & tales", and faster, less AI-sounding videos
+
+- **New content type: Rhymes & tales.** Each language's own nursery rhymes, songs, fables, poems,
+  proverbs and folk tales (French: Frère Jacques, Au clair de la lune, La Fontaine). A 45–90 s video
+  in the paper cut-out style: a hook, the piece performed (sung or recited) with captions, its literal
+  meaning, what it really means, and where it comes from. **One asset, two uses:** posted to the
+  per-language social accounts AND shown in the app as an official Okiri item (Okiri Stories), so
+  no separate app build is needed for the first version. Public-domain text from a cited source,
+  never written from memory; our own recording; old pieces with violent or offensive origins go to
+  the owner.
+- **Pacing and writing for every video format:** get to the point within seconds (no 25–30 s of
+  back-and-forth before it); faster speech and scene changes; cut any line that doesn't teach,
+  advance or genuinely land; no corny, templated punchlines (the "that's not a number, that's a
+  pin code" kind) or anything that sounds AI-written; a background music bed and audio cues on
+  reveals as standard. An independent editor pass and automatic checks enforce this before any
+  voice credit is spent.

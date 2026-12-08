@@ -16,6 +16,8 @@ const SPEECH_SQL = new URL("../../../../speech-worker/sql/", import.meta.url);
 const EXPLICIT = [
   "public.events.install_id",
   "public.rewrite_usage.subject",
+  "public.unplayable_reports.install_id",
+  "public.anon_usage.subject",
   "public.account_deletions.retry_user_id",
   "public.ios_progress_snapshots.user_id",
   "speech.clips.user_id",
@@ -142,6 +144,11 @@ Deno.test("registry: the explicit list matches user_data_coverage() and delete_u
   const fn = /create or replace function public\.delete_user_data[\s\S]*?\n\$\$;/.exec(sql)?.[0] ?? "";
   assert(/delete from public\.events\s+where user_id = p_user or \(user_id is null and install_id = any\(v_installs\)\)/.test(fn));
   assert(fn.includes("delete from public.rewrite_usage where subject = any(v_subjects)"));
+  assert(fn.includes("delete from public.unplayable_reports where install_id = any($1)' using v_installs"), "0026's install reports");
+  assert(fn.includes("delete from public.anon_usage where subject = any($1)' using v_subjects"), "0027's signed-out allowance rows");
+  const guest = /create or replace function public\.delete_install_data[\s\S]*?\n\$\$;/.exec(sql)?.[0] ?? "";
+  assert(guest.includes("delete from public.unplayable_reports where install_id = $1"), "a guest's install reports");
+  assert(guest.includes("delete from public.anon_usage where subject = $1"), "a guest's signed-out allowance rows");
   assert(fn.includes("delete from public.ios_progress_snapshots where user_id::text = $1::text"), "the snapshot table predates the migrations");
   assert(fn.includes("delete from speech.clips"));
   assert(fn.includes("c.column_name = 'user_id'") && fn.includes("c.data_type = 'uuid'"), "the sweep");

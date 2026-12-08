@@ -1,13 +1,15 @@
 // captions_store.ts — the shared captions' real dependencies (Deno only; not imported by the unit tests).
 //
 //   • captionsDeps(): wires the `captions` function (captions.ts) to `videos`, `video_captions`
-//     (migration 0025), the daily counters (`consume_daily_counter`, 0011), the Supadata ledger
+//     (migration 0025), the daily counters (`consume_daily_counter`, 0011; the shared Supadata day
+//     `supadata_credits` included), the Supadata ledger
 //     (`record_quota_usage`, 0002) and enrich's own Supadata client (supadata.ts).
 //   • storeEnrichCaptions(): the one call enrich makes after it fetched a native transcript, so
 //     the segments it already paid for are kept and served to everyone. Never throws.
 
 import { rowFor } from "./captions.ts";
 import type { CaptionRow, CaptionsDeps, PoolVideo } from "./captions.ts";
+import { capFrom } from "./proxy.ts";
 import { adminClient, config, isScheduler, recordSpend } from "./runtime.ts";
 import type { Db } from "./runtime.ts";
 import { fetchNativeTranscript } from "./supadata.ts";
@@ -62,6 +64,9 @@ export function captionsDeps(): CaptionsDeps {
     fetchTranscript: key
       ? (videoId, lang) => fetchNativeTranscript({ key, timeoutMs: cfg.captions.requestTimeoutMs }, videoId, lang)
       : null,
+    // Wave 4's shared Supadata day (with transcript-proxy and the lessons), and its secret override.
+    supadataDailyCredits: capFrom({ secret: (name) => Deno.env.get(name) }, cfg.security.proxyCapSecrets.supadataCredits,
+      cfg.proxy.transcript.globalDailyCredits),
     async recordSpend(day, credits, calls) {
       try {
         await recordSpend(db, day, "supadata", { captions: credits }, { captions: calls });

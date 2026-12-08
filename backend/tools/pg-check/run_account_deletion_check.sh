@@ -5,7 +5,8 @@
 #
 # Starts postgres:17 in Docker, stubs the Supabase pieces the migrations name, applies every migration with a
 # learner table (0002–0004, 0007–0011, 0013, the topic seed, 0014, 0016–0020, with pg_cron stubbed), then 0021 twice (it must re-apply
-# cleanly), then runs account_deletion_check.sql: two users and a guest seeded across every learner table, user
+# cleanly), then 0025–0027 (0026's install reports and 0027's signed-out allowance rows are install data) and 0021 once
+# more (the live order: 0025/0026 were applied before 0021), then runs account_deletion_check.sql: two users and a guest seeded across every learner table, user
 # A deleted, zero rows left for A, B and the guest untouched, the registry (user_data_coverage) with nothing
 # uncovered, guest and recordings deletion, and the grants. Exit 0 when every assertion holds. Nothing is left
 # running.
@@ -41,5 +42,9 @@ for f in 0014_feed_candidates_v2.sql 0016_lesson_library.sql 0017_speak_transcri
   psql_run -f "/migrations/$f"
 done
 for i in 1 2; do echo "apply 0021_app_store_blockers.sql ($i)"; psql_run -f /migrations/0021_app_store_blockers.sql; done
+for f in 0025_video_captions.sql 0026_video_availability.sql 0027_smart_search.sql 0021_app_store_blockers.sql; do
+  echo "apply $f"
+  psql_run -f "/migrations/$f"
+done
 psql_run -f /check/account_deletion_check.sql
 echo "pg-check: 0021 account deletion OK"

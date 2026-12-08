@@ -61,15 +61,25 @@ Rules the handler keeps:
   answers `none` without a fetch.
 - **On-demand fetch, bounded.** Per-IP daily allowance (`perIpDailyOnDemand` = 30), then the global
   daily counter `captions_on_demand` (`onDemandDailyCap` = 300, secret override
-  `CAPTIONS_ON_DEMAND_DAILY_CAP`) through the existing `consume_daily_counter` (migration 0011). Both
-  fail **closed**. Credits are also written to the Supadata ledger (`quota_ledger`, provider `supadata`,
-  kind `captions`). The fetch is enrich's own `fetchNativeTranscript` (native mode, French-variant retry)
+  `CAPTIONS_ON_DEMAND_DAILY_CAP`) through the existing `consume_daily_counter` (migration 0011), then
+  one credit of the **shared Supadata day** (counter `supadata_credits`, the same one transcript-proxy
+  and the lessons' clip checks take since wave 4's security hotfix: `CONFIG.proxy.transcript.globalDailyCredits`
+  = 60, secret override `SUPADATA_PROXY_DAILY_CREDITS`), so the captions function can never spend past
+  the global Supadata cap. All three fail **closed**. Credits are also written to the Supadata ledger
+  (`quota_ledger`, provider `supadata`, kind `captions`), where enrich counts the day's spend. The fetch is enrich's own `fetchNativeTranscript` (native mode, French-variant retry)
   with a shorter timeout (`requestTimeoutMs` = 6 s; the app waits `Tuning.captionsRequestTimeout` = 15 s).
 - **Per-IP request limit** (`perIpHourlyRequests` = 600/hour, cache hits included; generous because
   carrier NAT shares addresses). Fails **open** so a counter outage never takes captions away.
   Counters hold a day-salted SHA-256 prefix of the address, never the address, and are pruned after a day.
 - **Owner backfill.** A request carrying the scheduler secret (`x-okiri-cron-secret` =
-  `CLIP_POOL_CRON_SECRET`) skips the per-IP limits; the global cap still applies.
+  `CLIP_POOL_CRON_SECRET`) skips the per-IP limits; both global caps still apply (raise
+  `SUPADATA_PROXY_DAILY_CREDITS` for a large backfill).
+- **Two caches, one fetch (after the wave 4 merge).** Wave 4 gave transcript-proxy its own shared
+  `transcript_cache` (migration 0020) in the provider's reply shape; this function keeps `video_captions`.
+  enrich writes both from the one native transcript it fetched per pool video (`seedTranscriptCache`, then
+  `storeEnrichCaptions`; neither throws), so neither path spends a credit for an enriched pool video. The
+  app asks `captions` first (public key, works signed out) and falls back to transcript-proxy (signed in,
+  per-user allowance) for videos outside the pool or when `captions` has nothing.
 
 Reply (`application/json`, always):
 

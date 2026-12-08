@@ -11,7 +11,9 @@
 //     captions_store.ts);
 //   • GET /captions?videoId=&lang= serves the stored row; when a pool video has none yet (or it
 //     expired) it is fetched ONCE from Supadata with enrich's own code (supadata.ts), stored and
-//     served — inside a global daily cap (`captions_on_demand`, CONFIG.captions.onDemandDailyCap)
+//     served — inside a global daily cap (`captions_on_demand`, CONFIG.captions.onDemandDailyCap),
+//     the shared Supadata day every on-demand caller draws from (`supadata_credits`, with
+//     transcript-proxy and the lessons' clip checks; CaptionsDeps.supadataDailyCredits)
 //     and per-IP limits (the owner's backfill, sent with the scheduler secret, skips the per-IP
 //     limits only).
 // A video id that is not in the pool (`videos` row, served state, same language) is refused:
@@ -72,6 +74,11 @@ export interface CaptionsDeps {
   consume(kind: string, day: string, cap: number): Promise<boolean>;
   /** Native transcript from Supadata (enrich's fetchNativeTranscript), or null when no key is configured. */
   fetchTranscript: ((videoId: string, lang: string) => Promise<TranscriptOutcome>) | null;
+  /**
+   * The shared Supadata day's cap (counter `supadata_credits`, also taken by transcript-proxy and the lessons'
+   * clip checks): CONFIG.proxy.transcript.globalDailyCredits, or its secret SUPADATA_PROXY_DAILY_CREDITS.
+   */
+  supadataDailyCredits: number;
   /** Adds credits to the Supadata ledger (`quota_ledger`, kind `captions`); never throws. */
   recordSpend(day: string, credits: number, calls: number): Promise<void>;
   /** True for the owner's backfill (the scheduler's x-okiri-cron-secret): no per-IP limits, the global cap still applies. */
@@ -81,6 +88,8 @@ export interface CaptionsDeps {
 
 /** Global daily counter of on-demand fetches. */
 export const ON_DEMAND_COUNTER = "captions_on_demand";
+/** The shared Supadata day (wave 4's C1 cap): one credit per native transcript, whoever fetches it on demand. */
+export const SHARED_SUPADATA_COUNTER = "supadata_credits";
 /** Prefix of the per-IP counters (`daily_counters.kind`), pruned daily by migration 0025's job. */
 export const IP_COUNTER_PREFIX = "captions_ip:";
 
@@ -231,6 +240,9 @@ export async function handleCaptions(req: Request, deps: CaptionsDeps): Promise<
       return row ? served(row, cfg, true) : rateLimited(now, 86_400);
     }
     if (!(await deps.consume(ON_DEMAND_COUNTER, day, c.onDemandDailyCap))) return fallback(503, { status: "cap_reached" });
+    // A native transcript costs one credit of the shared Supadata day, so the shared captions cannot spend past
+    // the global cap transcript-proxy and the lessons respect (the ledger below records it for enrich too).
+    if (!(await deps.consume(SHARED_SUPADATA_COUNTER, day, deps.supadataDailyCredits))) return fallback(503, { status: "cap_reached" });
   } catch (e) {
     console.error(`captions: cap counter failed: ${e instanceof Error ? e.message : String(e)}`);
     return fallback(503, { status: "unavailable" });

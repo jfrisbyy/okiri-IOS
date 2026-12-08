@@ -2,9 +2,10 @@
 // cap and the per-IP limits, stale fallbacks, and a reply the app's transcript model decodes.
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
-import { bodyOf, handleCaptions, IP_COUNTER_PREFIX, ON_DEMAND_COUNTER, rowFor, toStored } from "../_shared/captions.ts";
+import { bodyOf, handleCaptions, IP_COUNTER_PREFIX, ON_DEMAND_COUNTER, rowFor, SHARED_SUPADATA_COUNTER, toStored } from "../_shared/captions.ts";
 import type { CaptionRow, CaptionsDeps, PoolVideo } from "../_shared/captions.ts";
 import { CONFIG, loadConfig } from "../_shared/config.ts";
+import { capFrom } from "../_shared/proxy.ts";
 import type { Config } from "../_shared/config.ts";
 import type { TranscriptOutcome } from "../_shared/supadata.ts";
 
@@ -25,6 +26,7 @@ type Opts = {
   counterThrows?: boolean;
   readThrows?: boolean;
   cfg?: Config;
+  supadataDailyCredits?: number;
 };
 
 function harness(opts: Opts = {}) {
@@ -58,6 +60,7 @@ function harness(opts: Opts = {}) {
       fetched.push(`${videoId}/${lang}`);
       return Promise.resolve(opts.outcome ?? { kind: "segments", segments: SEGMENTS, lang: "fr", credits: 1 });
     },
+    supadataDailyCredits: opts.supadataDailyCredits ?? CONFIG.proxy.transcript.globalDailyCredits,
     recordSpend: (_day, credits, calls) => {
       spend.push({ credits, calls });
       return Promise.resolve();
@@ -188,6 +191,39 @@ Deno.test("captions: the global daily cap stops on-demand fetches", async () => 
   assertEquals(h.fetched.length, 2, "never more fetches than the cap");
   const capped = await handleCaptions(get(`videoId=${VID}&lang=fr`, "198.51.100.9"), h.deps);
   assertEquals((await capped.json()).status, "cap_reached");
+});
+
+Deno.test("captions: on-demand fetches draw from the shared Supadata day (with transcript-proxy and lessons)", async () => {
+  // Another on-demand caller (transcript-proxy, a lesson's clip check) already spent the shared day: the counter is
+  // the same daily_counters row, so the captions function is refused there too and fetches nothing.
+  const h = harness({ supadataDailyCredits: 2 });
+  h.counters.set(SHARED_SUPADATA_COUNTER, 1);
+  const statuses: number[] = [];
+  for (let i = 0; i < 3; i++) statuses.push((await handleCaptions(get(`videoId=${VID}&lang=fr`, `198.51.100.${i}`), h.deps)).status);
+  assertEquals(statuses, [200, 503, 503]);
+  assertEquals(h.fetched.length, 1, "one credit left, one fetch");
+  assertEquals(h.counters.get(SHARED_SUPADATA_COUNTER), 2);
+  assert(h.consumed.some((c) => c.kind === SHARED_SUPADATA_COUNTER && c.cap === 2), "the shared cap the deps carry");
+  assertEquals(h.spend, [{ credits: 1, calls: 1 }], "only the fetch that ran is booked in the ledger");
+  const capped = await handleCaptions(get(`videoId=${VID}&lang=fr`, "198.51.100.9"), h.deps);
+  assertEquals((await capped.json()).status, "cap_reached");
+  // The owner's backfill skips the per-IP limits, never the shared day.
+  const backfill = new Request(`https://x/captions?videoId=${VID}&lang=fr`, { headers: { "x-okiri-cron-secret": "cron" } });
+  assertEquals((await handleCaptions(backfill, h.deps)).status, 503);
+  // A cache hit spends nothing, so it is served whatever the shared day says.
+  const hit = harness({ row: nativeRow(), supadataDailyCredits: 0 });
+  assertEquals((await handleCaptions(get(`videoId=${VID}&lang=fr`), hit.deps)).status, 200);
+  assert(!hit.consumed.some((c) => c.kind === SHARED_SUPADATA_COUNTER));
+});
+
+Deno.test("captions: the shared Supadata cap is transcript-proxy's own (config and secret override)", () => {
+  const secret = CONFIG.security.proxyCapSecrets.supadataCredits;
+  assertEquals(secret, "SUPADATA_PROXY_DAILY_CREDITS");
+  assertEquals(capFrom({ secret: () => undefined }, secret, CONFIG.proxy.transcript.globalDailyCredits), CONFIG.proxy.transcript.globalDailyCredits);
+  assertEquals(capFrom({ secret: (n) => (n === secret ? "15" : undefined) }, secret, CONFIG.proxy.transcript.globalDailyCredits), 15);
+  const store = Deno.readTextFileSync(new URL("../_shared/captions_store.ts", import.meta.url));
+  assert(/supadataDailyCredits: capFrom\(\{ secret: \(name\) => Deno\.env\.get\(name\) \}, cfg\.security\.proxyCapSecrets\.supadataCredits,\s+cfg\.proxy\.transcript\.globalDailyCredits\)/
+    .test(store), "the runtime wires the proxy's cap and secret");
 });
 
 Deno.test("captions: the cap is read from config and its secret override", () => {

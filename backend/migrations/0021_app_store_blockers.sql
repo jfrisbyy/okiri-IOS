@@ -20,7 +20,8 @@
 --                          deletes it sweeps EVERY base table in `public` and `speech` with a uuid
 --                          `user_id` column, so a table added later is covered by construction.
 --   5. delete_install_data(p_install)  a guest's server-side rows (events with no user, rewrite
---                          allowance by install).
+--                          allowance by install; where those tables exist, the install's "would not
+--                          play" reports (0026) and its signed-out search allowance rows (0027)).
 --   6. delete_user_recordings(p_user)  the learner's kept recordings only (scope "recordings").
 --   7. user_data_coverage()            the registry check: every column that can identify a learner,
 --                          with whether delete_user_data covers it (backend/tools/pg-check
@@ -122,6 +123,19 @@ begin
   get diagnostics v_n = row_count;
   v := v || jsonb_build_object('public.rewrite_usage', v_n);
 
+  -- Tables a later migration adds (0026 unplayable_reports, 0027 anon_usage), keyed by the same installs.
+  -- Guarded: on a fresh database this function is created before them; live, 0026 landed first.
+  if to_regclass('public.unplayable_reports') is not null then
+    execute 'delete from public.unplayable_reports where install_id = any($1)' using v_installs;
+    get diagnostics v_n = row_count;
+    v := v || jsonb_build_object('public.unplayable_reports', v_n);
+  end if;
+  if to_regclass('public.anon_usage') is not null then
+    execute 'delete from public.anon_usage where subject = any($1)' using v_subjects;
+    get diagnostics v_n = row_count;
+    v := v || jsonb_build_object('public.anon_usage', v_n);
+  end if;
+
   -- The progress snapshot table predates the migrations (its FK, and even the column's type, are unknown here),
   -- so it compares as text.
   if to_regclass('public.ios_progress_snapshots') is not null then
@@ -178,6 +192,8 @@ as $$
 declare
   v_events bigint;
   v_usage bigint;
+  v_n bigint;
+  v jsonb;
 begin
   if p_install is null then
     raise exception 'delete_install_data: no install';
@@ -186,7 +202,19 @@ begin
   get diagnostics v_events = row_count;
   delete from public.rewrite_usage where subject = 'i:' || p_install::text;
   get diagnostics v_usage = row_count;
-  return jsonb_build_object('public.events', v_events, 'public.rewrite_usage', v_usage);
+  v := jsonb_build_object('public.events', v_events, 'public.rewrite_usage', v_usage);
+  -- Later tables keyed by the install (guarded, as in delete_user_data).
+  if to_regclass('public.unplayable_reports') is not null then
+    execute 'delete from public.unplayable_reports where install_id = $1' using p_install;
+    get diagnostics v_n = row_count;
+    v := v || jsonb_build_object('public.unplayable_reports', v_n);
+  end if;
+  if to_regclass('public.anon_usage') is not null then
+    execute 'delete from public.anon_usage where subject = $1' using 'i:' || p_install::text;
+    get diagnostics v_n = row_count;
+    v := v || jsonb_build_object('public.anon_usage', v_n);
+  end if;
+  return v;
 end;
 $$;
 
@@ -257,6 +285,8 @@ as $$
   explicit(s, t, col, how) as (values
     ('public', 'events', 'install_id', 'anonymous rows of the user''s installs'),
     ('public', 'rewrite_usage', 'subject', 'u:<user> and i:<install> subjects'),
+    ('public', 'unplayable_reports', 'install_id', 'the user''s installs (0026; guarded)'),
+    ('public', 'anon_usage', 'subject', 'i:<install> subjects of the user''s installs (0027; guarded; ip:<hash> rows identify no one)'),
     ('public', 'account_deletions', 'retry_user_id', 'the deletion audit itself; cleared on completion'),
     ('public', 'ios_progress_snapshots', 'user_id', 'explicit, compared as text (created outside the migrations)'),
     ('speech', 'clips', 'user_id', 'rows and bucket objects (explicit)')

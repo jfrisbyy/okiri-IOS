@@ -45,6 +45,12 @@ begin
     (null, ig, 'sessionG1', 'first_session_start', now());
   -- 0014 narrowed rewrite_usage to signed-in subjects (u:<user>); the i:<install> deletes stay for older rows.
   insert into public.rewrite_usage (subject, day, rewrites) values ('u:' || a, current_date, 2), ('u:' || b, current_date, 3);
+  -- 0026: "would not play" reports by install; 0027: signed-out allowance windows by install (and by IP hash).
+  insert into public.unplayable_reports (video_id, install_id, country, code) values
+    ('abcdefghijk', ia, 'FR', 150), ('abcdefghijk', ib, '', 150), ('abcdefghijk', ig, 'FR', 101);
+  insert into public.anon_usage (subject, service, window_start, window_secs, calls) values
+    ('i:' || ia, 'web_search', date_trunc('day', now()), 86400, 1), ('i:' || ib, 'web_search', date_trunc('day', now()), 86400, 1),
+    ('i:' || ig, 'video_search', date_trunc('day', now()), 86400, 2), ('ip:' || repeat('0', 40), 'web_search', date_trunc('day', now()), 86400, 3);
   foreach lang in array array['fr', 'xx'] loop
     insert into public.user_seen (user_id, language, item_id, first_seen, last_seen) values
       (a, lang, 'yt:abcdefghijk', now(), now()), (b, lang, 'yt:abcdefghijk', now(), now());
@@ -119,6 +125,11 @@ begin
   if (select count(*) from public.events where install_id = 'c1c1c1c1-0000-4000-8000-0000000000c1') <> 1 then raise exception 'the guest''s events touched'; end if;
   if exists (select 1 from public.rewrite_usage where subject = 'u:' || a) then raise exception 'A''s rewrite usage left'; end if;
   if (select count(*) from public.rewrite_usage) <> 1 then raise exception 'B''s rewrite usage touched'; end if;
+  if exists (select 1 from public.unplayable_reports where install_id = 'a1a1a1a1-0000-4000-8000-0000000000a1') then raise exception 'A''s install reports left'; end if;
+  if (select count(*) from public.unplayable_reports) <> 2 then raise exception 'B''s or the guest''s reports touched'; end if;
+  if exists (select 1 from public.anon_usage where subject = 'i:a1a1a1a1-0000-4000-8000-0000000000a1') then raise exception 'A''s install allowance rows left'; end if;
+  if (select count(*) from public.anon_usage) <> 3 then raise exception 'other anon_usage rows touched'; end if;
+  if (v ->> 'public.unplayable_reports')::int <> 1 or (v ->> 'public.anon_usage')::int <> 1 then raise exception 'install tables count %', v; end if;
   -- B untouched everywhere.
   if (select count(*) from public.user_seen where user_id = b) <> 2 then raise exception 'B user_seen touched'; end if;
   if (select count(*) from public.user_follows where user_id = b) <> 2 then raise exception 'B follows touched'; end if;
@@ -147,6 +158,8 @@ declare v jsonb;
 begin
   v := public.delete_install_data('c1c1c1c1-0000-4000-8000-0000000000c1');
   if (v ->> 'public.events')::int <> 1 or (v ->> 'public.rewrite_usage')::int <> 0 then raise exception 'install delete %', v; end if;
+  if (v ->> 'public.unplayable_reports')::int <> 1 or (v ->> 'public.anon_usage')::int <> 1 then raise exception 'install delete (0026/0027) %', v; end if;
+  if exists (select 1 from public.anon_usage where subject = 'i:c1c1c1c1-0000-4000-8000-0000000000c1') then raise exception 'the guest''s allowance rows left'; end if;
   -- A signed-in learner's rows are never deleted by install id.
   v := public.delete_install_data('b1b1b1b1-0000-4000-8000-0000000000b1');
   if (select count(*) from public.events where user_id = 'bbbbbbbb-0000-4000-8000-00000000000b') <> 1 then raise exception 'install delete touched B''s own rows'; end if;

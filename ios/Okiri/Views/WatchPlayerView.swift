@@ -241,6 +241,14 @@ struct WatchPlayerView: View {
 
     // MARK: - Transcript
 
+    // The retry action for a failure, or nil when retrying cannot help. Built here
+    // rather than as `cond ? method : nil` inside the view body, which crashes the
+    // type checker in Xcode's Swift ("failed to produce diagnostic for expression").
+    private func transcriptRetry(for failure: MediaServiceFailure) -> (() -> Void)? {
+        guard failure.isRetryable else { return nil }
+        return { retryTranscript() }
+    }
+
     private var transcriptArea: some View {
         ZStack(alignment: .bottom) {
             Group {
@@ -259,7 +267,7 @@ struct WatchPlayerView: View {
                                      icon: "captions.bubble", retry: nil)
                 case .unavailable(let failure):
                     transcriptNotice(title: TranscriptCopy.title(failure), message: TranscriptCopy.message(failure),
-                                     icon: icon(for: failure), retry: failure.isRetryable ? retryTranscript : nil)
+                                     icon: icon(for: failure), retry: transcriptRetry(for: failure))
                 }
             }
             if showFollowPill {

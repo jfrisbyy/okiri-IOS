@@ -213,6 +213,20 @@ struct WatchView: View {
         }
     }
 
+    // The retry action for a failure, or nil when retrying cannot help. Built here
+    // rather than as `cond ? method : nil` inside the view body: that ternary of a
+    // method reference and nil crashes the type checker in Xcode's Swift
+    // ("failed to produce diagnostic for expression").
+    private func searchRetry(for failure: MediaServiceFailure) -> (() -> Void)? {
+        guard failure.isRetryable else { return nil }
+        return { retrySearch() }
+    }
+
+    private func feedRetry(for failure: MediaServiceFailure) -> (() -> Void)? {
+        guard failure.isRetryable else { return nil }
+        return { retryFeed() }
+    }
+
     private var searchResultsView: some View {
         VStack(spacing: 16) {
             searchBarInline
@@ -238,7 +252,7 @@ struct WatchView: View {
                 }
             case .unavailable(let failure):
                 notice(title: VideoFeedCopy.searchTitle(failure), message: VideoFeedCopy.searchMessage(failure),
-                       icon: icon(for: failure), retry: failure.isRetryable ? retrySearch : nil)
+                       icon: icon(for: failure), retry: searchRetry(for: failure))
                 if failure == .noKey { suggestedGrid.opacity(0.5).disabled(true) }
             }
         }
@@ -274,7 +288,7 @@ struct WatchView: View {
             } else {
                 if let failure = model.feedFailure {
                     notice(title: VideoFeedCopy.title(failure), message: VideoFeedCopy.message(failure),
-                           icon: icon(for: failure), retry: failure.isRetryable ? retryFeed : nil)
+                           icon: icon(for: failure), retry: feedRetry(for: failure))
                 }
                 ForEach(model.sections) { section in
                     sectionView(section)

@@ -2,9 +2,45 @@
 
 Status: study, 8 Dec 2026. Owner direction of 8 Dec 2026 (night). Sources marked [V] (verified this session from the vendor's own page, URL given) or [I] (inferred / modelled).
 
+Read with: `docs/costs-and-pricing.md` (unit costs), `docs/monetization-spec.md` (tiers, StoreKit,
+entitlements; this study changes its §3 prices and Family line), `docs/okiri-kids-spec.md`,
+`docs/read-and-library-spec.md`, `docs/marketing-automation-plan.md`.
+
 ## 0. Recommendation summary
 
-(pending)
+**Prices (US storefront, group A).**
+
+| Plan | Price | Profit per paying user per month (10k subs, Apple 15%, payer mix) |
+|---|---|---|
+| Free | $0: the feed, YouTube videos and captions, a small cached taste | −$0.11 a free user |
+| **Okiri (one paid tier)** | **$29.99 a month · $239.99 a year** ($20/mo) | **$16.16 monthly** ($14.52 at 1k; $19.13 on US web; $11.66 at 30%) · **$7.67 annual** (≈ $92 in year one) |
+| Talk pack (consumable) | 60 min $9.99 · 180 min $24.99 | +$3.39 / +$6.99 per 60-min pack (Agents / own talk) |
+| **Okiri Family** | **3 seats $49.99/mo or $399.99/yr; +$9.99/mo (+$79.99/yr) a seat, up to 8**; adult or Okiri Kids seats; parent owns and assigns | **$22.05 per family** ($7.35 a seat); own talk $29.25 |
+| Okiri Kids alone | $19.99/mo or $119.99/yr, up to 5 children (Family Sharing on) | $14.89 monthly; $6.40 annual |
+| **Teacher licence** | **$599/yr**: 1 teacher + 35 students; +$399 a class | **$15.85 a licence** (own talk $25.45) |
+| School / District | **$12** / **$8 (quote)** per student per year | 34% / 39% margin (district needs own-pipeline talk) |
+
+**What the numbers say.**
+- **The $15 floor holds at $29.99 monthly** (15% or US web; typical user $15.62, mix $16.16).
+  **$24.99 holds it only with own-pipeline talk** or the web; **$19.99 never does.**
+- **No discounted annual plan holds $15 a month**; $239.99 earns less per month but more per customer.
+  Recommend judging the floor per cohort lifetime (owner D3).
+- **Live talk is 50–75% of a payer's cost** now that ElevenLabs Agents runs calls ($0.085 a minute vs
+  $0.025 on the own pipeline). Pooled allowances (60 talk min, 50k natural-voice characters, 60 book
+  chapter-levels), a **$8.50 monthly cost ceiling** and Talk packs keep heavy users at or above the floor.
+- **Plus/Max collapse into one tier.** The two-tier case was heavy-voice risk; allowances, the ceiling and
+  consumable packs handle it more simply at a premium price.
+- **Family:** our own seat plan (Family Sharing off), because Apple's sharing has no per-seat price and
+  can't cover Okiri Kids. The floor holds **per family**, not per seat ($9.99 seats net $8.49).
+- **Classroom:** sold on the web/invoice (guideline 3.1.3(c)); floors for schools are $15 a licence and
+  ≥ 35% margin, not $15 a student.
+- **Content:** the owner's planned volume costs **$650–1,530/month for 6 accounts and $4,800–11,200 for
+  44**, 78% of credits being generated video. Lean production (asset library, budget image model, hero-only
+  video, 4 shorts/day, long-form 2/week, half-price voice for low-stakes lines, library audio reuse,
+  annual plans) cuts it **84–90%**: **launch budget ≈ $430 (cap $500), scale ≈ $2,500 (cap $2,500)**.
+
+**Owner decisions:** §6 (12 items). The three that move the most money: the price ($29.99 vs $24.99),
+the talk route (Agents vs own pipeline), and the content volume (lean vs planned).
 
 ## 1. Unit economics per paying user per month
 
@@ -48,7 +84,7 @@ accepted (`docs/redesign-pass3-notes.md`, 8 December). That raises the two voice
 | Per-learner rewrite with checks | $0.0014 | [I] costs doc §3.1 |
 | Book chapter-level (rewrite + judge) | about $0.015 | [I] read spec §3.6 |
 | Spoken journal / web search (after cache) | $0.034 / $0.005 | [I] costs doc |
-| Pronunciation | no vendor fee (own MMS scorer); worker compute about $0.02 a user | [I] |
+| Pronunciation | no vendor fee (own scorer); worker compute about $0.02 a user | [I] |
 
 Monthly usage per persona is the costs doc's (§3.1), times 30. **Allowances** (§1.4) cap the
 expensive lines. Light = 10 min/day, typical = 30, heavy = 90.
@@ -556,8 +592,54 @@ what to cut next.
 
 ## 6. Owner decisions
 
-(pending)
+| # | Decision | Recommendation | Alternative |
+|---|---|---|---|
+| D1 | **Main price** | $29.99 a month, $239.99 a year, one paid tier | $24.99 / $199.99, only if talk moves to the own pipeline (D5) |
+| D2 | **Launch offer** | Founding-member annual $199.99 for the first year, 60 days only | No discount; partner offer codes only |
+| D3 | **How the $15 floor is measured** | Monthly per user on monthly plans; lifetime per cohort on annual (annual is ≈ $8 a month but longer-lived) | Strict monthly floor: annual $299.99 with own-pipeline talk |
+| D4 | **US web checkout** | Same price, plus a bonus Talk pack; behind `paywall.webCheckout.us`; revisit after the Supreme Court decision | A lower web price (≈ 10% off) |
+| D5 | **Talk route** | Measure Agents vs own pipeline in the beta for two weeks; route by language; own pipeline by default where quality is equal (+$3.06 a payer) | Agents everywhere it is accepted (as decided 8 December) |
+| D6 | **Allowances** | 60 talk min, 50k natural-voice characters, 60 book chapter-levels, 300 rewrites, 20 journals, 90 searches a month; cost ceiling $8.50; Talk packs $9.99 / $24.99 | Daily allowances as in the monetization spec |
+| D7 | **Family** | Seat plan: 3 seats $49.99 / $399.99, +$9.99 / +$79.99 a seat to 8; Family Sharing off; replaces the $149.99 Plus family | Extra adult seats at $14.99; annual family $449.99 |
+| D8 | **Okiri Kids alone** | $19.99 / $119.99, up to 5 children, Family Sharing on | Kids only inside Okiri Family |
+| D9 | **Parent consent at linking** | Text-plus or email-plus VPC at linking; ask the lawyer whether the purchase counts | Defer cross-app progress until the lawyer answers |
+| D10 | **Classroom** | Teacher $599/yr; School $12/student/yr (min 100); District from $8; build CL-1…CL-7 now, defer rostering integrations | Free teacher tier to compete with Duolingo for Schools, paid school plans only |
+| D11 | **Content volume and budget** | Lean volume; cap $500/month at launch, $2,500 at 44 languages; the caps in §5.5 | The planned volume ($650–1,530 at launch, up to $11,200 at 44) |
+| D12 | **Vendor plans and keys** | ElevenLabs Scale annual now (Business at scale), Higgsfield Ultra annual; separate ElevenLabs keys and budgets for the app and for marketing | Monthly plans (17–74% dearer per unit) |
+
+## 7. Changes this implies elsewhere (for the next wave, not made here)
+
+- `docs/monetization-spec.md` §3: Plus/Max → one tier at $29.99 / $239.99; Family → seat plan with
+  Family Sharing off; products `okiri.monthly`, `okiri.annual`, `family.3`…`family.8`, Talk packs as consumables.
+- `docs/costs-and-pricing.md`: voice lines under the ElevenLabs decision (§1.2 here).
+- `CONFIG.allowances` (MZ-6): monthly pooled counters and `cost_ceiling_usd_month`.
+- `marketing/config/pipeline.json`: the `production` section (§5.5).
 
 ## Sources
 
-(pending)
+Verified today (8 December 2026) on the vendor's own page [V]:
+- ElevenLabs API prices, plans, Agents and STT: https://elevenlabs.io/pricing/api ; plans and annual
+  billing: https://elevenlabs.io/pricing ; account plan and usage via the ElevenLabs connector.
+- Higgsfield plans: https://higgsfield.ai/pricing.md ; per-generation credits from the Higgsfield
+  connector's cost quotes (no job submitted) and its model list; account balance via the connector.
+- Apple Small Business Program: https://developer.apple.com/app-store/small-business-program/
+- App Review Guidelines 1.3, 3.1.1(a), 3.1.3, 3.1.3(c), 5.1.4: https://developer.apple.com/app-store/review/guidelines/
+- Epic v. Apple status: Apple Form 10-K FY2026, Item 3: https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm
+- Stripe: https://stripe.com/pricing
+- Duolingo IAP list: https://apps.apple.com/us/app/duolingo-language-lessons/id570060128 ;
+  Rosetta Stone: https://apps.apple.com/us/app/rosetta-stone-learn-languages/id435588892
+- italki: https://www.italki.com/en/teachers/english ; Preply: https://preply.com/en/online/spanish-tutors
+- Babbel, Busuu, Pimsleur, Speak, Lingopie: App Store listings as read today in `docs/monetization-spec.md` §2.
+
+Search summaries [S] (pages not read in full): Duolingo Max price (monetization spec §2); Praktika App
+Store IAPs (apps.apple.com id1624701477); Supreme Court cert grant (ipwatchdog.com, 30 June 2026);
+COPPA 2025 rule not codifying school authorisation (federalregister.gov 2025-05904, iapp.org); Student
+Privacy Pledge retired 25 April 2025 (fpf.org/student-privacy-pledge, edsurge.com); Clever partner fees
+(clever.com/pricing); Edpuzzle, Quizlet, Dinolingo, Little Sponges prices (capterra.com, toolradar.com,
+brighterly.com, dinolingo.com, little-sponges.com).
+
+Inferred [I]: every usage figure, persona mix, conversion and lifetime, kid and student seat costs,
+fixed costs, production volumes per format, the standard 30%/15% Apple rates, StoreKit seat-count
+products, FERPA/SOPIPA/DPA detail. Repo: the documents listed at the top, the social-engine,
+social-series, social-rhyme and social-phrase skills, `marketing/config/pipeline.json`, `docs/launch-languages.md`,
+`docs/growth-plan.md`.

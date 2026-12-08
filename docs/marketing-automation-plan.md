@@ -329,3 +329,10 @@ recap: "5 phrases from this story".
 - The site: the episode becomes an article.
 
 **Cost:** about 6–10k voice credits per episode; start with 1–2 per week on the main accounts.
+
+**Decided (owner, 8 December 2026):**
+- Long-form is faceless.
+- The pilots are "Why French counts 4×20" (explainer) and "The Haitian Revolution, Part 1"
+  (story).
+- The owner asked for one explainer and one story a day per language account. The cost estimate
+  is in the reply, and a phased volume is recommended.

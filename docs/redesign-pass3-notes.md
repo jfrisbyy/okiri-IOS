@@ -1401,3 +1401,21 @@ likes the idea and paused it for later. The proposal to pick up:
 - **First cut when resumed:** web cards on the marketing site for a seasonal moment, in 6–8
   languages with well-established greetings, with tracked "send one back" links and matching
   "How do you say … in ___?" videos from the pipeline.
+
+**First open: a full, live, easy feed (owner, 8 December 2026, afternoon).** Top of wave 5.
+- **No account to start.** Learners watch, tap, save and do micro lessons signed out. Everything
+  is stored on the device and migrated into the account when they create one (tested end to end,
+  including items saved before an account exists).
+- **Sign-up prompt after about 60 seconds of scrolling**, not on the first save: "Create an account
+  to save your progress". Dismissible; it returns gently later. Saving keeps working without an
+  account. (This replaces "the account is asked for on the first save".)
+- **The feed feels full from the first swipe, before any interests are known:**
+  - a curated starter set of A1/A2 videos: slow, clear speech, short, genuinely entertaining;
+  - micro lessons from the start, and the very first learning card is very easy;
+  - stories and discover pieces at A1, and easy news;
+  - the mix starts gentle and widens; personalisation comes from behaviour, never questions first.
+- **Every card visually striking.** A visual overhaul of every card type in the feed: speak card,
+  news, story, discover, micro lessons and packs. Every scroll should grab attention.
+- **Order:** server-side seeding (starter set, A1 versions ready, packs pre-generated) now; the app
+  side (first-open flow, the 60-second prompt, the card overhaul) is wave 5's first package, after
+  wave 4's composer and first-session work lands.

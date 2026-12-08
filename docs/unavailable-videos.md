@@ -63,17 +63,16 @@ video**. He also asked for instant scrolling: "every scroll loads for like a hal
    else the header's. The feed excludes a video when either rule holds
    (`CONFIG.availability`):
    - **Everywhere:** `reportMinInstalls` (2) distinct installs, from any country, reported
-     a code in `globalCodes` (100, 101, 150) within `reportWindowDays` (30).
+     a code in `globalCodes` (100 only) within `reportWindowDays` (30).
    - **In one country:** that many installs in the learner's country reported a code in
      `countryCodes` (2, 100, 101, 150).
 
    Codes 5 (HTML5 error) and 153 (player configuration) are stored but never exclude a
    video: the device or the embed is at fault there, not the video.
 
-   **Owner decision needed:** YouTube also answers 101/150 for region blocks. As the brief
-   asks, two US installs reporting 150 on a French broadcaster's clip exclude it for
-   France too. Taking 101 and 150 out of `globalCodes` would make them per-country only.
-   The region columns already catch most region blocks before any learner sees them.
+   **Decided (lead, 8 Dec):** 101 and 150 are per-country only, because YouTube also answers
+   them for region blocks and a block in one country must not hide a video where it plays.
+   Only 100 (removed or private) excludes everywhere.
 5. **Backfill.** `refresh?backfill=regions` re-fetches every pool video, stale or not,
    50 per call. That costs about 14 units for about 700 videos. It needs the scheduler
    secret like every run. It stores the region lists (and fresh metadata), deletes any

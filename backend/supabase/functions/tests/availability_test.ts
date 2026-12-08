@@ -149,10 +149,13 @@ Deno.test("report threshold: N distinct installs (default 2)", () => {
   assert(excludedByReports([report(1, "US", 150)], "US", NOW, { ...CONFIG.availability, reportMinInstalls: 1 }));
 });
 
-Deno.test("codes 100 and 101/150 exclude everywhere; other country codes only in that country", () => {
-  const global = [report(1, "DE", 100), report(2, "JP", 101)];
-  assert(excludedByReports(global, "FR", NOW), "100 + 101 from two countries: excluded in a third");
+Deno.test("code 100 excludes everywhere; 101/150 and other country codes only in that country", () => {
+  const global = [report(1, "DE", 100), report(2, "JP", 100)];
+  assert(excludedByReports(global, "FR", NOW), "100 from two countries: excluded in a third");
   assert(excludedByReports(global, null, NOW), "and without a country");
+  const regionish = [report(1, "US", 150), report(2, "US", 101)];
+  assert(excludedByReports(regionish, "US", NOW), "101/150 from two US installs: excluded in the US");
+  assert(!excludedByReports(regionish, "FR", NOW), "but not in France, where it may play");
   const badId = [report(1, "FR", 2), report(2, "FR", 2)];
   assert(excludedByReports(badId, "FR", NOW), "code 2 from two French installs: excluded in France");
   assert(!excludedByReports(badId, "DE", NOW), "but not in Germany");
@@ -190,7 +193,7 @@ Deno.test("playback_unavailable events become report rows (known codes, valid id
 
 Deno.test("the feed's availability parameters match the SQL keys", () => {
   assertEquals(availabilityParams("US"), {
-    country: "US", unplayableMinInstalls: 2, unplayableDays: 30, unplayableGlobalCodes: [100, 101, 150],
+    country: "US", unplayableMinInstalls: 2, unplayableDays: 30, unplayableGlobalCodes: [100],
     unplayableCountryCodes: [2, 100, 101, 150],
   });
   assertEquals(availabilityParams(null).country, null);

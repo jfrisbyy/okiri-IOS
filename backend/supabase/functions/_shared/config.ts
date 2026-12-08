@@ -239,11 +239,11 @@ export const CONFIG = {
     reportWindowDays: 30,
     /**
      * IFrame-API error codes that exclude a video EVERYWHERE once reported by `reportMinInstalls`
-     * installs, from any country: 100 (removed or private), 101 and 150 (embedding not allowed).
-     * Note: YouTube also answers 101/150 for a region block; the region columns catch most of
-     * those before they reach a learner, and this list is the owner's rule.
+     * installs, from any country: 100 (removed or private). 101 and 150 (embedding not allowed)
+     * are per-country only, because YouTube also answers 101/150 for a region block, and a block
+     * in one country must not hide a video where it plays (lead's decision, 8 Dec 2026).
      */
-    globalCodes: [100, 101, 150] as number[],
+    globalCodes: [100] as number[],
     /** Codes that exclude a video for the reporting country once `reportMinInstalls` installs there report them. */
     countryCodes: [2, 100, 101, 150] as number[],
     /**

@@ -22,3 +22,10 @@ next wave. A check-in that recurs about every 2 hours catches anything that stal
   secrets. Nothing has been deployed without the owner's go-ahead.
 - **TestFlight and App Store Connect setup,** and the testers.
 - **Rotate the remaining API keys** after the new build ships.
+
+## Release flow (owner, 8 December 2026)
+- **Rork builds from `main`.** After each wave passes every check, push the verified commit to
+  `main` as well as the working branch. Fast-forward only, and never push unverified work.
+- **The backend is deployed live** (owner's go-ahead, 8 December). The first deploy is from
+  36ac8db; see docs/deploy-2026-12-08.md. Later waves redeploy the changed functions and apply
+  new migrations after they pass. A destructive migration always waits for the owner.

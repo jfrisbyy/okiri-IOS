@@ -367,3 +367,45 @@ Standard Ebooks, Gutenberg); Hindawi, Kalliope and LibriVox matching.
 - One-off jobs `captions-backfill-once` and `lesson-starter-fr-tonight` are removed by the reminders at
   02:15/02:20 UTC on 9 December.
 - A check-in routine fires every 2 hours (trigger `trig_01GciZrzAWAUMFXKf2Sga2Vy`) with the current plan.
+
+## 11. Owner console ("Okiri HQ") — the owner's home (owner, 8 Dec late night; launch item)
+
+**Where it lives:** a private web app at `okiri.app/hq` (owner-only Supabase login + allowlist + 2FA), backed by an
+`admin` Edge Function: read-only SQL views for analytics, writes only to remote config / flags / approvals, every
+write audit-logged. (A Claude Artifact can mirror read-only summaries, but switches like store mode must go
+through the authenticated admin function, never a page holding a service key.)
+
+**Sections:**
+1. **Overview:** revenue (MRR/ARR), profit, active users (DAU/WAU/MAU), new installs, conversion, churn, by app
+   (Okiri / Kids), segment (consumer, family, school, college) and language.
+2. **Unit economics:** cost per user and per feature from the quota/spend ledgers (ElevenLabs, OpenRouter,
+   Supadata, YouTube units, Azure/Deepgram, Supabase, LiveKit); budgets vs caps; profit per plan; heavy users.
+3. **Controls:**
+   - store mode on/off;
+   - every kill switch and feature flag, per language and per app;
+   - rollout percentages;
+   - budget caps;
+   - provider routing (primary/fallback, own talk pipeline per language);
+   - maintenance banner;
+   - news domain verdicts and channel/outlet block lists.
+4. **Health:** function errors and latency, failovers, key status and expiry dates, smoke-test results, the
+   per-language acceptance suite, crash reports, cron runs, ingest runs.
+5. **Content ops:** pool sizes per language, caption coverage, flagged and reported items, takedowns, library
+   ingest progress, starter sets.
+6. **Marketing:** per-account followers, views and engagement (Upload-Post and platform APIs); posts scheduled,
+   posted or failed; the idea board and approvals; the render queue with credit costs (ElevenLabs, Higgsfield
+   balances); trial-Reel winners; engagement digest drafts.
+7. **Outreach CRM:** prospects, emails sent, opens and replies, AI reply drafts to approve, demos booked,
+   pilots, contracts, renewals.
+8. **Newsletters:** subscribers, opens, unsubscribes (teacher and consumer lists).
+9. **Support and reviews:** the support@ inbox with AI reply drafts; App Store ratings and reviews with reply
+   drafts.
+10. **Approvals queue:** everything waiting on the owner in one list.
+11. **Alerts feed** (also pushed to the owner's phone).
+12. **"Ask"** box for questions about the data.
+
+**Connections needed (owner adds keys as Supabase secrets):** App Store Connect API (sales, ratings), Stripe,
+Upload-Post / TikTok / Instagram / YouTube Analytics, the sending service for email and newsletters, the
+support inbox. Supabase, ElevenLabs and Higgsfield usage are already reachable.
+
+**Wave:** builds alongside wave 9/10 (migration numbers 0057–0058).

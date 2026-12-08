@@ -1463,3 +1463,27 @@ as thoroughly as possible and launch-ready, not a separate long project:
 - Works signed out; shows only content already in the checked pool (playable, captioned).
 - Opening a page is a taste signal, lighter than a follow.
 - Backend: a read-only endpoint returning a source's profile and its pool items, level-ordered.
+- **Moments inside episodes (owner, 8 December, evening).** The feed shows moments (our clips cut
+  from longer videos); a source page shows the source's full videos, with our moments as chapters
+  ("3 moments", level per episode). Opening the page from a clip puts "You were watching … — Keep
+  watching from here" on top (the full episode, from where the clip ended). The layout follows
+  the kind of source, worked out from its content: Shorts creators → a Shorts grid; long-form shows →
+  best moments, then episodes; podcasts and interviews → episodes with topics, a Listen mode and
+  highlight moments; news outlets → articles and reports at the learner's level; music artists →
+  songs with lyric captions. Everything carries a level and "Easy for you" leads; a hard full episode
+  opens on its easiest moments.
+- **On demand, not mirrored (owner agreed).** A page is created only when someone opens it. The
+  uploads list comes from YouTube's API (1 quota unit per 50 videos), loading the latest ~30 and the
+  most popular ~20 first and more on scroll, cached 24 hours, refreshed on open when stale; followed
+  channels are already polled daily. The paid work (transcript, level, moments, target-language
+  subtitles for reverse videos) runs only the first time a video is actually played, then is stored
+  and shared with everyone, so cost grows with distinct videos watched, not with learners or pages.
+  A daily quota reserve and a per-user cap bound it. Unprocessed videos show "level appears after
+  first watch".
+- **Every source gets a page; only checked content shows (owner agreed).** Any YouTube creator or
+  channel seen in the feed (even one viral video), news outlets with rewritten articles, the
+  official Okiri accounts, and later licensed podcasts and creator-programme members. Every video on
+  a page passes the feed's checks (safe, not age-restricted or made-for-kids, embeddable, not
+  region-blocked or reported unplayable, in the target language or a reverse video); rejected
+  channels get no page; pending channels show only checked videos. Web pages from search link out
+  to their site; no catalogue.

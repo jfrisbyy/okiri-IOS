@@ -1053,3 +1053,21 @@ direction).**
   - occasionally a comprehension check follows ("fill the missing word"), using the existing
     check generator.
 - Partner artists and paid artist placement remain future ideas.
+
+**Music and speaking: follow-ups (owner, 8 December 2026).**
+- **No music-only controls.** Speed (scrub sideways) and "go back to this line" (tap a word or
+  line in the captions) work the same on every video. Music gets no extra replay mechanism.
+- **Music is tagged as its own type, and taste remembers it:** the genres and artists a learner
+  ends up liking feed music suggestions (artists, genres, more of what they replay).
+- **Languages without live code-switching:** the session runs without live bridges, and the
+  native-language parts are found after it. Transcription starts during the session (the
+  recording goes up in chunks as the learner speaks), so the results appear almost at once.
+- **Simplify the journal to one path.** Speech → transcript → an LLM reads the transcript and
+  finds the native-language parts and the gaps. The only thing that differs by language is
+  which recogniser writes the transcript: live where a live recogniser handles the language,
+  chunked during the session where only our own recogniser does (Lingala, Haitian Creole, Igbo
+  until hosting). Swahili moves to a live recogniser if one covers it, which is to be checked.
+- **"Recap" in the speech code means "transcribe after the session", not a separate feature.**
+  Rename it (for example `speak-transcribe`) so it is not confused with the recap card.
+- **Per-learner limits on that endpoint are only a safety cap** against a bug or abuse sending
+  the same recording in a loop. Make them generous (for example 30 a day), not a product limit.

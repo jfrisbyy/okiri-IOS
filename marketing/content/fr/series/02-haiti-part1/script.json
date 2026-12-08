@@ -1,0 +1,847 @@
+{
+ "id": "fr-s02-haiti-part1",
+ "lang": "fr",
+ "type": "series",
+ "format": "story",
+ "handle": "@okirifr",
+ "langLabel": "FR",
+ "title": "The Haitian Revolution, Part 1",
+ "teaching_moment": "une colonie, la liberté, libres et égaux (égal → égaux), se révolter → ils se révoltent, à suivre; one Haitian Creole proverb (Dèyè mòn, gen mòn)",
+ "sensitive": [
+  "slavery",
+  "violence"
+ ],
+ "banner": {
+  "series": "History in French",
+  "title": "The Haitian Revolution · Part 1",
+  "color": "#B3261E"
+ },
+ "music": {
+  "bed": "series-mysterious"
+ },
+ "cast": {
+  "narrator": {
+   "name": "Narrator",
+   "voice_id": "pxxFz70W05uxgTBQoVxE",
+   "voice_name": "Georges - Bilingual Warm Storyteller",
+   "lang": "en"
+  },
+  "planter": {
+   "name": "A planter",
+   "voice_id": "Om0Rk6FnvoV02akbMPq4",
+   "voice_name": "Benoît - Gravelly and Assured",
+   "lang": "fr",
+   "color": "#6B4F2A",
+   "langTag": "FR · dramatized",
+   "note": "a generic character, not a real person"
+  },
+  "declaration": {
+   "name": "The Declaration, 1789",
+   "voice_id": "tNzBzSLJ9eF9PpvcnIms",
+   "voice_name": "Pierre - French Documentary Narrator",
+   "lang": "fr",
+   "color": "#1F3A8A",
+   "langTag": "FR · Article 1"
+  },
+  "grann": {
+   "name": "A proverb",
+   "voice_id": "2mKBTbY0l488i1XZBHuM",
+   "voice_name": "Sandra Madie - Calm Warm Narrator (fr-african)",
+   "lang": "ht",
+   "color": "#0B6E4F",
+   "langTag": "KREYÒL",
+   "note": "voice is not a native Haitian Creole speaker: pronunciation approximate, flagged in REVIEW.md"
+  },
+  "reader": {
+   "name": "In French",
+   "voice_id": "tNzBzSLJ9eF9PpvcnIms",
+   "voice_name": "Pierre - French Documentary Narrator",
+   "lang": "fr",
+   "color": "#E2401C",
+   "langTag": "FR"
+  }
+ },
+ "voice_model": "eleven_v4",
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "The Pearl of the Antilles"
+  },
+  {
+   "id": "c2",
+   "title": "News from Paris"
+  },
+  {
+   "id": "c3",
+   "title": "Bois-Caïman"
+  },
+  {
+   "id": "c4",
+   "title": "The night it starts"
+  },
+  {
+   "id": "c5",
+   "title": "The coachman"
+  },
+  {
+   "id": "c6",
+   "title": "Recap"
+  }
+ ],
+ "takes": [
+  {
+   "id": "t01",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "[low] August, 1791. Night, in a forest in the north of a French colony.",
+     "v": [
+      "h_forest_storm",
+      "h_forest_storm"
+     ]
+    },
+    {
+     "text": "What starts here will become the only uprising of enslaved people in history that ends with a free, independent country.",
+     "v": [
+      "h_forest_storm",
+      "h_mountains"
+     ]
+    },
+    {
+     "text": "This is the Haitian Revolution. Part one. And you'll pick up some French on the way.",
+     "v": [
+      "c_map_stdomingue"
+     ]
+    }
+   ],
+   "chapter": "c1"
+  },
+  {
+   "id": "t02",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "Rewind a few years. In the 1780s, the western part of the island of Hispaniola belongs to France.",
+     "v": [
+      "c_map_stdomingue",
+      "h_ship"
+     ]
+    },
+    {
+     "text": "Its name is Saint-Domingue. In French, a colony is « une colonie ».",
+     "v": [
+      "c_cap_francais",
+      "h_ship"
+     ]
+    },
+    {
+     "text": "People call it the Pearl of the Antilles. In 1789, it's the richest colony in the Americas: sugar, coffee, indigo and cotton, shipped to France by the boatload.",
+     "v": [
+      "h_canefield",
+      "c_sugar_mill",
+      "h_canefield"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "speaker": "planter",
+   "lines": [
+    {
+     "text": "Le sucre d'abord. Toujours le sucre.",
+     "en": "Sugar first. Always sugar.",
+     "key": "Le sucre",
+     "v": [
+      "c_sugar_mill"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "That sugar has a price.",
+     "v": [
+      "h_canefield"
+     ]
+    },
+    {
+     "text": "Hundreds of thousands of people are enslaved in Saint-Domingue, the vast majority of everyone living there.",
+     "v": [
+      "c_sugar_mill",
+      "h_canefield"
+     ]
+    },
+    {
+     "text": "They are forced to work the cane fields and the sugar mills, and the work kills many of them.",
+     "v": [
+      "c_sugar_mill",
+      "h_drums"
+     ]
+    },
+    {
+     "text": "In French, slavery is « l'esclavage ». And the word everyone in this story is waiting for is « la liberté ».",
+     "v": [
+      "h_drums",
+      "h_mountains"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "Then, in 1789, news arrives from Paris. A revolution.",
+     "v": [
+      "c_bastille",
+      "h_ship"
+     ]
+    },
+    {
+     "text": "And in August, a famous declaration. Its very first article says this:",
+     "v": [
+      "c_declaration",
+      "h_quill"
+     ]
+    }
+   ],
+   "chapter": "c2"
+  },
+  {
+   "id": "t06",
+   "speaker": "declaration",
+   "lines": [
+    {
+     "text": "Les hommes naissent et demeurent libres et égaux en droits.",
+     "en": "Men are born and remain free and equal in rights.",
+     "key": "libres et égaux",
+     "v": [
+      "c_declaration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "Free and equal. Those words cross the ocean.",
+     "v": [
+      "h_ship",
+      "c_cap_francais"
+     ]
+    },
+    {
+     "text": "In Saint-Domingue, everyone hears them: the enslaved, the free people of colour, and the planters.",
+     "v": [
+      "c_cap_francais",
+      "h_canefield"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t08",
+   "speaker": "planter",
+   "lines": [
+    {
+     "text": "Libres et égaux ? Pas ici. Pas dans les colonies.",
+     "en": "Free and equal? Not here. Not in the colonies.",
+     "v": [
+      "c_sugar_mill"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t09",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "In 1790, Vincent Ogé, a free man of colour, leads a revolt to demand equal rights for free people of colour.",
+     "v": [
+      "c_oge",
+      "c_map_stdomingue"
+     ]
+    },
+    {
+     "text": "It fails. In 1791 he is captured and executed. But the question doesn't go away. It gets louder.",
+     "v": [
+      "c_oge",
+      "h_mountains"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "August 1791. According to tradition, on a stormy night, in a place called Bois-Caïman, enslaved people from nearby plantations gather in secret.",
+     "v": [
+      "h_forest_storm",
+      "h_forest_storm"
+     ]
+    },
+    {
+     "text": "A Vodou ceremony, led by a man named Dutty Boukman. Historians still debate the details.",
+     "v": [
+      "h_forest_storm",
+      "h_drums"
+     ]
+    },
+    {
+     "text": "Nobody recorded what was said that night, so we won't put words in anyone's mouth.",
+     "v": [
+      "h_drums"
+     ]
+    },
+    {
+     "text": "But Haitian Creole has a proverb that fits what comes next.",
+     "v": [
+      "h_mountains"
+     ]
+    }
+   ],
+   "chapter": "c3"
+  },
+  {
+   "id": "t11",
+   "speaker": "grann",
+   "lines": [
+    {
+     "text": "Dèyè mòn, gen mòn.",
+     "en": "Beyond the mountains, more mountains.",
+     "key": "Dèyè mòn, gen mòn.",
+     "v": [
+      "h_mountains"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "Beyond the mountains, more mountains. Solve one problem, and there's always another one behind it.",
+     "v": [
+      "h_mountains",
+      "h_forest_storm"
+     ]
+    },
+    {
+     "text": "That's Haitian Creole, the language that grew up in the colony. It took most of its words from French, but it has its own grammar. It's a language of its own.",
+     "v": [
+      "c_map_stdomingue",
+      "h_canefield"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "A few nights later, on the twenty-second of August, the uprising begins on the Northern Plain.",
+     "v": [
+      "h_fires",
+      "h_forest_storm"
+     ]
+    },
+    {
+     "text": "Plantations burn. Within days, thousands have joined.",
+     "v": [
+      "c_fire1791",
+      "h_fires",
+      "c_cap_francais"
+     ]
+    },
+    {
+     "text": "Here's how a French history book would put it, in one sentence:",
+     "v": [
+      "h_quill"
+     ]
+    }
+   ],
+   "chapter": "c4"
+  },
+  {
+   "id": "t14",
+   "speaker": "reader",
+   "lines": [
+    {
+     "text": "En août 1791, les esclaves de Saint-Domingue se révoltent.",
+     "en": "In August 1791, the enslaved people of Saint-Domingue rise up.",
+     "key": "se révoltent.",
+     "v": [
+      "h_quill",
+      "h_fires"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "« Se révolter »: to rise up. « Ils se révoltent »: they rise up.",
+     "v": [
+      "h_fires"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "And on a plantation called Bréda, a man in his late forties is watching.",
+     "v": [
+      "h_canefield",
+      "c_toussaint"
+     ]
+    },
+    {
+     "text": "He was born enslaved, probably on that same plantation. By now he is free. For years, he drove the plantation's coach.",
+     "v": [
+      "c_toussaint",
+      "h_mountains"
+     ]
+    },
+    {
+     "text": "His name is Toussaint. Soon, the whole world will know him by another name.",
+     "v": [
+      "c_toussaint"
+     ]
+    },
+    {
+     "text": "When a French story stops at the best part, you write two words:",
+     "v": [
+      "h_quill"
+     ]
+    }
+   ],
+   "chapter": "c5"
+  },
+  {
+   "id": "t17",
+   "speaker": "reader",
+   "lines": [
+    {
+     "text": "À suivre…",
+     "en": "To be continued…",
+     "key": "À suivre…",
+     "v": [
+      "c_toussaint"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "speaker": "narrator",
+   "lines": [
+    {
+     "text": "Five phrases from this story.",
+     "v": [
+      "h_mountains"
+     ]
+    },
+    {
+     "text": "« Une colonie ». « La liberté ». « Libres et égaux ». « Ils se révoltent ». And « à suivre ».",
+     "v": [
+      "h_mountains"
+     ]
+    },
+    {
+     "text": "Part two: how Toussaint became Louverture. Follow so you don't miss it.",
+     "v": [
+      "c_toussaint"
+     ]
+    }
+   ],
+   "chapter": "c6"
+  }
+ ],
+ "cards": [
+  {
+   "after": "t03",
+   "kicker": "Word",
+   "phrase": "**le sucre**",
+   "en": "sugar",
+   "dur": 3.6,
+   "notes": [
+    {
+     "text": "**une colonie**",
+     "en": "a colony"
+    }
+   ]
+  },
+  {
+   "after": "t06",
+   "kicker": "Article 1 · 1789",
+   "phrase": "**libres** et **égaux**",
+   "en": "free and equal",
+   "dur": 5.0,
+   "rows": [
+    {
+     "from": "libre",
+     "to": "libres",
+     "strike": false
+    },
+    {
+     "from": "égal",
+     "to": "égaux",
+     "strike": false
+    }
+   ],
+   "notes": [
+    {
+     "text": "-al → **-aux**",
+     "en": "like un journal → des journaux"
+    }
+   ]
+  },
+  {
+   "after": "t11",
+   "kicker": "Kreyòl ayisyen",
+   "phrase": "**Dèyè mòn**, gen mòn",
+   "en": "Beyond the mountains, more mountains",
+   "dur": 5.0,
+   "notes": [
+    {
+     "text": "**mòn**",
+     "en": "mountain, hill"
+    }
+   ]
+  },
+  {
+   "after": "t14",
+   "kicker": "Verb",
+   "phrase": "se **révolter**",
+   "en": "to rise up, to revolt",
+   "dur": 4.2,
+   "rows": [
+    {
+     "from": "ils",
+     "to": "se révoltent",
+     "strike": false
+    }
+   ]
+  },
+  {
+   "after": "t17",
+   "kicker": "Two words",
+   "phrase": "**À suivre**…",
+   "en": "To be continued…",
+   "dur": 3.4
+  }
+ ],
+ "fx": [
+  {
+   "type": "number",
+   "take": "t05",
+   "word": "1789,",
+   "text": "1789",
+   "sub": "Paris",
+   "dur": 2.2
+  },
+  {
+   "type": "number",
+   "take": "t13",
+   "word": "twenty-second",
+   "text": "22.08.1791",
+   "sub": "Northern Plain",
+   "dur": 2.6,
+   "size": 200
+  },
+  {
+   "type": "number",
+   "take": "t02",
+   "word": "richest",
+   "text": "1789",
+   "sub": "the richest colony in the Americas",
+   "dur": 2.6
+  }
+ ],
+ "recap": {
+  "take": "t18",
+  "kicker": "Recap",
+  "title": "5 phrases from this story",
+  "items": [
+   {
+    "text": "une colonie",
+    "en": "a colony",
+    "word": "Une"
+   },
+   {
+    "text": "la liberté",
+    "en": "freedom",
+    "word": "liberté"
+   },
+   {
+    "text": "libres et égaux",
+    "en": "free and equal",
+    "word": "Libres"
+   },
+   {
+    "text": "ils se révoltent",
+    "en": "they rise up",
+    "word": "Ils"
+   },
+   {
+    "text": "à suivre",
+    "en": "to be continued",
+    "word": "suivre"
+   }
+  ]
+ },
+ "endcard": {
+  "text": "History, in French you **understand**.",
+  "credits": [
+   "Archival images: Wikimedia Commons (credits on screen and in the description)",
+   "Illustrations: generated, generic scenes, no real people",
+   "Music: Komiku, CC0"
+  ]
+ },
+ "parts": [
+  {
+   "end_after": "t08",
+   "cliff": "Part 2: someone answers"
+  },
+  {
+   "end_after": "t12",
+   "cliff": "Part 3: the night it starts"
+  }
+ ],
+ "trial": [
+  [
+   "t01",
+   "t01"
+  ],
+  [
+   "t05",
+   "t08"
+  ],
+  [
+   "t16",
+   "t17"
+  ]
+ ],
+ "visuals": {
+  "h_forest_storm": {
+   "file": "${DOWNLOADS}/series/generated/h_forest_storm.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield gpt_image_2_6",
+   "prompt": "tropical forest clearing at night in a storm, torches, distant silhouettes from behind; no faces"
+  },
+  "h_mountains": {
+   "file": "${DOWNLOADS}/series/generated/h_mountains.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield gpt_image_2_6",
+   "prompt": "layered Caribbean mountain ridges in morning mist; no people"
+  },
+  "h_ship": {
+   "file": "${DOWNLOADS}/series/generated/h_ship.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield gpt_image_2_6",
+   "prompt": "18th-century sailing ship on a Caribbean sea at dusk; no people visible"
+  },
+  "h_canefield": {
+   "file": "${DOWNLOADS}/series/generated/h_canefield.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield gpt_image_2_6",
+   "prompt": "sugar cane field at dawn with an old stone windmill; no people"
+  },
+  "h_drums": {
+   "file": "${DOWNLOADS}/series/generated/h_drums.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield gpt_image_2_6",
+   "prompt": "hands on a hand drum by firelight; hands only, no faces"
+  },
+  "h_quill": {
+   "file": "${DOWNLOADS}/series/generated/h_quill.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield gpt_image_2_6",
+   "prompt": "quill, inkpot and unreadable parchment by candlelight; no people"
+  },
+  "h_fires": {
+   "file": "${DOWNLOADS}/series/generated/h_fires.png",
+   "kind": "generated",
+   "generated": true,
+   "generator": "Higgsfield gpt_image_2_6",
+   "prompt": "distant fires across a plain at night, mountains behind; no people"
+  },
+  "c_map_stdomingue": {
+   "file": "${DOWNLOADS}/series/commons/Map_of_Saint_Domingue_English.svg.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Map_of_Saint_Domingue_English.svg",
+   "author": "Cheposo",
+   "license": "CC BY-SA 4.0",
+   "what": "Map of Saint-Domingue"
+  },
+  "c_cap_francais": {
+   "file": "${DOWNLOADS}/series/commons/Cap_Fran_ais_-_Gravure_ancienne_-_1728.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Cap_Français_-_Gravure_ancienne_-_1728.jpg",
+   "author": "Nicolas Bellin (1728)",
+   "license": "Public domain",
+   "what": "Cap-Français, engraving, 1728"
+  },
+  "c_sugar_mill": {
+   "file": "${DOWNLOADS}/series/commons/Slaves_cutting_the_sugar_cane_-_Ten_Views_in_the_Island_of_Antigua_1823_plate_IV.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Slaves_cutting_the_sugar_cane_-_Ten_Views_in_the_Island_of_Antigua_(1823),_plate_IV_-_BL.jpg",
+   "author": "William Clark (1823), British Library",
+   "license": "CC0",
+   "what": "Cutting sugar cane, Antigua, 1823 (a neighbouring sugar colony)"
+  },
+  "c_declaration": {
+   "file": "${DOWNLOADS}/series/commons/Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg",
+   "author": "Jean-Jacques-François Le Barbier",
+   "license": "Public domain",
+   "what": "The 1789 Declaration (painting)",
+   "fit": "framed"
+  },
+  "c_bastille": {
+   "file": "${DOWNLOADS}/series/commons/Prise_de_la_Bastille_clean.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille_clean.jpg",
+   "author": "Jean-Pierre Houël (1789)",
+   "license": "Public domain",
+   "what": "The storming of the Bastille, 1789"
+  },
+  "c_oge": {
+   "file": "${DOWNLOADS}/series/commons/Portrait_drawing_of_Vincent_Og_1790_.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Portrait_drawing_of_Vincent_Ogé_(1790).jpg",
+   "author": "Fouquet",
+   "license": "Public domain",
+   "what": "Vincent Ogé, drawing, 1790",
+   "fit": "framed"
+  },
+  "c_toussaint": {
+   "file": "${DOWNLOADS}/series/commons/Toussaint_Louverture_-_Girardin.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg",
+   "author": "Alexandre-François-Louis de Girardin",
+   "license": "Public domain",
+   "what": "Toussaint Louverture, portrait",
+   "fit": "framed"
+  },
+  "c_fire1791": {
+   "file": "${DOWNLOADS}/series/commons/Fire_in_Saint-Domingo_1791_German_copper_engraving.jpg",
+   "kind": "archival",
+   "via": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Fire_in_Saint-Domingo_1791,_German_copper_engraving.jpg",
+   "author": "Unknown (German engraving, 1791)",
+   "license": "Public domain",
+   "what": "Fire in Saint-Domingue, 1791"
+  }
+ },
+ "facts": [
+  {
+   "claim": "The Haitian Revolution is the only uprising of enslaved people that ended in a free, independent country",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Haitian_Revolution",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution"
+   ]
+  },
+  {
+   "claim": "Western Hispaniola was the French colony of Saint-Domingue",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Saint-Domingue",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution"
+   ]
+  },
+  {
+   "claim": "Saint-Domingue was nicknamed the Pearl of the Antilles",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Saint-Domingue",
+    "https://fr.wikipedia.org/wiki/Saint-Domingue_(colonie_fran%C3%A7aise)"
+   ]
+  },
+  {
+   "claim": "In 1789 it was the richest colony in the Americas (sugar, coffee, indigo, cotton)",
+   "sources": [
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution",
+    "https://en.wikipedia.org/wiki/Saint-Domingue"
+   ]
+  },
+  {
+   "claim": "Hundreds of thousands of people were enslaved there, the vast majority of the population",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Saint-Domingue",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution"
+   ]
+  },
+  {
+   "claim": "Article 1 of the 1789 Declaration: Les hommes naissent et demeurent libres et égaux en droits",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Declaration_of_the_Rights_of_Man_and_of_the_Citizen",
+    "https://www.legifrance.gouv.fr/contenu/menu/droit-national-en-vigueur/constitution/declaration-des-droits-de-l-homme-et-du-citoyen-de-1789"
+   ]
+  },
+  {
+   "claim": "Vincent Ogé led a revolt in 1790 for the rights of free people of colour and was executed in 1791",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Vincent_Og%C3%A9",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution"
+   ]
+  },
+  {
+   "claim": "By tradition, a Vodou ceremony at Bois-Caïman in August 1791 led by Dutty Boukman; details debated",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bois_Ca%C3%AFman",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution"
+   ]
+  },
+  {
+   "claim": "The uprising began on 22 August 1791 on the Northern Plain; thousands joined within days",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Haitian_Revolution",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution"
+   ]
+  },
+  {
+   "claim": "Toussaint was born enslaved, probably on the Bréda plantation, was freed and had been a coachman",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Toussaint_Louverture",
+    "https://fr.wikipedia.org/wiki/Toussaint_Louverture"
+   ]
+  },
+  {
+   "claim": "Haitian Creole took most of its vocabulary from French but has its own grammar",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Haitian_Creole",
+    "https://fr.wikipedia.org/wiki/Cr%C3%A9ole_ha%C3%AFtien"
+   ]
+  }
+ ]
+}

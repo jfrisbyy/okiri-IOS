@@ -494,6 +494,23 @@
           3
         ]
       },
+      "series": {
+        "format": "video",
+        "duration_s": [
+          180,
+          660
+        ],
+        "gates": [
+          "language",
+          "facts",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "type"
+        ],
+        "_doc": "Long-form series episodes (skill social-series): 4-10 min; no rubric until a golden set exists"
+      },
       "phrase": {
         "format": "video",
         "duration_s": [
@@ -662,7 +679,8 @@
         "politics",
         "crime",
         "war",
-        "violence"
+        "violence",
+        "slavery"
       ],
       "block": [
         "sexual_minors",
@@ -725,7 +743,17 @@
           "shooting",
           "stabbing",
           "assault",
-          "riot"
+          "riot",
+          "executed",
+          "execution",
+          "uprising",
+          "massacre"
+        ],
+        "slavery": [
+          "slavery",
+          "enslaved",
+          "slave trade",
+          "plantation"
         ],
         "self_harm": [
           "suicide",

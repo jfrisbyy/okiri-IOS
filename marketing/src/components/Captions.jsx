@@ -131,7 +131,7 @@ export const TargetCaption = ({cap, t}) => {
 export const VoiceCaption = ({cap, t}) => {
   const o = window01(t, cap.start, cap.end, 0.08, 0.1);
   if (o <= 0) return null;
-  const size = theme.caption.voice;
+  const size = cap.size || theme.caption.voice;
   return (
     <div
       style={{

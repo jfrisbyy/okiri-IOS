@@ -25,6 +25,11 @@ marketing/
     queue.py             9  review queue (json + html beside the videos)
     run.sh               steps 1b → 9 for one script
   assets/sfx/          pop, whoosh, tick (small MP3s; sources in assets/CREDITS.md)
+  assets/music/        beds.json: the CC0 music beds (fetched by engine/music.py, never committed)
+  engine/series_*.py   long-form series: spec + voice plan (series_spec.py), render (series_run.sh), TikTok parts
+                       and trial cut (series_cut.mjs); composition src/Series.jsx (skill: social-series)
+  review/              the owner's morning review page: produced items -> approvals -> publish requests
+                       (review/run.mjs build|serve|import-approvals|requests; contracts/review-batch, approvals)
   content/<lang>/<nn-type>/
     script.json          the authored video: sources (with URL, credit, licence), voice lines, beats, events
     REVIEW.md            the accuracy pass: every French line and claim, with its source and verdict
@@ -76,14 +81,14 @@ The full rules, with the reasons for them, are in `.claude/skills/social-engine/
 - **Chalk doodles in sync with the words:** circle, underline, strike-through, arrow, sparkles, frames, and handwritten phrases (`swap`, `scribble`, `number`, `kinetic`, chalk `countdown`). They are white, with the accent #FF6A1A on the key item.
 - **Captions** are big, bold and centred in the lower-middle, with a dark stroke. The target language is the main line and English sits smaller beneath. Word-by-word highlighting where word times exist.
 - **Safe zones** (`theme.safe`): nothing we write goes above y 220, below y 1490 or right of x 948 (the action column). The header (brand, title chip, source, credit) is small and stacked top-left.
-- **Sound:** a soft pop on taps, a whoosh on transitions and a tick on countdowns, all well under the voice.
+- **Sound:** a quiet pop on taps and a tick on countdowns; a whoosh only on big moments (at most one per 15 s); a CC0 music bed ducked ~24 dB under the voice for news, story, phrase and the long-form series, never for viral, song or understand (`engine/music.py`, `assets/music/beds.json`).
 
 ## Rules that are not negotiable
 - **French is never invented.** On-screen French comes from the clip's audio, a real lyric, a real quote, or our own narration. Our own narration must pass the accuracy check written in `REVIEW.md`.
 - **News** shows the outlet and the article's publish date, never the date we fetched it. The narration paraphrases the article and never copies it.
 - **Songs** show at most two lyric lines.
 - **No mascot.** No AI likeness of a real person. Story and News use real images of the real subject, with credits. Generated visuals are only for subjects that are not real, as in the phrase type.
-- **Nothing heavy goes in git.** Downloads, renders and voice takes live outside the repo; see `.gitignore`. The only binaries in git are the three small SFX in `assets/sfx/` (under 20 KB each).
+- **Nothing heavy goes in git.** Downloads, renders, voice takes and music beds live outside the repo; see `.gitignore`. The only binaries in git are the three small SFX in `assets/sfx/` (under 20 KB each).
 
 ## Licence note
 Remotion is free for individuals and for companies of up to 3 people. Larger companies need a Remotion company licence. Check this before the team grows.

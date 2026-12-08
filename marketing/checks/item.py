@@ -39,7 +39,7 @@ def load_item(src, **extra):
         base = os.path.dirname(path)
     else:
         path, data = None, src
-    if "beats" in data:  # an authored script
+    if "beats" in data or "takes" in data:  # an authored script (short video, or a long-form series episode)
         item = {"id": data["id"], "lang": data["lang"], "type": data["type"], "format": "video",
                 "script": path, "script_data": data}
     elif "slides" in data:  # a carousel deck
@@ -155,6 +155,35 @@ def collect_texts(item, lang_cfg):
                 add(n.get("text"), "mixed", f"event:{et}:note")
             if e.get("chip"):
                 add(e["chip"].get("text"), "mixed", f"event:{et}:chip")
+        if s.get("type") == "series":  # long-form: takes of a cast, each speaking their own language
+            cast = s.get("cast", {})
+            for tk in s.get("takes", []):
+                tl = cast.get(tk.get("speaker"), {}).get("lang", "en")
+                for j, ln in enumerate(tk.get("lines", [])):
+                    where = f"voice:{tk['id']}:{j}"
+                    if tl == item["lang"]:
+                        add(ln["text"], "target", where)
+                    elif tl == "en":
+                        spans, rest = split_quoted(ln["text"])
+                        for sp in spans:
+                            add(sp, "target", where)
+                        add(rest, "en", where)
+                    else:  # a third language (e.g. Haitian Creole): its own reviewer, flagged in REVIEW.md
+                        add(ln["text"], "source", where)
+                    add(ln.get("en"), "en", f"{where}:en")
+            for c in s.get("cards", []):
+                add(c.get("phrase"), "mixed", "card:phrase")
+                add(c.get("en"), "en", "card:en")
+                for r in c.get("rows", []) + c.get("notes", []):
+                    for k in ("from", "to", "text"):
+                        add(r.get(k), "mixed", f"card:{k}")
+                    add(r.get("en"), "en", "card:en")
+            for fx in s.get("fx", []):
+                add(fx.get("text"), "mixed", f"fx:{fx.get('type')}")
+                add(fx.get("sub"), "mixed", f"fx:{fx.get('type')}:sub")
+            for it in (s.get("recap") or {}).get("items", []):
+                add(it.get("text"), "target", "recap")
+                add(it.get("en"), "en", "recap:en")
     d = item.get("deck_data")
     if d:
         for i, sl in enumerate(d.get("slides", [])):
@@ -215,6 +244,8 @@ def claims(item):
 def sources(item):
     s = item.get("script_data") or {}
     out = [dict(v, id=k) for k, v in (s.get("sources") or {}).items()]
+    # long-form series: every still is a source (archival with author + licence, or generated)
+    out += [dict(v, id=k, credit=v.get("credit") or v.get("author")) for k, v in (s.get("visuals") or {}).items()]
     d = item.get("deck_data") or {}
     out += [dict(v, id=k) for k, v in (d.get("sources") or {}).items()]
     out += [dict(v) for v in item.get("sources", [])] if isinstance(item.get("sources"), list) else []

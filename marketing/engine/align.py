@@ -54,12 +54,26 @@ def voice_text(script):
     return " ".join(ln["text"] for ln in script["voice"]["lines"])
 
 
-def main():
-    script_path, tr_path, out_path = sys.argv[1:4]
-    script = json.load(open(script_path))
-    tr = json.load(open(tr_path))
-    toks = tokenize_script(voice_text(script))
-    rec = [w for s in tr["segments"] for w in s["words"]]
+def align_words(text, rec):
+    """Script tokens of `text` timed from recogniser (or TTS) words [{w, start, end}].
+    Returns (words, matched)."""
+    toks = tokenize_script(text)
+    words, matched = _align(toks, rec)
+    return words, matched
+
+
+def matched_mask(text, rec):
+    """Which script tokens of `text` the recogniser matched exactly (difflib blocks)."""
+    a = [norm(t["w"]) for t in tokenize_script(text)]
+    b = [norm(w["w"]) for w in rec]
+    mask = [False] * len(a)
+    for blk in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            mask[blk.a + k] = True
+    return mask
+
+
+def _align(toks, rec):
     # split recogniser words on apostrophes/hyphens the same way the script does
     a = [norm(t["w"]) for t in toks]
     b = [norm(w["w"]) for w in rec]
@@ -93,6 +107,17 @@ def main():
     words = [{"w": t["w"], "fr": t["fr"], "i": i, "start": round(times[i][0], 3), "end": round(times[i][1], 3)}
              for i, t in enumerate(toks)]
     matched = sum(1 for blk in sm.get_matching_blocks() for _ in range(blk.size))
+    return words, matched
+
+
+def main():
+    script_path, tr_path, out_path = sys.argv[1:4]
+    script = json.load(open(script_path))
+    tr = json.load(open(tr_path))
+    toks = tokenize_script(voice_text(script))
+    n = len(toks)
+    rec = [w for s in tr["segments"] for w in s["words"]]
+    words, matched = _align(toks, rec)
     dur = max((w["end"] for w in rec), default=0)
     json.dump({"duration": dur, "matched": matched, "total": n, "words": words},
               open(out_path, "w"), ensure_ascii=False, indent=1)

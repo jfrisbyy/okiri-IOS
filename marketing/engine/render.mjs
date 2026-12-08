@@ -32,7 +32,7 @@ const serveUrl = await bundle({
   publicDir: path.resolve(work),
 });
 const inputProps = {spec};
-const composition = await selectComposition({serveUrl, id: 'Social', inputProps, browserExecutable});
+const composition = await selectComposition({serveUrl, id: spec.composition || 'Social', inputProps, browserExecutable});
 const t0 = Date.now();
 let last = -1;
 await renderMedia({

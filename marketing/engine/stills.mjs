@@ -16,7 +16,7 @@ const browserExecutable =
   null;
 const serveUrl = await bundle({entryPoint: path.join(here, '..', 'src', 'index.jsx'), publicDir: path.resolve(work)});
 const inputProps = {spec};
-const composition = await selectComposition({serveUrl, id: 'Social', inputProps, browserExecutable});
+const composition = await selectComposition({serveUrl, id: spec.composition || 'Social', inputProps, browserExecutable});
 fs.mkdirSync(outDir, {recursive: true});
 for (const t of times) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(Number(t) * 30));

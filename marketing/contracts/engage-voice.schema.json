@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/engage-voice.schema.json",
+  "title": "Engagement brand voice (per account)",
+  "description": "config/voice/_default.json and config/voice/<lang>.json: the persona the comment drafter writes in. Owner-editable; status stays draft until the owner signs it off. English only, except the owner's own examples (style references, never posted as they are). Owner: marketing/engage (engage/voice.mjs merges default + language and validates against this).",
+  "type": "object",
+  "required": ["status", "lang", "persona"],
+  "properties": {
+    "_doc": { "type": "string" },
+    "status": { "enum": ["draft", "approved"] },
+    "lang": { "type": "string" },
+    "account": { "type": "string" },
+    "persona": {
+      "type": "object",
+      "required": ["summary"],
+      "properties": {
+        "summary": { "type": "string" },
+        "traits": { "type": "array", "items": { "type": "string" } },
+        "energy": { "type": "string" }
+      }
+    },
+    "by_category": {
+      "type": "object",
+      "properties": {
+        "complaint": { "type": "string" }, "meme": { "type": "string" }, "viral_clip": { "type": "string" }, "learner_win": { "type": "string" }
+      }
+    },
+    "do": { "type": "array", "items": { "type": "string" } },
+    "dont": { "type": "array", "items": { "type": "string" } },
+    "target_language_use": { "type": "string" },
+    "emoji": { "type": "object", "properties": { "max_per_comment": { "type": "integer", "minimum": 0 }, "favourites": { "type": "array", "items": { "type": "string" } } } },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": { "type": "string" },
+          "category": { "enum": ["complaint", "meme", "viral_clip", "learner_win"] },
+          "source": { "enum": ["owner", "draft", "picked"] },
+          "contains_target_language": { "type": "boolean" },
+          "why": { "type": "string" }
+        }
+      }
+    },
+    "banned_phrases": { "type": "array", "items": { "type": "string" } },
+    "inherit_examples": { "type": "boolean" }
+  }
+}

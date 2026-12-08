@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/engage-digest.schema.json",
+  "title": "Engagement digest",
+  "description": "One day's comment targets per language account, each with up to 3 checked comment options, for the owner to post BY HAND. Written by marketing/engage (out/engage/digest-<day>.json and store doc engage/digests/<day>); read by the review page section. Nothing reads it to post: there is no posting code.",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "day",
+    "mode",
+    "created_at",
+    "accounts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "okiri.engage-digest/1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "day": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "dry-run",
+        "live"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "accounts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "voice_status",
+          "targets",
+          "short_by"
+        ],
+        "properties": {
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "voice_status": {
+            "enum": [
+              "draft",
+              "approved"
+            ]
+          },
+          "quota": {
+            "type": "object"
+          },
+          "candidates": {
+            "type": "integer"
+          },
+          "short_by": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "skipped": {
+            "type": "object",
+            "description": "count per skip reason (minor, sensitive, political, pile_on, ...)"
+          },
+          "sources": {
+            "type": "object"
+          },
+          "dropped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "why"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "lang",
+                "platform",
+                "source",
+                "url",
+                "open_url",
+                "category",
+                "why",
+                "options"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "lang": {
+                  "type": "string"
+                },
+                "platform": {
+                  "enum": [
+                    "tiktok",
+                    "instagram"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "instagram",
+                    "scout",
+                    "pasted"
+                  ]
+                },
+                "url": {
+                  "type": "string"
+                },
+                "open_url": {
+                  "type": "string",
+                  "description": "What the owner taps: the post itself, or a TikTok search for a Scout lead found off-platform"
+                },
+                "link_kind": {
+                  "enum": [
+                    "post",
+                    "search"
+                  ]
+                },
+                "thumbnail": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "published_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "category": {
+                  "enum": [
+                    "complaint",
+                    "meme",
+                    "viral_clip",
+                    "learner_win"
+                  ]
+                },
+                "why": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "score": {
+                  "type": "integer"
+                },
+                "asks_for_app_recs": {
+                  "type": "boolean"
+                },
+                "max_chars": {
+                  "type": "integer"
+                },
+                "mock": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "text",
+                      "lang",
+                      "language_review"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "lang": {
+                        "enum": [
+                          "en",
+                          "target",
+                          "mixed"
+                        ]
+                      },
+                      "style": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "gloss_en": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "chars": {
+                        "type": "integer"
+                      },
+                      "language_review": {
+                        "type": "object",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "skipped",
+                              "passed",
+                              "failed",
+                              "pending"
+                            ]
+                          },
+                          "live": {
+                            "type": "boolean"
+                          },
+                          "mode": {
+                            "type": "string"
+                          },
+                          "reviews": {
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "warnings": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "dropped_options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "reasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

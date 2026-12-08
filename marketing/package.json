@@ -19,9 +19,11 @@
     "daily": "node pipeline/daily.mjs",
     "test:pipeline": "node --test pipeline/test/*.test.mjs",
     "test:checks": "python3 -m unittest discover -s checks/tests -t . && python3 -m unittest discover -s variants/tests -t . && node --test variants/tests/carousel.test.mjs",
-    "test:all": "npm run test:ideas && npm run test:publish && npm run test:site && npm run test:checks && npm run test:review && npm run test:pipeline",
+    "test:all": "npm run test:ideas && npm run test:publish && npm run test:site && npm run test:checks && npm run test:review && npm run test:engage && npm run test:pipeline",
     "review": "node review/run.mjs",
-    "test:review": "node --test review/test/*.test.mjs"
+    "test:review": "node --test review/test/*.test.mjs",
+    "engage": "node engage/run.mjs",
+    "test:engage": "node --test engage/test/*.test.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "5.1.0",

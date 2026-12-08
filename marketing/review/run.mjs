@@ -5,9 +5,12 @@
 //        entries.json: [{report: <check report .json>, kind: video|variant|carousel, media: {video} | {photos},
 //                        platforms?, duration?, idea?, variant?, music_bed?, stand_in?}]
 //        -> out/review/batch-D.json and out/review/review-D.html (static; open it, or serve it)
+//        The day's engagement digest (out/engage/digest-D.json, or --engage <file>) adds the
+//        "Comments to post by hand" section per account.
 //   node review/run.mjs serve [--port N] [--host H] [--live]
 //        the page at /review/D, previews at /media/..., POST /approvals; each POST rewrites
-//        out/review/requests-D.json (approved entries only)
+//        out/review/requests-D.json (approved entries only); /engage/D and POST /engage for the
+//        engagement digest (picks, edits, posted, skipped -> marketing/engage)
 //   node review/run.mjs import-approvals <approvals.json> [--live]   the page's download fallback
 //   node review/run.mjs requests --day D [--out file] [--live]        requests for publish/run.mjs enqueue
 //   node review/run.mjs status --day D [--live]
@@ -25,6 +28,7 @@ import { writeReviewPage } from "./page.mjs";
 import { applyApprovals, decisionsDocName, requestsFromDecisions, summarize } from "./approvals.mjs";
 import { createReviewServer } from "./server.mjs";
 import { FileStore } from "../ideas/store.mjs";
+import { applyDecisions, makeContext as makeEngageContext, readDigestFile } from "../engage/pipeline.mjs";
 
 const MARKETING_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -57,6 +61,11 @@ function languages() {
   return out;
 }
 
+function engageOut() {
+  const all = JSON.parse(fs.readFileSync(path.join(MARKETING_DIR, "config", "pipeline.json"), "utf8"));
+  return path.resolve(MARKETING_DIR, all.engage.out_dir);
+}
+
 export function paths(cfg, live) {
   const out = path.resolve(MARKETING_DIR, cfg.out_dir);
   return { out, state: path.resolve(MARKETING_DIR, live ? cfg.state_dir_live : cfg.state_dir_dry) };
@@ -86,7 +95,8 @@ async function main(argv) {
     });
     const batch = buildBatch({ day: a.day, mode: live ? "live" : "dry-run", entries, accounts: languages() });
     const bf = writeBatch(p.out, batch);
-    const page = writeReviewPage(p.out, batch, { endpoint: typeof a.endpoint === "string" ? a.endpoint : "" });
+    const engage = typeof a.engage === "string" ? readJson(a.engage) : readDigestFile(engageOut(), a.day);
+    const page = writeReviewPage(p.out, batch, { endpoint: typeof a.endpoint === "string" ? a.endpoint : "", engage, engageEndpoint: typeof a["engage-endpoint"] === "string" ? a["engage-endpoint"] : "" });
     const n = entries.filter((e) => e.approvable).length;
     console.log(`${bf}\n${page}\n${entries.length} entries, ${n} approvable`);
     return 0;
@@ -95,9 +105,11 @@ async function main(argv) {
     const token = process.env[cfg.token_env] || null;
     const port = Number(a.port ?? cfg.server_port);
     const host = typeof a.host === "string" ? a.host : cfg.server_host;
+    const engageCtx = () => makeEngageContext({ mode: live ? "live" : "dry-run", drafterImpl: { name: "none", draft: async () => null } });
     const server = createReviewServer({
       loadBatch: (id) => readBatch(p.out, id), makeStore: () => store, token,
       onRequests: (batch, r) => writeRequests(p.out, batch, r),
+      engage: { loadDigest: (id) => readDigestFile(engageOut(), id), apply: async (payload) => { const ctx = engageCtx(); return applyDecisions(ctx, payload, { digest: readDigestFile(engageOut(), payload?.digest_id) }); } },
     });
     server.listen(port, host, () => console.log(`review page on http://${host}:${port}/review/<day> (${token ? "token required" : "no token"}; state ${p.state})`));
     return null;

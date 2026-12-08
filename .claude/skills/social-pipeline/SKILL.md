@@ -5,7 +5,7 @@ description: The whole Okiri marketing day across every package (ideas, Studio, 
 
 # Okiri marketing pipeline: the whole day
 
-The live day is a sequence of package steps, each with its own skill (`social-ideas`, `social-engine` + type
+The live day is a sequence of package steps, each with its own skill (`social-ideas`, `social-engage`, `social-engine` + type
 skills, `social-checks`, `social-publish`, `social-site`, `social-newsletter`). The schedule, commands, owner
 tasks, secrets and blockers are in `docs/marketing-pipeline-runbook.md`. Read it before creating or changing a
 scheduled task.
@@ -29,6 +29,8 @@ OKIRI_EXAMPLES_DIR=<scratch>/social-examples OKIRI_RENDER_WORKROOT=<scratch>/ren
   - mock judges stand in for the live reviewers (`report.simulated_publishable`);
   - a simulated owner picks and approves.
 - Every publish request is `order_mode: dry-run` with the mock judge mode, so the live publisher refuses it.
+- The engagement digest (`engage` stage, right after the Scout) builds comments for the owner to post by hand; the
+  review page carries them, a simulated owner posts/edits/skips, and nothing is ever posted by code.
 
 ## Rules
 - Never pass `--live` to `daily.mjs` (it refuses). Live steps run one by one, per the runbook.

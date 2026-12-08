@@ -122,6 +122,10 @@ export class AnthropicLlm {
     const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     return parseJsonLoose(text);
   }
+  /** One JSON request with this adapter's model and key, for packages that reuse it (marketing/engage). */
+  async complete(system, prompt) {
+    return this.#ask(system, prompt);
+  }
   async pitch(find) {
     const langCfg = this.langCfgs[find.lang] ?? {};
     const prompt = fillPrompt("pitch.md", { ...promptVars(find, langCfg, this.cfg), find: JSON.stringify(findForPrompt(find), null, 2) });

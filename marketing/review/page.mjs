@@ -5,10 +5,13 @@
 // (review/server.mjs POST /approvals, or any URL taking contracts/approvals.schema.json); if that
 // fails, the page exports the file for `node review/run.mjs import-approvals <file>`.
 // Item text is set with textContent only; the token comes from the URL fragment (#token=...).
+// With an engagement digest (marketing/engage), each account also shows "Comments to post by hand":
+// the section comes from engage/page.mjs and sends its own decisions to POST /engage.
 
 import fs from "node:fs";
 import path from "node:path";
 import { allEntries, entryMedia } from "./batch.mjs";
+import { engageSection } from "../engage/page.mjs";
 
 function jsonForScript(obj) {
   return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
@@ -32,13 +35,18 @@ function entryView(e, urls) {
   };
 }
 
-export function renderReviewPage(batch, { endpoint = "", mediaUrls = null } = {}) {
+export function renderReviewPage(batch, { endpoint = "", mediaUrls = null, engage = null, engageEndpoint = "" } = {}) {
   const urls = mediaUrls ?? serverMediaUrls(batch);
   const data = {
     batch: { id: batch.id, day: batch.day, mode: batch.mode, created_at: batch.created_at },
     endpoint,
     accounts: Object.entries(batch.accounts).map(([code, a]) => ({ code, name: a.name ?? code, handle: a.handle, entries: a.entries.map((e) => entryView(e, urls)) })),
   };
+  // accounts with comment targets but nothing produced today still get a tab
+  for (const [code, a] of Object.entries(engage?.accounts ?? {})) {
+    if (!data.accounts.some((x) => x.code === code)) data.accounts.push({ code, name: a.name ?? code, handle: a.handle ?? null, entries: [] });
+  }
+  const eg = engage ? engageSection(engage, { endpoint: engageEndpoint }) : { css: "", html: "", data: "", js: "" };
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -81,6 +89,7 @@ details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--muted)}
 .done{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;max-width:560px;margin:12px auto}
 .done textarea{width:100%;min-height:110px;font:12px ui-monospace,monospace;background:var(--chip);color:var(--ink);border:0;border-radius:10px;padding:8px}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
+${eg.css}
 </style>
 </head>
 <body>
@@ -96,6 +105,7 @@ details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--muted)}
 </header>
 <main class="list">
   <div id="list"></div>
+  ${eg.html}
   <section class="done" id="done" hidden>
     <p class="sub">Fallback: download the file and run <code>node review/run.mjs import-approvals &lt;file&gt;</code>.</p>
     <textarea id="json" readonly></textarea>
@@ -103,6 +113,7 @@ details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--muted)}
 </main>
 <div class="bar"><span class="status" id="status" role="status"></span><button class="btn small" id="download">Download</button><button class="btn small ok" id="send">Send</button></div>
 <script type="application/json" id="data">${jsonForScript(data)}</script>
+${eg.data}${eg.js}
 <script>
 (function(){
   var DATA = JSON.parse(document.getElementById("data").textContent);
@@ -208,6 +219,7 @@ details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--muted)}
     renderTabs();
     var list = $("list"); list.textContent = "";
     var a = DATA.accounts[acc];
+    if (window.OkiriEngage) window.OkiriEngage.render(a ? a.code : null);
     if (!a || !a.entries.length) { list.appendChild(el("div", "empty", "Nothing to review.")); return; }
     a.entries.forEach(function(e){ list.appendChild(item(e)); });
     var c = counts(a);

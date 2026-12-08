@@ -4,7 +4,11 @@
 //                                      slide JPEGs); nothing else on disk is reachable
 //   POST /approvals                    body: contracts/approvals.schema.json
 //                                      -> {applied, ignored, approved, rejected, requests}
+//   GET  /engage/<day>                 the engagement digest on its own page (when `engage` is given)
+//   POST /engage                       body: contracts/engage-decisions.schema.json -> engage's applyDecisions
 //   GET  /health
+// With `engage` ({loadDigest(day), apply(payload)}), /review/<day> also shows that day's comments to
+// post by hand. Nothing here posts a comment: the owner does, in the app.
 // Binds 127.0.0.1 by default. If a token is set (config review.token_env), POST needs
 // "Authorization: Bearer <token>" and media needs ?token=<token> (a <video> element cannot send
 // headers); the page reads the token from its URL fragment, so it is never written into the HTML.
@@ -16,6 +20,7 @@ import http from "node:http";
 import path from "node:path";
 import { allEntries, entryMedia } from "./batch.mjs";
 import { renderReviewPage } from "./page.mjs";
+import { renderDigestPage } from "../engage/page.mjs";
 import { applyApprovals, requestsFromDecisions, summarize } from "./approvals.mjs";
 
 const MAX_BODY = 512 * 1024;
@@ -60,7 +65,7 @@ function serveFile(req, res, file) {
  * loadBatch(id) -> batch or null; makeStore() -> a store (decisions); onRequests(batch, result)
  * is called after each POST with {requests, skipped} (write the file for publish/run.mjs enqueue).
  */
-export function createReviewServer({ loadBatch, makeStore, token = null, onRequests = () => {}, now = () => Date.now() }) {
+export function createReviewServer({ loadBatch, makeStore, token = null, onRequests = () => {}, now = () => Date.now(), engage = null }) {
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type, authorization", "access-control-allow-methods": "POST, GET, OPTIONS" };
   let queue = Promise.resolve();
   return http.createServer((req, res) => {
@@ -68,10 +73,30 @@ export function createReviewServer({ loadBatch, makeStore, token = null, onReque
     if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
     if (req.method === "GET" && url.pathname === "/health") return send(res, 200, { ok: true }, cors);
     if (req.method === "GET" && url.pathname.startsWith("/review/")) {
-      const batch = loadBatch(url.pathname.slice(8));
+      const id = url.pathname.slice(8);
+      const batch = loadBatch(id);
       if (!batch) return send(res, 404, { error: "not found" });
+      const digest = engage?.loadDigest(id) ?? null;
       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
-      return res.end(renderReviewPage(batch, { endpoint: "/approvals" }));
+      return res.end(renderReviewPage(batch, { endpoint: "/approvals", engage: digest, engageEndpoint: "/engage" }));
+    }
+    if (engage && req.method === "GET" && url.pathname.startsWith("/engage/")) {
+      const digest = engage.loadDigest(url.pathname.slice(8));
+      if (!digest) return send(res, 404, { error: "not found" });
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
+      return res.end(renderDigestPage(digest, { endpoint: "/engage" }));
+    }
+    if (engage && req.method === "POST" && url.pathname === "/engage") {
+      if (!bearerOk(req.headers.authorization, token)) return send(res, 401, { error: "unauthorized" }, cors);
+      return readBody(req, res, cors, (payload) => {
+        queue = queue.then(async () => {
+          try {
+            send(res, 200, await engage.apply(payload), cors);
+          } catch (err) {
+            send(res, 400, { error: err.message }, cors);
+          }
+        });
+      });
     }
     if (req.method === "GET" && url.pathname.startsWith("/media/")) {
       if (token && !same(url.searchParams.get("token"), token)) return send(res, 401, { error: "unauthorized" });
@@ -84,17 +109,7 @@ export function createReviewServer({ loadBatch, makeStore, token = null, onReque
     }
     if (req.method !== "POST" || url.pathname !== "/approvals") return send(res, 404, { error: "not found" }, cors);
     if (!bearerOk(req.headers.authorization, token)) return send(res, 401, { error: "unauthorized" }, cors);
-    let size = 0;
-    const chunks = [];
-    req.on("data", (c) => {
-      size += c.length;
-      if (size > MAX_BODY) { send(res, 413, { error: "too large" }, cors); req.destroy(); return; }
-      chunks.push(c);
-    });
-    req.on("end", () => {
-      if (res.writableEnded) return;
-      let payload;
-      try { payload = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { return send(res, 400, { error: "body must be JSON" }, cors); }
+    return readBody(req, res, cors, (payload) => {
       queue = queue.then(async () => {
         try {
           const batch = loadBatch(String(payload?.batch_id ?? ""));
@@ -110,5 +125,21 @@ export function createReviewServer({ loadBatch, makeStore, token = null, onReque
         }
       });
     });
+  });
+}
+
+function readBody(req, res, cors, onJson) {
+  let size = 0;
+  const chunks = [];
+  req.on("data", (c) => {
+    size += c.length;
+    if (size > MAX_BODY) { send(res, 413, { error: "too large" }, cors); req.destroy(); return; }
+    chunks.push(c);
+  });
+  req.on("end", () => {
+    if (res.writableEnded) return;
+    let payload;
+    try { payload = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { return send(res, 400, { error: "body must be JSON" }, cors); }
+    onJson(payload);
   });
 }

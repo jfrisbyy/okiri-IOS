@@ -1616,6 +1616,169 @@
     "out_dir": "out/newsletter",
     "state_dir": "state/newsletter"
   },
+  "engage": {
+    "_doc": "Engagement digest (marketing/engage/): each day, per language account, 15-25 posts by OTHER accounts with 3 drafted comments each, for the owner to post BY HAND. Nothing here posts, comments, automates a browser or scrapes: Instagram's API cannot comment on other accounts' media, TikTok has no comment API, and bots get new accounts banned. Brand voice per account: config/voice/<lang>.json (DRAFT, owner-editable). Plan: docs/marketing-automation-plan.md section 14.",
+    "mode": "dry-run",
+    "schedule": {
+      "_doc": "Built after the evening Scout (it reuses the Scout's finds); the owner works through it with the morning review page.",
+      "digest_at": "17:30"
+    },
+    "state_dir_live": "state/engage",
+    "state_dir_dry": "out/engage-dry-run/state",
+    "out_dir": "out/engage",
+    "voice_dir": "config/voice",
+    "per_day": {
+      "_doc": "Posts per account per day. The picker ranks target + reserve candidates; the digest keeps the first `target` whose drafts pass the checker, never more than `max`, and reports short_by under `min`.",
+      "min": 15,
+      "target": 20,
+      "max": 25,
+      "reserve": 5
+    },
+    "mix": {
+      "_doc": "Share of each category in the day's targets. A category short of posts gives its slots to the best remaining posts of any category.",
+      "complaint": 0.35,
+      "meme": 0.3,
+      "viral_clip": 0.2,
+      "learner_win": 0.15
+    },
+    "categories": {
+      "_doc": "English keywords matched on English text (captions, titles, the owner's note). The highest score wins; no hit means not relevant. Hashtags map straight to a category. Target-language keywords are never written here.",
+      "complaint": {
+        "keywords": ["streak", "owl", "notification", "guilt", "years of", "froze", "waiter", "textbook", "in school", "high school", "class taught", "conjugation", "still can't", "can't speak", "gave up", "quit", "useless", "rosetta", "duolingo", "babbel", "app says", "flashcards", "anki", "grammar drills"],
+        "hashtags": ["duolingo", "duolingomemes", "languagefail"]
+      },
+      "meme": {
+        "keywords": ["me when", "pov", "nobody:", "meme", "be like", "when you", "that moment", "relatable", "trying to", "every time", "😭", "💀"],
+        "hashtags": ["languagememes", "frenchmemes", "languagehumor", "polyglotproblems"]
+      },
+      "viral_clip": {
+        "keywords": ["viral", "clip", "street interview", "tv moment", "in french", "native speaker", "slang"],
+        "hashtags": []
+      },
+      "learner_win": {
+        "keywords": ["day ", "finally", "passed", "i did it", "proud", "milestone", "understood", "first conversation", "fluent", "b1", "b2", "c1", "progress", "level up", "first time", "months of learning"],
+        "hashtags": ["languagelearningjourney", "studygram", "languageprogress"]
+      }
+    },
+    "app_recs": {
+      "_doc": "A post that asks for app recommendations is the only place a comment may name Okiri or the app store (never a link).",
+      "keywords": ["what app", "which app", "app recommendation", "recommend an app", "recommend me an app", "best app to learn", "any apps", "apps to learn", "app suggestions"]
+    },
+    "safety": {
+      "_doc": "Posts are skipped, never commented on, when any of these fire. When unsure, skip. Minor signals are English patterns on English text (captions, titles, notes); Instagram hashtag media carries no author, so the caption is the only signal there, and the owner still looks at the post before commenting.",
+      "minor": {
+        "strong": ["\\b(i'?m|i am|im|just turned|turning)\\s+(1[0-7]|[1-9])\\b(?!\\s*(days?|weeks?|months?|years?|hours?|minutes?|lessons?|episodes?|chapters?)\\b)", "\\b(1[0-7]|[1-9])\\s*(yo|y/o|yrs? old|years? old)\\b", "\\b(5th|6th|7th|8th|9th|10th|11th|12th)\\s+grade\\b", "\\bmiddle school\\b", "\\b(year|yr)\\s+(7|8|9|10|11)\\b", "\\bgcse", "\\bfreshman year of high school\\b", "#teen\\b", "\\bteenager\\b", "\\bmy mom (made|makes|won't)\\b", "\\bmy parents (made|make|won't)\\b", "\\bgrounded\\b", "\\bschool tomorrow\\b", "\\bhomework (due|tonight|tomorrow)\\b", "\\bkid(s)?\\b", "\\bchild(ren)?\\b"],
+        "weak": ["\\bhigh school\\b", "\\bmy teacher\\b", "\\bhomework\\b", "\\bclass\\b", "\\bschool\\b", "\\bquiz\\b"],
+        "present_cues": ["\\btomorrow\\b", "\\btoday\\b", "\\btonight\\b", "\\bthis week\\b", "\\bmy teacher\\b", "\\bmy class\\b", "\\bour teacher\\b", "\\bdue\\b"]
+      },
+      "political": ["trump", "biden", "maga", "left wing", "right wing", "immigration", "immigrants", "border", "israel", "palestine", "gaza", "ukraine", "russia", "abortion", "protest", "election", "government", "president", "minister", "parliament"],
+      "pile_on": {
+        "keywords": ["ratio", "called out", "exposed", "cringe", "embarrassing", "roast", "worst accent", "clown", "\\bcancel (him|her|them|this)\\b", "dragging", "humiliat", "can't believe this person", "this guy", "this girl", "this lady", "this teacher", "this man", "this woman", "lmao at"],
+        "ratio_min_comments": 200,
+        "ratio_comments_per_like": 1
+      },
+      "slang_exceptions": ["i'm dead", "im dead", "i am dead", "i'm dying", "im dying", "deadass", "killed it", "killing it", "is fire", "so fire", "on fire", "free trial", "trial and error"],
+      "use_sensitivity_keywords": ["checks.sensitivity", "ideas.sensitivity"],
+      "max_age_hours": 72
+    },
+    "sources": {
+      "_doc": "Where targets come from. No new network scraping: Instagram only through the official Graph API hashtag search; TikTok only from what the Scout already found and from links the owner pastes.",
+      "enabled": ["pasted", "instagram", "scout"],
+      "pasted": {
+        "_doc": "Owner-pasted links, one per line: `<url> | <what the post is about, in English>`. Lines starting with # are comments. Add one with `node engage/run.mjs paste <lang> <url> \"note\"`. The note is what the drafter reads: the code never opens the link.",
+        "file": "state/engage/links/{lang}.txt",
+        "signal": 0.9,
+        "max_age_days": 7
+      },
+      "scout": {
+        "_doc": "The Scout's finds and cards (marketing/ideas state). A find on tiktok.com / instagram.com is a direct target; a target-language viral clip found elsewhere (Dailymotion) is a lead: the owner opens a TikTok search link and finds the original post by hand.",
+        "scouts": ["viral", "sports"],
+        "offplatform_leads": true,
+        "max_lead_share": 0.25,
+        "lead_platform": "tiktok",
+        "lead_search_url": "https://www.tiktok.com/search?q={query}"
+      },
+      "instagram": {
+        "_doc": "Official Instagram Graph API hashtag search: ig_hashtag_search -> /{hashtag-id}/top_media and recent_media. A professional account may query at most 30 unique hashtags per rolling 7 days (budget enforced in engage/budget.mjs; re-querying a hashtag already in the window is free). Live calls only when the token and the account's ig_user_id are set; dry runs read engage/fixtures/instagram.json.",
+        "graph_base": "https://graph.facebook.com/v23.0",
+        "token_env": "OKIRI_IG_GRAPH_TOKEN",
+        "user_id_key": "accounts.instagram.ig_user_id",
+        "fields": "id,caption,media_type,media_url,permalink,timestamp,like_count,comments_count",
+        "edges": ["top_media", "recent_media"],
+        "per_edge_limit": 25,
+        "hashtags_per_run": 6,
+        "budget": {
+          "unique_hashtags": 30,
+          "window_days": 7,
+          "keep_spare": 2
+        },
+        "hashtags": {
+          "_doc": "English hashtags only (an owner decision per language; see the runbook). {name} is the language's name without spaces, lower-case.",
+          "_default": ["learn{name}", "{name}learning", "languagelearning", "languagememes", "duolingo", "polyglot", "languagelearningjourney", "studygram"],
+          "fr": ["learnfrench", "frenchlearning", "frenchmemes", "languagelearning", "languagememes", "duolingo", "frenchlanguage", "languagelearningjourney"]
+        },
+        "fixture": "engage/fixtures/instagram.json"
+      }
+    },
+    "llm": {
+      "_doc": "The drafter reuses the ideas LLM adapters: mock (dry-run only), file (the session writes out/engage/llm/drafts.json from engage/prompts/draft.md) or anthropic (ideas.llm model and key through ideas/llm.mjs AnthropicLlm).",
+      "adapter": "file",
+      "options_per_post": 3
+    },
+    "language_check": {
+      "_doc": "Any option with target-language text goes through the checks package's two independent language reviewers (site/gate/language_bridge.py; mock or live per checks.judges.mode), or with adapter file through two reviewer subagents' review-<name>.json files. English-only lines skip it. Live digests need live reviews.",
+      "adapter": "bridge",
+      "reviews_required": 2,
+      "where": "caption:comment"
+    },
+    "checker": {
+      "_doc": "Rules every drafted option must pass (engage/checker.mjs). Character caps per platform: TikTok's hard limit is 150; Instagram allows 2,200 but a brand comment stays short.",
+      "max_chars": { "tiktok": 150, "instagram": 300 },
+      "min_chars": 2,
+      "allow_hashtags": false,
+      "allow_mentions": false,
+      "block_example_copies": true,
+      "near_duplicate": { "trigram_dice": 0.82, "word_jaccard": 0.75, "min_words": 4 },
+      "history_days": 365,
+      "link_patterns": ["https?://", "\\bwww\\.", "\\b[a-z0-9-]+\\.(com|app|io|net|org|co|ly|me|gg|link|page)\\b", "link in (my |our )?bio", "\\blinktr\\.?ee\\b"],
+      "promo_patterns": ["\\bdownload", "\\bapp ?store\\b", "\\bplay ?store\\b", "\\bgoogle play\\b", "\\btry (us|okiri|it out)\\b", "\\buse okiri\\b", "\\bokiri app\\b", "\\bour app\\b", "\\bsign up\\b", "\\bfree trial\\b", "\\bcheck us out\\b", "\\bdm us\\b", "\\bfollow us\\b", "\\bfollow for\\b", "\\bsubscribe\\b", "\\bpromo code\\b", "\\bdiscount\\b"],
+      "competitors": ["duolingo", "duo the owl", "the owl", "green owl", "owl app", "babbel", "busuu", "memrise", "rosetta stone", "pimsleur", "lingoda", "italki", "preply", "mondly", "hellotalk", "tandem", "lingq", "drops app", "other apps", "those apps", "that app"],
+      "claim_patterns": ["doesn'?t work", "does not work", "don'?t work", "never works", "useless", "\\bscam", "\\bfraud", "rip-?off", "waste of (money|time)", "\\bfake\\b", "\\blies\\b", "\\blying\\b", "\\d+ ?%", "\\d+ out of \\d+", "studies show", "research shows", "\\bproven\\b", "statistic", "\\bbetter than\\b", "\\bworse than\\b", "teaches (you )?nothing", "can'?t teach", "\\bsucks\\b", "\\btrash\\b", "\\bgarbage\\b"],
+      "always_block": ["\\bscam", "\\bfraud", "rip-?off"],
+      "mock_poster_patterns": ["skill issue", "\\bratio\\b", "cringe", "touch grass", "imagine (not|being)", "\\byou('?re| are) (so |really |just )?(dumb|stupid|bad|lazy|slow|hopeless|embarrassing|wrong|annoying)", "\\byour (accent|french|spanish|grammar|pronunciation|spelling)('?s| is| was) (bad|awful|terrible|trash|cringe|horrible|rough)", "\\bget good\\b", "\\blol at you\\b", "who taught you", "\\bclown\\b", "🤡", "do better", "embarrassing", "nobody asked", "\\bcope\\b", "\\bseethe\\b"],
+      "banned_phrases": ["as an ai", "as a language model", "game changer", "game-changer", "unlock your", "hack your", "fluent in 30 days", "life-changing", "click here"]
+    },
+    "taste": {
+      "_doc": "Same model and training code as the idea board (ideas/taste.mjs, config ideas.taste), with its own weights in the engage store: targets (which posts are worth a comment) and options (which drafted styles the owner picks). Labels: posted 1, picked 0.75, skipped 0; an edited pick teaches the option model edit_label.",
+      "target_labels": { "posted": 1, "picked": 0.75, "skipped": 0 },
+      "edit_label": 0.6,
+      "unpicked_option_label": 0,
+      "unpicked_option_weight": 0.5,
+      "skip_option_weight": 0.3,
+      "attribution_weight": 0.6
+    },
+    "attribution": {
+      "_doc": "When analytics can attribute profile visits or follows to a commented post, engage learns from it (contracts/engage-attribution.schema.json). Not connected yet: the analytics package has no per-comment data, so the hook looks for store docs analytics/engage-attribution/<day> and reports 'not connected' until something writes them.",
+      "doc_prefix": "analytics/engage-attribution",
+      "weights": { "follows": 0.7, "profile_visits": 0.3 },
+      "baseline_window": 60
+    },
+    "retention": {
+      "digest_days": 14,
+      "seen_days": 60,
+      "log_days": 180
+    },
+    "review": {
+      "_doc": "The engagement section of the morning review page. The page posts decisions to the review server's POST /engage (contracts/engage-decisions.schema.json) or downloads them for `node engage/run.mjs import-decisions`.",
+      "endpoint": "/engage"
+    },
+    "dry_run": {
+      "_doc": "pipeline/daily.mjs stand-in for the owner: picks option 1 on the first N targets per account (editing every 3rd), marks them posted, skips M.",
+      "posted": 6,
+      "skipped": 3,
+      "edit_every": 3
+    }
+  },
   "pipeline": {
     "_doc": "The daily orchestrator (marketing/pipeline/daily.mjs): one entry point that runs a full day across every package. Dry-run only: no network (an offline guard counts and blocks every attempt), no posting, no spending. Live days run step by step through the package CLIs (docs/marketing-pipeline-runbook.md).",
     "out_dir": "out/pipeline-dry-run",

@@ -43,6 +43,9 @@ marketing/
   checks/ variants/    per-type quality gates, trial-Reel variants, carousels, monthly audit, format retirement
                        (skill: social-checks; contracts/checks.md)
   site/ newsletter/    per-language website, pins, daily phrase email (skills: social-site, social-newsletter)
+  engage/              engagement digest: posts by other accounts + 3 checked brand comments each, for the owner to
+                       post BY HAND (no posting code); voice per account in config/voice/<lang>.json (DRAFT)
+                       (engage/README.md; skill: social-engage; contracts/engage.md)
   pipeline/            daily.mjs: one full day across every package in dry-run, offline-guarded (npm run daily);
                        live days: docs/marketing-pipeline-runbook.md
   config/pipeline.json every constant, one section per package; contracts/ the shared file shapes

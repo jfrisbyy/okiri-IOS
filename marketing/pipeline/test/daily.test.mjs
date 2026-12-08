@@ -54,7 +54,25 @@ test("a full dry-run day: every stage runs, nothing reaches the network, committ
   assert.equal(s.ok, true);
   assert.deepEqual(s.languages.sort(), ["es", "fr"]);
   assert.deepEqual(s.fixture_languages, ["es"]);
-  for (const st of ["evening", "picks", "cutoff", "studio", "checks:videos", "variants", "carousels", "schedule", "site", "pins", "newsletter", "fastlane", "posts", "analytics", "weekly"]) assert.ok(s.stages[st] && !s.stages[st].error, st);
+  for (const st of ["evening", "engage", "picks", "cutoff", "studio", "checks:videos", "variants", "carousels", "schedule", "engage:decisions", "site", "pins", "newsletter", "fastlane", "posts", "analytics", "engage:attribution", "weekly"]) assert.ok(s.stages[st] && !s.stages[st].error, st);
+
+  // engagement digest, after the Scout: 15-25 posts per account with checked drafts, on the review page;
+  // a simulated owner picks, edits, marks posted and skips; nothing is posted by code
+  assert.deepEqual(Object.keys(s.stages).slice(0, 2), ["evening", "engage"], "the digest runs right after the Scout");
+  for (const code of ["fr", "es"]) {
+    const g = s.stages.engage.digest[code];
+    assert.ok(g.targets >= 15 && g.targets <= 25, `${code}: ${g.targets} targets`);
+    assert.equal(g.short_by, 0);
+    assert.ok(g.skipped.minor >= 1 && g.skipped.political >= 1 && g.skipped.pile_on >= 1, JSON.stringify(g.skipped));
+    assert.ok(/from the Scout/.test(s.stages.engage.gathered[code].sources.scout), "reuses the Scout's finds");
+  }
+  const digest = JSON.parse(fs.readFileSync(path.join(s.out, "engage", "digest-2026-12-09.json"), "utf8"));
+  assert.ok(Object.values(digest.accounts).every((a) => a.targets.every((t) => t.options.length >= 1 && t.options.length <= 3)));
+  assert.match(fs.readFileSync(path.join(s.out, s.stages.schedule.review.page), "utf8"), /id="engage-data"/, "the review page carries the comments section");
+  const ed = s.stages["engage:decisions"];
+  assert.ok(ed.totals.posted > 0 && ed.totals.skipped > 0 && ed.totals.edited > 0 && ed.learned > 0, JSON.stringify(ed));
+  assert.ok(ed.comment_history.fr > 0);
+  assert.equal(s.stages["engage:attribution"].connected, false);
 
   // ideas: a curated board for fr, autopilot (no board) for es, both in the order
   assert.match(s.stages.evening.board_cards.fr, /curated/);

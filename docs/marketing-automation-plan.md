@@ -20,6 +20,7 @@ video and carousel skills).
 | **Review page** | Shows one day's batch per account. Approve or reject each item, or the whole batch, in one tap | A private web page |
 | **Publisher** | Schedules approved items to TikTok, Instagram and YouTube Shorts through Upload-Post at each account's best times, sets the AI and branded-content flags, and blocks duplicates with an idempotency key | Scheduled task |
 | **Listener** | Watches Reddit, Quora and post comments for questions Okiri answers, and drafts helpful replies | Scheduled task |
+| **Engagement digest** | 15–25 posts by other accounts per language account, each with 3 checked brand comments, for the owner to post by hand (§14) | Scheduled task; the owner posts |
 | **Site** | `okiri.app` with a folder per language: phrase pages, frequency lists, the vocabulary quiz, tracked links | Static hosting, rebuilt by the pipeline |
 | **ASO kit** | Keywords per storefront, custom product pages per language, screenshots, in-app events | Prepared by the pipeline; the owner uploads |
 | **Analytics** | Collects every number in §5 into one weekly report and a live dashboard | Supabase plus a scheduled task |
@@ -101,7 +102,7 @@ Post seen ─► profile visit ─► link click ─► App Store page view ─�
 | How often | Task | Time |
 |---|---|---|
 | Once | Buy the domain. Create email aliases, a password manager and 2FA. Create the social accounts and use them by hand for a few days. Sign up to Upload-Post and connect each account. Set up App Store Connect campaign links and custom product pages (pipeline-prepared). Verify the site in Google Search Console. Add the API keys through the secure forms. | A few hours, spread out |
-| Daily (stage 1) | Approve the batch; post the Reddit and Quora replies you like | ~15–25 min |
+| Daily (stage 1) | Approve the batch; post the Reddit and Quora replies you like; post the brand comments you like (§14) | ~25–40 min |
 | Daily (stage 2) | Approve news and flagged items; post replies | ~10 min |
 | Weekly | Read the report; approve promotion spend and ASO changes | ~20–30 min |
 | Monthly | Strategy review; send outreach pitches; ship the ASO changes with the app release | ~1 h |
@@ -348,3 +349,37 @@ recap: "5 phrases from this story".
   Those accounts are split into sections (Okiri, Okiri News, Okiri Sports, Okiri Stories…) and
   shown in the feed like any creator. This needs an engine ticket: an "official Okiri source" in
   the clip pool and candidates, with its own taste signal.
+
+## 14. Engagement digest: comments by hand (proposed, 8 December 2026)
+
+**What it does.** Each day, for each language account, the pipeline finds 15–25 posts by *other* accounts and
+drafts 3 comments for each, in the account's voice: funny and cheeky, brand-in-the-comments (the owner's example,
+on a post complaining about Duolingo: "smh can't relate over on this side"). The mix per account is set in config:
+complaints about other apps or old-school learning (streak guilt, "3 years of Spanish and froze when the waiter
+talked"), language memes and relatable struggles, viral clips in the target language (a funny comment can teach the
+slang), and learner wins (we hype them up). Code: `marketing/engage/`; skill: `social-engage`.
+
+- **Where the posts come from:** links the owner pastes (TikTok or Instagram), Instagram's official hashtag search
+  (at most 30 unique hashtags per 7 days per account, enforced in code), and what the Scout already found. Nothing
+  new is scraped.
+- **What is never touched:** people who may be under 18 (when unsure, skip), sensitive or tragic topics, politics,
+  and posts where a comment would pile on a person.
+- **What every comment must pass:** no links; no "download us" or app-store talk unless the post asks for app
+  recommendations; jokes about the shared experience, never factual claims about competitors ("doesn't work",
+  "scam", stats); never mocking the poster; never a line the account already used (exact or near); the platform's
+  length cap. Lines with target-language words go through the two independent language reviews; English-only lines
+  skip them.
+- **The voice** is a per-account config (`marketing/config/voice/<lang>.json`): French a bit dramatic, snobbish and
+  proud; Haitian Creole warm and playful; others a friendly default. It is a **draft** for the owner to refine.
+- **Learning:** picks, edits and skips train the same kind of taste model as the idea board; when analytics can
+  credit profile visits or follows to a comment, that trains it too (not connected yet).
+
+**The human-posts rule, and why.** A person posts every comment, from the account's app. Instagram's API cannot
+comment on other accounts' posts, and TikTok has no API for commenting on others' videos. Posting through browser
+bots or unofficial APIs breaks both platforms' terms, and new accounts doing it get banned. So the code only finds,
+drafts and checks; it has no posting code at all.
+
+**The owner's daily part: about 10–15 minutes.** On the morning review page, under "Comments to post by hand", per
+account: tap the option you like (edit it if you want), Copy, "Open in TikTok/Instagram", paste and post, then tap
+Posted; or Skip. Paste interesting TikToks you see during the day with `node engage/run.mjs paste` (or ask the
+session), and they come first the next day.

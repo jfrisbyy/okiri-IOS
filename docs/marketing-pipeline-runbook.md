@@ -20,8 +20,10 @@ npm run daily -- --day 2026-12-09 --langs fr,es        # node pipeline/daily.mjs
 (`OKIRI_EXAMPLES_DIR` / `OKIRI_RENDER_WORKROOT` are read before the secret scrubber runs; until 9 December they
 were silently dropped and the rehearsal produced nothing. `--examples` / `--workroot` do the same.)
 
-The rehearsal runs every package in order on a simulated clock: scout, board, simulated picks, cutoff, Studio,
-variants, carousels, checks, schedule, site, pins, newsletter, fast lane, posts, analytics and the weekly report.
+The rehearsal runs every package in order on a simulated clock: scout, the engagement digest, board, simulated picks,
+cutoff, Studio, variants, carousels, checks, schedule (with the comments section on the review page and a simulated
+owner posting, editing and skipping), site, pins, newsletter, fast lane, posts, analytics, the engagement attribution
+hook and the weekly report.
 Rendered examples stand in for new renders, and `es` is a fixture language (`pipeline/fixtures/languages/es.json`).
 
 What it guarantees:
@@ -40,7 +42,7 @@ The posts and analytics stages then decide trial winners and route them to the g
 
 It prints one line per stage and writes `summary.json`. Run it after any change to a package, and as the smoke test
 before switching anything to live. Tests: `npm run test:all`. This runs all six suites: ideas, publish+analytics,
-site+newsletter, checks+variants+engine sound (Python), review and pipeline.
+site+newsletter, checks+variants+engine sound (Python), review, engage and pipeline.
 
 `daily.mjs` refuses `--live`. Live days run step by step, as below. Each step can be resumed: state is in
 `marketing/state/`, committed.
@@ -56,6 +58,7 @@ site+newsletter, checks+variants+engine sound (Python), review and pipeline.
 | 09:30 | **Newsletter** (stage 2) | Issue from the pages published that day; compliance checklist; send | None |
 | 12:00 | **Fast lane** | Same-day news and trends board | Optional picks |
 | 17:00 | **Evening ideas** | Scout, pitch, two reviews, tomorrow's board | **Swipe the board** (~5 min) |
+| 17:30 | **Engagement digest** | Posts by other accounts → 3 checked comments each → the review page's comments section | **Post the comments you like, by hand** (~10–15 min, with the morning review) |
 | 23:00 | **Cutoff** | Picks in, auto-fill, production order with the trial plan | None |
 | 23:30 | **Analytics** | Metrics, winners, routing, trial capacity, best times, the taste model | None |
 
@@ -68,6 +71,20 @@ node ideas/run.mjs board --live               # out/ideas/board-<tomorrow>.html
 ```
 Publish the board as a private page, or run `node ideas/run.mjs serve --live` on a host the phone can reach. Then
 send the owner the link, in the form `…/board/<day>#token=<OKIRI_IDEAS_PICKS_TOKEN>`.
+
+**Engagement digest, 17:30** (skill `social-engage`; plan §14). A person posts every comment: there is no posting
+code, no browser automation and no unofficial API (Instagram's API cannot comment on others' media, TikTok has no
+comment API, and bots get new accounts banned).
+```bash
+node engage/run.mjs gather --live             # pasted links + Instagram hashtag search (30 unique / 7 days) + the Scout's finds
+node engage/run.mjs export-pending --live     # the session drafts out/engage/llm/drafts.json (engage/prompts/draft.md);
+                                              # two reviewer subagents review target-language options
+node engage/run.mjs draft --live --reviews file   # out/engage/digest-<day>.json + engage-<day>.html
+```
+The morning `review/run.mjs build` adds the digest as "Comments to post by hand" per account; `review/run.mjs serve`
+also takes `POST /engage` (picks, edits, posted, skipped). Download fallback:
+`node engage/run.mjs import-decisions <file> --live`. Then `node engage/run.mjs prune --live` and commit
+`marketing/state/engage/`.
 
 **Cutoff, 23:00**
 ```bash
@@ -172,6 +189,7 @@ the skill and the step above.
 | Task | Schedule (owner time) | Prompt in short |
 |---|---|---|
 | `marketing-evening-ideas` | daily 17:00 | social-ideas evening run; post the board link to the owner |
+| `marketing-engage` | daily 17:30 | social-engage gather, drafts, two reviews, digest; commit `marketing/state/engage/` |
 | `marketing-cutoff` | daily 23:00 | social-ideas cutoff + prune; commit `marketing/state/` |
 | `marketing-studio` | daily 06:00 | Studio for the order (social-engine + type skills), variants, carousels, social-checks; review queue ready |
 | `marketing-publish` | daily 07:30, again 10:00 | after approvals: enqueue + schedule; sync |
@@ -199,6 +217,10 @@ Notes:
     stage 2 as well.
   - The review page (`node review/run.mjs serve --live`, link `…/review/<day>#token=…`) is the approval; the
     engine's `review-queue.html` remains a per-render preview.
+- **Morning, comments (~10–15 min):** on the review page, "Comments to post by hand", per account: tap an option,
+  edit it if you like, Copy, "Open in TikTok/Instagram", post it in the app, tap Posted; or Skip. Skip anyone who looks
+  under 18. Paste TikToks worth a comment during the day: `node engage/run.mjs paste <lang> <url> "<what it is about>"`.
+  The brand voice per account is a draft in `marketing/config/voice/<lang>.json`: edit it freely.
 - **Weekly:** read the Monday report and approve promotion spend.
 - **Monthly:** strategy review; any language or facts misses from the audit.
 - **When alerted:** a paused account, a takedown, a copyright claim or an expired login.
@@ -223,7 +245,8 @@ names the variables.
 | **Site hosting** | `OKIRI_SITE_BASE_URL` (the domain). The deploy itself is the Cloudflare Pages or Vercel Git integration, or their CLI token in the hosting account, not in this repo. The `/api/*` worker (`site/endpoints/worker.mjs`) needs a Supabase sink and the newsletter subscriber wired when deployed. | site |
 | App Store links | `OKIRI_APP_STORE_ID`, `OKIRI_APP_STORE_PROVIDER_TOKEN` (campaign links `ct=<lang>-<channel>`) | site `/go/` pages |
 | Ideas scouts | `OKIRI_NEWS_SEARCH_URL` + `OKIRI_NEWS_SEARCH_TOKEN`; `OKIRI_DISCOVER_URL` + `OKIRI_DISCOVER_TOKEN`; `OKIRI_IDEAS_PICKS_TOKEN` (board picks endpoint) | ideas |
-| Review page | `OKIRI_REVIEW_TOKEN` (bearer for POST /approvals and preview media) | `review/server.mjs` |
+| Review page | `OKIRI_REVIEW_TOKEN` (bearer for POST /approvals, POST /engage and preview media) | `review/server.mjs` |
+| Instagram hashtag search | `OKIRI_IG_GRAPH_TOKEN` (Graph API token of the business accounts; read-only hashtag search, no comment permission); per language `accounts.instagram.ig_user_id` in `languages/<code>.json` (not a secret) | engage |
 | Rehearsal only | `OKIRI_EXAMPLES_DIR`, `OKIRI_RENDER_WORKROOT` (not secrets) | `pipeline/daily.mjs` |
 
 Network hosts a live environment needs:
@@ -231,6 +254,7 @@ Network hosts a live environment needs:
 - `api.anthropic.com`;
 - the newsletter provider's API host;
 - `api.dailymotion.com` (the viral scout);
+- `graph.facebook.com` (Instagram hashtag search, engage);
 - the backend's news and discover endpoints;
 - the alert webhook host, if set.
 
@@ -261,6 +285,9 @@ Network hosts a live environment needs:
    - The owner's time zone.
    - Where the picks endpoint lives (a reachable host for `ideas/server.mjs`, or a hosted function taking
      `contracts/picks.schema.json`).
+   - Engagement digest: the brand voice per account (`config/voice/<lang>.json`, a draft), the Instagram hashtags per
+     language (`engage.sources.instagram.hashtags`, English only so far), and who posts the comments (the owner, or a
+     named person with the accounts' logins; never a bot).
    - Whether trial-Reel winners are re-posted, which is the current default, or graduated by Instagram
      (`SHARE_TO_FOLLOWERS_IF_LIKED`).
 5. **Still to build (not owner tasks, listed so nothing is assumed):**

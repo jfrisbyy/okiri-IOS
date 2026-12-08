@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/engage-attribution.schema.json",
+  "title": "Engagement attribution",
+  "description": "Profile visits or follows that analytics attribute to a comment we posted on someone else's post. Read by `node engage/run.mjs attribution <file>` and the engage attribution hook (store docs analytics/engage-attribution/<day>), which train the engage taste models. Not produced yet: the platforms do not report per-comment profile visits, so this waits for an estimate (for example account profile visits in the hours after a comment against the baseline) from the analytics package. Each target is learned once per source.",
+  "type": "object",
+  "required": ["schema", "records"],
+  "properties": {
+    "schema": { "const": "okiri.engage-attribution/1" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_id", "measured_at"],
+        "properties": {
+          "target_id": { "type": "string" },
+          "lang": { "type": "string" },
+          "platform": { "enum": ["tiktok", "instagram"] },
+          "profile_visits": { "type": "number", "minimum": 0 },
+          "follows": { "type": "number", "minimum": 0 },
+          "comment_likes": { "type": "number", "minimum": 0 },
+          "window_hours": { "type": "number" },
+          "measured_at": { "type": "string" },
+          "source": { "type": "string", "description": "who estimated it: analytics, manual, ..." }
+        }
+      }
+    }
+  }
+}

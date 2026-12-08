@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/engage-decisions.schema.json",
+  "title": "Engagement decisions",
+  "description": "What the review page's engagement section sends (POST /engage on the review server) or downloads for `node engage/run.mjs import-decisions`. One decision per target; the last one wins and resending is harmless. pick = this option, maybe edited (text is the final wording); posted = the owner posted it by hand (option_id + final text); skip = not commenting; clear = undo. Owner: marketing/engage.",
+  "type": "object",
+  "required": ["schema", "digest_id", "decisions"],
+  "properties": {
+    "schema": { "const": "okiri.engage-decisions/1" },
+    "digest_id": { "type": "string" },
+    "sent_at": { "type": "string" },
+    "client": { "type": "string" },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_id", "action"],
+        "properties": {
+          "target_id": { "type": "string" },
+          "action": { "enum": ["pick", "posted", "skip", "clear"] },
+          "option_id": { "type": "string" },
+          "text": { "type": "string", "description": "the final wording, after any inline edit" },
+          "note": { "type": "string" },
+          "at": { "type": "string" }
+        }
+      }
+    }
+  }
+}

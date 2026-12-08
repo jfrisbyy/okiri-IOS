@@ -5,17 +5,22 @@
 //                           [--out DIR] [--fast] [--keep-state]
 //
 //   D-1 17:00  scout -> pitch (two reviews, mock) -> evening board         (ideas)
+//   D-1 17:30  engagement digest: posts by other accounts (owner links, Instagram hashtag
+//              fixture, the Scout's finds) -> 3 checked comment drafts each   (engage)
 //   D-1 20:00  simulated owner picks on the board                           (ideas)
 //   D-1 23:00  cutoff: auto-fill, spares, trial plan -> production order    (ideas)
 //   D-1 23:30  Studio: rendered examples stand in for new renders; variants (trial plan) and
 //              carousels; every item through its type's gates               (variants, checks)
 //   D   06:30  simulated approval -> publish requests -> scheduled jobs     (publish, mock Upload-Post)
+//              the review page also carries the comments to post by hand; a simulated owner
+//              picks, edits, marks posted and skips -> comment history + taste models (engage)
 //   D   09:00  site: gate + quota (dry run), build, pins (+ their checks), newsletter preview
 //   D   12:00  fast lane: news and trends board, simulated pick -> same-day order
 //   D+1 08:00  jobs run -> status sync -> published log (every account's local day is over)
 //   D+2 12:00  analytics: metrics -> winners -> routing -> trial capacity -> best times ->
 //              post performance back into the taste model; weekly report, promotion
-//              proposals, format rows and the format-retirement review
+//              proposals, format rows and the format-retirement review; the engage attribution
+//              hook (not connected yet: no per-comment analytics)
 //
 // Dry-run only. It never posts, sends or spends, and it makes no network calls: an offline guard
 // blocks and counts every attempt (this process, child processes and headless Chromium), and the run
@@ -40,6 +45,8 @@ import { writeReviewPage } from "../review/page.mjs";
 import { applyApprovals, requestsFromDecisions, summarize as summarizeReview } from "../review/approvals.mjs";
 
 import * as ideas from "../ideas/pipeline.mjs";
+import * as engage from "../engage/pipeline.mjs";
+import { writeDigestPage } from "../engage/page.mjs";
 import { writeBoardFiles } from "../ideas/board.mjs";
 import { validateAgainst } from "../ideas/schema.mjs";
 import { makeContext as makePublishContext } from "../publish/context.mjs";
@@ -212,6 +219,21 @@ export async function runDay(opts = {}) {
       const langNames = Object.fromEntries(Object.entries(ctx.langs).map(([k, v]) => [k, v.name ?? k]));
       const file = writeBoardFiles(ctx.outDir, board, cards, { endpoint: ctx.cfg.board.picks_endpoint, langNames });
       return { scouted: scout.added, scout_errors: scout.errors.length, pitched: pitch.cards, rejected: pitch.rejected.length, board: path.relative(outDir, file), board_cards: Object.fromEntries(Object.entries(board.languages).map(([k, l]) => [k, `${l.card_ids.length} cards for ${l.slots} slots (${l.mode})`])) };
+    });
+
+    // ---------------------------------------------------------------- D-1 17:30: engagement digest
+    // Comments for the owner to post BY HAND on other accounts' posts. No posting code exists; the
+    // Instagram source reads its dry-run fixture through the hashtag budget, the Scout source reads
+    // the evening's finds, and the drafter is the mock (English only, so no language review is needed).
+    const engageCtx = (now) => engage.makeContext({ marketingDir, languagesDir: langs0.dir, stateDir: path.join(stateDir, "engage"), outDir: path.join(outDir, "engage"), ideasStore: new FileStore(path.join(stateDir, "ideas")), mode: "dry-run", now, env, log: () => {} });
+    let engageDigest = null;
+    await stage("engage", async () => {
+      const ctx = engageCtx(at(prev, allCfg.engage.schedule.digest_at));
+      const g = await engage.gather(ctx, { day: D });
+      engageDigest = await engage.buildDigest(ctx, { day: D });
+      engage.writeDigestFile(ctx.outDir, engageDigest);
+      const page = writeDigestPage(ctx.outDir, engageDigest, { endpoint: "" });
+      return { gathered: g, digest: engage.summarizeDigest(engageDigest), page: path.relative(outDir, page) };
     });
 
     // ---------------------------------------------------------------- D-1 20:00: simulated picks
@@ -394,7 +416,7 @@ export async function runDay(opts = {}) {
       const batch = buildBatch({ day: D, mode: "dry-run", entries, accounts, now });
       const reviewDir = path.join(outDir, "review");
       writeBatch(reviewDir, batch);
-      const page = writeReviewPage(reviewDir, batch, { endpoint: "" });
+      const page = writeReviewPage(reviewDir, batch, { endpoint: "", engage: engageDigest, engageEndpoint: "" });
       const approvals = { schema: "okiri.approvals/1", batch_id: D, client: "dry-run simulated owner", decisions: entries.filter((e) => e.approvable).map((e) => ({ id: e.id, action: "approve", at: new Date(now).toISOString() })) };
       const reviewStore = new FileStore(path.join(stateDir, "review-state"));
       const applied = await applyApprovals(reviewStore, batch, approvals, { now });
@@ -417,6 +439,31 @@ export async function runDay(opts = {}) {
         deferred: r.deferred.map((x) => `${x.id}: ${x.reason}`), errors: r.errors,
         first_slots: r.scheduled.slice(0, 6).map((s) => `${s.account} ${s.kind} ${s.at}`),
       };
+    });
+
+    // ---------------------------------------------------------------- D 06:30: the owner's comments, by hand
+    await stage("engage:decisions", async () => {
+      if (!engageDigest) throw new Error("no engagement digest");
+      const ctx = engageCtx(at(D, cfg.timeline_utc.schedule) + 3_600_000);
+      const sim = allCfg.engage.dry_run;
+      const when = new Date(ctx.now).toISOString();
+      const decisions = [];
+      for (const a of Object.values(engageDigest.accounts)) {
+        a.targets.forEach((t, i) => {
+          if (i < sim.posted) {
+            const o = t.options[0];
+            const text = (i + 1) % sim.edit_every === 0 ? `${o.text} (edited)` : o.text;
+            decisions.push({ target_id: t.id, action: "pick", option_id: o.id, text, at: when });
+            decisions.push({ target_id: t.id, action: "posted", option_id: o.id, text, at: when });
+          } else if (i < sim.posted + sim.skipped) decisions.push({ target_id: t.id, action: "skip", at: when });
+        });
+      }
+      const payload = { schema: "okiri.engage-decisions/1", digest_id: engageDigest.id, client: "dry-run simulated owner", decisions };
+      // the page sends the latest state per target; the pick is applied first so it is learned too
+      const picks = await engage.applyDecisions(ctx, { ...payload, decisions: decisions.filter((x) => x.action === "pick") });
+      const final = await engage.applyDecisions(ctx, { ...payload, decisions: decisions.filter((x) => x.action !== "pick") });
+      const history = Object.fromEntries(await Promise.all(Object.keys(engageDigest.accounts).map(async (l) => [l, (await ctx.store.readLog(`engage/history-${l}`)).length])));
+      return { totals: final.totals, learned: picks.learned + final.learned, edit_warnings: [...picks.warnings, ...final.warnings].length, comment_history: history, note: "the owner posts every comment by hand; nothing was posted" };
     });
 
     // ---------------------------------------------------------------- D 09:00: site, pins, newsletter
@@ -530,6 +577,11 @@ export async function runDay(opts = {}) {
       const ictx = ideasCtx(clock);
       const learned = await ideas.importPerformance(ictx, readJson(perf.file));
       return { collected, winners_decided: winners.decided, shorts_candidates: winners.doc.shorts ?? null, routed, trial_capacity: capacity.languages, best_times_learned: Object.keys(times.languages ?? {}).length, post_performance: perf.records, taste_model: learned };
+    });
+
+    await stage("engage:attribution", async () => {
+      const ctx = engageCtx(clock);
+      return engage.collectAttribution(ctx, { analyticsStore: pctx.store, day: D });
     });
 
     await stage("weekly", async () => {

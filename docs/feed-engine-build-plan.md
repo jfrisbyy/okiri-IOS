@@ -4007,3 +4007,71 @@ on its family's ground with its kicker. Every feed page is dark in both appearan
 **Open.** The source-pages package sets `onOpenSource` in `FeedView`. The news package fills `nativeHeadline` /
 `targetLine` and an item image; the cover reads `article.leadImage` (so an image mapped onto the article shows with no
 view change). There is no follow-suggestion card kind in the feed yet; when one lands it reuses `FeedCreatorRowView`.
+
+## Appendix (wave 5). Reverse videos and look-alike words first, as landed (8 December 2026)
+
+Owner ("Native-language help: decided", "Reverse videos: how they work"): a deliberate share of the feed, larger at the
+start, is familiar native-language content (viral moments, famous scenes, trailers, sports moments, well-known creators;
+never songs) with checked target-language subtitles made once per video; every word taps; an "EN → FR" badge and
+"AI subtitles"; no native subtitle line. Look-alike words first where the pair has them.
+
+**Pool (migration 0030, for review).** A reverse video is a `videos` row whose `language` is its audio's (native)
+language and whose new `pool_role` is `'reverse'`, so one row serves every target. A non-enabled `languages` row `en`
+exists for the foreign key. `video_ai_subtitles (video_id, lang, variant simple|natural)` holds the checked lines with
+their timings, or a failed attempt and its reason; rows cascade with the video (the monthly refresh covers them). No
+learner or install data: account deletion is unchanged. `reverse_candidates(p)` (the feed source: ready subtitles in the
+target and variant, then the same exclusion, blocked-creator, seen, region and unplayable rules as `feed_v2_eligible`)
+and `reverse_subtitle_work(p)` (the job's queue) are service-role only; `ingest_runs.job` accepts `reverse`; the hourly
+`reverse-videos` schedule (minute 37) is created where pg_cron exists. pg-check: `backend/tools/pg-check/run_reverse_check.sh`.
+Why a new table and not a `variant` column on `video_captions`: its primary key is `(video_id, lang)` and the live
+upsert targets it, so a second version per language would need a key change that breaks the deployed `captions`
+function until it is redeployed.
+
+**Job (`reverse` function, `_shared/reverse_job.ts`, ports in `reverse_store.ts`).** Per native language in
+`REVERSE_CONFIG.natives` (English: US and GB charts in film, sports, gaming, comedy, entertainment and the general chart;
+six native searches; never category 10): `admitReverse` = every `youtube.admit` rule (embeddable, public, not
+age-restricted, not made for kids, not blocked everywhere, audio tagged in the native language) plus whole-play length
+(15–180 s), no music category, no song or lyric title, ≥ 200k views. Its own YouTube allowance (400 units a day, ledger
+kind `reverse`, never past the ingest share); `newVideosPerDay` 30 per native. Rejections are not written to
+`rejected_videos` (a reason like "not target audio" is about one language). Rows are marked `pool_status 'ready'` at once,
+so enrich's 48-hour promotion and queue never touch them. Subtitles: native captions once (1 Supadata credit through the
+shared Supadata day, kept in `video_captions` under the native language), then `makeSubtitles` per target language and
+version: cleaned lines (sound tags dropped, timings kept), translated in batches of 20 (task `rewrite`), every line
+checked (task `judge`, fail closed), refused lines redone once and then dropped, a version failing past 10% dropped
+lines; all through the metered LLM (the day's budget refusing ends the run, no video blamed). 40 videos per target per
+day (`reverse_subtitles:<target>`), 4 per run.
+
+**Serving.** `captions?videoId=&lang=&variant=` (`_shared/reverse_captions.ts`) serves stored rows only: the version
+asked, natural falling back to simple (never the reverse), `source: "ai"`, `label: "AI subtitles"`; 404 for anything
+that is not a reverse video for that language. The feed adds `reverse` (contract: a new candidate source and an optional
+request field `reverseShare` 0…1, no version bump) after the official and discover merges: the share of the video slots
+is the first-open stage's (0.35, 0.3, 0.25) or the level's (A1 0.25, A2 0.15, B1 0.075, B2+ 0), or the request's
+`reverseShare` bounded to [0, max(default × 1.5, 0.05 at B2+)]; cards are spread through the page. Items: kind `short`,
+`isTargetLanguageAudio false`, `requiresTargetTranscript true`, no level, no lex.
+
+**Device (`ReverseVideos.swift`, `FeedModel+Reverse.swift`, Tuning MARK "Reverse videos and look-alike words").**
+`ReverseVideo.isReverse` (source `reverse`, non-target audio). `prepareClip` asks `FeedSources.reverseSubtitles` for the
+level's version in the feed language and drops the card when none come back: a reverse card never plays without target
+subtitles and never shows native lines. `ReverseMemory` (device only, per target language, reset with "Reset what it
+learned") learns from likes, completed watches and fast skips on reverse cards; `ReverseMix.targetShare` = base ×
+multiplier in [0.4, 1.5] (B2+: 0.05 only after a like), sent as `reverseShare` and applied per compose:
+`ReverseMix.candidates` caps reverse cards at the share of the last 20 content cards (≤ 4 per compose) and `topUp`
+places spare ones every 1/share content cards, then the bridge puts a target-audio video on the same topic right after a
+reverse card (≤ 2 per compose). The card shows the existing "EN → FR" badge and `FeedAISubtitlesLabel` ("AI subtitles")
+under the subtitle line (`Views/ReverseVideoViews.swift`); words tap like any caption.
+
+**Look-alike words (`LookAlikeWords.swift`).** Computed, never a list: a word is a look-alike when one of its words and
+one word of its native gloss (≥ 4 letters, case and diacritics folded, parenthetical notes ignored) have a normalised
+edit similarity ≥ 0.75; another script simply has none. For learners up to A2 (`lookAlikeEarlyUpTo`), micro lessons
+(`FeedPractice.microLesson(lookAlikesFirst:)`) and the met-word quick checks (`FeedInserts.quickChecks(lookAlikesFirst:)`)
+lead with look-alikes (a stable partition: nothing added or removed).
+
+**Tests.** Backend `tests/reverse_test.ts` (admission, shares, params, merge and contract, subtitles with a stub LLM,
+the captions answer, one job run over fakes; fr and xx); device `ReverseVideoTests` (card, share, memory, cap, top-up,
+bridge, AI reply, request field, FeedModel's reverse path, look-alikes; fr and xx); pg-check 0030.
+
+**Open.** Native languages other than English need their own `REVERSE_CONFIG.natives` entry (regions, charts,
+searches, song markers) and a `languages` row. Source pages (on-demand reverse subtitles for a page's videos) and the
+quota reserve/per-user cap described in "Source pages" are not built: today only the scheduled job makes subtitles. The
+core-words packs (server lexicon) do not yet order by look-alikes: the live lexicon is empty and has no glosses; when
+packs carry glosses the same similarity can rank them. The "Reset what it learned" hook clears the device memory only.

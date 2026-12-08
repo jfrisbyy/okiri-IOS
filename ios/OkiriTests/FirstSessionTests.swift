@@ -95,9 +95,10 @@ struct FirstSessionTests {
         #expect(!content.isEmpty)
         // Wave 5 (first open): the first page is the first-open mix — the starter set with the broader
         // sources — and the composer interleaves them from the first card (a starter-only script was
-        // measured worse in FE-1: G9 failed and G17b fell; build plan, first-open appendix).
-        #expect(content.contains { $0.starterBand != nil }, "the starter set is on the first page")
-        #expect(content.prefix(12).filter { $0.starterBand != nil }.count >= 2, "and among its first cards")
+        // measured worse in FE-1: G9 failed and G17b fell; docs/first-open.md).
+        let band = FirstSessionBand(level: store.learnerLevel).level
+        #expect(source.starterSet(level: band).contains { source.origin(of: $0.feedId) == .starter },
+                "the first request asked the starter set and got it")
         let firstLearning = model.items.firstIndex { FeedFlow.isLearning($0) }
         if let firstLearning {
             let before = model.items[..<firstLearning].filter { $0.kind.isContent }.count

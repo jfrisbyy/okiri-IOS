@@ -95,6 +95,8 @@ nonisolated enum FeedReason: Hashable, Sendable {
     case trendingAtLevel(CEFRLevel)
     /// FE-10: a news summary from the learner's news mix.
     case newsPreference(FeedNewsBucket)
+    /// Wave 5: a reverse video: something the learner may already know, with target-language subtitles.
+    case familiarWithSubtitles
 
     /// The "Why you're seeing this" line (English UI copy).
     func line(language: FeedLanguage, kind: FeedKind) -> String {
@@ -142,6 +144,8 @@ nonisolated enum FeedReason: Hashable, Sendable {
                 : "Has \(count) of the most common words you haven't proven yet"
         case .trendingAtLevel(let level):
             return "Popular with \(level.rawValue) learners this week"
+        case .familiarWithSubtitles:
+            return "Something you may know, with \(language.displayName) subtitles"
         case .newsPreference(let bucket):
             switch bucket {
             case .intl: return "World news, in \(language.displayName)"

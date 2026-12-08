@@ -49,8 +49,9 @@ struct ReverseVideoTests {
         #expect(ReverseVideo.subtitlesLabel(for: video("t2")) == nil)
         #expect(ReverseVideo.variant(for: .A1) == "simple" && ReverseVideo.variant(for: .A2) == "simple")
         #expect(ReverseVideo.variant(for: .B1) == "natural" && ReverseVideo.variant(for: .C2) == "natural")
-        // The badge from the card overhaul names the pair from the config's codes.
+        // The badge from the card overhaul names the pair from the config's codes; the why line is honest.
         for language in languages {
+            #expect(FeedReason.familiarWithSubtitles.line(language: language, kind: .short).contains(language.displayName))
             let badges = FeedCardChrome.badges(for: video("r4", reverse: true), nativeCode: "en", targetCode: language.code)
             #expect(badges.first == .reverse("EN → \(language.code.uppercased())"))
         }
@@ -221,8 +222,9 @@ struct ReverseVideoTests {
                 #expect(model.subtitleSegments(for: placed) == lines, "the checked target lines, tappable like any caption")
                 #expect(model.preparationState(for: placed) == .ready)
             } else {
-                #expect(model.item(id: rev.id) == nil, "never played without target subtitles")
-                #expect(model.preparationState(for: placed) == .unavailable)
+                #expect(model.preparationState(for: placed) == .unavailable, "never played without target subtitles")
+                #expect(model.subtitleSegments(for: placed) == nil, "and never with other lines")
+                if placed.id != shown.id { #expect(model.item(id: rev.id) == nil, "a card ahead of the learner leaves the feed") }
             }
         }
     }

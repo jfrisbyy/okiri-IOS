@@ -194,3 +194,13 @@ this, and after the first answer every request is a cache hit.
   and `llm-proxy`.
 - Lesson comprehension checks (`lesson_store.ts`, `SupabaseSourceTexts`) fetch transcripts from Supadata
   separately; they could read `video_captions` first to save credits (not changed here).
+
+## Reverse videos: AI subtitles through the same function (wave 5)
+
+`GET captions?videoId=&lang=<target>&variant=simple|natural` serves a reverse video's checked target-language
+subtitles (`video_ai_subtitles`, migration 0030), made once per video by the hourly `reverse` job from its native
+captions (stored here under the native language, 1 Supadata credit through the shared Supadata day). Stored rows only:
+nothing is fetched or generated on this path; `natural` falls back to `simple`, never the reverse; the reply carries
+`source: "ai"` and `label: "AI subtitles"`. A video that is not a reverse video for that language gets 404. The per-IP
+request limit applies as for every caption request. Details: `docs/feed-engine-build-plan.md`, appendix "Reverse videos
+and look-alike words first".

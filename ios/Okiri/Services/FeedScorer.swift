@@ -444,6 +444,7 @@ nonisolated struct FeedScorer: Sendable {
             }
             return .news
         }
+        if source == .reverse { return .familiarWithSubtitles }   // wave 5: never "trending in <region>" for native-audio videos
         if source == .trending { return .trendingAtLevel(level) }
         if source == .adjacent { return .adjacent(item.topic) }
         if let itemLevel = item.level, comp.coverage == nil { return .atLevel(itemLevel) }

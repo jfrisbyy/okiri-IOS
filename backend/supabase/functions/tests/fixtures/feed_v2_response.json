@@ -223,7 +223,14 @@
         "sourceLanguage": "en",
         "sourceHeadline": "Fixture original headline 0001",
         "bucket": "country",
-        "countryCodes": ["US"]
+        "countryCodes": ["US"],
+        "image": {
+          "url": "https://images.example.com/lead.jpg",
+          "credit": "Image: Fixture Outlet One",
+          "creditUrl": "https://example.com/fixture-outlet-1/story-0001",
+          "origin": "search_result",
+          "license": "source"
+        }
       },
       "lex": {
         "lemmaIds": [12, 77, 512],

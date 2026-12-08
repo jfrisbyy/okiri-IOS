@@ -74,6 +74,7 @@ export type RewriteProblem =
   | "headline_too_long"
   | "label_in_text"
   | "link_in_text"
+  | "names_outlet"
   | "sentence_too_long";
 
 export interface CheckResult {
@@ -89,8 +90,11 @@ export function splitSentences(text: string): string[] {
   return (text.match(/[^.!?…。！？]+[.!?…。！？]*/g) ?? []).map((s) => s.trim()).filter(Boolean);
 }
 
-/** Runs every check on a candidate rewrite against the source body. */
-export function checkRewrite(candidate: { headline: string; paragraphs: string[] }, sourceBody: string, level: CefrBand): CheckResult {
+/**
+ * Runs every check on a candidate rewrite against the source body. With `outletName`, text that
+ * names the outlet fails too: the app builds "Okiri summary · source: X" from structured fields.
+ */
+export function checkRewrite(candidate: { headline: string; paragraphs: string[] }, sourceBody: string, level: CefrBand, outletName: string | null = null): CheckResult {
   const R = CONFIG.rewrite;
   const text = candidate.paragraphs.join("\n");
   const words = wordCount(text);
@@ -109,9 +113,21 @@ export function checkRewrite(candidate: { headline: string; paragraphs: string[]
   const all = `${candidate.headline}\n${text}`;
   if (LABEL.test(all)) problems.push("label_in_text");
   if (LINK.test(all)) problems.push("link_in_text");
+  if (outletName && namesOutlet(all, outletName)) problems.push("names_outlet");
   // A sentence far over the level's ceiling is a quality miss, not a copy; allow 1.5× slack.
   if (longestSentence > (R.sentenceMaxWordsByLevel[level] ?? 40) * 1.5) problems.push("sentence_too_long");
   return { ok: problems.length === 0, problems, metrics: { ...m, words, sourceWords, longestSentence } };
+}
+
+/**
+ * Whether `text` names the outlet as a whole word or phrase, case-insensitively ("AP" matches
+ * "AP said" but not "happen"). Names shorter than 2 characters never match.
+ */
+export function namesOutlet(text: string, outletName: string): boolean {
+  const name = outletName.trim();
+  if (name.length < 2) return false;
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu").test(text);
 }
 
 /** Quality misses that may still be served after the last attempt; every other problem refuses the rewrite. */

@@ -91,3 +91,37 @@ Deno.test("owner overrides for the caps come from secrets; junk is ignored", () 
   assertEquals(cfg.costCaps.discoverDailyPieces, CONFIG.costCaps.discoverDailyPieces);
   assertEquals(cfg.costCaps.llmDailyBudgetMicroUsd, 9_000_000);
 });
+
+Deno.test("FE-7: search options become Perplexity parameters; search results and images are read back", async () => {
+  const seen: Record<string, unknown>[] = [];
+  const fetchFn = (_url: string, init?: RequestInit) => {
+    seen.push(JSON.parse(String(init?.body)));
+    return Promise.resolve(new Response(JSON.stringify({
+      model: "perplexity/sonar", choices: [{ message: { content: "{}" } }], usage: {},
+      search_results: [{ title: "T", url: "https://espn.com/a", date: "2026-12-07" }, { title: 3 }],
+      images: [{ image_url: "https://img.espn.com/a.jpg", origin_url: "https://espn.com/a", width: 1200, height: 800 }, "https://img.example.test/b.jpg"],
+    })));
+  };
+  const c = new OpenRouterClient("SECRET", "https://okiri.example.test", fetchFn);
+  const r = await c.complete({ task: "research", system: "s", user: "u", json: true, search: { domains: ["espn.com"], recency: "day", images: true, contextSize: "medium" } });
+  assertEquals(seen[0].search_domain_filter, ["espn.com"]);
+  assertEquals(seen[0].search_recency_filter, "day");
+  assertEquals(seen[0].return_images, true);
+  assertEquals(seen[0].web_search_options, { search_context_size: "medium" });
+  assertEquals(r.searchResults, [{ url: "https://espn.com/a", title: "T", date: "2026-12-07" }]);
+  assert(r.citations.includes("https://espn.com/a"), "search results count as citations");
+  assertEquals(r.images, [
+    { imageUrl: "https://img.espn.com/a.jpg", originUrl: "https://espn.com/a", width: 1200, height: 800 },
+    { imageUrl: "https://img.example.test/b.jpg", originUrl: null, width: null, height: null },
+  ]);
+  await c.complete({ task: "rewrite", system: "s", user: "u" });
+  assertEquals("search_domain_filter" in seen[1], false, "no search parameters unless asked");
+});
+
+Deno.test("FE-7: research keeps the search's own images first, flagged as such", () => {
+  const r = parseResearch("t", JSON.stringify({ facts: ["f"], images: [] }), ["https://a.example.test/1"], "m", [
+    { imageUrl: "https://img.example.test/1.jpg", originUrl: "https://a.example.test/1", width: 900, height: 600 },
+  ]);
+  assertEquals(r.images[0].fromSearch, true);
+  assertEquals(r.images[0].pageUrl, "https://a.example.test/1");
+});

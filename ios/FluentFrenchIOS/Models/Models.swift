@@ -200,6 +200,13 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
     /// before it existed: the next refresh matches those once by concept + headword
     /// and stamps it. Never a replacement for `id`, which persisted references use.
     var contentItemId: String? = nil
+    /// FE-6: the server lexicon's opaque lemma id for this headword (FE-5), stamped at
+    /// capture (the clip's form map or the `lexicon` function) or from
+    /// `FoundationLemmaBands.json` at seed. Nil when unknown; graded answers on a gap
+    /// with a lemma id are word evidence for the vocabulary model.
+    var lemmaId: Int? = nil
+    /// FE-6: the lemma's frequency band (1…8). Never a rank (pass 3).
+    var frequencyBand: Int? = nil
 
     /// Explicit keys so the tolerant decoder below and the synthesized encoder agree.
     enum CodingKeys: String, CodingKey {
@@ -210,6 +217,7 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
         case partOfSpeech, gender, article, baseForm, register, relatedWords, conceptId
         case isProbe, blankForm, acceptedAnswers, isTestable, tagConfidence, needsTranslation
         case probeOptions, probePrompt, contentFingerprint, contentItemId
+        case lemmaId, frequencyBand
     }
 
     /// The mastery badge (`Tuning.gapMasteryStreak` consecutive correct). A badge,
@@ -322,6 +330,8 @@ nonisolated extension GapItem {
         probePrompt = try c.decodeIfPresent(String.self, forKey: .probePrompt)
         contentFingerprint = try c.decodeIfPresent(String.self, forKey: .contentFingerprint)
         contentItemId = try c.decodeIfPresent(String.self, forKey: .contentItemId)
+        lemmaId = try? c.decodeIfPresent(Int.self, forKey: .lemmaId)
+        frequencyBand = try? c.decodeIfPresent(Int.self, forKey: .frequencyBand)
     }
 }
 

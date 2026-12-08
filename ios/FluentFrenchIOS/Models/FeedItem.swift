@@ -295,6 +295,9 @@ nonisolated struct FeedTypedPrompt: Hashable, Sendable {
     let answer: String
     /// What the learner reads once answered (the completed sentence, the note).
     let explanation: String?
+    /// Lenient forms accepted as close enough, with the exact `answer` shown alongside
+    /// (a library item's checked `closeEnough` list; empty for authored content).
+    var closeEnough: [String] = []
 }
 
 // MARK: - Say it (a concept line, said from the English)

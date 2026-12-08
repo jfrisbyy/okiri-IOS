@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "note": "Live-call routing (pass 3, 8 December 2026) and the two speaking modes as a config contract (with the standard AI guardrails of 8 December 2026, night). `table` must equal CONFIG.speak.routing (the server is the source of truth and serves it from speak-route); every case must resolve the same on the phone and the server. Agents = ElevenLabs Agents (accepted conversation languages, checked 8 December 2026). The journal always uses Okiri's own pipeline. Lingala, Haitian Creole and Igbo have no warm GPU yet: record, then recap.",
+  "table": {
+    "version": 1,
+    "agentLanguages": ["fr", "es", "pt", "it", "de", "nl", "pl", "cs", "vi", "tr", "id", "sv", "no", "da", "fi", "ro", "tl", "hu", "ca", "ha", "sw", "yo", "zu", "so", "wo"],
+    "codeSwitchStreamingLanguages": ["en", "es", "fr", "de", "hi", "ru", "pt", "ja", "it", "nl"],
+    "workerLiveLanguages": [],
+    "workerBatchLanguages": ["ln", "ht", "ig", "sw"]
+  },
+  "cases": [
+    { "language": "fr", "nativeLanguage": "en", "activity": "kiriCall", "route": "elevenLabsAgent", "recogniser": "agent", "liveBridges": false },
+    { "language": "fr", "nativeLanguage": "en", "activity": "scenario", "route": "elevenLabsAgent", "recogniser": "agent", "liveBridges": false },
+    { "language": "fr", "nativeLanguage": "en", "activity": "journal", "route": "ownPipelineLive", "recogniser": "providerStreaming", "liveBridges": true },
+    { "language": "fr", "nativeLanguage": "zh", "activity": "journal", "route": "ownPipelineLive", "recogniser": "providerStreaming", "liveBridges": false },
+    { "language": "sw", "nativeLanguage": "en", "activity": "kiriCall", "route": "elevenLabsAgent", "recogniser": "agent", "liveBridges": false },
+    { "language": "sw", "nativeLanguage": "en", "activity": "journal", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
+    { "language": "ln", "nativeLanguage": "fr", "activity": "kiriCall", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
+    { "language": "ln", "nativeLanguage": "en", "activity": "journal", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
+    { "language": "ht", "nativeLanguage": "en", "activity": "scenario", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
+    { "language": "ig", "nativeLanguage": "en", "activity": "journal", "route": "recordThenRecap", "recogniser": "workerBatch", "liveBridges": false },
+    { "language": "wo", "nativeLanguage": "fr", "activity": "journal", "route": "unavailable", "recogniser": "none", "liveBridges": false },
+    { "language": "xx", "nativeLanguage": "en", "activity": "kiriCall", "route": "unavailable", "recogniser": "none", "liveBridges": false },
+    { "language": "xx", "nativeLanguage": "en", "activity": "journal", "route": "unavailable", "recogniser": "none", "liveBridges": false }
+  ],
+  "modes": {
+    "coach": {
+      "persona": "kiri", "targetLanguageOnly": false, "usesLanguageRamp": true, "liveNudges": "wayOffOnly",
+      "helpsWhenAsked": true, "onOwnLanguage": "helpInTarget", "correctionsDuringCall": false,
+      "judgedOnGoal": false, "unlocksByLevel": false, "analysisAfter": true,
+      "guardrails": ["refuseHarmful", "crisisSupport", "noSexualContent", "noRomanticRoleplay", "ageAppropriate"]
+    },
+    "inCharacter": {
+      "persona": "scenarioCharacter", "targetLanguageOnly": true, "usesLanguageRamp": false, "liveNudges": "never",
+      "helpsWhenAsked": false, "onOwnLanguage": "reactAsRealPerson", "correctionsDuringCall": false,
+      "judgedOnGoal": true, "unlocksByLevel": true, "analysisAfter": true,
+      "guardrails": ["refuseHarmful", "crisisSupport", "noSexualContent", "noRomanticRoleplay", "ageAppropriate"]
+    }
+  }
+}

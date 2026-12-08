@@ -53,9 +53,16 @@ struct SimCardRecord: Sendable {
     let evidence: Set<MasteryEvidenceKind>
     /// The engine's "why" line (for the exploring count).
     let why: String?
+    /// FE-12: the content card's comprehension zone as the engine estimated it.
+    var zone: FeedSlotZone? = nil
+    /// FE-12: a comprehension check (the sim's synthetic check source).
+    var isComprehensionCheck: Bool = false
 
     var isContent: Bool { kind.isContent }
-    var isLearning: Bool { kind == .quickCheck || kind == .speakPrompt || kind == .microLesson }
+    /// Learning cards (FE-12 counts Talk and Text scenes, as the engine does).
+    var isLearning: Bool {
+        kind == .quickCheck || kind == .speakPrompt || kind == .microLesson || kind == .talkScene || kind == .textScene
+    }
     var domain: Int? { node.map(SimTopicTree.domain(ofNode:)) }
 }
 
@@ -70,6 +77,10 @@ struct SimSessionRecord: Sendable {
     let composeMillis: [Double]
     /// Candidate requests made during the session.
     let fetches: Int
+    /// FE-12: the flow controller's per-swipe adjustments and its success rate.
+    var flowWindows: [FeedFlowWindow] = []
+    var flowSuccess: Double? = nil
+    var easeTriggers: Int = 0
 
     var content: [SimCardRecord] { cards.filter { $0.isContent } }
     /// Cards that count toward the shares: everything but Today.
@@ -182,6 +193,9 @@ final class FeedSimulation {
     private func runSession(day: Int, index: Int, start: Date) async {
         let seed = config.seed &* 10_007 &+ UInt64(viewer.spec.number) &* 101 &+ UInt64(day * 4 + index)
         let model = FeedModel(store: store, language: config.language, sources: source.feedSources, seed: seed)
+        // FE-12: comprehension checks from a synthetic source (ids and tokens only),
+        // where the language offers concept cards.
+        if offersConcepts { model.comprehensionChecks = SimChecks.source }
         let fetchesBefore = source.fetchCount
         let level = store.learnerLevel
         var t = start
@@ -215,7 +229,9 @@ final class FeedSimulation {
         }
         model.flushWatchCredit(now: t)
         sessions.append(SimSessionRecord(day: day, index: index, engineLevel: level, cards: cards,
-                                         composeMillis: composeMillis, fetches: source.fetchCount - fetchesBefore))
+                                         composeMillis: composeMillis, fetches: source.fetchCount - fetchesBefore,
+                                         flowWindows: model.flowWindows, flowSuccess: model.flowState.sessionSuccessRate,
+                                         easeTriggers: model.flowState.easeTriggers))
     }
 
     /// A content card: the viewer reacts from its truth; the runner reports what
@@ -247,7 +263,8 @@ final class FeedSimulation {
         return SimCardRecord(day: day, session: session, position: position, kind: item.kind, feedId: item.id,
                              node: truth.node, creator: truth.creator, reaction: reaction, playSeconds: play,
                              origin: source.origin(of: item.id), proving: false, answered: false, correct: false,
-                             evidence: [], why: item.why)
+                             evidence: [], why: item.why,
+                             zone: FeedLevelZoneEstimator(level: store.learnerLevel).zone(for: item))
     }
 
     /// A learning, Today or progress card: answered (or scrolled past) as the
@@ -257,7 +274,7 @@ final class FeedSimulation {
         let item = model.item(id: shown.id) ?? shown
         var answered = false, correct = false
         var evidence: Set<MasteryEvidenceKind> = []
-        let isLearning = item.kind == .quickCheck || item.kind == .speakPrompt || item.kind == .microLesson
+        let isLearning = FeedFlow.isLearning(item)
         let engaged = isLearning && viewer.engagesWithLearningCard()
         let now = t
         if engaged {
@@ -308,11 +325,28 @@ final class FeedSimulation {
         return SimCardRecord(day: day, session: session, position: position, kind: item.kind, feedId: item.id,
                              node: nil, creator: nil, reaction: nil, playSeconds: 0, origin: nil,
                              proving: item.proving != nil, answered: answered, correct: correct,
-                             evidence: evidence, why: item.why)
+                             evidence: evidence, why: item.why,
+                             isComprehensionCheck: item.id.hasPrefix(SimChecks.prefix))
     }
 
     /// What a learner types or says when they get it wrong: a token, not a word.
     static let wrongAnswer = "zzq"
+
+}
+
+// MARK: - Comprehension checks
+
+/// FE-12: the synthetic comprehension-check source: a meaning-style check on the
+/// item just watched, with token options (no target-language text, no concept).
+nonisolated enum SimChecks {
+    static let prefix = "simcheck:"
+    static let source = FeedComprehensionCheckSource { item, level in
+        let check = FeedQuickCheck(gapId: "\(prefix)\(item.id)", french: "sim-check",
+                                   options: ["sim-a", "sim-b", "sim-c"], correctIndex: 0)
+        return FeedItem(id: "\(prefix)\(item.id)", kind: .quickCheck, topic: .learning, level: level,
+                        title: "sim-check", source: FeedSource(creator: "Okiri", platform: .okiri, url: nil),
+                        quickCheck: check)
+    }
 }
 
 // MARK: - Metrics
@@ -382,6 +416,26 @@ struct SimMetrics: Sendable {
     let composeMillisMean: Double
     let composeMillisMax: Double
     let fetchesPerSession: Double
+
+    // Flow (FE-12)
+    /// Content cards inside ease-off windows, and how many were stretch or harder.
+    let easeWindowContent: Int
+    let easeWindowAboveComfort: Int
+    /// Cruising moments with a stretch card available, and how many got one within the window.
+    let cruiseMoments: Int
+    let cruiseHits: Int
+    /// Comprehension checks shown, those right after a fast skip, the most in one session.
+    let checksShown: Int
+    let checksAfterFastSkip: Int
+    let checksMaxPerSession: Int
+    /// Checks per watched (not fast-skipped) stretch item and comfort (or unknown-zone) item.
+    let checkRateStretch: Double?
+    let checkRateComfort: Double?
+    /// The flow controller's own session success rate, mean over sessions.
+    let flowSuccessMean: Double?
+    let easeTriggers: Int
+    /// Content cards per zone (the stub estimate; most v1 videos have none).
+    let zoneShares: [String: Double]
 
     // Follows and tailoring (no engine support yet: FE-22, FE-23)
     let followIntents: Int
@@ -520,6 +574,68 @@ struct SimMetrics: Sendable {
         composeMillisMean = composes.isEmpty ? 0 : composes.reduce(0, +) / Double(composes.count)
         composeMillisMax = composes.max() ?? 0
         fetchesPerSession = sessions.isEmpty ? 0 : Double(sessions.map { $0.fetches }.reduce(0, +)) / Double(sessions.count)
+
+        // Flow (FE-12): the controller's windows judged against what was shown.
+        var easeContent = 0, easeAbove = 0, cruiseN = 0, cruiseHit = 0
+        var checks = 0, checksSkip = 0, checksMax = 0
+        var stretchSeen = 0, stretchChecked = 0, comfortSeen = 0, comfortChecked = 0
+        for s in sessions {
+            let byPosition = Dictionary(s.cards.map { ($0.position, $0) }, uniquingKeysWith: { a, _ in a })
+            for (w, window) in s.flowWindows.enumerated() {
+                let shown = window.range.compactMap { byPosition[$0] }
+                guard shown.count == window.range.count else { continue }
+                // A later ease-off may rightly take a slipped-in stretch card back out.
+                if window.bias == .stretch, s.flowWindows[(w + 1)...].contains(where: {
+                    $0.bias == .ease && $0.range.overlaps(window.range)
+                }) { continue }
+                switch window.bias {
+                case .ease:
+                    for card in shown where card.isContent {
+                        easeContent += 1
+                        if card.zone == .stretch || card.zone == .hard { easeAbove += 1 }
+                    }
+                case .stretch:
+                    guard window.stretchAvailable else { continue }
+                    cruiseN += 1
+                    if shown.contains(where: { $0.isContent && $0.zone == .stretch }) { cruiseHit += 1 }
+                case .neutral:
+                    break
+                }
+            }
+            var inSession = 0
+            for (i, card) in s.cards.enumerated() {
+                if card.isComprehensionCheck {
+                    checks += 1
+                    inSession += 1
+                    if i > 0, s.cards[i - 1].reaction?.fastSkip == true { checksSkip += 1 }
+                }
+                guard card.isContent, let reaction = card.reaction, !reaction.fastSkip else { continue }
+                let checked = i + 1 < s.cards.count && s.cards[i + 1].isComprehensionCheck
+                if card.zone == .stretch {
+                    stretchSeen += 1
+                    if checked { stretchChecked += 1 }
+                } else if card.zone != .hard {
+                    comfortSeen += 1
+                    if checked { comfortChecked += 1 }
+                }
+            }
+            checksMax = max(checksMax, inSession)
+        }
+        easeWindowContent = easeContent
+        easeWindowAboveComfort = easeAbove
+        cruiseMoments = cruiseN
+        cruiseHits = cruiseHit
+        checksShown = checks
+        checksAfterFastSkip = checksSkip
+        checksMaxPerSession = checksMax
+        checkRateStretch = stretchSeen == 0 ? nil : Double(stretchChecked) / Double(stretchSeen)
+        checkRateComfort = comfortSeen == 0 ? nil : Double(comfortChecked) / Double(comfortSeen)
+        let successes = sessions.compactMap(\.flowSuccess)
+        flowSuccessMean = successes.isEmpty ? nil : successes.reduce(0, +) / Double(successes.count)
+        easeTriggers = sessions.map(\.easeTriggers).reduce(0, +)
+        var zoneCounts: [String: Int] = [:]
+        for card in content { zoneCounts[card.zone?.rawValue ?? "unknown", default: 0] += 1 }
+        zoneShares = zoneCounts.mapValues { Double($0) / Double(max(1, content.count)) }
 
         // Follows and tailoring: the engine has no follow list and no asks yet.
         followIntents = sim.viewer.followIntents.count

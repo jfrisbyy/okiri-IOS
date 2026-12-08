@@ -1,0 +1,70 @@
+{
+  "v": 1,
+  "note": "SE-0/SE-5 post-session analysis contract (speak-analyze). The phone builds the request; the server stores nothing. Every span is an inclusive word-index pair into the request's words, and every `said` must echo those words. Switches are the learner's moves into their own language, classified word | phrase | grammar (pass 3, 8 December 2026). Placeholder tokens only.",
+  "cases": [
+    {
+      "request": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000001", "mode": "speech",
+        "language": "fr", "nativeLanguage": "en", "level": "A2",
+        "prompt": { "id": "journal.day", "register": null, "elicits": ["c-past"] },
+        "words": [
+          { "i": 0, "w": "w0", "l": "t", "c": 0.99 }, { "i": 1, "w": "w1", "l": "t", "c": 0.98 },
+          { "i": 2, "w": "w2", "l": "t", "c": 0.97 }, { "i": 3, "w": "w3", "l": "t", "c": 0.96 },
+          { "i": 4, "w": "n4", "l": "n", "c": 0.93 }, { "i": 5, "w": "n5", "l": "n", "c": 0.92 },
+          { "i": 6, "w": "w6", "l": "t", "c": 0.95 }, { "i": 7, "w": "w7", "l": "t", "c": 0.94 }
+        ],
+        "sentences": [[0, 7]],
+        "concepts": [
+          { "id": "c-past", "name": "Concept past", "cat": "grammar" },
+          { "id": "c-agree", "name": "Concept agreement", "cat": "grammar" },
+          { "id": "c-colloc", "name": "Concept collocations", "cat": "vocabulary" }
+        ],
+        "matches": [ { "m": "m1", "sentence": 0, "conceptId": "c-past", "form": "w1 w2", "at": [1, 2] } ],
+        "turns": []
+      },
+      "response": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000001",
+        "issues": [
+          { "type": "grammar", "at": [6, 7], "said": "w6 w7", "better": "v6 v7", "meaning": "m6", "explanation": "e6",
+            "conceptId": "c-agree", "audible": true, "severity": "noticeable", "confidence": 0.9 },
+          { "type": "unnatural", "at": [0, 0], "said": "w0", "better": "v0", "meaning": null, "explanation": null,
+            "conceptId": null, "audible": true, "severity": "minor", "confidence": 0.6 }
+        ],
+        "switches": [
+          { "at": [4, 5], "said": "n4 n5", "target": "b0 b1", "kind": "phrase", "conceptId": null, "asked": false,
+            "lex": { "lemmaIds": [101, 102], "bands": [1, 7] } },
+          { "at": [4, 4], "said": "n4", "target": "b0", "kind": "word", "conceptId": null, "asked": true,
+            "lex": { "lemmaIds": [101], "bands": [1] } },
+          { "at": [5, 5], "said": "n5", "target": null, "kind": "grammar", "conceptId": "c-past", "asked": true, "lex": null }
+        ],
+        "uses": [ { "m": "m1", "verdict": "correct" } ],
+        "wentWell": [ { "at": [1, 2], "conceptId": "c-past" } ],
+        "topics": [12, 40],
+        "style": { "register": "familiar", "address": "informal", "tenses": ["c-past"], "calques": 1 },
+        "pronunciationNotes": []
+      }
+    },
+    {
+      "request": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000002", "mode": "call",
+        "language": "xx", "nativeLanguage": "en", "level": "A1",
+        "prompt": null,
+        "words": [ { "i": 0, "w": "x0", "l": "t", "c": 0.81 }, { "i": 1, "w": "x1", "l": "t", "c": 0.77 }, { "i": 2, "w": "y2", "l": "n", "c": null } ],
+        "sentences": [[0, 2]],
+        "concepts": [],
+        "matches": [],
+        "turns": [ { "r": "agent", "text": "a0 a1 a2", "at": null }, { "r": "learner", "text": null, "at": [0, 2] } ]
+      },
+      "response": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000002",
+        "issues": [],
+        "switches": [ { "at": [2, 2], "said": "y2", "target": "x9", "kind": "word", "conceptId": null, "asked": false, "lex": null } ],
+        "uses": [],
+        "wentWell": [],
+        "topics": [],
+        "style": null,
+        "pronunciationNotes": [ { "at": [0, 0], "note": "p0" } ]
+      }
+    }
+  ]
+}

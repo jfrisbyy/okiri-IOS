@@ -31,5 +31,6 @@
   "exclude": ["yt:AAAAAAAAA01"],
   "limit": 150,
   "seed": 42,
-  "arms": { "holdout": false }
+  "arms": { "holdout": false },
+  "entitlement": "free"
 }

@@ -156,6 +156,10 @@ struct FeedProvingTests {
         // A word met in a lesson is linked through its authored concept.
         s.gaps = s.gaps.map { var g = $0; g.reviewCount = 1; return g }
         let model = FeedModel(store: s, sources: stubSources(prefix: "q"), seed: 6)
+        // FE-12: the planner teaches a new concept with a micro lesson and gives a concept
+        // one card a session; with lessons and prompts off, its meaning check is the card.
+        model.setHidden(.microLesson, true)
+        model.setHidden(.speakPrompt, true)
         await model.load(now: now)
         let card = try #require(model.items.first { $0.kind == .quickCheck && $0.quickCheck?.isRecall == false })
         let check = try #require(card.quickCheck)
@@ -181,8 +185,9 @@ struct FeedProvingTests {
 
     @Test func recallChecksAreBuiltForTheProvingTargetsAndRecordedLikeALesson() async throws {
         let s = store(["present-er-verbs", "everyday-vocab"])
+        // Recognized yesterday: FE-12 offers recall on a later day than recognition (§2.7).
         for id in ["present-er-verbs", "everyday-vocab"] {
-            s.recordConceptAnswer(conceptId: id, correct: true, evidence: [.recognition], now: now)
+            s.recordConceptAnswer(conceptId: id, correct: true, evidence: [.recognition], now: now.addingTimeInterval(-day))
         }
         let targets = s.feedProvingTargets(now: now)
         #expect(Set(targets.map(\.conceptId)) == ["present-er-verbs", "everyday-vocab"])

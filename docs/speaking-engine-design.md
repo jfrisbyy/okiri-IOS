@@ -1648,3 +1648,63 @@ The recommendation is in parentheses.
   - `expo/hooks/useGeminiLive.ts` (the `gemini-live-token` flow);
   - `docs/backend-clip-pool.md` (deployed functions `converse`, `gemini-converse` and
     `gemini-live-token`, not in the repository).
+
+---
+
+## Appendix W2. Wave 2 foundations, as landed (8 December 2026)
+
+Built for review; nothing deployed. It implements SE-0's contracts, SE-1's pure parts, SE-5's
+parser and guards, SE-6's evidence booking, the live-call routing and Kiri's language ramp, with
+the pass 3 decisions of 8 December 2026 folded in (switches are word, phrase or grammar targets;
+code-switch detection for any language over the transcript; routing by language; two speaking
+modes; the own pipeline for Lingala, Haitian Creole and Igbo as record, then recap).
+
+**Contracts (SE-0).** `backend/supabase/functions/tests/fixtures/speak/` holds
+`session_v1.json`, `assist_v1.json` (bridge and LLM span detection), `analysis_v1.json`,
+`recap_v1.json`, `routing_v1.json` (table, cases and the two modes) and `recap_job_v1.json`.
+Byte-identical copies sit in `ios/FluentFrenchIOSTests/Fixtures/speak/` (the backend suite
+compares the bytes). Device types: `Models/SpeakSession.swift`. Backend checkers:
+`_shared/speak_contract.ts`. Departures from §2.2: fallbacks are `switches` with
+`kind: word | phrase | grammar`, `conceptId` (required for grammar) and `asked` ("how do I say");
+the analysis may carry display-only `pronunciationNotes` for calls (never evidence, D8); a call
+session carries `turns` (agent turns are context only).
+
+**SE-1.** `Services/CodeSwitchSegmenter.swift`: evidence from LLM span detection (the
+`CodeSwitchSpanDetector` interface; spans count only when they echo the transcript), then the
+recogniser's tags when it code-switches, then language ID over the words
+(`TranscriptLanguageID`: character n-gram models and word lists built from frequency data the
+caller supplies). The §1.5 rules follow (islands, fillers, names, loanwords, the silence end).
+Tested on Swahili with English mixed in from a monolingual transcript, and on a synthetic pair.
+`Services/BridgePicker.swift`: the coverage pick, `replaceBefore` clamping, the display and the
+request context. `AssistScheduler` and `LiveTranscript` are not built yet.
+
+**SE-5 and SE-6.** `Services/PhoneticKey.swift` (per-language plug-in by `tokenizerId`; French
+rules, identity elsewhere), `Services/SpeakAnalysisParser.swift`,
+`Services/SpeechEvidenceGuard.swift` (G1–G11 plus the taxonomy's never-evidence kinds) and
+`Services/SpeakEvidence.swift` (`SpeakMatchFinder`, `SpeakEvidencePlanner`, the per-language
+`SpeakEvidenceLedger` with pending lapses and word, phrase and concept-need targets, and
+`AppStore.recordSpeakSession`). `Tuning.speakEvidenceWeight` is defined as
+`sceneUseEvidenceWeight`. The streak counts a session of at least `speakMinSecondsForRecap`
+(§2.5); §1.8's "the day counts" for shorter sessions was not followed.
+
+**Routing and modes.** `CONFIG.speak.routing` is the source of truth, served by `speak-route`;
+`Services/SpeakRouting.swift` and `_shared/speak_route.ts` resolve identically (pinned by the
+fixture). The phone holds no language list: with no table, nothing is routed. The journal goes
+live with bridges only when the recogniser code-switches between both languages of the pair,
+live without bridges when it covers only the target, else through the worker. The two modes are
+`SpeakCallModeRules.coach` and `.inCharacter` (mirrored in `CONFIG.speak.modes`, with the
+standard guardrails of 8 December 2026, night); `SpeakCallConfig.make` assembles a call.
+`Services/KiriLanguageRamp.swift`: the level sets a band, evidence (proven phrases, productive
+concepts, recent target share) moves Kiri inside it, target-only past
+`kiriRampTargetOnlyAt` with hysteresis and a one-time announcement.
+
+**Record, then recap.** `speak-recap` (`_shared/speak_recap.ts`) takes the recording, hands it
+to the speech worker's `/v1/captions/jobs/upload` as `learner_speech` (kept only with training
+consent) and returns a learner-bound, expiring ticket; polling it returns the words in the
+session shape (target-tagged, final, heard text for corrected words, one sentence per caption
+segment). Secrets: `OKIRI_SPEECH_URL`, `OKIRI_SPEECH_TOKEN`. `speech-worker/config/worker.toml`
+gained the `hat` and `ibo` adapters.
+
+**Gates (SE-14, asserted in `SpeakEvidenceTests`).** Recogniser noise alone never unmasters; a
+30% true error rate on a mastered concept (fresh or long-held) lapses it within 3 sessions; the
+productive-proof days match the mastery rule. All in French and `xx`.

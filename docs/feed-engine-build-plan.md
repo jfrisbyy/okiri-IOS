@@ -1676,6 +1676,9 @@ through the pipeline before beta. This is a content track; the owner approves th
 ### FE-14. Tailored news from any outlet, rewritten at level (backend and device, L, 10 days)
 
 **Backend:**
+- *(Superseded by the owner's 8 December answer and FE-7: news comes from Perplexity search with no
+  outlet catalogue or extraction gating; stories are `originals`, summaries are shared level versions.
+  See Appendix D and `docs/backend-news-discover.md`.)*
 - **`backend/migrations/0011_news_pool.sql`:**
   - `news_outlets`: the catalogue, with id, name, home URL, feed URLs, source language, scope
     (international, country, topical), countries, and `extraction_allowed` (owner decision 5);
@@ -2650,3 +2653,343 @@ engine's follow and ask APIs.
   future lexicon version's backfill free instead of one credit per item.
 - `word_frequency` (0002) is superseded but kept until FE-20.
 - The French flag lists (`vulgar`, `name`, `artefact`, `teaching_hold`) need a reviewer.
+
+## Appendix D. Candidate generation v2 (FE-7, as landed; for review)
+
+**What it is.** The server half of §2.2: every source nominates on its own quota, ranked within
+itself; the device scores and composes (D2). Nothing is deployed; the migrations are for review.
+
+**Where it lives.**
+- **Pure:** `_shared/feed_v2_select.ts`: `parseFeedRequestV2` (refuses unknown fields, an
+  unconfigured language, malformed ids and bands; clamps every number and list; drops malformed
+  entries), `allocateQuotas` (largest remainder, sums to `limit`), `newsSplit`, `sampleTopics`
+  (seeded, affinity-weighted, positive only, never blocked), `adjacentNodes`,
+  `banditExploreDomains`, `planRequest` (the SQL arguments), `assemble` (each quota from its own
+  rows in source order, dedupe, `maxPerChannelInResponse`, unfilled slots along `fillOrder`,
+  interest first; propensity = the share of the response a source held, summing to 1),
+  `toFeedItemV2`, `newsItemV2`, `buildResponse`, `demandTopics`. v1 (`feed_select.ts`) is
+  untouched until FE-20.
+- **Function:** `feed/index.ts` takes `POST {"v": 2, …}`; a signed-in caller's `user_seen`
+  replaces long `exclude` lists. It queues missing level versions and counts news demand
+  anonymously, then answers the FE-0 response (`private, no-store`).
+- **SQL** (`backend/migrations/0014_feed_candidates_v2.sql`): `feed_v2_eligible(p)` (ready;
+  metadata ≤ 30 days old; language; embeddable, not age-restricted; target-language audio or native
+  captions; band window with null bands allowed; variety in the language's `allowedVarieties` or
+  untagged; not excluded; creator and topics not blocked; not seen within 30 days, never once
+  completed), `feed_candidates_v2(p)` (one CTE per source: follows, starter, interest, adjacent,
+  trending, fresh, explore, search, vocab; rows carry `topics`, the lex columns and the band's
+  item and channel counts), `news_candidates_v2(p)` (country, interests and intl buckets, the
+  learner's outlets first, each story with its level version when one exists),
+  `videos.starter_band / learner_friendly / variety`, `user_feed_profile` (own row) with
+  `upsert_user_feed_profile`, and the news, level-version, entitlement and verdict tables of
+  `docs/backend-news-discover.md`. `0015_feed_v2_schedules.sql` schedules `level_versions` and the
+  housekeeping.
+- **Config:** `CONFIG.feedV2` (MARK: Candidates v2 (FE-7)): `sources` (interest 0.35, adjacent,
+  trending, fresh and explore 0.10, search and vocab 0.05), `followShare` 0.30, `newsShareMax`
+  0.15, `fillOrder`, `overFetchFactor` 3, `maxPerChannelInResponse` 3, `seenWindowDays` 30,
+  `metadataMaxAgeDays` 30, `trialImpressions` 50, `freshHours` 72, `exploreMaxDomains` 3,
+  `exploreKnownAffinity` 0.05, `interestSampleTopics` 8, the list caps; plus `newsTopicTree`,
+  `newsSearch`, `levelVersions`, `entitlements`, `judgeLog`. `newsShareMax` and
+  `exploreKnownAffinity` equal FE-1's v2 double, so the simulation and the server agree.
+
+**Contract (additive, no version bump).** Request: optional `entitlement` (`guest|free|paid`,
+absent = guest; the server verifies it and a claim can only lower what it grants). News item:
+optional `news.image {url, credit, creditUrl, origin: search_result|stock|wikimedia, license}`.
+The French fixtures carry both; `FeedWireV2.swift` decodes both (`FeedV2Request.entitlement`,
+`FeedV2NewsSummary.image`). Outlet ids are now domains (`cnn.com`).
+
+**Departures from the FE-7 text.**
+- Quotas and assembly are in TypeScript and the SQL only ranks within each source; a row may be
+  nominated by several sources and the first source in quota order with room keeps it (not
+  "`distinct on (id)` keeping the best `source_score`", which would compare scores across sources).
+- `explore`: the request carries bandit samples, not α + β, so "low evidence" reads as "no request
+  affinity of magnitude ≥ `exploreKnownAffinity` on the domain or below it". Within an explored
+  domain the source serves trial items (< 50 band impressions, seeded order) and items at or above
+  the explored set's median smoothed completion.
+- Followed outlets are served through `news` (their stories first in every bucket); `follows`
+  covers channels and topic nodes. A followed channel outside the approved pool
+  (`visibility = 'followers'`) is FE-22's.
+- `packs` is always empty: the core-track order is FE-13's.
+- News items are always the **shared level version** for every tier (the feed never makes a
+  per-learner version); a paid learner's personal version is fetched from `rewrite` on open.
+
+**Measured.** `bash backend/tools/pg-check/run_feed_v2_check.sh` (Postgres 17, French and `xx`):
+eligibility rule by rule, each source, the news buckets, the level-version queue, demand, sources,
+entitlements, grants; **`feed_candidates_v2` on 5,000 synthetic rows: p50 ≈ 59 ms, p95 ≈ 64 ms**
+(acceptance ≤ 300 ms; local Docker, 20 requests with a full v2 plan). Node and Deno suites cover
+the pure half (`tests/feed_v2_select_test.ts`), including `toFeedItemV2` and `newsItemV2` against
+the FE-0 fixture items.
+
+**FE-1.** No gate moves: the simulation runs the device on its own v2 double, which this package's
+config now matches; FE-8 switches the stub to the wire. Defect 2 (creator repeats once the pool
+runs dry) is helped by `maxPerChannelInResponse` and the server's seen window, and closed by FE-11.
+
+**Open.**
+- The owner's topic leftovers (health, places) and the five items in
+  `docs/backend-news-discover.md` "Owner decisions".
+- Perplexity parameters through OpenRouter (`search_domain_filter`, `search_recency_filter`,
+  `return_images`, `search_results`) are not verified live; the code enforces the domain filter
+  and the citation rule on the results either way.
+- `user_feed_profile` has its table and RPC; the device mirror is FE-17's.
+
+## Appendix E. The vocabulary model and comprehensibility (FE-6, as landed)
+
+**Where it lives.**
+- `Services/VocabularyModel.swift` (pure): `VocabularyModel` (per-lemma records keyed by the
+  server's opaque lemma ids, the word-level proof rule, the band beliefs, the size estimate, the
+  level gate, learning lemma ids, wins), `VocabularyPrior` (the level curve), `VocabularyBands`,
+  `VocabularyEstimate`, `VocabularySnapshot` (one per recompose) and `FoundationLemmaBands`
+  (reads FE-5's `FoundationLemmaBands.json`; absent until a lexicon is loaded).
+- `Services/Comprehensibility.swift` (pure): coverage, f(c) on the support window shifted by τ,
+  the §2.4 coverage class, the 8 December comprehension zone, `u_new`, `u_learning`, `u_core`,
+  Learning(u,i), the beginner pre-teach pick and a stretch item's 1–3 path targets.
+- `Models/ComprehensionContract.swift`: the types FE-10, FE-11 and FE-12 consume
+  (`ComprehensionZone`, `CoverageClass`, `ComprehensionContext`, `ItemComprehension`,
+  `PreTeachWord`, `VocabularyWins`, `VocabularyGateStatus`).
+- `AppStore` (MARK: FE-6 Vocabulary model): `vocabularySnapshot(now:)`,
+  `comprehensionContext(support:tolerance:coreBand:)`, `learningLemmaIds(now:)`,
+  `vocabularyGate(for:)`, `vocabularyWins(now:)`, `recordWordTap`, `recordVocabularyAnswer`,
+  `stampLemma(gapId:lemmaId:band:)`. Every graded answer on a gap with a lemma (`GapItem.lemmaId`
+  and `frequencyBand`, new and decode-tolerant) is word evidence via one line in `recordReview`;
+  a swipe review is a self-report. Persisted under `ff.vocabulary.v1` as
+  `LanguageKeyed<VocabularyModel>`, cleared by a reset or another learner signing in.
+- `FeedModel.lookedUpWord(form:on:lex:atSeconds:)`: a tap resolves the lemma from the item's own
+  form map (no request), books one "unknown" observation and reports `word_tap` with the band and
+  `knownBefore`.
+- Tuning: `MARK: Vocabulary model and comprehensibility (FE-6)`.
+
+**Decisions taken while building (for review).**
+- **Owner decision of 8 December followed:** the model is an internal probability estimate used
+  only to choose content. There is no "you understood N%" figure anywhere; the only win it backs
+  is "words proven in graded practice" (`VocabularyWins`). Not tapping a word is never evidence:
+  the model has no input for it.
+- **Device-only.** The model is not in the cloud snapshot (the FE-6 text above said it would be;
+  §2.12 and "known words never leave the device" win). A new device starts from the level prior;
+  graded answers on gaps still sync, so the model could be rebuilt from them later (not done).
+- **Bands move on graded samples only** (each answered lemma's latest outcome, X-Lex style; a
+  correct recognition is guess-corrected). Taps and self-reports move only that lemma, never a
+  band, and never prove it. The vocabulary gate opens only on graded evidence (tested).
+- **Expected coverage instead of the binary "assumed known" cut.** c = Σ count·P(known) / Σ count.
+  `assumedKnownBand` (contiguous bands at P ≥ 0.8) still exists for the frontier and the core band.
+- **In-text belief.** A band's P(known) is a per-lemma average, but text draws a band's frequent
+  end far more often. The model fits the level curve (logistic in log-rank) to the band beliefs and
+  shifts each band by the curve's per-token minus per-lemma average (Zipf exponent
+  `vocabTextZipfExponent`). Only band edges are used, never a rank. Without it, the gate below
+  failed (A2 learners: 23% comfort, coverage error 0.05); with it, every run passes.
+- **Prior from level:** the curve's midpoint is half the level's cumulative target (day one: a
+  tenth of the first level's). A declared beginner is placed at A1, so gets the A1 prior: no
+  declared-beginner flag is persisted.
+- **A word's proof** mirrors the mastery rule (graded correct answers on two days, recognition and
+  recall) and regresses after two graded misses in a row; it is then earned again from scratch.
+- **Core band** is the device's frontier band unless the server's pack order passes one
+  (`ComprehensionContext.coreBandOverride`).
+- **A lexical profile is used whenever an item carries a well-formed one**, whatever the language
+  config's `.lexicon` flag says: the server only sends profiles once its lexicon is loaded.
+
+**FE-1 gate `G3·FE-6`** (asserted, `FeedSim/ComprehensibilityGateTests.swift`). After 12 graded
+word checks per band and 30 watched items (taps only), pages of 12 ranked by the engine's
+comprehensibility alone from the band-window pool: every A1–B1 archetype in French and `xx` gets
+91.7–100% of its pages in its true comfort window and 0% below the floor (band level fit alone:
+28–98%). Coverage error is 0.011–0.046 for placed learners; a day-one learner's is 0.17–0.31 (one
+band spans ranks 1–500 while a beginner knows the top few dozen) and its pages still pass. The
+feed-level G3 stays FE-10's: f(c) reaches the ranking through the scorer. The estimate converges
+within 0.15 × the target in 40/40 seeds (French and `xx`), and its 80% interval covers the truth
+in 75–78% of seeds.
+
+**For later packages.**
+- FE-8: give `FeedItem` its `lex`, call `lookedUpWord(form:on:lex:…)` from the subtitle tap, and
+  stamp captured gaps with `stampLemma`.
+- FE-10: `Comprehensibility.assess` per candidate (f, Learning, the "why" terms) on one
+  `vocabularySnapshot` per recompose.
+- FE-11: zones for the 55–60 / 25–30 mix; learn τ and pass it to `comprehensionContext`.
+- FE-12 and FE-13: `snapshot.unprovenShare(of:)`, `coreBand`, `learningLemmaIds`; pack drills book
+  through `recordVocabularyAnswer`.
+- FE-18: `vocabularyGate(for:)`. The owner-gated `vocab_estimate` event would carry
+  `vocabularyEstimate.bandKnown`.
+
+**Open.**
+- Graded samples are not random: pack words are chosen in frequency order, so the per-band estimate
+  leans on what was taught. Calibration probes (random words per band) would remove the bias.
+- `FoundationLemmaBands.json` does not exist until a lexicon is loaded and FE-5's stamping tool
+  runs; until then foundation gaps carry no lemma and only stamped captures feed the model.
+- The model is encoded on the main actor in the store's coalesced write; it stays small (8
+  observations per lemma, compact keys), but a very large record may want the off-main path.
+
+## Appendix F. The learning-slot planner and the flow controller (FE-12, as landed)
+
+**Where it lives** (device, view-free, every constant in `Tuning`, MARK "Feed engine v1 —
+learning planner and flow (FE-12)"):
+- `Services/ConceptTargets.swift`: one target per concept the planner may aim at, with
+  `AppStore.feedConceptTargets(now:extraGapSignals:)` as the store adapter.
+  - **The engine leads along the concept map.** A concept no answer has touched yet, at or
+    below the learner's level, is a `frontier` target (a level-implied unknown) before any
+    evidence exists. The next band's concept is a weaker one (`feedLVNextBandFactor`) once
+    its prerequisites hold.
+  - Concepts in play are `nearMastery`, `lapsed`, `weak` or `learning`.
+  - **Proven gaps add weight on top** (`gapWeight`): errors in the last
+    `feedLVProvenGapWindowDays` days, plus `extraGapSignals`, the input the speaking engine's
+    "how do I say" concept signals will use.
+  - Missing proof kinds are read from `MasteryRule.missingProof`, never re-implemented.
+    `recallAllowedToday` means a recognition landed on an earlier day.
+  - No material, no target.
+- `Services/LearningSlotPlanner.swift`:
+  - `LearningCardCandidate`, with `from(_ FeedItem)` adapters for micro lessons, typed recall,
+    meaning checks, Say it, scenes and speaking prompts. Kinds for packs, the review stack and
+    comprehension checks are ready for FE-13 and the check service.
+  - `value(…)` is §2.7's LV(k), plus these terms:
+    - a small `feedLVServesProof` for in-play concepts when the card's main purpose is a
+      missing proof kind;
+    - `feedLVExtraProofKind` per further kind booked at once, so typed recall (recall and a
+      productive use) beats a scene when both are missing;
+    - the flow bias: `feedLVEaseHard` and `feedLVStretchTeach`.
+  - `pick(…)` hard rules:
+    - one card per concept a session, unless nothing else is left;
+    - no recall check before a later day than the first recognition;
+    - ties go to the card that teaches or proves more (`LearningCardKind.tieRank`), then
+      the id.
+  - The planner never writes evidence.
+- `Services/FeedFlow.swift`:
+  - **the session mix**, `sessionMix(level:dose:context:)`: learning cards are 0.20 at A1,
+    0.19, 0.18, 0.17, 0.16, and 0.15 at C2. Stretch is 0.27. Comfort and pure taste picks
+    take the rest, 0.53 to 0.58;
+  - the dose (down after 2 learning cards scrolled past, up after 3 answered), bounded to
+    ±`feedMixLearningShareMaxShift` (0.02), and never below `feedMixLearningShareFloor`;
+  - the context tilt (`FeedContextSignals`: hour, place type, just after a lesson, Chill/Push).
+    It moves stretch toward comfort and never touches the learning share;
+  - the zone protocol `FeedZoneEstimating`, with the stub `FeedLevelZoneEstimator` (the stated
+    level against the learner's: at or below is comfort, one above is stretch, two or more
+    above is hard, no level is unknown, which counts as a taste pick);
+  - `FeedFlowState`, the 85% controller;
+  - the comprehension-check policy `shouldOfferCheck`;
+  - the per-swipe tail adjustments `easeTail` and `slipStretch`;
+  - the repairs `repairInserts` and `repairSpacing`;
+  - `FeedSlotPlan`, which the composer reads;
+  - `FeedComprehensionCheckSource`, whose stub `.none` stays until the check service exists.
+- `FeedRanker.compose(…, plan:)`: a new trailing parameter that defaults to nil, so the pass-2
+  cadences still run without a plan.
+  - With a plan, a learning slot opens whenever learning cards fall behind the mix's share of
+    every card, rounded to the nearest card. The planner fills it from every learning pool,
+    unseen cards first. Progress cards keep their own cadence in the slots it leaves.
+  - Each content slot asks for a zone: comfort while easing, stretch when cruising or behind
+    its share, otherwise comfort. The zone relaxes first (exact, then neighbouring, then
+    any), all before the kind run relaxes.
+  - `FeedCadence` gains `learningCards`, `stretchCards` and `planner`.
+- `FeedModel`: every page is composed with a plan (`slotPlan(now:)`), and micro lessons
+  include the frontier after the proving targets.
+  - When a card leaves, the controller books the outcome. A content card: its zone, a fast
+    skip, a hard card (`feedFlowHardWordTaps` word taps or more) and the watched fraction. A
+    graded answer: right or wrong (Say it is unscored, so it is never an outcome). A learning
+    card answered or scrolled past: the dose.
+  - On an ease-off, the unlocked tail changes at once. The card now on screen and
+    `feedFlowLockedAhead` (1) cards after it never move. Stretch or harder content in the next
+    `feedFlowEaseCards` (3) cards is swapped for later comfort cards, keeping creator spacing,
+    and goes back to the pool when there is none. Demanding learning cards (teaching,
+    production, typed recall) swap with later easy ones.
+  - When the learner is cruising, a stretch card is slipped into the next
+    `feedFlowCruiseStretchWithin` cards.
+  - Inputs, all settable: `contextSignals`, `zoneEstimator` (nil means the stub) and
+    `comprehensionChecks`. `flowState` and `flowWindows` can be read, for measurement.
+
+**The two FE-1 defects, fixed.**
+1. **"Not interested" stranded learning cards.** `pruneUpcoming` now runs `repairTail`. Upcoming
+   inserts that no longer follow a content card, or that would exceed `feedMaxInsertShare`,
+   leave the feed (a micro lesson goes back to its pool). Content cards that close up within
+   the creator spacing are swapped or returned to the pool. The composer's counters are
+   recounted from the feed. An unplayable clip (`drop`) and an eased-off card go through the
+   same repair.
+2. **Creator spacing relaxed once the unseen pool ran dry.** `nextIndex` no longer falls back to
+   "the best-ranked whatever its creator".
+   - A seen card never breaks the spacing, except as the very first card of an otherwise
+     empty feed.
+   - A fresh card breaks it only on a feed's first page whose fresh cards all come from one
+     creator (a one-outlet fallback).
+   - Any other page ends early, and the next fetch brings other creators.
+   - The wave-1 test that showed a cached page of two curated stories from the same outlet
+     now caches one story and two videos.
+
+**FE-1 gates** (`FeedSimulationTests`; the thresholds are test constants).
+- **G2, learning share within ±0.05 of the level target, is asserted.** The targets follow the
+  owner-approved 8 December mix (0.20 at A1 down to 0.15 at C2), which supersedes §2.5's table
+  of 0.25 down to 0.15. Fast suite: worst deviation 0.03, mean share 18.6%. 60 days: worst
+  0.04, mean 18.5%.
+- **G1 and G6 are asserted in the long suite too**, their FE-11 markers removed. Over 60 days,
+  the lowest media share was 71.8% (the wave-1 baseline was 69.2%). There were 0 creator
+  repeats within 4 (the wave-1 baseline had 81).
+- New flow gates:
+  - **G14 (asserted)**: content cards in ease-off windows that are stretch or harder must be
+    at most 5%. Fast suite: 2 of 940. 60 days: 173 of 18,509.
+  - **G15 (asserted)**: at least 90% of cruising moments, when a stretch card is in the tail,
+    get one within 3 cards. Fast suite: 86 of 87. 60 days: 1,482 of 1,515.
+  - **G16 (asserted)**: comprehension checks are at most 2 a session and at most 10% of
+    content, never after a fast skip, and favour stretch. The sim plugs in a synthetic check
+    source (tokens only). Fast suite: 1.0% of content, 0 after a skip, 2.3% per watched
+    stretch item against 1.3% per comfort item. 60 days: 1.0%, 0 after a skip, 4.2% against
+    1.1%.
+  - **G17 (pending until FE-10)**: session success within 0.85 ± 0.10 for every French
+    archetype. Fast suite: mean 81.5%, range 71–88%. 60 days: mean 80.5%, range 71–90%.
+    Content success is bounded by comprehensibility, which the scorer brings.
+- G7 still passes (proven on day 1). The near-mastery set-up's recognition was the day before.
+- The sim counts Talk and Text scenes as learning cards, as the engine does.
+
+**Decisions taken while building (for review).**
+- The learning share follows the 8 December mix, not §2.5's (owner decision 3 is superseded).
+- **The dose is bounded at ±0.02** around the level's share, so a session stays within the
+  gate. It still never reaches zero.
+- **Recall waits for a later day than the first recognition** (§2.7). As a result, a recall
+  card no longer appears on the day a concept is first recognized. The wave-1 tests were
+  moved to the next day.
+- **One card per concept a session.** For a never-met concept, the micro lesson teaches it and
+  its meaning check waits for another session. A test that needs the meaning check now hides
+  micro lessons and prompts.
+- **A comprehension check replaces the next unlocked learning card**, so it counts toward the
+  share. It is never placed right before another insert, never in a session's first
+  `feedCheckMinGapCards` content cards, never while easing, and never on a hard item.
+- **Ease-off lasts until the eased cards have gone by** (`FeedFlowState.easeSpan`: the card on
+  screen, the locked card, then the 3 eased ones). Answers do not count down; cards leaving do.
+
+**Open.**
+- **Zones.** In the v1-compatibility sim most videos carry no level, so the stub has no zone
+  for them and they count as taste picks. The FE-6 adapter (`ComprehensionZone` to
+  `FeedSlotZone`) is a few lines, and is to be added when FE-6 is committed. Until then the
+  stretch share is only delivered where items carry a level (news, the v2 double).
+- **Packs and the review stack** have candidate kinds and value terms but no cards (FE-13).
+  `LearningPlannerProfile.unprovenShare` is nil until FE-13 wires FE-6's snapshot.
+- **Comprehension checks** have their policy, their insertion and their share accounting, but
+  no service yet.
+- **Context inputs** are taken, not gathered. The app sets `FeedModel.contextSignals` once
+  place and motion permissions exist. The hour defaults to the clock's.
+- The old per-kind cadences (`feedQuickCheckEvery`, `feedSpeakPromptEvery`,
+  `feedMicroLessonEvery`, `feedSceneEvery`) only run without a plan. FE-20 removes them after
+  one release.
+
+## Appendix G. Wave 2 integration (as landed, 8 December 2026)
+
+**Wiring.** FE-6's zones reach FE-12 through `FeedComprehensionZoneEstimator` (FeedFlow.swift):
+an item with a lexical profile gets `Comprehensibility.assess`'s zone (harder → hard), the rest
+the level stub. `FeedModel.lexProfiles` (item id → wire profile) switches it on; it stays empty
+until FE-8 threads `lex` from the v2 wire. Comprehension-check cards from the lesson library use
+the id `ccheck:<content id>:<level>` (`FeedFlow.comprehensionCheckIdPrefix`), apart from the
+meaning check's `check:<gap id>`, and are never put back into the micro-lesson pool when the feed
+drops them (a check without its clip would ask about something the learner has not seen).
+`lessons` and `lesson_starter` are registered in `backend/supabase/config.toml` (verify_jwt off,
+both authorise in code). Migrations stay 0014 (FE-7), 0015 (FE-7 schedules), 0016 (lesson
+library); 0016 re-declares the run-log job check as 0014's list plus `lesson_starter`.
+
+**FE-1 fast suite after wave 2** (French, seed 1; wave-1 numbers in brackets).
+
+| Metric | After wave 2 |
+|---|---|
+| Media share | min 74.4%, mean 80.3% (71.8%, 72.0%) |
+| Learning share | mean 18.6% (26.6%); A1 20.5% / A2 18.4% / B1 18.4% against 20 / 19 / 18% |
+| Zones the flow controller sees (level stub) | comfort 3.4%, stretch 16.6%, hard 0%, unknown 80.1% |
+| Session success (85% rule) | mean 81.5%, range 71–88% |
+| Comfort window, A1–B1 videos | 29.1%, 28.7% below the floor (28.9%, 27.7%) |
+| Diversity | 14.7 nodes per 20, worst Gini 0.33 (G6), 0 creator repeats within 4 |
+| Mastery | 17 concepts newly proven, proving cards 107/43 (26, 302/133) |
+| `xx` | 100% media, 0 empty sessions, 0 concept cards, comfort 34.7% |
+
+**Preview: FE-6 zones on today's ranking** (one run, the catalogue's profiles handed to the model;
+not kept). A1–B1 comfort 52.5% and 8.1% below the floor, fast skips 20.8% (39.1%), but content is
+23% comfort / 66% stretch / 11% hard, so the ease-off finds no comfort card: G14 fails (1,489 of
+1,556 eased cards above comfort) and G2 drifts (worst 0.09). FE-8 should fill `lexProfiles` only
+together with FE-10's ranking by f(c).

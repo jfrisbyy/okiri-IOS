@@ -64,16 +64,30 @@ struct SimGate {
 enum FeedSimGates {
     static let mediaShareMin = 0.70
     static let learningShareTolerance = 0.05
-    /// Learning-card target share by level (build plan §2.5, owner decision 3).
+    /// Learning-card target share by level. The owner-approved default mix of
+    /// 8 December 2026 ("about 15–20% learning cards, more at A1, fewer later")
+    /// supersedes the plan's §2.5 table (A1 0.25 … C1 0.15); FE-12 carries it in
+    /// `Tuning.feedMixLearningShare`. Written out here: a gate is a test constant.
     static func learningTarget(_ level: CEFRLevel) -> Double {
         switch level {
-        case .A1: return 0.25
-        case .A2: return 0.22
-        case .B1: return 0.20
-        case .B2: return 0.18
-        default: return 0.15
+        case .A1: return 0.20
+        case .A2: return 0.19
+        case .B1: return 0.18
+        case .B2: return 0.17
+        case .C1: return 0.16
+        case .C2: return 0.15
         }
     }
+    /// FE-12 flow gates. Content cards inside an ease-off window that may be stretch or harder.
+    static let easeWindowAboveComfortMax = 0.05
+    /// Cruising moments (with a stretch card in the tail) that get one within the window.
+    static let cruiseStretchHitMin = 0.9
+    /// Comprehension checks: at most this many per session and this share of content cards ("rare").
+    static let checksPerSessionMax = 2
+    static let checkShareOfContentMax = 0.10
+    /// Session success the flow controller aims at (the 85% rule), ± this band.
+    static let flowSuccessTarget = 0.85
+    static let flowSuccessBand = 0.10
     static let comfortShareMin = 0.75
     static let belowFloorMax = 0.05
     static let tasteRecallSession1 = 0.5
@@ -314,11 +328,11 @@ struct FeedSimulationTests {
 
         // 1. Media share in every session.
         let worstMedia = all.min { $0.mediaShareMin < $1.mediaShareMin }
-        // Over 60 days today's engine dips below in a few sessions ("not interested"
-        // prunes upcoming content but keeps the inserts already placed): FE-11's
-        // composer holds the share after every recompose.
+        // Over 60 days the wave-1 engine dipped below in a few sessions ("not interested"
+        // pruned upcoming content but kept the inserts already placed). FE-12 drops the
+        // inserts a prune would strand, so the gate is asserted in the long suite too.
         gates.append(SimGate(id: "G1", text: "media share ≥ \(FeedSimGates.mediaShareMin) in every session of every archetype",
-                             expectedToFailUntil: longRun ? "FE-11" : nil,
+                             expectedToFailUntil: nil,
                              passed: all.allSatisfy { $0.mediaShareMin >= FeedSimGates.mediaShareMin },
                              detail: "lowest \(pct(worstMedia?.mediaShareMin)) (\(worstMedia?.archetype.rawValue ?? "-"), \(worstMedia?.languageCode ?? "-"))"))
 
@@ -331,7 +345,7 @@ struct FeedSimulationTests {
         }
         let worstLearning = deviations.max { abs($0.1) < abs($1.1) }
         gates.append(SimGate(id: "G2", text: "learning share within ±\(FeedSimGates.learningShareTolerance) of the level target",
-                             expectedToFailUntil: "FE-12",
+                             expectedToFailUntil: nil,
                              passed: deviations.allSatisfy { abs($0.1) <= FeedSimGates.learningShareTolerance },
                              detail: "worst deviation \(SimReport.num(worstLearning?.1)) (\(worstLearning?.0 ?? "-")); mean share \(pct(SimReport.mean(french) { $0.learningShareMean }))"))
 
@@ -362,10 +376,11 @@ struct FeedSimulationTests {
         let nodesMin = all.compactMap(\.distinctNodesPer20Min).min()
         let repeats = all.map(\.creatorRepeatsWithin4).reduce(0, +)
         let gini = all.map(\.creatorGiniMax).max() ?? 0
-        // Over 60 days the unseen pool runs dry and today's ranker relaxes creator
-        // spacing to fill a page: FE-7's server pool and FE-11's composer fix it.
+        // Over 60 days the wave-1 ranker relaxed creator spacing to fill a page once the
+        // unseen pool ran dry (81 repeats). FE-12 never relaxes it to re-serve cards and
+        // keeps it when cards leave the feed, so the gate is asserted in the long suite too.
         gates.append(SimGate(id: "G6", text: "≥ \(FeedSimGates.distinctNodesPer20) distinct level-2 nodes per 20 content cards, never a creator twice within 4, creator Gini ≤ \(FeedSimGates.creatorGiniMax)",
-                             expectedToFailUntil: longRun ? "FE-11" : nil,
+                             expectedToFailUntil: nil,
                              passed: (nodesMin ?? 0) >= FeedSimGates.distinctNodesPer20 && repeats == 0 && gini <= FeedSimGates.creatorGiniMax,
                              detail: "fewest nodes per 20: \(nodesMin.map(String.init) ?? "n/a"); creator repeats within 4: \(repeats); worst Gini \(SimReport.num(gini))"))
 
@@ -417,6 +432,39 @@ struct FeedSimulationTests {
                              expectedToFailUntil: nil, passed: xxOK,
                              detail: "sessions \(synthetic.map(\.sessions).reduce(0, +)), empty \(synthetic.map(\.emptySessions).reduce(0, +)), concept cards \(synthetic.map(\.conceptCardsShown).reduce(0, +)), media min \(pct(synthetic.map(\.mediaShareMin).min()))"))
 
+        // 14–17. FE-12: the balance and flow controller.
+        let easeContent = all.map(\.easeWindowContent).reduce(0, +)
+        let easeAbove = all.map(\.easeWindowAboveComfort).reduce(0, +)
+        let easeShare = easeContent == 0 ? 0 : Double(easeAbove) / Double(easeContent)
+        gates.append(SimGate(id: "G14", text: "flow eases off: ≤ \(Int(FeedSimGates.easeWindowAboveComfortMax * 100))% of content cards in an ease-off window are stretch or harder",
+                             expectedToFailUntil: nil,
+                             passed: easeContent > 0 && easeShare <= FeedSimGates.easeWindowAboveComfortMax,
+                             detail: "\(easeAbove)/\(easeContent) content cards in ease windows above comfort; ease-offs triggered \(all.map(\.easeTriggers).reduce(0, +))"))
+        let cruiseN = all.map(\.cruiseMoments).reduce(0, +)
+        let cruiseHits = all.map(\.cruiseHits).reduce(0, +)
+        gates.append(SimGate(id: "G15", text: "flow slips in stretch: ≥ \(Int(FeedSimGates.cruiseStretchHitMin * 100))% of cruising moments get a stretch card within \(Tuning.feedFlowCruiseStretchWithin) cards (when one is in the tail)",
+                             expectedToFailUntil: nil,
+                             passed: cruiseN == 0 || Double(cruiseHits) / Double(cruiseN) >= FeedSimGates.cruiseStretchHitMin,
+                             detail: "\(cruiseHits)/\(cruiseN) cruising moments got one"))
+        let checks = french.map(\.checksShown).reduce(0, +)
+        let checkSkips = french.map(\.checksAfterFastSkip).reduce(0, +)
+        let checksMax = french.map(\.checksMaxPerSession).max() ?? 0
+        let checkShare = Double(checks) / Double(max(1, french.map(\.contentCards).reduce(0, +)))
+        let rateStretch = SimReport.mean(french) { $0.checkRateStretch }
+        let rateComfort = SimReport.mean(french) { $0.checkRateComfort }
+        gates.append(SimGate(id: "G16", text: "comprehension checks are rare (≤ \(FeedSimGates.checksPerSessionMax) a session, ≤ \(Int(FeedSimGates.checkShareOfContentMax * 100))% of content), never after a fast skip, and favour stretch items",
+                             expectedToFailUntil: nil,
+                             passed: checkSkips == 0 && checksMax <= FeedSimGates.checksPerSessionMax
+                                && checkShare <= FeedSimGates.checkShareOfContentMax
+                                && (rateStretch ?? 0) >= (rateComfort ?? 0),
+                             detail: "\(checks) checks (\(pct(checkShare)) of content), \(checkSkips) after a fast skip, at most \(checksMax) in a session; per watched stretch item \(pct(rateStretch)), per comfort item \(pct(rateComfort))"))
+        let successes = french.compactMap(\.flowSuccessMean)
+        let successMean = successes.isEmpty ? nil : successes.reduce(0, +) / Double(successes.count)
+        gates.append(SimGate(id: "G17", text: "session success within \(FeedSimGates.flowSuccessTarget) ± \(FeedSimGates.flowSuccessBand) for every French archetype (the 85% rule)",
+                             expectedToFailUntil: "FE-10",
+                             passed: !successes.isEmpty && successes.allSatisfy { abs($0 - FeedSimGates.flowSuccessTarget) <= FeedSimGates.flowSuccessBand },
+                             detail: "mean \(pct(successMean)), range \(pct(successes.min()))–\(pct(successes.max())); content success is bounded by comprehensibility, which the scorer (FE-10) brings"))
+
         // 13. Recompose budget.
         gates.append(SimGate(id: "G13", text: "recompose ≤ \(FeedSimGates.recomposeBudgetMillis) ms for \(FeedSimGates.recomposeCandidates) candidates (release build)",
                              expectedToFailUntil: nil,
@@ -437,6 +485,18 @@ struct FeedSimulationTests {
         let early = french.filter { $0.archetype.isA1ToB1 }
         var lines = ["=== FE-1 baseline summary ==="]
         lines.append("media share: min \(pct(french.map(\.mediaShareMin).min())), mean \(pct(SimReport.mean(french) { $0.mediaShareMean })); learning share mean \(pct(SimReport.mean(french) { $0.learningShareMean }))")
+        // Wave-2 integration report lines: the learning share per engine level against
+        // its target, and the flow controller's zones and session success (FE-12).
+        let byLevel = Dictionary(grouping: french.flatMap { $0.learningShares }, by: { $0.level })
+        lines.append("learning share by level: " + CEFRLevel.allCases.compactMap { level in
+            guard let shares = byLevel[level], !shares.isEmpty else { return nil }
+            let mean = shares.map { $0.share }.reduce(0, +) / Double(shares.count)
+            return "\(level.rawValue) \(pct(mean)) (target \(pct(FeedSimGates.learningTarget(level))), \(shares.count) sessions)"
+        }.joined(separator: ", "))
+        let zoneNames = ["comfort", "stretch", "hard", "unknown"]
+        lines.append("flow zones of content cards (FE-12 estimate): " + zoneNames.map { z in
+            "\(z) \(pct(SimReport.mean(french) { $0.zoneShares[z] ?? 0 }))"
+        }.joined(separator: ", ") + "; session success mean \(pct(SimReport.mean(french) { $0.flowSuccessMean }))")
         lines.append("news share of content: B1/B2 archetypes \(pct(SimReport.mean(b1b2) { $0.newsShare })) (max \(pct(b1b2.map(\.newsShare).max()))), all \(pct(SimReport.mean(french) { $0.newsShare })); news in the first page of 12: \(french.map { "\($0.archetype.spec.number):\($0.newsInFirstPage)" }.joined(separator: " "))")
         lines.append("comprehensibility (A1–B1 video impressions): comfort \(pct(SimReport.mean(early) { $0.comfortShare })), below floor \(pct(SimReport.mean(early) { $0.belowFloorShare })); all archetypes comfort \(pct(SimReport.mean(french) { $0.comfortShare })), too hard \(pct(SimReport.mean(french) { $0.tooHardRate }))")
         let exploring = Double(french.map(\.exploringLines).reduce(0, +)) / Double(max(1, french.map(\.contentCards).reduce(0, +)))

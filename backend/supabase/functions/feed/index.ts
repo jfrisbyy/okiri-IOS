@@ -15,11 +15,70 @@
 // FeedRanker still ranks and composes the page.
 //
 // Reads only; anyone with the app's key may call it (the pool is public data).
+//
+// v2 (FE-7): POST { "v": 2, … } — the FE-0 contract (feed_v2_contract.ts, fixtures
+// tests/fixtures/feed_v2_request*.json). Every source of build plan §2.2 nominates
+// on its quota (`feed_candidates_v2`, `news_candidates_v2`, migration 0014);
+// `_shared/feed_v2_select.ts` assembles the page with origin {source, score,
+// propensity} on every item. A signed-in caller's `user_seen` replaces long
+// `exclude` lists. News items are the SHARED level version of a story (one per
+// original per language and level, for every tier); stories in the news quota with
+// no version yet are queued for the `level_versions` job. The request's news
+// countries, outlets and top domains are counted anonymously (`news_demand`) for
+// the search planner. v1 requests (no "v") are unchanged until FE-20.
 
 import { bandWindow, mutedTopics, parseFeedRequest, selectCandidates, toFeedItem } from "../_shared/feed_select.ts";
 import type { CandidateRow } from "../_shared/feed_select.ts";
-import { adminClient, config, json, preflight } from "../_shared/runtime.ts";
-import { resolveLanguage } from "../_shared/languages.ts";
+import { adminClient, callerUserId, config, json, preflight } from "../_shared/runtime.ts";
+import type { Db } from "../_shared/runtime.ts";
+import { languageConfig, resolveLanguage } from "../_shared/languages.ts";
+import { buildResponse, demandTopics, parseFeedRequestV2, planRequest } from "../_shared/feed_v2_select.ts";
+import type { NewsCandidateRow, PoolCandidateRow } from "../_shared/feed_v2_select.ts";
+import { TOPIC_TREE } from "../_shared/topics.ts";
+import type { Config } from "../_shared/config.ts";
+
+/** The v2 path (FE-7). */
+async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config): Promise<Response> {
+  const parsed = parseFeedRequestV2(input, cfg.languages, cfg.feedV2);
+  if (!parsed.ok) return json({ error: parsed.error }, 400);
+  const request = parsed.value;
+  const lang = languageConfig(cfg, request.language)!;
+  const db: Db = adminClient();
+  const userId = await callerUserId(req, db);
+  const plan = planRequest(TOPIC_TREE, request, lang, userId, cfg.feedV2, cfg.feed, cfg.stats);
+
+  const wantsPool = Object.entries(plan.params.limits).some(([, n]) => (n ?? 0) > 0);
+  const [pool, news] = await Promise.all([
+    wantsPool ? db.rpc("feed_candidates_v2", { p: plan.params }) : Promise.resolve({ data: [], error: null }),
+    plan.news ? db.rpc("news_candidates_v2", { p: plan.news }) : Promise.resolve({ data: [], error: null }),
+  ]);
+  if (pool.error) {
+    console.error(`feed_candidates_v2 failed: ${pool.error.message}`);
+    return json({ error: "pool unavailable" }, 503);
+  }
+  if (news.error) console.error(`news_candidates_v2 failed: ${news.error.message}`); // the page is served without news
+
+  const { response, missingVersions } = buildResponse(
+    TOPIC_TREE, request, plan, (pool.data ?? []) as PoolCandidateRow[], news.error ? [] : (news.data ?? []) as NewsCandidateRow[],
+    lang.lexiconVersion, cfg.feedV2, cfg.stats,
+  );
+  const sideEffects: PromiseLike<unknown>[] = [];
+  if (missingVersions.length > 0) {
+    sideEffects.push(db.rpc("queue_level_versions", {
+      p_language: request.language, p_level: request.level, p_original_ids: missingVersions.slice(0, cfg.levelVersions.maxQueuePerRequest),
+    }));
+  }
+  if (request.kinds.includes("news")) {
+    sideEffects.push(db.rpc("record_news_demand", {
+      p_language: request.language, p_country: request.news.countryCode,
+      p_outlets: [...new Set([...request.news.outlets, ...request.follows.outlets])], p_topics: demandTopics(TOPIC_TREE, request),
+    }));
+  }
+  for (const r of await Promise.allSettled(sideEffects)) {
+    if (r.status === "rejected") console.error(`feed v2 side effect failed: ${String(r.reason)}`);
+  }
+  return json(response, 200, { "cache-control": "private, no-store" });
+}
 
 Deno.serve(async (req) => {
   const pre = preflight(req);
@@ -41,6 +100,7 @@ Deno.serve(async (req) => {
       return json({ error: "body must be JSON" }, 400);
     }
   }
+  if (req.method === "POST" && input.v === 2) return await feedV2(req, input, cfg);
   // FE-21: the request's target language; v1 requests name none and get the default.
   const language = resolveLanguage(input.language, cfg);
   if (!language.ok) return json({ error: language.error }, 400);

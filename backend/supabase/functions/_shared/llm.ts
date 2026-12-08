@@ -17,6 +17,37 @@ export interface LlmRequest {
   json?: boolean;
   /** Override the task's default model. */
   model?: string;
+  /**
+   * Web-search options for a search model (FE-7: news and discover come from Perplexity Sonar
+   * through OpenRouter). Sent as Perplexity's own parameters; OpenRouter passes provider
+   * parameters through (verify live). The caller still enforces `domains` on the results.
+   */
+  search?: {
+    /** Only these domains (a followed outlet narrows its searches to its domain). */
+    domains?: string[];
+    /** "hour" | "day" | "week" | "month". */
+    recency?: string;
+    /** Ask for result images. */
+    images?: boolean;
+    /** "low" | "medium" | "high". */
+    contextSize?: string;
+  };
+}
+
+/** One search result a search model reports (Perplexity `search_results`). */
+export interface SearchResultRef {
+  url: string;
+  title: string | null;
+  date: string | null;
+}
+
+/** One image a search model returns with its results (Perplexity `images`). */
+export interface SearchImageRef {
+  imageUrl: string;
+  /** The page the image is on. */
+  originUrl: string | null;
+  width: number | null;
+  height: number | null;
 }
 
 export interface LlmResponse {
@@ -24,6 +55,10 @@ export interface LlmResponse {
   model: string;
   /** Source URLs a web-search model cited (research only). */
   citations: string[];
+  /** Search results with titles and dates, when the search model reports them. */
+  searchResults?: SearchResultRef[];
+  /** Result images, when asked for and returned. */
+  images?: SearchImageRef[];
   usage: { promptTokens: number; completionTokens: number };
 }
 
@@ -69,6 +104,12 @@ export class OpenRouterClient implements LlmClient {
     };
     // Search models do not take response_format; their JSON is requested in the prompt.
     if (req.json && req.task !== "research") body.response_format = { type: "json_object" };
+    if (req.search) {
+      if (req.search.domains?.length) body.search_domain_filter = req.search.domains;
+      if (req.search.recency) body.search_recency_filter = req.search.recency;
+      if (req.search.images) body.return_images = true;
+      if (req.search.contextSize) body.web_search_options = { search_context_size: req.search.contextSize };
+    }
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), CONFIG.llm.requestTimeoutMs);
     try {
@@ -109,10 +150,33 @@ export function parseCompletion(data: unknown, model: string): LlmResponse {
       if (typeof u === "string") urls.push(u);
     }
   }
+  const searchResults: SearchResultRef[] = [];
+  if (Array.isArray(d?.search_results)) {
+    for (const r of d.search_results) {
+      if (typeof r?.url !== "string") continue;
+      urls.push(r.url);
+      searchResults.push({ url: r.url, title: typeof r.title === "string" ? r.title : null, date: typeof r.date === "string" ? r.date : null });
+    }
+  }
+  const images: SearchImageRef[] = [];
+  if (Array.isArray(d?.images)) {
+    for (const i of d.images) {
+      const url = typeof i === "string" ? i : i?.image_url;
+      if (typeof url !== "string") continue;
+      images.push({
+        imageUrl: url,
+        originUrl: typeof i?.origin_url === "string" ? i.origin_url : null,
+        width: Number.isFinite(Number(i?.width)) && i?.width !== undefined ? Number(i.width) : null,
+        height: Number.isFinite(Number(i?.height)) && i?.height !== undefined ? Number(i.height) : null,
+      });
+    }
+  }
   return {
     text,
     model: typeof d?.model === "string" ? d.model : model,
     citations: [...new Set(urls)],
+    searchResults,
+    images,
     usage: { promptTokens: Number(d?.usage?.prompt_tokens) || 0, completionTokens: Number(d?.usage?.completion_tokens) || 0 },
   };
 }
@@ -140,9 +204,12 @@ export function extractJson(text: string): Record<string, unknown> | null {
  * the request); unscripted tasks get a harmless default. Every request is kept
  * in `calls` so tests can assert what was (and was not) sent.
  */
+/** A scripted reply: the text alone, or the text with what a search model would also return. */
+export type StubReply = string | { text: string; citations?: string[]; searchResults?: SearchResultRef[]; images?: SearchImageRef[] };
+
 export class StubLlm implements LlmClient {
   calls: LlmRequest[] = [];
-  private script: Partial<Record<LlmTask, string | ((req: LlmRequest, n: number) => string)>>;
+  private script: Partial<Record<LlmTask, StubReply | ((req: LlmRequest, n: number) => StubReply)>>;
   private counts: Partial<Record<LlmTask, number>> = {};
   constructor(script: StubLlm["script"] = {}) {
     this.script = script;
@@ -151,8 +218,12 @@ export class StubLlm implements LlmClient {
     this.calls.push(req);
     const n = (this.counts[req.task] = (this.counts[req.task] ?? 0) + 1);
     const entry = this.script[req.task];
-    const text = typeof entry === "function" ? entry(req, n) : entry ?? defaultReply(req.task);
-    return Promise.resolve({ text, model: `stub/${req.task}`, citations: [], usage: { promptTokens: 100, completionTokens: 100 } });
+    const reply = typeof entry === "function" ? entry(req, n) : entry ?? defaultReply(req.task);
+    const r = typeof reply === "string" ? { text: reply } : reply;
+    return Promise.resolve({
+      text: r.text, model: `stub/${req.task}`, citations: r.citations ?? [], searchResults: r.searchResults ?? [], images: r.images ?? [],
+      usage: { promptTokens: 100, completionTokens: 100 },
+    });
   }
 }
 

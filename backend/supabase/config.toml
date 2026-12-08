@@ -50,3 +50,39 @@ verify_jwt = false
 
 [functions.gemini-live-token]
 verify_jwt = false
+
+# FE-7: the originals functions. news_ingest, discover_agent and level_versions accept only the
+# scheduler's x-okiri-cron-secret; rewrite serves guests (the shared level version) and reads a
+# signed-in caller's token when there is one (personal rewrites need a verified paid tier);
+# originals returns public, body-free metadata.
+[functions.news_ingest]
+verify_jwt = false
+
+[functions.discover_agent]
+verify_jwt = false
+
+[functions.level_versions]
+verify_jwt = false
+
+[functions.rewrite]
+verify_jwt = false
+
+[functions.originals]
+verify_jwt = false
+
+# Wave 2 speaking engine: speak-recap requires a signed-in user's JWT in code (callerUserId);
+# speak-route serves read-only routing configuration (no key, no learner data).
+[functions.speak-recap]
+verify_jwt = false
+
+[functions.speak-route]
+verify_jwt = false
+
+# Wave 2 lesson library: lessons serves guests shared items and reads a signed-in caller's token
+# when there is one (personal items need a verified paid tier); lesson_starter accepts only the
+# scheduler's x-okiri-cron-secret.
+[functions.lessons]
+verify_jwt = false
+
+[functions.lesson_starter]
+verify_jwt = false

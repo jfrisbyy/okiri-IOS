@@ -1281,3 +1281,368 @@ nonisolated extension Tuning {
     /// Share of another language's topic affinities a new target language starts from (§2.15).
     static let feedTopicSeedShare: Double = 0.5
 }
+
+nonisolated extension Tuning {
+    // MARK: Vocabulary model and comprehensibility (FE-6) — the on-device known-word estimate (build plan §2.4, vocabulary plan §3.9)
+    /// A tracked lemma counts as known at this recency-weighted P(known), when its latest evidence is positive.
+    static let vocabKnownRetrievability: Double = 0.7
+    /// A band is "assumed known" (ranking only, never proof) at this posterior P(known), bands contiguous from 1.
+    static let vocabAssumedKnownBandP: Double = 0.8
+    /// Below this P(known) a lemma is a likely unknown (pre-teach and stretch path targets).
+    static let vocabLikelyUnknownP: Double = 0.5
+    /// Graded lemmas each band below the target needs before the size estimate may be shown or gate a level.
+    static let vocabEstimateMinChecks: Int = 20
+    /// Widest 80% interval, as a share of the target, at which the estimate may be shown.
+    static let vocabEstimateMaxIntervalShare: Double = 0.15
+    /// Normal quantile of the estimate's interval (80%: 1.2816).
+    static let vocabEstimateIntervalZ: Double = 1.2816
+    /// Share of a level's cumulative lemma target that must be estimated known for its vocabulary gate (FE-18).
+    static let vocabLevelGateShare: Double = 0.8
+    /// Core-track words introduced per day (FE-13's pace; FE-1's G8 gate reads it).
+    static let vocabNewWordsPerDay: Int = 10
+    /// Level prior: P(known) = 0.5 at this share of the level's cumulative lemma target.
+    static let vocabPriorTargetShare: Double = 0.5
+    /// Day one (no level yet): the midpoint is this share of the first level's target.
+    static let vocabPriorDayOneShare: Double = 0.1
+    /// Logistic slope of the prior in log-rank.
+    static let vocabPriorSlope: Double = 2.5
+    /// Ranks sampled per band to average the prior over the band.
+    static let vocabPriorSamplesPerBand: Int = 16
+    /// Pseudo-observations the level prior is worth in each band's posterior.
+    static let vocabBandPriorStrength: Double = 4
+    /// Pseudo-observations the band posterior is worth as a tracked lemma's own prior.
+    static let vocabLemmaPriorStrength: Double = 2
+    /// Weight of a tap as one "unknown" observation on the lemma (never proof, never moves a band).
+    static let vocabTapUnknownWeight: Double = 1.0
+    /// Chance a correct recognition pick was a guess (guess-corrects recognition evidence).
+    static let vocabRecognitionGuessRate: Double = 0.25
+    /// Days for a lemma observation's weight to halve, so old evidence fades back to the band.
+    static let vocabEvidenceHalfLifeDays: Double = 45
+    /// Observations kept per lemma.
+    static let vocabObservationsKept: Int = 8
+    /// Distinct days of graded correct answers a word's proof needs (recognition and recall both).
+    static let vocabProofMinDays: Int = 2
+    /// Proof days kept per kind.
+    static let vocabProofDaysKept: Int = 4
+    /// Graded misses in a row that take a word's proof back.
+    static let vocabUnproveMisses: Int = 2
+    /// Days since its last evidence within which an unproven word still counts as being learned.
+    static let vocabLearningWindowDays: Int = 21
+    /// Most lemmas tracked per language; past it the oldest unproven drop (proof is kept).
+    static let vocabTrackedLemmaCap: Int = 20_000
+    /// Band at or above which a lemma whose form is in the title counts as a known name.
+    static let vocabNameMinBand: Int = 8
+    /// Vocabulary size assumed when a language config has no band edges.
+    static let vocabFallbackVocabularySize: Int = 12_000
+    /// Coverage windows per support tier (§2.4 table): plateau, zero point, value at full coverage.
+    static let feedCoverageWindows: [SubtitleSupport: CoverageWindow] = [
+        .dual: CoverageWindow(plateauLow: 0.80, plateauHigh: 0.95, zeroAt: 0.65, valueAtFullCoverage: 0.7),
+        .targetNativeOnTap: CoverageWindow(plateauLow: 0.88, plateauHigh: 0.97, zeroAt: 0.75, valueAtFullCoverage: 0.6),
+        .target: CoverageWindow(plateauLow: 0.92, plateauHigh: 0.98, zeroAt: 0.82, valueAtFullCoverage: 0.5),
+    ]
+    /// Window for a tier missing from the table (the strictest).
+    static let feedCoverageWindowFallback = CoverageWindow(plateauLow: 0.92, plateauHigh: 0.98, zeroAt: 0.82, valueAtFullCoverage: 0.5)
+    /// Largest difficulty tolerance τ either way; positive shifts the window and the zones down.
+    static let feedDifficultyToleranceMax: Double = 0.05
+    /// Fit discount for an item with no lexical profile yet (× its band's level fit).
+    static let feedNoLexFitDiscount: Double = 0.8
+    /// Below the plateau, the lowest fit that is still "stretch" (lower is ineligible).
+    static let feedStretchMinFit: Double = 0.3
+    /// Comprehension zone (8 December): comfort at or above this estimated coverage.
+    static let feedZoneComfortCoverage: Double = 0.95
+    /// Comprehension zone: stretch at or above this estimated coverage (harder below).
+    static let feedZoneStretchCoverage: Double = 0.85
+    /// Path targets highlighted on a stretch item ("the gist plus 1–3 path targets").
+    static let feedStretchTargetsMax: Int = 3
+    /// Learning(u,i): base factor on the fit.
+    static let feedLearningFitBase: Double = 0.6
+    /// Learning(u,i): weight of the new-words share u_new on the fit.
+    static let feedLearningNewWordsWeight: Double = 0.4
+    /// Learning(u,i): bonus when the item reinforces words being learned.
+    static let feedLearningReinforceWeight: Double = 0.3
+    /// Learning(u,i): weight w_core of the core-word value u_core.
+    static let feedCoreWordWeight: Double = 0.3
+    /// u_new saturates at this many expected unknown next words.
+    static let feedNewWordsCap: Int = 5
+    /// u_core saturates at this many unproven core-band words.
+    static let feedCoreWordsCap: Int = 3
+    /// Learning lemmas an item must hold to count as reinforcement.
+    static let feedLearningReinforceMinLemmas: Int = 2
+    /// Most key words pre-taught before a clip.
+    static let preTeachWordsPerClip: Int = 3
+    /// Highest learner level that gets pre-taught key words.
+    static let preTeachMaxLevel: CEFRLevel = .A1
+    /// Days a "words proven this week" win looks back.
+    static let vocabWinsWindowDays: Int = 7
+    /// Zipf exponent of running text: how strongly a band's frequent end dominates the words met in items.
+    static let vocabTextZipfExponent: Double = 1.0
+    /// Grid steps when fitting the level curve's midpoint to the band beliefs.
+    static let vocabMidpointFitSteps: Int = 60
+    /// Probabilities are kept this far from 0 and 1 in logit space.
+    static let vocabProbabilityFloor: Double = 0.0001
+}
+
+nonisolated extension Tuning {
+    // MARK: Feed engine v1 — learning planner and flow (FE-12) — the slot planner, the session mix and the 85% flow controller (build plan §2.7, pass 3 notes 8 December 2026)
+    // Concept targets (ConceptTargets.swift).
+    /// A concept in play counts as near mastery at this estimate or above (some proof still missing).
+    static let feedNearMasteryThreshold: Double = 0.7
+    /// A concept in play counts as weak below this estimate, after `minObservations`.
+    static let feedWeakThreshold: Double = 0.4
+    /// Teaching fit of a not-yet-met concept one band above the learner (at or below = 1).
+    static let feedLVNextBandFactor: Double = 0.5
+    /// Proven-gap signals (recent errors, "how do I say") at which the proven-gap weight is full.
+    static let feedLVProvenGapFull: Double = 3
+    /// Days of errors that count as proven-gap signals.
+    static let feedLVProvenGapWindowDays: Int = 14
+    // Learning value LV(k) (LearningSlotPlanner.swift, build plan §2.7).
+    /// Base value every learning card starts from (so casual cards fill a slot when nothing else does).
+    static let feedLVCasual: Double = 0.05
+    /// Near mastery and the card serves a missing proof kind as its main purpose.
+    static let feedLVCertNeed: Double = 1.0
+    /// Extra share of the proof terms for each further missing kind the card books at once.
+    static let feedLVExtraProofKind: Double = 0.25
+    /// Share of `feedLVCertNeed` when the card serves a missing kind only as a side effect.
+    static let feedLVCertNeedSecondary: Double = 0.5
+    static let feedLVLapsed: Double = 0.8
+    static let feedLVWeak: Double = 0.6
+    static let feedLVLearning: Double = 0.5
+    /// Lapsed, weak or learning concept: the card's main purpose is a proof kind it still misses (servable today).
+    static let feedLVServesProof: Double = 0.2
+    /// A teaching card for a level-implied unknown (× frontier fit).
+    static let feedLVTeach: Double = 0.4
+    /// Proven gaps on top (× the proven-gap weight).
+    static let feedLVProvenGap: Double = 0.3
+    static let feedLVReviews: Double = 0.5
+    /// Due reviews at which the review stack's value is full.
+    static let feedLVReviewsFull: Int = 10
+    static let feedLVTaste: Double = 0.3
+    static let feedLVGoal: Double = 0.3
+    static let feedLVContext: Double = 0.2
+    /// Shared lemmas with the card just watched that make a card "related" (context bonus).
+    static let feedLVContextMinLemmas: Int = 2
+    static let feedLVRepeatConcept: Double = -0.5
+    static let feedLVRepeatKind: Double = -0.3
+    static let feedLVProductionFatigue: Double = -0.3
+    /// Production cards in a session at which production fatigue is full.
+    static let feedLVProductionFatigueCards: Int = 3
+    /// Flow ease-off: teaching, production and typed recall cards while easing.
+    static let feedLVEaseHard: Double = -0.6
+    /// Flow cruising: a teaching card for a level-implied unknown.
+    static let feedLVStretchTeach: Double = 0.3
+    /// Core-word need by level: packs dominate early learning slots (§2.7).
+    static func feedCoreNeed(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 1.0
+        case .A2: return 0.8
+        case .B1: return 0.6
+        case .B2: return 0.4
+        case .C1, .C2: return 0.3
+        }
+    }
+    // Session mix (FeedFlow.swift; owner-approved default mix, 8 December 2026).
+    /// Learning cards as a share of all cards (Today excluded): 15–20%, more at A1, fewer later.
+    static func feedMixLearningShare(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 0.20
+        case .A2: return 0.19
+        case .B1: return 0.18
+        case .B2: return 0.17
+        case .C1: return 0.16
+        case .C2: return 0.15
+        }
+    }
+    /// Stretch content as a share of all cards (25–30%); comfort and pure taste picks take the rest (55–60%).
+    static let feedMixStretchShare: Double = 0.27
+    /// Most the learning dose moves the learning share away from the level's share, either way.
+    static let feedMixLearningShareMaxShift: Double = 0.02
+    /// Dose multiplier after `feedMixSkipsToBackOff` learning cards scrolled past unanswered in a row.
+    static let feedMixDoseDown: Double = 0.7
+    /// Dose multiplier after `feedMixAnswersToStepUp` learning cards answered in a row.
+    static let feedMixDoseUp: Double = 1.15
+    static let feedMixSkipsToBackOff: Int = 2
+    static let feedMixAnswersToStepUp: Int = 3
+    /// The learning share never falls below this (never zero).
+    static let feedMixLearningShareFloor: Double = 0.08
+    // Flow controller (the 85% rule).
+    /// Target success rate within a session.
+    static let feedFlowTargetSuccess: Double = 0.85
+    /// Cruising at target + this; struggling below target − this.
+    static let feedFlowCruiseMargin: Double = 0.10
+    /// Outcomes the success rate is read over.
+    static let feedFlowWindow: Int = 8
+    /// Outcomes needed before the rate is read.
+    static let feedFlowMinOutcomes: Int = 4
+    /// Cards that ease off after a hard card, a missed answer or a fast skip of a stretch clip.
+    static let feedFlowEaseCards: Int = 3
+    /// Cards after the one on screen that a per-swipe ease or stretch never moves (prepared, about to play).
+    static let feedFlowLockedAhead: Int = 1
+    /// Word taps on one content card that make it a hard card.
+    static let feedFlowHardWordTaps: Int = 3
+    /// A stretch or harder video left below this watched fraction counts as a miss.
+    static let feedFlowSuccessWatchedFraction: Double = 0.3
+    /// Cards within which a cruising learner gets a stretch card slipped in.
+    static let feedFlowCruiseStretchWithin: Int = 3
+    // Context tilt (inputs only).
+    /// Share of the stretch share moved to comfort at work, commuting, late at night or just after a lesson.
+    static let feedFlowComfortTilt: Double = 0.35
+    static let feedFlowLateNightStartHour: Int = 22
+    static let feedFlowLateNightEndHour: Int = 5
+    /// "Push me" (+1) raises the stretch share by this fraction; "Chill" (−1) lowers it by it.
+    static let feedFlowPushStretchBoost: Double = 0.3
+    // Comprehension checks (owner direction, 8 December 2026: rare, never after a skip, favouring stretch).
+    /// Chance the card after a watched stretch item is its comprehension check.
+    static let feedCheckChance: Double = 0.15
+    /// Multiplier on that chance for a comfort (or unknown-zone) item.
+    static let feedCheckComfortFactor: Double = 0.33
+    /// Content cards before a session's first automatic check, and between checks.
+    static let feedCheckMinGapCards: Int = 8
+    /// Automatic checks per session at most.
+    static let feedCheckMaxPerSession: Int = 2
+    /// A video must have been watched at least this far for a check to follow it.
+    static let feedCheckMinWatchedFraction: Double = 0.6
+}
+
+// MARK: - Lesson library (wave 2): the shared library client, cards and lenient grading. Edit only inside this block.
+
+nonisolated extension Tuning {
+    /// Decimals the coverage profile (P(known) per frequency band) is rounded to before it leaves the phone.
+    static let lessonLibraryCoverageDecimals: Int = 2
+    /// Bands in the coverage profile (the backend's `lessonLibrary.coverageBands`).
+    static let lessonLibraryCoverageBands: Int = 8
+    /// Most word or phrase targets one need carries (backend `lessonLibrary.maxTargets`).
+    static let lessonLibraryMaxTargets: Int = 12
+    /// Longest target, characters (backend `lessonLibrary.maxTargetChars`).
+    static let lessonLibraryMaxTargetChars: Int = 40
+    /// Most recurring-error concept ids and interest slugs sent (backend `maxErrors` / `maxInterests`).
+    static let lessonLibraryMaxErrors: Int = 8
+    static let lessonLibraryMaxInterests: Int = 8
+    /// Most seen library item ids sent, newest first (backend `maxSeen`).
+    static let lessonLibraryMaxSeenIds: Int = 400
+    /// Library items the client keeps in memory per session (by need).
+    static let lessonLibraryCacheSize: Int = 60
+    /// Comprehension checks kept ready for the feed (by item and level).
+    static let lessonLibraryCheckCacheSize: Int = 30
+    /// Longest clip window a comprehension check is asked for, seconds (backend `comprehension.maxWindowSeconds`).
+    static let lessonLibraryCheckMaxWindowSeconds: Double = 600
+    /// Longest slug (concept id, theme, interest) the server accepts (backend `lessonLibrary.maxSlugChars`).
+    static let lessonLibraryMaxSlugChars: Int = 60
+}
+
+// MARK: - Speaking engine foundations (wave 2: SE-0, SE-1, SE-5 guards, SE-6 evidence, live-call routing, Kiri's language ramp). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // SE-1 — transcript-level code-switch segmentation (docs/speaking-engine-design.md §1.5)
+    /// A native-language (or unsure) run of at most this many words may be a target-language loanword: checked before any bridge.
+    static let speakLoanwordMaxWords: Int = 2
+    /// A one-word island of the other language is `unsure` when the runs either side have at least this many words.
+    static let speakIslandNeighbourMinWords: Int = 2
+    /// A native run is "ended" after this much silence (ms) when no target-language word followed it.
+    static let speakSpanEndSilenceMs: Double = 700
+    /// Wait for the way back into the target language (ms) before asking for a bridge.
+    static let speakBridgeAfterContextMs: Double = 600
+    /// Target-language words sent before a span (current and previous sentence).
+    static let speakBridgeBeforeWords: Int = 12
+    /// Target-language words sent after a span.
+    static let speakBridgeAfterWords: Int = 3
+    /// Language ID over transcript words: a margin (mean log-probability per character, native minus target) at least this
+    /// far from 0 decides the word; closer is `unsure`.
+    static let speakLidMinMargin: Double = 0.5
+    /// Added to a language's score when the word is in that language's word list.
+    static let speakLidInListBonus: Double = 1.0
+    /// Character n-gram order of the language-ID models.
+    static let speakLidNgramOrder: Int = 3
+    /// Add-k smoothing of the n-gram counts.
+    static let speakLidSmoothingK: Double = 0.5
+    /// Words with fewer letters than this are decided only by the word lists (too short for n-grams).
+    static let speakLidMinLetters: Int = 3
+    /// Most words in one LLM span-detection request; longer transcripts are sent in sentence-aligned chunks.
+    static let speakSpanDetectionMaxWords: Int = 400
+
+    // SE-1 — the bridge picker (§1.6)
+    /// A bridge may replace at most this many of the learner's words before the span.
+    static let speakBridgeMaxReplaceBefore: Int = 2
+    /// Context words kept before the fragment in the bridge spot ("…allé **à la quincaillerie** pour…").
+    static let speakBridgeDisplayKeptWords: Int = 1
+    /// A lemma counts as known when P(known) is at least this.
+    static let speakBridgeKnownMin: Double = 0.5
+    /// A lemma being learned (`learningLemmaIds`) counts this much of a known one.
+    static let speakBridgeLearningLemmaCredit: Double = 0.5
+
+    // SE-5 — the analysis parser and guards G1–G11 (§2.2–2.4)
+    /// G4: the lowest recogniser confidence over a span and one word either side.
+    static let speakMinWordConfidence: Double = 0.80
+    /// G4's window: words either side of the span.
+    static let speakConfidenceMarginWords: Int = 1
+    /// G7: the model's confidence an issue needs to count.
+    static let speakIssueMinModelConfidence: Double = 0.7
+    /// An uncounted issue is shown only at this model confidence or more.
+    static let speakIssueShowMinConfidence: Double = 0.5
+    /// G6: phonetic keys within this many edits are a possible mishearing (wrong_word in speech).
+    static let speakNearHomophoneMaxEdits: Int = 1
+    /// G8: a concept counts only at or below the learner's band plus this many levels.
+    static let speakEvidenceMaxBandAbove: Int = 0
+    /// G10: a session needs this many final target-language words before anything in it counts.
+    static let speakMinTargetWordsForEvidence: Int = 30
+    /// A session whose median target-word confidence is below this books nothing ("hard to hear you").
+    static let speakLowQualityMedianConfidence: Double = 0.75
+    /// G11: a span reproducing a bridge shown within this many seconds is the screen's words, not the learner's.
+    static let speakAssistedWindowSeconds: Double = 90
+    /// Caps on what one analysis may report.
+    static let speakAnalysisMaxIssues: Int = 12
+    static let speakAnalysisMaxSwitches: Int = 20
+    static let speakAnalysisMaxWentWell: Int = 3
+
+    // SE-6 — evidence booking (§2.5–2.6): the same door and weight as a Talk or Text scene
+    /// Speaking evidence weight: defined AS the scene weight (a test pins them equal).
+    static let speakEvidenceWeight: Double = sceneUseEvidenceWeight
+    /// At most this many credits and misses per concept per session (a session is one occasion).
+    static let speakMaxCreditsPerConceptPerSession: Int = 1
+    static let speakMaxMissesPerConceptPerSession: Int = 1
+    /// A miss on a proven-mastered concept needs a second occasion within this many days (or two in one session).
+    static let speakLapseCorroborationDays: Double = 14
+    /// A session shorter than this (seconds of speech) gets no recap and books nothing but the day.
+    static let speakMinSecondsForRecap: Double = 20
+    /// …or with fewer target-language words than this.
+    static let speakMinTargetWordsForRecap: Int = 8
+    /// Phrase, word and concept-need targets kept per language (oldest out).
+    static let speakPhraseTargetMax: Int = 50
+    static let speakWordTargetMax: Int = 100
+    static let speakConceptNeedMax: Int = 30
+    /// Sessions whose booking is remembered for idempotence (re-analysis after "Keep talking").
+    static let speakLedgerSessionsKept: Int = 200
+
+    // Kiri's own-language → target-language ramp (pass 3, "Kiri ramps from the learner's own language")
+    /// The target-language share band per level: evidence moves Kiri inside it, the level sets it. Nil level = from zero.
+    static let kiriRampNoLevelFloor: Double = 0.0
+    static let kiriRampNoLevelCeiling: Double = 0.3
+    static func kiriRampFloor(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 0.1
+        case .A2: return 0.4
+        case .B1: return 0.7
+        case .B2, .C1, .C2: return 0.9
+        }
+    }
+    static func kiriRampCeiling(_ level: CEFRLevel) -> Double {
+        switch level {
+        case .A1: return 0.6
+        case .A2: return 0.85
+        case .B1, .B2, .C1, .C2: return 1.0
+        }
+    }
+    /// Proven phrases and productively proven concepts at which each evidence term is full.
+    static let kiriRampPhrasesForFull: Double = 40
+    static let kiriRampConceptsForFull: Double = 15
+    /// Weights of the evidence terms (phrases, concepts, recent target-language share in speaking); they sum to 1.
+    static let kiriRampPhraseWeight: Double = 0.4
+    static let kiriRampConceptWeight: Double = 0.3
+    static let kiriRampSpeakingShareWeight: Double = 0.3
+    /// Stage edges on the target share: native-led below the first, mixed below the second, target-led below the switch.
+    static let kiriRampNativeLedBelow: Double = 0.35
+    static let kiriRampMixedBelow: Double = 0.65
+    /// At or above this share Kiri speaks the target language only, and says so once.
+    static let kiriRampTargetOnlyAt: Double = 0.9
+    /// Once target-only, Kiri goes back only below the switch minus this (no flapping).
+    static let kiriRampTargetOnlyHysteresis: Double = 0.15
+}

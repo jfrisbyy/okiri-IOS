@@ -517,36 +517,16 @@ export const CONFIG = {
     freshnessHalfLifeHours: 36,
   },
 
-  // MARK: News ingest — outlet feeds for discovery, then the article text.
+  // MARK: News ingest — Perplexity search for discovery (FE-7 adapted it: no outlet feeds, no article extraction).
   newsIngest: {
     /** Scheduled cadence, minutes (the pg_cron expression in migration 0012 matches). */
     pollMinutes: 60,
-    /** Outlets fetched per run (least recently polled first). */
-    maxOutletsPerRun: 40,
-    /** Newest items taken from one feed per run. */
-    maxItemsPerFeed: 25,
-    /** Article pages fetched per run across all outlets. */
-    maxArticleFetchesPerRun: 120,
-    /** Timeout of one feed or article request, ms. */
-    fetchTimeoutMs: 15_000,
-    /** Largest feed body read, bytes. */
-    maxFeedBytes: 2_000_000,
-    /** Largest article page read, bytes. */
-    maxArticleBytes: 3_000_000,
-    /** Pause between two requests to the same host, ms (politeness). */
-    perHostDelayMs: 400,
     /** Time budget of one run, ms. */
     runBudgetMs: 110_000,
-    /** User-Agent sent to outlets; the contact URL comes from the NEWS_BOT_CONTACT_URL secret. */
-    userAgentName: "OkiriNewsBot/1.0",
-    /** Whether robots.txt Disallow rules are honoured before fetching an article page. */
-    respectRobots: true,
     /** Title similarity (token Jaccard) at or above which two items count as the same story. */
     dedupeTitleSimilarity: 0.78,
     /** Days back that title-similarity dedupe looks. */
     dedupeWindowDays: 3,
-    /** Consecutive feed failures after which an outlet is skipped for a day. */
-    maxConsecutiveFailures: 5,
   },
 
   // MARK: News tagging — topics (provisional ids until the FE-4 topic tree lands) and countries.
@@ -636,10 +616,8 @@ export const CONFIG = {
 
   // MARK: Cost caps — per learner, per day and global (every call that spends money is counted).
   costCaps: {
-    /** Rewrites one signed-in learner may request per UTC day (cache hits are free and not counted). Override: REWRITE_USER_DAILY_CAP. */
+    /** Per-learner rewrites one paid learner may request per UTC day (cache hits are free and not counted). Override: REWRITE_USER_DAILY_CAP. */
     rewriteUserDaily: 30,
-    /** Rewrites an anonymous install may request per UTC day (the first session happens before sign-in). */
-    rewriteAnonymousDaily: 8,
     /** Fresh (uncached) rewrites the whole service may generate per UTC day. Override: REWRITE_GLOBAL_DAILY_CAP. */
     rewriteGlobalDaily: 5_000,
     /** Discover pieces + stories the agent may write per UTC day. Override: DISCOVER_DAILY_PIECE_CAP. */
@@ -821,6 +799,356 @@ export const CONFIG = {
       newSessionSeconds: 60,
       timeoutMs: 15_000,
       url: "https://generativelanguage.googleapis.com/v1beta/auth_tokens",
+    },
+  },
+
+  // MARK: Candidates v2 (FE-7) — multi-source candidate generation, search-sourced news and discover,
+  // shared level versions, entitlements and the judge log. Edit only inside this block.
+  feedV2: {
+    /** Version of these quotas, echoed as `rankerConfigVersion` (FE-19 replaces it with a ranker_config row). */
+    rankerConfigVersion: 1,
+    /** Share of the content slots per pool source (build plan §2.2); unfilled quota flows to `interest`. */
+    sources: { interest: 0.35, adjacent: 0.1, trending: 0.1, fresh: 0.1, explore: 0.1, search: 0.05, vocab: 0.05 } as Record<string, number>,
+    /** Share `follows` holds when the learner follows anything (device mirror: Tuning.feedFollowShare, FE-11/FE-22). */
+    followShare: 0.3,
+    /** Largest share of the slots `news` may hold, split by the request's mix (device mirror: Tuning.feedNewsShareMax, FE-11; FE-1's v2 double uses the same 0.15). */
+    newsShareMax: 0.15,
+    /** Where unfilled slots go, in order, once a source runs dry (interest first, §2.2). */
+    fillOrder: ["interest", "adjacent", "trending", "fresh", "explore", "follows", "search", "vocab", "news"] as string[],
+    /** Rows each source fetches per slot it holds, so dedupe and the channel cap still fill it. */
+    overFetchFactor: 3,
+    /** Most items from one channel (or outlet) in one response. */
+    maxPerChannelInResponse: 3,
+    /** Days an impression keeps an item out of a signed-in learner's candidates (never again once completed). */
+    seenWindowDays: 30,
+    /** Days after which an item's YouTube metadata is too old to serve (refresh keeps the pool inside it). */
+    metadataMaxAgeDays: 30,
+    /** An item with fewer impressions than this in the learner's band is a trial item for `explore`. */
+    trialImpressions: 50,
+    /** Hours back the `fresh` source looks (approved channels only). */
+    freshHours: 72,
+    /** Domains the `explore` source opens per request at most. */
+    exploreMaxDomains: 3,
+    /** A domain with a request affinity of at least this magnitude (on it or below it) is known, so not explored (FE-1's v2 double: 0.05). */
+    exploreKnownAffinity: 0.05,
+    /** Topic nodes the `interest` source samples per request, weighted by affinity (seeded). */
+    interestSampleTopics: 8,
+    /** Smallest affinity that counts as an interest (lower and negative affinities never sample). */
+    interestMinAffinity: 0.05,
+    /** Top level-2 nodes whose siblings and children feed `adjacent`. */
+    adjacentFromTopNodes: 3,
+    /** Freshness half-life of the interest and follows order, hours (evergreen items keep a floor). */
+    freshnessHalfLifeHours: 168,
+    /** Freshness of an undated item. */
+    undatedFreshness: 0.25,
+    /** Default and largest `limit` of a v2 request. */
+    defaultLimit: 150,
+    maxLimit: 200,
+    /** Most `exclude` ids honoured (a signed-in learner's `user_seen` covers the rest). */
+    maxExclude: 400,
+    /** Caps on the request's lists; the parser drops the excess. */
+    maxFollowChannels: 200,
+    maxFollowOutlets: 50,
+    maxFollowTopics: 50,
+    maxBlocked: 200,
+    maxSearchTopics: 20,
+    maxNewsOutlets: 20,
+    maxArms: 16,
+    maxDomainSamples: 40,
+    /** Largest v2 request body, bytes. */
+    maxBodyBytes: 64 * 1024,
+    /** Where a news item's level-1 `topic` falls back to when its story has no tree node (the News domain). */
+    newsFallbackTopic: "news",
+  },
+  /**
+   * The provisional news / discover topic slugs (CONFIG.newsTagging.topics) mapped onto the FE-4 tree
+   * (topic_tree_v1.json). Slugs listed in `leftovers` have no clear node: their items carry
+   * `fallbackNode` (news) or no node (discover) until the owner decides (docs/backend-news-discover.md).
+   */
+  newsTopicTree: {
+    map: {
+      world: 3601, politics: 31, business: 34, technology: 32, science: 30, sports: 12, entertainment: 15, culture: 21, travel: 51,
+      food: 44, environment: 33, education: 10, history: 22, animals: 45, music: 20, lifestyle: 40,
+    } as Record<string, number>,
+    /** Slugs with no single node: health (3005 Medicine & health science, 3508 Public health or 4004 Health & wellness?) and places (51 Travel or 5101 City & country guides?). */
+    leftovers: ["health", "places"] as string[],
+    /** Node a news story with no mapped topic carries (36, the News domain). */
+    fallbackNode: 36,
+  },
+  newsSearch: {
+    /** Web-search model (Perplexity Sonar through OpenRouter, server key). */
+    model: "perplexity/sonar",
+    /** Searches one run makes at most (each is one research-priced call). */
+    maxSearchesPerRun: 12,
+    /** Searches per UTC day across runs (global counter `news_search`). */
+    dailySearchCap: 240,
+    /** Stories asked for per search. */
+    storiesPerSearch: 6,
+    /** Recency filter passed to the search (Perplexity `search_recency_filter`). */
+    recency: "day",
+    /** Search context size (OpenRouter `web_search_options.search_context_size`). */
+    searchContextSize: "medium",
+    /** Domains in one search's domain filter (followed outlets are batched; Perplexity allows up to 10, verify live). */
+    maxDomainsPerSearch: 3,
+    /** International searches every run. */
+    intlSearchesPerRun: 2,
+    /** Country searches per run, most requested countries first. */
+    maxCountrySearchesPerRun: 4,
+    /** Followed-outlet searches per run, most requested outlets first. */
+    maxOutletSearchesPerRun: 4,
+    /** Topic searches per run, most requested domains first. */
+    maxTopicSearchesPerRun: 2,
+    /** Days of request demand the planner reads. */
+    demandWindowDays: 3,
+    /** Facts a story needs (the sourced material its level versions are written from) and the most kept. */
+    minFactsPerStory: 3,
+    maxFactsPerStory: 12,
+    /** Source language of a story the search did not label. */
+    defaultSourceLanguage: "en",
+    /** Ask the search for result images (a card's lead, credited to the outlet; licensed stock otherwise). */
+    returnImages: true,
+    /** Longest outlet name kept, characters. */
+    maxOutletNameChars: 80,
+  },
+  levelVersions: {
+    /** Version of the level-version prompt and checks, stored with every version. */
+    promptVersion: 1,
+    /** Queued (original, language, level) rows one job run generates at most. */
+    maxPerRun: 40,
+    /** Fresh level versions the service generates per UTC day (global counter `level_version`; cached versions are free). */
+    dailyCap: 2_000,
+    /** Failed generations before a queued version is given up. */
+    maxAttempts: 3,
+    /** Missing versions one feed request may queue (stories in its news quota with no version yet). */
+    maxQueuePerRequest: 12,
+    /** Minutes between job runs (the pg_cron expression in migration 0014 matches). */
+    runEveryMinutes: 10,
+    /** Time budget of one job run, ms. */
+    runBudgetMs: 110_000,
+  },
+  entitlements: {
+    /** Tiers a request may name; a missing or unknown tier reads as `guest`. */
+    tiers: ["guest", "free", "paid"] as string[],
+    /** Tiers that get per-learner rewrites (owner decision, 8 December 2026: paid only). Everyone else gets the shared level version. */
+    personalRewriteTiers: ["paid"] as string[],
+  },
+  judgeLog: {
+    /** Share of rewrites the faithfulness judge checks: 1 = every rewrite (owner decision, 8 December 2026: "at first"). */
+    sampleRate: 1,
+    /** Pass rate over the window at which the owner may switch to sampled audits. */
+    switchPassRate: 0.9,
+    /** Sample rate proposed once the switch is made. */
+    sampledRate: 0.05,
+    /** Fewest verdicts in the window before the pass rate is trusted. */
+    minVerdictsForSwitch: 500,
+    /** Days of verdicts the pass rate reads (the `judge_pass_rate` view). */
+    passRateWindowDays: 14,
+    /** Characters of the source and of the candidate stored with each verdict (training data). */
+    maxStoredChars: 12_000,
+    /** Days verdicts are kept. */
+    retentionDays: 365,
+  },
+
+  // MARK: Lesson library (wave 2) — generated lessons, packs and comprehension checks, the shared
+  // library, fit scoring (reuse or regenerate) and outcome-driven variants. Edit only inside this block.
+  // Every number here is a first guess, tuned from measured outcomes in the FE-1 simulation and the beta
+  // (pass-3 notes, 8 December 2026: "Reuse or regenerate").
+  lessonLibrary: {
+    /** Version of the library wire shape (`v` in every request, response and item). */
+    contractVersion: 1,
+    /** Version of the generation and judge prompts, stored with every item. */
+    promptVersion: 1,
+    /** Largest request body, bytes. */
+    maxBodyBytes: 32_768,
+    /** Most word or phrase targets one need may carry (a pack's words, a lesson's unknown words). */
+    maxTargets: 12,
+    /** Longest target, characters. */
+    maxTargetChars: 40,
+    /** Most recurring-error concept ids and interest slugs a learner context may carry. */
+    maxErrors: 8,
+    maxInterests: 8,
+    /** Most library item ids the device may list as already seen. */
+    maxSeen: 400,
+    /** Longest concept id, theme slug or interest slug, characters. */
+    maxSlugChars: 60,
+    /** Characters of source text (a clip window's transcript, an article version) a comprehension check is written from. */
+    maxSourceChars: 6_000,
+    /** Bands in a coverage profile: the device sends P(known) per frequency band (FE-6), never a word list. */
+    coverageBands: 8,
+    /** Item shapes per type: questions, typed (recall) questions and pack entries, [min, max]. */
+    shapes: {
+      micro_lesson: { questions: [3, 4], typed: [1, 2], entries: [0, 0] },
+      lesson_set: { questions: [6, 12], typed: [2, 6], entries: [0, 0] },
+      word_pack: { questions: [3, 3], typed: [1, 1], entries: [4, 6] },
+      phrase_pack: { questions: [3, 3], typed: [1, 1], entries: [3, 5] },
+      scenario_pack: { questions: [1, 3], typed: [0, 1], entries: [4, 8] },
+      comprehension_check: { questions: [2, 3], typed: [0, 0], entries: [0, 0] },
+    } as Record<string, { questions: number[]; typed: number[]; entries: number[] }>,
+    /** Options of a multiple-choice question, [min, max]. */
+    mcOptions: [3, 4] as number[],
+    /** Longest prompt, statement, option, explanation and title, characters. */
+    maxPromptChars: 280,
+    maxOptionChars: 120,
+    maxExplanationChars: 400,
+    maxTitleChars: 80,
+    /** Longest typed answer, words (a typed recall item asks for a form, not a sentence). */
+    maxAnswerWords: 6,
+    /** Most accepted alternatives and close-enough forms per typed question. */
+    maxAlternatives: 6,
+    /** Comprehension checks: questions and options in the learner's own language below this level, in the target language from it. */
+    comprehensionTargetLanguageFrom: "B1",
+    /** An item with no native-language text fits a learner of any native language from this level. */
+    targetOnlyFitsFrom: "B2",
+    /** Fit scoring: weights of each term (normalised by their sum), per-term rules and per-type reuse thresholds. */
+    fit: {
+      weights: { target: 0.35, level: 0.15, native: 0.1, comprehensibility: 0.15, theme: 0.1, notSeen: 0.05, quality: 0.1 } as Record<string, number>,
+      /** Level term for an item one band away (two or more bands away is never reused). */
+      adjacentLevel: 0.4,
+      /** Theme term for a neutral (unthemed) item when the need has a theme, or a themed item when it has none. */
+      neutralTheme: 0.5,
+      /** Comprehensibility term when the item or the learner has no coverage data. */
+      unknownComprehensibility: 0.5,
+      /** Target term an item earns for its concept (or scenario theme) alone; the rest scales with the share of the need's words it uses. */
+      conceptMatchFloor: 0.5,
+      /** Expected known-token coverage at or below which an item scores 0, and at or above which it scores 1 (pass 3: about 95% is comfort). */
+      coverageFloor: 0.8,
+      coverageComfort: 0.95,
+      /** Score at or above which a library item is reused instead of generating a new one, per type. */
+      thresholds: {
+        micro_lesson: 0.7, lesson_set: 0.7, word_pack: 0.8, phrase_pack: 0.8, scenario_pack: 0.65, comprehension_check: 0.6,
+      } as Record<string, number>,
+      /** Smallest target match a candidate needs at all, per type (concept lessons match their concept exactly). */
+      minTargetMatch: {
+        micro_lesson: 1, lesson_set: 1, word_pack: 0.5, phrase_pack: 0.5, scenario_pack: 0.5, comprehension_check: 1,
+      } as Record<string, number>,
+      /** Candidates one lookup reads from the library at most. */
+      candidateLimit: 60,
+    },
+    /** Quality of a variant: judge score as the prior, then completion, accuracy and retention from outcomes. */
+    quality: {
+      /** Pseudo-outcomes the judge's prior is worth (smoothing, as CONFIG.stats.k). */
+      priorWeight: 5,
+      completionWeight: 0.4,
+      accuracyWeight: 0.4,
+      retentionWeight: 0.2,
+      /** A close-enough typed answer counts this much of a correct one toward accuracy. */
+      closeEnoughCredit: 0.75,
+      /** Quality lost per unit of "this looks wrong" reports per outcome. */
+      reportPenalty: 2,
+    },
+    /** Promotion and retirement of variants from outcomes. */
+    variants: {
+      /** Outcomes before a variant can be promoted or retired on quality. */
+      minOutcomes: 30,
+      /** Quality at or above which a variant is promoted (preferred among equals). */
+      promoteAt: 0.8,
+      /** Quality below which a variant is retired (never served again). */
+      retireBelow: 0.45,
+      /** Reports that retire a variant at once, whatever its quality. */
+      retireReports: 3,
+      /** Quality bonus a promoted variant gets in fit scoring. */
+      promotedBonus: 0.05,
+    },
+    /** The judge: correct, natural target language and one defensible answer per question. */
+    judge: {
+      /** Smallest judge score (0–1) an item passes with. */
+      minScore: 0.8,
+      /** Issue codes that fail an item whatever its score. */
+      blockingIssues: ["incorrect", "unnatural", "ambiguous", "wrong_key", "unsupported", "not_gradable"] as string[],
+      /** Characters of an item and its source stored with a rejection (training data for the generator and a smaller judge). */
+      maxStoredChars: 12_000,
+    },
+    /** Generation limits. */
+    generation: {
+      /** Generation attempts per need before the request is answered `generation_failed`. */
+      maxAttempts: 2,
+      /** Fresh items the service generates per UTC day (global counter `lesson_generate`); reuse is free. */
+      dailyCap: 3_000,
+      /** Fresh personal items one paid learner may cause per UTC day (counter `lesson_user:<id>`). */
+      userDailyCap: 40,
+      /** Tiers whose needs may be personal (targets, recurring errors, interests); everyone else gets shared items. */
+      personalTiers: ["paid"] as string[],
+    },
+    /** The starter-set batch job: a small set per concept per language, so day one is not empty. */
+    starter: {
+      /** Items per (concept, type, native language) the job keeps in the library. */
+      perConcept: 1,
+      /** Types the job generates per concept. */
+      types: ["micro_lesson"] as string[],
+      /** Native languages the job writes explanations in (the launch six). */
+      natives: ["en", "es", "zh", "hi", "pt", "fr"] as string[],
+      /** Items one run generates at most. */
+      maxPerRun: 30,
+      /** Time budget of one run, ms. */
+      runBudgetMs: 110_000,
+    },
+    /** Comprehension checks from a clip window's transcript. */
+    comprehension: {
+      /** Longest clip window a check is written for, seconds. */
+      maxWindowSeconds: 600,
+      /** Fewest words of source text a check needs. */
+      minSourceWords: 25,
+      /** Transcript fetches (Supadata) per UTC day for checks (global counter `lesson_transcript`). */
+      transcriptDailyCap: 500,
+    },
+  },
+
+  // MARK: Speaking engine (wave 2) — live-call routing, the own pipeline's record-then-recap path for the
+  // languages ElevenLabs Agents does not accept, and the two speaking modes. Edit only inside this block.
+  speak: {
+    /** Version of the speaking contracts (fixtures under tests/fixtures/speak/, Models/SpeakSession.swift). */
+    contractVersion: 1,
+    /** Live-call routing (pass 3, 8 December 2026), served to the phone by speak-route so it changes without a release. */
+    routing: {
+      /** Bumped on any change; the phone keeps the last table it saw. */
+      version: 1,
+      /** ElevenLabs Agents' accepted conversation languages, checked 8 December 2026 by creating test agents. Lingala (ln),
+       *  Haitian Creole (ht) and Igbo (ig) were rejected. "Accepted" is not quality: Yoruba, Wolof, Somali and Zulu
+       *  recognition must be measured before relying on it (docs/african-languages.md). */
+      agentLanguages: ["fr", "es", "pt", "it", "de", "nl", "pl", "cs", "vi", "tr", "id", "sv", "no", "da", "fi", "ro", "tl", "hu",
+        "ca", "ha", "sw", "yo", "zu", "so", "wo"] as string[],
+      /** The streaming recogniser's code-switching set (Deepgram Nova-3 `multi`, docs/speaking-engine-design.md §1.3): the
+       *  journal shows live bridges when the target AND the learner's language are both in it. */
+      codeSwitchStreamingLanguages: ["en", "es", "fr", "de", "hi", "ru", "pt", "ja", "it", "nl"] as string[],
+      /** Languages the speech worker serves live (a warm GPU). Empty: hosting is deferred until these languages have learners. */
+      workerLiveLanguages: [] as string[],
+      /** Languages the speech worker serves in batch (speech-worker/config/worker.toml [asr.languages]): record, then recap. */
+      workerBatchLanguages: ["ln", "ht", "ig", "sw"] as string[],
+    },
+    /** speak-recap: the phone's recording → the speech worker's batch captioning → words in the session contract. */
+    recap: {
+      /** Per signed-in user: submissions in each window (polls are not counted). */
+      limits: [{ windowSeconds: 60, max: 4 }, { windowSeconds: 86_400, max: 10 }] as { windowSeconds: number; max: number }[],
+      /** Largest recording accepted, bytes (10 minutes of AAC at 24 kbps is about 1.8 MB; headroom for other encoders). */
+      maxAudioBytes: 12_000_000,
+      /** Longest session, seconds (the journal's hard cap). */
+      maxSessionSeconds: 600,
+      /** How long a poll ticket stays valid, seconds. */
+      ticketTtlSeconds: 3_600,
+      /** When the phone should poll again, seconds. */
+      pollAfterSeconds: 3,
+      /** Upstream timeout per worker call, ms. */
+      timeoutMs: 20_000,
+      /** Environment variables holding the worker's base URL and its bearer token (never in the app). */
+      workerUrlEnv: "OKIRI_SPEECH_URL",
+      workerTokenEnv: "OKIRI_SPEECH_TOKEN",
+      /** Licence recorded on a learner's clip the worker keeps (only with the learner's training consent). */
+      learnerClipLicence: "okiri-learner-consent-v1",
+    },
+    /** The two speaking modes (pass 3, "two different speaking modes"), mirrored by SpeakCallModeRules on the phone. */
+    modes: {
+      coach: {
+        persona: "kiri", targetLanguageOnly: false, usesLanguageRamp: true, liveNudges: "wayOffOnly",
+        helpsWhenAsked: true, onOwnLanguage: "helpInTarget", correctionsDuringCall: false,
+        judgedOnGoal: false, unlocksByLevel: false, analysisAfter: true,
+        guardrails: ["refuseHarmful", "crisisSupport", "noSexualContent", "noRomanticRoleplay", "ageAppropriate"] as string[],
+      },
+      inCharacter: {
+        persona: "scenarioCharacter", targetLanguageOnly: true, usesLanguageRamp: false, liveNudges: "never",
+        helpsWhenAsked: false, onOwnLanguage: "reactAsRealPerson", correctionsDuringCall: false,
+        judgedOnGoal: true, unlocksByLevel: true, analysisAfter: true,
+        guardrails: ["refuseHarmful", "crisisSupport", "noSexualContent", "noRomanticRoleplay", "ageAppropriate"] as string[],
+      },
     },
   },
 } as const;

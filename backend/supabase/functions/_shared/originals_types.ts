@@ -6,7 +6,7 @@ import type { CefrBand } from "./config.ts";
 export type OriginalKind = "news" | "discover" | "story";
 
 /** Where an image came from; decides what credit text is mandatory. */
-export type ImageOrigin = "article" | "feed" | "stock" | "wikimedia" | "source_page";
+export type ImageOrigin = "article" | "feed" | "stock" | "wikimedia" | "source_page" | "search_result";
 
 export interface OriginalImage {
   /** Absolute https URL of the image file (hotlinked; stock providers require hotlinking). */
@@ -40,8 +40,11 @@ export interface OriginalSource {
 
 /** Where an original came from. Shown to the learner as "Okiri summary · source: X" and never as the outlet's own words. */
 export interface Provenance {
-  /** news: the outlet's article; discover: web research; story: Okiri's own fiction. */
-  origin: "outlet_article" | "web_research" | "okiri_story";
+  /**
+   * news: a story found by web search (FE-7; `outlet_article` was the retired RSS path);
+   * discover: web research; story: Okiri's own fiction.
+   */
+  origin: "web_search" | "outlet_article" | "web_research" | "okiri_story";
   outletId: string | null;
   outletName: string | null;
   /** Link to the original article (news) — null for Okiri's own stories. */
@@ -61,17 +64,18 @@ export interface OriginalRow {
   headline: string;
   /** Feed excerpt or Okiri's blurb; never the full article. */
   excerpt: string | null;
-  /** Article text, research piece or story. Empty when the outlet does not allow extraction. */
+  /** Sourced notes (news, from web search), research piece or story. */
   body: string;
   /** True when `body` is the full article / piece rather than only an excerpt. */
   fullText: boolean;
   images: OriginalImage[];
   topics: string[];
+  /** FE-4 topic-tree nodes (CONFIG.newsTopicTree maps the slugs in `topics`). */
+  topicIds: number[];
   /** ISO 3166-1 alpha-2 codes the item concerns (news); empty for evergreen. */
   countries: string[];
   /** Story genre or piece genre (discover/story). */
   genre: string | null;
-  /** Approximate level of the source text, when known (stories are written plain). */
   provenance: Provenance;
   /** Normalised URL for dedupe (news). */
   canonicalUrl: string | null;
@@ -90,6 +94,7 @@ export interface OriginalSummary {
   excerpt: string | null;
   lead: OriginalImage | null;
   topics: string[];
+  topicIds: number[];
   countries: string[];
   genre: string | null;
   outletId: string | null;
@@ -99,29 +104,22 @@ export interface OriginalSummary {
   hasFullText: boolean;
 }
 
-export interface Outlet {
+/**
+ * An outlet as search results cite it (FE-7: no curated catalogue). Its id is the outlet's domain
+ * ("cnn.com"); following it narrows news searches to that domain.
+ */
+export interface NewsSource {
   id: string;
   name: string;
-  homeUrl: string;
-  feedUrls: string[];
-  language: string;
-  scope: "international" | "country" | "topical";
-  countries: string[];
-  topics: string[];
-  /** Owner's reading of the outlet's terms: may the server fetch and store article text? */
-  extractionAllowed: boolean;
-  /** Owner's reading of the outlet's terms: may the feed's and article's own images be hotlinked on cards? When false, stock images are used. */
-  imagesAllowed: boolean;
-  enabled: boolean;
-  /** Feed polling state. */
-  lastPolledAt: string | null;
-  consecutiveFailures: number;
+  stories: number;
+  lastSeen: string;
 }
 
 /** The tailoring parameters the rewrite takes. No identifiers, no free text about the person. */
 export interface Tailoring {
   targetLanguage: string;
-  nativeLanguage: string;
+  /** The learner's own language; null for a shared level version (written for every learner at the level). */
+  nativeLanguage: string | null;
   level: CefrBand;
   /** Concept ids the learner is weak on (opaque ids, e.g. "passe_compose"). */
   weakConceptIds: string[];
@@ -134,8 +132,11 @@ export interface Tailoring {
 /** One rewrite as returned to the learner (made at delivery; not stored as shared content). */
 export interface Rewrite {
   originalId: string;
+  /** "level": the shared version every guest and free learner at this level gets; "personal": a paid learner's own. */
+  version: "level" | "personal";
   targetLanguage: string;
-  nativeLanguage: string;
+  /** Null for a level version. */
+  nativeLanguage: string | null;
   level: CefrBand;
   headline: string;
   /** Paragraphs in the target language. */

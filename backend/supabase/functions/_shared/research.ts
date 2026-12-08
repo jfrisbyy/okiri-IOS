@@ -2,7 +2,7 @@
 // Live: Perplexity search models through OpenRouter. Stub: deterministic.
 
 import { CONFIG } from "./config.ts";
-import type { LlmClient } from "./llm.ts";
+import type { LlmClient, SearchImageRef } from "./llm.ts";
 import { extractJson } from "./llm.ts";
 import { researchPrompt } from "./prompts.ts";
 import { isHttpsUrl, hostOf } from "./originals_types.ts";
@@ -19,6 +19,9 @@ export interface ResearchImageHint {
   pageUrl: string | null;
   credit: string | null;
   license: string | null;
+  /** True for an image the search API itself returned with its results (FE-7); false for one the model listed. */
+  fromSearch?: boolean;
+  width?: number | null;
 }
 
 export interface ResearchResult {
@@ -42,18 +45,19 @@ export class SearchModelResearch implements WebResearch {
 
   async research(req: { topic: string; genre: string; language: string }): Promise<ResearchResult> {
     const p = researchPrompt(req);
-    let res = await this.llm.complete({ task: "research", system: p.system, user: p.user, json: true });
-    let parsed = parseResearch(req.topic, res.text, res.citations, res.model);
+    const search = { images: true, contextSize: "medium" };
+    let res = await this.llm.complete({ task: "research", system: p.system, user: p.user, json: true, search });
+    let parsed = parseResearch(req.topic, res.text, res.citations, res.model, res.images ?? []);
     // Too few sources: one retry on the heavier search model.
     if (parsed.sources.length < CONFIG.discover.minSources) {
-      res = await this.llm.complete({ task: "research", system: p.system, user: p.user, json: true, model: CONFIG.llm.researchDeepModel });
-      parsed = parseResearch(req.topic, res.text, res.citations, res.model);
+      res = await this.llm.complete({ task: "research", system: p.system, user: p.user, json: true, model: CONFIG.llm.researchDeepModel, search });
+      parsed = parseResearch(req.topic, res.text, res.citations, res.model, res.images ?? []);
     }
     return parsed;
   }
 }
 
-export function parseResearch(topic: string, text: string, citations: string[], model: string): ResearchResult {
+export function parseResearch(topic: string, text: string, citations: string[], model: string, apiImages: SearchImageRef[] = []): ResearchResult {
   const obj = extractJson(text);
   const facts = Array.isArray(obj?.facts) ? (obj!.facts as unknown[]).filter((f): f is string => typeof f === "string" && f.trim().length > 0).slice(0, 20) : [];
   if (facts.length === 0 && typeof obj?.summary === "string") facts.push(obj.summary);
@@ -67,6 +71,12 @@ export function parseResearch(topic: string, text: string, citations: string[], 
   }
   const sources: ResearchSource[] = [...urls].slice(0, CONFIG.discover.maxSources).map(([url, title]) => ({ url, title, host: hostOf(url) }));
   const images: ResearchImageHint[] = [];
+  // The search's own result images first (trusted: the API returned them with the pages it read).
+  for (const i of apiImages) {
+    if (isHttpsUrl(i.imageUrl)) {
+      images.push({ url: i.imageUrl, pageUrl: isHttpsUrl(i.originUrl) ? i.originUrl : null, credit: null, license: null, fromSearch: true, width: i.width });
+    }
+  }
   if (Array.isArray(obj?.images)) {
     for (const i of obj!.images as unknown[]) {
       const o = i as Record<string, unknown>;

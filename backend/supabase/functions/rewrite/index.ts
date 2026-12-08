@@ -1,41 +1,64 @@
-// rewrite — the per-learner version of a shared original, made at delivery.
+// rewrite — a learner's version of a shared original (FE-7: level versions for
+// everyone, personal rewrites for paid learners only).
 //
 // POST /functions/v1/rewrite
 //   { "originalId": "<uuid>",
 //     "tailoring": { "targetLanguage": "fr", "nativeLanguage": "hi", "level": "B1",
 //                    "weakConceptIds": ["passe_compose"], "targetWords": ["marché"],
-//                    "styleHints": ["idioms"] } }
-//   headers: Authorization: Bearer <user session>   (signed in: 30 a day by default)
-//            or x-install-id: <uuid>                (anonymous first session: 8 a day)
-// Answer 200: { rewrite: Rewrite, cached: boolean }
-//   rewrite = { originalId, targetLanguage, nativeLanguage, level, headline, paragraphs[],
-//               images[] (lead + inline, each with credit and creditUrl),
+//                    "styleHints": ["idioms"] },
+//     "entitlement": "guest" | "free" | "paid" }          (optional; absent = guest)
+//   headers: Authorization: Bearer <user session>       (optional: guests need none)
+// Answer 200: { rewrite: Rewrite, cached: boolean, version: "level" | "personal" }
+//   - Guests and free learners get the SHARED LEVEL VERSION: one per original per
+//     (target language, level), written once and shared by everyone at that level.
+//     Their tailoring beyond language and level is ignored. No per-install allowance.
+//   - A paid learner (verified on the server: `entitlement_tier`, written by the
+//     purchase flow, never by the app) gets a PERSONAL rewrite from the tailoring,
+//     within the per-learner daily cap. A "paid" claim the server cannot confirm is
+//     served the level version.
+//   rewrite = { originalId, version, targetLanguage, nativeLanguage (null for a level version), level,
+//               headline, paragraphs[], images[] (lead + inline, each with credit and creditUrl),
 //               credit { kind: okiri_summary | okiri_piece | okiri_story, outletName, url, sources[], shareAlikeNotice },
 //               notes[] ({ code: "simplified_for_level" } at A1–B1; the app localises it),
 //               targetWordsUsed[], generatedAt }
 //   The app builds "Okiri summary · source: <outletName>" and the link from `credit`;
-//   the generated text never contains them.
+//   the generated text never contains them, nor the outlet's name.
 // Errors: 400 bad request · 404 unknown original · 410 expired · 429 { error: "user_cap"|"global_cap" } ·
 //         503 budget · 502 { error: "too_close_to_source"|"unsupported"|"generation_failed" } (try again later).
 //
-// Never word for word: an overlap check against the source runs at every level,
-// strictest at C1/C2. The result is not stored as shared content; only a
-// short-lived user-free cache (original + tailoring hash) is kept.
+// Every version passes the overlap checks and the faithfulness judge; each verdict is
+// recorded in `judge_verdicts` (training data; the switch to sampled audits).
 //
 // Secrets: OPENROUTER_API_KEY.
 
 import { adminClient, callerUserId, json, preflight } from "../_shared/runtime.ts";
 import { CONFIG } from "../_shared/config.ts";
-import { rewriteOriginal } from "../_shared/rewrite_service.ts";
+import { levelVersion, rewriteOriginal } from "../_shared/rewrite_service.ts";
+import type { RewriteOutcome } from "../_shared/rewrite_service.ts";
 import { validateTailoring } from "../_shared/tailoring.ts";
-import { SupabaseOriginals, SupabaseRewriteCache } from "../_shared/originals_store.ts";
-import { meteredLlm } from "../_shared/originals_runtime.ts";
+import { SupabaseEntitlements, SupabaseJudgeLog, SupabaseLevelVersions, SupabaseOriginals, SupabaseRewriteCache } from "../_shared/originals_store.ts";
+import { lexProfiler, meteredLlm } from "../_shared/originals_runtime.ts";
+import { effectiveTier, personalRewriteAllowed } from "../_shared/entitlements.ts";
+import { ENTITLEMENT_TIERS } from "../_shared/feed_v2_contract.ts";
+import type { EntitlementTier } from "../_shared/feed_v2_contract.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function secondsToUtcMidnight(now: Date): number {
   const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
   return Math.max(60, Math.ceil((next - now.getTime()) / 1000));
+}
+
+function answer(outcome: RewriteOutcome, now: () => Date): Response {
+  if (outcome.ok) return json({ rewrite: outcome.rewrite, cached: outcome.cached, version: outcome.rewrite.version });
+  switch (outcome.error) {
+    case "not_found": return json({ error: "not_found" }, 404);
+    case "expired": return json({ error: "expired" }, 410);
+    case "user_cap":
+    case "global_cap": return json({ error: outcome.error }, 429, { "retry-after": String(secondsToUtcMidnight(now())) });
+    case "budget": return json({ error: "budget" }, 503, { "retry-after": "3600" });
+    default: return json({ error: outcome.error }, 502, { "retry-after": "60" });
+  }
 }
 
 Deno.serve(async (req) => {
@@ -59,23 +82,19 @@ Deno.serve(async (req) => {
 
   const db = adminClient();
   const userId = await callerUserId(req, db);
-  const installId = req.headers.get("x-install-id")?.trim() ?? "";
-  if (!userId && !UUID.test(installId)) return json({ error: "sign in, or send x-install-id" }, 401);
-  const subject = userId ? `u:${userId}` : `i:${installId.toLowerCase()}`;
-
   const now = () => new Date();
   const { llm, caps } = meteredLlm(db, now);
-  const outcome = await rewriteOriginal(
-    { store: new SupabaseOriginals(db), cache: new SupabaseRewriteCache(db), caps, llm, now },
-    { originalId: body.originalId.toLowerCase(), tailoring: tailoring.tailoring, subject, anonymous: !userId },
-  );
-  if (outcome.ok) return json({ rewrite: outcome.rewrite, cached: outcome.cached });
-  switch (outcome.error) {
-    case "not_found": return json({ error: "not_found" }, 404);
-    case "expired": return json({ error: "expired" }, 410);
-    case "user_cap":
-    case "global_cap": return json({ error: outcome.error }, 429, { "retry-after": String(secondsToUtcMidnight(now())) });
-    case "budget": return json({ error: "budget" }, 503, { "retry-after": "3600" });
-    default: return json({ error: outcome.error }, 502, { "retry-after": "60" });
+  const store = new SupabaseOriginals(db);
+  const deps = { store, cache: new SupabaseRewriteCache(db), caps, llm, now, judgeLog: new SupabaseJudgeLog(db) };
+  const originalId = body.originalId.toLowerCase();
+  const t = tailoring.tailoring;
+
+  const claimed = (ENTITLEMENT_TIERS as readonly unknown[]).includes(body.entitlement) ? body.entitlement as EntitlementTier : null;
+  const tier = effectiveTier(claimed, await new SupabaseEntitlements(db).tierOf(userId));
+  if (userId !== null && personalRewriteAllowed(tier)) {
+    return answer(await rewriteOriginal(deps, { originalId, tailoring: t, subject: `u:${userId}` }), now);
   }
+  // Guests and free learners (and an unconfirmed "paid" claim): the shared level version.
+  const levels = { ...deps, levels: new SupabaseLevelVersions(db), lexProfile: lexProfiler(db) };
+  return answer(await levelVersion(levels, { originalId, language: t.targetLanguage, level: t.level }), now);
 });

@@ -1,6 +1,6 @@
 // Shared fixtures for the originals tests.
 
-import type { OriginalRow, Outlet, Tailoring } from "../_shared/originals_types.ts";
+import type { OriginalRow, Tailoring } from "../_shared/originals_types.ts";
 
 export const SOURCE_PARAGRAPHS = [
   "The city council of Port Alder voted on Tuesday to rebuild the old harbour market, ending a decade of argument about its future.",
@@ -17,14 +17,6 @@ export const TAILORING: Tailoring = {
   targetLanguage: "fr", nativeLanguage: "hi", level: "B1", weakConceptIds: ["passe_compose"], targetWords: ["marché", "conseil"], styleHints: ["idioms"],
 };
 
-export function outlet(over: Partial<Outlet> = {}): Outlet {
-  return {
-    id: "harbour-times", name: "Harbour Times", homeUrl: "https://harbourtimes.example.test", feedUrls: ["https://harbourtimes.example.test/rss.xml"],
-    language: "en", scope: "international", countries: [], topics: [], extractionAllowed: true, imagesAllowed: true, enabled: true,
-    lastPolledAt: null, consecutiveFailures: 0, ...over,
-  };
-}
-
 export function original(over: Partial<OriginalRow> = {}): Omit<OriginalRow, "id"> {
   return {
     kind: "news", language: "en", headline: "Port Alder votes to rebuild its harbour market", excerpt: "The council ended a decade of argument.",
@@ -33,9 +25,9 @@ export function original(over: Partial<OriginalRow> = {}): Omit<OriginalRow, "id
       { url: "https://img.harbourtimes.example.test/lead.jpg", lead: true, afterParagraph: null, credit: "Image: Harbour Times", creditUrl: "https://harbourtimes.example.test/a1", alt: "The old market", width: 1600, height: 900, origin: "article", license: "outlet" },
       { url: "https://img.harbourtimes.example.test/arches.jpg", lead: false, afterParagraph: 2, credit: "Arches in 2019", creditUrl: "https://harbourtimes.example.test/a1", alt: null, width: 1200, height: 800, origin: "article", license: "outlet" },
     ],
-    topics: ["politics"], countries: ["IT"], genre: null,
+    topics: ["politics"], topicIds: [31], countries: ["IT"], genre: null,
     provenance: {
-      origin: "outlet_article", outletId: "harbour-times", outletName: "Harbour Times", url: "https://harbourtimes.example.test/a1",
+      origin: "web_search", outletId: "harbourtimes.example.test", outletName: "Harbour Times", url: "https://harbourtimes.example.test/a1",
       sources: [{ url: "https://harbourtimes.example.test/a1", title: "Port Alder votes", host: "harbourtimes.example.test", shareAlike: false }], model: null, params: {},
     },
     canonicalUrl: "https://harbourtimes.example.test/a1", publishedAt: "2026-12-07T08:00:00.000Z", fetchedAt: "2026-12-07T09:00:00.000Z",

@@ -14,7 +14,7 @@
 //     never empty);
 //   • never repeats a creator within `Tuning.feedCreatorSpacing` content cards
 //     and never runs more than `Tuning.feedMaxKindRun` of one kind, relaxing
-//     only when every remaining candidate would break the rule;
+//     the kind run only when every remaining candidate would break it;
 //   • inserts a quick check every `Tuning.feedQuickCheckEvery` content cards
 //     (when the learner has eligible words) and a speaking prompt every
 //     `Tuning.feedSpeakPromptEvery`;
@@ -26,6 +26,17 @@
 //     `Tuning.feedMaxInsertShare` of the content shown: For you stays mostly
 //     media at every level, beginners included.
 //  Each card gets a one-line English "why" from the reason that won its score.
+//
+//  FE-12: given a `FeedSlotPlan`, the per-kind cadences give way to the session
+//  mix and the learning-slot planner (`FeedFlow`, `LearningSlotPlanner`): a
+//  learning slot opens whenever learning cards fall behind the mix's share of
+//  every card, the planner picks the card, and each content slot asks for a
+//  comprehension zone (comfort, or stretch at its share; comfort while the flow
+//  controller eases off), the zone relaxing before any other rule. Creator
+//  spacing is never relaxed to re-serve seen cards; only the very first card of
+//  an otherwise empty feed, or a feed's first page whose fresh cards all come
+//  from one creator, may break it. Without a plan the pass-2 cadences still
+//  apply.
 //
 
 import Foundation
@@ -137,6 +148,13 @@ nonisolated struct FeedCadence: Hashable, Sendable {
     var todayPlaced: Bool = false
     /// Content cards since the last Talk or Text scene (pass 3).
     var sinceScene: Int = 0
+    /// FE-12: learning cards composed so far (quick checks, speaking prompts, micro
+    /// lessons, scenes); the learning share counts them against every card.
+    var learningCards: Int = 0
+    /// FE-12: content cards composed in the stretch zone (the stretch share counts them).
+    var stretchCards: Int = 0
+    /// FE-12: the learning-slot planner's view of the session.
+    var planner = LearningPlannerSession()
 }
 
 nonisolated struct FeedScore: Hashable, Sendable {
@@ -228,6 +246,8 @@ nonisolated struct FeedRanker {
     private struct Ranked {
         let item: FeedItem
         let score: FeedScore
+        /// FE-12: the item's comprehension zone (nil = unknown, or no plan).
+        var zone: FeedSlotZone? = nil
     }
 
     /// Compose one page of at most `maxContent` content cards plus inserts.
@@ -244,7 +264,8 @@ nonisolated struct FeedRanker {
                           today: FeedItem? = nil,
                           microLessons: [FeedItem] = [],
                           progress: [FeedItem] = [],
-                          scenes: [FeedItem] = []) -> FeedComposition {
+                          scenes: [FeedItem] = [],
+                          plan: FeedSlotPlan? = nil) -> FeedComposition {
         let taste = context.taste
         var unique = Set<String>()
         let pool = candidates
@@ -254,7 +275,7 @@ nonisolated struct FeedRanker {
         var unseen: [Ranked] = []
         var seen: [Ranked] = []
         for item in pool {
-            let ranked = Ranked(item: item, score: score(item, context: context))
+            let ranked = Ranked(item: item, score: score(item, context: context), zone: plan?.zones.zone(for: item))
             if taste.hasSeen(item.id) { seen.append(ranked) } else { unseen.append(ranked) }
         }
         unseen.sort { $0.score.total != $1.score.total ? $0.score.total > $1.score.total : $0.item.id < $1.item.id }
@@ -286,6 +307,53 @@ nonisolated struct FeedRanker {
             Double(state.insertCards + 1) <= Tuning.feedMaxInsertShare * Double(state.contentCards)
         }
 
+        // FE-12: the flow controller's ease-off and cruising carry into the page's first slots.
+        var easeLeft = plan?.easeCards ?? 0
+        var cruiseLeft = (plan?.cruising ?? false) ? 1 : 0
+        var slotBias: FeedFlowBias {
+            easeLeft > 0 ? .ease : (cruiseLeft > 0 ? .stretch : .neutral)
+        }
+        func wantedZone() -> FeedSlotZone? {
+            guard let plan else { return nil }
+            return FeedFlow.contentZone(stretchCards: state.stretchCards, contentCards: state.contentCards,
+                                        mix: plan.mix, bias: slotBias)
+        }
+
+        /// FE-12: the learning slot is filled by the planner (build plan §2.7) from
+        /// every learning card on offer; unseen cards first. Returns whether a card
+        /// was placed.
+        func placeLearningCard(_ plan: FeedSlotPlan) -> Bool {
+            var session = state.planner
+            session.bias = slotBias
+            var offered: [(pool: Int, index: Int, candidate: LearningCardCandidate)] = []
+            for (p, list) in [quickPool, speakPool, microPool, scenePool].enumerated() {
+                for (i, item) in list.enumerated() {
+                    if let candidate = LearningCardCandidate.from(item) { offered.append((p, i, candidate)) }
+                }
+            }
+            let fresh = offered.filter { !taste.hasSeen($0.candidate.id) }
+            let tiers = fresh.isEmpty ? [offered] : [fresh, offered]
+            for tier in tiers {
+                guard let pick = LearningSlotPlanner.pick(tier.map(\.candidate), targets: plan.targets,
+                                                          session: session, profile: plan.profile) else { continue }
+                let chosen = tier[pick]
+                let item: FeedItem
+                switch chosen.pool {
+                case 0: item = quickPool.remove(at: chosen.index); state.sinceQuickCheck = 0
+                case 1: item = speakPool.remove(at: chosen.index); state.sinceSpeakPrompt = 0
+                case 2: item = microPool.remove(at: chosen.index); state.sinceMicroLesson = 0
+                default: item = scenePool.remove(at: chosen.index); state.sinceScene = 0
+                }
+                out.append(item)
+                session.shown(chosen.candidate)
+                state.planner = session
+                state.insertCards += 1
+                state.learningCards += 1
+                return true
+            }
+            return false
+        }
+
         func append(_ ranked: Ranked) {
             var item = ranked.item
             item.why = ranked.score.reason.line(language: context.language, kind: item.kind)
@@ -302,7 +370,30 @@ nonisolated struct FeedRanker {
             state.sinceProgress += 1
             state.sinceScene += 1
             state.contentCards += 1
+            if plan != nil {
+                if ranked.zone == .stretch {
+                    state.stretchCards += 1
+                    cruiseLeft = 0
+                }
+                easeLeft = max(0, easeLeft - 1)
+            }
             guard insertAllowed() else { return }
+            if let plan {
+                // FE-12: one learning slot opens whenever the learning cards fall behind
+                // the session mix's share of every card so far; progress cards keep their
+                // own cadence in the slots the planner leaves.
+                let counted = state.contentCards + state.insertCards
+                if FeedFlow.learningSlotDue(learningCards: state.learningCards, counted: counted, share: plan.mix.learning),
+                   placeLearningCard(plan) {
+                    return
+                }
+                if Tuning.feedProgressEvery > 0, state.sinceProgress >= Tuning.feedProgressEvery, !progressPool.isEmpty {
+                    out.append(progressPool.removeFirst())
+                    state.sinceProgress = 0
+                    state.insertCards += 1
+                }
+                return
+            }
             // Of the inserts that are due (and have a card), the most overdue
             // relative to its own cadence goes first, so none starves while the
             // share cap holds the others back; ties go to quick check, speaking
@@ -352,13 +443,28 @@ nonisolated struct FeedRanker {
                 return
             }
             state.insertCards += 1
+            if FeedFlow.isLearning(out[out.count - 1]) { state.learningCards += 1 }
         }
 
-        while contentCount < limit, let index = Self.nextIndex(in: unseen, state: state) {
+        // Creator spacing is not relaxed to fill a page (build plan §2.5). FE-1's defect:
+        // once the unseen pool ran dry, the last resort re-served seen items from a few
+        // creators back to back. Now a seen item never breaks the spacing (only the
+        // very first card of an otherwise empty feed may), and fresh items break it only
+        // on a feed's first page whose fresh cards all come from one creator (a
+        // one-outlet fallback). Any other page ends early instead; the next fetch
+        // brings other creators.
+        func emptyFeed() -> Bool { contentCount == 0 && state.contentCards == 0 }
+        let firstPage = state.contentCards == 0
+        let unseenCreators = Set(unseen.map { $0.item.source.creatorKey }).count
+        let unseenCannotSpace = firstPage && unseenCreators <= 1
+        while contentCount < limit,
+              let index = Self.nextIndex(in: unseen, state: state, wanted: wantedZone(),
+                                         lastResort: emptyFeed() || unseenCannotSpace) {
             append(unseen.remove(at: index))
         }
         let floor = min(limit, Tuning.feedMinimumContentCards)
-        while contentCount < floor, let index = Self.nextIndex(in: seen, state: state) {
+        while contentCount < floor,
+              let index = Self.nextIndex(in: seen, state: state, wanted: wantedZone(), lastResort: emptyFeed()) {
             append(seen.remove(at: index))
         }
         return FeedComposition(items: out, cadence: state)
@@ -389,17 +495,30 @@ nonisolated struct FeedRanker {
     }
 
     /// The best-ranked candidate that keeps creator spacing and the kind-run
-    /// limit; failing that, one that keeps creator spacing; failing that, the
-    /// best-ranked one (only when every candidate would break the rules).
-    private static func nextIndex(in ranked: [Ranked], state: FeedCadence) -> Int? {
+    /// limit; failing that, one that keeps creator spacing. With a wanted zone
+    /// (FE-12), the zone relaxes first: the exact zone, then the neighbouring one,
+    /// then any, all before the kind run relaxes. Creator spacing never relaxes:
+    /// nil when every candidate would break it, unless `lastResort` (see `compose`),
+    /// when the best-ranked one is taken.
+    private static func nextIndex(in ranked: [Ranked], state: FeedCadence, wanted: FeedSlotZone? = nil,
+                                  lastResort: Bool = false) -> Int? {
         guard !ranked.isEmpty else { return nil }
         let recentCreators = Set(state.recentCreators.suffix(max(0, Tuning.feedCreatorSpacing - 1)))
         let runKind = trailingRunKind(state.recentKinds)
         func spaced(_ r: Ranked) -> Bool { !recentCreators.contains(r.item.source.creatorKey) }
         func varied(_ r: Ranked) -> Bool { runKind == nil || r.item.kind != runKind }
-        if let i = ranked.firstIndex(where: { spaced($0) && varied($0) }) { return i }
-        if let i = ranked.firstIndex(where: { spaced($0) }) { return i }
-        return 0
+        let zoneSteps: [Int] = wanted == nil ? [2] : [0, 1, 2]
+        func zoned(_ r: Ranked, _ step: Int) -> Bool {
+            guard let wanted else { return true }
+            return FeedFlow.zoneRank(r.zone, wanted: wanted) <= step
+        }
+        for step in zoneSteps {
+            if let i = ranked.firstIndex(where: { zoned($0, step) && spaced($0) && varied($0) }) { return i }
+        }
+        for step in zoneSteps {
+            if let i = ranked.firstIndex(where: { zoned($0, step) && spaced($0) }) { return i }
+        }
+        return lastResort ? 0 : nil
     }
 
     /// The kind that has run `Tuning.feedMaxKindRun` times at the tail, if any.

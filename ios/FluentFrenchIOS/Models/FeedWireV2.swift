@@ -214,6 +214,9 @@ nonisolated struct FeedV2Request: Codable, Hashable, Sendable {
     var limit: Int
     var seed: Int
     var arms: [String: FeedArmValue]
+    /// Optional (FE-7): "guest", "free" or "paid" as the app knows it; absent means guest.
+    /// The server verifies it: guests and free learners get shared level versions only.
+    var entitlement: String? = nil
 }
 
 // MARK: - Response
@@ -266,6 +269,18 @@ nonisolated struct FeedV2NewsSummary: Codable, Hashable, Sendable {
     /// intl, country or interests.
     let bucket: String
     let countryCodes: [String]
+    /// Optional (FE-7): the card's lead image with its credit; nil when the story has none.
+    var image: FeedV2NewsImage? = nil
+}
+
+/// A news card's image (FE-7): hotlinked, always shown with its credit.
+nonisolated struct FeedV2NewsImage: Codable, Hashable, Sendable {
+    let url: String
+    let credit: String
+    let creditUrl: String?
+    /// search_result, stock or wikimedia.
+    let origin: String
+    let license: String
 }
 
 /// One candidate, FeedItem-shaped (§2.3).

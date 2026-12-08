@@ -257,6 +257,20 @@ final class AppStore {
     /// The event recorder, built on first use (`telemetry`, FE-2 block below). Not observable.
     @ObservationIgnored var telemetryRecorder: Telemetry? = nil
 
+    // MARK: - FE-6 Vocabulary stored state (edit only inside this block)
+    /// Every language's vocabulary model, loaded on first use (nil = not read yet).
+    /// Device-only: never in the cloud snapshot (known words never leave the device).
+    @ObservationIgnored fileprivate var vocabularyModelsStore: LanguageKeyed<VocabularyModel>? = nil
+    /// The vocabulary models changed since the last write.
+    @ObservationIgnored fileprivate var vocabularyDirty: Bool = false
+    /// `FoundationLemmaBands.json` for the current language, read on first use.
+    @ObservationIgnored fileprivate var foundationLemmaBandsCache: FoundationLemmaBands? = nil
+
+    // MARK: - Speaking engine stored state (wave 2, SE-6; edit only inside this block)
+    /// Every language's speaking-evidence ledger (`SpeakEvidenceLedger`), loaded on first
+    /// use (nil = not read yet). Device-only, written through on each booking.
+    @ObservationIgnored fileprivate var speakEvidenceLedgersStore: LanguageKeyed<SpeakEvidenceLedger>? = nil
+
     // MARK: - Pass 2 rules stored state (languages, guest, level-up)
     /// The learner's own language and the one they learn; nil until onboarding asks.
     /// A device choice, not progress: a sign-out or reset keeps it (pass 2).
@@ -1541,6 +1555,7 @@ final class AppStore {
             gap.masteredAt = nil
         }
         gaps[idx] = gap
+        recordGapVocabularyEvidence(gap, correct: correct, format: format, now: now)   // FE-6
         // Concept mastery moves only when the concept is actually re-tested here
         // (no timer-based decay) — weight scales slightly with item difficulty.
         let weight: Double
@@ -2347,6 +2362,8 @@ final class AppStore {
         journeyStartedAt = nil
         feedTaste = FeedTaste()
         otherLanguageFeedTastes = LanguageKeyed()
+        resetVocabularyModels()   // FE-6: a learner's words go with their record
+        resetSpeakEvidenceLedgers()   // wave 2 speaking: the speaking ledger goes with the record
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]
@@ -2704,6 +2721,7 @@ final class AppStore {
     private func writeToPersistence(encodeBlobsInline: Bool) {
         guard let defaults = persistence else { return }
         let encoder = Self.makeEncoder()
+        writeVocabularyModels(to: defaults)   // FE-6: only when changed
         if let ts = localUpdatedAt {
             defaults.set(ts.timeIntervalSince1970, forKey: localUpdatedAtKey)
         } else {
@@ -4229,5 +4247,215 @@ extension AppStore {
     /// What every event is stamped with now.
     var telemetryContext: Telemetry.Context {
         Telemetry.Context(targetLanguage: currentTargetLanguage.code, learnerBand: learnerLevel)
+    }
+}
+
+// MARK: - FE-6 Vocabulary model (edit only inside this block)
+
+extension AppStore {
+    /// Defaults key of every language's vocabulary model (`LanguageKeyed<VocabularyModel>`).
+    /// Device-only: not in `ProgressSnapshot`, never uploaded (build plan §2.12).
+    static let vocabularyModelsKey = "ff.vocabulary.v1"
+
+    /// Every language's vocabulary model, read from this store's defaults domain on
+    /// first use (an in-memory store starts empty; an unreadable blob starts over:
+    /// the model is a ranking estimate, rebuilt from new evidence).
+    var vocabularyModels: LanguageKeyed<VocabularyModel> {
+        if let loaded = vocabularyModelsStore { return loaded }
+        var keyed = LanguageKeyed<VocabularyModel>()
+        if let data = persistence?.data(forKey: Self.vocabularyModelsKey),
+           let decoded = try? JSONDecoder().decode(LanguageKeyed<VocabularyModel>.self, from: data) {
+            keyed = decoded
+        }
+        vocabularyModelsStore = keyed
+        return keyed
+    }
+
+    /// The current target language's vocabulary model.
+    var vocabularyModel: VocabularyModel { vocabularyModels[currentTargetLanguage.code] ?? VocabularyModel() }
+
+    /// The level the vocabulary prior reads: the ranking level once placed, nil (day
+    /// one, the beginner prior) before any placement.
+    var vocabularyPriorLevel: CEFRLevel? { hasCompletedAssessment ? learnerLevel : nil }
+
+    /// The `VocabularyDay` of `date` in this store's calendar.
+    func vocabularyDay(_ date: Date) -> Int { VocabularyDay.number(of: date, calendar: calendar) }
+
+    /// The level prior for the current language and level.
+    var vocabularyPrior: VocabularyPrior { VocabularyPrior.make(config: currentTargetLanguage, level: vocabularyPriorLevel) }
+
+    // MARK: Reading (FE-10 scorer, FE-11 composer, FE-12 planner, FE-18 level-up)
+
+    /// The read-only view one recompose uses. Build it once per recompose.
+    func vocabularySnapshot(now: Date = Date()) -> VocabularySnapshot {
+        vocabularyModel.snapshot(config: currentTargetLanguage, level: vocabularyPriorLevel, day: vocabularyDay(now))
+    }
+
+    /// The comprehension context for this learner: the language's default support at
+    /// their level unless `support` says otherwise, the tolerance τ the session has
+    /// learned, and the server's core band when a pack order gives one.
+    func comprehensionContext(support: SubtitleSupport? = nil, tolerance: Double = 0, coreBand: Int? = nil) -> ComprehensionContext {
+        Comprehensibility.context(config: currentTargetLanguage, level: vocabularyPriorLevel, support: support,
+                                  tolerance: tolerance, coreBand: coreBand)
+    }
+
+    /// The ≤ 20 words being learned, for a candidate request (`FeedV2Request.learningLemmaIds`):
+    /// the only lemma ids that ever leave the device, never the known set.
+    func learningLemmaIds(now: Date = Date()) -> [Int] {
+        vocabularyModel.learningLemmaIds(day: vocabularyDay(now), prior: vocabularyPrior)
+    }
+
+    /// P(known) of one lemma now (internal; for ranking and `word_tap.knownBefore`).
+    func vocabularyKnownProbability(lemmaId: Int, band: Int, now: Date = Date()) -> Double {
+        let model = vocabularyModel
+        return model.knownProbability(lemmaId, band: band, bands: model.bands(prior: vocabularyPrior), day: vocabularyDay(now))
+    }
+
+    /// The vocabulary-size estimate. Internal: shown only when `isShowable`, and sent
+    /// only if owner decision 6 allows (`Tuning.telemetrySendsVocabEstimate`).
+    var vocabularyEstimate: VocabularyEstimate { vocabularyModel.estimate(prior: vocabularyPrior) }
+
+    /// FE-18: the vocabulary part of a level-up at `level`. Opens on graded evidence only.
+    func vocabularyGate(for level: CEFRLevel) -> VocabularyGateStatus {
+        vocabularyModel.levelGate(level: level, config: currentTargetLanguage, prior: vocabularyPrior)
+    }
+
+    /// A visible win the learner earned: words proven in graded practice over the
+    /// last `vocabWinsWindowDays` (owner decision: wins only from proven activity).
+    func vocabularyWins(now: Date = Date()) -> VocabularyWins {
+        vocabularyModel.wins(sinceDay: vocabularyDay(now) - max(0, Tuning.vocabWinsWindowDays - 1))
+    }
+
+    // MARK: Recording
+
+    /// Book one piece of word evidence on the current language's model.
+    func recordVocabulary(_ evidence: LemmaEvidence) {
+        var keyed = vocabularyModels
+        let code = currentTargetLanguage.code
+        var model = keyed[code] ?? VocabularyModel()
+        model.record(evidence)
+        keyed[code] = model
+        vocabularyModelsStore = keyed
+        vocabularyDirty = true
+        save(pushToCloud: false)   // device-only: moves no sync clock
+    }
+
+    /// Tap-to-learn on a word: one "unknown" observation (never proof, never a band sample).
+    func recordWordTap(lemmaId: Int, band: Int, now: Date = Date()) {
+        recordVocabulary(.tap(lemmaId: lemmaId, band: band, day: vocabularyDay(now)))
+    }
+
+    /// A graded answer on a word that has no gap of its own (a pack drill, a word quick
+    /// check): word evidence from the answer's format. Formats that show neither
+    /// recognition nor recall (Say it, free conversation) are practice and book nothing.
+    func recordVocabularyAnswer(lemmaId: Int, band: Int, correct: Bool, format: AnswerFormat, now: Date = Date()) {
+        let kinds = Tuning.masteryEvidence(for: format)
+        guard !kinds.isEmpty else { return }
+        recordVocabulary(.graded(lemmaId: lemmaId, band: band, correct: correct, kinds: kinds, day: vocabularyDay(now)))
+    }
+
+    /// Stamp a captured gap with its lemma (the clip's form map, or the `lexicon`
+    /// function's answer). Returns false when there is no such gap or the band is out of range.
+    @discardableResult
+    func stampLemma(gapId: String, lemmaId: Int, band: Int) -> Bool {
+        guard FeedContract.lexBands.contains(band), let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return false }
+        guard gaps[idx].lemmaId != lemmaId || gaps[idx].frequencyBand != band else { return true }
+        gaps[idx].lemmaId = lemmaId
+        gaps[idx].frequencyBand = band
+        save()
+        return true
+    }
+
+    /// The bundled foundation lemma bands for the current language (empty until a
+    /// lexicon is loaded and `stamp_foundation_lemmas.py` has run).
+    var foundationLemmaBands: FoundationLemmaBands {
+        let code = currentTargetLanguage.code
+        if let cached = foundationLemmaBandsCache, cached.language == nil || cached.language == code { return cached }
+        let bands = FoundationLemmaBands.bundled(languageCode: code)
+        foundationLemmaBandsCache = bands
+        return bands
+    }
+
+    /// A gap's lemma: its own stamp, else the foundation file's entry for its content item.
+    func lemma(of gap: GapItem) -> (lemmaId: Int, band: Int)? {
+        if let id = gap.lemmaId, let band = gap.frequencyBand, FeedContract.lexBands.contains(band) { return (id, band) }
+        if let entry = foundationLemmaBands.entry(contentItemId: gap.contentItemId) { return (entry.lemmaId, entry.band) }
+        return nil
+    }
+
+    /// Called by `recordReview` for every answered gap: a gap with a lemma is word
+    /// evidence. A graded format books graded evidence (its kinds from the mastery
+    /// rule's mapping); no format is a swipe-review self-report, at the swipe weight.
+    fileprivate func recordGapVocabularyEvidence(_ gap: GapItem, correct: Bool, format: AnswerFormat?, now: Date) {
+        guard let lemma = lemma(of: gap) else { return }
+        let day = vocabularyDay(now)
+        guard let format else {
+            recordVocabulary(.selfReport(lemmaId: lemma.lemmaId, band: lemma.band, knewIt: correct, day: day))
+            return
+        }
+        let kinds = Tuning.masteryEvidence(for: format)
+        guard !kinds.isEmpty else { return }
+        recordVocabulary(.graded(lemmaId: lemma.lemmaId, band: lemma.band, correct: correct, kinds: kinds, day: day))
+    }
+
+    // MARK: Persistence
+
+    /// Write the models when they changed (the store's coalesced write calls this).
+    fileprivate func writeVocabularyModels(to defaults: UserDefaults) {
+        guard vocabularyDirty, let models = vocabularyModelsStore else { return }
+        vocabularyDirty = false
+        if models.values.isEmpty {
+            defaults.removeObject(forKey: Self.vocabularyModelsKey)
+        } else if let data = try? JSONEncoder().encode(models) {
+            defaults.set(data, forKey: Self.vocabularyModelsKey)
+        }
+    }
+
+    /// A reset, sign-out or another learner taking over: every language's words go.
+    fileprivate func resetVocabularyModels() {
+        vocabularyModelsStore = LanguageKeyed()
+        vocabularyDirty = true
+        foundationLemmaBandsCache = nil
+    }
+}
+
+// MARK: - Speaking engine evidence ledger (wave 2, SE-6; edit only inside this block)
+
+extension AppStore {
+    /// Defaults key of every language's speaking-evidence ledger. Device-only.
+    static let speakEvidenceLedgersKey = "ff.speakEvidence.v1"
+
+    /// Every language's ledger, read from this store's defaults domain on first use (an
+    /// in-memory store starts empty; an unreadable blob starts over).
+    var speakEvidenceLedgers: LanguageKeyed<SpeakEvidenceLedger> {
+        if let loaded = speakEvidenceLedgersStore { return loaded }
+        var keyed = LanguageKeyed<SpeakEvidenceLedger>()
+        if let data = persistence?.data(forKey: Self.speakEvidenceLedgersKey),
+           let decoded = try? JSONDecoder().decode(LanguageKeyed<SpeakEvidenceLedger>.self, from: data) {
+            keyed = decoded
+        }
+        speakEvidenceLedgersStore = keyed
+        return keyed
+    }
+
+    /// One language's ledger (empty when it has none yet).
+    func speakEvidenceLedger(language code: String) -> SpeakEvidenceLedger {
+        speakEvidenceLedgers[code] ?? SpeakEvidenceLedger()
+    }
+
+    /// Replace one language's ledger and write every ledger through.
+    func storeSpeakEvidenceLedger(_ ledger: SpeakEvidenceLedger, language code: String) {
+        var keyed = speakEvidenceLedgers
+        keyed[code] = ledger
+        speakEvidenceLedgersStore = keyed
+        if let defaults = persistence, let data = try? JSONEncoder().encode(keyed) {
+            defaults.set(data, forKey: Self.speakEvidenceLedgersKey)
+        }
+    }
+
+    /// A reset, sign-out or another learner taking over: every language's ledger goes.
+    fileprivate func resetSpeakEvidenceLedgers() {
+        speakEvidenceLedgersStore = LanguageKeyed()
+        persistence?.removeObject(forKey: Self.speakEvidenceLedgersKey)
     }
 }

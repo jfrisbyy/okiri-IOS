@@ -50,6 +50,17 @@ export const LEX_BAND_MAX = 8;
 export const NEWS_BUCKETS = ["intl", "country", "interests"] as const;
 export type NewsBucket = typeof NEWS_BUCKETS[number];
 
+/**
+ * Who is asking (FE-7, an optional request field added without a version bump): guests and free
+ * learners get the shared level version of every story; only `paid` may get per-learner rewrites.
+ * The server verifies the claim (a `paid` it cannot confirm reads as `free`); absent means `guest`.
+ */
+export const ENTITLEMENT_TIERS = ["guest", "free", "paid"] as const;
+export type EntitlementTier = typeof ENTITLEMENT_TIERS[number];
+
+/** Where a news card's image came from (FE-7): the search result's own image, a licensed stock photo, or Wikimedia Commons. */
+export const NEWS_IMAGE_ORIGINS = ["search_result", "stock", "wikimedia"] as const;
+
 /** Pack kinds (§2.7). */
 export const PACK_KINDS = ["word", "phrase", "scenario"] as const;
 export type PackKind = typeof PACK_KINDS[number];
@@ -121,6 +132,8 @@ export interface FeedV2Request {
   seed: number;
   /** Experiment arms (FE-19). */
   arms: Record<string, string | number | boolean>;
+  /** Optional (FE-7): the learner's tier as the app knows it; absent = guest. Verified by the server. */
+  entitlement?: EntitlementTier;
 }
 
 // ---------------------------------------------------------------------------
@@ -190,6 +203,18 @@ export interface FeedNewsSummary {
   sourceHeadline: string | null;
   bucket: NewsBucket;
   countryCodes: string[];
+  /** Optional (FE-7): the card's lead image with its credit, which the app shows; null or absent when none. */
+  image?: FeedNewsImage | null;
+}
+
+/** A news card's image: hotlinked, always credited (the app renders `credit`, linked to `creditUrl`). */
+export interface FeedNewsImage {
+  url: string;
+  credit: string;
+  creditUrl: string | null;
+  origin: typeof NEWS_IMAGE_ORIGINS[number];
+  /** Licence short name: "source" (the outlet's own image), "unsplash", "pexels", "cc-by-sa-4.0", … */
+  license: string;
 }
 
 /** One candidate, FeedItem-shaped (FE-8 decodes it into FeedItem). */
@@ -334,6 +359,9 @@ export function feedV2RequestProblems(input: unknown): string[] {
   if (!isObject(r.arms) || !Object.values(r.arms).every((x) => ["string", "number", "boolean"].includes(typeof x))) {
     out.push("arms: a flat object of scalars");
   }
+  if ("entitlement" in r && !(ENTITLEMENT_TIERS as readonly unknown[]).includes(r.entitlement)) {
+    out.push(`entitlement: one of ${ENTITLEMENT_TIERS.join("/")} (or absent)`);
+  }
   return out;
 }
 
@@ -447,6 +475,13 @@ export function feedV2ItemProblems(item: unknown, path = "item"): string[] {
       if (!(NEWS_BUCKETS as readonly unknown[]).includes(n.bucket)) out.push(`${path}.news.bucket: not ${NEWS_BUCKETS.join("/")}`);
       if (!Array.isArray(n.countryCodes) || !n.countryCodes.every((c) => isString(c) && COUNTRY_CODE.test(c))) out.push(`${path}.news.countryCodes: alpha-2 codes`);
       if (!(n.sourceHeadline === null || isString(n.sourceHeadline))) out.push(`${path}.news.sourceHeadline: string or null`);
+      if ("image" in n && n.image !== null) {
+        const im = n.image;
+        if (!isObject(im) || !isString(im.url) || !/^https:\/\//.test(im.url) || !isString(im.credit) || im.credit === "" ||
+          !(im.creditUrl === null || isString(im.creditUrl)) || !(NEWS_IMAGE_ORIGINS as readonly unknown[]).includes(im.origin) || !isString(im.license)) {
+          out.push(`${path}.news.image: expected {url: https, credit, creditUrl, origin, license} or null`);
+        }
+      }
       // Honesty (workplan): generated text is never attributed to the outlet.
       if (isObject(s) && isObject(o) && s.creator === o.name) out.push(`${path}.source.creator: a summary is Okiri's, never the outlet's`);
       if (isObject(s) && s.platform !== "okiri") out.push(`${path}.source.platform: a summary's platform is okiri`);

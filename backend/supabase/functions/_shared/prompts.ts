@@ -51,11 +51,16 @@ export interface RewriteInput {
 export function rewritePrompt(input: RewriteInput): Prompt {
   const t = input.tailoring;
   const target = targetName(t.targetLanguage);
-  const native = nativeName(t.nativeLanguage);
+  // A shared level version (FE-7) is written for every learner at the level: no native language.
+  const native = t.nativeLanguage === null ? null : nativeName(t.nativeLanguage);
   const words = CONFIG.rewrite.bodyWordsByLevel[t.level];
   const maxSentence = CONFIG.rewrite.sentenceMaxWordsByLevel[t.level];
   const lines: string[] = [];
-  lines.push(`Write in ${target} for a learner whose own language is ${native}. Level: CEFR ${t.level}. ${LEVEL_GUIDE[t.level]}`);
+  lines.push(
+    native === null
+      ? `Write in ${target} for language learners at CEFR level ${t.level}; every learner at this level reads this same version. ${LEVEL_GUIDE[t.level]}`
+      : `Write in ${target} for a learner whose own language is ${native}. Level: CEFR ${t.level}. ${LEVEL_GUIDE[t.level]}`,
+  );
   lines.push(`Length: ${range(words)} words in total, in short paragraphs. No sentence longer than ${maxSentence} words.`);
   lines.push(
     input.kind === "news"
@@ -76,8 +81,9 @@ export function rewritePrompt(input: RewriteInput): Prompt {
     );
   }
   if (t.styleHints.length) lines.push(`Speaking-style hints (match the register): ${t.styleHints.join(", ")}.`);
+  if (native !== null) lines.push(`Avoid false friends with ${native}.`);
   lines.push(
-    `Avoid false friends with ${native}. Do not mention the source, the outlet, "Okiri", links or credits inside the text: they are added separately. Do not use quotation marks around text taken from the source.`,
+    'Do not mention the source, the outlet or publication by name, "Okiri", links or credits inside the text: they are added separately. Do not use quotation marks around text taken from the source.',
   );
   lines.push(
     'Reply with a JSON object only: {"headline": string (max ' + CONFIG.rewrite.maxHeadlineWords + ' words), "paragraphs": string[], "targetWordsUsed": string[]}.',
@@ -148,13 +154,36 @@ export function judgePrompt(source: string, candidate: string): Prompt {
   };
 }
 
-/** Topic classifier: constrained to the provisional topic ids. */
-export function classifyPrompt(headline: string, excerpt: string): Prompt {
+/** What one news search looks for (FE-7: news comes from Perplexity search, not outlet feeds). */
+export interface NewsSearchDesk {
+  kind: "intl" | "country" | "topic" | "outlet";
+  /** ISO 3166-1 alpha-2, for a country search. */
+  country: string | null;
+  /** English label of a topic-tree node, for a topic search (never target-language text). */
+  topicLabel: string | null;
+  /** Outlet domains a followed-outlet search is limited to. */
+  domains: string[];
+}
+
+/** A news search: real, recent stories with their own URLs and sourced notes, as JSON. */
+export function newsSearchPrompt(desk: NewsSearchDesk, stories: number, minFacts: number, maxFacts: number): Prompt {
+  const what = desk.kind === "country"
+    ? `news from or about the country with ISO 3166 code ${desk.country}`
+    : desk.kind === "topic"
+    ? `news about: ${desk.topicLabel}`
+    : desk.kind === "outlet"
+    ? `the latest stories published by these outlets only: ${desk.domains.join(", ")}`
+    : "the most important international news";
   return {
     system:
-      `Classify a news item by topic. ${FENCE_RULES} Choose up to 3 ids from this list only: ${CONFIG.newsTagging.topics.join(", ")}. ` +
-      'Reply with JSON only: {"topics": string[]}.',
-    user: `${fenced("item", `${headline}\n${excerpt}`)}`,
+      "You are a careful news researcher with web access. Find real, distinct news stories published in the last 24 hours. " +
+      "For each story give the URL of the article itself from your search results (never invent a URL, a source, a quote or a fact), " +
+      "the name of the publication, its publication time (ISO 8601), the ISO 3166 alpha-2 codes of the countries it concerns, " +
+      `the ISO 639-1 code of the article's language, up to 3 topic ids from this list only: ${CONFIG.newsTagging.topics.join(", ")}, ` +
+      `and ${minFacts}-${maxFacts} short factual notes in your own words (no quotations, nothing the article does not support). ` +
+      'Reply with a JSON object only: {"stories": [{"headline": string, "url": string, "outlet": string, "publishedAt": string, ' +
+      '"countries": string[], "language": string, "topics": string[], "facts": string[]}]}.',
+    user: `Find up to ${stories} stories: ${what}.`,
   };
 }
 

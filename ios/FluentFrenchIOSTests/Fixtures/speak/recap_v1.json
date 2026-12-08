@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "note": "SE-0 recap contract: the card after a session or call. Slot 1 is always something that went well; 2-4 items when anything exists beyond it; everything else under `everything`. Never a score. Placeholder tokens only.",
+  "recaps": [
+    {
+      "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000001", "state": "full",
+      "stats": { "spokenSeconds": 61.0, "targetSeconds": 52.5, "targetWords": 84, "switches": 2 },
+      "items": [
+        { "kind": "wentWell", "said": "w1 w2", "better": null, "meaning": null, "conceptId": "c-past", "at": [1, 2], "fact": null },
+        { "kind": "error", "said": "w6 w7", "better": "v6 v7", "meaning": "m6", "conceptId": "c-agree", "at": [6, 7], "fact": null },
+        { "kind": "switch", "said": "n4 n5", "better": "b0 b1", "meaning": null, "conceptId": null, "at": [4, 5], "fact": null }
+      ],
+      "everything": [
+        { "kind": "betterPhrasing", "said": "w0", "better": "v0", "meaning": null, "conceptId": null, "at": [0, 0], "fact": null },
+        { "kind": "bridge", "said": "n4 n5", "better": "b0 b1", "meaning": null, "conceptId": null, "at": [4, 5], "fact": null }
+      ],
+      "mission": null
+    },
+    {
+      "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000003", "state": "lowQuality",
+      "stats": { "spokenSeconds": 40.0, "targetSeconds": 30.0, "targetWords": 41, "switches": 0 },
+      "items": [
+        { "kind": "wentWell", "said": null, "better": null, "meaning": null, "conceptId": null, "at": null, "fact": "targetSeconds" }
+      ],
+      "everything": [],
+      "mission": { "scenarioId": "s-0", "goalId": "g-0", "accomplished": true }
+    }
+  ]
+}

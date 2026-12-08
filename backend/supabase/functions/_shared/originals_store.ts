@@ -1,32 +1,27 @@
 // originals_store.ts — Supabase-backed implementations of the ports in
-// originals_ports.ts (service-role client only; migration 0011).
+// originals_ports.ts (service-role client only; migrations 0011 and 0014).
 
 import { CONFIG } from "./config.ts";
-import type { CachedRewrite, CapStore, InterestBucket, OriginalFilter, OriginalsStore, RewriteCache } from "./originals_ports.ts";
-import type { OriginalRow, OriginalSummary, Outlet } from "./originals_types.ts";
+import type { CefrBand } from "./config.ts";
+import type {
+  CachedRewrite, CapStore, EntitlementSource, InterestBucket, JudgeLog, JudgeVerdict, LevelVersionStore, OriginalFilter, OriginalsStore,
+  RewriteCache, StoredLevelVersion,
+} from "./originals_ports.ts";
+import type { NewsSource, OriginalRow, OriginalSummary } from "./originals_types.ts";
 import { summarise } from "./originals_summary.ts";
 import type { Db } from "./runtime.ts";
 import type { LlmTask } from "./llm.ts";
 
 // deno-lint-ignore no-explicit-any
-function outletFromRow(r: any): Outlet {
-  return {
-    id: r.id, name: r.name, homeUrl: r.home_url, feedUrls: r.feed_urls ?? [], language: r.language, scope: r.scope,
-    countries: r.countries ?? [], topics: r.topics ?? [], extractionAllowed: !!r.extraction_allowed, imagesAllowed: !!r.images_allowed,
-    enabled: !!r.enabled, lastPolledAt: r.last_polled_at ?? null, consecutiveFailures: r.consecutive_failures ?? 0,
-  };
-}
-
-// deno-lint-ignore no-explicit-any
 function originalFromRow(r: any): OriginalRow {
   return {
     id: r.id, kind: r.kind, language: r.language, headline: r.headline, excerpt: r.excerpt ?? null, body: r.body ?? "", fullText: !!r.full_text,
-    images: r.images ?? [], topics: r.topics ?? [], countries: r.countries ?? [], genre: r.genre ?? null, provenance: r.provenance,
+    images: r.images ?? [], topics: r.topics ?? [], topicIds: r.topic_ids ?? [], countries: r.countries ?? [], genre: r.genre ?? null, provenance: r.provenance,
     canonicalUrl: r.canonical_url ?? null, publishedAt: r.published_at ?? null, fetchedAt: r.fetched_at, expiresAt: r.expires_at ?? null,
   };
 }
 
-const LIST_COLUMNS = "id, kind, language, headline, excerpt, images, topics, countries, genre, provenance, published_at, fetched_at, full_text";
+const LIST_COLUMNS = "id, kind, language, headline, excerpt, images, topics, topic_ids, countries, genre, provenance, published_at, fetched_at, full_text";
 
 export class SupabaseOriginals implements OriginalsStore {
   private db: Db;
@@ -34,17 +29,23 @@ export class SupabaseOriginals implements OriginalsStore {
     this.db = db;
   }
 
-  async outletsDue(limit: number): Promise<Outlet[]> {
-    const { data, error } = await this.db.rpc("news_outlets_due", { p_limit: limit, p_max_failures: CONFIG.newsIngest.maxConsecutiveFailures });
-    if (error) throw new Error(`news_outlets_due failed: ${error.message}`);
-    return (data ?? []).map(outletFromRow);
+  async recordSource(id: string, name: string): Promise<void> {
+    const { error } = await this.db.rpc("record_news_source", { p_id: id, p_name: name });
+    if (error) console.error(`record_news_source failed: ${error.message}`);
   }
 
-  async recordPoll(outletId: string, ok: boolean, now: Date): Promise<void> {
-    const { data } = await this.db.from("news_outlets").select("consecutive_failures").eq("id", outletId).maybeSingle();
-    const failures = ok ? 0 : (data?.consecutive_failures ?? 0) + 1;
-    const { error } = await this.db.from("news_outlets").update({ last_polled_at: now.toISOString(), consecutive_failures: failures }).eq("id", outletId);
-    if (error) console.error(`recordPoll failed for ${outletId}: ${error.message}`);
+  async sources(limit: number): Promise<NewsSource[]> {
+    const { data, error } = await this.db.from("news_sources").select("id, name, stories, last_seen").order("stories", { ascending: false }).limit(limit);
+    if (error) throw new Error(`news_sources read failed: ${error.message}`);
+    // deno-lint-ignore no-explicit-any
+    return (data ?? []).map((r: any) => ({ id: r.id, name: r.name, stories: Number(r.stories), lastSeen: r.last_seen }));
+  }
+
+  async newsDemand(kind: "country" | "outlet" | "topic", sinceDays: number, limit: number): Promise<{ ref: string; hits: number }[]> {
+    const { data, error } = await this.db.rpc("news_demand_top", { p_since_days: sinceDays, p_kind: kind, p_limit: limit });
+    if (error) throw new Error(`news_demand_top failed: ${error.message}`);
+    // deno-lint-ignore no-explicit-any
+    return (data ?? []).map((r: any) => ({ ref: String(r.ref), hits: Number(r.hits) }));
   }
 
   async recentForDedupe(kind: OriginalRow["kind"], sinceDays: number, now: Date) {
@@ -59,7 +60,7 @@ export class SupabaseOriginals implements OriginalsStore {
   async insert(row: Omit<OriginalRow, "id">): Promise<string | null> {
     const { data, error } = await this.db.from("originals").insert({
       kind: row.kind, language: row.language, headline: row.headline, excerpt: row.excerpt, body: row.body, full_text: row.fullText, images: row.images,
-      topics: row.topics, countries: row.countries, genre: row.genre, provenance: row.provenance, outlet_id: row.provenance.outletId,
+      topics: row.topics, topic_ids: row.topicIds, countries: row.countries, genre: row.genre, provenance: row.provenance, outlet_id: row.provenance.outletId,
       canonical_url: row.canonicalUrl, published_at: row.publishedAt, fetched_at: row.fetchedAt, expires_at: row.expiresAt,
     }).select("id").single();
     if (error) {
@@ -80,6 +81,7 @@ export class SupabaseOriginals implements OriginalsStore {
     if (f.kinds?.length) q = q.in("kind", f.kinds);
     if (f.languages?.length) q = q.in("language", f.languages);
     if (f.topics?.length) q = q.overlaps("topics", f.topics);
+    if (f.topicIds?.length) q = q.overlaps("topic_ids", f.topicIds);
     if (f.countries?.length) q = q.overlaps("countries", f.countries);
     if (f.outletIds?.length) q = q.in("outlet_id", f.outletIds);
     if (f.since) q = q.gte("published_at", f.since);
@@ -166,5 +168,86 @@ export class SupabaseRewriteCache implements RewriteCache {
       cache_key: key, payload, created_at: now.toISOString(), expires_at: new Date(now.getTime() + ttlHours * 3_600_000).toISOString(),
     });
     if (error) console.error(`rewrite_cache write failed: ${error.message}`);
+  }
+}
+
+// deno-lint-ignore no-explicit-any
+function levelVersionFromRow(r: any): StoredLevelVersion {
+  return {
+    originalId: r.original_id, language: r.language, level: r.level, headline: r.headline, paragraphs: r.paragraphs ?? [], lex: r.lex ?? null,
+    lexiconVersion: r.lexicon_version ?? null, model: r.model ?? null, promptVersion: r.prompt_version ?? 0, judged: !!r.judged,
+    createdAt: r.created_at,
+  };
+}
+
+export class SupabaseLevelVersions implements LevelVersionStore {
+  private db: Db;
+  constructor(db: Db) {
+    this.db = db;
+  }
+  async get(originalId: string, language: string, level: CefrBand): Promise<StoredLevelVersion | null> {
+    const { data, error } = await this.db.from("original_level_versions").select("*").eq("original_id", originalId).eq("language", language)
+      .eq("level", level).eq("status", "ready").maybeSingle();
+    if (error) throw new Error(`original_level_versions read failed: ${error.message}`);
+    return data ? levelVersionFromRow(data) : null;
+  }
+  async save(v: StoredLevelVersion, checks: Record<string, unknown>): Promise<void> {
+    const { error } = await this.db.from("original_level_versions").upsert({
+      original_id: v.originalId, language: v.language, level: v.level, status: "ready", headline: v.headline, paragraphs: v.paragraphs,
+      lex: v.lex, lexicon_version: v.lexiconVersion, model: v.model, prompt_version: v.promptVersion, judged: v.judged, checks,
+      last_error: null, updated_at: new Date().toISOString(),
+    });
+    if (error) throw new Error(`original_level_versions write failed: ${error.message}`);
+  }
+  async fail(originalId: string, language: string, level: CefrBand, message: string, maxAttempts: number): Promise<void> {
+    const { data } = await this.db.from("original_level_versions").select("attempts, status").eq("original_id", originalId).eq("language", language)
+      .eq("level", level).maybeSingle();
+    if (data?.status === "ready") return;
+    const attempts = Number(data?.attempts ?? 0) + 1;
+    const { error } = await this.db.from("original_level_versions").upsert({
+      original_id: originalId, language, level, status: attempts >= maxAttempts ? "failed" : "queued", attempts, last_error: message.slice(0, 300),
+      updated_at: new Date().toISOString(),
+    });
+    if (error) console.error(`original_level_versions fail write failed: ${error.message}`);
+  }
+  async queue(limit: number, maxAttempts: number): Promise<{ originalId: string; language: string; level: CefrBand }[]> {
+    const { data, error } = await this.db.rpc("level_version_queue", { p_limit: limit, p_max_attempts: maxAttempts });
+    if (error) throw new Error(`level_version_queue failed: ${error.message}`);
+    // deno-lint-ignore no-explicit-any
+    return (data ?? []).map((r: any) => ({ originalId: r.original_id, language: r.language, level: r.level }));
+  }
+}
+
+export class SupabaseJudgeLog implements JudgeLog {
+  private db: Db;
+  constructor(db: Db) {
+    this.db = db;
+  }
+  async record(v: JudgeVerdict): Promise<void> {
+    const max = CONFIG.judgeLog.maxStoredChars;
+    const { error } = await this.db.from("judge_verdicts").insert({
+      task: v.task, original_id: v.originalId, target_language: v.targetLanguage, level: v.level, source_language: v.sourceLanguage,
+      writer_model: v.writerModel, judge_model: v.judgeModel, prompt_version: v.promptVersion, supported: v.supported,
+      issues: v.issues.slice(0, 20).map((i) => i.slice(0, 300)), sampled: v.sampled, source_text: v.sourceText.slice(0, max),
+      candidate_text: v.candidateText.slice(0, max), tailoring_hash: v.tailoringHash,
+    });
+    // The verdict is training data, not a gate: a failed write never blocks the learner.
+    if (error) console.error(`judge_verdicts write failed: ${error.message}`);
+  }
+}
+
+export class SupabaseEntitlements implements EntitlementSource {
+  private db: Db;
+  constructor(db: Db) {
+    this.db = db;
+  }
+  async tierOf(userId: string | null): Promise<"guest" | "free" | "paid"> {
+    if (userId === null) return "guest";
+    const { data, error } = await this.db.rpc("entitlement_tier", { p_user_id: userId });
+    if (error) {
+      console.error(`entitlement_tier failed: ${error.message}`);
+      return "free"; // never grant paid on an error
+    }
+    return data === "paid" ? "paid" : "free";
   }
 }

@@ -136,6 +136,11 @@ nonisolated enum AnswerVerdict: Equatable, Hashable {
     /// Right apart from diacritics: counts as correct, graded `.hard`, and the
     /// lesson shows "Almost — check the accents: <expected>".
     case closeAccents(expected: String)
+    /// Close enough (owner decision, 8 December 2026: "grading is lenient, with a
+    /// note"): the right form with a little more around it — the whole word typed
+    /// into a "___-y" blank, a listed lenient form. Accepted, graded `.hard` like an
+    /// accent slip, and the learner sees the exact expected form alongside.
+    case closeEnough(expected: String)
     case incorrect
 
     /// Correct for scoring, hearts, XP and mastery (accent slips are not misses).
@@ -152,14 +157,23 @@ nonisolated enum AnswerVerdict: Equatable, Hashable {
     /// The honest feedback line for an accent slip; nil otherwise.
     var message: String? {
         if case .closeAccents(let expected) = self { return "Almost — check the accents: \(expected)" }
+        if case .closeEnough(let expected) = self { return "Close enough — exactly: \(expected)" }
         return nil
     }
 
-    /// The FSRS grade to record: an accent slip is a `.hard` success (C3), every
-    /// other outcome follows `Tuning.gradeMapping`.
+    /// A success short of exact: an accent slip or a close-enough answer (both `.hard`).
+    var isNearMiss: Bool {
+        switch self {
+        case .closeAccents, .closeEnough: return true
+        case .correct, .incorrect: return false
+        }
+    }
+
+    /// The FSRS grade to record: an accent slip or a close-enough answer is a
+    /// `.hard` success (C3), every other outcome follows `Tuning.gradeMapping`.
     func reviewGrade(format: AnswerFormat, firstTry: Bool) -> ReviewGrade {
         switch self {
-        case .closeAccents: return .hard
+        case .closeAccents, .closeEnough: return .hard
         case .correct: return Tuning.gradeMapping(format: format, correct: true, firstTry: firstTry)
         case .incorrect: return .again
         }

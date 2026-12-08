@@ -47,6 +47,10 @@ ln = { adapter = "lin", adapter_path = "" }
 fr = { adapter = "fra", adapter_path = "" }
 en = { adapter = "eng", adapter_path = "" }
 sw = { adapter = "swh", adapter_path = "" }
+# Haitian Creole and Igbo: rejected by ElevenLabs Agents (8 December 2026), so speaking in
+# them goes through this worker (record, then recap: backend speak-recap).
+ht = { adapter = "hat", adapter_path = "" }
+ig = { adapter = "ibo", adapter_path = "" }
 
 [segmenting]
 # Long audio is cut at silences into windows no longer than this.

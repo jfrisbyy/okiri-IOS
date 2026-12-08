@@ -1,0 +1,54 @@
+{
+  "v": 1,
+  "note": "SE-0 live-assist contract: the bridge (speech and writing) and LLM span detection over a transcript. Placeholder tokens only. The phone picks the candidate (known words never leave the device).",
+  "bridge": [
+    {
+      "request": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000001", "mode": "bridge",
+        "language": "fr", "nativeLanguage": "en", "level": "A2",
+        "span": "n4 n5", "before": "w0 w1 w2 w3", "after": "w6 w7",
+        "learningLemmaIds": [101, 205], "register": "familiar", "checkTarget": false
+      },
+      "response": {
+        "v": 1, "aside": false, "isTargetWord": false,
+        "candidates": [
+          { "replaceBefore": 1, "fragment": "b0 b1", "lex": { "lemmaIds": [101, 102], "bands": [1, 7] } },
+          { "replaceBefore": 0, "fragment": "b2", "lex": { "lemmaIds": [103], "bands": [3] } }
+        ]
+      }
+    },
+    {
+      "request": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000002", "mode": "bridge",
+        "language": "xx", "nativeLanguage": "en", "level": "A1",
+        "span": "y2", "before": "x0 x1", "after": "",
+        "learningLemmaIds": [], "register": null, "checkTarget": true
+      },
+      "response": { "v": 1, "aside": false, "isTargetWord": true, "candidates": [] }
+    }
+  ],
+  "segment": [
+    {
+      "request": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000001", "mode": "segment",
+        "language": "fr", "nativeLanguage": "en",
+        "words": [ { "i": 0, "w": "w0" }, { "i": 1, "w": "w1" }, { "i": 2, "w": "n2" }, { "i": 3, "w": "n3" }, { "i": 4, "w": "w4" } ]
+      },
+      "response": {
+        "v": 1,
+        "spans": [ { "at": [2, 3], "l": "n", "said": "n2 n3", "meta": false } ]
+      }
+    },
+    {
+      "request": {
+        "v": 1, "sessionId": "5e55a000-0000-4000-8000-000000000002", "mode": "segment",
+        "language": "xx", "nativeLanguage": "en",
+        "words": [ { "i": 0, "w": "x0" }, { "i": 1, "w": "y1" } ]
+      },
+      "response": {
+        "v": 1,
+        "spans": [ { "at": [1, 1], "l": "n", "said": "y1", "meta": false } ]
+      }
+    }
+  ]
+}

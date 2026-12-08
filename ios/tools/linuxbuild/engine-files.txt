@@ -91,3 +91,21 @@ Models/LanguageKeyed.swift         # FE-21 language-keyed stores
 Services/Telemetry.swift           # FE-2 device telemetry (queue, privacy allowlist, impressions)
 Services/TelemetryTransport.swift  # FE-2 the events Edge Function call
 Models/FeedTopicTree.swift          # FE-4 topic hierarchy (tree, spread, node affinities)
+Models/ComprehensionContract.swift  # FE-6 comprehension types the scorer, composer and planner consume
+Services/VocabularyModel.swift      # FE-6 on-device vocabulary model (lemma evidence, proof, estimate)
+Services/Comprehensibility.swift    # FE-6 coverage, f(c), zones, learning value, pre-teach
+Services/ConceptTargets.swift       # FE-12 concept targets (level-implied unknowns, proven gaps, missing proof)
+Services/LearningSlotPlanner.swift  # FE-12 learning-slot planner (LV(k), candidates, pick)
+Services/FeedFlow.swift             # FE-12 session mix, 85% flow controller, zones protocol, comprehension-check policy
+Models/LessonLibraryWire.swift      # wave 2 lesson library wire shapes (need, learner context, items, outcomes)
+Services/LessonLibrary.swift        # wave 2 library items → cards and gaps, lenient grading, requests
+Services/LessonLibraryClient.swift  # wave 2 lesson library client (transport, cache, ready comprehension checks)
+Models/SpeakSession.swift           # wave 2 speaking engine SE-0 contracts (session, spans, bridge, analysis, recap, recap job)
+Services/CodeSwitchSegmenter.swift  # wave 2 SE-1 transcript-level code-switch segmenter (language ID + LLM span detection interface)
+Services/BridgePicker.swift         # wave 2 SE-1 bridge picker by known-word coverage, request context, display
+Services/PhoneticKey.swift          # wave 2 SE-5 per-language phonetic keys (G5/G6)
+Services/SpeakAnalysisParser.swift  # wave 2 SE-5 analysis re-validation
+Services/SpeechEvidenceGuard.swift  # wave 2 SE-5 guards G1–G11
+Services/SpeakEvidence.swift        # wave 2 SE-6 evidence booking, switch targets, ledger, store glue
+Services/SpeakRouting.swift         # wave 2 live-call routing and the coach / in-character mode contract
+Services/KiriLanguageRamp.swift     # wave 2 Kiri's own-language → target-language ramp

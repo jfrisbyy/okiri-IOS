@@ -19,6 +19,11 @@ import { requireSecret } from "./runtime.ts";
 import type { Db } from "./runtime.ts";
 import { CONFIG } from "./config.ts";
 import { utcDayOf } from "./text_utils.ts";
+import { languageConfig } from "./languages.ts";
+import { languagePlugin } from "./lang/index.ts";
+import { lexicalProfile, lexicalRules, lookupForms, textTokens, toWireLex } from "./lemmatise.ts";
+import { LexiconCache, lexiconReady } from "./lexicon_store.ts";
+import type { LexProfiler } from "./rewrite_service.ts";
 
 export function rawLlm(): LlmClient {
   return new OpenRouterClient(requireSecret("OPENROUTER_API_KEY"), Deno.env.get("OKIRI_PUBLIC_URL")?.trim() || "https://okiri.app");
@@ -53,4 +58,20 @@ export function stockProviders(store: SupabaseOriginals, now: () => Date): Stock
     if (p) out.push(new CachedStockProvider(p, (prov, q) => store.stockCacheGet(prov, q, now()), (prov, q, photos) => store.stockCachePut(prov, q, photos, now())));
   }
   return out;
+}
+
+/**
+ * The lexical profile of a level version (FE-5's lexicon) for a configured feed language whose
+ * lexicon is loaded; null otherwise (the version is served with `lex: null`).
+ */
+export function lexProfiler(db: Db): LexProfiler {
+  return async (language, texts) => {
+    const lang = languageConfig(CONFIG, language);
+    if (!lang || lang.lexiconVersion === null || !(await lexiconReady(db, lang))) return null;
+    const plugin = languagePlugin(language);
+    const cache = new LexiconCache(db, language, CONFIG.lexicon.lookupBatchSize);
+    const rules = lexicalRules(plugin);
+    await cache.ensure(lookupForms(textTokens(texts, rules), rules));
+    return { lex: toWireLex(lexicalProfile(texts, cache, { plugin, cfg: CONFIG.lexicon, spanSeconds: null })), lexiconVersion: lang.lexiconVersion };
+  };
 }

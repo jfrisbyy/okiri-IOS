@@ -5,8 +5,8 @@
 //   1. ideates evergreen subjects (recipes, history snippets, places,
 //      inventions, trivia) per interest topic, avoiding subjects already covered;
 //   2. researches each through a web-search model (Perplexity via OpenRouter);
-//   3. gathers sources and images (freely licensed research images, else a
-//      licensed stock photo);
+//   3. gathers sources and images (freely licensed research images, else the
+//      search's own result image credited to its page, else a licensed stock photo);
 //   4. writes Okiri's OWN short piece from the notes, with an overlap check
 //      against the notes and a faithfulness judge (dropped on doubt);
 //   5. optionally writes an original short story in a genre (sci-fi, …);
@@ -19,7 +19,7 @@ import { CONFIG } from "./config.ts";
 import { extractJson } from "./llm.ts";
 import type { LlmClient } from "./llm.ts";
 import { BudgetExceeded } from "./metered_llm.ts";
-import type { CapStore, InterestBucket, OriginalsStore } from "./originals_ports.ts";
+import type { CapStore, InterestBucket, JudgeLog, OriginalsStore } from "./originals_ports.ts";
 import type { OriginalImage, OriginalRow, OriginalSource } from "./originals_types.ts";
 import { hostOf, isHttpsUrl } from "./originals_types.ts";
 import { ideatePrompt, judgePrompt, piecePrompt, storyPrompt } from "./prompts.ts";
@@ -28,6 +28,7 @@ import { overlapMetrics } from "./rewrite_checks.ts";
 import { pickStockImage, stockQuery, stockQueryForGenre } from "./stock_images.ts";
 import type { StockImageProvider } from "./stock_images.ts";
 import { fold, titleSimilarity, truncate, utcDayOf, wordCount } from "./text_utils.ts";
+import { topicNodesFor } from "./news_tagging.ts";
 
 export interface DiscoverDeps {
   store: OriginalsStore;
@@ -40,6 +41,8 @@ export interface DiscoverDeps {
   /** Deterministic randomness for genre choice (tests pass a fixed one). */
   random: () => number;
   dry?: boolean;
+  /** Where faithfulness verdicts are kept (training data, FE-7); optional. */
+  judgeLog?: JudgeLog;
 }
 
 export interface DiscoverStats {
@@ -92,10 +95,27 @@ function toSources(r: ResearchResult): OriginalSource[] {
   }));
 }
 
+/**
+ * The search's own result image for a piece (FE-7: "images come from the search result's images
+ * where available"), credited to the page it is on; null when the search returned none usable.
+ */
+export function searchResultImage(r: ResearchResult): OriginalImage | null {
+  for (const i of r.images) {
+    if (!i.fromSearch || !isHttpsUrl(i.url) || !i.pageUrl) continue;
+    if (typeof i.width === "number" && i.width < CONFIG.images.minLeadWidth) continue;
+    return {
+      url: i.url, lead: true, afterParagraph: null, credit: `Image: ${hostOf(i.pageUrl)}`, creditUrl: i.pageUrl, alt: null,
+      width: i.width ?? null, height: null, origin: "search_result", license: "source",
+    };
+  }
+  return null;
+}
+
 /** Research images that are freely licensed and credited; everything else is ignored. */
 export function licensedResearchImages(r: ResearchResult): OriginalImage[] {
   const out: OriginalImage[] = [];
   for (const i of r.images) {
+    if (i.fromSearch) continue;
     if (!isHttpsUrl(i.url) || !CONFIG.images.freelyLicensedImageHosts.includes(hostOf(i.url))) continue;
     if (!i.credit || !i.license) continue;
     out.push({
@@ -107,11 +127,18 @@ export function licensedResearchImages(r: ResearchResult): OriginalImage[] {
   return out;
 }
 
-async function judged(deps: DiscoverDeps, notes: string, text: string): Promise<boolean> {
+async function judged(deps: DiscoverDeps, notes: string, text: string, writerModel: string, language: string): Promise<boolean> {
   if (!CONFIG.discover.judgeFaithfulness) return true;
   const p = judgePrompt(notes, text);
-  const v = extractJson((await deps.llm.complete({ task: "judge", system: p.system, user: p.user, json: true })).text);
-  return v?.supported === true;
+  const res = await deps.llm.complete({ task: "judge", system: p.system, user: p.user, json: true });
+  const v = extractJson(res.text);
+  const supported = v?.supported === true;
+  await deps.judgeLog?.record({
+    task: "discover_piece", originalId: null, targetLanguage: null, level: null, sourceLanguage: language, writerModel, judgeModel: res.model,
+    promptVersion: null, supported, issues: Array.isArray(v?.issues) ? (v!.issues as unknown[]).map(String) : [], sampled: false,
+    sourceText: notes, candidateText: text, tailoringHash: null,
+  });
+  return supported;
 }
 
 function parsePiece(text: string): { headline: string; excerpt: string | null; paragraphs: string[] } | null {
@@ -171,7 +198,7 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
         const stock = deps.dry ? null : await pickStockImage(deps.stock, stockQueryForGenre(genre), story.headline);
         const row: Omit<OriginalRow, "id"> = {
           kind: "story", language, headline: story.headline, excerpt: story.excerpt, body: story.paragraphs.join("\n\n").slice(0, CONFIG.originals.maxBodyChars),
-          fullText: true, images: stock ? [stock.image] : [], topics: [bucket.topic], countries: [], genre,
+          fullText: true, images: stock ? [stock.image] : [], topics: [bucket.topic], topicIds: topicNodesFor([bucket.topic]), countries: [], genre,
           provenance: { origin: "okiri_story", outletId: null, outletName: null, url: null, sources: [], model: res.model, params: { genre, theme: bucket.topic } },
           canonicalUrl: null, publishedAt: now.toISOString(), fetchedAt: now.toISOString(),
           expiresAt: new Date(now.getTime() + CONFIG.originals.storyMaxAgeDays * 86_400_000).toISOString(),
@@ -220,11 +247,13 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
           stats.droppedOverlap++;
           continue;
         }
-        if (!(await judged(deps, notes, `${piece.headline}\n${text}`))) {
+        if (!(await judged(deps, notes, `${piece.headline}\n${text}`, res.model, language))) {
           stats.droppedUnsupported++;
           continue;
         }
         let images = licensedResearchImages(research);
+        const fromSearch = images.length === 0 ? searchResultImage(research) : null;
+        if (fromSearch) images = [fromSearch];
         if (images.length === 0 && !deps.dry) {
           const stock = await pickStockImage(deps.stock, stockQuery([bucket.topic]), subject);
           if (stock) images = [stock.image];
@@ -232,7 +261,7 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
         const sources = toSources(research);
         const row: Omit<OriginalRow, "id"> = {
           kind: "discover", language, headline: piece.headline, excerpt: piece.excerpt, body: text.slice(0, CONFIG.originals.maxBodyChars), fullText: true,
-          images, topics: [bucket.topic], countries: [], genre,
+          images, topics: [bucket.topic], topicIds: topicNodesFor([bucket.topic]), countries: [], genre,
           provenance: {
             origin: "web_research", outletId: null, outletName: null, url: sources[0]?.url ?? null, sources, model: res.model,
             params: { subject: fold(subject), genre, topic: bucket.topic, researchModel: research.model },

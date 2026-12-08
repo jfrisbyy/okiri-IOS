@@ -2,7 +2,8 @@
 // the rewrite endpoint depend on. Live implementations: originals_store.ts
 // (Supabase); in-memory ones for tests and dry runs: originals_memory.ts.
 
-import type { OriginalKind, OriginalRow, OriginalSummary, Outlet } from "./originals_types.ts";
+import type { CefrBand } from "./config.ts";
+import type { NewsSource, OriginalKind, OriginalRow, OriginalSummary } from "./originals_types.ts";
 import type { LlmTask } from "./llm.ts";
 
 export interface OriginalFilter {
@@ -10,6 +11,8 @@ export interface OriginalFilter {
   /** Source language of the original. */
   languages?: string[];
   topics?: string[];
+  /** FE-4 tree nodes (any of). */
+  topicIds?: number[];
   countries?: string[];
   outletIds?: string[];
   /** Only items published/fetched after this time. */
@@ -18,9 +21,12 @@ export interface OriginalFilter {
 }
 
 export interface OriginalsStore {
-  /** Enabled outlets, least recently polled first (failing outlets backed off). */
-  outletsDue(limit: number, now: Date): Promise<Outlet[]>;
-  recordPoll(outletId: string, ok: boolean, now: Date): Promise<void>;
+  /** Counts one more story cited from an outlet (its domain), keeping the name results give it. */
+  recordSource(id: string, name: string): Promise<void>;
+  /** Outlets seen in results, most cited first (the follow picker; FE-7, no curated catalogue). */
+  sources(limit: number): Promise<NewsSource[]>;
+  /** Anonymous request demand for news (feed v2 counts it): the most requested refs of a kind. */
+  newsDemand(kind: "country" | "outlet" | "topic", sinceDays: number, limit: number): Promise<{ ref: string; hits: number }[]>;
   /** Canonical URLs + headlines of non-expired originals of a kind, for dedupe. */
   recentForDedupe(kind: OriginalKind, sinceDays: number, now: Date): Promise<{ canonicalUrl: string | null; headline: string; publishedAt: string | null }[]>;
   /** Inserts an original; returns its id, or null when the canonical URL already exists. */
@@ -71,4 +77,57 @@ export interface CachedRewrite {
 export interface RewriteCache {
   get(key: string, now: Date): Promise<CachedRewrite | null>;
   put(key: string, payload: unknown, now: Date, ttlHours: number): Promise<void>;
+}
+
+/** A shared level version as stored: one per original per (target language, level). */
+export interface StoredLevelVersion {
+  originalId: string;
+  language: string;
+  level: CefrBand;
+  headline: string;
+  paragraphs: string[];
+  /** The wire lex of the version (ids, counts, bands, forms) when the language has a lexicon. */
+  lex: unknown | null;
+  lexiconVersion: number | null;
+  model: string | null;
+  promptVersion: number;
+  judged: boolean;
+  createdAt: string;
+}
+
+/** The shared level versions (migration 0014 `original_level_versions`). */
+export interface LevelVersionStore {
+  get(originalId: string, language: string, level: CefrBand): Promise<StoredLevelVersion | null>;
+  save(v: StoredLevelVersion, checks: Record<string, unknown>): Promise<void>;
+  /** Records a failed attempt; the row is given up after `maxAttempts`. */
+  fail(originalId: string, language: string, level: CefrBand, error: string, maxAttempts: number): Promise<void>;
+  /** Queued versions to write, most requested first. */
+  queue(limit: number, maxAttempts: number): Promise<{ originalId: string; language: string; level: CefrBand }[]>;
+}
+
+/** One faithfulness verdict, kept as training data (no user id: a personal rewrite carries its tailoring hash only). */
+export interface JudgeVerdict {
+  task: "level_version" | "personal_rewrite" | "discover_piece";
+  originalId: string | null;
+  targetLanguage: string | null;
+  level: CefrBand | null;
+  sourceLanguage: string | null;
+  writerModel: string | null;
+  judgeModel: string | null;
+  promptVersion: number | null;
+  supported: boolean;
+  issues: string[];
+  sampled: boolean;
+  sourceText: string;
+  candidateText: string;
+  tailoringHash: string | null;
+}
+
+export interface JudgeLog {
+  record(v: JudgeVerdict): Promise<void>;
+}
+
+/** The tier the server believes for a caller (`entitlement_tier`, migration 0014). */
+export interface EntitlementSource {
+  tierOf(userId: string | null): Promise<"guest" | "free" | "paid">;
 }

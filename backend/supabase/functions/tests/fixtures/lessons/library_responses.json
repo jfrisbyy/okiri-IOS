@@ -1,0 +1,595 @@
+{
+  "v": 1,
+  "note": "Placeholder text only: no target-language prose is authored in fixtures.",
+  "responses": [
+    {
+      "v": 1,
+      "requestId": "0c0c0c0c-0000-4000-8000-000000000001",
+      "item": {
+        "v": 1,
+        "id": "6f1c2d3e-0000-4000-8000-000000000001",
+        "type": "micro_lesson",
+        "language": "fr",
+        "nativeLanguage": "en",
+        "level": "A2",
+        "conceptId": "passe-compose-avoir",
+        "targets": [],
+        "theme": null,
+        "source": null,
+        "title": "Placeholder lesson title",
+        "intro": {
+          "rule": "Placeholder rule line.",
+          "example": "tgt-ex-1 tgt-ex-2.",
+          "exampleMeaning": "Placeholder example meaning.",
+          "commonMistake": null
+        },
+        "entries": [],
+        "scenario": null,
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "mc",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "What does “tgt-w1” mean?",
+            "statement": null,
+            "options": [
+              "meaning-1",
+              "meaning-2",
+              "meaning-3"
+            ],
+            "correctIndex": 0,
+            "correct": null,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-w1",
+            "meaning": "meaning-1",
+            "hint": null,
+            "explanation": "Placeholder note.",
+            "conceptId": "passe-compose-avoir",
+            "targets": [
+              "tgt-w1"
+            ],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q2",
+            "kind": "tf",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "True or false?",
+            "statement": "“tgt-w2” means meaning-2.",
+            "options": [],
+            "correctIndex": null,
+            "correct": true,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-w2",
+            "meaning": "meaning-2",
+            "hint": null,
+            "explanation": null,
+            "conceptId": "passe-compose-avoir",
+            "targets": [
+              "tgt-w2"
+            ],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q3",
+            "kind": "fill_blank",
+            "role": null,
+            "promptLanguage": "target",
+            "prompt": "tgt-s1 _____-y tgt-s3.",
+            "statement": null,
+            "options": [],
+            "correctIndex": null,
+            "correct": null,
+            "answer": "tgt-vb",
+            "accepted": [],
+            "closeEnough": [
+              "tgt-vb-y"
+            ],
+            "form": "tgt-vb",
+            "meaning": "meaning-vb",
+            "hint": "Placeholder sentence meaning.",
+            "explanation": "Placeholder completed note.",
+            "conceptId": "passe-compose-avoir",
+            "targets": [
+              "tgt-vb"
+            ],
+            "evidence": "recall"
+          },
+          {
+            "id": "q4",
+            "kind": "translate",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "Translate:",
+            "statement": "meaning-4",
+            "options": [],
+            "correctIndex": null,
+            "correct": null,
+            "answer": "tgt-w4",
+            "accepted": [
+              "tgt-w4b"
+            ],
+            "closeEnough": [],
+            "form": "tgt-w4",
+            "meaning": "meaning-4",
+            "hint": null,
+            "explanation": null,
+            "conceptId": "passe-compose-avoir",
+            "targets": [
+              "tgt-w4"
+            ],
+            "evidence": "recall"
+          }
+        ],
+        "bandCounts": [
+          12,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "personal": false,
+        "status": "active",
+        "promptVersion": 1,
+        "createdAt": "2026-12-07T10:00:00.000Z"
+      },
+      "reused": true,
+      "fit": 0.82
+    },
+    {
+      "v": 1,
+      "requestId": "0c0c0c0c-0000-4000-8000-000000000002",
+      "item": {
+        "v": 1,
+        "id": "6f1c2d3e-0000-4000-8000-000000000002",
+        "type": "word_pack",
+        "language": "xx",
+        "nativeLanguage": "en",
+        "level": "A1",
+        "conceptId": null,
+        "targets": [
+          "tgt-a",
+          "tgt-b",
+          "tgt-c",
+          "tgt-d"
+        ],
+        "theme": null,
+        "source": null,
+        "title": "Placeholder pack title",
+        "intro": null,
+        "entries": [
+          {
+            "form": "tgt-a",
+            "meaning": "meaning-a",
+            "example": "tgt-a tgt-ex.",
+            "exampleMeaning": "Placeholder a."
+          },
+          {
+            "form": "tgt-b",
+            "meaning": "meaning-b",
+            "example": "tgt-b tgt-ex.",
+            "exampleMeaning": "Placeholder b."
+          },
+          {
+            "form": "tgt-c",
+            "meaning": "meaning-c",
+            "example": "tgt-c tgt-ex.",
+            "exampleMeaning": "Placeholder c."
+          },
+          {
+            "form": "tgt-d",
+            "meaning": "meaning-d",
+            "example": "tgt-d tgt-ex.",
+            "exampleMeaning": "Placeholder d."
+          }
+        ],
+        "scenario": null,
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "mc",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "What does “tgt-a” mean?",
+            "statement": null,
+            "options": [
+              "meaning-a",
+              "meaning-b",
+              "meaning-c",
+              "meaning-d"
+            ],
+            "correctIndex": 0,
+            "correct": null,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-a",
+            "meaning": "meaning-a",
+            "hint": null,
+            "explanation": null,
+            "conceptId": null,
+            "targets": [
+              "tgt-a"
+            ],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q2",
+            "kind": "tf",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "True or false?",
+            "statement": "“tgt-b” means meaning-c.",
+            "options": [],
+            "correctIndex": null,
+            "correct": false,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-b",
+            "meaning": "meaning-b",
+            "hint": null,
+            "explanation": null,
+            "conceptId": null,
+            "targets": [
+              "tgt-b"
+            ],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q3",
+            "kind": "translate",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "Translate:",
+            "statement": "meaning-c",
+            "options": [],
+            "correctIndex": null,
+            "correct": null,
+            "answer": "tgt-c",
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-c",
+            "meaning": "meaning-c",
+            "hint": null,
+            "explanation": null,
+            "conceptId": null,
+            "targets": [
+              "tgt-c"
+            ],
+            "evidence": "recall"
+          }
+        ],
+        "bandCounts": null,
+        "personal": true,
+        "status": "active",
+        "promptVersion": 1,
+        "createdAt": "2026-12-07T10:00:00.000Z"
+      },
+      "reused": false,
+      "fit": null
+    },
+    {
+      "v": 1,
+      "requestId": "0c0c0c0c-0000-4000-8000-000000000003",
+      "item": {
+        "v": 1,
+        "id": "6f1c2d3e-0000-4000-8000-000000000003",
+        "type": "phrase_pack",
+        "language": "fr",
+        "nativeLanguage": "es",
+        "level": "B1",
+        "conceptId": "polite-requests",
+        "targets": [
+          "tgt-p1 tgt-q1",
+          "tgt-p2 tgt-q2",
+          "tgt-p3 tgt-q3"
+        ],
+        "theme": null,
+        "source": null,
+        "title": "Placeholder phrase pack",
+        "intro": null,
+        "entries": [
+          {
+            "form": "tgt-p1 tgt-q1",
+            "meaning": "phrase meaning 1",
+            "example": null,
+            "exampleMeaning": null
+          },
+          {
+            "form": "tgt-p2 tgt-q2",
+            "meaning": "phrase meaning 2",
+            "example": null,
+            "exampleMeaning": null
+          },
+          {
+            "form": "tgt-p3 tgt-q3",
+            "meaning": "phrase meaning 3",
+            "example": null,
+            "exampleMeaning": null
+          }
+        ],
+        "scenario": null,
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "mc",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "Which phrase means “phrase meaning 1”?",
+            "statement": null,
+            "options": [
+              "tgt-p1 tgt-q1",
+              "tgt-p2 tgt-q2",
+              "tgt-p3 tgt-q3"
+            ],
+            "correctIndex": 0,
+            "correct": null,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-p1 tgt-q1",
+            "meaning": "phrase meaning 1",
+            "hint": null,
+            "explanation": null,
+            "conceptId": "polite-requests",
+            "targets": [
+              "tgt-p1 tgt-q1"
+            ],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q2",
+            "kind": "tf",
+            "role": null,
+            "promptLanguage": "native",
+            "prompt": "True or false?",
+            "statement": "“tgt-p2 tgt-q2” means phrase meaning 3.",
+            "options": [],
+            "correctIndex": null,
+            "correct": false,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-p2 tgt-q2",
+            "meaning": "phrase meaning 2",
+            "hint": null,
+            "explanation": null,
+            "conceptId": "polite-requests",
+            "targets": [
+              "tgt-p2 tgt-q2"
+            ],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q3",
+            "kind": "fill_blank",
+            "role": null,
+            "promptLanguage": "target",
+            "prompt": "tgt-p3 _____ tgt-r.",
+            "statement": null,
+            "options": [],
+            "correctIndex": null,
+            "correct": null,
+            "answer": "tgt-q3",
+            "accepted": [
+              "tgt-q3b"
+            ],
+            "closeEnough": [],
+            "form": "tgt-p3 tgt-q3",
+            "meaning": "phrase meaning 3",
+            "hint": "Placeholder sentence meaning.",
+            "explanation": null,
+            "conceptId": "polite-requests",
+            "targets": [
+              "tgt-p3 tgt-q3"
+            ],
+            "evidence": "recall"
+          }
+        ],
+        "bandCounts": null,
+        "personal": false,
+        "status": "active",
+        "promptVersion": 1,
+        "createdAt": "2026-12-07T10:00:00.000Z"
+      },
+      "reused": true,
+      "fit": 0.9
+    },
+    {
+      "v": 1,
+      "requestId": "0c0c0c0c-0000-4000-8000-000000000004",
+      "item": {
+        "v": 1,
+        "id": "6f1c2d3e-0000-4000-8000-000000000004",
+        "type": "comprehension_check",
+        "language": "fr",
+        "nativeLanguage": "en",
+        "level": "A2",
+        "conceptId": null,
+        "targets": [],
+        "theme": null,
+        "source": {
+          "kind": "clip",
+          "ref": "clip:vid00000001:30-90",
+          "textHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "title": "Placeholder check title",
+        "intro": null,
+        "entries": [],
+        "scenario": null,
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "mc",
+            "role": "gist",
+            "promptLanguage": "native",
+            "prompt": "What is the clip mostly about?",
+            "statement": null,
+            "options": [
+              "gist-1",
+              "gist-2",
+              "gist-3"
+            ],
+            "correctIndex": 1,
+            "correct": null,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": null,
+            "meaning": null,
+            "hint": null,
+            "explanation": null,
+            "conceptId": null,
+            "targets": [],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q2",
+            "kind": "tf",
+            "role": "detail",
+            "promptLanguage": "native",
+            "prompt": "True or false?",
+            "statement": "Placeholder detail claim.",
+            "options": [],
+            "correctIndex": null,
+            "correct": true,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": null,
+            "meaning": null,
+            "hint": null,
+            "explanation": null,
+            "conceptId": null,
+            "targets": [],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q3",
+            "kind": "mc",
+            "role": "word",
+            "promptLanguage": "native",
+            "prompt": "In the clip, what does “tgt-k” mean?",
+            "statement": null,
+            "options": [
+              "meaning-k",
+              "meaning-l",
+              "meaning-m"
+            ],
+            "correctIndex": 0,
+            "correct": null,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": "tgt-k",
+            "meaning": "meaning-k",
+            "hint": null,
+            "explanation": null,
+            "conceptId": "everyday-vocab",
+            "targets": [
+              "tgt-k"
+            ],
+            "evidence": "recognition"
+          }
+        ],
+        "bandCounts": null,
+        "personal": false,
+        "status": "active",
+        "promptVersion": 1,
+        "createdAt": "2026-12-07T10:00:00.000Z"
+      },
+      "reused": false,
+      "fit": null
+    },
+    {
+      "v": 1,
+      "requestId": "0c0c0c0c-0000-4000-8000-000000000005",
+      "item": {
+        "v": 1,
+        "id": "6f1c2d3e-0000-4000-8000-000000000005",
+        "type": "comprehension_check",
+        "language": "xx",
+        "nativeLanguage": null,
+        "level": "B2",
+        "conceptId": null,
+        "targets": [],
+        "theme": null,
+        "source": {
+          "kind": "article",
+          "ref": "article:0b0b0b0b-0000-4000-8000-000000000009",
+          "textHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "title": "tgt-title tgt-check",
+        "intro": null,
+        "entries": [],
+        "scenario": null,
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "mc",
+            "role": "gist",
+            "promptLanguage": "target",
+            "prompt": "tgt-q tgt-gist?",
+            "statement": null,
+            "options": [
+              "tgt-o1",
+              "tgt-o2",
+              "tgt-o3",
+              "tgt-o4"
+            ],
+            "correctIndex": 2,
+            "correct": null,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": null,
+            "meaning": null,
+            "hint": null,
+            "explanation": null,
+            "conceptId": null,
+            "targets": [],
+            "evidence": "recognition"
+          },
+          {
+            "id": "q2",
+            "kind": "tf",
+            "role": "detail",
+            "promptLanguage": "target",
+            "prompt": "tgt-q tgt-tf?",
+            "statement": "tgt-claim tgt-detail.",
+            "options": [],
+            "correctIndex": null,
+            "correct": false,
+            "answer": null,
+            "accepted": [],
+            "closeEnough": [],
+            "form": null,
+            "meaning": null,
+            "hint": null,
+            "explanation": null,
+            "conceptId": null,
+            "targets": [],
+            "evidence": "recognition"
+          }
+        ],
+        "bandCounts": null,
+        "personal": false,
+        "status": "active",
+        "promptVersion": 1,
+        "createdAt": "2026-12-07T10:00:00.000Z"
+      },
+      "reused": true,
+      "fit": 0.71
+    }
+  ]
+}

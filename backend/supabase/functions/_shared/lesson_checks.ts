@@ -1,0 +1,389 @@
+// lesson_checks.ts — rule checks every generated library item must pass before the judge sees
+// it (pass-3 notes: "rule checks that every question is gradable, with accepted alternatives, so
+// mastery proof stays trustworthy"), and the reader that turns a model's JSON into an item.
+// Pure and language-agnostic: nothing here knows a language's words; the rules are about shape.
+//
+// A question is GRADABLE when the app can mark any answer right or wrong without a human:
+//   • multiple choice: 3–4 distinct options, exactly one marked right, the right one not
+//     repeated under another spelling;
+//   • true/false: a statement and a truth value;
+//   • fill-blank: a sentence with the blank exactly once, an answer of a few words that the
+//     sentence does not already print, alternatives with the answer's shape (they must fit the
+//     same hole), close-enough forms that CONTAIN the answer (the "typed the whole word into a
+//     ___-y blank" case), and a hint that does not give the answer away;
+//   • translate: native-language text to put into the target language and an answer.
+// Item-level rules: the type's question, typed and entry counts; a micro lesson opens on a tap
+// item and ends on a typed one (recognition AND recall, D6); a pack's drill only uses the
+// pack's own entries; a comprehension check asks only tap questions, starts with the gist and
+// is written in the learner's language below CONFIG.lessonLibrary.comprehensionTargetLanguageFrom.
+
+import { CONFIG } from "./config.ts";
+import type { CefrBand } from "./config.ts";
+import {
+  BLANK_TOKEN, comprehensionInNative, evidenceOf, isSlug, isTypedKind, normalizeTarget, QUESTION_KINDS, QUESTION_ROLES,
+} from "./lesson_contract.ts";
+import type {
+  LessonIntro, LessonNeed, LibraryItem, LibraryItemType, LibraryQuestion, LibrarySource, PackEntry, QuestionKind, QuestionRole,
+} from "./lesson_contract.ts";
+
+type LibCfg = typeof CONFIG.lessonLibrary;
+
+// ---------------------------------------------------------------------------
+// Normalisation (mirrors the app's AnswerGrader.normalize / fold / spellingKey)
+
+/** NFC, typographic quotes folded, whitespace collapsed, trailing sentence punctuation dropped, lower-cased. */
+export function normalizeAnswer(s: string): string {
+  return s.normalize("NFC")
+    .replace(/[’‘`ʼ´‛]/g, "'")
+    .replace(/[“”„«»]/g, '"')
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[.!?…]+$/u, "")
+    .trim()
+    .toLowerCase();
+}
+
+/** Diacritics folded away. */
+export function foldDiacritics(s: string): string {
+  return s.normalize("NFD").replace(/\p{M}+/gu, "").normalize("NFC");
+}
+
+/** Letters and digits alone, accents folded: two forms with the same key are one spelling typed differently. */
+export function spellingKey(s: string): string {
+  return foldDiacritics(normalizeAnswer(s)).replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
+/** Words of a form; an elision ("l'x") counts as two, as the app's AnswerGrader.words does. */
+export function wordCount(s: string): number {
+  return normalizeAnswer(s).split(/[\s']+/u).filter((w) => w.length > 0).length;
+}
+
+/** Whether `form` occurs in `text` as whole words (case- and accent-insensitive). */
+export function containsWholeWords(text: string, form: string): boolean {
+  const f = foldDiacritics(normalizeAnswer(form));
+  if (!f) return false;
+  const t = foldDiacritics(normalizeAnswer(text));
+  let from = 0;
+  while (true) {
+    const at = t.indexOf(f, from);
+    if (at < 0) return false;
+    const before = at === 0 ? "" : t[at - 1];
+    const after = at + f.length >= t.length ? "" : t[at + f.length];
+    const isWord = (c: string) => c !== "" && /[\p{L}\p{N}]/u.test(c);
+    if (!isWord(before) && !isWord(after)) return true;
+    from = at + 1;
+  }
+}
+
+function blankCount(s: string): number {
+  return s.split(BLANK_TOKEN).length - 1;
+}
+
+const MARKUP = /<[^>]+>|https?:\/\/|www\./i;
+
+function textProblems(path: string, value: string | null, max: number, required: boolean): string[] {
+  if (value === null || value.trim() === "") return required ? [`${path}:missing`] : [];
+  const out: string[] = [];
+  if (value.length > max) out.push(`${path}:too_long`);
+  if (MARKUP.test(value)) out.push(`${path}:markup`);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Question rules
+
+export function questionProblems(q: LibraryQuestion, cfg: LibCfg = CONFIG.lessonLibrary): string[] {
+  const p = q.id;
+  const out: string[] = [];
+  out.push(...textProblems(`${p}.prompt`, q.prompt, cfg.maxPromptChars, true));
+  out.push(...textProblems(`${p}.explanation`, q.explanation, cfg.maxExplanationChars, false));
+  out.push(...textProblems(`${p}.hint`, q.hint, cfg.maxPromptChars, false));
+  if (q.evidence !== evidenceOf(q.kind)) out.push(`${p}:evidence_mismatch`);
+  switch (q.kind) {
+    case "mc": {
+      const [lo, hi] = cfg.mcOptions;
+      if (q.options.length < lo || q.options.length > hi) out.push(`${p}:mc_option_count`);
+      if (q.options.some((o) => o.trim() === "")) out.push(`${p}:mc_empty_option`);
+      for (const [i, o] of q.options.entries()) out.push(...textProblems(`${p}.options[${i}]`, o, cfg.maxOptionChars, false));
+      const keys = q.options.map(spellingKey);
+      if (new Set(keys).size !== keys.length) out.push(`${p}:mc_duplicate_options`);
+      if (q.correctIndex === null || !Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex >= q.options.length) {
+        out.push(`${p}:mc_no_key`);
+      }
+      if (q.answer !== null || q.accepted.length > 0 || q.closeEnough.length > 0 || q.correct !== null) out.push(`${p}:mc_stray_fields`);
+      break;
+    }
+    case "tf": {
+      out.push(...textProblems(`${p}.statement`, q.statement, cfg.maxPromptChars, true));
+      if (typeof q.correct !== "boolean") out.push(`${p}:tf_no_key`);
+      if (q.options.length > 0 || q.correctIndex !== null || q.answer !== null) out.push(`${p}:tf_stray_fields`);
+      break;
+    }
+    case "fill_blank":
+    case "translate": {
+      const answer = q.answer?.trim() ?? "";
+      if (!answer) {
+        out.push(`${p}:typed_no_answer`);
+        break;
+      }
+      if (wordCount(answer) > cfg.maxAnswerWords) out.push(`${p}:typed_answer_too_long`);
+      if (MARKUP.test(answer)) out.push(`${p}.answer:markup`);
+      if (q.options.length > 0 || q.correctIndex !== null || q.correct !== null) out.push(`${p}:typed_stray_fields`);
+      if (q.accepted.length + q.closeEnough.length > cfg.maxAlternatives * 2) out.push(`${p}:too_many_alternatives`);
+      const answerKey = spellingKey(answer);
+      const seen = new Set([normalizeAnswer(answer)]);
+      for (const alt of q.accepted) {
+        const n = normalizeAnswer(alt);
+        if (!n || seen.has(n)) out.push(`${p}:accepted_duplicate`);
+        seen.add(n);
+        // An accent-only variant is an accent slip (the app says so), never a second answer.
+        if (n !== normalizeAnswer(answer) && foldDiacritics(n) === foldDiacritics(normalizeAnswer(answer))) out.push(`${p}:accepted_accent_variant`);
+        if (q.kind === "fill_blank" && wordCount(alt) !== wordCount(answer)) out.push(`${p}:accepted_does_not_fit_blank`);
+      }
+      for (const close of q.closeEnough) {
+        const n = normalizeAnswer(close);
+        if (!n || seen.has(n)) out.push(`${p}:close_enough_duplicate`);
+        seen.add(n);
+        // Close enough means the answer is in there (typed the whole word, added the article):
+        // never a different word the model happens to find acceptable.
+        if (!spellingKey(close).includes(answerKey)) out.push(`${p}:close_enough_not_containing_answer`);
+      }
+      if (q.kind === "fill_blank") {
+        if (blankCount(q.prompt) !== 1) out.push(`${p}:fill_blank_count`);
+        const printed = q.prompt.split(BLANK_TOKEN).join(" ");
+        if (containsWholeWords(printed, answer)) out.push(`${p}:fill_blank_answer_printed`);
+        if (q.promptLanguage !== "target") out.push(`${p}:fill_blank_prompt_language`);
+      } else {
+        out.push(...textProblems(`${p}.statement`, q.statement, cfg.maxPromptChars, true));
+        if (blankCount(q.prompt) > 0) out.push(`${p}:translate_has_blank`);
+        if (q.statement && containsWholeWords(q.statement, answer)) out.push(`${p}:translate_answer_printed`);
+      }
+      if (q.hint && containsWholeWords(q.hint, answer)) out.push(`${p}:hint_reveals_answer`);
+      break;
+    }
+  }
+  if (q.conceptId !== null && !isSlug(q.conceptId)) out.push(`${p}:concept_id`);
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Item rules
+
+function inRange(n: number, r: number[]): boolean {
+  return n >= r[0] && n <= r[1];
+}
+
+export function itemProblems(item: LibraryItem, cfg: LibCfg = CONFIG.lessonLibrary): string[] {
+  const out: string[] = [];
+  const shape = cfg.shapes[item.type];
+  if (!shape) return ["type:unknown"];
+  out.push(...textProblems("title", item.title, cfg.maxTitleChars, true));
+  const typed = item.questions.filter((q) => isTypedKind(q.kind)).length;
+  if (!inRange(item.questions.length, shape.questions)) out.push("questions:count");
+  if (!inRange(typed, shape.typed)) out.push("questions:typed_count");
+  if (!inRange(item.entries.length, shape.entries)) out.push("entries:count");
+  const ids = item.questions.map((q) => q.id);
+  if (new Set(ids).size !== ids.length) out.push("questions:duplicate_ids");
+  for (const q of item.questions) out.push(...questionProblems(q, cfg));
+  if (item.nativeLanguage === null && item.questions.some((q) => q.promptLanguage === "native")) out.push("native:prompts_without_native_language");
+
+  switch (item.type) {
+    case "micro_lesson":
+    case "lesson_set": {
+      if (!item.intro) {
+        out.push("intro:missing");
+      } else {
+        out.push(...textProblems("intro.rule", item.intro.rule, cfg.maxExplanationChars, true));
+        out.push(...textProblems("intro.example", item.intro.example, cfg.maxPromptChars, false));
+      }
+      if (item.conceptId === null) out.push("concept:missing");
+      const first = item.questions[0], last = item.questions[item.questions.length - 1];
+      if (first && isTypedKind(first.kind)) out.push("questions:must_open_on_tap");
+      if (last && !isTypedKind(last.kind)) out.push("questions:must_end_on_typed_recall");
+      // The worked example never prints what an item asks (the app's lesson-10-5 rule).
+      if (item.intro?.example) {
+        for (const q of item.questions) {
+          if (q.answer && containsWholeWords(item.intro.example, q.answer)) out.push(`${q.id}:answer_in_intro_example`);
+        }
+      }
+      break;
+    }
+    case "word_pack":
+    case "phrase_pack":
+    case "scenario_pack": {
+      const forms = new Set<string>();
+      for (const [i, e] of item.entries.entries()) {
+        out.push(...textProblems(`entries[${i}].form`, e.form, cfg.maxOptionChars, true));
+        out.push(...textProblems(`entries[${i}].meaning`, e.meaning, cfg.maxOptionChars, true));
+        out.push(...textProblems(`entries[${i}].example`, e.example, cfg.maxPromptChars, false));
+        const k = normalizeTarget(e.form);
+        if (forms.has(k)) out.push(`entries[${i}]:duplicate`);
+        forms.add(k);
+      }
+      for (const q of item.questions) {
+        if (q.targets.length === 0) out.push(`${q.id}:drill_without_target`);
+        for (const t of q.targets) if (!forms.has(t)) out.push(`${q.id}:drill_target_not_in_pack`);
+      }
+      if (item.type === "scenario_pack") out.push(...textProblems("scenario", item.scenario, cfg.maxPromptChars, true));
+      break;
+    }
+    case "comprehension_check": {
+      if (item.source === null) out.push("source:missing");
+      if (item.questions.some((q) => isTypedKind(q.kind))) out.push("questions:comprehension_tap_only");
+      if (item.questions[0] && item.questions[0].role !== "gist") out.push("questions:comprehension_gist_first");
+      if (item.questions.some((q) => q.role === null)) out.push("questions:comprehension_role_missing");
+      const want = comprehensionInNative(item.level, cfg.comprehensionTargetLanguageFrom) ? "native" : "target";
+      if (item.questions.some((q) => q.promptLanguage !== want)) out.push("questions:comprehension_prompt_language");
+      break;
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Reading a model's reply
+
+function str(v: unknown): string | null {
+  return typeof v === "string" && v.trim() !== "" ? v.trim() : null;
+}
+
+function strList(v: unknown, max: number): string[] {
+  if (!Array.isArray(v)) return [];
+  const out: string[] = [];
+  for (const s of v) if (typeof s === "string" && s.trim() !== "" && !out.includes(s.trim())) out.push(s.trim());
+  return out.slice(0, max);
+}
+
+/** The prompt language of a question of `kind` in an item of `type` at `level` (the server decides, not the model). */
+export function promptLanguageFor(type: LibraryItemType, kind: QuestionKind, level: CefrBand, cfg: LibCfg = CONFIG.lessonLibrary): "native" | "target" {
+  if (type === "comprehension_check") return comprehensionInNative(level, cfg.comprehensionTargetLanguageFrom) ? "native" : "target";
+  if (kind === "fill_blank") return "target";
+  // Lesson and pack prompts are lines like "What does … mean?" in the learner's language.
+  return "native";
+}
+
+function readQuestion(raw: unknown, index: number, item: { type: LibraryItemType; level: CefrBand; conceptId: string | null }, cfg: LibCfg): LibraryQuestion | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const kind = (QUESTION_KINDS as readonly string[]).includes(r.kind as string) ? r.kind as QuestionKind : null;
+  if (kind === null) return null;
+  const role = (QUESTION_ROLES as readonly string[]).includes(r.role as string) ? r.role as QuestionRole : null;
+  const typed = isTypedKind(kind);
+  const answer = typed ? str(r.answer) : null;
+  return {
+    id: `q${index + 1}`,
+    kind,
+    role: item.type === "comprehension_check" ? role : null,
+    promptLanguage: promptLanguageFor(item.type, kind, item.level, cfg),
+    prompt: str(r.prompt) ?? "",
+    statement: kind === "tf" || kind === "translate" ? str(r.statement) : null,
+    options: kind === "mc" ? strList(r.options, 8) : [],
+    correctIndex: kind === "mc" && Number.isInteger(r.correctIndex) ? Number(r.correctIndex) : null,
+    correct: kind === "tf" && typeof r.correct === "boolean" ? r.correct : null,
+    answer,
+    accepted: typed ? strList(r.accepted, cfg.maxAlternatives) : [],
+    closeEnough: typed ? strList(r.closeEnough, cfg.maxAlternatives) : [],
+    form: str(r.form) ?? answer,
+    meaning: str(r.meaning),
+    hint: str(r.hint),
+    explanation: str(r.explanation),
+    conceptId: item.type === "comprehension_check" ? (isSlug(r.conceptId) ? r.conceptId : null) : item.conceptId,
+    targets: strList(r.targets, cfg.maxTargets).map(normalizeTarget),
+    evidence: evidenceOf(kind),
+  };
+}
+
+function readEntry(raw: unknown): PackEntry | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const form = str(r.form), meaning = str(r.meaning);
+  if (form === null || meaning === null) return null;
+  return { form, meaning, example: str(r.example), exampleMeaning: str(r.exampleMeaning) };
+}
+
+function readIntro(raw: unknown): LessonIntro | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const rule = str(r.rule);
+  if (rule === null) return null;
+  return { rule, example: str(r.example), exampleMeaning: str(r.exampleMeaning), commonMistake: str(r.commonMistake) };
+}
+
+/**
+ * The item a generation reply describes, filled with what the SERVER decides (id, type, language,
+ * level, keys, prompt languages, evidence, status); null when the reply has no questions at all.
+ * Whatever the model wrote is checked afterwards by `itemProblems` and the judge.
+ */
+export function readGenerated(
+  reply: Record<string, unknown>,
+  ctx: { id: string; need: LessonNeed; nativeLanguage: string | null; source: LibrarySource | null; personal: boolean; now: Date },
+  cfg: LibCfg = CONFIG.lessonLibrary,
+): LibraryItem | null {
+  const n = ctx.need;
+  const base = { type: n.type, level: n.level, conceptId: n.conceptId };
+  const rawQuestions = Array.isArray(reply.questions) ? reply.questions : [];
+  const questions = rawQuestions.map((q, i) => readQuestion(q, i, base, cfg)).filter((q): q is LibraryQuestion => q !== null);
+  if (questions.length === 0) return null;
+  const entries = Array.isArray(reply.entries) ? reply.entries.map(readEntry).filter((e): e is PackEntry => e !== null) : [];
+  const isPack = n.type === "word_pack" || n.type === "phrase_pack" || n.type === "scenario_pack";
+  const targets = isPack ? [...new Set(entries.map((e) => normalizeTarget(e.form)))] : n.targets;
+  return {
+    v: cfg.contractVersion,
+    id: ctx.id,
+    type: n.type,
+    language: n.language,
+    nativeLanguage: ctx.nativeLanguage,
+    level: n.level,
+    conceptId: n.conceptId,
+    targets,
+    theme: n.theme,
+    source: ctx.source,
+    title: str(reply.title) ?? "",
+    intro: n.type === "micro_lesson" || n.type === "lesson_set" ? readIntro(reply.intro) : null,
+    entries: isPack ? entries : [],
+    scenario: n.type === "scenario_pack" ? str(reply.scenario) : null,
+    questions,
+    bandCounts: null,
+    personal: ctx.personal,
+    status: "active",
+    promptVersion: cfg.promptVersion,
+    createdAt: ctx.now.toISOString(),
+  };
+}
+
+/** Adds the judge's missing alternatives to typed questions, keeping only those the rules accept. */
+export function mergeAlternatives(item: LibraryItem, alternatives: Record<string, unknown>, cfg: LibCfg = CONFIG.lessonLibrary): LibraryItem {
+  const questions = item.questions.map((q) => {
+    if (!isTypedKind(q.kind)) return q;
+    const extra = strList(alternatives[q.id], cfg.maxAlternatives);
+    let next = q;
+    for (const alt of extra) {
+      if (next.accepted.length >= cfg.maxAlternatives) break;
+      const candidate = { ...next, accepted: [...next.accepted, alt] };
+      if (questionProblems(candidate, cfg).length === questionProblems(next, cfg).length) next = candidate;
+    }
+    return next;
+  });
+  return { ...item, questions };
+}
+
+/** Every target-language string of an item (what the band profiler and the judge read). */
+export function targetLanguageText(item: LibraryItem): string[] {
+  const out: string[] = [];
+  if (item.intro?.example) out.push(item.intro.example);
+  for (const e of item.entries) {
+    out.push(e.form);
+    if (e.example) out.push(e.example);
+  }
+  for (const q of item.questions) {
+    if (q.promptLanguage === "target") {
+      out.push(q.prompt.split(BLANK_TOKEN).join(q.answer ?? ""));
+      if (q.statement) out.push(q.statement);
+      out.push(...q.options);
+    } else if (q.kind === "translate" && q.answer) {
+      out.push(q.answer);
+    }
+    if (q.form) out.push(q.form);
+  }
+  return out;
+}

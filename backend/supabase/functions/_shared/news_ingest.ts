@@ -1,284 +1,314 @@
-// news_ingest.ts — discovery through outlet feeds, then the article text.
+// news_ingest.ts — news from Perplexity search (FE-7, owner decision 8 December 2026).
 //
-// For each outlet due: fetch the RSS/Atom feed, parse it, drop what is already
-// known (canonical URL or near-identical headline), and — only where the owner
-// has marked the outlet `extraction_allowed` and robots.txt permits — fetch the
-// article page and extract the text and images. Pick a lead image (outlet's
-// own where `images_allowed`, else a licensed stock photo by topic), tag topics
-// and countries, and store ONE shared original. Per-learner rewrites are never
-// made here.
+// There is no outlet catalogue and no article extraction. Each run plans a few
+// searches (international news; the countries, followed outlets and domains
+// that feed requests asked news for, counted anonymously in `news_demand`),
+// asks the search model (Sonar through OpenRouter, server key) for recent
+// stories with their own URLs and short sourced notes, and keeps only stories
+// whose URL the search actually cited. A followed outlet narrows its search to
+// the outlet's domain, and its results are held to that domain. The outlet a
+// story is credited to is the domain its URL belongs to (`news_sources` records
+// what results cite: that is what learners follow). Images come from the
+// search's own result images, credited to the outlet; otherwise a licensed stock
+// photo by topic. Each story becomes ONE shared original whose body is the
+// sourced notes; the shared level versions (and paid learners' personal
+// versions) are written from it later. Per-learner text is never made here.
 
 import { CONFIG } from "./config.ts";
-import { extractArticle, robotsAllows } from "./article_extract.ts";
-import type { ExtractedArticle } from "./article_extract.ts";
-import type { LlmClient } from "./llm.ts";
+import type { LlmClient, LlmResponse } from "./llm.ts";
 import { extractJson } from "./llm.ts";
-import { classifyPrompt } from "./prompts.ts";
-import { parseFeed } from "./rss.ts";
-import type { FeedItem } from "./rss.ts";
-import { isDuplicate, newsExpiry, tagItem, validateTopics } from "./news_tagging.ts";
+import { BudgetExceeded } from "./metered_llm.ts";
+import { isDuplicate, newsExpiry, outletDomain, tagItem, topicNodesFor, validateTopics } from "./news_tagging.ts";
 import type { CapStore, OriginalsStore } from "./originals_ports.ts";
-import type { OriginalImage, Outlet, OriginalRow } from "./originals_types.ts";
+import type { OriginalImage, OriginalRow } from "./originals_types.ts";
 import { hostOf, isHttpsUrl } from "./originals_types.ts";
 import { isSourceLanguage } from "./languages.ts";
-import { pickStockImage, stockQuery, usableLead } from "./stock_images.ts";
+import { newsSearchPrompt } from "./prompts.ts";
+import type { NewsSearchDesk } from "./prompts.ts";
+import { pickStockImage, stockQuery } from "./stock_images.ts";
 import type { StockImageProvider } from "./stock_images.ts";
 import { canonicalUrl, truncate, utcDayOf } from "./text_utils.ts";
+import { TOPIC_TREE } from "./topics.ts";
+import type { TopicTree } from "./topics.ts";
 
-export interface HttpResult {
-  ok: boolean;
-  status: number;
-  text: string;
-  /** Final URL after redirects. */
-  url: string;
-}
-
-export interface HttpFetcher {
-  get(url: string, opts: { maxBytes: number; accept: string }): Promise<HttpResult>;
-}
-
-/** Live fetcher: polite User-Agent, timeout, byte cap. */
-export class FetchHttp implements HttpFetcher {
-  private userAgent: string;
-  private fetchFn: (url: string, init?: RequestInit) => Promise<Response>;
-  constructor(contactUrl: string, fetchFn: (url: string, init?: RequestInit) => Promise<Response> = fetch) {
-    this.userAgent = `${CONFIG.newsIngest.userAgentName} (+${contactUrl})`;
-    this.fetchFn = fetchFn;
-  }
-  async get(url: string, opts: { maxBytes: number; accept: string }): Promise<HttpResult> {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), CONFIG.newsIngest.fetchTimeoutMs);
-    try {
-      const res = await this.fetchFn(url, { headers: { "user-agent": this.userAgent, accept: opts.accept }, signal: ctl.signal, redirect: "follow" });
-      const reader = res.body?.getReader();
-      let text = "";
-      if (reader) {
-        const dec = new TextDecoder();
-        let bytes = 0;
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          bytes += value.length;
-          text += dec.decode(value, { stream: true });
-          if (bytes > opts.maxBytes) {
-            await reader.cancel();
-            break;
-          }
-        }
-      } else {
-        text = (await res.text()).slice(0, opts.maxBytes);
-      }
-      return { ok: res.ok, status: res.status, text, url: res.url || url };
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-}
+/** Widens `as const` literals so tests may pass other values of the same shape. */
+type Widened<T> = T extends number ? number : T extends string ? string : T extends boolean ? boolean
+  : { readonly [K in keyof T]: Widened<T[K]> };
+export type NewsSearchConfig = Widened<typeof CONFIG.newsSearch>;
 
 export interface NewsIngestDeps {
   store: OriginalsStore;
-  http: HttpFetcher;
+  /** Metered search client (BudgetExceeded stops the run). */
+  llm: LlmClient;
   stock: StockImageProvider[];
-  /** Metered classifier client; null disables the LLM fallback. */
-  llm: LlmClient | null;
   caps: CapStore;
   now: () => Date;
-  sleep: (ms: number) => Promise<void>;
   /** Milliseconds left of the run's budget. */
   timeLeft: () => number;
-  /** Write nothing (dry run). */
+  /** Write nothing (dry run; the searches still run). */
   dry?: boolean;
+  cfg?: NewsSearchConfig;
+  tree?: TopicTree;
 }
 
 export interface NewsIngestStats {
-  outlets: number;
-  feedErrors: number;
-  seen: number;
-  duplicates: number;
+  searches: number;
+  stories: number;
   inserted: number;
-  articleFetches: number;
-  extractionSkipped: number;
-  robotsBlocked: number;
+  duplicates: number;
+  uncited: number;
+  offDomain: number;
+  tooFewFacts: number;
+  stale: number;
+  resultImages: number;
   stockImages: number;
-  classified: number;
   noImage: number;
+  stopped: "budget" | "search_cap" | "time" | null;
 }
 
-function outletImage(item: FeedItem, article: ExtractedArticle | null, outlet: Outlet): OriginalImage | null {
-  if (!outlet.imagesAllowed) return null;
-  const candidates: { url: string; width: number | null; height: number | null; credit: string | null; alt: string | null }[] = [];
-  if (article?.leadImage) candidates.push({ ...article.leadImage });
-  if (item.image) candidates.push({ ...item.image, alt: null });
-  for (const c of candidates) {
-    if (!usableLead(c)) continue;
+/** International desks rotate through these slugs (one per run slot), so runs do not repeat one query. */
+const INTL_ANGLES: (string | null)[] = [null, "politics", "business", "science", "sports", "culture", "technology", "environment"];
+
+/**
+ * The searches of one run: international news first, then the most requested countries,
+ * followed outlets (batched into domain filters) and domains, capped by `maxSearchesPerRun`.
+ */
+export async function planNewsSearches(store: OriginalsStore, now: Date, cfg: NewsSearchConfig = CONFIG.newsSearch, tree: TopicTree = TOPIC_TREE): Promise<NewsSearchDesk[]> {
+  const desks: NewsSearchDesk[] = [];
+  const hour = now.getUTCHours();
+  for (let i = 0; i < cfg.intlSearchesPerRun; i++) {
+    const angle = INTL_ANGLES[(hour * cfg.intlSearchesPerRun + i) % INTL_ANGLES.length];
+    const node = angle === null ? null : CONFIG.newsTopicTree.map[angle];
+    desks.push({ kind: "intl", country: null, topicLabel: node === undefined || node === null ? null : tree.nodes.get(node)?.label ?? null, domains: [] });
+  }
+  for (const c of await store.newsDemand("country", cfg.demandWindowDays, cfg.maxCountrySearchesPerRun)) {
+    if (/^[A-Z]{2}$/.test(c.ref)) desks.push({ kind: "country", country: c.ref, topicLabel: null, domains: [] });
+  }
+  const outlets = (await store.newsDemand("outlet", cfg.demandWindowDays, cfg.maxOutletSearchesPerRun * cfg.maxDomainsPerSearch))
+    .map((o) => o.ref).filter((d) => /^[a-z0-9][a-z0-9.-]{0,98}[a-z0-9]$/.test(d) && d.includes("."));
+  for (let i = 0; i < outlets.length; i += cfg.maxDomainsPerSearch) {
+    desks.push({ kind: "outlet", country: null, topicLabel: null, domains: outlets.slice(i, i + cfg.maxDomainsPerSearch) });
+  }
+  for (const t of await store.newsDemand("topic", cfg.demandWindowDays, cfg.maxTopicSearchesPerRun)) {
+    const label = tree.nodes.get(Number(t.ref))?.label;
+    if (label) desks.push({ kind: "topic", country: null, topicLabel: label, domains: [] });
+  }
+  return desks.slice(0, cfg.maxSearchesPerRun);
+}
+
+/** One story a search returned, validated. */
+export interface NewsHit {
+  headline: string;
+  url: string;
+  canonical: string;
+  outletId: string;
+  outletName: string;
+  publishedAt: string | null;
+  countries: string[];
+  language: string;
+  topics: string[];
+  topicIds: number[];
+  facts: string[];
+  image: OriginalImage | null;
+}
+
+export type HitProblem = "uncited" | "off_domain" | "too_few_facts" | "stale" | "malformed";
+
+/** Is `domain` (an outlet id) one of the allowed outlet domains, or below one? */
+function inDomains(domain: string, allowed: readonly string[]): boolean {
+  return allowed.some((d) => domain === d || domain.endsWith(`.${d}`));
+}
+
+/**
+ * The stories of one search reply, each checked: its URL must be one the search cited, on the
+ * desk's domains for a followed-outlet search, recent, and with enough sourced notes. Problems are
+ * counted, never served.
+ */
+export function parseNewsSearch(
+  res: Pick<LlmResponse, "text" | "citations" | "searchResults" | "images">,
+  desk: NewsSearchDesk,
+  now: Date,
+  cfg: NewsSearchConfig = CONFIG.newsSearch,
+): { hits: NewsHit[]; problems: HitProblem[] } {
+  const obj = extractJson(res.text);
+  const raw = Array.isArray(obj?.stories) ? obj!.stories as unknown[] : [];
+  const cited = new Set<string>();
+  for (const u of [...res.citations, ...(res.searchResults ?? []).map((r) => r.url)]) {
+    const c = canonicalUrl(u);
+    if (c) cited.add(c);
+  }
+  const hits: NewsHit[] = [];
+  const problems: HitProblem[] = [];
+  const maxAge = CONFIG.originals.newsMaxAgeDays * 86_400_000;
+  for (const r of raw.slice(0, cfg.storiesPerSearch * 2)) {
+    const o = r as Record<string, unknown>;
+    const headline = typeof o?.headline === "string" ? o.headline.trim() : "";
+    const url = typeof o?.url === "string" ? o.url.trim() : "";
+    const canonical = isHttpsUrl(url) ? canonicalUrl(url) : null;
+    const outletId = canonical ? outletDomain(url) : null;
+    if (!headline || !canonical || !outletId) {
+      problems.push("malformed");
+      continue;
+    }
+    // Never invent: the story's own page must be one the search cited.
+    if (!cited.has(canonical)) {
+      problems.push("uncited");
+      continue;
+    }
+    if (desk.kind === "outlet" && !inDomains(outletId, desk.domains)) {
+      problems.push("off_domain");
+      continue;
+    }
+    const facts = Array.isArray(o.facts)
+      ? [...new Set((o.facts as unknown[]).filter((f): f is string => typeof f === "string").map((f) => truncate(f.trim(), 400)).filter(Boolean))]
+      : [];
+    if (facts.length < cfg.minFactsPerStory) {
+      problems.push("too_few_facts");
+      continue;
+    }
+    const t = typeof o.publishedAt === "string" ? Date.parse(o.publishedAt) : NaN;
+    const publishedAt = Number.isFinite(t) && t <= now.getTime() + 3_600_000 ? new Date(t).toISOString() : null;
+    if (publishedAt && now.getTime() - Date.parse(publishedAt) > maxAge) {
+      problems.push("stale");
+      continue;
+    }
+    const modelCountries = Array.isArray(o.countries)
+      ? (o.countries as unknown[]).filter((c): c is string => typeof c === "string").map((c) => c.trim().toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c))
+      : [];
+    const tags = tagItem({
+      headline, excerpt: facts.join(" "), categories: [], url,
+      countries: [...(desk.country ? [desk.country] : []), ...modelCountries],
+    }, CONFIG.originals.maxTopics);
+    const modelTopics = validateTopics(o.topics);
+    const topics = modelTopics.length > 0 ? modelTopics : tags.topics;
+    const outletName = typeof o.outlet === "string" && o.outlet.trim() ? truncate(o.outlet.trim(), cfg.maxOutletNameChars) : outletId;
+    const lang = typeof o.language === "string" ? o.language.trim().toLowerCase() : "";
+    hits.push({
+      headline: truncate(headline, CONFIG.originals.maxHeadlineChars),
+      url,
+      canonical,
+      outletId,
+      outletName,
+      publishedAt,
+      countries: tags.countries,
+      language: isSourceLanguage(lang) ? lang : cfg.defaultSourceLanguage,
+      topics,
+      topicIds: topicNodesFor(topics, CONFIG.newsTopicTree.fallbackNode),
+      facts: facts.slice(0, cfg.maxFactsPerStory),
+      image: resultImage(res.images ?? [], url, outletName),
+    });
+    if (hits.length >= cfg.storiesPerSearch) break;
+  }
+  return { hits, problems };
+}
+
+/** The search's own image for a story's page, credited to the outlet; null when none fits. */
+export function resultImage(images: NonNullable<LlmResponse["images"]>, storyUrl: string, outletName: string): OriginalImage | null {
+  const page = canonicalUrl(storyUrl);
+  const host = hostOf(storyUrl);
+  for (const i of images) {
+    if (!isHttpsUrl(i.imageUrl) || !i.originUrl) continue;
+    const samePage = canonicalUrl(i.originUrl) === page;
+    if (!samePage && hostOf(i.originUrl) !== host) continue;
+    if (i.width !== null && i.width < CONFIG.images.minLeadWidth) continue;
     return {
-      url: c.url, lead: true, afterParagraph: null, credit: c.credit ? truncate(c.credit, 200) : `Image: ${outlet.name}`, creditUrl: item.link,
-      alt: c.alt, width: c.width, height: c.height, origin: article?.leadImage?.url === c.url ? "article" : "feed", license: "outlet",
+      url: i.imageUrl, lead: true, afterParagraph: null, credit: `Image: ${outletName}`, creditUrl: storyUrl, alt: null,
+      width: i.width, height: i.height, origin: "search_result", license: "source",
     };
   }
   return null;
 }
 
-function inlineImages(article: ExtractedArticle | null, outlet: Outlet, link: string, leadUrl: string | null): OriginalImage[] {
-  if (!article || !outlet.imagesAllowed) return [];
-  return article.inlineImages
-    .filter((i) => isHttpsUrl(i.url) && i.url !== leadUrl)
-    .slice(0, CONFIG.originals.maxImages - 1)
-    .map((i) => ({
-      url: i.url, lead: false, afterParagraph: i.afterParagraph, credit: i.credit ?? `Image: ${outlet.name}`, creditUrl: link, alt: i.alt,
-      width: i.width, height: i.height, origin: "article" as const, license: "outlet",
-    }));
-}
-
 export async function runNewsIngest(deps: NewsIngestDeps): Promise<NewsIngestStats> {
-  const C = CONFIG.newsIngest;
+  const cfg = deps.cfg ?? CONFIG.newsSearch;
   const now = deps.now();
+  const day = utcDayOf(now);
   const stats: NewsIngestStats = {
-    outlets: 0, feedErrors: 0, seen: 0, duplicates: 0, inserted: 0, articleFetches: 0, extractionSkipped: 0, robotsBlocked: 0,
-    stockImages: 0, classified: 0, noImage: 0,
+    searches: 0, stories: 0, inserted: 0, duplicates: 0, uncited: 0, offDomain: 0, tooFewFacts: 0, stale: 0, resultImages: 0, stockImages: 0,
+    noImage: 0, stopped: null,
   };
-  const known = await deps.store.recentForDedupe("news", C.dedupeWindowDays + CONFIG.originals.newsMaxAgeDays, now);
-  const outlets = await deps.store.outletsDue(C.maxOutletsPerRun, now);
-  const robotsCache = new Map<string, string | null>();
-  const lastHit = new Map<string, number>();
-
-  const politeGet = async (url: string, opts: { maxBytes: number; accept: string }): Promise<HttpResult> => {
-    const host = hostOf(url);
-    const wait = (lastHit.get(host) ?? 0) + C.perHostDelayMs - Date.now();
-    if (wait > 0) await deps.sleep(wait);
-    lastHit.set(host, Date.now());
-    return await deps.http.get(url, opts);
-  };
-
-  const robotsOk = async (url: string): Promise<boolean> => {
-    if (!CONFIG.newsIngest.respectRobots) return true;
-    const u = new URL(url);
-    if (!robotsCache.has(u.host)) {
-      try {
-        const r = await politeGet(`${u.protocol}//${u.host}/robots.txt`, { maxBytes: 200_000, accept: "text/plain" });
-        robotsCache.set(u.host, r.ok ? r.text : null);
-      } catch {
-        robotsCache.set(u.host, null);
+  const known = await deps.store.recentForDedupe("news", CONFIG.newsIngest.dedupeWindowDays + CONFIG.originals.newsMaxAgeDays, now);
+  const desks = await planNewsSearches(deps.store, now, cfg, deps.tree ?? TOPIC_TREE);
+  try {
+    for (const desk of desks) {
+      if (deps.timeLeft() < 10_000) {
+        stats.stopped = "time";
+        break;
       }
-    }
-    const txt = robotsCache.get(u.host);
-    return txt === null || txt === undefined ? true : robotsAllows(txt, C.userAgentName, u.pathname + u.search);
-  };
-
-  for (const outlet of outlets) {
-    if (deps.timeLeft() < 5_000) break;
-    stats.outlets++;
-    let items: FeedItem[] = [];
-    let feedLang: string | null = null;
-    let ok = false;
-    for (const feedUrl of outlet.feedUrls) {
-      try {
-        const res = await politeGet(feedUrl, { maxBytes: C.maxFeedBytes, accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" });
-        if (!res.ok) continue;
-        const parsed = parseFeed(res.text, { maxItems: C.maxItemsPerFeed, excerptMaxChars: CONFIG.originals.maxExcerptChars, now: now });
-        items.push(...parsed.items);
-        feedLang = feedLang ?? parsed.language;
-        ok = true;
-      } catch { /* try the next feed URL */ }
-    }
-    if (!deps.dry) await deps.store.recordPoll(outlet.id, ok, now);
-    if (!ok) {
-      stats.feedErrors++;
-      continue;
-    }
-    // Newest first, capped per outlet across its feeds.
-    items = items.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")).slice(0, C.maxItemsPerFeed);
-
-    for (const item of items) {
-      stats.seen++;
-      const canon = canonicalUrl(item.link);
-      const candidate = { canonicalUrl: canon, headline: item.title, publishedAt: item.publishedAt };
-      if (!canon || isDuplicate(candidate, known)) {
-        stats.duplicates++;
-        continue;
+      if (!(await deps.caps.consumeGlobal("news_search", day, cfg.dailySearchCap))) {
+        stats.stopped = "search_cap";
+        break;
       }
-      // Items older than the news window are not worth storing.
-      if (item.publishedAt && now.getTime() - Date.parse(item.publishedAt) > CONFIG.originals.newsMaxAgeDays * 86_400_000) continue;
-
-      let article: ExtractedArticle | null = null;
-      if (outlet.extractionAllowed) {
-        if (stats.articleFetches >= C.maxArticleFetchesPerRun || deps.timeLeft() < 10_000) {
-          stats.extractionSkipped++;
-        } else if (!(await robotsOk(item.link))) {
-          stats.robotsBlocked++;
-        } else {
-          stats.articleFetches++;
-          try {
-            const page = await politeGet(item.link, { maxBytes: C.maxArticleBytes, accept: "text/html" });
-            if (page.ok) article = extractArticle(page.text, page.url);
-          } catch { /* excerpt-only */ }
+      const p = newsSearchPrompt(desk, cfg.storiesPerSearch, cfg.minFactsPerStory, cfg.maxFactsPerStory);
+      const res = await deps.llm.complete({
+        task: "research", model: cfg.model, system: p.system, user: p.user, json: true,
+        search: { domains: desk.domains.length ? desk.domains : undefined, recency: cfg.recency, images: cfg.returnImages, contextSize: cfg.searchContextSize },
+      });
+      stats.searches++;
+      const { hits, problems } = parseNewsSearch(res, desk, now, cfg);
+      stats.uncited += problems.filter((x) => x === "uncited").length;
+      stats.offDomain += problems.filter((x) => x === "off_domain").length;
+      stats.tooFewFacts += problems.filter((x) => x === "too_few_facts").length;
+      stats.stale += problems.filter((x) => x === "stale").length;
+      for (const hit of hits) {
+        stats.stories++;
+        const candidate = { canonicalUrl: hit.canonical, headline: hit.headline, publishedAt: hit.publishedAt };
+        if (isDuplicate(candidate, known)) {
+          stats.duplicates++;
+          continue;
         }
-      }
-      const bodyText = (article?.paragraphs ?? []).join("\n\n").slice(0, CONFIG.originals.maxBodyChars);
-      const fullText = bodyText.length >= CONFIG.originals.minFullTextChars;
-      const body = fullText ? bodyText : "";
-
-      let tags = tagItem({ headline: item.title, excerpt: item.excerpt, categories: item.categories, url: item.link, outlet }, CONFIG.originals.maxTopics);
-      if (tags.needsClassifier && deps.llm && !deps.dry && (await deps.caps.consumeGlobal("classifier", utcDayOf(now), CONFIG.newsTagging.classifierDailyCap))) {
-        try {
-          const p = classifyPrompt(item.title, item.excerpt);
-          const r = await deps.llm.complete({ task: "classify", system: p.system, user: p.user, json: true });
-          const topics = validateTopics(extractJson(r.text)?.topics);
-          if (topics.length) {
-            tags = { ...tags, topics };
-            stats.classified++;
+        const images: OriginalImage[] = [];
+        if (hit.image) {
+          images.push(hit.image);
+          stats.resultImages++;
+        } else if (!deps.dry) {
+          const stock = await pickStockImage(deps.stock, stockQuery(hit.topics), hit.canonical);
+          if (stock) {
+            images.push(stock.image);
+            stats.stockImages++;
+          } else {
+            stats.noImage++;
           }
-        } catch { /* keep the rule-based tags */ }
-      }
-
-      const images: OriginalImage[] = [];
-      const lead = outletImage(item, article, outlet);
-      if (lead) {
-        images.push(lead, ...inlineImages(article, outlet, item.link, lead.url));
-      } else if (!deps.dry) {
-        const stock = await pickStockImage(deps.stock, stockQuery(tags.topics), canon);
-        if (stock) {
-          images.push(stock.image);
-          stats.stockImages++;
+        }
+        const row: Omit<OriginalRow, "id"> = {
+          kind: "news",
+          language: hit.language,
+          headline: hit.headline,
+          excerpt: truncate(hit.facts[0], CONFIG.originals.maxExcerptChars),
+          body: hit.facts.join("\n").slice(0, CONFIG.originals.maxBodyChars),
+          fullText: true,
+          images,
+          topics: hit.topics,
+          topicIds: hit.topicIds,
+          countries: hit.countries,
+          genre: null,
+          provenance: {
+            origin: "web_search", outletId: hit.outletId, outletName: hit.outletName, url: hit.url,
+            sources: [{ url: hit.url, title: hit.headline, host: hostOf(hit.url), shareAlike: false }], model: res.model,
+            params: { desk: desk.kind, country: desk.country, topic: desk.topicLabel, domains: desk.domains.join(",") || null },
+          },
+          canonicalUrl: hit.canonical,
+          publishedAt: hit.publishedAt,
+          fetchedAt: now.toISOString(),
+          expiresAt: newsExpiry(hit.publishedAt, now),
+        };
+        known.push(candidate);
+        if (deps.dry) {
+          stats.inserted++;
+          continue;
+        }
+        const id = await deps.store.insert(row);
+        if (id) {
+          stats.inserted++;
+          await deps.store.recordSource(hit.outletId, hit.outletName);
         } else {
-          stats.noImage++;
+          stats.duplicates++;
         }
       }
-
-      const language = [item.language, article?.language, feedLang, outlet.language].map((l) => l?.toLowerCase().slice(0, 3)).find((l) => isSourceLanguage(l)) ?? outlet.language;
-      const row: Omit<OriginalRow, "id"> = {
-        kind: "news",
-        language,
-        headline: truncate(item.title, CONFIG.originals.maxHeadlineChars),
-        excerpt: item.excerpt ? truncate(item.excerpt, CONFIG.originals.maxExcerptChars) : null,
-        body,
-        fullText,
-        images: images.slice(0, CONFIG.originals.maxImages),
-        topics: tags.topics,
-        countries: tags.countries,
-        genre: null,
-        provenance: {
-          origin: "outlet_article", outletId: outlet.id, outletName: outlet.name, url: item.link,
-          sources: [{ url: item.link, title: item.title, host: hostOf(item.link), shareAlike: false }], model: null, params: {},
-        },
-        canonicalUrl: canon,
-        publishedAt: item.publishedAt,
-        fetchedAt: now.toISOString(),
-        expiresAt: newsExpiry(item.publishedAt, now),
-      };
-      if (deps.dry) {
-        stats.inserted++;
-        known.push(candidate);
-        continue;
-      }
-      const id = await deps.store.insert(row);
-      if (id) {
-        stats.inserted++;
-        known.push(candidate);
-      } else {
-        stats.duplicates++;
-      }
     }
+  } catch (e) {
+    if (e instanceof BudgetExceeded) stats.stopped = "budget";
+    else throw e;
   }
   if (!deps.dry) await deps.store.purgeExpired(now);
   return stats;

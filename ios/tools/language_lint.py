@@ -48,6 +48,19 @@ ENGINE_FILES = [
     "Services/Telemetry.swift",
     "Services/TelemetryTransport.swift",
     "Services/VocabularyModel.swift",
+    "Services/Comprehensibility.swift",       # FE-6
+    "Models/ComprehensionContract.swift",     # FE-6
+    "Models/LessonLibraryWire.swift",         # wave 2 lesson library
+    "Services/LessonLibrary.swift",           # wave 2 lesson library
+    "Services/LessonLibraryClient.swift",     # wave 2 lesson library
+    "Models/SpeakSession.swift",              # wave 2 speaking engine
+    "Services/CodeSwitchSegmenter.swift",     # wave 2 speaking engine
+    "Services/BridgePicker.swift",            # wave 2 speaking engine
+    "Services/SpeakAnalysisParser.swift",     # wave 2 speaking engine
+    "Services/SpeechEvidenceGuard.swift",     # wave 2 speaking engine
+    "Services/SpeakEvidence.swift",           # wave 2 speaking engine
+    "Services/SpeakRouting.swift",            # wave 2 speaking engine
+    "Services/KiriLanguageRamp.swift",        # wave 2 speaking engine
 ]
 EXEMPT = {"Models/TargetLanguageConfig.swift"}
 ALLOW_MARK = "language-lint: allow"

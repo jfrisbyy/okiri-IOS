@@ -1,7 +1,10 @@
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { canonicalUrl, titleSimilarity } from "../_shared/text_utils.ts";
-import { countryFromUrl, freshness, isDuplicate, keywordTopics, newsExpiry, sectionTopics, tagItem, validateTopics } from "../_shared/news_tagging.ts";
-import { outlet } from "./originals_fixtures.ts";
+import { CONFIG } from "../_shared/config.ts";
+import {
+  countryFromUrl, freshness, isDuplicate, keywordTopics, newsExpiry, outletDomain, sectionTopics, tagItem, topicNodesFor, validateTopics,
+} from "../_shared/news_tagging.ts";
+import { depthOf, isTasteNode, TOPIC_TREE } from "../_shared/topics.ts";
 
 Deno.test("section words from categories and URL path map to topics", () => {
   assertEquals(sectionTopics(["Sport"], "https://x.example.test/a"), ["sports"]);
@@ -15,23 +18,47 @@ Deno.test("keywords need at least two hits for a topic", () => {
   assertEquals(keywordTopics("A match was played"), []);
 });
 
-Deno.test("tagItem: rules first, topical outlet prior, classifier flagged when nothing matches", () => {
-  const generic = tagItem({ headline: "Something happened", excerpt: "", categories: [], url: "https://x.example.test/a", outlet: outlet() });
+Deno.test("tagItem: rules first, classifier flagged when nothing matches", () => {
+  const generic = tagItem({ headline: "Something happened", excerpt: "", categories: [], url: "https://x.example.test/a", countries: [] });
   assertEquals(generic.needsClassifier, true);
-  const sport = tagItem({ headline: "Final", excerpt: "", categories: ["sports"], url: "https://x.example.test/a", outlet: outlet() });
+  assertEquals(generic.topics, ["world"]);
+  const sport = tagItem({ headline: "Final", excerpt: "", categories: ["sports"], url: "https://x.example.test/a", countries: [] });
   assertEquals(sport.topics, ["sports"]);
   assertEquals(sport.needsClassifier, false);
-  const topical = tagItem({ headline: "Hmm", excerpt: "", categories: [], url: "https://x.example.test/a", outlet: outlet({ scope: "topical", topics: ["food"] }) });
-  assertEquals(topical.topics, ["food"]);
 });
 
-Deno.test("countries: outlet's own, else ccTLD for country outlets", () => {
+Deno.test("countries: the known ones (desk, search tags), else the ccTLD", () => {
   assertEquals(countryFromUrl("https://www.thing.co.uk/a"), "GB");
   assertEquals(countryFromUrl("https://cnn.com/a"), null);
-  const t = tagItem({ headline: "h", excerpt: "", categories: [], url: "https://paper.com.br/a", outlet: outlet({ scope: "country", countries: [] }) });
+  const t = tagItem({ headline: "h", excerpt: "", categories: [], url: "https://paper.com.br/a", countries: [] });
   assertEquals(t.countries, ["BR"]);
-  const own = tagItem({ headline: "h", excerpt: "", categories: [], url: "https://x.example.test/a", outlet: outlet({ scope: "country", countries: ["US"] }) });
+  const own = tagItem({ headline: "h", excerpt: "", categories: [], url: "https://x.example.test/a", countries: ["US", "US", "bad"] });
   assertEquals(own.countries, ["US"]);
+});
+
+Deno.test("the provisional topic slugs map onto the FE-4 tree; the leftovers are listed and map to nothing", () => {
+  const { map, leftovers, fallbackNode } = CONFIG.newsTopicTree;
+  for (const slug of CONFIG.newsTagging.topics) {
+    assert((slug in map) !== leftovers.includes(slug), `${slug}: mapped or a leftover, never both or neither`);
+  }
+  for (const [slug, id] of Object.entries(map)) assert(TOPIC_TREE.nodes.has(id) && isTasteNode(TOPIC_TREE, id), `${slug} → ${id} is a taste node`);
+  assertEquals(depthOf(TOPIC_TREE, fallbackNode), 1);
+  assertEquals(topicNodesFor(["sports", "food", "sports"]), [12, 44]);
+  assertEquals(topicNodesFor(["health", "places"]), [], "leftovers map to nothing");
+  assertEquals(topicNodesFor(["health"], fallbackNode), [36], "news falls back to the News domain");
+  // The tree's own NewsCategory map agrees where both name a domain.
+  for (const [cat, id] of Object.entries({ politics: 31, culture: 21, sports: 12, science: 30, environment: 33, technology: 32 })) {
+    assertEquals(map[cat], id, cat);
+  }
+});
+
+Deno.test("an outlet is the registrable domain of a story's URL", () => {
+  assertEquals(outletDomain("https://edition.cnn.com/2026/12/07/world/a"), "cnn.com");
+  assertEquals(outletDomain("https://www.espn.com/nba/story"), "espn.com");
+  assertEquals(outletDomain("https://news.bbc.co.uk/a"), "bbc.co.uk");
+  assertEquals(outletDomain("https://www.lemonde.fr/a"), "lemonde.fr");
+  assertEquals(outletDomain("https://g1.globo.com.br/a"), "globo.com.br");
+  assertEquals(outletDomain("not a url"), null);
 });
 
 Deno.test("classifier output is constrained to the topic list", () => {

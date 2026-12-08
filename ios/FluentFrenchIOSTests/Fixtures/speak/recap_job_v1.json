@@ -1,0 +1,40 @@
+{
+  "v": 1,
+  "note": "Record, then recap (the own pipeline without a warm GPU): the phone uploads the recording to speak-recap, which hands it to the speech worker's batch captioning and returns the words in the session contract's shape. `worker` is a speech-worker caption result as docs/speech-worker.md §3.1 defines it; `words` and `sentences` are what speak-recap returns for it. Placeholder tokens only.",
+  "submit": { "v": 1, "status": "queued", "ticket": "<opaque>", "pollAfterSeconds": 3 },
+  "cases": [
+    {
+      "language": "ln",
+      "worker": {
+        "lang": "ln", "duration_s": 6.5, "model": "facebook/mms-1b-all:lin", "real_time_factor": 0.4, "corrected_by": null,
+        "text": "z0 z1 z2 z3", "heard_text": "z0 z1 z2 z3",
+        "segments": [
+          { "start": 0.4, "end": 2.1, "text": "z0 z1", "heard_text": "z0 z1", "confidence": 0.9,
+            "words": [
+              { "text": "z0", "start": 0.4, "end": 1.0, "confidence": 0.97, "lang": "ln", "source": "heard", "timing": "acoustic", "low_confidence": false },
+              { "text": "z1", "start": 1.1, "end": 2.1, "confidence": 0.5, "lang": "ln", "source": "heard", "timing": "acoustic", "low_confidence": true }
+            ],
+            "corrections": [] },
+          { "start": 3.0, "end": 5.2, "text": "z2 z3", "heard_text": "z2 q3", "confidence": 0.8,
+            "words": [
+              { "text": "z2", "start": 3.0, "end": 3.9, "confidence": 0.88, "lang": "ln", "source": "heard", "timing": "acoustic", "low_confidence": false },
+              { "text": "z3", "start": 4.0, "end": 5.2, "confidence": null, "lang": "ln", "source": "corrected", "heard": "q3", "timing": "aligned", "low_confidence": false }
+            ],
+            "corrections": [ { "word_start": 1, "word_end": 2, "heard": "q3", "corrected": "z3", "by": "llm:m", "start": 4.0, "end": 5.2 } ] }
+        ]
+      },
+      "status": {
+        "v": 1, "status": "done", "durationSeconds": 6.5, "model": "facebook/mms-1b-all:lin",
+        "words": [
+          { "i": 0, "w": "z0", "l": "t", "c": 0.97, "s": 0.4, "e": 1.0, "st": "final" },
+          { "i": 1, "w": "z1", "l": "t", "c": 0.5, "s": 1.1, "e": 2.1, "st": "final" },
+          { "i": 2, "w": "z2", "l": "t", "c": 0.88, "s": 3.0, "e": 3.9, "st": "final" },
+          { "i": 3, "w": "q3", "l": "t", "c": null, "s": 4.0, "e": 5.2, "st": "final" }
+        ],
+        "sentences": [[0, 1], [2, 3]]
+      }
+    }
+  ],
+  "pending": { "v": 1, "status": "running", "durationSeconds": null, "model": null, "words": null, "sentences": null },
+  "failed": { "v": 1, "status": "failed", "durationSeconds": null, "model": null, "words": null, "sentences": null }
+}

@@ -137,9 +137,11 @@ nonisolated enum FeedProving {
                                explanation: q.explanation)
     }
 
-    /// Grade a typed answer exactly as a lesson does (`AnswerGrader`).
+    /// Grade a typed answer as a lesson does (`AnswerGrader`), then leniently: an
+    /// answer that is close enough is accepted with the exact form shown
+    /// (`LenientGrading`, owner decision 8 December 2026).
     static func grade(_ typed: String, prompt: FeedTypedPrompt, gap: GapItem) -> AnswerVerdict {
-        AnswerGrader.grade(typed: typed, against: gap, expected: prompt.answer, kind: prompt.kind)
+        LenientGrading.grade(typed, prompt: prompt, gap: gap)
     }
 
     /// The feed card for a typed recall check (`recall:<gap>:<day>`, one per item per day).

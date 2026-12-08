@@ -277,8 +277,9 @@ struct FeedPassTwoTests {
         let card = try #require(model.items.first { $0.kind == .microLesson })
         let lesson = try #require(card.microLesson)
         #expect(card.id == "micro:c1:\(store.dayKey(now))")
+        // FE-12: the learning-slot planner places it (no fixed cadence); media comes first.
         let contentBefore = model.items.prefix { $0.id != card.id }.filter { $0.kind.isContent }.count
-        #expect(contentBefore >= Tuning.feedMicroLessonEvery)
+        #expect(contentBefore >= 1)
 
         let first = lesson.items[0]
         let before = try #require(store.gaps.first { $0.id == first.gapId })
@@ -456,7 +457,10 @@ struct FeedPassTwoTests {
         let scratch = ScratchDefaults()
         let store = AppStore(persistence: scratch.defaults)
         // Real news cards carry their article (a news card without one is never cached back).
-        let firstPage = [video("cache1")] + Array(FeedSourceService.items(from: NewsService.curated(for: .all)).prefix(2))
+        // One curated story: the curated stories share one outlet, and FE-12 never relaxes
+        // creator spacing to fill a page.
+        let firstPage = [video("cache1"), video("cache2")]
+            + Array(FeedSourceService.items(from: NewsService.curated(for: .all)).prefix(1))
         let model = FeedModel(store: store, sources: stubSources(pages: [firstPage]), seed: 9)
         await model.load(now: now)
         #expect(scratch.defaults.data(forKey: FeedCache.defaultsKey) != nil, "the page is cached")

@@ -11,6 +11,7 @@ export function summarise(r: OriginalRow): OriginalSummary {
     excerpt: r.excerpt,
     lead: r.images.find((i) => i.lead) ?? null,
     topics: r.topics,
+    topicIds: r.topicIds,
     countries: r.countries,
     genre: r.genre,
     outletId: r.provenance.outletId,

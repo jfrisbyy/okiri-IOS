@@ -17,7 +17,7 @@ async function setup(script: ConstructorParameters<typeof StubLlm>[0] = { rewrit
   const stub = new StubLlm(script);
   const cache = new MemoryRewriteCache();
   const deps: RewriteDeps = { store, cache, caps, llm: new MeteredLlm(stub, caps, () => "2026-12-07"), now: () => NOW };
-  return { store, id, caps, stub, cache, deps, req: (over = {}) => ({ originalId: id, tailoring: TAILORING, subject: "u:11111111-1111-1111-1111-111111111111", anonymous: false, ...over }) };
+  return { store, id, caps, stub, cache, deps, req: (over = {}) => ({ originalId: id, tailoring: TAILORING, subject: "u:11111111-1111-1111-1111-111111111111", ...over }) };
 }
 
 Deno.test("a rewrite carries the target language, credit, link, images with credit, notes and used target words", async () => {
@@ -26,6 +26,7 @@ Deno.test("a rewrite carries the target language, credit, link, images with cred
   assert(r.ok);
   if (!r.ok) return;
   const w = r.rewrite;
+  assertEquals(w.version, "personal");
   assertEquals(w.targetLanguage, "fr");
   assertEquals(w.nativeLanguage, "hi");
   assertEquals(w.level, "B1");
@@ -86,14 +87,11 @@ Deno.test("cache: same original + tailoring is free; another learner with the sa
   for (const [k, v] of s.cache.entries) assert(!k.includes("u:") && !JSON.stringify(v.payload).includes("1111"));
 });
 
-Deno.test("per-user cap, anonymous cap and global cap", async () => {
+Deno.test("per-learner cap and global cap (personal rewrites are for paid learners; there is no anonymous allowance)", async () => {
   const s = await setup();
   s.caps.rewrites.set("u:11111111-1111-1111-1111-111111111111|2026-12-07", CONFIG.costCaps.rewriteUserDaily);
   assertEquals(await rewriteOriginal(s.deps, s.req()), { ok: false, error: "user_cap" });
-  const anon = "i:33333333-3333-3333-3333-333333333333";
-  s.caps.rewrites.set(`${anon}|2026-12-07`, CONFIG.costCaps.rewriteAnonymousDaily);
-  assertEquals(await rewriteOriginal(s.deps, s.req({ subject: anon, anonymous: true })), { ok: false, error: "user_cap" });
-  assert(CONFIG.costCaps.rewriteAnonymousDaily < CONFIG.costCaps.rewriteUserDaily);
+  assert(!("rewriteAnonymousDaily" in CONFIG.costCaps), "the 8-a-day anonymous path is gone");
   s.caps.globals.set("rewrite_global|2026-12-07", CONFIG.costCaps.rewriteGlobalDaily);
   const g = await rewriteOriginal(s.deps, s.req({ subject: "u:44444444-4444-4444-4444-444444444444" }));
   assertEquals(g, { ok: false, error: "global_cap" });
@@ -123,7 +121,7 @@ Deno.test("unknown, expired and excerpt-only originals", async () => {
   assertEquals(await rewriteOriginal(s.deps, s.req({ originalId: "nope" })), { ok: false, error: "not_found" });
   const old = await setup({ rewrite: GOOD_REWRITE }, { expiresAt: "2026-12-01T00:00:00Z" });
   assertEquals(await rewriteOriginal(old.deps, old.req()), { ok: false, error: "expired" });
-  // Outlet did not allow extraction: the rewrite is written from headline + excerpt, and the prompt carries no article body.
+  // An original with no body: the rewrite is written from headline + excerpt.
   const ex = await setup({ rewrite: GOOD_REWRITE }, { body: "", fullText: false, excerpt: "The council ended a decade of argument over the market." });
   const r = await rewriteOriginal(ex.deps, ex.req());
   assert(r.ok);

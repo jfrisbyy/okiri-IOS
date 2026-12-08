@@ -1,0 +1,1018 @@
+# Korean (ko): concept map, A1 to C2
+
+**Status:** proposal for owner review, 8 December 2026. Documents only; nothing here changes
+code. It follows the structure of `docs/curriculum/can-do.md` §3 and cites only the can-do ids
+of its §1. Each concept was worked backwards from a can-do to what Korean needs: the script,
+particles, verb endings, the speech levels and honorifics, and the sound changes between
+spelling and speech. It is not a translation of the French map. Claude drafted it from
+reference grammars, the National Institute of the Korean Language (NIKL) materials named
+below and general knowledge. No native speaker or Korean-language teacher has reviewed it.
+
+**Launch level.** The owner decided on 8 December 2026 that every launch language ships at
+full launch level, with no beta label; Korean is in the first non-Latin group, with Russian
+(`redesign-pass3-notes.md`, "Non-Latin languages added"). The speech stack and the engine
+work Korean needs are in `docs/languages/ko.md`.
+
+**Evidence tags.**
+- **[V]** checked today (8 December 2026) against a source named in Sources;
+  "[V, secondary]" means checked through a secondary summary, not the primary text.
+- **[I]** from my own knowledge, not checked here.
+- *(judgement)* marks a placement or design decision that is mine.
+- **Every Korean example form in this file is [I]** and needs verification. Forms are kept
+  minimal: single words, endings, particles and two- or three-word chunks. In line with
+  `can-do.md` §3 there are no invented example dialogues; endings and particles appear as
+  labels.
+
+---
+
+## Dialect, orthography and the speech-level decision
+
+**Variety taught: Standard Korean as spoken in Seoul** (표준어, defined by the 1988 standard
+language rules as the educated modern speech of Seoul [I]). This is the speech of national
+TV news, most dramas and variety shows and most YouTube creators [I]. Okiri teaches the
+spoken Seoul forms natives actually produce where they differ from the written standard:
+- the ㅐ/ㅔ merger (spelled apart, said alike) (`korean-vowel-contrasts`);
+- dropped particles in casual speech (`particle-dropping-in-speech`);
+- the spoken contractions 뭐, 이거, 거, 근데, 그럼, -대요, -래요 (`reported-speech`);
+- 돼요 over 해야 해요 for must in speech (`obligation-aya-hada`).
+
+**Accepted for recognition, not taught for production:**
+- **Regional dialects** (Gyeongsang, Jeolla, Chungcheong; Jeju for subtitled clips only):
+  recognition from C1 (`regional-dialect-recognition`, `regional-accents`). In listening they
+  appear in feed clips from B2 without penalty.
+- **The northern standard** (문화어): recognition only at C2 (`northern-standard-recognition`),
+  framed as a variety with its own norms, never as an error or a joke.
+- **Literary and older grammar** (historical dramas, classic fiction): recognition only
+  (`literary-grammar-recognition`).
+
+**Orthography.** Hangul in the 1988 orthography (한글 맞춤법) as maintained by NIKL, with the
+NIKL standard dictionary (stdict.korean.go.kr, reachable today [V]) as the spelling reference.
+- **Spacing** (띄어쓰기) follows the rules, but the grader never fails an answer for spacing;
+  spacing errors are shown as spelling notes, because natives make them constantly [I].
+- **Loanwords** follow the loanword orthography (외래어 표기법) in Okiri's own text; common
+  non-standard spellings natives use (for example in shop signs) are accepted in answers.
+- **Chinese characters (Hanja)** are not taught; the few single characters in news headlines
+  are recognised at C1 (`hanja-in-headlines-recognition`). Sino-Korean *roots* are taught in
+  Hangul from B1 (`sino-korean-roots`).
+- **Romanisation:** the Revised Romanization of Korean (2000) is the only romanisation shown,
+  and only in the script track (§ Script track) [I].
+
+**Speech levels are taught explicitly** (owner default, `redesign-pass3-notes.md`):
+1. **A1:** the learner produces the polite **haeyo** style (해요체) by default, uses **hapnida**
+   (합니다체) phrases as fixed chunks, and meets the whole system as a map
+   (`speech-levels-overview`).
+2. **A2:** honorific -(으)시- and honorific words; the hapnida style as grammar; **banmal**
+   (반말) recognised in dramas and songs (`banmal-recognition`).
+3. **B1:** banmal produced, with the social rule that you wait to be invited
+   (`banmal-production`); the plain written style read (`plain-written-style`).
+4. **B2–C2:** workplace honorifics, news style, switching levels for effect
+   (`register-switching`) and the social meaning of each choice.
+
+Every generated sentence carries a speech-level tag, so the grader, Kiri and the feed know
+which level a line is in (`docs/languages/ko.md` §E).
+
+**Native languages served:** en, es, zh-Hans, hi, pt-BR, fr (contrast notes below).
+**Heritage learners** (Korean Americans and other diaspora) often understand banmal family
+speech well but lack hapnida, honorifics outside the family, reading and spelling. They should
+place in through a level check rather than start at A1, with the script track offered as a
+fast refresher (judgement call 7).
+
+**Reference descriptions.** There is no CEFR reference description for Korean that I know of
+[I]. The ordering rests on:
+- **ISC:** NIKL, *International Standard Curriculum for Korean* (국제 통용 한국어 표준
+  교육과정), developed in four stages from 2010 to 2017, with six levels grouped as beginner
+  (1–2), intermediate (3–4) and advanced (5–6) [V, secondary: NIKL newsletter, 2018]. Its
+  inventories were **not** read in this pass; every "ISC level n" in the Source column is my
+  placement from knowledge of the curriculum and of TOPIK-aligned textbooks [I]. I map ISC
+  level 1 to A1, 2 to A2, 3 to B1, 4 to B2 and 5–6 to C1–C2 *(judgement)*.
+- **NIKL 2003 learner vocabulary list** (한국어 학습용 어휘 목록): 5,965 words in three grades
+  (A 982, B 2,111, C 2,872), ranked by the 2002 *Survey of the frequency of modern Korean*,
+  free to reuse with attribution under the Korea Open Government Licence type 1 [V].
+- **Sohn 1999:** Sohn, H.-M., *The Korean Language*, Cambridge University Press [I].
+- **Yeon & Brown:** Yeon, J. & Brown, L., *Korean: A Comprehensive Grammar*, Routledge [I].
+- **Standard pronunciation rules** (표준 발음법, part 2 of the 1988 standard language rules) and
+  the **Hangeul orthography** (한글 맞춤법, 1988) [I].
+- **Jun 1993/2005:** Jun, S.-A., on the intonational phonology of Seoul Korean [I].
+- **CEFR:** the shared communicative ids of `can-do.md` §2.
+
+---
+
+## Summary across levels
+
+Concepts per level and category, as counted by `validate.py`. Pronunciation concepts are
+excluded from level-up (owner decision D8 in `curriculum-map.md`); the script track's gate
+is separate (see the A1 section).
+
+| | A1 | A2 | B1 | B2 | C1 | C2 | Total |
+|---|---|---|---|---|---|---|---|
+| Grammar | 25 | 24 | 15 | 10 | 2 | 1 | 77 |
+| Vocabulary | 16 | 9 | 6 | 6 | 6 | 2 | 45 |
+| Pronunciation | 17 | 5 | 2 | 1 | 1 | 2 | 28 |
+| Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
+| Register | 4 | 3 | 3 | 3 | 5 | 4 | 22 |
+| **All concepts** | 67 | 46 | 37 | 30 | 23 | 16 | 219 |
+| **Counted for level-up** (excluding pronunciation, D8) | 50 | 41 | 35 | 29 | 22 | 14 | 191 |
+
+| | A1 | A2 | B1 | B2 | C1 | C2 |
+|---|---|---|---|---|---|---|
+| **In one line** | Reads Hangul without romanisation; introduces self, orders, asks prices and talks about plans in haeyo, with help | Uses honorifics for others, the main connectives and the sound changes; understands banmal in dramas | Independent on familiar topics; reported speech, -는데 and the spoken endings; speaks banmal with friends | Follows news and dramas, argues in hapnida and haeyo, handles workplace honorifics | Fluent: variety-show humour, comment culture, register switching, dialects recognised | Understands virtually everything, including dialects and literary Korean; mediates across hierarchy and cultures |
+| **Receptive vocabulary target, cumulative words (planning numbers)** | ~1,000 | ~2,000 | ~3,500 | ~6,000 | ~9,000+ | ~12,000+ |
+| **Feed media the learner can follow** | Kids' songs and cartoons (Pinkfong, Pororo), learner channels, food and travel clips with strong visuals, all with Hangul captions | Slow vlogs, cooking, simple interviews, K-pop lyrics with the two-line limit | Variety shows with captions, easy news, dramas with Korean subtitles, podcasts for learners | TV news, dramas, talk shows, most YouTube creators | Fast comedy sketches, live streams, rap, regional film dialogue | Anything: debates, historical dramas, literature readings, wordplay-heavy comedy |
+
+**Total:** 219 concepts. A1 (67) is the largest level because it carries the
+script track: 12 `script-` concepts plus `alphabet-and-spelling-aloud`. Without the script
+track A1 has 54 concepts, in line with es (55) and de (55).
+
+**Why the vocabulary targets differ from French above A2.** Korean counts below are of
+dictionary words (stems), and a large share of B2+ vocabulary is Sino-Korean that is learnt
+faster once roots are known (`sino-korean-roots`). The figures are planning numbers, not
+research findings; see § Vocabulary targets.
+
+Korean is agglutinative: a single spoken word (어절) combines a stem with particles or a chain
+of endings. Tap-to-learn and the frequency list therefore work on morphemes from a Korean
+analyser, never on space-separated words (`docs/languages/ko.md` §E).
+
+---
+
+## Level by level
+
+### A1: Breakthrough
+
+**Can do:** `cando.a1.*` in `can-do.md` §1.
+
+**Setting adaptation:** the convenience store, a café, the subway and transit card, a delivery
+app; prices in won (with 만 as the ten-thousand unit); addressing staff with 저기요 and older
+people with kinship terms.
+
+**The script track** is the first part of A1: twelve `script-` concepts plus
+`alphabet-and-spelling-aloud`, described under § Script track below. It is sound first:
+every letter is heard before it is seen, and every word in the track is a real high-frequency
+word.
+
+- Grammar (25): `sov-verb-final`, `copula-ieyo-yeyo`, `topic-particle-eun-neun`, `subject-particle-i-ga`, `object-particle-eul-reul`, `particle-dropping-in-speech`, `predicate-stem-and-dictionary-form`, `polite-haeyo-present`, `past-tense-ass-eoss`, `future-eul-geoyeyo`, `negation-an-mot`, `existence-itda-eopda`, `location-particle-e`, `action-place-eseo`, `particles-do-man`, `particles-hago-rang-wa`, `possessive-ui-and-je`, `demonstratives-i-geu-jeo`, `question-words-ko`, `want-to-go-sipda`, `can-eul-su-itda`, `please-juseyo-and-seyo`, `connective-go-and`, `counters-and-native-numbers`, `adjectives-before-nouns`.
+- Vocabulary (16): `everyday-vocab`, `two-number-systems`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
+- Pronunciation (17): `script-hangul-blocks`, `script-basic-vowels`, `script-basic-consonants`, `script-tense-consonants`, `script-compound-vowels`, `script-batchim-basics`, `script-linking-resyllabification`, `script-confusable-letters`, `script-sound-change-preview`, `script-handwriting-strokes`, `script-keyboard-input`, `script-reading-fluency`, `alphabet-and-spelling-aloud`, `three-way-stop-contrast`, `korean-vowel-contrasts`, `liquid-l-and-flap`, `question-intonation`.
+- Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
+- Register (4): `greetings-politeness`, `speech-levels-overview`, `hapnida-set-phrases`, `address-terms-and-titles`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `sov-verb-final` | grammar | The verb or adjective comes last; other phrases come before it in a flexible order marked by particles; subjects and objects are often left out when clear | 저 밥 먹어요 [I] | — | Yeon & Brown ch. 1 [I]; ISC level 1 [I] |
+| `copula-ieyo-yeyo` | grammar | The polite copula after a noun (이에요 after a consonant, 예요 after a vowel), its negative 아니에요, and 입니다 in fixed formal phrases | 학생이에요, 의사예요 [I] | `sov-verb-final` | ISC level 1 [I]; Yeon & Brown [I] |
+| `topic-particle-eun-neun` | grammar | Marks what the sentence is about and sets up a contrast; 은 after a consonant, 는 after a vowel; the A1 use is introducing yourself and changing topic | 저는 [I] | `sov-verb-final` | ISC level 1 [I] |
+| `subject-particle-i-ga` | grammar | Marks the subject, especially new information and the subject of 있다, 없다 and adjectives; the irregular forms 제가, 내가, 누가 | 제가, 뭐가 [I] | `topic-particle-eun-neun` | ISC level 1 [I]; Sohn 1999 [I] |
+| `object-particle-eul-reul` | grammar | Marks the direct object; often dropped in casual speech | 커피를 [I] | `sov-verb-final` | ISC level 1 [I] |
+| `particle-dropping-in-speech` | grammar | Natives drop subject and object particles constantly in casual speech; learners hear it from day one and may do it in casual tasks; the grader never marks it wrong there | — | `subject-particle-i-ga`, `object-particle-eul-reul` | Spoken-corpus frequency (judgement) [I] |
+| `predicate-stem-and-dictionary-form` | grammar | Every verb and adjective has a stem plus an ending; the dictionary form ends in -다; Korean adjectives conjugate like verbs, with no separate be | 먹다 → 먹-, 좋다 → 좋- [I] | `sov-verb-final` | Yeon & Brown [I] |
+| `polite-haeyo-present` | grammar | The everyday polite ending -아요, -어요 or 해요 chosen by the stem's last vowel, with the vowel contractions natives always make | 가요, 먹어요, 마셔요, 해요 [I] | `predicate-stem-and-dictionary-form` | ISC level 1 [I]; Yeon & Brown [I] |
+| `past-tense-ass-eoss` | grammar | The past marker chosen by vowel harmony, with the same contractions as the present; enough to post what you did | 갔어요, 먹었어요, 했어요 [I] | `polite-haeyo-present` | ISC level 1 [I] |
+| `future-eul-geoyeyo` | grammar | The everyday way to talk about plans and the future, said with a tense sound after the ㄹ | 갈 거예요 [I] | `polite-haeyo-present` | ISC level 1 [I] |
+| `negation-an-mot` | grammar | 안 before the verb for not, 못 for cannot; with 하다 verbs it goes before 하다 | 안 가요, 못 해요, 공부 안 해요 [I] | `polite-haeyo-present` | ISC level 1 [I] |
+| `existence-itda-eopda` | grammar | 있다 and 없다 for existence, location and possession, the commonest verbs in A1 exchanges | 물 있어요? 없어요. [I] | `subject-particle-i-ga`, `polite-haeyo-present` | ISC level 1 [I] |
+| `location-particle-e` | grammar | 에 for where something is, where you are going and when something happens | 집에, 세 시에 [I] | `existence-itda-eopda` | ISC level 1 [I] |
+| `action-place-eseo` | grammar | 에서 for the place of an action and for from a place; the 에 against 에서 choice | 카페에서 [I] | `location-particle-e` | ISC level 1 [I] |
+| `particles-do-man` | grammar | 도 replaces the subject or object particle for also; 만 for only | 저도, 이것만 [I] | `topic-particle-eun-neun` | ISC level 1 [I] |
+| `particles-hago-rang-wa` | grammar | Joining nouns and saying with whom: 하고 and (이)랑 in speech, 와/과 in writing and news (recognised at A1) | 엄마하고, 친구랑 [I] | `sov-verb-final` | ISC level 1 [I] |
+| `possessive-ui-and-je` | grammar | The possessive 의 (said 에 and often dropped in speech), and the short forms 제 (my, polite) and 내 (my, casual) | 제 이름, 친구 집 [I] | `sov-verb-final` | ISC level 1 [I] |
+| `demonstratives-i-geu-jeo` | grammar | The three-way 이, 그, 저 before nouns, with 것 in the spoken forms 이거, 그거, 저거, and the place words 여기, 거기, 저기 | 이거, 저기 [I] | `sov-verb-final` | ISC level 1 [I] |
+| `question-words-ko` | grammar | 뭐 (spoken for 무엇), 누구, 어디, 언제, 왜, 어떻게, 몇, 얼마, staying in place rather than moving to the front | 어디 가요? 얼마예요? [I] | `polite-haeyo-present` | ISC level 1 [I] |
+| `want-to-go-sipda` | grammar | Saying what you want to do; -고 싶어 하다 for what someone else wants | 먹고 싶어요 [I] | `polite-haeyo-present` | ISC level 1 [I] |
+| `can-eul-su-itda` | grammar | Ability and possibility with a fixed frame; 못 is the shorter everyday alternative | 할 수 있어요 [I] | `existence-itda-eopda` | ISC level 1-2 [I] |
+| `please-juseyo-and-seyo` | grammar | 주세요 after a noun to ask for something, and the polite command -(으)세요 learnt as a chunk for please do; honorific -시- as a system waits for A2 | 물 주세요, 앉으세요 [I] | `polite-haeyo-present` | ISC level 1 [I] |
+| `connective-go-and` | grammar | Joining two clauses with -고 for and or and then | 밥 먹고 가요 [I] | `polite-haeyo-present` | ISC level 1 [I] |
+| `counters-and-native-numbers` | grammar | Native numbers with counters for things, people, age, hours and cups (개, 명, 살, 시, 잔, 병), with the shortened forms 한, 두, 세, 네, 스무 | 커피 두 잔, 세 명 [I] | `two-number-systems` | ISC level 1 [I] |
+| `adjectives-before-nouns` | grammar | An adjective before a noun takes -(으)ㄴ (있다 and 없다 words take -는); full relative clauses with verbs wait for A2 | 좋은 사람, 맛있는 음식 [I] | `predicate-stem-and-dictionary-form` | ISC level 1-2 [I] |
+| `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, from the spoken frequency list | — | — | CEFR; frequency list (§ Vocabulary targets) |
+| `two-number-systems` | vocabulary | Native Korean numbers (to 99) for counting things, age and hours; Sino-Korean numbers for money, dates, minutes, phone numbers and floors | 하나, 둘 / 일, 이 [I] | — | ISC level 1 [I] |
+| `numbers-time` | vocabulary | Prices in won with 만 as the ten-thousand unit, dates, and telling the time with native hours and Sino-Korean minutes | 만 원, 세 시 삼십 분 [I] | `two-number-systems` | ISC level 1 [I] |
+| `family-vocab` | vocabulary | Family words, which differ by the speaker's gender for older siblings, and the honorific forms for others' families met at A2 | 엄마, 아빠, 언니, 오빠, 누나, 형 [I] | — | ISC level 1 [I] |
+| `food-drink-vocab` | vocabulary | Common dishes, drinks and meals, and restaurant words | 밥, 김치, 물 [I] | — | ISC level 1 [I] |
+| `home-vocab` | vocabulary | Rooms, furniture and everyday objects, including floor heating and shoes-off customs | 방, 집 [I] | — | ISC level 1 [I] |
+| `colors-vocab` | vocabulary | Colour words as adjectives and as nouns with 색 | 빨간색 [I] | `adjectives-before-nouns` | ISC level 1 [I] |
+| `body-vocab` | vocabulary | Body parts, and saying where something hurts | 머리, 배 [I] | — | ISC level 1 [I] |
+| `clothing-vocab` | vocabulary | Clothes and the different verbs for putting on by body part (입다, 신다, 쓰다) | 입다, 신다 [I] | — | ISC level 1 [I] |
+| `weather-vocab` | vocabulary | Weather, seasons and temperature words | 덥다, 춥다 [I] | — | ISC level 1 [I] |
+| `places-town-vocab` | vocabulary | Shops, the convenience store, the subway, the bus stop, the hospital and their signs | 편의점, 지하철역 [I] | — | ISC level 1 [I] |
+| `directions-vocab` | vocabulary | Left, right, front, behind, next to and straight on with position nouns and 에 | 앞, 옆, 오른쪽 [I] | `places-town-vocab`, `location-particle-e` | ISC level 1 [I] |
+| `jobs-vocab` | vocabulary | Common jobs, and the habit of addressing people by job title | 회사원, 선생님 [I] | — | ISC level 1 [I] |
+| `days-months-seasons` | vocabulary | Days of the week, months as Sino-Korean numbers plus 월 (with the irregular 유월 and 시월), and year-month-day order | 월요일, 유월 [I] | `numbers-time` | ISC level 1 [I] |
+| `common-adjectives` | vocabulary | Frequent descriptive verbs and their opposites | 좋다, 많다, 크다 [I] | `polite-haeyo-present` | CEFR; frequency list |
+| `common-verbs` | vocabulary | The most frequent verbs, including the 하다 family that turns nouns into verbs | 가다, 하다, 공부하다 [I] | `polite-haeyo-present` | CEFR; frequency list |
+| `script-hangul-blocks` | pronunciation | Hangul is an alphabet of 24 basic letters written in syllable blocks: an initial consonant, a vowel and sometimes a final; a block reads left to right, then top to bottom; a silent ieung fills an empty initial slot | 한 = ㅎ + ㅏ + ㄴ [I] | — | Hangeul orthography (한글 맞춤법) [I]; Sohn 1999 [I] |
+| `script-basic-vowels` | pronunciation | The six simple vowels and their y-glide partners; tall vowels sit to the right of the initial, flat vowels sit under it; taught sound first, with the stroke that marks the y-glide | ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ; ㅑ ㅕ ㅛ ㅠ [I] | `script-hangul-blocks` | Hangeul orthography [I] |
+| `script-basic-consonants` | pronunciation | The basic consonants taught by shape family and frequency (ㄱ ㄴ ㅇ ㄹ ㅅ ㄷ ㅈ ㅁ ㅂ ㅎ first, then ㅋ ㅌ ㅍ ㅊ); an added stroke marks aspiration; ㅇ is silent as an initial and ng as a final | ㄱ→ㅋ, ㄷ→ㅌ, ㅂ→ㅍ, ㅈ→ㅊ [I] | `script-hangul-blocks` | Hangeul orthography [I]; letter frequency (judgement) |
+| `script-tense-consonants` | pronunciation | The doubled letters for the tense series, read as one tense sound, not two; recognised in blocks next to their plain and aspirated partners | ㄲ ㄸ ㅃ ㅆ ㅉ [I] | `script-basic-consonants` | Hangeul orthography [I] |
+| `script-compound-vowels` | pronunciation | The eleven compound vowels: ㅐ and ㅔ (said alike in Seoul speech), ㅒ ㅖ, the w-vowels and ㅢ, whose sound depends on position; ㅙ ㅚ ㅞ said alike | ㅐ ㅔ ㅘ ㅝ ㅟ ㅢ [I] | `script-basic-vowels` | Standard pronunciation rules (표준 발음법) [I] |
+| `script-batchim-basics` | pronunciation | A final consonant is written under or after the vowel, and every final is said as one of seven sounds, so several letters sound alike at the end of a syllable | 옷, 낮, 꽃 all end in [t̚] [I] | `script-basic-consonants` | Standard pronunciation rules ch. 4 [I] |
+| `script-linking-resyllabification` | pronunciation | When a syllable ending in a consonant is followed by one starting with silent ㅇ, the final is said at the start of the next syllable; the first rule of reading aloud | 한국어 [한구거] [I] | `script-batchim-basics` | Standard pronunciation rules ch. 5 [I] |
+| `script-confusable-letters` | pronunciation | Minimal-pair reading and listening for the confusable sets: ㅓ/ㅗ, ㅜ/ㅡ, ㅐ/ㅔ, the plain, aspirated and tense triplets, ㅇ/ㅎ and ㄹ/ㄷ in handwriting | 달/탈/딸 [I] | `script-basic-vowels`, `script-tense-consonants`, `script-compound-vowels` | Confusability sets (judgement) |
+| `script-sound-change-preview` | pronunciation | The few sound changes a beginner meets in every sentence, previewed for recognition: the nasalised polite ending and h weakening; the full rules come at A2 | 합니다 [함니다] [I] | `script-linking-resyllabification` | Standard pronunciation rules ch. 6 [I] |
+| `script-handwriting-strokes` | pronunciation | Strokes go top to bottom and left to right; ㅇ is one stroke from the top; letters shrink to fit a square block; practised by finger tracing over the letter and then the block | 가 vs 강 proportions [I] | `script-basic-vowels`, `script-basic-consonants` | Stroke order references (brief §E) [I] |
+| `script-keyboard-input` | pronunciation | The standard two-set keyboard: consonants on the left, vowels on the right, Shift for doubled letters; the phone assembles blocks automatically; the ten-key layout recognised | ㅎ+ㅏ+ㄴ → 한 [I] | `script-basic-vowels`, `script-basic-consonants` | iOS Korean keyboards [I] |
+| `script-reading-fluency` | pronunciation | Decoding whole words, signs, menus and captions at speed with no romanisation; the checkpoint where reading aids switch off by default | — | `script-linking-resyllabification`, `script-confusable-letters`, `script-sound-change-preview` | Okiri script gate (judgement) |
+| `alphabet-and-spelling-aloud` | pronunciation | The names of the consonant letters, spelling a name block by block, and writing foreign names in Hangul as natives do | 기역, 니은, 디귿 [I] | `script-basic-consonants`, `script-basic-vowels` | Hangeul orthography ch. 1 [I]; loanword orthography [I] |
+| `three-way-stop-contrast` | pronunciation | The three-way contrast in stops and affricates; in Seoul speech pitch on the following vowel helps separate plain from aspirated and tense; scored at the pronunciation card | 불/풀/뿔 [I] | `script-tense-consonants` | Sohn 1999 ch. 7 [I] |
+| `korean-vowel-contrasts` | pronunciation | ㅓ against ㅗ, ㅡ against ㅜ, and the ㅐ and ㅔ merger in Seoul speech (spelled apart, said alike) | 어/오, 으/우 [I] | `script-basic-vowels`, `script-compound-vowels` | Sohn 1999 ch. 7 [I] |
+| `liquid-l-and-flap` | pronunciation | One letter, two sounds: a flap between vowels and at the start of a syllable, a clear l at the end of a syllable and when doubled | 다리 vs 달 [I] | `script-batchim-basics` | Standard pronunciation rules [I] |
+| `question-intonation` | pronunciation | In the polite haeyo style a statement and a yes/no question have the same form; a final rise makes the question, a fall the statement | 가요? / 가요. [I] | `polite-haeyo-present` | Sohn 1999 [I] |
+| `introducing-yourself` | phrasing | Name, nationality, job and age (asked early in Korea to set speech levels), with the set phrases for nice to meet you | — | `copula-ieyo-yeyo`, `topic-particle-eun-neun`, `greetings-politeness` | CEFR (shared id); ISC level 1 [I] |
+| `likes-and-dislikes` | phrasing | 좋아하다 with an object against 좋다 with a subject, and 싫어하다 | — | `subject-particle-i-ga` | CEFR (shared id) |
+| `everyday-transactions` | phrasing | Ordering, buying at a convenience store, asking the price, paying by card and the cashier's set questions | — | `numbers-time`, `please-juseyo-and-seyo`, `question-words-ko` | CEFR (shared id) |
+| `simple-online-posts` | phrasing | A short post about what you did or liked, a reaction to a post, and a sign-up form with family name first | — | `past-tense-ass-eoss`, `likes-and-dislikes` | CEFR (shared id) |
+| `relaying-simple-information` | phrasing | Passing on a time, price, place or name from a sign, a message or another person | — | `numbers-time`, `existence-itda-eopda` | CEFR (shared id) |
+| `greetings-politeness` | register | Greetings for any time of day, thanks, apologies and leave-taking that differ for the one leaving and the one staying, and bowing | 안녕하세요, 감사합니다 [I] | — | ISC level 1 [I] |
+| `speech-levels-overview` | register | Korean grammar changes with the listener: haeyo for most adults, hapnida for formal and public speech, banmal for close friends and children; the learner speaks haeyo by default and hears all three | 가요 / 갑니다 / 가 [I] | `polite-haeyo-present` | Sohn 1999 ch. 9 [I]; Yeon & Brown [I] |
+| `hapnida-set-phrases` | register | The formal hapnida phrases everyone uses as chunks before the style is learnt: thanks, apologies, welcome and the shop greeting | 감사합니다, 죄송합니다, 어서 오세요 [I] | `greetings-politeness` | ISC level 1 [I] |
+| `address-terms-and-titles` | register | Addressing people by name plus 씨, by title (선생님, 사장님) or by kinship term (언니, 오빠, 이모); 너 and 당신 avoided with adults | 민수 씨, 선생님 [I] | `greetings-politeness` | Sohn 1999 [I]; ISC level 1 [I] |
+
+**Placement.**
+- **Script track first, then the rest of A1 interleaved.** Hangul can be read in a few hours of
+  practice [I]; Okiri teaches the letters through the feed's script cards in the first days and
+  unlocks the rest of A1 as the letters are proved *(judgement)*.
+- **The script gate** *(judgement)*: script concepts are filed as pronunciation, so D8 keeps
+  them out of the level-up count, but A1 cannot be completed until `script-reading-fluency`
+  is proved. This is an engine rule, not a new category (judgement call 1).
+- **haeyo only for production.** The present, past and future are all at A1 in the haeyo style,
+  because "what I did" and "what I'll do" are A1 can-dos and the ISC places them at level 1 [I].
+- **Honorifics deferred:** -(으)세요 is taught as a chunk for please (`please-juseyo-and-seyo`);
+  -(으)시- as a system is A2 (`honorific-si`) *(judgement)*.
+- `particle-dropping-in-speech` is A1 because natives drop particles in almost every casual
+  sentence the feed plays [I]. It is taught for listening and accepted in production.
+- `counters-and-native-numbers` needs `two-number-systems` from vocabulary; the two number
+  systems are the classic A1 hurdle [I].
+
+### A2: Waystage
+
+**Can do:** `cando.a2.*` in `can-do.md` §1.
+
+- Grammar (24): `honorific-si`, `honorific-vocabulary`, `hapnida-style`, `long-negation-ji-anta`, `irregular-b-and-d`, `irregular-eu-reu-and-l`, `progressive-go-itda`, `reason-sequence-aseo`, `but-jiman`, `if-eumyeon`, `purpose-eureo`, `try-and-experience-a-boda`, `doing-for-a-juda`, `obligation-aya-hada`, `permission-and-prohibition`, `suggestions-eulkkayo-eupsida`, `sentence-endings-neyo-jiyo`, `promise-eulgeyo`, `relative-clauses-neun-eun-eul`, `nominalisers-gi-geot`, `comparison-boda-deo`, `time-clauses-ttae-jeon-hu`, `particles-buteo-kkaji-ege-euro`, `experience-eun-jeogi-itda`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `loanwords-and-konglish`.
+- Pronunciation (5): `script-double-batchim`, `nasalisation-assimilation`, `tensification`, `h-aspiration-and-weakening`, `phrase-intonation-ko`.
+- Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
+- Register (3): `polite-requests`, `informal-messages`, `banmal-recognition`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `honorific-si` | grammar | Raising the subject: -(으)세요 and -(으)셨어요 for what an older or respected person does or is | 가세요, 가셨어요 [I] | `polite-haeyo-present`, `past-tense-ass-eoss` | ISC level 2 [I]; Sohn 1999 ch. 9 [I] |
+| `honorific-vocabulary` | grammar | Special honorific verbs and nouns, and the honorific particles; heard daily in service and family talk | 드시다, 계시다, 주무시다, 연세, 댁 [I] | `honorific-si` | ISC level 2 [I] |
+| `hapnida-style` | grammar | Statements -(스)ㅂ니다, questions -(스)ㅂ니까, and their past; produced in presentations, announcements and service roles, heard in news | 갑니다, 먹었습니까 [I] | `polite-haeyo-present`, `nasalisation-assimilation` | ISC level 2 [I] |
+| `long-negation-ji-anta` | grammar | The longer negative, more common in writing and formal speech; -지 마세요 for don't | 가지 않아요, 하지 마세요 [I] | `negation-an-mot` | ISC level 2 [I] |
+| `irregular-b-and-d` | grammar | ㅂ becomes 우 and ㄷ becomes ㄹ before a vowel in many common words | 덥다 → 더워요, 듣다 → 들어요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `irregular-eu-reu-and-l` | grammar | ㅡ drops before 아/어, 르 doubles its ㄹ, and ㄹ stems lose ㄹ before ㄴ, ㅂ and ㅅ | 바빠요, 몰라요, 사세요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `progressive-go-itda` | grammar | An action in progress, and a state that results from putting on clothes | 먹고 있어요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `reason-sequence-aseo` | grammar | Reason (never with commands or suggestions) and sequence of linked actions; the set 미안해서, 반가워서 | 늦어서 미안해요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `but-jiman` | grammar | Contrast between two clauses, and the spoken alternatives 근데 and 그런데 | 비싸지만 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `if-eumyeon` | grammar | Conditions and habitual when | 비가 오면 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `purpose-eureo` | grammar | Purpose with a verb of going or coming | 밥 먹으러 가요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `try-and-experience-a-boda` | grammar | Trying something, and the past form for having tried | 먹어 보세요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `doing-for-a-juda` | grammar | Doing a favour, and the polite request -아/어 주세요 | 도와주세요 [I] | `please-juseyo-and-seyo` | ISC level 2 [I] |
+| `obligation-aya-hada` | grammar | Obligation, with 되다 the more common spoken form | 가야 돼요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `permission-and-prohibition` | grammar | Permission -아/어도 되다 and prohibition -(으)면 안 되다 | 앉아도 돼요? [I] | `if-eumyeon` | ISC level 2 [I] |
+| `suggestions-eulkkayo-eupsida` | grammar | -(으)ㄹ까요 for shall we or shall I, -아/어요 as let's, and -(으)ㅂ시다 recognised as formal and blunt to elders | 갈까요? 가요! [I] | `polite-haeyo-present` | ISC level 2 [I] |
+| `sentence-endings-neyo-jiyo` | grammar | Two of the most frequent spoken endings: -네요 for noticing or reacting, -죠 for seeking agreement or confirming | 맛있네요, 그렇죠? [I] | `polite-haeyo-present` | ISC level 2 [I]; spoken frequency (judgement) |
+| `promise-eulgeyo` | grammar | Promising or announcing what you will do for the listener, against the plain future | 제가 할게요 [I] | `future-eul-geoyeyo` | ISC level 2 [I] |
+| `relative-clauses-neun-eun-eul` | grammar | Verbs before nouns: -는 for now, -(으)ㄴ for past, -(으)ㄹ for future or unrealised | 어제 본 영화 [I] | `adjectives-before-nouns`, `past-tense-ass-eoss` | ISC level 2 [I] |
+| `nominalisers-gi-geot` | grammar | -는 것 and its spoken 거 for doing something, and -기 in fixed frames like hobbies and difficulty | 요리하는 거 좋아해요, 취미가 뭐예요 [I] | `relative-clauses-neun-eun-eul` | ISC level 2 [I] |
+| `comparison-boda-deo` | grammar | 보다 (더) for comparisons and 제일 or 가장 for the most | 이게 더 싸요 [I] | `subject-particle-i-ga` | ISC level 2 [I] |
+| `time-clauses-ttae-jeon-hu` | grammar | -(으)ㄹ 때, -기 전에, -(으)ㄴ 후에 or 다음에 for ordering events | 밥 먹기 전에 [I] | `relative-clauses-neun-eun-eul` | ISC level 2 [I] |
+| `particles-buteo-kkaji-ege-euro` | grammar | 부터 and 까지, 에게 and spoken 한테, and (으)로 for means, direction and choice | 친구한테, 버스로 [I] | `location-particle-e` | ISC level 2 [I] |
+| `experience-eun-jeogi-itda` | grammar | Past experience | 가 본 적 있어요? [I] | `relative-clauses-neun-eun-eul`, `existence-itda-eopda` | ISC level 2 [I] |
+| `shopping-money-vocab` | vocabulary | Prices, discounts, card and transfer payment, sizes and refunds | — | — | CEFR (shared id); ISC level 2 [I] |
+| `travel-transport-vocab` | vocabulary | Subway lines and transfers, buses, taxis, the transit card and directions by exit number | — | — | CEFR (shared id); ISC level 2 [I] |
+| `health-vocab` | vocabulary | Symptoms, the pharmacy and the clinic; where it hurts with 아프다 | — | — | CEFR (shared id); ISC level 2 [I] |
+| `daily-routine-vocab` | vocabulary | Getting up, commuting, meals, work and sleep | — | — | CEFR (shared id); ISC level 2 [I] |
+| `leisure-sports-vocab` | vocabulary | Hobbies, baseball and football, hiking, karaoke rooms and PC rooms | — | — | CEFR (shared id); ISC level 2 [I] |
+| `describing-people` | vocabulary | Appearance and character, with -게 생기다 recognised | — | — | CEFR (shared id); ISC level 2 [I] |
+| `feelings-vocab` | vocabulary | Emotion adjectives and the -아/어하다 form for other people's feelings | — | — | CEFR (shared id); ISC level 2 [I] |
+| `nature-and-animals-vocab` | vocabulary | Mountains, sea, seasons and common animals | — | — | CEFR (shared id); ISC level 2 [I] |
+| `loanwords-and-konglish` | vocabulary | English loanwords respelled in Hangul and Korean-made English words, with how their sounds change | 아이스 아메리카노, 핸드폰 [I] | `script-reading-fluency` | Loanword orthography (외래어 표기법) [I] |
+| `script-double-batchim` | pronunciation | Two-letter finals in frequent words: which letter is said before a consonant, and both before a vowel | 없어요, 읽다, 많다, 앉다 [I] | `script-batchim-basics`, `script-linking-resyllabification` | Standard pronunciation rules ch. 4 [I] |
+| `nasalisation-assimilation` | pronunciation | A stop before a nasal becomes a nasal: the rule behind the formal ending and many common words | 합니다 [함니다], 국물 [궁물] [I] | `script-sound-change-preview` | Standard pronunciation rules ch. 5 [I] |
+| `tensification` | pronunciation | A plain consonant becomes tense after a stop final and after the ㄹ of the future and relative endings | 학교 [학꾜], 갈 거예요 [갈 꺼예요] [I] | `script-tense-consonants`, `script-batchim-basics` | Standard pronunciation rules ch. 6 [I] |
+| `h-aspiration-and-weakening` | pronunciation | ㅎ next to a plain stop makes it aspirated; ㅎ between voiced sounds weakens or disappears in normal speech | 좋다 [조타], 좋아요 [조아요] [I] | `script-batchim-basics` | Standard pronunciation rules ch. 5 [I] |
+| `phrase-intonation-ko` | pronunciation | No lexical stress: Seoul speech groups words into short phrases with a rising pitch pattern; a final ending carries the sentence melody | — | `question-intonation` | Jun 1993/2005 on Seoul Korean intonation [I] |
+| `everyday-connectors` | phrasing | 그리고, 그래서, 그런데 (spoken 근데), 그러면 (spoken 그럼) at the start of a sentence | — | `reason-sequence-aseo`, `but-jiman` | CEFR (shared id) |
+| `invitations-and-arrangements` | phrasing | Inviting, suggesting a time, accepting and the indirect way of saying no | — | `suggestions-eulkkayo-eupsida`, `time-clauses-ttae-jeon-hu` | CEFR (shared id) |
+| `online-transactions` | phrasing | Delivery apps, online orders, booking forms and identity verification steps | — | `shopping-money-vocab` | CEFR (shared id) |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short message, notice or announcement | — | `everyday-connectors` | CEFR (shared id) |
+| `group-task-language` | phrasing | Asking what others think, suggesting and agreeing in a small group | — | `suggestions-eulkkayo-eupsida` | CEFR (shared id) |
+| `polite-requests` | register | Softening requests with -아/어 주시겠어요, 혹시 and 좀 | 혹시, 좀 [I] | `doing-for-a-juda`, `honorific-si` | CEFR (shared id); ISC level 2 [I] |
+| `informal-messages` | register | Messenger style: ㅋㅋ and ㅎㅎ, consonant-only abbreviations, 넹 and 네넹, and polite haeyo even in quick texts to non-friends | ㅋㅋ, ㅇㅇ, ㄱㅅ [I] | `polite-haeyo-present` | CEFR (shared id); real chat (judgement) |
+| `banmal-recognition` | register | The casual style heard in dramas, variety shows and songs: -아/어, -야 after nouns, -니? and -자, and 너, 나, 내가; understood, not yet produced | 가, 뭐야?, 가자 [I] | `speech-levels-overview` | Sohn 1999 ch. 9 [I] |
+
+**Placement.** The connectives (-아서, -지만, -(으)면, -고), honorifics and the main
+irregular stems are ISC level 2 material [I]. Banmal is recognised at A2 rather than later
+because the feed is full of it (dramas, songs, variety shows) *(judgement)*. The sound changes
+(`nasalisation-assimilation`, `tensification`, `h-aspiration-and-weakening`) come at A2 once the
+learner reads fluently; they explain why captions and audio differ.
+
+### B1: Threshold
+
+**Can do:** `cando.b1.*` in `can-do.md` §1. Setting adaptation: housing with key money (전세) and monthly rent (월세), the foreign residence card, job hunting.
+
+- Grammar (15): `topic-vs-subject-contrast`, `reported-speech`, `background-neunde`, `reason-eunikka`, `conjecture-geot-gatda`, `intention-euryeogo`, `while-eumyeonseo`, `even-if-ado`, `decide-and-become-ge-doeda`, `change-of-state-ajida`, `spoken-endings-geodeun-janayo`, `ending-gunyo-and-ne`, `passive-verbs-common`, `irregular-s-and-h`, `retrospective-deon-recognition`.
+- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `sino-korean-roots`.
+- Pronunciation (2): `palatalisation-and-n-insertion`, `liquidisation-and-rare-changes`.
+- Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
+- Register (3): `formal-register`, `banmal-production`, `plain-written-style`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `topic-vs-subject-contrast` | grammar | New against known information, contrast, the subject inside a subordinate clause, and question words with 이/가 | 누가 왔어요? 민수가요 [I] | `subject-particle-i-ga`, `topic-particle-eun-neun` | Sohn 1999 [I]; ISC level 3 [I] |
+| `reported-speech` | grammar | -다고, -냐고, -자고, -라고 하다, and the spoken contractions -대요 and -래요 that natives use far more than the full forms | 간대요, 오래요 [I] | `hapnida-style` | ISC level 3 [I]; spoken frequency (judgement) |
+| `background-neunde` | grammar | One of the most frequent spoken endings: giving background, contrasting, and ending a sentence softly with -는데요 | 지금 가는데요 [I] | `relative-clauses-neun-eun-eul` | ISC level 3 [I]; spoken frequency (judgement) |
+| `reason-eunikka` | grammar | Reason that can go with commands and suggestions, and its feel against -아서 | 추우니까 들어가요 [I] | `reason-sequence-aseo` | ISC level 3 [I] |
+| `conjecture-geot-gatda` | grammar | Guessing, and softening your own opinion, as natives do constantly | 비가 올 것 같아요 [I] | `relative-clauses-neun-eun-eul` | ISC level 3 [I] |
+| `intention-euryeogo` | grammar | Intention and purpose | 가려고 해요 [I] | `polite-haeyo-present` | ISC level 3 [I] |
+| `while-eumyeonseo` | grammar | Two actions at once by the same person | 음악 들으면서 [I] | `polite-haeyo-present` | ISC level 3 [I] |
+| `even-if-ado` | grammar | Concession | 비가 와도 가요 [I] | `permission-and-prohibition` | ISC level 3 [I] |
+| `decide-and-become-ge-doeda` | grammar | Deciding and how things came about | 가게 됐어요 [I] | `nominalisers-gi-geot` | ISC level 3 [I] |
+| `change-of-state-ajida` | grammar | Change of state with adjectives | 추워졌어요 [I] | `polite-haeyo-present` | ISC level 3 [I] |
+| `spoken-endings-geodeun-janayo` | grammar | Explaining with -거든요 and appealing to shared knowledge with -잖아요; frequent in every conversation | 제가 바쁘거든요, 알잖아요 [I] | `sentence-endings-neyo-jiyo` | ISC level 3 [I]; spoken frequency (judgement) |
+| `ending-gunyo-and-ne` | grammar | Reactions of realisation in polite and casual speech | 그렇구나 [I] | `sentence-endings-neyo-jiyo` | ISC level 3 [I] |
+| `passive-verbs-common` | grammar | The frequent lexical passives learnt as words: seen, heard, opened, closed, sold | 보이다, 들리다, 열리다 [I] | `polite-haeyo-present` | ISC level 3 [I] |
+| `irregular-s-and-h` | grammar | ㅅ dropping before a vowel, and the colour and demonstrative ㅎ adjectives | 나아요, 그래요, 빨개요 [I] | `irregular-b-and-d` | ISC level 3 [I] |
+| `retrospective-deon-recognition` | grammar | Recognising -더라고요 (I noticed that) and -던 (that used to); produced at B2 | 맛있더라고요 [I] | `relative-clauses-neun-eun-eul` | ISC level 3-4 [I] |
+| `work-and-study-vocab` | vocabulary | Company ranks, school stages, the exam calendar and job hunting | — | — | CEFR (shared id); ISC level 3 [I] |
+| `technology-internet-vocab` | vocabulary | Apps, messengers, streaming and online services | — | — | CEFR (shared id); ISC level 3 [I] |
+| `housing-vocab` | vocabulary | The key-money and monthly-rent systems, studio flats and apartment complexes | — | — | CEFR (shared id); ISC level 3 [I] |
+| `everyday-admin-vocab` | vocabulary | Banks, the foreign residence card, phone contracts and the health insurance office | — | — | CEFR (shared id); ISC level 3 [I] |
+| `false-friends` | vocabulary | Loanwords whose meaning shifted, keyed by native language (for English speakers, words such as 원룸, 아르바이트, 파이팅) | 원룸, 아르바이트 [I] | `loanwords-and-konglish` | CEFR (shared id) |
+| `sino-korean-roots` | vocabulary | About half the dictionary is Sino-Korean; recognising frequent roots (학, 생, 국, 인, 대) speeds vocabulary growth; no Chinese characters required | 학생, 학교, 대학 [I] | `everyday-vocab` | Sohn 1999 ch. 5 [I] |
+| `palatalisation-and-n-insertion` | pronunciation | ㄷ and ㅌ before 이 become ㅈ and ㅊ; an n sound is inserted in some compounds | 같이 [가치], 꽃잎 [꼰닙] [I] | `nasalisation-assimilation` | Standard pronunciation rules ch. 5, 7 [I] |
+| `liquidisation-and-rare-changes` | pronunciation | ㄴ next to ㄹ becomes ㄹ, and the rarer changes of Sino-Korean words | 신라 [실라], 설날 [설랄] [I] | `nasalisation-assimilation`, `liquid-l-and-flap` | Standard pronunciation rules ch. 5 [I] |
+| `spoken-fillers` | phrasing | 어, 그, 저기, 뭐랄까, 약간 and 막: the fillers and hedges of real speech | — | `background-neunde` | CEFR (shared id) |
+| `idioms` | phrasing | Frequent idioms with body parts and food, attested in Okiri captions | — | `everyday-vocab` | CEFR (shared id) |
+| `sequencing-a-story` | phrasing | Ordering events with 처음에, 그다음에, 결국 and past forms | — | `time-clauses-ttae-jeon-hu`, `retrospective-deon-recognition` | CEFR (shared id) |
+| `expressing-opinion` | phrasing | Opinions softened with 것 같다 and -는 것 같아요, as natives do | — | `conjecture-geot-gatda` | CEFR (shared id) |
+| `cause-and-consequence` | phrasing | Linking causes and results with -아서, -(으)니까, 때문에 and 덕분에 | — | `reason-eunikka` | CEFR (shared id) |
+| `complaints-and-problems` | phrasing | Explaining a problem politely with -는데요 and asking for a fix | — | `background-neunde`, `polite-requests` | CEFR (shared id) |
+| `hopes-plans-ambitions` | phrasing | Wishes and plans with -(으)면 좋겠다, -려고 하다 and -고 싶다 | — | `intention-euryeogo` | CEFR (shared id) |
+| `online-comments-and-replies` | phrasing | Commenting and replying in Korean comment culture, with its polite and casual norms | — | `informal-messages` | CEFR (shared id) |
+| `summarising-a-short-text` | phrasing | Passing on the gist of an article or message | — | `reported-speech` | CEFR (shared id) |
+| `checking-understanding` | phrasing | Repeating back with -다고요? and asking for repetition | — | `reported-speech` | CEFR (shared id) |
+| `informal-go-between` | phrasing | Relaying between a Korean speaker and someone else informally | — | `reported-speech` | CEFR (shared id) |
+| `formal-register` | register | When to use hapnida and honorifics: interviews, presentations, emails to a professor or a company | — | `hapnida-style`, `honorific-vocabulary` | CEFR (shared id); ISC level 3 [I] |
+| `banmal-production` | register | Producing the casual style with friends and younger people, after being invited to drop formality; the risk of using it uninvited | 말 놓으세요, 그래 [I] | `banmal-recognition` | Sohn 1999 ch. 9 [I] |
+| `plain-written-style` | register | The plain style of diaries, books, essays and headlines (-ㄴ다, -는다, -다), read at B1 and written at B2 | 간다, 먹는다 [I] | `hapnida-style` | ISC level 3 [I] |
+
+**Placement.** B1 is the spoken-Korean level: -는데, -거든요, -잖아요, -대요/-래요 and
+-것 같다 are the backbone of real conversation and are placed here rather than later
+*(judgement)*. Banmal production waits until B1 because using it wrongly causes offence;
+learners who are invited to use banmal earlier can be given the concept early.
+
+### B2: Vantage
+
+**Can do:** `cando.b2.*` in `can-do.md` §1.
+
+- Grammar (10): `passive-suffixes`, `causative-suffixes`, `retrospective-deon-production`, `concession-deorado-eundedo`, `degree-and-extent`, `seems-na-boda-na-yo`, `regret-eul-geol`, `as-soon-as-jamaja`, `written-connectives`, `nominal-ending-eum`.
+- Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
+- Pronunciation (1): `seoul-colloquial-sound-shifts`.
+- Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
+- Register (3): `professional-writing-register`, `news-broadcast-style`, `workplace-honorifics`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `passive-suffixes` | grammar | The -이/히/리/기- passives as a system, and -아/어지다 passives | 잡히다, 만들어지다 [I] | `passive-verbs-common` | ISC level 4 [I] |
+| `causative-suffixes` | grammar | Causative suffixes and -게 하다 | 먹이다, 웃기다, 가게 하다 [I] | `passive-suffixes` | ISC level 4 [I] |
+| `retrospective-deon-production` | grammar | Reporting what you saw or felt and things that used to be | — | `retrospective-deon-recognition` | ISC level 4 [I] |
+| `concession-deorado-eundedo` | grammar | Stronger concession for arguments | — | `even-if-ado` | ISC level 4 [I] |
+| `degree-and-extent` | grammar | Degree and the more … the more | — | `relative-clauses-neun-eun-eul` | ISC level 4 [I] |
+| `seems-na-boda-na-yo` | grammar | Inferring from evidence | — | `conjecture-geot-gatda` | ISC level 4 [I] |
+| `regret-eul-geol` | grammar | Regret and should-have | 일찍 올걸 [I] | `if-eumyeon` | ISC level 4 [I] |
+| `as-soon-as-jamaja` | grammar | Immediate sequence | — | `time-clauses-ttae-jeon-hu` | ISC level 4 [I] |
+| `written-connectives` | grammar | -(으)며, -(으)나, -고자, -(으)므로 and -(으)ㄴ바 recognised and used in written argument | — | `plain-written-style` | ISC level 4 [I] |
+| `nominal-ending-eum` | grammar | The -음 nominaliser in notices, minutes, memos and casual summaries online | — | `nominalisers-gi-geot` | ISC level 4 [I] |
+| `news-and-media-vocab` | vocabulary | News vocabulary, much of it Sino-Korean | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
+| `society-politics-vocab` | vocabulary | Parties, elections, the National Assembly, social issues | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
+| `business-and-economy-vocab` | vocabulary | Companies, the economy, prices, real estate | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
+| `science-environment-vocab` | vocabulary | Climate, energy, health and technology terms | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
+| `arts-culture-vocab` | vocabulary | Film, drama, music industry and literature words | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
+| `word-building` | vocabulary | Sino-Korean compounding and the productive suffixes -적, -화, -성, -님, -들 | — | `sino-korean-roots` | CEFR (shared id) |
+| `seoul-colloquial-sound-shifts` | pronunciation | 오 becoming 우 in endings, shortened forms and fast-speech reductions in Seoul speech | 그리고 → 그리구, 했어요 → 했어여 [I] | `phrase-intonation-ko` | Spoken Seoul observation [I] |
+| `argument-connectors` | phrasing | Structuring an argument with 우선, 게다가, 반면에, 따라서 | — | `written-connectives` | CEFR (shared id) |
+| `concession-and-opposition` | phrasing | Conceding and opposing in discussion | — | `concession-deorado-eundedo` | CEFR (shared id) |
+| `facilitating-a-discussion` | phrasing | Inviting views and moving a discussion along | — | `formal-register` | CEFR (shared id) |
+| `hedging-and-nuance` | phrasing | Layers of softening natives expect | — | `conjecture-geot-gatda`, `seems-na-boda-na-yo` | CEFR (shared id) |
+| `online-collaboration` | phrasing | Group chats at work and online project talk | — | `online-comments-and-replies` | CEFR (shared id) |
+| `polite-disagreement` | phrasing | Disagreeing with seniors without causing loss of face | — | `hedging-and-nuance` | CEFR (shared id) |
+| `reformulating` | phrasing | Saying it another way with 그러니까 and 다시 말해서 | — | `reported-speech` | CEFR (shared id) |
+| `relaying-detailed-arguments` | phrasing | Passing on detailed arguments from a text or talk | — | `reported-speech`, `written-connectives` | CEFR (shared id) |
+| `structuring-an-argument` | phrasing | Essay and talk structure | — | `argument-connectors` | CEFR (shared id) |
+| `verb-noun-collocations` | phrasing | Fixed noun-verb pairs | — | `word-building` | CEFR (shared id) |
+| `professional-writing-register` | register | Work emails, reports and the business honorific conventions | — | `formal-register`, `written-connectives` | CEFR (shared id) |
+| `news-broadcast-style` | register | The hapnida style and written syntax of TV news, and the clipped style of headlines | — | `hapnida-style`, `news-and-media-vocab` | ISC level 4 [I] |
+| `workplace-honorifics` | register | Titles with 님, speaking about a superior to a superior, and the softer modern office norms | 팀장님 [I] | `honorific-vocabulary` | Sohn 1999 [I] |
+
+**Placement.** Passives and causatives as systems, written connectives and the news style
+are ISC level 4 material [I]. The written plain style is read at B1 and produced here.
+
+### C1: Effective operational proficiency (Okiri's "fluent")
+
+**Can do:** `cando.c1.*` in `can-do.md` §1.
+
+- Grammar (2): `nuanced-connectives-c1`, `exclamatory-and-rhetorical-endings`.
+- Vocabulary (6): `sajaseongeo-idioms`, `neologisms-and-abbreviations`, `hanja-in-headlines-recognition`, `academic-lexicon`, `proverbs-and-references`, `synonym-precision`.
+- Pronunciation (1): `expressive-intonation`.
+- Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
+- Register (5): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `regional-dialect-recognition`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `nuanced-connectives-c1` | grammar | -느라고, -길래, -더니, -다가는 and -는 바람에 | — | `written-connectives` | ISC level 5 [I] |
+| `exclamatory-and-rhetorical-endings` | grammar | -다니, -(으)ㄹ 리가 없다, -는 셈이다, -(으)ㄹ 뿐이다 | — | `spoken-endings-geodeun-janayo` | ISC level 5 [I] |
+| `sajaseongeo-idioms` | vocabulary | Sino-Korean four-character idioms in news and speeches | — | `sino-korean-roots` | ISC level 5 [I] |
+| `neologisms-and-abbreviations` | vocabulary | Clipped words and internet coinages that change fast; recognition only, attested in captions | — | `informal-messages` | Captions (judgement) |
+| `hanja-in-headlines-recognition` | vocabulary | The single Chinese characters newspapers use in headlines for countries and parties; recognition only | 美, 中, 與野 [I] | `news-broadcast-style` | Newspaper usage [I] |
+| `academic-lexicon` | vocabulary | Shared C1 id, Korean content: the Sino-Korean academic vocabulary of essays and lectures | — | `word-building` | CEFR (shared id) |
+| `proverbs-and-references` | vocabulary | Shared C1 id, Korean content: 속담 and references to well-known films and dramas | — | `idioms` | CEFR (shared id) |
+| `synonym-precision` | vocabulary | Shared C1 id, Korean content: native against Sino-Korean synonyms and their register | — | `word-building` | CEFR (shared id) |
+| `expressive-intonation` | pronunciation | Intonation for surprise, sarcasm, whining (aegyo) and emphasis | — | `phrase-intonation-ko` | CEFR (shared id) |
+| `debate-and-persuasion` | phrasing | Arguing a case in a panel or comment thread, with the indirect openings Korean debate expects | — | `structuring-an-argument` | CEFR (shared id) |
+| `explaining-cultural-references` | phrasing | Explaining references to dramas, memes, history and holidays to outsiders | — | `proverbs-and-references` | CEFR (shared id) |
+| `idiomatic-fluency` | phrasing | Using idioms and set phrases naturally in conversation, attested ones only | — | `idioms` | CEFR (shared id) |
+| `irony-and-understatement` | phrasing | Recognising sarcasm and understatement, often carried by intonation and endings | — | `expressive-intonation` | CEFR (shared id) |
+| `steering-a-discussion` | phrasing | Leading a meeting or group chat while respecting seniority | — | `facilitating-a-discussion` | CEFR (shared id) |
+| `storytelling-and-anecdote` | phrasing | Telling anecdotes the way variety-show guests do, with recalled-past endings | — | `retrospective-deon-production` | CEFR (shared id) |
+| `synthesis-of-sources` | phrasing | Combining several articles or clips into one account | — | `relaying-detailed-arguments` | CEFR (shared id) |
+| `wordplay-and-humour` | phrasing | Puns on Sino-Korean homophones, captions in variety shows and online jokes | — | `neologisms-and-abbreviations` | CEFR (shared id) |
+| `written-cohesion` | phrasing | Linking a long text with written connectives and the plain style | — | `written-connectives` | CEFR (shared id) |
+| `register-switching` | register | Moving between banmal, haeyo and hapnida in one conversation, as natives do for effect | — | `banmal-production`, `formal-register` | CEFR (shared id) |
+| `online-tone-and-register` | register | Community and comment styles, the noun-ending -음 style, and aggressive online styles recognised | — | `informal-messages` | CEFR (shared id) |
+| `strong-language-awareness` | register | Recognising swearing and insults in film and online, never produced in tasks; recognition only | — | `banmal-production` | CEFR (shared id) |
+| `literary-and-journalistic-register` | register | Editorials, columns and modern fiction | — | `plain-written-style` | CEFR (shared id) |
+| `regional-dialect-recognition` | register | Recognising Gyeongsang (Busan, Daegu) and Jeolla speech in film and variety shows, with their pitch and endings; recognition only | — | `banmal-recognition` | Dialect descriptions [I] |
+
+**Placement.** Dialect recognition, comment culture and neologisms belong here because the
+feed's fastest media use them. `neologisms-and-abbreviations`, `strong-language-awareness`,
+`regional-dialect-recognition` and `hanja-in-headlines-recognition` are recognition only.
+
+### C2: Mastery
+
+**Can do:** `cando.c2.*` in `can-do.md` §1.
+
+- Grammar (1): `literary-grammar-recognition`.
+- Vocabulary (2): `connotation-and-nuance`, `rare-and-literary-lexicon`.
+- Pronunciation (2): `prosody-for-precision`, `regional-accents`.
+- Phrasing (7): `allusion-and-wordplay`, `building-consensus`, `explaining-how-a-text-works`, `fine-modification`, `genre-conventions`, `managing-online-friction`, `self-repair-and-restructuring`.
+- Register (4): `social-meaning-of-variation`, `institutional-and-diplomatic-register`, `cross-cultural-mediation`, `northern-standard-recognition`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `literary-grammar-recognition` | grammar | Older and literary endings in historical drama, classic fiction and poetry; recognition only | — | `literary-and-journalistic-register` | Sohn 1999 [I] |
+| `connotation-and-nuance` | vocabulary | Shared C2 id: connotation of native, Sino-Korean and loan synonyms | — | `synonym-precision` | CEFR (shared id) |
+| `rare-and-literary-lexicon` | vocabulary | Shared C2 id: rare and literary words | — | `academic-lexicon` | CEFR (shared id) |
+| `prosody-for-precision` | pronunciation | Using phrasing and pitch to separate meanings in long sentences | — | `expressive-intonation` | CEFR (shared id) |
+| `regional-accents` | pronunciation | Following fast regional speech, including Jeju speech in subtitled clips; recognition only | — | `regional-dialect-recognition` | CEFR (shared id) |
+| `allusion-and-wordplay` | phrasing | Allusions to classics, proverbs and current memes, and layered wordplay | — | `wordplay-and-humour` | CEFR (shared id) |
+| `building-consensus` | phrasing | Building agreement in a hierarchical group without anyone losing face | — | `steering-a-discussion` | CEFR (shared id) |
+| `explaining-how-a-text-works` | phrasing | Explaining slant, framing and register in Korean news and essays | — | `synthesis-of-sources` | CEFR (shared id) |
+| `fine-modification` | phrasing | Fine shades of certainty and attitude through endings and hedges | — | `hedging-and-nuance` | CEFR (shared id) |
+| `genre-conventions` | phrasing | Conventions of cover letters, condolence messages, speeches and columns | — | `written-cohesion` | CEFR (shared id) |
+| `managing-online-friction` | phrasing | Calming a heated comment thread or group chat | — | `online-tone-and-register` | CEFR (shared id) |
+| `self-repair-and-restructuring` | phrasing | Restructuring a sentence mid-way when the verb-final order traps you | — | `idiomatic-fluency` | CEFR (shared id) |
+| `social-meaning-of-variation` | register | What dialect, speech level and loanword choices say about age, region and stance | — | `register-switching`, `regional-dialect-recognition` | CEFR (shared id) |
+| `institutional-and-diplomatic-register` | register | Official statements, ceremonies and diplomatic Korean | — | `professional-writing-register` | CEFR (shared id) |
+| `cross-cultural-mediation` | register | Mediating between Korean and other cultures on hierarchy, age and directness | — | `explaining-cultural-references` | CEFR (shared id) |
+| `northern-standard-recognition` | register | Recognising the vocabulary, spelling and loanword differences of the northern standard (문화어) heard in news and defector interviews; recognition only | — | `social-meaning-of-variation` | Comparative descriptions [I] |
+
+**Placement.** `literary-grammar-recognition`, `regional-accents` and
+`northern-standard-recognition` are recognition only. `literary-grammar-recognition` is
+grammar and needs the recognition-only exemption (§ Proving content and grading).
+
+---
+
+## Script track (Pre-A1 / A1)
+
+`validate.py` accepts only A1–C2, so the script track lives inside A1 with `script-` ids
+(task rule; `validate.py` unchanged).
+
+### Order and grouping
+
+Letters are grouped by **frequency and confusability**, and every group is taught sound first
+with real words *(judgement)*:
+
+| Step | Concept | Letters and content | Why this order |
+|---|---|---|---|
+| 1 | `script-hangul-blocks` | The block idea with 아, 이, 우 (silent ㅇ) | One idea unlocks the rest |
+| 2 | `script-basic-vowels` | ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ, then ㅑ ㅕ ㅛ ㅠ | Six vowels cover most syllables [I] |
+| 3 | `script-basic-consonants` | ㄱ ㄴ ㅇ ㄹ ㅅ ㄷ ㅈ ㅁ ㅂ ㅎ, then ㅋ ㅌ ㅍ ㅊ | Frequency first [I]; aspirated letters taught as "plain plus a stroke" |
+| 4 | `script-tense-consonants` | ㄲ ㄸ ㅃ ㅆ ㅉ | Doubled shapes are easy; the sounds are hard (`three-way-stop-contrast`) |
+| 5 | `script-batchim-basics` | Finals and the seven final sounds | Needed for 한국, 있어요, 없어요 |
+| 6 | `script-linking-resyllabification` | Final moves to the next vowel | The first reading-aloud rule |
+| 7 | `script-compound-vowels` | ㅐ ㅔ, ㅘ ㅝ ㅟ ㅢ, ㅙ ㅚ ㅞ, ㅒ ㅖ | ㅐ/ㅔ and ㅙ/ㅚ/ㅞ are spelling distinctions only in Seoul speech |
+| 8 | `script-confusable-letters` | Minimal pairs across the sets | Confusability drills after all letters are known |
+| 9 | `script-sound-change-preview` | 합니다 [함니다] and ㅎ weakening | The two changes heard in every A1 clip |
+| 10 | `script-handwriting-strokes`, `script-keyboard-input` | Tracing and typing | Writing comes after reading |
+| 11 | `script-reading-fluency` | The gate | Reading aids switch off |
+
+Two-letter finals (`script-double-batchim`) wait for A2; only 있어요 and 없어요 are learnt as
+words at A1.
+
+### Reading aids and when they fade
+
+The default is **Hangul with audio, and romanisation only inside the script track**
+*(judgement)*. Romanisation is a crutch that slows Hangul reading, and Hangul is learnable fast
+[I].
+1. **Script track lessons:** Revised Romanization shown under new letters for their first
+   three exposures; each letter's romanisation hides once that letter is proved in two
+   recognition items *(judgement)*.
+2. **Feed captions during the script track:** Hangul captions with a per-word romanisation layer
+   **only** for words whose letters are not yet proved; tap-to-read always plays audio and can
+   show romanisation on request.
+3. **After `script-reading-fluency`:** no romanisation by default anywhere. Tap-to-read still
+   offers audio, the Revised Romanization and a **pronunciation spelling** (how the word is said,
+   in Hangul, as dictionaries print it: 같이 [가치]), which matters more than romanisation from
+   A2 on.
+4. **If mastery slips** (the learner misreads letters in later items), the per-letter layer
+   comes back for that letter only.
+
+### Finger tracing against recognition only
+
+| Item | Practice | Why |
+|---|---|---|
+| The 24 basic letters | **Tracing**, then free writing | Every syllable uses them |
+| The 5 doubled consonants | Tracing (one round) | Shapes are doubles of known letters |
+| The 11 compound vowels | Tracing (one round) | Built from known parts |
+| Syllable blocks: the 100 most frequent syllables in the frequency list | **Tracing** for proportions | Block layout is the real handwriting skill |
+| Two-letter finals | Recognition only | Rare; typing is how learners produce them |
+| Full words and sentences | Typing (`script-keyboard-input`), not tracing | Phones are how learners write Korean |
+
+Stroke data, licences and the tracing engine are in `docs/languages/ko.md` §E.
+
+---
+
+## Vocabulary targets per level
+
+**Method** (as `curriculum-map.md` §9 and `vocabulary-frequency-plan.md`): the thematic
+concepts are the spine; vocabulary growth comes from a **spoken frequency list** fed through
+tap-to-learn, reviews and micro-drills, most frequent first, with ranks kept server-side. The
+corpora and licences are in `docs/languages/ko.md` §2.
+
+| Level | Receptive target (cumulative words) | Main domains added |
+|---|---|---|
+| A1 | ~1,000 | Personal details, family, food, both number systems, counters, town, transport, the respect words |
+| A2 | ~2,000 | Shopping and delivery, travel, health, routine, leisure, feelings, honorific vocabulary, loanwords |
+| B1 | ~3,500 | Work and school, technology, housing and admin, Sino-Korean roots |
+| B2 | ~6,000 | News, politics, economy, science, arts; word building |
+| C1 | ~9,000+ | Academic Sino-Korean, four-character idioms, slang and neologisms for recognition |
+| C2 | ~12,000+ | Literary and rare words, connotation |
+
+**These are planning numbers, not research findings** [I]. Two checks are available:
+- the NIKL 2003 learner list puts 982 words in grade A and 3,093 in grades A–B [V], close to
+  the A1 and B1 targets here;
+- TOPIK-aligned graded word lists, if found under a usable licence, would replace these.
+
+**Counting.** Counts are of dictionary words (stems with -다 for verbs and adjectives), with
+particles and endings counted as grammar, not vocabulary *(judgement)*. Native and
+Sino-Korean numbers are pinned as hand lists.
+
+---
+
+## Pronunciation inventory notes (for the pronunciation card)
+
+**Vowels.** Seven monophthongs in Seoul speech in practice: /i e a o u ʌ ɯ/, with ㅐ and ㅔ
+merged and ㅚ and ㅟ usually said as diphthongs [I]. Contrasts that learners merge: ㅓ/ㅗ and
+ㅡ/ㅜ (`korean-vowel-contrasts`).
+
+**Consonants** [I]:
+- **Stops and affricates in three series** (plain, aspirated, tense): ㄱ ㅋ ㄲ, ㄷ ㅌ ㄸ, ㅂ ㅍ ㅃ,
+  ㅈ ㅊ ㅉ; plain stops voice between voiced sounds. In younger Seoul speech the plain and
+  aspirated series differ mainly in the pitch of the following vowel (`three-way-stop-contrast`).
+- **Fricatives:** ㅅ ㅆ and ㅎ; ㅅ before ㅣ is palatal.
+- **Nasals** ㄴ ㅁ ㅇ (ng), with ㅇ silent as an initial.
+- **One liquid** ㄹ: a flap initially and between vowels, [l] finally and doubled
+  (`liquid-l-and-flap`).
+- **Finals** are unreleased and reduce to seven sounds (`script-batchim-basics`).
+
+**Sound changes between spelling and speech** are a large part of Korean pronunciation and of
+listening: linking, nasalisation, tensification, aspiration, palatalisation, n-insertion and
+liquidisation (A1 preview, A2–B1 concepts). The tap-to-read **pronunciation spelling** shows
+them word by word.
+
+**Prosody.** No lexical stress or tone in Seoul Korean. Speech is grouped into short accentual
+phrases with a characteristic rising pattern, and the sentence-final ending carries the
+melody (`phrase-intonation-ko`, `question-intonation`). Gyeongsang dialects use pitch accent
+(C1–C2 recognition).
+
+**What a transcript can and cannot score.** The speaking engine sees a recogniser's
+transcript, not phones [I]:
+- *Can be inferred, weakly:* a wrong series where it yields another word (불/풀/뿔); wrong vowel
+  where it yields another word (어/오); wrong ending choice; missing linking where the
+  recogniser outputs a different word. Only when decoding is not biased towards the expected
+  answer.
+- *Cannot be scored from a transcript:* ㅐ/ㅔ (merged), sound changes (the transcript is in
+  spelling), aspiration and tenseness when the word is still recognised, pitch and phrasing.
+- These need the pronunciation card's audio scoring (MMS or Omnilingual, owner decision), with
+  Azure pronunciation assessment `ko-KR` available as a benchmark (`docs/languages/ko.md` §4).
+  Reference audio is Seoul standard.
+
+---
+
+## Contrast notes per native language
+
+Notes on concepts, keyed by id, not new concepts. All are [I].
+
+### English (en), including Korean-American heritage learners
+
+- `sov-verb-final`, `relative-clauses-neun-eun-eul`: verb-final order and relative clauses
+  before the noun reverse English order.
+- `topic-particle-eun-neun`, `subject-particle-i-ga`, `topic-vs-subject-contrast`: no
+  equivalent; the most persistent error at every level.
+- `speech-levels-overview`, `honorific-si`, `address-terms-and-titles`: English "you" and one
+  verb form for everyone; English speakers overuse 당신 and 너.
+- `predicate-stem-and-dictionary-form`: adjectives conjugate; English speakers add a copula.
+- `three-way-stop-contrast`: English has two series; plain stops are heard as aspirated or
+  voiced. `korean-vowel-contrasts`: ㅓ and ㅡ do not exist in English.
+- `script-*`: the main reading hurdle is block layout, not letter shapes.
+- `loanwords-and-konglish`, `false-friends`: many English loans with shifted meaning or sound.
+- **Heritage learners:** strong listening in banmal; gaps in hapnida, honorifics outside family
+  and spelling of sound changes.
+
+### Spanish (es)
+
+- `korean-vowel-contrasts`: five Spanish vowels against seven Korean; ㅓ, ㅡ and ㅐ/ㅔ are new.
+- `three-way-stop-contrast`: Spanish has a voicing contrast and no aspiration; all three series
+  are new categories.
+- `sov-verb-final`, `particle-dropping-in-speech`: Spanish also drops subjects (positive
+  transfer for pronoun dropping), but word order and particles are new.
+- `speech-levels-overview`: tú and usted map partly onto banmal and haeyo, but Korean marks
+  respect in verb endings and words, not pronouns.
+- `liquid-l-and-flap`: the Spanish tap transfers to intervocalic ㄹ.
+
+### Chinese, Simplified (zh-Hans)
+
+- `sino-korean-roots`, `word-building`, `sajaseongeo-idioms`: strong positive transfer; many
+  Sino-Korean words are cognate, with regular sound correspondences.
+- `three-way-stop-contrast`: Mandarin contrasts aspiration (helps with aspirated against plain)
+  but has no tense series.
+- `script-batchim-basics`, `liquid-l-and-flap`: Mandarin allows only nasal finals; Korean
+  stop and ㄹ finals are new.
+- `predicate-stem-and-dictionary-form`, all ending concepts: Mandarin has no inflection; the
+  ending system is the main load.
+- `sov-verb-final`, `relative-clauses-neun-eun-eul`: Mandarin relatives also precede the noun
+  (positive transfer); Mandarin is verb-medial.
+- `hanja-in-headlines-recognition`: readable at once.
+
+### Hindi (hi)
+
+- `sov-verb-final`, `particles-buteo-kkaji-ege-euro`: both languages are verb-final with
+  postpositions (strong positive transfer).
+- `three-way-stop-contrast`: Hindi has aspiration and voicing contrasts; the Korean tense series
+  matches neither (often heard as unaspirated voiceless).
+- `honorific-si`, `address-terms-and-titles`: Hindi's three-level address and जी map partly onto
+  Korean respect, but Korean marks respect on the verb.
+- `topic-particle-eun-neun`: Hindi has no topic marker.
+- `liquid-l-and-flap`: Hindi distinguishes r and l; Korean has one liquid.
+
+### Portuguese, Brazil (pt-BR)
+
+- `korean-vowel-contrasts`: nasal vowels and vowel reduction do not transfer; ㅓ and ㅡ are new.
+- `script-batchim-basics`: Brazilian speakers add epenthetic vowels after final consonants
+  (also in loanwords: `loanwords-and-konglish`).
+- `three-way-stop-contrast`: no aspiration in Portuguese.
+- `speech-levels-overview`: você/o senhor map partly onto haeyo and honorifics.
+
+### French (fr)
+
+- `korean-vowel-contrasts`: French /ø œ/ do not help with ㅓ; French speakers may round ㅡ.
+- `three-way-stop-contrast`: French has no aspiration.
+- `phrase-intonation-ko`: both languages lack lexical stress; French phrase-final rises
+  partly resemble Korean phrasing (some positive transfer).
+- `speech-levels-overview`: tu/vous maps onto banmal against haeyo only partly.
+
+---
+
+## Proving content and grading notes specific to this map
+
+1. **Recognition-only concepts.** Proved by listening and multiple choice, never by typed or
+   spoken production:
+   - `neologisms-and-abbreviations`, `hanja-in-headlines-recognition`,
+     `strong-language-awareness`, `regional-dialect-recognition`, `regional-accents`,
+     `northern-standard-recognition`, `literary-grammar-recognition`.
+
+   One of them is grammar (`literary-grammar-recognition`) and needs the same
+   recognition-only exemption from the "one productive use" rule as `ln.md` §12 (granted for
+   round 1 by the pass-3 notes; confirm for Korean).
+   `banmal-recognition` and `retrospective-deon-recognition` are recognition at their level and
+   become productive through `banmal-production` (B1) and `retrospective-deon-production`
+   (B2).
+2. **Speech-level grading.**
+   - **Accept** haeyo everywhere it is polite enough; hapnida where haeyo is expected.
+   - **Flag, don't fail:** hapnida commands to elders, missing -시- for an elder subject (A2+).
+   - **Fail** only banmal to a stranger or an elder in a task that sets the relationship, with
+     the social reason shown.
+3. **Particles.** A dropped particle is accepted in casual tasks and flagged in formal writing;
+   a wrong particle (이/가 for 을/를) is an error.
+4. **Spelling tolerance.** Spacing never fails an answer; ㅐ/ㅔ and sound-change spellings
+   (같이 written 가치) are spelling notes, not grammar errors; chat spellings are accepted only
+   in `informal-messages` tasks.
+5. **Attestation for slang and idiom.** As `ln.md` §12: slang, idioms and neologisms come only
+   from expressions attested in Okiri's captions or a cited source.
+
+---
+
+## Judgement calls to verify
+
+1. **The script gate.** Script concepts are filed as pronunciation (outside level-up, D8), with
+   an engine rule that A1 cannot complete before `script-reading-fluency`. The alternative is a
+   new `script` category in `GapCategory`, which would change the validator and the app.
+2. **A1 size (67, 13 in the script track).** If learners stall, move `can-eul-su-itda`,
+   `adjectives-before-nouns` and `counters-and-native-numbers` to A2.
+3. **ISC placements** tagged [I], starting with: the past and future at A1; banmal
+   recognition at A2 and production at B1; -는데 and -거든요 at B1; passives at B1/B2.
+4. **The ISC-to-CEFR mapping** (level 1 = A1 … 5–6 = C1–C2) is mine; TOPIK and the ISC do
+   not claim CEFR equivalence [I].
+5. **Romanisation fade rule** (hide per letter after two correct recognitions) and the
+   pronunciation-spelling layer from A2: test with learners.
+6. **Vocabulary targets** (~3,500 at B1, ~6,000 at B2) are planning numbers.
+7. **Heritage placement:** a heritage level check rather than A1; receptive level may run two
+   bands above productive.
+8. **Northern standard at C2:** respectful framing; check with a reviewer whether it belongs in
+   the map at all or only in the feed.
+9. **Konglish false friends** are keyed by English; other native languages need their own lists.
+10. **What the transcript can score** assumes the recogniser is not biased towards the
+    expected answer (`speaking-engine-design.md`).
+
+---
+
+## Sources
+
+**Checked in this session (8 December 2026):**
+- **NIKL, 한국어 학습용 어휘 목록** (learner vocabulary list, May 2003): 5,965 words, grades
+  A/B/C (982, 2,111, 2,872), ranks from the 2002 frequency survey, Korea Open Government
+  Licence type 1: https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70 (via search).
+- **NIKL, 국제 통용 한국어 표준 교육과정** (International Standard Curriculum for Korean):
+  development stages 2010–2017 and level grouping, through the NIKL newsletter
+  https://www.korean.go.kr/nkview/nklife/2018_2/28_0202.pdf (via search) [V, secondary].
+- **NIKL Standard Korean Dictionary** https://stdict.korean.go.kr and NIKL
+  https://www.korean.go.kr (HTTP 200 today).
+
+**From knowledge, not checked [I]:** Sohn, H.-M. (1999) *The Korean Language*, CUP; Yeon, J.
+& Brown, L. *Korean: A Comprehensive Grammar*, Routledge; the 1988 Hangeul orthography and
+standard language rules (standard pronunciation rules); the loanword orthography; the Revised
+Romanization of Korean (2000); Jun, S.-A. on Seoul Korean intonation; TOPIK level
+descriptions.
+
+**Repository documents:** `docs/curriculum/can-do.md`, `docs/curriculum-map.md`,
+`docs/launch-languages.md`, `docs/redesign-pass3-notes.md` (non-Latin decisions),
+`docs/curriculum/es.md` and `de.md` (format), `docs/curriculum/tl.md` (example-form column),
+`docs/languages/ko.md` (engine, speech and sources).
+
+---
+
+## Implementation list
+
+One fenced `concepts` block per level, in the seven-field format of `can-do.md` §4:
+`id | Display name | category | level | prerequisites | can-do ids | description`. These rows
+are the Korean bundle loaded by language code; they are not appended to the French
+`ConceptTaxonomy.swift`.
+
+### A1 (67 concepts)
+
+```concepts
+script-hangul-blocks | How Hangul works: letters in syllable blocks | pronunciation | A1 | - | cando.a1.reading, cando.a1.writing, cando.a1.phonology | Hangul is an alphabet of 24 basic letters written in syllable blocks: an initial consonant, a vowel and sometimes a final; a block reads left to right, then top to bottom; a silent ieung fills an empty initial slot
+script-basic-vowels | The ten basic vowel letters | pronunciation | A1 | script-hangul-blocks | cando.a1.reading, cando.a1.phonology | The six simple vowels and their y-glide partners; tall vowels sit to the right of the initial, flat vowels sit under it; taught sound first, with the stroke that marks the y-glide
+script-basic-consonants | The fourteen basic consonant letters | pronunciation | A1 | script-hangul-blocks | cando.a1.reading, cando.a1.phonology | The basic consonants taught by shape family and frequency (ㄱ ㄴ ㅇ ㄹ ㅅ ㄷ ㅈ ㅁ ㅂ ㅎ first, then ㅋ ㅌ ㅍ ㅊ); an added stroke marks aspiration; ㅇ is silent as an initial and ng as a final
+script-tense-consonants | The five doubled consonants | pronunciation | A1 | script-basic-consonants | cando.a1.reading, cando.a1.phonology | The doubled letters for the tense series, read as one tense sound, not two; recognised in blocks next to their plain and aspirated partners
+script-compound-vowels | Compound vowel letters | pronunciation | A1 | script-basic-vowels | cando.a1.reading, cando.a1.phonology | The eleven compound vowels: ㅐ and ㅔ (said alike in Seoul speech), ㅒ ㅖ, the w-vowels and ㅢ, whose sound depends on position; ㅙ ㅚ ㅞ said alike
+script-batchim-basics | Final consonants (batchim) and the seven final sounds | pronunciation | A1 | script-basic-consonants | cando.a1.reading, cando.a1.phonology | A final consonant is written under or after the vowel, and every final is said as one of seven sounds, so several letters sound alike at the end of a syllable
+script-linking-resyllabification | Linking a final into the next syllable | pronunciation | A1 | script-batchim-basics | cando.a1.reading, cando.a1.listening, cando.a1.phonology | When a syllable ending in a consonant is followed by one starting with silent ㅇ, the final is said at the start of the next syllable; the first rule of reading aloud
+script-confusable-letters | Letters that look or sound alike | pronunciation | A1 | script-basic-vowels, script-tense-consonants, script-compound-vowels | cando.a1.reading, cando.a1.listening, cando.a1.phonology | Minimal-pair reading and listening for the confusable sets: ㅓ/ㅗ, ㅜ/ㅡ, ㅐ/ㅔ, the plain, aspirated and tense triplets, ㅇ/ㅎ and ㄹ/ㄷ in handwriting
+script-sound-change-preview | Spelling is not always sound: the first changes | pronunciation | A1 | script-linking-resyllabification | cando.a1.reading, cando.a1.listening, cando.a1.phonology | The few sound changes a beginner meets in every sentence, previewed for recognition: the nasalised polite ending and h weakening; the full rules come at A2
+script-handwriting-strokes | Stroke basics and block proportions | pronunciation | A1 | script-basic-vowels, script-basic-consonants | cando.a1.writing | Strokes go top to bottom and left to right; ㅇ is one stroke from the top; letters shrink to fit a square block; practised by finger tracing over the letter and then the block
+script-keyboard-input | Typing Hangul | pronunciation | A1 | script-basic-vowels, script-basic-consonants | cando.a1.writing, cando.a1.online | The standard two-set keyboard: consonants on the left, vowels on the right, Shift for doubled letters; the phone assembles blocks automatically; the ten-key layout recognised
+script-reading-fluency | Reading without romanisation | pronunciation | A1 | script-linking-resyllabification, script-confusable-letters, script-sound-change-preview | cando.a1.reading, cando.a1.mediation | Decoding whole words, signs, menus and captions at speed with no romanisation; the checkpoint where reading aids switch off by default
+alphabet-and-spelling-aloud | Letter names and spelling aloud | pronunciation | A1 | script-basic-consonants, script-basic-vowels | cando.a1.phonology, cando.a1.writing | The names of the consonant letters, spelling a name block by block, and writing foreign names in Hangul as natives do
+three-way-stop-contrast | Plain, aspirated and tense consonants | pronunciation | A1 | script-tense-consonants | cando.a1.phonology, cando.a1.listening | The three-way contrast in stops and affricates; in Seoul speech pitch on the following vowel helps separate plain from aspirated and tense; scored at the pronunciation card
+korean-vowel-contrasts | The vowels English speakers merge | pronunciation | A1 | script-basic-vowels, script-compound-vowels | cando.a1.phonology | ㅓ against ㅗ, ㅡ against ㅜ, and the ㅐ and ㅔ merger in Seoul speech (spelled apart, said alike)
+liquid-l-and-flap | The liquid ㄹ: flap and l | pronunciation | A1 | script-batchim-basics | cando.a1.phonology | One letter, two sounds: a flap between vowels and at the start of a syllable, a clear l at the end of a syllable and when doubled
+question-intonation | Rising intonation for questions | pronunciation | A1 | polite-haeyo-present | cando.a1.phonology, cando.a1.interaction | In the polite haeyo style a statement and a yes/no question have the same form; a final rise makes the question, a fall the statement
+sov-verb-final | Verb-final order | grammar | A1 | - | cando.a1.grammar | The verb or adjective comes last; other phrases come before it in a flexible order marked by particles; subjects and objects are often left out when clear
+copula-ieyo-yeyo | Being something: 이에요 and 예요 | grammar | A1 | sov-verb-final | cando.a1.grammar, cando.a1.speaking | The polite copula after a noun (이에요 after a consonant, 예요 after a vowel), its negative 아니에요, and 입니다 in fixed formal phrases
+topic-particle-eun-neun | Topic particle 은/는 | grammar | A1 | sov-verb-final | cando.a1.grammar, cando.a1.speaking | Marks what the sentence is about and sets up a contrast; 은 after a consonant, 는 after a vowel; the A1 use is introducing yourself and changing topic
+subject-particle-i-ga | Subject particle 이/가 | grammar | A1 | topic-particle-eun-neun | cando.a1.grammar | Marks the subject, especially new information and the subject of 있다, 없다 and adjectives; the irregular forms 제가, 내가, 누가
+object-particle-eul-reul | Object particle 을/를 | grammar | A1 | sov-verb-final | cando.a1.grammar | Marks the direct object; often dropped in casual speech
+particle-dropping-in-speech | Leaving particles out in speech | grammar | A1 | subject-particle-i-ga, object-particle-eul-reul | cando.a1.grammar, cando.a1.listening | Natives drop subject and object particles constantly in casual speech; learners hear it from day one and may do it in casual tasks; the grader never marks it wrong there
+predicate-stem-and-dictionary-form | Verb and adjective stems | grammar | A1 | sov-verb-final | cando.a1.grammar | Every verb and adjective has a stem plus an ending; the dictionary form ends in -다; Korean adjectives conjugate like verbs, with no separate be
+polite-haeyo-present | The polite haeyo style: present | grammar | A1 | predicate-stem-and-dictionary-form | cando.a1.grammar, cando.a1.speaking | The everyday polite ending -아요, -어요 or 해요 chosen by the stem's last vowel, with the vowel contractions natives always make
+past-tense-ass-eoss | Past tense -았/었- | grammar | A1 | polite-haeyo-present | cando.a1.grammar, cando.a1.speaking, cando.a1.online | The past marker chosen by vowel harmony, with the same contractions as the present; enough to post what you did
+future-eul-geoyeyo | Plans: -(으)ㄹ 거예요 | grammar | A1 | polite-haeyo-present | cando.a1.grammar, cando.a1.speaking | The everyday way to talk about plans and the future, said with a tense sound after the ㄹ
+negation-an-mot | Short negation: 안 and 못 | grammar | A1 | polite-haeyo-present | cando.a1.grammar | 안 before the verb for not, 못 for cannot; with 하다 verbs it goes before 하다
+existence-itda-eopda | There is, there isn't, have: 있다 and 없다 | grammar | A1 | subject-particle-i-ga, polite-haeyo-present | cando.a1.grammar, cando.a1.mediation | 있다 and 없다 for existence, location and possession, the commonest verbs in A1 exchanges
+location-particle-e | Place, time and destination: 에 | grammar | A1 | existence-itda-eopda | cando.a1.grammar | 에 for where something is, where you are going and when something happens
+action-place-eseo | Where an action happens: 에서 | grammar | A1 | location-particle-e | cando.a1.grammar | 에서 for the place of an action and for from a place; the 에 against 에서 choice
+particles-do-man | Also and only: 도 and 만 | grammar | A1 | topic-particle-eun-neun | cando.a1.grammar | 도 replaces the subject or object particle for also; 만 for only
+particles-hago-rang-wa | And, with: 하고, (이)랑, 와/과 | grammar | A1 | sov-verb-final | cando.a1.grammar | Joining nouns and saying with whom: 하고 and (이)랑 in speech, 와/과 in writing and news (recognised at A1)
+possessive-ui-and-je | Possession: 의, 제 and 내 | grammar | A1 | sov-verb-final | cando.a1.grammar | The possessive 의 (said 에 and often dropped in speech), and the short forms 제 (my, polite) and 내 (my, casual)
+demonstratives-i-geu-jeo | This, that, that over there | grammar | A1 | sov-verb-final | cando.a1.grammar | The three-way 이, 그, 저 before nouns, with 것 in the spoken forms 이거, 그거, 저거, and the place words 여기, 거기, 저기
+question-words-ko | Question words | grammar | A1 | polite-haeyo-present | cando.a1.grammar, cando.a1.interaction | 뭐 (spoken for 무엇), 누구, 어디, 언제, 왜, 어떻게, 몇, 얼마, staying in place rather than moving to the front
+want-to-go-sipda | Wanting to: -고 싶다 | grammar | A1 | polite-haeyo-present | cando.a1.grammar, cando.a1.speaking | Saying what you want to do; -고 싶어 하다 for what someone else wants
+can-eul-su-itda | Can and cannot: -(으)ㄹ 수 있다/없다 | grammar | A1 | existence-itda-eopda | cando.a1.grammar | Ability and possibility with a fixed frame; 못 is the shorter everyday alternative
+please-juseyo-and-seyo | Please: 주세요 and -(으)세요 | grammar | A1 | polite-haeyo-present | cando.a1.grammar, cando.a1.interaction | 주세요 after a noun to ask for something, and the polite command -(으)세요 learnt as a chunk for please do; honorific -시- as a system waits for A2
+connective-go-and | And then: -고 | grammar | A1 | polite-haeyo-present | cando.a1.grammar, cando.a1.writing | Joining two clauses with -고 for and or and then
+counters-and-native-numbers | Counters | grammar | A1 | two-number-systems | cando.a1.grammar, cando.a1.mediation | Native numbers with counters for things, people, age, hours and cups (개, 명, 살, 시, 잔, 병), with the shortened forms 한, 두, 세, 네, 스무
+adjectives-before-nouns | Describing a noun: -(으)ㄴ | grammar | A1 | predicate-stem-and-dictionary-form | cando.a1.grammar, cando.a1.writing | An adjective before a noun takes -(으)ㄴ (있다 and 없다 words take -는); full relative clauses with verbs wait for A2
+everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | Core high-frequency words for people, objects and daily life, from the spoken frequency list
+two-number-systems | Two number systems | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Native Korean numbers (to 99) for counting things, age and hours; Sino-Korean numbers for money, dates, minutes, phone numbers and floors
+numbers-time | Numbers, prices and time | vocabulary | A1 | two-number-systems | cando.a1.vocabulary, cando.a1.listening, cando.a1.mediation | Prices in won with 만 as the ten-thousand unit, dates, and telling the time with native hours and Sino-Korean minutes
+family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary | Family words, which differ by the speaker's gender for older siblings, and the honorific forms for others' families met at A2
+food-drink-vocab | Food and drink | vocabulary | A1 | - | cando.a1.vocabulary | Common dishes, drinks and meals, and restaurant words
+home-vocab | Home | vocabulary | A1 | - | cando.a1.vocabulary | Rooms, furniture and everyday objects, including floor heating and shoes-off customs
+colors-vocab | Colours | vocabulary | A1 | adjectives-before-nouns | cando.a1.vocabulary | Colour words as adjectives and as nouns with 색
+body-vocab | The body | vocabulary | A1 | - | cando.a1.vocabulary | Body parts, and saying where something hurts
+clothing-vocab | Clothes | vocabulary | A1 | - | cando.a1.vocabulary | Clothes and the different verbs for putting on by body part (입다, 신다, 쓰다)
+weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary | Weather, seasons and temperature words
+places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary | Shops, the convenience store, the subway, the bus stop, the hospital and their signs
+directions-vocab | Directions | vocabulary | A1 | places-town-vocab, location-particle-e | cando.a1.vocabulary | Left, right, front, behind, next to and straight on with position nouns and 에
+jobs-vocab | Jobs | vocabulary | A1 | - | cando.a1.vocabulary | Common jobs, and the habit of addressing people by job title
+days-months-seasons | Days, months and seasons | vocabulary | A1 | numbers-time | cando.a1.vocabulary | Days of the week, months as Sino-Korean numbers plus 월 (with the irregular 유월 and 시월), and year-month-day order
+common-adjectives | Common adjectives | vocabulary | A1 | polite-haeyo-present | cando.a1.vocabulary | Frequent descriptive verbs and their opposites
+common-verbs | Common verbs | vocabulary | A1 | polite-haeyo-present | cando.a1.vocabulary | The most frequent verbs, including the 하다 family that turns nouns into verbs
+introducing-yourself | Introducing yourself | phrasing | A1 | copula-ieyo-yeyo, topic-particle-eun-neun, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name, nationality, job and age (asked early in Korea to set speech levels), with the set phrases for nice to meet you
+likes-and-dislikes | Likes and dislikes | phrasing | A1 | subject-particle-i-ga | cando.a1.speaking, cando.a1.online | 좋아하다 with an object against 좋다 with a subject, and 싫어하다
+everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, please-juseyo-and-seyo, question-words-ko | cando.a1.interaction, cando.a1.listening | Ordering, buying at a convenience store, asking the price, paying by card and the cashier's set questions
+simple-online-posts | Simple online posts | phrasing | A1 | past-tense-ass-eoss, likes-and-dislikes | cando.a1.online, cando.a1.writing | A short post about what you did or liked, a reaction to a post, and a sign-up form with family name first
+relaying-simple-information | Passing on simple information | phrasing | A1 | numbers-time, existence-itda-eopda | cando.a1.mediation | Passing on a time, price, place or name from a sign, a message or another person
+greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.speaking | Greetings for any time of day, thanks, apologies and leave-taking that differ for the one leaving and the one staying, and bowing
+speech-levels-overview | Speech levels: the map | register | A1 | polite-haeyo-present | cando.a1.interaction, cando.a1.listening | Korean grammar changes with the listener: haeyo for most adults, hapnida for formal and public speech, banmal for close friends and children; the learner speaks haeyo by default and hears all three
+hapnida-set-phrases | Fixed formal phrases | register | A1 | greetings-politeness | cando.a1.speaking, cando.a1.listening | The formal hapnida phrases everyone uses as chunks before the style is learnt: thanks, apologies, welcome and the shop greeting
+address-terms-and-titles | Names, titles and avoiding you | register | A1 | greetings-politeness | cando.a1.interaction | Addressing people by name plus 씨, by title (선생님, 사장님) or by kinship term (언니, 오빠, 이모); 너 and 당신 avoided with adults
+```
+
+### A2 (46 concepts)
+
+```concepts
+script-double-batchim | Two-letter finals | pronunciation | A2 | script-batchim-basics, script-linking-resyllabification | cando.a2.reading, cando.a2.phonology | Two-letter finals in frequent words: which letter is said before a consonant, and both before a vowel
+nasalisation-assimilation | Nasalisation | pronunciation | A2 | script-sound-change-preview | cando.a2.phonology, cando.a2.listening | A stop before a nasal becomes a nasal: the rule behind the formal ending and many common words
+tensification | Tensification | pronunciation | A2 | script-tense-consonants, script-batchim-basics | cando.a2.phonology, cando.a2.listening | A plain consonant becomes tense after a stop final and after the ㄹ of the future and relative endings
+h-aspiration-and-weakening | ㅎ: aspiration and weakening | pronunciation | A2 | script-batchim-basics | cando.a2.phonology, cando.a2.listening | ㅎ next to a plain stop makes it aspirated; ㅎ between voiced sounds weakens or disappears in normal speech
+phrase-intonation-ko | Phrasing and rhythm | pronunciation | A2 | question-intonation | cando.a2.phonology | No lexical stress: Seoul speech groups words into short phrases with a rising pitch pattern; a final ending carries the sentence melody
+honorific-si | The honorific -(으)시- | grammar | A2 | polite-haeyo-present, past-tense-ass-eoss | cando.a2.grammar, cando.a2.speaking | Raising the subject: -(으)세요 and -(으)셨어요 for what an older or respected person does or is
+honorific-vocabulary | Honorific words and 께서, 께 | grammar | A2 | honorific-si | cando.a2.grammar, cando.a2.vocabulary | Special honorific verbs and nouns, and the honorific particles; heard daily in service and family talk
+hapnida-style | The formal hapnida style | grammar | A2 | polite-haeyo-present, nasalisation-assimilation | cando.a2.grammar, cando.a2.listening | Statements -(스)ㅂ니다, questions -(스)ㅂ니까, and their past; produced in presentations, announcements and service roles, heard in news
+long-negation-ji-anta | Long negation -지 않다 and -지 못하다 | grammar | A2 | negation-an-mot | cando.a2.grammar, cando.a2.writing | The longer negative, more common in writing and formal speech; -지 마세요 for don't
+irregular-b-and-d | ㅂ and ㄷ irregular predicates | grammar | A2 | polite-haeyo-present | cando.a2.grammar | ㅂ becomes 우 and ㄷ becomes ㄹ before a vowel in many common words
+irregular-eu-reu-and-l | ㅡ, 르 and ㄹ stems | grammar | A2 | polite-haeyo-present | cando.a2.grammar | ㅡ drops before 아/어, 르 doubles its ㄹ, and ㄹ stems lose ㄹ before ㄴ, ㅂ and ㅅ
+progressive-go-itda | Ongoing actions: -고 있다 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | An action in progress, and a state that results from putting on clothes
+reason-sequence-aseo | Because and then: -아서/어서 | grammar | A2 | polite-haeyo-present | cando.a2.grammar, cando.a2.writing | Reason (never with commands or suggestions) and sequence of linked actions; the set 미안해서, 반가워서
+but-jiman | But: -지만 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | Contrast between two clauses, and the spoken alternatives 근데 and 그런데
+if-eumyeon | If and when: -(으)면 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | Conditions and habitual when
+purpose-eureo | Going to do: -(으)러 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | Purpose with a verb of going or coming
+try-and-experience-a-boda | Trying: -아/어 보다 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | Trying something, and the past form for having tried
+doing-for-a-juda | Doing for someone: -아/어 주다 | grammar | A2 | please-juseyo-and-seyo | cando.a2.grammar, cando.a2.interaction | Doing a favour, and the polite request -아/어 주세요
+obligation-aya-hada | Must: -아/어야 하다/되다 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | Obligation, with 되다 the more common spoken form
+permission-and-prohibition | Allowed and not allowed | grammar | A2 | if-eumyeon | cando.a2.grammar, cando.a2.interaction | Permission -아/어도 되다 and prohibition -(으)면 안 되다
+suggestions-eulkkayo-eupsida | Shall we and let's | grammar | A2 | polite-haeyo-present | cando.a2.grammar, cando.a2.interaction | -(으)ㄹ까요 for shall we or shall I, -아/어요 as let's, and -(으)ㅂ시다 recognised as formal and blunt to elders
+sentence-endings-neyo-jiyo | Spoken endings -네요 and -지요/죠 | grammar | A2 | polite-haeyo-present | cando.a2.grammar, cando.a2.listening | Two of the most frequent spoken endings: -네요 for noticing or reacting, -죠 for seeking agreement or confirming
+promise-eulgeyo | I'll do it: -(으)ㄹ게요 | grammar | A2 | future-eul-geoyeyo | cando.a2.grammar, cando.a2.interaction | Promising or announcing what you will do for the listener, against the plain future
+relative-clauses-neun-eun-eul | Relative clauses | grammar | A2 | adjectives-before-nouns, past-tense-ass-eoss | cando.a2.grammar, cando.a2.reading | Verbs before nouns: -는 for now, -(으)ㄴ for past, -(으)ㄹ for future or unrealised
+nominalisers-gi-geot | Turning verbs into nouns: -기 and -는 것 | grammar | A2 | relative-clauses-neun-eun-eul | cando.a2.grammar | -는 것 and its spoken 거 for doing something, and -기 in fixed frames like hobbies and difficulty
+comparison-boda-deo | Comparing | grammar | A2 | subject-particle-i-ga | cando.a2.grammar | 보다 (더) for comparisons and 제일 or 가장 for the most
+time-clauses-ttae-jeon-hu | When, before, after | grammar | A2 | relative-clauses-neun-eun-eul | cando.a2.grammar, cando.a2.speaking | -(으)ㄹ 때, -기 전에, -(으)ㄴ 후에 or 다음에 for ordering events
+particles-buteo-kkaji-ege-euro | From, until, to someone, by means of | grammar | A2 | location-particle-e | cando.a2.grammar | 부터 and 까지, 에게 and spoken 한테, and (으)로 for means, direction and choice
+experience-eun-jeogi-itda | Have you ever: -(으)ㄴ 적이 있다 | grammar | A2 | relative-clauses-neun-eun-eul, existence-itda-eopda | cando.a2.grammar, cando.a2.speaking | Past experience
+shopping-money-vocab | Shopping and money | vocabulary | A2 | - | cando.a2.vocabulary | Prices, discounts, card and transfer payment, sizes and refunds
+travel-transport-vocab | Travel and transport | vocabulary | A2 | - | cando.a2.vocabulary | Subway lines and transfers, buses, taxis, the transit card and directions by exit number
+health-vocab | Health | vocabulary | A2 | - | cando.a2.vocabulary | Symptoms, the pharmacy and the clinic; where it hurts with 아프다
+daily-routine-vocab | Daily routine | vocabulary | A2 | - | cando.a2.vocabulary | Getting up, commuting, meals, work and sleep
+leisure-sports-vocab | Leisure and sports | vocabulary | A2 | - | cando.a2.vocabulary | Hobbies, baseball and football, hiking, karaoke rooms and PC rooms
+describing-people | Describing people | vocabulary | A2 | - | cando.a2.vocabulary | Appearance and character, with -게 생기다 recognised
+feelings-vocab | Feelings | vocabulary | A2 | - | cando.a2.vocabulary | Emotion adjectives and the -아/어하다 form for other people's feelings
+nature-and-animals-vocab | Nature and animals | vocabulary | A2 | - | cando.a2.vocabulary | Mountains, sea, seasons and common animals
+loanwords-and-konglish | Loanwords and Konglish | vocabulary | A2 | script-reading-fluency | cando.a2.vocabulary, cando.a2.reading | English loanwords respelled in Hangul and Korean-made English words, with how their sounds change
+everyday-connectors | Everyday connectors | phrasing | A2 | reason-sequence-aseo, but-jiman | cando.a2.speaking, cando.a2.writing | 그리고, 그래서, 그런데 (spoken 근데), 그러면 (spoken 그럼) at the start of a sentence
+invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | suggestions-eulkkayo-eupsida, time-clauses-ttae-jeon-hu | cando.a2.interaction | Inviting, suggesting a time, accepting and the indirect way of saying no
+online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Delivery apps, online orders, booking forms and identity verification steps
+relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors | cando.a2.mediation, cando.a2.listening | Passing on the main point of a short message, notice or announcement
+group-task-language | Language for group tasks | phrasing | A2 | suggestions-eulkkayo-eupsida | cando.a2.mediation, cando.a2.interaction | Asking what others think, suggesting and agreeing in a small group
+polite-requests | Polite requests | register | A2 | doing-for-a-juda, honorific-si | cando.a2.interaction | Softening requests with -아/어 주시겠어요, 혹시 and 좀
+informal-messages | Informal messages | register | A2 | polite-haeyo-present | cando.a2.online, cando.a2.writing | Messenger style: ㅋㅋ and ㅎㅎ, consonant-only abbreviations, 넹 and 네넹, and polite haeyo even in quick texts to non-friends
+banmal-recognition | Recognising banmal | register | A2 | speech-levels-overview | cando.a2.listening | The casual style heard in dramas, variety shows and songs: -아/어, -야 after nouns, -니? and -자, and 너, 나, 내가; understood, not yet produced
+```
+
+### B1 (37 concepts)
+
+```concepts
+palatalisation-and-n-insertion | Palatalisation and n-insertion | pronunciation | B1 | nasalisation-assimilation | cando.b1.phonology, cando.b1.listening | ㄷ and ㅌ before 이 become ㅈ and ㅊ; an n sound is inserted in some compounds
+liquidisation-and-rare-changes | Liquidisation and the remaining sound changes | pronunciation | B1 | nasalisation-assimilation, liquid-l-and-flap | cando.b1.phonology | ㄴ next to ㄹ becomes ㄹ, and the rarer changes of Sino-Korean words
+topic-vs-subject-contrast | Topic or subject: the real distinction | grammar | B1 | subject-particle-i-ga, topic-particle-eun-neun | cando.b1.grammar, cando.b1.reading | New against known information, contrast, the subject inside a subordinate clause, and question words with 이/가
+reported-speech | Reported speech | grammar | B1 | hapnida-style | cando.b1.grammar, cando.b1.mediation | -다고, -냐고, -자고, -라고 하다, and the spoken contractions -대요 and -래요 that natives use far more than the full forms
+background-neunde | Background and softening: -는데 | grammar | B1 | relative-clauses-neun-eun-eul | cando.b1.grammar, cando.b1.speaking | One of the most frequent spoken endings: giving background, contrasting, and ending a sentence softly with -는데요
+reason-eunikka | Because: -(으)니까 | grammar | B1 | reason-sequence-aseo | cando.b1.grammar | Reason that can go with commands and suggestions, and its feel against -아서
+conjecture-geot-gatda | It seems: -(으)ㄴ/는/(으)ㄹ 것 같다 | grammar | B1 | relative-clauses-neun-eun-eul | cando.b1.grammar, cando.b1.speaking | Guessing, and softening your own opinion, as natives do constantly
+intention-euryeogo | Intending: -(으)려고 (하다) | grammar | B1 | polite-haeyo-present | cando.b1.grammar | Intention and purpose
+while-eumyeonseo | While: -(으)면서 | grammar | B1 | polite-haeyo-present | cando.b1.grammar | Two actions at once by the same person
+even-if-ado | Even if: -아/어도 | grammar | B1 | permission-and-prohibition | cando.b1.grammar | Concession
+decide-and-become-ge-doeda | Decided and ended up: -기로 하다, -게 되다 | grammar | B1 | nominalisers-gi-geot | cando.b1.grammar, cando.b1.speaking | Deciding and how things came about
+change-of-state-ajida | Becoming: -아/어지다 | grammar | B1 | polite-haeyo-present | cando.b1.grammar | Change of state with adjectives
+spoken-endings-geodeun-janayo | -거든요 and -잖아요 | grammar | B1 | sentence-endings-neyo-jiyo | cando.b1.grammar, cando.b1.interaction | Explaining with -거든요 and appealing to shared knowledge with -잖아요; frequent in every conversation
+ending-gunyo-and-ne | Realising: -군요, -구나, -네 | grammar | B1 | sentence-endings-neyo-jiyo | cando.b1.grammar, cando.b1.listening | Reactions of realisation in polite and casual speech
+passive-verbs-common | Common passive verbs | grammar | B1 | polite-haeyo-present | cando.b1.grammar, cando.b1.reading | The frequent lexical passives learnt as words: seen, heard, opened, closed, sold
+irregular-s-and-h | ㅅ and ㅎ irregular predicates | grammar | B1 | irregular-b-and-d | cando.b1.grammar | ㅅ dropping before a vowel, and the colour and demonstrative ㅎ adjectives
+retrospective-deon-recognition | Recalled past: -던 and -더라고요 | grammar | B1 | relative-clauses-neun-eun-eul | cando.b1.grammar, cando.b1.listening | Recognising -더라고요 (I noticed that) and -던 (that used to); produced at B2
+work-and-study-vocab | Work and study | vocabulary | B1 | - | cando.b1.vocabulary | Company ranks, school stages, the exam calendar and job hunting
+technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary | Apps, messengers, streaming and online services
+housing-vocab | Housing | vocabulary | B1 | - | cando.b1.vocabulary | The key-money and monthly-rent systems, studio flats and apartment complexes
+everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabulary | Banks, the foreign residence card, phone contracts and the health insurance office
+false-friends | False friends and Konglish traps | vocabulary | B1 | loanwords-and-konglish | cando.b1.vocabulary | Loanwords whose meaning shifted, keyed by native language (for English speakers, words such as 원룸, 아르바이트, 파이팅)
+sino-korean-roots | Sino-Korean roots | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | About half the dictionary is Sino-Korean; recognising frequent roots (학, 생, 국, 인, 대) speeds vocabulary growth; no Chinese characters required
+spoken-fillers | Spoken fillers | phrasing | B1 | background-neunde | cando.b1.listening, cando.b1.speaking | 어, 그, 저기, 뭐랄까, 약간 and 막: the fillers and hedges of real speech
+idioms | Everyday idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Frequent idioms with body parts and food, attested in Okiri captions
+sequencing-a-story | Telling a story in order | phrasing | B1 | time-clauses-ttae-jeon-hu, retrospective-deon-recognition | cando.b1.speaking, cando.b1.writing | Ordering events with 처음에, 그다음에, 결국 and past forms
+expressing-opinion | Giving an opinion | phrasing | B1 | conjecture-geot-gatda | cando.b1.speaking, cando.b1.interaction | Opinions softened with 것 같다 and -는 것 같아요, as natives do
+cause-and-consequence | Cause and consequence | phrasing | B1 | reason-eunikka | cando.b1.speaking, cando.b1.writing | Linking causes and results with -아서, -(으)니까, 때문에 and 덕분에
+complaints-and-problems | Complaints and problems | phrasing | B1 | background-neunde, polite-requests | cando.b1.interaction | Explaining a problem politely with -는데요 and asking for a fix
+hopes-plans-ambitions | Hopes and plans | phrasing | B1 | intention-euryeogo | cando.b1.speaking | Wishes and plans with -(으)면 좋겠다, -려고 하다 and -고 싶다
+online-comments-and-replies | Online comments and replies | phrasing | B1 | informal-messages | cando.b1.online | Commenting and replying in Korean comment culture, with its polite and casual norms
+summarising-a-short-text | Summarising a short text | phrasing | B1 | reported-speech | cando.b1.mediation, cando.b1.reading | Passing on the gist of an article or message
+checking-understanding | Checking understanding | phrasing | B1 | reported-speech | cando.b1.interaction, cando.b1.mediation | Repeating back with -다고요? and asking for repetition
+informal-go-between | Informal go-between | phrasing | B1 | reported-speech | cando.b1.mediation | Relaying between a Korean speaker and someone else informally
+formal-register | Formal register | register | B1 | hapnida-style, honorific-vocabulary | cando.b1.speaking, cando.b1.writing | When to use hapnida and honorifics: interviews, presentations, emails to a professor or a company
+banmal-production | Speaking banmal | register | B1 | banmal-recognition | cando.b1.interaction, cando.b1.speaking | Producing the casual style with friends and younger people, after being invited to drop formality; the risk of using it uninvited
+plain-written-style | The plain written style -ㄴ다 | register | B1 | hapnida-style | cando.b1.reading, cando.b1.writing | The plain style of diaries, books, essays and headlines (-ㄴ다, -는다, -다), read at B1 and written at B2
+```
+
+### B2 (30 concepts)
+
+```concepts
+seoul-colloquial-sound-shifts | Colloquial Seoul sound shifts | pronunciation | B2 | phrase-intonation-ko | cando.b2.phonology, cando.b2.listening | 오 becoming 우 in endings, shortened forms and fast-speech reductions in Seoul speech
+passive-suffixes | Passive suffixes | grammar | B2 | passive-verbs-common | cando.b2.grammar, cando.b2.reading | The -이/히/리/기- passives as a system, and -아/어지다 passives
+causative-suffixes | Causatives | grammar | B2 | passive-suffixes | cando.b2.grammar | Causative suffixes and -게 하다
+retrospective-deon-production | Using -더라고요 and -던 | grammar | B2 | retrospective-deon-recognition | cando.b2.grammar, cando.b2.speaking | Reporting what you saw or felt and things that used to be
+concession-deorado-eundedo | Even though: -더라도, -는데도 | grammar | B2 | even-if-ado | cando.b2.grammar, cando.b2.writing | Stronger concession for arguments
+degree-and-extent | To the point of: -(으)ㄹ 정도로, -(으)ㄹ수록 | grammar | B2 | relative-clauses-neun-eun-eul | cando.b2.grammar | Degree and the more … the more
+seems-na-boda-na-yo | Inference: -나 보다, -는 모양이다 | grammar | B2 | conjecture-geot-gatda | cando.b2.grammar, cando.b2.listening | Inferring from evidence
+regret-eul-geol | Regret: -(으)ㄹ걸 (그랬다) | grammar | B2 | if-eumyeon | cando.b2.grammar, cando.b2.speaking | Regret and should-have
+as-soon-as-jamaja | As soon as and the moment: -자마자, -는 대로 | grammar | B2 | time-clauses-ttae-jeon-hu | cando.b2.grammar | Immediate sequence
+written-connectives | Written connectives | grammar | B2 | plain-written-style | cando.b2.grammar, cando.b2.reading, cando.b2.writing | -(으)며, -(으)나, -고자, -(으)므로 and -(으)ㄴ바 recognised and used in written argument
+nominal-ending-eum | Notices and summaries: -(으)ㅁ | grammar | B2 | nominalisers-gi-geot | cando.b2.grammar, cando.b2.reading | The -음 nominaliser in notices, minutes, memos and casual summaries online
+news-and-media-vocab | News and media | vocabulary | B2 | sino-korean-roots | cando.b2.vocabulary, cando.b2.reading | News vocabulary, much of it Sino-Korean
+society-politics-vocab | Society and politics | vocabulary | B2 | sino-korean-roots | cando.b2.vocabulary, cando.b2.reading | Parties, elections, the National Assembly, social issues
+business-and-economy-vocab | Business and economy | vocabulary | B2 | sino-korean-roots | cando.b2.vocabulary, cando.b2.reading | Companies, the economy, prices, real estate
+science-environment-vocab | Science and environment | vocabulary | B2 | sino-korean-roots | cando.b2.vocabulary, cando.b2.reading | Climate, energy, health and technology terms
+arts-culture-vocab | Arts and culture | vocabulary | B2 | sino-korean-roots | cando.b2.vocabulary, cando.b2.reading | Film, drama, music industry and literature words
+word-building | Word building | vocabulary | B2 | sino-korean-roots | cando.b2.vocabulary | Sino-Korean compounding and the productive suffixes -적, -화, -성, -님, -들
+argument-connectors | Argument connectors | phrasing | B2 | written-connectives | cando.b2.writing, cando.b2.speaking | Structuring an argument with 우선, 게다가, 반면에, 따라서
+concession-and-opposition | Concession and opposition | phrasing | B2 | concession-deorado-eundedo | cando.b2.speaking, cando.b2.writing | Conceding and opposing in discussion
+facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | formal-register | cando.b2.mediation, cando.b2.interaction | Inviting views and moving a discussion along
+hedging-and-nuance | Hedging and nuance | phrasing | B2 | conjecture-geot-gatda, seems-na-boda-na-yo | cando.b2.speaking | Layers of softening natives expect
+online-collaboration | Online collaboration | phrasing | B2 | online-comments-and-replies | cando.b2.online | Group chats at work and online project talk
+polite-disagreement | Disagreeing politely | phrasing | B2 | hedging-and-nuance | cando.b2.interaction | Disagreeing with seniors without causing loss of face
+reformulating | Reformulating | phrasing | B2 | reported-speech | cando.b2.speaking, cando.b2.mediation | Saying it another way with 그러니까 and 다시 말해서
+relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | reported-speech, written-connectives | cando.b2.mediation | Passing on detailed arguments from a text or talk
+structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing | Essay and talk structure
+verb-noun-collocations | Verb-noun collocations | phrasing | B2 | word-building | cando.b2.vocabulary | Fixed noun-verb pairs
+professional-writing-register | Professional writing | register | B2 | formal-register, written-connectives | cando.b2.writing | Work emails, reports and the business honorific conventions
+news-broadcast-style | News style | register | B2 | hapnida-style, news-and-media-vocab | cando.b2.listening, cando.b2.reading | The hapnida style and written syntax of TV news, and the clipped style of headlines
+workplace-honorifics | Workplace honorifics | register | B2 | honorific-vocabulary | cando.b2.interaction | Titles with 님, speaking about a superior to a superior, and the softer modern office norms
+```
+
+### C1 (23 concepts)
+
+```concepts
+expressive-intonation | Expressive intonation | pronunciation | C1 | phrase-intonation-ko | cando.c1.phonology | Intonation for surprise, sarcasm, whining (aegyo) and emphasis
+nuanced-connectives-c1 | Nuanced connectives | grammar | C1 | written-connectives | cando.c1.grammar | -느라고, -길래, -더니, -다가는 and -는 바람에
+exclamatory-and-rhetorical-endings | Exclamatory and rhetorical endings | grammar | C1 | spoken-endings-geodeun-janayo | cando.c1.grammar, cando.c1.listening | -다니, -(으)ㄹ 리가 없다, -는 셈이다, -(으)ㄹ 뿐이다
+sajaseongeo-idioms | Four-character idioms | vocabulary | C1 | sino-korean-roots | cando.c1.vocabulary, cando.c1.reading | Sino-Korean four-character idioms in news and speeches
+neologisms-and-abbreviations | Neologisms and abbreviations | vocabulary | C1 | informal-messages | cando.c1.vocabulary, cando.c1.online | Clipped words and internet coinages that change fast; recognition only, attested in captions
+hanja-in-headlines-recognition | Chinese characters in headlines | vocabulary | C1 | news-broadcast-style | cando.c1.reading | The single Chinese characters newspapers use in headlines for countries and parties; recognition only
+academic-lexicon | Academic lexicon | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | Shared C1 id, Korean content: the Sino-Korean academic vocabulary of essays and lectures
+proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | cando.c1.vocabulary, cando.c1.listening | Shared C1 id, Korean content: 속담 and references to well-known films and dramas
+synonym-precision | Synonym precision | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.writing | Shared C1 id, Korean content: native against Sino-Korean synonyms and their register
+debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument | cando.c1.speaking, cando.c1.interaction | Arguing a case in a panel or comment thread, with the indirect openings Korean debate expects
+explaining-cultural-references | Explaining cultural references | phrasing | C1 | proverbs-and-references | cando.c1.mediation | Explaining references to dramas, memes, history and holidays to outsiders
+idiomatic-fluency | Idiomatic fluency | phrasing | C1 | idioms | cando.c1.interaction | Using idioms and set phrases naturally in conversation, attested ones only
+irony-and-understatement | Irony and understatement | phrasing | C1 | expressive-intonation | cando.c1.listening | Recognising sarcasm and understatement, often carried by intonation and endings
+steering-a-discussion | Steering a discussion | phrasing | C1 | facilitating-a-discussion | cando.c1.mediation | Leading a meeting or group chat while respecting seniority
+storytelling-and-anecdote | Storytelling and anecdote | phrasing | C1 | retrospective-deon-production | cando.c1.speaking | Telling anecdotes the way variety-show guests do, with recalled-past endings
+synthesis-of-sources | Synthesis of sources | phrasing | C1 | relaying-detailed-arguments | cando.c1.writing, cando.c1.mediation | Combining several articles or clips into one account
+wordplay-and-humour | Wordplay and humour | phrasing | C1 | neologisms-and-abbreviations | cando.c1.listening, cando.c1.online | Puns on Sino-Korean homophones, captions in variety shows and online jokes
+written-cohesion | Written cohesion | phrasing | C1 | written-connectives | cando.c1.writing | Linking a long text with written connectives and the plain style
+register-switching | Register switching | register | C1 | banmal-production, formal-register | cando.c1.speaking, cando.c1.interaction | Moving between banmal, haeyo and hapnida in one conversation, as natives do for effect
+online-tone-and-register | Online tone and register | register | C1 | informal-messages | cando.c1.online | Community and comment styles, the noun-ending -음 style, and aggressive online styles recognised
+strong-language-awareness | Strong language awareness | register | C1 | banmal-production | cando.c1.listening | Recognising swearing and insults in film and online, never produced in tasks; recognition only
+literary-and-journalistic-register | Literary and journalistic register | register | C1 | plain-written-style | cando.c1.reading | Editorials, columns and modern fiction
+regional-dialect-recognition | Regional dialects | register | C1 | banmal-recognition | cando.c1.listening | Recognising Gyeongsang (Busan, Daegu) and Jeolla speech in film and variety shows, with their pitch and endings; recognition only
+```
+
+### C2 (16 concepts)
+
+```concepts
+prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Using phrasing and pitch to separate meanings in long sentences
+regional-accents | Regional accents | pronunciation | C2 | regional-dialect-recognition | cando.c2.phonology, cando.c2.listening | Following fast regional speech, including Jeju speech in subtitled clips; recognition only
+literary-grammar-recognition | Literary and older grammar | grammar | C2 | literary-and-journalistic-register | cando.c2.grammar, cando.c2.reading | Older and literary endings in historical drama, classic fiction and poetry; recognition only
+connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | Shared C2 id: connotation of native, Sino-Korean and loan synonyms
+rare-and-literary-lexicon | Rare and literary lexicon | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Shared C2 id: rare and literary words
+allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.listening, cando.c2.reading | Allusions to classics, proverbs and current memes, and layered wordplay
+building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation, cando.c2.interaction | Building agreement in a hierarchical group without anyone losing face
+explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | synthesis-of-sources | cando.c2.mediation, cando.c2.reading | Explaining slant, framing and register in Korean news and essays
+fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance | cando.c2.speaking, cando.c2.writing | Fine shades of certainty and attitude through endings and hedges
+genre-conventions | Genre conventions | phrasing | C2 | written-cohesion | cando.c2.writing | Conventions of cover letters, condolence messages, speeches and columns
+managing-online-friction | Managing online friction | phrasing | C2 | online-tone-and-register | cando.c2.online | Calming a heated comment thread or group chat
+self-repair-and-restructuring | Self-repair and restructuring | phrasing | C2 | idiomatic-fluency | cando.c2.interaction, cando.c2.speaking | Restructuring a sentence mid-way when the verb-final order traps you
+social-meaning-of-variation | The social meaning of variation | register | C2 | register-switching, regional-dialect-recognition | cando.c2.mediation | What dialect, speech level and loanword choices say about age, region and stance
+institutional-and-diplomatic-register | Institutional and diplomatic register | register | C2 | professional-writing-register | cando.c2.writing, cando.c2.speaking | Official statements, ceremonies and diplomatic Korean
+cross-cultural-mediation | Cross-cultural mediation | register | C2 | explaining-cultural-references | cando.c2.mediation, cando.c2.interaction | Mediating between Korean and other cultures on hierarchy, age and directness
+northern-standard-recognition | The northern standard | register | C2 | social-meaning-of-variation | cando.c2.listening, cando.c2.reading | Recognising the vocabulary, spelling and loanword differences of the northern standard (문화어) heard in news and defector interviews; recognition only
+```

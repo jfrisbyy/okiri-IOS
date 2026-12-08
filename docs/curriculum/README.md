@@ -1,7 +1,7 @@
 # Per-language concept maps (launch target languages)
 
-**Status:** proposal for owner review, 7 December 2026; eight launch languages added 8 December
-2026. Documents only.
+**Status:** proposal for owner review, 7 December 2026. Eight launch languages were added on
+8 December 2026, and nineteen more (the second mapping round) later the same day. Documents only.
 
 - `can-do.md`: the shared, language-neutral CEFR can-do layer (60 ids), the shared
   communicative ids, the structure every map follows and the implementation-list format.
@@ -13,6 +13,16 @@
   `pcm.md` (Nigerian Pidgin / Naija), `ca.md` (Catalan), `kea.md` (Cape Verdean Creole /
   Kriolu), `ceb.md` (Cebuano / Bisaya). Each has a launch readiness brief with the same code in
   `../languages/` (index: `../languages/README.md`).
+- **Nineteen more launch languages (second mapping round, 8 December 2026, full launch level):**
+  - twelve Latin-script maps: `da.md` (Danish), `nb.md` (Norwegian Bokmål), `sv.md` (Swedish),
+    `fi.md` (Finnish), `ro.md` (Romanian), `gl.md` (Galician), `hu.md` (Hungarian), `cs.md`
+    (Czech), `hr.md` (Croatian), `sk.md` (Slovak), `ms.md` (Malay) and `af.md` (Afrikaans);
+  - seven non-Latin maps, each with a script track inside A1 (ids starting `script-`): `ru.md`
+    (Russian), `el.md` (Greek), `ko.md` (Korean), `hi.md` (Hindi), `ja.md` (Japanese), `zh.md`
+    (Chinese, Mandarin) and `ar.md` (Arabic, Egyptian plus Modern Standard).
+
+  Each has a launch readiness brief with the same code in `../languages/`. The shared engine for
+  the seven scripts is specified in `../non-latin-foundation.md` (engine wave 6).
 - `ln.md`: the Lingala map (pilot, then first launch group). Its implementation list is in
   Swift blocks from its own generator, not in ```` ```concepts ```` blocks, so `validate.py`
   cannot read it yet (see the note under the table).
@@ -38,8 +48,27 @@
 | ca (Central Catalan, IEC 2016; Valencian accepted) | 55 | 43 | 41 | 39 | 22 | 16 | 216 |
 | kea (Santiago Kriolu, ALUPEC; São Vicente accepted) | 49 | 33 | 34 | 26 | 22 | 15 | 179 |
 | ceb (Metro Cebu Cebuano, KWF 2022 guide, Bislish as a register) | 53 | 42 | 40 | 27 | 22 | 16 | 200 |
+| da (Standard Danish, RO 2024; stød feedback only) | 53 | 40 | 40 | 32 | 27 | 16 | 208 |
+| nb (Bokmål, every official form graded; Eastern Norwegian speech) | 55 | 39 | 41 | 32 | 28 | 16 | 211 |
+| sv (Central Standard Swedish, SAOL 14; Finland Swedish accepted) | 56 | 39 | 44 | 36 | 27 | 17 | 219 |
+| fi (written and spoken Finnish side by side from A1) | 58 | 38 | 42 | 37 | 28 | 17 | 220 |
+| ro (Standard Romanian, DOOM3; Moldovan forms accepted) | 54 | 41 | 39 | 28 | 23 | 16 | 201 |
+| gl (RAG/ILG norm; reintegrationist spelling recognised at C1) | 54 | 41 | 34 | 24 | 22 | 16 | 191 |
+| hu (Standard Hungarian, AkH 12) | 61 | 39 | 42 | 33 | 25 | 17 | 217 |
+| cs (written standard plus Common Czech from A1/A2) | 59 | 40 | 42 | 32 | 24 | 17 | 214 |
+| hr (Standard Croatian, ijekavian, IHJJ 2013) | 59 | 41 | 39 | 29 | 26 | 17 | 211 |
+| sk (Standard Slovak, JÚĽŠ SAV norm) | 58 | 39 | 38 | 28 | 24 | 17 | 204 |
+| ms (standard Malaysian Malay, DBP; Johor-Riau pronunciation) | 53 | 38 | 38 | 30 | 24 | 16 | 199 |
+| af (standard Afrikaans, AWS 11; Kaaps accepted in speech from B1) | 51 | 36 | 36 | 30 | 24 | 16 | 193 |
+| ru (Standard Russian, Cyrillic; 13 script-track concepts) | 67 | 44 | 40 | 34 | 26 | 17 | 228 |
+| el (Standard Modern Greek, monotonic; 15 script-track concepts) | 69 | 39 | 38 | 32 | 25 | 17 | 220 |
+| ko (Standard Seoul Korean, Hangul; 14 script-track concepts) | 67 | 46 | 37 | 30 | 23 | 16 | 219 |
+| hi (Standard Hindi, Devanagari, Hinglish as a register; 17) | 66 | 38 | 33 | 27 | 21 | 16 | 201 |
+| ja (Tokyo standard, Jōyō 2010; 18 script-track concepts) | 75 | 52 | 42 | 31 | 23 | 16 | 239 |
+| zh (Putonghua, simplified, traditional accepted; 20) | 70 | 52 | 41 | 30 | 23 | 16 | 232 |
+| ar (Egyptian for speaking, MSA for reading; 19) | 73 | 39 | 33 | 28 | 22 | 16 | 211 |
 
-All fifteen pass `validate.py` (re-run 8 December 2026): ids are unique and kebab-case,
+All thirty-four pass `validate.py` (re-run 8 December 2026, after the second round): ids are unique and kebab-case,
 every prerequisite resolves and sits at or below its dependent's level, there are no cycles,
 every concept cites a can-do id, all 60 can-dos are served, and the level bullets match the
 implementation list.
@@ -58,13 +87,42 @@ from the "one productive use" mastery rule, as `ln.md` asks:
 - ceb: `instrumental-ipang-ceb`, `deep-affixation-recognition-ceb`,
   `regional-cebuano-recognition`, `archaic-literary-forms-ceb`.
 
+**Recognition-only grammar concepts in the second-round maps** (the same convention and the
+same FE-21 exemption request):
+- fi: `possessive-suffix-recognition` (produced later through its own B1 concept),
+  `potential-mood-recognition`, `rare-cases-recognition`;
+- ro: `perfect-simplu-recognition`, `regional-morphology-recognition`;
+- gl: `future-subjunctive-recognition`;
+- hu: `rare-cases-recognition`, `colloquial-grammar-recognition`;
+- cs: `relative-jenz-recognition`, `transgressives-recognition`;
+- hr: `aorist-recognition`, `pluperfect-recognition`, `literary-tenses-recognition`;
+- ms: `pronoun-clitics-ku-mu`, `classical-sentence-markers`;
+- af: `old-past-forms`;
+- ru: `script-italic-and-handwritten-forms`, `cursive-handwriting-recognition`;
+- el: `script-handwritten-forms`, `polytonic-and-older-orthography`;
+- ko: `retrospective-deon-recognition`, `literary-grammar-recognition`;
+- hi: `literary-hindi-recognition`;
+- ja: `headline-grammar-recognition`, `classical-japanese-recognition`;
+- zh: `classical-chinese-recognition`;
+- ar: `msa-case-endings-recognition`, `msa-verb-moods-recognition`, `classical-arabic-recognition`.
+- da, nb and sk have none. Several other concepts in the second-round maps have a
+  recognition-only part, for example sv `subjunctive-remnants` and ms `zero-copula`. Each map's
+  rows say which part is recognition-only.
+
+**Script-track concepts are filed differently** in the seven non-Latin maps:
+- ru and el file them as grammar, so they count toward level-up;
+- ko, hi, ja, zh and ar file them as pronunciation, so they do not count, and a reading-gate
+  concept blocks the A1 level-up instead;
+- zh's character sets are vocabulary.
+
+`../non-latin-foundation.md` §2.4 makes the engine work with either convention. Which one
+becomes standard is an owner decision (§12 of that file).
+
 **Not in the table.**
 - `ln.md` (207 concepts by its own count) fails `validate.py` only because its implementation
   list is in Swift blocks; converting it to ```` ```concepts ```` rows is a separate,
-  format-only job.
-- Other maps in this folder (`af`, `cs`, `da`, `fi`, `gl`, `hr`, `hu`, `ms`, `nb`, `ro`, `sk`,
-  `sv`) belong to the second mapping round and are indexed by that round. All twelve pass
-  `validate.py` today.
+  format-only job. It still fails on 8 December 2026 (re-run after the second round), for this
+  reason only.
 
 ## How far the sources were checked
 
@@ -88,3 +146,14 @@ description at all. Each map's "judgement calls to verify" section lists what to
   come from WAXAL transcripts and akannews.com.
 - **Unverified:** every other example form is tagged [I]. **No map has been checked by a native
   speaker**, and every brief lists native review as its first launch step.
+
+**The nineteen second-round maps:**
+- **Level placements:** these rest on the authors' knowledge of each language's reference
+  inventories, tagged [I]. Examples are the Danish adult-education tests, TRKI, the NIKL
+  curriculum, the HSK 3.0 grammar list and the Celga syllabi.
+- **What was checked:**
+  - for da, the level mapping of the adult-education tests [V];
+  - for zh, the HSK 3.0 grammar list, through the `hsk30` dataset [V];
+  - letter, character and kanji frequencies, computed from open lists [V computed]: ru from
+    FrequencyWords, ja from Tatoeba and kanji-frequency, zh from SUBTLEX-CH.
+- **Not checked:** every example form is [I], and none has been checked by a native speaker.

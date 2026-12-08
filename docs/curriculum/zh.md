@@ -1,0 +1,1123 @@
+# Chinese (Mandarin) (zh): concept map, A1 to C2
+
+**Status:** proposal for owner review, 8 December 2026. Documents only; nothing here changes
+code. It follows the structure of `docs/curriculum/can-do.md` §3 and cites only the can-do ids
+of its §1. Each concept was worked backwards from a can-do to what Mandarin needs: the
+characters, pinyin and tones, aspect particles, measure words, complements, and the gap
+between written and spoken Chinese. It is not a translation of the French map. Claude drafted
+it from the HSK 3.0 standard (read today through a cleaned copy of its lists), a subtitle
+frequency list measured today, reference grammars and general knowledge. No native speaker or
+Chinese-language teacher has reviewed it.
+
+**Launch level.** The owner decided on 8 December 2026 that every launch language ships at
+full launch level, with no beta label. Chinese is in the third non-Latin group, with Japanese
+(`redesign-pass3-notes.md`, "Non-Latin languages added"), and the default chosen there is
+"Mandarin with simplified characters, traditional accepted". The speech stack and the engine
+work Chinese needs are in `docs/languages/zh.md`.
+
+**Evidence tags.**
+- **[V]** checked today (8 December 2026) against a source named in Sources.
+- **[M]** measured today from a named file (character coverage from SUBTLEX-CH, level counts
+  from the HSK 3.0 lists).
+- **[I]** from my own knowledge, not checked here.
+- *(judgement)* marks a placement or design decision that is mine.
+- **"HSK3 G-L*n* [V]"** in the Source column means the grammar point is on level *n* of the HSK
+  3.0 grammar list (GF 0025-2021), read today in the `hsk30` dataset, a cleaned MIT-licensed
+  copy of the official lists. "W-" is the word list and "C-" the character list. It is a
+  secondary copy of the standard, not the PDF.
+- **Every Chinese example form in this file is [I]** unless the row says [M], and needs
+  verification. Forms are kept minimal: characters, particles and two- to five-character
+  chunks with pinyin where it helps. In line with `can-do.md` §3 there are no invented example
+  dialogues; particles appear as labels.
+
+---
+
+## Dialect, orthography and the script decision
+
+**Variety taught: Standard Mandarin (普通话, Putonghua) as spoken in mainland China** [I].
+This is the language of national TV, most mainland creators and the HSK. Okiri teaches the
+spoken forms natives actually produce where they differ from textbook Chinese:
+- 这个 said zhèige and 那个 said nèige (`demonstratives-zhe-na`);
+- 没 rather than 没有 before verbs in speech (`negation-bu-mei`);
+- topic-first sentences (`topic-comment-fronting`) and dropped subjects (`topic-chains-and-ellipsis`);
+- the A-not-A question as a default (`a-not-a-questions`);
+- spoken 得 (děi) for must and 要是 for if (`modal-obligation`, `if-then-dehua`);
+- the chat register of real messaging (`informal-messages`).
+
+**Two northern features are taught for recognition first.** A few erhua words (哪儿,
+一点儿, 玩儿) are standard and taught with their southern equivalents (哪里, 一点); heavy
+Beijing erhua is recognised only (`erhua-recognition`). 这儿 and 这里 are both taught.
+
+**Accepted for recognition, not taught for production:**
+- **Taiwan, Singapore and southern mainland Mandarin**: from B1 (`taiwan-and-southern-accent-recognition`).
+  Much of the Chinese on YouTube is from Taiwan, Malaysia and Singapore creators [I], so
+  learners meet these accents early. They are varieties, never errors.
+- **Regional Mandarin** (Northeastern, Sichuan) and **other Chinese languages** (Cantonese,
+  Hokkien, Shanghainese) in subtitled clips: recognition at C1 (`regional-mandarin-recognition`).
+  Okiri calls them Chinese languages or varieties and never "broken Mandarin".
+- **Classical Chinese**: fragments from B2–C1 and short texts at C2, recognition only
+  (`classical-chinese-recognition`).
+
+**Script: simplified characters (简体字) taught, traditional (繁體字) accepted** [owner default].
+- The grader accepts a traditional-character answer wherever a simplified one is expected,
+  through character conversion (`docs/languages/zh.md` §E.3).
+- Traditional characters are taught for **recognition** from B1
+  (`traditional-characters-recognition`) and fluent reading at C1
+  (`taiwan-and-traditional-text-reading`), because Taiwan and Hong Kong captions are common in
+  the feed.
+- A learner can choose traditional as their display script later; the bundle would convert
+  every display string. That is a product option, not a second curriculum (judgement call 6).
+
+**Pinyin with tone marks** (Hanyu Pinyin, 1958 scheme [I]) is the only romanisation, shown as a
+**fading reading aid** (§ Script track). Tone numbers (ni3 hao3) are accepted when typed.
+Zhuyin (bopomofo) is recognised at C1 only.
+
+**Characters by frequency.** The order in which characters are taught comes from a **spoken
+frequency list**, not from textbook order. HSK 3.0 is a check, not the syllabus: measured today,
+the 300 most frequent characters in film and TV subtitles cover 77.3% of character tokens, while
+the 300 characters of HSK 3.0 level 1 cover 66.6%, and only 176 of the two sets of 300 overlap
+[M] (§ Character-frequency plan).
+
+**Native languages served:** en, es, hi, pt-BR, fr (contrast notes below). zh-Hans is one of the
+six launch native languages, so Chinese natives do not take this course.
+**Heritage learners** (Chinese Americans and other diaspora, with Mandarin, Cantonese or another
+Chinese language at home) often understand everyday speech but cannot read. They should place in
+through a level check that tests listening and reading separately, with the script track as a
+fast path (judgement call 8).
+
+**Reference descriptions.**
+- **HSK 3.0:** *Chinese Proficiency Grading Standards for International Chinese Language
+  Education* (国际中文教育中文水平等级标准, GF 0025-2021), Ministry of Education of the PRC and the
+  Center for Language Education and Cooperation, 2021 [I for the bibliographic details]. Nine
+  levels in three bands. Read today in the `hsk30` dataset [V]:
+  - words, cumulative: 500, 1,272, 2,245, 3,245, 4,316, 5,456 for levels 1–6, and 11,092 with
+    levels 7–9 [M];
+  - characters: 300 new per level for levels 1–6 (1,800), then 1,200 more for 7–9 (3,000) [M];
+  - handwriting: 1,200 characters in three writing bands of 300, 400 and 500 [M];
+  - grammar points per level: 48, 82, 81, 76, 71, 67, and 148 for 7–9 [M].
+- **No official CEFR alignment** for HSK 3.0 is used here. I map level 1 to A1, levels 2–3 to
+  A2 (level 3 partly B1), level 4 to B1, levels 5–6 to B2, and levels 7–9 to C1–C2
+  *(judgement)*; teachers' associations in Europe have long argued that HSK levels sit lower on
+  the CEFR than their numbers suggest [I].
+- **SUBTLEX-CH:** Cai, Q. & Brysbaert, M. (2010), *SUBTLEX-CH: Chinese word and character
+  frequencies based on film subtitles*, PLoS ONE 5(6): e10729; 46,841,097 characters, 33.5M
+  words [V]. Downloaded and measured today [M].
+- **Grammars** [I]: Li, C. N. & Thompson, S. A. (1981), *Mandarin Chinese: A Functional
+  Reference Grammar*; Chao, Y. R. (1968), *A Grammar of Spoken Chinese*; Ross, C. & Ma, J.-H. S.,
+  *Modern Mandarin Chinese Grammar*; Duanmu, S. (2007), *The Phonology of Standard Chinese*;
+  Norman, J. (1988), *Chinese*; Packard, J. (2000), *The Morphology of Chinese*;
+  Pulleyblank, E. G. (1995), *Outline of Classical Chinese Grammar*.
+- **CEFR:** the shared communicative ids of `can-do.md` §2.
+
+---
+
+## Summary across levels
+
+Concepts per level and category, as counted by `validate.py`. Pronunciation concepts are
+excluded from level-up (owner decision D8 in `curriculum-map.md`). Most of the script track is
+filed as pronunciation, so its gate is separate (see the A1 section); the **character sets are
+vocabulary** and count for level-up, because reading characters is the A1–C2 reading skill in
+Chinese, not a one-off script hurdle *(judgement)*.
+
+| | A1 | A2 | B1 | B2 | C1 | C2 | Total |
+|---|---|---|---|---|---|---|---|
+| Grammar | 21 | 26 | 18 | 9 | 2 | 1 | 77 |
+| Vocabulary | 18 | 12 | 8 | 8 | 5 | 3 | 54 |
+| Pronunciation | 23 | 6 | 2 | 1 | 2 | 2 | 36 |
+| Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
+| Register | 3 | 3 | 2 | 2 | 5 | 3 | 18 |
+| **All concepts** | 70 | 52 | 41 | 30 | 23 | 16 | 232 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 46 | 39 | 29 | 21 | 14 | 196 |
+
+| | A1 | A2 | B1 | B2 | C1 | C2 |
+|---|---|---|---|---|---|---|
+| **In one line** | Hears and says the tones, reads 300 characters without pinyin, types with pinyin; introduces self, orders, pays and asks prices | Talks about past and plans with 了, 过 and the complements; follows slow vlogs; meets Taiwan accents | Independent on familiar topics; 把 and 被; reads traditional characters slowly; says no politely | Follows news and dramas; reads written-style Chinese; argues and hedges | Fluent: humour, chengyu and slang, register shifts, regional Mandarin recognised | Understands virtually everything, including classical lines and wordplay; mediates across cultures |
+| **Characters read, cumulative** (§ Character-frequency plan) | 300 | 700 | 1,200 | 1,900 | 2,800 | 3,500+ |
+| **Receptive vocabulary, cumulative words (planning numbers)** | ~600 | ~1,500 | ~3,000 | ~5,500 | ~8,500 | ~11,000+ |
+| **Feed media the learner can follow** | Kids' songs and cartoons (BabyBus, Peppa Pig Chinese), learner channels, food and craft videos with strong visuals | Slow vlogs, cooking (Chef Wang), comprehensible-input channels, song choruses with the two-line limit | Variety shows with on-screen text, easy news, dramas with Chinese subtitles, learner podcasts | TV news, dramas, explainers, talk shows, most creators | Stand-up, crosstalk, fast vlogs, rap, regional film dialogue | Anything: debates, historical dramas, classical poetry, wordplay-heavy comedy |
+
+**Total:** 232 concepts. A1 (70) is the largest level because it carries the
+script track: 17 `script-` concepts (pinyin, strokes, components, the first 300 characters,
+typing, tracing and the gate) plus `alphabet-and-spelling-aloud`. Without those 18, A1 has 52
+concepts, in line with es (55) and de (55); eight of the 52 are tone and sound concepts. Two
+more `script-` concepts (polyphones and sound components) sit at A2.
+
+**Why Chinese counts characters and words separately.** A word is usually one or two characters,
+and most new words above A2 are made of known characters (`compound-word-logic`). The character
+targets drive the reading track and the pinyin fade; the word targets drive the frequency list
+and tap-to-learn. Tap-to-learn and the frequency list work on segmented **words**, never on
+single characters or space-separated strings (`docs/languages/zh.md` §E).
+
+---
+
+## Level by level
+
+### A1: Breakthrough
+
+**Can do:** `cando.a1.*` in `can-do.md` §1.
+
+**Setting adaptation:** the convenience store and the noodle shop, paying by phone with a QR
+code, the metro, ride-hailing and delivery apps, prices in 块 (spoken) and 元 (written).
+
+**The script track** is the first part of A1 and runs alongside the rest of it, described under
+§ Script track below. It is sound first: every syllable is heard before its pinyin is shown, and
+every character is met inside a real high-frequency word.
+
+- Grammar (21): `word-order-time-place-verb`, `shi-identity`, `adjective-predicates-hen`, `negation-bu-mei`, `ma-questions`, `question-words-in-place`, `a-not-a-questions`, `ne-and-haishi-questions`, `pronouns-and-men`, `measure-words-basic`, `er-vs-liang`, `demonstratives-zhe-na`, `possessive-de`, `you-have-and-there-is`, `zai-location`, `le-completed-action`, `want-xiang-yao`, `can-hui-neng-keyi`, `serial-verbs-basic`, `he-gen-ye-dou`, `ba-suggestions-and-guesses`.
+- Vocabulary (18): `script-first-characters`, `script-hanzi-core-100`, `script-hanzi-core-300`, `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
+- Pronunciation (23): `script-how-chinese-writing-works`, `script-pinyin-initials`, `script-pinyin-finals`, `script-tone-marks`, `script-pinyin-spelling-rules`, `script-basic-strokes`, `script-stroke-order-rules`, `script-components-and-radicals`, `script-confusable-characters`, `script-words-without-spaces`, `script-punctuation-and-layout`, `script-pinyin-typing`, `script-handwriting-tracing`, `script-reading-fluency`, `alphabet-and-spelling-aloud`, `four-tones`, `neutral-tone`, `third-tone-sandhi`, `yi-bu-tone-changes`, `sibilant-series-zh-z-j`, `aspiration-contrast-zh`, `mandarin-vowels-u-umlaut-e`, `nasal-finals-n-ng`.
+- Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
+- Register (3): `greetings-politeness`, `address-terms-zh`, `thanks-and-modest-replies`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `word-order-time-place-verb` | grammar | Subject, verb, object, with time and place words before the verb; verbs never change for person or tense | 我明天在家吃饭 [I] | — | HSK3 G-L1 (adverbials of time and place) [V] |
+| `shi-identity` | grammar | 是 links two nouns for identity, job and nationality, and is negated with 不; it is not used before adjectives | 我是学生, 不是 [I] | `word-order-time-place-verb` | HSK3 G-L1 是-sentences [V] |
+| `adjective-predicates-hen` | grammar | Adjectives work like verbs, with no 是; a plain adjective sounds contrastive, so 很 is added and often means little; 太…了, 真 and 非常 for strong degree | 很好, 太贵了 [I] | `word-order-time-place-verb` | HSK3 G-L1 adjective predicates, degree adverbs [V] |
+| `negation-bu-mei` | grammar | 不 for habits, wishes, adjectives and the future; 没 or 没有 for what did not happen and for not having | 不去, 没去, 没有钱 [I] | `word-order-time-place-verb` | HSK3 G-L1 negative adverbs [V] |
+| `ma-questions` | grammar | Adding 吗 to a statement makes a yes/no question; the answer repeats the verb rather than saying yes or no | 你忙吗？忙。 [I] | `word-order-time-place-verb` | HSK3 G-L1 [V] |
+| `question-words-in-place` | grammar | 什么, 谁, 哪, 哪儿 or 哪里, 几, 多少 and 怎么 sit where the answer goes, with no change of word order | 你叫什么？多少钱？ [I] | `word-order-time-place-verb` | HSK3 G-L1 question pronouns [V] |
+| `a-not-a-questions` | grammar | Verb or adjective plus its negative as a neutral question, very frequent in speech; never combined with 吗 | 去不去, 是不是, 有没有 [I] | `negation-bu-mei` | HSK3 G-L1 正反问句 [V] |
+| `ne-and-haishi-questions` | grammar | A noun or pronoun plus 呢 for and you, and where is; 还是 for either-or questions | 你呢？茶还是咖啡？ [I] | `ma-questions` | HSK3 G-L1 还是 questions, G-L2 呢 ellipsis [V] |
+| `pronouns-and-men` | grammar | 我, 你, polite 您, 他, 她, 它 and 们 for people; 他, 她 and 它 sound the same; inclusive 咱们 recognised | 我们, 您 [I] | — | HSK3 G-L1 personal pronouns [V] |
+| `measure-words-basic` | grammar | Number, then measure word, then noun; 个 is the everyday default in speech; 本, 杯, 张, 块, 口, 家, 位 and 件 for their objects | 一个人, 两杯咖啡 [I] | — | HSK3 G-L1 measure words [V] |
+| `er-vs-liang` | grammar | 两 before measure words, 二 in counting, ordinals, dates and phone numbers (where 1 is often said yāo) | 两个, 第二, 二月 [I] | `measure-words-basic` | HSK3 G-L1 二/两 [V] |
+| `demonstratives-zhe-na` | grammar | This, that and which with a measure word; here and there as 这儿 and 那儿 (northern) or 这里 and 那里 (both taught); 这个 often said zhèige | 这个, 那儿, 哪里 [I] | `measure-words-basic` | HSK3 G-L1 demonstratives [V] |
+| `possessive-de` | grammar | 的 for possession and before descriptions longer than one syllable; dropped with family members and close groups | 我的手机, 我妈妈 [I] | `word-order-time-place-verb` | HSK3 G-L1 的 [V] |
+| `you-have-and-there-is` | grammar | 有 for having and for there is, with a place first; always negated as 没有 | 我有一个哥哥, 这儿有银行吗？ [I] | `negation-bu-mei` | HSK3 G-L1 有-sentences [V] |
+| `zai-location` | grammar | 在 as a verb for where someone is, and before the verb for where an action happens | 他在家, 在公司上班 [I] | `word-order-time-place-verb` | HSK3 G-L1 在 [V] |
+| `le-completed-action` | grammar | 了 after a verb for a completed action with a counted object, and the frequent chunks with sentence-final 了 for a new situation; the full contrast between the two waits for A2 | 买了三本书, 我饿了 [I] | `word-order-time-place-verb` | HSK3 G-L1 了1 and 了2 [V] |
+| `want-xiang-yao` | grammar | 想 for would like and miss, 要 for want, ordering and will; 不想 means not want to, while 不要 means don't | 我想去, 我要这个 [I] | `word-order-time-place-verb` | HSK3 G-L1 想, 要 [V] |
+| `can-hui-neng-keyi` | grammar | 会 for skills you learned, 能 for being able in the circumstances, 可以 for permission; the core uses only | 我会说中文, 可以进来吗？ [I] | `word-order-time-place-verb` | HSK3 G-L1 会, 能; G-L2 可以 [V] |
+| `serial-verbs-basic` | grammar | Going somewhere to do something, and the means before the action, with 去 and 来 | 去超市买东西, 坐地铁去 [I] | `word-order-time-place-verb` | HSK3 G-L2 连动句1 [V]; placed at A1 for frequency (judgement) |
+| `he-gen-ye-dou` | grammar | 和 and 跟 join nouns, never clauses, and 跟 also means with; 也 and 都 always come before the verb, with 都 after a plural subject | 我和你, 我们都是 [I] | `word-order-time-place-verb` | HSK3 G-L1 [V] |
+| `ba-suggestions-and-guesses` | grammar | 吧 at the end for let's and for checking a guess | 走吧, 你是老师吧？ [I] | `ma-questions` | HSK3 G-L1 吧1, G-L2 吧 questions [V] |
+| `script-first-characters` | vocabulary | The numbers one to ten, hundred, thousand and ten thousand as they appear on prices and signs, plus a handful of picture-like characters met in real words | 一 二 三 十 百 千 万; 人 口 大 小 中 [I] | `script-basic-strokes` | HSK3 C-L1 [V]; frequency (§ Character plan) [M] |
+| `script-hanzi-core-100` | vocabulary | The first 100 characters of Okiri's spoken frequency list, each met inside real words from the feed; in SUBTLEX-CH they cover about 58% of the character tokens in subtitles | 我 的 你 是 了 不 们 这 一 他 [M] | `script-first-characters`, `script-components-and-radicals` | SUBTLEX-CH character list, measured today [M] |
+| `script-hanzi-core-300` | vocabulary | The next 200 characters by spoken frequency, reaching the 300 of the A1 target; frequency-ordered, the first 300 cover about 77% of subtitle tokens against about 67% for the HSK 3.0 level-1 character set | 地 再 因 呢 女 告 最 手 前 找 [M] | `script-hanzi-core-100` | SUBTLEX-CH, measured today [M]; HSK3 C-L1 [V] |
+| `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, from the spoken frequency list | — | — | CEFR (shared id); frequency list (§ Vocabulary targets) |
+| `numbers-time` | vocabulary | Numbers to 99 and their characters, prices said with 块 and 毛 and written with 元, and the clock: big units before small ones | 三块五, 两点半 [I] | `script-first-characters` | HSK3 G-L1 money and time expressions [V] |
+| `family-vocab` | vocabulary | Close family words, with older and younger siblings named separately; the full kinship system waits for B1 | 哥哥, 妹妹 [I] | — | HSK3 W-L1 [V] |
+| `food-drink-vocab` | vocabulary | Common dishes, drinks, staple foods and restaurant words | 米饭, 面条, 茶 [I] | — | HSK3 W-L1 [V] |
+| `home-vocab` | vocabulary | Rooms, furniture and everyday objects | 房间, 桌子 [I] | — | HSK3 W-L1 [V] |
+| `colors-vocab` | vocabulary | Colour words with 色, and as plain adjectives | 红色, 白 [I] | `adjective-predicates-hen` | HSK3 W-L2 [I] |
+| `body-vocab` | vocabulary | Body parts and saying where it hurts | 头, 肚子 [I] | — | HSK3 W-L1/L2 [I] |
+| `clothing-vocab` | vocabulary | Clothes and the verb 穿, with 戴 for hats and glasses | 衣服, 穿, 戴 [I] | — | HSK3 W-L1/L2 [I] |
+| `weather-vocab` | vocabulary | Weather, seasons and temperature | 热, 冷, 下雨 [I] | — | HSK3 W-L1 [I] |
+| `places-town-vocab` | vocabulary | Shops, the supermarket, the metro, the hospital and their signs | 超市, 地铁站 [I] | — | HSK3 W-L1/L2 [I] |
+| `directions-vocab` | vocabulary | Left, right, front, back, next to and straight on, with the position words after the noun | 左边, 前面, 一直走 [I] | `places-town-vocab`, `zai-location` | HSK3 G-L1 position nouns [V] |
+| `jobs-vocab` | vocabulary | Common jobs and workplaces | 老师, 医生 [I] | `shi-identity` | HSK3 W-L1 [I] |
+| `days-months-seasons` | vocabulary | Weekdays as 星期 or 周 plus a number, months as numbers plus 月, and dates from year down to day | 星期一, 五月三号 [I] | `numbers-time` | HSK3 G-L1 date expressions [V] |
+| `common-adjectives` | vocabulary | Frequent adjectives and their opposites | 大, 小, 多, 少, 好 [I] | `adjective-predicates-hen` | CEFR; frequency list |
+| `common-verbs` | vocabulary | The most frequent verbs, including the verb-object words like 吃饭 and 睡觉 | 去, 看, 吃饭 [I] | `word-order-time-place-verb` | CEFR; frequency list |
+| `script-how-chinese-writing-works` | pronunciation | One character is one syllable and usually one unit of meaning; most words have one or two characters; there are no spaces between words; characters do not spell sounds, so pinyin is the sound notation; Okiri shows simplified characters and accepts traditional ones | 人 rén; 中国 Zhōngguó [I] | — | GF 0025-2021 (HSK 3.0) syllable, character and word lists [V]; Norman 1988 [I] |
+| `script-pinyin-initials` | pronunciation | The 21 initials taught sound first and grouped by place: b p m f, d t n l, g k h, j q x, zh ch sh r, z c s; the letters q, x, c, z and zh do not sound like English | b/p, j/q/x, zh/z [I] | `script-how-chinese-writing-works` | Hanyu Pinyin scheme (1958) [I]; HSK3 syllable list, 269 syllables at level 1 [I] |
+| `script-pinyin-finals` | pronunciation | Simple, compound and nasal finals; the -i after z c s and zh ch sh r is not the i of ni; ü and its spelling after j q x | a o e i u ü; ai ei ao ou; an ang [I] | `script-how-chinese-writing-works` | Hanyu Pinyin scheme [I] |
+| `script-tone-marks` | pronunciation | The four tone marks written over the main vowel, the unmarked neutral tone, and tone numbers as an accepted typed form | mā má mǎ mà ma; ma1 ma2 [I] | `script-pinyin-finals` | Hanyu Pinyin scheme [I] |
+| `script-pinyin-spelling-rules` | pronunciation | y and w at the start of a syllable, ü written u after j q x y, the short forms iu ui un, the apostrophe between syllables, and which vowel carries the tone mark | yī, wǔ, qù, liù, Xī'ān [I] | `script-pinyin-initials`, `script-pinyin-finals` | Basic rules of Hanyu Pinyin orthography (GB/T 16159) [I] |
+| `script-basic-strokes` | pronunciation | The horizontal, vertical, left-falling, right-falling, dot and rising strokes and the turning and hook strokes built from them; every character is made of these | 一 丨 丿 丶 乙 [I] | `script-how-chinese-writing-works` | Stroke data (brief §E.6) [V]; standard stroke names [I] |
+| `script-stroke-order-rules` | pronunciation | Top before bottom, left before right, horizontal before vertical, outside before inside, close the box last, centre before the sides; mainland stroke order | 十, 口, 国, 小 [I] | `script-basic-strokes` | Make Me a Hanzi follows PRC stroke order [V] |
+| `script-components-and-radicals` | pronunciation | The 50 or so most frequent components, many with a meaning hint (person, mouth, water, hand, speech, grass, heart), and the idea that most characters pair a meaning part with a sound part | 亻 口 氵 扌 讠 艹 忄 [I] | `script-basic-strokes` | Unihan radical-stroke data [I]; Make Me a Hanzi decompositions [I] |
+| `script-confusable-characters` | pronunciation | Look-alike sets drilled side by side once their members are known: shapes that differ by one stroke, its length or its position | 人/入/八, 大/太/犬, 己/已, 土/士, 日/目/白, 买/卖 [I] | `script-hanzi-core-100` | Confusability sets (judgement) |
+| `script-words-without-spaces` | pronunciation | Reading a line as words, not characters: two-character words, names, numbers with measure words; tap-to-read shows the word boundaries the segmenter found | 我们/学校, 一个/朋友 [I] | `script-hanzi-core-100` | Okiri segmenter (brief §E.1) [I] |
+| `script-punctuation-and-layout` | pronunciation | Full-width punctuation, the hollow full stop, the enumeration comma and the title marks; mainland text runs left to right in rows; vertical text is met later and only for recognition | 。，、？！“”《》 [I] | `script-how-chinese-writing-works` | GB/T 15834 punctuation standard [I] |
+| `script-pinyin-typing` | pronunciation | Typing pinyin without tones and choosing the character from the candidates; typing whole words gives better candidates; v for ü; handwriting and nine-key input recognised | nihao → 你好, lv → 绿 [I] | `script-pinyin-spelling-rules`, `script-hanzi-core-100` | iOS Pinyin keyboards [I] |
+| `script-handwriting-tracing` | pronunciation | Finger tracing of the basic strokes, the main components and the first 100 characters: stroke order and direction, and the proportions of a character inside its square | 口 vs 国 proportions [I] | `script-stroke-order-rules`, `script-first-characters` | Hanzi Writer quiz mode on Make Me a Hanzi data [V] |
+| `script-reading-fluency` | pronunciation | Reading signs, menus, short messages and captions built from the A1 characters with no pinyin above them; the checkpoint where pinyin hides by default for every proved character | — | `script-hanzi-core-300`, `script-confusable-characters`, `script-words-without-spaces` | Okiri script gate (judgement) |
+| `alphabet-and-spelling-aloud` | pronunciation | Spelling a name in pinyin letters, and the way natives make a character clear by naming its parts or a familiar word that contains it | 弓长张, 木子李, 口天吴 [I] | `script-components-and-radicals`, `script-pinyin-spelling-rules` | Everyday practice (judgement) [I] |
+| `four-tones` | pronunciation | High level, rising, low and falling tones; the tone changes the word; in connected speech the third tone is usually just low, with the full dip only alone or at the end | 妈 麻 马 骂 [I] | `script-tone-marks` | Duanmu 2007 [I]; Chao 1968 [I] |
+| `neutral-tone` | pronunciation | Short, light syllables with no tone of their own: the particles 了, 吗, 呢, 的, 吧, the second syllable of doubled family words and many common words | 妈妈 māma, 东西 dōngxi [I] | `four-tones` | Duanmu 2007 [I] |
+| `third-tone-sandhi` | pronunciation | Two third tones in a row: the first is said as a rising tone, though written as third; heard in the first greeting most learners say | 你好 ní hǎo [I] | `four-tones` | Duanmu 2007 [I] |
+| `yi-bu-tone-changes` | pronunciation | 不 is said rising before a falling tone; 一 is rising before a falling tone, falling before the others and level when counting; Okiri's pinyin shows these changes as spoken | 不是 bú shì, 一个 yí ge, 一天 yì tiān [I] | `four-tones` | HSK word list pinyin marks the 一 and 不 changes [V] |
+| `sibilant-series-zh-z-j` | pronunciation | Three series of hissing and hushing sounds told apart by tongue position; many southern and Taiwan speakers merge zh with z, which is recognised, not taught | zhī/zī/jī; shì/sì/xì [I] | `script-pinyin-initials` | Duanmu 2007 [I] |
+| `aspiration-contrast-zh` | pronunciation | b d g against p t k (and z zh j against c ch q) differ by a puff of air, not by voicing; English speakers hear b as p | bā/pā, dà/tà [I] | `script-pinyin-initials` | Duanmu 2007 [I] |
+| `mandarin-vowels-u-umlaut-e` | pronunciation | ü as a rounded front vowel, e as a back unrounded vowel, and the buzzing vowel of zi ci si and zhi chi shi ri | lǜ/lù, hē, sì/shì [I] | `script-pinyin-finals` | Duanmu 2007 [I] |
+| `nasal-finals-n-ng` | pronunciation | an/ang, en/eng, in/ing told apart; many southern speakers merge in/ing and en/eng, which is recognised, not taught | fàn/fàng, xìn/xìng [I] | `script-pinyin-finals` | Duanmu 2007 [I] |
+| `introducing-yourself` | phrasing | Name (family name first), nationality, job and where you live, and the set phrases for nice to meet you | — | `shi-identity`, `greetings-politeness` | CEFR (shared id) |
+| `likes-and-dislikes` | phrasing | 喜欢 with nouns and verbs, 不喜欢, 爱, and 好吃, 好看 and 好玩 | — | `adjective-predicates-hen` | CEFR (shared id) |
+| `everyday-transactions` | phrasing | Ordering, asking the price, paying by phone and the cashier's set questions | — | `numbers-time`, `want-xiang-yao`, `measure-words-basic` | CEFR (shared id) |
+| `simple-online-posts` | phrasing | A short post or message about what you did or liked, a reaction to a post, and a simple sign-up form with family name first | — | `le-completed-action`, `likes-and-dislikes` | CEFR (shared id) |
+| `relaying-simple-information` | phrasing | Passing on a time, price, place or name from a sign, a message or another person | — | `numbers-time` | CEFR (shared id) |
+| `greetings-politeness` | register | Hello and goodbye, thanks and apologies; natives often greet with a question about the moment (eaten yet, going out) rather than a formula | 你好, 谢谢, 对不起, 再见 [I] | — | HSK3 W-L1 [I] |
+| `address-terms-zh` | register | Family name plus title (王老师), 您 for elders and strangers in service, and 师傅 for drivers and tradespeople; full names used among peers | 您, 王老师, 师傅 [I] | `greetings-politeness` | Everyday usage (judgement) [I] |
+| `thanks-and-modest-replies` | register | 不客气 and 没事 after thanks; deflecting praise rather than accepting it (哪里 recognised as dated); close friends thank each other less | 不客气, 没事, 过奖了 [I] | `greetings-politeness` | Everyday usage (judgement) [I] |
+
+**Placement.**
+- **Pinyin and tones first, characters from day one.** Learners start with sound and pinyin, but
+  the first characters (numbers, 我, 你, 是, 不) appear in the first week, inside words, so that
+  characters never feel like a later wall *(judgement)*.
+- **The script gate** *(judgement)*: the script basics are filed as pronunciation, so D8 keeps
+  them out of the level-up count, but A1 cannot be completed until `script-reading-fluency` is
+  proved. The two character-set concepts are vocabulary and count normally. This is an engine
+  rule, not a new category (judgement call 1).
+- **了 at A1.** HSK 3.0 puts both 了 at level 1 [V]. Okiri teaches the completed-action 了 and
+  the commonest sentence-final chunks (我饿了, 下雨了) at A1, and the contrast at A2
+  (`le-change-of-state`), because the contrast is where learners fail [I].
+- **Serial verbs at A1, though HSK 3.0 lists them at level 2** [V]: going somewhere to do
+  something is an A1 can-do and is in nearly every beginner exchange *(judgement)*.
+- **Progressive 在…呢 moved to A2**, though HSK lists it at level 1 [V], to keep A1 to its
+  core; it is recognised in A1 captions without penalty *(judgement)*.
+- **No `question-intonation` concept.** Mandarin marks questions with particles and question
+  words; a rising echo question exists but is folded into `sentence-intonation-and-tones` at A2.
+
+### A2: Waystage
+
+**Can do:** `cando.a2.*` in `can-do.md` §1.
+
+- Grammar (26): `le-change-of-state`, `guo-experience`, `progressive-zai-ne`, `zhe-durative`, `de-complement-manner`, `resultative-complements-basic`, `directional-complements-simple`, `potential-complements-chunks`, `bi-comparison`, `shi-de-emphasis`, `verb-reduplication`, `duration-and-frequency`, `imminent-yao-le`, `jiu-and-cai-time`, `because-although`, `if-then-dehua`, `sequence-xian-ranhou`, `haishi-vs-huozhe`, `de-relative-clauses`, `gei-and-double-objects`, `modal-obligation`, `topic-comment-fronting`, `ba-in-requests`, `sentence-final-particles`, `measure-words-extended`, `question-words-extended`.
+- Vocabulary (12): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `hanzi-set-a2`, `big-numbers-wan-yi`, `compound-word-logic`, `loanwords-and-letter-words`.
+- Pronunciation (6): `tone-pairs`, `neutral-tone-in-words`, `script-polyphonic-characters`, `script-phonetic-series`, `erhua-recognition`, `sentence-intonation-and-tones`.
+- Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
+- Register (3): `polite-requests`, `informal-messages`, `kinship-terms-for-strangers`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `le-change-of-state` | grammar | 了 at the end of a sentence for a change or a new situation, both 了 in one sentence for up to now, and 不…了 for not any more | 下雨了, 我学了两年了, 不去了 [I] | `le-completed-action` | HSK3 G-L1 了2 [V]; full contrast at A2 (judgement) |
+| `guo-experience` | grammar | 过 after the verb for experience, negated with 没 | 去过, 没吃过 [I] | `le-completed-action` | HSK3 G-L2 过 [V] |
+| `progressive-zai-ne` | grammar | 在 or 正在 before the verb, often with 呢 at the end, for what is happening now | 我在吃饭呢 [I] | `zai-location` | HSK3 G-L1 进行态 [V] |
+| `zhe-durative` | grammar | 着 for a lasting state and for doing one thing while another goes on | 门开着, 坐着吃 [I] | `progressive-zai-ne` | HSK3 G-L2 着 [V] |
+| `de-complement-manner` | grammar | Verb plus 得 plus a description for how well or how something is done; with an object, the verb is repeated or the object comes first | 说得很好, 他中文说得不错 [I] | `adjective-predicates-hen` | HSK3 G-L2 状态补语1 [V] |
+| `resultative-complements-basic` | grammar | A verb plus a result: 完, 懂, 好, 到, 见, 错 and 清楚; negated with 没 | 看完, 听懂, 找到 [I] | `le-completed-action` | HSK3 G-L2 and G-L3 结果补语 [V] |
+| `directional-complements-simple` | grammar | 来 and 去 after a verb for movement towards or away from the speaker, and 上, 下, 进, 出, 回, 过 and 起 | 进来, 回去, 拿出 [I] | `serial-verbs-basic` | HSK3 G-L2 趋向补语1 [V] |
+| `potential-complements-chunks` | grammar | The most frequent can't forms learnt as chunks, because natives say them constantly; the productive pattern comes at B1 | 听不懂, 看不见, 来不及, 买不到 [I] | `resultative-complements-basic` | HSK3 G-L3 可能补语1 [V]; placed at A2 for frequency (judgement) |
+| `bi-comparison` | grammar | A 比 B plus adjective (never with 很), 没有…那么 for not as, and 跟…一样 for the same | 今天比昨天冷, 跟你一样 [I] | `adjective-predicates-hen` | HSK3 G-L1 and G-L2 比较句 [V] |
+| `shi-de-emphasis` | grammar | 是…的 to ask and tell the time, place, means or person of something already known to have happened; 是 is often dropped | 你是怎么来的？坐地铁来的。 [I] | `le-completed-action` | HSK3 G-L2 是…的句1 [V] |
+| `verb-reduplication` | grammar | A doubled verb, or verb 一 verb, for a quick try or a casual request | 看看, 试一试, 休息休息 [I] | `common-verbs` | HSK3 G-L2 动词重叠 [V] |
+| `duration-and-frequency` | grammar | Time spans and counts after the verb, with 次 and 遍 | 学了两年, 去过三次 [I] | `le-completed-action`, `measure-words-basic` | HSK3 G-L2 and G-L3 数量补语 [V] |
+| `imminent-yao-le` | grammar | Something is about to happen | 快到了, 要下雨了 [I] | `le-change-of-state` | HSK3 G-L2 [V] |
+| `jiu-and-cai-time` | grammar | 就 for earlier or easier than expected, 才 for later or harder | 八点就来了, 十点才起床 [I] | `word-order-time-place-verb` | HSK3 G-L2 就, 才 [V] |
+| `because-although` | grammar | 因为…所以 and 虽然…但是 or 可是, with natives often keeping only one half; 不过 as a softer but | 因为下雨, 所以… [I] | `word-order-time-place-verb` | HSK3 G-L2 因果, 转折复句 [V] |
+| `if-then-dehua` | grammar | Conditions with 如果 or spoken 要是, the 的话 ending and 就 in the second half | 要是下雨的话, 我就不去了 [I] | `word-order-time-place-verb` | HSK3 G-L2 假设复句 [V] |
+| `sequence-xian-ranhou` | grammar | Ordering actions with 先, 再, 然后 and 以后 | 先吃饭, 再去 [I] | `word-order-time-place-verb` | HSK3 G-L2 承接复句 [V] |
+| `haishi-vs-huozhe` | grammar | 还是 in questions and 或者 in statements | 我们周六或者周日去 [I] | `ne-and-haishi-questions` | HSK3 G-L1 还是, G-L2 或者 [V] |
+| `de-relative-clauses` | grammar | A whole clause before 的 to describe a noun, and the noun dropped when clear | 我昨天买的书, 红的 [I] | `possessive-de` | HSK3 G-L2 的字短语, G-L3 [V] |
+| `gei-and-double-objects` | grammar | 给 as a verb with two objects and as a preposition for to or for someone | 给我一杯水, 给妈妈打电话 [I] | `word-order-time-place-verb` | HSK3 G-L2 给, 双宾语句 [V] |
+| `modal-obligation` | grammar | 应该, spoken 得 (děi), 要 and 必须; 不用 for don't need to; 别 and 不要 for don't | 我得走了, 不用了, 别客气 [I] | `can-hui-neng-keyi` | HSK3 G-L1 别, G-L2 应该, 必须, G-L4 得 [V] |
+| `topic-comment-fronting` | grammar | Putting the topic first and then commenting on it, constantly heard in speech | 这个电影我看过 [I] | `word-order-time-place-verb` | HSK3 G-L3 主谓谓语句 [V]; A2 for frequency (judgement) |
+| `ba-in-requests` | grammar | The commonest 把 frames as chunks for asking someone to do something to a thing; the full construction comes at B1 | 把门关上, 把手机给我 [I] | `resultative-complements-basic`, `directional-complements-simple` | HSK3 G-L3 把字句1 [V]; chunks at A2 (judgement) |
+| `sentence-final-particles` | grammar | 啊 and its sound-linked forms 呀, 哪 and 哇 for liveliness and softening, 嘛 for obviously, 啦, and 哦 for oh I see; produced with 啊 and 吧, the rest recognised | 好啊, 是嘛, 走啦 [I] | `ba-suggestions-and-guesses` | HSK3 G-L2 啊, G-L6 啦 嘛 [V]; spoken frequency (judgement) |
+| `measure-words-extended` | grammar | 条, 件, 只, 双, 层, 种 and the verbal measures 次, 遍 and 下 | 一条鱼, 一双鞋 [I] | `measure-words-basic` | HSK3 G-L2 and G-L3 量词 [V] |
+| `question-words-extended` | grammar | 为什么, 怎么样, 多久, 什么时候; 怎么 meaning both how and how come | 怎么了？多久了？ [I] | `question-words-in-place` | HSK3 G-L2 [V] |
+| `shopping-money-vocab` | vocabulary | Prices, bargaining at markets, mobile payment, delivery and returns | — | `numbers-time` | CEFR (shared id) |
+| `travel-transport-vocab` | vocabulary | High-speed rail, the metro, ride-hailing, buying tickets and ID checks | — | — | CEFR (shared id) |
+| `health-vocab` | vocabulary | Symptoms, the pharmacy and the hospital | — | `body-vocab` | CEFR (shared id) |
+| `daily-routine-vocab` | vocabulary | Getting up, commuting, meals, work and sleep | — | — | CEFR (shared id) |
+| `leisure-sports-vocab` | vocabulary | Hobbies, sports, karaoke, games and films | — | — | CEFR (shared id) |
+| `describing-people` | vocabulary | Appearance and character | — | `adjective-predicates-hen` | CEFR (shared id) |
+| `feelings-vocab` | vocabulary | Emotion words and 觉得 for opinions | — | — | CEFR (shared id) |
+| `nature-and-animals-vocab` | vocabulary | Landscape, plants and common animals | — | — | CEFR (shared id) |
+| `hanzi-set-a2` | vocabulary | Characters 301 to 700 by spoken frequency, always met inside known words; the first 700 cover about 90% of subtitle tokens | — | `script-reading-fluency` | SUBTLEX-CH, measured today [M]; HSK3 C-L2 [V] |
+| `big-numbers-wan-yi` | vocabulary | Counting in ten-thousands (万) and hundred-millions (亿), as in prices, salaries, populations and views | 三万, 一亿 [I] | `numbers-time` | HSK3 G-L2 千, 万, 亿 [V] |
+| `compound-word-logic` | vocabulary | Most words combine known characters with readable logic, so a new word is often guessable from its parts | 电 + 脑 = 电脑; 火车 [I] | `script-reading-fluency` | Packard 2000 [I] |
+| `loanwords-and-letter-words` | vocabulary | Sound loans and the Latin-letter words natives type and say | 咖啡, 沙发, WiFi, App, K歌 [I] | `hanzi-set-a2` | Spoken usage (judgement) [I] |
+| `tone-pairs` | pronunciation | The 20 tone combinations of two-syllable words, practised as units because words are heard that way | 北京, 中国, 学生 [I] | `four-tones`, `third-tone-sandhi` | Duanmu 2007 [I] |
+| `neutral-tone-in-words` | pronunciation | Pairs whose meaning depends on a neutral second syllable, and the common words natives say with a neutral tone | 东西 dōngxi/dōngxī [I] | `neutral-tone` | Duanmu 2007 [I] |
+| `script-polyphonic-characters` | pronunciation | The frequent characters read differently by word, taught word by word, never as lists | 了 le/liǎo, 行 xíng/háng, 长 cháng/zhǎng, 还 hái/huán [I] | `script-reading-fluency` | Okiri polyphone list from pypinyin and g2pW (brief §E.2) [I] |
+| `script-phonetic-series` | pronunciation | Families of characters that share a sound component, as a memory aid and a guess for unknown characters; the hint is often only approximate | 青 清 请 情 晴; 马 妈 吗 骂 [I] | `script-components-and-radicals`, `hanzi-set-a2` | Make Me a Hanzi phonetic hints [I] |
+| `erhua-recognition` | pronunciation | The r-colouring heard in Beijing and northern speech; a few words with -r are standard (一点儿, 哪儿, 玩儿) and taught with their southern equivalents; heavy erhua is recognised, not taught | 哪儿/哪里, 一点儿 [I] | `four-tones` | HSK3 suffix -儿 G-L3 [V]; usage (judgement) |
+| `sentence-intonation-and-tones` | pronunciation | Tones keep their shape while a whole sentence rises, falls, speeds up or slows down; a rising echo question without 吗; emotion carried by particles and pitch range | 你不去？ [I] | `tone-pairs` | Chao 1968 [I]; Xu 1999 on tone and intonation [I] |
+| `everyday-connectors` | phrasing | 然后 (said constantly as a filler too), 所以, 但是, 可是, 而且, 不过 at the start of a sentence | — | `because-although`, `sequence-xian-ranhou` | CEFR (shared id) |
+| `invitations-and-arrangements` | phrasing | Inviting, proposing a time, accepting, and saying no gently | — | `ba-suggestions-and-guesses`, `if-then-dehua` | CEFR (shared id) |
+| `online-transactions` | phrasing | Delivery apps, online orders, booking forms and verification codes | — | `shopping-money-vocab` | CEFR (shared id) |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short message, notice or announcement | — | `everyday-connectors` | CEFR (shared id) |
+| `group-task-language` | phrasing | Asking what others think, suggesting and agreeing in a small group or a group chat | — | `ba-suggestions-and-guesses` | CEFR (shared id) |
+| `polite-requests` | register | Softening with 请, 麻烦你, 能不能, 可以…吗 and 吧, and 一下 after the verb | 麻烦你, 等一下 [I] | `can-hui-neng-keyi` | CEFR (shared id) |
+| `informal-messages` | register | Chat style: 哈哈哈, 嗯嗯, 好的 and its playful variants, 收到, number slang such as 666 and 88, voice messages and stickers; a bare 嗯 can read as cold | 哈哈哈, 收到, 666 [I] | `sentence-final-particles` | CEFR (shared id); real chat (judgement) |
+| `kinship-terms-for-strangers` | register | 阿姨, 叔叔, 大哥, 大姐, 小哥哥 and 小姐姐 for strangers by age, 老板 for shopkeepers and 美女 and 帅哥 from vendors; 小姐 avoided | 阿姨, 小姐姐, 老板 [I] | `address-terms-zh` | Everyday usage (judgement) [I] |
+
+**Placement.** Most A2 grammar is HSK 3.0 level 2 [V]. Three level-3 items come down to A2 as
+chunks because natives say them constantly *(judgement)*: the can't complements
+(`potential-complements-chunks`: 听不懂, 来不及), topic-first sentences
+(`topic-comment-fronting`) and 把 in everyday requests (`ba-in-requests`). Their full patterns
+are at B1. Polyphonic characters and sound components (`script-polyphonic-characters`,
+`script-phonetic-series`) start once the learner reads 300 characters without pinyin.
+
+### B1: Threshold
+
+**Can do:** `cando.b1.*` in `can-do.md` §1. Setting adaptation: renting a flat, a residence
+permit, a job or a study place, a dispute with a delivery or a landlord.
+
+- Grammar (18): `ba-construction`, `bei-passive`, `complex-directional-complements`, `potential-complements`, `degree-complements`, `lian-dou-even`, `question-words-indefinite`, `yue-yue`, `chule-yiwai`, `conditions-zhiyao-zhiyou`, `not-only-but-also`, `rhetorical-questions`, `you-zai-hai-again`, `de-de-de-in-writing`, `separable-verbs`, `causative-rang-jiao-qing`, `verb-copying`, `aspect-in-narrative`.
+- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `hanzi-set-b1`, `chengyu-everyday`, `traditional-characters-recognition`.
+- Pronunciation (2): `connected-speech-reductions`, `taiwan-and-southern-accent-recognition`.
+- Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
+- Register (2): `formal-register`, `face-and-indirect-refusal`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `ba-construction` | grammar | Object moved before the verb with 把 when something is done to it with a result, direction or new place; the verb never stands alone | 把书放在桌上, 把作业做完了 [I] | `ba-in-requests` | HSK3 G-L3 and G-L4 把字句 [V] |
+| `bei-passive` | grammar | 被 and spoken 让 or 叫 for something done to the subject, often unwelcome; most passives in speech have no marker at all | 手机被偷了, 饭做好了 [I] | `ba-construction` | HSK3 G-L3 被动句1, G-L5 意念被动句 [V] |
+| `complex-directional-complements` | grammar | 出来, 进去, 起来, 下去 and the rest, and their figurative uses for starting, continuing, remembering and seeming | 想起来, 看起来, 说下去, 停下来 [I] | `directional-complements-simple` | HSK3 G-L3 to G-L6 趋向补语 [V] |
+| `potential-complements` | grammar | 得 and 不 between a verb and its complement, productively, and 了 liǎo for whether something is possible at all | 做得完, 吃不了 [I] | `potential-complements-chunks` | HSK3 G-L3 可能补语1 [V] |
+| `degree-complements` | grammar | 极了, 死了, 得很, 得不得了 and spoken 得要命 after an adjective or a feeling | 累死了, 好极了 [I] | `de-complement-manner` | HSK3 G-L3, G-L5 and G-L7 程度补语 [V] |
+| `lian-dou-even` | grammar | 连 plus a noun plus 都 or 也 for even, and one plus a measure word plus 也不 or 也没 for not a single one | 连他都知道, 一个也没有 [I] | `he-gen-ye-dou` | HSK3 G-L3 and G-L4 [V] |
+| `question-words-indefinite` | grammar | Question words with 都 or 也 for anything, anyone and anywhere, and doubled for whatever | 什么都吃, 谁也不知道, 想吃什么就吃什么 [I] | `question-words-in-place`, `he-gen-ye-dou` | HSK3 G-L3 疑问代词非疑问用法 [V] |
+| `yue-yue` | grammar | 越来越 and 越…越 | 越来越好, 越说越快 [I] | `adjective-predicates-hen` | HSK3 G-L2 越来越, G-L3 越…越 [V] |
+| `chule-yiwai` | grammar | 除了…以外 with 还 or 也 for besides, with 都 for except | 除了他, 我们都去了 [I] | `he-gen-ye-dou` | HSK3 G-L3 [V] |
+| `conditions-zhiyao-zhiyou` | grammar | 只要…就 and 只有…才 | 只要你来, 就行 [I] | `if-then-dehua` | HSK3 G-L2 只要, G-L3 只有 [V] |
+| `not-only-but-also` | grammar | 不但 or 不仅…而且 or 还 | 不但便宜, 而且好吃 [I] | `because-although` | HSK3 G-L2 and G-L3 递进复句 [V] |
+| `rhetorical-questions` | grammar | 难道, 不是…吗 and 怎么能 to make a point | 这不是你的吗？难道你不知道？ [I] | `a-not-a-questions` | HSK3 G-L3 难道, G-L4 反问句 [V] |
+| `you-zai-hai-again` | grammar | 又 for again in the past, 再 for again in the future, 还 for still and also | 又迟到了, 明天再说, 还没 [I] | `jiu-and-cai-time` | HSK3 G-L1 再, G-L2 又, 还 [V] |
+| `de-de-de-in-writing` | grammar | The three particles all said de, told apart in careful writing; natives mix them online, so 的 for the others is accepted in informal tasks | 认真地学习, 学得认真 [I] | `de-complement-manner`, `de-relative-clauses` | HSK3 G-L1 的 地, G-L2 得 [V] |
+| `separable-verbs` | grammar | Verb-object words that split for aspect, counts and objects; the other person is never put after them | 睡了一个好觉, 跟他见面, 帮我的忙 [I] | `le-completed-action`, `duration-and-frequency` | HSK3 G-L3 离合词 [V] |
+| `causative-rang-jiao-qing` | grammar | Subject, 让 or 叫 or 请, a person and what they do: make, let or ask | 让我想想, 请他进来 [I] | `serial-verbs-basic` | HSK3 G-L3 兼语句1 [V] |
+| `verb-copying` | grammar | When a verb has both an object and a complement, the verb is said twice | 等你等了半天, 说中文说得很好 [I] | `de-complement-manner`, `duration-and-frequency` | HSK3 G-L3 重动句 [V] |
+| `aspect-in-narrative` | grammar | Choosing 了, 过, 着, 在 or nothing while telling a story; habits in the past take no 了 | — | `le-change-of-state`, `guo-experience`, `zhe-durative` | Li & Thompson 1981 [I] (judgement) |
+| `work-and-study-vocab` | vocabulary | Jobs, offices, overtime, exams and university life | — | — | CEFR (shared id) |
+| `technology-internet-vocab` | vocabulary | Phones, apps, mini-programs, live streams, QR codes and online platforms | — | — | CEFR (shared id) |
+| `housing-vocab` | vocabulary | Renting, deposits, agents, landlords and neighbourhoods | — | — | CEFR (shared id) |
+| `everyday-admin-vocab` | vocabulary | Banks, visas, residence permits, IDs and forms | — | — | CEFR (shared id) |
+| `false-friends` | vocabulary | Keyed by native language: loanwords and calques whose meaning shifted, and for Japanese and Korean speakers, shared characters with different meanings | — | — | CEFR (shared id) |
+| `hanzi-set-b1` | vocabulary | Characters 701 to 1,200 by spoken frequency; the first 1,200 cover about 96% of subtitle tokens | — | `hanzi-set-a2` | SUBTLEX-CH, measured today [M]; HSK3 C-L3/L4 [V] |
+| `chengyu-everyday` | vocabulary | The few dozen set four-character expressions natives use in ordinary conversation, chosen from the pool captions, never from lists | 马马虎虎, 乱七八糟, 一路平安 [I] | `hanzi-set-b1` | Pool caption attestation (judgement) |
+| `traditional-characters-recognition` | vocabulary | Recognising the traditional forms of known characters through the regular simplification patterns, for Taiwan and Hong Kong captions; recognition only | 说/說, 门/門, 买/買, 对/對 [I] | `hanzi-set-b1` | OpenCC conversion tables [I] |
+| `connected-speech-reductions` | pronunciation | How common words shrink in fast speech: merged syllables, dropped tones and weakened initials; understood, not required | 这样 → zhàng, 我们 → wǒm, 不知道 [I] | `tone-pairs`, `neutral-tone-in-words` | Spoken corpus observation (judgement) [I] |
+| `taiwan-and-southern-accent-recognition` | pronunciation | The features of the Mandarin heard from Taiwan, Singapore and southern China: zh said as z, in and ing merged, no erhua, some different neutral tones; recognised, never marked wrong | 是 said sì, 东西 dōngxī [I] | `sibilant-series-zh-z-j`, `nasal-finals-n-ng`, `erhua-recognition` | Duanmu 2007 [I]; Azure and ElevenLabs list Taiwan Mandarin separately [V] |
+| `spoken-fillers` | phrasing | 那个, 就是, 然后, 对对对 and 嗯 as fillers and backchannels | — | `everyday-connectors` | CEFR (shared id) |
+| `idioms` | phrasing | Frequent spoken idiomatic phrases beyond the four-character set, attested in the pool | — | `chengyu-everyday` | CEFR (shared id) |
+| `sequencing-a-story` | phrasing | Telling a story in order with 一开始, 后来, 结果, 最后 | — | `aspect-in-narrative` | CEFR (shared id) |
+| `expressing-opinion` | phrasing | 我觉得, 我认为, 在我看来 and giving a reason | — | `because-although` | CEFR (shared id) |
+| `cause-and-consequence` | phrasing | 因为, 所以, 由于, 因此 and 结果 in speech and writing | — | `because-although` | CEFR (shared id) |
+| `complaints-and-problems` | phrasing | Explaining what went wrong and asking for a fix, firmly but without losing face | — | `bei-passive` | CEFR (shared id) |
+| `hopes-plans-ambitions` | phrasing | 打算, 希望, 准备, 梦想 for plans and wishes | — | `want-xiang-yao` | CEFR (shared id) |
+| `online-comments-and-replies` | phrasing | Comment and reply style on video platforms, including the bullet-comment (danmu) style | — | `informal-messages` | CEFR (shared id) |
+| `summarising-a-short-text` | phrasing | Giving the gist of a clear text or clip in a few sentences | — | `relaying-the-main-point` | CEFR (shared id) |
+| `checking-understanding` | phrasing | 你的意思是…, 是不是说…, 我没听清楚 and repeating back | — | `question-words-extended` | CEFR (shared id) |
+| `informal-go-between` | phrasing | Relaying between two people in everyday situations | — | `relaying-the-main-point` | CEFR (shared id) |
+| `formal-register` | register | 您 throughout, 请问, 贵 for your in fixed phrases, and the polite formulas of service and official talk | 请问, 贵姓 [I] | `polite-requests` | CEFR (shared id) |
+| `face-and-indirect-refusal` | register | Refusing and disagreeing without a bare no: 改天吧, 再说吧, 我考虑一下, 不太方便; reading these as refusals; offering and refusing several times as courtesy | 改天吧, 不太方便 [I] | `invitations-and-arrangements` | Pragmatics of face (judgement) [I] |
+
+**Placement.** B1 is mostly HSK 3.0 levels 3–4 [V]: the full 把 and 被, compound complements,
+连…都, the indefinite question words and verb copying. Traditional characters and the
+Taiwan/southern accents start here for recognition because the feed is full of them
+*(judgement)*. `face-and-indirect-refusal` is B1 because learners who miss it misread polite
+refusals as yes [I].
+
+### B2: Vantage
+
+**Can do:** `cando.b2.*` in `can-do.md` §1.
+
+- Grammar (9): `written-function-words`, `concessive-and-unconditional`, `advanced-ba-bei`, `causative-shi-ling`, `four-character-patterns`, `topic-chains-and-ellipsis`, `emphatic-patterns`, `complex-modifier-order`, `news-and-formal-constructions`.
+- Vocabulary (8): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `hanzi-set-b2`, `chengyu-common`.
+- Pronunciation (1): `prosody-and-stress-zh`.
+- Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
+- Register (2): `professional-writing-register`, `spoken-vs-written-register`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `written-function-words` | grammar | The classical-flavoured function words of news and formal writing, each with its everyday spoken equivalent | 之, 其, 于, 以, 而, 则, 与, 及 [I] | `hanzi-set-b1` | HSK3 G-L4 to G-L9 [V] |
+| `concessive-and-unconditional` | grammar | 即使…也, 哪怕, 尽管, 就算 and 不管 or 无论…都 | 不管多忙, 都要… [I] | `because-although`, `conditions-zhiyao-zhiyou` | HSK3 G-L4 and G-L5 [V] |
+| `advanced-ba-bei` | grammar | 把 and 被 with complex complements, 给 inside passives, and causative 把 | 被他给弄坏了, 把我急死了 [I] | `ba-construction`, `bei-passive` | HSK3 G-L5 and G-L6 把字句, 被动句 [V] |
+| `causative-shi-ling` | grammar | 使 and 令 for cause someone to feel or do, in writing and speeches | 令人感动 [I] | `causative-rang-jiao-qing` | HSK3 G-L5 兼语句3 [V] |
+| `four-character-patterns` | grammar | Patterns natives fill freely, and doubled adjectives for vividness | 不A不B, 一A一B, A来A去, 干干净净 [I] | `chengyu-everyday` | HSK3 G-L2 to G-L6 四字格 [V] |
+| `topic-chains-and-ellipsis` | grammar | One topic carried across several clauses with no repeated subject, and when a pronoun must come back | — | `topic-comment-fronting` | HSK3 G-L5 省略, 复指 [V]; Li & Thompson 1981 [I] |
+| `emphatic-patterns` | grammar | Double negatives, 非…不可, 再也不, 可 for emphasis, and the spoken frames natives use to insist | 不得不, 非去不可, 再也不 [I] | `rhetorical-questions`, `lian-dou-even` | HSK3 G-L4 to G-L6 强调 [V] |
+| `complex-modifier-order` | grammar | The order of several modifiers and adverbials, and when to drop a 的 | — | `de-relative-clauses` | HSK3 G-L4 多项定语, G-L5 多项状语 [V] |
+| `news-and-formal-constructions` | grammar | 据…报道, 对…进行…, 为…而…, 随着 and the long noun phrases of news language | 据报道, 进行调查 [I] | `written-function-words` | HSK3 G-L5 to G-L9 [V] |
+| `news-and-media-vocab` | vocabulary | News, media, platforms and reporting words | — | — | CEFR (shared id) |
+| `society-politics-vocab` | vocabulary | Society, government, law and policy words, taught neutrally | — | — | CEFR (shared id) |
+| `business-and-economy-vocab` | vocabulary | Companies, markets, e-commerce, employment and finance | — | — | CEFR (shared id) |
+| `science-environment-vocab` | vocabulary | Science, health research, climate and environment | — | — | CEFR (shared id) |
+| `arts-culture-vocab` | vocabulary | Film, music, literature, festivals and traditions | — | — | CEFR (shared id) |
+| `word-building` | vocabulary | Productive morphemes and the near-prefixes and suffixes of modern Chinese | 超-, 反-, 无-, -化, -性, -式 [I] | `compound-word-logic` | HSK3 G-L6 类前缀, 类后缀 [V] |
+| `hanzi-set-b2` | vocabulary | Characters 1,201 to 1,900 by frequency, weighted towards news and topic words; the first 1,900 cover about 98.7% of subtitle tokens | — | `hanzi-set-b1` | SUBTLEX-CH, measured today [M]; HSK3 C-L5/L6 [V] |
+| `chengyu-common` | vocabulary | The four-character idioms most often met in news, speeches and comments, each with its story where that helps | 一举两得, 半途而废 [I] | `chengyu-everyday` | Pool caption attestation (judgement) |
+| `prosody-and-stress-zh` | pronunciation | Word stress patterns, contrastive stress for emphasis and the rhythm of fluent speech, while keeping tones intact | — | `sentence-intonation-and-tones`, `connected-speech-reductions` | Duanmu 2007 [I] |
+| `argument-connectors` | phrasing | 首先, 其次, 另外, 总之, 因此 to structure an argument | — | `not-only-but-also` | CEFR (shared id) |
+| `concession-and-opposition` | phrasing | 虽然…但是, 然而, 却, 反而 to concede and oppose | — | `concessive-and-unconditional` | CEFR (shared id) |
+| `facilitating-a-discussion` | phrasing | Inviting views and moving a discussion on | — | `checking-understanding` | CEFR (shared id) |
+| `hedging-and-nuance` | phrasing | 可能, 好像, 恐怕, 说不定, 一般来说 to soften claims | — | `expressing-opinion` | CEFR (shared id) |
+| `online-collaboration` | phrasing | Working together in group chats and shared documents | — | `group-task-language` | CEFR (shared id) |
+| `polite-disagreement` | phrasing | 我不太同意, 话是这么说, 但是… to disagree while saving face | — | `face-and-indirect-refusal` | CEFR (shared id) |
+| `reformulating` | phrasing | 也就是说, 换句话说 to rephrase | — | `checking-understanding` | CEFR (shared id) |
+| `relaying-detailed-arguments` | phrasing | Passing on detailed points and arguments from a complex text | — | `summarising-a-short-text` | CEFR (shared id) |
+| `structuring-an-argument` | phrasing | Building a for-and-against case in speech and writing | — | `argument-connectors` | CEFR (shared id) |
+| `verb-noun-collocations` | phrasing | The fixed verb-noun pairs of formal Chinese | — | `common-verbs` | CEFR (shared id) |
+| `professional-writing-register` | register | Work emails and messages: 您好, 收到, 辛苦了, 麻烦您, and the closing formulas of formal letters recognised | 收到, 辛苦了 [I] | `formal-register` | CEFR (shared id) |
+| `spoken-vs-written-register` | register | Pairs of spoken and written words for the same thing, and choosing between them | 为什么/为何, 现在/目前 [I] | `written-function-words` | HSK3 G-L4 onwards [V] (judgement) |
+
+**Placement.** B2 is where written Chinese diverges from speech: function words with a classical
+flavour (之, 其, 于, 以, 而), news constructions and the spoken/written word pairs. HSK spreads
+these over levels 4–9 [V]; Okiri groups them at B2 because news and explainers, the B2 feed, are
+full of them *(judgement)*.
+
+### C1: Effective operational proficiency (Okiri's "fluent")
+
+**Can do:** `cando.c1.*` in `can-do.md` §1.
+
+- Grammar (2): `classical-fragments-in-modern-text`, `complex-multi-clause-sentences`.
+- Vocabulary (5): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `hanzi-set-c1`, `internet-slang-recognition`.
+- Pronunciation (2): `expressive-intonation`, `regional-mandarin-recognition`.
+- Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
+- Register (5): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `taiwan-and-traditional-text-reading`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `classical-fragments-in-modern-text` | grammar | Classical function words and set phrases inside modern news, signs and speeches | 何, 亦, 乃, 之所以 [I] | `written-function-words` | HSK3 G-L7-9 [V] |
+| `complex-multi-clause-sentences` | grammar | Three-level complex sentences and the advanced pairs 之所以…是因为, 与其…不如, 宁可…也 | 与其…不如 [I] | `concessive-and-unconditional`, `topic-chains-and-ellipsis` | HSK3 G-L7-9 多重复句 [V] |
+| `academic-lexicon` | vocabulary | Vocabulary of reports, essays and lectures | — | `word-building` | CEFR (shared id) |
+| `proverbs-and-references` | vocabulary | Proverbs, two-part allegorical sayings (歇后语) and the stories and poems they come from | — | `chengyu-common` | CEFR (shared id) |
+| `synonym-precision` | vocabulary | Near-synonyms told apart by register and collocation | — | `hanzi-set-b2` | CEFR (shared id) |
+| `hanzi-set-c1` | vocabulary | Characters 1,901 to 2,800, from news, literature and specialised topics; about 99.7% of subtitle tokens | — | `hanzi-set-b2` | SUBTLEX-CH, measured today [M]; HSK3 C-L7-9 [V] |
+| `internet-slang-recognition` | vocabulary | Current online slang, abbreviations and memes, attested in the pool and refreshed often; recognition only | 内卷, 躺平, yyds [I] | `online-comments-and-replies` | Pool caption attestation (judgement) |
+| `expressive-intonation` | pronunciation | Pitch range, speed and pauses for attitude and emphasis, tones kept | — | `prosody-and-stress-zh` | CEFR (shared id) |
+| `regional-mandarin-recognition` | pronunciation | Northeastern, Sichuan and Cantonese-influenced Mandarin in films and shows, and the sound of Cantonese and other Chinese languages when subtitled; recognition only | — | `taiwan-and-southern-accent-recognition` | Azure lists Sichuan and Jilu Mandarin locales [V]; Norman 1988 [I] |
+| `debate-and-persuasion` | phrasing | Persuading and rebutting in a debate | — | `structuring-an-argument` | CEFR (shared id) |
+| `explaining-cultural-references` | phrasing | Explaining festivals, historical allusions and online references to others | — | `proverbs-and-references` | CEFR (shared id) |
+| `idiomatic-fluency` | phrasing | Natural use of idioms and set phrases in speech | — | `chengyu-common` | CEFR (shared id) |
+| `irony-and-understatement` | phrasing | Irony, understatement and teasing, and reading them | — | `hedging-and-nuance` | CEFR (shared id) |
+| `steering-a-discussion` | phrasing | Guiding a group with open questions and summaries | — | `facilitating-a-discussion` | CEFR (shared id) |
+| `storytelling-and-anecdote` | phrasing | Telling a lively story with timing and detail | — | `sequencing-a-story` | CEFR (shared id) |
+| `synthesis-of-sources` | phrasing | Combining several sources into one account | — | `relaying-detailed-arguments` | CEFR (shared id) |
+| `wordplay-and-humour` | phrasing | Puns built on homophones, crosstalk (xiangsheng) and stand-up humour | — | `irony-and-understatement` | CEFR (shared id) |
+| `written-cohesion` | phrasing | Linking a long text with connectors, reference and topic chains | — | `complex-multi-clause-sentences` | CEFR (shared id) |
+| `register-switching` | register | Moving between casual, polite and formal Chinese in one situation | — | `spoken-vs-written-register` | CEFR (shared id) |
+| `online-tone-and-register` | register | Tone in comments, group chats and posts, and what reads as cold or rude | — | `internet-slang-recognition` | CEFR (shared id) |
+| `strong-language-awareness` | register | Swearing and insults recognised with their strength; never produced in tasks | — | `online-tone-and-register` | CEFR (shared id) |
+| `literary-and-journalistic-register` | register | The styles of literature, essays and news | — | `news-and-formal-constructions` | CEFR (shared id) |
+| `taiwan-and-traditional-text-reading` | register | Fluent reading of traditional-character texts, the vocabulary that differs across the strait, and zhuyin recognised; framed as varieties of one language community | 软件/軟體, 视频/影片, 出租车/計程車 [I] | `traditional-characters-recognition` | OpenCC phrase tables [I]; Azure lists zh-TW separately [V] |
+
+**Placement.** Internet slang is recognition only and refreshed from the pool, because it ages
+in months [I]. Reading Taiwan and Hong Kong texts fluently is a C1 register skill; recognising
+traditional characters started at B1.
+
+### C2: Mastery
+
+**Can do:** `cando.c2.*` in `can-do.md` §1.
+
+- Grammar (1): `classical-chinese-recognition`.
+- Vocabulary (3): `connotation-and-nuance`, `rare-and-literary-lexicon`, `hanzi-set-c2`.
+- Pronunciation (2): `prosody-for-precision`, `regional-accents`.
+- Phrasing (7): `allusion-and-wordplay`, `building-consensus`, `explaining-how-a-text-works`, `fine-modification`, `genre-conventions`, `managing-online-friction`, `self-repair-and-restructuring`.
+- Register (3): `social-meaning-of-variation`, `institutional-and-diplomatic-register`, `cross-cultural-mediation`.
+
+| Id | Category | What it covers | Example forms | Prerequisites | Source |
+|---|---|---|---|---|---|
+| `classical-chinese-recognition` | grammar | Short classical texts, famous lines of poetry and the sources of chengyu, read with notes; recognition only | — | `classical-fragments-in-modern-text` | Pulleyblank 1995 [I] |
+| `connotation-and-nuance` | vocabulary | Connotations of near-synonyms and loaded words | — | `synonym-precision` | CEFR (shared id) |
+| `rare-and-literary-lexicon` | vocabulary | Literary and rare words | — | `hanzi-set-c2` | CEFR (shared id) |
+| `hanzi-set-c2` | vocabulary | Characters to 3,500 and the rarer ones of names, places and literature; about 99.9% of subtitle tokens | — | `hanzi-set-c1` | SUBTLEX-CH, measured today [M] |
+| `prosody-for-precision` | pronunciation | Full control of pitch range, stress and rhythm for fine meaning | — | `expressive-intonation` | CEFR (shared id) |
+| `regional-accents` | pronunciation | Strong regional accents at natural speed, recognised | — | `regional-mandarin-recognition` | CEFR (shared id) |
+| `allusion-and-wordplay` | phrasing | Allusions to poems and history, and homophone wordplay in ads and online | — | `wordplay-and-humour` | CEFR (shared id) |
+| `building-consensus` | phrasing | Guiding a group towards agreement | — | `steering-a-discussion` | CEFR (shared id) |
+| `explaining-how-a-text-works` | phrasing | Explaining slant, framing and rhetoric in a text | — | `synthesis-of-sources` | CEFR (shared id) |
+| `fine-modification` | phrasing | Precise qualification of claims | — | `hedging-and-nuance` | CEFR (shared id) |
+| `genre-conventions` | phrasing | Conventions of reports, reviews and formal letters | — | `written-cohesion` | CEFR (shared id) |
+| `managing-online-friction` | phrasing | Handling misunderstandings and heated replies online | — | `online-tone-and-register` | CEFR (shared id) |
+| `self-repair-and-restructuring` | phrasing | Restructuring smoothly around a difficulty | — | `reformulating` | CEFR (shared id) |
+| `social-meaning-of-variation` | register | What accents, varieties and script choices signal socially, discussed respectfully | — | `regional-mandarin-recognition` | CEFR (shared id) |
+| `institutional-and-diplomatic-register` | register | Official, legal and diplomatic language, its set phrases and its distance from speech | — | `literary-and-journalistic-register` | CEFR (shared id) |
+| `cross-cultural-mediation` | register | Mediating between Chinese speakers and others across cultures and expectations | — | `explaining-cultural-references` | CEFR (shared id) |
+
+**Placement.** `classical-chinese-recognition` is the only C2 grammar concept and is
+recognition only (needs the same exemption as `ln.md` §12). The rest are the shared C2 ids with
+Chinese content: homophone wordplay, allusions to poems and history, and the social meaning of
+accents and script choice.
+
+---
+
+## Script track (Pre-A1 / A1)
+
+`validate.py` accepts only A1–C2, so the script track lives inside A1 with `script-` ids
+(task rule; `validate.py` unchanged). Chinese has two layers: **pinyin and tones** (the sound
+notation) and **characters** (the script). Unlike Hangul or Cyrillic, the script never
+"finishes": new characters arrive at every level. So the track has a gate at the end of A1, and
+then a per-character reading aid that runs to C2.
+
+### Order and grouping
+
+Sound first, then shape; characters by frequency, grouped by shared components and separated
+when they are confusable *(judgement)*:
+
+| Step | Concept | Content | Why this order |
+|---|---|---|---|
+| 1 | `script-how-chinese-writing-works` | One character, one syllable; words of one or two characters; no spaces; simplified taught, traditional accepted | One idea removes the "alphabet" expectation |
+| 2 | `script-pinyin-initials`, `script-pinyin-finals` | Initials by place of articulation; finals by type | The sound map comes before any symbol |
+| 3 | `script-tone-marks`, `four-tones`, `neutral-tone` | Tones heard, then marked | Tones carry meaning from the first word |
+| 4 | `third-tone-sandhi`, `yi-bu-tone-changes` | The two tone changes in every beginner sentence | 你好, 不是, 一个 |
+| 5 | `script-pinyin-spelling-rules` | y, w, ü written u, iu ui un, the apostrophe | Needed to read and type pinyin |
+| 6 | `script-basic-strokes`, `script-stroke-order-rules` | 8 basic strokes and their compounds; the order rules | Tracing needs them |
+| 7 | `script-first-characters` | 一 to 十, 百 千 万; 人 口 大 小 中 | Prices and signs; simple shapes |
+| 8 | `script-components-and-radicals` | The ~50 most frequent components | Makes the next 280 characters memorable |
+| 9 | `script-hanzi-core-100` | Characters 1–100 by spoken frequency, in batches of 10–15 grouped by component | 58% of subtitle character tokens [M] |
+| 10 | `script-words-without-spaces`, `script-punctuation-and-layout` | Reading lines as words | Captions from the first week |
+| 11 | `script-pinyin-typing` | Pinyin IME | Production in Chinese is typing |
+| 12 | `script-hanzi-core-300` | Characters 101–300 | 77% of tokens [M] |
+| 13 | `script-confusable-characters` | 人/入/八, 己/已, 土/士, 日/目/白, 大/太/犬, 买/卖 | Contrast drills once both members are known |
+| 14 | `script-handwriting-tracing` | Tracing (runs in parallel from step 7) | Writing reinforces reading |
+| 15 | `script-reading-fluency` | The gate | Pinyin hides by default for proved characters |
+| A2 | `script-polyphonic-characters`, `script-phonetic-series` | Several readings; sound components | Needs a known set to compare against |
+
+**Frequency, with the sense removed from the list:** the top 40 subtitle characters are
+我的你是了不们这一他么在有个好来人那要会就什没到说吗为想能上去道她很看可知得过吧 [M]. SUBTLEX-CH
+is built from film and TV subtitles, many of them translations, so it over-ranks transliterated
+names (斯 sits at rank 134) [M]. Okiri's own list (from the pool, `docs/languages/zh.md`
+§2) replaces it; names and transliteration characters are filtered before ranking.
+
+### Reading aids and when they fade
+
+The default is **characters with pinyin above them (ruby), fading per character by mastery**,
+with audio on tap always *(judgement)*.
+1. **Script-track lessons (A1):** full pinyin with tone marks above every character. Tone
+   colours are an option the learner can switch on (tone marks always stay; colour is never the
+   only cue).
+2. **Per-character fade:** a character's pinyin hides once the character is **proved**:
+   recognised in three items on at least two days and read aloud or typed once
+   *(judgement; tune with data)*. Polyphonic characters fade **per reading** (行 xíng and háng
+   separately).
+3. **Feed captions:** Chinese captions with pinyin only over characters the learner has not
+   proved. A "full pinyin" toggle is always one tap away; tap-to-read always gives audio, pinyin,
+   the word, its gloss and its traditional form.
+4. **The gate, `script-reading-fluency` (end of A1):** the learner reads A1-level captions and
+   signs with pinyin hidden for the 300 A1 characters. After the gate, pinyin is off by default for
+   proved characters and still on for new ones.
+5. **From B1:** the learner can choose "pinyin for new words only" (whole words, not characters).
+   **From B2:** pinyin off by default; new words show it on first meeting only.
+6. **If mastery slips** (a misread or wrong pinyin for a proved character), that character's
+   pinyin comes back until it is proved again.
+7. **Tone sandhi in the display:** pinyin shows 一 and 不 as said (yí ge, bú shì), as the HSK word
+   list does [V]; third-tone sandhi is not rewritten, and the audio carries it.
+
+### Finger tracing against recognition only
+
+| Item | Practice | Why |
+|---|---|---|
+| The basic strokes (8) and their compounds (~30) | **Tracing** | Every character uses them |
+| The ~50 most frequent components | **Tracing**, one round each | They recur in hundreds of characters |
+| `script-first-characters` (numbers, simple shapes) | **Tracing**, then free writing | Seen handwritten on prices and menus |
+| Characters 1–100 (`script-hanzi-core-100`) | **Tracing** with stroke-order quiz | Proportions and order become habits |
+| Characters 101–300 | Tracing optional, one round; then recognition and typing | Typing is how learners write Chinese |
+| Confusable pairs at any level | **Tracing on demand** after repeated confusion | Writing the difference fixes it |
+| Characters above 300 (A2–C2) | **Recognition and pinyin typing**; tracing in a practice mode | Handwriting 3,000 characters is not the goal; HSK itself asks for 1,200 [M] |
+| Traditional characters | Recognition only | Read, not written |
+| Pinyin | Typing, never tracing | It is a keyboard skill |
+
+Handwriting targets, if a learner opts in: 100 characters at A1, 300 at A2 (the HSK elementary
+writing band), 700 at B1 (the intermediate band), 1,200 at B2 or above (the advanced band) [M
+for the band sizes; judgement for the mapping]. Stroke data, licences and the tracing engine are
+in `docs/languages/zh.md` §E.6.
+
+### Character-frequency plan by level
+
+Character targets are set from **coverage of real speech**, measured today on the SUBTLEX-CH
+character list (46.8M character tokens from film and TV subtitles) [M], and checked against the
+HSK 3.0 character list [V]:
+
+| Level | Characters read (cumulative) | New at this level | Coverage of subtitle tokens if taught by frequency [M] | HSK 3.0 characters by then [M] | Coverage of the HSK set [M] |
+|---|---|---|---|---|---|
+| A1 | 300 | 300 | 77.3% | 300 (level 1) | 66.6% |
+| A2 | 700 | 400 | 89.7% | 600–900 (levels 2–3) | 81.4–89.1% |
+| B1 | 1,200 | 500 | 95.7% | 1,200 (level 4) | 92.5% |
+| B2 | 1,900 | 700 | 98.7% | 1,500–1,800 (levels 5–6) | 94.8–96.6% |
+| C1 | 2,800 | 900 | 99.7% | 3,000 (levels 7–9) | 99.1% |
+| C2 | 3,500+ | 700+ | 99.9% | — | — |
+
+**What the numbers say** [M]:
+- Frequency order buys about **10 points of coverage at A1** over the HSK level-1 set (77.3%
+  against 66.6% with the same 300 characters' worth of effort), and the gap closes by B1.
+- The HSK level-1 set's median rank in subtitle frequency is 213; level 2's is 549, level 3's
+  694, level 4's 1,166, level 5's 1,446, level 6's 1,641 and levels 7–9's 2,470. HSK levels
+  follow frequency on average but each level carries many characters that are rare in speech.
+- Coverage is of **character tokens**, not comprehension. Knowing 95% of characters does not
+  mean knowing 95% of words (a word of two known characters can still be new), so the word
+  targets in § Vocabulary targets are set separately.
+
+**How a character enters the plan** *(judgement)*:
+1. rank by Okiri's pool frequency (spoken first), with SUBTLEX-CH as a check;
+2. pull a character forward if it is in a top-500 **word** that the learner meets in a concept;
+3. group each batch of 10–15 characters by shared component (`script-components-and-radicals`)
+   and keep confusable pairs out of the same batch;
+4. never teach a character alone: each comes inside one or two frequent words from the feed.
+
+---
+
+## Vocabulary targets per level
+
+**Method** (as `curriculum-map.md` §9 and `vocabulary-frequency-plan.md`): the thematic concepts
+are the spine; vocabulary growth comes from a **spoken frequency list of segmented words** fed
+through tap-to-learn, reviews and micro-drills, most frequent first, with ranks kept
+server-side. The corpora and licences are in `docs/languages/zh.md` §2.
+
+| Level | Receptive target (cumulative words) | HSK 3.0 words by the mapped level [M] | Main domains added |
+|---|---|---|---|
+| A1 | ~600 | 500 (level 1) | Personal details, family, food, numbers and prices, town, transport, measure words |
+| A2 | ~1,500 | 1,272–2,245 (levels 2–3) | Shopping and mobile payment, travel, health, routine, leisure, feelings, loanwords |
+| B1 | ~3,000 | 3,245 (level 4) | Work and study, technology, housing and admin, everyday chengyu |
+| B2 | ~5,500 | 4,316–5,456 (levels 5–6) | News, politics, economy, science, arts; word building; written-style words |
+| C1 | ~8,500 | up to 11,092 (levels 7–9) | Academic words, proverbs and allusions, slang for recognition |
+| C2 | ~11,000+ | — | Literary and rare words, connotation, classical lines |
+
+**These are planning numbers, not research findings** [I]. The HSK word counts are a check [M].
+
+**Counting.** A word is a segment from Okiri's segmenter with its learner dictionary
+(`docs/languages/zh.md` §E.1): 不客气 and 一点儿 are single units; aspect particles (了, 过, 着) and
+structural particles (的, 地, 得) are grammar, not vocabulary; a separable verb split in a
+sentence counts as one word; reduplicated forms count as their base *(judgement)*.
+
+---
+
+## Pronunciation inventory notes (for the pronunciation card)
+
+**Syllables.** About 400 toneless syllables and about 1,300 with tones [I]; HSK 3.0 is reported to list 1,110
+syllables across all levels [I]. Every syllable is (initial) + final + tone. Okiri teaches the
+syllable inventory through words, never as a chart drill alone.
+
+**Tones** [I]:
+- **Tone 1** high level; **tone 2** rising; **tone 3** low (a full dip only alone or phrase-finally;
+  before another tone it is a low tone); **tone 4** high falling; **neutral** short, its pitch set
+  by the tone before it.
+- **Sandhi:** 3+3 → 2+3; 一 and 不 change before tone 4 (and 一 before the others); several
+  third tones in a row regroup by phrase.
+- **Tones in context:** speakers shrink tone ranges in fast speech and in unstressed syllables;
+  the pronunciation card scores tones in **words and two-syllable pairs** (`tone-pairs`), not in
+  isolated syllables only.
+
+**Consonants** [I]:
+- Stops and affricates contrast by **aspiration**, not voicing (`aspiration-contrast-zh`).
+- Three sibilant series: dental z c s, retroflex zh ch sh r, alveolo-palatal j q x
+  (`sibilant-series-zh-z-j`); j q x only before i and ü.
+- r is a retroflex approximant or fricative; h is velar ([x]).
+
+**Vowels** [I]: i, u, ü, a, o, e (back unrounded), the buzzing apical vowels after z c s and
+zh ch sh r, and the nasal finals -n and -ng (`nasal-finals-n-ng`).
+
+**What a transcript can and cannot score.** The speaking engine sees a recogniser's transcript,
+not phones [I]:
+- *Can be inferred, weakly:* a tone error that yields another word the recogniser prefers
+  (买/卖 mǎi/mài); a wrong initial series that yields another word; a wrong measure word or
+  missing 了. Only when decoding is not biased towards the expected answer.
+- *Cannot be scored from a transcript:* most tone errors (recognisers use context and output
+  the intended characters anyway), aspiration, the buzzing vowels, sandhi, erhua.
+- These need the pronunciation card's audio scoring with a **tone model** on pitch (F0), aligned
+  by syllable (`docs/languages/zh.md` §4). Reference audio is mainland standard; Taiwan-accented
+  learner speech is never marked wrong for the features in
+  `taiwan-and-southern-accent-recognition`.
+
+---
+
+## Contrast notes per native language
+
+Notes on concepts, keyed by id, not new concepts. All are [I]. zh-Hans natives do not take this
+course.
+
+### English (en), including Chinese-American heritage learners
+
+- `four-tones`, `tone-pairs`: English uses pitch for intonation only; learners flatten tones
+  under sentence intonation (`sentence-intonation-and-tones`).
+- `aspiration-contrast-zh`: English b d g are voiced or devoiced; Mandarin b d g are heard as p t k.
+- `sibilant-series-zh-z-j`, `mandarin-vowels-u-umlaut-e`: q, x, c, zh, ü and the buzzing vowels
+  are new; pinyin spellings mislead (q read as k).
+- `measure-words-basic`: English has them only for mass nouns (a cup of); learners leave them out.
+- `le-completed-action`, `le-change-of-state`: 了 is not a past tense; learners add it to every
+  past sentence and to habits.
+- `adjective-predicates-hen`, `shi-identity`: learners insert 是 before adjectives.
+- `word-order-time-place-verb`: time and place come before the verb, unlike English.
+- `de-relative-clauses`: relative clauses come before the noun.
+- **Heritage learners:** strong listening and tones from home speech (or Cantonese tones, which
+  interfere); gaps in characters, written register and pinyin.
+
+### Spanish (es)
+
+- `four-tones`: no lexical pitch in Spanish; tones are the main hurdle.
+- `aspiration-contrast-zh`: Spanish has voicing and no aspiration; p t k are unaspirated in
+  Spanish, which matches Mandarin b d g (positive transfer once explained).
+- `sibilant-series-zh-z-j`: Spanish has one s (or s and θ); three series are new.
+- `negation-bu-mei`, `le-completed-action`: preterite/imperfect intuitions mislead the 了 and 过
+  choice.
+- `pronouns-and-men`: subject dropping is familiar (positive transfer to Mandarin ellipsis).
+
+### Hindi (hi)
+
+- `aspiration-contrast-zh`: Hindi contrasts aspiration (positive transfer), and has voicing too,
+  which Mandarin does not use.
+- `sibilant-series-zh-z-j`: Hindi retroflex stops help with zh ch sh, but Mandarin retroflexes are
+  sibilants, not stops.
+- `word-order-time-place-verb`: Hindi is verb-final with postpositions; Mandarin is verb-medial,
+  but time-place-verb order and pre-noun relative clauses (`de-relative-clauses`) transfer.
+- `measure-words-basic`: Hindi has no classifiers.
+- `four-tones`: no lexical tone in Hindi.
+
+### Portuguese, Brazil (pt-BR)
+
+- `nasal-finals-n-ng`: Portuguese nasal vowels are heard instead of -n and -ng; learners nasalise
+  the vowel and drop the consonant.
+- `aspiration-contrast-zh`: no aspiration in Portuguese.
+- `sibilant-series-zh-z-j`: x and q are read as Portuguese x [ʃ]; close for x, wrong for q.
+- `four-tones`: no lexical tone.
+- `le-completed-action`: perfect/imperfect intuitions, as for Spanish.
+
+### French (fr)
+
+- `mandarin-vowels-u-umlaut-e`: French u [y] matches ü (positive transfer); French speakers read
+  pinyin u as [y] everywhere, which is wrong except after j q x y.
+- `aspiration-contrast-zh`: no aspiration in French.
+- `four-tones`: no lexical stress or tone; French phrase-final rises interfere.
+- `script-pinyin-initials`: pinyin j, ch, sh and x mislead French readers.
+
+**Speakers of Japanese and Korean** (not a launch native language) arrive with shared characters
+and Sino-xenic vocabulary: strong positive transfer for reading, false friends of meaning
+(`false-friends`) and shapes that differ in simplified form [I].
+
+---
+
+## Proving content and grading notes specific to this map
+
+1. **Recognition-only concepts.** Proved by listening, reading and multiple choice, never by
+   typed or spoken production:
+   - `traditional-characters-recognition`, `taiwan-and-southern-accent-recognition`,
+     `regional-mandarin-recognition`, `regional-accents`, `internet-slang-recognition`,
+     `strong-language-awareness`, `classical-chinese-recognition`, `erhua-recognition` (heavy
+     erhua only; the standard 哪儿 words are productive).
+
+   One of them is grammar (`classical-chinese-recognition`) and needs the same recognition-only
+   exemption from the "one productive use" rule as `ln.md` §12 (granted for round 1 by the
+   pass-3 notes; confirm for Chinese). `potential-complements-chunks` and `ba-in-requests` are
+   productive as chunks at A2 and become productive patterns at B1.
+2. **Characters against pinyin.** A typed answer in characters is the default from A1. A pinyin
+   answer is accepted in A1 tasks that say so, with or without tones; from A2 a pinyin answer is
+   accepted only where the task asks for pinyin.
+3. **Tones in typed pinyin.** Wrong tone marks in a typed pinyin answer are a **tone note**, not
+   a wrong answer, unless the task is a tone task.
+4. **Simplified and traditional.** Either script is accepted everywhere; mixing scripts inside
+   one answer is accepted with a note.
+5. **IME slips.** A character with the right sound and the wrong meaning (在 for 再, 的 for 得) is
+   a "typing slip" with partial credit, because it comes from candidate choice, not from not
+   knowing the word. 的 for 地 or 得 is accepted in informal tasks (`de-de-de-in-writing`).
+6. **了 grading.** A missing 了 where natives would use it is flagged, and an extra 了 on a
+   habitual past is flagged; neither fails a task unless the task tests 了.
+7. **Attestation for slang and idiom.** As `ln.md` §12: slang, chengyu chosen for speech, and
+   neologisms come only from expressions attested in Okiri's captions or a cited source.
+
+---
+
+## Judgement calls to verify
+
+1. **The script gate.** Script basics filed as pronunciation (outside level-up, D8) with an
+   engine rule that A1 cannot complete before `script-reading-fluency`; character sets filed as
+   vocabulary (inside level-up). The alternative is a `script` category in `GapCategory`, which
+   would change the validator and the app.
+2. **A1 size (70, 17 in the script track).** If learners stall, move `serial-verbs-basic`,
+   `er-vs-liang` and `ne-and-haishi-questions` to A2, or split A1 into "A1 sound and script" and
+   "A1 core" in the Learn path.
+3. **The HSK-to-CEFR mapping** (level 1 = A1 … 7–9 = C1–C2) is mine; check it against the
+   published comparisons by European teachers' associations before quoting it to learners.
+4. **Character targets** (300, 700, 1,200, 1,900, 2,800, 3,500) are set from subtitle coverage
+   [M], which over-represents translated film dialogue. Re-measure on Okiri's own pool once it has
+   3M characters of native-made captions.
+5. **Pinyin fade rule** (three recognitions on two days plus one production) and the B1 and B2
+   defaults: test with learners; heritage learners may want pinyin off from day one.
+6. **Traditional as a display option.** Accepting traditional answers is in this map; offering a
+   traditional display for the whole course is a product decision (Taiwan learners and
+   Hong Kong-heritage learners would want it). Conversion is one-to-many for some characters
+   (发 → 發/髮), so display conversion needs phrase-level tables and review.
+7. **Erhua policy:** the standard erhua words taught both ways, heavy erhua recognised only.
+   Check with a reviewer from Beijing and one from the south.
+8. **Heritage placement:** a level check that separates listening (often B1+) from reading
+   (often pre-A1); the script track offered as a fast path.
+9. **The `alphabet-and-spelling-aloud` reuse** for naming a character by its parts (弓长张):
+   confirm this counts as the shared communicative target.
+10. **What the transcript can score** assumes the recogniser is not biased towards the expected
+    answer (`speaking-engine-design.md`); tones need the audio scorer.
+11. **Sensitive vocabulary.** `society-politics-vocab` and the news concepts are taught neutrally;
+    the never-auto-publish list is in the brief (§6). A reviewer should check that no example
+    or gloss takes a side.
+
+---
+
+## Sources
+
+**Checked in this session (8 December 2026):**
+- **HSK 3.0 lists** (GF 0025-2021) through the `hsk30` dataset by Ivan Krasilnikov (MIT):
+  `hsk30.csv` (11,092 words), `hsk30-chars.csv` (3,000 characters, with writing levels) and
+  `hsk30-grammar.csv`: https://github.com/ivankra/hsk30 (raw files downloaded and counted [M]).
+- **SUBTLEX-CH** character frequencies (Cai & Brysbaert 2010), downloaded from
+  https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch
+  (`SUBTLEX-CH-CHR`, 5,936 characters, 46,841,097 tokens; coverage computed [M]). The page asks
+  researchers to cite the paper; it gives no commercial licence.
+- **Make Me a Hanzi** README and COPYING (PRC stroke order; graphics under the Arphic Public
+  License, dictionary under LGPL-3.0+): https://github.com/skishore/makemeahanzi
+- **Azure Speech language support** (zh-CN, zh-TW, zh-CN-sichuan, zh-CN-shandong locales):
+  https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support
+
+**From knowledge, not checked [I]:** Li & Thompson (1981); Chao (1968); Ross & Ma, *Modern
+Mandarin Chinese Grammar*; Duanmu (2007); Norman (1988); Packard (2000); Pulleyblank (1995);
+Xu, Y. (1999) on tone and intonation; the Hanyu Pinyin scheme (1958); the pinyin orthography
+rules (GB/T 16159); the punctuation standard (GB/T 15834); the Table of General Standard Chinese
+Characters (2013).
+
+**Repository documents:** `docs/curriculum/can-do.md`, `docs/curriculum-map.md`,
+`docs/launch-languages.md`, `docs/redesign-pass3-notes.md` (non-Latin decisions),
+`docs/curriculum/es.md`, `de.md` and `ko.md` (format and the script-track pattern),
+`docs/languages/zh.md` (engine, speech and sources).
+
+---
+
+## Implementation list
+
+One fenced `concepts` block per level, in the seven-field format of `can-do.md` §4:
+`id | Display name | category | level | prerequisites | can-do ids | description`. These rows
+are the Chinese bundle loaded by language code; they are not appended to the French
+`ConceptTaxonomy.swift`.
+
+### A1 (70 concepts)
+
+```concepts
+script-how-chinese-writing-works | How Chinese writing works | pronunciation | A1 | - | cando.a1.reading, cando.a1.phonology | One character is one syllable and usually one unit of meaning; most words have one or two characters; there are no spaces between words; characters do not spell sounds, so pinyin is the sound notation; Okiri shows simplified characters and accepts traditional ones
+script-pinyin-initials | Pinyin initials | pronunciation | A1 | script-how-chinese-writing-works | cando.a1.reading, cando.a1.listening, cando.a1.phonology | The 21 initials taught sound first and grouped by place: b p m f, d t n l, g k h, j q x, zh ch sh r, z c s; the letters q, x, c, z and zh do not sound like English
+script-pinyin-finals | Pinyin finals | pronunciation | A1 | script-how-chinese-writing-works | cando.a1.reading, cando.a1.phonology | Simple, compound and nasal finals; the -i after z c s and zh ch sh r is not the i of ni; ü and its spelling after j q x
+script-tone-marks | Tone marks and tone numbers | pronunciation | A1 | script-pinyin-finals | cando.a1.reading, cando.a1.listening, cando.a1.phonology | The four tone marks written over the main vowel, the unmarked neutral tone, and tone numbers as an accepted typed form
+script-pinyin-spelling-rules | Pinyin spelling rules | pronunciation | A1 | script-pinyin-initials, script-pinyin-finals | cando.a1.reading, cando.a1.writing | y and w at the start of a syllable, ü written u after j q x y, the short forms iu ui un, the apostrophe between syllables, and which vowel carries the tone mark
+script-basic-strokes | The basic strokes | pronunciation | A1 | script-how-chinese-writing-works | cando.a1.writing | The horizontal, vertical, left-falling, right-falling, dot and rising strokes and the turning and hook strokes built from them; every character is made of these
+script-stroke-order-rules | Stroke order rules | pronunciation | A1 | script-basic-strokes | cando.a1.writing | Top before bottom, left before right, horizontal before vertical, outside before inside, close the box last, centre before the sides; mainland stroke order
+script-components-and-radicals | Components and radicals | pronunciation | A1 | script-basic-strokes | cando.a1.reading, cando.a1.vocabulary | The 50 or so most frequent components, many with a meaning hint (person, mouth, water, hand, speech, grass, heart), and the idea that most characters pair a meaning part with a sound part
+script-first-characters | First characters: numbers and simple shapes | vocabulary | A1 | script-basic-strokes | cando.a1.reading, cando.a1.writing, cando.a1.mediation | The numbers one to ten, hundred, thousand and ten thousand as they appear on prices and signs, plus a handful of picture-like characters met in real words
+script-hanzi-core-100 | The 100 most frequent characters | vocabulary | A1 | script-first-characters, script-components-and-radicals | cando.a1.reading, cando.a1.vocabulary | The first 100 characters of Okiri's spoken frequency list, each met inside real words from the feed; in SUBTLEX-CH they cover about 58% of the character tokens in subtitles
+script-hanzi-core-300 | Characters 101 to 300 | vocabulary | A1 | script-hanzi-core-100 | cando.a1.reading, cando.a1.vocabulary | The next 200 characters by spoken frequency, reaching the 300 of the A1 target; frequency-ordered, the first 300 cover about 77% of subtitle tokens against about 67% for the HSK 3.0 level-1 character set
+script-confusable-characters | Characters that look alike | pronunciation | A1 | script-hanzi-core-100 | cando.a1.reading, cando.a1.phonology | Look-alike sets drilled side by side once their members are known: shapes that differ by one stroke, its length or its position
+script-words-without-spaces | Finding words without spaces | pronunciation | A1 | script-hanzi-core-100 | cando.a1.reading, cando.a1.listening | Reading a line as words, not characters: two-character words, names, numbers with measure words; tap-to-read shows the word boundaries the segmenter found
+script-punctuation-and-layout | Chinese punctuation and layout | pronunciation | A1 | script-how-chinese-writing-works | cando.a1.reading, cando.a1.writing | Full-width punctuation, the hollow full stop, the enumeration comma and the title marks; mainland text runs left to right in rows; vertical text is met later and only for recognition
+script-pinyin-typing | Typing Chinese with pinyin | pronunciation | A1 | script-pinyin-spelling-rules, script-hanzi-core-100 | cando.a1.writing, cando.a1.online | Typing pinyin without tones and choosing the character from the candidates; typing whole words gives better candidates; v for ü; handwriting and nine-key input recognised
+script-handwriting-tracing | Writing characters by hand | pronunciation | A1 | script-stroke-order-rules, script-first-characters | cando.a1.writing | Finger tracing of the basic strokes, the main components and the first 100 characters: stroke order and direction, and the proportions of a character inside its square
+script-reading-fluency | Reading the first 300 characters without pinyin | pronunciation | A1 | script-hanzi-core-300, script-confusable-characters, script-words-without-spaces | cando.a1.reading, cando.a1.mediation | Reading signs, menus, short messages and captions built from the A1 characters with no pinyin above them; the checkpoint where pinyin hides by default for every proved character
+alphabet-and-spelling-aloud | Saying how a name is written | pronunciation | A1 | script-components-and-radicals, script-pinyin-spelling-rules | cando.a1.phonology, cando.a1.writing, cando.a1.interaction | Spelling a name in pinyin letters, and the way natives make a character clear by naming its parts or a familiar word that contains it
+four-tones | The four tones in speech | pronunciation | A1 | script-tone-marks | cando.a1.phonology, cando.a1.listening | High level, rising, low and falling tones; the tone changes the word; in connected speech the third tone is usually just low, with the full dip only alone or at the end
+neutral-tone | The neutral tone | pronunciation | A1 | four-tones | cando.a1.phonology | Short, light syllables with no tone of their own: the particles 了, 吗, 呢, 的, 吧, the second syllable of doubled family words and many common words
+third-tone-sandhi | Third tone before third tone | pronunciation | A1 | four-tones | cando.a1.phonology | Two third tones in a row: the first is said as a rising tone, though written as third; heard in the first greeting most learners say
+yi-bu-tone-changes | The tone changes of 一 and 不 | pronunciation | A1 | four-tones | cando.a1.phonology | 不 is said rising before a falling tone; 一 is rising before a falling tone, falling before the others and level when counting; Okiri's pinyin shows these changes as spoken
+sibilant-series-zh-z-j | zh ch sh r, z c s and j q x | pronunciation | A1 | script-pinyin-initials | cando.a1.phonology, cando.a1.listening | Three series of hissing and hushing sounds told apart by tongue position; many southern and Taiwan speakers merge zh with z, which is recognised, not taught
+aspiration-contrast-zh | Aspirated against plain stops | pronunciation | A1 | script-pinyin-initials | cando.a1.phonology | b d g against p t k (and z zh j against c ch q) differ by a puff of air, not by voicing; English speakers hear b as p
+mandarin-vowels-u-umlaut-e | The vowels ü, e and the buzzing -i | pronunciation | A1 | script-pinyin-finals | cando.a1.phonology | ü as a rounded front vowel, e as a back unrounded vowel, and the buzzing vowel of zi ci si and zhi chi shi ri
+nasal-finals-n-ng | Finals in -n against -ng | pronunciation | A1 | script-pinyin-finals | cando.a1.phonology, cando.a1.listening | an/ang, en/eng, in/ing told apart; many southern speakers merge in/ing and en/eng, which is recognised, not taught
+word-order-time-place-verb | Word order: subject, time, place, verb | grammar | A1 | - | cando.a1.grammar | Subject, verb, object, with time and place words before the verb; verbs never change for person or tense
+shi-identity | 是 with nouns | grammar | A1 | word-order-time-place-verb | cando.a1.grammar, cando.a1.speaking | 是 links two nouns for identity, job and nationality, and is negated with 不; it is not used before adjectives
+adjective-predicates-hen | Adjectives as predicates | grammar | A1 | word-order-time-place-verb | cando.a1.grammar, cando.a1.speaking | Adjectives work like verbs, with no 是; a plain adjective sounds contrastive, so 很 is added and often means little; 太…了, 真 and 非常 for strong degree
+negation-bu-mei | Negation with 不 and 没 | grammar | A1 | word-order-time-place-verb | cando.a1.grammar | 不 for habits, wishes, adjectives and the future; 没 or 没有 for what did not happen and for not having
+ma-questions | Yes/no questions with 吗 | grammar | A1 | word-order-time-place-verb | cando.a1.grammar, cando.a1.interaction | Adding 吗 to a statement makes a yes/no question; the answer repeats the verb rather than saying yes or no
+question-words-in-place | Question words stay in place | grammar | A1 | word-order-time-place-verb | cando.a1.grammar, cando.a1.interaction | 什么, 谁, 哪, 哪儿 or 哪里, 几, 多少 and 怎么 sit where the answer goes, with no change of word order
+a-not-a-questions | A-not-A questions | grammar | A1 | negation-bu-mei | cando.a1.grammar, cando.a1.interaction | Verb or adjective plus its negative as a neutral question, very frequent in speech; never combined with 吗
+ne-and-haishi-questions | 呢 follow-ups and 还是 choices | grammar | A1 | ma-questions | cando.a1.interaction, cando.a1.grammar | A noun or pronoun plus 呢 for and you, and where is; 还是 for either-or questions
+pronouns-and-men | Pronouns and the plural 们 | grammar | A1 | - | cando.a1.grammar | 我, 你, polite 您, 他, 她, 它 and 们 for people; 他, 她 and 它 sound the same; inclusive 咱们 recognised
+measure-words-basic | Measure words: 个 and the common ones | grammar | A1 | - | cando.a1.grammar | Number, then measure word, then noun; 个 is the everyday default in speech; 本, 杯, 张, 块, 口, 家, 位 and 件 for their objects
+er-vs-liang | 二 against 两 | grammar | A1 | measure-words-basic | cando.a1.grammar | 两 before measure words, 二 in counting, ordinals, dates and phone numbers (where 1 is often said yāo)
+demonstratives-zhe-na | 这, 那, 哪 and their places | grammar | A1 | measure-words-basic | cando.a1.grammar | This, that and which with a measure word; here and there as 这儿 and 那儿 (northern) or 这里 and 那里 (both taught); 这个 often said zhèige
+possessive-de | The particle 的 | grammar | A1 | word-order-time-place-verb | cando.a1.grammar | 的 for possession and before descriptions longer than one syllable; dropped with family members and close groups
+you-have-and-there-is | 有: having and there is | grammar | A1 | negation-bu-mei | cando.a1.grammar, cando.a1.speaking | 有 for having and for there is, with a place first; always negated as 没有
+zai-location | 在: being somewhere, doing something somewhere | grammar | A1 | word-order-time-place-verb | cando.a1.grammar | 在 as a verb for where someone is, and before the verb for where an action happens
+le-completed-action | 了: what happened | grammar | A1 | word-order-time-place-verb | cando.a1.grammar, cando.a1.online | 了 after a verb for a completed action with a counted object, and the frequent chunks with sentence-final 了 for a new situation; the full contrast between the two waits for A2
+want-xiang-yao | 想 and 要 | grammar | A1 | word-order-time-place-verb | cando.a1.grammar, cando.a1.speaking | 想 for would like and miss, 要 for want, ordering and will; 不想 means not want to, while 不要 means don't
+can-hui-neng-keyi | 会, 能 and 可以 | grammar | A1 | word-order-time-place-verb | cando.a1.grammar | 会 for skills you learned, 能 for being able in the circumstances, 可以 for permission; the core uses only
+serial-verbs-basic | Two verbs in a row | grammar | A1 | word-order-time-place-verb | cando.a1.grammar, cando.a1.speaking | Going somewhere to do something, and the means before the action, with 去 and 来
+he-gen-ye-dou | 和, 跟, 也 and 都 | grammar | A1 | word-order-time-place-verb | cando.a1.grammar | 和 and 跟 join nouns, never clauses, and 跟 also means with; 也 and 都 always come before the verb, with 都 after a plural subject
+ba-suggestions-and-guesses | 吧 for suggestions and guesses | grammar | A1 | ma-questions | cando.a1.grammar, cando.a1.interaction | 吧 at the end for let's and for checking a guess
+everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | Core high-frequency words for people, objects and daily life, from the spoken frequency list
+numbers-time | Numbers, prices and time | vocabulary | A1 | script-first-characters | cando.a1.vocabulary, cando.a1.listening, cando.a1.mediation | Numbers to 99 and their characters, prices said with 块 and 毛 and written with 元, and the clock: big units before small ones
+family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary | Close family words, with older and younger siblings named separately; the full kinship system waits for B1
+food-drink-vocab | Food and drink | vocabulary | A1 | - | cando.a1.vocabulary | Common dishes, drinks, staple foods and restaurant words
+home-vocab | Home | vocabulary | A1 | - | cando.a1.vocabulary | Rooms, furniture and everyday objects
+colors-vocab | Colours | vocabulary | A1 | adjective-predicates-hen | cando.a1.vocabulary | Colour words with 色, and as plain adjectives
+body-vocab | Body | vocabulary | A1 | - | cando.a1.vocabulary | Body parts and saying where it hurts
+clothing-vocab | Clothing | vocabulary | A1 | - | cando.a1.vocabulary | Clothes and the verb 穿, with 戴 for hats and glasses
+weather-vocab | Weather | vocabulary | A1 | - | cando.a1.vocabulary | Weather, seasons and temperature
+places-town-vocab | Places in town | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.reading | Shops, the supermarket, the metro, the hospital and their signs
+directions-vocab | Directions | vocabulary | A1 | places-town-vocab, zai-location | cando.a1.vocabulary | Left, right, front, back, next to and straight on, with the position words after the noun
+jobs-vocab | Jobs | vocabulary | A1 | shi-identity | cando.a1.vocabulary | Common jobs and workplaces
+days-months-seasons | Days, months and dates | vocabulary | A1 | numbers-time | cando.a1.vocabulary | Weekdays as 星期 or 周 plus a number, months as numbers plus 月, and dates from year down to day
+common-adjectives | Common adjectives | vocabulary | A1 | adjective-predicates-hen | cando.a1.vocabulary | Frequent adjectives and their opposites
+common-verbs | Common verbs | vocabulary | A1 | word-order-time-place-verb | cando.a1.vocabulary | The most frequent verbs, including the verb-object words like 吃饭 and 睡觉
+introducing-yourself | Introducing yourself | phrasing | A1 | shi-identity, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name (family name first), nationality, job and where you live, and the set phrases for nice to meet you
+likes-and-dislikes | Likes and dislikes | phrasing | A1 | adjective-predicates-hen | cando.a1.speaking | 喜欢 with nouns and verbs, 不喜欢, 爱, and 好吃, 好看 and 好玩
+everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, want-xiang-yao, measure-words-basic | cando.a1.interaction, cando.a1.listening | Ordering, asking the price, paying by phone and the cashier's set questions
+simple-online-posts | Simple online posts | phrasing | A1 | le-completed-action, likes-and-dislikes | cando.a1.online, cando.a1.writing | A short post or message about what you did or liked, a reaction to a post, and a simple sign-up form with family name first
+relaying-simple-information | Relaying simple information | phrasing | A1 | numbers-time | cando.a1.mediation | Passing on a time, price, place or name from a sign, a message or another person
+greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.speaking | Hello and goodbye, thanks and apologies; natives often greet with a question about the moment (eaten yet, going out) rather than a formula
+address-terms-zh | Addressing people | register | A1 | greetings-politeness | cando.a1.interaction | Family name plus title (王老师), 您 for elders and strangers in service, and 师傅 for drivers and tradespeople; full names used among peers
+thanks-and-modest-replies | Replying to thanks and praise | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | 不客气 and 没事 after thanks; deflecting praise rather than accepting it (哪里 recognised as dated); close friends thank each other less
+```
+
+### A2 (52 concepts)
+
+```concepts
+le-change-of-state | Sentence-final 了: a new situation | grammar | A2 | le-completed-action | cando.a2.grammar, cando.a2.speaking | 了 at the end of a sentence for a change or a new situation, both 了 in one sentence for up to now, and 不…了 for not any more
+guo-experience | 过: having done something before | grammar | A2 | le-completed-action | cando.a2.grammar, cando.a2.speaking | 过 after the verb for experience, negated with 没
+progressive-zai-ne | 在 and 正在 for actions in progress | grammar | A2 | zai-location | cando.a2.grammar | 在 or 正在 before the verb, often with 呢 at the end, for what is happening now
+zhe-durative | 着 for ongoing states | grammar | A2 | progressive-zai-ne | cando.a2.grammar | 着 for a lasting state and for doing one thing while another goes on
+de-complement-manner | 得: how something is done | grammar | A2 | adjective-predicates-hen | cando.a2.grammar, cando.a2.speaking | Verb plus 得 plus a description for how well or how something is done; with an object, the verb is repeated or the object comes first
+resultative-complements-basic | Result complements | grammar | A2 | le-completed-action | cando.a2.grammar | A verb plus a result: 完, 懂, 好, 到, 见, 错 and 清楚; negated with 没
+directional-complements-simple | Direction complements | grammar | A2 | serial-verbs-basic | cando.a2.grammar | 来 and 去 after a verb for movement towards or away from the speaker, and 上, 下, 进, 出, 回, 过 and 起
+potential-complements-chunks | Can and can't complements as chunks | grammar | A2 | resultative-complements-basic | cando.a2.grammar, cando.a2.listening | The most frequent can't forms learnt as chunks, because natives say them constantly; the productive pattern comes at B1
+bi-comparison | Comparing with 比 and 一样 | grammar | A2 | adjective-predicates-hen | cando.a2.grammar, cando.a2.speaking | A 比 B plus adjective (never with 很), 没有…那么 for not as, and 跟…一样 for the same
+shi-de-emphasis | 是…的: when, where, how it happened | grammar | A2 | le-completed-action | cando.a2.grammar, cando.a2.interaction | 是…的 to ask and tell the time, place, means or person of something already known to have happened; 是 is often dropped
+verb-reduplication | Doubling verbs to soften | grammar | A2 | common-verbs | cando.a2.grammar, cando.a2.interaction | A doubled verb, or verb 一 verb, for a quick try or a casual request
+duration-and-frequency | How long and how often | grammar | A2 | le-completed-action, measure-words-basic | cando.a2.grammar | Time spans and counts after the verb, with 次 and 遍
+imminent-yao-le | About to: 快…了 and 要…了 | grammar | A2 | le-change-of-state | cando.a2.grammar | Something is about to happen
+jiu-and-cai-time | 就 and 才 with time | grammar | A2 | word-order-time-place-verb | cando.a2.grammar | 就 for earlier or easier than expected, 才 for later or harder
+because-although | Because and although | grammar | A2 | word-order-time-place-verb | cando.a2.grammar, cando.a2.writing | 因为…所以 and 虽然…但是 or 可是, with natives often keeping only one half; 不过 as a softer but
+if-then-dehua | If: 如果, 要是 and …的话 | grammar | A2 | word-order-time-place-verb | cando.a2.grammar | Conditions with 如果 or spoken 要是, the 的话 ending and 就 in the second half
+sequence-xian-ranhou | First, then: 先…再 and 然后 | grammar | A2 | word-order-time-place-verb | cando.a2.grammar, cando.a2.speaking | Ordering actions with 先, 再, 然后 and 以后
+haishi-vs-huozhe | Or: 还是 against 或者 | grammar | A2 | ne-and-haishi-questions | cando.a2.grammar | 还是 in questions and 或者 in statements
+de-relative-clauses | Describing nouns with a clause and 的 | grammar | A2 | possessive-de | cando.a2.grammar | A whole clause before 的 to describe a noun, and the noun dropped when clear
+gei-and-double-objects | 给 and giving | grammar | A2 | word-order-time-place-verb | cando.a2.grammar | 给 as a verb with two objects and as a preposition for to or for someone
+modal-obligation | Must, should and don't need to | grammar | A2 | can-hui-neng-keyi | cando.a2.grammar | 应该, spoken 得 (děi), 要 and 必须; 不用 for don't need to; 别 and 不要 for don't
+topic-comment-fronting | Topic first | grammar | A2 | word-order-time-place-verb | cando.a2.grammar, cando.a2.listening | Putting the topic first and then commenting on it, constantly heard in speech
+ba-in-requests | 把 in everyday requests | grammar | A2 | resultative-complements-basic, directional-complements-simple | cando.a2.grammar, cando.a2.interaction | The commonest 把 frames as chunks for asking someone to do something to a thing; the full construction comes at B1
+sentence-final-particles | Spoken particles 啊, 呀, 嘛, 啦 | grammar | A2 | ba-suggestions-and-guesses | cando.a2.grammar, cando.a2.listening | 啊 and its sound-linked forms 呀, 哪 and 哇 for liveliness and softening, 嘛 for obviously, 啦, and 哦 for oh I see; produced with 啊 and 吧, the rest recognised
+measure-words-extended | More measure words | grammar | A2 | measure-words-basic | cando.a2.grammar, cando.a2.vocabulary | 条, 件, 只, 双, 层, 种 and the verbal measures 次, 遍 and 下
+question-words-extended | Why, how and how long | grammar | A2 | question-words-in-place | cando.a2.grammar, cando.a2.interaction | 为什么, 怎么样, 多久, 什么时候; 怎么 meaning both how and how come
+shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary | Prices, bargaining at markets, mobile payment, delivery and returns
+travel-transport-vocab | Travel and transport | vocabulary | A2 | - | cando.a2.vocabulary | High-speed rail, the metro, ride-hailing, buying tickets and ID checks
+health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the pharmacy and the hospital
+daily-routine-vocab | Daily routine | vocabulary | A2 | - | cando.a2.vocabulary | Getting up, commuting, meals, work and sleep
+leisure-sports-vocab | Leisure and sport | vocabulary | A2 | - | cando.a2.vocabulary | Hobbies, sports, karaoke, games and films
+describing-people | Describing people | vocabulary | A2 | adjective-predicates-hen | cando.a2.vocabulary, cando.a2.speaking | Appearance and character
+feelings-vocab | Feelings | vocabulary | A2 | - | cando.a2.vocabulary | Emotion words and 觉得 for opinions
+nature-and-animals-vocab | Nature and animals | vocabulary | A2 | - | cando.a2.vocabulary | Landscape, plants and common animals
+hanzi-set-a2 | Characters to 700 | vocabulary | A2 | script-reading-fluency | cando.a2.reading, cando.a2.vocabulary | Characters 301 to 700 by spoken frequency, always met inside known words; the first 700 cover about 90% of subtitle tokens
+big-numbers-wan-yi | Big numbers in 万 and 亿 | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.mediation | Counting in ten-thousands (万) and hundred-millions (亿), as in prices, salaries, populations and views
+compound-word-logic | How words are built from characters | vocabulary | A2 | script-reading-fluency | cando.a2.vocabulary, cando.a2.reading | Most words combine known characters with readable logic, so a new word is often guessable from its parts
+loanwords-and-letter-words | Loanwords and letter words | vocabulary | A2 | hanzi-set-a2 | cando.a2.vocabulary | Sound loans and the Latin-letter words natives type and say
+tone-pairs | Tone pairs in two-syllable words | pronunciation | A2 | four-tones, third-tone-sandhi | cando.a2.phonology, cando.a2.listening | The 20 tone combinations of two-syllable words, practised as units because words are heard that way
+neutral-tone-in-words | Neutral tones that change the word | pronunciation | A2 | neutral-tone | cando.a2.phonology | Pairs whose meaning depends on a neutral second syllable, and the common words natives say with a neutral tone
+script-polyphonic-characters | One character, several readings | pronunciation | A2 | script-reading-fluency | cando.a2.reading, cando.a2.phonology | The frequent characters read differently by word, taught word by word, never as lists
+script-phonetic-series | Sound parts in characters | pronunciation | A2 | script-components-and-radicals, hanzi-set-a2 | cando.a2.reading | Families of characters that share a sound component, as a memory aid and a guess for unknown characters; the hint is often only approximate
+erhua-recognition | The northern -r (儿化) | pronunciation | A2 | four-tones | cando.a2.listening, cando.a2.phonology | The r-colouring heard in Beijing and northern speech; a few words with -r are standard (一点儿, 哪儿, 玩儿) and taught with their southern equivalents; heavy erhua is recognised, not taught
+sentence-intonation-and-tones | Intonation on top of tones | pronunciation | A2 | tone-pairs | cando.a2.phonology, cando.a2.listening | Tones keep their shape while a whole sentence rises, falls, speeds up or slows down; a rising echo question without 吗; emotion carried by particles and pitch range
+everyday-connectors | Everyday connectors | phrasing | A2 | because-although, sequence-xian-ranhou | cando.a2.speaking, cando.a2.writing | 然后 (said constantly as a filler too), 所以, 但是, 可是, 而且, 不过 at the start of a sentence
+invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | ba-suggestions-and-guesses, if-then-dehua | cando.a2.interaction | Inviting, proposing a time, accepting, and saying no gently
+online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Delivery apps, online orders, booking forms and verification codes
+relaying-the-main-point | Relaying the main point | phrasing | A2 | everyday-connectors | cando.a2.mediation | Passing on the main point of a short message, notice or announcement
+group-task-language | Group task language | phrasing | A2 | ba-suggestions-and-guesses | cando.a2.mediation, cando.a2.online | Asking what others think, suggesting and agreeing in a small group or a group chat
+polite-requests | Polite requests | register | A2 | can-hui-neng-keyi | cando.a2.interaction | Softening with 请, 麻烦你, 能不能, 可以…吗 and 吧, and 一下 after the verb
+informal-messages | Informal messages | register | A2 | sentence-final-particles | cando.a2.online, cando.a2.writing | Chat style: 哈哈哈, 嗯嗯, 好的 and its playful variants, 收到, number slang such as 666 and 88, voice messages and stickers; a bare 嗯 can read as cold
+kinship-terms-for-strangers | Kinship words for strangers | register | A2 | address-terms-zh | cando.a2.interaction, cando.a2.listening | 阿姨, 叔叔, 大哥, 大姐, 小哥哥 and 小姐姐 for strangers by age, 老板 for shopkeepers and 美女 and 帅哥 from vendors; 小姐 avoided
+```
+
+### B1 (41 concepts)
+
+```concepts
+ba-construction | The 把 construction | grammar | B1 | ba-in-requests | cando.b1.grammar | Object moved before the verb with 把 when something is done to it with a result, direction or new place; the verb never stands alone
+bei-passive | Passives with 被, 让 and 叫 | grammar | B1 | ba-construction | cando.b1.grammar | 被 and spoken 让 or 叫 for something done to the subject, often unwelcome; most passives in speech have no marker at all
+complex-directional-complements | Compound and figurative direction complements | grammar | B1 | directional-complements-simple | cando.b1.grammar | 出来, 进去, 起来, 下去 and the rest, and their figurative uses for starting, continuing, remembering and seeming
+potential-complements | Can and can't complements | grammar | B1 | potential-complements-chunks | cando.b1.grammar | 得 and 不 between a verb and its complement, productively, and 了 liǎo for whether something is possible at all
+degree-complements | Strong degree after adjectives | grammar | B1 | de-complement-manner | cando.b1.grammar, cando.b1.speaking | 极了, 死了, 得很, 得不得了 and spoken 得要命 after an adjective or a feeling
+lian-dou-even | Even: 连…都 and 一…也不 | grammar | B1 | he-gen-ye-dou | cando.b1.grammar | 连 plus a noun plus 都 or 也 for even, and one plus a measure word plus 也不 or 也没 for not a single one
+question-words-indefinite | Question words that mean any | grammar | B1 | question-words-in-place, he-gen-ye-dou | cando.b1.grammar | Question words with 都 or 也 for anything, anyone and anywhere, and doubled for whatever
+yue-yue | The more, the more | grammar | B1 | adjective-predicates-hen | cando.b1.grammar | 越来越 and 越…越
+chule-yiwai | Besides and except | grammar | B1 | he-gen-ye-dou | cando.b1.grammar | 除了…以外 with 还 or 也 for besides, with 都 for except
+conditions-zhiyao-zhiyou | As long as, only if | grammar | B1 | if-then-dehua | cando.b1.grammar | 只要…就 and 只有…才
+not-only-but-also | Not only, but also | grammar | B1 | because-although | cando.b1.grammar, cando.b1.writing | 不但 or 不仅…而且 or 还
+rhetorical-questions | Rhetorical questions | grammar | B1 | a-not-a-questions | cando.b1.grammar, cando.b1.listening | 难道, 不是…吗 and 怎么能 to make a point
+you-zai-hai-again | Again and still: 又, 再 and 还 | grammar | B1 | jiu-and-cai-time | cando.b1.grammar | 又 for again in the past, 再 for again in the future, 还 for still and also
+de-de-de-in-writing | 的, 地 and 得 in writing | grammar | B1 | de-complement-manner, de-relative-clauses | cando.b1.grammar, cando.b1.writing | The three particles all said de, told apart in careful writing; natives mix them online, so 的 for the others is accepted in informal tasks
+separable-verbs | Separable verbs | grammar | B1 | le-completed-action, duration-and-frequency | cando.b1.grammar | Verb-object words that split for aspect, counts and objects; the other person is never put after them
+causative-rang-jiao-qing | Making and letting: 让, 叫, 请 | grammar | B1 | serial-verbs-basic | cando.b1.grammar | Subject, 让 or 叫 or 请, a person and what they do: make, let or ask
+verb-copying | Repeating the verb | grammar | B1 | de-complement-manner, duration-and-frequency | cando.b1.grammar | When a verb has both an object and a complement, the verb is said twice
+aspect-in-narrative | Aspect in a story | grammar | B1 | le-change-of-state, guo-experience, zhe-durative | cando.b1.grammar, cando.b1.speaking | Choosing 了, 过, 着, 在 or nothing while telling a story; habits in the past take no 了
+work-and-study-vocab | Work and study | vocabulary | B1 | - | cando.b1.vocabulary | Jobs, offices, overtime, exams and university life
+technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.online | Phones, apps, mini-programs, live streams, QR codes and online platforms
+housing-vocab | Housing | vocabulary | B1 | - | cando.b1.vocabulary | Renting, deposits, agents, landlords and neighbourhoods
+everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabulary | Banks, visas, residence permits, IDs and forms
+false-friends | False friends | vocabulary | B1 | - | cando.b1.vocabulary | Keyed by native language: loanwords and calques whose meaning shifted, and for Japanese and Korean speakers, shared characters with different meanings
+hanzi-set-b1 | Characters to 1,200 | vocabulary | B1 | hanzi-set-a2 | cando.b1.reading, cando.b1.vocabulary | Characters 701 to 1,200 by spoken frequency; the first 1,200 cover about 96% of subtitle tokens
+chengyu-everyday | Four-character expressions in everyday speech | vocabulary | B1 | hanzi-set-b1 | cando.b1.vocabulary, cando.b1.listening | The few dozen set four-character expressions natives use in ordinary conversation, chosen from the pool captions, never from lists
+traditional-characters-recognition | Reading traditional characters | vocabulary | B1 | hanzi-set-b1 | cando.b1.reading | Recognising the traditional forms of known characters through the regular simplification patterns, for Taiwan and Hong Kong captions; recognition only
+connected-speech-reductions | Fast-speech reductions | pronunciation | B1 | tone-pairs, neutral-tone-in-words | cando.b1.listening, cando.b1.phonology | How common words shrink in fast speech: merged syllables, dropped tones and weakened initials; understood, not required
+taiwan-and-southern-accent-recognition | Taiwan and southern Mandarin accents | pronunciation | B1 | sibilant-series-zh-z-j, nasal-finals-n-ng, erhua-recognition | cando.b1.listening | The features of the Mandarin heard from Taiwan, Singapore and southern China: zh said as z, in and ing merged, no erhua, some different neutral tones; recognised, never marked wrong
+spoken-fillers | Spoken fillers | phrasing | B1 | everyday-connectors | cando.b1.interaction, cando.b1.listening | 那个, 就是, 然后, 对对对 and 嗯 as fillers and backchannels
+idioms | Idioms | phrasing | B1 | chengyu-everyday | cando.b1.vocabulary | Frequent spoken idiomatic phrases beyond the four-character set, attested in the pool
+sequencing-a-story | Sequencing a story | phrasing | B1 | aspect-in-narrative | cando.b1.speaking | Telling a story in order with 一开始, 后来, 结果, 最后
+expressing-opinion | Expressing an opinion | phrasing | B1 | because-although | cando.b1.speaking | 我觉得, 我认为, 在我看来 and giving a reason
+cause-and-consequence | Cause and consequence | phrasing | B1 | because-although | cando.b1.writing | 因为, 所以, 由于, 因此 and 结果 in speech and writing
+complaints-and-problems | Complaints and problems | phrasing | B1 | bei-passive | cando.b1.interaction | Explaining what went wrong and asking for a fix, firmly but without losing face
+hopes-plans-ambitions | Hopes, plans and ambitions | phrasing | B1 | want-xiang-yao | cando.b1.speaking | 打算, 希望, 准备, 梦想 for plans and wishes
+online-comments-and-replies | Online comments and replies | phrasing | B1 | informal-messages | cando.b1.online | Comment and reply style on video platforms, including the bullet-comment (danmu) style
+summarising-a-short-text | Summarising a short text | phrasing | B1 | relaying-the-main-point | cando.b1.mediation, cando.b1.reading | Giving the gist of a clear text or clip in a few sentences
+checking-understanding | Checking understanding | phrasing | B1 | question-words-extended | cando.b1.mediation, cando.b1.interaction | 你的意思是…, 是不是说…, 我没听清楚 and repeating back
+informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-point | cando.b1.mediation | Relaying between two people in everyday situations
+formal-register | Formal register | register | B1 | polite-requests | cando.b1.writing, cando.b1.interaction | 您 throughout, 请问, 贵 for your in fixed phrases, and the polite formulas of service and official talk
+face-and-indirect-refusal | Face and saying no indirectly | register | B1 | invitations-and-arrangements | cando.b1.interaction, cando.b1.listening | Refusing and disagreeing without a bare no: 改天吧, 再说吧, 我考虑一下, 不太方便; reading these as refusals; offering and refusing several times as courtesy
+```
+
+### B2 (30 concepts)
+
+```concepts
+written-function-words | Written function words | grammar | B2 | hanzi-set-b1 | cando.b2.grammar, cando.b2.reading | The classical-flavoured function words of news and formal writing, each with its everyday spoken equivalent
+concessive-and-unconditional | Even if, no matter | grammar | B2 | because-although, conditions-zhiyao-zhiyou | cando.b2.grammar, cando.b2.writing | 即使…也, 哪怕, 尽管, 就算 and 不管 or 无论…都
+advanced-ba-bei | 把 and 被 in full | grammar | B2 | ba-construction, bei-passive | cando.b2.grammar | 把 and 被 with complex complements, 给 inside passives, and causative 把
+causative-shi-ling | Formal causatives 使 and 令 | grammar | B2 | causative-rang-jiao-qing | cando.b2.grammar, cando.b2.reading | 使 and 令 for cause someone to feel or do, in writing and speeches
+four-character-patterns | Productive four-character patterns | grammar | B2 | chengyu-everyday | cando.b2.grammar, cando.b2.vocabulary | Patterns natives fill freely, and doubled adjectives for vividness
+topic-chains-and-ellipsis | Topic chains and dropped subjects | grammar | B2 | topic-comment-fronting | cando.b2.grammar, cando.b2.writing | One topic carried across several clauses with no repeated subject, and when a pronoun must come back
+emphatic-patterns | Emphasis patterns | grammar | B2 | rhetorical-questions, lian-dou-even | cando.b2.grammar, cando.b2.speaking | Double negatives, 非…不可, 再也不, 可 for emphasis, and the spoken frames natives use to insist
+complex-modifier-order | Several descriptions before a noun | grammar | B2 | de-relative-clauses | cando.b2.grammar, cando.b2.writing | The order of several modifiers and adverbials, and when to drop a 的
+news-and-formal-constructions | News and formal constructions | grammar | B2 | written-function-words | cando.b2.grammar, cando.b2.reading, cando.b2.listening | 据…报道, 对…进行…, 为…而…, 随着 and the long noun phrases of news language
+news-and-media-vocab | News and media | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.listening | News, media, platforms and reporting words
+society-politics-vocab | Society and politics | vocabulary | B2 | - | cando.b2.vocabulary | Society, government, law and policy words, taught neutrally
+business-and-economy-vocab | Business and the economy | vocabulary | B2 | - | cando.b2.vocabulary | Companies, markets, e-commerce, employment and finance
+science-environment-vocab | Science and the environment | vocabulary | B2 | - | cando.b2.vocabulary | Science, health research, climate and environment
+arts-culture-vocab | Arts and culture | vocabulary | B2 | - | cando.b2.vocabulary | Film, music, literature, festivals and traditions
+word-building | Word building | vocabulary | B2 | compound-word-logic | cando.b2.vocabulary, cando.b2.reading | Productive morphemes and the near-prefixes and suffixes of modern Chinese
+hanzi-set-b2 | Characters to 1,900 | vocabulary | B2 | hanzi-set-b1 | cando.b2.reading, cando.b2.vocabulary | Characters 1,201 to 1,900 by frequency, weighted towards news and topic words; the first 1,900 cover about 98.7% of subtitle tokens
+chengyu-common | Common chengyu | vocabulary | B2 | chengyu-everyday | cando.b2.vocabulary, cando.b2.reading | The four-character idioms most often met in news, speeches and comments, each with its story where that helps
+prosody-and-stress-zh | Stress, rhythm and emphasis | pronunciation | B2 | sentence-intonation-and-tones, connected-speech-reductions | cando.b2.phonology | Word stress patterns, contrastive stress for emphasis and the rhythm of fluent speech, while keeping tones intact
+argument-connectors | Argument connectors | phrasing | B2 | not-only-but-also | cando.b2.writing, cando.b2.speaking | 首先, 其次, 另外, 总之, 因此 to structure an argument
+concession-and-opposition | Concession and opposition | phrasing | B2 | concessive-and-unconditional | cando.b2.writing | 虽然…但是, 然而, 却, 反而 to concede and oppose
+facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | checking-understanding | cando.b2.mediation, cando.b2.interaction | Inviting views and moving a discussion on
+hedging-and-nuance | Hedging and nuance | phrasing | B2 | expressing-opinion | cando.b2.interaction | 可能, 好像, 恐怕, 说不定, 一般来说 to soften claims
+online-collaboration | Online collaboration | phrasing | B2 | group-task-language | cando.b2.online | Working together in group chats and shared documents
+polite-disagreement | Polite disagreement | phrasing | B2 | face-and-indirect-refusal | cando.b2.interaction | 我不太同意, 话是这么说, 但是… to disagree while saving face
+reformulating | Reformulating | phrasing | B2 | checking-understanding | cando.b2.mediation | 也就是说, 换句话说 to rephrase
+relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | summarising-a-short-text | cando.b2.mediation | Passing on detailed points and arguments from a complex text
+structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.speaking, cando.b2.writing | Building a for-and-against case in speech and writing
+verb-noun-collocations | Verb-noun collocations | phrasing | B2 | common-verbs | cando.b2.vocabulary | The fixed verb-noun pairs of formal Chinese
+professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing, cando.b2.online | Work emails and messages: 您好, 收到, 辛苦了, 麻烦您, and the closing formulas of formal letters recognised
+spoken-vs-written-register | Spoken against written Chinese | register | B2 | written-function-words | cando.b2.writing, cando.b2.reading | Pairs of spoken and written words for the same thing, and choosing between them
+```
+
+### C1 (23 concepts)
+
+```concepts
+classical-fragments-in-modern-text | Classical fragments in modern texts | grammar | C1 | written-function-words | cando.c1.grammar, cando.c1.reading | Classical function words and set phrases inside modern news, signs and speeches
+complex-multi-clause-sentences | Long multi-clause sentences | grammar | C1 | concessive-and-unconditional, topic-chains-and-ellipsis | cando.c1.grammar, cando.c1.writing | Three-level complex sentences and the advanced pairs 之所以…是因为, 与其…不如, 宁可…也
+academic-lexicon | Academic lexicon | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | Vocabulary of reports, essays and lectures
+proverbs-and-references | Proverbs, sayings and allusions | vocabulary | C1 | chengyu-common | cando.c1.vocabulary, cando.c1.listening | Proverbs, two-part allegorical sayings (歇后语) and the stories and poems they come from
+synonym-precision | Synonym precision | vocabulary | C1 | hanzi-set-b2 | cando.c1.vocabulary | Near-synonyms told apart by register and collocation
+hanzi-set-c1 | Characters to 2,800 | vocabulary | C1 | hanzi-set-b2 | cando.c1.reading, cando.c1.vocabulary | Characters 1,901 to 2,800, from news, literature and specialised topics; about 99.7% of subtitle tokens
+internet-slang-recognition | Internet slang | vocabulary | C1 | online-comments-and-replies | cando.c1.vocabulary, cando.c1.online | Current online slang, abbreviations and memes, attested in the pool and refreshed often; recognition only
+expressive-intonation | Expressive intonation | pronunciation | C1 | prosody-and-stress-zh | cando.c1.phonology | Pitch range, speed and pauses for attitude and emphasis, tones kept
+regional-mandarin-recognition | Regional Mandarin and other Chinese languages | pronunciation | C1 | taiwan-and-southern-accent-recognition | cando.c1.listening | Northeastern, Sichuan and Cantonese-influenced Mandarin in films and shows, and the sound of Cantonese and other Chinese languages when subtitled; recognition only
+debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument | cando.c1.speaking, cando.c1.interaction | Persuading and rebutting in a debate
+explaining-cultural-references | Explaining cultural references | phrasing | C1 | proverbs-and-references | cando.c1.mediation | Explaining festivals, historical allusions and online references to others
+idiomatic-fluency | Idiomatic fluency | phrasing | C1 | chengyu-common | cando.c1.interaction, cando.c1.vocabulary | Natural use of idioms and set phrases in speech
+irony-and-understatement | Irony and understatement | phrasing | C1 | hedging-and-nuance | cando.c1.listening | Irony, understatement and teasing, and reading them
+steering-a-discussion | Steering a discussion | phrasing | C1 | facilitating-a-discussion | cando.c1.mediation | Guiding a group with open questions and summaries
+storytelling-and-anecdote | Storytelling and anecdote | phrasing | C1 | sequencing-a-story | cando.c1.speaking | Telling a lively story with timing and detail
+synthesis-of-sources | Synthesis of sources | phrasing | C1 | relaying-detailed-arguments | cando.c1.writing, cando.c1.mediation | Combining several sources into one account
+wordplay-and-humour | Wordplay and humour | phrasing | C1 | irony-and-understatement | cando.c1.listening | Puns built on homophones, crosstalk (xiangsheng) and stand-up humour
+written-cohesion | Written cohesion | phrasing | C1 | complex-multi-clause-sentences | cando.c1.writing | Linking a long text with connectors, reference and topic chains
+register-switching | Register switching | register | C1 | spoken-vs-written-register | cando.c1.interaction, cando.c1.online | Moving between casual, polite and formal Chinese in one situation
+online-tone-and-register | Online tone and register | register | C1 | internet-slang-recognition | cando.c1.online | Tone in comments, group chats and posts, and what reads as cold or rude
+strong-language-awareness | Strong language awareness | register | C1 | online-tone-and-register | cando.c1.listening | Swearing and insults recognised with their strength; never produced in tasks
+literary-and-journalistic-register | Literary and journalistic register | register | C1 | news-and-formal-constructions | cando.c1.reading | The styles of literature, essays and news
+taiwan-and-traditional-text-reading | Reading Taiwan and Hong Kong texts | register | C1 | traditional-characters-recognition | cando.c1.reading, cando.c1.mediation | Fluent reading of traditional-character texts, the vocabulary that differs across the strait, and zhuyin recognised; framed as varieties of one language community
+```
+
+### C2 (16 concepts)
+
+```concepts
+classical-chinese-recognition | Classical Chinese | grammar | C2 | classical-fragments-in-modern-text | cando.c2.reading, cando.c2.grammar | Short classical texts, famous lines of poetry and the sources of chengyu, read with notes; recognition only
+connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | Connotations of near-synonyms and loaded words
+rare-and-literary-lexicon | Rare and literary lexicon | vocabulary | C2 | hanzi-set-c2 | cando.c2.vocabulary, cando.c2.reading | Literary and rare words
+hanzi-set-c2 | Characters to 3,500 and beyond | vocabulary | C2 | hanzi-set-c1 | cando.c2.reading, cando.c2.vocabulary | Characters to 3,500 and the rarer ones of names, places and literature; about 99.9% of subtitle tokens
+prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Full control of pitch range, stress and rhythm for fine meaning
+regional-accents | Regional accents | pronunciation | C2 | regional-mandarin-recognition | cando.c2.listening | Strong regional accents at natural speed, recognised
+allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.listening, cando.c2.reading | Allusions to poems and history, and homophone wordplay in ads and online
+building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation | Guiding a group towards agreement
+explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | synthesis-of-sources | cando.c2.mediation | Explaining slant, framing and rhetoric in a text
+fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance | cando.c2.speaking | Precise qualification of claims
+genre-conventions | Genre conventions | phrasing | C2 | written-cohesion | cando.c2.writing | Conventions of reports, reviews and formal letters
+managing-online-friction | Managing online friction | phrasing | C2 | online-tone-and-register | cando.c2.online | Handling misunderstandings and heated replies online
+self-repair-and-restructuring | Self-repair and restructuring | phrasing | C2 | reformulating | cando.c2.interaction | Restructuring smoothly around a difficulty
+social-meaning-of-variation | Social meaning of variation | register | C2 | regional-mandarin-recognition | cando.c2.mediation, cando.c2.listening | What accents, varieties and script choices signal socially, discussed respectfully
+institutional-and-diplomatic-register | Institutional and diplomatic register | register | C2 | literary-and-journalistic-register | cando.c2.reading, cando.c2.writing | Official, legal and diplomatic language, its set phrases and its distance from speech
+cross-cultural-mediation | Cross-cultural mediation | register | C2 | explaining-cultural-references | cando.c2.mediation | Mediating between Chinese speakers and others across cultures and expectations
+```

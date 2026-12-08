@@ -10,9 +10,11 @@
 //   1. normalise the query (search_normalize.ts); refuse empty / too long;
 //   2. pool full-text search (the language's stemming) — free;
 //   3. shared cache by the folded query — free, counted as a hit;
-//   4. only when the pool and cache are not enough, and only for a SIGNED-IN
-//      learner (the cap needs an identity; anonymous callers get pool + cache):
-//      per-user daily cap (consume_search_allowance), then an atomic reservation
+//   4. only when the pool and cache are not enough: a SIGNED-IN learner's
+//      per-user daily cap (consume_search_allowance), or — smart search, learners
+//      start signed out — a signed-out install's per-install and per-IP daily caps
+//      (anon_limits.ts; the install id in `x-okiri-install`, CONFIG.smartSearch.anonVideo*;
+//      no install id, or the switch off, gets pool + cache only); then an atomic reservation
 //      of 101 units from the day's user-search reserve (try_reserve_youtube_units),
 //      then search.list (safeSearch strict, relevanceLanguage and regionCode from
 //      the request language's CONFIG.languages entry, FE-21)
@@ -22,7 +24,7 @@
 // Privacy: the normalised query is stored only in the shared cache, with no
 // user id; `search_usage` counts searches per user without their text.
 //
-// Secrets: YOUTUBE_API_KEY.
+// Secrets: YOUTUBE_API_KEY; ANON_LIMIT_SALT (optional, salts the IP hash of signed-out limits).
 
 import { normaliseQuery } from "../_shared/search_normalize.ts";
 import { quotaDay, utcDay } from "../_shared/quota.ts";
@@ -34,6 +36,9 @@ import { admitAndStore, channelSetsFor } from "../_shared/pool_store.ts";
 import { searchVideoIds, videosByIds } from "../_shared/youtube.ts";
 import { resolveLanguage } from "../_shared/languages.ts";
 import type { YouTubeClient } from "../_shared/youtube.ts";
+import { clientIp, consumeWindows, installIdFrom, installSubject, ipSubject } from "../_shared/anon_limits.ts";
+import { anonIpSalt, supabaseAnonLimiter } from "../_shared/anon_limits_runtime.ts";
+import type { Config } from "../_shared/config.ts";
 
 const CANDIDATE_COLUMNS =
   "id, kind, topic, title, channel_id, channel_title, duration_seconds, thumbnail_url, published_at, audio_match, " +
@@ -50,6 +55,7 @@ Deno.serve(async (req) => {
 
   let raw = "";
   let requestedLanguage: unknown = undefined;
+  let bodyInstallId: unknown = undefined;
   if (req.method === "GET") {
     const params = new URL(req.url).searchParams;
     raw = params.get("q") ?? "";
@@ -59,6 +65,7 @@ Deno.serve(async (req) => {
       const body = await req.json();
       raw = typeof body?.q === "string" ? body.q : "";
       requestedLanguage = body?.language;
+      bodyInstallId = body?.installId;
     } catch {
       return json({ error: "body must be JSON { q }" }, 400);
     }
@@ -102,16 +109,20 @@ Deno.serve(async (req) => {
   const key = Deno.env.get("YOUTUBE_API_KEY")?.trim();
   if (!key) return respond([], { status: "no_key" });
   const userId = await callerUserId(req, db);
-  if (!userId) return respond([], { status: "sign_in_required" });
   const now = new Date();
-  const { data: allowed, error: capErr } = await db.rpc("consume_search_allowance", {
-    p_user_id: userId, p_day: utcDay(now), p_cap: cfg.search.perUserDailyCap,
-  });
-  if (capErr) {
-    console.error(`consume_search_allowance failed: ${capErr.message}`);
-    return respond([], { status: "error" });
+  if (!userId) {
+    const anon = await anonAllowance(req, bodyInstallId, db, cfg, now);
+    if (anon !== "ok") return respond([], anon === "daily_cap" ? { status: anon, cap: cfg.smartSearch.anonVideoInstallDailyCap } : { status: anon });
+  } else {
+    const { data: allowed, error: capErr } = await db.rpc("consume_search_allowance", {
+      p_user_id: userId, p_day: utcDay(now), p_cap: cfg.search.perUserDailyCap,
+    });
+    if (capErr) {
+      console.error(`consume_search_allowance failed: ${capErr.message}`);
+      return respond([], { status: "error" });
+    }
+    if (!allowed) return respond([], { status: "daily_cap", cap: cfg.search.perUserDailyCap });
   }
-  if (!allowed) return respond([], { status: "daily_cap", cap: cfg.search.perUserDailyCap });
 
   const units = cfg.quota.searchCost + cfg.quota.listCost;
   const { data: reserved, error: qErr } = await db.rpc("try_reserve_youtube_units", {
@@ -178,6 +189,27 @@ Deno.serve(async (req) => {
   }, { onConflict: "cache_key,language" });
   return respond(await rowsInOrder(db, liveIds), { status: "live" });
 });
+
+/**
+ * A signed-out install's live search allowance (smart search): the install's and the IP's
+ * daily caps, each counted in `anon_usage` under the service `video_search`. No install id,
+ * or CONFIG.smartSearch.anonVideoLive off, keeps the old answer: pool + cache only.
+ */
+async function anonAllowance(req: Request, bodyInstallId: unknown, db: Db, cfg: Config, now: Date): Promise<"ok" | LiveStatus> {
+  const installId = installIdFrom(req, bodyInstallId);
+  if (!installId || cfg.smartSearch.anonVideoLive <= 0) return "sign_in_required";
+  const limiter = supabaseAnonLimiter(db);
+  const day = [{ windowSeconds: 86_400, max: cfg.smartSearch.anonVideoInstallDailyCap }];
+  const byInstall = await consumeWindows(limiter, installSubject(installId), "video_search", day, now);
+  if (!byInstall.ok) return byInstall.reason === "limited" ? "daily_cap" : "error";
+  const ip = clientIp(req);
+  if (ip) {
+    const ipDay = [{ windowSeconds: 86_400, max: cfg.smartSearch.anonVideoIpDailyCap }];
+    const byIp = await consumeWindows(limiter, await ipSubject(ip, anonIpSalt()), "video_search", ipDay, now);
+    if (!byIp.ok) return byIp.reason === "limited" ? "daily_cap" : "error";
+  }
+  return "ok";
+}
 
 /** Pool rows for ids, in the ids' order (candidates included: they are safe, just not enriched yet). */
 async function rowsInOrder(db: Db, ids: string[]): Promise<CandidateRow[]> {

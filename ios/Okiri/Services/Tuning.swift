@@ -2505,3 +2505,89 @@ nonisolated extension Tuning {
     /// the photos the original carries (and its sources) appear. Off: only what the card carries.
     static let articleFetchMediaOnOpen: Bool = true
 }
+
+// MARK: - Smart search (docs/smart-search.md; pass 3 notes "Decided: smart search"; build plan §2.10, FE-16). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // Taste (FE-16): a search is a strong taste signal.
+    /// Added to the long-term affinity of the search's topics (with the parent rule).
+    static let feedSearchTasteDelta: Double = 0.25
+    /// Added to the session affinity of the search's topics (for the feed's session layer; see docs/smart-search.md).
+    static let feedSearchSessionDelta: Double = 0.5
+    /// Days a search's topics stay in the feed request's `searchTopics`.
+    static let feedSearchTopicDays: Double = 7
+    /// Most topic ids a feed request carries in `searchTopics` (server: `CONFIG.feedV2.maxSearchTopics`).
+    static let feedSearchTopicsMax: Int = 20
+    /// Searches kept on the device (newest first); older ones are dropped.
+    static let searchHistoryCap: Int = 100
+    /// Recent searches the empty search screen lists.
+    static let searchHistoryShown: Int = 12
+    /// Results whose topics count when none was opened (the top shown ones).
+    static let searchTasteTopShown: Int = 3
+    /// Topic nodes one search may raise at most.
+    static let searchTasteMaxNodes: Int = 4
+
+    // Query.
+    /// Shortest and longest query, in characters (server: `CONFIG.search.minQueryChars` / `maxQueryChars`).
+    static let smartSearchMinQueryChars: Int = 2
+    static let smartSearchMaxQueryChars: Int = 100
+    /// Most words a query may have to read as a target-language word or phrase to look up.
+    static let smartSearchMeaningMaxWords: Int = 4
+    /// Shortest query word that can match a concept name.
+    static let smartSearchConceptMinTokenChars: Int = 3
+    /// Share of a concept name's words a query must cover to read as that concept.
+    static let smartSearchConceptMinCoverage: Double = 0.5
+    /// Share of the query's meaningful words that must be in the concept name (so a long topic query is not a concept).
+    static let smartSearchConceptMinPrecision: Double = 0.5
+
+    // Ranking (pure: `SmartSearchRanking`).
+    /// Weight of how well the title matches the query.
+    static let smartSearchTextWeight: Double = 1.0
+    /// Part of the text match a title earns by holding the whole query as a phrase (the rest is word coverage).
+    static let smartSearchPhraseBonus: Double = 0.2
+    /// Weight of a result's place in its own source's list: `rankWeight / (1 + rank)`.
+    static let smartSearchRankWeight: Double = 0.4
+    /// Kind weights for a topic search (`SmartSearchKind` raw values); other intents boost their own kind.
+    static let smartSearchTopicKindWeights: [String: Double] = [
+        "video": 0.30, "web": 0.25, "news": 0.22, "post": 0.20, "book": 0.15, "lesson": 0.05, "library": 0.10,
+    ]
+    /// Extra weight for the kind an intent is about (a concept → lessons, something saved → Library).
+    static let smartSearchIntentKindBoost: Double = 0.6
+    /// Rows one network source contributes at most.
+    static let smartSearchMaxPerSource: Int = 12
+    /// Library and lesson rows (on the device) at most.
+    static let smartSearchMaxOnDevice: Int = 6
+    /// Text match (0…1) a Library word, clip or lesson needs to be listed.
+    static let smartSearchLocalMinMatch: Double = 0.6
+
+    // Timing and look.
+    /// The shimmer shows at least this long, so instant results do not flash.
+    static let smartSearchShimmerMinSeconds: Double = 0.35
+    /// How often a shimmer with nothing yet to show checks again.
+    static let smartSearchRevealPollSeconds: Double = 0.2
+    /// Delay between rows animating in.
+    static let smartSearchStaggerSeconds: Double = 0.05
+    /// Rows that stagger; later rows appear with the last of them.
+    static let smartSearchStaggerMaxRows: Int = 10
+    /// The search icon's width animation, seconds (none under Reduce Motion).
+    static let smartSearchExpandSeconds: Double = 0.32
+    /// Timeouts per source, seconds.
+    static let smartSearchVideoTimeoutSeconds: Double = 8
+    static let smartSearchWebTimeoutSeconds: Double = 25
+    static let smartSearchNewsTimeoutSeconds: Double = 6
+    static let smartSearchPageTimeoutSeconds: Double = 12
+    /// News and posts asked of the originals list.
+    static let smartSearchNewsLimit: Int = 10
+    /// Topic nodes a query's words may name for the news search (matched on the tree's English labels).
+    static let smartSearchNewsMaxTopics: Int = 3
+
+    // Web page reader (`WebPageExtractor`).
+    /// Fewest characters of paragraph text that make a page readable in the reader; less opens the in-app browser.
+    static let smartSearchReaderMinChars: Int = 400
+    /// Shortest paragraph kept, characters (menus and captions are shorter).
+    static let smartSearchReaderMinParagraphChars: Int = 60
+    /// Most characters the reader takes from one page.
+    static let smartSearchReaderMaxChars: Int = 12_000
+    /// Largest page downloaded for extraction, bytes.
+    static let smartSearchReaderMaxBytes: Int = 2_000_000
+}

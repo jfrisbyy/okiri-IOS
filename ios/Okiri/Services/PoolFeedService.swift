@@ -310,6 +310,8 @@ nonisolated struct PoolFeedInputs: Sendable {
     var newsPrefs: NewsPreferences? = nil
     /// FE-17: the profile layer P(t) (goals, declared interests, Kiri facts), node → 0…1, strongest first.
     var profileTopics: [FeedTopicWeight] = []
+    /// FE-16: topic nodes recent searches raised (`SearchHistory`, ids only, never the text).
+    var searchTopics: [Int] = []
 }
 
 /// What taste contributes to a request when taste v2 provides it (FE-9).
@@ -365,7 +367,7 @@ nonisolated enum PoolFeedRequests {
             domainSamples: domainSamples,
             // Creators turned down by name are filtered on the device (`FeedTaste.allows`).
             blocked: FeedV2Blocked(topics: blockedTopics, creators: blockedCreators),
-            searchTopics: [],
+            searchTopics: Array(inputs.searchTopics.filter { $0 > 0 }.prefix(max(0, Tuning.feedSearchTopicsMax))),   // FE-16
             profileTopics: Array(inputs.profileTopics.filter { $0.id > 0 && $0.w.isFinite }
                 .map { FeedTopicWeight(id: $0.id, w: min(1, max(0, $0.w))) }.prefix(FeedContract.maxRequestTopics)),   // FE-17
             learningLemmaIds: Array(inputs.learningLemmaIds.filter { $0 > 0 }.prefix(FeedContract.maxLearningLemmas)),
@@ -531,7 +533,8 @@ extension AppStore {
             entitlement: feedEntitlement,
             countryCode: Locale.current.region?.identifier,
             seed: PoolFeedRequests.seed(from: requestId),
-            newsPrefs: newsPreferences.preferences(language: language.code)   // FE-14
+            newsPrefs: newsPreferences.preferences(language: language.code),   // FE-14
+            searchTopics: SearchHistoryStore().activeTopicIds(now: now)
         )
     }
 }

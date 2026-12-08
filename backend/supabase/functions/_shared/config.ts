@@ -318,6 +318,46 @@ export const CONFIG = {
     poolSufficientCount: 12,
   },
 
+  // MARK: Smart search — the search screen's web answers and signed-out limits (docs/smart-search.md).
+  // One block for the whole smart-search package; its overrides are the SMART_SEARCH_* / WEB_SEARCH_*
+  // entries of CONFIG_OVERRIDES.
+  smartSearch: {
+    /** Perplexity search model, through OpenRouter (the app's existing server key). */
+    webModel: "perplexity/sonar",
+    /** OpenRouter `web_search_options.search_context_size`: "low" is the cheapest tier. */
+    webContextSize: "low",
+    /** Ask Perplexity for result images (thumbnails for the rows). */
+    webReturnImages: true,
+    /** Cited results returned at most. */
+    webMaxResults: 8,
+    /** Longest title kept, characters. */
+    webMaxTitleChars: 160,
+    /** Longest AI answer kept, characters (it is a short answer, not an article). */
+    webAnswerMaxChars: 600,
+    /** Sentences the AI answer is asked to stay within. */
+    webAnswerMaxSentences: 3,
+    /** Hours a web answer stays in the shared cache (holds the normalised query, no user or install id). */
+    webCacheTtlHours: 72,
+    /** Live web searches the whole service may make per UTC day (global counter `web_search`). Override: WEB_SEARCH_GLOBAL_DAILY_CAP. */
+    webGlobalDailyCap: 500,
+    /** Live web searches one install may make per minute (cache hits are free and not counted). */
+    webInstallPerMinute: 5,
+    /** Live web searches one install may make per UTC day. Override: WEB_SEARCH_INSTALL_DAILY_CAP. */
+    webInstallDailyCap: 25,
+    /** Live web searches one IP may make per minute (an IP may hold several installs: a household, a school). */
+    webIpPerMinute: 15,
+    /** Live web searches one IP may make per UTC day. Override: WEB_SEARCH_IP_DAILY_CAP. */
+    webIpDailyCap: 80,
+    /** Largest request body, bytes. */
+    maxBodyBytes: 2_048,
+    /** Live YouTube searches (the `search` function) one signed-out install may trigger per UTC day. Override: SMART_SEARCH_ANON_VIDEO_DAILY_CAP. */
+    anonVideoInstallDailyCap: 3,
+    /** Live YouTube searches one IP may trigger per UTC day for signed-out installs. */
+    anonVideoIpDailyCap: 10,
+    /** Signed-out installs may reach live YouTube at all (pool and cache always answer). Set 0 to turn off. Override: SMART_SEARCH_ANON_VIDEO_LIVE. */
+    anonVideoLive: 1,
+  },
+
   // MARK: Events — measurement ingestion.
   events: {
     /** Most events in one batch. */
@@ -1475,6 +1515,11 @@ export const CONFIG_OVERRIDES = {
   REWRITE_GLOBAL_DAILY_CAP: "costCaps.rewriteGlobalDaily",
   DISCOVER_DAILY_PIECE_CAP: "costCaps.discoverDailyPieces",
   LLM_DAILY_BUDGET_MICRO_USD: "costCaps.llmDailyBudgetMicroUsd",
+  WEB_SEARCH_GLOBAL_DAILY_CAP: "smartSearch.webGlobalDailyCap",
+  WEB_SEARCH_INSTALL_DAILY_CAP: "smartSearch.webInstallDailyCap",
+  WEB_SEARCH_IP_DAILY_CAP: "smartSearch.webIpDailyCap",
+  SMART_SEARCH_ANON_VIDEO_DAILY_CAP: "smartSearch.anonVideoInstallDailyCap",
+  SMART_SEARCH_ANON_VIDEO_LIVE: "smartSearch.anonVideoLive",
 } as const;
 
 /** A copy of CONFIG with the numeric overrides applied. Non-numeric or negative values are ignored. */

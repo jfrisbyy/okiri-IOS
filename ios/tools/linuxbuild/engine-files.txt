@@ -160,3 +160,11 @@ Services/FeedProfiling.swift        # FE-17/FE-23 inside FeedModel: priors on re
 Services/SpeakTranscriptClient.swift # wave 4 speaking device client: the speak-route table client, the transcript plan per tier, backoff, the result
 Services/VideoSpeedScrub.swift      # wave 4 speed scrub sideways on every video: gesture → rate, the 1× snap, remembered speeds, caption replay
 Models/ArticleLayout.swift          # magazine reader page plan (photos by afterParagraph, pull quote, section breaks, credits, reading time)
+Models/SmartSearchModels.swift       # smart search: row kinds, targets, top answer, the three sources' wire shapes
+Services/SmartSearchIntent.swift     # smart search: intent classifier (translation, meaning, concept, library, topic)
+Services/SmartSearchRanking.swift    # smart search: one merged list, Best match, filter, on-device Library and lesson rows
+Services/SearchHistory.swift         # FE-16 on-device search history and search topics (clearable)
+Services/SearchTaste.swift           # FE-16 search as a taste signal (topics from opened or shown rows)
+Services/WebPageExtractor.swift      # smart search: a web page's text for the reader, or blocked → in-app browser
+Services/SmartSearchService.swift    # smart search: signed-out requests to search, web-search, originals; page loader
+Services/SmartSearchModel.swift      # smart search: the screen's state, order of work and taste signal

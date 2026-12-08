@@ -177,6 +177,8 @@ private struct FeedScreen: View {
     /// The Today card as last re-read from the store (the feed builds it once per
     /// load; a finished lesson or review changes what it should say).
     @State private var liveToday: FeedToday?
+    /// Smart search is open over the feed (SmartSearchLauncher.swift).
+    @State private var searchOpen = false
 
     private let home: FeedHomeActions?
 
@@ -197,7 +199,7 @@ private struct FeedScreen: View {
 
     private var isOverlayPresented: Bool {
         detailsItem != nil || showSettings || wordSelection != nil || watchRequest != nil
-            || articleToRead != nil || speakPrompt != nil || shadowingRequest != nil
+            || articleToRead != nil || speakPrompt != nil || shadowingRequest != nil || searchOpen
     }
 
     /// The card on screen may play: the feed is visible, the app is active and
@@ -344,11 +346,7 @@ private struct FeedScreen: View {
     private var topChrome: some View {
         VStack(spacing: Space.sm) {
             ZStack {
-                Text("For you")
-                    .scaledFont(18, weight: .bold)
-                    .foregroundStyle(.white)
-                    .shadow(color: .black.opacity(0.5), radius: 6)
-                    .accessibilityAddTraits(.isHeader)
+                SmartSearchTopButton(isOpen: $searchOpen)
                 if let home {
                     homeButtons(home)
                 } else {

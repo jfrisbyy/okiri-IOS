@@ -1,0 +1,796 @@
+//
+//  SmartSearchView.swift
+//  Okiri
+//
+//  The smart search screen (docs/redesign-pass3-notes.md, "Decided: smart search";
+//  docs/smart-search.md). It opens from the glass icon in For you's top bar: the
+//  field starts at the icon's size in the icon's place and widens into the search
+//  field while the page fades in over the feed (no width animation under Reduce
+//  Motion: the field is simply there and the page cross-fades).
+//
+//  One combined results page, not tabs:
+//    1. the top answer (translation, meaning, concept, Library matches, or a short
+//       AI answer with its sources);
+//    2. one large "Best match";
+//    3. one list of identically styled rows (thumbnail, coloured type label, title,
+//       detail) mixing videos, web pages, news, posts, lessons and the Library, with
+//       a small "All results ▾" filter.
+//  A shimmer first, then the rows animate in with a slight stagger; web rows stream
+//  in after the instant sources. With nothing typed, the recent searches (on this
+//  device only, clearable).
+//
+//  `SmartSearchModel` decides everything; this file draws and reports taps.
+//
+
+import Foundation
+import Observation
+import SwiftUI
+
+/// Drawing values for the screen (design tokens, not engine constants).
+private enum SearchLayout {
+    static let rowThumbWidth: CGFloat = 92
+    static let rowThumbHeight: CGFloat = 60
+    static let compactThumbWidth: CGFloat = 64
+    static let compactThumbHeight: CGFloat = 44
+    static let thumbRadius: CGFloat = 12
+    static let heroHeight: CGFloat = 190
+    static let heroRadius: CGFloat = 24
+    static let rowSpacing: CGFloat = 14
+    static let appearOffset: CGFloat = 10
+    static let appearSeconds: Double = 0.28
+    static let shimmerSeconds: Double = 1.2
+    static let maxThumbScale: CGFloat = 1.4
+}
+
+/// The type label's colour per kind (text on the dark ground, readable at small sizes).
+enum SmartSearchKindStyle {
+    static func color(_ kind: SmartSearchKind) -> Color {
+        switch kind {
+        case .video: return Theme.primaryText
+        case .web: return Color(hex: "5EEAD4")
+        case .news: return Theme.warningText
+        case .post: return Color(hex: "C4B5FD")
+        case .book: return Theme.accent
+        case .lesson: return Theme.successText
+        case .library: return Color(hex: "A5B4FC")
+        }
+    }
+}
+
+// MARK: - Screen
+
+/// The whole screen. `onClosed` runs once the closing animation has finished.
+struct SmartSearchView: View {
+    let onClosed: () -> Void
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        SmartSearchScreen(store: store, onClosed: onClosed)
+    }
+}
+
+private struct SmartSearchScreen: View {
+    let onClosed: () -> Void
+
+    @Environment(AppStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var model: SmartSearchModel
+    /// The field is wide (it starts at the icon's width).
+    @State private var expanded = false
+    /// The page has faded in.
+    @State private var shown = false
+    @FocusState private var fieldFocused: Bool
+
+    @State private var watch: SmartSearchWatchRequest? = nil
+    @State private var webPage: SmartSearchWebRequest? = nil
+    @State private var original: SmartSearchOriginalRequest? = nil
+    @State private var originalTitle = ""
+    @State private var conceptSheet: SmartSearchConceptRequest? = nil
+    @State private var wordSheet: SmartSearchSaveRequest? = nil
+
+    init(store: AppStore, onClosed: @escaping () -> Void) {
+        _model = State(initialValue: SmartSearchModel(store: store))
+        self.onClosed = onClosed
+    }
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            backdrop
+            VStack(spacing: Space.md) {
+                SmartSearchTopRow(model: model, expanded: expanded, fieldFocused: $fieldFocused,
+                                  onCancel: close)
+                content
+                    .opacity(shown ? 1 : 0)
+            }
+            .padding(.top, Space.xs)
+        }
+        .onAppear(perform: appear)
+        .modifier(SmartSearchPresentations(store: store, watch: $watch, webPage: $webPage, original: $original,
+                                           originalTitle: originalTitle, conceptSheet: $conceptSheet,
+                                           wordSheet: $wordSheet))
+    }
+
+    private var backdrop: some View {
+        AuraBackground()
+            .opacity(shown ? 1 : 0)
+            .onTapGesture { fieldFocused = false }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch model.phase {
+        case .history:
+            SmartSearchHistoryList(model: model, onPick: { query in
+                fieldFocused = false
+                model.submit(query)
+            })
+        case .loading:
+            ScrollView { SmartSearchShimmer().padding(.horizontal, Space.lg) }
+                .scrollIndicators(.hidden)
+        case .results:
+            SmartSearchResultsList(model: model, onOpen: openRow(_:), onOpenSource: openSource(_:))
+        }
+    }
+
+    // MARK: Open and close
+
+    private func appear() {
+        // Reduce Motion: no width animation; the field is simply there and the page cross-fades.
+        if reduceMotion {
+            expanded = true
+        } else {
+            withAnimation(.snappy(duration: Tuning.smartSearchExpandSeconds)) { expanded = true }
+        }
+        withAnimation(.easeOut(duration: Tuning.smartSearchExpandSeconds)) { shown = true }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(Tuning.smartSearchExpandSeconds * 1_000_000_000))
+            fieldFocused = true
+        }
+    }
+
+    private func close() {
+        fieldFocused = false
+        model.close()
+        if !reduceMotion {
+            withAnimation(.snappy(duration: Tuning.smartSearchExpandSeconds)) { expanded = false }
+        }
+        withAnimation(.easeIn(duration: Tuning.smartSearchExpandSeconds)) { shown = false }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(Tuning.smartSearchExpandSeconds * 1_000_000_000))
+            onClosed()
+        }
+    }
+
+    // MARK: Rows
+
+    private func openRow(_ row: SmartSearchResult) {
+        Haptics.tap()
+        fieldFocused = false
+        model.didOpen(row)
+        switch row.target {
+        case .video(let v):
+            watch = SmartSearchWatchRequest(video: YTVideo(videoId: v.videoId, title: v.title, channel: v.channel,
+                                                           thumbnailUrl: v.thumbnailUrl, durationSeconds: v.durationSeconds,
+                                                           views: 0),
+                                            startAt: v.clipStart)
+        case .web(let url, let site):
+            webPage = SmartSearchWebRequest(url: url, site: site, title: row.title)
+        case .original(let id, let url, let outlet):
+            originalTitle = row.title
+            original = SmartSearchOriginalRequest(originalId: id, url: url, outlet: outlet)
+        case .lesson(let conceptId):
+            conceptSheet = SmartSearchConceptRequest(conceptId: conceptId)
+        case .libraryWord(let word):
+            wordSheet = SmartSearchSaveRequest(word: word)
+        case .savedClip(let id):
+            openSavedClip(id: id, title: row.title)
+        }
+    }
+
+    /// A saved clip opens as the Profile grid opens it (`SavedClipDestination`).
+    private func openSavedClip(id: String, title: String) {
+        guard let clip = store.savedFeedItems.first(where: { $0.id == id }) else { return }
+        switch SavedClipDestination.of(clip) {
+        case .video(let video, let startAt):
+            watch = SmartSearchWatchRequest(video: video, startAt: startAt)
+        case .link(let url):
+            webPage = SmartSearchWebRequest(url: url.absoluteString, site: SmartSearchText.site(of: url.absoluteString) ?? "",
+                                            title: title)
+        case .unavailable:
+            break
+        }
+    }
+
+    private func openSource(_ source: SmartSearchSource) {
+        Haptics.tap()
+        webPage = SmartSearchWebRequest(url: source.url, site: source.site, title: source.title)
+    }
+}
+
+struct SmartSearchConceptRequest: Identifiable {
+    let id = UUID()
+    let conceptId: String
+}
+
+/// Every cover and sheet the screen opens.
+private struct SmartSearchPresentations: ViewModifier {
+    let store: AppStore
+    @Binding var watch: SmartSearchWatchRequest?
+    @Binding var webPage: SmartSearchWebRequest?
+    @Binding var original: SmartSearchOriginalRequest?
+    let originalTitle: String
+    @Binding var conceptSheet: SmartSearchConceptRequest?
+    @Binding var wordSheet: SmartSearchSaveRequest?
+
+    func body(content: Content) -> some View {
+        content
+            .fullScreenCover(item: $watch) { request in
+                WatchPlayerView(video: request.video, startAt: request.startAt)
+                    .environment(store)
+            }
+            .fullScreenCover(item: $webPage) { request in
+                SmartSearchWebPageView(request: request)
+                    .environment(store)
+            }
+            .fullScreenCover(item: $original) { request in
+                SmartSearchOriginalView(request: request, title: originalTitle)
+                    .environment(store)
+            }
+            .sheet(item: $conceptSheet) { request in
+                ScrollView {
+                    SmartSearchConceptCard(conceptId: request.conceptId)
+                        .padding(Space.lg)
+                }
+                .background(AuraBackground())
+                .environment(store)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $wordSheet) { request in
+                WordCaptureSheet(word: request.word, context: "", origin: .nativeFrench,
+                                 accent: Theme.primary, onSaved: { _ in })
+                    .environment(store)
+                    .presentationDetents([.medium, .large])
+            }
+    }
+}
+
+// MARK: - Top row: the field that grows out of the icon
+
+private struct SmartSearchTopRow: View {
+    @Bindable var model: SmartSearchModel
+    let expanded: Bool
+    var fieldFocused: FocusState<Bool>.Binding
+    let onCancel: () -> Void
+
+    var body: some View {
+        HStack(spacing: Space.sm) {
+            field
+            if expanded {
+                Button("Cancel", action: onCancel)
+                    .scaledFont(16, weight: .semibold)
+                    .foregroundStyle(Theme.text)
+                    .frame(minHeight: Theme.minimumHitTarget)
+                    .transition(.opacity)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, Space.lg)
+    }
+
+    private var field: some View {
+        HStack(spacing: Space.sm) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: SmartSearchChrome.iconSize * 0.42, weight: .semibold))
+                .foregroundStyle(.white)
+                .accessibilityHidden(true)
+            if expanded {
+                SmartSearchTextField(model: model, fieldFocused: fieldFocused)
+                    .transition(.opacity)
+            }
+        }
+        .padding(.horizontal, expanded ? Space.lg : 0)
+        .frame(width: expanded ? nil : SmartSearchChrome.iconSize, height: SmartSearchChrome.fieldHeight)
+        .frame(maxWidth: expanded ? .infinity : SmartSearchChrome.iconSize)
+        .glassSurface(in: Capsule(), interactive: true)
+    }
+}
+
+private struct SmartSearchTextField: View {
+    @Bindable var model: SmartSearchModel
+    var fieldFocused: FocusState<Bool>.Binding
+
+    var body: some View {
+        HStack(spacing: Space.xs) {
+            TextField("Words, phrases, grammar or topics", text: $model.text)
+                .scaledFont(17)
+                .foregroundStyle(Theme.text)
+                .tint(Theme.primary)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+                .focused(fieldFocused)
+                .onSubmit { model.submit() }
+                .accessibilityLabel("Search")
+            if !model.text.isEmpty {
+                Button {
+                    model.text = ""
+                    model.showHistory()
+                    fieldFocused.wrappedValue = true
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(Theme.textMuted)
+                        .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear search")
+            }
+        }
+    }
+}
+
+// MARK: - Recent searches
+
+private struct SmartSearchHistoryList: View {
+    let model: SmartSearchModel
+    let onPick: (String) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.md) {
+                if model.recent.isEmpty {
+                    SmartSearchEmptyHint()
+                } else {
+                    header
+                    ForEach(model.recent) { entry in
+                        SmartSearchHistoryRow(entry: entry, onPick: { onPick(entry.query) },
+                                              onRemove: { model.removeHistory(entry) })
+                    }
+                }
+                Label("Your searches stay on this phone.", systemImage: "lock.fill")
+                    .scaledFont(12)
+                    .foregroundStyle(Theme.textMuted)
+                    .padding(.top, Space.sm)
+            }
+            .padding(.horizontal, Space.lg)
+            .padding(.bottom, Space.xxl)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private var header: some View {
+        HStack {
+            Text("Recent")
+                .scaledFont(17, weight: .bold)
+                .foregroundStyle(Theme.text)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            Button("Clear") {
+                Haptics.tap()
+                model.clearHistory()
+            }
+            .scaledFont(15, weight: .semibold)
+            .foregroundStyle(Theme.primaryText)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .accessibilityLabel("Clear search history")
+        }
+    }
+}
+
+private struct SmartSearchHistoryRow: View {
+    let entry: SearchHistoryEntry
+    let onPick: () -> Void
+    let onRemove: () -> Void
+
+    var body: some View {
+        HStack(spacing: Space.md) {
+            Button(action: onPick) {
+                HStack(spacing: Space.md) {
+                    Image(systemName: "clock.arrow.circlepath")
+                        .foregroundStyle(Theme.textMuted)
+                        .accessibilityHidden(true)
+                    Text(entry.query)
+                        .scaledFont(16)
+                        .foregroundStyle(Theme.text)
+                        .lineLimit(2)
+                    Spacer(minLength: 0)
+                }
+                .frame(minHeight: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Searches again")
+            Button(action: onRemove) {
+                Image(systemName: "xmark")
+                    .scaledFont(13, weight: .semibold)
+                    .foregroundStyle(Theme.textMuted)
+                    .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Remove \(entry.query) from history")
+        }
+    }
+}
+
+private struct SmartSearchEmptyHint: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("Search anything")
+                .scaledFont(20, weight: .bold)
+                .foregroundStyle(Theme.text)
+            Text("A word, \"how do you say…\", a grammar point, or a topic you like. Videos, web pages, news and your Library, together.")
+                .scaledFont(15)
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.top, Space.lg)
+    }
+}
+
+// MARK: - Results
+
+private struct SmartSearchResultsList: View {
+    let model: SmartSearchModel
+    let onOpen: (SmartSearchResult) -> Void
+    let onOpenSource: (SmartSearchSource) -> Void
+
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
+                if let answer = model.topAnswer {
+                    SmartSearchTopAnswerView(answer: answer, page: model.page, onOpen: onOpen, onOpenSource: onOpenSource)
+                        .modifier(SmartSearchAppear(index: 0))
+                }
+                if let best = model.page?.bestMatch {
+                    SmartSearchBestMatch(row: best) { onOpen(best) }
+                        .modifier(SmartSearchAppear(index: 1))
+                }
+                SmartSearchListHeader(model: model)
+                rows
+                SmartSearchWebFooter(state: model.webState)
+                if isEmpty { SmartSearchNoResults() }
+            }
+            .padding(.horizontal, Space.lg)
+            .padding(.bottom, Space.xxl)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private var rows: some View {
+        let list = model.page?.rows ?? []
+        return ForEach(Array(list.enumerated()), id: \.element.id) { index, row in
+            SmartSearchRowView(row: row, compact: false) { onOpen(row) }
+                .modifier(SmartSearchAppear(index: index + 2))
+        }
+    }
+
+    private var isEmpty: Bool {
+        model.topAnswer == nil && (model.page?.ranked.isEmpty ?? true) && model.webState != .loading
+    }
+}
+
+private struct SmartSearchTopAnswerView: View {
+    let answer: SmartSearchTopAnswer
+    let page: SmartSearchPage?
+    let onOpen: (SmartSearchResult) -> Void
+    let onOpenSource: (SmartSearchSource) -> Void
+
+    var body: some View {
+        switch answer {
+        case .translation(let english):
+            SmartSearchTranslationCard(english: english)
+        case .meaning(let term):
+            SmartSearchMeaningCard(term: term, clips: clips(using: term), onOpen: onOpen)
+        case .concept(let id):
+            SmartSearchConceptCard(conceptId: id)
+        case .library(let rows):
+            SmartSearchLibraryCard(rows: rows, onOpen: onOpen)
+        case .ai(let ai):
+            SmartSearchAIAnswerCard(answer: ai, onOpenSource: onOpenSource)
+        }
+    }
+
+    /// Video rows whose titles use the term.
+    private func clips(using term: String) -> [SmartSearchResult] {
+        let folded = SmartSearchText.fold(term)
+        return (page?.ranked ?? []).filter { $0.kind == .video && SmartSearchText.fold($0.title).contains(folded) }
+    }
+}
+
+/// "Results" and the small "All results ▾" filter.
+private struct SmartSearchListHeader: View {
+    let model: SmartSearchModel
+
+    var body: some View {
+        HStack {
+            Text("Results")
+                .scaledFont(17, weight: .bold)
+                .foregroundStyle(Theme.text)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            SmartSearchFilterMenu(model: model)
+        }
+        .padding(.top, Space.xs)
+    }
+}
+
+private struct SmartSearchFilterMenu: View {
+    let model: SmartSearchModel
+
+    private var current: SmartSearchKind? { model.page?.filter }
+
+    var body: some View {
+        Menu {
+            Button("All results") { model.setFilter(nil) }
+            ForEach(model.page?.filterKinds ?? []) { kind in
+                Button(kind.filterLabel) { model.setFilter(kind) }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(current?.filterLabel ?? "All results")
+                Image(systemName: "chevron.down")
+                    .scaledFont(11, weight: .bold)
+                    .accessibilityHidden(true)
+            }
+            .scaledFont(14, weight: .semibold)
+            .foregroundStyle(Theme.textSecondary)
+            .padding(.horizontal, Space.md)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel("Filter results")
+        .accessibilityValue(current?.filterLabel ?? "All results")
+    }
+}
+
+/// While the web source works: two quiet skeleton rows; if it can't answer, one line why.
+private struct SmartSearchWebFooter: View {
+    let state: SmartSearchModel.WebState
+
+    var body: some View {
+        switch state {
+        case .loading:
+            VStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
+                SmartSearchSkeletonRow()
+                SmartSearchSkeletonRow()
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Searching the web")
+        case .unavailable(let reason):
+            Text(reason.note)
+                .scaledFont(13)
+                .foregroundStyle(Theme.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        case .idle, .done:
+            EmptyView()
+        }
+    }
+}
+
+private struct SmartSearchNoResults: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("Nothing found")
+                .scaledFont(18, weight: .bold)
+                .foregroundStyle(Theme.text)
+            Text("Try fewer words, another spelling, or a topic in English.")
+                .scaledFont(15)
+                .foregroundStyle(Theme.textSecondary)
+        }
+        .padding(.top, Space.lg)
+    }
+}
+
+// MARK: - Best match
+
+private struct SmartSearchBestMatch: View {
+    let row: SmartSearchResult
+    let action: () -> Void
+    @ScaledMetric private var scale: CGFloat = 1
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: Space.sm) {
+                Text("Best match")
+                    .scaledFont(12, weight: .heavy)
+                    .textCase(.uppercase)
+                    .foregroundStyle(Theme.textMuted)
+                SmartSearchThumbnail(url: row.thumbnailUrl, kind: row.kind, radius: SearchLayout.heroRadius)
+                    .frame(height: SearchLayout.heroHeight * min(scale, SearchLayout.maxThumbScale))
+                    .frame(maxWidth: .infinity)
+                SmartSearchKindLabel(kind: row.kind)
+                Text(row.title)
+                    .scaledFont(20, weight: .bold)
+                    .foregroundStyle(Theme.text)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(3)
+                if !row.detail.isEmpty {
+                    Text(row.detail)
+                        .scaledFont(14)
+                        .foregroundStyle(Theme.textSecondary)
+                        .lineLimit(2)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Best match. \(row.kind.label). \(row.title). \(row.detail)")
+        .accessibilityHint(SmartSearchRowView.hint(for: row.kind))
+    }
+}
+
+// MARK: - Rows
+
+/// One row: thumbnail, coloured type label, title, detail. Every kind looks the same.
+struct SmartSearchRowView: View {
+    let row: SmartSearchResult
+    let compact: Bool
+    let action: () -> Void
+    @ScaledMetric private var scale: CGFloat = 1
+
+    private var thumbScale: CGFloat { min(max(scale, 1), SearchLayout.maxThumbScale) }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(alignment: .top, spacing: Space.md) {
+                SmartSearchThumbnail(url: row.thumbnailUrl, kind: row.kind, radius: SearchLayout.thumbRadius)
+                    .frame(width: (compact ? SearchLayout.compactThumbWidth : SearchLayout.rowThumbWidth) * thumbScale,
+                           height: (compact ? SearchLayout.compactThumbHeight : SearchLayout.rowThumbHeight) * thumbScale)
+                text
+                Spacer(minLength: 0)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(row.kind.label). \(row.title). \(row.detail)")
+        .accessibilityHint(Self.hint(for: row.kind))
+    }
+
+    private var text: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            SmartSearchKindLabel(kind: row.kind)
+            Text(row.title)
+                .scaledFont(compact ? 15 : 16, weight: .semibold)
+                .foregroundStyle(Theme.text)
+                .multilineTextAlignment(.leading)
+                .lineLimit(compact ? 2 : 3)
+            if !row.detail.isEmpty {
+                Text(row.detail)
+                    .scaledFont(13)
+                    .foregroundStyle(Theme.textSecondary)
+                    .lineLimit(2)
+            }
+        }
+    }
+
+    static func hint(for kind: SmartSearchKind) -> String {
+        switch kind {
+        case .video: return "Plays the video"
+        case .web: return "Opens the page in the reader"
+        case .news, .post: return "Opens the story at your level"
+        case .book: return "Opens the book in the reader"
+        case .lesson: return "Shows the lesson"
+        case .library: return "Opens it from your Library"
+        }
+    }
+}
+
+struct SmartSearchKindLabel: View {
+    let kind: SmartSearchKind
+
+    var body: some View {
+        Text(kind.label)
+            .scaledFont(11, weight: .heavy)
+            .textCase(.uppercase)
+            .foregroundStyle(SmartSearchKindStyle.color(kind))
+    }
+}
+
+/// The row's picture, or the kind's glyph on a quiet tile.
+struct SmartSearchThumbnail: View {
+    let url: String?
+    let kind: SmartSearchKind
+    let radius: CGFloat
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: radius, style: .continuous)
+                .fill(Theme.backgroundTertiary)
+            Image(systemName: kind.systemImage)
+                .scaledFont(20, weight: .semibold)
+                .foregroundStyle(SmartSearchKindStyle.color(kind).opacity(0.8))
+            if let url, let parsed = URL(string: url) {
+                AsyncImage(url: parsed) { image in
+                    image.resizable().scaledToFill()
+                } placeholder: {
+                    Color.clear
+                }
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Shimmer and stagger
+
+/// The loading page: a card and rows in skeleton, with a soft moving sheen (still under Reduce Motion).
+private struct SmartSearchShimmer: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: SearchLayout.rowSpacing) {
+            RoundedRectangle(cornerRadius: SmartSearchCardLayout.radius, style: .continuous)
+                .fill(Theme.backgroundTertiary)
+                .frame(height: 120)
+            RoundedRectangle(cornerRadius: SearchLayout.heroRadius, style: .continuous)
+                .fill(Theme.backgroundTertiary)
+                .frame(height: SearchLayout.heroHeight)
+            ForEach(0..<4, id: \.self) { _ in SmartSearchSkeletonRow() }
+        }
+        .modifier(SmartSearchSheen())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Searching")
+    }
+}
+
+private struct SmartSearchSkeletonRow: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: Space.md) {
+            RoundedRectangle(cornerRadius: SearchLayout.thumbRadius, style: .continuous)
+                .fill(Theme.backgroundTertiary)
+                .frame(width: SearchLayout.rowThumbWidth, height: SearchLayout.rowThumbHeight)
+            VStack(alignment: .leading, spacing: Space.sm) {
+                Capsule().fill(Theme.backgroundTertiary).frame(width: 48, height: 10)
+                Capsule().fill(Theme.backgroundTertiary).frame(height: 14)
+                Capsule().fill(Theme.backgroundTertiary).frame(width: 140, height: 10)
+            }
+        }
+        .modifier(SmartSearchSheen())
+    }
+}
+
+private struct SmartSearchSheen: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var travel: CGFloat = -1
+
+    func body(content: Content) -> some View {
+        content
+            .overlay { sheen.mask(content) }
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.linear(duration: SearchLayout.shimmerSeconds).repeatForever(autoreverses: false)) {
+                    travel = 1
+                }
+            }
+    }
+
+    private var sheen: some View {
+        GeometryReader { geo in
+            LinearGradient(colors: [.clear, Color.white.opacity(0.08), .clear], startPoint: .leading, endPoint: .trailing)
+                .frame(width: geo.size.width * 0.6)
+                .offset(x: travel * geo.size.width)
+        }
+        .allowsHitTesting(false)
+    }
+}
+
+/// Rows fade (and, with motion allowed, rise) in, each a little after the one above.
+private struct SmartSearchAppear: ViewModifier {
+    let index: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var visible = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(visible ? 1 : 0)
+            .offset(y: visible || reduceMotion ? 0 : SearchLayout.appearOffset)
+            .onAppear {
+                let delay = Double(min(index, Tuning.smartSearchStaggerMaxRows)) * Tuning.smartSearchStaggerSeconds
+                let animation = Animation.easeOut(duration: SearchLayout.appearSeconds).delay(delay)
+                withAnimation(Theme.motion(animation, reduceMotion: reduceMotion)) { visible = true }
+            }
+    }
+}

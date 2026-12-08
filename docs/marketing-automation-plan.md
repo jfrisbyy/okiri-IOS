@@ -177,3 +177,51 @@ cite. Questions we can't answer yet become the next day's pages.
 - weekly YouTube compilations;
 - automated longer YouTube breakdowns: a viral clip line by line, a news broadcast explained,
   a graded story in slow speech.
+
+## 9. Day-ahead idea board, backlog and posting caps (proposed, 8 December 2026)
+
+**The flow:**
+1. **Evening:** the board pitches about 3× tomorrow's slots per language. Each idea card shows:
+   - the type and a source preview;
+   - the teaching moment and the hook line;
+   - a predicted score;
+   - risk flags (rights, sensitive, can or can't be promoted).
+2. **The owner picks** on a phone-friendly swipe page: post, star (to the backlog) or skip.
+3. **Only picked ideas are produced and checked** overnight, with about 30% spares.
+4. **Posting happens the next day** across all channels, within the caps.
+
+**The backlog:**
+- Starred and unpicked high scorers are kept.
+- Evergreen ideas never expire. News expires in 24–48 h; trends in about 3 days.
+
+**Auto-fill** applies if nothing is picked by the cutoff:
+- the backlog fills first: starred ideas, then the top evergreen, low-risk ideas;
+- news and sensitive items are never auto-filled;
+- top languages are curated by the owner; long-tail languages run on autopilot with evergreen,
+  low-risk ideas only.
+
+**A fast lane for news and trends:** a midday ping for same-day items.
+
+**The editorial taste model:** the owner's picks and skips, plus how each post performs, train
+the idea scorer, so auto-fill converges on the owner's taste.
+
+**Quality:**
+- every type is scored against a rubric (hook, clarity, accuracy, pacing) by a judge, against a
+  golden set of approved examples;
+- the existing checks run;
+- a monthly deep audit;
+- formats that keep underperforming are retired.
+
+**Daily caps per account** (hard limits come from the research docs and change, so they are
+re-checked monthly):
+- **TikTok:** 3–5 posts (hard cap about 15).
+- **Instagram:** 1–3 Reels plus 1 carousel (API cap 50).
+- **YouTube:** 1–2 Shorts, plus 1 long video a week (the API quota limits uploads).
+- **Pinterest:** 5–10 pins, spread through the day.
+- **Site, per language:**
+  - a new domain ramps up from 5–10 pages a day to 15–20;
+  - 1 scenario page;
+  - 1 daily game;
+  - 1 article.
+- **Newsletter:** at most 1 a day per language list (or a weekly digest option).
+- **Reddit:** human only, 1–3 helpful contributions.

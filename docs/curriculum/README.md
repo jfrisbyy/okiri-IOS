@@ -1,7 +1,8 @@
 # Per-language concept maps (launch target languages)
 
 **Status:** proposal for owner review, 7 December 2026. Eight launch languages were added on
-8 December 2026, and nineteen more (the second mapping round) later the same day. Documents only.
+8 December 2026, nineteen more (the second mapping round) later the same day, and five more
+(round 3) after that. Documents only.
 
 - `can-do.md`: the shared, language-neutral CEFR can-do layer (60 ids), the shared
   communicative ids, the structure every map follows and the implementation-list format.
@@ -23,6 +24,11 @@
 
   Each has a launch readiness brief with the same code in `../languages/`. The shared engine for
   the seven scripts is specified in `../non-latin-foundation.md` (engine wave 6).
+- **Five more launch languages (round 3, 8 December 2026, full launch level, frequency first):**
+  `nl.md` (Dutch), `tr.md` (Turkish), `pl.md` (Polish), `id.md` (Indonesian) and `vi.md`
+  (Vietnamese), all Latin script. Each has a launch readiness brief with the same code in
+  `../languages/`. `id.md` shares 177 concept ids with `ms.md` (the 103 shared ids plus 74
+  Malay ones); 25 ids are Indonesian-only.
 - `ln.md`: the Lingala map (pilot, then first launch group). Its implementation list is in
   Swift blocks from its own generator, not in ```` ```concepts ```` blocks, so `validate.py`
   cannot read it yet (see the note under the table).
@@ -67,8 +73,13 @@
 | ja (Tokyo standard, Jōyō 2010; 18 script-track concepts) | 75 | 52 | 42 | 31 | 23 | 16 | 239 |
 | zh (Putonghua, simplified, traditional accepted; 20) | 70 | 52 | 41 | 30 | 23 | 16 | 232 |
 | ar (Egyptian for speaking, MSA for reading; 19) | 73 | 39 | 33 | 28 | 22 | 16 | 211 |
+| nl (Netherlands standard, Taalunie spelling; Belgian Dutch accepted) | 56 | 40 | 41 | 35 | 27 | 17 | 216 |
+| tr (Istanbul-based standard, TDK spelling; spoken forms from A1) | 64 | 41 | 43 | 34 | 25 | 17 | 224 |
+| pl (Standard Polish as spoken, 2026 spelling rules; cases as chunks first) | 60 | 40 | 42 | 33 | 24 | 17 | 216 |
+| id (baku plus Jakarta colloquial, EYD V, KBBI VI) | 53 | 39 | 40 | 30 | 24 | 16 | 202 |
+| vi (Northern/Hanoi taught, Southern accepted; tones from A1) | 54 | 40 | 38 | 29 | 23 | 16 | 200 |
 
-All thirty-four pass `validate.py` (re-run 8 December 2026, after the second round): ids are unique and kebab-case,
+All thirty-nine pass `validate.py` (re-run 8 December 2026, after round 3): ids are unique and kebab-case,
 every prerequisite resolves and sits at or below its dependent's level, there are no cycles,
 every concept cites a can-do id, all 60 can-dos are served, and the level bullets match the
 implementation list.
@@ -109,6 +120,19 @@ same FE-21 exemption request):
   recognition-only part, for example sv `subjunctive-remnants` and ms `zero-copula`. Each map's
   rows say which part is recognition-only.
 
+**Recognition-only grammar concepts in the round-3 maps** (the same convention and the same
+FE-21 exemption request):
+- nl: `subjunctive-remnants-recognition`, `case-remnants-recognition`;
+- tr: `colloquial-grammar-recognition`, `archaic-and-ottoman-forms-recognition`;
+- pl: `mobile-person-endings-recognition`, `literary-forms-recognition`;
+- id: `literary-forms-recognition`;
+- vi: `literary-particles-recognition`, `headline-grammar`, `classical-vietnamese-reading`.
+- Other recognition-only concepts in these maps are not grammar (for example vi
+  `connected-speech-reductions`, nl tussentaal and straattaal, pl dialects and regional
+  languages, the Malaysian Malay concept in id). `vi.md` uses 102 of the 103 shared ids: it
+  leaves out `question-intonation`, because Vietnamese marks questions with particles
+  (`final-particle-intonation` covers what intonation there is).
+
 **Script-track concepts are filed differently** in the seven non-Latin maps:
 - ru and el file them as grammar, so they count toward level-up;
 - ko, hi, ja, zh and ar file them as pronunciation, so they do not count, and a reading-gate
@@ -121,7 +145,7 @@ becomes standard is an owner decision (§12 of that file).
 **Not in the table.**
 - `ln.md` (207 concepts by its own count) fails `validate.py` only because its implementation
   list is in Swift blocks; converting it to ```` ```concepts ```` rows is a separate,
-  format-only job. It still fails on 8 December 2026 (re-run after the second round), for this
+  format-only job. It still fails on 8 December 2026 (re-run after round 3), for this
   reason only.
 
 ## How far the sources were checked
@@ -157,3 +181,17 @@ description at all. Each map's "judgement calls to verify" section lists what to
   - letter, character and kanji frequencies, computed from open lists [V computed]: ru from
     FrequencyWords, ja from Tatoeba and kanji-frequency, zh from SUBTLEX-CH.
 - **Not checked:** every example form is [I], and none has been checked by a native speaker.
+
+**The five round-3 maps:**
+- **Level placements:** the authors' knowledge, tagged [I]. Not read at inventory level: the
+  Dutch NT2 profiles, the Turkish Maarif and Yedi İklim programmes, the Polish certificate
+  standards, the BIPA seven-level standard (Permendikbud 27/2017) and the Vietnamese KNL
+  framework.
+- **What was checked:**
+  - pl: frequency ranks of early forms, counted in the open OpenSubtitles list (CC BY-SA), and
+    the spelling rules in force from 1 January 2026 [V];
+  - id: the KBBI VI colloquial labels and the EYD V spelling points [V];
+  - vi: the non-NFC share of the OpenSubtitles-based list (2,645 entries, 1.35% of tokens) and the
+    two tone-mark placements in real use [V computed].
+- **Not checked:** every other example form is [I], and none has been checked by a native
+  speaker.

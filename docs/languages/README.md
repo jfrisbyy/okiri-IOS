@@ -1,7 +1,7 @@
 # Launch readiness briefs, one per language
 
-**Status:** proposal for owner review, 8 December 2026. It covers eight round-1 briefs and
-nineteen second-round briefs (below). Documents only; no config or code was changed. Each brief pairs with the concept map of the same code in `../curriculum/` (index:
+**Status:** proposal for owner review, 8 December 2026. It covers eight round-1 briefs,
+nineteen second-round briefs and five round-3 briefs (below). Documents only; no config or code was changed. Each brief pairs with the concept map of the same code in `../curriculum/` (index:
 `../curriculum/README.md`).
 
 **Owner decision behind the eight new briefs (8 December 2026).** Tagalog, Jamaican Patwa,
@@ -328,3 +328,122 @@ These were not edited here:
   - the comment on `multi` is out of date.
 - **`docs/launch-languages.md`:** §1 and the §2.2 routing table have no rows for the nineteen.
   §2.4 still ties tier 3 to a beta label.
+
+## Round 3: five more launch languages
+
+**Owner decisions behind these briefs** (8 December 2026): Dutch, Turkish, Polish, Indonesian
+and Vietnamese launch at full launch level, with no beta label, content as immersive as French
+or Spanish, and **frequency first**: the spoken forms natives actually use are taught, and forms
+natives rarely produce are recognition only. All five are Latin script, so none has a script
+track. Each brief has §0–§9; every one has a §2.3 engine subsection ("Engine notes" for nl, pl
+and id, "Engine requirements" for tr and vi, where the text layer is heavier).
+
+| Code | Language | Brief | Concept map | Concepts |
+|---|---|---|---|---|
+| `nl` | Dutch (Netherlands standard, Belgian Dutch accepted) | [`nl.md`](nl.md) | [`../curriculum/nl.md`](../curriculum/nl.md) | 216 |
+| `tr` | Turkish | [`tr.md`](tr.md) | [`../curriculum/tr.md`](../curriculum/tr.md) | 224 |
+| `pl` | Polish | [`pl.md`](pl.md) | [`../curriculum/pl.md`](../curriculum/pl.md) | 216 |
+| `id` | Indonesian | [`id.md`](id.md) | [`../curriculum/id.md`](../curriculum/id.md) | 202 |
+| `vi` | Vietnamese (Northern taught, Southern accepted) | [`vi.md`](vi.md) | [`../curriculum/vi.md`](../curriculum/vi.md) | 200 |
+
+All five maps pass `docs/curriculum/validate.py` (re-run 8 December 2026). `vi.md` uses 102 of
+the 103 shared ids: it leaves out `question-intonation`, as Vietnamese marks questions with
+particles.
+
+### Combined view (round 3)
+
+**How to read it.** The short forms are as above; **N3** is Deepgram Nova-3. "Config today" is
+what `config.ts` holds now: `nl` is the only round-3 language with a recogniser entry
+(`liveTagged`). All five are in `agentLanguages`. Every other route is a proposal, to be set
+from a bake-off. Feed-supply notes are summary judgements [I]; each brief's §3 lists the
+channels it checked.
+
+| Code | Dialect taught | Orthography | Caption ASR | Live / learner ASR | TTS | LLM tier | Feed supply note | Biggest risk |
+|---|---|---|---|---|---|---|---|---|
+| `nl` | Netherlands standard; Belgian Dutch heard from A2 and accepted in all grading; Surinamese Dutch accepted in speech | Taalunie *Woordenlijst* (woordenlijst.org) | YT → Scribe ("Excellent") → N3 `nl` / `nl-BE` → Azure → Omni; LLM pass with English-span tagging | **Config today: `liveTagged`** (N3 `multi`); `nl-BE` `liveTarget` fallback if Flemish is weaker. Agents: yes | ElevenLabs (all models incl. Flash v2.5), 54 standard and 15 Flemish voices on the first library page; Azure (3 `nl-NL`, 2 `nl-BE`) | 1 + *de*/*het* and NL/BE consistency checks | About 40 channels tagged NL or BE; NOS Journaal in Makkelijke Taal, Wablieft | Belgian speech unmeasured (no Azure `nl-BE` scorer; `multi` untested on Flemish); CGN and SoNaR licences |
+| `tr` | Istanbul-based Standard Turkish; spoken forms (*bi*, *-iyo*) from A1 | TDK *Yazım Kılavuzu*; missing circumflex and ASCII-typed chat accepted | YT → Scribe ("Excellent") → Azure → N3 `tr` → LLM pass | N3 `tr` (`liveTarget`; not in the `multi` code-switching set) + LLM span detection. Agents: yes | ElevenLabs v4, v4 Turbo, v3, Multilingual v2; Azure (Emel, Ahmet, Aydın, Elif) | **1 or 2** (owner decision; MT ratio 0.93) + morphology audit | 36 channels confirmed by name; polarised media need a balance review | Dotted and dotless i breaking casing, search and grading; long suffix chains |
+| `pl` | Standard Polish as spoken; cases taught as chunks before tables | Spelling rules in force from 1 January 2026; older spellings accepted | YT → Scribe ("Excellent") → Azure → LLM pass | N3 `pl` (`liveTarget`; not in `multi`); Azure real-time second. Agents: yes | ElevenLabs (all models); Azure (Agnieszka, Marek, Zofia) | 1 + morphology and gender audit | Broadcasters, radio and news all reachable; balance rule for polarised media | Case and gender morphology in generated text and grading; GPL/NC default models |
+| `id` | Standard (*baku*) plus Jakarta colloquial in two layers from A1 | EYD V; KBBI VI | YT → Scribe ("Excellent") → N3 `id` → Azure → Omni | N3 `id` (`liveTarget`); `multi` to test for per-word tags. Agents: yes | ElevenLabs v4, v4 Turbo, v3, Multilingual v2 (60+ voices); Azure (6) | 1 + Malaysian-lexicon check | Large; about 45 channels | Gap between written and colloquial Indonesian; Malaysian Malay leaking in |
+| `vi` | Northern (Hanoi); Southern accepted, Central recognised from C1 | Standard *chữ Quốc ngữ*, NFC; both tone-mark placements and *i*/*y* variants accepted | YT → Scribe ("Excellent") → Azure → N3 `vi` → LLM pass (tone marks, NFC) | N3 `vi` (`liveTarget`; not in `multi`). Agents: yes | ElevenLabs v4, v4 Turbo, v3, Flash v2.5 (**not Multilingual v2**); Azure (HoaiMy, NamMinh, Linh) | 1 + tone-mark and pronoun audit | Very large; many look-alike fake channels, so confirm by channel ID | The text layer (NFC, tone marks, syllable-to-word segmenter); Omni CER 5.4 |
+
+**Pronunciation feedback.** Azure pronunciation assessment covers `nl-NL` (not `nl-BE`), `pl-PL`
+and `vi-VN`; there it is a benchmark for Okiri's own Omnilingual scorer. It does not cover
+`tr-TR` or `id-ID`, so those two rely on Okiri's scorer with a native-rated test set. Vietnamese
+also needs a tone check (hỏi, ngã, nặng), and Dutch a Flemish check (100 native-rated attempts).
+
+**Effort, as the briefs estimate it** [I], in working days: nl 45–60 (routing already in place,
+German word-order grader reused); tr 60–85; pl 55–80; id 50–70 (about a third less for the
+engine if built with `ms`); vi 60–85.
+
+### Shared work in round 3
+
+| Shared piece | Used by |
+|---|---|
+| Central Unicode normalisation (NFC first) and locale-aware casing | vi (two encodings, tone-mark placement, *i*/*y*), tr (Turkish casing and folding everywhere, including all-caps UI), nl (*IJ*, diaeresis), pl |
+| Restoration of chat typed without diacritics, accepted with a note in informal tasks | tr, pl, vi (plus Telex/VNI input), id (chat spellings) |
+| A morphological analyser with permissive licence, and tap-to-learn that splits words | tr (Zemberek, TRmorph), pl (Morfeusz 2 + SGJP), id with ms (shared affix stripper), vi (pyvi or underthesea segmenter) |
+| Colloquial-to-standard normaliser for taps, counts and grading | id (Jakarta forms), tr (*-iyo*, *gelcem*), pl (spoken forms), nl (reduced pronouns) |
+| Neighbour and variety leak checks on generated text | nl (NL/BE mixing), id (Malaysian Malay), af and ms (from round 2) |
+| LLM span detection for code-switching where N3 `multi` gives no tags | tr (Turkish–English, Turkish–German), pl, vi, id (until tested) |
+
+### Cross-language owner decisions (round 3)
+
+The per-language decisions are in each brief's §0 and in the reports.
+
+1. **Recogniser entries in `config.ts`.** `tr`, `pl`, `id` and `vi` have no
+   `speak.routing.recognisers` entry, so the journal and Say it have no route for them.
+   - Proposed after a bake-off: `liveTarget` on N3 monolingual for tr, pl, vi and id.
+   - `id` could become `liveTagged` if N3 `multi` returns reliable per-word tags, which also
+     needs the `liveTagged` definition in `config.ts` widened beyond the 10-language set.
+   - `nl`: keep `liveTagged`, or add an `nl-BE` `liveTarget` fallback, from a bake-off scored
+     separately for Netherlands, Belgian and Surinamese speech.
+2. **Deepgram `multi` is described two ways.** The nl, tr, pl and vi briefs read Deepgram's
+   10-language code-switching set (without tr, pl, vi); the id brief reads Deepgram's newer page,
+   where `language=multi` covers 55 languages including Indonesian (and the round-2 decisions
+   above say 50+). Settle this with one per-word-tag test across the five before setting routes.
+3. **LLM tiers:** tier 1 for nl, pl, id and vi, each with its own check. Turkish: tier 1 as
+   `launch-languages.md` says, or tier 2 for shared content until LX-2 re-measures.
+4. **The recognition-only exemption** (FE-21) for the grammar concepts listed in
+   `../curriculum/README.md`.
+5. **Native review.** Every example form in all five maps is [I]. Reviewers proposed: nl
+   (Netherlands, Flanders, an NT2 teacher, a Surinamese Dutch adviser); tr (one a teacher of
+   Turkish as a foreign language); pl (a teacher of Polish as a foreign language, one reviewer
+   from outside Warsaw, Silesian and Kashubian community review); id (Jakarta and outside Java,
+   ideally a BIPA teacher); vi (Hanoi and Ho Chi Minh City teachers).
+6. **Licence enquiries and rules:**
+   - enquiries: Instituut voor de Nederlandse Taal (CGN, SoNaR), CENTAL at UCLouvain (NT2Lex),
+     the SUBTLEX-NL and SUBTLEX-PL authors, METU (Spoken Turkish Corpus), Mersin University
+     (Turkish National Corpus), PELCRA (Spokes), IPI PAN (KWJP);
+   - never ship: VnCoreNLP (GPL-3.0), spaCy Polish models (GPL-3.0), Aksara (AGPL-3.0), VNLP
+     (AGPL-3.0); no models trained on UD Turkish-IMST or UD Polish-PDB (non-commercial);
+     kamus-alay only with permission; PhoBERT's licence conflict (MIT on GitHub, AGPL-3.0 on its
+     Hugging Face card) to resolve.
+7. **Variety and spelling policies:**
+   - nl: Belgian Dutch accepted everywhere, and a learner-selectable Belgian setting; the
+     stigmatised spoken forms (*hun* as subject, *als* after a comparative) recognised with a
+     note, never modelled;
+   - tr: which spoken forms are accepted in informal typed answers; the circumflex policy;
+     "Türkiye" or "Turkey" in English copy;
+   - pl: how long pre-2026 spellings stay accepted; grading by the learner's own gender, chosen
+     at onboarding;
+   - id: the two-layer colloquial policy and a register badge on tap cards;
+   - vi: which tone-mark placement and *i*/*y* spelling Okiri displays; Kiri's default pronoun
+     pair; leniency on hỏi/ngã for Southern speakers.
+8. **Editorial policies with never-auto-publish lists:**
+   - colonial history, Zwarte Piet, Belgian community politics, migration debates, the royal
+     families (nl);
+   - Atatürk, 1915, Kurdish politics, Cyprus (tr);
+   - political news under a balance rule (pl);
+   - SARA topics, Papua, 1965, 1998, the head of state (id);
+   - the one-party state, the two flags and 30 April 1975, the East Sea and the islands; whether
+     BBC, VOA and RFA Vietnamese are in the feed (vi).
+
+### Documents outside this folder that now disagree (round 3)
+
+These were not edited here:
+- **`docs/launch-languages.md` §2.2** lists "DG multi [V]" for Turkish, Polish and Vietnamese;
+  the tr, pl and vi briefs found none of the three in Deepgram's code-switching set today.
+- **`docs/launch-languages.md` §2.4** puts Turkish in tier 1, while
+  `docs/language-expansion.md` row 17 records 0.93 against MT, outside the tier-1 rule.
+- **`config.ts`:** `speak.routing.recognisers` has no entry for `tr`, `pl`, `id` or `vi`, and the
+  comment on `liveTagged` still calls `multi` a 10-language set.

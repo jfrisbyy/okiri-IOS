@@ -1502,3 +1502,18 @@ as thoroughly as possible and launch-ready, not a separate long project:
   a target-audio clip on the same topic (the bridge).
 - **Feed:** a `reverse` pool source per native language with its own quota, using the existing
   "native audio, target subtitles" fields. Cost about 1 credit plus 1–3 cents of LLM per video, once.
+
+**YouTube compliance stance (owner, 8 December 2026, evening).**
+- **Keep building the full experience** (tappable Supadata captions on YouTube videos, overlays,
+  current player) to see the best version of the product while unreleased. Owner's call, owner's risk.
+- **A "store mode" remote switch** is built in wave 5 (FE-19 remote config). On: YouTube videos play
+  unobstructed with YouTube's own captions, Okiri's learning panel sits beside or below the player,
+  Supadata/stored captions are off for YouTube videos, a YouTube logo or "Watch on YouTube" link is
+  shown, and tap-to-learn stays on for content Okiri has rights to (originals, opted-in creators,
+  licensed and public-domain sources). The player identity fix (real IFrame API page, honest origin,
+  bundle-ID Referer) ships in both modes.
+- **The quota application** (`docs/youtube-quota-application.md`) describes store mode and is
+  submitted only when the app as released matches it, using its pre-submission gate. It never
+  describes current behaviour as compliant.
+- **Creator programme** starts early: creators who connect their channel let Okiri use their own
+  captions through the official API.

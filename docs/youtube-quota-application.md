@@ -1,5 +1,21 @@
 # YouTube API quota application for Okiri
 
+> **Status (8 December 2026): written for the app's "store mode", the compliant release
+> configuration decided by the owner** (docs/redesign-pass3-notes.md, "YouTube compliance stance").
+> In store mode: YouTube videos play unobstructed with YouTube's own captions; Okiri's learning
+> panel sits outside the player; no Supadata or stored captions for YouTube videos; YouTube branding
+> and a "Watch on YouTube" link on every video card; the player uses a real IFrame API page with an
+> honest origin and the bundle-ID Referer. **Submit only when every item in the pre-submission gate
+> below is true of the build in the App Store.** Every answer in this document must describe the app
+> as it is on the day it is submitted.
+>
+> **Pre-submission gate:** store mode on in the shipped build (and not switchable off for App Store
+> users); player identity fix shipped; nothing drawn over the player; YouTube logo/link on cards;
+> `video_captions` holds no YouTube-derived text and Supadata is off for YouTube; privacy policy,
+> terms and homepage published; quota code on the two-bucket model; made-for-kids filtered on every
+> path; rejected channels' YouTube data deleted within 30 days.
+
+
 **Prepared:** 8 December 2026. Google's pages were read today (sources at the end).
 **Status:** draft for the owner. Nothing has been submitted and Google has not been contacted.
 **Supersedes:** the "API Compliance Audit" rows Y1–Y12 in `docs/app-store-submission-kit.md` §7. Those were

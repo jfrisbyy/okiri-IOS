@@ -1309,3 +1309,22 @@ Russian, Arabic and Greek join the launch list. This completes the launch list.
 - **Build order:** tl before ceb; jam with pcm (a shared harness and spelling normaliser).
 - **Not adopted:** the briefs' recommendation of paid native reviewers per language conflicts
   with the owner's "no native/volunteer reviewers" decision. It is left for the owner.
+
+**Round 2 language decisions, under delegated discretion (8 December, to verify).**
+- **Script concepts** in the seven non-Latin maps are categorised as pronunciation, plus a
+  reading-gate concept. There is no new GapCategory and no validator change; ru and el move
+  their script concepts out of grammar in wave 7.
+- **Configuration:** recogniser entries are set from bake-offs in wave 7, and a `no` → `nb` alias
+  is added.
+- **LLM tiers:**
+  - tier 2 for gl, hu, ko, hi, ja, zh and ar;
+  - tier 1, with leak and register checks, for the rest.
+- **Editorial never-auto-publish lists** for ru, zh, ar, hi, ko, ja, hu, hr, sk, af and ms are
+  adopted.
+- **Japanese pronunciation scoring uses Azure ja-JP at launch** (Omnilingual's CER is 19.2).
+  This is the one exception to the MMS/Omnilingual-only scorer, pending the owner.
+- **Left for the owner:**
+  - legal opinions on the stroke-order and NLP data licences (Arphic for Chinese, KanjiVG
+    share-alike, CAMeL GPL server-only, OpenCorpora, Aksharantar);
+  - paid native reviewers (again recommended);
+  - where the lang-nlp service runs.

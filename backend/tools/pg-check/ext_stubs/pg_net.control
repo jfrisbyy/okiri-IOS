@@ -1,0 +1,4 @@
+comment = 'stub pg_net for local checks'
+default_version = '1.0'
+relocatable = false
+superuser = true

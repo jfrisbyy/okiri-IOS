@@ -4228,3 +4228,46 @@ the existing caption path; reverse subtitles made on demand for a page's native-
 `reverse` job makes them; a page lists reverse videos that already have them); smart-search and Following-list entry
 points to pages (`SourcePageOrigin.search`/`.follows` exist, unrouted); Okiri follower counts (only platform followers
 are shown); licensed podcasts and creator-programme members.
+
+## Appendix (wave 5). Integration verification (8 December 2026)
+
+Eight packages landed together: first open and sign-up (0029), the card overhaul and headline sandwich, reverse videos
+and look-alike words (0030), source pages (0031), remote config and store mode (0032), TTS routing (0033), news
+quality and content seeding (0034), and the privacy follow-ups (0035). Migration numbers 0029–0035 are unique with no
+gap; nothing was renumbered.
+
+**Checks on the combined tree.** Linux harness, all lints, the content validator (`--full`), the Node shim and
+`deno task check`/`test`, `sync_feed_fixtures --check`, `swiftc -parse` on every view, component, `ContentView` and
+`OkiriApp`, all 17 package pg-checks, and a new whole-chain check, `backend/tools/pg-check/run_full_chain_check.sh`:
+0002→0035 in order on a fresh Postgres 17 (stub `pg_cron`/`pg_net` extensions in `ext_stubs/` so the guarded cron
+blocks really run; the optional pgvector 0006 and the owner-only 0024 skipped), then 0029 onwards re-applied.
+`user_data_coverage()` reports nothing uncovered; 24 cron jobs; `ingest_runs_job_check` carries `reverse`,
+`news_quality` and `pack_pregen` (the live constraint is the 0016 list, so 0030's drop-and-re-add is safe).
+No closure-valued ternary in any view.
+
+**Contracts checked across packages.** `SourceRef` ids match what `source` accepts (channel `UC…`, outlet domain from
+`newsCredit.outletId`, `okiri.app`/`stories.okiri.app` for kind story); `FeedView` sets `onOpenSource`. `nativeHeadline`/
+`targetLine` are filled by `feed` from `original_lines` and read by the card. `original_tone_flags` (0029) reads
+`tone_ok` through `to_jsonb`, so it works before and after 0034. Remote-config switch names agree on device, server
+config and the 0032 seed; the TTS flags (`tts_cloud`, `tts_shared_cache`, `tts_premium`) default on when absent.
+
+**Fixes made in integration.**
+- Store mode now also pauses the `reverse` job's subtitle stage (`ReverseJobPorts.storeMode`, read from
+  `remote_config_snapshot`; an unreadable config counts as on). Before, the hourly job kept fetching YouTube caption
+  text through Supadata and turning it into AI subtitles while store mode was on. Ingest still runs. Test in
+  `reverse_test.ts`.
+- Source pages list no reverse videos while the `reverse_videos` switch is off or store mode is on
+  (`SourcePageModel.build(…, allowsReverse:)`, `FeedModel.sourcePageAllowsReverse`), as the feed composes none.
+  Test in `SourcePageTests`.
+- Reverse AI subtitle lines are tagged with the feed's language (`.target(code:)`), not the `.french` default.
+- `delete_user_data` (0035) also removes the per-learner daily counters whose kind names the account
+  (`tts_chars:<uuid>`, `tts_standard_chars:<uuid>`, `tts_premium_chars:<uuid>`, `lesson_user:<uuid>`,
+  `news_demand:<uuid>`); asserted in `privacy_check.sql`.
+
+**FE-1 fast suite on the combined tree** (French and xx, seed 1; wave 4 in brackets): A1–B1 comfort 68.2% (70.5%),
+below floor 0.3%; session success 85.7% (84.9%), placed 80.3–91.9%, true beginner 69.2% (62.6%); taste recall
+6.0% session 1 (6.0%), 14.0% from session 3 (11.1%); media share min 74.4%, learning share 18.2%, news share 16.3%;
+12.9 nodes per 20, worst Gini 0.31. Gates: G1, G2, G3a, G4 (component), G6, G7, G9, G10, G11a, G12, G14, G15, G16, G17
+pass; G11b passes in ProfilingGateTests (17/18 tailored); G13 is asserted in the release build only; G3, G4
+(absolute), G5, G8 and G17b stay pending. The comfort dip (−2.3 points) comes from the first-open mix putting
+discover, news and trending beside the starter set for A1–A2 learners; the true beginner's comfort share is 57.9%.

@@ -144,3 +144,12 @@ verify_jwt = false
 # nothing about the caller; the reply is cacheable for a minute.
 [functions.remote-config]
 verify_jwt = false
+
+# Wave 5 (task #39, docs/news-quality.md): news_quality (scheduled every 10 minutes by pg_cron, migration 0034) and
+# pack_pregen (run by the owner or the lead after a lexicon load) are called only with the scheduler secret
+# (x-okiri-cron-secret, `isScheduler` / `runScheduled`), never by a user JWT.
+[functions.news_quality]
+verify_jwt = false
+
+[functions.pack_pregen]
+verify_jwt = false

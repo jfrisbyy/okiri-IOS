@@ -63,6 +63,9 @@ import {
 import type { DiscoverCandidateRow, ToneFlagRow } from "../_shared/first_open.ts";
 import { reverseParams, withReverseItems } from "../_shared/reverse.ts";
 import type { ReverseCandidateRow } from "../_shared/reverse.ts";
+import { newsQualityParams } from "../_shared/news_quality.ts";
+import { articleIds, withHeadlineLines } from "../_shared/headline_lines.ts";
+import { readHeadlineLines } from "../_shared/news_quality_store.ts";
 
 /** The v2 path (FE-7). */
 async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config): Promise<Response> {
@@ -83,7 +86,8 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   const discoverP = discoverParams(request, plan.quotas, userId, plan.params.interest.map((t) => t.id), plan.params.blockedTopics, cfg.feedV2.seenWindowDays);
   const [pool, news, discover] = await Promise.all([
     wantsPool ? db.rpc("feed_candidates_v2", { p: poolParams }) : Promise.resolve({ data: [], error: null }),
-    plan.news ? db.rpc("news_candidates_v2", { p: plan.news }) : Promise.resolve({ data: [], error: null }),
+    // Wave 5 (task #39, migration 0034): judged stories only, gentle for A1 and first sessions, ranked with relevance, topic variety.
+    plan.news ? db.rpc("news_candidates_v2", { p: { ...plan.news, ...newsQualityParams(request.level, request.starter) } }) : Promise.resolve({ data: [], error: null }),
     discoverP ? db.rpc("discover_candidates_v2", { p: discoverP }) : Promise.resolve({ data: [], error: null }),
   ]);
   if (pool.error) {
@@ -123,7 +127,9 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   for (const r of await Promise.allSettled(sideEffects)) {
     if (r.status === "rejected") console.error(`feed v2 side effect failed: ${String(r.reason)}`);
   }
-  return json(response, 200, { "cache-control": "private, no-store" });
+  // Wave 5 (the headline sandwich): stored native headlines and A1 target lines for the page's articles (a read failure serves none).
+  const lines = await readHeadlineLines(db, articleIds(response), [request.language, request.nativeLanguage]);
+  return json(withHeadlineLines(response, lines, request.nativeLanguage), 200, { "cache-control": "private, no-store" });
 }
 
 /**

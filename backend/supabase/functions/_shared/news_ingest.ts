@@ -27,6 +27,7 @@ import { filterOutletDemand } from "./news_guard.ts";
 import { newsSearchPrompt } from "./prompts.ts";
 import type { NewsSearchDesk } from "./prompts.ts";
 import { pickStockImage, stockQuery } from "./stock_images.ts";
+import { pageProblem } from "./news_quality.ts";
 import type { StockImageProvider } from "./stock_images.ts";
 import { canonicalUrl, truncate, utcDayOf } from "./text_utils.ts";
 import { TOPIC_TREE } from "./topics.ts";
@@ -50,6 +51,13 @@ export interface NewsIngestDeps {
   dry?: boolean;
   cfg?: NewsSearchConfig;
   tree?: TopicTree;
+  /**
+   * Wave 5 (task #39, news_quality.ts): outlet domains the owner blocked (`news_sources.blocked`); stories from
+   * them, and stories whose URL is not an article page, are never stored. Absent: the config's list only.
+   */
+  blockedDomains?: () => Promise<string[]>;
+  /** Wave 5: leave a story with no result image imageless here; the `news_quality` job looks up the article's own image first, then stock. */
+  deferStock?: boolean;
 }
 
 export interface NewsIngestStats {
@@ -64,6 +72,8 @@ export interface NewsIngestStats {
   resultImages: number;
   stockImages: number;
   noImage: number;
+  /** Wave 5: stories whose URL is not an article page or whose outlet is blocked (never stored). */
+  notArticle: number;
   stopped: "budget" | "search_cap" | "time" | null;
 }
 
@@ -228,8 +238,9 @@ export async function runNewsIngest(deps: NewsIngestDeps): Promise<NewsIngestSta
   const day = utcDayOf(now);
   const stats: NewsIngestStats = {
     searches: 0, stories: 0, inserted: 0, duplicates: 0, uncited: 0, offDomain: 0, tooFewFacts: 0, stale: 0, resultImages: 0, stockImages: 0,
-    noImage: 0, stopped: null,
+    noImage: 0, notArticle: 0, stopped: null,
   };
+  const blocked = deps.blockedDomains ? await deps.blockedDomains().catch(() => [] as string[]) : [];
   const known = await deps.store.recentForDedupe("news", CONFIG.newsIngest.dedupeWindowDays + CONFIG.originals.newsMaxAgeDays, now);
   const desks = await planNewsSearches(deps.store, now, cfg, deps.tree ?? TOPIC_TREE);
   try {
@@ -255,6 +266,10 @@ export async function runNewsIngest(deps: NewsIngestDeps): Promise<NewsIngestSta
       stats.stale += problems.filter((x) => x === "stale").length;
       for (const hit of hits) {
         stats.stories++;
+        if (pageProblem(hit.url, blocked)) {
+          stats.notArticle++;
+          continue;
+        }
         const candidate = { canonicalUrl: hit.canonical, headline: hit.headline, publishedAt: hit.publishedAt };
         if (isDuplicate(candidate, known)) {
           stats.duplicates++;
@@ -264,6 +279,8 @@ export async function runNewsIngest(deps: NewsIngestDeps): Promise<NewsIngestSta
         if (hit.image) {
           images.push(hit.image);
           stats.resultImages++;
+        } else if (deps.deferStock) {
+          stats.noImage++;
         } else if (!deps.dry) {
           const stock = await pickStockImage(deps.stock, stockQuery(hit.topics), hit.canonical);
           if (stock) {

@@ -29,3 +29,6 @@ next wave. A check-in that recurs about every 2 hours catches anything that stal
 - **The backend is deployed live** (owner's go-ahead, 8 December). The first deploy is from
   36ac8db; see docs/deploy-2026-12-08.md. Later waves redeploy the changed functions and apply
   new migrations after they pass. A destructive migration always waits for the owner.
+- **NewsAPI is retired (owner, 8 December).** News comes only from search, through OpenRouter.
+  Wave 4 removes the old `news-proxy` path (`NewsService`, `Tuning.proxyNewsFunction`) once
+  FE-8 serves v2 news. `NEWSAPI_KEY` is not set.

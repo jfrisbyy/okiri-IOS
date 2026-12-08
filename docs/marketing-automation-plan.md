@@ -336,3 +336,15 @@ recap: "5 phrases from this story".
   (story).
 - The owner asked for one explainer and one story a day per language account. The cost estimate
   is in the reply, and a phased volume is recommended.
+
+## 13. Build first, volume later; per-language content; reuse in the app (owner, 8 December 2026)
+- **Now:** build all the plumbing so the full pipeline works end to end. Posting frequency and
+  volume per language are decided later from data.
+- **Every language gets its own, culturally appropriate content.** A few universal viral clips
+  may be adapted into many languages, but most material is native to each language: its own
+  artists, news, stories, humour and creators. The scouts and the idea board are per language.
+- **Reuse in the app (reverses the earlier "marketing stays separate"):** finished marketing
+  content, long-form episodes included, can surface in the app from official Okiri accounts.
+  Those accounts are split into sections (Okiri, Okiri News, Okiri Sports, Okiri Stories…) and
+  shown in the feed like any creator. This needs an engine ticket: an "official Okiri source" in
+  the clip pool and candidates, with its own taste signal.

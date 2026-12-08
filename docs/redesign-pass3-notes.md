@@ -1451,3 +1451,15 @@ as thoroughly as possible and launch-ready, not a separate long project:
   (recommended, not a blocker), and the voice choice per language.
 - Yoruba stays next in line behind its two gates (tone check, voice listening test); Oromo,
   Tigrinya, Kikongo and Fula are on hold with the unblock conditions in their briefs.
+
+**Source pages (owner, 8 December 2026, late afternoon).** Part of wave 5's first package.
+- Tapping the creator, channel or outlet name on any card (video, news, story; official Okiri
+  accounts too) opens that source's page.
+- **Header:** name, picture, platform, follower count, what it covers, the usual level of its content
+  ("mostly A2–B1"), and Follow (FE-22).
+- **Content:** "Easy for you" first (closest to the learner's level), then Latest and Popular; for
+  creators Shorts and longer videos; for outlets their latest articles at the learner's level with
+  the headline sandwich.
+- Works signed out; shows only content already in the checked pool (playable, captioned).
+- Opening a page is a taste signal, lighter than a follow.
+- Backend: a read-only endpoint returning a source's profile and its pool items, level-ordered.

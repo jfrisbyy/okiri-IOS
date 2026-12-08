@@ -283,3 +283,49 @@ carousels, site page types, quizzes and games, articles, the newsletter, pins an
 `gemini-live-token`) were replaced on 8 December by stubs that require auth and return 410
 Gone. The MCP has no delete call, so the owner can delete them in the dashboard. The Gemini key
 the old token function exposed must be rotated.
+
+## 12. Long-form series (proposed, 8 December 2026)
+
+**References from the owner:**
+- **Story-time** (Ray William Johnson style): 5–9 minutes. A narrator tells a true story with a
+  cut every 2–4 s to illustrated scenes, real footage and screenshots. Suspense, a cliffhanger,
+  "Part 1/2".
+- **Explainer** (Zevi style): 4–8 minutes. A persistent red series-title banner, real archival
+  images, maps and diagrams in the top half, big centred captions, and history told as funny
+  dialogue between countries and people ("Japan said: oh boy…").
+
+**Okiri's version:** faceless at first, with no character. The visual panel fills the screen.
+Human hosts per language may come later via creators.
+
+**Formats:**
+1. **Language-origin explainers:**
+   - Why French counts in 4×20;
+   - How Jamaican Patois was born;
+   - Why Congo speaks Lingala and French;
+   - Why Spanish has two words for "you".
+
+   Characters' lines are spoken in their own language, with subtitles.
+2. **History told in the language:** e.g. the Haitian Revolution with French and Kreyòl dialogue.
+   It works as a series with parts.
+3. **Lost in translation:** famous mistranslations and brand fails abroad, fact-checked; myths
+   are labelled as myths.
+4. **Story mode:** a graded long story told in easy target language: the long version of the
+   discover articles.
+
+**A language beat about every 45–60 s:** a tapped line with a card. Every episode ends with a
+recap: "5 phrases from this story".
+
+**Rules:**
+- real people appear only through real archival or public-domain images, never as AI likeness;
+- AI illustrations are for generic scenes only;
+- multi-voice ElevenLabs for the characters' lines;
+- two-source facts;
+- the full language gate.
+
+**Distribution:**
+- YouTube: the full 6–10 minutes.
+- TikTok: 2–3 parts, with a cliffhanger to drive follows.
+- Instagram trial Reels: the best 60–90 s cut.
+- The site: the episode becomes an article.
+
+**Cost:** about 6–10k voice credits per episode; start with 1–2 per week on the main accounts.

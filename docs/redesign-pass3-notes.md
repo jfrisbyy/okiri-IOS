@@ -1232,3 +1232,8 @@ is not bought yet. Estimated tool cost is about $100–200 a month, before promo
   - royalty-free background music in some types, especially news and discover stories;
   - explore longer-form series in the style of story creators. The owner will send reference
     videos.
+- **Nine more launch languages** (owner, 8 December, morning): Danish, Finnish, Romanian,
+  Hungarian, Malay, Croatian, Slovak, Afrikaans and Galician, all at full launch level. Each
+  gets concept maps and readiness briefs in the next mapping round.
+- **Non-Latin scripts** (Japanese, Korean, Chinese, Hindi, Russian, Arabic, Greek): under
+  discussion. See the reply on what a shared non-Latin foundation needs.

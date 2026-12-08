@@ -4163,3 +4163,68 @@ Supadata for pool analysis (levels, lexical profiles) in store mode; stopping it
 decision before submission, as is purging `video_captions` (destructive). Other Kiri entry points (if any outside
 Converse and the scenes) are not gated. A YouTube logo asset is not shipped: the card uses the text form "Watch on
 YouTube".
+
+## Appendix (wave 5). Source pages, as landed (8 December 2026)
+
+Owner ("Source pages", "Moments inside episodes", "On demand, not mirrored", "Every source gets a page; only checked
+content shows"): the creator, channel or outlet name on a card opens that source's page; it works signed out, shows only
+checked content, and its paid work runs once per video, on the first play.
+
+**Backend (`source` function, `_shared/source_page.ts` rules, `source_page_handler.ts` over ports,
+`source_page_store.ts`; config `SOURCE_PAGE_CONFIG`).** `GET source?kind=video|news|story|official&id=&lang=&level=&native=&country=&more=1`
+returns `{v: 1, kind, id, language, level, profile {name, pictureUrl, platform, followerCount, covers, levelRange,
+description}, layout, episodes, articles, sections [{id: easy|latest|popular, ids}], uploads, more}`.
+- **Channels** (`video`, a `UC…` id): the channel's videos in the checked pool (`source_videos`: ready or queued, target
+  audio or native captions, embeddable, not age-restricted, not made for kids, fresh metadata, playable in the
+  country, not reported unplayable; plus its reverse videos with ready subtitles in the target) as full **episodes**
+  whose pool clip windows are their **moments** (chapters, with a level), each with the feed's own card (`toFeedItemV2`,
+  `origin.source = "source_page"`). Its other uploads come **on demand** from YouTube: a stale or missing page
+  (24 h) is refreshed on open — `channels.list` + one `playlistItems.list` page of 50 + `videos.list` (3 units) — and
+  "more" fetches the next page (2 units); cached in `source_pages` (profile and the raw items the checks read).
+  An upload is listed only when `youtube.admit` admits it for the language (uncertain audio never on a page), it plays
+  in the country, and it is neither rejected nor reported unplayable (`source_upload_exclusions`); it shows
+  `levelPending` ("level appears after first watch"). Latest ~30 and Popular ~20 come from what is fetched (popular
+  = by views among fetched uploads and pool videos: no 100-unit search). A rejected channel gets 404; an unknown
+  channel with nothing checked gets 404; a pending one shows its checked videos.
+- **Outlets** (`news`, a domain): the outlet's live stories as Okiri's level versions at the learner's level
+  (`source_news_items`, `newsItemV2`), missing versions queued (`queue_level_versions`, the feed's own cap).
+- **Okiri's accounts** (`story`/`official`, a reserved follow ref): the account's official videos (`official_candidates`)
+  and Okiri's discover pieces (okiri.app) or stories (stories.okiri.app) (`discover_candidates_v2`).
+- **Order:** "Easy for you" (levelled items within 1.5 of the learner: own band 0, a band below 1, a band above 1.5),
+  then Latest, then Popular; articles newest first. **Layout** by content: ≥ 60% Shorts → `shorts`; ≥ 50% music →
+  `music`; median long-form length ≥ 25 min → `podcast`; else `shows`; outlets `news`; Okiri accounts with more
+  articles than videos `articles`. Header: name, picture, platform followers (YouTube subscribers), the 3 commonest
+  topics, the central 80% band range ("Mostly A2–B1").
+- **Caps:** opens per install (20/min, 400/day) and per hashed IP (60/min, 2,000/day) via `anon_limits`; YouTube fetches
+  need an install id (30/day/install, 120/day/IP) and the day's **`source_page` reserve** (600 units, ledger kind
+  `source_page`, `try_reserve_youtube_units`; `ingest` subtracts the unspent reserve from its own allowance). A refused
+  fetch serves the cache or the pool (`uploads: "stale" | "unavailable"`).
+- **First play** (`POST source {action: "play", videoId, channelId, language}`): a video already in the pool costs
+  nothing (it is marked played); an upload must still pass the checks, then needs an install id, 25/day/install,
+  100/day/IP and 1,500/day globally (`source_page_plays`), and is added to the pool as a candidate (`upsert_pool_videos`,
+  source `channel`; a channel outside the approved pool gets follower-only visibility in the feed by 0018's trigger).
+  `videos.first_played_at` puts it first in `enrich_queue`. The app's `captions` call fetches its native captions once;
+  **enrich now reads those stored captions** (`_shared/captions_reuse.ts`) instead of paying Supadata again, so the
+  transcript, level and moments are paid once per video and shared.
+- **Migration 0031** (for review; after 0030): `source_pages`, `videos.first_played_at`, `enrich_queue` re-created
+  (played first, otherwise unchanged), `source_videos`, `source_upload_exclusions`, `source_news_items`,
+  `prune_source_pages` (daily, pages not opened for 30 days). No learner or install data (no user id): deletion is
+  unchanged. pg-check: `backend/tools/pg-check/run_source_pages_check.sh` (fr and xx).
+- **Contract:** `source_page` joins `CANDIDATE_SOURCES` (TS and Swift); events: `source_page_open {kind, ref, from,
+  itemId?, layout?, resumed?}` and `follow`/`unfollow` surface `source_page` (fixture + `events_v2_catalog.ts`, synced).
+
+**Device (Tuning MARK "Source pages").** `Models/SourcePageWire.swift` (lenient decode); `Services/SourcePage.swift`
+(`SourcePageModel.build`: header text, sections per layout — Shorts grid; Easy for you / Best moments / Episodes /
+Popular; Easy for you / Highlights / Episodes; songs; "At your level" articles — "You were watching … — Keep watching
+from here" from the opening clip's end when ≥ 20 s remain, play targets: a hard episode (≥ 1 band above) opens on its
+easiest moment, an unplayed upload goes through the first-play call, "more" merges); `SourcePageService.swift`
+(signed-out client); `FeedModel+SourcePage.swift` (query, `openedSourcePage` = the event plus `FeedSignal.openedSource`
+on the opening card, topic +0.05 and creator +0.15, lighter than a follow; Follow/Unfollow through FE-22's list with
+surface `source_page`). `Views/SourcePageView.swift` is presented from `FeedView` by `FeedCardActions.onOpenSource`.
+Tests: `SourcePageTests` (fr, xx), backend `tests/source_page_test.ts` (fr, xx).
+
+**Not built / open.** A "Listen" mode for podcasts (YouTube embeds must show the player); songs' lyric captions beyond
+the existing caption path; reverse subtitles made on demand for a page's native-language videos (only the scheduled
+`reverse` job makes them; a page lists reverse videos that already have them); smart-search and Following-list entry
+points to pages (`SourcePageOrigin.search`/`.follows` exist, unrouted); Okiri follower counts (only platform followers
+are shown); licensed podcasts and creator-programme members.

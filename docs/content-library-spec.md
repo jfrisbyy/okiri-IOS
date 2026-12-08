@@ -34,7 +34,7 @@ estimated. Licence readings are not legal advice.
 | What is an atom? | The smallest reusable piece with its own provenance: a chapter, page, paragraph, line or verse, quote candidate, image with caption, audio span, comic panel (with bubbles). Every atom carries language, locator, licence tier, rights flags and a structured attribution. |
 | What is derived? | Level versions, excerpts, quote and page cards, card renders, TTS audio, alignments, comic level text, kids cuts, marketing shorts. Each derived asset records the atom ids, the generator version and the checks it passed. |
 | What is never stored? | Video media (embed only: metadata and player ids), anything tier X, NC or ND items, and anything not verified A/B at item level. |
-| Where does it live? | Supabase Postgres for metadata and text atoms of activated works; Supabase Storage for normalised edition text (compressed), images and audio. About **$1–4 a month** of storage for the first year's library [I, §4.4]. |
+| Where does it live? | Supabase Postgres for metadata and text atoms of activated works; Supabase Storage for normalised edition text (compressed), images and audio. Year one is ~25–75 GB, **inside the Pro plan's included 100 GB**; audio egress is the cost to watch (≈ $1.50–4.50 a month at 1,000 daily listeners) [I, §3.6]. |
 | What runs it? | Idempotent, resumable ingest jobs: Edge Functions for discovery, rights and small fetches; the media worker for archives, EPUB, images and audio. Per-host politeness with Retry-After; a checkpoint row per job. |
 | What does a takedown do? | Withdraws the source item and, through the lineage table, **every derived asset**: cards, TTS, level versions, renders, feed items, Kids copies, official items. 48-hour target; content hash blocklisted so re-ingest cannot bring it back. |
 | Storefronts? | Availability is computed per storefront from the rights record (Spain life + 80, Mexico life + 100, France war extensions…). An unknown storefront gets the most restrictive answer. |
@@ -209,23 +209,23 @@ only. Counts are rows kept after the filters stated there.
 
 | Manifest | Rows | Languages | Filter |
 |---|---|---|---|
-| `aozora_bunko.jsonl` | 4,459 | ja | Work flag "no copyright" **and** every person on the work died by 1955 **and** first appearance (or an edition year, as an upper bound) by 1930 |
-| `project_gutenberg.jsonl` | 16,064 | 25 launch languages except English | Type Text; all rows, strict result per row |
+| `aozora_bunko.jsonl` | 4,449 | ja | Work flag "no copyright" **and** every person on the work died by 1955 **and** first appearance (or an edition year, as an upper bound) by 1930 |
+| `project_gutenberg.jsonl` | 16,064 | 24 launch languages besides English | Type Text; all rows, strict result per row |
 | `project_gutenberg_en.jsonl` | 13,638 | en | Strict `true` and (literature LoCC P* or a children's shelf) |
-| `standard_ebooks.jsonl` | 1,551 | en | All; death years matched from Gutenberg records |
-| `librivox.jsonl` / `librivox_en.jsonl` | 2,516 / 12,704 | 25 / en | All non-English projects; English strict `true` only |
+| `standard_ebooks.jsonl` | 1,551 | en | All; death years matched from Gutenberg records (581 strict `true`) |
+| `librivox.jsonl` / `librivox_en.jsonl` | 2,516 / 12,704 | 26 / en | All non-English projects; English strict `true` only |
 | `dbnl_pd.jsonl` | 7,447 | nl | DBNL's own PD list |
 | `hindawi.jsonl` | 1,745 | ar | The Gothenburg corpus (PD or CC BY 4.0 per colophon) |
-| `wolne_lektury.jsonl` | see README | pl | The API catalogue with author death years |
-| `african_storybook.jsonl` | see README | sw zu am af ha so tw ln pcm kea (+ pt ar fr en as read) | Back cover read per book; CC BY only |
-| `global_storybooks.jsonl` | see README | ht jam pcm ha tw sw so am zu ln af fr es pl el it pt ro ca de | Story page read; CC BY only |
-| `kalliope.jsonl` | see README | da nb sv | Work-level rows of poets who died by 1955 |
+| `wolne_lektury.jsonl` | 7,693 (1,703 with audio) | pl | The API catalogue with author death years (translators not listed: `unknown`) |
+| `kb_adl.jsonl` | 253 | da | KB's Public Domain Mark dataset (metadata CSV only) |
+| `african_storybook.jsonl` | ASB_ROWS | sw zu am af ha so tw ln pcm kea | Back cover read per book; CC BY only (NC and unlabelled refused) |
+| `global_storybooks.jsonl` | 326 | ht jam sw so am af fr es pl el zu pcm tw ha | Story page read; CC BY only (121 NC refused) |
+| `kalliope.jsonl` | KALLIOPE_ROWS | da nb sv | Work-level rows of poets who died by 1955 |
 
 Not catalogued, with the reason: StoryWeaver (its search endpoint is for counts only and carries no
 per-item licence; wait for the partner export, outreach #4), Let's Read and Bloom (JavaScript
-sites; ask for exports), the KB ADL dataset (no machine-readable list found in this run),
-Wikisource (too large to list; the adapter discovers per work through the API, L21), 공유마당
-(needs an API key from data.go.kr).
+sites; ask for exports), Wikisource (too large to list; the adapter discovers per work through the
+API, L21), 공유마당 (needs an API key from data.go.kr).
 
 ### 3.5 Storage choice
 
@@ -456,7 +456,7 @@ Every stage is a pure step over rows: running it twice changes nothing.
 | Run | What | Why first |
 |---|---|---|
 | **1. Storybooks for K1 and the thinnest languages** | Global Storybooks (CC BY stories: text, images, audio in sw, so, am) and African Storybook CC BY books for the 11 African and Creole languages + af | Small (a few GB), item licences already read, feeds K1's "50 stories per language", the storybook card (RD-13) and the languages with nothing else |
-| **2. Strict-rule text for the starter shelves** | Aozora strict (4,459), DBNL strict (4,393), Standard Ebooks strict, Gutenberg strict for fr, de, es, it, pt, nl, fi, sv, da, hu, el, zh; Wolne Lektury where the author died by 1955 | Text only (≈ 1 GB raw); unblocks RD-2/RD-3 and the French pilot; Japanese waits for wave 6 to activate but can be fetched now |
+| **2. Strict-rule text for the starter shelves** | Aozora strict (4,449), DBNL strict (4,393), Standard Ebooks strict, Gutenberg strict for fr, de, es, it, pt, nl, fi, sv, da, hu, el, zh; Wolne Lektury where the author died by 1955 | Text only (≈ 1 GB raw); unblocks RD-2/RD-3 and the French pilot; Japanese waits for wave 6 to activate but can be fetched now |
 | **3. Hindawi children's and literature, Kalliope, LibriVox matching** | Hindawi (167 children's stories first), Kalliope poems for Rhymes & tales and quote cards, LibriVox project ↔ edition matching (metadata only; audio fetched when a book is activated) | Arabic's best source; poems feed quote and rhyme cards cheaply; audio matching prepares RD-8 without downloading hours of audio |
 
 Then: Wikisource per language (discovery by category, proofread pages only), Pepper&Carrot after

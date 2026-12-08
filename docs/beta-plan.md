@@ -1,0 +1,24 @@
+# Beta plan: autonomous build to a live beta (from 8 December 2026)
+
+The owner's goal is a real, live beta of the redesigned Okiri this week. Work continues on its
+own overnight: each wave is a workflow. When a wave finishes, the lead session verifies it
+(harness, lints, validator, fixtures, backend tests, view parse), commits, pushes and starts the
+next wave. A check-in that recurs about every 2 hours catches anything that stalls.
+
+## Waves
+
+| Wave | Contents | State |
+|---|---|---|
+| 3 | FE-8 pool client and FeedItem v2 with v2 items rendered on the existing cards; FE-9 taste v2 including the music type (genres, artists); FE-10 scorer; FE-22 follows; FE-13 packs and FE-18 vocabulary in level-up; AI guardrails and the 8 December night decisions | running |
+| 4 | FE-11 composer and per-swipe re-rank; FE-15 first session; FE-17 profile priors and the Kiri memory interface; FE-23 progressive profiling; FE-14 tailored news on the device; context signals; speed scrub sideways; the per-concept `productive` flag; the speaking device client (chunked transcribe transport) | next |
+| 5 | Beta readiness: placement (PM packages, as far as they fit); account deletion, plus privacy and terms links; the native-language foundations for the six native languages; FE-19 remote config and kill switches; an end-to-end audit round; a single, reviewed backend deploy bundle and checklist | after |
+| 6+ | Audit and fix rounds on whatever the beta build shows, until the beta is green | ongoing |
+
+## What only the owner can do, and why it matters this week
+
+- **Build in Rork and run it on a phone.** SwiftUI views are only parse-checked here, so compile
+  errors in views can only surface in a real Xcode build. The earlier this happens, the better.
+- **Deploy:** the Supabase migrations (0001 onward, for review) and the edge functions, plus the
+  secrets. Nothing has been deployed without the owner's go-ahead.
+- **TestFlight and App Store Connect setup,** and the testers.
+- **Rotate the remaining API keys** after the new build ships.

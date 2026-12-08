@@ -1181,3 +1181,24 @@ language, explained conversationally.
 - **Automation goal:** post automatically to each language's Instagram and TikTok accounts,
   with automated checks instead of manual approval. How far this goes is to be decided: see
   the plan in the reply.
+
+**Open decisions answered (owner, 8 December 2026, night).**
+- **Mastery:** earned at about 90% recent accuracy, as built. Coming back after a slip takes
+  about 15–20 good answers in a row. That stays for now.
+- **Lesson rejection log** (`lesson_rejections`) is kept 6 months, like fact-check records.
+- **Lingala:** French function words used in Lingala (*le*, *du*, *des* …) stay, as their own
+  "French in Lingala" group, taught for recognition first.
+- **Pronunciation feedback** in every language uses the free MMS-based scoring at the Practice
+  level. It does not count toward level-up. The paid Azure option for French is dropped.
+- **Typed answers:**
+  - accept colloquial spoken forms (e.g. « Qui tu as invité ? »), leniently with a note;
+  - treat the homophones a/à, ou/où and la/là as wrong when swapped. They are not
+    accent-folded.
+- **Speaking:**
+  - Haitian Creole stays on our own pipeline;
+  - live help for new language pairs comes only after one pair is measured;
+  - wave C journals turn on at their launch;
+  - live Swahili gets an accuracy check before we rely on it.
+- **Yoruba** stays off for now.
+- **Goal: a real, live beta of the redesigned Okiri this week.** Engine waves continue
+  automatically, overnight included. See docs/beta-plan.md.

@@ -13,6 +13,13 @@
 //      longer returns is deleted, an approved one is marked rejected with a note;
 //   5. drops rejected-id records and per-user search counters past retention.
 //
+// 0026 (docs/unavailable-videos.md): every re-fetch also stores
+// `contentDetails.regionRestriction` (`region_allowed` / `region_blocked`), and a video
+// YouTube now plays nowhere is deleted like any other no-longer-allowed one.
+// One-off backfill: `?backfill=regions` (scheduler secret, like every run; add `&wait=1`
+// to get the stats back) re-fetches EVERY pool video, stale or not, in batches of 50
+// (1 unit each: ~14 units for ~700 videos) and skips steps 2–5.
+//
 // Secrets: YOUTUBE_API_KEY, CLIP_POOL_CRON_SECRET.
 
 import { allowance, QuotaBudget, quotaDay } from "../_shared/quota.ts";
@@ -26,11 +33,14 @@ import type { LanguageConfig } from "../_shared/config.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
-Deno.serve((req) => preflight(req) ?? runScheduled(req, "refresh", () => refresh(jobLanguageOrThrow(req.url, config()))));
+Deno.serve((req) =>
+  preflight(req) ?? runScheduled(req, "refresh", () =>
+    refresh(jobLanguageOrThrow(req.url, config()), { backfillRegions: new URL(req.url).searchParams.get("backfill") === "regions" }))
+);
 
 const DAY_MS = 86_400_000;
 
-async function refresh(lang: LanguageConfig): Promise<Record<string, unknown>> {
+async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } = { backfillRegions: false }): Promise<Record<string, unknown>> {
   const cfg = config();
   const db = adminClient();
   const yt: YouTubeClient = { key: requireSecret("YOUTUBE_API_KEY"), timeoutMs: cfg.youtube.requestTimeoutMs };
@@ -43,6 +53,7 @@ async function refresh(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const stats: Record<string, number | boolean> = {
     videosChecked: 0, videosRefreshed: 0, videosDeleted: 0, channelRejectedDeleted: 0, hardLimitDeleted: 0,
     channelsRefreshed: 0, channelsGone: 0, rejectedPurged: 0, searchUsagePurged: 0, stoppedByQuota: false,
+    backfillRegions: opts.backfillRegions, regionRestricted: 0,
   };
   let calls = 0;
   let stopped = false;
@@ -50,10 +61,11 @@ async function refresh(lang: LanguageConfig): Promise<Record<string, unknown>> {
   try {
     // 1. Videos.
     const staleBefore = new Date(now.getTime() - cfg.refresh.metadataMaxAgeDays * DAY_MS).toISOString();
-    const { data: stale, error } = await db.from("videos").select("id")
-      .lt("metadata_refreshed_at", staleBefore)
+    // 0026 backfill: every video (oldest metadata first), not only the stale ones.
+    const query = db.from("videos").select("id");
+    const { data: stale, error } = await (opts.backfillRegions ? query : query.lt("metadata_refreshed_at", staleBefore))
       .order("metadata_refreshed_at", { ascending: true })
-      .limit(cfg.refresh.maxVideosPerRun);
+      .limit(opts.backfillRegions ? cfg.availability.backfillMaxVideos : cfg.refresh.maxVideosPerRun);
     if (error) throw new Error(`videos read failed: ${error.message}`);
     for (const batch of batches((stale ?? []).map((r) => r.id as string), cfg.quota.listBatchSize)) {
       if (timeLeft() <= 0 || !budget.trySpend("refresh", cfg.quota.listCost)) break;
@@ -70,8 +82,11 @@ async function refresh(lang: LanguageConfig): Promise<Record<string, unknown>> {
       for (const id of batch) {
         const item = byId.get(id);
         const verdict = stillAllowed(item);
-        if (verdict.ok) keep.push(refreshColumns(item!, nowIso, cfg.ingest.descriptionMaxChars));
-        else drop.push({ id, reason: verdict.reason });
+        if (verdict.ok) {
+          const row = refreshColumns(item!, nowIso, cfg.ingest.descriptionMaxChars);
+          if (row.region_allowed !== null || row.region_blocked !== null) stats.regionRestricted = Number(stats.regionRestricted) + 1;
+          keep.push(row);
+        } else drop.push({ id, reason: verdict.reason });
       }
       stats.videosChecked = Number(stats.videosChecked) + batch.length;
       if (keep.length) {
@@ -81,6 +96,8 @@ async function refresh(lang: LanguageConfig): Promise<Record<string, unknown>> {
       }
       stats.videosDeleted = Number(stats.videosDeleted) + await deleteVideos(db, drop, nowIso);
     }
+
+    if (opts.backfillRegions) return stats;   // the one-off backfill touches videos only (finally still books the spend)
 
     // 2. Videos of rejected channels.
     const { data: rejectedChannels } = await db.from("channels").select("id").eq("status", "rejected");

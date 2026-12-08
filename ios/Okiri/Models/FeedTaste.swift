@@ -318,6 +318,10 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     private(set) var recentlySeen: [String] = []
     /// Card ids the learner liked, oldest first, capped at `Tuning.feedLikedCap`.
     private(set) var likedIds: [String] = []
+    /// YouTube video ids the player refused on this device (docs/unavailable-videos.md),
+    /// oldest first, capped at `Tuning.feedUnplayableCap`: never shown again, and sent to
+    /// the server as exclusions. Not taste: a reset keeps it, and it stays this device's.
+    private(set) var unplayableVideoIds: [String] = []
     /// Topics muted after repeated "not interested" (affinity at the mute threshold).
     private(set) var notInterestedTopics: Set<FeedTopic> = []
     /// Creators (`FeedSource.creatorKey`) the learner is not interested in.
@@ -366,6 +370,19 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
 
     func isLiked(_ id: String) -> Bool { likedIds.contains(id) }
 
+    /// Whether the player refused this YouTube video on this device.
+    func isUnplayable(videoId: String) -> Bool { unplayableVideoIds.contains(videoId) }
+
+    /// Remember a video the player refused, keeping the newest `Tuning.feedUnplayableCap`.
+    mutating func markUnplayable(videoId: String) {
+        guard !videoId.isEmpty else { return }
+        unplayableVideoIds.removeAll { $0 == videoId }
+        unplayableVideoIds.append(videoId)
+        if unplayableVideoIds.count > Tuning.feedUnplayableCap {
+            unplayableVideoIds.removeFirst(unplayableVideoIds.count - Tuning.feedUnplayableCap)
+        }
+    }
+
     /// Whether a kind is turned off. The Today card never is (`FeedKind.isHideable`).
     func isHidden(_ kind: FeedKind) -> Bool { kind.isHideable && hiddenKinds.contains(kind) }
 
@@ -373,6 +390,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     /// muted, and its creator is not one the learner turned down.
     func allows(_ item: FeedItem) -> Bool {
         guard !isHidden(item.kind) else { return false }
+        if let videoId = item.video?.videoId, isUnplayable(videoId: videoId) { return false }
         guard !notInterestedTopics.contains(item.topic) else { return false }
         if item.kind.isContent && notInterestedCreators.contains(item.source.creatorKey) { return false }
         return true
@@ -734,6 +752,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         case levelBaseline
         case nodeEvidence, kindTotals, creatorAffinity, formatAffinity, artistAffinity, musicEngagement, engagementTotals
         case domainBandit, difficultyTolerance, toleranceAt, notInterestedMarks, dwellBaseline
+        case unplayableVideoIds
     }
 
     init(from decoder: Decoder) throws {
@@ -751,6 +770,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         stretch = (try? c.decodeIfPresent(Bool.self, forKey: .stretch)) ?? false
         recentlySeen = Array(((try? c.decodeIfPresent([String].self, forKey: .recentlySeen)) ?? []).suffix(Tuning.feedSeenCap))
         likedIds = Array(((try? c.decodeIfPresent([String].self, forKey: .likedIds)) ?? []).suffix(Tuning.feedLikedCap))
+        unplayableVideoIds = Array(((try? c.decodeIfPresent([String].self, forKey: .unplayableVideoIds)) ?? []).suffix(Tuning.feedUnplayableCap))
         let rawTopics = (try? c.decodeIfPresent([String].self, forKey: .notInterestedTopics)) ?? []
         notInterestedTopics = Set(rawTopics.compactMap { FeedTopic(rawValue: $0) })
         notInterestedCreators = Set((try? c.decodeIfPresent([String].self, forKey: .notInterestedCreators)) ?? [])
@@ -814,6 +834,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         try c.encode(stretch, forKey: .stretch)
         try c.encode(recentlySeen, forKey: .recentlySeen)
         try c.encode(likedIds, forKey: .likedIds)
+        if !unplayableVideoIds.isEmpty { try c.encode(unplayableVideoIds, forKey: .unplayableVideoIds) }
         try c.encode(notInterestedTopics.map { $0.rawValue }.sorted(), forKey: .notInterestedTopics)
         try c.encode(notInterestedCreators.sorted(), forKey: .notInterestedCreators)
         try c.encodeIfPresent(levelBaseline?.rawValue, forKey: .levelBaseline)

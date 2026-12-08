@@ -149,6 +149,17 @@ export const EVENTS_V2: Pick<EventsContractV2, "common" | "catalog"> = {
       required: {},
       optional: { level: "band", path: "enum:lessons|feed|mixed", vocabularyGate: "enum:on|off" },
     },
+    // 0026 (docs/unavailable-videos.md): the YouTube player refused a video (IFrame API
+    // onError code); the `events` function also records it in `unplayable_reports`.
+    playback_unavailable: {
+      required: { itemId: "id", videoId: "id", code: "integer", surface: "enum:feed|watch" },
+      optional: { country: "token", preloaded: "boolean" },
+    },
+    // Swipe to first frame (ms from the card coming on screen to the player PLAYING).
+    playback_first_frame: {
+      required: { itemId: "id", ms: "integer", preloaded: "boolean" },
+      optional: {},
+    },
   },
 };
 

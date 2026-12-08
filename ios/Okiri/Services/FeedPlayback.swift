@@ -79,6 +79,20 @@ nonisolated enum FeedPlayerPolicy {
         return window.end
     }
 
+    /// Whether a card shows its player's web view: only from the video's first real
+    /// frame, and never once the player refused it. Until then the card's thumbnail (the
+    /// poster) is what shows, so YouTube's loading screen and its "video unavailable"
+    /// page are never on screen (docs/unavailable-videos.md).
+    static func showsVideo(hasFrame: Bool, failed: Bool) -> Bool {
+        hasFrame && !failed
+    }
+
+    /// Whether the card on screen shows a spinner over its poster: it should play, and
+    /// no frame has come yet (a refused video is skipped, never spun on).
+    static func showsSpinner(shouldPlay: Bool, hasFrame: Bool, failed: Bool) -> Bool {
+        shouldPlay && !hasFrame && !failed
+    }
+
     /// The card after `id` in the feed (where "Not interested" moves on to).
     static func nextId(after id: String?, in items: [FeedItem]) -> String? {
         guard let id, let index = items.firstIndex(where: { $0.id == id }) else { return nil }

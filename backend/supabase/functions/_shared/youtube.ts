@@ -93,6 +93,35 @@ export function isAgeRestricted(item: YTVideoItem): boolean {
   return item.contentDetails?.contentRating?.ytRating === CONFIG.youtube.ageRestrictedRating;
 }
 
+// MARK: - Region restriction (0026, unavailable videos)
+
+const COUNTRY_CODE = /^[A-Z]{2}$/;
+
+/** Upper-cased, de-duplicated, sorted ISO 3166-1 alpha-2 codes; anything else dropped. */
+function countryList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const codes = raw.filter((c): c is string => typeof c === "string").map((c) => c.trim().toUpperCase());
+  return [...new Set(codes.filter((c) => COUNTRY_CODE.test(c)))].sort();
+}
+
+/**
+ * `contentDetails.regionRestriction` as the pool's columns: `region_allowed` (the only
+ * countries it plays in) and `region_blocked` (countries it does not play in), each
+ * null when YouTube sets no such list. An `allowed` list YouTube sends EMPTY means
+ * "nowhere" and stays an empty array (never null), so it is never read as unrestricted.
+ */
+export function regionColumns(item: YTVideoItem): { region_allowed: string[] | null; region_blocked: string[] | null } {
+  const r = item.contentDetails?.regionRestriction;
+  const allowed = r && Array.isArray(r.allowed) ? countryList(r.allowed) : null;
+  const blocked = r && Array.isArray(r.blocked) ? countryList(r.blocked) : null;
+  return { region_allowed: allowed, region_blocked: blocked && blocked.length > 0 ? blocked : null };
+}
+
+/** An allow-list with no country: the video plays nowhere. */
+export function isBlockedEverywhere(item: YTVideoItem): boolean {
+  return regionColumns(item).region_allowed?.length === 0;
+}
+
 export interface AdmitContext {
   /** Feed language code ("fr"). */
   language: string;
@@ -128,6 +157,7 @@ export function admit(item: YTVideoItem, ctx: AdmitContext): Admission {
   const privacy = item.status?.privacyStatus ?? null;
   if (privacy !== null && privacy !== "public") return { ok: false, id, reason: "not_public" };
   if (isAgeRestricted(item)) return { ok: false, id, reason: "age_restricted" };
+  if (isBlockedEverywhere(item)) return { ok: false, id, reason: "blocked_everywhere" };
   const live = item.snippet.liveBroadcastContent;
   const duration = isoDurationSeconds(item.contentDetails?.duration);
   if (duration <= 0 || (live !== undefined && live !== "none")) return { ok: false, id, reason: "live_or_no_duration" };
@@ -180,6 +210,7 @@ export function admit(item: YTVideoItem, ctx: AdmitContext): Admission {
     privacy_status: privacy,
     is_age_restricted: false,
     made_for_kids: item.status?.madeForKids ?? null,
+    ...regionColumns(item),
     source: ctx.source,
     source_ref: ctx.sourceRef,
     metadata_refreshed_at: ctx.now,
@@ -198,6 +229,7 @@ export function stillAllowed(item: YTVideoItem | undefined): { ok: true } | { ok
   const privacy = item.status?.privacyStatus;
   if (privacy !== undefined && privacy !== "public") return { ok: false, reason: "not_public" };
   if (isAgeRestricted(item)) return { ok: false, reason: "age_restricted" };
+  if (isBlockedEverywhere(item)) return { ok: false, reason: "blocked_everywhere" };
   return { ok: true };
 }
 
@@ -215,6 +247,7 @@ export function refreshColumns(item: YTVideoItem, now: string, descriptionMaxCha
     is_embeddable: item.status?.embeddable !== false,
     privacy_status: item.status?.privacyStatus ?? null,
     made_for_kids: item.status?.madeForKids ?? null,
+    ...regionColumns(item),
     metadata_refreshed_at: now,
   };
 }

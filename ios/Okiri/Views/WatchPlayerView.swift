@@ -33,6 +33,9 @@ private enum PlayerLayout {
 
 struct WatchPlayerView: View {
     let video: YTVideo
+    /// "Next video" on the unavailable state (docs/unavailable-videos.md): the caller moves
+    /// on (the feed closes Watch and goes to the next card). Nil: the button closes Watch.
+    var onNextVideo: (() -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(AppStore.self) private var store
@@ -70,8 +73,9 @@ struct WatchPlayerView: View {
 
     /// `startAt`: seconds into the video it opens at (the For You feed's "Full
     /// episode" opens where the clip ended); nil starts at the beginning.
-    init(video: YTVideo, startAt: Double? = nil) {
+    init(video: YTVideo, startAt: Double? = nil, onNextVideo: (() -> Void)? = nil) {
         self.video = video
+        self.onNextVideo = onNextVideo
         _controller = State(initialValue: YouTubePlayerController(videoId: video.videoId, startAt: startAt))
     }
 
@@ -141,6 +145,9 @@ struct WatchPlayerView: View {
         .onChange(of: controller.currentTime) { _, newValue in
             updateActiveIndex(for: newValue)
         }
+        .onChange(of: controller.failure) { _, failure in
+            if let failure { videoUnavailable(failure) }
+        }
         .fullScreenCover(isPresented: $isFullscreen) {
             FullscreenPlayerView(
                 controller: controller,
@@ -190,11 +197,17 @@ struct WatchPlayerView: View {
         VStack(spacing: 0) {
             ZStack(alignment: .bottom) {
                 YouTubeEmbedView(controller: controller, attachmentToken: isFullscreen)
+                    .opacity(controller.failure == nil ? 1 : 0)
                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
                     .frame(maxWidth: .infinity)
                     .background(Color.black)
                     .accessibilityElement()
                     .accessibilityLabel("Video: \(video.title)")
+                    .overlay {
+                        if controller.failure != nil {
+                            PlaybackUnavailableView(hasNext: onNextVideo != nil, onNext: nextVideo)
+                        }
+                    }
                 if let seg = activeSegment {
                     FloatingSubtitle(
                         text: seg.text,
@@ -496,6 +509,25 @@ struct WatchPlayerView: View {
     }
 
     // MARK: - Fullscreen
+
+    /// The player refused the video: Okiri's own unavailable state replaces YouTube's
+    /// page (never shown), the video is remembered as unplayable and reported once.
+    private func videoUnavailable(_ failure: PlaybackFailure) {
+        isFullscreen = false
+        controller.pause()
+        store.recordUnplayable(itemId: "yt:\(failure.videoId)", videoId: failure.videoId, code: failure.code,
+                               surface: .watch, preloaded: nil, language: store.currentTargetLanguage.code)
+    }
+
+    /// "Next video": the caller's next one, or back to where Watch was opened from.
+    private func nextVideo() {
+        Haptics.tap()
+        if let onNextVideo {
+            onNextVideo()
+        } else {
+            dismiss()
+        }
+    }
 
     private func enterFullscreen() {
         Haptics.select()
@@ -1205,5 +1237,40 @@ struct WordCaptureSheet: View {
         .padding(14)
         .background(accent.opacity(0.1)).clipShape(.rect(cornerRadius: PlayerLayout.rowRadius, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: PlayerLayout.rowRadius, style: .continuous).stroke(accent.opacity(0.22), lineWidth: 1))
+    }
+}
+
+// MARK: - Unavailable
+
+/// Okiri's own "this video won't play" state (docs/unavailable-videos.md): shown in place
+/// of the player when YouTube refuses the video, so its error page never is.
+private struct PlaybackUnavailableView: View {
+    let hasNext: Bool
+    let onNext: () -> Void
+
+    var body: some View {
+        ZStack {
+            Color.black
+            VStack(spacing: 10) {
+                Image(systemName: "play.slash.fill")
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.85))
+                    .accessibilityHidden(true)
+                Text("This video can't play here")
+                    .scaledFont(16, weight: .bold)
+                    .foregroundStyle(.white)
+                Text("It may be blocked in your country, or it was removed.")
+                    .scaledFont(13)
+                    .foregroundStyle(.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
+                Button(action: onNext) {
+                    Label(hasNext ? "Next video" : "Choose another video", systemImage: "forward.fill")
+                }
+                .buttonStyle(.okiriGlass)
+                .padding(.top, 4)
+            }
+            .padding(16)
+        }
+        .accessibilityElement(children: .contain)
     }
 }

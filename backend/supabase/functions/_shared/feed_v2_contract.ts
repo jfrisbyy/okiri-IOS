@@ -134,6 +134,11 @@ export interface FeedV2Request {
   arms: Record<string, string | number | boolean>;
   /** Optional (FE-7): the learner's tier as the app knows it; absent = guest. Verified by the server. */
   entitlement?: EntitlementTier;
+  /**
+   * Optional (0026, no version bump): where the learner is (ISO 3166-1 alpha-2), for region
+   * availability. Absent = the server uses `news.countryCode`, then a platform country header.
+   */
+  country?: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -361,6 +366,9 @@ export function feedV2RequestProblems(input: unknown): string[] {
   }
   if ("entitlement" in r && !(ENTITLEMENT_TIERS as readonly unknown[]).includes(r.entitlement)) {
     out.push(`entitlement: one of ${ENTITLEMENT_TIERS.join("/")} (or absent)`);
+  }
+  if ("country" in r && !(r.country === null || (isString(r.country) && COUNTRY_CODE.test(r.country)))) {
+    out.push("country: ISO 3166 alpha-2, null or absent");
   }
   return out;
 }

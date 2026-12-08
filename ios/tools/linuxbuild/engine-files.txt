@@ -42,6 +42,7 @@ Services/FeedPractice.swift
 Services/FeedCache.swift
 Services/FeedCardFlows.swift
 Services/FeedPlayback.swift
+Services/PlaybackAvailability.swift   # unavailable videos: error codes, player pool plan, first-frame clock
 Services/FeedProving.swift
 Services/FeedRanker.swift
 Services/FeedScenes.swift

@@ -66,7 +66,12 @@ export interface YTVideoItem {
     liveBroadcastContent?: string;
     thumbnails?: { medium?: { url?: string }; high?: { url?: string }; default?: { url?: string } };
   };
-  contentDetails?: { duration?: string; contentRating?: { ytRating?: string } };
+  contentDetails?: {
+    duration?: string;
+    contentRating?: { ytRating?: string };
+    /** 0026: countries the video may (allowed) or may not (blocked) be viewed in; absent = everywhere. */
+    regionRestriction?: { allowed?: string[]; blocked?: string[] };
+  };
   statistics?: { viewCount?: string; likeCount?: string };
   status?: { embeddable?: boolean; privacyStatus?: string; madeForKids?: boolean; uploadStatus?: string };
   topicDetails?: { topicCategories?: string[] };
@@ -104,6 +109,10 @@ export interface VideoRow {
   privacy_status: string | null;
   is_age_restricted: boolean;
   made_for_kids: boolean | null;
+  /** 0026: ISO 3166-1 alpha-2 countries the video plays in; null = no allow-list. */
+  region_allowed: string[] | null;
+  /** 0026: countries where YouTube blocks it; null = none. */
+  region_blocked: string[] | null;
   source: VideoSource;
   source_ref: string | null;
   metadata_refreshed_at: string;
@@ -122,6 +131,7 @@ export type RejectReason =
   | "uncertain_audio_not_admitted"
   | "no_target_transcript"
   | "channel_rejected"
+  | "blocked_everywhere"
   | "gone";
 
 /** Difficulty features and the estimate drawn from them. */

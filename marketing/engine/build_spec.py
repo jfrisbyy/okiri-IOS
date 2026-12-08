@@ -28,8 +28,17 @@ Each segment is cut into *shots* of 1.5–3 s (theme.motion): alternate framings
 same footage (wide / mid / tight), each with a slow push-in or a Ken Burns move.
 Cuts land on emphasis words (French inside English narration, the tapped key, the
 start of each target-language line) and those cuts punch in tight. Segment changes
-get a transition (whip, flash or zoom), with a whoosh. Taps get a pop, countdowns a
-tick. Nothing here is language-specific.
+get a transition (whip, flash or zoom). Taps get a quiet pop, countdowns a tick.
+
+Sound (owner feedback, 9 Dec): a whoosh on every transition was distracting. Whooshes now mark
+big moments only, at most one per WHOOSH_GAP_S (15 s; "sfx": {"whoosh_gap_s": N} overrides):
+  priority 2  a segment authored with "whoosh": true, the first segment of a beat marked
+              "section": true, or a reveal (card variant "reveal")
+  priority 1  any other change of beat (the next part of the story)
+  never       ordinary cuts inside a beat, and any segment with "whoosh": false
+News, story and phrase (and the long-form series) get a CC0 music bed ducked under the voice
+(engine/music.py, assets/music/beds.json); viral, song and understand never do. Nothing here is
+language-specific.
 """
 import json
 import os
@@ -40,7 +49,8 @@ import unicodedata
 W, H = 1080, 1920
 SHOT_MIN, SHOT_TARGET, SHOT_MAX = 1.5, 2.4, 3.0
 STAGE_TOP, STAGE_BOTTOM = 430, 1130
-SFX = {"pop": ("sfx/pop.mp3", 0.32, 0.5), "whoosh": ("sfx/whoosh.mp3", 1.25, 0.2), "tick": ("sfx/tick.mp3", 0.27, 0.55)}
+SFX = {"pop": ("sfx/pop.mp3", 0.32, 0.3), "whoosh": ("sfx/whoosh.mp3", 1.25, 0.16), "tick": ("sfx/tick.mp3", 0.27, 0.5)}
+WHOOSH_GAP_S = 15.0
 WHOOSH_PEAK = 0.45  # seconds into whoosh.mp3 where it peaks; aligned to the cut
 TRANSITIONS = ["whip", "flash", "zoom"]
 
@@ -398,7 +408,7 @@ def main():
             if o["kind"] == "swap":
                 for it in o["items"]:
                     if it.get("toAt") is not None:
-                        spec["audio"].append(sfx("pop", it["toAt"] + 0.3, 0.28))
+                        spec["audio"].append(sfx("pop", it["toAt"] + 0.3, 0.18))
 
     # target captions never overlap: a caption ends when the next one starts
     caps = sorted(spec["captions"], key=lambda c: c["start"])
@@ -469,6 +479,7 @@ def main():
             segs.append((b, mm, starts[k], end))
 
     trans_i = 0
+    whoosh_cands = []
     for si, (b, mm, start, end) in enumerate(segs):
         src = media_meta[mm["src"]]
         fit = mm.get("fit", "cover")
@@ -507,9 +518,34 @@ def main():
                 prev["transOutDir"] = item["transDir"]
             if tr == "flash":
                 spec["flashes"].append({"t": item["start"]})
-            if tr in ("whip", "zoom", "flash"):
-                spec["audio"].append(sfx("whoosh", item["start"] - WHOOSH_PEAK, 0.2 if tr != "flash" else 0.12))
+            if tr in ("whip", "zoom", "flash") and mm.get("whoosh") is not False:
+                first_of_beat = si == 0 or segs[si - 1][0] is not b
+                pri = 2 if (mm.get("whoosh") or (first_of_beat and b.get("section"))) else (1 if first_of_beat else 0)
+                if pri:
+                    whoosh_cands.append((pri, item["start"], 0.16 if tr != "flash" else 0.1))
         spec["media"].append(item)
+    for c in spec["cards"]:
+        if c.get("variant") == "reveal":
+            whoosh_cands.append((2, c["start"], 0.14))
+    gap = (script.get("sfx") or {}).get("whoosh_gap_s", WHOOSH_GAP_S)
+    kept = []
+    for pri, t, vol in sorted(whoosh_cands, key=lambda x: (-x[0], x[1])):
+        if all(abs(t - k) >= gap for k in kept):
+            kept.append(t)
+            spec["audio"].append(sfx("whoosh", t - WHOOSH_PEAK, vol))
+    spec["sfx"] = {"whooshes": sorted(round(k, 2) for k in kept), "whoosh_gap_s": gap}
+
+    # ---------- music bed (news, story, phrase; never viral, song, understand) ----------
+    from music import plan as music_plan
+    clips = []
+    for m in spec["media"]:
+        if m.get("kind") == "video" and any(v > 0.05 for _, v in m.get("volume", [])):
+            clips.append((m["start"], m["end"]))
+    mus = music_plan(script, work, spec["duration"], narr, clips)
+    if mus and mus.get("missing"):
+        spec["music_missing"] = mus["missing"]
+    elif mus:
+        spec["music"] = mus
 
     # ---------- cadence report ----------
     changes = sorted({round(m["start"] + s["t0"], 2) for m in spec["media"] for s in m["shots"]} |
@@ -521,7 +557,8 @@ def main():
     print(f"spec: {spec['duration']:.2f}s, {len(spec['media'])} media segments, "
           f"{sum(len(m['shots']) for m in spec['media'])} shots (longest hold {longest:.1f}s), "
           f"{len(spec['captions'])} captions, {len(spec['voiceCaptions'])} narrator lines, "
-          f"{len(spec['cards'])} cards, {len(spec['overlays'])} overlays -> {out}")
+          f"{len(spec['cards'])} cards, {len(spec['overlays'])} overlays, "
+          f"{len(spec['sfx']['whooshes'])} whoosh(es), music: {spec.get('music', {}).get('bed', 'none')} -> {out}")
 
 
 def french_spacing(s):

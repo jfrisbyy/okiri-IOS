@@ -218,6 +218,10 @@ def sources(item):
     d = item.get("deck_data") or {}
     out += [dict(v, id=k) for k, v in (d.get("sources") or {}).items()]
     out += [dict(v) for v in item.get("sources", [])] if isinstance(item.get("sources"), list) else []
+    mus = (item.get("spec_data") or {}).get("music")
+    if isinstance(mus, dict) and mus.get("bed"):  # the CC0 music bed engine/music.py mixed in
+        out.append({"id": f"music:{mus['bed']}", "music": True, "license": mus.get("license", ""),
+                    "credit": mus.get("credit"), "url": mus.get("url")})
     return out
 
 

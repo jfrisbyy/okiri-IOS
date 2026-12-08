@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
@@ -17,6 +17,21 @@ import {Header, OverlayTrack} from './components/Overlays.jsx';
 import {ChalkDefs} from './components/Doodle.jsx';
 
 const fps = theme.fps;
+
+// Volume keyframes [[t, v], ...] (seconds, linear gain) -> Remotion volume callback.
+export const keyedVolume = (keys) => {
+  if (!keys || !keys.length) return 1;
+  const inc = keys.filter((k, i) => i === 0 || k[0] > keys[i - 1][0]);
+  const ts = inc.map((k) => k[0] * fps);
+  const vs = inc.map((k) => k[1]);
+  if (ts.length === 1) return vs[0];
+  return (f) => interpolate(f, ts, vs, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+};
+
+// The music bed (engine/music.py): one track from frame 0, levelled to the voice and ducked
+// under speech with keyframes.
+export const MusicBed = ({music}) =>
+  music ? <Audio src={staticFile(music.src)} volume={keyedVolume(music.keys)} /> : null;
 
 // Template v2: one full-bleed template for every content type. The type only changes
 // which beats, shots, cards, doodles and overlays the spec contains (engine/build_spec.py).
@@ -43,6 +58,7 @@ export const SocialVideo = ({spec}) => {
       <CardTrack spec={spec} t={t} />
       <Header spec={spec} t={t} />
       <OverlayTrack spec={spec} t={t} layer="top" />
+      <MusicBed music={spec.music} />
       {(spec.audio || []).map((a, i) => (
         <Sequence key={`a${i}`} from={Math.round(a.start * fps)} durationInFrames={Math.max(1, Math.round((a.to - a.from) * fps))} layout="none">
           <Audio

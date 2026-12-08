@@ -144,7 +144,7 @@ The reference is a New York Times Opinion short: full-bleed footage, a change ev
 **2. Motion cadence: something visible changes every 1.5–3 s.** `build_spec.py` does this from the beats and word timings; you choose the footage.
 - **Shots:** each segment is cut into wide / mid / tight framings of the same footage. Each has a slow push-in, or a Ken Burns move on stills.
 - **Punch-ins (zoom 1.18–1.38)** land on emphasis words: French inside English narration, the tapped key, and authored `emphasis` anchors. Target-language lines cut on their first word.
-- **Transitions** between segments cycle whip → flash → zoom, each with a whoosh.
+- **Transitions** between segments cycle whip → flash → zoom. Only big moments get a whoosh (see Sound).
 - **For Story and News,** alternate real photos and footage every 2–3 s with segment lists, and put a photo in a drawn frame now and then.
 - **For Phrase (no clip),** Ken Burns the generated images and let `swap` and `kinetic` carry the motion.
 
@@ -178,10 +178,16 @@ Every doodle is anchored to the word it illustrates, so it draws as the narrator
 - The header (brand bug, title chip, source pill, credit) is small and stacked top-left from y 232.
 - Cards, prompts and doodles live in the stage, y 430–1130. Captions live in the zone just above y 1490.
 
-**7. Sound.**
-- A soft pop on each tap, a whoosh on each transition, and a tick on each countdown number, all from `marketing/assets/sfx/` (sources in `assets/CREDITS.md`).
-- Keep them well under the voice: pop 0.5, whoosh 0.2, tick 0.55 against a voice at 1.0.
-- No music bed unless it is royalty-free and clean.
+**7. Sound.** (owner feedback, 9 Dec 2026: a whoosh on every transition was distracting)
+- **Whooshes mark big moments only**, at most one per 15 s (`build_spec.py`, `WHOOSH_GAP_S`; a script can set
+  `"sfx": {"whoosh_gap_s": N}`). Priority: a segment authored `"whoosh": true`, the first segment of a beat marked
+  `"section": true`, or a reveal card; then other beat changes. Ordinary cuts are silent; `"whoosh": false` mutes one.
+- **Quiet pops** on taps (0.3; 0.18 on a swap landing), a tick on each countdown number (0.5), voice at 1.0.
+- **Music beds** (CC0 only, `assets/music/beds.json`, credits in `assets/CREDITS.md`): news, story and phrase get a
+  bed by default; viral, song and understand never do (the clip has its own audio). `engine/music.py` levels the bed
+  to the narration and ducks it to about 24 dB under any voice or clip audio (17 dB under in pauses). Override with
+  `"music": {"bed": "<id>"}` or turn it off with `"music": false`. Fetch the beds once per machine:
+  `DOWNLOADS=… python3 -I engine/music.py fetch` (sha256-checked, never in git).
 
 ## Step 8: per-language variants
 - Everything language-specific lives in `languages/<lang>.json` and `content/<lang>/…`. That covers the handle, `langLabel`, the voice, the narration language per type and the dialect standard.

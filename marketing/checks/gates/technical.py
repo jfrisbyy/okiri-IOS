@@ -184,6 +184,12 @@ def video(ctx):
         gaps = [b - a for a, b in zip(changes, changes[1:])]
         data["longest_hold_s"] = round(max(gaps), 2) if gaps else None
         data["spec_duration_s"] = spec.get("duration")
+        if spec.get("music_missing"):
+            msg = f"music bed {spec['music_missing']} was not downloaded when the spec was built"
+            (warnings if ctx.pre_render else reasons).append(msg)
+        if spec.get("music"):
+            data["music_bed"] = spec["music"].get("bed")
+        data["whooshes"] = len((spec.get("sfx") or {}).get("whooshes", [])) if spec.get("sfx") else None
     else:
         warnings.append("no render spec: safe-zone and caption checks skipped")
     path = item.get("video")

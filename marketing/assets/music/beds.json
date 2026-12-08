@@ -1,0 +1,83 @@
+{
+ "_doc": "Background music beds (engine/music.py). Only CC0 / public-domain tracks; the audio itself never goes in git: engine/music.py fetch downloads each bed into $DOWNLOADS/music/<id>.mp3 and checks its sha256. Licences are recorded in assets/CREDITS.md. by_type picks the default bed; a script overrides it with \"music\": {\"bed\": <id>} or turns it off with \"music\": false. Types in never get no bed at all: the clip has its own audio.",
+ "duck": {
+  "_doc": "Levels relative to the narration's loudness (LUFS of voice.mp3). Under speech the bed sits speech_db below the voice; in pauses longer than gap_s it rises to gap_db below; attack/release are the ramp times.",
+  "speech_db": -24,
+  "gap_db": -17,
+  "gap_s": 0.9,
+  "attack_s": 0.12,
+  "release_s": 0.45,
+  "fade_in_s": 0.8,
+  "fade_out_s": 1.6
+ },
+ "never": ["viral", "song", "understand"],
+ "by_type": {
+  "news": "news-minimal",
+  "story": "story-warm",
+  "phrase": "phrase-chill",
+  "series_explainer": "series-playful",
+  "series_story": "series-mysterious"
+ },
+ "beds": {
+  "news-minimal": {
+   "title": "One Cool Minute",
+   "artist": "Loyalty Freak Music",
+   "album": "Minimal Ambient Bounce",
+   "page": "https://archive.org/details/LoyaltyFreakMusic-minimalAmbientBounce",
+   "url": "https://archive.org/download/LoyaltyFreakMusic-minimalAmbientBounce/Loyalty_Freak_Music_-_02_-_One_Cool_Minute.mp3",
+   "license": "CC0 1.0 (public domain dedication)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sha256": "8778d1e095ab7c6793d10ce9bbe1d9783c9ec6d558f11302ced2202b2c039a0c",
+   "start_s": 8,
+   "mood": "light minimal pulse, neutral"
+  },
+  "story-warm": {
+   "title": "The space is big",
+   "artist": "Komiku",
+   "album": "Little Cat in the Big Wide Space",
+   "page": "https://archive.org/details/komiku-little-cat-in-the-big-wide-space-03-the-space-is-deep",
+   "url": "https://archive.org/download/komiku-little-cat-in-the-big-wide-space-03-the-space-is-deep/Komiku%20-%20Little%20Cat%20in%20the%20Big%20Wide%20Space%20-%2001%20The%20space%20is%20big.mp3",
+   "license": "CC0 1.0 (public domain dedication)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sha256": "27cb42c3c22a315fb7154d09030738113c08c4e188b4ffb83cec3269cd0e1479",
+   "start_s": 4,
+   "mood": "warm, wide, ambient"
+  },
+  "phrase-chill": {
+   "title": "Cliff Road Chill",
+   "artist": "Komiku",
+   "album": "Cliff Road Chill (single)",
+   "page": "https://archive.org/details/komiku-cliff-road-chill",
+   "url": "https://archive.org/download/komiku-cliff-road-chill/Komiku%20-%20Cliff%20Road%20Chill.mp3",
+   "license": "CC0 1.0 (public domain dedication)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sha256": "951fa99da7736c9a9204d9c47611718d971be43030bdf3db2ade797417cace42",
+   "start_s": 12,
+   "mood": "lo-fi, relaxed"
+  },
+  "series-playful": {
+   "title": "Happy Sadie",
+   "artist": "Loyalty Freak Music",
+   "album": "CHILL FOR REAL !",
+   "page": "https://archive.org/details/loyalty-freak-music-chill-for-real",
+   "url": "https://archive.org/download/loyalty-freak-music-chill-for-real/Loyalty%20Freak%20Music%20-%20CHILL%20FOR%20REAL%20%21%20-%2002%20Happy%20Sadie.mp3",
+   "license": "CC0 1.0 (public domain dedication)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sha256": "c46645ea14e70f71d6502fe59b4e3122cd677c867ca179ac1ea95a623580b259",
+   "start_s": 6,
+   "mood": "playful, bouncy, light"
+  },
+  "series-mysterious": {
+   "title": "The space is mysterious",
+   "artist": "Komiku",
+   "album": "Little Cat in the Big Wide Space",
+   "page": "https://archive.org/details/komiku-little-cat-in-the-big-wide-space-03-the-space-is-deep",
+   "url": "https://archive.org/download/komiku-little-cat-in-the-big-wide-space-03-the-space-is-deep/Komiku%20-%20Little%20Cat%20in%20the%20Big%20Wide%20Space%20-%2002%20The%20space%20is%20mysterious.mp3",
+   "license": "CC0 1.0 (public domain dedication)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sha256": "2eee84aa392c2a37f6819a253d6bfd06b3e14275fc582c7f66220fb187336aff",
+   "start_s": 0,
+   "mood": "suspense, dark ambient"
+  }
+ }
+}

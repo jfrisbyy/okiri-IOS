@@ -396,6 +396,7 @@ final class FeedModel {
                 if first.band.level.order > inputs.level.order { inputs.level = first.band.level }
             }
             FirstOpen.apply(to: &inputs, seenContent: store.feedTaste.recentlySeen.count)   // wave 5: the first-open mix
+            inputs.reverseShare = reverseShare(for: inputs)   // wave 5: this learner's reverse-video share
             applyFollows()
             // FE-9: taste v2's hints (merged nodes with the liked music genres, the bandit's
             // samples, what is blocked), once the topic tree is loaded.
@@ -497,7 +498,8 @@ final class FeedModel {
         let quick = recall + packWords.singles
             + (readiness.offersConceptCards
             ? FeedInserts.quickChecks(from: store.gaps, language: language,
-                                      limit: Tuning.feedQuickCheckPoolSize, rng: &insertRandom)
+                                      limit: Tuning.feedQuickCheckPoolSize, rng: &insertRandom,
+                                      lookAlikesFirst: store.lookAlikesFirst)   // wave 5: look-alike words first
             : [])
         let speak = sayIts + (language.has(.speakingPrompts)
             ? FeedInserts.speakPrompts(level: store.learnerLevel, stretch: store.feedTaste.stretch,
@@ -526,19 +528,20 @@ final class FeedModel {
             plan.firstLearningAfter = Tuning.firstSessionPackAfterCard
         }
         // Task #35: official Okiri cards only within their share of the recent feed.
-        let candidates = OfficialShare.candidates(FirstOpen.scriptedCandidates(pool, scripted: firstSession?.isScripted == true),
-                                                  shown: items, follows: followList)   // wave 5: the starter set leads
-        let composition = ranker.compose(candidates: candidates, quickChecks: inputs.quick, speakPrompts: inputs.speak,
+        let candidates = OfficialShare.candidates(pool, shown: items, follows: followList)
+        let reverseShare = composeReverseShare   // wave 5: reverse videos within this learner's share
+        let composition = ranker.compose(candidates: ReverseMix.candidates(candidates, shown: items, share: reverseShare), quickChecks: inputs.quick, speakPrompts: inputs.speak,
                                          context: context, cadence: cadence, maxContent: maxContent,
                                          excluding: Set(items.map { $0.id }),
                                          today: todayCard, microLessons: firstOpenLearningCards() + inputs.reviews, progress: inputs.progress,
                                          scenes: inputs.scenes, plan: plan,
                                          follows: FollowShare(list: followList, tree: tasteTree, feed: items),
                                          afterContent: afterContent)
-        items += composition.items
+        let composed = ReverseMix.topUp(composition.items, pool: pool, shown: items, share: reverseShare)   // and the bridge
+        items += composed
         cadence = composition.cadence
         composerMarks.merge(composition.marks) { _, new in new }
-        let used = Set(composition.items.map { $0.id })
+        let used = Set(composed.map { $0.id })
         pool.removeAll { used.contains($0.id) }
         microPool.removeAll { used.contains($0.id) }
     }
@@ -846,6 +849,14 @@ final class FeedModel {
         guard let video = item.video, preparation[item.id] == nil else { return }
         let id = item.id
         preparation[id] = .loading
+        // Wave 5: a reverse card plays only with its checked AI subtitles in the feed language (never native lines).
+        if ReverseVideo.isReverse(item) {
+            let lines = await sources.reverseSubtitles(video.videoId, language.code, ReverseVideo.variant(for: store.learnerLevel))
+            guard !lines.isEmpty else { drop(id); return }
+            subtitles[id] = lines
+            preparation[id] = .ready
+            return
+        }
         let result = await sources.transcript(video.videoId)
         switch result {
         case .segments(let segments, let lineLanguage, _):
@@ -1027,6 +1038,7 @@ final class FeedModel {
         persist()
         if let action = FeedCardAction(signal) { recordAction(action, on: item, now: now) }
         store.newsPreferences.record(signal, on: item, language: language.code)   // FE-14: the news mix learns
+        reverseSignal(signal, for: item)   // wave 5: the learner's reverse-video share learns
     }
 
     func isLiked(_ item: FeedItem) -> Bool { store.feedTaste.isLiked(item.id) }
@@ -1506,6 +1518,7 @@ final class FeedModel {
         store.feedTaste = taste
         tasteSession = FeedSession()
         resetContextMemory()   // context signals: the habits per context go too
+        resetReverseMemory()   // wave 5: and the reverse-video adjustment
         persist()
         emit(TelemetryEvents.feedReset(), now: now)
     }

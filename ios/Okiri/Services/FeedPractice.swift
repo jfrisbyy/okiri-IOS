@@ -266,8 +266,11 @@ nonisolated enum FeedPractice {
     /// One micro lesson for a concept, or nil when it has no rule to state or
     /// fewer than `Tuning.feedMicroLessonMinItems` usable authored items.
     static func microLesson(concept: Concept, gaps: [GapItem], teaching: FoundationTeachingContent?,
-                            optionCount: Int, now: Date, rng: inout LessonRandom) -> FeedMicroLesson? {
-        let candidates = microCandidates(gaps, conceptId: concept.id, now: now)
+                            optionCount: Int, now: Date, rng: inout LessonRandom,
+                            lookAlikesFirst: Bool = false) -> FeedMicroLesson? {
+        // Wave 5: a beginner's lesson leads with look-alike words where the pair has them (`LookAlikeWords`).
+        let due = microCandidates(gaps, conceptId: concept.id, now: now)
+        let candidates = lookAlikesFirst ? LookAlikeWords.preferring(due) : due
         guard candidates.count >= max(1, Tuning.feedMicroLessonMinItems) else { return nil }
         let asked = Array(candidates.prefix(max(1, Tuning.feedMicroLessonMaxItems)))
         // Distractors come from the concept's other learner-facing items first.
@@ -414,7 +417,7 @@ extension AppStore {
             guard lessons.count < limit else { break }
             if let lesson = FeedPractice.microLesson(concept: concept, gaps: gaps(forConcept: concept.id),
                                                      teaching: teaching(concept.id), optionCount: options,
-                                                     now: now, rng: &rng) {
+                                                     now: now, rng: &rng, lookAlikesFirst: lookAlikesFirst) {
                 lessons.append(lesson)
             }
         }

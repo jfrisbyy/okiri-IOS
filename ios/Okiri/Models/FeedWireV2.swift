@@ -49,6 +49,8 @@ nonisolated enum FeedCandidateSource: String, Codable, CaseIterable, Hashable, S
     case official
     /// Wave 5 (first open): an Okiri discover piece or story served as a summary card.
     case discover
+    /// Wave 5 (reverse videos): a native-audio video with checked AI target subtitles (`ReverseVideo`).
+    case reverse
 }
 
 // MARK: - Shared value types (wire and FeedItem v2)
@@ -228,6 +230,9 @@ nonisolated struct FeedV2Request: Codable, Hashable, Sendable {
     /// Optional (wave 5, first open): which first session a `starter` request is (0 = the very first).
     /// Sent only above 0, so the first session's request reads the same to a server without it.
     var starterStage: Int? = nil
+    /// Optional (wave 5, reverse videos): this learner's reverse share of the video slots (0…1,
+    /// `ReverseMix.targetShare`); the server bounds it. Nil = the level's default.
+    var reverseShare: Double? = nil
 }
 
 // MARK: - Response

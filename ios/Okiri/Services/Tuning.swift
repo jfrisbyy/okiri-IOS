@@ -2650,9 +2650,6 @@ nonisolated extension Tuning {
     /// The highest level the first-open mix serves (the curated starter set is A1/A2); a learner placed
     /// above it gets the ordinary mix from the first request.
     static let firstOpenMaxLevel: CEFRLevel = .A2
-    /// The first session's scripted cards come from the starter set when the pool holds at least this
-    /// many starter items; else from the whole first-open mix.
-    static let firstOpenScriptedMinStarter: Int = 6
     /// The very first learning card of a new learner is a word pack trimmed to this many words, the
     /// most frequent first, asked as a meaning pick (`FirstOpen.easyFirstPack`).
     static let firstOpenFirstPackWords: Int = 3

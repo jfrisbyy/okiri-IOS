@@ -90,3 +90,29 @@ Owner decision: pass 3 notes, 8 December 2026 afternoon, "First open: a full, li
 
 The app build must come after the `feed` deploy. Only stage ≥ 1 requests carry the new
 `starterStage` field, and an older `feed` refuses unknown fields.
+
+## FE-1: G17b (true-beginner session success) before and after
+
+These are fast-suite runs: French, the topic-tree path, 3 days × 40 cards. The sim's v2 double now
+answers a starter request with the first-open mix: the starter set plus the ordinary sources.
+
+| Metric | Before (wave 4 tree) | After (this package) |
+|---|---|---|
+| **G17b**, true beginner's session success | **62.6%** | **69.2%** (still pending; the gate is 75–95%) |
+| True beginner's comfort share | 65.8% | 57.9% |
+| A1–B1 comfort | 70.5% | 68.3–68.7% |
+| Recall from session 3 | 11.1% | 14.4–16.1% |
+
+Every asserted gate passes, including G2, G3a, G9 and G17.
+
+**A variant was tried and dropped.** It kept the first session's 12 scripted cards to the starter set
+only.
+
+- With that variant, G17b was 64.5% and G9 failed (recall from session 3 fell to 8.5%).
+- So the composer interleaves the mix from the first card.
+- `FirstSessionTests` now asserts that the starter set is on the first page and among its first
+  cards, but no longer that it fills the first six.
+
+**What G17b still needs:** beginner content beyond the curated starter set. The sim's 60-word
+learner finds little comfortable even in the A1 starter Shorts. Generated or curated A1 clips would
+close the gap; more starter tagging alone would not.

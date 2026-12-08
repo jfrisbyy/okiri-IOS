@@ -641,7 +641,7 @@ nonisolated enum FeedInserts {
     /// shuffled), at most `limit`. A word with fewer than two usable distractors
     /// is skipped.
     static func quickChecks(from gaps: [GapItem], language: FeedLanguage, limit: Int,
-                            rng: inout LessonRandom) -> [FeedItem] {
+                            rng: inout LessonRandom, lookAlikesFirst: Bool = false) -> [FeedItem] {
         let eligible = gaps.filter(isEligible)
         var saved = eligible.filter { $0.sourceType != .foundation }
         var met = eligible.filter { $0.sourceType == .foundation }
@@ -649,6 +649,7 @@ nonisolated enum FeedInserts {
         met.sort { $0.id < $1.id }
         saved.shuffle(using: &rng)
         met.shuffle(using: &rng)
+        if lookAlikesFirst { met = LookAlikeWords.preferring(met) }   // wave 5: look-alike words first for beginners
         // Distractor meanings come from every learner-facing word with a resolved meaning.
         let meaningPool = gaps.filter { !$0.isProbe && !$0.needsTranslation && !normalized($0.englishTranslation).isEmpty }
             .sorted { $0.id < $1.id }

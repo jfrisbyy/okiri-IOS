@@ -174,3 +174,6 @@ Services/FeedCardDesign.swift       # wave 5 card overhaul: card families, palet
 Services/SignUpPrompt.swift         # wave 5 first open: the account ask after ~60 s of active scrolling, with backoff
 Services/GuestMigration.swift       # wave 5 first open: a guest's record merged into the account on sign-up (idempotent)
 Services/FirstOpen.swift            # wave 5 first open: the first-open mix's stage, the very easy first learning card
+Services/ReverseVideos.swift        # wave 5 reverse videos: the card, the learner's share and memory, the mix and bridge, AI subtitles client
+Services/FeedModel+Reverse.swift    # wave 5 reverse videos: FeedModel's share per request and compose, the signals it learns from
+Services/LookAlikeWords.swift       # wave 5 look-alike words first: computed cognates (edit distance to the gloss), beginners' ordering

@@ -310,6 +310,8 @@ nonisolated struct PoolFeedInputs: Sendable {
     var starter: Bool = false
     /// Wave 5 (first open): the first-open stage of a starter request (`FirstOpen.stage`); 0 = the very first.
     var starterStage: Int = 0
+    /// Wave 5 (reverse videos): this learner's reverse share (`FeedModel.reverseShare(for:)`); nil = the server's default.
+    var reverseShare: Double? = nil
     /// FE-14: the learner's news preferences for this language (mix, country); nil = the default mix.
     var newsPrefs: NewsPreferences? = nil
     /// FE-17: the profile layer P(t) (goals, declared interests, Kiri facts), node → 0…1, strongest first.
@@ -384,7 +386,8 @@ nonisolated enum PoolFeedRequests {
             seed: inputs.seed,
             arms: [:],
             entitlement: inputs.entitlement.rawValue,
-            starterStage: inputs.starter && inputs.starterStage > 0 ? inputs.starterStage : nil   // wave 5: first open
+            starterStage: inputs.starter && inputs.starterStage > 0 ? inputs.starterStage : nil,   // wave 5: first open
+            reverseShare: inputs.reverseShare.map { min(1, max(0, $0.isFinite ? $0 : 0)) }   // wave 5: reverse videos
         )
     }
 

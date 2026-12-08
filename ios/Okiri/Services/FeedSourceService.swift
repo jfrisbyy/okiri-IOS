@@ -69,18 +69,24 @@ nonisolated struct FeedSourceBatch: Sendable {
 nonisolated struct FeedSources: Sendable {
     var fetch: @Sendable (FeedSourceRequest) async -> FeedSourceBatch
     var transcript: @Sendable (String) async -> TranscriptResult
+    /// Wave 5 (reverse videos): a reverse card's checked AI subtitles (video id, target language, variant);
+    /// empty when none are ready. Defaults to none (tests and builds without a project).
+    var reverseSubtitles: @Sendable (String, String, String) async -> [TranscriptSegment]
 
     init(fetch: @escaping @Sendable (FeedSourceRequest) async -> FeedSourceBatch,
-         transcript: @escaping @Sendable (String) async -> TranscriptResult) {
+         transcript: @escaping @Sendable (String) async -> TranscriptResult,
+         reverseSubtitles: @escaping @Sendable (String, String, String) async -> [TranscriptSegment] = { _, _, _ in [] }) {
         self.fetch = fetch
         self.transcript = transcript
+        self.reverseSubtitles = reverseSubtitles
     }
 
     /// FE-8: the shared pool first, then the direct path (or the curated stand-ins)
     /// as the safe fallback (`PoolFeedService.poolFirst`).
     static let live = FeedSources(
         fetch: PoolFeedService.live,
-        transcript: { videoId in await TranscriptService.fetch(videoId: videoId) }
+        transcript: { videoId in await TranscriptService.fetch(videoId: videoId) },
+        reverseSubtitles: { videoId, lang, variant in await ReverseSubtitles.fetch(videoId: videoId, lang: lang, variant: variant) }
     )
 }
 

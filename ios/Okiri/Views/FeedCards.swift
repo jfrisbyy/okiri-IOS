@@ -243,6 +243,9 @@ struct FeedCardPage: View {
                 FeedSubtitleView(item: item, model: model, controller: controller, savedKeys: savedKeys,
                                  onWord: { word, line in actions.lookUpWord(item, word, line) })
             }
+            if let label = ReverseVideo.subtitlesLabel(for: item) {   // wave 5: reverse videos
+                FeedAISubtitlesLabel(text: label)
+            }
             HStack(spacing: Space.sm) {
                 creatorSlot
                 // FE-8 "Music", task #35 "By Okiri", wave 5 a reverse video's "EN → FR" (FeedCardChrome.badges).

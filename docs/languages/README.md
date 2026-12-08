@@ -447,3 +447,169 @@ These were not edited here:
   `docs/language-expansion.md` row 17 records 0.93 against MT, outside the tier-1 rule.
 - **`config.ts`:** `speak.routing.recognisers` has no entry for `tr`, `pl`, `id` or `vi`, and the
   comment on `liveTagged` still calls `multi` a 10-language set.
+
+
+## Round 4: Amharic, Yoruba, Tigrinya, Hausa and Oromo
+
+**The owner's question (8 December 2026):** how well could Okiri serve these five, which are
+under measured review and not yet on the launch list, at **full launch level**, and what is
+online to close each gap?
+
+**Constraints:**
+- no native or volunteer reviewer panel (a paid professional linguist, one-off, is proposed as
+  an owner decision);
+- no AI likeness of real people;
+- commercial licences only, or flagged.
+
+**Where to read:**
+- the plain-English owner summary: [`round4-readiness.md`](round4-readiness.md);
+- the measurements: `ios/tools/language-readiness/round4/RESULTS.md`. Its numbers are now
+  filled into the five briefs, tagged [M round 4]. The round-4 validator re-computed every ASR
+  WER from the raw outputs and got the same figures.
+
+| Code | Language | Brief | Concept map | Concepts | Verdict |
+|---|---|---|---|---|---|
+| `ha` | Hausa | [`ha.md`](ha.md) | [`../curriculum/ha.md`](../curriculum/ha.md) | 197 | Launch with listed work, the closest of the five (about 75–110 days); linguist one-off recommended for tone and length |
+| `am` | Amharic | [`am.md`](am.md) | [`../curriculum/am.md`](../curriculum/am.md) | 209 | Launch with listed work (about 90–125 days); linguist one-off required for the reading aid |
+| `yo` | Yoruba | [`yo.md`](yo.md) | [`../curriculum/yo.md`](../curriculum/yo.md) | 203 | Launch with listed work (about 95–135 days), gated on a tone-error check and a voice that passes; linguist one-off required |
+| `om` | Oromo (Afaan Oromoo, West Central) | [`om.md`](om.md) | [`../curriculum/om.md`](../curriculum/om.md) | 205 | Hold: no big-vendor voice, open ASR 65% WER. About 75–110 days once a voice and an ASR route pass |
+| `ti` | Tigrinya (Eritrean and Tigray) | [`ti.md`](ti.md) | [`../curriculum/ti.md`](../curriculum/ti.md) | 216 | Hold: weakest writing, ASR 52–61% with wrong-script output, no big-cloud speech. About 120–160 days once unblocked |
+
+### Combined view (round 4)
+
+ASR figures are open models on read or elicited speech (no real feed clips, no vendor API);
+chrF++ is Okiri's writer model on 40 FLORES-200 devtest sentences, with
+NLLB-200-600M in brackets. Google Translate was not measured.
+
+| Code | Variety and script | Caption ASR | Live / learner ASR | TTS | Writing, measured (chrF++ English→) | Biggest risk |
+|---|---|---|---|---|---|---|
+| `ha` | Kano-based standard; Boko with hooked letters (hooks folded in grading); tone and length unwritten | No YouTube auto-captions. Bake-off: Scribe ("Good"), Chirp 3, Deepgram `ha`, AWS (batch), Azure LLM Speech, Omnilingual. **Omnilingual 24.2% / MMS 24.7% WER** on FLEURS; hooks partly dropped [M] | Deepgram Nova-3 `ha` (`liveTarget`) if it passes; else `chunked`. Agents accept `ha` | ElevenLabs v4 and v3, Gemini Flash and Flash-Lite, Spitch [I]; designed voices only; no Azure | **50.9** (48.0) [M] | Tone and length unmarked and unverified; hooks dropped in real text |
+| `am` | Standard Addis Ababa Amharic; fidel, homophone letters folded in grading | No captions on sampled clips. Bake-off: Chirp 3, Azure, AWS, Deepgram `am`, Scribe ("Moderate"), Omnilingual. **MMS 28.4%; Omnilingual 49.0% raw, 22.9% after clitic re-join**, space-free CER 5.5 [M] | Deepgram Nova-3 `am` (`liveTarget`) if it passes; else Azure or AWS streaming; else `chunked`. `am` not in `agentLanguages` | Azure (Mekdes, Ameha), ElevenLabs v4, Gemini Flash and Flash-Lite; Spitch and Addis AI unconfirmed | **38.9** (37.8) [M] | Reading aid: gemination and the sixth-order vowel are unwritten |
+| `yo` | Standard Yoruba, 1966 orthography; tone marks shown from A1, unmarked learner input accepted | No YouTube auto-captions. Bake-off: Chirp 3, Azure LLM Speech, Deepgram `yo`, Scribe, Intron, Spitch, Omnilingual. **Omnilingual 48.6% / MMS 53.8% WER**; tone marks kept [M] | Deepgram Nova-3 `yo` (`liveTarget`) if it passes; else `chunked`. Agents accept `yo` | **ElevenLabs v3 only**, Spitch [I]; no Azure, Google or Gemini (contradicts `african-languages.md`) | **35.5** (24.2); 88.8% of aligned words with exact tone marks [M] | Residual tone errors in generated text (rate unknown); thin voice supply |
+| `om` | West Central Oromo; Qubee (apostrophe and h folded) | No YouTube auto-captions. Bake-off: Addis Scribe (API or OpenMDW model), Chirp 2, Azure LLM Speech, Omnilingual, CC BY fine-tunes. **MMS 64.7% / Omnilingual 69.4% WER** [M] | `chunked`; Addis Scribe streaming (`liveTarget`) if it passes. No Agents | **None from big vendors** [M]; Addis Voices 2 only (terms and voice consent unread) | **40.5** (29.1) [M] | One regional voice vendor; ASR needs a fine-tune or vendor route |
+| `ti` | One core, learner picks Eritrean or Tigray; fidel, own `ti-fidel-v1` fold (never the Amharic one) | No big-cloud ASR at all. Bake-off: Addis Scribe, Intron, Omnilingual, own fine-tune. **Omnilingual 52.0% WER** (WAXAL spontaneous), 60.7% (Common Voice), **2 of 17 clips in Arabic script** [M] | Addis Scribe streaming if terms allow; else `chunked`. No Agents | **Gemini 3.8 Flash TTS only** [M]; Addis Voices 2 announced | **24.5** (20.9), weakest [M] | Weakest writing and no big-cloud speech; variety politics |
+
+### Shared work in round 4
+
+| Shared piece | Used by |
+|---|---|
+| Ethiopic script track and fidel input (one engine, two separate fold tables) | am, ti (build Amharic first: saves about 20–25 days for ti) |
+| Ethiopic-only output mask on Omnilingual (it has no language conditioning) and a clitic re-join | am, ti |
+| HornMorpho analyser on the server only (GPL-3.0) | am, ti, om |
+| Diacritic restorers in the caption and writing pipelines | yo (tone marks), ha (hooked letters) |
+| Own Omnilingual fine-tune and GOP pronunciation scorer (no vendor scores any of the five) | all five |
+| Own turn-based call loop (Agents cannot run the language) | ti, om (and am if its Agents test fails) |
+| Commercial-terms enquiries with African vendors | Addis AI (am, ti, om), Spitch (yo, ha, am), Intron (all) |
+
+### Cross-language owner decisions (round 4)
+
+The full list is in [`round4-readiness.md`](round4-readiness.md) under "Owner decisions". The
+main ones:
+1. **A paid linguist one-off per language**, in two steps: a 2–4-hour writing check of about 50
+   generated sentences (ti and om first), then the full engagement for languages that proceed:
+   am 8–12 days, yo 10–14, ti 12–16 (both varieties), ha 8–12 (recommended), om 8–12.
+2. **API keys for a vendor ASR bake-off** on the same clip sets (cents per language).
+3. **Share-alike data** (WAXAL, BibleTTS, Horn-ASR) and the African Voices terms.
+4. **Voices and the likeness rule:** designed vendor voices only; and whether an own voice
+   trained on one consenting, paid speaker counts as an AI likeness (the ti brief says it does;
+   the ha and om briefs propose such voices).
+5. **Orthography and variety policies:** the Yoruba tone gate, Amharic homophone folding, Hausa
+   'y or ƴ, the Tigrinya default variety, Oromo naming.
+6. **The FE-21 recognition-only exemption** for the grammar concepts listed in
+   `../curriculum/README.md`.
+
+### Documents outside this folder that now disagree (round 4)
+
+These were not edited here:
+- **`docs/african-languages.md`** marks Gemini TTS "yes" for Yoruba; the Gemini API table read
+  on 8 December 2026 lists Amharic, Hausa and Tigrinya but not Yoruba or Oromo.
+- **Gemini TTS model names:** round 4 names Gemini 3.8 Flash and Flash-Lite TTS; round 4b's
+  RESULTS.md names Gemini 3.1 Flash TTS Preview and 2.5 Pro Preview TTS for the same page; the
+  Addis AI benchmark cited in `am.md` names Gemini 3.1 Flash TTS. Recheck.
+- **`docs/language-expansion.md` row 40** (Amharic: score 45, Whisper WER 140.3, 2023 LLM/MT
+  ratio 0.25) is superseded by the round-4 numbers.
+- **Scorer drift:** `yo.md` and `ha.md` re-scored the earlier FLEURS outputs with their own
+  scorers (Yoruba 51.4%, Hausa 24.9% WER); the round-4 scorer reproduces the published 48.6% and
+  24.2% in `docs/omnilingual-vs-mms.md`.
+- **Spitch Amharic:** `am.md` found no Amharic on Spitch's pages; RESULTS.md infers it from the
+  SDK's voice names. Both are unverified.
+- **Addis AI** was not in RESULTS.md's TTS check, so its "no commercial Oromo voice" means none
+  from the big vendors; the om and ti briefs found Addis Voices 2.
+- **`config.ts`:** `speak.routing.recognisers` has no entry for any of the five;
+  `agentLanguages` has `yo` and `ha` but not `am`, `ti` or `om`.
+
+## Round 4b: isiZulu, Kikongo and Fula
+
+**The owner's question (8 December 2026):** how well could Okiri serve these three at **full
+launch level**, and what is online to close each gap?
+
+**Constraints:**
+- no native or volunteer reviewer panel (a paid professional linguist, one-off, is proposed as
+  an owner decision);
+- no AI likeness of real people;
+- commercial licences only, or flagged.
+
+**Where to read:**
+- the plain-English owner summary: [`round4b-readiness.md`](round4b-readiness.md);
+- the measurements: `ios/tools/language-readiness/round4b/RESULTS.md`. Its numbers are now
+  filled into the three briefs, tagged [M: round4b].
+
+| Code | Language | Brief | Concept map | Concepts | Verdict |
+|---|---|---|---|---|---|
+| `zu` | isiZulu | [`zu.md`](zu.md) | [`../curriculum/zu.md`](../curriculum/zu.md) | 197 | Launch with listed work (about 55–80 days); linguist one-off recommended |
+| `kg` | Kikongo, taught as Kikongo ya Leta / Kituba (`ktu`) | [`kg.md`](kg.md) | [`../curriculum/kg.md`](../curriculum/kg.md) | 177 | Hold: no ASR or test set; voice untested. About 90–130 days after a speech-data purchase; after Lingala |
+| `ff` | Fula, taught as Pulaar (Pular accepted) | [`ff.md`](ff.md) | [`../curriculum/ff.md`](../curriculum/ff.md) | 207 | Hold: weakest measured text and ASR; variety decision first. About 95–140 days plus a 12–15-day linguist |
+
+### Combined view (round 4b)
+
+| Code | Variety taught | Caption ASR | Live / learner ASR | TTS | LLM / MT, measured (chrF++ English→) | Biggest risk |
+|---|---|---|---|---|---|---|
+| `zu` | Standard isiZulu; urban mixed speech accepted | YouTube auto-captions → second recogniser (Deepgram, Chirp, Azure, AWS, Scribe, Vulavula or Omnilingual). **Omnilingual 1B 28.4% WER / 5.5% CER** on FLEURS read speech; clicks kept 50–92% [M] | Deepgram Nova-3 `zu` (`liveTarget`) if it wins a learner test; else `chunked`. Agents accept `zu` | ElevenLabs v4 / v4 Turbo; Azure (2 voices) | **52.5 / 55.5** (NLLB-600M 49.2 / 52.6) [M] | Generated text unchecked by a native speaker; real-clip caption accuracy unmeasured |
+| `kg` | Kituba, western DRC norm | **None anywhere**; not measurable (no test set; no model lists Kongo or Kituba) [M/V]. Own Omnilingual fine-tune on licensed data | `chunked` on the own model; no Agents | Gemini API "Kongo" only, untested | **47.6** when asked for Kituba (NLLB 44.9); 28.7 when the model chose Kongo-proper forms [M] | No speech data or recogniser; variety confusion (FLORES `kon` is Kituba) |
+| `ff` | Pulaar | No YouTube captions. Measured only on Nigerian Fulfulde: **MMS 46.4%, Omnilingual 53.3% WER** (FLEURS), 56–59% (WAXAL spontaneous). MMS drops ɓ/ɗ [M]. Pulaar fine-tune (Apache-2.0) to bake off | `chunked` on the Pulaar fine-tune or an own model; no Agents | ElevenLabs v4 "Fula (Pulaar)", designed voices only; Gemini "Nigerian Fulfulde" | **23.1** when asked for Nigerian Fulfulde, 19.1 unprompted (NLLB 19.0 / 15.6) [M] | Unreliable generated text; every benchmark is the wrong variety |
+
+### Shared work in round 4b
+
+| Shared piece | Used by |
+|---|---|
+| Own turn-based call loop (Agents reject the language) | kg, ff (with ln, ht, jam, pcm, kea, tw) |
+| Own Omnilingual fine-tune in the speech worker, and GOP pronunciation scoring on it | zu (scorer; clicks need calibration), kg (recogniser and scorer), ff (recogniser and scorer) |
+| A variety gate on generated text, named in every prompt | kg (Kituba vs Kongo and Lingala), ff (Pulaar vs Pular and Eastern) |
+| A Jehovah's Witness and Bible filter on web text | kg (94% of the Kituba web), ff, zu |
+| A morphological splitter for taps, counts and grading | zu (ZulMorph), kg (prefix stripper), ff (to build; none exists) |
+| Hook and variant folding in grading and ASR scoring | ff (ɓ ɗ ƴ ŋ ñ), zu (spelling variants; clicks never folded) |
+
+### Cross-language owner decisions (round 4b)
+
+The full list is in [`round4b-readiness.md`](round4b-readiness.md) under "Owner decisions". The
+main ones:
+1. **A paid linguist one-off per language:**
+   - zu: 6–8 days, recommended;
+   - kg: 8–10 days, required;
+   - ff: 12–15 days, required.
+2. **Varieties:** Kituba for `kg`, tagged `ktu`; Pulaar or Nigerian Fulfulde for `ff`.
+3. **Kituba speech data:** a Labari quote, a licence for the Kituba-TTS dataset, or Radio Okapi
+   permission plus paid transcription.
+4. **Voices:**
+   - zu: listen to Azure and ElevenLabs v4 before choosing;
+   - kg: test Gemini "Kongo", with a voice actor as the fallback;
+   - zu and ff: an optional commissioned performer each.
+5. **Share-alike data:**
+   - the WAXAL Fula sets;
+   - the isiZulu learner corpus and Belebele, for evaluation only.
+6. **The FE-21 recognition-only exemption** for the grammar concepts listed in
+   `../curriculum/README.md`.
+
+### Documents outside this folder that now disagree (round 4b)
+
+These were not edited here:
+- **`docs/african-languages.md`:**
+  - its "Kongo" rows (NLLB 45.3 / 42.9, Gemini "Kongo") describe Kituba, because FLORES+ now
+    labels the set `ktu_Latn`, "Kituba (DRC)";
+  - its "Fula 46.4% WER" was measured on FLEURS `ff_sn`, which is Nigerian Fulfulde text read
+    aloud, not Senegalese Pulaar.
+- **Gemini TTS model names:** the kg and ff briefs name Gemini 3.8 Flash and Flash-Lite TTS,
+  while RESULTS.md names Gemini 3.1 Flash TTS Preview and 2.5 Pro Preview TTS for the same page.
+  Recheck the names.
+- **`config.ts`:** `speak.routing.recognisers` has no `zu`, `kg` or `ff` entry, and
+  `agentLanguages` has `zu` but not `kg` or `ff`.

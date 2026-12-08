@@ -1,0 +1,67 @@
+[
+ {
+  "lang": "yor_Latn",
+  "hyp": "hyp.nllb600m.yor_Latn.txt",
+  "n": 40,
+  "chrfpp": 24.24845775970841,
+  "lo": 21.161174741023604,
+  "hi": 27.111103030156176,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0",
+  "yoruba": {
+   "sentences": 40,
+   "tone_marked_share_hyp": 0.6011632737847944,
+   "tone_marked_share_ref": 0.5553838227717671,
+   "aligned_words": 381,
+   "exact_diacritics": 0.7585301837270341,
+   "underdots_match": 0.916010498687664
+  },
+  "yoruba_marked_refs": {
+   "sentences": 30,
+   "tone_marked_share_hyp": 0.6119010005265929,
+   "tone_marked_share_ref": 0.6842461122379987,
+   "aligned_words": 302,
+   "exact_diacritics": 0.8509933774834437,
+   "underdots_match": 0.9503311258278145
+  },
+  "refs_unmarked": 6,
+  "chrfpp_if_tones_stripped": 14.326908780695371
+ },
+ {
+  "lang": "yor_Latn",
+  "hyp": "hyp.claude.yor_Latn.txt",
+  "n": 40,
+  "chrfpp": 35.526304781247624,
+  "lo": 31.554690815579278,
+  "hi": 39.49803402027728,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0",
+  "yoruba": {
+   "sentences": 40,
+   "tone_marked_share_hyp": 0.6781774580335731,
+   "tone_marked_share_ref": 0.5553838227717671,
+   "aligned_words": 477,
+   "exact_diacritics": 0.7945492662473794,
+   "underdots_match": 0.9350104821802935
+  },
+  "yoruba_marked_refs": {
+   "sentences": 30,
+   "tone_marked_share_hyp": 0.6868437306979617,
+   "tone_marked_share_ref": 0.6842461122379987,
+   "aligned_words": 374,
+   "exact_diacritics": 0.8877005347593583,
+   "underdots_match": 0.9652406417112299
+  },
+  "refs_unmarked": 6,
+  "chrfpp_if_tones_stripped": 16.465655282840196
+ },
+ {
+  "paired": {
+   "first": "hyp.nllb600m.yor_Latn.txt",
+   "second": "hyp.claude.yor_Latn.txt",
+   "diff": 11.277847021539216,
+   "lo": 8.150308262406906,
+   "hi": 15.109510677757402
+  }
+ }
+]

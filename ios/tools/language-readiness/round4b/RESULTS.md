@@ -26,7 +26,7 @@ after scoring (the translations are derivatives of CC-BY-SA source text).
   ordered by `sha1("devtest:<line>")` (`flores_sample.py`). **Sample A** = positions 0–39,
   the same 40 sentences as round 4 (am, yo, ti, ha, om), so the numbers are comparable across
   rounds. **Sample B** = positions 40–79, used for the variety-matched second pass (below).
-- **LLM.** The agent (Claude Opus 5.5, the model family Okiri's LLM tier uses) translated the
+- **LLM.** The agent (a Claude model, the model family Okiri's LLM tier uses) translated the
   English source sentence by sentence, without access to the references, in one pass, no
   post-editing. This is roughly what Okiri's generation tier can write unaided in each language.
 - **NLLB.** `facebook/nllb-200-distilled-600M` (CC-BY-NC-4.0: evaluation only), community

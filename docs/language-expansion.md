@@ -75,7 +75,7 @@ language; CPU, int8, beam 5) [M]:
 **Translation and writing** [V and M]:
 - Published FLORES-200 results, English → Lingala, chrF++: ChatGPT (2023) 14.8, NLLB 48.0,
   Google Translate 48.4. English → French: ChatGPT 71.1, GPT-4 71.7 [V].
-- My own check, labelled as such: I (Claude Opus 5.5) translated 20 FLORES sentences each way
+- My own check, labelled as such: I translated 20 FLORES sentences each way
   without seeing the references. English → Lingala chrF++ **52.7**; Lingala → English chrF++
   **54.3** [M]. Twenty sentences is a rough indicator, and FLORES may be in my training data.
   It says frontier models in late 2026 write usable Lingala, unlike 2023's ChatGPT. It does not
@@ -392,8 +392,8 @@ well above these numbers until in-domain data is added [I].
 | English → Lingala | ChatGPT (gpt-3.5, 2023), zero-shot / five-shot | 14.8 / 14.7 | Robinson et al. 2023, FLORES-200 devtest [V] |
 | | NLLB-200 (MoE) | 48.0 | same [V] |
 | | Google Translate | 48.4 | same [V] |
-| | **Claude Opus 5.5 (my own output, 20 sentences)** | **52.7** (chrF 56.5, BLEU 14.3) | [M] |
-| Lingala → English | **Claude Opus 5.5 (my own output, 20 other sentences)** | **54.3** (chrF 55.6, BLEU 29.2) | [M] |
+| | **a Claude model (my own output, 20 sentences)** | **52.7** (chrF 56.5, BLEU 14.3) | [M] |
+| Lingala → English | **a Claude model (my own output, 20 other sentences)** | **54.3** (chrF 55.6, BLEU 29.2) | [M] |
 | English → French (control) | ChatGPT 71.1, GPT-4 71.7, NLLB 69.7, Google 72.7 | | [V] |
 
 - **Read with care.** Twenty sentences per direction is a small sample; FLORES has been public

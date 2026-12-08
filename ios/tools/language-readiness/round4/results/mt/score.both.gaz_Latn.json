@@ -1,0 +1,31 @@
+[
+ {
+  "lang": "gaz_Latn",
+  "hyp": "hyp.nllb600m.gaz_Latn.txt",
+  "n": 40,
+  "chrfpp": 29.072784535825814,
+  "lo": 24.88396238655549,
+  "hi": 33.3449245446755,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0"
+ },
+ {
+  "lang": "gaz_Latn",
+  "hyp": "hyp.claude.gaz_Latn.txt",
+  "n": 40,
+  "chrfpp": 40.49267323444353,
+  "lo": 37.09594503805776,
+  "hi": 44.444236170996895,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0"
+ },
+ {
+  "paired": {
+   "first": "hyp.nllb600m.gaz_Latn.txt",
+   "second": "hyp.claude.gaz_Latn.txt",
+   "diff": 11.419888698617715,
+   "lo": 7.935641290472489,
+   "hi": 14.804546918287482
+  }
+ }
+]

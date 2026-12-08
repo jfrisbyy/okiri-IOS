@@ -1,0 +1,31 @@
+[
+ {
+  "lang": "amh_Ethi",
+  "hyp": "hyp.nllb600m.amh_Ethi.txt",
+  "n": 40,
+  "chrfpp": 37.8488916071096,
+  "lo": 33.49867312588135,
+  "hi": 42.0707955664187,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0"
+ },
+ {
+  "lang": "amh_Ethi",
+  "hyp": "hyp.claude.amh_Ethi.txt",
+  "n": 40,
+  "chrfpp": 38.8700110161822,
+  "lo": 35.67077002537704,
+  "hi": 42.241012113678444,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0"
+ },
+ {
+  "paired": {
+   "first": "hyp.nllb600m.amh_Ethi.txt",
+   "second": "hyp.claude.amh_Ethi.txt",
+   "diff": 1.0211194090725968,
+   "lo": -2.3685157958190217,
+   "hi": 4.314299383717355
+  }
+ }
+]

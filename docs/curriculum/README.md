@@ -195,3 +195,77 @@ description at all. Each map's "judgement calls to verify" section lists what to
     two tone-mark placements in real use [V computed].
 - **Not checked:** every other example form is [I], and none has been checked by a native
   speaker.
+
+
+## Round 4: Amharic, Yoruba, Tigrinya, Hausa and Oromo
+
+Five maps (8 December 2026) for languages under measured review, not yet on the launch list,
+written for the owner's question about **full launch level**. Each has a brief with the same
+code in `../languages/`. Owner summary with the round-4 measurements:
+`../languages/round4-readiness.md`.
+
+| Map | A1 | A2 | B1 | B2 | C1 | C2 | Total |
+|---|---|---|---|---|---|---|---|
+| am (Standard Addis Ababa Amharic, fidel; 19 script-track concepts) | 70 | 42 | 33 | 27 | 21 | 16 | 209 |
+| yo (Standard Yoruba, 1966 orthography; tone marks shown from A1) | 54 | 40 | 38 | 30 | 24 | 17 | 203 |
+| ti (one core, Eritrean or Tigray home variety; fidel; 19 script-track concepts) | 75 | 44 | 33 | 27 | 21 | 16 | 216 |
+| ha (Kano-based standard, Boko with hooked letters; tone and length by ear) | 51 | 40 | 35 | 30 | 24 | 17 | 197 |
+| om (West Central Oromo, standard Qubee; other varieties accepted) | 54 | 44 | 37 | 30 | 23 | 17 | 205 |
+
+- **Validation:** all five pass `validate.py`, re-run 8 December 2026 by the round-4
+  synthesizer. No format fixes were needed.
+- **Shared ids:** `yo.md` uses 102 of the 103 shared ids (it leaves out `question-intonation`);
+  the other four use all 103.
+- **Script track:** am and ti file their `script-` concepts (plus `alphabet-and-spelling-aloud`)
+  as pronunciation, outside level-up, with `script-reading-fluency` as the A1 reading gate, as
+  ko, hi, ja, zh and ar do.
+- **Recognition-only grammar concepts** (same convention; the same FE-21 exemption request):
+  - am: `geez-and-archaic-forms-recognition`;
+  - yo: `ifa-and-classical-verse-recognition`, `dialect-grammar-recognition-yo`;
+  - ti: `geez-and-archaic-forms-recognition-ti`;
+  - ha: `praise-epithet-and-verse-recognition`, `ajami-and-older-texts-recognition`;
+  - om: `oral-poetry-structure-om`, `regional-grammar-recognition-om`,
+    `ritual-and-archaic-language-recognition`.
+- **Sources and example forms:**
+  - am: letter order and many forms counted in the FineWeb-2 `amh_Ethi` test file; gemination in
+    the romanisation from two CC BY 4.0 lexicons and HornMorpho, never from an LLM;
+  - yo: [V-att] forms attested in Common Voice, FLEURS or BBC Yorùbá text; A1–A2 order from a
+    first tone-marked frequency list (1.27M tokens);
+  - ti: forms and spelling habits counted in the full FineWeb-2 `tir_Ethi` train split, split by
+    Eritrean, Tigray and international sites;
+  - ha: [V-att] forms attested in FLEURS `ha_ng` or in BBC, DW and Aminiya Hausa headlines;
+  - om: forms checked against the FineWeb-2 `gaz_Latn` test split, FLEURS `om_et` and the BBC and
+    VOA Afaan Oromoo front pages.
+- **Not checked:** glosses, and every form without an attestation tag, are [I]. Each map's
+  "judgement calls to verify" lists the doubtful ones.
+- **Native review:** none of the maps has been checked by a native speaker. In place of a panel,
+  the briefs propose one paid professional linguist per language, as a one-off owner decision.
+
+## Round 4b: isiZulu, Kikongo and Fula
+
+Three more maps (8 December 2026), written for the owner's question about **full launch level**.
+Owner summary: `../languages/round4b-readiness.md`.
+
+| Map | A1 | A2 | B1 | B2 | C1 | C2 | Total |
+|---|---|---|---|---|---|---|---|
+| zu (standard isiZulu, PanSALB 2023 spelling; urban Durban and Gauteng speech accepted) | 52 | 39 | 37 | 29 | 23 | 17 | 197 |
+| kg (Kikongo ya Leta / Kituba, western DRC norm; Congo-Brazzaville forms accepted; Kongo languages recognition only) | 46 | 37 | 32 | 25 | 22 | 15 | 177 |
+| ff (Pulaar, Fuuta Tooro; Pular accepted; Central and Eastern Fulfulde recognition only) | 56 | 42 | 37 | 31 | 24 | 17 | 207 |
+
+- **Validation:** all three pass `validate.py`, re-run 8 December 2026 by the round-4b
+  synthesizer. No format fixes were needed.
+- **Shared ids:** `zu.md` uses all 103 shared ids.
+- **Recognition-only grammar concepts** (same convention; the same FE-21 exemption request):
+  - zu: `izibongo-and-poetic-language`, `archaic-and-literary-forms-zu`;
+  - kg: `kongo-forms-recognition`, `church-register-recognition`;
+  - ff: `pular-verb-forms-recognition`, `eastern-fulfulde-recognition`, `verse-and-epic-forms`,
+    `central-fulfulde-recognition`.
+- **Sources and example forms:**
+  - zu tags as [V-att] about 60 forms attested in FLEURS `zu_za` transcripts or in Isolezwe and
+    Ilanga headlines;
+  - kg rests on the APiCS Kikongo-Kituba dataset (Mufwene 2013, 181 glossed examples);
+  - ff tags as [V-att] forms counted in WAXAL, Omnilingual-corpus and FLEURS transcripts.
+- **Not checked:** every other form is [I]. Each map's "judgement calls to verify" lists the
+  doubtful ones.
+- **Native review:** none of the maps has been checked by a native speaker. In place of a panel,
+  the briefs propose one paid professional linguist per language, as a one-off owner decision.

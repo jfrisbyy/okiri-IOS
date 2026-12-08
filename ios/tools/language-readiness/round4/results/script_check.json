@@ -1,0 +1,296 @@
+[
+ {
+  "file": "omni1b_yo_ng.json",
+  "tag": "omni1b",
+  "dataset": "yo_ng",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3791
+  },
+  "ref_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3846
+  },
+  "hyp_marks": {
+   "tone_marked_vowel_share": 0.574585635359116,
+   "underdot_letter_share": 0.10946979688736481
+  },
+  "ref_marks": {
+   "tone_marked_vowel_share": 0.5913389746142359,
+   "underdot_letter_share": 0.09646385855434217
+  },
+  "word_agreement": {
+   "aligned_words": 815,
+   "exact_diacritics": 0.7766871165644171,
+   "underdots_match": 0.943558282208589
+  }
+ },
+ {
+  "file": "mms_yo_ng.json",
+  "tag": "mms",
+  "dataset": "yo_ng",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3829
+  },
+  "ref_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3846
+  },
+  "hyp_marks": {
+   "tone_marked_vowel_share": 0.5615346287992028,
+   "underdot_letter_share": 0.0966309741446853
+  },
+  "ref_marks": {
+   "tone_marked_vowel_share": 0.5913389746142359,
+   "underdot_letter_share": 0.09646385855434217
+  },
+  "word_agreement": {
+   "aligned_words": 812,
+   "exact_diacritics": 0.708128078817734,
+   "underdots_match": 0.9248768472906403
+  }
+ },
+ {
+  "file": "omni1b_ha_ng.json",
+  "tag": "omni1b",
+  "dataset": "ha_ng",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 4639
+  },
+  "ref_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 4798
+  },
+  "hyp_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "ref_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "word_agreement": {
+   "aligned_words": 838,
+   "exact_diacritics": 1.0,
+   "underdots_match": 1.0
+  }
+ },
+ {
+  "file": "mms_ha_ng.json",
+  "tag": "mms",
+  "dataset": "ha_ng",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 4729
+  },
+  "ref_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 4798
+  },
+  "hyp_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "ref_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "word_agreement": {
+   "aligned_words": 844,
+   "exact_diacritics": 1.0,
+   "underdots_match": 1.0
+  }
+ },
+ {
+  "file": "omni1b_am_et.json",
+  "tag": "omni1b",
+  "dataset": "am_et",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 0.9981818181818182,
+   "latin": 0.0018181818181818182,
+   "other": 0.0,
+   "letters": 2750
+  },
+  "ref_script": {
+   "ethiopic": 0.9985538684020245,
+   "latin": 0.0014461315979754157,
+   "other": 0.0,
+   "letters": 2766
+  }
+ },
+ {
+  "file": "mms_am_et.json",
+  "tag": "mms",
+  "dataset": "am_et",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 0.9966936076414401,
+   "latin": 0.0033063923585598823,
+   "other": 0.0,
+   "letters": 2722
+  },
+  "ref_script": {
+   "ethiopic": 0.9985538684020245,
+   "latin": 0.0014461315979754157,
+   "other": 0.0,
+   "letters": 2766
+  }
+ },
+ {
+  "file": "omni1b_tir_waxal.json",
+  "tag": "omni1b",
+  "dataset": "tir_waxal",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 1.0,
+   "latin": 0.0,
+   "other": 0.0,
+   "letters": 3672
+  },
+  "ref_script": {
+   "ethiopic": 1.0,
+   "latin": 0.0,
+   "other": 0.0,
+   "letters": 3755
+  }
+ },
+ {
+  "file": "mms_tir_waxal.json",
+  "tag": "mms",
+  "dataset": "tir_waxal",
+  "n": 40,
+  "hyp_script": {
+   "ethiopic": 1.0,
+   "latin": 0.0,
+   "other": 0.0,
+   "letters": 3601
+  },
+  "ref_script": {
+   "ethiopic": 1.0,
+   "latin": 0.0,
+   "other": 0.0,
+   "letters": 3755
+  }
+ },
+ {
+  "file": "omni1b_tir_cv24.json",
+  "tag": "omni1b",
+  "dataset": "tir_cv24",
+  "n": 17,
+  "hyp_script": {
+   "ethiopic": 0.8865435356200527,
+   "latin": 0.026385224274406333,
+   "other": 0.0870712401055409,
+   "letters": 379
+  },
+  "ref_script": {
+   "ethiopic": 1.0,
+   "latin": 0.0,
+   "other": 0.0,
+   "letters": 368
+  }
+ },
+ {
+  "file": "mms_tir_cv24.json",
+  "tag": "mms",
+  "dataset": "tir_cv24",
+  "n": 17,
+  "hyp_script": {
+   "ethiopic": 1.0,
+   "latin": 0.0,
+   "other": 0.0,
+   "letters": 359
+  },
+  "ref_script": {
+   "ethiopic": 1.0,
+   "latin": 0.0,
+   "other": 0.0,
+   "letters": 368
+  }
+ },
+ {
+  "file": "omni1b_om_et.json",
+  "tag": "omni1b",
+  "dataset": "om_et",
+  "n": 36,
+  "hyp_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3598
+  },
+  "ref_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3728
+  },
+  "hyp_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "ref_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "word_agreement": {
+   "aligned_words": 195,
+   "exact_diacritics": 1.0,
+   "underdots_match": 1.0
+  }
+ },
+ {
+  "file": "mms_om_et.json",
+  "tag": "mms",
+  "dataset": "om_et",
+  "n": 36,
+  "hyp_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3531
+  },
+  "ref_script": {
+   "ethiopic": 0.0,
+   "latin": 1.0,
+   "other": 0.0,
+   "letters": 3728
+  },
+  "hyp_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "ref_marks": {
+   "tone_marked_vowel_share": 0.0,
+   "underdot_letter_share": 0.0
+  },
+  "word_agreement": {
+   "aligned_words": 216,
+   "exact_diacritics": 1.0,
+   "underdots_match": 1.0
+  }
+ }
+]

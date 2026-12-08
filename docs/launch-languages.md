@@ -257,7 +257,7 @@ learner ASR checked on 50 learner attempts (`language-expansion.md` §1.1); TTS 
 | **YouTube automatic captions** | Yes [V] | No [V] |
 | **Google Translate** | Yes; also in the Translation LLM list [V] | Yes (NMT, and en↔ht custom models); not in the Translation LLM list [V] |
 | **FLORES-200, English → X chrF++** (Robinson et al. 2023) | ChatGPT 60.1, NLLB 58.6, Google 64.4 [V] | ChatGPT 47.0, NLLB 51.9, Google 53.4 [V] |
-| **My own FLORES check** (20 sentences each way, Claude Opus 5.5) | en→sw 58.0 (chrF 60.7, BLEU 31.5); sw→en 75.5 [M] | en→ht 54.2 (chrF 56.3, BLEU 25.1); ht→en 81.4 [M] |
+| **My own FLORES check** (20 sentences each way, a Claude model) | en→sw 58.0 (chrF 60.7, BLEU 31.5); sw→en 75.5 [M] | en→ht 54.2 (chrF 56.3, BLEU 25.1); ht→en 81.4 [M] |
 | **Belebele** (reading comprehension) | `swh_Latn` [V] | `hat_Latn` [V] |
 | **Common Voice** | 417 validated hours, 1,548 speakers, CC0 [V] | 0 hours (76 sentences, 3 speakers) [V] |
 

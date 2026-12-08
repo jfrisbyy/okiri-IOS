@@ -58,8 +58,8 @@ All checked 7 December 2026 unless noted. USD.
 
 | Model | Input / output per 1M tokens | Notes | Tag |
 |---|---|---|---|
-| Claude Haiku 5.5 | $0.10 / $0.50 (prompts up to 100k); $0.50 / $2.50 above that. Batch $0.05 / $0.25. Cache read $0.01 | platform.claude.com/docs/en/about-claude/pricing. Newer tokenizer gives about 30% more tokens than older models on the same text | [V] |
-| Claude Haiku 4.5 | $1 / $5 | Same page | [V] |
+| Claude, smallest tier (current generation) | $0.10 / $0.50 (prompts up to 100k); $0.50 / $2.50 above that. Batch $0.05 / $0.25. Cache read $0.01 | platform.claude.com/docs/en/about-claude/pricing. Newer tokenizer gives about 30% more tokens than older models on the same text | [V] |
+| Claude, smallest tier (previous generation) | $1 / $5 | Same page | [V] |
 | Gemini 3.1 Flash-Lite | $0.25 / $1.50 (audio in $0.50). Batch $0.125 / $0.75. Cached input $0.025 plus storage | aistudio.google.com/docs/pricing. This is the speaking engine's "fast small model" | [V] |
 | Gemini 3.5 Flash-Lite | $0.30 / $2.50 | Same page | [V] |
 | Gemini 2.5 Flash-Lite | $0.10 / $0.40 | Same page | [V] |

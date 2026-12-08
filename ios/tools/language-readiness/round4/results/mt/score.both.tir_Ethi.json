@@ -1,0 +1,31 @@
+[
+ {
+  "lang": "tir_Ethi",
+  "hyp": "hyp.nllb600m.tir_Ethi.txt",
+  "n": 40,
+  "chrfpp": 20.876930384763124,
+  "lo": 18.072394674348875,
+  "hi": 24.077835506447027,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0"
+ },
+ {
+  "lang": "tir_Ethi",
+  "hyp": "hyp.claude.tir_Ethi.txt",
+  "n": 40,
+  "chrfpp": 24.47326632087527,
+  "lo": 21.85891878709536,
+  "hi": 27.537733006807226,
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "sacrebleu": "2.6.0"
+ },
+ {
+  "paired": {
+   "first": "hyp.nllb600m.tir_Ethi.txt",
+   "second": "hyp.claude.tir_Ethi.txt",
+   "diff": 3.596335936112144,
+   "lo": 1.298597274176295,
+   "hi": 6.00639390369993
+  }
+ }
+]

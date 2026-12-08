@@ -47,6 +47,8 @@ import { LexiconCache, lexiconReady } from "../_shared/lexicon_store.ts";
 import type { RarityInput } from "../_shared/difficulty.ts";
 import { seedTranscriptCache } from "../_shared/transcript_cache_seed.ts";
 import type { TranscriptCacheWriter } from "../_shared/transcript_cache_seed.ts";
+// Shared captions: keep the native segments enrich paid for, served to everyone (migration 0025).
+import { storeEnrichCaptions } from "../_shared/captions_store.ts";
 
 // FE-21: `?language=<code>` picks the target language (pg_cron sends none: the default);
 // an unconfigured language throws inside the job, which records the error and does nothing.
@@ -128,6 +130,7 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
           const result = await analyse(v, outcome.segments, rankOf, cfg, lex);
           topicHeads.set(v.id, transcriptHead(outcome.segments, cfg.topics.classifierTranscriptWords)); // FE-4
           await seedTranscriptCache(cacheWriter(db), v.id, lang.code, outcome.segments, outcome.lang, new Date()); // C1: the app's first view is a cache hit
+          await storeEnrichCaptions(db, v.id, lang.code, outcome.lang, outcome.segments); // shared captions
           await update(db, v.id, {
             pool_status: "ready",
             requires_target_transcript: false,
@@ -358,6 +361,7 @@ async function backfillProfiles(
       const window = v.clip_start !== null && v.clip_end !== null ? { start: v.clip_start, end: v.clip_end } : null;
       const result = await analyse(v, outcome.segments, undefined, cfg, lex, { window, method: v.clip_method });
       await seedTranscriptCache(cacheWriter(db), v.id, lang.code, outcome.segments, outcome.lang, new Date()); // C1
+      await storeEnrichCaptions(db, v.id, lang.code, outcome.lang, outcome.segments); // shared captions
       await update(db, v.id, {
         lexicon_backfill_at: attemptedAt,
         ...difficultyColumns(result.difficulty),

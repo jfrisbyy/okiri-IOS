@@ -1268,6 +1268,12 @@ nonisolated extension Tuning {
     static let proxyYouTubeFunction: String = "youtube-proxy"
     /// Caption transcripts.
     static let proxyTranscriptFunction: String = "transcript-proxy"
+    /// Shared captions of pool videos (`captions` function): stored once on the server and served
+    /// to every learner with the public project key, signed in or not. TranscriptService asks it
+    /// first for every video (docs/captions-for-everyone.md).
+    static let captionsFunction: String = "captions"
+    /// Seconds one shared-captions request may take (a missing transcript is fetched on the server: ~2–12 s).
+    static let captionsRequestTimeout: TimeInterval = 15
     /// The chat model every text feature asks for (the proxy's allow-list must contain it).
     static let proxyChatModel: String = "openai/gpt-4o-mini"
     /// The text-to-speech model every natural voice uses (the proxy's allow-list must contain it).

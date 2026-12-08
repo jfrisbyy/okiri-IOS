@@ -74,8 +74,16 @@ credit (it cuts our words only, never the sourced text).
   2. The accompaniment: **our own rendition** from that score: type the melody into MuseScore (free) or a MIDI file
      and render it with FluidSynth and a soundfont whose licence allows commercial use (e.g. FluidR3_GM, MIT
      licence), or a simple instrument line synthesised with ffmpeg. Arrangement: `"ours"`.
-  3. The voice: a human singer recording it (the owner or a hired singer, on a work-for-hire release) is the safe
-     path. An AI singing or music tool is only acceptable when its terms grant commercial use of the output and the
+  3. The voice. **First choice (owner, 8 Dec): an existing recording of people singing it, found online** — but
+     only one we may use commercially. The song being public domain does NOT make a recording free: each recording
+     has its own rights. Usable: recordings in the public domain (e.g. pre-1925 US recordings on the Internet
+     Archive / Library of Congress National Jukebox where marked public domain, Wikimedia Commons files marked PD,
+     CC0 or CC BY / CC BY-SA, Europeana items marked CC0/PDM/CC BY, Musopen, Free Music Archive CC BY tracks,
+     field recordings in national archives with an open licence). Not usable: YouTube/TikTok/Spotify recordings,
+     karaoke channels, kids' channels, anything NC or ND, anything with no stated licence. Record `recording
+     {source_url, licence, performer, year, attribution}` and credit it on the end card and in the description;
+     verify the licence on the file's own page in the session. Cut a short clip (the chorus or one verse).
+     Second choice: a human singer recording it (the owner or a hired singer, on a work-for-hire release). An AI singing or music tool is only acceptable when its terms grant commercial use of the output and the
      prompt names no artist or recording; check the terms first and record them in REVIEW.md. Do not spend credits
      on this without the owner's go-ahead.
   4. The type gate fails a sung performance without a public-domain melody and `arrangement: "ours"`.

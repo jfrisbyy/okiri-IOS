@@ -1419,3 +1419,20 @@ likes the idea and paused it for later. The proposal to pick up:
 - **Order:** server-side seeding (starter set, A1 versions ready, packs pre-generated) now; the app
   side (first-open flow, the 60-second prompt, the card overhaul) is wave 5's first package, after
   wave 4's composer and first-session work lands.
+
+**Native-language help: decided (owner, 8 December 2026, afternoon).** Part of wave 5's first package.
+- **Yes: reverse videos.** A deliberate share of the feed, larger at the start, is content the
+  learner already knows in their native language (famous clips, viral moments, trailers, well-known
+  scenes) with **target-language subtitles**, tappable like any caption. The learner sees familiar
+  content and how it would be said in French. This leans on the shared captions and translation
+  pipeline: French subtitles for native-audio videos are made once per video (from the native
+  captions, translated to natural, learner-appropriate French and checked) and cached for everyone.
+- **Yes: the headline sandwich** on news and stories: the headline in the native language, a short
+  A1 target-language line under it, and "Read it in French". It flips as the learner progresses
+  (target headline first, native on long-press), then target only.
+- **Yes: look-alike words first**, where the pair of languages has them (cognates such as
+  *restaurant*, *important*), for early wins.
+- **No** subtle highlighting of words the learner knows.
+- **No** dual subtitles: they defeat the point of tapping to find out what you don't know.
+- **No** context line on videos: not scalable.
+- Interface labels stay in the native language.

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/carousel-deck.schema.json",
+  "title": "Carousel deck",
+  "description": "A 5-7 slide photo carousel (marketing/variants/carousel.py), rendered by variants/carousel/render.mjs to slide_NN.jpg. Every text comes from the parent script; boxes are the rendered layout, so the technical gate checks exactly what renders. Readers: render.mjs, checks (load a deck directly), publisher (TikTok photo post 1080x1920, Instagram carousel 1080x1350), site/pins packages (reuse the slides).",
+  "type": "object",
+  "required": ["id", "lang", "type", "parent", "parent_type", "group", "size", "slides"],
+  "properties": {
+    "id": {"type": "string"},
+    "lang": {"type": "string"},
+    "type": {"const": "carousel"},
+    "parent": {"type": "string"},
+    "parent_type": {"type": "string", "description": "Rights follow the parent: a song carousel is copyrighted_music"},
+    "group": {"type": "string"},
+    "size": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+    "handle": {"type": "string"},
+    "langLabel": {"type": "string"},
+    "teaching_moment": {"type": ["string", "null"]},
+    "phrase_keys": {"type": "array", "items": {"type": "string"}},
+    "review": {"type": "string", "description": "The parent's REVIEW.md"},
+    "sources": {"type": "object", "description": "Only the parent sources shown as slide backgrounds"},
+    "slides": {
+      "type": "array", "minItems": 5, "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["role", "elements"],
+        "properties": {
+          "role": {"enum": ["hook", "moment", "swap", "explain", "examples", "scribble", "reveal", "cta"]},
+          "bg": {"type": "object", "properties": {"src": {"type": "string"}, "focus": {"type": "array"}, "source": {"type": "string"}}},
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["role", "text", "kind", "box", "size"],
+              "properties": {
+                "role": {"type": "string"},
+                "text": {"type": "string"},
+                "kind": {"enum": ["title", "phrase", "hand", "strike", "body", "small", "chip", "credit"]},
+                "lang": {"type": "string"},
+                "label": {"type": ["string", "null"]},
+                "box": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "x, y, w, h in px"},
+                "size": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

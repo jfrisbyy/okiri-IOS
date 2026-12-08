@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/comment-question.schema.json",
+  "title": "Comment question",
+  "description": "One viewer question from post comments, one JSON object per line in state/comments/<lang>.jsonl. Writer: the Listener / Publisher package. Reader: marketing/ideas (comments scout), read-only.",
+  "type": "object",
+  "required": ["id", "platform", "text", "at"],
+  "properties": {
+    "id": { "type": "string", "description": "Platform comment id" },
+    "platform": { "enum": ["tiktok", "instagram", "youtube", "reddit", "quora"] },
+    "post_url": { "type": ["string", "null"] },
+    "idea_id": { "type": ["string", "null"], "description": "The idea the commented post came from, when known" },
+    "text": { "type": "string", "description": "The comment as written (any language)" },
+    "text_en": { "type": ["string", "null"], "description": "English rendering, used for the board and the sensitivity filter" },
+    "is_question": { "type": "boolean" },
+    "likes": { "type": "number" },
+    "at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/check-report.schema.json",
+  "title": "Check report",
+  "description": "One item's pass/fail report with reasons. Writer: marketing/checks (run_checks; cli.py check --json). Readers: review page (show reasons and warnings, badge owner_review_required), publisher (posts only publishable items; sets promotion eligibility from promotable), ideas (rights tier, outcomes), audit. A compact row (no gate data) is appended to the store log checks/reports.",
+  "type": "object",
+  "required": ["id", "lang", "type", "format", "checked_at", "mode", "status", "publishable", "owner_review_required", "promotable", "rights_tier", "reasons", "warnings", "gates"],
+  "properties": {
+    "id": {"type": "string"},
+    "lang": {"type": "string"},
+    "type": {"type": "string"},
+    "format": {"enum": ["video", "carousel", "pin"]},
+    "group": {"type": ["string", "null"]},
+    "parent": {"type": ["string", "null"]},
+    "account": {"type": ["string", "null"]},
+    "variant": {"type": ["object", "null"]},
+    "item": {"type": ["string", "null"], "description": "Path the item was loaded from (re-checks and the audit reload it)"},
+    "checked_at": {"type": "string", "format": "date-time"},
+    "mode": {"enum": ["mock", "live", "custom"], "description": "Judges used. mock never publishes."},
+    "deep": {"type": "boolean"},
+    "pre_render": {"type": "boolean", "description": "Render-dependent checks were skipped (script stage)"},
+    "status": {"enum": ["pass", "fail"], "description": "pass only if every gate passed"},
+    "publishable": {"type": "boolean", "description": "status pass AND two live language reviews agreed (or the parent's report was publishable, for Shorts)"},
+    "owner_review_required": {"type": "boolean", "description": "Never-auto topic or type (news): never auto-approved, auto-filled or auto-posted"},
+    "promotable": {"type": "boolean", "description": "Rights tier original or licensed and a type that is not organic-only (no licensed music, news, TV or sports footage)"},
+    "rights_tier": {"enum": ["original", "licensed", "clip_commentary", "copyrighted_music", null]},
+    "topics": {"type": "array", "items": {"type": "string"}},
+    "scores": {"type": ["object", "null"], "description": "Rubric scores 1-5: hook, clarity, accuracy, pacing"},
+    "reasons": {"type": "array", "items": {"type": "string"}, "description": "'<gate>: <why it failed>'"},
+    "warnings": {"type": "array", "items": {"type": "string"}, "description": "'<gate>: <note>' shown to the owner; never fail an item"},
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gate", "status", "reasons", "warnings", "data"],
+        "properties": {
+          "gate": {"enum": ["language", "facts", "sensitivity", "rights", "technical", "duplicates", "rubric", "type", "parent"]},
+          "status": {"enum": ["pass", "fail", "skip"]},
+          "reasons": {"type": "array", "items": {"type": "string"}},
+          "warnings": {"type": "array", "items": {"type": "string"}},
+          "data": {"type": "object"}
+        }
+      }
+    }
+  }
+}

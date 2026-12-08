@@ -1,0 +1,94 @@
+{
+ "id": "fr-quiz-words-you-already-know",
+ "lang": "fr",
+ "type": "quiz",
+ "slug": "french-words-you-already-know",
+ "status": "seed",
+ "title": "You already know more French words than you think",
+ "description": "Tap the French words you understand without help. Most English speakers know more than they expect.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "review": [
+  "content/fr/03-story/script.json",
+  "content/fr/03-story/REVIEW.md",
+  "content/fr/04-phrase/script.json",
+  "content/fr/04-phrase/REVIEW.md",
+  "content/fr/02-news/script.json",
+  "content/fr/02-news/REVIEW.md",
+  "content/fr/05-song/script.json",
+  "content/fr/05-song/REVIEW.md",
+  "content/fr/01-viral/script.json",
+  "content/fr/01-viral/REVIEW.md"
+ ],
+ "level": "A1",
+ "questions": [
+  "french words english speakers already know",
+  "french cognates quiz"
+ ],
+ "body": {
+  "kind": "cognates",
+  "intro_en": "Many French words look like English ones. Tap every word you understand, then reveal.",
+  "words": [
+   {
+    "t": "cinéma",
+    "en": "cinema"
+   },
+   {
+    "t": "artiste",
+    "en": "artist"
+   },
+   {
+    "t": "Bible",
+    "en": "Bible"
+   },
+   {
+    "t": "histoire",
+    "en": "history, story"
+   },
+   {
+    "t": "carrière",
+    "en": "career"
+   },
+   {
+    "t": "record",
+    "en": "record"
+   },
+   {
+    "t": "président",
+    "en": "president"
+   },
+   {
+    "t": "matchs",
+    "en": "matches"
+   },
+   {
+    "t": "polémique",
+    "en": "controversy (polemic)"
+   },
+   {
+    "t": "shampoing",
+    "en": "shampoo"
+   },
+   {
+    "t": "Pentecôte",
+    "en": "Pentecost"
+   },
+   {
+    "t": "vacances",
+    "en": "vacation"
+   },
+   {
+    "t": "études",
+    "en": "studies"
+   },
+   {
+    "t": "danse",
+    "en": "dance"
+   },
+   {
+    "t": "Suède",
+    "en": "Sweden"
+   }
+  ]
+ }
+}

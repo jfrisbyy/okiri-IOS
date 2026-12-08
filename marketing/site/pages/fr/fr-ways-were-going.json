@@ -1,0 +1,115 @@
+{
+ "id": "fr-ways-were-going",
+ "lang": "fr",
+ "type": "ways",
+ "slug": "how-to-say-were-going",
+ "status": "seed",
+ "title": "How to say “we're going” in French (on va vs nous allons)",
+ "description": "Nous allons or on va? The everyday way to say 'we're going' in French, from formal to casual, with examples.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-04-phrase",
+ "review": [
+  "content/fr/04-phrase/script.json",
+  "content/fr/04-phrase/REVIEW.md"
+ ],
+ "level": "A2",
+ "glossary": {
+  "ciné": {
+   "en": "movies, cinema (short for cinéma)"
+  },
+  "on": {
+   "en": "we (everyday), also 'one' or 'people'"
+  }
+ },
+ "questions": [
+  "how do you say we are going in french",
+  "on va or nous allons",
+  "how to say lets go in french",
+  "is nous used in spoken french"
+ ],
+ "related": [
+  "fr-grammar-on-vs-nous"
+ ],
+ "body": {
+  "answer_en": "in conversation, people use on with the il/elle verb form.",
+  "intro_en": "Course books teach nous allons first, and it is correct. In a normal conversation, French people mostly say on va.",
+  "ways": [
+   {
+    "t": "On va au ciné.",
+    "en": "We're going to the movies.",
+    "register": "casual",
+    "audio": null,
+    "note_en": "On for nous dominates in speech. Ciné is the everyday clipping of cinéma.",
+    "example": {
+     "t": "On se voit demain ?",
+     "en": "See you tomorrow?"
+    }
+   },
+   {
+    "t": "Nous allons au cinéma.",
+    "en": "We are going to the cinema.",
+    "register": "formal",
+    "audio": null,
+    "note_en": "Correct, and what course books teach first. Nous survives in writing and formal speech.",
+    "example": {
+     "t": "[PLACEHOLDER] formal example sentence with nous",
+     "en": "[PLACEHOLDER] English"
+    }
+   },
+   {
+    "t": "On y va ?",
+    "en": "Shall we go? / Let's go.",
+    "register": "casual",
+    "audio": null,
+    "note_en": "On takes the third-person singular, like il or elle.",
+    "example": {
+     "t": "on va, on mange, on y va ?",
+     "en": "we go, we eat, shall we go?"
+    }
+   },
+   {
+    "t": "[PLACEHOLDER] neutral way to say it",
+    "en": "[PLACEHOLDER] English",
+    "register": "neutral",
+    "audio": null,
+    "example": {
+     "t": "[PLACEHOLDER] example",
+     "en": "[PLACEHOLDER] English"
+    }
+   },
+   {
+    "t": "[PLACEHOLDER] polite way to say it",
+    "en": "[PLACEHOLDER] English",
+    "register": "polite",
+    "audio": null,
+    "example": {
+     "t": "[PLACEHOLDER] example",
+     "en": "[PLACEHOLDER] English"
+    }
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "[PLACEHOLDER] common learner mistake",
+    "right": "[PLACEHOLDER] correct form",
+    "why_en": "[PLACEHOLDER] why, written and reviewed later"
+   },
+   {
+    "wrong": "[PLACEHOLDER] common learner mistake",
+    "right": "[PLACEHOLDER] correct form",
+    "why_en": "[PLACEHOLDER] why"
+   }
+  ],
+  "faq": [
+   {
+    "q_en": "Is nous wrong in spoken French?",
+    "a_en": "No. Nous survives in writing and formal speech, and as a stressed pronoun. In everyday conversation, on is what you mostly hear."
+   },
+   {
+    "q_en": "Which verb form goes with on?",
+    "a_en": "The il/elle form: on va, on mange, on y va ?"
+   }
+  ]
+ }
+}

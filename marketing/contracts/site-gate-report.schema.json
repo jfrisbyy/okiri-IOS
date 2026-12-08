@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/site-gate-report.schema.json",
+  "title": "Site page gate report",
+  "description": "marketing/site/lib/gate.mjs runGate(). Quality (substance per type, placeholders, duplicates, sensitive topics, traceability) plus the checks package's two language reviews. A compact row goes to the store log site/reports (state/site/reports.log.jsonl).",
+  "type": "object",
+  "required": ["id", "lang", "type", "checked_at", "mode", "status", "publishable", "owner_review_required", "reasons", "warnings"],
+  "properties": {
+    "id": {"type": "string"}, "lang": {"type": "string"}, "type": {"type": "string"},
+    "checked_at": {"type": "string", "format": "date-time"},
+    "mode": {"enum": ["mock", "live", "custom", "unknown"]},
+    "status": {"enum": ["pass", "fail"]},
+    "publishable": {"type": "boolean", "description": "pass AND two live language reviews (site.quality.require_live_language)"},
+    "owner_review_required": {"type": "boolean", "description": "never-auto topic (checks.sensitivity.never_auto) or type (site.quality.never_auto_types)"},
+    "topics": {"type": "array", "items": {"type": "string"}},
+    "reasons": {"type": "array", "items": {"type": "string"}, "description": "'quality: ...' or 'language: ...'"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "metrics": {"type": "object"},
+    "fingerprint": {"type": ["string", "null"]},
+    "language": {"type": "object", "properties": {"live": {"type": "boolean"}, "verdict": {"type": "string"}, "reviews": {"type": "array"}}}
+  }
+}

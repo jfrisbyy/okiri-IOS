@@ -35,5 +35,13 @@
   "sources_that_failed_here": [
     "youtube.com: bot check / 429 from the shared egress",
     "upload.wikimedia.org: 429 from the shared egress"
-  ]
+  ],
+  "checks": {
+    "_doc": "Per-language inputs to the checks package. allowed_doubled_words: doubled words that are correct French (the offline structure linter would otherwise flag them).",
+    "allowed_doubled_words": [
+      "allô allô",
+      "nous nous",
+      "vous vous"
+    ]
+  }
 }

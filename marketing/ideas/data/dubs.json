@@ -1,0 +1,15 @@
+{
+  "_doc": "Films with well-known dubs in most target languages. English titles only; the dubs scout searches each in the target language.",
+  "films": [
+    { "title": "Shrek", "year": 2001 },
+    { "title": "The Lion King", "year": 1994 },
+    { "title": "Toy Story", "year": 1995 },
+    { "title": "Frozen", "year": 2013 },
+    { "title": "Finding Nemo", "year": 2003 },
+    { "title": "Titanic", "year": 1997 },
+    { "title": "The Simpsons Movie", "year": 2007 },
+    { "title": "Pirates of the Caribbean: The Curse of the Black Pearl", "year": 2003 },
+    { "title": "Harry Potter and the Philosopher's Stone", "year": 2001 },
+    { "title": "Star Wars", "year": 1977 }
+  ]
+}

@@ -1,0 +1,1632 @@
+{
+ "lang": "fr",
+ "seeded_from": "content/fr",
+ "updated": "2026-12-08T06:33:46Z",
+ "examples": [
+  {
+   "id": "fr-01-viral",
+   "type": "viral",
+   "direction": "target",
+   "title": "Non mais allô, quoi — t'es / t'as",
+   "hook": "France has been quoting this since 2013",
+   "teaching_moment": "t'es / t'as (tu es / tu as squashed in speech) and the dropped « ne » — from Nabilla's 2013 line « T'es une fille, t'as pas de shampoing ? »",
+   "beats": [
+    {
+     "id": "clip",
+     "voice": null,
+     "dur": 10.75
+    },
+    {
+     "id": "explain",
+     "voice": [
+      2,
+      5
+     ],
+     "dur": null
+    },
+    {
+     "id": "replay",
+     "voice": null,
+     "dur": 2.6
+    },
+    {
+     "id": "end",
+     "voice": null,
+     "dur": 2.4
+    }
+   ],
+   "events": [
+    "hook",
+    "source",
+    "tap",
+    "card",
+    "swap",
+    "card",
+    "card",
+    "replay",
+    "endcard"
+   ],
+   "lines": [
+    {
+     "text": "tu es",
+     "lang": "target",
+     "where": "voice:2"
+    },
+    {
+     "text": "tu as",
+     "lang": "target",
+     "where": "voice:2"
+    },
+    {
+     "text": "In class, you learn , .",
+     "lang": "en",
+     "where": "voice:2"
+    },
+    {
+     "text": "t'es",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "t'as",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "Out loud? They get squashed: , .",
+     "lang": "en",
+     "where": "voice:3"
+    },
+    {
+     "text": "ne",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "And the ? In everyday speech, it just disappears.",
+     "lang": "en",
+     "where": "voice:4"
+    },
+    {
+     "text": "Non mais allô, quoi",
+     "lang": "target",
+     "where": "voice:5"
+    },
+    {
+     "text": "And became the French way of saying: hello?! Are you serious?",
+     "lang": "en",
+     "where": "voice:5"
+    },
+    {
+     "text": "Allô ? Non mais allô, quoi ?",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Hello? I mean… hello?!",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "T'es une fille, t'as pas de shampoing ?",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "You're a girl and you don't have shampoo?",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "Allô ? Allô ?",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Hello? Hello?",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "Je sais pas, vous me recevez ?",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "I don't know… can you hear me?",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "T'es une fille, t'as pas de shampoing ?",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "You're a girl and you don't have shampoo?",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "T'es une fille, t'as pas de shampoing ?",
+     "lang": "target",
+     "where": "caption:replay"
+    },
+    {
+     "text": "You're a girl and you don't have shampoo?",
+     "lang": "en",
+     "where": "caption:replay:sub"
+    },
+    {
+     "text": "France has been quoting this since 2013",
+     "lang": "mixed",
+     "where": "event:hook:text"
+    },
+    {
+     "text": "Les Anges de la téléréalité 5 · March 2013",
+     "lang": "mixed",
+     "where": "event:source:text"
+    },
+    {
+     "text": "T'es une fille, t'as pas de shampoing ?",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "You're a girl and you don't have shampoo?",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "tu es",
+     "lang": "mixed",
+     "where": "event:swap:from"
+    },
+    {
+     "text": "t'es",
+     "lang": "mixed",
+     "where": "event:swap:to"
+    },
+    {
+     "text": "tu as",
+     "lang": "mixed",
+     "where": "event:swap:from"
+    },
+    {
+     "text": "t'as",
+     "lang": "mixed",
+     "where": "event:swap:to"
+    },
+    {
+     "text": "No ne",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "tu n'as pas",
+     "lang": "mixed",
+     "where": "event:card:from"
+    },
+    {
+     "text": "t'as pas",
+     "lang": "mixed",
+     "where": "event:card:to"
+    },
+    {
+     "text": "Non mais allô, quoi !",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "≈ Hello?! Are you serious?",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "Real French, from real clips.",
+     "lang": "mixed",
+     "where": "event:endcard:text"
+    }
+   ],
+   "duration_s": null,
+   "scores": {
+    "hook": 4,
+    "clarity": 4,
+    "accuracy": 4,
+    "pacing": 4
+   },
+   "why": "owner-approved first batch (template v2), seeded from content/"
+  },
+  {
+   "id": "fr-02-news",
+   "type": "news",
+   "direction": "target",
+   "title": "Notre-Dame : six nouveaux vitraux",
+   "hook": "Les infos, en français facile",
+   "teaching_moment": "un vitrail → des vitraux (stained-glass window; -ail → -aux plural, like un travail → des travaux)",
+   "beats": [
+    {
+     "id": "open",
+     "voice": null,
+     "dur": 2.3
+    },
+    {
+     "id": "b0",
+     "voice": [
+      0,
+      0
+     ],
+     "dur": null
+    },
+    {
+     "id": "b1",
+     "voice": [
+      1,
+      1
+     ],
+     "dur": null
+    },
+    {
+     "id": "b2",
+     "voice": [
+      2,
+      4
+     ],
+     "dur": null
+    },
+    {
+     "id": "b3",
+     "voice": [
+      5,
+      5
+     ],
+     "dur": null
+    },
+    {
+     "id": "b4",
+     "voice": [
+      6,
+      6
+     ],
+     "dur": null
+    },
+    {
+     "id": "b5",
+     "voice": [
+      7,
+      8
+     ],
+     "dur": null
+    },
+    {
+     "id": "b6",
+     "voice": [
+      9,
+      9
+     ],
+     "dur": null
+    },
+    {
+     "id": "end",
+     "voice": null,
+     "dur": 2.6
+    }
+   ],
+   "events": [
+    "hook",
+    "source",
+    "tap",
+    "card",
+    "number",
+    "scribble",
+    "endcard"
+   ],
+   "lines": [
+    {
+     "text": "À Paris, Notre-Dame a de nouveaux vitraux.",
+     "lang": "target",
+     "where": "voice:0"
+    },
+    {
+     "text": "In Paris, Notre-Dame has new stained-glass windows.",
+     "lang": "en",
+     "where": "voice:0:en"
+    },
+    {
+     "text": "Un vitrail… des vitraux.",
+     "lang": "target",
+     "where": "voice:1"
+    },
+    {
+     "text": "Il y en a six.",
+     "lang": "target",
+     "where": "voice:2"
+    },
+    {
+     "text": "There are six of them.",
+     "lang": "en",
+     "where": "voice:2:en"
+    },
+    {
+     "text": "Ils ont été dévoilés lundi 7 décembre,",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "They were unveiled on Monday, 7 December,",
+     "lang": "en",
+     "where": "voice:3:en"
+    },
+    {
+     "text": "et le président Emmanuel Macron était là.",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "and President Emmanuel Macron was there.",
+     "lang": "en",
+     "where": "voice:4:en"
+    },
+    {
+     "text": "C'est l'artiste française Claire Tabouret qui les a imaginés.",
+     "lang": "target",
+     "where": "voice:5"
+    },
+    {
+     "text": "The French artist Claire Tabouret designed them.",
+     "lang": "en",
+     "where": "voice:5:en"
+    },
+    {
+     "text": "Ensemble, ils racontent une histoire de la Bible : la Pentecôte.",
+     "lang": "target",
+     "where": "voice:6"
+    },
+    {
+     "text": "Together, they tell a story from the Bible: Pentecost.",
+     "lang": "en",
+     "where": "voice:6:en"
+    },
+    {
+     "text": "Mais ces vitraux ne plaisent pas à tout le monde :",
+     "lang": "target",
+     "where": "voice:7"
+    },
+    {
+     "text": "But not everyone likes these windows:",
+     "lang": "en",
+     "where": "voice:7:en"
+    },
+    {
+     "text": "depuis des mois, ils font polémique.",
+     "lang": "target",
+     "where": "voice:8"
+    },
+    {
+     "text": "they've been controversial for months.",
+     "lang": "en",
+     "where": "voice:8:en"
+    },
+    {
+     "text": "Et vous, vous les trouvez comment ?",
+     "lang": "target",
+     "where": "voice:9"
+    },
+    {
+     "text": "And you — what do you make of them?",
+     "lang": "en",
+     "where": "voice:9:en"
+    },
+    {
+     "text": "Les infos, en français facile",
+     "lang": "mixed",
+     "where": "event:hook:text"
+    },
+    {
+     "text": "Notre-Dame : six nouveaux vitraux",
+     "lang": "mixed",
+     "where": "event:hook:sub"
+    },
+    {
+     "text": "Publié le 07/12/2026",
+     "lang": "mixed",
+     "where": "event:source:text"
+    },
+    {
+     "text": "un vitrail → des vitraux",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "a stained-glass window → stained-glass windows",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "Same family: un travail → des travaux",
+     "lang": "mixed",
+     "where": "event:card:note"
+    },
+    {
+     "text": "6",
+     "lang": "mixed",
+     "where": "event:number:text"
+    },
+    {
+     "text": "?",
+     "lang": "mixed",
+     "where": "event:scribble:text"
+    },
+    {
+     "text": "The news, in French you understand.",
+     "lang": "mixed",
+     "where": "event:endcard:text"
+    }
+   ],
+   "duration_s": null,
+   "scores": {
+    "hook": 4,
+    "clarity": 4,
+    "accuracy": 4,
+    "pacing": 4
+   },
+   "why": "owner-approved first batch (template v2), seeded from content/"
+  },
+  {
+   "id": "fr-03-story",
+   "type": "story",
+   "direction": "target",
+   "title": "Just Fontaine : 13 buts en une Coupe du monde",
+   "hook": "The record nobody has beaten since 1958",
+   "teaching_moment": "marquer un but · se casser la jambe (la, not sa) · toujours = still",
+   "beats": [
+    {
+     "id": "s0",
+     "voice": [
+      0,
+      0
+     ],
+     "dur": null
+    },
+    {
+     "id": "s1",
+     "voice": [
+      1,
+      2
+     ],
+     "dur": null
+    },
+    {
+     "id": "s2",
+     "voice": [
+      3,
+      4
+     ],
+     "dur": null
+    },
+    {
+     "id": "s3",
+     "voice": [
+      5,
+      5
+     ],
+     "dur": null
+    },
+    {
+     "id": "s4",
+     "voice": [
+      6,
+      6
+     ],
+     "dur": null
+    },
+    {
+     "id": "s5",
+     "voice": [
+      7,
+      7
+     ],
+     "dur": null
+    },
+    {
+     "id": "s6",
+     "voice": [
+      8,
+      8
+     ],
+     "dur": null
+    },
+    {
+     "id": "s7",
+     "voice": [
+      9,
+      9
+     ],
+     "dur": null
+    },
+    {
+     "id": "s8",
+     "voice": [
+      10,
+      11
+     ],
+     "dur": null
+    },
+    {
+     "id": "s9",
+     "voice": [
+      12,
+      13
+     ],
+     "dur": null
+    },
+    {
+     "id": "s10",
+     "voice": [
+      14,
+      14
+     ],
+     "dur": null
+    },
+    {
+     "id": "s11",
+     "voice": [
+      15,
+      15
+     ],
+     "dur": null
+    },
+    {
+     "id": "s12",
+     "voice": [
+      16,
+      16
+     ],
+     "dur": null
+    },
+    {
+     "id": "end",
+     "voice": null,
+     "dur": 3.0
+    }
+   ],
+   "events": [
+    "hook",
+    "number",
+    "scribble",
+    "tap",
+    "card",
+    "tap",
+    "card",
+    "scribble",
+    "tap",
+    "card",
+    "scribble",
+    "endcard"
+   ],
+   "lines": [
+    {
+     "text": "Treize buts. En une seule Coupe du monde.",
+     "lang": "target",
+     "where": "voice:0"
+    },
+    {
+     "text": "Thirteen goals. In a single World Cup.",
+     "lang": "en",
+     "where": "voice:0:en"
+    },
+    {
+     "text": "Il s'appelle Just Fontaine.",
+     "lang": "target",
+     "where": "voice:1"
+    },
+    {
+     "text": "His name is Just Fontaine.",
+     "lang": "en",
+     "where": "voice:1:en"
+    },
+    {
+     "text": "Il est né en 1933, à Marrakech, au Maroc.",
+     "lang": "target",
+     "where": "voice:2"
+    },
+    {
+     "text": "He was born in 1933, in Marrakech, Morocco.",
+     "lang": "en",
+     "where": "voice:2:en"
+    },
+    {
+     "text": "En 1958, il part en Suède avec l'équipe de France,",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "In 1958, he goes to Sweden with the French team,",
+     "lang": "en",
+     "where": "voice:3:en"
+    },
+    {
+     "text": "pour la Coupe du monde.",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "for the World Cup.",
+     "lang": "en",
+     "where": "voice:4:en"
+    },
+    {
+     "text": "Et là… en six matchs, il marque treize buts.",
+     "lang": "target",
+     "where": "voice:5"
+    },
+    {
+     "text": "And then… in six matches, he scores thirteen goals.",
+     "lang": "en",
+     "where": "voice:5:en"
+    },
+    {
+     "text": "Marquer un but.",
+     "lang": "target",
+     "where": "voice:6"
+    },
+    {
+     "text": "La France finit troisième.",
+     "lang": "target",
+     "where": "voice:7"
+    },
+    {
+     "text": "France finishes third.",
+     "lang": "en",
+     "where": "voice:7:en"
+    },
+    {
+     "text": "Mais lui, il entre dans l'histoire.",
+     "lang": "target",
+     "where": "voice:8"
+    },
+    {
+     "text": "But he goes down in history.",
+     "lang": "en",
+     "where": "voice:8:en"
+    },
+    {
+     "text": "Deux ans plus tard, il se casse la jambe.",
+     "lang": "target",
+     "where": "voice:9"
+    },
+    {
+     "text": "Two years later, he breaks his leg.",
+     "lang": "en",
+     "where": "voice:9:en"
+    },
+    {
+     "text": "Puis encore une fois, l'année suivante.",
+     "lang": "target",
+     "where": "voice:10"
+    },
+    {
+     "text": "Then again, the following year.",
+     "lang": "en",
+     "where": "voice:10:en"
+    },
+    {
+     "text": "Se casser la jambe.",
+     "lang": "target",
+     "where": "voice:11"
+    },
+    {
+     "text": "En 1962, il arrête sa carrière de joueur.",
+     "lang": "target",
+     "where": "voice:12"
+    },
+    {
+     "text": "In 1962, he ends his playing career.",
+     "lang": "en",
+     "where": "voice:12:en"
+    },
+    {
+     "text": "Il a seulement vingt-huit ans.",
+     "lang": "target",
+     "where": "voice:13"
+    },
+    {
+     "text": "He's only twenty-eight.",
+     "lang": "en",
+     "where": "voice:13:en"
+    },
+    {
+     "text": "Aujourd'hui, son record tient toujours.",
+     "lang": "target",
+     "where": "voice:14"
+    },
+    {
+     "text": "Today, his record still stands.",
+     "lang": "en",
+     "where": "voice:14:en"
+    },
+    {
+     "text": "Toujours.",
+     "lang": "target",
+     "where": "voice:15"
+    },
+    {
+     "text": "En 2026, même Kylian Mbappé s'arrête à dix buts.",
+     "lang": "target",
+     "where": "voice:16"
+    },
+    {
+     "text": "In 2026, even Kylian Mbappé stopped at ten.",
+     "lang": "en",
+     "where": "voice:16:en"
+    },
+    {
+     "text": "The record nobody has beaten since 1958",
+     "lang": "mixed",
+     "where": "event:hook:text"
+    },
+    {
+     "text": "Une histoire en français facile",
+     "lang": "mixed",
+     "where": "event:hook:sub"
+    },
+    {
+     "text": "13",
+     "lang": "mixed",
+     "where": "event:number:text"
+    },
+    {
+     "text": "1958",
+     "lang": "mixed",
+     "where": "event:scribble:text"
+    },
+    {
+     "text": "marquer un but",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "to score a goal",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "il marque = he scores",
+     "lang": "mixed",
+     "where": "event:card:note"
+    },
+    {
+     "text": "il se casse la jambe",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "he breaks his leg",
+     "lang": "en",
+     "where": "event:card:en"
+    }
+   ],
+   "duration_s": null,
+   "scores": {
+    "hook": 4,
+    "clarity": 4,
+    "accuracy": 4,
+    "pacing": 4
+   },
+   "why": "owner-approved first batch (template v2), seeded from content/"
+  },
+  {
+   "id": "fr-04-phrase",
+   "type": "phrase",
+   "direction": "target",
+   "title": "Nous allons → On va",
+   "hook": "How French people actually say « we »",
+   "teaching_moment": "« on » is the everyday spoken « we », with the il/elle verb form (on va, on mange, on y va ?)",
+   "beats": [
+    {
+     "id": "p0",
+     "voice": [
+      0,
+      1
+     ],
+     "dur": null
+    },
+    {
+     "id": "p1",
+     "voice": [
+      2,
+      4
+     ],
+     "dur": null
+    },
+    {
+     "id": "p2",
+     "voice": [
+      5,
+      5
+     ],
+     "dur": null
+    },
+    {
+     "id": "end",
+     "voice": null,
+     "dur": 2.4
+    }
+   ],
+   "events": [
+    "hook",
+    "swap",
+    "kinetic",
+    "card",
+    "endcard"
+   ],
+   "lines": [
+    {
+     "text": "Nous allons au cinéma.",
+     "lang": "target",
+     "where": "voice:0"
+    },
+    {
+     "text": "At school, you learned:",
+     "lang": "en",
+     "where": "voice:0"
+    },
+    {
+     "text": "Totally correct.",
+     "lang": "en",
+     "where": "voice:1"
+    },
+    {
+     "text": "On va au ciné.",
+     "lang": "target",
+     "where": "voice:2"
+    },
+    {
+     "text": "But in a normal conversation, French people say:",
+     "lang": "en",
+     "where": "voice:2"
+    },
+    {
+     "text": "On",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "we",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "is the everyday way to say .",
+     "lang": "en",
+     "where": "voice:3"
+    },
+    {
+     "text": "il",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "elle",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "on va",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "on mange",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "on y va ?",
+     "lang": "target",
+     "where": "voice:4"
+    },
+    {
+     "text": "And the verb works like or : , ,",
+     "lang": "en",
+     "where": "voice:4"
+    },
+    {
+     "text": "On se voit demain ?",
+     "lang": "target",
+     "where": "voice:5"
+    },
+    {
+     "text": "So next time, try this:",
+     "lang": "en",
+     "where": "voice:5"
+    },
+    {
+     "text": "How French people actually say « we »",
+     "lang": "mixed",
+     "where": "event:hook:text"
+    },
+    {
+     "text": "Textbook",
+     "lang": "mixed",
+     "where": "event:swap:label"
+    },
+    {
+     "text": "Real life",
+     "lang": "mixed",
+     "where": "event:swap:label"
+    },
+    {
+     "text": "Nous allons au cinéma.",
+     "lang": "mixed",
+     "where": "event:swap:from"
+    },
+    {
+     "text": "On va au ciné.",
+     "lang": "mixed",
+     "where": "event:swap:to"
+    },
+    {
+     "text": "il / elle",
+     "lang": "mixed",
+     "where": "event:kinetic:text"
+    },
+    {
+     "text": "on va",
+     "lang": "mixed",
+     "where": "event:kinetic:text"
+    },
+    {
+     "text": "on mange",
+     "lang": "mixed",
+     "where": "event:kinetic:text"
+    },
+    {
+     "text": "on y va ?",
+     "lang": "mixed",
+     "where": "event:kinetic:text"
+    },
+    {
+     "text": "On se voit demain ?",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "See you tomorrow?",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "French the way people actually say it.",
+     "lang": "mixed",
+     "where": "event:endcard:text"
+    }
+   ],
+   "duration_s": null,
+   "scores": {
+    "hook": 4,
+    "clarity": 4,
+    "accuracy": 4,
+    "pacing": 4
+   },
+   "why": "owner-approved first batch (template v2), seeded from content/"
+  },
+  {
+   "id": "fr-05-song",
+   "type": "song",
+   "direction": "target",
+   "title": "Stromae — « Qui dit études dit travail »",
+   "hook": "What is Stromae actually saying?",
+   "teaching_moment": "the « Qui dit X dit Y » pattern (X means / comes with Y), plus slang taf (work) and thunes (money)",
+   "beats": [
+    {
+     "id": "clip",
+     "voice": null,
+     "dur": 6.45
+    },
+    {
+     "id": "explain",
+     "voice": [
+      2,
+      8
+     ],
+     "dur": null
+    },
+    {
+     "id": "end",
+     "voice": null,
+     "dur": 2.4
+    }
+   ],
+   "events": [
+    "hook",
+    "tap",
+    "card",
+    "scribble",
+    "kinetic",
+    "card",
+    "swap",
+    "scribble",
+    "endcard"
+   ],
+   "lines": [
+    {
+     "text": "Qui dit études dit travail.",
+     "lang": "target",
+     "where": "voice:2"
+    },
+    {
+     "text": "Qui dit… dit…",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "is a real French pattern.",
+     "lang": "en",
+     "where": "voice:3"
+    },
+    {
+     "text": "Word for word: who says studies, says work.",
+     "lang": "en",
+     "where": "voice:4"
+    },
+    {
+     "text": "In other words: studies mean work.",
+     "lang": "en",
+     "where": "voice:5"
+    },
+    {
+     "text": "Qui dit vacances dit soleil.",
+     "lang": "target",
+     "where": "voice:6"
+    },
+    {
+     "text": "You'll hear it all the time:",
+     "lang": "en",
+     "where": "voice:6"
+    },
+    {
+     "text": "taf",
+     "lang": "target",
+     "where": "voice:7"
+    },
+    {
+     "text": "thunes",
+     "lang": "target",
+     "where": "voice:7"
+    },
+    {
+     "text": "And and in the next line? Slang for work, and money.",
+     "lang": "en",
+     "where": "voice:7"
+    },
+    {
+     "text": "So… alors, on danse.",
+     "lang": "en",
+     "where": "voice:8"
+    },
+    {
+     "text": "Qui dit études dit travail,",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Studies mean work,",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "Qui dit taf te dit les thunes",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "a job means money",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "What is Stromae actually saying?",
+     "lang": "mixed",
+     "where": "event:hook:text"
+    },
+    {
+     "text": "« Alors on danse » (2009)",
+     "lang": "mixed",
+     "where": "event:hook:sub"
+    },
+    {
+     "text": "Qui dit études dit travail",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "Studies mean work.",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "Qui dit X,",
+     "lang": "mixed",
+     "where": "event:scribble:text"
+    },
+    {
+     "text": "dit Y",
+     "lang": "mixed",
+     "where": "event:scribble:text"
+    },
+    {
+     "text": "who says studies,",
+     "lang": "mixed",
+     "where": "event:kinetic:text"
+    },
+    {
+     "text": "says work.",
+     "lang": "mixed",
+     "where": "event:kinetic:text"
+    },
+    {
+     "text": "= studies mean work",
+     "lang": "mixed",
+     "where": "event:kinetic:text"
+    },
+    {
+     "text": "Qui dit vacances dit soleil.",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "Holidays mean sunshine.",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "le taf",
+     "lang": "mixed",
+     "where": "event:swap:from"
+    },
+    {
+     "text": "work",
+     "lang": "mixed",
+     "where": "event:swap:to"
+    },
+    {
+     "text": "les thunes",
+     "lang": "mixed",
+     "where": "event:swap:from"
+    },
+    {
+     "text": "money",
+     "lang": "mixed",
+     "where": "event:swap:to"
+    },
+    {
+     "text": "alors, on danse",
+     "lang": "mixed",
+     "where": "event:scribble:text"
+    },
+    {
+     "text": "Understand the songs you already love.",
+     "lang": "mixed",
+     "where": "event:endcard:text"
+    }
+   ],
+   "duration_s": null,
+   "scores": {
+    "hook": 4,
+    "clarity": 4,
+    "accuracy": 4,
+    "pacing": 4
+   },
+   "why": "owner-approved first batch (template v2), seeded from content/"
+  },
+  {
+   "id": "fr-06-understand",
+   "type": "understand",
+   "direction": "target",
+   "title": "Poser un lapin ?",
+   "hook": "Can you understand this?",
+   "teaching_moment": "poser un lapin (à quelqu'un) = to stand someone up",
+   "beats": [
+    {
+     "id": "clip",
+     "voice": null,
+     "dur": 8.25
+    },
+    {
+     "id": "ask",
+     "voice": [
+      1,
+      2
+     ],
+     "dur": null
+    },
+    {
+     "id": "count",
+     "voice": null,
+     "dur": 2.6
+    },
+    {
+     "id": "reveal",
+     "voice": [
+      4,
+      4
+     ],
+     "dur": null
+    },
+    {
+     "id": "reveal2",
+     "voice": [
+      6,
+      6
+     ],
+     "dur": null
+    },
+    {
+     "id": "end",
+     "voice": null,
+     "dur": 2.2
+    }
+   ],
+   "events": [
+    "hook",
+    "tap",
+    "dim",
+    "prompt",
+    "countdown",
+    "card",
+    "endcard"
+   ],
+   "lines": [
+    {
+     "text": "Poser un lapin",
+     "lang": "target",
+     "where": "voice:1"
+    },
+    {
+     "text": "… to put down a rabbit?",
+     "lang": "en",
+     "where": "voice:1"
+    },
+    {
+     "text": "What do you think it means?",
+     "lang": "en",
+     "where": "voice:2"
+    },
+    {
+     "text": "It means to stand someone up.",
+     "lang": "en",
+     "where": "voice:4"
+    },
+    {
+     "text": "So in French, you don't stand someone up… you put down a rabbit.",
+     "lang": "en",
+     "where": "voice:6"
+    },
+    {
+     "text": "Tiens, tu dînes avec lui ce soir ?",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Hey, are you having dinner with him tonight?",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "Non, je peux pas, j'ai un rendez-vous.",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "No, I can't, I've got a date.",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "Avec qui ?",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Who with?",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "Avec la patronne de l'hôtel.",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "With the hotel owner.",
+     "lang": "en",
+     "where": "caption:clip:sub"
+    },
+    {
+     "text": "Je peux pas lui poser un lapin…",
+     "lang": "target",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Can you understand this?",
+     "lang": "mixed",
+     "where": "event:hook:text"
+    },
+    {
+     "text": "Les Bronzés font du ski (1979)",
+     "lang": "mixed",
+     "where": "event:hook:sub"
+    },
+    {
+     "text": "What does poser un lapin mean?",
+     "lang": "mixed",
+     "where": "event:prompt:text"
+    },
+    {
+     "text": "Comment your guess before the answer ↓",
+     "lang": "mixed",
+     "where": "event:prompt:sub"
+    },
+    {
+     "text": "poser un lapin à quelqu'un",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "to stand someone up",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "Je peux pas lui poser un lapin.",
+     "lang": "mixed",
+     "where": "event:card:note"
+    },
+    {
+     "text": "Literally: « to put down a rabbit »",
+     "lang": "mixed",
+     "where": "event:card:note"
+    },
+    {
+     "text": "Got it right? Follow for one a day.",
+     "lang": "mixed",
+     "where": "event:endcard:text"
+    }
+   ],
+   "duration_s": null,
+   "scores": {
+    "hook": 4,
+    "clarity": 4,
+    "accuracy": 4,
+    "pacing": 4
+   },
+   "why": "owner-approved first batch (template v2), seeded from content/"
+  },
+  {
+   "id": "fr-07-viral-en",
+   "type": "viral",
+   "direction": "adaptation",
+   "title": "Ain't nobody got time for that → J'ai pas que ça à faire !",
+   "hook": "The internet's favourite excuse… in French",
+   "teaching_moment": "Adapting a famous English line: « J'ai pas que ça à faire ! » (I've got better things to do) is what a French speaker says where English says \"Ain't nobody got time for that\"; the word-for-word « Personne n'a le temps pour ça » sounds translated. Plus: the dropped « ne » marks casual speech.",
+   "beats": [
+    {
+     "id": "clip",
+     "voice": null,
+     "dur": 12.0
+    },
+    {
+     "id": "explain",
+     "voice": [
+      1,
+      6
+     ],
+     "dur": null
+    },
+    {
+     "id": "replay",
+     "voice": null,
+     "dur": 2.0
+    },
+    {
+     "id": "end",
+     "voice": null,
+     "dur": 2.4
+    }
+   ],
+   "events": [
+    "hook",
+    "source",
+    "tap",
+    "card",
+    "swap",
+    "card",
+    "card",
+    "scribble",
+    "replay",
+    "endcard"
+   ],
+   "lines": [
+    {
+     "text": "Personne n'a le temps pour ça",
+     "lang": "target",
+     "where": "voice:1"
+    },
+    {
+     "text": "Word for word: .",
+     "lang": "en",
+     "where": "voice:1"
+    },
+    {
+     "text": "It's correct… but it sounds like a subtitle, not like someone who's fed up.",
+     "lang": "en",
+     "where": "voice:2"
+    },
+    {
+     "text": "J'ai pas que ça à faire !",
+     "lang": "target",
+     "where": "voice:3"
+    },
+    {
+     "text": "What you'd actually hear is:",
+     "lang": "en",
+     "where": "voice:3"
+    },
+    {
+     "text": "Literally, I don't only have that to do. In other words: I've got better things to do.",
+     "lang": "en",
+     "where": "voice:4"
+    },
+    {
+     "text": "ne",
+     "lang": "target",
+     "where": "voice:5"
+    },
+    {
+     "text": "And the missing keeps it casual, a bit like her ain't.",
+     "lang": "en",
+     "where": "voice:5"
+    },
+    {
+     "text": "J'ai pas que ça à faire !",
+     "lang": "target",
+     "where": "voice:6"
+    },
+    {
+     "text": "So next time something's a hassle:",
+     "lang": "en",
+     "where": "voice:6"
+    },
+    {
+     "text": "Then I ran out.",
+     "lang": "source",
+     "where": "caption:clip"
+    },
+    {
+     "text": "I didn't grab no shoes or nothing, Jesus.",
+     "lang": "source",
+     "where": "caption:clip"
+    },
+    {
+     "text": "I ran for my life.",
+     "lang": "source",
+     "where": "caption:clip"
+    },
+    {
+     "text": "And then the smoke got me.",
+     "lang": "source",
+     "where": "caption:clip"
+    },
+    {
+     "text": "I got bronchitis.",
+     "lang": "source",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Ain't nobody got time for that.",
+     "lang": "source",
+     "where": "caption:clip"
+    },
+    {
+     "text": "Ain't nobody got time for that.",
+     "lang": "source",
+     "where": "caption:replay"
+    },
+    {
+     "text": "≈ J'ai pas que ça à faire !",
+     "lang": "target",
+     "where": "caption:replay:sub"
+    },
+    {
+     "text": "The internet's favourite excuse… in French",
+     "lang": "mixed",
+     "where": "event:hook:text"
+    },
+    {
+     "text": "Oklahoma City · April 2012",
+     "lang": "mixed",
+     "where": "event:source:text"
+    },
+    {
+     "text": "Ain't nobody got time for that.",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "How would a French person say it?",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "Word for word",
+     "lang": "mixed",
+     "where": "event:swap:label"
+    },
+    {
+     "text": "What you'd actually hear",
+     "lang": "mixed",
+     "where": "event:swap:label"
+    },
+    {
+     "text": "Personne n'a le temps pour ça",
+     "lang": "mixed",
+     "where": "event:swap:from"
+    },
+    {
+     "text": "J'ai pas que ça\nà faire !",
+     "lang": "mixed",
+     "where": "event:swap:to"
+    },
+    {
+     "text": "I don't only have that to do",
+     "lang": "mixed",
+     "where": "event:card:phrase"
+    },
+    {
+     "text": "= I've got better things to do",
+     "lang": "en",
+     "where": "event:card:en"
+    },
+    {
+     "text": "J'ai pas que ça à faire !",
+     "lang": "mixed",
+     "where": "event:card:note"
+    },
+    {
+     "text": "je n'ai pas",
+     "lang": "mixed",
+     "where": "event:card:from"
+    },
+    {
+     "text": "j'ai pas",
+     "lang": "mixed",
+     "where": "event:card:to"
+    },
+    {
+     "text": "J'ai pas que ça",
+     "lang": "mixed",
+     "where": "event:scribble:text"
+    },
+    {
+     "text": "à faire !",
+     "lang": "mixed",
+     "where": "event:scribble:text"
+    },
+    {
+     "text": "Lines you know, in real French.",
+     "lang": "mixed",
+     "where": "event:endcard:text"
+    }
+   ],
+   "duration_s": null,
+   "scores": {
+    "hook": 4,
+    "clarity": 4,
+    "accuracy": 4,
+    "pacing": 4
+   },
+   "why": "owner-approved first batch (template v2), seeded from content/"
+  }
+ ]
+}

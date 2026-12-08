@@ -1,0 +1,120 @@
+{
+ "id": "fr-clip-non-mais-allo",
+ "lang": "fr",
+ "type": "clip",
+ "slug": "non-mais-allo-quoi",
+ "status": "seed",
+ "title": "“Non mais allô, quoi”: the reality-TV line France still quotes",
+ "description": "Nabilla's 2013 line, broken down word by word: t'es, t'as and the missing ne.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-01-viral",
+ "review": [
+  "content/fr/01-viral/script.json",
+  "content/fr/01-viral/REVIEW.md"
+ ],
+ "level": "A2",
+ "video": {
+  "provider": "dailymotion",
+  "id": "xy7vfy",
+  "start": 5,
+  "title": "Les Anges de la téléréalité 5 (NRJ 12, 2013)",
+  "url": "https://www.dailymotion.com/video/xy7vfy",
+  "credit": "Clip: Les Anges de la téléréalité 5 · NRJ 12 (2013)"
+ },
+ "glossary": {
+  "t'es": {
+   "en": "you are",
+   "lemma": "tu es"
+  },
+  "t'as": {
+   "en": "you have",
+   "lemma": "tu as"
+  },
+  "shampoing": {
+   "en": "shampoo"
+  },
+  "fille": {
+   "en": "girl"
+  },
+  "recevez": {
+   "en": "(can you) hear, receive"
+  }
+ },
+ "questions": [
+  "what does non mais allo quoi mean",
+  "nabilla allo meaning",
+  "what does t'es mean in french"
+ ],
+ "related": [
+  "fr-grammar-dropping-ne",
+  "fr-culture-non-mais-allo"
+ ],
+ "body": {
+  "intro_en": "In 2013, a reality-TV confessional produced a line France still quotes. Here it is, line by line.",
+  "lines": [
+   {
+    "at": 0.12,
+    "t": "Allô ? Non mais allô, quoi ?",
+    "en": "Hello? I mean… hello?!",
+    "note_en": "It became the French way of saying: hello?! Are you serious?"
+   },
+   {
+    "at": 2.75,
+    "t": "T'es une fille, t'as pas de shampoing ?",
+    "en": "You're a girl and you don't have shampoo?",
+    "key": true,
+    "note_en": "In class you learn tu es, tu as. Out loud they get squashed: t'es, t'as. And no ne before pas."
+   },
+   {
+    "at": 5.05,
+    "t": "Allô ? Allô ?",
+    "en": "Hello? Hello?"
+   },
+   {
+    "at": 7.35,
+    "t": "Je sais pas, vous me recevez ?",
+    "en": "I don't know… can you hear me?",
+    "note_en": "Radio-style “do you read me?”; je sais pas drops ne too."
+   },
+   {
+    "at": 9.25,
+    "t": "T'es une fille, t'as pas de shampoing ?",
+    "en": "You're a girl and you don't have shampoo?"
+   }
+  ],
+  "takeaways_en": [
+   "tu es → t'es, tu as → t'as in informal speech",
+   "In everyday speech the ne of ne… pas usually disappears",
+   "Non mais allô, quoi ! ≈ Hello?! Are you serious?"
+  ],
+  "quiz": [
+   {
+    "t": "t'as",
+    "q_en": "is the spoken form of…",
+    "choices": [
+     {
+      "t": "tu as"
+     },
+     {
+      "t": "tu es"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "t": "Non mais allô, quoi !",
+    "q_en": "roughly means…",
+    "choices": [
+     {
+      "en": "Hello?! Are you serious?"
+     },
+     {
+      "en": "Call me back"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

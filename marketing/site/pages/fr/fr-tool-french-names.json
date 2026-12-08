@@ -1,0 +1,57 @@
+{
+ "id": "fr-tool-french-names",
+ "lang": "fr",
+ "type": "quiz",
+ "slug": "how-to-pronounce-french-names",
+ "status": "seed",
+ "title": "How to pronounce French names",
+ "description": "Footballers, artists, musicians: how to say famous French names, with a respelling and audio.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "review": [
+  "content/fr/03-story/script.json",
+  "content/fr/03-story/REVIEW.md",
+  "content/fr/02-news/script.json",
+  "content/fr/02-news/REVIEW.md",
+  "content/fr/05-song/script.json",
+  "content/fr/05-song/REVIEW.md",
+  "content/fr/01-viral/script.json",
+  "content/fr/01-viral/REVIEW.md"
+ ],
+ "level": "A1",
+ "questions": [
+  "how to pronounce mbappe",
+  "how to say french names"
+ ],
+ "body": {
+  "kind": "names",
+  "intro_en": "Type a name to find it. Each one has an English-friendly respelling and a recording.",
+  "names": [
+   {
+    "name": "Just Fontaine",
+    "respelling_en": "[PLACEHOLDER] respelling, reviewed by a native speaker",
+    "audio": null
+   },
+   {
+    "name": "Kylian Mbappé",
+    "respelling_en": "[PLACEHOLDER] respelling, reviewed by a native speaker",
+    "audio": null
+   },
+   {
+    "name": "Claire Tabouret",
+    "respelling_en": "[PLACEHOLDER] respelling, reviewed by a native speaker",
+    "audio": null
+   },
+   {
+    "name": "Stromae",
+    "respelling_en": "[PLACEHOLDER] respelling, reviewed by a native speaker",
+    "audio": null
+   },
+   {
+    "name": "Nabilla",
+    "respelling_en": "[PLACEHOLDER] respelling, reviewed by a native speaker",
+    "audio": null
+   }
+  ]
+ }
+}

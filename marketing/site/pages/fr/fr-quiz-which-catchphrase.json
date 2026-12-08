@@ -1,0 +1,139 @@
+{
+ "id": "fr-quiz-which-catchphrase",
+ "lang": "fr",
+ "type": "quiz",
+ "slug": "which-french-catchphrase-are-you",
+ "status": "seed",
+ "title": "Which French catchphrase are you?",
+ "description": "Five quick questions, one very French reaction. Share your result card.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "review": [
+  "content/fr/01-viral/script.json",
+  "content/fr/01-viral/REVIEW.md",
+  "content/fr/07-viral-en/script.json",
+  "content/fr/07-viral-en/REVIEW.md",
+  "content/fr/04-phrase/script.json",
+  "content/fr/04-phrase/REVIEW.md"
+ ],
+ "level": "A2",
+ "questions": [
+  "which french phrase are you quiz",
+  "french personality quiz"
+ ],
+ "related": [
+  "fr-clip-non-mais-allo",
+  "fr-ways-better-things-to-do"
+ ],
+ "body": {
+  "kind": "personality",
+  "intro_en": "Five quick questions. Your answers pick the French line that sums you up.",
+  "questions": [
+   {
+    "q_en": "A friend shows up an hour late. You…",
+    "choices": [
+     {
+      "en": "Stare in disbelief",
+      "result": "allo"
+     },
+     {
+      "en": "Sigh and leave",
+      "result": "pas-que-ca"
+     },
+     {
+      "en": "Shrug: let's just go",
+      "result": "on-y-va"
+     }
+    ]
+   },
+   {
+    "q_en": "Your ideal Saturday?",
+    "choices": [
+     {
+      "en": "Gossip and reality TV",
+      "result": "allo"
+     },
+     {
+      "en": "A tight to-do list",
+      "result": "pas-que-ca"
+     },
+     {
+      "en": "Whatever the group is doing",
+      "result": "on-y-va"
+     }
+    ]
+   },
+   {
+    "q_en": "Someone asks a very obvious question.",
+    "choices": [
+     {
+      "en": "Theatrical shock",
+      "result": "allo"
+     },
+     {
+      "en": "Eye roll",
+      "result": "pas-que-ca"
+     },
+     {
+      "en": "Answer kindly",
+      "result": "on-y-va"
+     }
+    ]
+   },
+   {
+    "q_en": "A group chat is planning a trip for the fifth day.",
+    "choices": [
+     {
+      "en": "Comment on everything",
+      "result": "allo"
+     },
+     {
+      "en": "Mute it",
+      "result": "pas-que-ca"
+     },
+     {
+      "en": "Book the tickets",
+      "result": "on-y-va"
+     }
+    ]
+   },
+   {
+    "q_en": "Pick a vibe.",
+    "choices": [
+     {
+      "en": "Drama",
+      "result": "allo"
+     },
+     {
+      "en": "Busy",
+      "result": "pas-que-ca"
+     },
+     {
+      "en": "Easy-going",
+      "result": "on-y-va"
+     }
+    ]
+   }
+  ],
+  "results": {
+   "allo": {
+    "title_en": "The drama queen",
+    "t": "Non mais allô, quoi !",
+    "en": "Hello?! Are you serious?",
+    "description_en": "You react to everything, loudly, and everyone loves it."
+   },
+   "pas-que-ca": {
+    "title_en": "The busy one",
+    "t": "J'ai pas que ça à faire !",
+    "en": "I've got better things to do!",
+    "description_en": "Your time is precious and you let people know."
+   },
+   "on-y-va": {
+    "title_en": "The easy-going one",
+    "t": "On y va ?",
+    "en": "Shall we go?",
+    "description_en": "You're the one who gets everybody moving."
+   }
+  }
+ }
+}

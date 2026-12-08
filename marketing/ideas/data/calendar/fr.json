@@ -1,0 +1,18 @@
+{
+  "_doc": "Holidays and events for the language's audience. English names and notes only; the teaching moment is pitched and language-checked like any other idea. date is MM-DD (every year) or YYYY-MM-DD.",
+  "entries": [
+    { "id": "new-year", "date": "01-01", "name_en": "New Year's Day", "note_en": "how people wish a happy new year" },
+    { "id": "epiphany", "date": "01-06", "name_en": "Epiphany", "note_en": "the king cake tradition" },
+    { "id": "candlemas", "date": "02-02", "name_en": "Candlemas", "note_en": "the pancake day tradition" },
+    { "id": "april-fools", "date": "04-01", "name_en": "April Fools' Day", "note_en": "the paper fish prank tradition" },
+    { "id": "labour-day", "date": "05-01", "name_en": "Labour Day", "note_en": "lily of the valley sprigs" },
+    { "id": "music-day", "date": "06-21", "name_en": "Music Day", "note_en": "free concerts in the street on the longest day" },
+    { "id": "national-day", "date": "07-14", "name_en": "National Day (14 July)", "note_en": "parade and fireworks" },
+    { "id": "back-to-school", "date": "09-01", "name_en": "Back to school and work after summer", "note_en": "the start-of-year season" },
+    { "id": "all-saints", "date": "11-01", "name_en": "All Saints' Day", "note_en": "public holiday" },
+    { "id": "armistice", "date": "11-11", "name_en": "Armistice Day", "note_en": "public holiday" },
+    { "id": "christmas-eve", "date": "12-24", "name_en": "Christmas Eve", "note_en": "the big family dinner" },
+    { "id": "christmas", "date": "12-25", "name_en": "Christmas Day", "note_en": "how people wish merry Christmas" },
+    { "id": "new-years-eve", "date": "12-31", "name_en": "New Year's Eve", "note_en": "the countdown and the kiss at midnight" }
+  ]
+}

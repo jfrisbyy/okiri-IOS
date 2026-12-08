@@ -1,0 +1,138 @@
+{
+ "id": "fr-grammar-dropping-ne",
+ "lang": "fr",
+ "type": "grammar",
+ "slug": "dropping-ne-in-spoken-french",
+ "status": "seed",
+ "title": "Dropping ne: how French negation sounds out loud",
+ "description": "In everyday spoken French, the ne of ne… pas usually disappears. Real examples from a film, TV and a viral clip.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-01-viral",
+ "review": [
+  "content/fr/01-viral/script.json",
+  "content/fr/01-viral/REVIEW.md",
+  "content/fr/06-understand/script.json",
+  "content/fr/06-understand/REVIEW.md",
+  "content/fr/07-viral-en/script.json",
+  "content/fr/07-viral-en/REVIEW.md"
+ ],
+ "level": "A2",
+ "glossary": {
+  "t'es": {
+   "en": "you are",
+   "lemma": "tu es"
+  },
+  "t'as": {
+   "en": "you have",
+   "lemma": "tu as"
+  },
+  "rendez-vous": {
+   "en": "a date, an appointment"
+  }
+ },
+ "questions": [
+  "why do french people drop ne",
+  "je sais pas or je ne sais pas",
+  "french negation spoken"
+ ],
+ "related": [
+  "fr-clip-non-mais-allo",
+  "fr-ways-better-things-to-do"
+ ],
+ "body": {
+  "rule_en": "In everyday speech, negation is usually just pas: the ne disappears. Careful writing keeps it.",
+  "pairs": [
+   {
+    "textbook": "tu n'as pas",
+    "real": "t'as pas",
+    "en": "you don't have"
+   },
+   {
+    "textbook": "tu es",
+    "real": "t'es",
+    "en": "you are"
+   },
+   {
+    "textbook": "tu as",
+    "real": "t'as",
+    "en": "you have"
+   },
+   {
+    "textbook": "je n'ai pas",
+    "real": "j'ai pas",
+    "en": "I don't have"
+   }
+  ],
+  "explanation_en": [
+   "Dropping ne is the norm in spoken French. It is informal, not “wrong”.",
+   "The elision of tu before a vowel (t'es, t'as) is standard in informal speech and non-standard in careful writing."
+  ],
+  "examples": [
+   {
+    "t": "T'es une fille, t'as pas de shampoing ?",
+    "en": "You're a girl and you don't have shampoo?"
+   },
+   {
+    "t": "Je sais pas, vous me recevez ?",
+    "en": "I don't know… can you hear me?"
+   },
+   {
+    "t": "Non, je peux pas, j'ai un rendez-vous.",
+    "en": "No, I can't, I've got a date."
+   },
+   {
+    "t": "Je peux pas lui poser un lapin…",
+    "en": "I can't stand her up…"
+   },
+   {
+    "t": "J'ai pas que ça à faire !",
+    "en": "I've got better things to do!"
+   }
+  ],
+  "watch_out_en": "Keep ne in writing that needs to be careful (an essay, a formal email).",
+  "quiz": [
+   {
+    "t": "Je sais pas.",
+    "q_en": "Careful written French adds which word?",
+    "choices": [
+     {
+      "en": "ne"
+     },
+     {
+      "en": "pas"
+     },
+     {
+      "en": "que"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "t": "t'es",
+    "q_en": "is short for…",
+    "choices": [
+     {
+      "t": "tu es"
+     },
+     {
+      "t": "tu as"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q_en": "Is dropping ne wrong?",
+    "choices": [
+     {
+      "en": "No, it's normal informal speech"
+     },
+     {
+      "en": "Yes, always"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

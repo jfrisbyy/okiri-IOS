@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/guard-alert.schema.json",
+  "title": "Guard alert",
+  "description": "One line in the store log guard/alerts (state/guard/alerts.log.jsonl). Writer: the guard (publish/guard.mjs: webhooks, status sync, analytics takedown detection, comment spikes, kill switch, manual pause/resume). Readers: the review page (banner), the Monday report (account health), trial capacity (holds on critical Instagram alerts). Account state itself is the doc publisher/accounts; the kill switch is the doc guard/kill or the env var publish.guard.kill_env.",
+  "type": "object",
+  "required": ["id", "at", "severity", "kind", "message"],
+  "properties": {
+    "id": { "type": "string" },
+    "at": { "type": "string", "format": "date-time" },
+    "ts": { "type": "string" },
+    "severity": { "enum": ["info", "warn", "critical"] },
+    "kind": { "enum": ["takedown", "copyright", "reauth", "disconnected", "comment_spike", "comment_warning", "upload_failed", "kill_switch", "paused", "resumed", "reconnected", "social_account_reauth_required", "social_account_disconnected", "social_account_connected"] },
+    "account": { "type": ["string", "null"], "description": "<lang>/<platform> or <lang>/*" },
+    "lang": { "type": ["string", "null"] },
+    "platform": { "type": ["string", "null"] },
+    "post_id": { "type": ["string", "null"] },
+    "message": { "type": "string" },
+    "action": { "type": ["string", "null"], "description": "What the owner should do" },
+    "paused": { "type": "array", "items": { "type": "string" }, "description": "Accounts this alert paused" }
+  }
+}

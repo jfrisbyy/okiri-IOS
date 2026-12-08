@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/funnel-weekly.schema.json",
+  "title": "Funnel per week",
+  "description": "Store doc analytics/funnel/<ISO week> (state/analytics/funnel/<week>.json, or a Supabase view with the same shape). Writer: the app's analytics, later (App Store Connect campaign links ct=<account>, the okiri.app/go redirect counts, events v2, App Store Server Notifications, ad-account spend). Readers: the Monday report (funnel section, cost per install), the monthly one-pager, promotion (cost per install estimate). Aggregate counts only, never per-user data.",
+  "type": "object",
+  "required": ["week", "languages"],
+  "properties": {
+    "week": { "type": "string" },
+    "languages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "views": { "type": "number", "description": "Organic post views that week (for installs per view)" },
+          "profile_visits": { "type": "number" },
+          "link_clicks": { "type": "number" },
+          "store_page_views": { "type": "number" },
+          "installs": { "type": "number" },
+          "signups": { "type": "number" },
+          "trials": { "type": "number" },
+          "paid": { "type": "number" }
+        }
+      }
+    },
+    "channels": {
+      "type": "object",
+      "description": "Per channel (e.g. tiktok_promote, instagram_boost, apple_search_ads, organic_tiktok)",
+      "additionalProperties": { "type": "object", "properties": { "spend_usd": { "type": "number" }, "installs": { "type": "number" } } }
+    }
+  }
+}

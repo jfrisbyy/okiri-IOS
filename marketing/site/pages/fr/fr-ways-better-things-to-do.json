@@ -1,0 +1,104 @@
+{
+ "id": "fr-ways-better-things-to-do",
+ "lang": "fr",
+ "type": "ways",
+ "slug": "how-to-say-ive-got-better-things-to-do",
+ "status": "seed",
+ "title": "How to say “I've got better things to do” in French",
+ "description": "What a French speaker actually says when they're fed up, and why the word-for-word version sounds like a subtitle.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-07-viral-en",
+ "review": [
+  "content/fr/07-viral-en/script.json",
+  "content/fr/07-viral-en/REVIEW.md"
+ ],
+ "level": "A2",
+ "questions": [
+  "how do you say ain't nobody got time for that in french",
+  "how to say i have better things to do in french",
+  "i dont have time for this in french"
+ ],
+ "related": [
+  "fr-grammar-dropping-ne"
+ ],
+ "body": {
+  "answer_en": "the everyday, exasperated line. The ne is dropped, which keeps it casual.",
+  "intro_en": "Where English says “Ain't nobody got time for that”, a French speaker who is fed up says something else entirely.",
+  "ways": [
+   {
+    "t": "J'ai pas que ça à faire !",
+    "en": "I've got better things to do!",
+    "register": "casual",
+    "audio": null,
+    "note_en": "Literally: I don't only have that to do. The missing ne keeps it casual.",
+    "example": {
+     "t": "[PLACEHOLDER] example in context",
+     "en": "[PLACEHOLDER] English"
+    }
+   },
+   {
+    "t": "[PLACEHOLDER] standard form, with ne",
+    "en": "[PLACEHOLDER] English",
+    "register": "neutral",
+    "audio": null,
+    "example": {
+     "t": "[PLACEHOLDER] example",
+     "en": "[PLACEHOLDER] English"
+    }
+   },
+   {
+    "t": "[PLACEHOLDER] slang way",
+    "en": "[PLACEHOLDER] English",
+    "register": "slang",
+    "audio": null,
+    "example": {
+     "t": "[PLACEHOLDER] example",
+     "en": "[PLACEHOLDER] English"
+    }
+   },
+   {
+    "t": "[PLACEHOLDER] polite way",
+    "en": "[PLACEHOLDER] English",
+    "register": "polite",
+    "audio": null,
+    "example": {
+     "t": "[PLACEHOLDER] example",
+     "en": "[PLACEHOLDER] English"
+    }
+   },
+   {
+    "t": "[PLACEHOLDER] formal way",
+    "en": "[PLACEHOLDER] English",
+    "register": "formal",
+    "audio": null,
+    "example": {
+     "t": "[PLACEHOLDER] example",
+     "en": "[PLACEHOLDER] English"
+    }
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Personne n'a le temps pour ça",
+    "right": "J'ai pas que ça à faire !",
+    "why_en": "Word for word it is correct, but as an exasperated reaction it sounds like a subtitle, not like someone who's fed up."
+   },
+   {
+    "wrong": "[PLACEHOLDER] mistake",
+    "right": "[PLACEHOLDER] fix",
+    "why_en": "[PLACEHOLDER] why"
+   }
+  ],
+  "faq": [
+   {
+    "q_en": "How do you say “ain't nobody got time for that” in French?",
+    "a_en": "Not word for word. What you'd actually hear is the exasperated “I've got better things to do” line above."
+   },
+   {
+    "q_en": "Why is there no ne?",
+    "a_en": "Everyday speech drops it. The standard written form keeps it."
+   }
+  ]
+ }
+}

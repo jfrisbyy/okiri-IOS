@@ -1,0 +1,7 @@
+{
+  "entries": [
+    { "id": "soon", "date": "12-12", "name_en": "Fixture event soon", "note_en": "inside the window" },
+    { "id": "later", "date": "06-01", "name_en": "Fixture event later", "note_en": "outside the window" },
+    { "id": "next-year", "date": "01-02", "name_en": "Fixture event next year", "note_en": "wraps the year" }
+  ]
+}

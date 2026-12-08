@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/check-item.schema.json",
+  "title": "Check item",
+  "description": "What marketing/checks runs on. Writer: Studio (one per produced video), variants (variant workdir item.json, carousel deck), pins and Shorts packages. Instead of a descriptor, checks also accept a script.json (content/<lang>/<nn-type>/) or a carousel deck directly. Paths are relative to the file, then to marketing/.",
+  "type": "object",
+  "required": [
+    "id",
+    "lang",
+    "type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique per item; variants are <parent>~<dims> or the trial variant_id"
+    },
+    "lang": {
+      "type": "string",
+      "description": "Target language code: languages/<lang>.json"
+    },
+    "type": {
+      "enum": [
+        "viral",
+        "news",
+        "story",
+        "phrase",
+        "song",
+        "understand",
+        "dub",
+        "sports",
+        "pronunciation",
+        "carousel",
+        "pin",
+        "short"
+      ]
+    },
+    "format": {
+      "enum": [
+        "video",
+        "carousel",
+        "pin"
+      ],
+      "description": "Default from the type"
+    },
+    "group": {
+      "type": "string",
+      "description": "One teaching moment: the parent video, its variants, carousel and pin share it; never duplicates of each other"
+    },
+    "parent": {
+      "type": "string",
+      "description": "The item this was derived from (variants, carousels, Shorts)"
+    },
+    "idea_id": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "object",
+      "description": "{dims: {hook, cut, format, ending}} for trial variants"
+    },
+    "script": {
+      "type": "string",
+      "description": "script.json (videos and video variants)"
+    },
+    "review": {
+      "type": "string",
+      "description": "REVIEW.md; default: beside the script"
+    },
+    "workdir": {
+      "type": "string",
+      "description": "Render workdir: spec.json, media.json, voice.words.json"
+    },
+    "spec": {
+      "type": "string"
+    },
+    "video": {
+      "type": "string",
+      "description": "Finished MP4"
+    },
+    "deck": {
+      "type": "string",
+      "description": "Carousel deck JSON (contracts/carousel-deck.schema.json)"
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Rendered slide JPEG/WebP files"
+    },
+    "pin": {
+      "type": "object",
+      "required": [
+        "image",
+        "title",
+        "description",
+        "link",
+        "alt"
+      ],
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "phrase_key": {
+          "type": "string"
+        }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "description": "The post caption the publisher will send (publish-request caption). Its title, text, alt and hashtags are reviewed by both language reviewers with the item (texts where post:<field>); a caption that was not part of a passing check must not be published.",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Extra sources for items without a script (pins): {id, url, credit, license, generator_job, music}"
+    },
+    "texts": {
+      "type": "array",
+      "description": "Extra on-screen text: {text, lang, where}"
+    }
+  }
+}

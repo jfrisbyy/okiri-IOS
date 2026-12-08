@@ -1,0 +1,151 @@
+{
+ "id": "fr-teacher-just-fontaine-worksheet",
+ "lang": "fr",
+ "type": "teacher",
+ "slug": "just-fontaine-reading-worksheet",
+ "status": "seed",
+ "title": "Worksheet: Just Fontaine's 13 goals (A2 reading)",
+ "description": "A free printable A2 French worksheet: vocabulary, gap-fill, matching and translation, with an answer key.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-03-story",
+ "review": [
+  "content/fr/03-story/script.json",
+  "content/fr/03-story/REVIEW.md"
+ ],
+ "level": "A2",
+ "questions": [
+  "french worksheet a2 reading",
+  "free french worksheet football"
+ ],
+ "related": [
+  "fr-discover-just-fontaine"
+ ],
+ "body": {
+  "audience_en": "For A2 classes and heritage-language schools. Pairs with the graded story and its short video.",
+  "level": "A2",
+  "minutes": 30,
+  "objectives_en": [
+   "Read a short true story in the present tense",
+   "Use marquer un but and se casser la jambe",
+   "Understand toujours meaning 'still'"
+  ],
+  "vocab": [
+   {
+    "t": "un but",
+    "en": "a goal"
+   },
+   {
+    "t": "marquer un but",
+    "en": "to score a goal"
+   },
+   {
+    "t": "la Coupe du monde",
+    "en": "the World Cup"
+   },
+   {
+    "t": "l'équipe de France",
+    "en": "the French team"
+   },
+   {
+    "t": "se casser la jambe",
+    "en": "to break one's leg"
+   },
+   {
+    "t": "toujours",
+    "en": "still (also: always)"
+   },
+   {
+    "t": "sa carrière de joueur",
+    "en": "his playing career"
+   },
+   {
+    "t": "troisième",
+    "en": "third"
+   }
+  ],
+  "exercises": [
+   {
+    "kind": "gap",
+    "title_en": "Fill the gap",
+    "instructions_en": "Complete each sentence from the story with one word.",
+    "items": [
+     {
+      "t": "Il s'appelle Just ___.",
+      "answer": "Fontaine"
+     },
+     {
+      "t": "Et là… en six matchs, il ___ treize buts.",
+      "answer": "marque"
+     },
+     {
+      "t": "La France finit ___.",
+      "answer": "troisième"
+     },
+     {
+      "t": "Deux ans plus tard, il se casse la ___.",
+      "answer": "jambe"
+     },
+     {
+      "t": "Aujourd'hui, son record tient ___.",
+      "answer": "toujours"
+     }
+    ]
+   },
+   {
+    "kind": "match",
+    "title_en": "Match",
+    "instructions_en": "Write the English meaning next to each French expression.",
+    "items": [
+     {
+      "t": "marquer un but",
+      "en": "to score a goal"
+     },
+     {
+      "t": "se casser la jambe",
+      "en": "to break one's leg"
+     },
+     {
+      "t": "la Coupe du monde",
+      "en": "the World Cup"
+     },
+     {
+      "t": "l'équipe de France",
+      "en": "the French team"
+     },
+     {
+      "t": "toujours",
+      "en": "still"
+     }
+    ]
+   },
+   {
+    "kind": "translate",
+    "title_en": "Say it in French",
+    "instructions_en": "Find the sentence in the story.",
+    "items": [
+     {
+      "en": "His name is Just Fontaine.",
+      "answer": "Il s'appelle Just Fontaine."
+     },
+     {
+      "en": "France finishes third.",
+      "answer": "La France finit troisième."
+     },
+     {
+      "en": "He's only twenty-eight.",
+      "answer": "Il a seulement vingt-huit ans."
+     },
+     {
+      "en": "Today, his record still stands.",
+      "answer": "Aujourd'hui, son record tient toujours."
+     },
+     {
+      "en": "Two years later, he breaks his leg.",
+      "answer": "Deux ans plus tard, il se casse la jambe."
+     }
+    ]
+   }
+  ]
+ }
+}

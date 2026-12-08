@@ -1,0 +1,10 @@
+{
+  "lang": "es",
+  "label": "ES",
+  "name": "Spanish",
+  "audience": "English speakers",
+  "handle": "@test-es",
+  "standard": "test fixture: a second language config for the publisher tests, no target-language text",
+  "accounts": { "tiktok": { "started_on": "2026-12-05" } },
+  "publish": { "timezone": "America/Los_Angeles", "pinterest_board_id": "test-board-es" }
+}

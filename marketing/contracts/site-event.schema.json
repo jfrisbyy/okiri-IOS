@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/site-event.schema.json",
+  "title": "Site event",
+  "description": "Events from the site's endpoints (marketing/site/endpoints/worker.mjs): search (How do you say…? queries), click (tracked /go/ links, App Store campaign ct=<campaign>), subscribe (email capture; never the address). Sinks: ConsoleSink on the edge, FileSink locally (out/site-events/<stream>.log.jsonl), a Supabase sink later. Readers: site questions import (search → state/site/questions.jsonl), analytics (click counts per campaign = the 'link clicks' funnel stage).",
+  "type": "object",
+  "required": ["stream", "at"],
+  "properties": {
+    "stream": {"enum": ["search", "click", "subscribe"]},
+    "at": {"type": "string", "format": "date-time"},
+    "q": {"type": "string", "description": "search: normalised later; queries that look like emails or phone numbers are dropped"},
+    "lang": {"type": "string"},
+    "matched": {"type": ["string", "null"], "description": "search: URL of the answering page, or null (unanswered → tomorrow's topic)"},
+    "score": {"type": "number"},
+    "campaign": {"type": ["string", "null"], "description": "click: <lang>-<channel>, the App Store ct token"},
+    "href": {"type": ["string", "null"]}, "from": {"type": ["string", "null"]}, "ref": {"type": ["string", "null"]},
+    "source": {"type": "string", "description": "subscribe: page id of the form"},
+    "provider": {"type": ["string", "null"]}, "dry_run": {"type": "boolean"}, "ok": {"type": "boolean"}
+  }
+}

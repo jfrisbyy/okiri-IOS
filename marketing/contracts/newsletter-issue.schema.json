@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/newsletter-issue.schema.json",
+  "title": "Newsletter issue",
+  "description": "One daily phrase email for one language list (marketing/newsletter/lib/issue.mjs). Built only from published site pages; out/newsletter/<lang>/<day>.json holds it with its compliance checklist. Sent issues are recorded in the store collection newsletter/issues (state/newsletter/issues.jsonl), which also enforces one issue per list per day.",
+  "type": "object",
+  "required": ["id", "lang", "day", "list", "subject", "preheader", "phrase", "sections", "cta", "pages"],
+  "properties": {
+    "id": {"type": "string", "description": "<lang>-<day>"},
+    "lang": {"type": "string"}, "lang_name": {"type": "string"},
+    "day": {"type": "string"},
+    "list": {"type": "string", "description": "Provider list/tag; languages/<code>.json newsletter.list or the code"},
+    "subject": {"type": "string"}, "preheader": {"type": "string"},
+    "phrase": {"type": "object", "required": ["t", "en", "url", "page"], "properties": {"t": {"type": "string"}, "en": {"type": "string"}, "register": {"type": ["string", "null"]}, "example": {"type": ["object", "null"]}, "url": {"type": "string"}, "page": {"type": "string"}, "title": {"type": "string"}}},
+    "sections": {"type": "array", "items": {"type": "object", "required": ["kind", "title", "url", "page"], "properties": {"kind": {"type": "string"}, "title": {"type": "string"}, "text_en": {"type": "string"}, "url": {"type": "string"}, "page": {"type": "string"}}}},
+    "cta": {"type": "object", "properties": {"text": {"type": "string"}, "url": {"type": "string", "description": "/go/<lang>-newsletter/ tracked redirect"}}},
+    "site": {"type": "string"},
+    "pages": {"type": "array", "items": {"type": "string"}, "description": "Site page ids used; all must be published"}
+  }
+}

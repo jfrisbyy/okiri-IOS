@@ -1,0 +1,27 @@
+{
+ "id": "fr-game-2026-12-09",
+ "lang": "fr",
+ "type": "game",
+ "slug": "daily-2026-12-09",
+ "status": "seed",
+ "title": "Daily French word #2",
+ "description": "Guess today's French word in six tries. Share your grid, not the answer.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-03-story",
+ "review": [
+  "content/fr/03-story/script.json",
+  "content/fr/03-story/REVIEW.md"
+ ],
+ "body": {
+  "day": "2026-12-09",
+  "number": 2,
+  "answer": "jambe",
+  "hint_en": "a body part you can break",
+  "max_guesses": 6,
+  "explain": {
+   "t": "Deux ans plus tard, il se casse la jambe.",
+   "en": "Two years later, he breaks his leg."
+  }
+ }
+}

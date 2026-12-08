@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/promotion-proposals.schema.json",
+  "title": "Promotion proposals",
+  "description": "Store doc analytics/promotion/<ISO week>. Writer: analytics (analytics/promotion.mjs), weekly. Readers: the Monday report, the review page (the owner approves each spend; nothing spends automatically). Only promotable posts: check report promotable, rights tier original or licensed, not an organic-only type, music original / none / Commercial Music Library / Sound Collection; Instagram Reels <= 90 s and never shared to Facebook; TikTok videos only.",
+  "type": "object",
+  "required": ["week", "generated_at", "daily_budget_usd", "proposed_daily_usd", "proposals"],
+  "properties": {
+    "week": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "daily_budget_usd": { "type": "number" },
+    "proposed_daily_usd": { "type": "number" },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "post", "lang", "platform", "method", "daily_usd", "days", "total_usd", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "post": { "type": "string" },
+          "item_id": { "type": "string" },
+          "lang": { "type": "string" },
+          "platform": { "enum": ["tiktok", "instagram"] },
+          "type": { "type": "string" },
+          "url": { "type": ["string", "null"] },
+          "method": { "enum": ["instagram_boost", "tiktok_promote"] },
+          "daily_usd": { "type": "number" },
+          "days": { "type": "integer" },
+          "total_usd": { "type": "number" },
+          "score": { "type": "number" },
+          "views": { "type": ["number", "null"] },
+          "expected": { "type": "object", "properties": { "impressions_per_day": { "type": "array" }, "cpi_usd": { "type": ["number", "null"] }, "note": { "type": "string" } } },
+          "status": { "enum": ["proposed", "approved", "rejected", "running", "done"] }
+        }
+      }
+    },
+    "excluded": { "type": "array", "items": { "type": "object", "properties": { "post": { "type": "string" }, "reasons": { "type": "array", "items": { "type": "string" } } } } },
+    "spark_note": { "type": ["string", "null"] },
+    "pay_note": { "type": "string" }
+  }
+}

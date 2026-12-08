@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/format-status.schema.json",
+  "title": "Format status",
+  "description": "Store document checks/formats (state/checks/formats.json). Writer: checks/retire.py, weekly after analytics. Readers: ideas (do not pitch retired formats; retest = trial Reels only), mix tuning, the Monday report.",
+  "type": "object",
+  "required": ["updated", "formats"],
+  "properties": {
+    "updated": {"type": "string", "format": "date-time"},
+    "formats": {
+      "type": "object",
+      "description": "Keyed <lang>/<platform>/<format>",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "since"],
+        "properties": {
+          "status": {"enum": ["active", "probation", "retired", "retest"]},
+          "since": {"type": "string", "format": "date-time"},
+          "last_score": {"type": "number", "description": "1.0 = the median format that week"},
+          "under": {"type": "integer", "description": "Consecutive scored weeks below checks.retirement.underperform_below"},
+          "over": {"type": "integer"},
+          "total_posts": {"type": "integer"},
+          "history": {"type": "array", "description": "[[week, score]], last 12"}
+        }
+      }
+    }
+  }
+}

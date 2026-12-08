@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/production-order.schema.json",
+  "title": "Production order",
+  "description": "The hand-off from marketing/ideas to the Studio: what to make for one posting day, per language account, with the trial-Reels plan. Written at the cutoff to state/ideas/orders/<day>.json (live) and out/ideas/production-order-<day>.json; a fast-lane pick bumps revision and appends an entry with lane \"fast\". Studio produces every idea in rank order, spares last, and runs every check before anything publishes. Variant axis values match config ideas.trial.dimensions (marketing/variants renders them).",
+  "type": "object",
+  "required": ["schema", "day", "generated_at", "mode", "revision", "languages"],
+  "properties": {
+    "schema": { "const": "okiri.production-order/1" },
+    "day": { "type": "string", "description": "Posting day, YYYY-MM-DD, owner's time zone (config ideas.schedule.timezone)" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "mode": { "enum": ["dry-run", "live"], "description": "dry-run orders hold mock cards and must never be produced" },
+    "revision": { "type": "integer" },
+    "languages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["mode", "slots", "spares", "filled", "short_by", "ideas"],
+        "properties": {
+          "mode": { "enum": ["curated", "autopilot"] },
+          "slots": { "type": "integer", "description": "Main video slots for the day (plan section 10, with the new-account ramp)" },
+          "spares": { "type": "integer", "description": "Extra ideas to produce (~30%) in case some fail checks" },
+          "filled": { "type": "integer" },
+          "short_by": { "type": "integer", "description": "Slots nothing eligible could fill" },
+          "ideas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["idea_id", "lane", "rank", "channels", "card", "trial"],
+              "properties": {
+                "idea_id": { "type": "string" },
+                "lane": { "enum": ["picked", "autofill-starred", "autofill-evergreen", "spare", "fast"] },
+                "rank": { "type": "integer" },
+                "channels": { "type": "array", "items": { "enum": ["tiktok", "instagram", "youtube_shorts"] } },
+                "card": { "$ref": "idea-card.schema.json", "description": "Snapshot of the card, plus features (the taste-model features, so performance can train the model later)" },
+                "trial": {
+                  "type": ["object", "null"],
+                  "required": ["variants"],
+                  "properties": {
+                    "variants": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 3,
+                      "items": {
+                        "type": "object",
+                        "required": ["variant_id", "label", "changes", "dims", "hook_line", "narration", "channel"],
+                        "properties": {
+                          "variant_id": { "type": "string", "description": "<idea_id>-v<n>; report performance with it" },
+                          "label": { "enum": ["A", "B", "C"] },
+                          "changes": { "type": "array", "items": { "enum": ["hook", "cut", "format", "ending"] }, "description": "Axes changed from the control (A has none)" },
+                          "dims": {
+                            "type": "object",
+                            "required": ["hook", "cut", "format", "ending"],
+                            "properties": {
+                              "hook": { "type": "string" },
+                              "cut": { "type": "string" },
+                              "format": { "type": "string" },
+                              "ending": { "enum": ["loop", "question"] }
+                            }
+                          },
+                          "hook_line": { "type": ["string", "null"], "description": "The reviewed hook for A; null when the hook changes: Studio writes it from hook_brief and it goes through the two-review language check" },
+                          "hook_brief": { "type": ["string", "null"] },
+                          "narration": { "const": "shared" },
+                          "channel": { "const": "instagram_trial" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

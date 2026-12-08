@@ -1,0 +1,27 @@
+{
+ "id": "fr-game-2026-12-10",
+ "lang": "fr",
+ "type": "game",
+ "slug": "daily-2026-12-10",
+ "status": "seed",
+ "title": "Daily French word #3",
+ "description": "Guess today's French word in six tries. Share your grid, not the answer.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-04-phrase",
+ "review": [
+  "content/fr/04-phrase/script.json",
+  "content/fr/04-phrase/REVIEW.md"
+ ],
+ "body": {
+  "day": "2026-12-10",
+  "number": 3,
+  "answer": "ciné",
+  "hint_en": "where you go to watch a film (short form)",
+  "max_guesses": 6,
+  "explain": {
+   "t": "On va au ciné.",
+   "en": "We're going to the movies."
+  }
+ }
+}

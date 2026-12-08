@@ -1,0 +1,13 @@
+{
+  "_doc": "Famous sports moments, English descriptions only. english_call: true when an English commentary call is famous enough to adapt (source_language en). Optional langs limits a moment to some languages.",
+  "moments": [
+    { "id": "bolt-958", "moment": "Usain Bolt runs 9.58 s, Berlin 2009", "search_en": "Usain Bolt 9.58 Berlin 2009", "english_call": true },
+    { "id": "maradona-1986", "moment": "Maradona's goal of the century, 1986 World Cup", "search_en": "Maradona goal of the century 1986" },
+    { "id": "wc2022-final", "moment": "2022 World Cup final penalty shoot-out", "search_en": "World Cup 2022 final penalties" },
+    { "id": "wc1998-final", "moment": "1998 World Cup final, two headed goals by Zidane", "search_en": "1998 World Cup final Zidane" },
+    { "id": "aguero-9320", "moment": "Aguero's title-winning goal at 93:20, 2012", "search_en": "Aguero 93:20", "english_call": true },
+    { "id": "iniesta-2010", "moment": "Iniesta's extra-time goal, 2010 World Cup final", "search_en": "Iniesta goal World Cup final 2010" },
+    { "id": "jordan-last-shot", "moment": "Michael Jordan's last shot, 1998 NBA Finals", "search_en": "Michael Jordan last shot 1998", "english_call": true },
+    { "id": "phelps-2008", "moment": "Michael Phelps wins the 100 m butterfly by 0.01 s, Beijing 2008", "search_en": "Phelps 100m butterfly 2008 Cavic", "english_call": true }
+  ]
+}

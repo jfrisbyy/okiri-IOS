@@ -1,0 +1,101 @@
+{
+ "id": "fr-word-poser-un-lapin",
+ "lang": "fr",
+ "type": "word",
+ "slug": "poser-un-lapin",
+ "status": "seed",
+ "title": "Poser un lapin: to stand someone up",
+ "description": "Poser un lapin à quelqu'un means to stand someone up. Hear it in a classic French film scene.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-06-understand",
+ "review": [
+  "content/fr/06-understand/script.json",
+  "content/fr/06-understand/REVIEW.md"
+ ],
+ "level": "B1",
+ "video": {
+  "provider": "dailymotion",
+  "id": "x96qiqg",
+  "start": 18,
+  "title": "Les Bronzés font du ski (1979)",
+  "url": "https://www.dailymotion.com/video/x96qiqg",
+  "credit": "Film: Les Bronzés font du ski (Patrice Leconte, 1979)"
+ },
+ "glossary": {
+  "poser un lapin": {
+   "en": "to stand (someone) up"
+  },
+  "rendez-vous": {
+   "en": "a date, an appointment"
+  }
+ },
+ "questions": [
+  "what does poser un lapin mean",
+  "how do you say stand someone up in french",
+  "french idiom rabbit"
+ ],
+ "related": [
+  "fr-clip-poser-un-lapin"
+ ],
+ "body": {
+  "term": "poser un lapin",
+  "pos": "idiom",
+  "audio": null,
+  "gloss_en": "to stand someone up (literally: to put down a rabbit)",
+  "senses": [
+   {
+    "meaning_en": "to stand someone up",
+    "note_en": "Poser = to put down, to place. The structure is poser un lapin à quelqu'un.",
+    "examples": [
+     {
+      "t": "Je peux pas lui poser un lapin…",
+      "en": "I can't stand her up…"
+     },
+     {
+      "t": "Non, je peux pas, j'ai un rendez-vous.",
+      "en": "No, I can't, I've got a date."
+     }
+    ]
+   },
+   {
+    "meaning_en": "[PLACEHOLDER] second use",
+    "examples": [
+     {
+      "t": "[PLACEHOLDER] example",
+      "en": "[PLACEHOLDER] English"
+     }
+    ]
+   }
+  ],
+  "origin_en": "[PLACEHOLDER] origin of the idiom: debated, needs two sources before we say anything",
+  "quiz": [
+   {
+    "t": "poser un lapin à quelqu'un",
+    "q_en": "means…",
+    "choices": [
+     {
+      "en": "to stand someone up"
+     },
+     {
+      "en": "to give someone a pet"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "q_en": "In the film, why can't he skip the date?",
+    "choices": [
+     {
+      "en": "It's with the hotel owner"
+     },
+     {
+      "en": "It's his birthday"
+     }
+    ],
+    "answer": 0,
+    "explain_en": "Avec la patronne de l'hôtel: with the hotel owner."
+   }
+  ]
+ }
+}

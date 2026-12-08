@@ -1,0 +1,121 @@
+{
+ "id": "fr-grammar-on-vs-nous",
+ "lang": "fr",
+ "type": "grammar",
+ "slug": "on-vs-nous",
+ "status": "seed",
+ "title": "On vs nous: how French people really say “we”",
+ "description": "In spoken French, on is the everyday 'we', with the il/elle verb form. When nous still appears, and examples.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-04-phrase",
+ "review": [
+  "content/fr/04-phrase/script.json",
+  "content/fr/04-phrase/REVIEW.md"
+ ],
+ "level": "A2",
+ "glossary": {
+  "ciné": {
+   "en": "movies (short for cinéma)"
+  },
+  "on se voit": {
+   "en": "we see each other, see you"
+  }
+ },
+ "questions": [
+  "on vs nous french",
+  "how do french people say we",
+  "when to use on in french"
+ ],
+ "related": [
+  "fr-ways-were-going"
+ ],
+ "body": {
+  "rule_en": "In everyday speech, “we” is on, and the verb takes the il/elle form.",
+  "pairs": [
+   {
+    "textbook": "Nous allons au cinéma.",
+    "real": "On va au ciné.",
+    "en": "We're going to the movies."
+   },
+   {
+    "textbook": "[PLACEHOLDER] nous + verb",
+    "real": "[PLACEHOLDER] on + verb",
+    "en": "[PLACEHOLDER] English"
+   },
+   {
+    "textbook": "[PLACEHOLDER] nous + verb",
+    "real": "[PLACEHOLDER] on + verb",
+    "en": "[PLACEHOLDER] English"
+   }
+  ],
+  "explanation_en": [
+   "On for nous dominates in speech. Course books teach nous first, and it is correct.",
+   "Nous survives in writing and formal speech, and as a stressed pronoun (nous, on…).",
+   "On takes the third-person singular, like il or elle: on va, on mange."
+  ],
+  "examples": [
+   {
+    "t": "On va au ciné.",
+    "en": "We're going to the movies."
+   },
+   {
+    "t": "On y va ?",
+    "en": "Shall we go? / Let's go."
+   },
+   {
+    "t": "On se voit demain ?",
+    "en": "See you tomorrow?"
+   },
+   {
+    "t": "on va, on mange, on y va ?",
+    "en": "we go, we eat, shall we go?"
+   },
+   {
+    "t": "[PLACEHOLDER] example",
+    "en": "[PLACEHOLDER] English"
+   }
+  ],
+  "watch_out_en": "We don't claim nous is never used: it is alive in writing and formal speech.",
+  "quiz": [
+   {
+    "q_en": "Which verb form goes with on?",
+    "choices": [
+     {
+      "en": "the il/elle form"
+     },
+     {
+      "en": "the nous form"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "t": "On y va ?",
+    "q_en": "means…",
+    "choices": [
+     {
+      "en": "Shall we go?"
+     },
+     {
+      "en": "Are you going?"
+     }
+    ],
+    "answer": 0
+   },
+   {
+    "t": "Nous allons au cinéma.",
+    "q_en": "is…",
+    "choices": [
+     {
+      "en": "wrong"
+     },
+     {
+      "en": "correct, but careful/formal in speech"
+     }
+    ],
+    "answer": 1
+   }
+  ]
+ }
+}

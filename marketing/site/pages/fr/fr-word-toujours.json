@@ -1,0 +1,92 @@
+{
+ "id": "fr-word-toujours",
+ "lang": "fr",
+ "type": "word",
+ "slug": "toujours-always-or-still",
+ "status": "seed",
+ "title": "Toujours: “always”, and very often “still”",
+ "description": "The French word toujours means always, but in everyday French it very often means still. Examples from real speech.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-03-story",
+ "review": [
+  "content/fr/03-story/script.json",
+  "content/fr/03-story/REVIEW.md"
+ ],
+ "level": "A2",
+ "questions": [
+  "what does toujours mean",
+  "how do you say still in french",
+  "toujours meaning still"
+ ],
+ "related": [
+  "fr-discover-just-fontaine"
+ ],
+ "body": {
+  "term": "toujours",
+  "pos": "adverb",
+  "audio": null,
+  "gloss_en": "always, and very often: still",
+  "senses": [
+   {
+    "meaning_en": "still",
+    "note_en": "Very common, and the one learners miss.",
+    "examples": [
+     {
+      "t": "Aujourd'hui, son record tient toujours.",
+      "en": "Today, his record still stands."
+     },
+     {
+      "t": "Tu es toujours là ?",
+      "en": "Are you still there?"
+     }
+    ]
+   },
+   {
+    "meaning_en": "always",
+    "examples": [
+     {
+      "t": "[PLACEHOLDER] example with toujours = always",
+      "en": "[PLACEHOLDER] English"
+     }
+    ]
+   }
+  ],
+  "idioms": [
+   {
+    "t": "[PLACEHOLDER] set expression with toujours",
+    "en": "[PLACEHOLDER] English"
+   }
+  ],
+  "quiz": [
+   {
+    "t": "Tu es toujours là ?",
+    "q_en": "What does this mean?",
+    "choices": [
+     {
+      "en": "Are you always there?"
+     },
+     {
+      "en": "Are you still there?"
+     }
+    ],
+    "answer": 1,
+    "explain_en": "Toujours = still."
+   },
+   {
+    "t": "Son record tient toujours.",
+    "q_en": "His record…",
+    "choices": [
+     {
+      "en": "still stands"
+     },
+     {
+      "en": "always stood"
+     }
+    ],
+    "answer": 0,
+    "explain_en": "It still stands today."
+   }
+  ]
+ }
+}

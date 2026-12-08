@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/published-item.schema.json",
+  "title": "Published item record",
+  "description": "One line per post that went out, appended to the store log publisher/published (state/publisher/published.log.jsonl). Writer: the publisher. Reader: checks/audit.py (the monthly deep audit samples from it and reloads `item`). If the publisher keeps a richer record, these fields must still be there.",
+  "type": "object",
+  "required": ["item_id", "lang", "type", "format", "platform", "published_at", "item"],
+  "properties": {
+    "item_id": {"type": "string", "description": "The check report id"},
+    "lang": {"type": "string"},
+    "type": {"type": "string"},
+    "format": {"enum": ["video", "carousel", "pin"]},
+    "platform": {"type": "string"},
+    "published_at": {"type": "string", "format": "date-time"},
+    "item": {"type": "string", "description": "Path (relative to marketing/) of the check-item descriptor, script.json or deck that was checked"},
+    "report_status": {"enum": ["pass", "fail"]},
+    "post_id": {"type": "string"},
+    "variant_id": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "fr-game-2026-12-08",
+ "lang": "fr",
+ "type": "game",
+ "slug": "daily-2026-12-08",
+ "status": "seed",
+ "title": "Daily French word #1",
+ "description": "Guess today's French word in six tries. Share your grid, not the answer.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-06-understand",
+ "review": [
+  "content/fr/06-understand/script.json",
+  "content/fr/06-understand/REVIEW.md"
+ ],
+ "body": {
+  "day": "2026-12-08",
+  "number": 1,
+  "answer": "lapin",
+  "hint_en": "an animal you 'put down' when you stand someone up",
+  "max_guesses": 6,
+  "explain": {
+   "t": "Je peux pas lui poser un lapin…",
+   "en": "I can't stand her up…"
+  }
+ }
+}

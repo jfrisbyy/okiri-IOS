@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/picks.schema.json",
+  "title": "Board picks",
+  "description": "What the idea board page sends (POST to the configured endpoint) or exports as a file. Owner: marketing/ideas. The last action per idea wins; sending the same payload twice is harmless.",
+  "type": "object",
+  "required": ["schema", "board_id", "picks"],
+  "properties": {
+    "schema": { "const": "okiri.picks/1" },
+    "board_id": { "type": "string", "description": "YYYY-MM-DD (evening board for that posting day) or YYYY-MM-DD-fast (midday fast lane)" },
+    "sent_at": { "type": "string", "format": "date-time" },
+    "client": { "type": "string" },
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["idea_id", "action"],
+        "properties": {
+          "idea_id": { "type": "string" },
+          "action": { "enum": ["post", "star", "skip"] },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

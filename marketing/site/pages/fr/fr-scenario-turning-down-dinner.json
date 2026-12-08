@@ -1,0 +1,139 @@
+{
+ "id": "fr-scenario-turning-down-dinner",
+ "lang": "fr",
+ "type": "scenario",
+ "slug": "turning-down-a-dinner-invitation",
+ "status": "seed",
+ "title": "Saying no to dinner because you've got a date",
+ "description": "A short real dialogue from a French film: turning down an invitation, with the key phrases and a mini quiz.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-06-understand",
+ "review": [
+  "content/fr/06-understand/script.json",
+  "content/fr/06-understand/REVIEW.md"
+ ],
+ "level": "A2",
+ "video": {
+  "provider": "dailymotion",
+  "id": "x96qiqg",
+  "start": 18,
+  "title": "Les Bronzés font du ski (1979)",
+  "url": "https://www.dailymotion.com/video/x96qiqg",
+  "credit": "Film: Les Bronzés font du ski (Patrice Leconte, 1979)"
+ },
+ "glossary": {
+  "dînes": {
+   "en": "are having dinner"
+  },
+  "rendez-vous": {
+   "en": "a date, an appointment"
+  },
+  "patronne": {
+   "en": "(female) owner, boss"
+  },
+  "poser un lapin": {
+   "en": "to stand (someone) up"
+  }
+ },
+ "questions": [
+  "how to say i have a date in french",
+  "how to turn down an invitation in french"
+ ],
+ "related": [
+  "fr-word-poser-un-lapin"
+ ],
+ "body": {
+  "setting_en": "Two friends at a ski resort. One asks if the other is having dinner with someone tonight.",
+  "source_en": "Lines from Les Bronzés font du ski (Patrice Leconte, 1979).",
+  "dialogue": [
+   {
+    "speaker": "A",
+    "t": "Tiens, tu dînes avec lui ce soir ?",
+    "en": "Hey, are you having dinner with him tonight?",
+    "audio": null
+   },
+   {
+    "speaker": "B",
+    "t": "Non, je peux pas, j'ai un rendez-vous.",
+    "en": "No, I can't, I've got a date.",
+    "audio": null
+   },
+   {
+    "speaker": "A",
+    "t": "Avec qui ?",
+    "en": "Who with?",
+    "audio": null
+   },
+   {
+    "speaker": "B",
+    "t": "Avec la patronne de l'hôtel.",
+    "en": "With the hotel owner.",
+    "audio": null
+   },
+   {
+    "speaker": "B",
+    "t": "Je peux pas lui poser un lapin…",
+    "en": "I can't stand her up…",
+    "audio": null
+   },
+   {
+    "speaker": "A",
+    "t": "[PLACEHOLDER] reply, written and reviewed later",
+    "en": "[PLACEHOLDER] English",
+    "audio": null
+   }
+  ],
+  "phrases": [
+   {
+    "t": "je peux pas",
+    "en": "I can't (everyday speech drops ne)"
+   },
+   {
+    "t": "j'ai un rendez-vous",
+    "en": "I've got a date / an appointment"
+   },
+   {
+    "t": "Avec qui ?",
+    "en": "Who with?"
+   },
+   {
+    "t": "poser un lapin",
+    "en": "to stand someone up"
+   }
+  ],
+  "tips_en": [
+   "Patronne is a female owner or boss.",
+   "Rendez-vous can be a date or an appointment."
+  ],
+  "quiz": [
+   {
+    "t": "Je peux pas.",
+    "q_en": "What's missing compared with written French?",
+    "choices": [
+     {
+      "en": "ne"
+     },
+     {
+      "en": "pas"
+     }
+    ],
+    "answer": 0,
+    "explain_en": "Written: je ne peux pas. Speech drops ne."
+   },
+   {
+    "t": "Avec qui ?",
+    "q_en": "means…",
+    "choices": [
+     {
+      "en": "Who with?"
+     },
+     {
+      "en": "Why?"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

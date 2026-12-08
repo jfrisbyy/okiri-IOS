@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/variant.schema.json",
+  "title": "Trial-Reel variant",
+  "description": "One variant of a produced video (marketing/variants derive). Written as <out>/<id>/variant.json beside its script.json or deck.json, and listed in <out>/variants.json. Input plan: the production order's entry.trial (contracts/production-order.schema.json; axis values from config ideas.trial.dimensions) or variants.default_plan. Readers: Studio (renders), checks (every variant is checked like any item), publisher (posts to instagram_trial with variant_id), ideas (reports performance by variant_id).",
+  "type": "object",
+  "required": ["id", "parent", "group", "lang", "type", "dims", "kind", "reuse_voice", "needs_voice"],
+  "properties": {
+    "id": {"type": "string", "description": "The order's variant_id when planned there, else <parent>~<axis-value>[+...]"},
+    "parent": {"type": "string"},
+    "group": {"type": "string"},
+    "lang": {"type": "string"},
+    "type": {"type": "string", "description": "The parent's type, or carousel"},
+    "label": {"enum": ["A", "B", "C", null]},
+    "dims": {"type": "object", "description": "Axes applied to the parent: hook (cold_open | question | bold_claim), cut (fast), format (card_first | carousel), ending (loop | question)"},
+    "notes": {"type": "array", "items": {"type": "string"}, "description": "Inherited axes kept as the parent had them, and why"},
+    "kind": {"enum": ["video", "carousel"]},
+    "reuse_voice": {"const": true},
+    "needs_voice": {"type": "array", "items": {"type": "object", "required": ["line", "text", "chars"]}, "description": "New spoken lines only; generate one take for them, never the whole narration"},
+    "voice_chars": {"type": "integer"},
+    "caption_credits": {"type": "array", "items": {"type": "string"}, "description": "Credits that moved off the screen (loop ending): the publisher puts them in the post caption"},
+    "review": {"type": ["string", "null"], "description": "The parent's REVIEW.md"}
+  }
+}

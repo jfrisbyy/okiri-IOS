@@ -1,0 +1,92 @@
+{
+ "id": "fr-culture-non-mais-allo",
+ "lang": "fr",
+ "type": "culture",
+ "slug": "non-mais-allo-quoi-catchphrase",
+ "status": "seed",
+ "title": "How “Non mais allô, quoi” became a French catchphrase",
+ "description": "A 2013 reality-TV line turned into a national catchphrase for 'are you kidding me?'. What it means and how it's used.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-01-viral",
+ "review": [
+  "content/fr/01-viral/script.json",
+  "content/fr/01-viral/REVIEW.md"
+ ],
+ "level": "B1",
+ "sources": [
+  {
+   "url": "https://www.dailymotion.com/video/xy7vfy",
+   "credit": "Le Figaro 'Zapping télé' re-upload (Dailymotion)",
+   "what": "the original clip"
+  },
+  {
+   "credit": "[PLACEHOLDER] second independent source (press article)"
+  }
+ ],
+ "questions": [
+  "non mais allo quoi meaning",
+  "french reality tv catchphrase"
+ ],
+ "related": [
+  "fr-clip-non-mais-allo"
+ ],
+ "body": {
+  "intro_en": "Some lines escape the screen. This one, from a reality-TV confessional in March 2013, became a catchphrase for 'are you kidding me?' about something obvious.",
+  "sections": [
+   {
+    "heading": "The line",
+    "body_en": [
+     "Nabilla, on Les Anges de la téléréalité 5 (NRJ 12), asks a fellow contestant whether a girl can really have no shampoo, and pretends to check whether anyone can hear her."
+    ],
+    "examples": [
+     {
+      "t": "Allô ? Non mais allô, quoi ?",
+      "en": "Hello? I mean… hello?!"
+     },
+     {
+      "t": "T'es une fille, t'as pas de shampoing ?",
+      "en": "You're a girl and you don't have shampoo?"
+     }
+    ]
+   },
+   {
+    "heading": "Why it stuck",
+    "body_en": [
+     "It is documented as a meme: parodies, a trademark filing in 2013, a shampoo brand in 2018.",
+     "[PLACEHOLDER] more context from a second independent source"
+    ]
+   },
+   {
+    "heading": "How people use it now",
+    "body_en": [
+     "Non mais allô, quoi ! ≈ Hello?! Are you serious? It is said about something obvious that someone missed."
+    ],
+    "examples": [
+     {
+      "t": "Non mais allô, quoi !",
+      "en": "Hello?! Are you serious?"
+     }
+    ]
+   }
+  ],
+  "compare": {
+   "title_en": "[PLACEHOLDER] France vs Québec: how the same reaction is said",
+   "a_label": "France",
+   "b_label": "Québec",
+   "rows": [
+    {
+     "aspect_en": "[PLACEHOLDER] reaction",
+     "a": {
+      "t": "[PLACEHOLDER] France",
+      "en": "[PLACEHOLDER] English"
+     },
+     "b": {
+      "t": "[PLACEHOLDER] Québec",
+      "en": "[PLACEHOLDER] English"
+     }
+    }
+   ]
+  }
+ }
+}

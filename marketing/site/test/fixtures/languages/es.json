@@ -1,0 +1,10 @@
+{
+  "lang": "es",
+  "label": "ES",
+  "name": "Spanish",
+  "audience": "English speakers",
+  "handle": "@okiries",
+  "standard": "test fixture: a second language config, to prove nothing in the site code is tied to one language",
+  "site": {"slug": "spanish"},
+  "newsletter": {"list": "es-daily"}
+}

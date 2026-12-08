@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/publish-request.schema.json",
+  "title": "Publish request",
+  "description": "One approved item for one platform, handed to the publisher (node publish/run.mjs enqueue <file>, or the store collection publisher/queue). Writers: the review page (owner approvals), the Shorts and pins packages, analytics routing (trial winners -> grid / TikTok). The publisher re-checks everything: kill switch, paused account, publishable report, approval, expiry, Shorts parent age, platform rules, caps and the idempotency key (post id = <item_id>~<platform>). Captions are target-language text that already passed the two-review language check with the item; the publisher never writes or cuts them.",
+  "type": "object",
+  "required": ["id", "item_id", "lang", "platform", "format", "type", "media", "caption", "report"],
+  "properties": {
+    "id": { "type": "string" },
+    "item_id": { "type": "string", "description": "The check report id of the item (or variant) being posted" },
+    "item": { "type": ["string", "null"], "description": "Path (relative to marketing/) of the checked item; copied into the published-item log for the audit" },
+    "lang": { "type": "string" },
+    "platform": { "enum": ["tiktok", "instagram", "instagram_trial", "youtube_shorts", "pinterest"] },
+    "format": { "enum": ["video", "carousel", "pin"] },
+    "type": { "type": "string", "description": "Content type: viral news story phrase song understand dub sports pronunciation carousel pin short" },
+    "idea_id": { "type": ["string", "null"] },
+    "variant_id": { "type": ["string", "null"], "description": "Trial variant id (production order entry.trial.variants[].variant_id)" },
+    "order_day": { "type": ["string", "null"] },
+    "order_mode": { "enum": ["dry-run", "live", null], "description": "dry-run orders never publish live" },
+    "dims": { "type": ["object", "null"], "description": "Trial dimensions {hook, cut, format, ending}: the analytics join key for hook and variant" },
+    "report": {
+      "type": "object",
+      "required": ["status", "publishable"],
+      "description": "From the check report (contracts/check-report.schema.json)",
+      "properties": {
+        "status": { "enum": ["pass", "fail"] },
+        "publishable": { "type": "boolean" },
+        "owner_review_required": { "type": "boolean" },
+        "promotable": { "type": "boolean" },
+        "rights_tier": { "enum": ["original", "licensed", "clip_commentary", "copyrighted_music", null] },
+        "mode": { "enum": ["mock", "live", "custom"] }
+      }
+    },
+    "approved_by": { "enum": ["owner", "auto", null], "description": "Stage 1: owner only. Stage 2: auto for items without owner_review_required" },
+    "approved_at": { "type": ["string", "null"] },
+    "media": {
+      "type": "object",
+      "description": "video: one MP4 (public HTTPS URL or local path); photos: JPEGs in order (TikTok 1080x1920, Instagram 1080x1350, Pinterest 2:3)",
+      "properties": {
+        "video": { "type": "string" },
+        "photos": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Short title (YouTube, Pinterest, TikTok photo title <= 90)" },
+        "text": { "type": "string" },
+        "hashtags": { "type": "array", "items": { "type": "string" } },
+        "alt": { "type": "string" },
+        "link": { "type": "string", "description": "Pinterest destination (okiri.app tracked link)" }
+      }
+    },
+    "caption_credits": { "type": "array", "items": { "type": "string" }, "description": "Credits that moved off screen (variant.caption_credits)" },
+    "flags": { "type": "object", "properties": { "ai_generated": { "type": "boolean" } }, "description": "Override the default AI label (on)" },
+    "music": { "enum": ["original", "none", "commercial_music_library", "sound_collection", "licensed", null], "description": "Promotion needs original, none, Commercial Music Library or Sound Collection; unknown is not promotable" },
+    "duration_s": { "type": ["number", "null"] },
+    "parent": { "type": ["string", "null"], "description": "Shorts: the item the Short was cut from" },
+    "parent_published_at": { "type": ["string", "null"], "description": "Shorts: when the parent first went out (Shorts post 1-2 days later)" },
+    "day": { "type": ["string", "null"], "description": "Earliest posting day (account's local day)" },
+    "not_before": { "type": ["string", "null"] },
+    "expires_at": { "type": ["string", "null"], "description": "News: never post after this" },
+    "priority": { "type": "number", "description": "Higher first (routed winners use 10)" },
+    "rank": { "type": "number" },
+    "privacy_level": { "enum": ["PUBLIC_TO_EVERYONE", "SELF_ONLY", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR"], "description": "TikTok only; SELF_ONLY for the first smoke test" },
+    "cover_ms": { "type": "number" }
+  }
+}

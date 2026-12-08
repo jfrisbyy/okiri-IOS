@@ -7,7 +7,19 @@
   "scripts": {
     "studio": "remotion studio src/index.jsx",
     "render": "node engine/render.mjs",
-    "queue": "node engine/queue.mjs"
+    "queue": "python3 -I engine/queue.py",
+    "ideas": "node ideas/run.mjs",
+    "test:ideas": "node --test ideas/test/*.test.mjs",
+    "publish": "node publish/run.mjs",
+    "analytics": "node analytics/run.mjs",
+    "test:publish": "node --test publish/test/*.test.mjs analytics/test/*.test.mjs",
+    "site": "node site/cli.mjs",
+    "newsletter": "node newsletter/cli.mjs",
+    "test:site": "node --test site/test/*.test.mjs newsletter/test/*.test.mjs",
+    "daily": "node pipeline/daily.mjs",
+    "test:pipeline": "node --test pipeline/test/*.test.mjs",
+    "test:checks": "python3 -m unittest discover -s checks/tests -t . && python3 -m unittest discover -s variants/tests -t . && node --test variants/tests/carousel.test.mjs",
+    "test:all": "npm run test:ideas && npm run test:publish && npm run test:site && npm run test:checks && npm run test:pipeline"
   },
   "dependencies": {
     "@fontsource/caveat": "5.1.0",

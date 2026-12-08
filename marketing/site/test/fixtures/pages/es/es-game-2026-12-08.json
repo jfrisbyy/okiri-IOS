@@ -1,0 +1,6 @@
+{
+ "id": "es-game-2026-12-08", "lang": "es", "type": "game", "slug": "daily-2026-12-08", "status": "draft",
+ "title": "[PLACEHOLDER] Daily Spanish word #1", "description": "[PLACEHOLDER] Guess the word.",
+ "updated": "2026-12-08", "published_on": null, "review": [],
+ "body": {"day": "2026-12-08", "number": 1, "answer": "abcde", "hint_en": "[PLACEHOLDER] test-only answer, not Spanish", "max_guesses": 6}
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/idea-card.schema.json",
+  "title": "Idea card",
+  "description": "One pitched idea for one language account. Owner: marketing/ideas (writes). Readers: Studio (via production-order), checks. Target-language text appears only in teaching_moment and hook_line, and only after the two-review language check (language_check.status passed) or when reused from an already reviewed script (reviewed).",
+  "type": "object",
+  "required": ["id", "lang", "type", "scout", "source_language", "source", "teaching_moment", "hook_line", "rights_tier", "audio", "promotable", "sensitivity", "freshness", "found_at", "expires_at", "signal", "predicted_score", "language_check", "status", "dedupe_key"],
+  "properties": {
+    "id": { "type": "string", "description": "<lang>-<scout>-<hash of dedupe_key>" },
+    "lang": { "type": "string", "description": "Target language code, as in languages/<code>.json" },
+    "type": { "enum": ["viral", "news", "story", "phrase", "song", "understand", "dub", "sports", "pronunciation"] },
+    "scout": { "enum": ["viral", "news", "discover", "dubs", "sports", "pronunciation", "frequency", "calendar", "comments"] },
+    "source_language": { "type": "string", "description": "lang, or \"en\" for the English-source adaptation direction" },
+    "source": {
+      "type": "object",
+      "required": ["url", "thumbnail", "title", "outlet", "published_at", "credit"],
+      "properties": {
+        "url": { "type": ["string", "null"] },
+        "thumbnail": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] },
+        "outlet": { "type": ["string", "null"] },
+        "published_at": { "type": ["string", "null"], "format": "date-time", "description": "The source's own publish date, never the fetch date" },
+        "credit": { "type": ["string", "null"] }
+      }
+    },
+    "teaching_moment": { "type": "string" },
+    "hook_line": { "type": "string" },
+    "summary_en": { "type": ["string", "null"] },
+    "rights_tier": { "enum": ["original", "licensed", "clip_commentary", "copyrighted_music"], "description": "Lowest to highest risk. Same names as config ideas.rights.tiers and checks/gates/rights.py" },
+    "audio": {
+      "type": "object",
+      "required": ["third_party", "music"],
+      "properties": {
+        "third_party": { "enum": ["none", "speech", "music"] },
+        "music": { "enum": ["none", "cleared", "copyrighted"] }
+      }
+    },
+    "promotable": { "type": "boolean", "description": "Rights tier in ideas.rights.promotable_tiers AND no third-party audio AND no copyrighted music (docs/social-verification-and-promotion.md)" },
+    "sensitivity": { "type": "array", "items": { "type": "string" }, "description": "Flags from ideas.sensitivity.flags; non-empty means never auto-filled" },
+    "freshness": { "enum": ["news", "trend", "evergreen"] },
+    "found_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time", "description": "news 24-48 h, trend ~3 days or the event, evergreen null" },
+    "signal": { "type": "number", "minimum": 0, "maximum": 1, "description": "The scout's own popularity signal" },
+    "predicted_score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "score_explain": { "type": "array", "items": { "type": "object", "required": ["feature", "weight"], "properties": { "feature": { "type": "string" }, "weight": { "type": "number" } } } },
+    "language_check": {
+      "type": "object",
+      "required": ["status", "reviews"],
+      "properties": {
+        "status": { "enum": ["passed", "reviewed"] },
+        "reviews": { "type": "array", "items": { "type": "object", "required": ["reviewer", "verdict"], "properties": { "reviewer": { "type": "string" }, "verdict": { "enum": ["pass", "fail"] }, "notes": { "type": "string" } } } },
+        "ref": { "type": "string", "description": "For reviewed: the REVIEW.md that covers this text" }
+      }
+    },
+    "status": { "enum": ["new", "boarded", "picked", "starred", "skipped", "kept", "ordered", "posted", "expired"] },
+    "status_at": { "type": "string", "format": "date-time" },
+    "board_id": { "type": "string" },
+    "order_day": { "type": "string" },
+    "dedupe_key": { "type": "string" },
+    "mock": { "type": "boolean", "description": "Dry-run placeholder; never produced" }
+  }
+}

@@ -1,0 +1,100 @@
+{
+ "id": "fr-clip-poser-un-lapin",
+ "lang": "fr",
+ "type": "clip",
+ "slug": "les-bronzes-poser-un-lapin",
+ "status": "seed",
+ "title": "Can you understand this scene from Les Bronzés font du ski?",
+ "description": "A classic French comedy scene, line by line: dinner plans, a date, and the idiom poser un lapin.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-06-understand",
+ "review": [
+  "content/fr/06-understand/script.json",
+  "content/fr/06-understand/REVIEW.md"
+ ],
+ "level": "B1",
+ "video": {
+  "provider": "dailymotion",
+  "id": "x96qiqg",
+  "start": 18,
+  "title": "Les Bronzés font du ski (1979)",
+  "url": "https://www.dailymotion.com/video/x96qiqg",
+  "credit": "Film: Les Bronzés font du ski (Patrice Leconte, 1979)"
+ },
+ "glossary": {
+  "poser un lapin": {
+   "en": "to stand (someone) up"
+  },
+  "rendez-vous": {
+   "en": "a date, an appointment"
+  },
+  "patronne": {
+   "en": "(female) owner, boss"
+  },
+  "dînes": {
+   "en": "are having dinner"
+  }
+ },
+ "questions": [
+  "les bronzés font du ski scene explained",
+  "poser un lapin film"
+ ],
+ "related": [
+  "fr-word-poser-un-lapin",
+  "fr-scenario-turning-down-dinner"
+ ],
+ "body": {
+  "intro_en": "Five short lines from a 1979 comedy. The last one hides one of the most useful French idioms.",
+  "lines": [
+   {
+    "at": 0.1,
+    "t": "Tiens, tu dînes avec lui ce soir ?",
+    "en": "Hey, are you having dinner with him tonight?"
+   },
+   {
+    "at": 1.9,
+    "t": "Non, je peux pas, j'ai un rendez-vous.",
+    "en": "No, I can't, I've got a date.",
+    "note_en": "Rendez-vous can be a date or an appointment."
+   },
+   {
+    "at": 3.42,
+    "t": "Avec qui ?",
+    "en": "Who with?"
+   },
+   {
+    "at": 4.3,
+    "t": "Avec la patronne de l'hôtel.",
+    "en": "With the hotel owner.",
+    "note_en": "Patronne = female owner or boss."
+   },
+   {
+    "at": 6.65,
+    "t": "Je peux pas lui poser un lapin…",
+    "en": "I can't stand her up…",
+    "key": true,
+    "note_en": "Poser un lapin à quelqu'un = to stand someone up. Lui refers to the patronne."
+   }
+  ],
+  "takeaways_en": [
+   "poser un lapin à quelqu'un = to stand someone up",
+   "je peux pas: everyday speech drops ne"
+  ],
+  "quiz": [
+   {
+    "t": "poser un lapin",
+    "q_en": "means…",
+    "choices": [
+     {
+      "en": "to stand someone up"
+     },
+     {
+      "en": "to cook rabbit"
+     }
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

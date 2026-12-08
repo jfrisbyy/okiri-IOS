@@ -29,6 +29,19 @@ marketing/
     script.json          the authored video: sources (with URL, credit, licence), voice lines, beats, events
     REVIEW.md            the accuracy pass: every French line and claim, with its source and verdict
   languages/<lang>.json  per-language account settings: handle, voice, narration language per type
+  ideas/               scout, evening idea board, backlog + auto-fill, taste model, trial-Reels plan (ideas/README.md;
+                       daily run: .claude/skills/social-ideas; contracts: contracts/ideas.md)
+  publish/             Upload-Post publisher (caps, best-time slots, AI + brand flags, idempotency) and the guard
+                       (webhooks, pauses, comment spikes, kill switch) (publish/README.md; skill: social-publish)
+  analytics/           post metrics, trial winners -> grid / TikTok / Shorts / promotion, format performance,
+                       promotion proposals, Monday report, monthly one-pager (analytics/README.md; contracts/publish.md)
+  checks/ variants/    per-type quality gates, trial-Reel variants, carousels, monthly audit, format retirement
+                       (skill: social-checks; contracts/checks.md)
+  site/ newsletter/    per-language website, pins, daily phrase email (skills: social-site, social-newsletter)
+  pipeline/            daily.mjs: one full day across every package in dry-run, offline-guarded (npm run daily);
+                       live days: docs/marketing-pipeline-runbook.md
+  config/pipeline.json every constant, one section per package; contracts/ the shared file shapes
+  state/               small committed JSON/JSONL state, so ephemeral sessions resume (dry runs write to out/)
 ```
 
 How to make a video, and the tone rules, are in the Claude Code skills:

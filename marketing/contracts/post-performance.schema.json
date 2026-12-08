@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/post-performance.schema.json",
+  "title": "Post performance",
+  "description": "Per-post metrics fed back to marketing/ideas (node ideas/run.mjs perf <file>). Writer: the Publisher / Analytics package (Upload-Post analytics). Main-channel posts train the taste model; instagram_trial posts with a variant_id train the trial-variant stats. A record is learned once per idea, variant and platform.",
+  "type": "object",
+  "required": ["schema", "records"],
+  "properties": {
+    "schema": { "const": "okiri.post-performance/1" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["idea_id", "platform", "metrics"],
+        "properties": {
+          "idea_id": { "type": "string" },
+          "variant_id": { "type": ["string", "null"] },
+          "order_day": { "type": "string", "description": "The production order the idea came from; helps find the card snapshot" },
+          "platform": { "enum": ["tiktok", "instagram", "instagram_trial", "youtube_shorts"] },
+          "measured_at": { "type": "string", "format": "date-time" },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "views": { "type": "number" },
+              "completion_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+              "shares": { "type": "number" },
+              "saves": { "type": "number" },
+              "follows": { "type": "number" },
+              "comments": { "type": "number" },
+              "likes": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

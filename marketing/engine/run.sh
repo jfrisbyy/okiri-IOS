@@ -42,8 +42,9 @@ if [ -n "$voice" ]; then
 fi
 python3 -I "$here/build_spec.py" "$script" "$work"
 (cd "$root" && node engine/render.mjs "$work" "$work/raw.mp4")
-# even out narration vs clip audio, then normalise to about -14 LUFS (TikTok/Reels); video stream is copied
-ffmpeg -v error -y -i "$work/raw.mp4" -c:v copy \
+# even out narration vs clip audio, then normalise to about -14 LUFS (TikTok/Reels). Remotion writes full-range
+# yuvj420p; the video is converted to limited-range yuv420p, which the platforms and the technical gate expect.
+ffmpeg -v error -y -i "$work/raw.mp4" -vf "scale=out_range=tv,format=yuv420p" -c:v libx264 -crf 18 -preset medium -color_range tv \
   -af "acompressor=threshold=-26dB:ratio=3:attack=5:release=250:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9" \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT/$name.mp4"
 dur="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["duration"])' "$work/spec.json")"

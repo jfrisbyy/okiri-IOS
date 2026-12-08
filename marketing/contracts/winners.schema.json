@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/winners.schema.json",
+  "title": "Winners",
+  "description": "Store doc analytics/winners (state/analytics/winners.json). Writer: analytics (analytics/winners.mjs), daily. Readers: the Shorts package (shorts: what to cut and post 1-2 days later), analytics routing (grid / TikTok), promotion, ideas (patterns), the Monday report. Trial Reels are the format lab (plan section 11).",
+  "type": "object",
+  "required": ["updated", "ideas", "shorts"],
+  "properties": {
+    "updated": { "type": "string", "format": "date-time" },
+    "ideas": {
+      "type": "object",
+      "description": "Keyed by idea_id; an idea is decided once, when every trial variant is old enough and has enough views",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["lang", "decided_at", "variants", "winner", "routes", "margin"],
+        "properties": {
+          "lang": { "type": "string" },
+          "decided_at": { "type": "string", "format": "date-time" },
+          "variants": { "type": "array", "items": { "type": "object", "required": ["variant_id", "item_id", "score"], "properties": { "variant_id": { "type": ["string", "null"] }, "item_id": { "type": "string" }, "score": { "type": "number" }, "views": { "type": ["number", "null"] }, "dims": { "type": ["object", "null"] } } } },
+          "winner": {
+            "type": ["object", "null"],
+            "description": "null: no variant beat the runner-up by analytics.winners.margin",
+            "properties": {
+              "variant_id": { "type": ["string", "null"] },
+              "item_id": { "type": "string" },
+              "post": { "type": "string" },
+              "score": { "type": "number", "description": "1.0 = the account's median post" },
+              "dims": { "type": ["object", "null"] },
+              "published_at": { "type": "string" },
+              "promotable": { "type": "boolean" }
+            }
+          },
+          "routes": { "type": "array", "items": { "enum": ["instagram", "tiktok", "youtube_shorts", "promotion"] } },
+          "margin": { "type": "number" }
+        }
+      }
+    },
+    "shorts": {
+      "type": "object",
+      "description": "Per language, today's Shorts picks (at most analytics.shorts.per_account_per_day), best first",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["item_id", "score", "parent_published_at", "from"],
+          "properties": {
+            "lang": { "type": "string" },
+            "item_id": { "type": "string" },
+            "idea_id": { "type": ["string", "null"] },
+            "variant_id": { "type": ["string", "null"] },
+            "score": { "type": "number" },
+            "parent_published_at": { "type": "string" },
+            "from": { "enum": ["instagram_trial", "instagram", "tiktok"] }
+          }
+        }
+      }
+    },
+    "routed": { "type": "object", "description": "<idea>><platform> -> when the winner was queued there" }
+  }
+}

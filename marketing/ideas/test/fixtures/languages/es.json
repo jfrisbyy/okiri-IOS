@@ -1,0 +1,9 @@
+{
+  "lang": "es",
+  "label": "ES",
+  "name": "Spanish",
+  "audience": "English speakers",
+  "handle": "@test-es",
+  "standard": "test fixture: a second language config, no reviewed Spanish text",
+  "accounts": { "tiktok": { "started_on": "2026-12-05" } }
+}

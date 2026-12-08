@@ -1,0 +1,275 @@
+{
+ "id": "fr-discover-just-fontaine",
+ "lang": "fr",
+ "type": "discover",
+ "slug": "just-fontaine-13-goals",
+ "status": "seed",
+ "title": "Just Fontaine: 13 goals in one World Cup (easy French story)",
+ "description": "A true football story in easy French, with a level switch, English on tap, a word list and a quiz.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "group": "fr-03-story",
+ "review": [
+  "content/fr/03-story/script.json",
+  "content/fr/03-story/REVIEW.md"
+ ],
+ "glossary": {
+  "marque": {
+   "en": "scores",
+   "lemma": "marquer"
+  },
+  "buts": {
+   "en": "goals",
+   "lemma": "un but"
+  },
+  "se casse la jambe": {
+   "en": "breaks his leg",
+   "lemma": "se casser la jambe"
+  },
+  "toujours": {
+   "en": "still (here)",
+   "note_en": "Also 'always'; here it means 'still'."
+  },
+  "Coupe du monde": {
+   "en": "World Cup"
+  },
+  "l'équipe de France": {
+   "en": "the French team"
+  },
+  "carrière": {
+   "en": "career"
+  },
+  "record": {
+   "en": "record"
+  },
+  "né": {
+   "en": "born"
+  },
+  "finit": {
+   "en": "finishes"
+  }
+ },
+ "level": "A2",
+ "questions": [
+  "just fontaine story in french",
+  "easy french story football",
+  "how do you say score a goal in french"
+ ],
+ "sources": [
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Just_Fontaine_2016.jpg",
+   "credit": "Wikimedia Commons",
+   "what": "photo"
+  },
+  {
+   "url": "https://www.dailymotion.com/video/x6l9iba",
+   "credit": "Sudinfo (Dailymotion)",
+   "what": "archive footage used in the video"
+  }
+ ],
+ "related": [
+  "fr-word-toujours",
+  "fr-teacher-just-fontaine-worksheet"
+ ],
+ "body": {
+  "summary_en": "In 1958 a French striker scored 13 goals in six World Cup matches. Nobody has beaten it since. Read his story in easy French.",
+  "default_level": "A2",
+  "images": [
+   {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Just_Fontaine_2016.jpg?width=960",
+    "alt": "Just Fontaine in 2016, smiling, in a suit",
+    "credit": "Photo: Georges Biard, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Just_Fontaine_2016.jpg"
+   },
+   {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Just_Fontaine_en_1958.jpg?width=640",
+    "alt": "Just Fontaine on a 1958 football sticker",
+    "credit": "Image: Panini ('Mexico 70' sticker album), via Wikimedia Commons",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Just_Fontaine_en_1958.jpg"
+   }
+  ],
+  "levels": [
+   {
+    "level": "A2",
+    "label_en": "Short sentences, present tense",
+    "audio": null,
+    "paragraphs": [
+     [
+      {
+       "t": "Treize buts.",
+       "en": "Thirteen goals."
+      },
+      {
+       "t": "En une seule Coupe du monde.",
+       "en": "In a single World Cup."
+      },
+      {
+       "t": "Il s'appelle Just Fontaine.",
+       "en": "His name is Just Fontaine."
+      },
+      {
+       "t": "Il est né en 1933, à Marrakech, au Maroc.",
+       "en": "He was born in 1933, in Marrakech, Morocco."
+      }
+     ],
+     [
+      {
+       "t": "En 1958, il part en Suède avec l'équipe de France,",
+       "en": "In 1958, he goes to Sweden with the French team,"
+      },
+      {
+       "t": "pour la Coupe du monde.",
+       "en": "for the World Cup."
+      },
+      {
+       "t": "Et là… en six matchs, il marque treize buts.",
+       "en": "And then… in six matches, he scores thirteen goals."
+      },
+      {
+       "t": "La France finit troisième.",
+       "en": "France finishes third."
+      },
+      {
+       "t": "Mais lui, il entre dans l'histoire.",
+       "en": "But he goes down in history."
+      }
+     ],
+     [
+      {
+       "t": "Deux ans plus tard, il se casse la jambe.",
+       "en": "Two years later, he breaks his leg."
+      },
+      {
+       "t": "Puis encore une fois, l'année suivante.",
+       "en": "Then again, the following year."
+      },
+      {
+       "t": "En 1962, il arrête sa carrière de joueur.",
+       "en": "In 1962, he ends his playing career."
+      },
+      {
+       "t": "Il a seulement vingt-huit ans.",
+       "en": "He's only twenty-eight."
+      }
+     ],
+     [
+      {
+       "t": "Aujourd'hui, son record tient toujours.",
+       "en": "Today, his record still stands."
+      },
+      {
+       "t": "En 2026, même Kylian Mbappé s'arrête à dix buts.",
+       "en": "In 2026, even Kylian Mbappé stopped at ten."
+      }
+     ]
+    ]
+   },
+   {
+    "level": "A1",
+    "label_en": "[PLACEHOLDER] A1 retelling, written and reviewed later",
+    "audio": null,
+    "paragraphs": [
+     [
+      {
+       "t": "[PLACEHOLDER] A1 version of the story",
+       "en": "[PLACEHOLDER] English"
+      }
+     ]
+    ]
+   },
+   {
+    "level": "B2",
+    "label_en": "[PLACEHOLDER] B2 retelling, written and reviewed later",
+    "audio": null,
+    "paragraphs": [
+     [
+      {
+       "t": "[PLACEHOLDER] B2 version of the story",
+       "en": "[PLACEHOLDER] English"
+      }
+     ]
+    ]
+   }
+  ],
+  "words": [
+   {
+    "t": "marquer un but",
+    "en": "to score a goal"
+   },
+   {
+    "t": "se casser la jambe",
+    "en": "to break one's leg",
+    "note_en": "la jambe, not sa jambe: the se already says whose leg."
+   },
+   {
+    "t": "toujours",
+    "en": "still (also: always)"
+   },
+   {
+    "t": "la Coupe du monde",
+    "en": "the World Cup"
+   },
+   {
+    "t": "l'équipe de France",
+    "en": "the French team"
+   },
+   {
+    "t": "sa carrière de joueur",
+    "en": "his playing career"
+   }
+  ],
+  "quiz": [
+   {
+    "q_en": "How many goals did Just Fontaine score at the 1958 World Cup?",
+    "choices": [
+     {
+      "en": "10"
+     },
+     {
+      "en": "13"
+     },
+     {
+      "en": "28"
+     }
+    ],
+    "answer": 1,
+    "explain_en": "Treize buts: thirteen goals in six matches."
+   },
+   {
+    "t": "Son record tient toujours.",
+    "q_en": "What does toujours mean here?",
+    "choices": [
+     {
+      "en": "always"
+     },
+     {
+      "en": "still"
+     },
+     {
+      "en": "never"
+     }
+    ],
+    "answer": 1,
+    "explain_en": "Toujours often means 'still': his record still stands."
+   },
+   {
+    "q_en": "Where was he born?",
+    "choices": [
+     {
+      "en": "Paris"
+     },
+     {
+      "en": "Marrakech, Morocco"
+     },
+     {
+      "en": "Sweden"
+     }
+    ],
+    "answer": 1,
+    "explain_en": "Il est né en 1933, à Marrakech, au Maroc."
+   }
+  ]
+ }
+}

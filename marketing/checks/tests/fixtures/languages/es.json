@@ -1,0 +1,19 @@
+{
+  "lang": "es",
+  "label": "ES",
+  "name": "Spanish",
+  "audience": "English speakers",
+  "handle": "@okiries",
+  "standard": "test fixture only: standard peninsular Spanish (Spain).",
+  "voice": {"voice_id": "test-fixture-no-voice", "model": "eleven_v4", "generations_count": 1},
+  "narration_language": {
+    "viral": "en (Spanish quoted inside « »)",
+    "news": "es (A2–B1), ES captions + EN subtitles",
+    "story": "es (A2–B1), ES captions + EN subtitles",
+    "phrase": "en (Spanish quoted inside « »)",
+    "song": "en (Spanish quoted inside « »)",
+    "understand": "en, minimal",
+    "viral (source_language en)": "en (Spanish adaptation inside « »), English clip captions"
+  },
+  "sensitive_terms": {"politics": ["test-term-politica"]}
+}

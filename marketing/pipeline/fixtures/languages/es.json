@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "label": "ES",
+  "name": "Spanish",
+  "audience": "English speakers",
+  "handle": "@test-es",
+  "fixture": true,
+  "standard": "dry-run fixture only: a second language config so the full day runs for two languages. No reviewed Spanish text exists, so nothing in Spanish passes the language gate.",
+  "voice": { "voice_id": "fixture-no-voice", "model": "eleven_v4", "generations_count": 1 },
+  "accounts": { "tiktok": { "started_on": "2026-12-01" }, "instagram": { "started_on": "2026-12-01" } },
+  "publish": { "timezone": "America/Los_Angeles", "pinterest_board_id": "fixture-board-es" },
+  "site": { "slug": "spanish" },
+  "newsletter": { "list": "es-daily" }
+}

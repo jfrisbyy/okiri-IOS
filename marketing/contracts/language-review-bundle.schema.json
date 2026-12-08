@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/language-review-bundle.schema.json",
+  "title": "Language review bundle",
+  "description": "What the checks package's language reviewers read (checks/gates/language.py bundle_for, checks/judges.py LanguageReviewer.review). Documented here so non-video items (site pages, newsletter issues) can use the same two-review gate: marketing/site/gate/language_bridge.py takes this object on stdin plus lang_cfg, builds the reviewers with checks.judges.make_judges and returns {mode, live, verdict, reviews, topics}. Owner of the reviewer logic: marketing/checks.",
+  "type": "object",
+  "required": ["lang", "type", "texts"],
+  "properties": {
+    "lang": {"type": "string"},
+    "type": {"type": "string", "description": "Content type; site pages use site-<page type>"},
+    "direction": {"enum": ["target", "adaptation"]},
+    "level": {"type": ["string", "null"]},
+    "texts": {"type": "array", "items": {"type": "object", "required": ["text", "lang", "where"], "properties": {"text": {"type": "string"}, "lang": {"enum": ["target", "en", "source", "mixed"]}, "where": {"type": "string", "description": "voice/caption/card/slide/pin/page:<path>"}}}},
+    "claims": {"type": "array", "items": {"type": "string"}, "description": "English claims about usage and facts"},
+    "author_review": {"type": "string", "description": "The author's accuracy table (REVIEW.md); only reviewer A sees it"},
+    "lang_cfg": {"type": "object", "description": "Bridge only: languages/<code>.json (name, handle, standard, sensitive_terms)"}
+  }
+}

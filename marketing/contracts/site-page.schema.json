@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/site-page.schema.json",
+  "title": "Site page",
+  "description": "One page of the per-language marketing site: marketing/site/pages/<lang>/<id>.json. Writers: site generation (drafts), the publish run (status, gate), the owner (approve). Readers: site build, site gate, newsletter (published pages only), pins, analytics (manifest.json lists every built page with its URL). Text convention: target-language text only in keys t, term, answer, wrong, right, textbook, real, name and glossary keys; English in en and *_en. Placeholder text starts with [PLACEHOLDER] and never passes the gate.",
+  "type": "object",
+  "required": ["id", "lang", "type", "slug", "status", "title", "description", "body"],
+  "properties": {
+    "id": {"type": "string", "description": "<lang>-<type>-<slug-ish>; unique per language"},
+    "lang": {"type": "string", "description": "languages/<code>.json"},
+    "type": {"enum": ["discover", "ways", "word", "scenario", "clip", "grammar", "culture", "game", "quiz", "teacher", "data"]},
+    "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "status": {"enum": ["seed", "draft", "review", "published", "retired"], "description": "seed = example content, never auto-published; draft = generated, waiting for the gate; review = never-auto topic waiting for the owner; published = live and indexed"},
+    "title": {"type": "string", "description": "English, <= 70 chars recommended"},
+    "description": {"type": "string", "description": "English meta description, <= 160 chars"},
+    "level": {"type": ["string", "null"]},
+    "questions": {"type": "array", "items": {"type": "string"}, "description": "English searches this page answers (site search, FAQ)"},
+    "group": {"type": ["string", "null"], "description": "Teaching-moment group shared with the video, carousel, pin and newsletter item (e.g. fr-03-story)"},
+    "review": {"type": "array", "items": {"type": "string"}, "description": "Reviewed sources (paths under marketing/: REVIEW.md, script.json) the target text traces to; .md files are reviewer A's author review"},
+    "sources": {"type": "array", "items": {"type": "object", "properties": {"url": {"type": "string"}, "credit": {"type": "string"}, "what": {"type": "string"}, "license": {"type": "string"}}}},
+    "video": {"type": ["object", "null"], "properties": {"provider": {"enum": ["youtube", "dailymotion", "tiktok", "self"]}, "id": {"type": "string"}, "src": {"type": "string"}, "start": {"type": "number"}, "title": {"type": "string"}, "url": {"type": "string"}, "credit": {"type": "string"}}},
+    "glossary": {"type": "object", "additionalProperties": {"type": "object", "required": ["en"], "properties": {"en": {"type": "string"}, "lemma": {"type": "string"}, "note_en": {"type": "string"}}}, "description": "Tap-a-word: target word or phrase as it appears in the page → meaning. Precomputed; no live API."},
+    "related": {"type": "array", "items": {"type": "string"}},
+    "updated": {"type": "string"},
+    "published_on": {"type": ["string", "null"]},
+    "approved_by": {"type": "string"},
+    "gate": {"type": "object", "description": "Last gate result summary (contracts/site-gate-report.schema.json, trimmed)"},
+    "body": {"type": "object", "description": "Per type; the shapes are documented in marketing/site/prompts/<type>.md and rendered by marketing/site/lib/render/types/<type>.mjs"}
+  }
+}

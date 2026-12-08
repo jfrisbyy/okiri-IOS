@@ -1,0 +1,60 @@
+{
+ "id": "fr-data-what-learners-search",
+ "lang": "fr",
+ "type": "data",
+ "slug": "what-english-speakers-ask-in-french",
+ "status": "seed",
+ "title": "[PLACEHOLDER] What English speakers ask how to say in French",
+ "description": "[PLACEHOLDER] The most asked 'How do you say…?' questions on Okiri, once there is enough data.",
+ "updated": "2026-12-08",
+ "published_on": null,
+ "review": [],
+ "level": null,
+ "sources": [
+  {
+   "credit": "[PLACEHOLDER] search log export"
+  },
+  {
+   "credit": "[PLACEHOLDER] second source"
+  }
+ ],
+ "body": {
+  "headline_en": "[PLACEHOLDER] headline finding, from real search-log data",
+  "stats": [
+   {
+    "label_en": "[PLACEHOLDER] questions asked",
+    "value": "[PLACEHOLDER] n"
+   },
+   {
+    "label_en": "[PLACEHOLDER] most asked meaning",
+    "value": "[PLACEHOLDER] x"
+   },
+   {
+    "label_en": "[PLACEHOLDER] share answered",
+    "value": "[PLACEHOLDER] %"
+   }
+  ],
+  "chart": {
+   "title_en": "[PLACEHOLDER] Top meanings asked",
+   "unit_en": "",
+   "series": [
+    {
+     "label_en": "[PLACEHOLDER] meaning",
+     "value": 3
+    },
+    {
+     "label_en": "[PLACEHOLDER] meaning",
+     "value": 2
+    },
+    {
+     "label_en": "[PLACEHOLDER] meaning",
+     "value": 1
+    }
+   ]
+  },
+  "body_en": [
+   "[PLACEHOLDER] story of the data"
+  ],
+  "method_en": "[PLACEHOLDER] how the numbers were counted (search log, date range, de-duplication)"
+ }
+}

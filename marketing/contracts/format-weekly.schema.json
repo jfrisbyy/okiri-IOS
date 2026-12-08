@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "okiri/contracts/format-weekly.schema.json",
+  "title": "Weekly performance per format",
+  "description": "One row per (week, language, platform, format), appended to the store log analytics/format_weekly (state/analytics/format_weekly.log.jsonl). Writer: the analytics package (aggregated from Upload-Post per-post metrics, see post-performance.schema.json). Reader: checks/retire.py (format retirement). A format is a content type (viral, news, carousel ...) or a trial dimension value (ending:loop, format:card_first ...).",
+  "type": "object",
+  "required": ["week", "lang", "platform", "format", "posts", "views"],
+  "properties": {
+    "week": {"type": "string", "description": "ISO week, e.g. 2026-W50"},
+    "lang": {"type": "string"},
+    "platform": {"enum": ["tiktok", "instagram", "instagram_trial", "youtube_shorts", "pinterest"]},
+    "format": {"type": "string"},
+    "posts": {"type": "integer"},
+    "views": {"type": "number"},
+    "avg_completion": {"type": "number", "minimum": 0, "maximum": 1},
+    "shares": {"type": "number"},
+    "saves": {"type": "number"},
+    "follows": {"type": "number"}
+  }
+}

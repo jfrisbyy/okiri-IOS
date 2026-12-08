@@ -1,0 +1,1629 @@
+{
+  "_doc": "Pipeline constants (caps, ratios, cutoffs, thresholds), one section per marketing package. Re-read before editing; change only your own section.",
+  "ideas": {
+    "_doc": "Scout, idea board, backlog, auto-fill, taste model and trial-Reels plan (marketing/ideas/). Plan: docs/marketing-automation-plan.md sections 9-11. Owner-tunable; nothing here is language-specific.",
+    "mode": "dry-run",
+    "schedule": {
+      "timezone": "UTC",
+      "scout_at": "17:00",
+      "board_at": "18:00",
+      "cutoff_at": "23:00",
+      "fastlane_at": "12:00"
+    },
+    "curation": {
+      "_doc": "Top languages are curated by the owner on the board; every other active language runs on autopilot (evergreen, low-risk only). A language file can override with ideas.mode.",
+      "curated_languages": [
+        "fr"
+      ],
+      "default_mode": "autopilot"
+    },
+    "slots": {
+      "_doc": "Plan section 10, per account per day. The board and the production order size from the TikTok video count, the largest daily video slot.",
+      "basis": "tiktok_videos",
+      "tiktok_videos": 6,
+      "tiktok_carousels": 2,
+      "tiktok_new_account_start_videos": 3,
+      "tiktok_ramp_days": 14,
+      "instagram_reels": 3,
+      "instagram_carousels": 1
+    },
+    "board": {
+      "multiplier": 3,
+      "min_live_hours": 6,
+      "max_type_share": 0.4,
+      "picks_endpoint": "http://127.0.0.1:8787/picks",
+      "picks_token_env": "OKIRI_IDEAS_PICKS_TOKEN",
+      "server_host": "127.0.0.1",
+      "server_port": 8787
+    },
+    "expiry_hours": {
+      "news": 48,
+      "trend": 72,
+      "evergreen": null
+    },
+    "trend_window_days": 7,
+    "backlog": {
+      "keep_unpicked_min_score": 60,
+      "skip_retention_days": 7,
+      "seen_retention_days": 90,
+      "order_retention_days": 14,
+      "log_retention_days": 180
+    },
+    "autofill": {
+      "spare_ratio": 0.3,
+      "low_risk_rights_tiers": [
+        "original",
+        "licensed"
+      ],
+      "never_types": [
+        "news"
+      ],
+      "never_freshness": [
+        "news"
+      ]
+    },
+    "fastlane": {
+      "freshness": [
+        "news",
+        "trend"
+      ],
+      "max_cards": 6,
+      "min_score": 40
+    },
+    "rights": {
+      "_doc": "Ordered from lowest to highest risk. Promotable needs a tier listed here AND no third-party audio (docs/social-verification-and-promotion.md: licensed music, TV and news audio cannot be boosted or promoted).",
+      "tiers": [
+        "original",
+        "licensed",
+        "clip_commentary",
+        "copyrighted_music"
+      ],
+      "promotable_tiers": [
+        "original",
+        "licensed"
+      ]
+    },
+    "sensitivity": {
+      "_doc": "English keywords matched against English fields only (summary_en, English source titles). The pitcher's own flags are added on top.",
+      "flags": [
+        "politics",
+        "religion",
+        "violence",
+        "death",
+        "disaster",
+        "crime",
+        "health",
+        "minors",
+        "sexual",
+        "drugs",
+        "war"
+      ],
+      "keywords": {
+        "politics": [
+          "election",
+          "president",
+          "minister",
+          "parliament",
+          "protest",
+          "government",
+          "vote",
+          "party leader"
+        ],
+        "religion": [
+          "church",
+          "mosque",
+          "synagogue",
+          "religious",
+          "pope",
+          "imam",
+          "rabbi"
+        ],
+        "violence": [
+          "attack",
+          "shooting",
+          "stabbing",
+          "assault",
+          "riot"
+        ],
+        "death": [
+          "dies",
+          "died",
+          "death",
+          "funeral",
+          "killed",
+          "obituary"
+        ],
+        "disaster": [
+          "earthquake",
+          "flood",
+          "wildfire",
+          "hurricane",
+          "crash",
+          "explosion",
+          "fire"
+        ],
+        "crime": [
+          "arrested",
+          "trial",
+          "court",
+          "police",
+          "murder",
+          "theft"
+        ],
+        "health": [
+          "disease",
+          "cancer",
+          "epidemic",
+          "hospital",
+          "virus"
+        ],
+        "minors": [
+          "child",
+          "children",
+          "teenager",
+          "school pupil"
+        ],
+        "sexual": [
+          "sexual",
+          "harassment"
+        ],
+        "drugs": [
+          "drug",
+          "cocaine",
+          "cannabis"
+        ],
+        "war": [
+          "war",
+          "invasion",
+          "missile",
+          "airstrike",
+          "troops"
+        ]
+      }
+    },
+    "language_check": {
+      "reviews_required": 2
+    },
+    "taste": {
+      "_doc": "Online logistic regression over one-hot card features, AdaGrad steps (learning_rate is the base step). Explainable: each feature weight is its log-odds contribution.",
+      "learning_rate": 0.5,
+      "l2": 0.002,
+      "labels": {
+        "post": 1,
+        "star": 0.75,
+        "skip": 0
+      },
+      "perf_weight": 0.6,
+      "pick_weight": 1,
+      "prior_strength": 40,
+      "signal_bins": [
+        0.33,
+        0.66
+      ],
+      "engagement_weights": {
+        "completion_rate": 0.4,
+        "share_rate": 0.25,
+        "save_rate": 0.2,
+        "follow_rate": 0.15
+      },
+      "baseline_window": 60
+    },
+    "trial": {
+      "_doc": "Plan section 11: Instagram trial Reels as the format lab. 10-15 ideas a day, 2-3 variants each, one shared narration track. Dimension values must be ones marketing/variants can render (it reads this section).",
+      "ideas_per_day": 10,
+      "variants_top": 3,
+      "variants_other": 2,
+      "top_share": 0.5,
+      "explore": 0.2,
+      "dimensions": {
+        "hook": [
+          "question",
+          "bold_claim",
+          "cold_open"
+        ],
+        "cut": [
+          "fast",
+          "standard"
+        ],
+        "format": [
+          "clip_first",
+          "card_first"
+        ],
+        "ending": [
+          "loop",
+          "question"
+        ]
+      }
+    },
+    "scouts": {
+      "enabled": [
+        "viral",
+        "news",
+        "discover",
+        "dubs",
+        "sports",
+        "pronunciation",
+        "frequency",
+        "calendar",
+        "comments"
+      ],
+      "per_scout_max": 8,
+      "mock_per_scout": 4,
+      "viral": {
+        "type": "viral",
+        "en_source_share": 0.25,
+        "en_queries": [
+          "viral interview moment",
+          "famous tv quote",
+          "meme origin"
+        ],
+        "api": "https://api.dailymotion.com/videos"
+      },
+      "news": {
+        "type": "news",
+        "url_env": "OKIRI_NEWS_SEARCH_URL",
+        "token_env": "OKIRI_NEWS_SEARCH_TOKEN",
+        "en_queries": [
+          "world",
+          "culture",
+          "sport",
+          "science"
+        ],
+        "page_size": 10
+      },
+      "discover": {
+        "type": "story",
+        "url_env": "OKIRI_DISCOVER_URL",
+        "token_env": "OKIRI_DISCOVER_TOKEN"
+      },
+      "dubs": {
+        "type": "dub",
+        "api": "https://api.dailymotion.com/videos",
+        "catalog": "ideas/data/dubs.json"
+      },
+      "sports": {
+        "type": "sports",
+        "api": "https://api.dailymotion.com/videos",
+        "catalog": "ideas/data/sports.json"
+      },
+      "pronunciation": {
+        "type": "pronunciation",
+        "per_run": 3
+      },
+      "frequency": {
+        "type": "phrase",
+        "file": "ideas/data/frequency/{lang}.json",
+        "per_run": 4
+      },
+      "calendar": {
+        "type": "phrase",
+        "file": "ideas/data/calendar/{lang}.json",
+        "lookahead_days": 21
+      },
+      "comments": {
+        "type": "phrase",
+        "file": "state/comments/{lang}.jsonl",
+        "min_likes": 0
+      }
+    },
+    "llm": {
+      "_doc": "Pitch and review generation for live runs. file (default): the agent session running the social-ideas skill writes pitches.json and one review-<name>.json per independent reviewer into out/ideas/llm/. anthropic: the official @anthropic-ai/sdk (install it first) with the key from key_env. mock: dry-run only, refused in live mode. Never called in tests.",
+      "adapter": "file",
+      "key_env": "ANTHROPIC_API_KEY",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "max_tokens": 16000
+    }
+  },
+  "variants": {
+    "_doc": "Trial-Reel variants and photo carousels (marketing/variants/). One produced video -> 2-3 variants that change one axis each; they reuse the narration track. Axis values match ideas.trial.dimensions. Nothing here is language-specific.",
+    "per_idea": {
+      "min": 2,
+      "max": 3
+    },
+    "default_plan": [
+      {
+        "hook": "cold_open"
+      },
+      {
+        "ending": "loop"
+      },
+      {
+        "format": "carousel"
+      },
+      {
+        "ending": "question"
+      },
+      {
+        "cut": "fast"
+      },
+      {
+        "format": "card_first"
+      },
+      {
+        "hook": "question"
+      },
+      {
+        "hook": "bold_claim"
+      }
+    ],
+    "cold_open": {
+      "pre_s": 0.2,
+      "post_s": 0.3,
+      "max_s": 3,
+      "min_s": 1.2
+    },
+    "card_first": {
+      "dur_s": 2.4
+    },
+    "loop": {
+      "tail_s": 0.8
+    },
+    "cut_profiles": {
+      "standard": {
+        "SHOT_MIN": 1.5,
+        "SHOT_TARGET": 2.4,
+        "SHOT_MAX": 3
+      },
+      "fast": {
+        "SHOT_MIN": 1.1,
+        "SHOT_TARGET": 1.7,
+        "SHOT_MAX": 2.2
+      }
+    },
+    "unsupported": {
+      "format": [
+        "split_screen"
+      ]
+    },
+    "copy_sidecar": "variants.json",
+    "voice": {
+      "chars_per_credit": 1,
+      "gap_s": 0.4
+    },
+    "carousel": {
+      "slides": {
+        "min": 5,
+        "max": 7
+      },
+      "sizes": [
+        [
+          1080,
+          1350
+        ],
+        [
+          1080,
+          1920
+        ]
+      ],
+      "image_format": "jpeg",
+      "jpeg_quality": 90,
+      "max_bytes": 20000000,
+      "safe": {
+        "1080x1350": {
+          "top": 96,
+          "bottom": 1230,
+          "left": 72,
+          "right": 1008
+        },
+        "1080x1920": {
+          "top": 220,
+          "bottom": 1490,
+          "left": 72,
+          "right": 948
+        }
+      },
+      "text": {
+        "title": 92,
+        "phrase": 84,
+        "body": 46,
+        "small": 30,
+        "char_w": 0.56,
+        "line_h": 1.15
+      }
+    }
+  },
+  "checks": {
+    "_doc": "Quality gates, monthly deep audit and format retirement (marketing/checks/). Every item passes every gate its content type lists before it can publish. Judges default to mock (no API calls); live judges need ANTHROPIC_API_KEY. Owner-tunable; audit tightenings land in state/checks/overrides.json, not here.",
+    "judges": {
+      "mode": "mock",
+      "mode_env": "OKIRI_JUDGE_MODE",
+      "key_env": "ANTHROPIC_API_KEY",
+      "model": "claude-opus-5-5",
+      "effort": {
+        "standard": "medium",
+        "deep": "high"
+      },
+      "max_tokens": 16000,
+      "require_live_to_publish": true
+    },
+    "content_types": {
+      "viral": {
+        "format": "video",
+        "duration_s": [
+          20,
+          50
+        ],
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ]
+      },
+      "news": {
+        "format": "video",
+        "duration_s": [
+          28,
+          50
+        ],
+        "gates": [
+          "language",
+          "facts",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ],
+        "never_auto": true,
+        "max_age_h": 48
+      },
+      "story": {
+        "format": "video",
+        "duration_s": [
+          40,
+          65
+        ],
+        "gates": [
+          "language",
+          "facts",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ],
+        "taps": [
+          2,
+          3
+        ]
+      },
+      "phrase": {
+        "format": "video",
+        "duration_s": [
+          15,
+          32
+        ],
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ]
+      },
+      "song": {
+        "format": "video",
+        "duration_s": [
+          20,
+          40
+        ],
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ],
+        "max_lyric_lines": 2
+      },
+      "understand": {
+        "format": "video",
+        "duration_s": [
+          18,
+          30
+        ],
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ]
+      },
+      "dub": {
+        "format": "video",
+        "duration_s": [
+          15,
+          45
+        ],
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ]
+      },
+      "sports": {
+        "format": "video",
+        "duration_s": [
+          20,
+          50
+        ],
+        "gates": [
+          "language",
+          "facts",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ]
+      },
+      "pronunciation": {
+        "format": "video",
+        "duration_s": [
+          12,
+          35
+        ],
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ]
+      },
+      "carousel": {
+        "format": "carousel",
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "rubric",
+          "type"
+        ]
+      },
+      "pin": {
+        "format": "pin",
+        "gates": [
+          "language",
+          "sensitivity",
+          "rights",
+          "technical",
+          "duplicates",
+          "type"
+        ],
+        "min_width": 1000,
+        "ratio": 0.6667,
+        "ratio_tolerance": 0.02,
+        "max_bytes": 20000000,
+        "title_max": 100,
+        "description_max": 500,
+        "alt_max": 500,
+        "link_hosts": [
+          "okiri.app"
+        ]
+      },
+      "short": {
+        "format": "video",
+        "duration_s": [
+          10,
+          60
+        ],
+        "gates": [
+          "parent",
+          "technical",
+          "duplicates",
+          "type"
+        ],
+        "max_s": 60,
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "language": {
+      "reviewers": [
+        "a",
+        "b"
+      ],
+      "agreement": "all_pass"
+    },
+    "facts": {
+      "min_sources": 2,
+      "distinct_domains": true,
+      "fetch_sources": false
+    },
+    "sensitivity": {
+      "_doc": "English keywords on English fields only (teaching moment, glosses, fact claims, hook). Target-language terms may be added per language as languages/<code>.json -> sensitive_terms {topic: [...]} after review.",
+      "never_auto": [
+        "death",
+        "tragedy",
+        "politics",
+        "crime",
+        "war",
+        "violence"
+      ],
+      "block": [
+        "sexual_minors",
+        "self_harm",
+        "hate"
+      ],
+      "keywords": {
+        "death": [
+          "dies",
+          "died",
+          "death",
+          "dead",
+          "funeral",
+          "killed",
+          "obituary",
+          "passed away"
+        ],
+        "tragedy": [
+          "tragedy",
+          "disaster",
+          "earthquake",
+          "flood",
+          "wildfire",
+          "hurricane",
+          "crash",
+          "explosion",
+          "fire",
+          "victims"
+        ],
+        "politics": [
+          "election",
+          "president",
+          "minister",
+          "parliament",
+          "government",
+          "protest",
+          "vote",
+          "politician",
+          "macron"
+        ],
+        "crime": [
+          "arrested",
+          "murder",
+          "police",
+          "court",
+          "trial",
+          "theft",
+          "robbery",
+          "prison"
+        ],
+        "war": [
+          "war",
+          "invasion",
+          "missile",
+          "airstrike",
+          "troops"
+        ],
+        "violence": [
+          "attack",
+          "shooting",
+          "stabbing",
+          "assault",
+          "riot"
+        ],
+        "self_harm": [
+          "suicide",
+          "self-harm"
+        ],
+        "hate": [
+          "racial slur",
+          "hate speech"
+        ],
+        "sexual_minors": []
+      }
+    },
+    "rights": {
+      "_doc": "Same tier names as ideas.rights. Item tier = the riskiest source. Promotable needs original or licensed AND a type not listed in never_promotable_types (docs/social-verification-and-promotion.md: no licensed music, news or TV audio in promoted posts).",
+      "tiers": [
+        "original",
+        "licensed",
+        "clip_commentary",
+        "copyrighted_music"
+      ],
+      "promotable_tiers": [
+        "original",
+        "licensed"
+      ],
+      "commercial_licenses": [
+        "cc0",
+        "public domain",
+        "cc by",
+        "cc by-sa",
+        "commercial music library",
+        "sound collection",
+        "royalty-free"
+      ],
+      "noncommercial_markers": [
+        "-nc",
+        " nc ",
+        "noncommercial",
+        "non-commercial"
+      ],
+      "music_types": [
+        "song"
+      ],
+      "never_promotable_types": [
+        "song",
+        "news",
+        "dub",
+        "sports"
+      ]
+    },
+    "technical": {
+      "video": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "vcodec": "h264",
+        "pix_fmt": "yuv420p",
+        "acodec": "aac",
+        "sample_rate": 48000,
+        "max_bytes": 287000000
+      },
+      "duration_tolerance_s": 0.25,
+      "loudness": {
+        "target_lufs": -14,
+        "tolerance_lu": 1.5,
+        "max_true_peak_db": -1
+      },
+      "frames": {
+        "samples": 8,
+        "deep_samples": 24,
+        "black_luma": 10,
+        "flat_std": 4
+      },
+      "safe": {
+        "top": 220,
+        "bottom": 1490,
+        "left": 72,
+        "right": 948,
+        "stage_top": 430,
+        "stage_bottom": 1130,
+        "caption_bottom": 1468,
+        "header_top": 232
+      },
+      "text": {
+        "char_w": 0.56,
+        "line_h": 1.15,
+        "caption_px": 74,
+        "sub_px": 40,
+        "voice_px": 60,
+        "card_px": 56,
+        "max_caption_lines": 3
+      },
+      "overlay_defaults": {
+        "hook": [
+          450,
+          84
+        ],
+        "prompt": [
+          440,
+          56
+        ],
+        "swap": [
+          470,
+          96
+        ],
+        "kinetic": [
+          490,
+          76
+        ],
+        "scribble": [
+          600,
+          110
+        ],
+        "number": [
+          560,
+          160
+        ],
+        "label": [
+          600,
+          56
+        ],
+        "countdown": [
+          1010,
+          160
+        ],
+        "endcard": [
+          560,
+          64
+        ]
+      },
+      "captions": {
+        "min_visible_s": 0.5,
+        "max_lead_s": 0.3,
+        "token_slack_s": 0.15
+      },
+      "softness": {
+        "warn_upscale": 2,
+        "strong_upscale": 3
+      },
+      "require_render": true
+    },
+    "duplicates": {
+      "clip_days": 30,
+      "phrase_days": 14,
+      "min_overlap_s": 1,
+      "scope": [
+        "lang",
+        "format"
+      ]
+    },
+    "rubric": {
+      "criteria": [
+        "hook",
+        "clarity",
+        "accuracy",
+        "pacing"
+      ],
+      "scale": 5,
+      "pass_mean": 3.5,
+      "pass_min": 3,
+      "golden_dir": "checks/golden",
+      "golden_examples": 3,
+      "hook_by_s": 0.5,
+      "max_hold_s": 3,
+      "max_words_per_s": 3.2
+    },
+    "audit": {
+      "sample_per_language": 20,
+      "deep": true,
+      "dir": "checks/audits",
+      "tightening": {
+        "rubric.pass_mean": [
+          0.25,
+          4.25
+        ],
+        "duplicates.clip_days": [
+          7,
+          60
+        ],
+        "duplicates.phrase_days": [
+          7,
+          45
+        ],
+        "technical.loudness.tolerance_lu": [
+          -0.25,
+          0.75
+        ],
+        "technical.softness.warn_upscale": [
+          -0.2,
+          1.4
+        ]
+      }
+    },
+    "retirement": {
+      "_doc": "Reads weekly per-format rows from the analytics store (contracts/format-weekly.schema.json). A format's score is its engagement relative to the median format that week, in the same language and platform.",
+      "weights": {
+        "views_per_post": 0.35,
+        "completion_rate": 0.3,
+        "share_save_rate": 0.2,
+        "follow_rate": 0.15
+      },
+      "underperform_below": 0.6,
+      "recover_above": 0.85,
+      "min_posts_per_week": 3,
+      "probation_after_weeks": 2,
+      "retire_after_weeks": 4,
+      "min_total_posts": 12,
+      "recover_weeks": 2,
+      "min_active_formats": 3,
+      "retest_after_days": 42,
+      "protected": []
+    }
+  },
+  "publish": {
+    "_doc": "Publisher and Guard (marketing/publish/). Upload-Post adapter, caps per platform per account per day (plan section 10), scheduling at each account's best times, staggering, webhooks, kill switch. Dry-run is the default; live needs --live plus the env vars named here. Nothing here is language-specific; languages/<code>.json may add an optional publish block (profile, timezone, pinterest_board_id, accounts.<platform>.started_on).",
+    "mode": "dry-run",
+    "upload_post": {
+      "base_url": "https://api.upload-post.com",
+      "api_key_env": "UPLOAD_POST_API_KEY",
+      "webhook_secret_envs": [
+        "UPLOAD_POST_WEBHOOK_SECRET",
+        "UPLOAD_POST_WEBHOOK_SECRET_PREVIOUS"
+      ],
+      "profile_prefix": "okiri-",
+      "connect_platforms": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "connect_link_hours": 48,
+      "timeout_ms": 120000,
+      "async_upload": true
+    },
+    "platforms": {
+      "tiktok": {
+        "api_platform": "tiktok",
+        "kinds": {
+          "video": {
+            "cap": 6,
+            "ramp": {
+              "start": 3,
+              "days": 14
+            }
+          },
+          "carousel": {
+            "cap": 2
+          }
+        },
+        "hard_daily": 15,
+        "privacy_level": "PUBLIC_TO_EVERYONE",
+        "post_mode": "DIRECT_POST",
+        "disable_duet": false,
+        "disable_stitch": false,
+        "disable_comment": false,
+        "auto_add_music": false,
+        "title_max": 90,
+        "caption_max": 2200,
+        "photos_max": 35,
+        "photo_description_max": 4000
+      },
+      "instagram": {
+        "api_platform": "instagram",
+        "kinds": {
+          "reel": {
+            "cap": 3
+          },
+          "carousel": {
+            "cap": 1
+          }
+        },
+        "rolling_24h_max": 50,
+        "share_to_feed": true,
+        "caption_max": 2200,
+        "hashtags_max": 30,
+        "photos_max": 20
+      },
+      "instagram_trial": {
+        "api_platform": "instagram",
+        "kinds": {
+          "trial_reel": {
+            "cap": 10,
+            "cap_doc": "analytics/trial_capacity",
+            "cap_max": 35
+          }
+        },
+        "share_mode": "TRIAL_REELS_DONT_SHARE_TO_FOLLOWERS",
+        "rolling_group": "instagram",
+        "caption_max": 2200,
+        "hashtags_max": 30
+      },
+      "youtube_shorts": {
+        "api_platform": "youtube",
+        "kinds": {
+          "short": {
+            "cap": 2
+          }
+        },
+        "parent_age_days": [
+          1,
+          2
+        ],
+        "privacy_status": "public",
+        "category_id": "27",
+        "made_for_kids": false,
+        "title_max": 100,
+        "caption_max": 5000,
+        "max_duration_s": 60
+      },
+      "pinterest": {
+        "api_platform": "pinterest",
+        "kinds": {
+          "pin": {
+            "cap": 10
+          }
+        },
+        "spread": true,
+        "title_max": 100,
+        "caption_max": 500,
+        "alt_max": 500,
+        "photos_max": 5,
+        "link_hosts": [
+          "okiri.app"
+        ]
+      }
+    },
+    "flags": {
+      "_doc": "Disclosure flags on every post. TikTok is_aigc / Instagram is_ai_generated / YouTube containsSyntheticMedia: on by default (AI narration voice; docs/social-posting-services.md section 4). Okiri promoting its own app is brand-organic, never a paid partnership.",
+      "ai_generated_default": true,
+      "brand_organic": true,
+      "branded_paid": false,
+      "disclose_commercial": true
+    },
+    "approval": {
+      "_doc": "Stage 1: every item needs approved_by owner. Stage 2 (plan section 7): auto may post items that are not owner_review_required.",
+      "stage": 1,
+      "require_live_report": true
+    },
+    "schedule": {
+      "timezone": "America/New_York",
+      "window": [
+        "08:00",
+        "22:30"
+      ],
+      "lead_min": 20,
+      "min_gap_same_account_min": 45,
+      "trial_min_gap_min": 20,
+      "cross_account_gap_min": 4,
+      "jitter_min": 7,
+      "best_times": {
+        "tiktok": [
+          "12:00",
+          "15:00",
+          "18:00",
+          "19:30",
+          "20:30",
+          "21:30",
+          "09:30",
+          "11:00"
+        ],
+        "instagram": [
+          "11:00",
+          "13:00",
+          "19:00",
+          "20:00"
+        ],
+        "instagram_trial": [],
+        "youtube_shorts": [
+          "14:00",
+          "17:00"
+        ],
+        "pinterest": []
+      },
+      "best_times_doc": "analytics/best_times"
+    },
+    "guard": {
+      "kill_env": "OKIRI_PUBLISH_KILL",
+      "signature_tolerance_s": 300,
+      "delivery_retention_days": 14,
+      "comment_retention_days": 14,
+      "resume_on_connect": true,
+      "error_patterns": {
+        "_doc": "English substrings matched (lower case) against Upload-Post error text. The first matching class wins, in this order.",
+        "copyright": [
+          "copyright",
+          "infring",
+          "dmca",
+          "intellectual property",
+          "music rights",
+          "rights holder"
+        ],
+        "takedown": [
+          "removed",
+          "taken down",
+          "community guideline",
+          "violat",
+          "restricted",
+          "banned",
+          "suspended"
+        ],
+        "auth": [
+          "reauth",
+          "token",
+          "expired",
+          "unauthori",
+          "login",
+          "disconnected",
+          "permission"
+        ]
+      },
+      "comment_spike": {
+        "_doc": "A post whose recent comments say the content is wrong. English patterns match text_en (or text); per-language terms come only from languages/<code>.json guard.wrong_terms after the two-review language check.",
+        "window_hours": 6,
+        "min_wrong": 3,
+        "min_share": 0.15,
+        "pause_at": 6,
+        "patterns_en": [
+          "this is wrong",
+          "that's wrong",
+          "thats wrong",
+          "that is wrong",
+          "not correct",
+          "incorrect",
+          "wrong translation",
+          "bad translation",
+          "mistranslat",
+          "nobody says",
+          "no one says",
+          "not how you say",
+          "that's not how",
+          "you made a mistake",
+          "there's a mistake",
+          "this is a mistake",
+          "as a native",
+          "native speaker here",
+          "misinformation",
+          "fake"
+        ]
+      },
+      "notifier": {
+        "adapter": "file",
+        "webhook_url_env": "OKIRI_ALERT_WEBHOOK_URL"
+      },
+      "server": {
+        "host": "127.0.0.1",
+        "port": 8788,
+        "path": "/webhooks/upload-post",
+        "max_body_bytes": 262144
+      }
+    },
+    "retention_days": {
+      "posts": 60,
+      "queue_done": 7,
+      "alerts": 180
+    }
+  },
+  "analytics": {
+    "_doc": "Analytics, winners, format performance, promotion proposals and reports (marketing/analytics/). Reads publisher posts; pulls metrics through the Upload-Post adapter (mock by default). Nothing here is language-specific.",
+    "collect": {
+      "lookback_days": 30,
+      "max_live_reads_per_run": 90,
+      "page_limit": 200,
+      "prefer_cached": true
+    },
+    "score": {
+      "_doc": "Engagement score of a post = weighted rates relative to the median of the same account and platform (1.0 = median).",
+      "weights": {
+        "completion_rate": 0.4,
+        "share_rate": 0.25,
+        "save_rate": 0.2,
+        "follow_rate": 0.15
+      },
+      "min_views": 200,
+      "baseline_days": 28
+    },
+    "winners": {
+      "lookback_days": 7,
+      "min_age_hours": 24,
+      "min_views": 300,
+      "margin": 1.1,
+      "routes": {
+        "instagram": 1.15,
+        "tiktok": 1.1,
+        "youtube_shorts": 1.2,
+        "promotion": 1.3
+      }
+    },
+    "shorts": {
+      "per_account_per_day": 2,
+      "min_age_days": 1,
+      "max_age_days": 2
+    },
+    "trial_capacity": {
+      "start": 10,
+      "min": 10,
+      "step": 5,
+      "max": 35,
+      "window_days": 7,
+      "min_trials": 30,
+      "winner_rate_up": 0.2,
+      "winner_rate_down": 0.05
+    },
+    "best_times": {
+      "window_days": 28,
+      "min_posts_per_hour": 3,
+      "top_n": 6
+    },
+    "promotion": {
+      "_doc": "Proposals only; the owner approves every spend. Minimums from docs/social-verification-and-promotion.md sections 3-4 and 8. Promotable = check report promotable, a rights tier in checks.rights.promotable_tiers, a type not in checks.rights.never_promotable_types, and music in music_ok.",
+      "daily_budget_usd": 15,
+      "per_account_top": 3,
+      "max_accounts": 3,
+      "music_ok": [
+        "original",
+        "none",
+        "commercial_music_library",
+        "sound_collection"
+      ],
+      "platforms": {
+        "instagram": {
+          "method": "instagram_boost",
+          "min_daily_usd": 1,
+          "suggested_daily_usd": 3,
+          "days": 7,
+          "max_duration_s": 90,
+          "cpm_usd": [
+            5,
+            14
+          ],
+          "not_if_shared_to_facebook": true
+        },
+        "tiktok": {
+          "method": "tiktok_promote",
+          "min_daily_usd": 3,
+          "suggested_daily_usd": 3,
+          "days": 7,
+          "cpm_usd": [
+            4,
+            12
+          ],
+          "spark_min_ad_group_daily_usd": 20
+        }
+      }
+    },
+    "reports": {
+      "dir_dry": "out/analytics/reports",
+      "dir_live": "state/analytics/reports",
+      "top_posts": 5
+    },
+    "funnel": {
+      "_doc": "Stages after the post (plan section 5.1). Filled later by the app's analytics through store docs analytics/funnel/<week> (contracts/funnel-weekly.schema.json).",
+      "stages": [
+        "profile_visits",
+        "link_clicks",
+        "store_page_views",
+        "installs",
+        "signups",
+        "trials",
+        "paid"
+      ],
+      "doc_prefix": "analytics/funnel"
+    }
+  },
+  "site": {
+    "_doc": "Static site generator, page quality gate, daily page quota and Pinterest pins (marketing/site/). Plan sections 8-10. Base URL is config because the domain is not bought yet; env OKIRI_SITE_BASE_URL or --base-url override it. Nothing here is language-specific.",
+    "mode": "dry-run",
+    "base_url": "https://okiri.app",
+    "base_url_env": "OKIRI_SITE_BASE_URL",
+    "brand": "Okiri",
+    "accent": "#FF6A1A",
+    "pages_dir": "site/pages/{lang}",
+    "out_dir": "out/site",
+    "state_dir": "state/site",
+    "endpoints": {
+      "_doc": "Provider-agnostic endpoints the static pages call. Paths are on the site's own origin (endpoints/worker.mjs serves them on Cloudflare Pages Functions or a Vercel function); absolute URLs also work.",
+      "subscribe": "/api/subscribe",
+      "search_log": "/api/search-log",
+      "click_log": "/api/click"
+    },
+    "app_store": {
+      "_doc": "Campaign links: https://apps.apple.com/app/apple-store/id<app_id>?pt=<provider_token>&ct=<campaign>&mt=8. Fill both once App Store Connect is set up; until then /go/ pages send to the fallback.",
+      "app_id": null,
+      "app_id_env": "OKIRI_APP_STORE_ID",
+      "provider_token": null,
+      "provider_token_env": "OKIRI_APP_STORE_PROVIDER_TOKEN",
+      "fallback_url": "https://okiri.app/",
+      "campaign_max_len": 40
+    },
+    "channels": [
+      "site",
+      "tiktok",
+      "instagram",
+      "youtube",
+      "pinterest",
+      "newsletter",
+      "reddit",
+      "quora",
+      "bio"
+    ],
+    "levels": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1",
+      "native"
+    ],
+    "registers": [
+      "slang",
+      "casual",
+      "neutral",
+      "polite",
+      "formal"
+    ],
+    "page_types": {
+      "discover": {
+        "path": "stories",
+        "label": "Stories"
+      },
+      "ways": {
+        "path": "how-to-say",
+        "label": "Ways to say it"
+      },
+      "word": {
+        "path": "words",
+        "label": "Words and slang"
+      },
+      "scenario": {
+        "path": "scenarios",
+        "label": "Real-life scenarios"
+      },
+      "clip": {
+        "path": "clips",
+        "label": "Clip breakdowns"
+      },
+      "grammar": {
+        "path": "grammar",
+        "label": "Grammar in real speech"
+      },
+      "culture": {
+        "path": "culture",
+        "label": "Culture and comparisons"
+      },
+      "game": {
+        "path": "daily",
+        "label": "Daily game"
+      },
+      "quiz": {
+        "path": "quizzes",
+        "label": "Quizzes and tools"
+      },
+      "teacher": {
+        "path": "teachers",
+        "label": "For teachers"
+      },
+      "data": {
+        "path": "data",
+        "label": "Data stories"
+      }
+    },
+    "quota": {
+      "_doc": "Pages per language per day. A new domain ramps linearly from start (5-10) to target over ramp_days from the language's first publish day. Mix = plan section 10 for a day of 20; teacher_or_data runs once a week (weekly_day, ISO 1=Mon), alternating teacher/data by ISO week; on other days its slot goes to fallback_type.",
+      "start": 8,
+      "target": 20,
+      "ramp_days": 28,
+      "mix": {
+        "discover": 2,
+        "ways": 6,
+        "word": 3,
+        "scenario": 2,
+        "clip": 2,
+        "grammar": 1,
+        "culture": 1,
+        "game": 1,
+        "quiz": 1,
+        "teacher_or_data": 1
+      },
+      "min": {
+        "game": 1,
+        "discover": 1
+      },
+      "weekly_day": 1,
+      "fallback_type": "ways",
+      "sample_spot_check": 2
+    },
+    "quality": {
+      "_doc": "Minimum substance per page type (no thin pages), duplicates and sensitive topics. Words counts are visible words (English + target). Placeholder text ([PLACEHOLDER]) always fails. Sensitive keywords are the checks section's (checks.sensitivity), so both packages share one list. Hubs (language and section index pages) are indexed only with at least min_hub_pages indexable pages.",
+      "placeholder_marker": "[PLACEHOLDER]",
+      "require_live_language": true,
+      "require_audio": false,
+      "duplicate_jaccard": 0.6,
+      "shingle": 3,
+      "never_auto_types": [],
+      "description_max": 160,
+      "title_max": 70,
+      "min_hub_pages": 3,
+      "types": {
+        "discover": {
+          "min_words": 450,
+          "min_levels": 3,
+          "min_sentences_per_level": 8,
+          "min_word_list": 6,
+          "min_quiz": 3,
+          "need_image_credit": true
+        },
+        "ways": {
+          "min_words": 300,
+          "min_ways": 5,
+          "max_ways": 10,
+          "min_registers": 2,
+          "min_mistakes": 2,
+          "min_faq": 2
+        },
+        "word": {
+          "min_words": 280,
+          "min_senses": 2,
+          "min_examples": 5,
+          "min_quiz": 2
+        },
+        "scenario": {
+          "min_words": 280,
+          "min_dialogue": 8,
+          "min_phrases": 5,
+          "min_quiz": 3
+        },
+        "clip": {
+          "min_words": 250,
+          "min_lines": 5,
+          "min_notes": 3,
+          "need_video": true
+        },
+        "grammar": {
+          "min_words": 300,
+          "min_pairs": 3,
+          "min_examples": 5,
+          "min_quiz": 3
+        },
+        "culture": {
+          "min_words": 400,
+          "min_sections": 3,
+          "min_examples": 3,
+          "min_sources": 2
+        },
+        "game": {
+          "min_words": 20,
+          "answer_len": [
+            4,
+            8
+          ],
+          "need_hint": true
+        },
+        "quiz": {
+          "min_words": 120,
+          "personality": {
+            "min_questions": 5,
+            "min_results": 3
+          },
+          "cognates": {
+            "min_words": 15
+          },
+          "accent": {
+            "min_clips": 5
+          },
+          "names": {
+            "min_names": 10
+          }
+        },
+        "teacher": {
+          "min_words": 250,
+          "min_vocab": 8,
+          "min_exercises": 2,
+          "min_items": 5
+        },
+        "data": {
+          "min_words": 300,
+          "min_stats": 3,
+          "min_sources": 2
+        }
+      }
+    },
+    "og": {
+      "width": 1200,
+      "height": 630,
+      "format": "png"
+    },
+    "pins": {
+      "_doc": "Pinterest pins (2:3). Publisher caps and posting live in publish.platforms.pinterest; pins are check items (contracts/check-item.schema.json, format pin).",
+      "width": 1000,
+      "height": 1500,
+      "per_language_per_day": 10,
+      "out_dir": "out/pins"
+    },
+    "generation": {
+      "_doc": "Page drafts come from prompts in site/prompts/. Adapters: mock (placeholder skeletons, never pass the gate), file (JSON written by the agent session running the social-site skill), anthropic (@anthropic-ai/sdk; key from key_env). No target-language text is written by code.",
+      "adapter": "mock",
+      "key_env": "ANTHROPIC_API_KEY",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "max_tokens": 16000,
+      "sources": [
+        "questions",
+        "social",
+        "backlog"
+      ]
+    },
+    "search": {
+      "min_query_len": 2,
+      "max_query_len": 120,
+      "match_threshold": 0.34,
+      "questions_min_count": 1
+    }
+  },
+  "newsletter": {
+    "_doc": "Daily phrase email per language list (marketing/newsletter/). Built only from pages that passed the site gate. Provider adapter is dry-run by default; live needs --live and the env vars named here. Compliance checklist: newsletter/COMPLIANCE.md.",
+    "mode": "dry-run",
+    "provider": "buttondown",
+    "providers": {
+      "buttondown": {
+        "base_url": "https://api.buttondown.com/v1",
+        "key_env": "BUTTONDOWN_API_KEY",
+        "unsubscribe_tag": "{{ unsubscribe_url }}",
+        "browser_tag": "{{ email_url }}"
+      },
+      "beehiiv": {
+        "base_url": "https://api.beehiiv.com/v2",
+        "key_env": "BEEHIIV_API_KEY",
+        "publication_env": "BEEHIIV_PUBLICATION_ID",
+        "unsubscribe_tag": "{{unsubscribe_url}}",
+        "browser_tag": "{{web_url}}"
+      }
+    },
+    "max_per_day_per_list": 1,
+    "weekly_digest_option": true,
+    "double_opt_in": true,
+    "sender_name": "Okiri",
+    "reply_to_env": "OKIRI_NEWSLETTER_REPLY_TO",
+    "postal_address_env": "OKIRI_POSTAL_ADDRESS",
+    "subject_max": 70,
+    "preheader_max": 110,
+    "max_html_bytes": 100000,
+    "out_dir": "out/newsletter",
+    "state_dir": "state/newsletter"
+  },
+  "pipeline": {
+    "_doc": "The daily orchestrator (marketing/pipeline/daily.mjs): one entry point that runs a full day across every package. Dry-run only: no network (an offline guard counts and blocks every attempt), no posting, no spending. Live days run step by step through the package CLIs (docs/marketing-pipeline-runbook.md).",
+    "out_dir": "out/pipeline-dry-run",
+    "fixture_languages_dir": "pipeline/fixtures/languages",
+    "fixture_site_pages_dir": "site/test/fixtures/pages/{lang}",
+    "examples_dir_env": "OKIRI_EXAMPLES_DIR",
+    "render_workroot_env": "OKIRI_RENDER_WORKROOT",
+    "timeline_utc": {
+      "_doc": "Simulated clock for the day D (UTC; the owner time zone is still open, see ideas.schedule.timezone). Evening, picks and cutoff run on D-1.",
+      "evening": "17:00",
+      "picks": "20:00",
+      "cutoff": "23:00",
+      "studio": "23:30",
+      "schedule": "06:30",
+      "site": "09:00",
+      "fastlane": "12:00"
+    },
+    "simulated_picks": {
+      "_doc": "Dry-run stand-in for the owner on the board: post the top cards up to the slots, star a few, skip the rest. Fast lane: post the top cards.",
+      "star": 2,
+      "fast_lane_posts": 1
+    },
+    "studio": {
+      "_doc": "Dry-run Studio: reuse rendered examples (one per idea, same type first) instead of new renders; carousels are rendered for the first N produced videos (TikTok 2 carousels, Instagram 1 a day).",
+      "carousels_per_language": 2,
+      "carousel_sizes": {
+        "tiktok": [
+          1080,
+          1920
+        ],
+        "instagram": [
+          1080,
+          1350
+        ]
+      },
+      "refinish_preset": "ultrafast",
+      "refinish_crf": 20
+    },
+    "channels": {
+      "_doc": "Where each produced thing is offered to the publisher (it re-checks caps and rules).",
+      "video": [
+        "tiktok",
+        "instagram"
+      ],
+      "variant": [
+        "instagram_trial"
+      ],
+      "carousel": [
+        "tiktok",
+        "instagram"
+      ],
+      "pin": [
+        "pinterest"
+      ]
+    },
+    "posts_due_after_hours": 32,
+    "_posts_doc": "Scheduled jobs run and are synced at D 00:00 UTC + posts_due_after_hours (late enough for every account's local window); analytics run analytics_after_hours later, past analytics.winners.min_age_hours.",
+    "analytics_after_hours": 28
+  }
+}

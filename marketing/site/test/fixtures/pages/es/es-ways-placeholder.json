@@ -1,0 +1,7 @@
+{
+ "id": "es-ways-placeholder", "lang": "es", "type": "ways", "slug": "placeholder-ways", "status": "draft",
+ "title": "[PLACEHOLDER] Ways to say it in Spanish", "description": "[PLACEHOLDER] description",
+ "updated": "2026-12-08", "published_on": null, "review": [],
+ "body": {"intro_en": "[PLACEHOLDER] intro", "ways": [{"t": "[PLACEHOLDER] way", "en": "[PLACEHOLDER] English", "register": "casual", "audio": null, "example": {"t": "[PLACEHOLDER] example", "en": "[PLACEHOLDER] English"}}],
+  "mistakes": [], "faq": [{"q_en": "[PLACEHOLDER] question", "a_en": "[PLACEHOLDER] answer"}]}
+}

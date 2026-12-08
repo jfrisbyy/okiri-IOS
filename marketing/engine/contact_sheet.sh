@@ -24,6 +24,9 @@ for arg in "$@"; do
   ffmpeg -v error -y "${ins[@]}" -filter_complex "hstack=inputs=$i" "$tmp/row$(printf %02d $r).png"
   r=$((r+1))
 done
+# rows with fewer frames are padded to the widest row (tile needs equal sizes)
+w=0; for f in "$tmp"/row*.png; do rw="$(ffprobe -v error -show_entries stream=width -of csv=p=0 "$f")"; (( rw > w )) && w=$rw; done
+for f in "$tmp"/row*.png; do ffmpeg -v error -y -i "$f" -vf "pad=$w:ih:0:0:color=0x0D0D0F" "$f.pad.png" && mv "$f.pad.png" "$f"; done
 ffmpeg -v error -y -pattern_type glob -i "$tmp/row*.png" -vf "tile=2x$(( (r + 1) / 2 )):padding=10:color=0x0D0D0F" -frames:v 1 "$out"
 rm -rf "$tmp"
 echo "contact sheet: $out"

@@ -4075,3 +4075,91 @@ searches, song markers) and a `languages` row. Source pages (on-demand reverse s
 quota reserve/per-user cap described in "Source pages" are not built: today only the scheduled job makes subtitles. The
 core-words packs (server lexicon) do not yet order by look-alikes: the live lexicon is empty and has no glosses; when
 packs carry glosses the same similarity can rank them. The "Reset what it learned" hook clears the device memory only.
+
+## Appendix (wave 5, FE-19). Remote config, kill switches, the YouTube store mode and the player identity fix, as landed (8 December 2026)
+
+Owner ("YouTube compliance stance", 8 December evening): keep the full experience while unreleased; build a remote
+"store mode" switch (FE-19) that turns on the compliant configuration `docs/youtube-quota-application.md` describes; ship
+the player identity fix in both modes. Store mode is **off** for the beta and switchable without an app update. The
+quota application's stance was not edited. The ranker-config, experiment-arm and holdout parts of FE-19 (§3) are not in
+this package.
+
+**Server (migration 0032, for review; function `remote-config`).** `remote_config (key, value jsonb, description,
+updated_at)` seeded with `kiri_chat`, `speech`, `smart_search`, `news`, `reverse_videos`, `captions_overlay` (all true),
+`store_mode` (false), `player_identity` ("honest") and `features` ({}); service role only; no learner or install data, so
+account deletion is unchanged. `remote_config_snapshot()` (all rows plus a version, the newest `updated_at`) and
+`store_mode_allows_captions(video_id)` (always true while store mode is off; while on, only live in-app official items
+with rights tier original, licensed or public_domain). `remote-config` (verify_jwt off; GET or POST with the public key;
+`_shared/remote_config.ts`) answers `{v: 1, version, switches, storeMode, playerIdentity, features, maxAgeSeconds}`,
+read tolerantly onto `REMOTE_CONFIG` (config.ts): wrong types keep the default, unknown keys are ignored, store mode
+forces the honest identity; `public, max-age=60`; 503 when the rows cannot be read. Defence in depth: `captions`
+(native captions and reverse AI subtitles) and `transcript-proxy` refuse caption text of any YouTube video that is not
+Okiri's own while store mode is on (404 `store_mode`, nothing fetched, no credit spent). Flip with
+`update public.remote_config set value = 'true' where key = 'store_mode';`. pg-check:
+`backend/tools/pg-check/run_remote_config_check.sh`; backend tests `tests/remote_config_test.ts` (fr and xx).
+
+**Device (view-free; Tuning MARK "Remote config, kill switches and the YouTube store mode").**
+- `Models/RemoteConfig.swift`: `RemoteConfig` (typed defaults: every kill switch on, store mode
+  `Tuning.storeModeDefault` = false, the honest identity), `RemoteConfigDecoding` (strict JSON types: a number is never
+  a boolean; another contract version is not read), `effective(channel:)` (an App Store build is always in store mode,
+  `Tuning.storeModeForcedOnAppStore`, which is the pre-submission gate's "not switchable off for App Store users"; store
+  mode forces the honest identity and turns reverse videos off, because their subtitles are made from YouTube captions),
+  the cache entry (trusted offline for `remoteConfigCacheMaxAgeDays`), `RemoteConfigState` (the effective config for
+  code off the main actor).
+- `Services/RemoteConfigStore.swift`: fetch at launch (always) and on foreground (when older than `maxAgeSeconds`),
+  cache in UserDefaults, fail-safe (a failed or unreadable reply changes nothing; no cache means the defaults), the
+  build's channel kept across launches, observers on change. `Services/RemoteConfigLaunch.swift` (app only, StoreKit
+  `AppTransaction` environment → channel) wires it in `OkiriApp`.
+- `Services/StoreMode.swift`: `ContentRights` (official Okiri uploads are Okiri's own), `VideoPresentation`
+  (immersive vs unobstructed, where Okiri's subtitles go, YouTube captions in the player, the captions note, "Watch on
+  YouTube", touches reach the player, Say it), `StoreModeLayout` (player ≥ 200 pt on each side on every iPhone width;
+  a clip is full width, 211 pt tall on 375-pt phones), `WatchOnYouTube`, `YouTubePlayerIdentity`, `YouTubePlayerVars`,
+  `RemoteKillSwitches` (news, reverse, speech, Kiri chat, and in store mode third-party videos that need Okiri's target
+  subtitles), `StoreModeClipPlan`.
+- Kill switches wired: Kiri/AI chat (Converse screen, Talk and Text scenes in the feed), speech (Speak screen, speak
+  prompts, Talk scenes, Say it), smart search (the For you search icon), news (news cards; stories and discover stay),
+  reverse videos (compose share 0), captions overlay (Okiri subtitles over feed videos). `RemoteConfig.feature(_:)` reads
+  new-feature flags. `FeedModel.remoteConfig` is injectable (tests never touch the shared state).
+- `FeedModel.prepareClip` in store mode: a third-party YouTube video is ready with no Okiri caption fetch (a clip
+  without a window gets the fallback window); reverse and other-audio videos are dropped; Okiri's own videos fetch as
+  before.
+
+**Views.** `Views/StoreModeViews.swift`: `StoreModeVideoPage` (the feed page: the player rectangle first, nothing in
+front of it, no rounded clip, no tap targets on it; below it the creator row, title, "Okiri subtitles" for Okiri's own
+videos or "Captions by YouTube", like/save/more, "N min" for a clip's full episode, "Watch on YouTube"),
+`StoreModeWatchView` (YouTube's controls and captions, no transcript, no floating subtitle or fullscreen cinema),
+`RemoteFeatureOffView`. Small hunks: `FeedCardPage.body` routes an unobstructed card to the store page;
+`FeedPlayerDriver` and `FeedPosterFade` are internal so the store page reuses them; the subtitle overlay and Say it
+follow the presentation; `WatchPlayerView.body` routes to the store Watch; the search icon and the Learn sections
+check their switches.
+
+**Player identity fix (both modes, `YouTubeEmbedView.swift`).** The host page loads with
+`loadHTMLString(_, baseURL: https://<bundle id>)` (lower-cased `Bundle.main.bundleIdentifier`; fallback
+`Tuning.youTubeAppOriginFallback`, the shipped ID), so the Referer is the bundle ID; `origin` and `widget_referrer`
+carry the same value. `customUserAgent` is gone (the system's own user agent). The direct-embed fallback and the
+injected script that drove YouTube's internal `movie_player` are gone: if the IFrame API does not come up, the page is
+reloaded (up to `youTubeApiLoadAttempts`; the next load tries again) and the card keeps its poster. `modestbranding` is no
+longer sent. Player parameters are fixed per page; `YouTubePlayerPool.configure` rebuilds the pages when store mode,
+the identity or (in store mode) the caption language changes, and re-syncs the cards. Priming, the pool, `onError` and
+the generation tags are unchanged. A remote rollback exists for the full experience only:
+`update public.remote_config set value = '"legacy_origin"' where key = 'player_identity';` puts back the old
+`https://www.youtube.com` origin (still with the system user agent); store mode ignores it.
+
+**Needs a device check (cannot be verified on Linux).**
+1. Playback with the honest origin and no custom user agent: a Short, a clip and a music video, in both modes; watch
+   for errors 152/153 (the doc's procedure, `app-store-submission-kit.md` "Y3"). If every video fails, set
+   `player_identity` to `legacy_origin` remotely while investigating.
+2. Store mode: vertical swipes that start on the player still page the feed (the web view's own scrolling is off);
+   taps reach YouTube's controls, CC button and logo; VoiceOver reaches YouTube's controls; the 200 pt minimum on an
+   iPhone SE / mini.
+3. `cc_lang_pref` picks the target language's track when the video has one.
+4. TestFlight reports the sandbox environment through `AppTransaction` (so a TestFlight build follows the server).
+
+**Open.** Okiri's own videos get Okiri subtitles only if the captions pipeline serves them: official items are not in
+`videos`, so `captions` answers `not_in_pool` and the app falls back to `transcript-proxy` (signed-in learners), which the
+server allows for original/licensed/public-domain official items. A `clip_commentary` official item counts as Okiri's
+own on the device but is refused by the server in store mode (the device has no rights tier yet). `enrich` still uses
+Supadata for pool analysis (levels, lexical profiles) in store mode; stopping it would starve the pool and is an owner
+decision before submission, as is purging `video_captions` (destructive). Other Kiri entry points (if any outside
+Converse and the scenes) are not gated. A YouTube logo asset is not shipped: the card uses the text form "Watch on
+YouTube".

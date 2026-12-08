@@ -5,6 +5,7 @@
 //  Created by Rork on June 22, 2026.
 //
 
+import Foundation
 import SwiftUI
 import UIKit
 

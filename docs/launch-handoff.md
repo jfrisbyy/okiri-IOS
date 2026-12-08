@@ -409,3 +409,42 @@ Upload-Post / TikTok / Instagram / YouTube Analytics, the sending service for em
 support inbox. Supabase, ElevenLabs and Higgsfield usage are already reachable.
 
 **Wave:** builds alongside wave 9/10 (migration numbers 0057–0058).
+
+## 12. Email addresses, inboxes and access (owner, 8 Dec late night)
+
+**Main domain `okiri.app` (never used for cold email, to protect its reputation):**
+
+| Address | Purpose |
+|---|---|
+| `hello@` | general and press |
+| `support@` | app users |
+| `privacy@` | data requests (legal pages) |
+| `legal@` | contracts and DPAs |
+| `schools@` | teachers, professors, districts, pilots |
+| `billing@` | invoices, school purchase orders |
+| `creators@` | creators and licensing partners |
+| `noreply@` | app and system mail (sign-in, receipts, parent consent) |
+| `alerts@` | provider and monitoring alerts to the console |
+| `jordan@` | owner's personal address |
+
+**Outreach domain (separate, e.g. `getokiri.com`):**
+- addresses such as `jordan@` and `team@`;
+- warmed up and limited to 30–50 sends per inbox per day;
+- SPF/DKIM/DMARC set up;
+- replies forward into `schools@`.
+
+**Newsletters:** sent from `news@okiri.app` (consumer) and `teachers@okiri.app` (teacher list) through the
+newsletter service (Buttondown/Beehiiv), with its own DKIM.
+
+**Setup:**
+- Receiving: Cloudflare Email Routing (free) on both domains.
+- Sending as these addresses: a mailbox provider (Google Workspace or Fastmail), or Resend/Postmark for system
+  and outreach mail.
+- SPF, DKIM and DMARC on every sending domain.
+
+**Claude access to read and draft:** every inbound address is also copied by a Cloudflare Email Worker into a
+Supabase `inbox_messages` table (sender, subject, body, thread, labels; service-role only; 1-year retention;
+covered by deletion and privacy rules). The owner console and every session read the mail there, draft replies
+for approval, and send approved replies through the sending service. Alternative: Google Workspace plus a Gmail
+connector in Claude. Owner actions: create the domains/mailboxes and save the sending keys as Supabase secrets.
+**Build:** the inbox worker + table go in wave 6 (with reliability), the reply drafts in the console (section 11).

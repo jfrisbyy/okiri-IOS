@@ -1576,3 +1576,9 @@ as thoroughly as possible and launch-ready, not a separate long project:
   kids' content. Survey: `docs/content-sources/by-language/`.
 - **More media types are the goal:** attention spans are short, so variety (short and long video,
   news, excerpts, books, audio, comics, rhymes, games) is a feature in itself.
+- **The fox returns, for Okiri Kids only (owner, 8 December, night).** Okiri itself stays
+  mascot-free. The old 12-pose fox (git 88afbb0^, `KiriPoses.imageset/poses.png`) becomes the Kids
+  mascot: a canonical character sheet first, then Higgsfield animation for content and marketing
+  and a light rigged format for interactive in-app moments, with a storyline (the fox visits each
+  language's world and learns alongside the child). Scripted lines only: never an open-ended AI
+  chat with children. Name to decide.

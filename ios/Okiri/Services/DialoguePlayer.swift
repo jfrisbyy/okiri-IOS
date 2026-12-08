@@ -156,9 +156,23 @@ final class DialoguePlayer: NSObject {
         let token = state.beginFetch()
         let voice = NaturalVoiceID.forSpeaker(turn.speaker)
         let text = turn.french
+        // Task #41: a dialogue line is fixed content, so it is a shared line (voiced once, stored for everyone).
+        let context = VoiceRoutingState.current
+        let locale = context.ttsLocale ?? context.languageCode
+        let language = SharedLineKey.languageCode(locale)
+        let route = VoiceRouter.route(VoiceRouteRequest(surface: .dialogueLine, languageCode: language, textLength: text.count,
+                                                        device: DeviceVoices.quality(for: locale), access: context.access,
+                                                        switches: VoiceSwitches(RemoteConfigState.current)))
+        let step = route.steps.first { $0 != .device }
         Task {
-            let fetched = await Deadline.run(seconds: Tuning.ttsFetchTimeout) {
-                await ElevenLabsTTS.shared.fetch(text, voice: voice)
+            let fetched: NaturalVoiceFetch? = await Deadline.run(seconds: Tuning.ttsFetchTimeout) {
+                guard let step else { return NaturalVoiceFetch.unavailable(.noKey) }
+                switch await ElevenLabsTTS.shared.fetchRouted(text, voice: voice, tier: step, language: language,
+                                                              voiceShared: route.voicesSharedLine) {
+                case .audio(let data): return .audio(data)
+                case .refused: return .unavailable(.noKey)
+                case .unavailable(let failure): return .unavailable(failure)
+                }
             }
             // Clears buffering for this token whether or not we still play.
             guard state.finishFetch(token: token) else { return }

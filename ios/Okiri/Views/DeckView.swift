@@ -1168,7 +1168,7 @@ private struct WordDetailSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
-                SpeakButton(text: word.frenchWord, size: 44)
+                SpeakButton(text: word.frenchWord, size: 44, surface: .packWord)
             }
             if word.needsTranslation || word.englishTranslation.isEmpty {
                 Pill(text: "Translation pending", color: Theme.warning)
@@ -1202,7 +1202,7 @@ private struct WordDetailSheet: View {
                 .foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            SpeakButton(text: word.exampleSentence, size: 32)
+            SpeakButton(text: word.exampleSentence, size: 32, surface: .packWord)
         }
         .padding(Space.lg)
         .glassSurface(in: RoundedRectangle(cornerRadius: Layout.tileRadius, style: .continuous))

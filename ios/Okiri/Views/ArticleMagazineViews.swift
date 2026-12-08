@@ -423,6 +423,8 @@ struct ArticleLevelChip: View {
 struct ArticleListenControl: View {
     let text: String
     let tint: Color
+    /// Task #41: a shared article read aloud (a stored line when it fits the cloud cap; else the phone's voice).
+    var surface: VoiceSurface = .readAloud
     @State private var identity = UUID()
     @State private var speedIndex = Tuning.articleReadAloudDefaultSpeedIndex
 
@@ -476,14 +478,14 @@ struct ArticleListenControl: View {
         if isPlaying {
             NaturalVoice.shared.stop()
         } else {
-            NaturalVoice.shared.speak(text, rate: speed.rate, owner: identity)
+            NaturalVoice.shared.speak(text, rate: speed.rate, surface: surface, owner: identity)
         }
     }
 
     /// A new speed takes effect at once: the narration starts again at that speed.
     private func restartIfPlaying() {
         guard isPlaying else { return }
-        NaturalVoice.shared.speak(text, rate: speed.rate, owner: identity)
+        NaturalVoice.shared.speak(text, rate: speed.rate, surface: surface, owner: identity)
     }
 }
 

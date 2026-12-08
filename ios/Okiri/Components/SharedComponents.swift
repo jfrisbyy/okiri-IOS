@@ -291,6 +291,8 @@ struct Pill: View {
 struct SpeakButton: View {
     let text: String
     var size: CGFloat = 28
+    /// Where the line is spoken from (task #41: the voice router picks the voice by it). Authored content by default.
+    var surface: VoiceSurface = .learningCard
     /// The circular chrome grows with the type ratio so the glyph keeps its
     /// proportions at large text sizes.
     @ScaledMetric(relativeTo: .body) private var typeScale: CGFloat = 1
@@ -308,7 +310,7 @@ struct SpeakButton: View {
             if isPlaying {
                 NaturalVoice.shared.stop()
             } else {
-                NaturalVoice.shared.speak(text, owner: identity)
+                NaturalVoice.shared.speak(text, surface: surface, owner: identity)
             }
         } label: {
             Image(systemName: isPlaying ? "stop.fill" : "speaker.wave.2.fill")
@@ -559,7 +561,7 @@ struct TranslationCardView: View {
             }
             Spacer()
             HStack(spacing: 8) {
-                Button { Haptics.tap(); NaturalVoice.shared.speak(route.term, rate: 0.6) } label: {
+                Button { Haptics.tap(); NaturalVoice.shared.speak(route.term, rate: 0.6, surface: .wordTap) } label: {
                     Image(systemName: "tortoise.fill").scaledFont(14, relativeTo: .body).foregroundStyle(accent)
                         .frame(width: 44 * Theme.chromeScale(typeScale), height: 44 * Theme.chromeScale(typeScale))
                         .background(accent.opacity(0.10)).clipShape(.circle)
@@ -567,7 +569,7 @@ struct TranslationCardView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Listen slowly")
                 .accessibilityHint("Reads the word aloud at a slower pace")
-                Button { Haptics.tap(); NaturalVoice.shared.speak(route.term) } label: {
+                Button { Haptics.tap(); NaturalVoice.shared.speak(route.term, surface: .wordTap) } label: {
                     Image(systemName: "speaker.wave.2.fill").scaledFont(18, relativeTo: .body).foregroundStyle(accent)
                         .frame(width: 46 * Theme.chromeScale(typeScale), height: 46 * Theme.chromeScale(typeScale))
                         .background(accent.opacity(0.12)).clipShape(.circle)
@@ -584,13 +586,13 @@ struct TranslationCardView: View {
             HStack(spacing: 8) {
                 Text("Example").scaledFont(11, weight: .bold).foregroundStyle(Theme.textSecondary)
                     .accessibilityAddTraits(.isHeader)
-                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example) } label: {
+                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, surface: .learningCard) } label: {
                     Image(systemName: "speaker.wave.2").scaledFont(13).foregroundStyle(accent)
                         .minimumHitTarget()
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Listen to the example")
-                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, rate: 0.6) } label: {
+                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, rate: 0.6, surface: .learningCard) } label: {
                     Image(systemName: "tortoise.fill").scaledFont(12).foregroundStyle(accent.opacity(0.8))
                         .minimumHitTarget()
                 }

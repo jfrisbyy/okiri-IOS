@@ -243,7 +243,7 @@ struct TensesView: View {
                             Text(item.form).scaledFont(17, weight: .semibold).foregroundStyle(Theme.text)
                                 .fixedSize(horizontal: false, vertical: true)
                             Spacer()
-                            Button { NaturalVoice.shared.speak(verbPhrase(pronoun: item.pronoun, form: item.form)) } label: {
+                            Button { NaturalVoice.shared.speak(verbPhrase(pronoun: item.pronoun, form: item.form), surface: .learningCard) } label: {
                                 Image(systemName: "speaker.wave.2.fill").scaledFont(12).foregroundStyle(indigoText)
                                     .frame(width: TensesLayout.rowButtonSize * Theme.chromeScale(typeScale),
                                            height: TensesLayout.rowButtonSize * Theme.chromeScale(typeScale))

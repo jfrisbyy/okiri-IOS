@@ -144,6 +144,8 @@ struct LessonCloseButton: View {
 struct LessonHearItButton: View {
     let text: String
     var title: String = "Hear it"
+    /// Where the line is spoken from (task #41): a lesson line, voiced once and shared.
+    var surface: VoiceSurface = .lessonLine
     /// Identifies this button's own utterance among all the speak buttons on screen.
     @State private var identity = UUID()
 
@@ -154,7 +156,7 @@ struct LessonHearItButton: View {
             if isPlaying {
                 NaturalVoice.shared.stop()
             } else {
-                NaturalVoice.shared.speak(text, owner: identity)
+                NaturalVoice.shared.speak(text, surface: surface, owner: identity)
             }
         } label: {
             HStack(spacing: 6) {

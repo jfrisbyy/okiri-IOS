@@ -639,7 +639,7 @@ private struct ListeningCaptureSheet: View {
                 Spacer(minLength: 0)
             }
             HStack(spacing: 10) {
-                Button { Haptics.tap(); NaturalVoice.shared.speak(spec.french, voice: NaturalVoiceID.forSpeaker(spec.speaker)) } label: {
+                Button { Haptics.tap(); NaturalVoice.shared.speak(spec.french, voice: NaturalVoiceID.forSpeaker(spec.speaker), surface: .dialogueLine) } label: {
                     Label("Replay", systemImage: "speaker.wave.2.fill").font(.footnote.weight(.semibold))
                         .foregroundStyle(.white).padding(.horizontal, 12).frame(minHeight: 44)
                         .glassSurface(in: Capsule(), tint: accent, interactive: true)

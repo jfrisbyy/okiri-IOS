@@ -111,7 +111,7 @@ struct FeedTalkSceneCard: View {
     private func speakLatestTutorLine() {
         guard let state, !state.status.isOver, state.turns.count > 1, !recorder.isRecording,
               let last = state.turns.last, last.role == .tutor else { return }
-        NaturalVoice.shared.speak(last.french)
+        NaturalVoice.shared.speak(last.french, surface: .sceneLine)
     }
 
     private func toggleMic() {
@@ -333,7 +333,7 @@ private struct FeedSceneThread: View {
             .contextMenu { AIReportMenuItem { reportReply = turn } }   // AS-2: "Report this reply"
             if speakable {
                 GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Hear it again") {
-                    NaturalVoice.shared.speak(turn.french)
+                    NaturalVoice.shared.speak(turn.french, surface: .sceneLine)
                 }
             }
             Spacer(minLength: Layout.bubbleInset)

@@ -413,7 +413,7 @@ private struct ConverseCallView: View {
                 HStack(spacing: 14) {
                     Button {
                         Haptics.tap()
-                        NaturalVoice.shared.speak(turn.french, voice: isTutor ? .female : .male)
+                        NaturalVoice.shared.speak(turn.french, voice: isTutor ? .female : .male, surface: isTutor ? .kiriReply : .personal)
                     } label: {
                         Image(systemName: "speaker.wave.2.fill").scaledFont(12)
                             .foregroundStyle(actionColor)
@@ -725,7 +725,7 @@ private struct ConverseCallView: View {
     private func startCall() {
         let greeting = ChatTurn(role: .tutor, french: scenario.greetingFrench, english: scenario.greetingEnglish, correction: nil)
         transcript = [greeting]
-        if !tutorMuted { NaturalVoice.shared.speak(scenario.greetingFrench) }
+        if !tutorMuted { NaturalVoice.shared.speak(scenario.greetingFrench, surface: .lessonLine) }
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             Task { @MainActor in elapsed += 1 }
         }
@@ -869,7 +869,7 @@ private struct ConverseCallView: View {
                                     conceptId: reply.conceptId)
                 withAnimation(Theme.motion(.spring(response: 0.35, dampingFraction: 0.85), reduceMotion: reduceMotion)) { transcript.append(turn) }
                 // Muted, the reply is only shown; its speaker still plays it on a tap.
-                if !tutorMuted { NaturalVoice.shared.speak(turn.french) }
+                if !tutorMuted { NaturalVoice.shared.speak(turn.french, surface: .kiriReply) }
             case .failure(let failure):
                 // A withheld reply (guardrails): the message leaves the transcript, so it is never sent again.
                 if failure.isSafetyDecline { transcript = TalkSafety.afterDecline(transcript) }

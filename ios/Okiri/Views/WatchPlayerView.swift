@@ -1164,11 +1164,11 @@ struct WordCaptureSheet: View {
                     Spacer()
                     HStack(spacing: 8) {
                         GlassCircleButton(systemImage: "tortoise.fill", accessibilityLabel: "Listen slowly") {
-                            Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate)
+                            Haptics.tap(); NaturalVoice.shared.speak(word, rate: Tuning.slowVoiceRate, surface: .wordTap)
                         }
                         GlassCircleButton(systemImage: "speaker.wave.2.fill", accessibilityLabel: "Listen", size: 48,
                                           tint: accent) {
-                            Haptics.tap(); NaturalVoice.shared.speak(word)
+                            Haptics.tap(); NaturalVoice.shared.speak(word, surface: .wordTap)
                         }
                     }
                 }
@@ -1221,13 +1221,13 @@ struct WordCaptureSheet: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 Text("Example").font(.caption2.weight(.bold)).foregroundStyle(Theme.textSecondary)
-                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example) } label: {
+                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, surface: .learningCard) } label: {
                     Image(systemName: "speaker.wave.2").font(.footnote).foregroundStyle(accent)
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Listen to the example")
-                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, rate: Tuning.slowVoiceRate) } label: {
+                Button { Haptics.tap(); NaturalVoice.shared.speak(g.example, rate: Tuning.slowVoiceRate, surface: .learningCard) } label: {
                     Image(systemName: "tortoise.fill").font(.caption).foregroundStyle(accent.opacity(0.8))
                         .frame(minWidth: 44, minHeight: 44)
                 }

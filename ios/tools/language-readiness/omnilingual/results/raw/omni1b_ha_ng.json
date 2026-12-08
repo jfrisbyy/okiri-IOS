@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "ha_ng",
+ "source": "google/fleurs ha_ng test",
+ "n": 40,
+ "audio_seconds": 845.3999999999999,
+ "seconds": 315.56459736824036,
+ "rtf": 0.3732725305988176,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "An gano Dokta Malar Balasubramanian, 29, a cikin Blue Ash, Ohio, wani yanki kusa da kilomita 15 arewacin Cincinnati kwance a ƙasa kusa da hanya a cikin T-shirt da tufafi a cikin halain tsananin daukan magani.",
+   "hyp": "dkar mala balasum ramania 2 a ciin blu sh oa kilmita 5tan gano daktar mala balasum ramania km5i a ƙsaaukan magani",
+   "audio_sec": 78.9,
+   "sec": 42.56623983383179
+  },
+  {
+   "sid": "1889",
+   "ref": "Lamarin ne ya kawo mana jirgin kasa, mota da hanyoyin sufuri da dama.",
+   "hyp": "lamarin ne ya kawo mana jirgin ƙasa mota da hanyoyin sufuri da dama",
+   "audio_sec": 11.16,
+   "sec": 5.01030421257019
+  },
+  {
+   "sid": "1836",
+   "ref": "Mutane sun san abubuwan da keɓaɓɓun sinadarai kamar su zinariya, azir, da jan ƙarfe daga tsufa, yadda waɗannan za su iya gano su duka a yanayin halitta kuma sun fi sauƙi ga nawa tare da kayan aikin farko.",
+   "hyp": "mutane sun san abubuwan da keɓaɓbun sinadarai kamar su zinariya azir da jan karfe daga tsufa yadda waɗannan zasu iya gano su duka a yanayin halita kuma sun fi sauƙi ga nawa tare da kayan aikin farko",
+   "audio_sec": 32.04,
+   "sec": 14.955751419067383
+  },
+  {
+   "sid": "1913",
+   "ref": "Rurin damisa bai yi kama da cikeke ƙarfin murya zaki ba, amma ya fi kama da gurnani na jimlar kalmomin da aka faɗa da ƙarfi.",
+   "hyp": "rurin damisa bai yi kama da cikakkin karfin muryar zaki ba amma ya fi kama da gurnani na jimnar kalmomin da aka fada da ƙarfi",
+   "audio_sec": 14.52,
+   "sec": 5.951244354248047
+  },
+  {
+   "sid": "1791",
+   "ref": "Kada ku lalata wurin ginin ta hanyar sa alamar ko kuma nuna alamar rubutu a cikin ginin.",
+   "hyp": "kada ku lalata wurin ginin ta hanyar sa alamar ko kuma nuna alamar rubutu a cikin gini",
+   "audio_sec": 13.38,
+   "sec": 6.385756015777588
+  },
+  {
+   "sid": "1909",
+   "ref": "Tawagogin da bana ainihi ba ana ganinsu daidai da yadda tawagogi na gaske suke, amma dai akwai wasu ‘yan banbance-banbancen da ba za a rasa ba.",
+   "hyp": "tawagogin da ba na ainihi ba ana ganin su daidai da yadda tawagogin na gaske suke amma dai akwai wasu yan bambance-bambance da ba za a rasa ba",
+   "audio_sec": 21.72,
+   "sec": 8.465715646743774
+  },
+  {
+   "sid": "1672",
+   "ref": "Yi hankali da ƙin barin masana'anta suyi zafi sosai (wanda zai iya haifar da raguwa, ko kuma a mawuyacin yanayi, zafi).",
+   "hyp": "yin hankali da ƙin barin matsana'anta sun yi zafi sosai wanda zai iya haifar da ragowa ko kuma a mawuyacin yanayin zafi",
+   "audio_sec": 19.14,
+   "sec": 5.191238641738892
+  },
+  {
+   "sid": "1940",
+   "ref": "In an yi la’akari da dukkan abubuwa, bai kamata mu yi mamaki ba idan magabatanmu suka magance “matsalar kayan gina jiki” ta irin hanyar da goggon biri a yankin savanna suke yi a yau.",
+   "hyp": "in an yi la'akari da dukan abubuwa bai kamata mu yi mamaki ba idan magabatanmu suka magance matsalar kayan gina jikin ta irin hanyar da gogon biri a yankin sabana suke yi a yau",
+   "audio_sec": 16.44,
+   "sec": 3.7094109058380127
+  },
+  {
+   "sid": "1848",
+   "ref": "Jiya da safe a ƙasar Turkiyya, wani bom na cikin mota da aka tayar a hedikwatar ‘yansanda da ke Gaziantep, ya yi sanadiyyar mutuwar jami’an ‘yan sanda biyu tare da raunata wasu mutane sama da ashirin.",
+   "hyp": "jiya da safe a ƙasar turkiya wani bam na cikin mota da aka tayar a hadikwatar yan sanda da ke gazamteb ya yi sanadiyar mutuwar jami'in yan sanda biyu tare da raunata wasu mutane sama da ashiin",
+   "audio_sec": 31.44,
+   "sec": 9.6104896068573
+  },
+  {
+   "sid": "1980",
+   "ref": "Abin takaici, bincikawar zirga-zirga ababen hawa abu ne mai wahala saboda ba’a iya yin hasashen hakikanci halin direba dari bisa dari.",
+   "hyp": "abin ta kaici bincikar zirga-zirgan ababin hawa abu ne mai wahala saboda ba iya yin hasashen hakikancin halin direba ",
+   "audio_sec": 16.14,
+   "sec": 4.014453649520874
+  },
+  {
+   "sid": "1815",
+   "ref": "Bam mai tarwatsewa yana aiki ne akan ƙa’idar cewa yana zukar kuzari domin ya dunkule yayan kwayar zarra na protons da neutrons a tsakiyar kwayar zarrar.",
+   "hyp": "ban mai tarratsewa yana aiki ne akan ka'idar cewa yana zukar kuzari domin ya dunkule yayin kwaya zarra na protons da neutrans a tsakiyar kwayar zarra",
+   "audio_sec": 17.16,
+   "sec": 5.303721904754639
+  },
+  {
+   "sid": "1939",
+   "ref": "Hakanan bayan juyin halin an bude ayyuka ga duk maza masu neman aiki inda hakan ya bada dama ga masu buri da kokari su sami cigaba.",
+   "hyp": "haka nan bayan juyin hanun an bude ayyukan ga duk maza masu neman aiki inda hakan ya ba da dama ga masu guri da ƙoƙari su sami cigaba",
+   "audio_sec": 13.14,
+   "sec": 3.2902262210845947
+  },
+  {
+   "sid": "1681",
+   "ref": "Ba shi kaɗai bane dai, yin gwaji, kuma gwaji wata hanya ce ta jarrabawa da ake amfani da ita domin kawar da ɗaya ko fiye daga cikin harsashe da za a samu. yin tambayoyi, da fadin ra’ayi su ma suna yin jagora ga binciken kimiyya.",
+   "hyp": "ba shi kadai ba ne dai yin gwaji kuma gwaji wata hanyace ta jarrabawa da ake amfani da ita domin kawar da daya ko fiye daga cikin harsashe da za a samu yin tambayoyi da fadin ra'ayi su ma suna yin jagora ga binciken kimiyya",
+   "audio_sec": 33.9,
+   "sec": 9.6694974899292
+  },
+  {
+   "sid": "1743",
+   "ref": "Yawancin fassarar tabbatuwar fasahar zamani sun kunshi ra’ayi mafiya yaduwa guda biyu: cewa na fasaha ita kanta na bin tafarki wacce ta sha bamban da tasirin al’ada ko siyasa da kuma cewa fasaha nada “tasiri” ga al’umma masu asali, fiye da na tsarin yanayin zamantakewa.",
+   "hyp": "yawancin fasahar tabbatuwar fasahar zamani sun kunshi ra'ayi mafi yaduwa guda biyu cewa na fasaha ita kanta na bin ta farkin wacce ta sha bamban da tasirin al'ada ko siyasa da kuma cewa fasaha na da tasiri ga al'umma masu asali fiye da na tsarin yanayi zamantakewa",
+   "audio_sec": 39.72,
+   "sec": 13.18483853340149
+  },
+  {
+   "sid": "1733",
+   "ref": "Na farko daga cikin shawarwarin da ta ba su guda 78 shi ne cewa ya kamata a dauki wani sabon shiri na diflomasiyya kafin karshen wannan shekarar don kiyaye iyakokin Iraki kan tsoma bakin da ake yi da kuma sake kulla alakar diflomasiyya da makwabtanta.",
+   "hyp": "na farko daga cikin shawarwarin da ta ba su guda 78 shine cewa ya kamata a ɗauki wani sabon shiri na diflomasiya kafin ƙarshen wannan shekara don kiyaye iyakokin iraki kan tsoma bakin da ake yi da kuma sake kula alakar diflomasiya da makwabtanta",
+   "audio_sec": 24.84,
+   "sec": 8.247835636138916
+  },
+  {
+   "sid": "1956",
+   "ref": "Amfani da jirgin ruwa domin kwasan kayayyaki shine mafi inganci wajen kwasan mutane da yawa da kayayyaki ta teku.",
+   "hyp": "amfani da jirgin ruwa domin kwasan kayayyaki shine mafi inganci wajen kwasan mutane da yawa da kayayyaki ta teku",
+   "audio_sec": 16.74,
+   "sec": 5.719345331192017
+  },
+  {
+   "sid": "1739",
+   "ref": "Kasancewa a saman ɗayan duwatsun arewacin Makka, kogon ya zama ya keɓe daga sauran duniya.",
+   "hyp": "kasancewa a saman ɗayan duwatsun arewacin makka gogon ya zama ya kebe daga sauran duniya",
+   "audio_sec": 17.52,
+   "sec": 6.2484540939331055
+  },
+  {
+   "sid": "1817",
+   "ref": "Yankin Schengen, duk da haka, yana aiki kamar ƙasa ɗaya ta wannan.",
+   "hyp": "yankin shengen duk da haka yana aiki kamar ƙasa ɗaya ta wannan",
+   "audio_sec": 14.88,
+   "sec": 4.470380544662476
+  },
+  {
+   "sid": "1844",
+   "ref": "Farfajiyan wata yana da duwatsu da kura. Ana kiran shimfidar wajen wata crust.",
+   "hyp": "farfajiyan wata yana da duwatsu da kura ana kiran shimfidar wajen water crossed",
+   "audio_sec": 19.44,
+   "sec": 5.393996953964233
+  },
+  {
+   "sid": "1696",
+   "ref": "Magungunan biyu suna aiki tare da juna don samar da lu'ulu'u wanda zai iya toshe aikin koda, masu bincike a jami'ar sun ce.",
+   "hyp": "magungunan biyu suna aiki tare da juna don samar da lu'ulu'u wadanda zai iya toshe aikin koda masu bincike a jami'ar sun ce",
+   "audio_sec": 20.88,
+   "sec": 6.50522780418396
+  },
+  {
+   "sid": "1804",
+   "ref": "Cibiyar Tabbatar da Adalci da Demokradiyya ta ƙasar Haiti ta nakalto waɗansu ayyukan nazari masu zaman kansu waɗanda ke tsammanin bataliyar kiyaye zaman lafiya ta Majalisar Ɗinkin Duniya da ke Nepal ce ta kawo cutar Haiti bisa rashin sani.",
+   "hyp": "cibiyar tabbatar da adalci da demokradiya ta kasar heti ta nakantu wadansu ayyukan nazari masu zaman kansu wadanda ke tsammanin bataliyar kiyaye zaman lafiya ta majalisar dinkin duniya da kinapance ta kawo cutar heiti bisa rashin sani",
+   "audio_sec": 21.12,
+   "sec": 6.148104429244995
+  },
+  {
+   "sid": "1770",
+   "ref": "Wannan ya dace da hankali, saboda bai yi kaman duniya tana motsi ba, ko tana yi?",
+   "hyp": "wannan ya dace da hankali saboda bai yi kamar duniya tana motsi ba ko tana yi",
+   "audio_sec": 8.76,
+   "sec": 2.609015703201294
+  },
+  {
+   "sid": "1810",
+   "ref": "Gwamnan California Arnold Schwarzenegger ya sanya hannu a cikin wata doka da ta hana sayarwa ko hayar wasannin bidiyo mai tashin hankali ga ƙananan yara.",
+   "hyp": "gwamnan california annod schuazenenga ya sanya hannu a cikin wata doka da ta hana sayarwa ko hayar wasannin bidiyo mai tashen hankali ga kananan yara",
+   "audio_sec": 23.58,
+   "sec": 7.491476535797119
+  },
+  {
+   "sid": "1896",
+   "ref": "Gidan motsa jiki na Amurka da USOC suna da manufa ɗaya - sa wasan motsa jiki, da sauransu, ya zama mai aminci yadda zai yiwu 'yan wasa su bi mafarkinsu cikin aminci, tabbatacce kuma mai ba da ƙarfi.",
+   "hyp": "kidan mota jiki na amurika da usoc suna da manufa daya su wasan mota jiki da sauransu ya zama mai aminci yadda zai yi wu yan wasa su bi mafarkinsu cikin aminci tabbataccen kuma mai ba da karfi",
+   "audio_sec": 25.08,
+   "sec": 7.338705062866211
+  },
+  {
+   "sid": "1879",
+   "ref": "Mutum zai iya yin mamakin abin da keyboard zai zama idan wani sabon abu ya ɓullo.",
+   "hyp": "mutum zai iya yin mamakin abin da keyboard zai zama idan wani sabon abu ya bullo",
+   "audio_sec": 12.54,
+   "sec": 3.1533854007720947
+  },
+  {
+   "sid": "1977",
+   "ref": "Garken zaki sun kunshi maza manya daya zuwa uku masu dangantaka, tare da mata da dama har zuwa talatin tare da ‘ya’ya.",
+   "hyp": "garken zaki sun ƙunshi maza manya 1zuwa 3k masu dangantaka tare da mata da dama har zua3y",
+   "audio_sec": 26.4,
+   "sec": 8.13267731666565
+  },
+  {
+   "sid": "1744",
+   "ref": "Karantar lambar Rossby, karancin mai aiki da tauraruwar dangane da sauyawar mayan karfe.",
+   "hyp": "karantar lambar rospy karancin mai aiki da tauraruwar don gane da sauryawar mayan karfi",
+   "audio_sec": 10.74,
+   "sec": 3.364508628845215
+  },
+  {
+   "sid": "1803",
+   "ref": "Laimar da ke hannayenka za ta haɗe da fatar waje, inda zai zama abin nishaɗi kuma zai haifar da wani rin kwanso.",
+   "hyp": "lemar da ke hannayenka za ta hade da fatar waje inda zai zama abin nishadi kuma zai haifar da wani irin kwanso",
+   "audio_sec": 12.66,
+   "sec": 3.642446994781494
+  },
+  {
+   "sid": "1706",
+   "ref": "Churchesarin majami'u na gargajiya sau da yawa suna yin Vigil na Easter a daren Asabar a lokacin karshen mako na Ista, tare da ikilisiyoyin galibi suna shiga cikin murna a tsakar dare don bikin tashin Almasihu.",
+   "hyp": "cocisarin majami'u na gargajiya sauda yawa suna yin vijil na ista a darin asabar a lokacin karshen mako na esta tare da ikilisiyoyin galibi suna shiga cikin murna a tsakaddare don bikin tashin almasihu",
+   "audio_sec": 29.46,
+   "sec": 7.010664701461792
+  },
+  {
+   "sid": "1944",
+   "ref": "Wani lokaci akwai gabobin bakin ruwa da ke cunkushe da iyalai da kuma jerin kantuna. Yin ninkaya a wajen ba shi da hadari.",
+   "hyp": "wani lokaci akwai kabbobin bakinwa da ke cinkushe da iyare da kuma jirin kantuna innin kaya a wajen bashi da hadari",
+   "audio_sec": 14.16,
+   "sec": 3.6927568912506104
+  },
+  {
+   "sid": "2006",
+   "ref": "Ana alaƙanta sinadarai kamar calcium da kanwa a zaman ƙarafa. Tabbas, akwai kuma ƙarafa kamar azurfa da zinare.",
+   "hyp": "ana alakanta suna darai kamar kaltham da kanwa a zaman karrafa tabbas akwai kuma karrafa kamar azarfa da zinarin",
+   "audio_sec": 12.0,
+   "sec": 4.201924800872803
+  },
+  {
+   "sid": "1983",
+   "ref": "Kalmar civilization ta zo ne daga kalmar latin civilis, ma’ana farar hula, mai dangantaka da civis na Latin, ma’ana yan kasa, da cavitas, ma’ana birni ko birnin-jiha, kuma yana ba da adadin yawan jama’a.",
+   "hyp": "kalmar civilization ta zo ne daga kalmar latin civiris ma'ana farahula mai dangantaka da civis na latin ma'ana yan kasa da cavitas ma'ana birni ko birnin jiha kuma yana ba da adadin yawan jama'a",
+   "audio_sec": 18.42,
+   "sec": 8.64119839668274
+  },
+  {
+   "sid": "1847",
+   "ref": "Mataimakin Firayi Ministan Singapore Wong Kan Sang ne ya tarbe shi, sannan su ka tattauna al’amuran kasuwanci da ta’addanci tare da Firayi Ministan Singapore Lee Hsien Loong.",
+   "hyp": "mataimakin fry minister singapore wunkansang ne ya karbe shi sannan suka tattauna al'amuran kasuwanci da ta'addanci tare da fry minister singapore lingsen long",
+   "audio_sec": 26.94,
+   "sec": 10.280468225479126
+  },
+  {
+   "sid": "1937",
+   "ref": "Koda yake wannan shiri ya tashi daga aiki dare ɗaya, yayin da sama da sojoji 800,000 na tarayyar Soviet su ka shiga Belarus da Ukraine inda su ka shata fagen daga bayan mamayar kasar Poland wanda ya karya yarjejeniyar sulhu da aka yi a Riga, sulhu zaman lafiya na kasashen Soviet da Poland da ma wasu yarjeniyoyin na kasashen duniya tsakanin kasarshe biyu ko fiye da haka.",
+   "hyp": "koda yake wannan shiri ya tashi daga aiki dare daya yayinda sama da sojoji 29 na tarayya soviet suka shiga belarus da ukrain inda suka shata fagin daga bayan mamayar kasar poland wanda ya karya yarjejeniyar sulhu da aka yi a riga sulhu zaman lafiya na kasashen soviet da poland da ma wasu yarje niyoyin na kasashen duniya a tsakanin kasashe biyu ko fiye da haka",
+   "audio_sec": 35.52,
+   "sec": 19.620599508285522
+  },
+  {
+   "sid": "1700",
+   "ref": "Yana da sirinta a ƙarƙashin maria kuma ya fi kauri a ƙarƙashin tsaunuka.",
+   "hyp": "yana da sirinta a ƙarƙashin mariya kuma ya fi ƙauri a ƙarƙashin tsaunuka",
+   "audio_sec": 9.96,
+   "sec": 6.02665638923645
+  },
+  {
+   "sid": "1865",
+   "ref": "Yawon jirgin ruwa a Saint Petersburg ya haɗa da lokaci a cikin gari. An cire fasinjojin jirgin ruwa daga buƙatun visa (duba sharuɗɗan).",
+   "hyp": "yawon jirgin ruwa a san petersburg ya hada da lokaci a cikin gari an cire fasinjoji jirgin ruwa daga bukatun visa duba sharudan",
+   "audio_sec": 25.98,
+   "sec": 12.622735023498535
+  },
+  {
+   "sid": "1941",
+   "ref": "Waɗannan ma'aurata na iya zaɓar yin shirin tallafi ga jaririn.",
+   "hyp": "waɗannan ma'aurata na iya zabin yin shiri tallafi ga jaririn",
+   "audio_sec": 12.12,
+   "sec": 6.346784830093384
+  },
+  {
+   "sid": "1959",
+   "ref": "Har yanzu, nemi shawara daga hukumomi, yin biyayya ga dukkan alamu, da kuma kula sosai game da gargadin lafiya.",
+   "hyp": "har yanzu nemi shawara daga hukumomi yin biyaya ga dukan alamu da kuma kulla sosai game da gargadin lafiya",
+   "audio_sec": 13.56,
+   "sec": 6.201522350311279
+  },
+  {
+   "sid": "1996",
+   "ref": "Mitchell Gourley na Ostiraliya ya gama na goma sha ɗaya a cikin tsayuwar Super-G na maza. Ɗan gasar Czech Oldrich Jelinek ya gama na goma sha shida a cikin Super-G na zaunen maza.",
+   "hyp": "michel goyli na australia ya gama na 1oma11 a cikin tsayiwar tsufaji na maza dan gasar shekh aldrich jennek ya gama na 1oma sa6 a cikin tsufaji na zaunan maza",
+   "audio_sec": 17.64,
+   "sec": 8.030294418334961
+  },
+  {
+   "sid": "1882",
+   "ref": "Masana kimiyya suna fatan fahimtar yadda taurari suke samuwa, musamman yadda Duniya ta samu, tunda taurari masu wutsiya suka yi karo da duniya lokaci mai tsawo da ya gabata.",
+   "hyp": "masana kimiyya suna fatan fahimtar yadda taurari suke samuwa musamman yadda duniya ta samun tun da taurari masu wutsiya suka yi karo da duniya lokaci mai tsawo da ya gabata",
+   "audio_sec": 15.66,
+   "sec": 7.1145429611206055
+  }
+ ]
+}

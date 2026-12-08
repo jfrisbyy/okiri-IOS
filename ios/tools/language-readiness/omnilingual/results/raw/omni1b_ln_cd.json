@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "ln_cd",
+ "source": "google/fleurs ln_cd test",
+ "n": 40,
+ "audio_seconds": 753.3000000000001,
+ "seconds": 569.0682909488678,
+ "rtf": 0.7554338124902001,
+ "rows": [
+  {
+   "sid": "1931",
+   "ref": "Basalelaka mosala wana mbala mingi na masuwa, ata pe na masuwa ya bisengo, oyo eza na biloko pe mingongo na mosika",
+   "hyp": "basalelaka mosala wana mbala mingi na masuwa ata pe na masuwa ya bisengo oyo eza na biloko mpe mingongo mosika",
+   "audio_sec": 30.12,
+   "sec": 23.778650999069214
+  },
+  {
+   "sid": "1889",
+   "ref": "Ememela biso engbunduka, motuka, mpe biloko mingi mosusu ya transport.",
+   "hyp": "ememela biso ebuduka mutuka mpe biloko mingi mosusu ya transport",
+   "audio_sec": 9.18,
+   "sec": 7.8439249992370605
+  },
+  {
+   "sid": "1836",
+   "ref": "Bato bayebi biloko ya ntina ya chimie na ndakisa wolo, arza, pe palata banda kala, mpe bato bakoki komona biloko oyo na bisika bafandaka, ezalaka mpe pete na kotimola yango ata na bisaleli ya bongobongo.",
+   "hyp": "bato bayebi biloko ya ntina ya chimi na ndakisa wolo arza pe palata banda kala mpe bato bokoki komona biloko oyo na bisika bafandaka ezalaka pe pete na kotimola yango ata na bisaleli ya bongobongo",
+   "audio_sec": 27.06,
+   "sec": 18.724116563796997
+  },
+  {
+   "sid": "1787",
+   "ref": "Bablog eza bisaleli epusaka na kosala elongo, pe elendisaka bana-kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi.",
+   "hyp": "babloge eza bisaleli epusaka na kosala elongo pe elendisaka bana kelasi na kosalisa na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi",
+   "audio_sec": 20.04,
+   "sec": 15.613915920257568
+  },
+  {
+   "sid": "1672",
+   "ref": "Kotika te elamba ekoma moto makasi (ekoki kokomisa elamba moto, to na bandakisa ya mabe, ekoki kozikisa yango).",
+   "hyp": "kotika te elamba ekoma moto makasi aparentese ekoki kokomisa elamba moto to na bandakisa ya mabe ekoki kozikisa yango",
+   "audio_sec": 18.24,
+   "sec": 17.973331928253174
+  },
+  {
+   "sid": "1940",
+   "ref": "Soki totaleli makambo nyonso, tokoki kokamwa te soki bakoko na biso babongisaki \"makambo na bango ya vitamine\" ndenge makaku esalaka yango sikoyo na esobe.",
+   "hyp": "soki totateli makambo nyonso tokoki kokamwa te soki bakoko ba biso babongisaki makambo na bango ya vitamine ndenge makako esalaka yango sikoyo na esobi",
+   "audio_sec": 29.94,
+   "sec": 22.232988119125366
+  },
+  {
+   "sid": "1848",
+   "ref": "Motuka moko oyo ezalaki na bombi epanzanaki na biro ya bapolisi na Gaziantep, na Turquie, lobi na ntongo, ebomaki bapolisi mibale pe ezokisaki bato mosusu koleka tuku mibale.",
+   "hyp": "motuka moko oyo ezalaki na bombi epanzanaki na biro ya bapolisi na ganzientepe na turkie lobi na ntongo ebomaki bapolisi mibale pe ezokisaki bato mosusu koleka tuku mibale",
+   "audio_sec": 25.62,
+   "sec": 17.718125581741333
+  },
+  {
+   "sid": "1980",
+   "ref": "Eza mawa, mpo koyekola ndenge nzela ezali eza mpasi mpo okoki koyeba te malamumalamu na liboso makambo oyo mokumbi akosala.",
+   "hyp": "eza mama mpo koyekola ndenge nzela ezali eza mpasi mpo okoki koyeba te malamumalamu na liboso makambo oyo mokimbiya kosala",
+   "audio_sec": 21.0,
+   "sec": 14.127135276794434
+  },
+  {
+   "sid": "1815",
+   "ref": "Bombe ya fission esalaki na likanisi ete esengaka kozala na nguya to energie mpona kosangisa noyau moko na baproton mpe na baneutron ebele.",
+   "hyp": "bombe ya fuzio ezalaki na likanisi ete esengaki kozala na nguya to energie mpona kosangisa noyo moko na baproton pe na banetron ebele",
+   "audio_sec": 22.08,
+   "sec": 16.30927586555481
+  },
+  {
+   "sid": "1681",
+   "ref": "Kasi eza yango moko te, komeka, mpe komeka eza eloko basalaka mpona kolongola likanisi moko to makanisi mingi, kotuna mituna, mpe kopesa makanisi esalisaka mpe na bolukiluki ya makambo ya siansi.",
+   "hyp": "kasi eza yango moko te komeka pe komeka eza eleko basalaka mpona kolongola likanisi moko ya ttomakanisi mingi kotuna mituna pe kopesa makanisi esalisaka pe na bolukiluki ya makambo ya siani",
+   "audio_sec": 27.3,
+   "sec": 17.999972820281982
+  },
+  {
+   "sid": "1956",
+   "ref": "Kosalela bamasuwa mpona komema biloko eza lolenge ya malamu koleka ya kokatisa bato ebele mpenza na bilko mingi na mbu.",
+   "hyp": "kosalela bamasuwa mpona komema biloko eza lolenge ya malamu koleka ya kokatisa bato ebele mpenza na biloko mingi na mmbu",
+   "audio_sec": 16.32,
+   "sec": 9.723348379135132
+  },
+  {
+   "sid": "1739",
+   "ref": "Libulu wana ezalaka na songe moko ya bangomba ya nordi ya Mecque; libulu yango ezalaka mpenza mosika na mokili mobimba.",
+   "hyp": "libulu wana ezalaka na song moko ya bangomba ya nordi ya meke libulu yango ezalaka mpenza mosika na mokili mobimba",
+   "audio_sec": 20.76,
+   "sec": 15.531402826309204
+  },
+  {
+   "sid": "1817",
+   "ref": "Kasi, esika babengi espace Schengen, ezalaka neti mwa mboka na likambo wana.",
+   "hyp": "kasi esika babengi espace chengen ezalaka neti mwa mboka na likambo wana",
+   "audio_sec": 9.48,
+   "sec": 10.521258354187012
+  },
+  {
+   "sid": "1844",
+   "ref": "Esika sanza eza ezali mabanga na putulu. Babengaka libanda ya sanza croûte.",
+   "hyp": "esika sanza eza ezali mapanga na putulu babengaka libanda ya sanza grute",
+   "audio_sec": 13.68,
+   "sec": 11.604604482650757
+  },
+  {
+   "sid": "1696",
+   "ref": "Biteni nyonso mibale eyokanaka mpona kosala libanga oyo ekoki kokanga ngei mpo esala te, ndenge bato ya bolukiluki ya universite balobaki.",
+   "hyp": "biteni nyonso mibale eyokanaka mpona kosali libanga oyo ekoki kokanga gei mpo esala te ndenge bato ya bolukiluki ya universite balobaki",
+   "audio_sec": 27.6,
+   "sec": 16.326669931411743
+  },
+  {
+   "sid": "1804",
+   "ref": "Institut ya Haiti mpona boyengebene mpe lipanda elobelaki boyekoli ya lipanda oyo emonisi ete bituluku ya basoda ya kimia ya ONU bauta Nepal bamemaki maladi wana na Haiti kozanga koyeba.",
+   "hyp": "institut ya aiti mpona boyenge bene pe libanda elobelaki boyokoli ya libanda oyo emonisi ete bituluku ya basoda ya kimia ya oni bauta nepal bamemaki maladi wana na aïti k",
+   "audio_sec": 27.78,
+   "sec": 16.041531085968018
+  },
+  {
+   "sid": "1746",
+   "ref": "Banzete esalaka bilei na yango na moi na nzela ya ebongiseli babengi photosynthese. Epesaka pe malili.",
+   "hyp": "banze te esalaka bilei na yango na moi na nzela ya ebongiseli babengi potosynthese epesaka malili",
+   "audio_sec": 15.24,
+   "sec": 12.240664005279541
+  },
+  {
+   "sid": "1770",
+   "ref": "Emonani eza pete, mpo Mabele emonanaka te neti ezotambola, bongo te?",
+   "hyp": "emonani eza pete mpo mabele eemo emonaka te neti ezotambola mbongo te",
+   "audio_sec": 11.94,
+   "sec": 7.539756536483765
+  },
+  {
+   "sid": "1810",
+   "ref": "Guvernere ya Californie, Arnold Schwarzenegger, abimisi mobeko ezopekisa koteka to kodefisa bana mike masano ya video ya mobulu.",
+   "hyp": "gouverner ya californie arnold chasineger abimisi mobeko ezopekisa koteka to kodefisa bana mike masano ya video ya mobulu",
+   "audio_sec": 13.38,
+   "sec": 7.54078221321106
+  },
+  {
+   "sid": "1879",
+   "ref": "Moto akoki kaka komituna nini ekokomela clavier soki eloko mosusu ya sika ebimi.",
+   "hyp": "moto atoki kaka komitu na nini ekokomela clavier soki eleko mosusu ya sika ebimi",
+   "audio_sec": 10.26,
+   "sec": 4.8479697704315186
+  },
+  {
+   "sid": "1977",
+   "ref": "Etuluku ya bankosi esalemaka na mibale misato ya mikolo, pe basi na bana pene ya tuku misato.",
+   "hyp": "etuluku ya bankonsi esalemaka na mibale misato ya mikolo pe basi na bana pe pene ya tuku misato",
+   "audio_sec": 16.98,
+   "sec": 11.105679988861084
+  },
+  {
+   "sid": "1744",
+   "ref": "Soki motango ya Rossby eza moke, mosala ya monzoto na oyo etali kobalusa magnetique mpe ekozala moke.",
+   "hyp": "soki motango ya hosby eza moke mosala ya mozoto na oyo eta etali kobalusa manetique mpe ekozala moke",
+   "audio_sec": 19.62,
+   "sec": 13.582820415496826
+  },
+  {
+   "sid": "1803",
+   "ref": "Malili na maboko na yo ekosala na biloko na libanda, oyo ekozala mwa kitoko mpe lekola poso moko boye.",
+   "hyp": "malili na maboko na yo ekosala na biloko na libanda oyo ekozala mwa kitoko mpe lekola mposo moko boye",
+   "audio_sec": 14.16,
+   "sec": 11.191861867904663
+  },
+  {
+   "sid": "1706",
+   "ref": "Mbala mingi bandako-nzambe ebele ya kala basalaka fete ya Pake na mokolo ya poso na butu na wikende ya Paki, mbala mingi masanga basepelaka na midi ya butu lisekwa ya Klisto.",
+   "hyp": "mbala mingi bandako nzambe ebele ya kala basalaka fete ya pake na mokolo ya poso na wikende na pake mbala mingi masanga basepelaki na midi ya butu lisekwa ya klisto",
+   "audio_sec": 20.82,
+   "sec": 14.911715269088745
+  },
+  {
+   "sid": "1944",
+   "ref": "Ezalaka mabongo ya kitoko oyo ntango mosusu etondaka na ba magasin na bandelo na yango. Kosokola na mai ezalaka na likama te.",
+   "hyp": "ezalaka mabongo ya kitoko oyo ntango mosusu atondaka na bamagazi na bandelo  yango kosokola na mai ezalaka na likama te",
+   "audio_sec": 15.12,
+   "sec": 8.863021850585938
+  },
+  {
+   "sid": "2006",
+   "ref": "Bato balobaka ete biloko neti calcium na potassium eza mabende. Ya solo, eza mpe na mabende mosusu na ndakisa palata na wolo.",
+   "hyp": "bato balobaka ete biloko neti calcium na potacium eza mabende ya solo eza mpe na mabende mosusu na ndakisa palata na wolo",
+   "audio_sec": 13.8,
+   "sec": 9.0657217502594
+  },
+  {
+   "sid": "1983",
+   "ref": "Liloba civilisation euti na liloba ya Latin civilis, oyo elimboli civil, eyokani na liloba ya Latin civis, oyo elimboli moto, pe civitas, oyo elimboli engumba, to engumba-mboka, pe na ndenge moko boye elimboli monene ya lisanga moko.",
+   "hyp": "liloba civilisation euti na liloba ya latin kivilis oyo elemboli civile eyokani na liloba ya latin kiwis oyo elimboli moto pe kiwitas oyo elemboli engumba to engumba mpoka pe na ndenge moko boye elimboli monene ya lisanga moko",
+   "audio_sec": 31.56,
+   "sec": 22.01508593559265
+  },
+  {
+   "sid": "1700",
+   "ref": "Eza moke mingi na nse ya maria mpe mwa monene na bangomba ya mike.",
+   "hyp": "eza moke mingi nase ya maria mpe mwa monene na bangomba ya mike ya mike",
+   "audio_sec": 17.76,
+   "sec": 16.94860553741455
+  },
+  {
+   "sid": "1865",
+   "ref": "Masuwa ya Saint-Pétersbourg ezalaka mpe na ntango ya kolekisa na ville. Bato oyo bamataka na kati na yango basengaka bango te komema viza (landela masengami).",
+   "hyp": "masu ya saint-peterspourg ezalaka mpe na ntango ya kolikisa na ville bato oyo bamataka na kati ya yango basengaka bango te komema visa landela masengami",
+   "audio_sec": 14.94,
+   "sec": 16.03530216217041
+  },
+  {
+   "sid": "1941",
+   "ref": "Babalani wana bakoki kopona na kosomba mwana na bango.",
+   "hyp": "baba la mwana baba kokikopona nakosoma mwana na wango",
+   "audio_sec": 8.34,
+   "sec": 13.940918445587158
+  },
+  {
+   "sid": "1882",
+   "ref": "Bato ya siansi bakanisi bakoyeba ndenge baplanete esalemaka, mingimingi ndenge Mabele esalemaki, mpona etutanaki na Mabele mibu ebele esi eleka.",
+   "hyp": "bato ya siansi bakanisi bakoyeba ndenge baplanete esalemaki mingimingi ndenge mabele esalemaki mpona etutanaki na mabele mibu ebele esi eleka",
+   "audio_sec": 21.78,
+   "sec": 17.134464263916016
+  },
+  {
+   "sid": "2005",
+   "ref": "Kasi eza na makambo mingi etali bandeke oyo eza kaka neti dinozore.",
+   "hyp": "kasi eza na makambo mingi etali bandeke oyo eza kaka neti linosoure",
+   "audio_sec": 9.42,
+   "sec": 7.664179086685181
+  },
+  {
+   "sid": "1797",
+   "ref": "Bato nyonso basanganaka na lisanga pe basalelaka transport ya bato nyonso. Bato nyonso bazalaki komilela mpona transport yango.",
+   "hyp": "bato nyonso basanganaka na lisanga mpe basalelaka transport ya bato nyonso bato nyonso bazalaki komilela mpona transport yango",
+   "audio_sec": 16.14,
+   "sec": 13.640023231506348
+  },
+  {
+   "sid": "1671",
+   "ref": "Congres ebandi kopesa mosolo na makambo ya bosoto na mobu ya mosala 2005 pe elobaki ete FBI kotinda basali 10 po basala pornografi ya mikolo.",
+   "hyp": "congres ebandi kopesa mosolo na makambo ya bosoto na mobuya mosala 205 mpe elobaki ete fbi kotinda basalidi mpo basala pornografie ya ekolo",
+   "audio_sec": 22.8,
+   "sec": 21.255433320999146
+  },
+  {
+   "sid": "1727",
+   "ref": "Mbala mosusu bana ya zamba baniokolaki bango makasi to bazalaki na mitungisi liboso babwakisa bango to bakima.",
+   "hyp": "mbala mosusu bana ya nzamba banyokolaki bango makasi to bazalaki na mitungisi liboso babwakisa bango to bakima",
+   "audio_sec": 15.6,
+   "sec": 16.71072244644165
+  },
+  {
+   "sid": "1900",
+   "ref": "Ya solo, eza pete te na kozwa yango ata soki oyebi ete ezali. Soki okoti na kati ya libulu, eza mpenza yango moko.",
+   "hyp": "ya solo eza pete te na kozwa yango ata soki oyebi ete ezali soki okoti na kati ya libulu eza mpenza yango moko",
+   "audio_sec": 14.82,
+   "sec": 13.195951223373413
+  },
+  {
+   "sid": "1866",
+   "ref": "Ya liboso, bakumbi mingi ya bavelo balakaka basapatu eza na talon ya malamu mpe semelle ya pete, ya mwa moke.",
+   "hyp": "ya liboso bakumbi mingi ya bavelo balakaka basa patu eza na talo ya malamu pe semele ya pete ya mwa moke",
+   "audio_sec": 18.48,
+   "sec": 11.74354863166809
+  },
+  {
+   "sid": "1680",
+   "ref": "Lokola aza athlète ya malamu mpenza, tigre akoki komata (kasi malamu te), kobeta mai, kopumbwa na bisika ya milai mpe kobenda na makasi ya moto ya makasi mpenza mbala mitano.",
+   "hyp": "lokola eza atlete ya malamu penza tigre ekoki komata kasi malamu te kobeta mai kopumbwa na bisika ya milai pe kobenda na makasi ya moto ya makasi mpenza mbala mitano",
+   "audio_sec": 28.08,
+   "sec": 18.65346097946167
+  },
+  {
+   "sid": "1954",
+   "ref": "Mayele na bango ya kobatela nsima, mayele ya kolekisa ndembo pe mosala na bango ya malamu na ekipe esalaki ete baleka basusu pe ezalaki polele ete bango nde ekipe ya makasi koleka.",
+   "hyp": "mayele na bango ya kobatela nsima mayele ya kolekisa ndembo mpe mosala na bango ya malamu na ekipe esalaki ete baleka basusu mpe ezalaki polele ete bango nde ekipe ya makasi koleka",
+   "audio_sec": 20.4,
+   "sec": 15.666591882705688
+  },
+  {
+   "sid": "1993",
+   "ref": "Mopepe ya zomi ya eleko oyo ya mipepe na Atlantique, mopepe ya se ya tropique Jerry, esalemaki na mbu ya Atlantique lelo.",
+   "hyp": "mopepe ya zomi ya eleko oyo ya mipepe na atlantique mopepe ya se ya tropiqe jery esalemaki na mbu ya atlantique lelo",
+   "audio_sec": 15.66,
+   "sec": 11.503756999969482
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "description": "5 synthetic clips: Lingala FLEURS clip + 0.3 s + French FLEURS clip + 0.3 s + next Lingala clip; full-clip CER against the concatenated references. MMS uses the lin adapter; Omnilingual has no language input.",
+ "omni1b_mean_full_cer": 0.21990718721620856,
+ "mms_lin_mean_full_cer": 0.11553247206495802,
+ "items": {
+  "omni1b": [
+   {
+    "target_ref": [
+     "Basalelaka mosala wana mbala mingi na masuwa, ata pe na masuwa ya bisengo, oyo eza na biloko pe mingongo na mosika",
+     "Ememela biso engbunduka, motuka, mpe biloko mingi mosusu ya transport."
+    ],
+    "other_ref": "C'est un service souvent utilisé par la navigation, y compris les embarcations de plaisance, ainsi que par les expéditions qui ont des besoins de transmission de données à distance et de téléphonie.",
+    "hyp": "basalelaka mosala wana mbala mingi na masuwa ata pe na masuwa ya bisengo oyo eza na biloko mpe mingongo mosika est un seicsouvenlispl iaanee nie",
+    "middle_hyp": "",
+    "middle_cer": 0.9794871794871794,
+    "full_cer": 0.6223404255319149
+   },
+   {
+    "target_ref": [
+     "Ememela biso engbunduka, motuka, mpe biloko mingi mosusu ya transport.",
+     "Bato bayebi biloko ya ntina ya chimie na ndakisa wolo, arza, pe palata banda kala, mpe bato bakoki komona biloko oyo na bisika bafandaka, ezalaka mpe pete na kotimola yango ata na bisaleli ya bongobongo."
+    ],
+    "other_ref": "Depuis l'Antiquité, les peuples sont familiers des éléments chimiques de base comme l'or, l'argent et le cuivre, car ils se trouvent dans la nature sous forme brute et sont assez simples à miner à l'aide d'outils primitifs.",
+    "hyp": "ememela biso ebunduka mutuka mpe biloko mingi mosusu ya transport depuis l antiquité les peuples sont familiers des éléments chimiques de base comme l or l argent et le cuivre car ils se trouvent dans la nature sous forme brute et sont assez simples aminer a l aide d outil primitif bato bayebi biloko ya ntina ya chimie na dakisa wolo arza pe palata bandakala mpe bato bokoki komona biloko oyo na bisika bafandaka ezalaka pe pete na kotimola yango ata na bisaleli ya bongobongo",
+    "middle_hyp": "depuis l antiquité les peuples sont familiers des éléments chimiques de base comme l or l argent et le cuivre car ils se trouvent dans la nature sous forme brute et sont assez simples aminer a l aide d outil",
+    "middle_cer": 0.0639269406392694,
+    "full_cer": 0.024691358024691357
+   },
+   {
+    "target_ref": [
+     "Bato bayebi biloko ya ntina ya chimie na ndakisa wolo, arza, pe palata banda kala, mpe bato bakoki komona biloko oyo na bisika bafandaka, ezalaka mpe pete na kotimola yango ata na bisaleli ya bongobongo.",
+     "Bablog eza bisaleli epusaka na kosala elongo, pe elendisaka bana-kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi."
+    ],
+    "other_ref": "Les blogs sont un outil qui stimule la collaboration et encourage les élèves à prolonger leur apprentissage bien au-delà de la journée scolaire traditionnelle.",
+    "hyp": "bato bayebi biloko ya ntina ya chimi na dakisa wolo arza pe palata banda kala pe bato bokoki komona biloko oyo na bisika bafandaka ezalaka pe pete na kotimola yango ata na bisaleli ya bongobongo les blogs sont an outi ki stimule la collaboration et encourage les eleves a prolonger leur apprentisage bien audela de la journée scolaire traditionnelle kla ayleuaaa te na mokolo ya kelasi",
+    "middle_hyp": "les blogs sont an outi",
+    "middle_cer": 0.8607594936708861,
+    "full_cer": 0.2514851485148515
+   },
+   {
+    "target_ref": [
+     "Bablog eza bisaleli epusaka na kosala elongo, pe elendisaka bana-kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi.",
+     "Kotika te elamba ekoma moto makasi (ekoki kokomisa elamba moto, to na bandakisa ya mabe, ekoki kozikisa yango)."
+    ],
+    "other_ref": "Évitez de ne pas laisser le tissu surchauffer (ce qui peut causer son rétrécissement ou dans les cas extrêmes, le brûler).",
+    "hyp": "bablog eza bisaleli epusaka na kosala elongo mpe elendisaka bana kelasi na kosalisa na kokolisa mayele na bango ya koyekola mpo esuka kaka te na mokolo ya kelasi evite de ne balise lo tissu surchauffé seki peut koze son retrécisement ou dans lekas extrême lyo brule kotika te elamba ekoma moto makasi enparentese ekoki kokomisa elamba moto to na bandakisa ya mabe ekoki kozikisa yango",
+    "middle_hyp": "ya kelasi evite de ne balise lo tissu surchauffé seki peut koze son retrécisement ou dans lekas extrême lyo brule kotika",
+    "middle_cer": 0.3898305084745763,
+    "full_cer": 0.15013404825737264
+   },
+   {
+    "target_ref": [
+     "Kotika te elamba ekoma moto makasi (ekoki kokomisa elamba moto, to na bandakisa ya mabe, ekoki kozikisa yango).",
+     "Soki totaleli makambo nyonso, tokoki kokamwa te soki bakoko na biso babongisaki \"makambo na bango ya vitamine\" ndenge makaku esalaka yango sikoyo na esobe."
+    ],
+    "other_ref": "Tout bien considéré, nous ne devrions pas être surpris si nos propres ancêtres ont résolu leur « problème de protéines » un peu de la même manière que les chimpanzés de la savane le font aujourd'hui.",
+    "hyp": "kotika te elamba ekoma moto makasi ekoki kokomisa elamba moto to na bandakisa ya mabe ekoki kozikisa yangotout bien considéré nous ne devrions pas être surpris si nos propres ancêtres ont résolu leur problème de protéine un peu de la même manière que les champanzes de la savanne le font aujourdhui soki totateli makambo nyonso tokoki okma te soki bako babio babongisaki maaona bango ya vitamine ndenge mako esalaka yango sikoyo na esobi",
+    "middle_hyp": "bien considéré nous ne devrions pas être surpris si nos propres ancêtres ont résolu leur problème de protéine un peu de la même manière que les champanzes de la savanne le",
+    "middle_cer": 0.13471502590673576,
+    "full_cer": 0.05088495575221239
+   }
+  ],
+  "mms": [
+   {
+    "target_ref": [
+     "Basalelaka mosala wana mbala mingi na masuwa, ata pe na masuwa ya bisengo, oyo eza na biloko pe mingongo na mosika",
+     "Ememela biso engbunduka, motuka, mpe biloko mingi mosusu ya transport."
+    ],
+    "other_ref": "C'est un service souvent utilisé par la navigation, y compris les embarcations de plaisance, ainsi que par les expéditions qui ont des besoins de transmission de données à distance et de téléphonie.",
+    "hyp": "basalelaka mosala wana mbala mingi na masuwa ata pe na masuwa ya bisango oyo eza na biloko pe mingongo mosikacestun servi souvent utilisé par la navigatio i omprisles embarkations de plaisance ainsi e par les expeditions i ontde besoins de transmission de données a distance e de telefonie ememela biso ebunamotuka mpe biloko mingi mosusu ya transport",
+    "middle_hyp": "souvent utilisé par la navigatio i omprisles embarkations de plaisance ainsi e par les expeditions i ontde besoins de transmission de données a distance e de",
+    "middle_cer": 0.2153846153846154,
+    "full_cer": 0.08776595744680851
+   },
+   {
+    "target_ref": [
+     "Ememela biso engbunduka, motuka, mpe biloko mingi mosusu ya transport.",
+     "Bato bayebi biloko ya ntina ya chimie na ndakisa wolo, arza, pe palata banda kala, mpe bato bakoki komona biloko oyo na bisika bafandaka, ezalaka mpe pete na kotimola yango ata na bisaleli ya bongobongo."
+    ],
+    "other_ref": "Depuis l'Antiquité, les peuples sont familiers des éléments chimiques de base comme l'or, l'argent et le cuivre, car ils se trouvent dans la nature sous forme brute et sont assez simples à miner à l'aide d'outils primitifs.",
+    "hyp": "ememela biso ebunduka motuka mpe biloko mingi mosusu ya transport depuis lantiquité les peuples sont families des elements chimiques de base comme lore largent e le cuivre car ils se trouven dans la nature sous forme brute et sont assez simples amines a leite doutil primitif bato bayebi biloko ya ntina ya chimie na ndakisa walo arza pe palata banda kala pe bato bakoki komona biloko oyo na bisika bafandaka ezalaka pe pete na kotimola yango ata na bisaleli ya bongobongo",
+    "middle_hyp": "depuis lantiquité les peuples sont families des elements chimiques de base comme lore largent e le cuivre car ils se trouven dans la nature sous forme brute et sont assez simples amines a leite doutil primitif",
+    "middle_cer": 0.0867579908675799,
+    "full_cer": 0.04938271604938271
+   },
+   {
+    "target_ref": [
+     "Bato bayebi biloko ya ntina ya chimie na ndakisa wolo, arza, pe palata banda kala, mpe bato bakoki komona biloko oyo na bisika bafandaka, ezalaka mpe pete na kotimola yango ata na bisaleli ya bongobongo.",
+     "Bablog eza bisaleli epusaka na kosala elongo, pe elendisaka bana-kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi."
+    ],
+    "other_ref": "Les blogs sont un outil qui stimule la collaboration et encourage les élèves à prolonger leur apprentissage bien au-delà de la journée scolaire traditionnelle.",
+    "hyp": "bato bayebi biloko ya ntina ya chimi na ndakisa wal arza pe palata banda kala pe bato bakoki komona biloko oyo na bisika bafandaka ezalaka pe pete na kotimola yango ata na bisaleli yya bongobongo le blogs sont anutiki stimule ya collaboration e encourage les eleve a prolonge leu rapprentissage bieno dela de la journée scolaire traditionellebablog eza bisaleli epusaka na kosala elongo mpe elendisaka bana kelasi na kosalisa na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi",
+    "middle_hyp": "le blogs sont anutiki stimule ya collaboration e encourage les eleve a prolonge leu rapprentissage bieno dela de la journée scolaire traditionellebablog eza",
+    "middle_cer": 0.20253164556962025,
+    "full_cer": 0.08316831683168317
+   },
+   {
+    "target_ref": [
+     "Bablog eza bisaleli epusaka na kosala elongo, pe elendisaka bana-kelasi na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi.",
+     "Kotika te elamba ekoma moto makasi (ekoki kokomisa elamba moto, to na bandakisa ya mabe, ekoki kozikisa yango)."
+    ],
+    "other_ref": "Évitez de ne pas laisser le tissu surchauffer (ce qui peut causer son rétrécissement ou dans les cas extrêmes, le brûler).",
+    "hyp": "bablog eza bisaleli epusaka na kosala elongo mpe elendisaka bana kelasi na kosalisa na kokolisa mayele na bango ya koyekola po esuka kaka te na mokolo ya kelasi evize e mepalisse lo tissu sourchofe ceki pe coze son rétrécissment u dans lekas extrme le bruletmmt maksteoikokomisa elama moto to na bandakisa ya mabe ekoki kozikisa yango",
+    "middle_hyp": "ya kelasi evize e mepalisse lo tissu sourchofe ceki pe coze son",
+    "middle_cer": 0.711864406779661,
+    "full_cer": 0.20911528150134048
+   },
+   {
+    "target_ref": [
+     "Kotika te elamba ekoma moto makasi (ekoki kokomisa elamba moto, to na bandakisa ya mabe, ekoki kozikisa yango).",
+     "Soki totaleli makambo nyonso, tokoki kokamwa te soki bakoko na biso babongisaki \"makambo na bango ya vitamine\" ndenge makaku esalaka yango sikoyo na esobe."
+    ],
+    "other_ref": "Tout bien considéré, nous ne devrions pas être surpris si nos propres ancêtres ont résolu leur « problème de protéines » un peu de la même manière que les chimpanzés de la savane le font aujourd'hui.",
+    "hyp": "kotika te elamba ea m asiekoikokomisaa andakisa ya maekoi kozikisa yango ie onsid nousne devrions pas tre surpris si nos propres anctres ont résolu leur problème de protéine un pe de la mme manière ke les camponzées de la savanne le font oourdhui soki totateli makambo nyonso tokoki kokamwa te soki bakoko babiso babongisaki makambo na bango ya vitamine ndenge makako esalaka yango sikoyo na esobi",
+    "middle_hyp": "si nos propres anctres ont résolu leur problème de protéine un pe de la mme manière ke les camponzées de la savanne le font",
+    "middle_cer": 0.39896373056994816,
+    "full_cer": 0.14823008849557523
+   }
+  ]
+ }
+}

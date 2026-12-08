@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "kea_cv",
+ "source": "google/fleurs kea_cv test",
+ "n": 40,
+ "audio_seconds": 554.8799999999999,
+ "seconds": 329.4447247982025,
+ "rtf": 0.5937224711616973,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Dr. Malar Balasubramanian, di 29 anu atxadu na Blue Ash, Ohio, un subúrbiu más ô ménus 15 milhas a norti di Cincinnati detadu na txon na ladu di strada ku un kamiza y ropa intimu nun stadu aparentimenti bastanti medikadu.",
+   "hyp": "dr malar balasubramanhan di 29 anu atxadu na bluh ohio un subúrbiu más ô ménus 5 milhas a norti di tinchinati detadu na cxon na ladu di strada ku un kamiza y ropa íntimu nun stadu aparentimenti bastanti medikadu",
+   "audio_sec": 24.3,
+   "sec": 11.50881028175354
+  },
+  {
+   "sid": "1931",
+   "ref": "Kel sirvisu ta uzadu txeu pa transporti, inkluindu artizanatu di lazer, y tanbê ispidisonz ki ten nisisidadi di dadus y vós a distánsia.",
+   "hyp": "kel sirvisu ta uzadu txeu pa transporti inkluindu atezanatu di lazer y tanbê spedisons ki ten nisisidadi di dadus y vos adistánsia",
+   "audio_sec": 13.5,
+   "sec": 4.455634832382202
+  },
+  {
+   "sid": "1889",
+   "ref": "Traze-nu konboiu, karu, y txeu otus dispuzitivus di transporti.",
+   "hyp": "traze-nu konboiu karu y txeu otus dispuzitivus di transporti",
+   "audio_sec": 6.12,
+   "sec": 1.4730875492095947
+  },
+  {
+   "sid": "1836",
+   "ref": "Pesoas dja konxe elementus kimiku báziku sima oru, prata y kobri di antiguidadi, pamodi es tudu pode ser diskubertu na natureza di forma nativu y es é relativamneti sinplis di istrai ku faraméntas primitivus.",
+   "hyp": "pesoas dja konxe ilimentus kímiku báziku sima oru prata y kobri di antiguidadi pamodi es tudu pode ser diskubertu na natureza di forma nativu y es é rilativamenti sinplis di straiku feramentas primitivus",
+   "audio_sec": 20.04,
+   "sec": 7.231502294540405
+  },
+  {
+   "sid": "1913",
+   "ref": "Rujidu di tigri é ka un rujidu di vós xeiu sima di un lion, é más sima un frazi di palavras rosnadu y gritadu.",
+   "hyp": "rujidu di tigri é ku un rujidu di vos xeiu sima di un lhon é másima un frazi di palavras roznadu é gritadu",
+   "audio_sec": 10.92,
+   "sec": 3.75179386138916
+  },
+  {
+   "sid": "1791",
+   "ref": "Ka bu disfigura kel lugar através di marka ô riska ku graffiti na struturas.",
+   "hyp": "ka bu disfigura kel lugar através di marka ô riska ku grafiti na struturas",
+   "audio_sec": 9.24,
+   "sec": 3.1196999549865723
+  },
+  {
+   "sid": "1909",
+   "ref": "Ekipas virtual é mantedu na mésmu padron di eselénsia ku ekipas konvensional, mas ten un kuzinha diferensa.",
+   "hyp": "ekipas virtual é mantedu na mésmu padron di silénsia ku ekipas konvensional mas ten un kuzinha diferensa",
+   "audio_sec": 10.38,
+   "sec": 2.8902900218963623
+  },
+  {
+   "sid": "1787",
+   "ref": "Blogging é un faraménta ki ta inspira kolaborason, y ta insentiva alunus a alarga aprendizajen pa mutu alen di dia skolar tradisional.",
+   "hyp": "bloging é un feramenta ki ta inspira kolaborason y ta insentiva alunus alária aprendizajen pa mutu alén di dia skolar tradisional",
+   "audio_sec": 15.3,
+   "sec": 3.6342101097106934
+  },
+  {
+   "sid": "1672",
+   "ref": "Toma kuidadu pa bu ka dexa tisidu fika kenti dimás (u ki ta kauza enkolhimentu, ô na kazus stremu, kemadura).",
+   "hyp": "toma kuidadu pa bu ka dexa tisidu fika kenti dimás u ki ta kauza inkolhimentu ô na kazus strému ki é madura",
+   "audio_sec": 13.56,
+   "sec": 3.0784366130828857
+  },
+  {
+   "sid": "1940",
+   "ref": "Óras ki djobedu tudu, nu ka debe surprende se nos própi antipasadus revolveba ses “prubléma di proteínas” di mésmu forma ki xinpanzé di savana ta faze oji.",
+   "hyp": "óras ki djobedu tudu nu ka debe surprende si nos própri antipasadus rizolveba ses prubléma di proteínas di mésmu forma ki xinpanzé debe savana ta faze oji",
+   "audio_sec": 15.78,
+   "sec": 4.547684669494629
+  },
+  {
+   "sid": "1848",
+   "ref": "Un karu armadilhadu detonadu na sedi di pulísia na Gaziantep, Turkia, onti di sedu mata dôs ajénti y firi más di vinti otus algen.",
+   "hyp": "un karu armadilhadu detonadu na sedi di pulísia na gaziatep turkia onti di sedu mata dôs ajenti y fire más di 28 algen",
+   "audio_sec": 12.18,
+   "sec": 3.972154140472412
+  },
+  {
+   "sid": "1980",
+   "ref": "Infilismenti, studa fluksu di tranzitu é difisil pamodi konportamentu di kondutor ka prevedu ku sen pur sentu di serteza.",
+   "hyp": "infelismenti studa fluksu di tránzitu é difísil pamodi konportamentu di kondutor ka prevedu kon 10 di serteza",
+   "audio_sec": 10.26,
+   "sec": 3.194715738296509
+  },
+  {
+   "sid": "1815",
+   "ref": "Bonba di fison ta funsiona ku prinsipiu ma é nisisáriu inerjia pa monta un núkliu ku monti pruton y neutron.",
+   "hyp": "bonba di fison ta funsiona ku prinsípiu ma é nisisáriu inerjia pa monta un núkliu ku monti putron pruton y neutron",
+   "audio_sec": 10.62,
+   "sec": 4.0819313526153564
+  },
+  {
+   "sid": "1939",
+   "ref": "Tânbe dipôs di Rivoluson okupasons staba abertu pa tudu kandidatus maskulinus di modu a permiti kes más anbisiozu y ben susedidu a ten susésu.",
+   "hyp": "tanbê dipôs di rivoluson okupason staba abertu pa tudu kandidatus maskulinu di modu a pirmiti kes más anbisiozu y ben susedidu a ten susesu",
+   "audio_sec": 12.42,
+   "sec": 3.766796350479126
+  },
+  {
+   "sid": "1681",
+   "ref": "Mas é ka só, isperimentason, y un isperiénsia é un testi ki é utilizadu pa ilimina un ô más ipótezis pusível, faze perguntas, y faze observasons tanbê ta gia investigason sientifiku.",
+   "hyp": "mas é kaso spirimentason y un spiriénsia é un testi ki é utilizadu pa ilimina un ô más ipótizis pusível faze perguntas y faze observasons tanbe ta gia invistigason sientífiku",
+   "audio_sec": 21.54,
+   "sec": 8.495225429534912
+  },
+  {
+   "sid": "1743",
+   "ref": "Maioria di interpretasons di ditirminismu teknolójiku ta partilha dôs ideia jeral: ma dizenvolvimentu di teknolojia ta sigi un kaminhu mutu alén di influénsia kultural ô pulítiku, y ma teknolojia, pa se ladu, ten “ifeitus” na sosiedadi ki é inerenti, envês di susialmenti kondisionadu.",
+   "hyp": "maioria di interpretasons diterminismu teknolójiku ta partilha di dôs ideias jeral ma dizenvolvimentu di teknolojia ta sigi un kaminhu mutu alén di influénsia kultural ô pulítiku y ma teknolojia pa se ladu ten ifeitus na sosiedadi ki é inerenti envês di sosialmenti kondisionadu",
+   "audio_sec": 25.62,
+   "sec": 17.031503677368164
+  },
+  {
+   "sid": "1733",
+   "ref": "Priméru di se 78 rikumendason é pa un novu inisiativa diplomátiku tomadu antis di fin des anu pa proteje fronteras di Iraki kontra intervensons ostil y pa ristabelese rilason diplomátiku ku se vizinhus.",
+   "hyp": "priméru di si 78 rikumendason é pa un novu inisiativa diplomátiku tomadu antis di fin des anu pa proteje fronteras di iraki kontra intervenson ostil y pa ristabelese rilason diplomátiku ku ses vizinhus",
+   "audio_sec": 21.96,
+   "sec": 13.515262603759766
+  },
+  {
+   "sid": "1956",
+   "ref": "Uzu di navius pa transporta merkadoria é sen dúvida manera más efisienti di transporta grandi kuantidadis di pesoas y merkadorias através di osianus.",
+   "hyp": "uzu di navius pa transporta merkadoria sen dúvida maneira más eficienti di transporta grandi kuantidadi di pesoas y merkadorias através di oceanus",
+   "audio_sec": 12.18,
+   "sec": 10.069148778915405
+  },
+  {
+   "sid": "1739",
+   "ref": "Situadu riba di un di kes montanha di norti di Meka, kel kaverna sta konpletamenti izoladu di réstu di mundu.",
+   "hyp": "situadu riba di un di kesa montanha di norti di meka kel kaverna sta konpletamenti izoladu di restu di mundu",
+   "audio_sec": 8.52,
+   "sec": 8.052818298339844
+  },
+  {
+   "sid": "1817",
+   "ref": "Spasu Schengen, nu entantu, ta funsiona un poku sima un país nes sentidu.",
+   "hyp": "spasu shengen nu entantu ta funsiona un poku sima un país nes sentidu",
+   "audio_sec": 17.28,
+   "sec": 13.17856478691101
+  },
+  {
+   "sid": "1844",
+   "ref": "Superfísi di Lua é fetu di rotxas y puera. Kamada sterior di Lua é txomadu di krosta.",
+   "hyp": "superfisi di lua é fetu di rotxas y puera kamada stirior di lua é txomadu di krosta",
+   "audio_sec": 9.18,
+   "sec": 7.60051155090332
+  },
+  {
+   "sid": "1696",
+   "ref": "Kes dôs konpostu ta riaji ku kunpanheru pa forma kristal ki pode blokia funson di rin, invistigadoris di universidadi fla.",
+   "hyp": "kes dôs konpostu ta riaji ku kunpanheru pa forma kristal ki pode blokea funson di ri investigadoris di universadi fla",
+   "audio_sec": 11.64,
+   "sec": 6.337021350860596
+  },
+  {
+   "sid": "1804",
+   "ref": "Institutu Haitianu pa Justisa y Dimokrasia faze referensia a studus indipendenti ki ta sujere ma batalhon Nepalês di manutenson di paz di Nason Unidas traze inkonsistentimenti duénsa pa Haiti.",
+   "hyp": "institutu itianu pa difeze y dimokrasia faze riferénsia studus indipendenti ki ta sujeri ma batalhon na pales di manutenson di pas di nasons unidas tras inkonstantimenti duénsa pa it",
+   "audio_sec": 15.42,
+   "sec": 10.622312784194946
+  },
+  {
+   "sid": "1746",
+   "ref": "Plantas ta faze ses kumida nai sol através di fotosíntizi. Es ta da sonbra tanbê.",
+   "hyp": "plantas ta faze ses kumida na sol através di fotosíntisi es ta da sonbra tanbê",
+   "audio_sec": 9.9,
+   "sec": 10.046944618225098
+  },
+  {
+   "sid": "1770",
+   "ref": "Kel-li ta parse ser sensatu, pamodi Téra ka ta parse ma sa ta mexe, é ka si mé?",
+   "hyp": "kel-li ta parse ser sensatu pamodi téra ka ta parse ma sa ta ne xega simé",
+   "audio_sec": 10.14,
+   "sec": 6.077045202255249
+  },
+  {
+   "sid": "1810",
+   "ref": "Guvernador di Kalifórnia, Arnold Schwarzenegger, sina un lei ki ta proíbi venda ô aluger di jogus di vídeu violentu pa menoris.",
+   "hyp": "guvernador di kalifórnia arnold schwasnegar sina un lei ta proíbi venda ô aluger di jogus di vídiu violentu pa minoris",
+   "audio_sec": 10.38,
+   "sec": 7.193897008895874
+  },
+  {
+   "sid": "1896",
+   "ref": "Jinástika di Merka y USOC ten mésmu objetivu - torna disportu di jinástika, y otus, ton siguru kuantu pusível pa atletas sigi ses sonhus nun anbienti siguru, puzitivu y ku enpuderamentu.",
+   "hyp": "jinástika di merka y usoc ten mésmu objetivu torna disportu di jinástika y otus ton siguru kuantu pusível pa atletas sigi se sonhu nun anbienti siguru puzitivu y ku enpuderamentu",
+   "audio_sec": 24.0,
+   "sec": 16.908949851989746
+  },
+  {
+   "sid": "1879",
+   "ref": "So nu pode pergunta kuze ki ta ser di tekladu oras ki surji algun kuza más novu.",
+   "hyp": "so nu pode pergunta kuzê ki ta ser di tekladu óras ki surji algun kuza más novu",
+   "audio_sec": 13.32,
+   "sec": 7.34344482421875
+  },
+  {
+   "sid": "1977",
+   "ref": "Alkateia ten un a três matxu adultu família, djuntu ku serka di trinta fêmia y krias.",
+   "hyp": "alkateia ten un a três matxu adultu família djuntu ku serka di 30 fémia y krias",
+   "audio_sec": 14.04,
+   "sec": 10.012543201446533
+  },
+  {
+   "sid": "1744",
+   "ref": "Kuantu más poku for númeru di Rossby, ménus ativu é strela en rilason a inversons magnétiku.",
+   "hyp": "kuantu más poku for númeru di rospi ménus ativa éstrela en rilason a inversons magnétiku",
+   "audio_sec": 7.86,
+   "sec": 5.600772380828857
+  },
+  {
+   "sid": "1803",
+   "ref": "Kel umidadi na bu mon ta riaji ku kamada di fora, ki ta parse meiu stranhu y forma un tipu di konxa.",
+   "hyp": "kel umidadi na bumôn ta riaji ku kamada di fora ki ta parse meiu stranhu y forma un tipu di konxa",
+   "audio_sec": 9.18,
+   "sec": 6.599932432174683
+  },
+  {
+   "sid": "1706",
+   "ref": "Igrejas más tradisional txeu bês un Vijília di Páskua na noti di Sábadu duranti fin di simana di Páskua, ku kongregason ta invadi frikuentimenti selebrasons pur volta di meia noti pa selebra risureison di Kristu.",
+   "hyp": "igrejas más tradisional txeo pês un vijília di páskua na noti di sábadu duranti fin di simana di páskua ku kongregason ta invade frikuentimenti silebrasons pur volta di meia noiti pa silebra risureison di kristu",
+   "audio_sec": 17.04,
+   "sec": 11.633445262908936
+  },
+  {
+   "sid": "1944",
+   "ref": "Kes-li é asvês praia di mar di familiaris lotadu ku un bon variedadi di lojas alinhadu na marjen. Nada é siguru.",
+   "hyp": "kes-li é asvês praia di mar di familiaris lotadu ku un bon variedadi di lojas alinhadu na marjen nada é siguru",
+   "audio_sec": 11.64,
+   "sec": 9.973685026168823
+  },
+  {
+   "sid": "2006",
+   "ref": "Elementus sima kálsiu y putásiu é konsideradu metal. Y klaru, ki ten metal sima prata y oru.",
+   "hyp": "mentu sima kalsiu y putásiu é konsideradu metal y klaru ki ten metal sima prata y oru",
+   "audio_sec": 8.4,
+   "sec": 5.379580974578857
+  },
+  {
+   "sid": "1983",
+   "ref": "Palavra sivilizason ta ben di latin civilis, ki ta signifika sivil, rilasionadu ku Latin civilis, ki ta signifika sidadon, y civitas, ki ta signifika sidadi ô sidadi-stadu, y ki tanbê ta difini, di algun forma, dimenson di sosiedadi.",
+   "hyp": "palavra sivilizason ta ben di latin sivilis ki ta signifika sivil rilasionadu ku latin sivilis ki ta signifika sidadon y sivitas ki ta signifika sidadi ô sidadi stadu y ki tanbê ta difini di algun forma dimenson di sosiedadi",
+   "audio_sec": 19.44,
+   "sec": 15.103655576705933
+  },
+  {
+   "sid": "1847",
+   "ref": "El foi resebidu pa Priméru-Ministru di Singapura, Wong Kan Seng, y es diskuti kestons kumersial y di terorismu ku Priméru-Ministru, Lee Hsien Loong.",
+   "hyp": "el foi risibidu pa priméru ministru di singapura wong kanseng y es diskuti kistons kumersial y di terorismu ku priméru ministru li izien long",
+   "audio_sec": 18.18,
+   "sec": 16.069135189056396
+  },
+  {
+   "sid": "1700",
+   "ref": "É más finu baxu di un maria y más gros riba di téra altu.",
+   "hyp": "é más finu baxu di un maria y más grozu riba di tera altu",
+   "audio_sec": 7.56,
+   "sec": 8.46865725517273
+  },
+  {
+   "sid": "1924",
+   "ref": "Kuatu skiadoris di grupu di mudjer di ski xintadu ka konsigi tirmina ses korida, y 45 di total di 117 iskiadoris di Slalom Gigante ka konsigi klasifikason na korida.",
+   "hyp": "kuantu skiadoris di grupu di mudjer di ski xintadu ka konsigi tirmina ses korida y korit5 di total di 117 skiadoris di salon jiganti ka konsigi klasifikason na korida",
+   "audio_sec": 20.58,
+   "sec": 15.081719636917114
+  },
+  {
+   "sid": "1865",
+   "ref": "Kruzerus na Son Petersburgu ta inklui stadia na sidadi. Pasajerus di kruzeru sta izentu di obrigason di vistu (konsulta termus).",
+   "hyp": "kruzerus di son petersburgu ta inklui stadia na sidadi pasajerus di kruzeru sta izentu di obrigason di vistu konsulta térmus",
+   "audio_sec": 16.26,
+   "sec": 12.96994400024414
+  },
+  {
+   "sid": "1941",
+   "ref": "Es kazal pode opta pa faze un planu di adoson pa ses bebé.",
+   "hyp": "es kazal pode opta pa faze un planu di adoson pa ses bebê",
+   "audio_sec": 9.0,
+   "sec": 9.372255325317383
+  }
+ ]
+}

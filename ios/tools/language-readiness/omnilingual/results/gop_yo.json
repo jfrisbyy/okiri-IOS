@@ -1,0 +1,91 @@
+{
+ "mms_yo": {
+  "model": "facebook/mms-1b-all + adapter yor (fp32)",
+  "n_utts": 30,
+  "native_words": 742,
+  "native_false_alarm": 0.19002695417789758,
+  "dropped_chars": 0,
+  "posterior_seconds": 465.3119785785675,
+  "audio_seconds": 497.2199999999999,
+  "char": {
+   "auc": 0.9631944444444445,
+   "ci": [
+    0.9266666666666666,
+    0.9894444444444445
+   ],
+   "n": 60
+  },
+  "vowel": {
+   "auc": 0.9683333333333333,
+   "ci": [
+    0.9294444444444444,
+    0.9955555555555555
+   ],
+   "n": 30
+  },
+  "word": {
+   "auc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "n": 30
+  },
+  "tone": {
+   "auc": 0.7895833333333333,
+   "ci": [
+    0.7115277777777778,
+    0.8654166666666667
+   ],
+   "n": 60
+  }
+ },
+ "omni1b_yo_latin": {
+  "model": "omniASR_CTC_1B_v2 (fp32), case-folded, Latin-script columns only (dump_posteriors.py --latin)",
+  "n_utts": 30,
+  "native_words": 742,
+  "native_false_alarm": 0.1078167115902965,
+  "dropped_chars": 0,
+  "posterior_seconds": 376.8952383995056,
+  "audio_seconds": 497.2199999999999,
+  "char": {
+   "auc": 0.9558333333333333,
+   "ci": [
+    0.9075,
+    0.9869444444444444
+   ],
+   "n": 60
+  },
+  "vowel": {
+   "auc": 0.97,
+   "ci": [
+    0.9277777777777778,
+    0.9977777777777778
+   ],
+   "n": 30
+  },
+  "word": {
+   "auc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ],
+   "n": 30
+  },
+  "tone": {
+   "auc": 0.8054166666666667,
+   "ci": [
+    0.7263888888888889,
+    0.8758333333333334
+   ],
+   "n": 60
+  }
+ },
+ "word_boundary_agreement": {
+  "pairs": 1484,
+  "median_sec": 0.019999999999999574,
+  "p90_sec": 0.040000000000000924,
+  "within_100ms": 0.9959568733153639
+ },
+ "setup": "30 Yoruba FLEURS test sentences without digits (first 30 of the yo_ng sample); text-side simulated errors as pronunciation-lab/experiments/run_eval.py; AUC = P(score of true word > score of changed word); 95% bootstrap CI"
+}

@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "ca_es",
+ "source": "google/fleurs ca_es test",
+ "n": 40,
+ "audio_seconds": 510.5399999999999,
+ "seconds": 186.74105882644653,
+ "rtf": 0.36577165124465577,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "El doctor Malar Balasubramanian, de vint-i-nou anys, ha estat trobat a Blue Ash, Ohio, un suburbi a aproximadament 15 milles al nord de Cincinnati, estirat a terra al costat de la carretera vestint una samarreta i calçotets en un estat aparent de forta medicació.",
+   "hyp": "el door malar valasubramanian de 29 anys ha estat trobat a blue ash ohio un suburbi aproximadament 15 milles al nord de cincinati estirat a terra al costat de la carretera vestint una samarreta i calçotets en un estan aparent de forta medicació",
+   "audio_sec": 21.66,
+   "sec": 8.821079730987549
+  },
+  {
+   "sid": "1931",
+   "ref": "El servei se sol usar en les embarcacions, incloses les naus recreatives, així com en expedicions que necessiten dades i veus remotes.",
+   "hyp": "el servei se sol usar en les embarcacions incloses les naus recreatives així com en expedicions que necessiten dades i veus remotes",
+   "audio_sec": 10.74,
+   "sec": 3.962955951690674
+  },
+  {
+   "sid": "1889",
+   "ref": "Ens ha portat el tren, el cotxe i molts altres mitjans de transport.",
+   "hyp": "ens ha portat el tren el cotxe i molts altres mitjans de transport",
+   "audio_sec": 6.62,
+   "sec": 2.2059473991394043
+  },
+  {
+   "sid": "1836",
+   "ref": "Es té coneixement d'elements químics bàsics com ara or, argent i coure des de l'antigor, en tant que tots ells es poden descobrir en la natura en forma nativa i són relativament fàcils d'extreure amb eines primitives.",
+   "hyp": "es té coneixement d'elements químics bàsics com ara or argent i coure des de l'antigó en tant que tots ells es poden descobrir en la natura en forma nativa i són relativament fàcils d'extreure amb eines primitives",
+   "audio_sec": 18.66,
+   "sec": 6.215101003646851
+  },
+  {
+   "sid": "1913",
+   "ref": "El rugit del tigre no és com el rugit a veu completa del lleó, sinó més aviat semblant a una frase cridada de paraules d'enuig.",
+   "hyp": "el rogit del tigre no és com el rogit a veu completa del lleó sinó més aviat semblant a una frase cridada de paraules de nuig",
+   "audio_sec": 10.44,
+   "sec": 4.9098427295684814
+  },
+  {
+   "sid": "1791",
+   "ref": "No feu malbé el lloc pintant o gravant grafits a les estructures.",
+   "hyp": "no feu mal bé al lloc pintant o gravant grafits a les estructures",
+   "audio_sec": 6.0,
+   "sec": 2.0182178020477295
+  },
+  {
+   "sid": "1909",
+   "ref": "Els equips virtuals estan subjectes als mateixos estàndards d'excel·lència que els equips convencionals, però amb algunes petites diferències.",
+   "hyp": "els equips virtuals estan subjectes als mateixos estàndards d'excel lència que els equips convencionals però amb algunes petites diferències",
+   "audio_sec": 13.22,
+   "sec": 4.241427421569824
+  },
+  {
+   "sid": "1787",
+   "ref": "El blogueig és una eina que incentiva la col·laboració i encoratja els estudiants a ampliar l'aprenentatge més enllà de la jornada escolar tradicional.",
+   "hyp": "el blogueig és una eina qui incentiva la col laboració i encoratja als estudiants a ampliar l'aprenentatge més enllà de la jornada escolar tradicional",
+   "audio_sec": 15.36,
+   "sec": 4.51529860496521
+  },
+  {
+   "sid": "1672",
+   "ref": "Aneu amb compte de no permetre que el teixit s'escalfi en excés (es podria encongir o, en casos extrems, socarrar).",
+   "hyp": "aneu amb compte de no permetre que el teixit s'escalfi en eccés es podriencongir o en casos extrems socarrar",
+   "audio_sec": 10.2,
+   "sec": 2.6955344676971436
+  },
+  {
+   "sid": "1940",
+   "ref": "No obstant això, no hauríem de sorprendre'ns pel fet que els nostres avantpassats resolguessin el seu \"problema de proteïnes\" tal com ho fan avui dia els ximpanzés de la sabana.",
+   "hyp": "no obstant això no hauríem de sorprèndre'ns pel fet que els nostres banpassats resolguessin el seu problema de proteïnes tal com ho fan avui dia els ximpenzers de la sabana",
+   "audio_sec": 13.68,
+   "sec": 4.147887706756592
+  },
+  {
+   "sid": "1848",
+   "ref": "Ahir al matí va explotar un cotxe bomba a la seu de la policia de Gaziantep, Turquia, i va provocar la mort de dos policies i va ferir més de vint persones.",
+   "hyp": "ahí el matí va explotar un cotxe bomba a la seu de la policia de ganse turquia i va provocar la mort de dos policies i va ferir més de vint persones",
+   "audio_sec": 11.04,
+   "sec": 3.8672842979431152
+  },
+  {
+   "sid": "1980",
+   "ref": "Malauradament, estudiar el flux del tràfic és difícil perquè no es pot preveure el comportament del conductor amb el cent per cent de certesa.",
+   "hyp": "malauradament estudiar el flux del tràfic és difícil perquè no es pot preveure el comportament del conductor amb el 100 de certesa",
+   "audio_sec": 9.66,
+   "sec": 4.087731838226318
+  },
+  {
+   "sid": "1815",
+   "ref": "La bomba de fissió funciona amb el principi que cal energia per a unir un nucli amb molts protons i neutrons.",
+   "hyp": "la bomba d'afició funciona amb el principi que cal energia per a unir un nucli amb molts protons i neutrons",
+   "audio_sec": 8.1,
+   "sec": 2.598020315170288
+  },
+  {
+   "sid": "1939",
+   "ref": "Igualment després de la Revolució, les ocupacions es van obrir a tots els homes que ho van sol·licitar permetent que els més ambiciosos i exitosos ho aconseguissin.",
+   "hyp": "igualment després de la revolució les ocupacions es van obrir a tots els homes que ho van sol licitar permetent que els més ambiciosos i exitosos ho aconseguissin",
+   "audio_sec": 9.24,
+   "sec": 3.14481258392334
+  },
+  {
+   "sid": "1681",
+   "ref": "Ara bé, l'experimentació no és pas l'únic, i un experiment és una prova utilitzada per eliminar una o més de les possibles hipòtesis; la formulació de preguntes i d'observacions també guien la investigació científica.",
+   "hyp": "ara bé l'experimentació no és pas l'únic i un experiment és una prova utilitzada per eliminar una o més de les possibles hipòtesis la formulació de preguntes i d'observacions també guia en la investigació científica",
+   "audio_sec": 16.2,
+   "sec": 5.512865781784058
+  },
+  {
+   "sid": "1743",
+   "ref": "La majoria de les interpretacions del determinisme tecnològic comparteixen dues idees generals: que el desenvolupament de la tecnologia en si mateix segueix un camí en gran mesura més enllà de la influència cultural o política, i que la tecnologia, al mateix temps, té \"efectes\" a les societats que són inherents, en lloc d'estar socialment condicionada.",
+   "hyp": "la majoria de les interpretacions del determinisme tecnològic comparteix en dues idees generals que el desenvolupament de la tecnologia en sí mateix segueix un camí en gran mesura més enllà de la influència cultural o política i que la tecnologia al mateix temps té efectes de les societats que són inherents en lloc d'estar socialment condicionada",
+   "audio_sec": 26.1,
+   "sec": 11.55244255065918
+  },
+  {
+   "sid": "1733",
+   "ref": "La primera de les 78 recomanacions és que la nova iniciativa diplomàtica es prengui en consideració abans de la fi d'enguany per a assegurar les fronteres de l'Iraq davant de les intervencions hostils i re-establir les relacions diplomàtiques amb els seus veïns.",
+   "hyp": "la primera de les santa-vuit recomanacions és que la nova iniciativa de diplomàtica es prengui en consideració abans de la fi d'enguany per assegurar les fronteres de l'irac davant de les intervencions hostils i restablir les relacions diplomàtiques amb els seus veïns",
+   "audio_sec": 15.06,
+   "sec": 5.388401985168457
+  },
+  {
+   "sid": "1956",
+   "ref": "Utilitzar vaixells per transportar mercaderies és, amb diferència, el mètode més eficient de traslladar grans quantitats de persones i mercaderies a través dels oceans.",
+   "hyp": "utilitzar baixells per transportar mercaderies és amb diferència el mètode més eficient de traslladar grans quantitats de persones i mercaderies a través dels oceans",
+   "audio_sec": 14.1,
+   "sec": 5.275153398513794
+  },
+  {
+   "sid": "1739",
+   "ref": "Al cim d'1 de les muntanyes al nord de la Meca, la cova es troba completament aïllada de la resta del món.",
+   "hyp": "al sim d'una de les muntanyes al nord de la meca la cova es troba completament aïllada de la resta del món",
+   "audio_sec": 9.58,
+   "sec": 4.320297718048096
+  },
+  {
+   "sid": "1817",
+   "ref": "La zona Schengen, tot i així, funciona com a un sol país en aquest aspecte.",
+   "hyp": "la zona shengen tot i així funciona com a un sol país en aquest aspecte",
+   "audio_sec": 7.72,
+   "sec": 3.442938804626465
+  },
+  {
+   "sid": "1844",
+   "ref": "La superfície de la Lluna està feta de roques i pols. La capa exterior de la Lluna s'anomena escorça.",
+   "hyp": "la superfície de la lluna està feta de roques i pols la capa exterior de la lluna s'anomena escorça",
+   "audio_sec": 11.82,
+   "sec": 4.384525537490845
+  },
+  {
+   "sid": "1696",
+   "ref": "Segons investigadors de la universitat, els dos compostos reaccionen l'un amb l'altre per formar cristalls que poden bloquejar la funció renal.",
+   "hyp": "segons investigadors de la universitat els dos compostos reaccionen l'una amb l'altra per formar cristalls que poden bloquejar la funció renal",
+   "audio_sec": 11.04,
+   "sec": 4.139901161193848
+  },
+  {
+   "sid": "1804",
+   "ref": "L'Institut per a la Justícia i la Democràcia a Haití ha fet referència a estudis independents que suggereixen que va ser el contingent nepalès de les forces de pau de les Nacions Unides qui va introduir inadvertidament la malaltia a Haití.",
+   "hyp": "l'institut per a la justícia i la democràcia aiti ha fet referència a estudis independents que suggereixen que va ser el contingent napalès de les forces de pau de les nacions unides qui va introduir inadvertidament la malaltia aiti",
+   "audio_sec": 18.0,
+   "sec": 7.392374038696289
+  },
+  {
+   "sid": "1746",
+   "ref": "Les plantes fabriquen el seu aliment a partir del sol mitjançant la fotosíntesi. També fan ombra.",
+   "hyp": "les plantes fabriquen el seu aliment a partir del sol mitjançant la fotosíntesi també fa nombre",
+   "audio_sec": 10.5,
+   "sec": 4.58245062828064
+  },
+  {
+   "sid": "1770",
+   "ref": "Això sembla raonable, perquè no tenim pas la sensació que la Terra s'estigui movent, o sí?",
+   "hyp": "això sembla irraonable perquè no tenim pas la sensació que la terra s'estigui movent o sí",
+   "audio_sec": 9.48,
+   "sec": 4.1382951736450195
+  },
+  {
+   "sid": "1810",
+   "ref": "El governador de Califòrnia Arnold Schwarzenegger va firmar una llei que prohibeix vendre o llogar videojocs violents a menors.",
+   "hyp": "el governador de califòrnia arnold swart snager va afirmar una llei que prohibeix vendre o llugar videojocs violents a menors",
+   "audio_sec": 9.96,
+   "sec": 3.228996515274048
+  },
+  {
+   "sid": "1896",
+   "ref": "USA Gymnastics i la USOC tenen el mateix objectiu: fer que la gimnàstica, i altres esports, siguin tan segurs com sigui possible perquè els atletes puguin perseguir els seus somnis en un entorn segur, positiu i empoderat.",
+   "hyp": "use gimnàstics i lauso tenen el mateix objectiu fe que la gimnàstica i altres esports siguin tan segurs com sigui possible perquè els atletes puguin perseguir els seus somnis en un entorn segur positiu i empoderat",
+   "audio_sec": 15.42,
+   "sec": 5.5669543743133545
+  },
+  {
+   "sid": "1879",
+   "ref": "Hom tan sols es pot preguntar en què es convertirà el teclat quan sorgeixi quelcom més nou.",
+   "hyp": "om tan sols es pot preguntar en què es convertirà al teclat quan sorgeixi quel com més nou",
+   "audio_sec": 6.6,
+   "sec": 2.543360948562622
+  },
+  {
+   "sid": "1977",
+   "ref": "Les manades les formen d'un a tres mascles adults relacionats juntament amb fins a trenta femelles i cadells.",
+   "hyp": "les manades les formen d'un a tres mascles adults relacionats juntament amb fins a 30 famelles i cadells",
+   "audio_sec": 8.88,
+   "sec": 3.588914155960083
+  },
+  {
+   "sid": "1744",
+   "ref": "Com més petit sigui el nombre de Rossby, menys activa serà l'estrella respecte a les inversions magnètiques.",
+   "hyp": "com més petits siguinel nombre de rosbey menys activa serà l'estrella respecte a les inversions magnètiques",
+   "audio_sec": 7.2,
+   "sec": 2.5184290409088135
+  },
+  {
+   "sid": "1803",
+   "ref": "La humitat de les mans reacciona amb les capes externes, la qual cosa provoca una sensació estranya i forma una espècie de barrera.",
+   "hyp": "la umitat de les mans reacciona amb les capes externes la qual cosa provoca una sensació estranya i forma una espècie de barrera",
+   "audio_sec": 11.84,
+   "sec": 4.610441207885742
+  },
+  {
+   "sid": "1706",
+   "ref": "Les esglésies més tradicionals sovint celebren una Vigília Pasqual la nit de dissabte durant el cap de setmana de Pasqua, i les congregacions solen iniciar les celebracions al toc de la mitjanit per a celebrar la resurrecció de Crist.",
+   "hyp": "les esglésies més tradicionals sovint celebren una vigi la pasqual la nit de dissabte durant el cap de setmana de pasqua i les congregacions solen iniciar les celebracions al toc de la mitjanit per a celebrar la resurrecció de ct",
+   "audio_sec": 15.84,
+   "sec": 5.219202995300293
+  },
+  {
+   "sid": "1944",
+   "ref": "Aquestes són a vegades platges familiars plenes amb una bona gamma de botigues al llarg de la costa. Nedar és segur.",
+   "hyp": "aquestes són avegades platges familiars plenes amb una bona gama de botigues al llarg de la costa nedà és segur",
+   "audio_sec": 11.56,
+   "sec": 4.150627851486206
+  },
+  {
+   "sid": "2006",
+   "ref": "Els elements com el calci i el potassi es consideren metalls. És clar que també hi ha altres metalls com l'argent i l'or.",
+   "hyp": "els elements com el calci i el potaci es consideren metalls és clar que també hi ha altres metalls com l'argent i l'or",
+   "audio_sec": 13.62,
+   "sec": 4.612599611282349
+  },
+  {
+   "sid": "1983",
+   "ref": "La paraula civilització prové del llatí civilis, que vol dir civil, relacionat amb el llatí civis, que vol dir ciutadà, i civitas, amb el significat de ciutat o ciutat-estat, i això també defineix d'alguna manera les dimensions de la societat.",
+   "hyp": "la paraula civilització prové del llatí cíbilis que vol dir cívil relacionat amb el llatí sívis que vol dir ciutadà i síbitas amb el significat de ciutat o ciutat estat i això també definiix d'alguna manera les dimensions de la societat",
+   "audio_sec": 22.46,
+   "sec": 8.425169229507446
+  },
+  {
+   "sid": "1847",
+   "ref": "Va ser rebut per Wong Kan Seng, viceprimer ministre de Singapur, i va tractar assumptes de comerç i terrorisme amb el primer ministre Lee Hsien Loong.",
+   "hyp": "va ser rebut per wong kang seng viceprimer ministre de singapur i va tractar assumptes de comerç i terrorisme amb el primer ministre le seng lon",
+   "audio_sec": 11.28,
+   "sec": 3.948280096054077
+  },
+  {
+   "sid": "1937",
+   "ref": "Tanmateix, aquests plans van tornar-se obsolets al llarg de la nit, quan més de 800.000 soldats de l'Exèrcit Roig de la Unió Soviètica van entrar i crear els fronts a Belarús i Ucraïna després d'haver envaït les regions orientals de Polònia violant el Tractat de Pau de Riga, el Pacte de No-Agressió soviètic-polonès i altres tractats internacionals, bilaterals o multilaterals.",
+   "hyp": "tanmateix aquests plans van tornar-se obsolets al llarg de la nit quan més de 8000.0000 soldats de l'exèrcit roic de la unió soviètica van entrar i crear els fronts a belarús i ucraïna després d'haver envair les regions orientals de polònia violant el tractat de pau de riga el pacte de no agresió soviètic polonès i altres tractats internacionals bilaterals o multilaterals",
+   "audio_sec": 28.82,
+   "sec": 9.47635006904602
+  },
+  {
+   "sid": "1700",
+   "ref": "És més prim sota els mars lunars i més gruixut sota les zones muntanyoses.",
+   "hyp": "és més prim sota els mars lunars i més gruixut sota les zones muntanyoses",
+   "audio_sec": 9.74,
+   "sec": 3.4711947441101074
+  },
+  {
+   "sid": "1924",
+   "ref": "Quatre esquiadores del grup femení d'assegudes no acabaren les seves curses, i 45 del total de 117 esquiadors de l'eslàlom gegant no aconseguiren classificar-se en la cursa.",
+   "hyp": "quatre esquiadores del grup femení dassegudes no acabaren les seves curses i quaranta-cinc del total de cent disset esquiadors de l'eslalum gegant no aconseguiren classificar-se en la cursa",
+   "audio_sec": 11.76,
+   "sec": 3.9478018283843994
+  },
+  {
+   "sid": "1865",
+   "ref": "Els creuers a Sant Petersburg inclouen un temps a la ciutat. Els creuers de passatgers estan exemptes dels requisits de visat (comproveu les condicions).",
+   "hyp": "els creuers a sant petersburg inclouen un temps a la ciutat els creuers de passetgers estan exemptes dels requisits devisat comproveu les condicions",
+   "audio_sec": 11.34,
+   "sec": 3.8719475269317627
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "model": "facebook/mms-1b-all",
+ "tag": "mms",
+ "adapter": "yor",
+ "dataset": "yo_ng",
+ "source": "earlier run: results/african/mms_yor.json",
+ "n": 40,
+ "audio_seconds": 705.42,
+ "seconds": 250.08312153816223,
+ "rtf": 0.3545166305720879,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Dr. Malar Balasubramanian, ẹni ọdún mọ́kàndínlọ́gbọ̀n ní wọ́n rí ní Blue Ash, Ohio, agbègbè tó dàbí máìlì márùndínlógún sí àríwá Cincinnati, tó sùn sí ẹ̀gbẹ́ ojú ọ̀nà nínú aṣọ T-shirt àti àwọ̀tẹ́lẹ̀ nípò tó sàfihàn pé ó ń lo òògùn.",
+   "hyp": "dọọr. malla balasubramania ẹni ọdún mọ́kàndílọ́gbọ̀n ni wọ́n rín ní blu as oiho agbègbè tó dàbí máìlì márùndílógún sí àríwá sisinati tó sún sí ẹgbẹ́ ojúnà nínú aṣọ tíṣẹt àti àwọ tẹ́lẹ̀ nípo tó sàfihàn pé ó ń lo ògun"
+  },
+  {
+   "sid": "1931",
+   "ref": "Ìgbọ́jàlọ ló ma ń lo ìpèsè náà dáadáá, pẹ̀lú pleasure craft, àti ìrín àjò tó ní détà àti ohùn.",
+   "hyp": "ìgbọ́jà lọ ló má ń lò ìpèsè náà dáadáa pẹ̀lú plasure craft àti ìrìnàjò tó ní détà àti ohùn"
+  },
+  {
+   "sid": "1889",
+   "ref": "Ó ti mún ọkọ̀ ojú irin, ọkọ̀ ilẹ̀ àtàwọn ohun èlò ìrìnnà míràn wá.",
+   "hyp": "òó ti mú ọkọ̀ọ ojú rin ọkọ̀ọ ilẹ̀ àtàwọn ohun èlò mííràn wáá"
+  },
+  {
+   "sid": "1836",
+   "ref": "Àwọn èyàn ti mọ̀ nípa àwọn kemika pepe bí wúrà, fàdákà àti kọ́pa àtijọ́, torípé a lè rí wọn ní ìṣẹ̀dá ní ipò àdáyéba wọn, kò dẹ̀ le jù láti wú wọn jáda láti inú ilẹ̀ pẹ̀lú irinṣẹ́ àtilẹ̀bá.",
+   "hyp": "àwọn èyàn ti mọ̀ nípa wọn kẹmikà pépé bi wúrà fadáka àti kopa tijọ torí pé a lerín wọn ní ìsẹ̀dá ní ipò ajáyéba wọn kò dẹ lé ju láti wù wọn jjáda láti inu ilẹ pẹ̀lú ìríniṣẹ àti ilẹ̀ bá"
+  },
+  {
+   "sid": "1913",
+   "ref": "Kikun ekun ko dabi ti kinikun to kun, sugbon o dabi gbolohun aso, oro onigbe.",
+   "hyp": "kíkùn ẹkùn kò dàbí tí kìnì wọn tó kùn ṣùgbọ́n ó dàbí gbólóhùn asọ ọ̀rọ̀ onígbẹ̀ẹ́"
+  },
+  {
+   "sid": "1791",
+   "ref": "Máṣe bá ojú òpó náà jẹ́ nípa ṣíṣà mí si tàbí àwòrán tó wà ní ogiri.",
+   "hyp": "má se bá ojú òpó náà jẹ́ nípa sísámisi tàbí àwòrán tó wà ní ògiri"
+  },
+  {
+   "sid": "1909",
+   "ref": "Àwọn ẹgbẹ́ àfojúrí ní a gbé papọ̀ bí ẹgbẹ́ tí a kan ní ìgbàgba nínú rẹ̀, ṣùgbọ́n ìyàtọ̀ díẹ̀ wà nínú rẹ̀.",
+   "hyp": "àwọn ẹgbẹ́ afojúrí ní a gbé papọ̀ bíi ẹgbẹ́ tí a kàn ní ìgbàgbọ nínú rẹ̀ ṣùgbọ́n èyàtọ̀ díẹ̀ wà nínú rẹ"
+  },
+  {
+   "sid": "1787",
+   "ref": "Búlọ́gìn jẹ́ ohun èlò tó ń ṣe ìwúrí fún àjọṣepọ̀, tí ó sì ń ṣe ìrànwọ́ fún àwọn akẹ́kọ̀ọ́ láti mú ìmọ̀ ẹ̀kọ́ kọjá ilé ẹ̀kọ́.",
+   "hyp": "búnlọbin je ohun ilò to n se iwori fun ajọṣepọ ti o si n se iranwọ fun awọn akékọ lati mu imọ ikọ kọja ile ẹkọ"
+  },
+  {
+   "sid": "1672",
+   "ref": "Sọ́ra kí o ma se jẹ́kí aṣọ náà gbóná jù, (èyi tó lè fa ìsúnkì tàbí kó jó tó bá ti pọ̀jù).",
+   "hyp": "sọra kí o mọ ba jẹ́ kí asọ náà gbónáju èyí tí o le fa ìsúnkì tàbí kí ó jó tí o bá ti pọjù"
+  },
+  {
+   "sid": "1940",
+   "ref": "Láì fi nkankan sílẹ̀, kò yẹ kó jẹ́ ìyàlénu tí àwọn babanla wa wá èsì fún “ìṣòro ounje ìdàgbàsókè” lọ́nà tó fẹ́ jọ bíi ti àwọn ọ̀bọ sàfánà ṣe n ṣe tiwọn.",
+   "hyp": "láì fi nǹkanka sílẹ̀ kò yẹ kó jẹ́ ìyàlẹ́nu tí àwọn baba nlá wá wá èsì fún ìsòro ónjẹ ìdàgbàsókè lọ́nà tó fẹ́ jọ bí ti àwọn ọ̀bọ safana se ń se ti wọn"
+  },
+  {
+   "sid": "1848",
+   "ref": "Àdó olóró tí wọ́n so mọ ọkọ̀ tí wọ́n wa lọ sí àgọ́ àwọn ọlọ́pàá ní Gaziantep, lórílẹ̀èdèTurkey, láàárọ̀ àná pa ọlọ́pàá méjì, tí ó sì ṣe àwọn tó tó ogún léṣe.",
+   "hyp": "àdo olóró tí wọ́n somọ́ ọ̀kọ̀ tí wọ́n wà lọ sí àgo àwọn ọlọ́paá ni ganziatep lórílé-èdè turkey láàrọ ànàpa ọlọ́paá méjì tí ó sì ṣe àwọn tó ogún léṣe"
+  },
+  {
+   "sid": "1980",
+   "ref": "Ó seniláànú wípé, kíkọ nípa lílọ bíbọ̀ ọkọ̀ nira nítori ìhùwàsí awakọ̀ kò se é sọ sílẹ̀ pẹ̀lú ìdájú ìdá ọgọ́rùn ún.",
+   "hyp": "ó se ni láànú pípé kíkọ́ nípa lílọ bíbọ̀ ọkọ̀ nira nítorí òwàsí awakọ̀ kò ṣe sọ sílẹ̀ pẹ̀lú ìdájú ìdá ọ0ọ́rùn"
+  },
+  {
+   "sid": "1815",
+   "ref": "Bọ́ọ̀mù ṣiṣẹ́ lóri pé ó gba agbára láti jẹ́ kó wà paps pẹ̀lú nucleus àti ọ̀pọ̀lọpọ̀ protons àti neutrons.",
+   "hyp": "bọọ̀mù siṣẹ́ lórí pé ó gba agbára láti jẹ́ kó wà papọ̀ pẹ̀lú nucleus àti ọ̀pọ̀lọpọ̀ protons àtu newtrons"
+  },
+  {
+   "sid": "1939",
+   "ref": "Síwáájú si lẹ́yìn ìsọ̀tẹ̀ náà àyè láti sisé si´ sílè fún gbogbo àwọn òlùbèwò okùnrin èyí tó fi àyè gba àwọn to ní ìtalára àti pẹgẹdẹ́ jùlọ láti sẹ àsèyor.",
+   "hyp": "síwájú sí  lẹ́yìn ìsọ̀tẹ̀ náà àyè láti siṣẹ́ sí sílẹ̀ fún gbogbo àwọn olùbẹ̀wò ọkùnrin èyí tó fi àyègba àwọn tó ní ìta lára àti pegedéjù lọ láti se àsèyọrí"
+  },
+  {
+   "sid": "1681",
+   "ref": "Kò dá nìkan wà, ìṣèdánwò, ṣíṣe ìdánwó jẹ́ ìdárawò tí a lò láti pa ìkan tàbí méjì rk nínu àwọn àlàyé ìdáwọ́lé, nípa bibèrè ìbéèrè,ṣíṣe àwọn àkíyèsí tún ṣe ìtọ́sọ́nà ìwádìí.",
+   "hyp": "ko da nikan wa sise itanwo je idarawo ti a lo lati pa ikan tabi meji nínu awon alaye idawole nipa bibere ibere sise awon akíyesi tun se itosona ìwadi"
+  },
+  {
+   "sid": "1743",
+   "ref": "Ọ̀pọ̀lọpọ̀ àwọn ìtunmọ̀ ìpinu ìmọ̀ ẹ̀rọ pín àbá méjì, pé ìdágbàsóké ìms ẹ̀rọ fún rarẹ̀ fàyègba ọ̀nà tó jù àṣà àti òṣèlù lọ, ìms ẹ̀rọ nà ní “ipa” lóri àwùjọ tí a jogúnbá, jú àwùjọ ìlóniníyè lọ.",
+   "hyp": "ọ̀pọ̀lọpọ̀ àwọn ìtumà ìpinnu ìmọ̀ ẹ̀rọ pin àbá méjì pé ìdagba sókè ìmọ̀ ẹ̀rọ fún ara rẹ̀ fààyègba ọ̀nà tó jo àsà àti òsèlú lọ ìmọ̀ ẹ̀rọ ni ipa lórí àwùjọ tí ajogúnbá ju àwùjọ ìlọni lẹ́yìn lọ"
+  },
+  {
+   "sid": "1733",
+   "ref": "Ọ̀kan lára àwọn àlàkalẹ̀ méjìdínlọ́gọ́rin ni wípé wọ́n gbọ́dọ̀ gbé ìgbésẹ̀ ìlànà òsèlú kó tó di òpin odún yìí láti le gba ibodè Iraq tako ìdásí tó le, àti sísàtúngbékalẹ̀ àjọsepọ̀ tó dánmọ́rán pẹ̀láwọn alájọgbé.",
+   "hyp": "ọ̀kan lára àwọn àlàkalẹ̀ méjì ìdínlọ́gànrìn ni wípé wọ́n gbọdọ̀ gbé ìgbésẹ ìlànà òsẹdú kó tó di òpin ọdún èyí láti lègbà ìbòdè iraq kàkọ sílẹ̀ ìdásí tó lé àti sísàtùn gbékalẹ̀ àjọ sepọ̀ tó ń dánmọ́ràn pẹláwọn àlájọ gbé"
+  },
+  {
+   "sid": "1956",
+   "ref": "Lílo ọkọ̀ ojú omi láti kó ọjà ni ọ̀nà tí ò sì dára jùlọ láti ko ènìyàn tàbí ẹrù tí ó pọ̀ kọjá ní orí òku.",
+   "hyp": "lílò ọkọ̀ ojú omi láti kó ọjà ní ọ̀nà tí ó sì dárajò èlọ láti ìkó ènìyàn tàbí erùs tí ó pọ̀ kọjá ní orí òkù"
+  },
+  {
+   "sid": "1739",
+   "ref": "Ìsinmi lórí ọ̀kan lára àwọn òkè àríwá Mecca, ihò àpáta náà ni a yàsọ́tọ̀ sí ìyókù lágbàáyé.",
+   "hyp": "ìsinmi lórí ọ̀kan lára àwọn òkè àríwá mẹ́kà ihò àpáta náà ní ayà sọ́tọ̀ sí ìyókù lágbàyí"
+  },
+  {
+   "sid": "1817",
+   "ref": "Agbegbe Sengeni, sugbon o n sise bii ilu oto ni owo yi.",
+   "hyp": "agbegbé sengeni ṣùgbọ́n ó ń siṣẹ́ bíi ìlú ọ̀tọ̀ ní ọwọ́ yìí"
+  },
+  {
+   "sid": "1844",
+   "ref": "Àpáta àti eruku ni wọ́n fi se pẹpẹ òṣùpá. Ìpele ìta òṣùpá ni wọ́n ń pè ní èèpa.",
+   "hyp": "àpáta àti eruku ni wọn fi n se pẹpẹ òṣùpa yipele ìta òṣùpa ni wọn pè ní ipà"
+  },
+  {
+   "sid": "1696",
+   "ref": "Àwọn ìsopọ̀ méjì náà siṣẹ́pọ̀ pẹ̀lú ara wọn láti di àwọn kìrísítà tí ó lè dí iṣẹ́ kídìnrín lọ́wọ́ gẹ́gẹ́ bí àwọn olùsàyẹ̀wò ilẹ́ẹ̀kọ́ fásitì ti wí.",
+   "hyp": "awon isopo meji naa si sepo pelu ara won lati di awon kirisita ti o le di ise kidirinlowo gege bii awon olusayewo ile eko fasiti ti wi"
+  },
+  {
+   "sid": "1804",
+   "ref": "Ilẹ́-ẹ̀kọ́ fún òdodo àti ìjọba tiwantiwan ti Haiti ti tọ́ka sí àwọn ìwádìí olómìnira tí ó dá àbá pẹ́ ikọ́ ọmọ ogun ti Nepal fún àlàáfíà ní UN pẹ̀lú àìmọ̀ kó àrùn náà wọ Haiti.",
+   "hyp": "ilé ẹ̀kọ́ fún òdodo àti ìjọba ti wa n tiwa ti àiti ti tọ́ka sí àwọn ìwádì olómìnira ti o dáàbá pé ikọ ọmọ ogun ti nepal fún àlàáfíà ní un pẹ̀lú àìmọ kó àrùn náà wọ àíti"
+  },
+  {
+   "sid": "1746",
+   "ref": "Fotosintesisi ni ọ̀nà tí àwọn ewé ma n gbà gi ṣe ounje wọn láti orun. Wọ́n dẹ̀ ma n pèsè àbò.",
+   "hyp": "fotosintesisi ni ọnà tí awọn iwe ma n gbagi se ounjẹ wọn lati orùn wọn de ma n pèse abo"
+  },
+  {
+   "sid": "1770",
+   "ref": "Ẹ̀yí mú ọpọlọ wá, torí wípé kò dà bí ẹni wípé pé ayé ń yí, àbí ó dàábẹ̀?",
+   "hyp": "èyí mú ọpọlọwá torí wípe kò dàbí ẹni wípe pé ayé nyì àbi o dàbe"
+  },
+  {
+   "sid": "1810",
+   "ref": "Gomina Kalifonia Arnold Schwarzenegger fowosi ofin titun ti o pa leewo lati ya tabi ta ere fidio to ni ijakadi, si awon omo kekere..",
+   "hyp": "gomìnà california alod suazenega fọwọ́ sí òfin tintun tí ó paá lé wọ láti yà tàbí ta eré vídíò tó ní ìjàkade sí àwọn ọmọ kékeré"
+  },
+  {
+   "sid": "1896",
+   "ref": "Àwọn Asángun ilẹ̀ USA ati USOC ní àfojúsùn kanáà — èyí tó mún kí ààbò eré ìdárayá ìsangun àtawọn míran wà fáwọn eléréje láti le ma siṣẹ́ tọ àlá wọn ní àyíká tó láàbò, tó dára tó sì seégbé.",
+   "hyp": "àwọn asángun ilẹ̀ usa àti usoc ní àfojúsùn kannáà èyí tó mú kí ààbo eré ìdárayá ìsángun àtàwọn mííràn wá wàfáwọn elérè èje láti le máa siṣẹ́tọ àlá wọn ní àyíká tó láàbò tó dára tó sì seyé gbé"
+  },
+  {
+   "sid": "1879",
+   "ref": "Èèyàn a kàn máa rokàn pé kí ni yóò gbẹ̀yìn dùrù nígbàtí kò bá si nǹkan kan.",
+   "hyp": "èyàn ákàn máa ro kan pé kí ni yíò gbẹyin duuru nígbàtí kò bá sì nǹkankan"
+  },
+  {
+   "sid": "1977",
+   "ref": "Àkójọpọ̀ kínìú jẹ́ akọ métà, pẹ̀lú ọgbọ̀n abo àti àwọn ọmọ wọn.",
+   "hyp": "àkójọpọ kìniún jẹ́ akọ mẹ́ta pẹ̀lú ọgbọ̀n abo àti àwọn ọmọ wọn"
+  },
+  {
+   "sid": "1744",
+   "ref": "Bí nọ́ḿbà Rossby bá se kéré tó, bẹ́ẹ̀ náà ni iye ìràwọ̀ kò se ní lágbára sí ní ìtọ́ka sí ìdápadà sẹ́yìn agbérin.",
+   "hyp": "bí namba rusby bá se kéré tó bẹ́ẹ̀ náà ni iye ìràwọ̀ kò se ní lágbára sí ní ìtọ́ka sí ìdápadà sẹ́yìn agbérin"
+  },
+  {
+   "sid": "1803",
+   "ref": "Ọ̀rinrin ọwọ́ rẹ yíò dáhùn kíákíá sì ìpele tó wà níta, èyí tí yíò rí bákan tàbí se àkójọ ìkaraun.",
+   "hyp": "ọ̀rìnrin ọwọ́ rẹ̀ yíò dáhùn kíákíá sí ìpele tí ó wà níta èyí tí yíò yọrí bákan tàbí se ààkójọ ìkaàrùnún"
+  },
+  {
+   "sid": "1706",
+   "ref": "Ọ̀pọ̀lọpọ̀ ṣọ́ọ̀ọì ni wọn má a ń ṣe ìṣọ́-òru ọdún àjíǹde ni alẹ́ ọjọ́ Àbámẹ̀ta òpin ọ̀sẹ̀ àjíǹde. Ní ọ̀gànjọ́ òru, àwọn ọmọ ìjọ a má a fò fún ayọ̀ nítorí àjíǹde Krístì.",
+   "hyp": "ọ̀pọ̀lọpọ̀ sọọsì ni wọ́n má n se ìsó oru ọdún àjíǹde ní alé ọjọ́ àbá mẹ́ta òpin ọnsẹ àjínde ní ọgànjọ oru àwọn ọmọ ìjọ máa fò fún ayọ̀ nítorí àjíǹde kristi"
+  },
+  {
+   "sid": "1944",
+   "ref": "Awon etiosa yi je ti elebi ti ere maa n po si nigba miin, won ni orisirisi oja ni eti oda. Omi wiwe o lewu.",
+   "hyp": "àwọn etíọ̀sà yìí jẹ́ ti ẹlẹ́bi tí eré rẹ ma ń pọ̀ sí nígbàmí wọn ní orísìrísì ọjà ni ebi tí ó dá omi wíwẹ óléwu"
+  },
+  {
+   "sid": "2006",
+   "ref": "Awọn ohun elo bii kasiọmu ati potasiọmu jẹ gẹgẹ bi irin, bẹẹ ni irin bii wura ati fadaka naa wa.",
+   "hyp": "àwọn ohun elò bíi táásíọmù àti pòtá síọmù jẹ́ gẹ́gẹ́ bí irin bẹ́ẹni irin bí iwúrà àti fàdákà náà wà"
+  },
+  {
+   "sid": "1983",
+   "ref": "Ọ̀rọ̀ tí à ń pè ní ọ̀làjú wá látí inú èdè ìlú Latin, èyí tó túmọ̀ sí ọ̀làjú ilẹ̀ Latin, civitas túmọ̀ sí ìlú tàbí ìpínlẹp àti pé wọ́n tún fi í se àlàyé bí àwùjọ se tóbi tó.",
+   "hyp": "ọ̀rọ̀ tí a ń pè ní ọlàjù wa láti inú edé látin èyí tí ó túnmọ̀ sí ọ̀làjú ilẹ̀ látin cvita túnmọ̀ sí ìlú tàbí ipínlẹ̀ àti pé wọn tún má fi ń se àlàyè bí àwùjọse tóbi tó"
+  },
+  {
+   "sid": "1847",
+   "ref": "Igbákejì Olórí Singapo Wongi Kani Sengi ló kíi o dẹ̀ sọ̀rọ̀ ní ba isòwò àti ọ̀rọ̀ ìhàlẹ̀ pẹ̀lú Olórí Singapo Lee Hsien Loongi.",
+   "hyp": "igbákejì olórí singapore wọń gikani zengi lọ kíyó dẹ̀sọ̀rọ̀ ní bá ìsòwò àti ọ̀rọ ìhàlẹ̀ pẹ̀lú olórí singapore li siẹ longe"
+  },
+  {
+   "sid": "1937",
+   "ref": "Amóò, àwọn ètò wọ̀nyí kúròláṣà mọ́jú nígbàtí bíi ajagun 800,000 láti Egbe Ajagun Pupa tì Ìgbìmọ̀ Sofieti wọlé, wọ́n díbọ́n Belarusi àti Yukireni léhin tí wọ́n ṣẹ́gun apá ila òórùn Polandi, ní ìlòdì sí Àdéhùn Àláfíà Riga, Àdéhùn Má-Jàkadì Sofieti-Polandi, pẹ̀lú gbogbo àwọn Àdéhùn ìlúsílù, àti t’oníìlú méjì ati t’oníìlú púpọ̀ si.",
+   "hyp": "àmọ́ awìn ètò wọn yí kúrò lásà mọ́jú nígbàtí bi ajagun 800,000 láti ẹgbẹ ajagun pupa ti ìgbìmọ sofieti wọlé wọ́n díbọn belarusi àti yikureni lẹ́yìn tí wọ́n sẹ́gun apa ilà hoorun polandi ní ìlòdì sí àdéhùn àlàáfíà riga àdéhun majakadi sofieti polandi pẹlú gbogbo àwọn àdéhùn ìlísùlù àti to nílú méjì àti to nílu púpọ̀ sí"
+  },
+  {
+   "sid": "1700",
+   "ref": "Ó tínrín lábé òsùpá lójú òfuruufú o si nípọn lábé ní àwọn èbá óké ipó òsùpá.",
+   "hyp": "ó tínrén lábẹ́ òṣùpá lójú òfurufú ó sì nípọn lábẹ́ ni àwọn ìbà òkè ipò òṣùpá"
+  },
+  {
+   "sid": "1924",
+   "ref": "Àwọn afòlókè mẹ́rin nínú ẹgbẹ́ àwọn obìnrin kùnà láti parí àwọn iṣẹ́ wọn, àti márùndínláàdọ́ta nínú mẹ́tàdínlọ́gọ́fà àwọn olùfò nínú ikọ̀ Giant Slalom ló kùnà láti rípò nínú ìdíje.",
+   "hyp": "àwọn afòlókè mẹ́rin nínú ẹgbẹ́ àwọn obìnrin kùnà láti parí àwọn iṣẹ wọn àti máárùún dínláádọ́ta nínú mẹ́ta dínlọ́gọ́fà àwọn olùfò nínú ikọ gianselalom ló kùnà láti rípò nínú ìdíje"
+  },
+  {
+   "sid": "1865",
+   "ref": "Lára ìrìnkiri Petersburg ni mímọ́ fi àkókó kún ìlú. Àwọn èrò Cruise ni ìyọ̀ǹda àlàkalẹ̀ ìwé ìrìnnà (yẹ̀ẹ́wò).",
+   "hyp": "lára ìrìnkiri petersburg ni mímọ̀ fi akókò kún ìlú àwọn èrò krus mi ìyàndà alákalẹ̀ ìwé ìrìnnà yẹẹwó"
+  }
+ ]
+}

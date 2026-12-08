@@ -1,0 +1,434 @@
+{
+ "model": "facebook/mms-1b-all",
+ "tag": "mms",
+ "adapter": "pcm",
+ "threads": 2,
+ "dataset": "pcm_waxal",
+ "source": "google/WaxalNLP pcm_tts test (CC-BY-SA-4.0)",
+ "n": 60,
+ "audio_seconds": 679.1695624999999,
+ "seconds": 1210.0884473323822,
+ "rtf": 1.7817177243310023,
+ "rows": [
+  {
+   "sid": "Pidgin_M3_002_0183",
+   "ref": "NEMA (National Emergency Management Agency) dey respond to disaster situations like flood, fire, or building collapse",
+   "hyp": "nema nashonal imegensy management agensy dey respond to disasta situashons like flood fire or building kollapse",
+   "audio_sec": 13.104,
+   "sec": 31.704777002334595
+  },
+  {
+   "sid": "Pidgin_F2_001_0019",
+   "ref": "Kelvin paint one fine drawing of a flower wey get five petals wey be blue color, di middle of the flower na yellow color. Di flower get one long stem and leaves wey be green color.",
+   "hyp": "full moo dey reflet on-top wota for nite",
+   "audio_sec": 9.048,
+   "sec": 23.79948401451111
+  },
+  {
+   "sid": "Pidgin_M2_002_0160",
+   "ref": "Kajuru Castle for Kaduna be like old-time European palace, e fine die",
+   "hyp": "kajore karso for kaduna bi like hold time european palas e fine die",
+   "audio_sec": 13.104,
+   "sec": 30.534279823303223
+  },
+  {
+   "sid": "Pidgin_M4_002_0151",
+   "ref": "River Benue dey flow through Nigeria an Cameroon",
+   "hyp": "river benwel dey flow thru nigeria and kamerun",
+   "audio_sec": 4.536,
+   "sec": 21.27975106239319
+  },
+  {
+   "sid": "Pidgin_F4_002_0151",
+   "ref": "2: How many NBA championships Hakeem Olajuwon win?\nAnswer: Hakeem Olajuwon win two NBA championships wit Houston Rockets for 1994 an 1995.",
+   "hyp": "how many nba shampionship hakin oglajuon win ansa hakin ollaju 1ne win two nba shampionship with hustin rockets for 4 and 5",
+   "audio_sec": 18.288,
+   "sec": 35.99279808998108
+  },
+  {
+   "sid": "Pidgin_F1_002_0166",
+   "ref": "Wetin be the name of the rock wey the Egba people Dey hide during war?\nNa Olumo rock. The Egba people Dey run hide inside an during war.",
+   "hyp": "wetin bi di name of di rock wey dey egba pipol dey hide during war na olumo rock di egba pipol dey run hide inside am during war",
+   "audio_sec": 11.304,
+   "sec": 19.739136695861816
+  },
+  {
+   "sid": "Pidgin_F1_002_0135",
+   "ref": "Na Chad we Dey call am, but for French na Tchad!",
+   "hyp": "nijer bi like nija bu na nijer ebi",
+   "audio_sec": 7.128,
+   "sec": 13.516079425811768
+  },
+  {
+   "sid": "Pidgin_M3_001_0075",
+   "ref": "One-fifth of (20 plus 30 plus 40) na 18.",
+   "hyp": "to fift of eighty na thirty to",
+   "audio_sec": 8.232,
+   "sec": 13.177200317382812
+  },
+  {
+   "sid": "Pidgin_F4_002_0191",
+   "ref": "On Good Friday, Christians for Nigeria dey remember di death of Jesus Christ.",
+   "hyp": "on good friday christians for nigeria dey remember di deat of jesus christ",
+   "audio_sec": 8.256,
+   "sec": 17.84019446372986
+  },
+  {
+   "sid": "Pidgin_F4_001_0028",
+   "ref": "Papa, mama an pikin hol hand togeda",
+   "hyp": "papa mama and pikin whole hand togeda",
+   "audio_sec": 9.192,
+   "sec": 18.70676612854004
+  },
+  {
+   "sid": "Pidgin_M4_002_0173",
+   "ref": "Federal Road safety corps (FRSC) dey incharge for teaching road drivers how to drive well to prevent accident. Na Dem dey make sure say everything wey people wey get car suppose get dey complete like drivers license and fire extinguisher.",
+   "hyp": "fedaro safety cups frsc dey en sharge of tishin road drivers how to drive well to prevent acsident na dem dey make sure sey evritin wel pipol well get kar suppose get dey komplete like drivers lisense and fire instinguisha",
+   "audio_sec": 20.04,
+   "sec": 27.857270002365112
+  },
+  {
+   "sid": "Pidgin_F4_002_0201",
+   "ref": "Dem born my sister for Friday",
+   "hyp": "dem born my sista for fry day",
+   "audio_sec": 6.048,
+   "sec": 7.629666090011597
+  },
+  {
+   "sid": "Pidgin_M1_002_0175",
+   "ref": "Beniseed soup na food wey dem like for Benue.",
+   "hyp": "benesid sup na food wey dem like fo benwey",
+   "audio_sec": 4.8588125,
+   "sec": 6.398780822753906
+  },
+  {
+   "sid": "Pidgin_F1_002_0177",
+   "ref": "Na only for Port harcourt you fit chop original Bole",
+   "hyp": "na oly for pota korti fi chop original bolle",
+   "audio_sec": 5.472,
+   "sec": 6.8258137702941895
+  },
+  {
+   "sid": "Pidgin_F2_001_0053",
+   "ref": "Today go cool, temperature go be around 18°C, with small breeze and no sign of rain.",
+   "hyp": "today go kool temperature go bi around eighten digre celsus with small breeze and no sign of rain",
+   "audio_sec": 9.528,
+   "sec": 11.149004697799683
+  },
+  {
+   "sid": "Pidgin_F2_001_0050",
+   "ref": "On Wednesday, rain start again around 9 AM, with small showers wey continue through the day. Around 4 PM, the temperature drop to 19°C, so e no too dey okay for outdoor plans.",
+   "hyp": "on wennesday rain start again around niam with small shawes wey kontinue thru di day around four p m di temperature drop to n dgr s yu so e know two day okay for outdoor plants",
+   "audio_sec": 20.64,
+   "sec": 27.19309711456299
+  },
+  {
+   "sid": "Pidgin_M3_001_0061",
+   "ref": "Weather go cold well well for night as snow go fall well well.",
+   "hyp": "on pus to na tree",
+   "audio_sec": 7.248,
+   "sec": 8.496158838272095
+  },
+  {
+   "sid": "Pidgin_F3_001_0036",
+   "ref": "Three bees dey on top three leaves.Dem dey bring out honey wey sweet.",
+   "hyp": "three beas dey on-top three leafs dem dey bring out honey wey sweet",
+   "audio_sec": 7.392,
+   "sec": 9.159858465194702
+  },
+  {
+   "sid": "Pidgin_M1_002_0192",
+   "ref": "During Durbar Festival, horsemen dey parade for street with fine attire and loud music for kano.",
+   "hyp": "during duba festival hursmen dey paray for street with fine ataya and loud music for kano",
+   "audio_sec": 7.83675,
+   "sec": 9.163927793502808
+  },
+  {
+   "sid": "Pidgin_M1_001_0033",
+   "ref": "Foto of umbrella with plenti colos",
+   "hyp": "foto of ambrella with plenty kollors",
+   "audio_sec": 5.302875,
+   "sec": 6.476976633071899
+  },
+  {
+   "sid": "Pidgin_F1_002_0167",
+   "ref": "Wetin be the name of the river wey meet with Benue river for Lokoja?\n\nNa River Niger Dey meet with river Benue for Lokoja, na why dem Dey call Lokoja confluence town.",
+   "hyp": "wetin bi di name of di river wey meet with benwe river for lockogja na river nija dey meet with river benwe for lockogja na why dem dey koll logkog ja konfluenc town",
+   "audio_sec": 14.064,
+   "sec": 16.782285690307617
+  },
+  {
+   "sid": "Pidgin_F2_002_0167",
+   "ref": "Question:\nWhere in Ogun State people go if dem wan climb big rock and learn about history?\nAnswer:\nNa Olumo Rock for Abeokuta. Na historical place and popular tourist site.",
+   "hyp": "kwn where es ogon state pipol go if dey won klim big rock and learn about istree ansa na olumon rock for abey okota na historikal place and popula story side",
+   "audio_sec": 21.192,
+   "sec": 29.708199501037598
+  },
+  {
+   "sid": "Pidgin_M4_001_0034",
+   "ref": "Dis one na dog wey di owner de follow play with ball wey get red, blue and ash Colors",
+   "hyp": "dis one a dog were di owner dey follow play with boll wey get red blu ash kolos",
+   "audio_sec": 9.144,
+   "sec": 10.284657001495361
+  },
+  {
+   "sid": "Pidgin_M4_001_0025",
+   "ref": "Dis na black and white kettle wey dem dey use boil water or tea",
+   "hyp": "dis na black and white sketl were dem dey use boil wota or tea",
+   "audio_sec": 5.76,
+   "sec": 10.160197019577026
+  },
+  {
+   "sid": "Pidgin_F2_002_0099",
+   "ref": "Everybody dey equal before the law, and dem get right to equal protection of the law without any form of discrimination. Everybody get the right to protection against any discrimination wey go violate this Declaration and against anybody wey try to encourage such discrimination.",
+   "hyp": "evribody dey ekwal before di law and dem get rite to each proteshon of di law without any form of diskriminashon evribody get di rite to proteshon against any diskriminashon wey go vellete dis diklarashon and against anybody wey dey try to enkourage sush diskriminashon",
+   "audio_sec": 23.976,
+   "sec": 29.555217266082764
+  },
+  {
+   "sid": "Pidgin_M4_002_0174",
+   "ref": "Joint Admission Matriculation Board(JAMB). Ma Dem dey incharge of student affairs. For those wey wan enter university.",
+   "hyp": "joint admishon matrikulashon boord jamb na dem dey en charge of student affairs for doz where wone enter univesity",
+   "audio_sec": 9.216,
+   "sec": 10.464710235595703
+  },
+  {
+   "sid": "Pidgin_M2_001_0072",
+   "ref": "one over five times open bracket twenty plus thirty plus forty close bracket dey equal to eighteen",
+   "hyp": "one ova five tims open bracket twenty p tirty p forty klose bracket dey ekwol to eighteen",
+   "audio_sec": 13.536,
+   "sec": 17.652995109558105
+  },
+  {
+   "sid": "Pidgin_F4_002_0154",
+   "ref": "2. : Wetin be di name of Wizkid first album?\nAnswer: Di name of Wizkid first album be \"Superstar\".",
+   "hyp": "wetin bi di name of ret skeed first album ansa di name of rest skeed first album bi supasta",
+   "audio_sec": 12.696,
+   "sec": 17.3922758102417
+  },
+  {
+   "sid": "Pidgin_M3_002_0135",
+   "ref": "For chad side the Lake Chad Basin dey shrink, but Emeka Nwankwo join team wey dey plant trees to save di water for Maiduguri side",
+   "hyp": "for shard side di lake chard basin dey srink but emelca nkonko join tim wey di plant trase to shave di wota for mediogory side",
+   "audio_sec": 20.04,
+   "sec": 26.6528639793396
+  },
+  {
+   "sid": "Pidgin_M1_001_0059",
+   "ref": "For di weather forecast Today, di weather go dey change .",
+   "hyp": "for di weda focus today di weda go dey shange",
+   "audio_sec": 6.1388125,
+   "sec": 8.707681894302368
+  },
+  {
+   "sid": "Pidgin_F1_002_0187",
+   "ref": "When time for Eid-el-Fitr reach, we Dey go Mama Rahima house go chop meat",
+   "hyp": "wen time for edel fitre rish wi dey go mama raime house go chop meet",
+   "audio_sec": 5.736,
+   "sec": 7.8606367111206055
+  },
+  {
+   "sid": "Pidgin_F1_002_0170",
+   "ref": "Better soup like egusi, na money Dey kill am! If you see better egusi, chop am with poundo",
+   "hyp": "betta sup like egusi na money dey kill-am if yu si betta egusi chop am wi paundo",
+   "audio_sec": 7.68,
+   "sec": 9.703083753585815
+  },
+  {
+   "sid": "Pidgin_F4_002_0181",
+   "ref": "Here are five sentences:\n\n1. Di World Health Organization (WHO) dey work hard to ensure say everybody for di world get access to quality healthcare.",
+   "hyp": "here are five sentensis",
+   "audio_sec": 5.04,
+   "sec": 7.720797061920166
+  },
+  {
+   "sid": "Pidgin_F3_001_0093",
+   "ref": "77.Dem say make we forgive person wey vex us seventy seven times . E mean say the person go vex us seventy seven times?.",
+   "hyp": "dem sey make wi forgive pesin wey vex us seventy seven times e mean sey di pesin go vex us seventy-seven times",
+   "audio_sec": 12.24,
+   "sec": 17.302855491638184
+  },
+  {
+   "sid": "Pidgin_F4_001_0057",
+   "ref": "Dị weather no gree person rest today, e start wit sunshine, small time, den heavy rain come fall on pipo.",
+   "hyp": "di weda nor gri pesin rest today e start with sunshine small time den heavy rain kon follo om pipol",
+   "audio_sec": 14.304,
+   "sec": 19.33279800415039
+  },
+  {
+   "sid": "Pidgin_F4_002_0170",
+   "ref": "Na beans dem use dey make moi moi",
+   "hyp": "na beans dem use dey make moy-moy",
+   "audio_sec": 4.776,
+   "sec": 6.511639356613159
+  },
+  {
+   "sid": "Pidgin_M1_002_0164",
+   "ref": "Mambilla Plateau for Taraba State get cool weather and fine landscape wey fit compete with anywhere for di world.",
+   "hyp": "mambila platiu for taraba mambila platu for taraba state get kool weda and fine landskape wey fit kompete with anywhere for di world",
+   "audio_sec": 11.4939375,
+   "sec": 19.317931175231934
+  },
+  {
+   "sid": "Pidgin_F2_002_0182",
+   "ref": "Economic and Financial Crimes Commission (EFCC) na anti-corruption body dey investigate financial crimes, from internet fraud to government money theft.\"",
+   "hyp": "ekonomic and financial crimes kommishon efcc na anti korrupshon body wey investigate financial crimes from internet fraud to govnment mony teft",
+   "audio_sec": 15.768,
+   "sec": 21.58558940887451
+  },
+  {
+   "sid": "Pidgin_F1_003_0217",
+   "ref": "Nigeria turn don reach to host the chovken African regional championship.reason he say na dem carry 3rd for the last championship wey dem hold for Azerbaijan. This event wey go soon happen, na to showcase our culture plus to make sure say other African country’s go for join.",
+   "hyp": "naigeria turn don rish to hoast di afrikan rigional shampionship rison es sey na dem karry tord for di last shampionship wey dem whole for azabaijan di event go soon happen na to shoka sawa kuture plus to make sure sey oda afrikan kountry go join",
+   "audio_sec": 17.904,
+   "sec": 26.126216173171997
+  },
+  {
+   "sid": "Pidgin_F1_001_0079",
+   "ref": "100*1/4 na 25",
+   "hyp": "hundred times one ova four na twenty-five",
+   "audio_sec": 5.616,
+   "sec": 8.10615873336792
+  },
+  {
+   "sid": "Pidgin_F4_001_0091",
+   "ref": "Monkey na Wan of di fast animal",
+   "hyp": "monki na one mof di farst animal",
+   "audio_sec": 6.216,
+   "sec": 8.721431016921997
+  },
+  {
+   "sid": "Pidgin_M2_001_0049",
+   "ref": "Weather go nice today as e no go too hot e no go too cold.",
+   "hyp": "weda go nise today as e nor go too hot e nor go too kold",
+   "audio_sec": 8.232,
+   "sec": 10.3173668384552
+  },
+  {
+   "sid": "Pidgin_M4_001_0056",
+   "ref": "Rainy day suppose dey around 14C",
+   "hyp": "ranig day suppose dey around 4 dg cg",
+   "audio_sec": 7.392,
+   "sec": 9.62157154083252
+  },
+  {
+   "sid": "Pidgin_M1_002_0151",
+   "ref": "hich Nigerian-British boxer don hold multiple world heavyweight titles?\nAnthony Joshua na Nigerian-British boxer wey don hold titles like WBA, IBF, WBO, and IBO for heavyweight boxing between 2016 and 2021.",
+   "hyp": "rish nijerian boxa don hold multiple world heavy waid titles antony josua na di nijerian british boxa wey don hold titles like w ba ibf wbo and ibo for heavy waide boxing between t20 s and t20t21",
+   "audio_sec": 20.5845,
+   "sec": 35.33749222755432
+  },
+  {
+   "sid": "Pidgin_M1_002_0150",
+   "ref": "Who be the first Nigerian to ever win gold for World Athletics Championship?\nTobi Amusan na the first Nigerian wey win gold medal for World Athletics Championship, as she break world record for 100m hurdles in 2022 with time of 12.12 seconds.",
+   "hyp": "who bi di first nigerian toever win gold for world atlectic shampionshap tobi ad musa na di first nigerian wey win gold medal for world atlectic shampionshape as she break world rekod for 1 hundred metrs ordons en t0 2 to with di time of t2e sn t2e mily s",
+   "audio_sec": 26.018,
+   "sec": 55.63577699661255
+  },
+  {
+   "sid": "Pidgin_M4_002_0113",
+   "ref": "Lagos na di biggest city for Nigeria, wey get more than 14 million people. Na im be Nigeria economic headquarters and one of di fastest-growing cities for di world. E get busy markets, active nightlife, and fine beaches like Tarkwa Bay, and places like National Theatre and Lekki Conservation Centre wey dey attract plenty visitors.",
+   "hyp": "leg gus na di biggest city for nageria wi get more dan fourteen million pipol naim bi nigeria ekonomik headkwota and one of di fastest growing cityes for di world e get busi market active nite life and di fine beaches like takwabey and places like nashonal tiatr and leky konservashon centre wey dey attrat plenty visitos",
+   "audio_sec": 24.0,
+   "sec": 46.60339975357056
+  },
+  {
+   "sid": "Pidgin_F4_002_0100",
+   "ref": "Evribodi get di rait to get one kontri wey dem belon.",
+   "hyp": "evribody get rite to get one kountry wey dem bilong",
+   "audio_sec": 7.56,
+   "sec": 14.614872455596924
+  },
+  {
+   "sid": "Pidgin_M3_002_0114",
+   "ref": "Go Utako Motor Park for Abuja or Jabi Park, them dey load bus go Jos daily.\n\nTransport company like God is Good Motors (GIGM) or ABC Transport dey operate that route.\n\nThe bus go follow A3 highway, pass Bwari, Kubwa, Keffi, then head go Jos.\n\nJourney dey take around 4 to 5 hours, depending on road. Distance na about 280km.\n\nBus dey drop for places like Terminus, Zarmaganda, or Bukuru when you reach Jos.",
+   "hyp": "go otako motor park for abuja or jabi park dem dey load bux go judgt daily transport kompany like goddes gold motors or abc transport dey oprat dat trout",
+   "audio_sec": 18.936,
+   "sec": 51.36237192153931
+  },
+  {
+   "sid": "Pidgin_M1_001_0064",
+   "ref": "six plus seven na thirteen",
+   "hyp": "six ps seven nata ten",
+   "audio_sec": 4.231875,
+   "sec": 17.030208587646484
+  },
+  {
+   "sid": "Pidgin_F2_002_0195",
+   "ref": "Labour Day na special day wey we take dey celebrate di contributions of workers across Nigeria.",
+   "hyp": "alabor day na special day wey wi take day celebrate di kontribushons of workers across nigeria",
+   "audio_sec": 10.2,
+   "sec": 25.324697732925415
+  },
+  {
+   "sid": "Pidgin_M3_002_0119",
+   "ref": "River Niger na di longest river for Naija, and e dey flow through Lokoja and Onitsha.",
+   "hyp": "ivanija na di longest river for nijar and e dey flow thru lorkoja and ornysa",
+   "audio_sec": 11.184,
+   "sec": 23.678579330444336
+  },
+  {
+   "sid": "Pidgin_F2_002_0150",
+   "ref": "Which Nigerian female footballer play for Barcelona FC and help dem win Champions League?\nAnswer:\nNa Asisat Oshoala. She don perform well for Barcelona, especially for di Champions League.",
+   "hyp": "wish nijerian femal footbolla play for barsilona fever cup and hep dem win shampions leage na asesat oshuala shi don parfond wed for barsilona especially for di shampions lege",
+   "audio_sec": 17.472,
+   "sec": 37.113728284835815
+  },
+  {
+   "sid": "Pidgin_F2_001_0012",
+   "ref": "Green triangle on top blue circle.",
+   "hyp": "di students arrange three yellow skwares inside lite like sakul",
+   "audio_sec": 10.032,
+   "sec": 20.92074728012085
+  },
+  {
+   "sid": "Pidgin_F4_001_0025",
+   "ref": "One cup wey dey black an white wit fine cover",
+   "hyp": "one cup wey dey black and white with fine kover",
+   "audio_sec": 7.632,
+   "sec": 20.4240243434906
+  },
+  {
+   "sid": "Pidgin_F4_001_0008",
+   "ref": "Yellow and pink road sign",
+   "hyp": "yelo and pink crot sign",
+   "audio_sec": 4.992,
+   "sec": 20.908693313598633
+  },
+  {
+   "sid": "Pidgin_M3_001_0088",
+   "ref": "Na the first group of nurses go win",
+   "hyp": "janbet dey na di sekond mont of next year",
+   "audio_sec": 8.88,
+   "sec": 21.590892791748047
+  },
+  {
+   "sid": "Pidgin_M3_001_0093",
+   "ref": "The man dey twenty-five years old today, but him still dey act like him no reach twenty five",
+   "hyp": "di pikin turn twenty-five today but en papa and mama gi-am twenty-5ie rizins why e go dey greateful",
+   "audio_sec": 14.112,
+   "sec": 30.052337646484375
+  },
+  {
+   "sid": "Pidgin_M2_001_0001",
+   "ref": "Cow dey chop green grass with one tree beside and better sun dey for sky wey get face wey dey smile",
+   "hyp": "kaw de chop green grass with one o tree beside and bettad sun dey for sky wey get face wey dey smil",
+   "audio_sec": 9.312,
+   "sec": 27.208845376968384
+  },
+  {
+   "sid": "Pidgin_M3_002_0105",
+   "ref": "Nothing for this declaration mean say any government, group or person fit do anything wey go destroy or take away the rights and freedom wey dey inside this document.",
+   "hyp": "nor-tin for dis diklarashon mean sey any govment group or pesin fit do anytin wey go distroy or take awey de rite and freedom wey dey inside dis dokument",
+   "audio_sec": 20.04,
+   "sec": 41.61584138870239
+  },
+  {
+   "sid": "Pidgin_F2_001_0084",
+   "ref": "The first person wey reach the finish line na John, the second na Mary, and the third na Alex.",
+   "hyp": "di first pesin wey rish di finish line na john di sekond na mary and di tord na alex",
+   "audio_sec": 9.264,
+   "sec": 24.435757875442505
+  }
+ ]
+}

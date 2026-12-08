@@ -1,0 +1,28 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "jam_bcj",
+ "source": "g0d/BroadcastingCommission_Patois_Dataset (licence: other)",
+ "n": 2,
+ "audio_seconds": 20.592,
+ "seconds": 24.11469268798828,
+ "rtf": 1.1710709347313657,
+ "rows": [
+  {
+   "sid": "2022-04-4-000001.flac",
+   "ref": "Piipl waa gwaan. Dis a Kadeyne Marshall an mi a go gi yu di Nyuuz Ron Dong ina Jamiekan. Fos, mek mi gi yu di headline dem.",
+   "hyp": "piipl waa gwaan dis a kadiin maashal an me-go gi yu di nyuuz ron dong iina jamiekan fos me mi gi yu di edlain dem",
+   "audio_sec": 8.64,
+   "sec": 11.391571998596191
+  },
+  {
+   "sid": "2022-04-4-000002.flac",
+   "ref": "Di Jamaica Agricultural Society (JAS), se di fortilaiza dem we dem get fram di Kingdom a Morrocco a ongl wan shaat torms fiks fi di prablem dem we di faama dem a fies ina di agrikolcha sekta.",
+   "hyp": "di jomaika agriculthural society jas so di fertiliza dem we dem get fram di kingdom a morakl a ongl wan shaat term fix fi di prablem dem we di faama dem a fies iina di agriculthura secta",
+   "audio_sec": 11.952,
+   "sec": 12.72312068939209
+  }
+ ]
+}

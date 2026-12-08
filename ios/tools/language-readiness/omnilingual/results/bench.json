@@ -1,0 +1,93 @@
+{
+ "machine": "4 vCPU Intel Xeon @2.1 GHz (AVX-512, AMX), 16 GB, no GPU, shared with other jobs",
+ "sample": "first 10 utterances of FLEURS sw_ke test sample (133 s audio)",
+ "load_average_before": "10:33:38 up  9:06,  0 user,  load average: 6.06, 7.05, 8.83",
+ "load_average_after": "10:38:13 up  9:11,  0 user,  load average: 4.38, 5.32, 7.62",
+ "runs": [
+  {
+   "model": "facebook/mms-1b-all",
+   "tag": "mms",
+   "dtype": "fp32",
+   "threads": 2,
+   "n": 10,
+   "audio_seconds": 132.7,
+   "rtf": 0.531,
+   "peak_rss_mb": 4644
+  },
+  {
+   "model": "okiri_omniASR_CTC_1B_v2",
+   "tag": "omni1b_bf16",
+   "dtype": "bf16",
+   "threads": 2,
+   "n": 10,
+   "audio_seconds": 132.7,
+   "rtf": 0.278,
+   "peak_rss_mb": 6017
+  },
+  {
+   "model": "okiri_omniASR_CTC_1B_v2",
+   "tag": "omni1b_fp32",
+   "dtype": "fp32",
+   "threads": 2,
+   "n": 10,
+   "audio_seconds": 132.7,
+   "rtf": 0.598,
+   "peak_rss_mb": 7684
+  },
+  {
+   "model": "okiri_omniASR_CTC_300M_v2",
+   "tag": "omni300m_bf16",
+   "dtype": "bf16",
+   "threads": 2,
+   "n": 10,
+   "audio_seconds": 132.7,
+   "rtf": 0.134,
+   "peak_rss_mb": 2297
+  },
+  {
+   "model": "okiri_omniASR_CTC_300M_v2",
+   "tag": "omni300m_fp32",
+   "dtype": "fp32",
+   "threads": 2,
+   "n": 10,
+   "audio_seconds": 132.7,
+   "rtf": 0.252,
+   "peak_rss_mb": 2919
+  },
+  {
+   "model": "facebook/mms-1b-all",
+   "tag": "mms_bf16",
+   "dtype": "bf16",
+   "threads": 2,
+   "n": 10,
+   "audio_seconds": 133.0,
+   "rtf": 0.237,
+   "peak_rss_mb": null,
+   "note": "inline check; 9/10 transcripts identical to fp32"
+  }
+ ],
+ "four_thread_runs_under_load": [
+  {
+   "tag": "omni1b_bf16_t4",
+   "threads": 4,
+   "rtf": 1.312
+  },
+  {
+   "tag": "omni300m_bf16_t4",
+   "threads": 4,
+   "rtf": 0.483
+  },
+  {
+   "tag": "omni300m_fp32_t4",
+   "threads": 4,
+   "rtf": 6.922
+  }
+ ],
+ "parity_fp32_vs_bf16_omni1b": {
+  "n": 10,
+  "identical_transcripts": 10,
+  "wer_fp32": 0.093,
+  "wer_bf16": 0.093
+ },
+ "note": "peak_rss_mb is ru_maxrss and includes pages of the memory-mapped fp32 checkpoint"
+}

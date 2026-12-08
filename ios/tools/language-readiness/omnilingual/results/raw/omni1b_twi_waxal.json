@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "twi_waxal",
+ "source": "google/WaxalNLP twi_tts test (CC-BY-4.0)",
+ "n": 40,
+ "audio_seconds": 540.8639999999999,
+ "seconds": 363.3649137020111,
+ "rtf": 0.6718230714227813,
+ "rows": [
+  {
+   "sid": "twi_728",
+   "ref": "Agege ne Ghana wɔ ayɔkofa kɛseɛ a ɛno nti ɛma wɔtumi ba ɔman yi mu bɛyɛ deɛ wɔpɛ.",
+   "hyp": "agege ne ghana wɔ ayɔnkofa kɛheɛ a ano nti ɛmɔwotumi ba a ɔman yi mu bɛyɛ deɛ wɔ pɛ",
+   "audio_sec": 9.936,
+   "sec": 7.7133870124816895
+  },
+  {
+   "sid": "twi_359",
+   "ref": "Bosome a ɛtɔ so [6] nsia wɔ afe biara mu no ne Ayɛwohomummɔ.",
+   "hyp": "boso me a ɛtɔ so nsia wɔ afe biara muu ne ayɛ wo hu mu mɔ",
+   "audio_sec": 7.416,
+   "sec": 6.861624479293823
+  },
+  {
+   "sid": "twi_15",
+   "ref": "Obi te akonnwa kumaa foforɔ bi so. Ɔrekenkan krataa a ɛkuta ne nsam no. Ɔrehwɛ krataa no mu yie. Ɔhyɛ ataadefam akokɔsradeɛ. Ɛnora na ɔtɔɔ saa ataadeɛ no. Ne boɔ yɛ den pa ara.",
+   "hyp": "wobi te akongua kumaa foforo bi so ɔwe kenkan krataa a ɛkuta ne nsɛmu no ɔwehwɛ krataa no mu yie ɔsɛ atadefom akokɔ sradeɛ ɛworaa na ɔtɔɔ saa atadeɛ no ne boɔyɛ din paa",
+   "audio_sec": 24.264,
+   "sec": 16.5097336769104
+  },
+  {
+   "sid": "twi_182",
+   "ref": "Koko yɛ aduan a yɛtae di no anɔpa.",
+   "hyp": "koko yɛ aduan a yɛtae di no anɔpa",
+   "audio_sec": 4.392,
+   "sec": 5.55198073387146
+  },
+  {
+   "sid": "twi_341",
+   "ref": "Wɔde yɛn kɔɔ adesua nsrahwɛ wɔ Firaw Mantam mu no, yɛhunuu mmepɔ akɛseɛ ne atenten binom tete sɛ Afadzato, Essaman, ne asuo bi tete sɛ Asuo Firaw ne deɛ ɛkeka ho.",
+   "hyp": "wɔde yɛn kɔɔ adesua nsrahwɛ wɔ afirawmantam muu no yɛhunuu mmepɔ akɛseɛ ne atenten binom tete sɛ afagyeto ɛsaman ne nsuo bi tete sɛ asuo firaw nedeɛ ɛkeka ho",
+   "audio_sec": 19.848,
+   "sec": 14.566039562225342
+  },
+  {
+   "sid": "twi_577",
+   "ref": "Owia apue ama awiem ahyerɛn",
+   "hyp": "ɔwua apue ama awiem ahyerɛn",
+   "audio_sec": 6.888,
+   "sec": 8.049988031387329
+  },
+  {
+   "sid": "twi_863",
+   "ref": "Aberanteɛ no rebɔ bɔɔlo. Ne nan benkum wɔ akyire a ɔde rebɛbɔ bɔɔlo no. Aberanteɛ no ne bɔɔlo no nyinaa ayɛ sɛ sunsum, ne nyinaa yɛ tuntum.",
+   "hyp": "aberanteɛ no wobɔ bɔɔl ne nam benkum wɔ akyirɛ a ɔde bɛbɔ bɔɔl no aberanteɛ no ne bɔɔl no nyinaa ayɛ sɛ sunsum ne nyinaa yɛ tuntum",
+   "audio_sec": 14.664,
+   "sec": 9.12674617767334
+  },
+  {
+   "sid": "twi_188",
+   "ref": "Santom anaa atomo yɛ aduane a Nkranfo nni ho agoro koraa.",
+   "hyp": "santom anaa atomo yɛ aduan a nkramfoɔ nni ho agorɔ koraa",
+   "audio_sec": 7.392,
+   "sec": 4.538222074508667
+  },
+  {
+   "sid": "twi_190",
+   "ref": "Ɔman bɛn so na Ghanafo kra ɔmo fi pa ara?\n\nƆman titiriw a Ghanafo kra ɔmo fi pa ara ne China.",
+   "hyp": "ɔmaa banso na ghanafo kra wo mu fi paa ɔman titew a ghana kra wo mu fi paa ne channa",
+   "audio_sec": 10.776,
+   "sec": 8.909907817840576
+  },
+  {
+   "sid": "twi_925",
+   "ref": "[8] Nnwɔtwe nkyɛmu [8] nnwɔtwe no mu [3] mmeɛnsa ma yɛn [3] mmeɛnsa. Sɛ yɛkyɛ [8] nnwɔtwe mu [8] nnwɔtwe a, saa nkyɛmu no mu [3] mmeɛnsa bɛma wo [3] mmeɛnsa. [8] Nnwɔtwe nkyɛmu [8] nnwɔtwe a nkyɛmu no yɛ [3] mmeɛnsa bɛma woanya [3] mmeɛnsa.",
+   "hyp": "nwɔtwe nkyɛmu nwɔtwe no mu mmiɛnsa ma yɛn miɛnsa sɛ yɛkyɛ nwɔtwe mu nwɔtwe a saa nkymu nomuɛnsa bɛma wɔ mɛnsa nwɔtwe nkyamu nwɔtwe a nkya muu no yɛ mmiɛnsa bɛma wonya miɛnsa",
+   "audio_sec": 20.424,
+   "sec": 11.126312494277954
+  },
+  {
+   "sid": "twi_6",
+   "ref": "Kanko ahabanwuiɛ da afasuo-mmeɛnsa bi mfimfini. Afanu no a atwa kanko no ho ahyia no yɛ tuntum ne fufuo. Afasuo [2] mmienu no akɛseɛ yɛ pɛ. Ɛkyerɛ sɛ ebi nso nsene bi. Buroni na ɔyɛɛ saa kanko no wɔ Fiada a ɛtwaa mu no.",
+   "hyp": "kanko ahaba mmuyɛ da afasuommiɛnsa bi mfinimfini afaanu nu a atwa kanko no ho asia no yɛ tuntum ne fufuo afasoɔ mmienu no akɛseɛ yɛ pɛ ɛkyerɛ sɛ ebi nsonsi ne bi buroni na yɛɛ saa kanko no wɔ fiada a ɛtwaamuu no",
+   "audio_sec": 27.192,
+   "sec": 16.723796367645264
+  },
+  {
+   "sid": "twi_786",
+   "ref": "Ɛnyɛ ɔman anaa nnipakuo pɔtee bi so na wɔgyina twerɛɛ saa anodisɛm yi. Ne saa nti, obiara nni ho kwan sɛ ɔgyina anodisɛm yi so yɛ adeɛ a ɛbɛtia ɔfoforɔ fawodie so.",
+   "hyp": "anyɛ ɔman anaa nnipa kuo pɔtee bi so na wogyina twerɛw saa anode sɛm yi ne sɛ nti obiara ni ho kwan sɛ ogyina anode sɛm yi so yɛ ade a ɛbetia ɔfoforɔfa a hode so",
+   "audio_sec": 16.368,
+   "sec": 11.471755743026733
+  },
+  {
+   "sid": "twi_979",
+   "ref": "Ivory Coast ahenkuro din de Yamoussoukro. Ɛyɛ kuro a ɛwɔ ɔman no mfimfini. Abidjan yɛ beaeɛ a sikasɛm wɔ soro yie, ɛsane yɛ kuro a ɛso wɔ ɔman no mu.",
+   "hyp": "ivricus ahenkurodin de yamoso kuru ɛyɛ kurao a ɛwɔ ɔman nom mfinimfini abigyan yɛbeaɛyɛ sikasɛm wɔhyerow yie ɛsan yɛ kura a ɛso wɔ ɔman no mu",
+   "audio_sec": 16.92,
+   "sec": 12.917048215866089
+  },
+  {
+   "sid": "twi_529",
+   "ref": "Kanko a n'ahosuo yɛ efi hyɛ afasa [2] mmienu a wɔn ahosuo yɛ atuntum ntam",
+   "hyp": "kanko a n'ahoso yɛ efi hyɛ afahyamienu a wɔ n'ahosoo yɛ atuntum ntɛm",
+   "audio_sec": 9.024,
+   "sec": 6.323024749755859
+  },
+  {
+   "sid": "twi_106",
+   "ref": "Abosome no nyinaa, Ɔpɛpɔn na edi kan.",
+   "hyp": "abosomi no nyinaaa ɔpɛpawo n'a adi kan",
+   "audio_sec": 4.416,
+   "sec": 4.485156059265137
+  },
+  {
+   "sid": "twi_436",
+   "ref": "Sɛ woyɛ abunuabunu nkwan na nnwa nni mu a, ɛnwie mudie.",
+   "hyp": "sɛ woyɛ abunabunu nkwan na nwanni mu a enua mu die",
+   "audio_sec": 8.064,
+   "sec": 5.107101917266846
+  },
+  {
+   "sid": "twi_393",
+   "ref": "Niger, Mali, Abidjan, Burkina Faso, Libya, Alata, Togo, Congo",
+   "hyp": "niger mali abijan bokinafaso libia alata togo congo",
+   "audio_sec": 12.936,
+   "sec": 7.4641828536987305
+  },
+  {
+   "sid": "twi_567",
+   "ref": "Aberanteɛ bi rebɔ bɔɔlo tuntum bi",
+   "hyp": "abrantia bii bɔbɔɔlɔ tuntum bi",
+   "audio_sec": 7.392,
+   "sec": 4.035794019699097
+  },
+  {
+   "sid": "twi_686",
+   "ref": "Wɔwoo me Dwoada nti mehyɛ atade fitaa wɔ Dwoada biara.",
+   "hyp": "wɔwɔ me dweada ntii me hyɛ atadeɛ fitaa wɔ deada biara",
+   "audio_sec": 8.16,
+   "sec": 4.894637107849121
+  },
+  {
+   "sid": "twi_737",
+   "ref": "Aman mpanimfoɔ a wɔtoo aba yii wɔn ma wɔbɛtenaa Ghana abannwa no so no bi ne Ɔmampanin a wanya ne baabi Korɔ, Jerry John Rawlings, John Agyekum Kuffour, John Fiifi Atta Mills, John Dramani Mahama ne Nana Addo Dankwa Akufo Addo.",
+   "hyp": "aman mpanimfo a wɔtow aba yii wɔn ma wɔbɛtena a ghana abannua no so no bi ne ɔma mpanin a wɔanya ne baa bi korɔ jerry john roland jɔhn agekum kofɔ jɔhn fifi atamilles john dramani mahama ne nanaa adodankoa akufuado",
+   "audio_sec": 20.832,
+   "sec": 16.41975164413452
+  },
+  {
+   "sid": "twi_517",
+   "ref": "Afasa bi anim na ade kurukuruwa bi a n'ahosuo yɛ bibire si",
+   "hyp": "afasa bi anim na ade kurukuruwa bi a n'aho suɔ yɛ bibrasi",
+   "audio_sec": 7.608,
+   "sec": 8.41507863998413
+  },
+  {
+   "sid": "twi_74",
+   "ref": "Yɛde [20] aduonu ka [30] aduasa ne [40] aduanan ho na yɛde bɔ [1/5] baako nkyɛmu num a, ɛyɛ [18] du-nwɔtwe.",
+   "hyp": "yɛde aduonu ka aduasan ne aduanan ho na yɛde bɔ baako nkyɛmu num a ɛyɛ dum wɔtwe",
+   "audio_sec": 16.44,
+   "sec": 8.70137357711792
+  },
+  {
+   "sid": "twi_881",
+   "ref": "Nnwoma ahodoɔ nsia na wɔ mfoni yi mu. Wɔahyehyɛ nwoma no de biara ato ɔfoforɔ so. Nwoma no nyinaa ano yɛ fufuo.",
+   "hyp": "nwoma ho dow nsiaa na wɔmfoni yi mu wɔahyehyɛ nwoma no de biara atoɔ foforo so nwoma no nyinaa no yɛ fufuu",
+   "audio_sec": 17.952,
+   "sec": 10.181863784790039
+  },
+  {
+   "sid": "twi_177",
+   "ref": "Nnuan titiriw a ɛwɔ Ghanaman yi mu binom ne yakayaka, tuozaafi, akpele, ɛtew, ɔmo, ampesi, kokonte, peewa, fufu, apɛprɛnsa, koko, ɛtɔ ne ebgeemi.",
+   "hyp": "nnuantetiriw a ɛwɔ ghanaman yi mu binom ne yakayaka tuozaafi akpele ɛtew ɔmo ampesi kokonte peewa fufu apɛprɛnsa koko ɛtɔ ne aguuemi",
+   "audio_sec": 17.616,
+   "sec": 14.102195739746094
+  },
+  {
+   "sid": "twi_544",
+   "ref": "Kanko bibire bi so na afasa a n'ahosuo yɛ ahaban mono bi si",
+   "hyp": "kanko bibre bi so na afa saa n'ahosuo yɛ ahabanmono bi si",
+   "audio_sec": 8.592,
+   "sec": 4.835136890411377
+  },
+  {
+   "sid": "twi_392",
+   "ref": "Atuahene yɛ adwumapɛfoɔ, enti obiara pɛ n’asɛm.",
+   "hyp": "atua hene yɛ adwuma pɛfoɔ enti obiara pɛ na sɛm",
+   "audio_sec": 7.44,
+   "sec": 5.587909460067749
+  },
+  {
+   "sid": "twi_782",
+   "ref": "Sɛ ɛba no Ghana anyinam ahoɔden ho nsɛm a, [ii-sii-gyi] ECG foɔ nan so na ɛsi.",
+   "hyp": "sɛ ɛba no ghana a anyinamahoɔden ho nsɛ m a isie gye foɔ nan so na esi",
+   "audio_sec": 9.36,
+   "sec": 4.905904293060303
+  },
+  {
+   "sid": "twi_1048",
+   "ref": "Ɔman yi mu nipa biara wɔ fawohodie pɛ wɔ biribiara mu. Ɛtwa sɛ wɔda ɔdɔ adi kyerɛkyerɛ wɔn ho wɔn ho te sɛ anuanom.",
+   "hyp": "ɔman yi mu nnipa bia a ɔfa ahodeɛ pa ɔbiribea mu etwra sɛ wɔda ɔdɔɔ adi kyeukyerɛɛ wɔn ho wɔn ho te sɛ anuanom",
+   "audio_sec": 12.384,
+   "sec": 11.164968252182007
+  },
+  {
+   "sid": "twi_1001",
+   "ref": "Edin bɛn ankasa na wɔde too Lilwyn?\n\nEdin a Lilwyn, Ghana nsɛnkwaayifoɔ no mu baako awofoɔ de too no ankasa ne Kwadwo Nkansa.",
+   "hyp": "edin bɛi ankasa na wɔde tow lewen edin a lewen gha na nsɛnkwayifo no mu biako ahofo ɔde tow no ankasa ne kwadwu nkansa",
+   "audio_sec": 12.552,
+   "sec": 10.167872428894043
+  },
+  {
+   "sid": "twi_1037",
+   "ref": "Ɛtwa sɛ obiara yɛ ahwɛyie sɛ ɔremmu ɔman no mmara biara so. Ɛho hia papaapa, na ɛsɛ sɛ ankorɛankorɛ ne nnipakuo biara hwɛ sɛ ɔbɛdi mmara no so sɛdeɛ ɛsɛ pɛpɛɛpɛ. Na ɛnni kwan nso sɛ obi tiatia ne yɔnko fawohodie so.",
+   "hyp": "etwa sɛ obiara yɛ ahwɛ yie sɛ onmu ɔman no mmorabia so ɛho hia papaapa na ɛsɛ saa nkwankwaani nipakuo biaa hwɛ sɛ obedi mmura no nso sɛ deyɛ sɛ pɛpɛɛpɛ na enikwan nso sɛ obi tietia ne yɔnko faa hodi so",
+   "audio_sec": 25.2,
+   "sec": 13.078768014907837
+  },
+  {
+   "sid": "twi_316",
+   "ref": "Nnɛ da yi, ewiem mframa no ano bɛyɛ nwunu kakra, na ɛfiri [10:00] nnↄndu rekɔ  no nsuo bɛtↄ. Nsutɔ no akyi no, ewiem bɛte.",
+   "hyp": "nnɛ dɛe ewiem mframa no ano bɛyɛ nwunu kakra na ɛfiri nɔnduw ɛrekɔ no nsuo bɛtɔ nsutɔ no akyii no ewiem bɛte",
+   "audio_sec": 15.768,
+   "sec": 12.13824200630188
+  },
+  {
+   "sid": "twi_792",
+   "ref": "Ɛsiane sɛ kua ne ɔman yi fapem nti, ɔman Ghana nsi akuafoɔ fam koraa.\nNe saa nti wɔatu da asi hɔ a wɔde di akuafoɔ da a saa berɛ no, wɔbɔ akuafoɔ a wɔabɔ wɔn ho mmɔden wɔ afe no mu aba so.",
+   "hyp": "esianhyɛ kua ne ɔman yi fape mu nti ɔmany gha nansi akuafoɔ fam koraa ne sa nti wɔatu daasi hɔ a wɔde di akuafoɔ da a saaberɛ no wɔbɔ akuafoɔ a wɔabɔ wɔn ho mmɔden wɔ afi no mu aba so",
+   "audio_sec": 18.576,
+   "sec": 10.406891107559204
+  },
+  {
+   "sid": "twi_538",
+   "ref": "Kanko [2] mmienu a [1] baako wɔ baako atifi gu afannan [3] mmeɛnsa a baako si ɔfoforɔ anim benkum so",
+   "hyp": "kankominu a baako wɔ baako atifi gu afanan iɛnsa a baako syi ɔfoforo anim benkum so",
+   "audio_sec": 11.832,
+   "sec": 7.188802242279053
+  },
+  {
+   "sid": "twi_274",
+   "ref": "Nhwiren bi apue. Nhwiren no si ahaban ahahammono bi so. Ntakra [2] mmienu bi wɔ hɔ. Mframa rebɔ ntakra mmienu no akɔ. Bↄↄlo kakraka bi akata awia no anim ama nwunu aba.",
+   "hyp": "nhwirɛn bi apue nhwiren no sii ahaban ahaha mmo no bi so ntakrammienu bi wɔ hɔ mframa ɛɛbɔ ntakrammienu no akɔ bɔɔl kakraka bi akata awia no anim amaa nwunu aba",
+   "audio_sec": 23.52,
+   "sec": 12.625536918640137
+  },
+  {
+   "sid": "twi_576",
+   "ref": "Adeɛ akye a afei na owia repue",
+   "hyp": "ade akye a afei na owia erepue",
+   "audio_sec": 7.68,
+   "sec": 6.846821546554565
+  },
+  {
+   "sid": "twi_880",
+   "ref": "Awia no ano ayɛ den yie. Pɔnkɔ a n’ahosuo reyɛ ayɛ sɛ kɔkɔɔ no rekɔ mmirika a ano yɛ den. Ne tiri so nwi ne ne podua nyinaa yɛ fitaa.",
+   "hyp": "awia no ano a yɛden yie pɔnkɔ a n'ahosu aɛ yɛ a kɔyɛsɛ kɔkɔɔ no wokɔ mmirikaa no yɛ den ne kyiri so nhwi ne nnipadue nyinaa yɛ fitaa",
+   "audio_sec": 14.304,
+   "sec": 10.12292742729187
+  },
+  {
+   "sid": "twi_797",
+   "ref": "Onipa biara wɔ ne fawohodie, ɛnna obi nni soro anaa nsom bo nkyɛn ɔfoforɔ. Obiara nso wɔ nyansa ne adwene. \n\nNe saa nti no, ɛwɔ sɛ wɔ wɔn daa daa nkitahodie ne nneyɛɛ mu no, yɛhunu sɛ wɔyɛ nnipa baako.",
+   "hyp": "onipa biaa wɔ ne faahode ɛna obi nne soro anansombo nkyɛn ɔfoforo obiara nso wɔ nya nsa ne adwene ne sɛ nti no ɛwɔ sɛ wɔwɔ ndadaa nkitahodee ne nnɔyɔe mu no yehunu sɛ wɔyɛ nnipa baako",
+   "audio_sec": 21.024,
+   "sec": 12.445521116256714
+  },
+  {
+   "sid": "twi_590",
+   "ref": "Nhwiren si kukuo ketewa bi mu si ntokua a wɔabue anim",
+   "hyp": "nhwirɛnhyi kukuo ketewa bi mu hyi ntokua a wɔabue anim",
+   "audio_sec": 9.12,
+   "sec": 4.180457592010498
+  },
+  {
+   "sid": "twi_1028",
+   "ref": "Ɛtew yɛ Mfantefoɔ aduane a wɔtaa di. Ne su ayɛ sɛ banku no ara, wobɛtumi de nkruma frɔeɛ adi.",
+   "hyp": "ɛtew yɛ mfantefo aduane a wɔtaa adi ni sua yɛ sɛ banku no aa wubetum de nkunuma foro yɛ adi",
+   "audio_sec": 11.76,
+   "sec": 6.421696186065674
+  },
+  {
+   "sid": "twi_776",
+   "ref": "Nnɔbaeɛ ahodoɔ a yɛtumi de bɔ apesie bi ne, borɔdeɛ, bankye, mankani, bayerɛ, aborɔdwomaa, kooko ne afoforɔ pii.",
+   "hyp": "no bayahodoɔ a yɛtumi de bɔ apesie bi ne borɔdeɛ bankye mankani bayerɛ aborɔdwoma kooko ne afoforo pii",
+   "audio_sec": 14.832,
+   "sec": 7.050755739212036
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_300M_v2",
+ "tag": "omni300m",
+ "dtype": "fp32",
+ "threads": 2,
+ "dataset": "fr_fr",
+ "source": "google/fleurs fr_fr test",
+ "n": 40,
+ "audio_seconds": 385.32,
+ "seconds": 151.77848863601685,
+ "rtf": 0.3939024411813995,
+ "rows": [
+  {
+   "sid": "1931",
+   "ref": "C'est un service souvent utilisé par la navigation, y compris les embarcations de plaisance, ainsi que par les expéditions qui ont des besoins de transmission de données à distance et de téléphonie.",
+   "hyp": "c'est un service souvent utilisé par la navigation y compris les embarcations de plaisance ainsi que par les expéditions qui ont des besoins de transmission de donner à distance et de téléphonie",
+   "audio_sec": 12.06,
+   "sec": 7.293045520782471
+  },
+  {
+   "sid": "1836",
+   "ref": "Depuis l'Antiquité, les peuples sont familiers des éléments chimiques de base comme l'or, l'argent et le cuivre, car ils se trouvent dans la nature sous forme brute et sont assez simples à miner à l'aide d'outils primitifs.",
+   "hyp": "depuis l'antiquité les peuples sont familiées des éléments chimiques de base comme lors l'argent et le cuivre car ils se trouvent dans la nature sous forme brute et sont assez simples àminés à l'aide d'outil primitif",
+   "audio_sec": 15.36,
+   "sec": 6.506441593170166
+  },
+  {
+   "sid": "1787",
+   "ref": "Les blogs sont un outil qui stimule la collaboration et encourage les élèves à prolonger leur apprentissage bien au-delà de la journée scolaire traditionnelle.",
+   "hyp": "les blocs sont un outils qui stimulent la collaboration et encourage les élèves à prolonger leur apprentissage bien au delà de la journée scolaire traditionnelle",
+   "audio_sec": 12.72,
+   "sec": 5.024103879928589
+  },
+  {
+   "sid": "1672",
+   "ref": "Évitez de ne pas laisser le tissu surchauffer (ce qui peut causer son rétrécissement ou dans les cas extrêmes, le brûler).",
+   "hyp": "évitait d'une bas laissée le tissus surchauffée ce qu'i peut causer son rétrécisement ou dans les cas extrêmes le brûlet",
+   "audio_sec": 7.74,
+   "sec": 2.0862677097320557
+  },
+  {
+   "sid": "1940",
+   "ref": "Tout bien considéré, nous ne devrions pas être surpris si nos propres ancêtres ont résolu leur « problème de protéines » un peu de la même manière que les chimpanzés de la savane le font aujourd'hui.",
+   "hyp": "tout bien considéré nous ne devrions pas être surpris si nos propres encêtres ont résolu leur problème de protéine un peu de la même manière que les champensés de la savane le font aujourd'hui",
+   "audio_sec": 14.4,
+   "sec": 3.6073081493377686
+  },
+  {
+   "sid": "1848",
+   "ref": "Une voiture piégée a explosé au siège de la police à Gaziantep, en Turquie, hier matin, tuant deux officiers de police et blessant plus de vingt autres personnes.",
+   "hyp": "une voiture piégée a explosé au siège de la police à gadziontep en turquie iar matin tuants deux officiers de police évaissant plus de 20 autres personnes",
+   "audio_sec": 14.52,
+   "sec": 3.8157787322998047
+  },
+  {
+   "sid": "1980",
+   "ref": "Malheureusement, il est difficile d'étudier le flux de circulation car le comportement des conducteurs ne peut être prédit avec cent pour cent de certitude.",
+   "hyp": "malheureusement il est difficile d'étudier le flus de circulation car les comportements des conducteurs ne peut être prédits avec 10 de certitude",
+   "audio_sec": 11.64,
+   "sec": 2.496609687805176
+  },
+  {
+   "sid": "1815",
+   "ref": "La bombe à fission fonctionne selon le principe suivant : elle transforme l'énergie en assemblant un noyau d'une myriade de protons et neutrons.",
+   "hyp": "la bombe afficion fonctionne selon le principe suivant elle transforme l'énergie en assemblant un noyau d'une miriade de proton et nertron",
+   "audio_sec": 10.62,
+   "sec": 2.7926721572875977
+  },
+  {
+   "sid": "1956",
+   "ref": "L'utilisation de navires pour le transport de marchandises est de loin le moyen le plus efficace pour déplacer de grandes quantités de personnes et de biens à travers les océans.",
+   "hyp": "l'utilisation de navire pour le transfort de marchan1is et de loin le moyent le plus efficace pour déplacer les grandes quantités de personnes et de bien à travers les océants",
+   "audio_sec": 8.76,
+   "sec": 2.5500328540802
+  },
+  {
+   "sid": "1739",
+   "ref": "Située au sommet d'une des montagnes au nord de La Mecque, la grotte est totalement isolée du reste du monde.",
+   "hyp": "situés au sommet d'une des montagnes au nord de la mec la grotte est totalement isolée du reste du monde",
+   "audio_sec": 7.32,
+   "sec": 3.2468907833099365
+  },
+  {
+   "sid": "1817",
+   "ref": "L’espace Schengen, cependant, fonctionne un peu comme un seul pays à cet égard.",
+   "hyp": "l'espace schengen cependant fonctionne un peu comme un seul pays à cet aigard",
+   "audio_sec": 8.52,
+   "sec": 4.733089447021484
+  },
+  {
+   "sid": "1844",
+   "ref": "La surface de la lune est constituée de pierres et de poussière. Sa couche extérieure est appelée la croûte.",
+   "hyp": "la surface de la luine est constituée de pierres et de poussières sa couche extérieur etaplée la croute",
+   "audio_sec": 5.94,
+   "sec": 4.017659902572632
+  },
+  {
+   "sid": "1696",
+   "ref": "Les deux composés réagissent l'un avec l'autre pour former des cristaux qui peuvent bloquer la fonction rénale, ont déclaré des chercheurs de l'université.",
+   "hyp": "les deux composés réagissent là avec l'autre pourformé des cristox qui peuvent bloquer la fonction réenale ont déclaré des chercheurs de l'université",
+   "audio_sec": 7.68,
+   "sec": 4.281092643737793
+  },
+  {
+   "sid": "1746",
+   "ref": "Les plantes produisent leur nourriture à l'aide du soleil par photosynthèse. Elles fournissent également de l’ombre.",
+   "hyp": "les plantes produisent leurs nouéture à l'aide du soleil par photo synthaise elles fournissent également de lombres",
+   "audio_sec": 9.72,
+   "sec": 4.0372700691223145
+  },
+  {
+   "sid": "1770",
+   "ref": "Cela semble raisonnable, car la Terre n'a pas l'impression de bouger, n'est-ce pas ?",
+   "hyp": "cela semble raisonnable qaratere n'a pas l'impression de bouger n'est-ce pas",
+   "audio_sec": 4.92,
+   "sec": 2.2169313430786133
+  },
+  {
+   "sid": "1810",
+   "ref": "Le gouverneur de Californie, Arnold Schwarzenegger, a promulgué une loi qui interdit la vente ou la location de jeux vidéo violents aux mineurs.",
+   "hyp": "le gouverneur de californie an alchwar seneger a promulgé une loie qui interdit la vante ou la location de jeux vidéos violents au mineur",
+   "audio_sec": 7.8,
+   "sec": 3.9341094493865967
+  },
+  {
+   "sid": "1879",
+   "ref": "On ne peut que se demander ce que le clavier deviendra quand la prochaine nouveauté arrivera.",
+   "hyp": "on ne peut que se demander ce que le clavier deviendra quand la prochaine nouveauté arrivera",
+   "audio_sec": 8.52,
+   "sec": 4.176632881164551
+  },
+  {
+   "sid": "1977",
+   "ref": "Les meutes sont composées d’un à trois mâles adultes apparentés, ainsi que d’une trentaine de femelles et de lionceaux.",
+   "hyp": "les meutes sont composées d'un trois mal adulte apparentés ainsi que d'une trentaine de femeine et de lionso",
+   "audio_sec": 7.14,
+   "sec": 4.908840894699097
+  },
+  {
+   "sid": "1744",
+   "ref": "En ce qui concerne les inversions magnétiques, plus le nombre de Rossby est petit, moins l’étoile est active .",
+   "hyp": "en ce qui concerne les inversions ménétiques plus le nombre de rosby et petits moins étoile est tactive",
+   "audio_sec": 6.96,
+   "sec": 3.722529172897339
+  },
+  {
+   "sid": "1803",
+   "ref": "L'humidité sur vos mains va réagir avec les couches extérieures, ce qui induira une sensation étrange et produira une sorte de coquille.",
+   "hyp": "l'humidité sur vos mains va réagir avec les couches extérieurs ce qui induira une sensation d'étrange et produira une sorte de coptilue",
+   "audio_sec": 7.86,
+   "sec": 3.2588448524475098
+  },
+  {
+   "sid": "1706",
+   "ref": "Les églises plus traditionnelles organisent souvent une veillée pascale le samedi soir pendant le week-end de Pâques, les congrégations faisant souvent irruption dans la fête au coup de minuit pour célébrer la résurrection du Christ.",
+   "hyp": "les églises plus traditionnelles organisent souvent une veillée pascale  samdisoir pendant le weeken de pak les congrégations faisant souvent inruption dans un fêt au cou de minuit pour célébrer la résurrection du christ",
+   "audio_sec": 13.2,
+   "sec": 4.673952579498291
+  },
+  {
+   "sid": "1944",
+   "ref": "Ces plages, parfois très fréquentées par les familles, disposent de nombreuses boutiques le long du littoral. La baignade y est sans danger.",
+   "hyp": "ces plages parfois très fréquentés par les familles disposent de nombreuses boutiques de long du littoral la benade y est sans danger",
+   "audio_sec": 8.46,
+   "sec": 2.7985217571258545
+  },
+  {
+   "sid": "2006",
+   "ref": "Des éléments comme le calcium et le potassium sont considérés comme des métaux. Bien sûr, il y a aussi des métaux comme l’argent et l’or.",
+   "hyp": "des éléments comme le caltièrme et le potatium sont considérés comme des métaux bien sûr in 'y a aussi des métaux comme l'argent et l'or",
+   "audio_sec": 8.28,
+   "sec": 2.836361885070801
+  },
+  {
+   "sid": "1983",
+   "ref": "Le terme « civilisation » est dérivé du mot latin « civilis », qui signifie civil et qui est apparenté aux mots latins « civis », qui signifie citoyen, et « civitas », qui veut dire grande ville ou ville-État et qui indique aussi, en quelque sorte, la taille de la société à laquelle il se rapporte.",
+   "hyp": "le terme civilisation est dérivée du molatin civilis qui signifie siville et qui e apparentét au molatin sivis qui signifie citoyen et sivitace qui veut dire grande ville ou ville état et qui indique aussi en quelque sorte la taille de la société à laquelle il se rapporte",
+   "audio_sec": 18.18,
+   "sec": 6.0807037353515625
+  },
+  {
+   "sid": "1700",
+   "ref": "Elle est plus fine au niveau des mers et plus épaisse sous les continents.",
+   "hyp": "elle est plus fine au niveau des mers et plus épaisse sous les continents",
+   "audio_sec": 6.42,
+   "sec": 1.9667706489562988
+  },
+  {
+   "sid": "1865",
+   "ref": "Les croisières à Saint-Pétersbourg incluent du temps passé dans la ville. Les passagers des croisières sont exemptés de l'obligation de visa (voir les conditions).",
+   "hyp": "les croisières à saint-pétersbourg inclunt du temps passé dans le ville les passagers des croisières sont exemtés de l'obligation de visin voir les conditions",
+   "audio_sec": 9.6,
+   "sec": 3.208996057510376
+  },
+  {
+   "sid": "1941",
+   "ref": "Ces couples peuvent choisir de faire un projet d’adoption pour leur bébé.",
+   "hyp": "ces coupes peuvent choisir de faire un projet d'adoption pour lun bb",
+   "audio_sec": 4.62,
+   "sec": 2.07472562789917
+  },
+  {
+   "sid": "1882",
+   "ref": "Les scientifiques espèrent comprendre comment les planètes se forment, et plus particulièrement comment la Terre s'est formée, puisque des comètes sont entrées en collision avec elle il y a longtemps.",
+   "hyp": "les cientifiques espèret comprendre comment les planètes se forment et plus particulièrement comment la terre s'est formé puisque les comètes sont entrés en collision avec alil y a longtemps",
+   "audio_sec": 14.28,
+   "sec": 5.921651840209961
+  },
+  {
+   "sid": "2005",
+   "ref": "Mais il y a beaucoup de choses sur les oiseaux qui ressemblent encore à un dinosaure.",
+   "hyp": "mais il y a beaucoup de choses sur les oiseaux qui ressemblent encore un dinosore",
+   "audio_sec": 7.44,
+   "sec": 2.4336097240448
+  },
+  {
+   "sid": "1797",
+   "ref": "Tout le monde fait partie de la société et utilise les systèmes de transport. Quasiment tout le monde se plaint des systèmes de transport.",
+   "hyp": "tout le monde fait partie de la société et utilise des systèmes de transport quasiment tout le monde se plein ds systèmes de transport",
+   "audio_sec": 8.46,
+   "sec": 3.064100980758667
+  },
+  {
+   "sid": "1671",
+   "ref": "Le Congrès a lancé le financement de l'initiative contre la pornographie au cours de l'exercice 2005, tout en précisant que le FBI s'apprêtait à affecter dix agents à la lutte contre la pornographie adulte.",
+   "hyp": "le congrès a lancé le financement de l'initiative contre la pornographie au cours de l'exercice 205 tout en précisant que le fb s'apprêté à affecter 10 agent à la lutte contre la pornographie adulte",
+   "audio_sec": 12.9,
+   "sec": 4.747084856033325
+  },
+  {
+   "sid": "1727",
+   "ref": "Les enfants sauvages peuvent avoir subi de graves abus ou traumatismes avant d'être abandonnés ou de s'enfuir.",
+   "hyp": "les enfants sauvages peuvent avoir souvi de grave abu au tromatisme avant d'être abandonné ou de s'enfir",
+   "audio_sec": 7.86,
+   "sec": 2.997175693511963
+  },
+  {
+   "sid": "1900",
+   "ref": "En réalité, ce n'est pas facile du tout à trouver, même si on sait que ça existe. Quand on est entré dans la grotte, on est complètement isolé.",
+   "hyp": "en réalité ce n'est pas facile du tout à trouver mas monsieu on sait que ça existe quand on est entré dans la grotte on est complètement isolé",
+   "audio_sec": 11.76,
+   "sec": 4.13053297996521
+  },
+  {
+   "sid": "1866",
+   "ref": "Premièrement, la plupart des cavaliers portent des bottes d'équitation avec un talon et une semelle lisse et assez étroite.",
+   "hyp": "premièrement la plupart des cavaliers porte des bottes d'équitation avec un talon et une semelle lisse et assez étroite",
+   "audio_sec": 10.86,
+   "sec": 3.8346099853515625
+  },
+  {
+   "sid": "1680",
+   "ref": "Athlète équilibré, le tigre peut grimper (mais parfois difficilement), nager, sauter de grandes distances et tracter avec cinq fois la force d'un humain puissant.",
+   "hyp": "athlète équilibré le tigre peut grimpér mais parfois difficilement nagé sauté de grandes distance est tracté avec cinq fois la force d'un humain puissant",
+   "audio_sec": 8.52,
+   "sec": 3.6384198665618896
+  },
+  {
+   "sid": "1954",
+   "ref": "Leur défense bien disciplinée, leur adresse dans le contrôle du ballon et leur formidable travail d’équipe leur ont permis de se distinguer et il est évident que c’était l’équipe à battre.",
+   "hyp": "leur défense bien disciplinée leur adresse dans le contrôle du ballon et leur formidable de travail d'équipe leuront permis de se distinguer il est évident que c'était l'équipe abattre",
+   "audio_sec": 10.98,
+   "sec": 4.410403251647949
+  },
+  {
+   "sid": "1993",
+   "ref": "La tempête subtropicale Jerry, 10ème tempête de la saison des ouragans à porter un nom, est apparue ce jour dans l'océan Atlantique.",
+   "hyp": "la tempête subtropicale géri dixième tempête de la saison des ouragans a porter à un nom est apparu ce jour dans l'océan atlantique",
+   "audio_sec": 12.36,
+   "sec": 5.079779148101807
+  },
+  {
+   "sid": "1749",
+   "ref": "Elle était gouvernée par les Français de Vichy, des Français qui ont fait la paix avec les Allemands en 1940 et ont collaboré avec l'occupant au lieu de l'affronter.",
+   "hyp": "elle est dégouverné par les français de vichi des français qui ont fait la paix avec les amands en 1940 et lon collaboré avec l'occupant au lieu de la fronté",
+   "audio_sec": 9.3,
+   "sec": 4.179204225540161
+  },
+  {
+   "sid": "1930",
+   "ref": "Six otages, dont des enfants et des personnes âgées, ont été libérés prématurément, tout comme les photographes philippins.",
+   "hyp": "six otages dans des enfants et des personnagés ont été libérés prématurément tout comme les photographes philippens",
+   "audio_sec": 6.84,
+   "sec": 2.9326140880584717
+  },
+  {
+   "sid": "1747",
+   "ref": "Les autres lutteurs ont également rendu hommage à Luna.",
+   "hyp": "les autres luteurs ont également rendu hommage à luna",
+   "audio_sec": 4.8,
+   "sec": 2.0631179809570312
+  }
+ ]
+}

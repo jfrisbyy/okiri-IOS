@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_300M_v2",
+ "tag": "omni300m",
+ "dtype": "fp32",
+ "threads": 2,
+ "dataset": "sw_ke",
+ "source": "google/fleurs sw_ke test",
+ "n": 40,
+ "audio_seconds": 572.4000000000001,
+ "seconds": 203.2792890071869,
+ "rtf": 0.3551350262180064,
+ "rows": [
+  {
+   "sid": "1931",
+   "ref": "Huduma hutumika mara kwa mara na usafirishaji, vikiwemo vyombo vya anasa, vilevile safari zilizo na mahitaji ya data na sauti ya mbali.",
+   "hyp": "huduma hutumika mara kwa mara na usafirishaje vikwemo vyombo vya anasa vilevile safari zilizona mahitaji ya data na sauti ya mbali",
+   "audio_sec": 13.02,
+   "sec": 3.7497718334198
+  },
+  {
+   "sid": "1889",
+   "ref": "Imetuletea treni, gari, na vifaa vingine vingi vya uchukuzi.",
+   "hyp": "imetuletea traini gari na vifaa vingine vingi vya uchukuzi",
+   "audio_sec": 9.54,
+   "sec": 2.045102596282959
+  },
+  {
+   "sid": "1836",
+   "ref": "Watu wameshajua kuhusu elementi za kimsingi za kemikali kama vile dhahabu, fedha, na shaba kutoka zamani, kwani hizi zote zinaweza kugunduliwa kwa maumbile katika hali ya asili na ni rahisi kuchimbuliwa kwa kutumia zana za zamani.",
+   "hyp": "watu wameshajwa kuhusu elementi za kimsingi za kemikali kama vile vahabu fedha na shaba kutoka zamani kwani hizi zote zinaweza kugunduliwa kwa maumbile katika hali ya asili na lirahisi kuchimbuliwa kwa kutumia zana za zamani",
+   "audio_sec": 22.56,
+   "sec": 5.375868558883667
+  },
+  {
+   "sid": "1913",
+   "ref": "Mgurumo wa simbamarara si kama mgurumo mkubwa wa simba, bali ni zaidi kama sentensi ya kemeo yenye maneno yanayotolewa kwa kelele.",
+   "hyp": "mghurumo wa simba marara si kama mgurumo wa mkubwa wa simba mbali ni zaidi kama semtenzi ya kemeo yenye maneno yanaotolewa kwa kelele",
+   "audio_sec": 12.12,
+   "sec": 2.511162281036377
+  },
+  {
+   "sid": "1791",
+   "ref": "Usiumbue tovuti kwa kuashiria au kukata michoro kwenye miundo.",
+   "hyp": "usiumbue tuvuti kwa kuashiria au kukata michoro kwenye miundo",
+   "audio_sec": 8.82,
+   "sec": 1.74360990524292
+  },
+  {
+   "sid": "1909",
+   "ref": "Timu za kawaida zinashikiliwa kwa viwango sawa vya ubora kama timu za kawaida lakini kuna tofauti hila.",
+   "hyp": "timu za kawaida vinashukuliwa kuwa viwango sawa vya ubora kama timu za kawaida lakini kuna tofauti hila",
+   "audio_sec": 10.38,
+   "sec": 2.287045478820801
+  },
+  {
+   "sid": "1787",
+   "ref": "Uandishi blogi ni kifaa kinachochochea ushirikiano, na kuhimiza wanafunzi kupanua usomaji zaidi ya siku ya kawaida ya masomo shuleni.",
+   "hyp": "huandishi blogi ni kifaa kinachochochea ushirikiano na kuhimiza wanafunzi kupanua usomaji zaidi ya siku ya kawaida ya masomo shuleni",
+   "audio_sec": 11.16,
+   "sec": 2.6068108081817627
+  },
+  {
+   "sid": "1672",
+   "ref": "Uwe mwangalifu kitambaa kisiwe moto sana (kwani inaweza kusababisha urukaji, au katika hali mbaya zaidi, kuchoma).",
+   "hyp": "uwe mwangalifu kitambaa kisiwe moto sana kwani inaweza kusababisha urukaji au katika hali mbaya zaidi kuchoma",
+   "audio_sec": 13.86,
+   "sec": 3.360600233078003
+  },
+  {
+   "sid": "1940",
+   "ref": "Mambo yote yakizingatiwa, hatupaswi kushangaa kama wahenga wetu walitatua “shida yao ya protini” kwa njia sawa na zile nyani wa savanna hufanya leo.",
+   "hyp": "mambo yote yakizingatiwa hatupasi kushangaa kama wahenga wetu walitatua shida yao ni protini kwa njia sawa na zile nyani za savana hufanya leo",
+   "audio_sec": 14.58,
+   "sec": 4.892115831375122
+  },
+  {
+   "sid": "1980",
+   "ref": "Kwa bahati mbaya, kutafiti mtiririko wa trafiki ni vigumu kwa sababu tabia ya dereva haiwezi kutabiriwa kwa uhakika wa asilimia mia moja.",
+   "hyp": "kwa bahati mbaya kutafiti mtiririko wa trafiki ni vigumu kwa sababu tabia ya madereva haiwezi kutabiriwa kwa huhakika wa asilimia ",
+   "audio_sec": 16.68,
+   "sec": 5.920206546783447
+  },
+  {
+   "sid": "1815",
+   "ref": "Bomu hii gawanyiki hufanya kazi kwa kanuni kwamba nguvu huhitajika katika uundaji wa viini vyenye protoni na nutroni nyingi.",
+   "hyp": "bomu hii gawanyiki hufanya kazi kwa kanuni kwamba nguvu huhitajika katika uundaji wa viini venye protoni nutroni nyingi",
+   "audio_sec": 14.16,
+   "sec": 4.357701063156128
+  },
+  {
+   "sid": "1939",
+   "ref": "Pia baada ya Mapinduzi kazi ilikuwa wazi kwa waombaji wote wa kiume, hivyo kuruhusu waliojitakia makuu na wenye mafanikio kufaulu.",
+   "hyp": "pia baada ya mapinduzi kazi ilikuwa wazi kwa waumbaji wote wa kiume hivyo kuruhusu waliojitakia makuu na wenye mafanikio kufaulu",
+   "audio_sec": 14.52,
+   "sec": 4.013077974319458
+  },
+  {
+   "sid": "1681",
+   "ref": "Haiko peke yake hata hivyo, majaribio, na jaribio ni upimaji ambao hutumiwa kuondoa nadharia moja au mbili zinazowezekana, kuuliza maswali, na kufanya uchunguzi pia huongoza utafiti wa kisayansi.",
+   "hyp": "haiko peke yake hata hivyo majaribio na jaribio ni upimaji ambayo utumiwa kuondoa na adharia moja au mbili zinazowezekana kuuliza maswali na kufanya uchunguzi pia uongoza utafiti wa kisayansi",
+   "audio_sec": 19.08,
+   "sec": 5.775426387786865
+  },
+  {
+   "sid": "1743",
+   "ref": "Tafsiri nyingi za udhibitisho wa kiteknolojia zinashirikisha maoni mawili ya jumla: kwamba maendeleo ya teknolojia yenyewe hufuata njia zaidi ya ushawishi wa kitamaduni au kisiasa, na teknolojia hiyo kwa upande ina \"athari\" kwa jamii ambazo ni za asili, badala ya hali ya kijamii.",
+   "hyp": "tafsiri nyingi za udhibitisho wa kiteknolojia zinashirikisha maoni mawili ya jumla kwamba maendeleo ya teknolojia yenyewehufuata njia zaidi ya ushawishi wa kitemaduni au kisiasa na teknolojia hiyo kwa upande na hathari kuwa janii ambazo ni zaasili baadala ya hali ya kijanii",
+   "audio_sec": 23.34,
+   "sec": 8.449033737182617
+  },
+  {
+   "sid": "1733",
+   "ref": "Kwanza kati ya mapendekezo yake 78 ni kwamba mpango mpya wa kidiplomasia unapaswa kuchukuliwa kabla ya mwisho wa mwaka huu ili kuweka katika hali ya usalama mipaka ya Iraq dhidi ya uingiliaji wa maadui na kuanzisha tena uhusiano wa kidiplomasia na majirani zake.",
+   "hyp": "kwanza kati ya mapendekezo yake sabini nnanni kwamba mpango mpya wa kidiplomasia unapaswa kuchukuliwa kabla ya musho wa mwaka huu ili kuweka katika hali ya usalama mipaka ya irak dhidi ya uingiliaji wa maadui na kuanzisha tena uhusiano wa kidiplomasia na majirani zake",
+   "audio_sec": 21.0,
+   "sec": 6.252210378646851
+  },
+  {
+   "sid": "1956",
+   "ref": "Kutumia meli kusafirisha bidhaa kwa kiasi kikubwa ilikuwa njia bora zaidi ya kusafirisha halaiki ya watu na bidhaa nyingi baharini.",
+   "hyp": "kutumia meeli kusafirisha bidhaa kwa kiasi kikubwa ilikuwa njia bora zaiji ya kusafirisha halaiki ya watu na bidhaa nyingi baharini",
+   "audio_sec": 11.94,
+   "sec": 3.36092472076416
+  },
+  {
+   "sid": "1739",
+   "ref": "Likiwa juu ya mojawapo ya milima kaskazini mwa Mecca, pango hilo limetengwa kabisa na ulimwengu.",
+   "hyp": "likiwa juu mojawapo ya mlima kaskazini mwa meka mpango hilo limetengwa kabisa na ulimwengo",
+   "audio_sec": 12.9,
+   "sec": 3.4680843353271484
+  },
+  {
+   "sid": "1817",
+   "ref": "Eneo la Schengen, hata hivyo, hufanya kazi kiasi kama nchi moja kuhusiana na jambo hili.",
+   "hyp": "eleo la shengen hata hivyo hufanya kazi kiasi kama nchi moja kuhusiana na jambo hili",
+   "audio_sec": 9.96,
+   "sec": 2.817164421081543
+  },
+  {
+   "sid": "1844",
+   "ref": "Uso wa mwezi umeundwa kwa mawe na vumbi. Safu ya nje ya mwezi hujulikana kama ganda.",
+   "hyp": "uso wa mwezi umeundwa kwa mawe na vumbi safu ya nje ya mwezi hujulikana kama ganda",
+   "audio_sec": 8.52,
+   "sec": 2.4581897258758545
+  },
+  {
+   "sid": "1696",
+   "ref": "Kampaundi hizo mbili humenyuka pamojakutengeneza fuwele ambazo zinaweza kuzuia kazi za figo, watafiti chuoni walisema.",
+   "hyp": "kampondi hizo mbili humenyekuwa pamoja kutengeneza fuele ambazo zinaweza kuzuia kazi ya figo watafiti chuoni walisema",
+   "audio_sec": 14.04,
+   "sec": 4.0291571617126465
+  },
+  {
+   "sid": "1804",
+   "ref": "Taasisi ya Haki na Demokrasia ya Haiti imerejelea utafiti huru ambao unapendekeza kwamba kikosi cha kulinda amani cha Kinepali cha Umoja wa Mataifa kilileta ugonjwa huo Haiti bila kujua.",
+   "hyp": "taasisi ya haki na demokrasia ya haiti imerejelea utafiti huru ambao unapendekeza kwamba kikosi cha kulinda amani cha kinepali cha umoja wa mataifa kilileta ugonjwa huo haiti bila kujua",
+   "audio_sec": 20.28,
+   "sec": 6.418403148651123
+  },
+  {
+   "sid": "1746",
+   "ref": "Mimea hupata chakula chao kutoka kwa jua kupitia usanisinuru. Pia hupatia kuvuli",
+   "hyp": "mimea hupata chakula chao kutoka kwa jua kupitia unausanisinuru pia hupatia kivuli",
+   "audio_sec": 9.12,
+   "sec": 2.410766363143921
+  },
+  {
+   "sid": "1770",
+   "ref": "Hii inaonekana kuwa busara, kwa sababu Dunia haionekani kana kwamba inasonga, au sivyo?",
+   "hyp": "hii inaonekana kuwa busara kwa sababu dunia na yonekaini kama kwamba inasonga au sidio",
+   "audio_sec": 10.68,
+   "sec": 4.577650308609009
+  },
+  {
+   "sid": "1810",
+   "ref": "Gavana wa California Arnold Schwarzenegger alisaini kuwa sheria mswada unaopiga marufuku uuzwaji au ukodishwaji wa michezo ya video yenye vurugu kwa wasiofikia utu uzima.",
+   "hyp": "gavana wa kalifoni ya arnol sanzegaalisaini kuwa sheria mswadaa unaopiga marufuku uziaji au ukodishiwaji wa mchezo ya video yenye vurugu kwa wasiofikia utu uzima",
+   "audio_sec": 14.64,
+   "sec": 5.972809791564941
+  },
+  {
+   "sid": "1896",
+   "ref": "USA Gymnastics na USOC zina lengo moja — kuifanya spoti ya sarakasi, na nyingine, salama iwezekanavyo ili wanariadha wafuate ndoto zao katika mazingira salama, chanya na ya kuwezesha.",
+   "hyp": "usa gmnastics na usoc zinalengo moja kuhifanya spoti ya sarakasi na nyingine salama iwezekanavyo ili wanariadha wafuate ndoto zao katika mazingira salama chanya na ya kuwezesha",
+   "audio_sec": 19.08,
+   "sec": 7.735541343688965
+  },
+  {
+   "sid": "1879",
+   "ref": "Mtu anaweza kujiuliza kibodi itakuwa nini wakati kitu kipya kitakapokuja.",
+   "hyp": "mtu anaweza kujiuliza kibodi itakuwa nini wakati kitokipia kitakapo kuoja",
+   "audio_sec": 9.0,
+   "sec": 3.605443239212036
+  },
+  {
+   "sid": "1977",
+   "ref": "Makundi ya simba yanatengenezwa na waume kati ya mmoja na watatu wazima wanaohusiana, pamoja na wengi wa kike kama thelathini na mashibli.",
+   "hyp": "makundi ya simba yanatengenezwa na wanaume kati ya jnwtt wazima wanaousiana pamoja na wengi wakike kama na mashibli",
+   "audio_sec": 13.44,
+   "sec": 5.5513551235198975
+  },
+  {
+   "sid": "1744",
+   "ref": "Jinsi idadi ya Rossby inavyokuwa ndogo, ndivyo nyota zinapungua kuwa wa utendaji kwa kuzingatia mabadiliko ya sumaku.",
+   "hyp": "jinsi idadi ya rosbay inavyokuwa ndogo ndivyo nyote zinavyopungua kuwa na tendaji kwa kuzingatia mabadiliko ya sumaku",
+   "audio_sec": 13.2,
+   "sec": 5.795389652252197
+  },
+  {
+   "sid": "1803",
+   "ref": "Unyevu kwenye mikono yako utaguswa na tabaka za nje, ambayo utahisi ikiwa tofauti na kuunda ganda aina fulani.",
+   "hyp": "unyevu kwenye mikono yako utagusa na tabaka za nji ambayo utahisi ikiwa tofauti na kuunda ganda aina fulani",
+   "audio_sec": 11.94,
+   "sec": 5.498737096786499
+  },
+  {
+   "sid": "1706",
+   "ref": "Makanisa zaidi ya jadi huwa na Mkesha wa Pasaka usiku wa Jumamosi wakati wa wikendi ya Pasaka, waumini wakisherehekea saa sita kamili za usiku kuadhimisha ufufuo wa Kristo.",
+   "hyp": "makanisa zaidi ya jadi huwa na mkesha wa pasaka usiku wa juamusi wakati wa wikendia pasaka waumini wakisherekea saa sita kamili za usiku kuadhirisha ufufua wa kristo",
+   "audio_sec": 16.08,
+   "sec": 5.655246734619141
+  },
+  {
+   "sid": "1944",
+   "ref": "Hizi ni pwani za kifamilia ambazo wakati mwingine hujaa watu, zilizo na masafa ya maduka katika ufuo. Uogeleaji ni salama.",
+   "hyp": "hizi ni pwani za kifamilia ambazo wakati mwingine hujaa watu zilizo na masafa ya maduka katika ufuo wegalaji ni salama",
+   "audio_sec": 13.8,
+   "sec": 5.201182126998901
+  },
+  {
+   "sid": "2006",
+   "ref": "Elementi kama Kalsiamu na Potasiamu huwa zinachukuliwa kama vyuma. kwa kweli kuna vyuma vingine kama fedha na dhahabu .",
+   "hyp": "elementi kama kaisiamu napotasiamu huwa zinachukoliwa kama vyuma kwa kweli kuna vyuma vingine kama fedha na dhahabu",
+   "audio_sec": 15.24,
+   "sec": 7.346462965011597
+  },
+  {
+   "sid": "1983",
+   "ref": "Neno ustaarabu hutoka katika civilis la Kilatini, ambalo linamaanisha ya kiraia, linalohusiana na civis la Kilatini, linalomaanisha raia, na civitas, linalomaanisha mji au jimbo la mji, na ambalo kwa namna fulani linaelezea ukubwa wa jamii.",
+   "hyp": "nene ustarabu hutoka katika civilis la kilatini ambalo humaanisha kiraiaa linalohusiana na civis la kilatini linalomaanisha raiaa na civitus linanomaanisha mji au jimbo la mji na ambalo kwa mlamna fulani linaelezea ukubwa wa jamii",
+   "audio_sec": 27.06,
+   "sec": 12.843438625335693
+  },
+  {
+   "sid": "1700",
+   "ref": "Chini ya maria huwa nyembamba lakini nzito chini ya nyanda za juu.",
+   "hyp": "chini ya maria wenye mbamba lakini nzito chini za nyanda za juu",
+   "audio_sec": 9.72,
+   "sec": 4.510063409805298
+  },
+  {
+   "sid": "1924",
+   "ref": "Wazungu wanne kwenye kundi la wanawake walishindwa kumaliza mbio zao, na 45 ya 117 walifeli na kushindwa kupata nafasi kwenye mbio hizo.",
+   "hyp": "wazungu wane kwenye kundi la wanawake walishindwa kumaliza mpio zao  ya1175 walifeli na washindwa kupata nafasi kwenye mpio hizo",
+   "audio_sec": 15.0,
+   "sec": 6.608685255050659
+  },
+  {
+   "sid": "1865",
+   "ref": "Safari za baharini za Mtakatifu Petersburge hujumuisha muda wa mjini. Abiria hawa wameepushwa na mahitaji ya visa (angalia masharti).",
+   "hyp": "safari za baharini za mtakatifu bitesburg hujumuishi muda wa mchini abirio hawa wameepushwa na mahitaji ya viza angelia masharti",
+   "audio_sec": 16.32,
+   "sec": 7.062924385070801
+  },
+  {
+   "sid": "1941",
+   "ref": "Wanandoa hawa wanaweza kuchagua kutengeneza mpango wa ulezi wa mtoto wao.",
+   "hyp": "wanandoa hawa wanaweza kujagua kutengeneza mpango wa ulizi wa mtoto wao",
+   "audio_sec": 9.78,
+   "sec": 6.107943058013916
+  },
+  {
+   "sid": "1959",
+   "ref": "Bado, chukua ushauri kutoka kwa mamlaka, utii ishara zote, na umakinikie maonyo ya usalama.",
+   "hyp": "baado cukua ushauri kutoka kuwa mamlaka utii ishara zote na umakimkie maonyo ya usalama",
+   "audio_sec": 9.72,
+   "sec": 4.414904594421387
+  },
+  {
+   "sid": "1996",
+   "ref": "Mitchell Gourley wa Australia alimaliza wa kumi na mmoja katika kitengo cha kusimama cha wanaume cha Super-G. Mshindani wa Cheki Oldrich Jelinek alimaliza wa kumi na sita katika kitengo cha kuketi cha wanaume cha Super-G.",
+   "hyp": "michel golly wa australia alimaliza kwa kumi namj katika kitengo cha kusimama cha wanaume cha suber g mashindani wa chek aldry jerinek alimaliza wa kumi na 6ia katika kitengo cha kuketi cha wanaume cha suber g",
+   "audio_sec": 19.44,
+   "sec": 8.757391929626465
+  },
+  {
+   "sid": "1882",
+   "ref": "Wanasayansi wanatumai kuelewa jinsi sayari huundwa, hasa jinsi Dunia ilivyoundwa, kwani nyotamkia ziligongana na Dunia kitambo.",
+   "hyp": "wanasayansi wanatumaini kuelewa jinsi sayari huundwa hasa jinsi dunia ilivyoundwa kwa ni nyotamkia ziligongana na dunia kitambo",
+   "audio_sec": 16.68,
+   "sec": 7.7316858768463135
+  }
+ ]
+}

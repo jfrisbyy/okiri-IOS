@@ -1,0 +1,434 @@
+{
+ "model": "facebook/mms-1b-all",
+ "tag": "mms",
+ "adapter": "tgl",
+ "threads": 2,
+ "dataset": "fil_ph",
+ "source": "google/fleurs fil_ph test",
+ "n": 60,
+ "audio_seconds": 1092.1200000000003,
+ "seconds": 1302.1304779052734,
+ "rtf": 1.1922961560133254,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "Nakita si Dr. Malar Balasubramanian, 29 sa Blue Ash, Ohio, isang kanugnog na lugar na makikita humigit-kumulang 15 milya sa hilaga ng Cincinnati, na nakahandusay sa lupa sa gilid ng kalsada suot ang isang kamiseta at kasuotang panloob at tila sa isang puno ng medisina na kalagayan.",
+   "hyp": "nakita si dr. mlar balasubramanian 29 sa bluash ohio isang kanugnog na lugar na makita himigit kumulaang 15 milya sa hilagan ng sinsineti na nakahandusay sa lupa sa gilit ng kalsada suot ang isang kamiseta at kasuot ang panloob at ila isang puno ng medisya na nakalagayan",
+   "audio_sec": 23.64,
+   "sec": 29.476719856262207
+  },
+  {
+   "sid": "1931",
+   "ref": "Ang serbisyo ay malimit gamitin ng mga barko para sa paglalakbay sa dagat kabilang na ang barko para sa libangan ng mga manlalakbay, at para sa mga paglalakbay na nangangailangan ng pagkuha ng datos at pagtawag.",
+   "hyp": "ang serbisyo ay malimit gamitin ng mga barko para sa paglalakbay sa dagat kabilang na ang barko para sa libangan ng mga manlalakbay at para sa mga paglalakbay na nangangailangan ng pagkuha ng datos at pagtawag",
+   "audio_sec": 23.64,
+   "sec": 26.406262159347534
+  },
+  {
+   "sid": "1889",
+   "ref": "Naibigay nito sa atin ang tren, ang kotse, at marami pang ibang kagamitan para sa transportasyon.",
+   "hyp": "naibigay nito sa atin ang tren ang kotse at marami pang ibang kagamitan para sa transportasyon",
+   "audio_sec": 11.64,
+   "sec": 11.124397039413452
+  },
+  {
+   "sid": "1836",
+   "ref": "Alam na ng mga tao ang tungkol sa mga pangunahing elementong kemikal tulad ng ginto, pilak, at tanso mula pa noong sinaunang panahon, yayamang ang lahat ng ito ay maaaring matuklasan sa kalikasan sa anyong katutubo at madali lang minahin gamit ang mga primitibong kagamitan.",
+   "hyp": "alam na ng mga tao ang tungkol sa mga pangunahing elementong kemikal tulad ng ginto pilak at tanso mula pa noong sinaunang panahon yayamang ang  lahat ng ito ay maaaring matuklasan sa kalikasan sa anyong katutubo at madali lang minahing gamit ang primitibong kagamitan",
+   "audio_sec": 32.22,
+   "sec": 34.68704867362976
+  },
+  {
+   "sid": "1913",
+   "ref": "Ang atungal ng tigre ay hindi katulad ng lakas ng atungal ng isang leon, datapuwa't mas tulad ng isang pangungusap ng pasinghal, pahiyaw na mga salita.",
+   "hyp": "ang atungal ng tigre ay hindi katulad ng lakas ng atungal ng isang leon data pwat mas tulad ng isang pangungusap ng pasinghal pahiyaw ng mga salita",
+   "audio_sec": 13.02,
+   "sec": 10.541405439376831
+  },
+  {
+   "sid": "1791",
+   "ref": "Huwag mong sirain ang puri ng lugar sa pamamagitan ng pagsira sa mga estruktura.",
+   "hyp": "huwag mong sirain ang puri ng lugar sa pamamagitan ng pagsira sa mga estruktura",
+   "audio_sec": 11.16,
+   "sec": 9.446621179580688
+  },
+  {
+   "sid": "1909",
+   "ref": "Ang mga birtwal na pangkat ay pinasusunod din sa kaparehong mga pamantayan ng kagalingan na katulad ng mga karaniwang pangkat, nguni't may mga hindi halatang pagkakaiba.",
+   "hyp": "ang mga birtwal na pangkat ay pinasusunod din sa kaparehong mga pamantayan ng kagalingan na katulad ng mga karaniwang pangkat ngunit may mga hindi halatang pagkakaiba",
+   "audio_sec": 20.52,
+   "sec": 17.769739389419556
+  },
+  {
+   "sid": "1787",
+   "ref": "Ang pagsusulat ng blog ay isang paraan na pumupukaw sa pakikipagtulungan, at humihikayat sa mga mag-aaral na ipagpatuloy ang pag-aaral nang lampas pa sa tradisyonal na araw sa paaralan.",
+   "hyp": "ang pagsusulat ng blug ay isang paraan na pumupukaw sa pakipagtulungan at humihikayat sa mga mag-aaral na ipagpatuloy ang pag-aaral ng lampas pa sa tradisyunal na araw sa paaralan",
+   "audio_sec": 20.76,
+   "sec": 16.938178539276123
+  },
+  {
+   "sid": "1672",
+   "ref": "Maging maingat na huwag hayaang maging sobrang init ang tela (ito ang dahilan ng pagliit ng damit, o sa mga malalalang kaso, paso).",
+   "hyp": "maging maingat na huwag mayaang maging sobrang init ang tela ito ang dahilan na paglitang damit o sa mga malalalang kasopaso",
+   "audio_sec": 11.04,
+   "sec": 9.534519910812378
+  },
+  {
+   "sid": "1940",
+   "ref": "Ikinunsidera ang lahat ng mga bagay, hindi tayo dapat masorpresa kung nasolusyunan ng ating mga ninuno ang kanilang \"problema sa protina\" sa medyo kaparehong paraan na ginagawa ng mga unggoy sa savanna ngayon.",
+   "hyp": "ikinunsidera ang lahat ng mga bagay hindi tayo dapat masurpresa kung nasolusyonan ng ating mga ninuno ang kanilang problema sa prutina sa medyo kaparehong paraan na ginagawa ng mga unggoy sa sabana ngayon",
+   "audio_sec": 25.26,
+   "sec": 24.862436771392822
+  },
+  {
+   "sid": "1848",
+   "ref": "Isang bombang nasa kotse na pinasabog sa punong-himpilan ng mga pulis sa Gaziantep, Turkey kahapon ng umaga ang kumitil ng buhay ng dalawang pulis at sinaktan ang mahigit sa dalawampung iba pang tao.",
+   "hyp": "isang bombang nasa kotse na pinasabog sa punong himpilan ng mga pulis sa gaziantepp turkey kahapon ang umaga ang kumitil ng buhay ng 2 pulis at sinaktan ang mahigit sa 20 iba pang tao",
+   "audio_sec": 21.48,
+   "sec": 12.79348635673523
+  },
+  {
+   "sid": "1980",
+   "ref": "Nakalulungkot sabihin, ang pagsusuri ng agos ng trapiko ay hindi madali sapagka't ang paggawi ng tagapagmaneho ay hindi maaaring matantiya nang mayroong siyento-porsyentong kasiguraduhan.",
+   "hyp": "nakalulungkot sabihin ang pagsusuri ng agos ng trapiko ay hindi madali sapagkat ang paggawi ng tagapagmaneho ay hindi maaaring matan siya ng mayroong syento porsyentong kasiguraduhan",
+   "audio_sec": 18.24,
+   "sec": 22.919320821762085
+  },
+  {
+   "sid": "1815",
+   "ref": "Ang bombang fission ay gumagana batay sa prinsipyo na kailangang pagsamahin ng enerhiya ang nucleus na may maraming proton at neutron.",
+   "hyp": "ang bongbang fision ay gumaga na batay sa prinsipyo na kailangang pagsamahin ng enerhiya ang nucleus na may marami proton at neutron",
+   "audio_sec": 10.86,
+   "sec": 16.78778886795044
+  },
+  {
+   "sid": "1939",
+   "ref": "Gayundin pagkatapos ng Rebolusyon ang mga trabaho ay nagbukas sa lahat ng mga lalaking aplikante na binigyan ng pagkakataon ang pinaka-mapaghangad at matagumpay na magtagumpay.",
+   "hyp": "gayundin pagkatapos ng rebolusyon ang mga trabaho ay nagbukas sa lahat ng mga lalaking aplikante na binibigyan ng pagkakataon ang pinakamapaghangad at matagumpay na magtagumpay",
+   "audio_sec": 16.32,
+   "sec": 14.869544982910156
+  },
+  {
+   "sid": "1681",
+   "ref": "Hindi naman ito nag-iisa, ang pag-eeksperimento, at ang isang eksperimento ay pagsubok na ginagamit upang alisin ang isa o marami pa sa posibleng mga hipotesis, ang pagtatanong ng mga katanungan, at paggawa ng mga obserbasyon ay gumagabay rin sa siyentipikong pananaliksik.",
+   "hyp": "hindi naman ito nag-iisa ang pag--eksperimento at ang isang esperimento ay pagsubok na ginagamit upang alisin ang isa o marami pa sa posibleng mga hipotesis ang pagtatanong ng mga katanungan at paggawa ng mga obserbasyon ay gumagabay rin sa siyentipikong pananalisik",
+   "audio_sec": 33.96,
+   "sec": 30.541314601898193
+  },
+  {
+   "sid": "1743",
+   "ref": "Karamihan sa mga pagpapakahulugan ng determinismong teknolohikal ay nagbabahagi ng dalawang karaniwang ideya: na ang mismong pagpapasulong ng teknolohiya ang sumusunod sa isang tahakin na higit sa kapangyarihang pangkultura o pampulitika, at ang teknolohiyang iyon ay may \"mga epekto\" sa mga lipunan na likas, sa halip na ikinondisyon ayon sa lipunan.",
+   "hyp": "karamihan sa mga pagpapakahulugan ng pdeterminismong teknolohikal ay nagbabahagi ng dalawang karaniwang ideya na ang mismong pagpapasulong ng teknolohiya ang sumungsunod sa isang tahakin na higit sa kapangyarihang pangkultura o pampulitika at ang teknolohiyang iyon ay may mga epekto sa mga lipunan na likas sa halip na ikinundisyon ayon sa lipunan",
+   "audio_sec": 25.56,
+   "sec": 22.745501279830933
+  },
+  {
+   "sid": "1733",
+   "ref": "Una sa 78 rekomendasyon nito ay dapat magsagawa ng bagong inisyatibang diplomatiko bago matapos ang taong ito upang ipagsanggalang ang hangganan ng Iraq laban sa mararahas na pagkilos at para magtatag muli ng mga relasyong diplomatiko sa mga kalapit na bansa nito.",
+   "hyp": "una sa 7itum'8 rekomendasyon nito ay dapat magsagawa ng bagong inisyatibang diplomatiko bago matapos ang taong ito upang ipagsanggalang ang hangganan ng iraq laban sa mararahas na pagkilos at para magtatag muli  ng mga relasyong diplomatiko sa mga kalapit na bansa nito",
+   "audio_sec": 33.3,
+   "sec": 33.7763454914093
+  },
+  {
+   "sid": "1956",
+   "ref": "Ang paggamit ng mga barko para sa paghahatid ng mga produkto ay ang pinakamahusay na paraan sa lahat para sa paglipat ng malalaking bilang ng tao at produkto na patawid sa mga karagatan.",
+   "hyp": "ang paggamit ng mga barko para sa paghahatid ng mga produkto ay ang pinakamahusay na paraan sa lahat para sa paglipat ng malalaking bilang ng tao at produkto na patawid sa mga karagatan",
+   "audio_sec": 21.84,
+   "sec": 23.372080326080322
+  },
+  {
+   "sid": "1739",
+   "ref": "Matatagpuan sa tuktok ng isa sa mga bundok sa hilaga ng Mecca, ang kuweba ay lubusang hiwalay sa iba pang panig ng mundo.",
+   "hyp": "matatagbuan sa tuktok ng isa sa mga bundok sa hilaga ng mecca ang kweba ay lubusang hiwalay sa iba pang panig ng mundo",
+   "audio_sec": 14.88,
+   "sec": 18.53632664680481
+  },
+  {
+   "sid": "1817",
+   "ref": "Ang sona ng Schengen ay tumatakbo gayunpaman sa paraang kagaya ng isang bansa sa aspetong ito.",
+   "hyp": "ang sona ng shengen ay tumatakbo gayunpaman sa paraang kagaya ng isang bansa sa aspetong ito",
+   "audio_sec": 14.16,
+   "sec": 27.69854426383972
+  },
+  {
+   "sid": "1844",
+   "ref": "Ang ibabaw ng Buwan ay gawa sa mga bato at alikabok. Ang panlabas na suson ng Buwan ay tinatawag na crust.",
+   "hyp": "ang ibabaw ng buwan ay gawa sa mga bato at alikabok ang panlabas na suson ng buwan ay tinatawag na krast",
+   "audio_sec": 11.88,
+   "sec": 13.853502988815308
+  },
+  {
+   "sid": "1696",
+   "ref": "Ang dalawang kompuwesto ay nagkakaroon ng reaksyon sa isa't-isa upang bumuo ng mga kristal na maaaring humadlang sa punsyon ng bato, sinabi ng mga mananaliksik sa unibersidad",
+   "hyp": "ang dalawang kompuwesto ay nagkakaroon ng reaksyon sa isa't isa upang bumuo ng mga kristal na maaaring humadlang sa punsyon ng bato sinabi ng mga mananaliksik sa unibersidad",
+   "audio_sec": 16.98,
+   "sec": 23.44362711906433
+  },
+  {
+   "sid": "1804",
+   "ref": "Ang Institusyon para sa Katarungan at Demokrasya (Institute for Justice and Democracy) ng Haiti ay tumukoy sa malayang mga pag-aaral na nagpahiwatig na ang batalyon ng Nepalese UN para sa pagpapanatili ng kapayapaan ay hindi namalayan na nagdala ng sakit sa Haiti.",
+   "hyp": "ang institusyon para sa katarungan at democrasya o institute for justice and democrasy ng haiti ay tumutukay sa malayang mga pag-aaral na nagpahiwatig ang batalyon ng napalise un para sa pagpapanatili ng kapayapaan ay hindi na malayad na nagdala ng sakit sa hiti",
+   "audio_sec": 21.6,
+   "sec": 20.97113800048828
+  },
+  {
+   "sid": "1746",
+   "ref": "Binubuo ng mga halaman ang kanilang kinakain na galing sa araw gamit ang potosintesis. Naghahandog rin sila ng lilim.",
+   "hyp": "binubuo ng mga halaman ang kanilang kinakain na galing sa araw gamit ang potosinthesis naghahandog rin sila ng lilim",
+   "audio_sec": 12.54,
+   "sec": 10.964181900024414
+  },
+  {
+   "sid": "1770",
+   "ref": "Ito ay tila makabuluhan, dahil hindi napapakiramdaman na waring gumagalaw ang Mundo, hindi ba?",
+   "hyp": "ito ay tila makabuluhan dahil hindi napapakiramdaman na waring gumagalawang mundo hindi ba",
+   "audio_sec": 10.56,
+   "sec": 10.121536016464233
+  },
+  {
+   "sid": "1810",
+   "ref": "Nilagdaan ng Gobernador ng California na si Arnold Schwarzenegger na maisabatas ang isang panukalang batas na nagbabawal sa pagtitinda o pagpapaupa ng mga brutal na video game sa mga batang wala pa sa hustong gulang.",
+   "hyp": "nilagdaan ng gobernador ng california na si arnold swargeneger na maisa-batas ang isang panukalang-batas na nagbabawal sa pagtitinda o pagpapaupa ng mga brutal na video game sa mga batang wala pa sa hustong gulang",
+   "audio_sec": 21.24,
+   "sec": 20.85262656211853
+  },
+  {
+   "sid": "1896",
+   "ref": "Ang Gymnastics ng USA at ang USOC ay may magkaparehong tunguhin â€” ang gawin ang isport na gymnastics, at iba pa, na ligtas hangga't maaari upang masundan ng mga atleta ang kanilang mga pangarap sa isang ligtas, positibo at nabigyang-kapangyarihang kapaligiran.",
+   "hyp": "ang gymnastics ng usa at ang usoc ay may magkaparehong tunguhin ang gawin ng isport sa gymnastic at iba pa na ligtas hangga't maaaring upang masundan ng mga atleta ang kanilang mga pangarap sa isang ligtas positibo at na bigyang kapangyariyang kapaligiran",
+   "audio_sec": 22.38,
+   "sec": 21.357304334640503
+  },
+  {
+   "sid": "1879",
+   "ref": "Malalaman lamang ng isang tao kung anong maaaring mangyari sa keyboard kapag may mas bagong bagay nang dumating.",
+   "hyp": "malalaman lamang ng isang tao kung anong maaaring mangyari sa cayboard kapag may mas bagong bagay nang dumating",
+   "audio_sec": 11.82,
+   "sec": 12.216440200805664
+  },
+  {
+   "sid": "1977",
+   "ref": "Ang mga pride ay binubuo ng isa hanggang tatlong magkaugnay na matandang lalaki, pati na ang hanggang tatlumpong babae at batang leon.",
+   "hyp": "ang mga pride ay binubuo ng isa hanggang tatlong magkaugnay na matandang lalaki pati na ang hanggang tatlumpung babae at batang leon",
+   "audio_sec": 15.54,
+   "sec": 17.71123218536377
+  },
+  {
+   "sid": "1744",
+   "ref": "Mas maliit ang bilang na Rosby, mas hindi gaanong aktibo ang bituin kaugnay ng mga magnetikong pagbabaliktad.",
+   "hyp": "nasmaliit ang bilang ng rossby mas hindi gaanong aktibo ang bituin kaugnay ng mga magnetikong pagbabaliktad",
+   "audio_sec": 10.86,
+   "sec": 11.649282217025757
+  },
+  {
+   "sid": "1803",
+   "ref": "Ang halumigmig sa iyong mga kamay ay magkakaroon ng reaksyon sa panlabas na mga suson, na magiging kakatwa ang pakiramdam at makabubuo ng isang parang balat.",
+   "hyp": "ang halumigbig sa iyong mga kamay ay magkakaroon ng reaksyon sa panlabas ng mga suson na magiging kakatwa ang pakiramdam at makabubuo ng isang parang-balat",
+   "audio_sec": 17.94,
+   "sec": 18.64518404006958
+  },
+  {
+   "sid": "1706",
+   "ref": "Mas maraming tradisyonal na simbahan ang kadalasang nagdaraos ng Paghihintay sa Pasko ng Pagkabuhay sa gabi ng Sabado de Gloria sa katapusan ng linggo ng Pasko ng Pagkabuhay, kung kailan ang mga kongregasyon ay kadalasang nagdiriwang sa selebrasyon paghudyat ng hatinggabi upang ipagdiwang ang muling pagkabuhay ni Kristo.",
+   "hyp": "mas maraming tradisyunal na simbahan ang kadalasang nagdaraos na paghihintay sa pasko ng pagkabuhay sa gabi ng sabado de glorya sa katapusan ng linggon ng pasko ng pagkabuhay kung kailan ang mga kongregasyon ay kadalasang nagdiriwang sa selebrasyon paghudyat ng ating gabi upang ipagdiwang ang muling pagkabuhay ni cristo",
+   "audio_sec": 23.94,
+   "sec": 23.732141256332397
+  },
+  {
+   "sid": "1944",
+   "ref": "Ang mga ito ay minsan mataong dalampasigan na pinupuntahan ng mga pamilya at may magandang hanay ng mga tindahan na makikita sa pampang. Ligtas ang maligo sa dagat.",
+   "hyp": "ang mga ito ay minsan mataong dalumg pasigan na pinupuntalangang pamilya at may magandang anay na mga tindahan na makikita sa pampaligtas ang maligo sa dagat",
+   "audio_sec": 13.38,
+   "sec": 13.050530672073364
+  },
+  {
+   "sid": "2006",
+   "ref": "Ang mga elementong tulad ng calcium at potassium ay itinuturing na mga metal. Siyempre, may mga metal ding tulad ng pilak at ginto.",
+   "hyp": "ang mga elementong tulad ng kalsum at putasum ay itinituring ng mga metal siyempre may mga metal ding tulad ng pilak at ginto",
+   "audio_sec": 9.72,
+   "sec": 8.870352506637573
+  },
+  {
+   "sid": "1983",
+   "ref": "Ang salitang sibilisasyon ay nanggaling sa Latin na civilis, na nangangahulugang civil, nauugnay sa Latin na civis, na nangangahulugang mamamayan, at civitas, na nangangahulugang lungsod o lungsod-estado, at ito rin sa paano man ay nagpapahiwatig sa laki ng lipunan.",
+   "hyp": "ang salitang sibilisasyon ay nanggaling sa latin na sivilis na nangangahulugang sivil nauugnay sa latin na sivis na nangangahulugang mamamayan at si vitas na nangangahulugang lungsod o lungsod estado at ito rin sa paano man ay nagpapahiwatig sa laki ng lipunan",
+   "audio_sec": 28.5,
+   "sec": 38.40525579452515
+  },
+  {
+   "sid": "1847",
+   "ref": "Binati siya ng Deputy Prime Minister ng Singapore na si Wong Kan Seng at pinag-usapan ang mga isyu sa kalakal at terorismo kasama si Prime Minister Lee Hsien Loong.",
+   "hyp": "binati siya ng deputy prime minister ng singapore na si juan kanseng at pinag-usapan ang mga isyu sa kalakal at terorismo kasama si prime minister lishen lung",
+   "audio_sec": 18.66,
+   "sec": 28.70884394645691
+  },
+  {
+   "sid": "1937",
+   "ref": "Subali't, ang mga planong ito ay naging lipas na sa halos magdamag, nang mahigit sa 800,000 na mga sundalo mula sa Pulang Hukbo ng Unyong Sobyet ang lumusob at bumuo ng mga larangang Belarussian at Ukrainian matapos salakayin ang mga silangang rehiyon ng Poland na paglabag sa Kasunduang Pangkapayapaan sa Riga, ang Sobyet-Polakong Kasunduan ng Kawalang-Agresyon, at iba pang mga kasunduang internasyonal, bilateral man o multilateral.",
+   "hyp": "subalit ang mga planong ito ay naging lipas na sa halos magdamag nang mahigit sa 80000 na mga sundalo mula sa pulang-hukbo ng unyong sovyet ang lumusob at bumuo ng mga larangang belarusian at ukranian matapos salakain ang mga silangang rehiyon ng poland na paglabag sa kasunduang pangkapayapaan sa riga ang sobyet-polangkong kasunduan ng kawalang agresyon at iba pang kasunduang internasyonal bilateral man o multilateral",
+   "audio_sec": 43.26,
+   "sec": 65.91931962966919
+  },
+  {
+   "sid": "1700",
+   "ref": "Mas manipis ito sa ilalim ng maria at mas makapal sa ilalim ng matataas na lupain.",
+   "hyp": "mas manipis ito sa ilalim ng maria at mas makapal sa ilalim ng mataas na lupain",
+   "audio_sec": 10.8,
+   "sec": 13.800862789154053
+  },
+  {
+   "sid": "1924",
+   "ref": "Apat na skier sa grupo ng kababaihang nakaupo ay nabigong tapusin ang kanilang karera, at 45 sa 117 skier ay nabigong makapuwesto sa karera ng Giant Slalom.",
+   "hyp": "apat na skier sa grupo ng kakababaihang nakaupo ay nabigong tapusin an kanilang karera  at 45  1-1 na skier ay nabigong makapwesto sa karera ng giants lalom",
+   "audio_sec": 19.08,
+   "sec": 30.277886629104614
+  },
+  {
+   "sid": "1865",
+   "ref": "Ang mga paglalakbay sa dagat sa Saint Petersburg ay nangangailangan ng paggugol ng panahon sa bayan. Ang mga manlalakbay ay libre mula sa mga pangangailangan para sa bisa (tingnan ang mga tuntunin).",
+   "hyp": "ang mga paglalakbay sa dagat ng snt petersburg ay nangangailangan ng pagugol ng panahon sa bayan ang mga manlalakbay ay libre mula sa pangangailangan para sa bisa tingnan ang mga tuntunin",
+   "audio_sec": 14.7,
+   "sec": 23.846898794174194
+  },
+  {
+   "sid": "1941",
+   "ref": "Maaaring magpasya ang mag-asawa na gawing ampon ang kanilang sanggol.",
+   "hyp": "maaaring magpasya ang mga mag-asawa na gawing ampon ang kanilang sanggol",
+   "audio_sec": 10.44,
+   "sec": 20.38129734992981
+  },
+  {
+   "sid": "1959",
+   "ref": "Gayunpaman, sundin ang payo ng mga awtoridad, sundin ang lahat ng karatula, at bigyang atensyon ang mga babalang pangkaligtasan.",
+   "hyp": "gayun pa man sundin ang paayon ng mga awtoridad sundin lahat ng karatula at bigyang atensyon ang mga babalong pangkaligtasan",
+   "audio_sec": 9.18,
+   "sec": 13.967586278915405
+  },
+  {
+   "sid": "1996",
+   "ref": "Nagtapos na ikalabing-isa ang Australianong si Mitchell Gourley sa patayong Super-G ng kalalakihan. Nagtapos na ikalabing-anim ang manlalarong Czech na si Oldrich Jelinek sa paupong Super-G ng kalalakihan.",
+   "hyp": "nagtapos na ika-1 isa ang australyanong si mitchel corley sa patayong super-g ng kalalakian nagtapos na ika-16 ang manalarong zzek na si oldrych jalinek sa paupong super-g ng kalalakihan",
+   "audio_sec": 16.86,
+   "sec": 23.793229818344116
+  },
+  {
+   "sid": "1882",
+   "ref": "Ninanais ng mga siyentista na maintindihan kung paano nabubuo ang mga planeta, lalo na kung paano nabuo ang Earth, dahil sa nabangga ng mga kometa ang Earth malaon nang panahon ang nakalipas.",
+   "hyp": "ninanais ng mga siyentista na maintindihan kung paano na buo ang mga planeta lalo na kung paano na buo ang earth dahil sa nabangga ng mga kometa ang earth malaon nang panahon ang nakalipas",
+   "audio_sec": 22.02,
+   "sec": 29.08225393295288
+  },
+  {
+   "sid": "1858",
+   "ref": "Inihayag ni Danielle Lantagne, isang eksperto ng UN sa karamdamang ito, na ang paglaganap ay malamang na dahil sa mga nagpapairal ng kapayapaan.",
+   "hyp": "inihayag ni daniel lantagne isang eksperto ng un sa karamdamang ito na ang paglaganap ay malamang na dahil sa mga nagpapairal ng kapayapaan",
+   "audio_sec": 16.14,
+   "sec": 23.53224205970764
+  },
+  {
+   "sid": "2005",
+   "ref": "Ngunit mayroong napakaraming bagay tungkol sa mga ibon na kahalintulad pa rin ng sa dinosauro.",
+   "hyp": "ngunit mayroong napakaraming bagay tungkol sa mga ibon na kahaling tulad pa rin ng dinusaoro",
+   "audio_sec": 10.68,
+   "sec": 14.689760684967041
+  },
+  {
+   "sid": "1797",
+   "ref": "Ang lahat ay lumalahok sa pamayanan at gumagamit ng sistema ng transportasyon. Halos lahat ay dumadaing tungkol sa mga sistema ng transportasyon.",
+   "hyp": "ang lahat ay lumalahok sa pamayanan at gumagamit ng sistema ng transportasyon halos lahat ay dumadaing tungkol sa mga sistema ng transportasyon",
+   "audio_sec": 13.32,
+   "sec": 20.701570749282837
+  },
+  {
+   "sid": "1671",
+   "ref": "Sinimulan ng kongreso ang pagpopondo sa inisyatibo ukol sa kahalayan sa piskal na taong 2005 at espesipiko nilang binanggit na dapat magtalaga ang FBI ng 10 ahente sa pornograpiyang pang-adulto.",
+   "hyp": "sinimulan ng kongreso ang pagpopondo sa inisyatibo ukol sa kahalayan sa piskal na taon 205 at espesipiko nilang binanggit na dapat magtalaga ang fbi ng sampung ahente sa pornograpiya pang-adulto",
+   "audio_sec": 32.04,
+   "sec": 42.724191188812256
+  },
+  {
+   "sid": "1727",
+   "ref": "Ang mga batang limitado ang pakikipag-ugnayan sa mga tao simula pa sa kanilang murang edad ay maaaring nakaranas muna ng matinding pang-aabuso o trauma bago sila inabandona o lumayas.",
+   "hyp": "ang mga batang limitado ang pakikipag-ugnayan sa mga tao simula pa sa kanilang murang edad ay maaaring nakaranas muna ng matinding pang-aabuso ot roma bago sila inabando na o lumayas",
+   "audio_sec": 19.68,
+   "sec": 23.536779403686523
+  },
+  {
+   "sid": "1900",
+   "ref": "Sa katunayan, hindi talaga ito madaling mahanap kahit na may nakakaalam na umiral ito. Kapag nasa loob na ng kuweba, talagang nakahiwalay na.",
+   "hyp": "sa katunayan hindi talaga itong madaling mahanap kahit may nakakaalam na umiral ito kapag nasa loob na ng kuweba talagang nakakahiwalay na",
+   "audio_sec": 9.78,
+   "sec": 12.889927387237549
+  },
+  {
+   "sid": "1866",
+   "ref": "Una, karamihan sa mga nangangabayo ay nagsusuot ng bota para sa pangangabayo na may takong at makinis, may kakitirang, suwelas.",
+   "hyp": "una karamihan sa mga nangangabayo ay nagsusuot ng bota para sa pangangabayo na may takong at makinis may kakitirang swelas",
+   "audio_sec": 9.96,
+   "sec": 15.416536808013916
+  },
+  {
+   "sid": "1822",
+   "ref": "Muling itinayo ng sultang taga-Morocco ang siyudad bilang Daru I-Badya at binigyan ito ng pangalang Casablanca ng mga Espanyol na mangangalakal na nagtatag ng mga base para sa pangangalakal doon.",
+   "hyp": "muling itinayo ng sultang taga-muroko ang siyudad bilang daru ibadya at binigyan ito ng pangalang kasa-blangka ng mga espanyol na mangangalakal na nagtatag ng mga base para sa pangangalakal doon",
+   "audio_sec": 24.36,
+   "sec": 34.97909140586853
+  },
+  {
+   "sid": "1680",
+   "ref": "Isang panlahatang atleta, kaya ng tigre na umakyat (bagama't 'di ganoon kahusay), lumangoy, tumalon nang malalayong distansya at humila nang limang ulit ng lakas ng isang malakas na tao.",
+   "hyp": "isang panlahatang atleta kaya ng matigre na umakyat bagamat diganoong kahusay lumangoy tumalon ng malalayong distansya at humila ng limang ulit ng lakas ng isang malakas na tao",
+   "audio_sec": 21.84,
+   "sec": 30.740158081054688
+  },
+  {
+   "sid": "1954",
+   "ref": "Ang kanilang madisiplinang depensa, mga kasanayan sa paghawak ng bola at napakahusay na pagtutulungan ng koponan ang nakapagpabukod-tangi sa kanila at naging maliwanag na ito ang koponang tataluhin.",
+   "hyp": "ang kanilang madisiplinang depensa mga kasanayan sa paghawak ng bola at napakahusay na pagtutulungan ng kuponan ang nakapagpabukodtangi sa kanila at naging maliwalag na ito ang kuponan na tatalunin",
+   "audio_sec": 24.36,
+   "sec": 28.811254739761353
+  },
+  {
+   "sid": "1993",
+   "ref": "Ang pangsampung pinangalanang bagyo sa panahon ng Bagyo sa Atlkantiko, ang Subtropikong Bagyong Jerry, ay namuo sa Karagatang Atlantiko ngayong araw.",
+   "hyp": "ang pangsampung pinangalang bagyo sa panahon ng bagyo sa atlantiko ang subtropikong bagyong jerry ay namuo sa karagatang atlantiko ngayong araw",
+   "audio_sec": 17.94,
+   "sec": 19.899320602416992
+  },
+  {
+   "sid": "1749",
+   "ref": "Nasa kontrol ito ng Pranses na \"Vichy\". Ito ay mga taong mula sa Pransya na nakipagkasundo sa mga Aleman noong 1940 at at naging kasabwat ng mga mananakop kaysa maging kalaban ng mga ito.",
+   "hyp": "nasa kontrol ito ng pranses na vicschi ito ay mga taong mula sa pransya na nakipagkasundo sa mga aleman noong 19 at apat na po at naging kasabwat ng mga mananakop kaysa maging kalaban ng mga ito",
+   "audio_sec": 27.12,
+   "sec": 33.235942363739014
+  },
+  {
+   "sid": "1930",
+   "ref": "Anim na bihag, kabilang ang mga bata at matatanda, ang maagang pinakawalan, gayon din ang mga Pilipinong potograpo.",
+   "hyp": "a6im na bihag kabilang ang mga bata at matatanda ang maagang pinakawalan gayundin ang mga pilipinong potograpo",
+   "audio_sec": 12.3,
+   "sec": 16.63588237762451
+  },
+  {
+   "sid": "1747",
+   "ref": "Pinarangalan din ng mga katulad niyang mambubuno si Luna.",
+   "hyp": "pinarangalan din ng mga katulad niyang mambubuno si luna",
+   "audio_sec": 8.7,
+   "sec": 12.0457124710083
+  },
+  {
+   "sid": "1907",
+   "ref": "Di-nagtagal matapos ang pagsiklab ng mga labanan, nagpasimula ang Britanya ng blokeong pandagat laban sa Alemanya.",
+   "hyp": "di-nagtagal matapos ang pagsiklab ng mga labanan nagpasimula ang britanya ng blokeyong pandagat laban sa alemanya",
+   "audio_sec": 14.64,
+   "sec": 21.867128372192383
+  },
+  {
+   "sid": "1691",
+   "ref": "Sa ibang mga ruta, ang mas malalaking mga kompanya ay mayroong sariling mga eroplano, ngunit sa ibang mga ruta at mas maliit na mga kompanya mayroong problema.",
+   "hyp": "sa ibang mga ruta ang mas malalaking mga kompanya ay mayroong sariling mga eroplano ngunit sa ibang mga ruta at mas maliit nga mga kompanya mayroong problema",
+   "audio_sec": 11.88,
+   "sec": 19.974881649017334
+  }
+ ]
+}

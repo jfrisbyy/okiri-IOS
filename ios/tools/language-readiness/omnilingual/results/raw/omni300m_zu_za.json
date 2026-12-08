@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_300M_v2",
+ "tag": "omni300m",
+ "dtype": "fp32",
+ "threads": 2,
+ "dataset": "zu_za",
+ "source": "google/fleurs zu_za test",
+ "n": 40,
+ "audio_seconds": 671.7600000000002,
+ "seconds": 337.17413568496704,
+ "rtf": 0.5019264851806701,
+ "rows": [
+  {
+   "sid": "1759",
+   "ref": "UDkt. Malar Balasubramanian, oneminyaka engu-29, watholwa eMlotha Oluhlaza, e-Ohio, idolobha elicishe libe amamayela angu-15 enyakatho neSinsinathi elele phansi eceleni komgwaqo ngesikibha kanye nezingubo zangaphansi ebonakala sengathi unikwe imithi eminingi yezinhlungu.",
+   "hyp": "udokodela mala balasubramanien uneminyaka engu-209 wathola umlotha oluhlaza e-ohi idolobha elicishe libe amamayela angu-15 enyakatho nesinsinathi elele phasi eqeleni komgwaco ngesikibha kanye nezingubo zangaphansi ebonakala sengathi unikwe imithi eminingi yezinhlungu",
+   "audio_sec": 37.92,
+   "sec": 17.719520092010498
+  },
+  {
+   "sid": "1931",
+   "ref": "Isevisi isetshenziswa kaningi yimikhumbi, kubandakanya umsebenzi wobungcweti, kanye nohambo olunezidingo zedatha nezwi elikude.",
+   "hyp": "iservisi isetshenziswa kanengemikhombi kubandakanya umsebenzi womncwedi kanye nohamba olunwezidingo zedatha nezwe likude",
+   "audio_sec": 14.28,
+   "sec": 6.5096235275268555
+  },
+  {
+   "sid": "1889",
+   "ref": "Isilethele isitimela, imoto, kanye nezinye izisetshenziswa zokuthutha.",
+   "hyp": "isilethele isitimela imoto kanye nezinye izisetshenziswa zokuthutha",
+   "audio_sec": 9.24,
+   "sec": 3.772115468978882
+  },
+  {
+   "sid": "1836",
+   "ref": "Abantu babazi ngezakhi zamakhemikhali eziyisisekelo njengegolide, isiliva, kanye nethusi kusukela endulo, njengoba lezi zingatholakala endalweni ngohlobo lwendabuko futhi kulula kakhulu uguzigubha ngamathuluzi wasendulo.",
+   "hyp": "abantu babazinge zakheza amakhe emikhali ezesisekelo njengegolide isiliva kanye nethusi kusukela endulo njengoba lezi zingatholakala endalweni ngohlobo lendabuko futhi kulula kakhulu ukuzigubha ngamathuluzi wasendulo",
+   "audio_sec": 20.34,
+   "sec": 9.519355058670044
+  },
+  {
+   "sid": "1913",
+   "ref": "Ukubhonga kwehlosi akufani ncamashi nokubhonga kwengonyama, kodwa kucishe kufane nomusho wamagama entukuthelo, amenyezwayo.",
+   "hyp": "ukubhonga kwehlosi akufane ngcimashini okubhonga kwengamanyama kodwa kucisha kufani nomushwa wamagama entokuthelo aminyezwayo",
+   "audio_sec": 11.7,
+   "sec": 5.8698790073394775
+  },
+  {
+   "sid": "1791",
+   "ref": "Musa ukungcolisa isiza ngokuphawula noma ukwenza imifanekiso esodongeni ezakhiweni.",
+   "hyp": "musa ukungqolisa isiza ngokuphawula noma ukwenza imifanekiso esedongeni ezakhiweni",
+   "audio_sec": 11.82,
+   "sec": 5.086692571640015
+  },
+  {
+   "sid": "1909",
+   "ref": "Amaqembu abukeka njengangokoqobo aphathwa ngezimiso ezifanayo zobuhle njengamaqembu angokwesiko, kepha kunomehluko ocashile.",
+   "hyp": "amaqembu abukeka njengangokoqobo aphathwa ngezimiso ezifanayo zobuhle njengamaqembu angokwesiko ngepha kunomehluko ocashile",
+   "audio_sec": 12.06,
+   "sec": 4.75921893119812
+  },
+  {
+   "sid": "1787",
+   "ref": "Ukubhuloga ithuluzi elikhuthaza ukubambisana, futhi likhuthaza abafundi ukuba bangagcini ngokufunda osukwini lwesikole oluvamile.",
+   "hyp": "ukubloka ithuluzi elikhuthaza kubambisana futhi likhuthaza bafundi kuba bangagcini ngokufunda osukini lwesikole olivamile",
+   "audio_sec": 10.5,
+   "sec": 5.424577474594116
+  },
+  {
+   "sid": "1672",
+   "ref": "Qaphela ukuba ungavumeli indwangu ukuba ishise kakhulu (okungayenza ukuthi ishwaqe, noma ezimweni ezidlulele, ihamuke).",
+   "hyp": "qaphela ukuba ungavumeli indwangu ukuba ishe kakhulu okungayenzeka ukuthi ishwaqe noma ezimweni ezindlulele ihamuke",
+   "audio_sec": 18.54,
+   "sec": 8.193398714065552
+  },
+  {
+   "sid": "1940",
+   "ref": "Lapho zonke izinto sezicatshangelwe, akumelwe simangale uma okhokho bethu bazixazululela bona “inkinga yamaphrotheni“ ngendlela ecishe ifane neyezimfene ethafeni namuhla.",
+   "hyp": "lapho zonke izinto seziqashangelwe akumelwe simangale uma okhokho bethu beziqazululela bona inkinga yamaprofethi ngendlela eqishe ifane neyezimfene ethafeni namuhla",
+   "audio_sec": 21.6,
+   "sec": 10.204322814941406
+  },
+  {
+   "sid": "1848",
+   "ref": "Ibhomu esemotweni eqhume esikhungweni samaphoyisa eGaziantep, eTheki izolo ekuseni ibulale amaphoyisa amabili futhi yalimaza abantu abanye abangaphezu kweshumi nambili.",
+   "hyp": "ibhomu esemodwini eqhumesikhungeni samaphoyisa egazantep eteki izolekseni ibulaleyamaphoyisa amabili futhi yalimazi abantu abanye abangaphezu kwesumnabili",
+   "audio_sec": 16.56,
+   "sec": 7.572165250778198
+  },
+  {
+   "sid": "1980",
+   "ref": "Ngeshwa, ukucwaninga ukuhamba kwezimoto kunzima ngoba imikhuba yabashayeli angeke ibikezelwe ngokuqiniseka okuphelele.",
+   "hyp": "ngeshwa ukucwanika ukuhamba kwezimoto kunzima ngoba imikhuba yabashayeli angeke ibikezele kokuqiniseka okuphephile",
+   "audio_sec": 10.32,
+   "sec": 4.7027668952941895
+  },
+  {
+   "sid": "1815",
+   "ref": "Ibhomu le-fission lisebenza ngohlelo lokuthi lithathe amandla liwahlanganise njenge-nucleus kanye namaprothoni amaningi namanyutroni.",
+   "hyp": "ibom lefison lisebenza ngohlela lokuthi lithathe amandla liwahlanganisa njengenew clas kanye nama-proton amaningi namanyuroton",
+   "audio_sec": 12.78,
+   "sec": 6.957746267318726
+  },
+  {
+   "sid": "1939",
+   "ref": "Futhi ngemva kweNguquko izikhundla zazivulekele bonke abesilisa abafake izicelo okwavumela ukuthi abafuna ukuvelela kakhulu nokubahambela kahle baphumelele.",
+   "hyp": "futhi ngemva kwengoquko izikhundla zazivuleleke bonke abesilisa bafake igcelo okwavumela ukuthi abafuna ukuvelela kakhulu nokubahambela kahle baphumelele",
+   "audio_sec": 16.8,
+   "sec": 8.931522130966187
+  },
+  {
+   "sid": "1681",
+   "ref": "Akukodwa nokho, ukulinga, futhi isilingo isivivinyo esisetshenziselwa ukususa ukucabangela okuhle okukodwa noma okwengeziwe, ukubuza imibuzo, nokwenza ukuphawula kanye nokuqondisa ucwaningo olungokwesayensi.",
+   "hyp": "akukodwa nokho ukulinga futhi isilingo isivivinyo esisetshenziselwa ukususa ukucabangela okuhle okukodwa noma okwengeziwe ukubuza imibuzo nokwenza ukuphawula kanye nokucondisa ucwaningo olungo kwesayensi",
+   "audio_sec": 28.74,
+   "sec": 15.11015796661377
+  },
+  {
+   "sid": "1743",
+   "ref": "Izincazelo eziningi zenkolelo yokumiselwa okungokwezobuchwepheshe buhlanganyela imibono emibili evamile: ukuthi ukuthuthukiswa kwezobuchwepheshe ngokwakho kulandela indlela engaphezu kwethonya lesiko noma lepolotiki kakhulu, kanye nokuthi ezobuchwepheshe nazo \"zinethonya\" emiphakathini ezuzwayo ngokwemvelo, kunangezimo zenhlalo.",
+   "hyp": "izincazelo eziningi zenkolelo yokumselwa okungokwezobuchepheshe buhlanganyela imibolo embili evamile ukuthi ukuthuthukiswa kwezobuchepheshe ngokwakho kulandela indlela engaphezu wethonye lesiko noma lepoltiki kanye nokuthi ezobuchwepheshe nazo zinethonye emiphakathini ezozwayo ngokwemvelo kunangezimo zenhlalo",
+   "audio_sec": 24.0,
+   "sec": 15.129599809646606
+  },
+  {
+   "sid": "1733",
+   "ref": "Okokuqala phakathi kokutusa kwayo okungu-78 ukuthi isinyathelo sokuxhumana kumelwe sithathe ngaphambi kokuphela kwalonyaka ukuvikela imingcele yase-Iraq ekungeneleni konya kanye nasekumiseni kabusha ubuhlobo bokuxhumana nomakhelwane bayo.",
+   "hyp": "okokuqala phakathi kokutusa kwayo okungu-78 ukuthi isinyathelo sokuchumana kume lwesithathe ngaphambi kokuphela kwalonyaka ukuvikela imingqele yase-irak ekungeneleni konyakanye nasekumiseni kabusha ubuhlobo bokuqhumana nomakhelwane bawo",
+   "audio_sec": 32.94,
+   "sec": 20.940924167633057
+  },
+  {
+   "sid": "1956",
+   "ref": "Ukusebenzisa imikhumbi ukuthutha impahla yindlela ephumelela kakhulu yokuthutha abantu abaningi kanye nempahla ngaphesheya kwezilwandle.",
+   "hyp": "ukusebenzisa emikhumbi ukuthutha impahla yindlela ephumelela kakhulu yokuthutha abantu abaningi kanye nempahla ngaphehle yayoezilandle",
+   "audio_sec": 12.3,
+   "sec": 5.9074623584747314
+  },
+  {
+   "sid": "1739",
+   "ref": "Umhume ohlezi phezu kwenye yezintaba zasenyakatho yase-Mecca, ukude kakhulu nomhlaba wonke.",
+   "hyp": "umhume ohleziphezu kwenye ezintaba zisenyakatho yasemekha ukude kakhulu nomhlaba wonke",
+   "audio_sec": 9.48,
+   "sec": 5.312040328979492
+  },
+  {
+   "sid": "1817",
+   "ref": "Indawo yaseSchengen, nokho, isebenza ngandlelathile njengezwe elilodwa kulokhu.",
+   "hyp": "indawo yaseshingen nokho isebenza ngandlelathile njengezwe elilodwa kulokhu",
+   "audio_sec": 15.96,
+   "sec": 8.910966396331787
+  },
+  {
+   "sid": "1844",
+   "ref": "INyanga yenziwe ngamatshe kanye nothuli. Ingxenye engaphandle yeNyanga ibizwa ngokuthi uqweqwe.",
+   "hyp": "inyanga yenziwe ngamatye kanonothuli ingxinye engaphandle enyanga ibizwa ngokuthi uqweqwe",
+   "audio_sec": 9.24,
+   "sec": 4.821682691574097
+  },
+  {
+   "sid": "1696",
+   "ref": "Izakhi ezimbili ziyaxubana ukuze zenze amakristalu angavimba ukusebenza kwezinso, kwasho abacwabingi basenyuvesi.",
+   "hyp": "izakhe ezimbili ziyacubana ukuthi zinze amakristal angavimba ukusebenzwa kwezinso kwasho abaconingibasenyevesi",
+   "audio_sec": 11.1,
+   "sec": 5.662472724914551
+  },
+  {
+   "sid": "1804",
+   "ref": "Inhlangano yaseHaiti yoKulunga Nombuso Wentando Yeningi icaphune ucwaningo oluzimele olusikisela ukuthi iqembu lamabutho ayinkulungwane le-UN laseNephali lokugcina ukuthula lilethe isifo eHaiti lingazi.",
+   "hyp": "inhlangano yasehit yokulunga nombuso wentando yeningi icaphune ukucweningoluzimele olusiksela ukuthi iqembu lamabutho ayinkulungwane le-un lasenephali lokugcina okuthula lilethe isifo ehiti lingazi",
+   "audio_sec": 17.58,
+   "sec": 8.273224592208862
+  },
+  {
+   "sid": "1746",
+   "ref": "Izitshalo zenza ukudla kwazo nge-photosynthesis. Zibuye zenze nomthunzi.",
+   "hyp": "izitshalo zenza ukudlakwazi ungefoti symthezis zibuye zenze nomthunzi",
+   "audio_sec": 7.2,
+   "sec": 3.2665977478027344
+  },
+  {
+   "sid": "1770",
+   "ref": "Lokhu kubonakala kunengqondo, ngenxa yokuthi uMhlaba awuzwakali sengathi uyanyakaza, akunjalo?",
+   "hyp": "lokhu ukubonakala kunengqondo ngenxa yokuthi umhlaba awuzwakani sengathi oyanyakaza akunjalo",
+   "audio_sec": 10.44,
+   "sec": 4.166171550750732
+  },
+  {
+   "sid": "1810",
+   "ref": "UMbusi waseCalifornia u-Arnorld Schwarzenegger ugunyaze umthetho ovivinywayo ovimbela ukudayisela noma ukuqashisela izingane imidlalo yevidiyo enodleme ukuba ube umthetho.",
+   "hyp": "umbusi wasecalifoni u-alnarts shatneke ukunyaza umthetho ovivinyayo ovimbela ukudayisela noma ukuqashisela izingane imidlalo yevidiyo enodlame ukuba ube umthetho",
+   "audio_sec": 14.88,
+   "sec": 6.9071574211120605
+  },
+  {
+   "sid": "1896",
+   "ref": "Ezokuzivivinya komzimba zaseMelika kanye ne-USOC zinomgomo ofanayao — ukwenza umdlalo wezokuzivivinya komzimba, kanye neminye, iphephe ngangokunokwenzeka ukuba abadlali balandele amaphupho wabo endaweni ephephile, enhle kanye nenika amandla.",
+   "hyp": "ezokuvivinya komzimba zasemelika kanye ne-us oc zinomgama ofanayo ukwenza umdlalo wezokuvivinya komzinya kanye neminye iphephe ngangokunokwenzeka ukuba abadlali balandela amaphupho wabo endaweni phephili enhle kanye nenika amandla",
+   "audio_sec": 24.36,
+   "sec": 12.151002645492554
+  },
+  {
+   "sid": "1879",
+   "ref": "Umuntu angazibuza ukuthi kuzokwenzekani ngekhibhodi lapho kufika okuthile okusha.",
+   "hyp": "umuntu angazibuza ukuthi kuzokwenzekane ngekhibhodi lakho kufika okuthile obusha",
+   "audio_sec": 9.18,
+   "sec": 4.881462574005127
+  },
+  {
+   "sid": "1977",
+   "ref": "Imihlambi yakhiwa iduna elilodwa noma amathathu ahlobene, ngokufanayo nezinsikazi ezintathu kanye namawundlu.",
+   "hyp": "imihlambi yakhiwa induna elilodwa noma amathathu ahlobene ngokufanayo nezinzikazi ezintathu kanye namawundlu",
+   "audio_sec": 15.36,
+   "sec": 7.790935039520264
+  },
+  {
+   "sid": "1744",
+   "ref": "Uma i-Rossby inenombolo encane, inkanyezi ayibi namandla okudonsela emuva amakhulu.",
+   "hyp": "uma erosbe inenambola encana inkanyezi ayibi namandla ukudonsela emuba kakhulu",
+   "audio_sec": 8.22,
+   "sec": 3.6898632049560547
+  },
+  {
+   "sid": "1803",
+   "ref": "Umswakamo osezandleni zakho uzohlangana nongqimba olungaphandle, okuzoba nomuzwa oxakayo futhi kwenze uhlobo lwegobongo.",
+   "hyp": "umswakamo osezandleni zakho uzohlangana nogqimba ulungaphandle ukuzoba nomuzwa oxakaye futhi kwenze uhlobolwe gobonko",
+   "audio_sec": 12.48,
+   "sec": 5.634649038314819
+  },
+  {
+   "sid": "1706",
+   "ref": "Amaningi amasonto akudala asazibamba Izinkonzo zePhasika njalo ngoMgqibelo ebusuku ngesikhathi sempelasonto yePhasika, nebandla nalo libungaze ngokuhlanganyela ezinzulwini zobusuku kubungazwa ukuvuka kukaKrestu.",
+   "hyp": "amaningi amasonto akudala asazibamba izinkonzo zephasika njalo ngomqibelo ebusuku ngesikhathi sempelasonto yephasika nebandla nalo libungaze ngokuhlanganyela ezinzulwini zobusuku kubungazwa ukuvuka kukakristu",
+   "audio_sec": 18.18,
+   "sec": 7.8914384841918945
+  },
+  {
+   "sid": "1944",
+   "ref": "Lawa amabhishi wemindeni aba nabantu abaningi ngezinye izikhathi anezitolo ezihlukahlukene ezigcwele ogwini. Ukubhukuda kuphephile.",
+   "hyp": "lawo amabhishimindeni abanabantu abaningi ngezinye izinkathi anezitolo ezihlukahlkeni ezigcwele okwini ukubhuda kuphephile",
+   "audio_sec": 14.46,
+   "sec": 6.483051300048828
+  },
+  {
+   "sid": "2006",
+   "ref": "Izakhi ezinjengekhalsiyamu nephothaziyamu zithathwa njengensimbi. Yebo, kunezinye izinsimbi njengesiliva negolide.",
+   "hyp": "izakhi ezinjengecalsium nepotesium zithathwa njengensimbi yebo kunezinye izinsimbi njengesiliva negolide",
+   "audio_sec": 11.28,
+   "sec": 5.604853391647339
+  },
+  {
+   "sid": "1983",
+   "ref": "Igama elithi civilization lisuka egameni lesiLatin elithi civilis, okusho impucuko, elihlobene nelesiLatin elithi civis, elisho isakhamuzi, kanye nelithi civitas, elisho idolobha noma isifundazwe, futhi lokho ngenye indlela kubuye kuchaze ubukhulu bomphakathi.",
+   "hyp": "igama elithi civilisaition lisuke egameni lesilatini elithicivilis okusho impucuko elihlobene nesilatini elithi sevise elisho yisakhamusa kanye nelithi cividus esho idolopha noma isifundazo futhi lokhu ngenye indlela kubuyechaze ukukhulu bomphakathi",
+   "audio_sec": 29.04,
+   "sec": 15.04291033744812
+  },
+  {
+   "sid": "1847",
+   "ref": "Wabingelelwa iPhini likaNdunankulu uWong Kan Seng futhi baxoxa ngezinkinga zezentengiselwano kanye nezokuvakasha kanye noNdunankulu waseSingapore uLee Hsien Loong.",
+   "hyp": "wabingelelwa iphini likanndunankulu uwong canseng futhi bachuxa nge'nkinga zezendengiselwana kanyenezokuvakasha kanyenondunankulu wasesingapho ulingseng lun",
+   "audio_sec": 15.96,
+   "sec": 9.209638833999634
+  },
+  {
+   "sid": "1937",
+   "ref": "Nokho, lezi zinhlelo zaphelelwa yisikhathi cishe ngobusuku obubodwa, lapho amasosha angaphezu kuka-800,000 asuka kuyiSoviet's Union Red Army engena akha amabutho waseBelarussia kanye ne-Ukraine ngemva kokuhlasela izindawo ezingasempumalanga zasePoland ephula Isivumelwano Sokuthula seRiga, i-Soveiet-Polish Non-Aggression Pact, kanye nezinye izivumelwane zamazwe onke zokuthula, kokubili zezizwe ezinxa-mbili kanye neziningi.",
+   "hyp": "nokho lezi izinhlelo zaphelwa yisikhathi cisha ngobusuku obubodwa lapho amasosha angaphezukukwa-80 00 asuka kuyisoviet union red ami engena akha amabutho wasebalarasi kanye neuklain ngemuva kokuhlasela izindawo ezingasempumalanga zasepoland ephula isivumelwana sokuthula serika isoviet polish nanigration parkt kanye nezinye izivumelwana zamazwe onke zokuthula kokubili kwezizwe ezingximbili kanye neziningi",
+   "audio_sec": 46.74,
+   "sec": 23.462748765945435
+  },
+  {
+   "sid": "1700",
+   "ref": "Lulula ngaphansi kolwandle futhi lungugqinsi ngaphansi kwezinkangala.",
+   "hyp": "lulula ngaphandle kolwanza futhi lungugqenzi ngaphandle kwezinkalanga",
+   "audio_sec": 7.38,
+   "sec": 2.9257707595825195
+  },
+  {
+   "sid": "1924",
+   "ref": "Abashushuluza eqhweni abane eqenjini labesifazane abahlezi bahluleke ukuqeda imijaho yabo, futhi abangu-45 kwabangu-117 abashushuluza eqhweni eSlalom eNkulu bahluleke ukuthola izikhundla emjahweni.",
+   "hyp": "abashushuluza eqhweni abane eqinjeni labo sifazane abahlelezi behluleke ukuqeda emjalo yabo futhi abangu-45 kwaba ngu-117 abashushuluza eqhweni isladom enkulu bahluleke ukuthola izikhundla emjaweni",
+   "audio_sec": 18.6,
+   "sec": 9.369911670684814
+  },
+  {
+   "sid": "1865",
+   "ref": "Uhambo lomkhumbi lwaseSaint Petersburg luhlanganisa idolobha. Kulindelwe ukuthi abahamba ngomkhumbi bahlangabezane nezimfuneko ze-visa (hlola imigomo)",
+   "hyp": "uhambo lomkhumbi lwase-sant petersburg luhlanganisa idolobha kwilindelwe ukuthi abahamba ngomkhumbi bahlangabezane nezimfuneko zeviza hlola imigomo",
+   "audio_sec": 22.2,
+   "sec": 13.404537677764893
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "ceb_ph",
+ "source": "google/fleurs ceb_ph test",
+ "n": 40,
+ "audio_seconds": 598.7399999999999,
+ "seconds": 419.12871170043945,
+ "rtf": 0.700017890403914,
+ "rows": [
+  {
+   "sid": "1931",
+   "ref": "Kanunay ginagamit ang serbisyo sa pagpadala, lakip ang pleasure craft, ingon man mga ekspedisyon nga may kinahanglan sa halayong impormasyon ug sa tingog.",
+   "hyp": "kanunay ginagamit ang serbisyo sa pagpadala hakip ang pleasurecraft ningnonman mga exspedisyon nga may kinahanglan sa halayong impormasyon ug sa tingong",
+   "audio_sec": 17.76,
+   "sec": 9.759896516799927
+  },
+  {
+   "sid": "1889",
+   "ref": "Naghatag kini kanato sa tren, sakyanan, ug uban pang daghang gamit sa transportasyon.",
+   "hyp": "naghatag kini kanato sa tren sakyanan ug uban pang daghang gamit sa transportasyon",
+   "audio_sec": 8.04,
+   "sec": 5.740447521209717
+  },
+  {
+   "sid": "1836",
+   "ref": "Nahibal-an sa mga tawo ang bahin sa mga sukaranang elementong kemikal sama sa bulawan, pilak, ug tumbaga gikan sa kakaraanan, tungod kay kining tanan makit-an sa kinaiyahan sa lumad nga porma ug medyo yano nga minahon gamit ang mga kinaraang himan.",
+   "hyp": "nahibal-an sa mga tawo ang bahin sa mga sukaran ang elementong kemikal sama sa bulawan pilak ug tumbaga gikan sa mga karaanan tungod kay kining tanan makit-an sa kanaiyahan sa lumad nga porma og medyo yano nga minahon gamit ang mga kinaraang himan",
+   "audio_sec": 17.64,
+   "sec": 8.596687316894531
+  },
+  {
+   "sid": "1791",
+   "ref": "Ayaw dauta ang lugar pinaagi sa pagmarka o sa pag-kuriskuris og graffiti ngadto sa mga istraktura.",
+   "hyp": "ayaw daota ang lugar pinaagi sa pagmarka o pagkuriskuris ug graffity ngadto sa mga estraktura",
+   "audio_sec": 11.28,
+   "sec": 6.584187030792236
+  },
+  {
+   "sid": "1909",
+   "ref": "Ang mga virtual nga koponan kay adunay parehas nga mga sukaranan sa kaarang sama sa naandan nga mga koponan, apan adunay mga dili dayag nga kalainan.",
+   "hyp": "ang mga birtuwal nga koponan kay adunay parehas nga mga sukaranan sa karaang sama sa naandan nga mga koponan apan adunay mga dili dayag nga kalainan",
+   "audio_sec": 14.1,
+   "sec": 10.992846012115479
+  },
+  {
+   "sid": "1787",
+   "ref": "Ang pag-blog usa ka gamit nga nagadasig og pagtinabangay ug nag-awhag sa mga estudyante sa pagpalapad sa pagkat-on og maayo gawas sa tradisyonal nga adlaw sa eskuylahan.",
+   "hyp": "ang pagblag usa ka gamit nga nagdasig og pagtinabangay ug nag-awhag sa mga estudyante sa pagpalapad sa pagkat-on og maayo gawas sa tradisyonal nga adlaw sa eskuelahan",
+   "audio_sec": 13.32,
+   "sec": 10.040791034698486
+  },
+  {
+   "sid": "1672",
+   "ref": "Pag-amping nga dili mahimong init kaayo ang panapton (nga mahimong hinungdan sa pagmubo, o sa grabeng mga sitwasyon, pagkasunog).",
+   "hyp": "pag-amping nga dili mahimong init kaayo ang panapton nga mahimong hinungdan sa pagmubo u usa grabeng mga sitwasyon pagkasunob",
+   "audio_sec": 16.8,
+   "sec": 8.501636981964111
+  },
+  {
+   "sid": "1940",
+   "ref": "Sa pagtagad sa tanang butang, dili kita dapat mahibulong kon ang atong kaugalingon nga mga katigulangan nakasulbad sa ilang \"problema sa protina\" sa daw parehas nga paagi nga gihimo sa mga unggoy sa savana karon.",
+   "hyp": "sa pagtagad sa tanang butang dili kita dapat mahibulong kon ang atong kaugalingon nga mga katigulangan nakasulbad sa ilang problema sa protina sadaw parehas nga paagi nga gihimo sa mga unggoy sa savana karon",
+   "audio_sec": 18.24,
+   "sec": 9.527322053909302
+  },
+  {
+   "sid": "1848",
+   "ref": "Usa ka sakyanan nga adunaay bomba ang mibuto sa mga headquarter sa pulis sa Gaziantep, Turkey gahapon sa buntag. Nakapatay kini og duha ka mga opisyal sa pulis ug nakasamad og mas daghan pa sa baynte ka mga tawo.",
+   "hyp": "usa ka sakyanan nga adunaay bumba ang mibuto sa mga headcuarter sa pulis sa gaziante turkey gahapon sa buntag nakapatay kini og duha ka mga opisyal sa pulis ug nakasamad og mas daghang pa sa 20 ka mga tawo",
+   "audio_sec": 20.28,
+   "sec": 11.669743776321411
+  },
+  {
+   "sid": "1980",
+   "ref": "Ikasubo, lisud ang pagtuon sa pagdagayday sa trapiko tungod kay dili matag-an sa isa ka gatos ka porsyento nga kasiguroan ang pamatasan sa drayber.",
+   "hyp": "ikasubo lisod ang pagtuon sa pagdagayday sa trapiko tungod kay dili matag-an sa isa ka 1s ka porsyento nga kasiguroan ang pamatasan sa draiber",
+   "audio_sec": 9.96,
+   "sec": 5.904052495956421
+  },
+  {
+   "sid": "1815",
+   "ref": "Ang bomba nga fission kay mogana sa prinsipyo nga kinahanglan kini og enerhiya alang makatigom og nucleus nga adunay daghang proton ug neutron.",
+   "hyp": "ang bumba nga fision kay mogana sa prinsipyo nga kinahanglan kini ug enerhiya alang makatigom og nukleos nga adunay daghang proton ug neutron",
+   "audio_sec": 13.74,
+   "sec": 11.304482221603394
+  },
+  {
+   "sid": "1939",
+   "ref": "Ug human usab sa Rebulosyon, giablihan ang mga trabaho sa tanang lalaking aplikante nga nagtugot sa pinakaambisyoso ug malampuson nga makalampos.",
+   "hyp": "ug human usab sa rebolusyon giablihan ang mga trabaho sa tanang lalaking aplikante nga nagtugot sa pinakaambisyoso og malamposon nga makalampos",
+   "audio_sec": 12.3,
+   "sec": 12.57662296295166
+  },
+  {
+   "sid": "1681",
+   "ref": "Wala hinuon kini nag-inusara, ang pag-eksperimento, ug ang eksperimento kay usa ka pagsulay nga ginagamit aron wagtangon ang usa o daghang posibilidad nga pagpanaghap, naggiya usab sa siyentipikong panukiduki ang pagpangutana ug paghimo og mga obserbasyon.",
+   "hyp": "wala hinuon kini nag-inusara ang pag-ee ug eksperimento kay usa ka pagsulay nga ginagamit aron wagtangon ang usa o daghan posibilidad nga pagpanaghap nagiya usab sa siyentipikong panukidoki ang pagutana og paghimo og mga oerobserbatyon",
+   "audio_sec": 32.94,
+   "sec": 18.254048347473145
+  },
+  {
+   "sid": "1733",
+   "ref": "Una sa 78 ka rekomendasyon niini mao nga ang usa ka bag-ong inisyatibo sa diplomatiko kinahanglan pagabuhaton sa dili pa matapos ning tuiga aron mapanalipdan ang mga utlanan sa Iraq batok sa mga mabatokong pagpanghilabot ug aron mapalig-on usab ang mga diplomatikong relasyon sa mga silingan niini.",
+   "hyp": "una sa 78 ka rekomendasyon ni ini mao nga ang usa ka bag-ong inisyatibo sa diplomatiko kinahanglan pagabuhaton sa dili pamatapos ning tuiga aron mapanalipdan ang mga utlanan sa irak batok sa mga mabutukong pagpanghilabot ug aron mapalig-on usab ang mga diplomatikong relasyon sa mga silingan ni ini",
+   "audio_sec": 20.04,
+   "sec": 14.918656349182129
+  },
+  {
+   "sid": "1956",
+   "ref": "Ang paggamit og barko sa pagkarga og mga produkto ang labing pinakamaayong paagi sa pagbalhin sa daghang mga tawo ug mga produkto labang sa mga kadagatan.",
+   "hyp": "ang paggamit og barko sa pagkaraga ug mga produkto ang labing pinakamaayong paagi sa pagbalhin sa daghang mga tawo ug mga produkto laban sa mga kadagatan",
+   "audio_sec": 18.18,
+   "sec": 13.843421936035156
+  },
+  {
+   "sid": "1739",
+   "ref": "Anaa sa taas sa usa ka bukid sa amihanang Mecca, ang langub hingpit nga nahimulag gikan sa tibuuk kalibutan.",
+   "hyp": "anaa sa taas sa usa ka bukid sa amihanang meka ang langop hingpit nga nahimulag gikan sa tibuok kalibutan",
+   "audio_sec": 10.32,
+   "sec": 8.386148452758789
+  },
+  {
+   "sid": "1817",
+   "ref": "Basta magpabilin ka niini nga sona, sa kasagaran, mamahimo nimong matabok ang mga utlanan nga dili na nimo kinahanglang moagi pa pag-usab sa mga checkpoint sa pagkontrol sa pasaporte.",
+   "hyp": "basta magpabilin ka niini nga sona sa kasagaran mamahimo nimong matabok ang mga otlanan nga dili na nimo kinahanglang moagi pa pag-usab sa mga checkpoint sa pagkontrol sa pasaporte",
+   "audio_sec": 11.82,
+   "sec": 11.90091061592102
+  },
+  {
+   "sid": "1844",
+   "ref": "Ang nawong sa Bulan gama sa mga bato ug abug. Ang panggawas nga sapaw sa Bulan gitawag nga crust.",
+   "hyp": "ang naong sa bulan gama sa mga bato ug abog ang panggawas nga sapaw sa bulan gitawag nga crast",
+   "audio_sec": 10.2,
+   "sec": 6.147589206695557
+  },
+  {
+   "sid": "1696",
+   "ref": "Ang duha ka compound ni-react sa matag usa aron moporma og mga kristal nga pwede mobabag sa paggana sa bato, ingon ang mga tagapanukiduki sa unibersidad.",
+   "hyp": "ang duha ka kompound ni reac sa matag usa aron moporma og mga kristal nga pwede mobabag sa paggana sa bato ingon ang mga tagpanukiduki sa unibersidad",
+   "audio_sec": 23.52,
+   "sec": 13.137763500213623
+  },
+  {
+   "sid": "1746",
+   "ref": "Nagahimo ang mga tanom sa ilang pagkaon gikan sa adlaw pinaagi sa photosynthesis. Gahatag usab sila og landong.",
+   "hyp": "nagahimo ang mga tanom sa ilang pagkaon gikan sa adlaw pinaagi sa photocyntesis gahatag usab sila og landong",
+   "audio_sec": 10.2,
+   "sec": 5.509040594100952
+  },
+  {
+   "sid": "1770",
+   "ref": "Kini mura og makataronganon, tungod kay dili mabati nga nagalihok ang Kalibutan, sakto ba?",
+   "hyp": "kini mora og makataronganon tungod kay dili mabati nga nagalihok ang kalibotan sakto ba",
+   "audio_sec": 9.12,
+   "sec": 5.1436767578125
+  },
+  {
+   "sid": "1810",
+   "ref": "Gipirmahan aron mahimong balaod sa Gobernador sa California nga si Arnold Schwarzenegger ang pagdili sa pagbaligya o pagpa-abang sa mapintas nga mga video game sa mga menor de edad.",
+   "hyp": "gipirmahan aron mahimong balaod ang gobernador sa california nga si arnold switcherniger ang pagdili sa pagbaligya ug pagpaabang sa mga mapintas nga mga video games sa mga minorde edad",
+   "audio_sec": 17.28,
+   "sec": 14.043866157531738
+  },
+  {
+   "sid": "1896",
+   "ref": "Ang USA Gymnastics ug ang USOC adunay parehas nga katuyoan — mao ang pagpahilwas sa sport sa gymnastics ug uban pa taman sa makaya, aron matuman sa mga atleta ang ilahang mga ambisyon sa luwas, positibo, ug may pagahom nga kahimtangan.",
+   "hyp": "ang usa gymnastic ug ang usoc aduna parias nga katuyoan mao ang pagpahiwas sa sport sa gymnastic ug ubwan pa taman sa makaya aron matuman-an sa mga atleta ang ilang mga ambisyon sa luwas positibo ug may pagahom nga kahimtangan",
+   "audio_sec": 34.38,
+   "sec": 21.746497631072998
+  },
+  {
+   "sid": "1879",
+   "ref": "Mahibulong lamang ang usa ka tawo kon unsay mahitabo sa keyboard kon naay mas bag-ong moabot.",
+   "hyp": "mahibulong lamang ang usa ka tawo kon unsay mahitabo sa kayboard kon naay mas bag-ong moabot",
+   "audio_sec": 7.62,
+   "sec": 5.49446964263916
+  },
+  {
+   "sid": "1977",
+   "ref": "Ang mga pride kay gilangkoban sa usa o tulo ka mga kabanay nga hamtong nga laki, uban sa mga katloan ka mga babaye ug mga nati.",
+   "hyp": "ang mga pride kay gilangkuban sa usa o tulo ka mga kabanay nga hamtong nga laki uban sa mga katloan ka mga babaye ug mga nati",
+   "audio_sec": 11.4,
+   "sec": 7.623595476150513
+  },
+  {
+   "sid": "1744",
+   "ref": "Kon mas gamay ang numero sa Rossby, mas dili kaayo aktibo ang bituon nga may kalabutan sa mga magnetikong pagbali.",
+   "hyp": "kon mas gamay ang numero sa rosby mas dili kaayo aktibo ang bitoon nga may kalabutan sa mga magnetikong pagbali",
+   "audio_sec": 11.58,
+   "sec": 12.193074226379395
+  },
+  {
+   "sid": "1803",
+   "ref": "Ang basa sa imong mga kamot adunay reaksyon sa gawas nga mga hut-ong, nga makapabati og kasalingawa ug moporma kini og sama sa bayanan.",
+   "hyp": "ang basa sa imong mga kamot adunay reaksyon sa gawas nga mga hut-ong nga makapabati og kasalingawa ug moporma kini og sama sa bayanan",
+   "audio_sec": 13.14,
+   "sec": 12.353456020355225
+  },
+  {
+   "sid": "2006",
+   "ref": "Ang mga elemento sama sa calcium ug potassium gikonsiderar nga mga metal. Siyempre, naa pay laing mga metal sama sa pilak ug bulawan.",
+   "hyp": "ang mga elemento sama sa kalsyum og potasyom gikonsedarar nga mga metal siyempre naapay laing mga metal sama sa pilak og bulawan",
+   "audio_sec": 9.24,
+   "sec": 10.672340869903564
+  },
+  {
+   "sid": "1983",
+   "ref": "Ang pulong nga sibilisasyon gikan sa Latinhong civilis, nga buot nagpasabot nga sibil, nga naay kalabutan sa Latinhong civis, nga nagpasabot nga lungsuranon, ug civitas, nga nagpasabot nga lungsod o lungsod-estado, ug kana usab naghubit sa gidak-on sa katilingban.",
+   "hyp": "ang pulong nga sibilisasyon gikan sa latinhong sibiles nga buot nagpasabot nga sibil nga naikalibotan sa latinhong sibis nga nagpasabot nga lungsoranon ug sibitas nga nagpasabot nga lungsod o lungsod estado ug kana usab nanghubit sa gidak-on sa katilingban",
+   "audio_sec": 19.92,
+   "sec": 14.881092309951782
+  },
+  {
+   "sid": "1847",
+   "ref": "Gisugat siya sa Deputy Prime Minister sa Singapore nga si Wong Kan Seng ug gihisgutan ang mga isyu sa komersyo ug terorismo uban sa Prime Minister sa Singapore nga si Lee Hsien Loong.",
+   "hyp": "gisugat siya sa deputy prime minister sa singapore nga siwong kanseng ug gihisgotan ang mga isyu sa komersyo ug terorismo uban sa prime minister sa singapore nga si lee sienlong",
+   "audio_sec": 15.96,
+   "sec": 8.3463716506958
+  },
+  {
+   "sid": "1700",
+   "ref": "Mas nipis kini sa ilawom sa maria ug mas baga sa ilawom sa mga bukid.",
+   "hyp": "mas nipis kini sa elaom sa maria ug mas baga sa elaom sa mga bukid",
+   "audio_sec": 7.32,
+   "sec": 8.019353151321411
+  },
+  {
+   "sid": "1924",
+   "ref": "Upat ka tig-iski sa grupo sa mga babaye ang wala nakahuman sa ilang dagan, ug 45 sa kinatibuk-an nga 117 tig-iski sa Giant Slalom ang wala nakakuha og ranggo sa lumba.",
+   "hyp": "upat ka tig-iski sa grupo sa mga babaye ang wala nakahuman sa ilang dagan ug 45 sa kinatibuk-an ang 117 tig-iski sa giant slalum ang wala nakakuha og ranggo sa lumba",
+   "audio_sec": 14.4,
+   "sec": 9.043476104736328
+  },
+  {
+   "sid": "1865",
+   "ref": "Ang Saint Petersburg nga mga cruise naglakip sa oras sa lungsod. Ang mga pasahero sa cruise kay walay labot gikan sa mga kinahanglanon sa visa (susiha ang mga kondisyon).",
+   "hyp": "ang sit petersbarg nga mga krus naglakip sa oras sa lungsod ang mga pasahero sa krus kay walay labot gikan sa mga kinahanglanon sa visa susiha ang mga kondisyon",
+   "audio_sec": 14.7,
+   "sec": 11.16093635559082
+  },
+  {
+   "sid": "1959",
+   "ref": "Kinahanglan gihapon nimong modawat og mga tambag gikan sa mga awtoridad, sunda ang tanang karatula, ug pagtagad pag-ayo sa mga pasidaan sa kaluwasan.",
+   "hyp": "kinahanglan gihapon nimong modawat og mga tambag gikay sa mga awtoridad sunda ang tanang karatola ug pagtagad pag-ayo sa mga pasidaan sa kaluwasan",
+   "audio_sec": 9.66,
+   "sec": 10.151878356933594
+  },
+  {
+   "sid": "1996",
+   "ref": "Natapos si Mitchell Gourley sa Australia sa ikanapulog-usa sa standing Super-G sa mga lalaki. Ang kakompetensya sa Czech nga si Oldrich Jelinek kay natapos sa ikanapulog-unom sa sitting Super-G sa mga lalaki.",
+   "hyp": "natapos si mitchel gorley sa australia sa iknun usa ka standing suprime g sa mga lalaki ang kokakompetensya sa chies nga si oldrich gilenikay natapos sa iknuo unom sa setting super g sa mga lalaki",
+   "audio_sec": 27.06,
+   "sec": 16.45100450515747
+  },
+  {
+   "sid": "1882",
+   "ref": "Ang mga siyentista naglaum nga makasabot sila kon giunsa ang pagporma sa mga planeta, ilabi na kon giunsa ang Yuta pagporma, sukad ang mga kometa nabangga sa Yuta kaniadtong dugay na.",
+   "hyp": "ang mga asistensyang naglaon na makasabot sila kon giunsa ang pagporma sa mga planeta hilabi na kon giunsa ang yuta pagprogram sukad ang mga kometa nabangga sa yuta kaniagtong dugay na",
+   "audio_sec": 17.82,
+   "sec": 10.416585683822632
+  },
+  {
+   "sid": "1858",
+   "ref": "Si Danielle Lantagne, usa ka eksperto sa UN bahin sa sakit, nag-ingon nga posibleng ang mga tigpatunhay sa kalinaw ang rason sa pagkaylap.",
+   "hyp": "si daniel lantain usa ka eksperto sa un bahin sa sakit nag-ingon nga posibleng ang tigpatunhay sa kalinaw ang rason sa pagkailap",
+   "audio_sec": 9.84,
+   "sec": 10.600107908248901
+  },
+  {
+   "sid": "2005",
+   "ref": "Apan adunay daghang mga butang bahin sa mga langgam nga nahisama gihapon kini sa usa ka dinosaur.",
+   "hyp": "apan adunay daghang mga butang bahin sa mga langgam nga nahisama gihapon kini sa usa ka dinosor",
+   "audio_sec": 7.32,
+   "sec": 10.176311254501343
+  },
+  {
+   "sid": "1797",
+   "ref": "Nagasalmot ang tanan sa katilingban ug nagagamit sa mga sistema sa transportasyon. Halos tanan nagarekamo mahitungod sa mga sistema sa transportasyon.",
+   "hyp": "nagasalmot ang tanan sa katilingban ug nagagamit sa mga sistema sa transportasyon halos tanan nagareklamo mahitungod sa mga sistema sa transportasyon",
+   "audio_sec": 15.0,
+   "sec": 11.443909645080566
+  },
+  {
+   "sid": "1671",
+   "ref": "Gisugdan og pondo sa Kongreso ang inisiyatibong law-ay sa piskal 2005 ug nibungat nga mugahin dapat ang FBI og napulo ka ahente sa hamtong nga pornograpiya.",
+   "hyp": "gisugdan og pondo sa kongreso ang inisiyatibong law-ay sa piskal 2005 ug nibungat nga mogahin dapat ang fbi ug napulo ka hente sa hamtong nga pornograpiya",
+   "audio_sec": 15.3,
+   "sec": 5.870413064956665
+  }
+ ]
+}

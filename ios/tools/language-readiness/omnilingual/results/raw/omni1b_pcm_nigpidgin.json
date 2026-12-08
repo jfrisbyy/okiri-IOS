@@ -1,0 +1,294 @@
+{
+ "model": "okiri_omniASR_CTC_1B_v2",
+ "tag": "omni1b",
+ "dtype": "bf16",
+ "threads": 2,
+ "dataset": "pcm_nigpidgin",
+ "source": "asr-nigerian-pidgin/nigerian-pidgin-1.0 test (CC-BY-4.0)",
+ "n": 40,
+ "audio_seconds": 299.88337500000006,
+ "seconds": 142.35831546783447,
+ "rtf": 0.47471226261820765,
+ "rows": [
+  {
+   "sid": "200906-000516_pcm_5aa_elicit_8",
+   "ref": "she add put say na everibodi dey invited",
+   "hyp": "she hard put say na everybody dey invited",
+   "audio_sec": 4.7416875,
+   "sec": 1.8406023979187012
+  },
+  {
+   "sid": "200908-024130_pcm_5aa_elicit_24",
+   "ref": "chika called several times to pray for me and she did today too bless her she gave me money and insisted it was a token i was touched chika you totally surprised me and am grateful darling pls",
+   "hyp": "chika called several times to pray for me and she ti tute to bless ha she gave me money and e seased it was a dokin i was touch chika you totally surprised me and im gratful dalin please",
+   "audio_sec": 15.9039375,
+   "sec": 8.242762565612793
+  },
+  {
+   "sid": "200928-181710_pcm_ea3_elicit_50",
+   "ref": "mindfulness dey reduce weight pass if person dey eat healthy food according to di studies",
+   "hyp": "mindfulness dey reduce with pass if person dey eat eaddy fod according to te studies",
+   "audio_sec": 9.0976875,
+   "sec": 4.401116609573364
+  },
+  {
+   "sid": "200831-082049_pcm_e8b_elicit_74",
+   "ref": "we go apply for payment service banking licence for nigeria by next month na wetin him tok",
+   "hyp": "we go apply for payment service banking license for nigeria by next month na wetin im tok",
+   "audio_sec": 5.944125,
+   "sec": 3.3131680488586426
+  },
+  {
+   "sid": "200829-085824_pcm_e8b_elicit_35",
+   "ref": "president muhammadu buhari becos hin dey fight corruption kenya now don get two pipo wey dey claim say na dem be di president of kenya president uhuru kenyatta wey dem declare as winner for di rerun wey dem do afta dem cancel afta dem cancel di first election and ralia odinga self proclaimed wey tok say hin no do rerun again becos hin believe say dem go rig di rerun",
+   "hyp": "presien muhammad u buari because in te fight corruption kenya now don get two people wey tey claim say na dem be te president of kenya president ohuru kayata wey tem declares we na for te rrerun wey tem do aftereniafter them council the first election and railia odinga self proclaimed wey talk say e no go rerun again because in beliefe say they don rig te rerun",
+   "audio_sec": 28.6089375,
+   "sec": 16.28755259513855
+  },
+  {
+   "sid": "200829-085824_pcm_e8b_elicit_54",
+   "ref": "if you wan do dat one na you sabi but make sure say you dey monitor your pikin well well",
+   "hyp": "if you want do tat one na you sabi but make sure say yu dey monitor yur pikin weewee",
+   "audio_sec": 8.4170625,
+   "sec": 4.622253894805908
+  },
+  {
+   "sid": "200831-082049_pcm_e8b_elicit_29",
+   "ref": "di whole world but we go need to change our approach to work if we need to achieve dis",
+   "hyp": "the whole world but we go need to change our approach work if we need to achieve this",
+   "audio_sec": 5.7399375,
+   "sec": 2.655351400375366
+  },
+  {
+   "sid": "200928-181710_pcm_ea3_elicit_34",
+   "ref": "like wetn hin do why odas no like am at all",
+   "hyp": "like wetin i do why others no like amato",
+   "audio_sec": 4.8324375,
+   "sec": 1.652693510055542
+  },
+  {
+   "sid": "200928-175729_pcm_c97_elicit_37",
+   "ref": "wife for court but how dis matter take waka enta to kill himself na him no of understand",
+   "hyp": "why for cut but how this matter take waka enter to kill himself na im now of understand",
+   "audio_sec": 5.8760625,
+   "sec": 3.7409653663635254
+  },
+  {
+   "sid": "200904-182029_pcm_5aa_elicit_39",
+   "ref": "and also pikin wey dem born as premature",
+   "hyp": "and aso pitin wey dem burn as pimatua",
+   "audio_sec": 3.493875,
+   "sec": 1.926523208618164
+  },
+  {
+   "sid": "200830-151101_pcm_e8b_elicit_25",
+   "ref": "wetin funny me pass be say be say di gal na just 20",
+   "hyp": "witin funny me pass be say de girl na just to anting",
+   "audio_sec": 4.945875,
+   "sec": 2.271681070327759
+  },
+  {
+   "sid": "200905-235352_pcm_5aa_elicit_9",
+   "ref": "dem go commot ibe kachikwu from office 33",
+   "hyp": "dem go commot eb kachuku from office 33",
+   "audio_sec": 5.762625,
+   "sec": 2.62042236328125
+  },
+  {
+   "sid": "200905-235352_pcm_5aa_elicit_37",
+   "ref": "everibodi dey find for di state of osun wey be good governance",
+   "hyp": "everibody dey find for di state of oshon wey be good governance",
+   "audio_sec": 7.305375,
+   "sec": 3.206488609313965
+  },
+  {
+   "sid": "200830-151101_pcm_e8b_elicit_49",
+   "ref": "numba of death and na villages dem wey di flood don affect wella according to nema",
+   "hyp": "number of death and na villages dem wey di floor don affect well according to nama",
+   "audio_sec": 6.488625,
+   "sec": 3.116907835006714
+  },
+  {
+   "sid": "200829-063357_pcm_779_elicit_31",
+   "ref": "how you go take plenty children out and you go",
+   "hyp": "how yu go take plenty children hart and you go",
+   "audio_sec": 2.858625,
+   "sec": 1.1732792854309082
+  },
+  {
+   "sid": "200906-001838_pcm_5aa_elicit_19",
+   "ref": "oga govnor for rivers state nyesom wike almost die today",
+   "hyp": "oga governor for river state nnc wik almost die today",
+   "audio_sec": 5.762625,
+   "sec": 3.059023857116699
+  },
+  {
+   "sid": "200829-063357_pcm_779_elicit_65",
+   "ref": "wen dem put crown for him head na 1312 and from dat time dey com dey call am mansa dat one be king him dey in charge of plenty land so tay person no fit use",
+   "hyp": "when them put cround for i head na 1312 and from tat time tey con dey call am mansa tat one be king im dey encharge of plenty land sote person no fit use",
+   "audio_sec": 11.933625,
+   "sec": 4.546867847442627
+  },
+  {
+   "sid": "200908-025849_pcm_5aa_elicit_2",
+   "ref": "sleep dey very important",
+   "hyp": "sleep dey very important",
+   "audio_sec": 4.4240625,
+   "sec": 2.2111873626708984
+  },
+  {
+   "sid": "200928-180703_pcm_c97_elicit_44",
+   "ref": "govnor for abia state dr orji uzor kalu don declare say ayo fayose wey be govnor for ekiti state na him boy",
+   "hyp": "governon fabia state dr ojeuso calu don declare say ii fareshe wey bi governo for eki state na im boy",
+   "audio_sec": 6.0121875,
+   "sec": 3.4133431911468506
+  },
+  {
+   "sid": "200908-024935_pcm_5aa_elicit_12",
+   "ref": "make lekki be like say river niger relocate comot for wia hin dey before",
+   "hyp": "miklek ibi like serivar ningerl relocate como fomware in day before",
+   "audio_sec": 5.9214375,
+   "sec": 3.3902406692504883
+  },
+  {
+   "sid": "200906-000516_pcm_5aa_elicit_29",
+   "ref": "court bin rule for may 2018 say for trump to dey block pipo from im twitter account at real donald trump dey against freedom of speech di court tok say american president no fit just dey block pipo wey no gree with am on top different govment issue",
+   "hyp": "court ben rule for may 2018 say trump took te block peopl for in twiter account at rel donald trump day against freedom of speech the court took say american president no feed te block peopl wey no gree with ar on top different government issue",
+   "audio_sec": 20.4414375,
+   "sec": 8.523516654968262
+  },
+  {
+   "sid": "200831-080620_pcm_e8b_elicit_18",
+   "ref": "na big health palava and dem need to develop serious plan on top how to improve treatment",
+   "hyp": "na big health palava and them need to develop serious plan on top how to improve treatment",
+   "audio_sec": 6.4205625,
+   "sec": 3.1361327171325684
+  },
+  {
+   "sid": "200906-001838_pcm_5aa_elicit_38",
+   "ref": "dat go mean say hin go train everiday valverde tok play play",
+   "hyp": "da go minse yi go tran everybody valandey tok play play",
+   "audio_sec": 5.8760625,
+   "sec": 2.5376482009887695
+  },
+  {
+   "sid": "200928-180703_pcm_c97_elicit_66",
+   "ref": "parents wey born reach three pikin land in order to increase population",
+   "hyp": "parent way bon reach three pikins land noter to increase population",
+   "audio_sec": 3.493875,
+   "sec": 1.8668859004974365
+  },
+  {
+   "sid": "200928-175729_pcm_c97_elicit_18",
+   "ref": "travel to london on may 7 go return to nigeria next week",
+   "hyp": "trav to london na may 7 go return to nigeria next week",
+   "audio_sec": 3.2443125,
+   "sec": 1.7715709209442139
+  },
+  {
+   "sid": "200906-000516_pcm_5aa_elicit_5",
+   "ref": "she tok say god no dey make mistake say she go accept am like dat",
+   "hyp": "she toks say god no dey make mistake say she go accept omn like dat",
+   "audio_sec": 4.7870625,
+   "sec": 1.8182830810546875
+  },
+  {
+   "sid": "200904-182029_pcm_5aa_elicit_10",
+   "ref": "di prime minister sharperly for her speech for cape town promise say di country dey",
+   "hyp": "te prime minister sha parley for har speech for capetan promiseshi te country day",
+   "audio_sec": 5.581125,
+   "sec": 2.725579023361206
+  },
+  {
+   "sid": "200831-080620_pcm_e8b_elicit_25",
+   "ref": "di report is no dey only misleading but na distortation of wetin me with di honourable minister of agriculture at di",
+   "hyp": "the report is no the only misleading but na distortation of waiting me with the honourable minute of agriculture at the",
+   "audio_sec": 12.1605,
+   "sec": 5.462012052536011
+  },
+  {
+   "sid": "200830-151101_pcm_e8b_elicit_39",
+   "ref": "di money make pipo no dey think say she dom carry di money go",
+   "hyp": "di money mak pepu know de tink say she don carry di money go",
+   "audio_sec": 4.08375,
+   "sec": 1.5682156085968018
+  },
+  {
+   "sid": "200928-175729_pcm_c97_elicit_27",
+   "ref": "based on di report london police tok say dem see emmanuel eboue wey dey hang from fan inside di house",
+   "hyp": "base on is to report london police tok say tem see manual ebroy wey tey hang from fan inside te house",
+   "audio_sec": 7.0104375,
+   "sec": 2.553366184234619
+  },
+  {
+   "sid": "200906-001838_pcm_5aa_elicit_13",
+   "ref": "di ngo chairman barrister dise ogbesi sheila and her second excel bright carry di girl go ekeki police station",
+   "hyp": "the ngo chairman babistadi se obesteshela ana secọnd exe bright karidige go ekpekị police stasion",
+   "audio_sec": 9.89175,
+   "sec": 3.2893259525299072
+  },
+  {
+   "sid": "200831-080620_pcm_e8b_elicit_23",
+   "ref": "for di statement wey den don release on tuesday kunwongse tok say no",
+   "hyp": "for te statement wey them don release on tuesday kononsky talk say no",
+   "audio_sec": 7.4641875,
+   "sec": 2.377328395843506
+  },
+  {
+   "sid": "200906-001838_pcm_5aa_elicit_24",
+   "ref": "folo govnor wike and dem com change am for di person wey dey drive di car wey dey escort am",
+   "hyp": "follow govenor weke and dem con change am for di pesin wey dey drive di car wey dey escot am",
+   "audio_sec": 7.7818125,
+   "sec": 3.485471725463867
+  },
+  {
+   "sid": "200928-175729_pcm_c97_elicit_16",
+   "ref": "be like say president muhammadu buhari go return to nigeria next week o",
+   "hyp": "we like si president muhamad buari go returm to nigeria nestico",
+   "audio_sec": 3.8795625,
+   "sec": 1.836796760559082
+  },
+  {
+   "sid": "200831-082049_pcm_e8b_elicit_67",
+   "ref": "say di meetin wey dem hold wit national assembly leadership dey productive",
+   "hyp": "say de meeting wey dey hold with national assembly leadership di productive",
+   "audio_sec": 4.9005,
+   "sec": 2.12185001373291
+  },
+  {
+   "sid": "200904-182029_pcm_5aa_elicit_52",
+   "ref": "afta her wedding and nobodi hear about or see any pikin",
+   "hyp": "after awe nia nobody hear about or see any pikin",
+   "audio_sec": 3.3350625,
+   "sec": 2.2110352516174316
+  },
+  {
+   "sid": "200905-235352_pcm_5aa_elicit_38",
+   "ref": "di british press com under attack for ghana afta dem claim say di super bantamweight champion isaac dogboe be british",
+   "hyp": "te british press con under attack for gana after dem claim say ti superbantawat champion isaac dogbe be british",
+   "audio_sec": 12.4554375,
+   "sec": 5.932884454727173
+  },
+  {
+   "sid": "200906-001838_pcm_5aa_elicit_36",
+   "ref": "afta hin net ball for champions league match wey barça flog olympiacos 3 to 1",
+   "hyp": "after in netball for champion league match wey backa flog olympius 31",
+   "audio_sec": 7.6456875,
+   "sec": 3.6910829544067383
+  },
+  {
+   "sid": "200908-024130_pcm_5aa_elicit_11",
+   "ref": "for ground but one of di officer parachute fit don spoil as e no work",
+   "hyp": "for gron but one of te officer para should feed don spoy as e no work",
+   "audio_sec": 6.4659375,
+   "sec": 3.2990474700927734
+  },
+  {
+   "sid": "200904-182029_pcm_5aa_elicit_1",
+   "ref": "olamide live in concert 4 wey everibodi sabi as olic 4 go shele for teslim balogun stadium",
+   "hyp": "olami dey life concert for wey everibodi sabi as olak for gochele for teslin balogun stadium",
+   "audio_sec": 8.8935,
+   "sec": 4.457850456237793
+  }
+ ]
+}

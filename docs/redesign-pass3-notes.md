@@ -1202,3 +1202,19 @@ language, explained conversationally.
 - **Yoruba** stays off for now.
 - **Goal: a real, live beta of the redesigned Okiri this week.** Engine waves continue
   automatically, overnight included. See docs/beta-plan.md.
+
+**Marketing: owner-run for two months, then an agency (owner, 8 December 2026).** Agreed,
+in this order:
+1. install-source tracking with per-channel links and a weekly dashboard;
+2. an App Store kit: custom product pages per language, keyword fields per storefront,
+   screenshots from the pipeline, in-app events, a well-timed ratings prompt;
+3. a web "how many words do you know?" quiz with share cards;
+4. phrase and frequency pages on one site, in folders per language (`okiri.app/lingala/...`),
+   starting with Lingala and Haitian Creole;
+5. a Reddit and Quora daily digest with drafted replies that the owner posts. No paid Reddit
+   "services", no fake accounts;
+6. YouTube Shorts, Pinterest and an auto-generated phrase newsletter on top of the video
+   pipeline.
+
+No bought followers or views; paid promotion goes through the platforms' own tools. The domain
+is not bought yet. Estimated tool cost is about $100–200 a month, before promotion spend.

@@ -50,6 +50,9 @@ struct FeedCardActions {
     var sayIt: (FeedItem) -> Void = { _ in }
     /// "Show the French" on a Say-it card.
     var revealSayIt: (FeedItem) -> Void = { _ in }
+    /// Wave 5 (source pages): the creator, channel or outlet name on a card was tapped. The
+    /// source-pages package routes it; while nil, the name opens the details sheet as before.
+    var onOpenSource: ((SourceRef) -> Void)? = nil
 }
 
 /// Room the chrome takes on every page, so card content never sits under it.
@@ -82,6 +85,8 @@ private enum Layout {
     static let micSize: CGFloat = 84
     static let optionHeight: CGFloat = 56
     static let scrimHeight: CGFloat = 180
+    /// Wave 5: a clip's title above its player.
+    static let clipTitleSize: CGFloat = 24
 }
 
 // MARK: - Page
@@ -112,8 +117,13 @@ struct FeedCardPage: View {
             chrome
         }
         .clipped()
+        // Wave 5: every feed card is dark in both appearances (pass 3, light mode).
+        .environment(\.colorScheme, .dark)
         .task(id: burstCount) { await runBurst() }
     }
+
+    /// What the cards read from the learner (headline stage, language names).
+    private var context: FeedCardContext { model.cardContext }
 
     // MARK: Card
 
@@ -132,8 +142,8 @@ struct FeedCardPage: View {
                          onOpenFull: { actions.openFullVideo(item) },
                          onPlaybackChange: actions.playbackChanged, onTimeSample: timeSample)
         case .news:
-            FeedNewsCard(item: item, insets: insets, onDoubleTap: doubleTap,
-                         onRead: { actions.readArticle(item) })
+            FeedNewsCard(item: item, context: context, insets: insets, onDoubleTap: doubleTap,
+                         onRead: { actions.readArticle(item) }, onCreator: openCreator)
         case .quickCheck:
             if let prompt = item.quickCheck?.recall {
                 FeedRecallCheckCard(item: item, prompt: prompt, answer: model.recallCheckAnswer(for: item),
@@ -233,16 +243,12 @@ struct FeedCardPage: View {
                 FeedSubtitleView(item: item, model: model, controller: controller, savedKeys: savedKeys,
                                  onWord: { word, line in actions.lookUpWord(item, word, line) })
             }
-            HStack(spacing: Space.md) {
-                FeedSourcePill(source: item.source, onTap: { actions.showDetails(item) })
-                // FE-8: music videos carry a small "Music" label (owner, 8 December 2026).
-                if let type = item.contentType, let label = type.label {
-                    FeedContentTypeLabel(label: label, systemImage: type.systemImage)
-                }
-                // Task #35: an official Okiri account's card is labelled as Okiri's own.
-                if let official = item.official {
-                    FeedContentTypeLabel(label: FeedOfficialCredit.badge, systemImage: "checkmark.seal.fill")
-                        .accessibilityLabel("\(FeedOfficialCredit.badge), \(official.name)")
+            HStack(spacing: Space.sm) {
+                creatorSlot
+                // FE-8 "Music", task #35 "By Okiri", wave 5 a reverse video's "EN → FR" (FeedCardChrome.badges).
+                ForEach(FeedCardChrome.badges(for: item, nativeCode: context.nativeCode, targetCode: context.targetCode),
+                        id: \.self) { badge in
+                    FeedBadgeChip(badge: badge, context: context)
                 }
                 Spacer(minLength: 0)
                 if item.kind.isVideo, let controller {
@@ -250,13 +256,47 @@ struct FeedCardPage: View {
                                     onSay: { line in actions.sayLine(item, line) })
                 }
             }
+            if FeedCardChrome.showsTitleLine(for: item) {
+                Text(item.title)
+                    .scaledFont(15, weight: .semibold)
+                    .foregroundStyle(.white.opacity(0.92))
+                    .lineLimit(Tuning.feedCardShortTitleLines)
+                    .shadow(color: .black.opacity(0.6), radius: 4, y: 1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.trailing, Layout.railClearance)
+                    .accessibilityLabel("Title: \(item.title)")
+            }
         }
         .padding(.horizontal, Space.lg)
         .padding(.top, insets.top)
         .padding(.bottom, insets.safeBottom + Space.md)
     }
 
+    /// The creator slot of the chrome row (`FeedCardChrome.creatorSlot`).
+    @ViewBuilder
+    private var creatorSlot: some View {
+        switch FeedCardChrome.creatorSlot(for: item) {
+        case .creatorRow:
+            FeedCreatorRowView(line: FeedCreatorLine.of(item), family: FeedCardFamily.of(item), onTap: openCreator)
+        case .detailsPill:
+            FeedSourcePill(source: item.source, onTap: { actions.showDetails(item) })
+        case .hidden:
+            EmptyView()
+        }
+    }
+
     // MARK: Events
+
+    /// The creator's name: its source page when the card has one and the page is routed,
+    /// else the details sheet (wave 5, source pages).
+    private func openCreator() {
+        if let source = SourceRef.of(item), let open = actions.onOpenSource {
+            Haptics.tap()
+            open(source)
+        } else {
+            actions.showDetails(item)
+        }
+    }
 
     private func doubleTap() {
         actions.doubleTapLike(item)
@@ -457,11 +497,17 @@ struct FeedClipCard: View {
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
             VStack(alignment: .leading, spacing: Space.lg) {
                 Text(item.title)
-                    .scaledFont(19, weight: .bold)
+                    .scaledFont(Layout.clipTitleSize, weight: .heavy)
+                    .tracking(-0.3)
                     .foregroundStyle(.white)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.85)
                     .fixedSize(horizontal: false, vertical: true)
+                    .shadow(color: .black.opacity(0.5), radius: 6, y: 2)
+                    .accessibilityAddTraits(.isHeader)
                 player
+                    // Wave 5: the player floats on its own poster's light.
+                    .shadow(color: Color(hex: FeedCardFamily.of(item).palette.glow).opacity(0.35), radius: 28, y: 8)
                 fullEpisodeButton
             }
             .padding(.horizontal, Space.lg)
@@ -557,28 +603,36 @@ private struct FeedUnavailableNotice: View {
 
 // MARK: - News
 
-/// A news snap: the story's image, outlet, headline, a two-line summary and
-/// "Read the article", which opens the app's reader.
+/// A news, story or discover card (wave 5 overhaul): image-led, full-bleed. The story's
+/// photo (or the designed typographic cover when it has none), the kicker with the level,
+/// the headline sandwich (native headline, short target line, "Read it in <language>",
+/// flipping with the learner's level), the opening line once past the beginner stage, and
+/// the creator row, whose name opens the outlet's (or Okiri's) page.
 struct FeedNewsCard: View {
     let item: FeedItem
+    let context: FeedCardContext
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
     let onRead: () -> Void
+    /// The creator row's name (the source page, else the details sheet).
+    let onCreator: () -> Void
 
     private var article: NewsArticle? { item.article }
-
-    private var tint: Color {
-        article?.category.map { Color(hex: $0.hex) } ?? Theme.primary
+    private var family: FeedCardFamily { FeedCardFamily.of(item) }
+    private var cover: FeedCardCover { FeedCardCover.of(item) }
+    private var sandwich: HeadlineSandwich {
+        HeadlineSandwich.make(for: item, stage: context.stage, languageName: context.targetName)
     }
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             Color.black
-                .overlay(FeedRemoteImage(urlString: article?.imageUrl, tint: tint))
+                .overlay(FeedArticleCover(cover: cover, family: family, title: item.title,
+                                          variant: FeedCardCover.variant(for: item.id)))
                 .overlay(
-                    LinearGradient(stops: [.init(color: .clear, location: 0.15),
-                                           .init(color: Color.black.opacity(0.75), location: 0.55),
-                                           .init(color: Color.black.opacity(0.95), location: 1)],
+                    LinearGradient(stops: [.init(color: .clear, location: 0.2),
+                                           .init(color: Color.black.opacity(0.7), location: 0.55),
+                                           .init(color: Color.black.opacity(0.94), location: 1)],
                                    startPoint: .top, endPoint: .bottom)
                 )
                 .clipped()
@@ -588,6 +642,11 @@ struct FeedNewsCard: View {
                 .padding(.leading, Space.lg)
                 .padding(.trailing, Layout.railClearance)
                 .padding(.bottom, insets.bottom)
+        }
+        .overlay(alignment: .topLeading) {
+            FeedKickerChip(item: item, trailing: levelLabel)
+                .padding(.top, insets.top)
+                .padding(.leading, Space.lg)
         }
         .overlay(alignment: .topTrailing) {
             // FE-8: the lead image's credit ("Image: <outlet>"), under the top bar.
@@ -605,54 +664,40 @@ struct FeedNewsCard: View {
         }
     }
 
-    /// The image credit: a summary's ("Image: <outlet>"), else the article's own.
-    private var imageCredit: String? {
-        guard article?.imageUrl != nil else { return nil }
-        return item.newsCredit?.imageCreditLine ?? article?.imageCredit
+    /// "A2", or "≈ A2" for an estimate; nil when the card has no level.
+    private var levelLabel: String? {
+        guard let level = item.level else { return nil }
+        return item.levelIsEstimate ? "≈ \(level.rawValue)" : level.rawValue
     }
 
-    /// "Okiri summary · <outlet> · <date>" for a summary; "<source> · <date>" otherwise.
-    /// No date when the source gave none (wave 2).
-    private var creditLine: String {
-        if let line = item.newsCreditLine() { return line }
-        if let article { return article.creditLine() }
-        return PublishedDate.creditLine([item.source.creator, PublishedDate.label(item.publishedAt)])
+    /// The image credit, only while a photo is the cover: a summary's ("Image: <outlet>"),
+    /// else the article's own.
+    private var imageCredit: String? {
+        guard case .image = cover else { return nil }
+        return item.newsCredit?.imageCreditLine ?? article?.imageCredit
     }
 
     private var content: some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            HStack(spacing: Space.sm) {
-                Image(systemName: "newspaper.fill")
-                // FE-8: "Okiri summary · <outlet> · <date>" for a summary; the source and its
-                // own publication date otherwise; no date when it has none (wave 2).
-                Text(creditLine)
-                if let level = item.level {
-                    Text("·")
-                    Text(item.levelIsEstimate ? "≈ \(level.rawValue)" : level.rawValue)
-                }
+            if article != nil {
+                FeedHeadlineSandwichView(sandwich: sandwich, context: context, onRead: onRead)
+            } else {
+                Text(item.title)
+                    .scaledFont(CGFloat(FeedCardHeadline.size(for: item.title)), weight: .heavy)
+                    .foregroundStyle(.white)
+                    .lineLimit(Tuning.feedCardHeadlineMaxLines)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
             }
-            .scaledFont(14, weight: .bold)
-            .foregroundStyle(Theme.primaryText)
-            .lineLimit(1)
-            .accessibilityElement(children: .combine)
-            Text(item.title)
-                .scaledFont(26, weight: .heavy)
-                .foregroundStyle(.white)
-                .lineLimit(4)
-                .fixedSize(horizontal: false, vertical: true)
-            if let summary = article?.summary, !summary.isEmpty {
+            if sandwich.showsSummary, let summary = article?.summary, !summary.isEmpty, summary != item.title {
                 Text(summary)
                     .scaledFont(15)
-                    .foregroundStyle(.white.opacity(0.8))
+                    .foregroundStyle(.white.opacity(0.82))
                     .lineLimit(2)
             }
-            if article != nil {
-                Button(action: onRead) {
-                    Label("Read the article", systemImage: "book.fill")
-                }
-                .buttonStyle(PrimaryCapsuleButtonStyle(fullWidth: false))
-                .padding(.top, Space.xs)
-            }
+            // FE-8: "Okiri summary · <outlet> · <date>" is read out with the row; the outlet's
+            // name opens its page (wave 5, source pages).
+            FeedCreatorRowView(line: FeedCreatorLine.of(item), family: family, onTap: onCreator)
         }
     }
 }
@@ -669,8 +714,7 @@ struct FeedQuickCheckCard: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Theme.secondary.opacity(0.55), Theme.background],
-                           startPoint: .topLeading, endPoint: .bottom)
+            FeedCardGround(family: FeedCardFamily.of(item), variant: FeedCardCover.variant(for: item.id))
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
                 .accessibilityHidden(true)
             if let check = item.quickCheck {
@@ -686,10 +730,7 @@ struct FeedQuickCheckCard: View {
 
     private func content(_ check: FeedQuickCheck) -> some View {
         VStack(alignment: .leading, spacing: Space.lg) {
-            GlassPill(tint: Theme.secondary) {
-                Image(systemName: "checkmark.circle.fill")
-                Text("Quick check")
-            }
+            FeedKickerChip(item: item)
             Spacer(minLength: Space.md)
             VStack(alignment: .leading, spacing: Space.sm) {
                 Text("What does this mean?")
@@ -793,8 +834,7 @@ struct FeedSpeakPromptCard: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Theme.purple.opacity(0.6), Theme.indigo.opacity(0.35), Theme.background],
-                           startPoint: .topTrailing, endPoint: .bottom)
+            FeedCardGround(family: .speak, variant: FeedCardCover.variant(for: item.id))
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap))
                 .accessibilityHidden(true)
             if let prompt = item.speakPrompt {
@@ -810,10 +850,7 @@ struct FeedSpeakPromptCard: View {
 
     private func content(_ prompt: SpeakingPrompt) -> some View {
         VStack(alignment: .leading, spacing: Space.lg) {
-            GlassPill(tint: Theme.purple) {
-                Image(systemName: "mic.fill")
-                Text("Say it out loud")
-            }
+            FeedKickerChip(family: .speak)
             Spacer(minLength: Space.md)
             Text(prompt.text)
                 .scaledSerifDisplay(30, weight: .bold)

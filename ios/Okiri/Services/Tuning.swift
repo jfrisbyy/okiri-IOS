@@ -2591,3 +2591,69 @@ nonisolated extension Tuning {
     /// Largest page downloaded for extraction, bytes.
     static let smartSearchReaderMaxBytes: Int = 2_000_000
 }
+
+// MARK: - Feed card overhaul (wave 5: every card type image-led, the headline sandwich, tappable sources). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // The headline sandwich (owner, 8 December 2026; `HeadlineSandwich`).
+    /// From this level a news, story or discover card leads with the target headline (the native one on long-press).
+    static let feedHeadlineTargetFirstLevel: CEFRLevel = .A2
+    /// From this level the card shows the target headline only.
+    static let feedHeadlineTargetOnlyLevel: CEFRLevel = .B1
+    /// How long a press shows the native headline, seconds.
+    static let feedHeadlineRevealPressSeconds: Double = 0.3
+
+    // Headline type scale (`FeedCardHeadline.size`): short headlines are set big, long ones smaller.
+    /// Headlines up to this many characters get the largest size.
+    static let feedCardHeadlineShortChars: Int = 42
+    /// Headlines up to this many characters get the middle size; longer ones the smallest.
+    static let feedCardHeadlineMediumChars: Int = 90
+    /// Design sizes (points at the default text size, then Dynamic Type): short, medium, long.
+    static let feedCardHeadlineSizes: [Double] = [38, 30, 25]
+    /// Lines a card's headline may take before it truncates.
+    static let feedCardHeadlineMaxLines: Int = 5
+
+    // Video cards.
+    /// Lines of a Short's title under the creator row (the clip card shows its title above the player).
+    static let feedCardShortTitleLines: Int = 2
+    /// Most badges next to the creator (reverse, music, official): the rest are dropped, in that order.
+    static let feedCardMaxBadges: Int = 2
+
+    // Covers.
+    /// Variants of a typographic cover (where its glow sits), picked by a stable hash of the card id.
+    static let feedCardCoverVariants: Int = 4
+    /// Smallest contrast of white text on a card palette's top colour (WCAG AA for body text).
+    static let feedCardMinTextContrast: Double = 4.5
+}
+
+// MARK: - First open: a full, live, easy feed (wave 5; pass 3 notes, 8 December 2026). Edit only inside this block.
+
+nonisolated extension Tuning {
+    // The account ask (`SignUpPrompt`): after about a minute of active scrolling, never on the first save.
+    /// Active scrolling, seconds, before the first "Create an account to save your progress".
+    static let signUpPromptFirstAfterSeconds: Double = 60
+    /// Active scrolling, seconds, after each dismissed ask before the next (the last value repeats).
+    static let signUpPromptBackoffSeconds: [Double] = [240, 900, 2_400]
+    /// Least wall-clock time between two asks, seconds (it returns gently, never twice in a sitting).
+    static let signUpPromptMinGapSeconds: Double = 20 * 60
+    /// Most asks per guest record; after that the learner signs up from Profile.
+    static let signUpPromptMaxShows: Int = 4
+    /// A gap between two feed activities longer than this is time away: it counts nothing.
+    static let signUpPromptIdleGapSeconds: Double = 120
+    /// The most one gap between two feed activities counts (a long clip watched to the end).
+    static let signUpPromptActiveCapSeconds: Double = 60
+
+    // The first sessions' mix (`FirstOpen`; the server's `FIRST_OPEN_CONFIG.stageShares`).
+    /// Content cards seen in a language (the taste's seen list) at which each first-open stage ends:
+    /// below the first value the request is stage 0, and so on; past the last, the ordinary mix.
+    static let firstOpenStageEnds: [Int] = [24, 60, 110]
+    /// The highest level the first-open mix serves (the curated starter set is A1/A2); a learner placed
+    /// above it gets the ordinary mix from the first request.
+    static let firstOpenMaxLevel: CEFRLevel = .A2
+    /// The first session's scripted cards come from the starter set (plus easy news and discover pieces)
+    /// when the pool holds at least this many starter items; else from the whole first-open mix.
+    static let firstOpenScriptedMinStarter: Int = 6
+    /// The very first learning card of a new learner is a word pack trimmed to this many words, the
+    /// most frequent first, asked as a meaning pick (`FirstOpen.easyFirstPack`).
+    static let firstOpenFirstPackWords: Int = 3
+}

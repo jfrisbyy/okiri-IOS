@@ -87,6 +87,10 @@ test("validation: lengths are errors, never truncated; Pinterest needs a board a
   assert.match(validatePost(pinBad, pcfg).join(), /not allowed/);
   const short = post({ platform: "youtube_shorts", duration_s: 75 });
   assert.match(validatePost(short, pcfg).join(), /75s > 60s/);
+  // rhymes (45-90 s; their Short is also the in-app item) get their own 90 s cap; other types keep 60 s
+  assert.equal(validatePost(post({ platform: "youtube_shorts", type: "rhyme", duration_s: 82 }), pcfg).join(), "");
+  assert.match(validatePost(post({ platform: "youtube_shorts", type: "rhyme", duration_s: 95 }), pcfg).join(), /95s > 90s/);
+  assert.match(validatePost(post({ platform: "youtube_shorts", type: "story", duration_s: 75 }), pcfg).join(), /75s > 60s/);
   const trialCar = post({ platform: "instagram_trial", format: "carousel" });
   assert.match(validatePost(trialCar, pcfg).join(), /videos only/);
 });

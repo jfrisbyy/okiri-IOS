@@ -9,8 +9,10 @@
 //  The order of the rules is the product:
 //  - A first launch asks for the two languages, then opens the app as a GUEST on
 //    this device. Nothing waits on an account.
-//  - A guest is asked for an account by the first save (`AppStore.needsAccount`,
-//    shown as a sheet over the app), or signs in from Profile.
+//  - A guest is asked for an account after about a minute of active scrolling
+//    (wave 5, `SignUpPrompt`; `AppStore.needsAccount`, shown over the app), never
+//    on a save, or signs in from Profile. Everything done before is migrated into
+//    the account (`GuestMigration`).
 //  - Once signed in, the account is reconciled with the device exactly as before
 //    (account switch, unreadable local data, the launch gate). A learner who has
 //    not placed is then offered "Take a placement test" or "Let Okiri figure it
@@ -125,23 +127,23 @@ nonisolated enum AppEntry {
 nonisolated enum OnboardingCopy {
     /// Why the account sheet is up.
     nonisolated enum AccountAsk: Equatable, Sendable {
-        /// The guest's first save raised `AppStore.needsAccount`.
-        case firstSave
+        /// Wave 5: a guest scrolled for about a minute (`SignUpPrompt`) and `AppStore.needsAccount` went up.
+        case progress
         /// The learner asked to sign in (Profile, the language screen).
         case signIn
     }
 
     static func accountTitle(_ ask: AccountAsk) -> String {
         switch ask {
-        case .firstSave: return "Keep what you save"
+        case .progress: return "Create an account to save your progress"
         case .signIn: return "Sign in to Okiri"
         }
     }
 
     static func accountMessage(_ ask: AccountAsk) -> String {
         switch ask {
-        case .firstSave:
-            return "Create a free account so the words and clips you save are backed up and follow you to any device. What you've done on this device comes with you."
+        case .progress:
+            return "It's free. Your words, saved clips and progress are backed up and follow you to any device. Everything you've done so far comes with you."
         case .signIn:
             return "Back up your progress and pick up on any device. What you've done on this device comes with you."
         }

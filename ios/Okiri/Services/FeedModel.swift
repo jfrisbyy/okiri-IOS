@@ -281,6 +281,7 @@ final class FeedModel {
         store.follows.syncIfDue(language: language.code, now: now)   // FE-22: the account's follows, when due
         microPacks.refresh(language, now)   // FE-13: refill the pack shelf in the background
         beginFirstSessionIfNeeded()   // FE-15
+        store.feedAppearedForSignUpPrompt(now: now)   // wave 5: the account ask counts active scrolling only
         beginContext(now: now)   // context signals
         await loadFirstPage(now: now, useCache: true)
     }
@@ -394,6 +395,7 @@ final class FeedModel {
                 inputs.starter = request.page == 0
                 if first.band.level.order > inputs.level.order { inputs.level = first.band.level }
             }
+            FirstOpen.apply(to: &inputs, seenContent: store.feedTaste.recentlySeen.count)   // wave 5: the first-open mix
             applyFollows()
             // FE-9: taste v2's hints (merged nodes with the liked music genres, the bandit's
             // samples, what is blocked), once the topic tree is loaded.
@@ -524,11 +526,12 @@ final class FeedModel {
             plan.firstLearningAfter = Tuning.firstSessionPackAfterCard
         }
         // Task #35: official Okiri cards only within their share of the recent feed.
-        let candidates = OfficialShare.candidates(pool, shown: items, follows: followList)
+        let candidates = OfficialShare.candidates(FirstOpen.scriptedCandidates(pool, scripted: firstSession?.isScripted == true),
+                                                  shown: items, follows: followList)   // wave 5: the starter set leads
         let composition = ranker.compose(candidates: candidates, quickChecks: inputs.quick, speakPrompts: inputs.speak,
                                          context: context, cadence: cadence, maxContent: maxContent,
                                          excluding: Set(items.map { $0.id }),
-                                         today: todayCard, microLessons: microPool + inputs.reviews, progress: inputs.progress,
+                                         today: todayCard, microLessons: firstOpenLearningCards() + inputs.reviews, progress: inputs.progress,
                                          scenes: inputs.scenes, plan: plan,
                                          follows: FollowShare(list: followList, tree: tasteTree, feed: items),
                                          afterContent: afterContent)
@@ -953,6 +956,7 @@ final class FeedModel {
         // Scrolling away ends a Talk or Text scene (pass 3).
         scenes.end(item.id)
         guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
+        store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
         let current = self.item(id: item.id) ?? item
         let dwell = max(0, now.timeIntervalSince(appeared))
         let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds)
@@ -1047,6 +1051,7 @@ final class FeedModel {
             store.savedFeedItems = saved
             record(.saved, for: current, now: now)
         }
+        store.save()   // wave 5: saved clips are account state (they reach the account, a guest's on sign-up)
     }
 
     /// Remove a saved card (Profile grid), without a taste signal.
@@ -1750,6 +1755,13 @@ extension FeedModel {
     fileprivate func beginFirstSessionIfNeeded() {
         guard firstSession == nil, !hasLoaded, FirstSession.isFirstSession(taste: store.feedTaste) else { return }
         firstSession = FirstSessionState(band: FirstSessionBand(level: store.learnerLevel))
+    }
+
+    /// Wave 5 (first open): the micro lessons the composer may place, with the very first learning
+    /// card of a new learner made very easy (`FirstOpen.easyFirstPack`).
+    fileprivate func firstOpenLearningCards() -> [FeedItem] {
+        FirstOpen.learningCards(microPool, firstPending: FirstOpen.firstLearningCardPending(
+            seenContent: store.feedTaste.recentlySeen.count, shown: items))
     }
 
     /// The starter request races `firstCardBudgetMs`: when it loses, Okiri's own cards (Today

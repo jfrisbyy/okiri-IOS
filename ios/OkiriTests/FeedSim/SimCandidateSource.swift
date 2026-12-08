@@ -285,8 +285,17 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
 
     private func v2Batch(hints request: FeedV2Request? = nil) -> FeedSourceBatch {
         var ctx = context
-        // FE-15: the first session's first request asks the starter set (§2.8).
-        if request?.starter == true { return starterBatch(level: request?.level ?? ctx.level) }
+        // FE-15 / wave 5 (first open): a starter request gets the first-open mix — the starter set
+        // plus the ordinary sources (the server's `FIRST_OPEN_CONFIG`); the device composes from both.
+        if var rest = request, rest.starter {
+            rest.starter = false
+            rest.starterStage = nil
+            let others = v2Batch(hints: rest)
+            var batch = starterBatch(level: rest.level)
+            let starterIds = Set(batch.items.map(\.id))
+            batch.items += others.items.filter { !starterIds.contains($0.id) }
+            return batch
+        }
         // FE-11: with a tree-path request, the server sees nodes, not the level-1 view.
         let hints = request.map(SimRequestHints.init) ?? SimRequestHints()
         if hints.hasTopics { ctx.domainAffinity = hints.domainAffinity }

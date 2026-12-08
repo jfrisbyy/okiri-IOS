@@ -168,3 +168,9 @@ Services/SearchTaste.swift           # FE-16 search as a taste signal (topics fr
 Services/WebPageExtractor.swift      # smart search: a web page's text for the reader, or blocked → in-app browser
 Services/SmartSearchService.swift    # smart search: signed-out requests to search, web-search, originals; page loader
 Services/SmartSearchModel.swift      # smart search: the screen's state, order of work and taste signal
+Models/SourceRef.swift              # wave 5 card overhaul: the source a card's creator name opens (source pages route it)
+Services/HeadlineSandwich.swift     # wave 5 card overhaul: native headline / A1 target line / "Read it in …", flipping with level
+Services/FeedCardDesign.swift       # wave 5 card overhaul: card families, palettes, covers, headline sizes, creator row, chrome plan
+Services/SignUpPrompt.swift         # wave 5 first open: the account ask after ~60 s of active scrolling, with backoff
+Services/GuestMigration.swift       # wave 5 first open: a guest's record merged into the account on sign-up (idempotent)
+Services/FirstOpen.swift            # wave 5 first open: the first-open mix's stage, the very easy first learning card

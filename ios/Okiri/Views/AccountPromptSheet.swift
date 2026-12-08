@@ -3,8 +3,8 @@
 //  Okiri
 //
 //  The account ask (redesign pass 2, guest-first). A guest uses the app without
-//  an account; the first time they save something the store raises
-//  `AppStore.needsAccount` and `RootView` shows this over the app. Profile (and
+//  an account; after about a minute of active scrolling (wave 5, `SignUpPrompt`)
+//  the store raises `AppStore.needsAccount` and `RootView` shows this over the app. Profile (and
 //  the language screen's "I already have an account") present it as a sheet to
 //  sign in on purpose.
 //
@@ -18,7 +18,7 @@ import SwiftUI
 
 struct AccountPromptSheet: View {
     @Environment(\.dismiss) private var dismiss
-    /// Why it is up: the first save, or a sign-in the learner asked for.
+    /// Why it is up: the scrolling ask (wave 5), or a sign-in the learner asked for.
     var ask: OnboardingCopy.AccountAsk = .signIn
     /// Called by "Not now". Nil: the sheet dismisses itself (presented with `.sheet`).
     var onClose: (() -> Void)? = nil
@@ -64,7 +64,7 @@ struct AccountPromptSheet: View {
             ZStack {
                 Circle().fill(Theme.primaryGradient)
                     .frame(width: Layout.markSize * mark, height: Layout.markSize * mark)
-                Image(systemName: ask == .firstSave ? "bookmark.fill" : "person.crop.circle.fill")
+                Image(systemName: ask == .progress ? "sparkles" : "person.crop.circle.fill")
                     .scaledFont(26, weight: .semibold)
                     .foregroundStyle(.white)
             }

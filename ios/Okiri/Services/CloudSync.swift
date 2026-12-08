@@ -87,6 +87,21 @@ nonisolated struct ProgressSnapshot: Codable, Sendable {
     /// The records of the learner's OTHER languages (`LanguageRecord`), keyed by code. Applied
     /// per language, newest wins as for the top-level record; absent → the device keeps its own.
     var languages: LanguageKeyed<LanguageRecord>? = nil
+
+    // Wave 5, first open (`GuestMigration.swift`): what a guest does reaches the account. All
+    // optional: rows from earlier builds carry none and the device keeps its own.
+    /// The active language's saved clips (parked languages' travel inside `languages`).
+    var savedFeedItems: [SavedFeedItem]? = nil
+    /// The active language's full-lesson passes (concept id → first passed).
+    var fullLessonPasses: [String: Date]? = nil
+    /// Every language's feed taste, merged into the device's own on apply.
+    var feedTastes: LanguageKeyed<FeedTaste>? = nil
+    /// Every language's micro-pack track (packs already shown), united on apply.
+    var corePackCursors: LanguageKeyed<CoreTrackCursor>? = nil
+    /// The id of the device record that wrote this row while it was a guest record.
+    var guestRecordId: String? = nil
+    /// The guest records already folded into this account (so a retried migration never counts twice).
+    var mergedGuestRecordIds: [String]? = nil
 }
 
 nonisolated extension ProgressSnapshot {
@@ -114,6 +129,7 @@ nonisolated extension ProgressSnapshot {
             && (personalBests ?? [:]).isEmpty
             && (checkInHistory ?? []).isEmpty
             && savedScenarios == nil
+            && (savedFeedItems ?? []).isEmpty   // wave 5: a clip saved before an account exists is activity
             && (vocabulary?.values.values.allSatisfy { $0.trackedCount == 0 } ?? true)
             && (languages?.values.values.allSatisfy { $0.holdsNoLearnerActivity } ?? true)   // task #36
     }
@@ -760,6 +776,8 @@ final class CloudSync {
             // The account is empty, so later uploads cannot clobber anything.
             deferredRestore.clear()
             markReconciled(userId: uid, pushSucceeded: ok)
+            store.syncFollowsAfterSignIn()   // wave 5: a guest's follows reach the account
+            if ok { store.settleGuestMerge() }   // wave 5: the guest record is the account's now
 
         case .snapshot(let remote, let serverUpdatedAt):
             let decision: SnapshotReconciler.Decision
@@ -770,12 +788,27 @@ final class CloudSync {
                 store.acknowledgeLoadError(discard: discard)
                 decision = .applyRemote
             case .compare:
-                let local = localState(store: store, userId: uid)
-                let remoteState = SnapshotReconciler.RemoteState(
-                    clientUpdatedAt: remote.clientUpdatedAt,
-                    serverUpdatedAt: serverUpdatedAt
-                )
-                decision = SnapshotReconciler.decide(local: local, remote: remoteState)
+                // Wave 5 (first open, `GuestMigration.swift`): a guest's record that signed in meets
+                // an account that already holds progress (made on another device, or before a
+                // sign-out): MERGE, never replace either side.
+                let deviceRecord = store.makeSnapshot()
+                if GuestRecordMerge.needsMerge(guestRecordSigningIn: store.owesGuestMerge(to: uid),
+                                               local: deviceRecord, account: remote) {
+                    store.apply(snapshot: GuestRecordMerge.merge(local: deviceRecord, account: remote, now: Date()))
+                    // The device now holds the row as read plus the guest's work: synced with that
+                    // row and dirty since, so a failed upload is retried by the ordinary rule and
+                    // never merged twice.
+                    saveMarkers(userId: uid, localUpdatedAt: remote.clientUpdatedAt, serverUpdatedAt: serverUpdatedAt)
+                    deferredRestore.clear()
+                    decision = .pushLocal
+                } else {
+                    let local = localState(store: store, userId: uid)
+                    let remoteState = SnapshotReconciler.RemoteState(
+                        clientUpdatedAt: remote.clientUpdatedAt,
+                        serverUpdatedAt: serverUpdatedAt
+                    )
+                    decision = SnapshotReconciler.decide(local: local, remote: remoteState)
+                }
             }
             switch decision {
             case .applyRemote:
@@ -799,6 +832,8 @@ final class CloudSync {
                 lastReconcileAt = Date()
                 markReconciled(userId: uid)
             }
+            store.syncFollowsAfterSignIn()   // wave 5: a guest's follows reach the account
+            if defaults.string(forKey: markerUserKey) == uid { store.settleGuestMerge() }   // wave 5: in step with the account
         }
     }
 

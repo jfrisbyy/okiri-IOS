@@ -65,7 +65,7 @@
  "chapters": [
   {
    "id": "c1",
-   "title": "The Pearl of the Antilles"
+   "title": "Saint-Domingue"
   },
   {
    "id": "c2",
@@ -105,13 +105,8 @@
      "v": [
       "h_forest_storm",
       "h_mountains"
-     ]
-    },
-    {
-     "text": "This is the Haitian Revolution. Part one. And you'll pick up some French on the way.",
-     "v": [
-      "c_map_stdomingue"
-     ]
+     ],
+     "point": true
     }
    ],
    "chapter": "c1"
@@ -133,13 +128,18 @@
       "c_cap_francais",
       "h_ship"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "t02b",
+   "speaker": "narrator",
+   "lines": [
     {
-     "text": "People call it the Pearl of the Antilles. In 1789, it's the richest colony in the Americas: sugar, coffee, indigo and cotton, shipped to France by the boatload.",
+     "text": "In 1789, it's the richest colony in the Americas.",
      "v": [
       "h_canefield",
-      "c_sugar_mill",
-      "h_canefield"
+      "c_sugar_mill"
      ]
     }
    ]
@@ -162,12 +162,6 @@
    "id": "t04",
    "speaker": "narrator",
    "lines": [
-    {
-     "text": "That sugar has a price.",
-     "v": [
-      "h_canefield"
-     ]
-    },
     {
      "text": "Hundreds of thousands of people are enslaved in Saint-Domingue, the vast majority of everyone living there.",
      "v": [
@@ -201,7 +195,15 @@
       "c_bastille",
       "h_ship"
      ]
-    },
+    }
+   ],
+   "chapter": "c2",
+   "tempo": 1.15
+  },
+  {
+   "id": "t05b",
+   "speaker": "narrator",
+   "lines": [
     {
      "text": "And in August, a famous declaration. Its very first article says this:",
      "v": [
@@ -209,8 +211,7 @@
       "h_quill"
      ]
     }
-   ],
-   "chapter": "c2"
+   ]
   },
   {
    "id": "t06",
@@ -236,13 +237,6 @@
       "h_ship",
       "c_cap_francais"
      ]
-    },
-    {
-     "text": "In Saint-Domingue, everyone hears them: the enslaved, the free people of colour, and the planters.",
-     "v": [
-      "c_cap_francais",
-      "h_canefield"
-     ]
     }
    ]
   },
@@ -255,26 +249,6 @@
      "en": "Free and equal? Not here. Not in the colonies.",
      "v": [
       "c_sugar_mill"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t09",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "In 1790, Vincent Ogé, a free man of colour, leads a revolt to demand equal rights for free people of colour.",
-     "v": [
-      "c_oge",
-      "c_map_stdomingue"
-     ]
-    },
-    {
-     "text": "It fails. In 1791 he is captured and executed. But the question doesn't go away. It gets louder.",
-     "v": [
-      "c_oge",
-      "h_mountains"
      ]
     }
    ]
@@ -296,21 +270,22 @@
       "h_forest_storm",
       "h_drums"
      ]
-    },
-    {
-     "text": "Nobody recorded what was said that night, so we won't put words in anyone's mouth.",
-     "v": [
-      "h_drums"
-     ]
-    },
+    }
+   ],
+   "chapter": "c3",
+   "tempo": 1.15
+  },
+  {
+   "id": "t10b",
+   "speaker": "narrator",
+   "lines": [
     {
      "text": "But Haitian Creole has a proverb that fits what comes next.",
      "v": [
       "h_mountains"
      ]
     }
-   ],
-   "chapter": "c3"
+   ]
   },
   {
    "id": "t11",
@@ -335,13 +310,6 @@
      "v": [
       "h_mountains",
       "h_forest_storm"
-     ]
-    },
-    {
-     "text": "That's Haitian Creole, the language that grew up in the colony. It took most of its words from French, but it has its own grammar. It's a language of its own.",
-     "v": [
-      "c_map_stdomingue",
-      "h_canefield"
      ]
     }
    ]
@@ -399,19 +367,27 @@
       "h_fires"
      ]
     }
+   ],
+   "tempo": 1.15
+  },
+  {
+   "id": "t16a",
+   "speaker": "narrator",
+   "chapter": "c5",
+   "lines": [
+    {
+     "text": "And on a plantation called Bréda, a man of about fifty is watching.",
+     "v": [
+      "h_canefield",
+      "c_toussaint"
+     ]
+    }
    ]
   },
   {
    "id": "t16",
    "speaker": "narrator",
    "lines": [
-    {
-     "text": "And on a plantation called Bréda, a man in his late forties is watching.",
-     "v": [
-      "h_canefield",
-      "c_toussaint"
-     ]
-    },
     {
      "text": "He was born enslaved, probably on that same plantation. By now he is free. For years, he drove the plantation's coach.",
      "v": [
@@ -431,8 +407,7 @@
       "h_quill"
      ]
     }
-   ],
-   "chapter": "c5"
+   ]
   },
   {
    "id": "t17",
@@ -462,7 +437,8 @@
      "text": "« Une colonie ». « La liberté ». « Libres et égaux ». « Ils se révoltent ». And « à suivre ».",
      "v": [
       "h_mountains"
-     ]
+     ],
+     "pace": "slow"
     },
     {
      "text": "Part two: how Toussaint became Louverture. Follow so you don't miss it.",
@@ -568,7 +544,7 @@
   },
   {
    "type": "number",
-   "take": "t02",
+   "take": "t02b",
    "word": "richest",
    "text": "1789",
    "sub": "the richest colony in the Americas",
@@ -618,11 +594,7 @@
  "parts": [
   {
    "end_after": "t08",
-   "cliff": "Part 2: someone answers"
-  },
-  {
-   "end_after": "t12",
-   "cliff": "Part 3: the night it starts"
+   "cliff": "Part 2: a night in Bois-Caïman"
   }
  ],
  "trial": [
@@ -635,7 +607,7 @@
    "t08"
   ],
   [
-   "t16",
+   "t16a",
    "t17"
   ]
  ],
@@ -735,16 +707,6 @@
    "license": "Public domain",
    "what": "The storming of the Bastille, 1789"
   },
-  "c_oge": {
-   "file": "${DOWNLOADS}/series/commons/Portrait_drawing_of_Vincent_Og_1790_.jpg",
-   "kind": "archival",
-   "via": "Wikimedia Commons",
-   "url": "https://commons.wikimedia.org/wiki/File:Portrait_drawing_of_Vincent_Ogé_(1790).jpg",
-   "author": "Fouquet",
-   "license": "Public domain",
-   "what": "Vincent Ogé, drawing, 1790",
-   "fit": "framed"
-  },
   "c_toussaint": {
    "file": "${DOWNLOADS}/series/commons/Toussaint_Louverture_-_Girardin.jpg",
    "kind": "archival",
@@ -781,13 +743,6 @@
    ]
   },
   {
-   "claim": "Saint-Domingue was nicknamed the Pearl of the Antilles",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Saint-Domingue",
-    "https://fr.wikipedia.org/wiki/Saint-Domingue_(colonie_fran%C3%A7aise)"
-   ]
-  },
-  {
    "claim": "In 1789 it was the richest colony in the Americas (sugar, coffee, indigo, cotton)",
    "sources": [
     "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution",
@@ -809,13 +764,6 @@
    ]
   },
   {
-   "claim": "Vincent Ogé led a revolt in 1790 for the rights of free people of colour and was executed in 1791",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Vincent_Og%C3%A9",
-    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/haitian-revolution"
-   ]
-  },
-  {
    "claim": "By tradition, a Vodou ceremony at Bois-Caïman in August 1791 led by Dutty Boukman; details debated",
    "sources": [
     "https://en.wikipedia.org/wiki/Bois_Ca%C3%AFman",
@@ -830,18 +778,67 @@
    ]
   },
   {
-   "claim": "Toussaint was born enslaved, probably on the Bréda plantation, was freed and had been a coachman",
+   "claim": "Toussaint was born enslaved, probably on the Bréda plantation (around 1740-1743, so about fifty in 1791), was freed before the revolution and had been a coachman",
    "sources": [
     "https://en.wikipedia.org/wiki/Toussaint_Louverture",
-    "https://fr.wikipedia.org/wiki/Toussaint_Louverture"
-   ]
-  },
-  {
-   "claim": "Haitian Creole took most of its vocabulary from French but has its own grammar",
-   "sources": [
-    "https://en.wikipedia.org/wiki/Haitian_Creole",
-    "https://fr.wikipedia.org/wiki/Cr%C3%A9ole_ha%C3%AFtien"
+    "https://heritage.bnf.fr/france-ameriques/en/toussaint-louverture-destiny-and-contradictions"
    ]
   }
- ]
+ ],
+ "voice_tempo": 1.08,
+ "pacing": {
+  "gap_s": 0.2,
+  "chapter_gap_s": 0.9,
+  "card_pause_s": 0.7,
+  "shot_max_s": 2.8
+ },
+ "editor_pass": {
+  "by": "independent cold read (fresh-context editor subagent: read the script before the author's REVIEW.md, then the social-engine editor checklist)",
+  "at": "2026-12-08",
+  "words_before": 540,
+  "words_after": 398,
+  "time_to_point_s": {
+   "before": 44.1,
+   "after": 6.2,
+   "how": "measured on the recorded takes (before: no point line, the first key t03 at 44.1 s; after: t01 line 2 marked point)"
+  },
+  "first_beat_s": {
+   "before": 44.1,
+   "after": 28.3
+  },
+  "duration_s": {
+   "before": 239.8,
+   "after": 170.7,
+   "how": "recorded takes cut word-exactly at 1.08x (reuse-takes, local ffmpeg) plus planning-rate estimates for the 2 new takes"
+  },
+  "flagged": [
+   "t01 'This is the Haitian Revolution. Part one. And you'll pick up some French on the way.' (signpost; the second sentence fits any video)",
+   "t02 'People call it the Pearl of the Antilles. … shipped to France by the boatload.' (11 s; the nickname had one independent source)",
+   "t04 'That sugar has a price.' (stock line)",
+   "t07 'In Saint-Domingue, everyone hears them: the enslaved, the free people of colour, and the planters.' (a list that only set up the Ogé digression)",
+   "t09 'But the question doesn't go away. It gets louder.' (stock line; the whole Ogé take is a side plot)",
+   "t10 'Nobody recorded what was said that night, so we won't put words in anyone's mouth.' (a production note read aloud; the rule still applies, unannounced)",
+   "t12 'That's Haitian Creole, the language that grew up in the colony. … It's a language of its own.' (9 s lecture in the middle of the climax; one independent source)",
+   "t16 'a man in his late forties' (BnF: born around 1740, so about fifty in 1791)",
+   "kept: t04 'And the word everyone in this story is waiting for is « la liberté ».' (writerly, but it teaches la liberté and sets up the Declaration; reword it if the take is ever regenerated)",
+   "kept: t16 'Soon, the whole world will know him by another name.' (a trailer line, but it is the cliffhanger the format asks for and Part 2 pays it off)"
+  ],
+  "rewritten": [
+   "t02b (new take): 'In 1789, it's the richest colony in the Americas.'",
+   "t16a (new take): 'And on a plantation called Bréda, a man of about fifty is watching.'"
+  ],
+  "cut": [
+   "t01 line 3",
+   "t02 line 3 (rewritten as t02b)",
+   "t04 line 1",
+   "t07 line 2",
+   "t09 (Vincent Ogé, 2 lines)",
+   "t10 line 3",
+   "t12 line 2",
+   "chapter title 'The Pearl of the Antilles' -> 'Saint-Domingue'",
+   "part 3 (now 2 TikTok parts)",
+   "t05 split into t05 + t05b (same audio, no new text)"
+  ],
+  "rate_fixes": "measured on the reused takes: voice_tempo 1.08 (recorded at ~157 wpm); t10 and t15 tempo 1.15; the recap list marked pace slow; t05 split at its line boundary (t05 'news arrives from Paris. A revolution.' tempo 1.15, a 9-word dramatic line where the gate counts « 1789 » as one word; t05b reused as is)"
+ }
 }

@@ -3968,3 +3968,42 @@ taste recall 6.0% session 1, 11.1% from session 3; news share 17.8%; 13.2 nodes 
 fast skips 13.8%. Gates: G1, G2, G3a, G4 (component), G6, G7, G9, G10, G11a, G12, G14, G15, G16,
 G17 pass; G11b passes in ProfilingGateTests (18/18); G13 is asserted in the release build only;
 G3, G4 (absolute), G5, G8 and G17b stay pending for the reasons in the FE-11 appendix.
+
+## Appendix (wave 5). The card overhaul, the headline sandwich and tappable sources, as landed (8 December 2026)
+
+Owner (8 December, "First open", "Native-language help", "Source pages"): every feed card visually striking; the
+headline sandwich on news and stories; the creator, channel or outlet name opens the source's page.
+
+**Engine (view-free, harness-tested in `FeedCardDesignTests`, French and "xx"; constants in Tuning, MARK "Feed card
+overhaul").**
+- `Models/SourceRef.swift`: `SourceRef {kind: video|news|story|official, id, platform, name}` and `SourceRef.of(item)`:
+  a video's channel (only a well-formed `UC…` id), a summary's outlet (its domain, never "Okiri"), Okiri's stories
+  (`stories.okiri.app`) and discover pieces (`okiri.app`), an official account (its follow ref); nil for practice cards.
+- `Services/HeadlineSandwich.swift`: `HeadlineStage.stage(level:)` (below `feedHeadlineTargetFirstLevel` A2: native
+  first; below `feedHeadlineTargetOnlyLevel` B1: target first, native on long-press; then target only) and
+  `HeadlineSandwich.make` (degrades without inventing text: no native headline → the target headline leads; no target
+  line → the target headline sits under the native one). "Read it in <language>" takes the config's name.
+- `Services/FeedCardDesign.swift`: `FeedCardFamily` (video, music, official, news, story, discover, mini lesson, pack,
+  review, quick check, Say it, speak, Talk, Text, progress) with kicker, symbol and palette (white text ≥ 4.5:1 on every
+  palette, tested); `FeedCardCover` (the photo when https, else a designed typographic cover whose variant is a stable
+  FNV hash of the id — never a blank box); `FeedCardHeadline` (size by length); `FeedCreatorLine` (a summary names the
+  outlet and reads "Okiri summary · <date>"; VoiceOver gets the whole credit line); `FeedCardChrome` (creator row on
+  videos, details pill on practice cards, none on articles; a Short's title line; badges: reverse "EN → FR", Music,
+  By Okiri, at most 2); `FeedItem.cardArticleKind` (article kind, else the summary bucket `story`/`discover`);
+  `FeedModel.cardContext` (stage and both languages' names and codes).
+
+**Contract (optional item fields, no version bump).** `nativeHeadline` (≤ 200 characters) and `targetLine` (≤ 160) on
+`FeedV2Item`, checked in `feedV2ItemProblems` (non-empty string, null or absent); the French fixture's news item
+carries placeholders; iOS decodes them (`PoolFeedDecoding`, dropped when too long, never cut) and the cache keeps them.
+The news pipeline fills them (`newsItemV2` does not yet). Backend test: `tests/feed_headline_fields_test.ts`.
+
+**Views.** `Views/FeedCardKit.swift` (ground, kicker chip, creator row, badge chip, article cover with typographic
+fallback on load failure, the sandwich with press-and-hold and a VoiceOver action); the news/story/discover card is
+image-led full-bleed with the sandwich and its creator row; video cards get the creator row (avatar monogram, name,
+platform; the name opens the source), the badges and a Short's title line; every practice, Talk and Text card is drawn
+on its family's ground with its kicker. Every feed page is dark in both appearances. `FeedCardActions.onOpenSource`
+(optional) is the single route for source taps; while nil the name opens the details sheet as before.
+
+**Open.** The source-pages package sets `onOpenSource` in `FeedView`. The news package fills `nativeHeadline` /
+`targetLine` and an item image; the cover reads `article.leadImage` (so an image mapped onto the article shows with no
+view change). There is no follow-suggestion card kind in the feed yet; when one lands it reuses `FeedCreatorRowView`.

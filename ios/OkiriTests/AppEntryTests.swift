@@ -131,8 +131,8 @@ struct AppEntryTests {
     // MARK: Copy
 
     @Test func theAccountAskExplainsWhyItIsUp() {
-        #expect(OnboardingCopy.accountTitle(.firstSave) != OnboardingCopy.accountTitle(.signIn))
-        #expect(OnboardingCopy.accountMessage(.firstSave).contains("save"))
+        #expect(OnboardingCopy.accountTitle(.progress) != OnboardingCopy.accountTitle(.signIn))
+        #expect(OnboardingCopy.accountTitle(.progress) == "Create an account to save your progress")
         #expect(!OnboardingCopy.accountNotNow.isEmpty)
     }
 }

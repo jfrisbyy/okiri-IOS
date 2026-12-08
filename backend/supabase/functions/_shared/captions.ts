@@ -32,6 +32,8 @@ import { resolveLanguage } from "./languages.ts";
 import { utcDay } from "./quota.ts";
 import type { TranscriptOutcome } from "./supadata.ts";
 import type { TranscriptSegment } from "./types.ts";
+import { reverseCaptions } from "./reverse_captions.ts";
+import type { ReverseCaptionsDeps } from "./reverse_captions.ts";
 
 /** One stored caption line (`video_captions.segments`), seconds. */
 export interface StoredSegment {
@@ -84,6 +86,8 @@ export interface CaptionsDeps {
   /** True for the owner's backfill (the scheduler's x-okiri-cron-secret): no per-IP limits, the global cap still applies. */
   trusted(req: Request): boolean;
   now(): Date;
+  /** Wave 5 (reverse videos): reads for `&variant=` requests (AI target subtitles); absent = such requests get 404. */
+  reverse?: ReverseCaptionsDeps;
 }
 
 /** Global daily counter of on-demand fetches. */
@@ -208,6 +212,16 @@ export async function handleCaptions(req: Request, deps: CaptionsDeps): Promise<
     }
   } catch (e) {
     console.error(`captions: request limiter failed: ${e instanceof Error ? e.message : String(e)}`);
+  }
+
+  // Wave 5 (reverse videos): `&variant=` asks for a reverse video's checked AI subtitles in `lang`
+  // (reverse_captions.ts). Stored rows only: nothing is fetched or generated on this path.
+  const variant = params.get("variant");
+  if (variant !== null) {
+    if (!deps.reverse) return reply({ status: "not_in_pool" }, 404);
+    const r = await reverseCaptions(deps.reverse, videoId, lang, variant.trim());
+    const cache = r.body.status === "ok" ? `public, max-age=${c.clientCacheSeconds}` : "no-store";
+    return reply(r.body, r.status, { "cache-control": cache });
   }
 
   // Pool only: never a proxy for arbitrary video ids.

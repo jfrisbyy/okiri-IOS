@@ -257,29 +257,32 @@ struct Pass2RulesTests {
 
     // MARK: Guest-first
 
-    @Test func aGuestsFirstSaveAsksForAnAccountOnceAndKeepsTheWord() {
+    // Wave 5 (first open): saving never asks for an account; the ask comes after about a minute
+    // of active scrolling (FirstOpenTests).
+    @Test func aGuestsSaveNeverAsksForAnAccountAndKeepsTheWord() {
         let s = EngineFixtures.store()
         #expect(s.isGuest && !s.needsAccount)
         let outcome = s.capture(draft("tok-one", "token one"), now: now)
         if case .saved = outcome {} else { Issue.record("the guest's word is saved") }
         #expect(s.gaps.contains { $0.frenchWord == "tok-one" }, "nothing is lost")
-        #expect(s.needsAccount)
-        s.acknowledgeAccountPrompt()
-        #expect(!s.needsAccount)
+        #expect(!s.needsAccount, "saving keeps working without an account")
         _ = s.capture(draft("tok-two", "token two"), now: now)
-        #expect(!s.needsAccount, "asked once")
+        #expect(!s.needsAccount)
         #expect(s.gaps.count == 2)
     }
 
-    @Test func aFeedClipSaveAsksTooButNeverForASignedInLearner() {
+    @Test func aFeedClipSaveNeverAsksAndASignedInLearnerIsNeverAsked() {
         let guest = EngineFixtures.store()
         guest.noteLearnerSave()
-        #expect(guest.needsAccount)
+        #expect(!guest.needsAccount)
+        guest.raiseAccountPrompt()
+        #expect(guest.needsAccount, "the scrolling ask is the guest's")
 
         let member = EngineFixtures.store()
         member.beginSession(userId: "user-1")
         #expect(!member.isGuest)
         member.noteLearnerSave()
+        member.raiseAccountPrompt()
         _ = member.capture(draft("tok-one", "token one"), now: now)
         #expect(!member.needsAccount)
     }
@@ -288,6 +291,7 @@ struct Pass2RulesTests {
         let s = EngineFixtures.store()
         _ = s.capture(draft("tok-one", "token one"), now: now)
         s.recordLearningActivity(now: now)
+        s.raiseAccountPrompt()
         #expect(s.needsAccount)
         let wiped = s.beginSession(userId: "user-1")
         #expect(!wiped && !s.needsAccount && !s.isGuest)

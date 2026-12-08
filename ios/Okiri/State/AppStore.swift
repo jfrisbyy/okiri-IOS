@@ -295,6 +295,16 @@ final class AppStore {
     /// use (nil = not read yet). Device-only, written through on each booking.
     @ObservationIgnored fileprivate var speakEvidenceLedgersStore: LanguageKeyed<SpeakEvidenceLedger>? = nil
 
+    // MARK: - First open stored state (wave 5; edit only inside this block)
+    /// The account ask's device state (`SignUpPrompt.swift`), made on first use (`signUpPrompt`).
+    @ObservationIgnored var signUpPromptHandle: SignUpPromptTracker? = nil
+    /// This record's guest id and the guest records folded into its account (`GuestMigration.swift`),
+    /// cached from the defaults domain (the only copy for an in-memory store).
+    @ObservationIgnored var guestRecordIdCache: String? = nil
+    @ObservationIgnored var mergedGuestRecordIdsCache: [String]? = nil
+    /// The account a guest record signed in to and still owes its merge (`GuestMigration.swift`).
+    @ObservationIgnored var guestMergeOwedCache: String? = nil
+
     // MARK: - Monetization stored state (MZ-7; edit only inside this block)
     /// The entitlement store (the server's last `entitlements` row, persisted), built on first use
     /// (`entitlements`, Services/EntitlementClient.swift). The store itself is observable; this handle is not.
@@ -2246,7 +2256,7 @@ final class AppStore {
 
     /// Build a full snapshot of the persisted learner state for cloud backup.
     func makeSnapshot() -> ProgressSnapshot {
-        ProgressSnapshot(
+        withFirstOpenFields(ProgressSnapshot(   // wave 5: saved clips, passes, taste, packs, the guest record (GuestMigration.swift)
             clientUpdatedAt: localUpdatedAt ?? Date(),
             gaps: gaps,
             concepts: concepts,
@@ -2276,7 +2286,7 @@ final class AppStore {
             activeLanguage: learnerLanguages.active,            // task #36
             learnerLanguages: learnerLanguages.codes,
             languages: languagesForAccount
-        )
+        ))
     }
 
     /// `items` with the engine-10-6 content refresh applied: corrections by
@@ -2365,6 +2375,7 @@ final class AppStore {
         if let vocabulary = snapshot.vocabulary { mergeAccountVocabulary(vocabulary) }
         if let book = snapshot.learnerProfile { learnerProfiles.mergeAccount(book) }   // FE-17
         finishAccountLanguages(from: snapshot)   // task #36: the other languages' records and the list
+        applyFirstOpenFields(snapshot)   // wave 5: saved clips, passes, taste, packs (GuestMigration.swift)
         // A row written before a taxonomy change carries the old levels: the
         // taxonomy wins for every id it defines, the learner's evidence is the row's.
         syncConceptsWithTaxonomy()
@@ -2431,6 +2442,7 @@ final class AppStore {
         resetNewsPreferences()   // FE-14: the news mix and what it learned go with the record
         resetLearnerProfiles()   // FE-17: the profile and Kiri's memory go with the record (the account keeps its copy)
         resetLearnerLanguages()   // task #36: the other languages' records go with the record
+        resetFirstOpenRecord()   // wave 5: a new guest record (its id, the account ask)
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]
@@ -2478,6 +2490,7 @@ final class AppStore {
     /// Returns true when another learner's record was cleared.
     @discardableResult
     func beginSession(userId: String) -> Bool {
+        noteGuestRecordSigningIn(userId: userId)   // wave 5: a guest's record owes the account a merge
         defer {
             lastSignedInUserId = userId
             persistence?.set(userId, forKey: lastSignedInUserKey)
@@ -4115,16 +4128,18 @@ extension AppStore {
     /// that learner is never treated as a guest.
     var isGuest: Bool { lastSignedInUserId == nil }
 
-    /// A deliberate save (a word, a clip, a phrase) happened. The first one a guest
-    /// makes raises `needsAccount` so the UI can ask them to create an account; the
-    /// save itself is already on the device, and first sign-in migrates it. Raised
-    /// once per guest record. The store's own capture entry points call this; the
-    /// feed calls it when a clip is saved.
-    func noteLearnerSave() {
-        guard isGuest, !hasAskedForAccount else { return }
-        hasAskedForAccount = true
+    /// A deliberate save (a word, a clip, a phrase) happened. Wave 5 (first open): saving never
+    /// asks for an account any more; it keeps working signed out, and the save is already on the
+    /// device (first sign-in migrates it, `GuestMigration.swift`). The ask comes after about a
+    /// minute of active scrolling instead (`SignUpPrompt.swift`, `raiseAccountPrompt`). Kept as the
+    /// one place a deliberate save is noted.
+    func noteLearnerSave() {}
+
+    /// Wave 5: put "Create an account to save your progress" on screen for a guest (the feed calls
+    /// this when `SignUpPromptPolicy` says the ask is due). The UI calls `acknowledgeAccountPrompt()`.
+    func raiseAccountPrompt() {
+        guard isGuest else { return }
         needsAccount = true
-        save(pushToCloud: false)
     }
 
     /// The UI showed (or dismissed) the account ask.
@@ -4978,4 +4993,17 @@ extension AppStore {
         learnerLanguages = LearnerLanguages(active: learnerLanguages.active)
         learnerLanguagesDirty = true
     }
+}
+
+// MARK: - First open (wave 5; edit only inside this block). The rest is GuestMigration.swift and SignUpPrompt.swift.
+
+extension AppStore {
+    /// Every language's taste replaced by `keyed` (the current language's becomes `feedTaste`).
+    /// For the account apply's taste merge (`applyFirstOpenFields`), which needs the parked tastes.
+    func replaceAllFeedTastes(_ keyed: LanguageKeyed<FeedTaste>) {
+        installFeedTastes(keyed)
+    }
+
+    /// The store's defaults domain (nil for an in-memory store), for the first-open state.
+    var firstOpenDefaults: UserDefaults? { persistence }
 }

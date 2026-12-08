@@ -1210,7 +1210,11 @@
         "made_for_kids": false,
         "title_max": 100,
         "caption_max": 5000,
-        "max_duration_s": 60
+        "max_duration_s": 60,
+        "max_duration_s_by_type": {
+          "_doc": "Per content type Short caps that override max_duration_s (YouTube accepts Shorts up to 3 minutes). Rhymes run 45-90 s and their Short is also the in-app item source (publish.official).",
+          "rhyme": 90
+        }
       },
       "pinterest": {
         "api_platform": "pinterest",

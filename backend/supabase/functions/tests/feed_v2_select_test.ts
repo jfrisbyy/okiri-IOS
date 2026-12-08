@@ -113,11 +113,13 @@ Deno.test("quotas sum to the limit, follows hold their share, news its cap", () 
   assertEquals(sum(noFollows), 100);
 });
 
-Deno.test("search is 0 without searchTopics, vocab 0 without learning lemmas; starter takes everything; news alone", () => {
+Deno.test("search is 0 without searchTopics, vocab 0 without learning lemmas; the starter mix; news alone", () => {
   const q = allocateQuotas(request("fr", { searchTopics: [], learningLemmaIds: [] }));
   assertEquals(q.search, undefined);
   assertEquals(q.vocab, undefined);
-  assertEquals(allocateQuotas(request("fr", { starter: true, limit: 40 })), { starter: 40 });
+  const starter = allocateQuotas(request("fr", { starter: true, limit: 40 }));
+  assertEquals(sum(starter), 40, "the first-open mix (wave 5) fills the page");
+  assert((starter.starter ?? 0) >= 16, "the curated starter set leads the first page");
   assertEquals(allocateQuotas(request("fr", { kinds: ["news"], limit: 12 })), { news: 12 });
   assertEquals(allocateQuotas(request("fr", { kinds: ["short"], limit: 50 })).news, undefined);
 });
@@ -286,10 +288,13 @@ Deno.test("wave 2: a news item carries the story's own publication date into the
 Deno.test("newsItemV2 matches the FE-0 news fixture, with its image; Okiri is the creator, never the outlet", () => {
   const fixture = fixtureJson("feed_v2_response.json").items.find((i: { kind: string }) => i.kind === "news");
   const item = newsItemV2(TOPIC_TREE, newsRow(), 0.1, "fr", "A2")!;
-  const { priors, ...rest } = item;
-  const { priors: _p, ...want } = fixture;
+  const { priors, nativeHeadline, targetLine, ...rest } = item;
+  // Wave 5: the headline sandwich's optional fields come from the news pipeline once it writes them.
+  const { priors: _p, nativeHeadline: _n, targetLine: _t, ...want } = fixture;
   assertEquals(rest, want);
   assert(priors !== null);
+  assert(nativeHeadline === undefined || typeof nativeHeadline === "string" || nativeHeadline === null);
+  assert(targetLine === undefined || typeof targetLine === "string" || targetLine === null);
   assertEquals(item.source.creator, "Okiri");
   assertEquals(item.news!.image!.credit, "Image: Fixture Outlet One");
   assertEquals(feedV2ItemProblems(item), []);

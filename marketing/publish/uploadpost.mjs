@@ -39,6 +39,12 @@ export function captionText(caption = {}, credits = []) {
   return parts.join("\n\n");
 }
 
+/** The longest YouTube Short allowed for a content type: max_duration_s_by_type[type], else max_duration_s. */
+export function shortMaxS(p, type) {
+  const byType = p.max_duration_s_by_type?.[type];
+  return typeof byType === "number" ? byType : p.max_duration_s;
+}
+
 /** Problems with a post for its platform (lengths, counts, required fields). Empty when fine. */
 export function validatePost(post, pcfg) {
   const p = pcfg.platforms[post.platform];
@@ -62,7 +68,8 @@ export function validatePost(post, pcfg) {
   if (p.hashtags_max && (post.caption?.hashtags?.length ?? 0) > p.hashtags_max) errs.push(`more than ${p.hashtags_max} hashtags`);
   if (post.platform === "youtube_shorts") {
     if (!title) errs.push("YouTube needs a title");
-    if (post.duration_s != null && post.duration_s > p.max_duration_s) errs.push(`Short ${post.duration_s}s > ${p.max_duration_s}s`);
+    const maxS = shortMaxS(p, post.type);
+    if (post.duration_s != null && post.duration_s > maxS) errs.push(`Short ${post.duration_s}s > ${maxS}s`);
   }
   if (post.platform === "pinterest") {
     if (!post.pinterest_board_id) errs.push("no Pinterest board (languages/<code>.json publish.pinterest_board_id)");

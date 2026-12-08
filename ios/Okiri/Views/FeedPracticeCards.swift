@@ -73,8 +73,8 @@ struct FeedMicroLessonCard: View {
     }
 
     private var backdrop: some View {
-        LinearGradient(colors: [Theme.primary.opacity(0.5), Theme.indigo.opacity(0.25), Theme.background],
-                       startPoint: .topLeading, endPoint: .bottom)
+        // Wave 5: the family's ground (mini lesson, word pack or review each have their own).
+        FeedCardGround(family: FeedCardFamily.of(item), variant: FeedCardCover.variant(for: item.id))
             .contentShape(Rectangle())
             .onTapGesture(count: 2, perform: onDoubleTap)
             .accessibilityHidden(true)
@@ -104,11 +104,7 @@ struct FeedMicroLessonCard: View {
 
     private func header(_ lesson: FeedMicroLesson) -> some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            GlassPill(tint: Theme.primary) {
-                Image(systemName: "graduationcap.fill")
-                Text("Mini lesson")
-            }
-            .accessibilityElement(children: .combine)
+            FeedKickerChip(item: item, trailing: item.level?.rawValue)
             Text(lesson.conceptName)
                 .scaledFont(Layout.titleSize, weight: .heavy)
                 .tracking(Layout.titleTracking)
@@ -425,17 +421,12 @@ struct FeedRecallCheckCard: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            LinearGradient(colors: [Theme.secondary.opacity(0.55), Theme.background],
-                           startPoint: .topLeading, endPoint: .bottom)
+            FeedCardGround(family: .check, variant: FeedCardCover.variant(for: item.id))
                 .contentShape(Rectangle())
                 .onTapGesture(count: 2, perform: onDoubleTap)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Space.lg) {
-                GlassPill(tint: Theme.secondary) {
-                    Image(systemName: "keyboard")
-                    Text("Quick check")
-                }
-                .accessibilityElement(children: .combine)
+                FeedKickerChip(family: .check)
                 Text(item.title)
                     .scaledFont(Layout.titleSize, weight: .heavy)
                     .tracking(Layout.titleTracking)
@@ -476,17 +467,12 @@ struct FeedSayItCard: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            LinearGradient(colors: [Theme.purple.opacity(0.6), Theme.indigo.opacity(0.35), Theme.background],
-                           startPoint: .topTrailing, endPoint: .bottom)
+            FeedCardGround(family: .sayIt, variant: FeedCardCover.variant(for: item.id))
                 .contentShape(Rectangle())
                 .onTapGesture(count: 2, perform: onDoubleTap)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Space.lg) {
-                GlassPill(tint: Theme.purple) {
-                    Image(systemName: "mic.fill")
-                    Text(FeedSayItFlow.instruction)
-                }
-                .accessibilityElement(children: .combine)
+                FeedKickerChip(family: .sayIt)
                 Text(sayIt.conceptName)
                     .scaledFont(17, weight: .semibold)
                     .foregroundStyle(.white.opacity(0.75))
@@ -601,7 +587,7 @@ struct FeedProgressCard: View {
 
     private var backdrop: some View {
         ZStack {
-            Theme.background
+            FeedCardGround(family: .progress, variant: FeedCardCover.variant(for: item.id), showsSymbol: false)
             RadialGradient(colors: [tint.opacity(0.55), .clear], center: .center, startRadius: 0, endRadius: 420)
         }
         .contentShape(Rectangle())

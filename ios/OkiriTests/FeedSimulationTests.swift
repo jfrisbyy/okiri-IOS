@@ -481,7 +481,7 @@ struct FeedSimulationTests {
                              passed: !placedSuccess.isEmpty && placedSuccess.allSatisfy(inBand),
                              detail: "mean \(pct(successMean)), placed learners \(pct(placedSuccess.min()))–\(pct(placedSuccess.max())) (\(french.filter { $0.archetype.spec.level != nil }.map { "\($0.archetype.spec.number):\(pct($0.flowSuccessMean))" }.joined(separator: " ")))"))
         gates.append(SimGate(id: "G17b", text: "session success within \(FeedSimGates.flowSuccessTarget) ± \(FeedSimGates.flowSuccessBand) for the true beginner",
-                             expectedToFailUntil: "FE-15 starter curation",
+                             expectedToFailUntil: "beginner content beyond the starter set (wave 5 first open moved it 62.6% → ~69%)",
                              passed: !beginnerSuccess.isEmpty && beginnerSuccess.allSatisfy(inBand),
                              detail: "true beginner \(pct(beginnerSuccess.min())); the band window holds nothing a 60-word learner follows comfortably"))
 

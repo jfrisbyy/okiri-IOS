@@ -36,6 +36,10 @@ nonisolated enum FeedContract {
     static let maxLearningLemmas = 20
     /// Frequency bands of a lexical profile: 1 = ranks 1–500 … 8 = 12k+ (§2.3).
     static let lexBands = 1...8
+    /// Wave 5 (the headline sandwich): longest `nativeHeadline` and `targetLine` (contract
+    /// `MAX_NATIVE_HEADLINE_CHARS`, `MAX_TARGET_LINE_CHARS`); a longer one is dropped, not cut.
+    static let maxNativeHeadlineChars = 200
+    static let maxTargetLineChars = 160
 }
 
 /// The server source that nominated a candidate (§2.2), carried in `origin.source`.
@@ -43,6 +47,8 @@ nonisolated enum FeedCandidateSource: String, Codable, CaseIterable, Hashable, S
     case follows, interest, adjacent, trending, fresh, explore, search, vocab, starter, news, packs
     /// Task #35: an official Okiri account's item, merged after assembly on its own cap.
     case official
+    /// Wave 5 (first open): an Okiri discover piece or story served as a summary card.
+    case discover
 }
 
 // MARK: - Shared value types (wire and FeedItem v2)
@@ -219,6 +225,9 @@ nonisolated struct FeedV2Request: Codable, Hashable, Sendable {
     /// Optional (FE-7): "guest", "free" or "paid" as the app knows it; absent means guest.
     /// The server verifies it: guests and free learners get shared level versions only.
     var entitlement: String? = nil
+    /// Optional (wave 5, first open): which first session a `starter` request is (0 = the very first).
+    /// Sent only above 0, so the first session's request reads the same to a server without it.
+    var starterStage: Int? = nil
 }
 
 // MARK: - Response
@@ -319,6 +328,10 @@ nonisolated struct FeedV2Item: Codable, Hashable, Sendable {
     let learnerFriendly: Bool
     /// Task #35: set on an official Okiri account's item; nil otherwise (absent on the wire).
     var official: FeedV2Official? = nil
+    /// Wave 5 (the headline sandwich, optional): the headline in the learner's native language.
+    var nativeHeadline: String? = nil
+    /// Wave 5 (optional): one short A1 target-language line under the native headline.
+    var targetLine: String? = nil
 
     /// The content kind, nil for a kind this build does not know (skip the item).
     var contentKind: FeedKind? {

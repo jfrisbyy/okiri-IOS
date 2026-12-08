@@ -114,20 +114,6 @@
    ]
   },
   {
-   "id": "t03",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "Up to sixty, French is perfectly normal.",
-     "v": [
-      "g_market"
-     ]
-    }
-   ],
-   "chapter": "c2",
-   "reuse_of_r1": "t05"
-  },
-  {
    "id": "t04",
    "speaker": "france",
    "lines": [
@@ -140,7 +126,8 @@
      ]
     }
    ],
-   "reuse_of_r1": "t06"
+   "reuse_of_r1": "t06",
+   "chapter": "c2"
   },
   {
    "id": "t05",
@@ -163,19 +150,6 @@
     }
    ],
    "reuse_of_r1": "t07"
-  },
-  {
-   "id": "t06",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "And then… eighty.",
-     "v": [
-      "g_market"
-     ]
-    }
-   ],
-   "reuse_of_r1": "t09"
   },
   {
    "id": "t07",
@@ -208,21 +182,6 @@
    "tempo": 1.15
   },
   {
-   "id": "t09",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "Now cross the border into Belgium.",
-     "v": [
-      "c_map_be",
-      "g_brussels"
-     ]
-    }
-   ],
-   "chapter": "c3",
-   "reuse_of_r1": "t12"
-  },
-  {
    "id": "t10",
    "speaker": "belgium",
    "lines": [
@@ -231,24 +190,13 @@
      "en": "Seventy, ninety. Simple, right?",
      "key": "Septante, nonante.",
      "v": [
+      "c_map_be",
       "g_brussels"
      ]
     }
    ],
-   "reuse_of_r1": "t13"
-  },
-  {
-   "id": "t11",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "One word each, like « trente » or « quarante ».",
-     "v": [
-      "g_brussels",
-      "c_map_ch"
-     ]
-    }
-   ]
+   "reuse_of_r1": "t13",
+   "chapter": "c3"
   },
   {
    "id": "t12",
@@ -338,29 +286,23 @@
    "reuse_of_r1": "t21"
   },
   {
-   "id": "t18",
+   "id": "t19",
    "speaker": "narrator",
    "lines": [
     {
-     "text": "Where the twenties came from is less clear.",
+     "text": "One popular theory points to the Gauls: Celtic languages count in twenties. Nobody has proved it.",
      "v": [
+      "c_gaul_coin",
+      "g_market",
       "g_scribe"
      ]
     }
    ]
   },
   {
-   "id": "t19",
+   "id": "t19b",
    "speaker": "narrator",
    "lines": [
-    {
-     "text": "One popular theory points to the Gauls, the Celtic people who lived here before the Romans: Celtic languages count in twenties. But nobody can prove it, and linguists still argue about it.",
-     "v": [
-      "c_gaul_coin",
-      "g_market",
-      "g_scribe"
-     ]
-    },
     {
      "text": "And English did it too: “four score and seven years ago”. A score is twenty. That's eighty-seven.",
      "v": [
@@ -440,19 +382,6 @@
    ],
    "chapter": "c6",
    "reuse_of_r1": "t28"
-  },
-  {
-   "id": "t24",
-   "speaker": "narrator",
-   "lines": [
-    {
-     "text": "[warmly] Follow for more episodes of Why French Is Like That.",
-     "v": [
-      "c_map_ch"
-     ]
-    }
-   ],
-   "reuse_of_r1": "t31"
   }
  ],
  "cards": [
@@ -580,7 +509,7 @@
   },
   {
    "type": "scribble",
-   "take": "t19",
+   "take": "t19b",
    "word": "score",
    "n": 2,
    "text": "score = 20",
@@ -589,7 +518,7 @@
   },
   {
    "type": "scribble",
-   "take": "t19",
+   "take": "t19b",
    "word": "eighty-seven.",
    "text": "4 × 20 + 7 = 87",
    "dur": 2.4,
@@ -649,7 +578,7 @@
    "t08"
   ],
   [
-   "t09",
+   "t10",
    "t13"
   ],
   [
@@ -826,35 +755,73 @@
   "cue_gap_s": 8
  },
  "editor_pass": {
-  "by": "second pass by the authoring session with the social-engine editor checklist (no fresh subagent was available here); a fresh-context cold read is still recommended before the 282 credits are spent",
+  "by": "independent cold read (fresh-context editor subagent: read the script before the author's REVIEW.md, then the social-engine editor checklist)",
   "at": "2026-12-08",
-  "words_before": 516,
-  "words_after": 307,
+  "words_before": 307,
+  "words_after": 250,
   "time_to_point_s": {
-   "before": 48.9,
+   "before": 8.2,
    "after": 8.2
   },
+  "duration_s": {
+   "before": 130.8,
+   "after": 113.0,
+   "how": "after: revision-1 takes cut word-exactly at 1.1x (reuse-takes, local ffmpeg) plus planning-rate estimates for the 3 new takes"
+  },
   "flagged": [
-   "t04 'In French, ninety-seven isn't one word. It's a little maths problem' (the 'not X, it's Y' template)",
-   "t04 'Welcome to French numbers.' / 'Let's find out.' (signposts)",
-   "t01-t03 learner/France/learner back-and-forth (10.6 s before any teaching)",
-   "t08 'Okay. Weird, but I can live with that.' (a character agreeing, no information)",
-   "t11 'Which is how a phone number turns into a maths test.' (a quip restating the hook)",
-   "t16 'Huitante ? Jamais de la vie.' and t17 'Pas besoin de calculatrice.' (everyone sassy, 10 s of dialogue)",
-   "t19 'Here's the twist:' (signpost)",
-   "t22-t24 'On garde quatre-vingts. C'est plus élégant.' / 'It is not more elegant.' (stock comeback)",
-   "t29-t30 the phone-number callback ending on 'Got it!' (over-neat callback)"
+   "t19 (rev 2) 'But nobody can prove it, and linguists still argue about it.' (two hedges saying the same thing: committee voice; the line ran 11 s)",
+   "t18 'Where the twenties came from is less clear.' (announces what the next line says)",
+   "t03 'Up to sixty, French is perfectly normal.' (throwaway set-up, slightly glib)",
+   "t06 'And then… eighty.' (drumroll pause; France's line and its subtitle already land it)",
+   "t09 'Now cross the border into Belgium.' (signpost: the chapter card and the map do it)",
+   "t11 'One word each, like « trente » or « quarante ».' (explains Belgium's « C'est simple, non ? » right after she says it)",
+   "t24 '[warmly] Follow for more episodes of Why French Is Like That.' (generic CTA; the end card carries the brand)",
+   "kept: t08 'And ninety?' (a self-answered question, but short, reused audio and it is the only spoken 90)"
   ],
   "rewritten": [
-   "t02 (new): the number explained in one line, then the episode's question as the point",
-   "t11 (new): 'One word each, like « trente » or « quarante ».' replaces 20 s of narration on septante/nonante",
-   "t14 + t18 (new): two short bridges replacing 'Here's the twist' and 'Honestly… nobody knows for sure'"
+   "t19 (new take): 'One popular theory points to the Gauls: Celtic languages count in twenties. Nobody has proved it.' (32 -> 16 words, same hedge: a theory, unproven)"
   ],
   "cut": [
-   "the learner character",
-   "chapter 'Why France kept it' (no second source for a reason, so it only repeated the map)",
-   "the decades list (vingt … soixante)",
-   "the callback ending"
-  ]
+   "t03",
+   "t06",
+   "t09",
+   "t11",
+   "t18",
+   "t24",
+   "the Gauls gloss 'the Celtic people who lived here before the Romans'"
+  ],
+  "cut_waived": "second cold pass on revision 2, which had already cut 40 % (516 -> 307 words); 18.6 % more here, and every remaining line carries a number, a fact or the 81 trap (t14 'Counting in twenties is old.' stays because t15's 'it' needs it)",
+  "previous": {
+   "by": "second pass by the authoring session with the social-engine editor checklist (no fresh subagent was available here); a fresh-context cold read is still recommended before the 282 credits are spent",
+   "at": "2026-12-08",
+   "words_before": 516,
+   "words_after": 307,
+   "time_to_point_s": {
+    "before": 48.9,
+    "after": 8.2
+   },
+   "flagged": [
+    "t04 'In French, ninety-seven isn't one word. It's a little maths problem' (the 'not X, it's Y' template)",
+    "t04 'Welcome to French numbers.' / 'Let's find out.' (signposts)",
+    "t01-t03 learner/France/learner back-and-forth (10.6 s before any teaching)",
+    "t08 'Okay. Weird, but I can live with that.' (a character agreeing, no information)",
+    "t11 'Which is how a phone number turns into a maths test.' (a quip restating the hook)",
+    "t16 'Huitante ? Jamais de la vie.' and t17 'Pas besoin de calculatrice.' (everyone sassy, 10 s of dialogue)",
+    "t19 'Here's the twist:' (signpost)",
+    "t22-t24 'On garde quatre-vingts. C'est plus élégant.' / 'It is not more elegant.' (stock comeback)",
+    "t29-t30 the phone-number callback ending on 'Got it!' (over-neat callback)"
+   ],
+   "rewritten": [
+    "t02 (new): the number explained in one line, then the episode's question as the point",
+    "t11 (new): 'One word each, like « trente » or « quarante ».' replaces 20 s of narration on septante/nonante",
+    "t14 + t18 (new): two short bridges replacing 'Here's the twist' and 'Honestly… nobody knows for sure'"
+   ],
+   "cut": [
+    "the learner character",
+    "chapter 'Why France kept it' (no second source for a reason, so it only repeated the map)",
+    "the decades list (vingt … soixante)",
+    "the callback ending"
+   ]
+  }
  }
 }

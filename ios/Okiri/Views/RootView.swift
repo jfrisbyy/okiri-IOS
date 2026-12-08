@@ -9,8 +9,8 @@
 //  What comes BEFORE it (the languages, the account session, the placement
 //  choice) is decided by `AppEntry` and rendered by `ContentView`; RootView is
 //  the same for a guest and a signed-in learner. On top of it:
-//  - the account ask, the first time a guest saves something
-//    (`AppStore.needsAccount`). It is drawn over the app rather than presented
+//  - the account ask, after about a minute of a guest's active scrolling (wave 5,
+//    `SignUpPrompt`; `AppStore.needsAccount`). It is drawn over the app rather than presented
 //    as a sheet, because the save that raises it usually happens inside a sheet
 //    or a lesson cover of its own: it waits underneath that presentation and is
 //    there when the learner comes back, instead of colliding with it;
@@ -58,7 +58,7 @@ struct RootView: View {
     }
 }
 
-/// The first-save account ask, drawn over the app: a dimmed ground and the
+/// The account ask ("Create an account to save your progress"), drawn over the app: a dimmed ground and the
 /// account card at the bottom. Tapping the ground is "Not now". Signing in
 /// replaces the whole app with the account session (`ContentView`), and
 /// `AppStore.beginSession` clears the ask.
@@ -78,7 +78,7 @@ private struct AccountAskOverlay: View {
                 .contentShape(Rectangle())
                 .onTapGesture { onClose() }
                 .accessibilityHidden(true)
-            AccountPromptSheet(ask: .firstSave, onClose: onClose)
+            AccountPromptSheet(ask: .progress, onClose: onClose)
                 .frame(maxWidth: Layout.maxWidth)
                 .background(
                     RoundedRectangle(cornerRadius: Layout.panelRadius, style: .continuous)

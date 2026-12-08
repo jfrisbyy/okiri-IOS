@@ -50,9 +50,8 @@ struct FeedTalkSceneCard: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            // Talk scenes stay dark in both appearances (pass 3, light mode).
-            LinearGradient(colors: [Theme.secondary.opacity(0.55), Theme.indigo.opacity(0.35), Theme.background],
-                           startPoint: .topLeading, endPoint: .bottom)
+            // Talk scenes stay dark in both appearances (pass 3, light mode); wave 5: the Talk ground.
+            FeedCardGround(family: .talk, variant: FeedCardCover.variant(for: item.id))
                 .contentShape(Rectangle())
                 .onTapGesture(count: 2, perform: onDoubleTap)
                 .accessibilityHidden(true)
@@ -170,8 +169,7 @@ struct FeedTextSceneCard: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            LinearGradient(colors: [Theme.primary.opacity(0.35), Theme.secondary.opacity(0.25), Theme.background],
-                           startPoint: .topTrailing, endPoint: .bottom)
+            FeedCardGround(family: .text, variant: FeedCardCover.variant(for: item.id))   // wave 5: the Text ground
                 .contentShape(Rectangle())
                 .onTapGesture(count: 2, perform: onDoubleTap)
                 .accessibilityHidden(true)
@@ -255,11 +253,7 @@ private struct FeedSceneHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            GlassPill(tint: Theme.secondary) {
-                Image(systemName: systemImage)
-                Text(FeedSceneFlow.modeLabel(scene.mode))
-            }
-            .accessibilityElement(children: .combine)
+            FeedKickerChip(family: scene.mode == .talk ? .talk : .text, label: FeedSceneFlow.modeLabel(scene.mode))
             HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
                 Text(scene.emoji)
                     .font(.system(size: Layout.emojiSize))

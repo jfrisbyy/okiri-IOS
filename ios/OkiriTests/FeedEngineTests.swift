@@ -741,7 +741,9 @@ struct FeedEngineTests {
         #expect(relaunched.feedTaste.stretch && relaunched.feedTaste.isHidden(.speakPrompt))
         #expect(relaunched.feedTaste.hasSeen(clip.id) && relaunched.feedTaste.isLiked(clip.id))
         #expect(relaunched.savedFeedItems.map { $0.id } == [clip.id])
-        #expect(store.localUpdatedAt == nil, "feed state is local only: no cloud sync clock bump")
+        // Wave 5 (first open): a saved clip is account state (it reaches the account, a guest's on
+        // sign-up), so the save moves the sync clock; taste and settings travel inside that record.
+        #expect(store.localUpdatedAt != nil, "a saved clip is account state")
 
         model.toggleSave(clip, now: now)
         #expect(!model.isSaved(clip))

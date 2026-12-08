@@ -128,13 +128,16 @@ nonisolated struct CachedFeedV2: Codable, Hashable, Sendable {
     var groupKey: String? = nil
     /// Task #35: the official Okiri account's credit (the "By Okiri" badge survives a relaunch).
     var official: FeedOfficialCredit? = nil
+    /// Wave 5: the headline sandwich's fields (the first card after a relaunch keeps them).
+    var nativeHeadline: String? = nil
+    var targetLine: String? = nil
 
     /// The card's v2 fields; nil for a card that has none (direct path, curated).
     init?(item: FeedItem) {
         let empty = item.topics.isEmpty && item.lex == nil && item.priors == nil && item.origin == nil
             && !item.levelIsEstimate && item.starterBand == nil && !item.sensitive && item.channelId == nil
             && !item.learnerFriendly && item.newsCredit == nil && !item.isMusicTagged && item.source.groupKey == nil
-            && item.official == nil
+            && item.official == nil && item.nativeHeadline == nil && item.targetLine == nil
         guard !empty else { return nil }
         topics = item.topics
         lex = item.lex
@@ -149,6 +152,8 @@ nonisolated struct CachedFeedV2: Codable, Hashable, Sendable {
         isMusicTagged = item.isMusicTagged
         groupKey = item.source.groupKey
         official = item.official
+        nativeHeadline = item.nativeHeadline
+        targetLine = item.targetLine
     }
 
     /// Writes the fields onto a restored card (a summary's article gets its credits back;
@@ -166,6 +171,8 @@ nonisolated struct CachedFeedV2: Codable, Hashable, Sendable {
         item.newsCredit = newsCredit
         item.isMusicTagged = isMusicTagged
         item.official = official
+        item.nativeHeadline = nativeHeadline
+        item.targetLine = targetLine
         if let credit = newsCredit, var article = item.article {
             article.okiriSummaryOutlet = credit.outletName
             article.imageCredit = credit.imageCreditLine
@@ -176,6 +183,7 @@ nonisolated struct CachedFeedV2: Codable, Hashable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case topics, lex, priors, origin, levelIsEstimate, starterBand, sensitive, channelId, learnerFriendly
         case newsCredit, isMusicTagged, groupKey, official
+        case nativeHeadline, targetLine
     }
 
     init(from decoder: Decoder) throws {
@@ -193,6 +201,8 @@ nonisolated struct CachedFeedV2: Codable, Hashable, Sendable {
         isMusicTagged = ((try? c.decodeIfPresent(Bool.self, forKey: .isMusicTagged)) ?? nil) ?? false
         groupKey = (try? c.decodeIfPresent(String.self, forKey: .groupKey)) ?? nil
         official = (try? c.decodeIfPresent(FeedOfficialCredit.self, forKey: .official)) ?? nil
+        nativeHeadline = (try? c.decodeIfPresent(String.self, forKey: .nativeHeadline)) ?? nil
+        targetLine = (try? c.decodeIfPresent(String.self, forKey: .targetLine)) ?? nil
     }
 }
 

@@ -576,6 +576,10 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     var isMusicTagged: Bool = false
     /// Task #35: the official Okiri account a card comes from (shown "By Okiri"); nil for everything else.
     var official: FeedOfficialCredit? = nil
+    /// Wave 5, the headline sandwich (`HeadlineSandwich`): the headline in the learner's native
+    /// language and one short A1 target-language line, both from the server; nil when absent.
+    var nativeHeadline: String? = nil
+    var targetLine: String? = nil
 
     /// The time window the card plays: a clip's window, a Short's whole length.
     var playWindow: ClipWindow? {

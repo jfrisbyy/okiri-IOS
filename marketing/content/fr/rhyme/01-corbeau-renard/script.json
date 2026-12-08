@@ -8,7 +8,7 @@
  "langLabel": "FR",
  "title": "Le Corbeau et le Renard (La Fontaine, 1668)",
  "level": "B1",
- "teaching_moment": "La Fontaine's Le Corbeau et le Renard performed whole, glossed literally line by line; the moral « tout flatteur vit aux dépens de celui qui l'écoute » (vivre aux dépens de quelqu'un = to live at someone's expense); « ramage » = birdsong",
+ "teaching_moment": "La Fontaine's Le Corbeau et le Renard performed whole, glossed literally line by line; the moral « tout flatteur vit aux dépens de celui qui l'écoute » (vivre aux dépens de quelqu'un = to live at someone's expense)",
  "banner": {
   "series": "Rhymes & tales",
   "title": "La Fontaine · Le Corbeau et le Renard",
@@ -126,16 +126,10 @@
     {
      "text": "Generations of French kids learned this fable by heart.",
      "v": [
-      "g_book"
+      "g_book",
+      "g_crow_tree"
      ],
      "point": true
-    },
-    {
-     "text": "Here it is, line by line.",
-     "v": [
-      "g_crow_tree",
-      "g_fox_below"
-     ]
     }
    ]
   },
@@ -337,12 +331,7 @@
      "text": "When someone flatters you, ask what they want.",
      "v": [
       "g_fox_leaves",
-      "g_crow_ashamed"
-     ]
-    },
-    {
-     "text": "« Ramage » is birdsong; « plumage », feathers.",
-     "v": [
+      "g_crow_ashamed",
       "g_crow_preen"
      ]
     }
@@ -361,15 +350,10 @@
      ]
     },
     {
-     "text": "The story is older: the Latin poet Phaedrus told it, and it's among the fables credited to Aesop.",
+     "text": "The story is older: the Latin poet Phaedrus told it, and it's credited to Aesop.",
      "v": [
       "g_scroll",
-      "g_forest"
-     ]
-    },
-    {
-     "text": "Follow for more rhymes and tales.",
-     "v": [
+      "g_forest",
       "g_crow_tree"
      ]
     }
@@ -392,25 +376,6 @@
   }
  ],
  "fx": [
-  {
-   "type": "scribble",
-   "take": "t08",
-   "word": "ramage",
-   "n": 1,
-   "text": "ramage = birdsong",
-   "dur": 1.8,
-   "size": 110
-  },
-  {
-   "type": "scribble",
-   "take": "t08",
-   "word": "plumage,",
-   "n": 1,
-   "text": "plumage = feathers",
-   "dur": 1.8,
-   "size": 110,
-   "top": 760
-  },
   {
    "type": "number",
    "take": "t09",
@@ -593,28 +558,61 @@
   }
  ],
  "editor_pass": {
-  "by": "second pass by the authoring session with the social-engine editor checklist (no fresh subagent was available here); a fresh-context cold read is recommended before any credit",
+  "by": "independent cold read (fresh-context editor subagent: read the script before the author's REVIEW.md, then the social-engine editor checklist)",
   "at": "2026-12-08",
-  "words_before": 81,
-  "words_after": 58,
+  "words_before": 58,
+  "words_after": 38,
+  "time_to_point_s": {
+   "before": 0.35,
+   "after": 0.35
+  },
+  "first_performed_line_s": {
+   "before": 6.2,
+   "after": 4.0
+  },
+  "duration_s": {
+   "before": 87.0,
+   "after": 79.6,
+   "how": "planning-rate estimates incl. the end card (the preview spec built from placeholders was 82 s before)"
+  },
   "flagged": [
-   "t01 'A crow, a fox, and a cheese.' (the pictures already say it)",
-   "t08 'The fox's trick is a rhyme: ...' (cute framing; say what the words mean)",
-   "t09 'as the second fable of his first book' (true but slows the ending; kept on screen as 'Fables, livre I')",
-   "t09 'the Roman poet Phaedrus' -> 'the Latin poet' (more exact)"
+   "t01 'Here it is, line by line.' (signpost; pushed the fable to 6 s)",
+   "t08 '« Ramage » is birdsong; « plumage », feathers.' (repeats the gloss already under the line 40 s earlier; « ramage » is a rare literary word)",
+   "t09 'Follow for more rhymes and tales.' (generic CTA, and this video is also the in-app item, where 'follow' means nothing)",
+   "kept: t01 hook 'Generations of French kids learned this fable by heart.' (plain, sourced) and t08 'When someone flatters you, ask what they want.' (the one meaning line the format asks for)"
   ],
   "rewritten": [
-   "t08 line 2",
-   "t09 lines 1-2"
+   "t09 line 2: 'it's among the fables credited to Aesop' -> 'it's credited to Aesop' (same hedge)"
   ],
   "cut": [
-   "t01 line 2 opening",
-   "t09 'second fable' clause"
+   "t01 line 2",
+   "t08 line 2 and its two chalk scribbles",
+   "t09 line 3"
   ],
-  "checks": {
-   "time_to_point": "hook line at 0.35 s; the fable starts at about 4 s",
-   "banned_phrases": "none",
-   "dialogue_runs": "none (performance lines are the sourced text)"
+  "previous": {
+   "by": "second pass by the authoring session with the social-engine editor checklist (no fresh subagent was available here); a fresh-context cold read is recommended before any credit",
+   "at": "2026-12-08",
+   "words_before": 81,
+   "words_after": 58,
+   "flagged": [
+    "t01 'A crow, a fox, and a cheese.' (the pictures already say it)",
+    "t08 'The fox's trick is a rhyme: ...' (cute framing; say what the words mean)",
+    "t09 'as the second fable of his first book' (true but slows the ending; kept on screen as 'Fables, livre I')",
+    "t09 'the Roman poet Phaedrus' -> 'the Latin poet' (more exact)"
+   ],
+   "rewritten": [
+    "t08 line 2",
+    "t09 lines 1-2"
+   ],
+   "cut": [
+    "t01 line 2 opening",
+    "t09 'second fable' clause"
+   ],
+   "checks": {
+    "time_to_point": "hook line at 0.35 s; the fable starts at about 4 s",
+    "banned_phrases": "none",
+    "dialogue_runs": "none (performance lines are the sourced text)"
+   }
   }
  }
 }

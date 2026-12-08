@@ -37,6 +37,10 @@ export const CANDIDATE_SOURCES = [
   "search", "vocab", "starter", "news", "packs",
   // Task #35: the official Okiri accounts (`_shared/official_accounts.ts`), merged after assembly on their own cap.
   "official",
+  // Wave 5 (first open): Okiri's researched discover pieces and stories at the learner's level (`_shared/first_open.ts`).
+  "discover",
+  // Wave 5 (reverse videos): native-audio videos with checked AI target subtitles (`_shared/reverse.ts`).
+  "reverse",
 ] as const;
 export type CandidateSource = typeof CANDIDATE_SOURCES[number];
 
@@ -51,6 +55,9 @@ export const LEX_BAND_MAX = 8;
 /** News buckets of the news mix (§2.9). */
 export const NEWS_BUCKETS = ["intl", "country", "interests"] as const;
 export type NewsBucket = typeof NEWS_BUCKETS[number];
+/** Wave 5 (first open): the bucket of an Okiri piece served as a summary card (not a news story). */
+export const ARTICLE_BUCKETS = ["discover", "story"] as const;
+export type ArticleBucket = typeof ARTICLE_BUCKETS[number];
 
 /**
  * Who is asking (FE-7, an optional request field added without a version bump): guests and free
@@ -69,6 +76,9 @@ export type PackKind = typeof PACK_KINDS[number];
 
 /** Most topic nodes per item (§2.3; Tuning.feedTopicsMaxPerItem in FE-4). */
 export const MAX_TOPICS_PER_ITEM = 3;
+/** Wave 5 (the headline sandwich): longest `nativeHeadline` and `targetLine`, characters. */
+export const MAX_NATIVE_HEADLINE_CHARS = 200;
+export const MAX_TARGET_LINE_CHARS = 160;
 /** Most topic affinities per request (§2.2). */
 export const MAX_REQUEST_TOPICS = 20;
 /** Most learning lemma ids per request: words being learned, never the known set (§2.2, design §11). */
@@ -126,7 +136,7 @@ export interface FeedV2Request {
   /** ≤ 20 lemma ids currently being learned (never the known set). */
   learningLemmaIds: number[];
   news: FeedV2NewsPrefs;
-  /** True for the designed first session (§2.8): the starter source takes 100%. */
+  /** True for the designed first sessions (§2.8; wave 5): the first-open mix (`FIRST_OPEN_CONFIG.stageShares`). */
   starter: boolean;
   /** Recently seen item ids not yet synced to `user_seen`. */
   exclude: string[];
@@ -141,6 +151,17 @@ export interface FeedV2Request {
    * availability. Absent = the server uses `news.countryCode`, then a platform country header.
    */
   country?: string | null;
+  /**
+   * Optional (wave 5, first open; no version bump): which first session a `starter: true` request
+   * is (0 = the very first, absent = 0). The mix widens with the stage (`FIRST_OPEN_CONFIG`).
+   */
+  starterStage?: number;
+  /**
+   * Optional (wave 5, reverse videos; no version bump): the learner's reverse share of the video slots
+   * (0…1), adjusted on the device by their skips and likes. The server bounds it (`REVERSE_CONFIG.feed`);
+   * absent = the level's default.
+   */
+  reverseShare?: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -208,7 +229,8 @@ export interface FeedNewsSummary {
   sourceLanguage: string;
   /** The outlet's headline in its own language, shown only if the owner wants it. */
   sourceHeadline: string | null;
-  bucket: NewsBucket;
+  /** A news bucket, or (wave 5) `discover` / `story` for an Okiri piece served as a summary card. */
+  bucket: NewsBucket | ArticleBucket;
   countryCodes: string[];
   /** Optional (FE-7): the card's lead image with its credit, which the app shows; null or absent when none. */
   image?: FeedNewsImage | null;
@@ -253,6 +275,14 @@ export interface FeedV2Item {
   learnerFriendly: boolean;
   /** Task #35: set on an official Okiri account's item (its `source.creator` is the account's name); absent otherwise. */
   official?: FeedOfficialAccount;
+  /**
+   * Optional (wave 5, the headline sandwich; no version bump): the headline in the request's
+   * `nativeLanguage`, written by the news pipeline. The app leads with it for beginners
+   * (`HeadlineSandwich`); null or absent when there is none (never translated on the device).
+   */
+  nativeHeadline?: string | null;
+  /** Optional (wave 5): one short A1 line in the target language under the native headline; null or absent when none. */
+  targetLine?: string | null;
 }
 
 /** Task #35: which official Okiri account an item comes from, and the ref a learner follows it by (an `outlet` follow). */
@@ -381,6 +411,8 @@ export function feedV2RequestProblems(input: unknown): string[] {
   if ("country" in r && !(r.country === null || (isString(r.country) && COUNTRY_CODE.test(r.country)))) {
     out.push("country: ISO 3166 alpha-2, null or absent");
   }
+  if ("starterStage" in r && !(isInt(r.starterStage) && (r.starterStage as number) >= 0)) out.push("starterStage: a non-negative integer (or absent)");
+  if ("reverseShare" in r && !unit(r.reverseShare)) out.push("reverseShare: a number 0…1 (or absent)");
   return out;
 }
 
@@ -491,7 +523,7 @@ export function feedV2ItemProblems(item: unknown, path = "item"): string[] {
       const o = n.sourceOutlet;
       if (!isObject(o) || !isString(o.id) || !isString(o.name) || o.name === "") out.push(`${path}.news.sourceOutlet: expected {id, name}`);
       if (!isLanguageCode(n.sourceLanguage)) out.push(`${path}.news.sourceLanguage: not a language code`);
-      if (!(NEWS_BUCKETS as readonly unknown[]).includes(n.bucket)) out.push(`${path}.news.bucket: not ${NEWS_BUCKETS.join("/")}`);
+      if (![...NEWS_BUCKETS, ...ARTICLE_BUCKETS].includes(n.bucket as NewsBucket)) out.push(`${path}.news.bucket: not ${[...NEWS_BUCKETS, ...ARTICLE_BUCKETS].join("/")}`);
       if (!Array.isArray(n.countryCodes) || !n.countryCodes.every((c) => isString(c) && COUNTRY_CODE.test(c))) out.push(`${path}.news.countryCodes: alpha-2 codes`);
       if (!(n.sourceHeadline === null || isString(n.sourceHeadline))) out.push(`${path}.news.sourceHeadline: string or null`);
       if ("image" in n && n.image !== null) {
@@ -509,6 +541,19 @@ export function feedV2ItemProblems(item: unknown, path = "item"): string[] {
       }
       if (it.id !== `news:${n.storyId}:${it.language}:${n.summaryLevel}`) out.push(`${path}.id: expected "news:<storyId>:<language>:<level>"`);
     }
+  }
+  out.push(...headlineSandwichProblems(path, it));
+  return out;
+}
+
+/** Wave 5: the optional headline-sandwich fields, each a non-empty string within its length, null or absent. */
+function headlineSandwichProblems(path: string, it: Record<string, unknown>): string[] {
+  const out: string[] = [];
+  const limits: [string, number][] = [["nativeHeadline", MAX_NATIVE_HEADLINE_CHARS], ["targetLine", MAX_TARGET_LINE_CHARS]];
+  for (const [k, max] of limits) {
+    if (!(k in it) || it[k] === null) continue;
+    const v = it[k];
+    if (!isString(v) || v.trim() === "" || v.length > max) out.push(`${path}.${k}: a non-empty string of at most ${max} characters, null or absent`);
   }
   return out;
 }

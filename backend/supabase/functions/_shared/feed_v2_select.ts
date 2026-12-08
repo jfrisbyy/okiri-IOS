@@ -13,7 +13,7 @@
 //
 // Language-agnostic: the request names its target language; nothing here names one.
 
-import { CEFR_BANDS, CONFIG, FIRST_SESSION_CONFIG } from "./config.ts";
+import { CEFR_BANDS, CONFIG, FIRST_OPEN_CONFIG, FIRST_SESSION_CONFIG } from "./config.ts";
 import type { CefrBand, LanguageConfig } from "./config.ts";
 import {
   CONTENT_KINDS, ENTITLEMENT_TIERS, FEED_CONTRACT_VERSION, isLanguageCode, MAX_LEARNING_LEMMAS, MAX_REQUEST_TOPICS, MAX_TOPICS_PER_ITEM,
@@ -23,6 +23,7 @@ import type {
   TopicWeight,
 } from "./feed_v2_contract.ts";
 import { seededRandom } from "./feed_select.ts";
+import { firstOpenShares } from "./first_open_mix.ts";
 import { wireLexFromRow } from "./lexicon.ts";
 import type { LexColumnsRow } from "./lexicon.ts";
 import { namesOutlet } from "./rewrite_checks.ts";
@@ -62,7 +63,7 @@ const COUNTRY = /^[A-Z]{2}$/;
 const REQUEST_KEYS = new Set([
   "v", "requestId", "language", "nativeLanguage", "level", "stretch", "kinds", "follows", "topics", "domainSamples", "blocked",
   "searchTopics", "profileTopics", "learningLemmaIds", "news", "starter", "exclude", "limit", "seed", "arms", "entitlement",
-  "country",
+  "country", "starterStage", "reverseShare",
 ]);
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -174,6 +175,10 @@ export function parseFeedRequestV2(
   const entitlement: EntitlementTier = (ENTITLEMENT_TIERS as readonly unknown[]).includes(r.entitlement) ? r.entitlement as EntitlementTier : "guest";
   // 0026: an optional explicit country; anything malformed reads as absent.
   const country = typeof r.country === "string" && COUNTRY.test(r.country.trim().toUpperCase()) ? r.country.trim().toUpperCase() : null;
+  // Wave 5 (first open): which first session a starter request is; anything malformed reads as 0.
+  const starterStage = Number.isInteger(r.starterStage) ? clamp(r.starterStage as number, 0, 9) : 0;
+  // Wave 5 (reverse videos): the device's adjusted reverse share; anything malformed reads as absent.
+  const reverseShare = finite(r.reverseShare) ? clamp(r.reverseShare, 0, 1) : undefined;
 
   return {
     ok: true,
@@ -200,6 +205,8 @@ export function parseFeedRequestV2(
       arms,
       entitlement,
       country,
+      starterStage,
+      ...(reverseShare === undefined ? {} : { reverseShare }),
     },
   };
 }
@@ -235,7 +242,8 @@ export function hasPoolFollows(req: FeedV2Request): boolean {
 
 /**
  * Splits the request's `limit` between sources (build plan §2.2):
- * - `starter: true` gives `starter` every slot;
+ * - `starter: true` (the first sessions) splits by the first-open mix (`firstOpenShares`, wave 5): the
+ *   curated starter set, discover pieces, easy news and broad sources, widening by `starterStage`;
  * - `follows` holds `followShare` when the learner follows a channel or topic;
  * - `news` holds up to `newsShareMax` when news is asked for (all slots when only news is);
  * - the pool sources share the rest pro rata; `search` is 0 without `searchTopics`, `vocab` without
@@ -243,7 +251,7 @@ export function hasPoolFollows(req: FeedV2Request): boolean {
  */
 export function allocateQuotas(req: FeedV2Request, cfg: FeedV2Config = CONFIG.feedV2): Quotas {
   const limit = req.limit;
-  if (req.starter) return { starter: limit };
+  if (req.starter) return apportion(firstOpenShares(req, hasPoolFollows(req)), limit) as Quotas;   // wave 5: first open
   const wantsNews = req.kinds.includes("news");
   const wantsVideo = req.kinds.some((k) => k !== "news");
   if (!wantsVideo) return wantsNews ? { news: limit } : {};
@@ -253,6 +261,7 @@ export function allocateQuotas(req: FeedV2Request, cfg: FeedV2Config = CONFIG.fe
   const shares: Record<string, number> = { ...cfg.sources };
   if (req.searchTopics.length === 0) shares.search = 0;
   if (req.learningLemmaIds.length === 0) shares.vocab = 0;
+  if (wantsNews && FIRST_OPEN_CONFIG.discoverShare > 0) shares.discover = FIRST_OPEN_CONFIG.discoverShare;   // wave 5: discover pieces
   const pool = apportion(shares, rest) as Quotas;
   const out: Quotas = { ...pool };
   if (follows > 0) out.follows = follows;
@@ -809,7 +818,11 @@ export function buildResponse(
   }
   bySource.set("news", servable);
   const channelOf = (r: AnyRow) => (r.kind === "pool" ? r.row.channel_id ?? r.row.channel_title : `outlet:${r.row.outlet_id ?? ""}`);
-  const asm = assemble(bySource, plan.quotas, channelOf, cfg);
+  // Wave 5: discover pieces join after assembly (`first_open.withDiscoverItems`, which makes room);
+  // their slots fill here first, so a short discover shelf never shortens the page.
+  const quotas: Quotas = { ...plan.quotas, interest: (plan.quotas.interest ?? 0) + (plan.quotas.discover ?? 0) };
+  delete quotas.discover;
+  const asm = assemble(bySource, quotas, channelOf, cfg);
   const items: FeedV2Item[] = [];
   for (const c of asm.chosen) {
     const p = asm.propensity[c.source] ?? 0;

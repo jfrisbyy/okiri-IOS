@@ -93,7 +93,9 @@ struct FirstSessionTests {
         #expect(model.firstSession != nil, "nothing seen yet: the first session")
         let content = model.items.filter { $0.kind.isContent }
         #expect(!content.isEmpty)
-        #expect(content.prefix(6).allSatisfy { $0.starterBand != nil }, "the starter set leads")
+        // Wave 5 (first open): the starter set leads a mixed first page (discover, easy news, broad sources).
+        #expect(content.prefix(3).allSatisfy { $0.starterBand != nil }, "the starter set's openers lead")
+        #expect(content.prefix(6).filter { $0.starterBand != nil }.count >= 4, "the starter set holds most of the first cards")
         let firstLearning = model.items.firstIndex { FeedFlow.isLearning($0) }
         if let firstLearning {
             let before = model.items[..<firstLearning].filter { $0.kind.isContent }.count

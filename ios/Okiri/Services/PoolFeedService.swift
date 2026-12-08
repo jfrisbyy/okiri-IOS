@@ -227,6 +227,8 @@ nonisolated enum PoolFeedDecoding {
         item.learnerFriendly = wire.learnerFriendly
         item.newsCredit = credit
         item.official = official
+        item.nativeHeadline = HeadlineSandwichWire.clean(wire.nativeHeadline, max: FeedContract.maxNativeHeadlineChars)   // wave 5
+        item.targetLine = HeadlineSandwichWire.clean(wire.targetLine, max: FeedContract.maxTargetLineChars)
         item.isMusicTagged = kind.isVideo && (topic == .music || wire.topics.contains { tree.feedTopic(of: $0.id) == .music })
         return item
     }
@@ -306,6 +308,8 @@ nonisolated struct PoolFeedInputs: Sendable {
     var tasteHints: PoolTasteHints? = nil
     /// FE-15: the first session's first request asks the starter set (§2.8).
     var starter: Bool = false
+    /// Wave 5 (first open): the first-open stage of a starter request (`FirstOpen.stage`); 0 = the very first.
+    var starterStage: Int = 0
     /// FE-14: the learner's news preferences for this language (mix, country); nil = the default mix.
     var newsPrefs: NewsPreferences? = nil
     /// FE-17: the profile layer P(t) (goals, declared interests, Kiri facts), node → 0…1, strongest first.
@@ -379,7 +383,8 @@ nonisolated enum PoolFeedRequests {
             limit: max(1, inputs.limit),
             seed: inputs.seed,
             arms: [:],
-            entitlement: inputs.entitlement.rawValue
+            entitlement: inputs.entitlement.rawValue,
+            starterStage: inputs.starter && inputs.starterStage > 0 ? inputs.starterStage : nil   // wave 5: first open
         )
     }
 
@@ -469,6 +474,7 @@ nonisolated enum PoolFeedService {
             if wire.starter, case .response(let response) = answer,
                PoolFeedDecoding.page(response, request: wire, language: request.language, tree: tree)?.items.isEmpty ?? false {
                 wire.starter = false
+                wire.starterStage = nil
                 answer = await transport.fetch(wire)
             }
             switch answer {

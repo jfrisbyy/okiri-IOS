@@ -214,6 +214,8 @@
         "url": "https://example.com/fixture-outlet-1/story-0001"
       },
       "publishedAt": "2026-12-07T08:00:00Z",
+      "nativeHeadline": "FIXTURE NATIVE HEADLINE 0001",
+      "targetLine": "FIXTURE TARGET LINE 0001",
       "news": {
         "storyId": "fixture-story-0001",
         "summary": "FIXTURE SUMMARY BODY 0001. Placeholder text only: fixtures carry no target-language prose.",

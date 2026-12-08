@@ -123,6 +123,11 @@ verify_jwt = false
 [functions.captions]
 verify_jwt = false
 
+# Wave 5 (reverse videos): the hourly reverse job (migration 0030 schedules it); authorised in code by the
+# scheduler secret (x-okiri-cron-secret, `runScheduled`), never by a user JWT.
+[functions.reverse]
+verify_jwt = false
+
 # Smart search (docs/smart-search.md): web-search serves signed-out learners with the anon/publishable
 # key; it limits per install (x-okiri-install), per hashed IP and per day in code.
 [functions.web-search]

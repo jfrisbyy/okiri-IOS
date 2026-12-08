@@ -36,6 +36,11 @@
 // (`cf-ipcountry`, …), else none — goes to `feed_v2_eligible`, which drops videos YouTube
 // blocks there and videos learners reported unplayable (`unplayable_reports`). No country
 // means no region filtering, exactly as before.
+//
+// Wave 5 (first open, `_shared/first_open*.ts`, migration 0029): a `starter: true` request splits by
+// the first-open mix (by `starterStage`); Okiri's discover pieces are a source (`discover_candidates_v2`),
+// merged after assembly like the official items; a first-session page's news leaves out stories
+// whose `tone_ok` is false and stories on sensitive topics (`original_tone_flags`).
 
 import { bandWindow, mutedTopics, parseFeedRequest, selectCandidates, toFeedItem } from "../_shared/feed_select.ts";
 import type { CandidateRow } from "../_shared/feed_select.ts";
@@ -52,6 +57,12 @@ import { mayRecordNewsDemand } from "../_shared/news_guard.ts";
 import { officialParams, withOfficialItems } from "../_shared/official_accounts.ts";
 import type { OfficialCandidateRow } from "../_shared/official_accounts.ts";
 import { availabilityParams, learnerCountry } from "../_shared/availability.ts";
+import {
+  discoverParams, gentleNews, missingDiscoverVersions, toneLookup, toneQueryIds, wantsGentleNews, withDiscoverItems,
+} from "../_shared/first_open.ts";
+import type { DiscoverCandidateRow, ToneFlagRow } from "../_shared/first_open.ts";
+import { reverseParams, withReverseItems } from "../_shared/reverse.ts";
+import type { ReverseCandidateRow } from "../_shared/reverse.ts";
 
 /** The v2 path (FE-7). */
 async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config): Promise<Response> {
@@ -68,23 +79,34 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   const poolParams = { ...plan.params, ...availabilityParams(learnerCountry(request, req.headers, cfg.availability), cfg.availability) };
 
   const wantsPool = Object.entries(plan.params.limits).some(([, n]) => (n ?? 0) > 0);
-  const [pool, news] = await Promise.all([
+  // Wave 5 (first open): discover pieces are a source of their own (migration 0029).
+  const discoverP = discoverParams(request, plan.quotas, userId, plan.params.interest.map((t) => t.id), plan.params.blockedTopics, cfg.feedV2.seenWindowDays);
+  const [pool, news, discover] = await Promise.all([
     wantsPool ? db.rpc("feed_candidates_v2", { p: poolParams }) : Promise.resolve({ data: [], error: null }),
     plan.news ? db.rpc("news_candidates_v2", { p: plan.news }) : Promise.resolve({ data: [], error: null }),
+    discoverP ? db.rpc("discover_candidates_v2", { p: discoverP }) : Promise.resolve({ data: [], error: null }),
   ]);
   if (pool.error) {
     console.error(`feed_candidates_v2 failed: ${pool.error.message}`);
     return json({ error: "pool unavailable" }, 503);
   }
   if (news.error) console.error(`news_candidates_v2 failed: ${news.error.message}`); // the page is served without news
+  if (discover.error) console.error(`discover_candidates_v2 failed: ${discover.error.message}`); // served without discover
+  const discoverRows = discover.error ? [] : (discover.data ?? []) as DiscoverCandidateRow[];
+  // Wave 5: a first-session page's news is easy and safe (tone flag, no sensitive topics).
+  const newsRows = await gentleNewsRows(db, request, news.error ? [] : (news.data ?? []) as NewsCandidateRow[]);
 
   const built = buildResponse(
-    TOPIC_TREE, request, plan, orderFollowRows((pool.data ?? []) as PoolCandidateRow[]), news.error ? [] : (news.data ?? []) as NewsCandidateRow[],
+    TOPIC_TREE, request, plan, orderFollowRows((pool.data ?? []) as PoolCandidateRow[]), newsRows,
     lang.lexiconVersion, cfg.feedV2, cfg.stats,
   );
-  const missingVersions = built.missingVersions;
+  const missingVersions = [...built.missingVersions, ...missingDiscoverVersions(discoverRows, cfg.levelVersions.maxQueuePerRequest)]
+    .filter((id, i, all) => all.indexOf(id) === i);
   // Task #35: the official Okiri accounts' items on their own small cap (a failure serves the page without them).
-  const response = withOfficialItems(TOPIC_TREE, built.response, await officialRows(db, request, userId), request);
+  const withOfficial = withOfficialItems(TOPIC_TREE, built.response, await officialRows(db, request, userId), request);
+  const withDiscover = withDiscoverItems(TOPIC_TREE, withOfficial, discoverRows, request, plan.quotas);
+  // Wave 5 (reverse videos): native-audio videos with checked target subtitles, on their own share (a failure serves the page without them).
+  const response = withReverseItems(withDiscover, await reverseRows(db, request, plan.quotas, userId, poolParams, cfg), request, plan.quotas);
   const sideEffects: PromiseLike<unknown>[] = [];
   if (missingVersions.length > 0) {
     sideEffects.push(db.rpc("queue_level_versions", {
@@ -102,6 +124,44 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
     if (r.status === "rejected") console.error(`feed v2 side effect failed: ${String(r.reason)}`);
   }
   return json(response, 200, { "cache-control": "private, no-store" });
+}
+
+/**
+ * Wave 5 (first open): the news rows a first-session page may serve (`gentleNews`): the tone flags
+ * are read with `original_tone_flags` (migration 0029); a read failure keeps the sensitive-topic
+ * filter and treats every flag as unset (true).
+ */
+async function gentleNewsRows(db: Db, request: Parameters<typeof wantsGentleNews>[0], rows: NewsCandidateRow[]): Promise<NewsCandidateRow[]> {
+  if (!wantsGentleNews(request) || rows.length === 0) return rows;
+  let flags: ToneFlagRow[] = [];
+  try {
+    const { data, error } = await db.rpc("original_tone_flags", { p_ids: toneQueryIds(rows) });
+    if (error) console.error(`original_tone_flags failed: ${error.message}`);
+    else flags = (data ?? []) as ToneFlagRow[];
+  } catch (e) {
+    console.error(`original_tone_flags failed: ${String(e)}`);
+  }
+  return gentleNews(TOPIC_TREE, rows, request, toneLookup(flags));
+}
+
+/** Wave 5 (reverse videos): the reverse source's rows (`reverse_candidates`, migration 0030); none on a read failure or no room. */
+async function reverseRows(
+  db: Db, request: Parameters<typeof reverseParams>[0], quotas: Parameters<typeof reverseParams>[1], userId: string | null,
+  pool: Parameters<typeof reverseParams>[3], cfg: Config,
+): Promise<ReverseCandidateRow[]> {
+  const p = reverseParams(request, quotas, userId, pool, cfg.feedV2.seenWindowDays, cfg.feedV2.metadataMaxAgeDays);
+  if (!p) return [];
+  try {
+    const { data, error } = await db.rpc("reverse_candidates", { p });
+    if (error) {
+      console.error(`reverse_candidates failed: ${error.message}`);
+      return [];
+    }
+    return (data ?? []) as ReverseCandidateRow[];
+  } catch (e) {
+    console.error(`reverse_candidates failed: ${String(e)}`);
+    return [];
+  }
 }
 
 /** Task #35: the official accounts' candidate rows for this request (none on a read failure or no room). */

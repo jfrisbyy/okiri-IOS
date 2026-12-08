@@ -14,6 +14,7 @@ import { adminClient, config, isScheduler, recordSpend } from "./runtime.ts";
 import type { Db } from "./runtime.ts";
 import { fetchNativeTranscript } from "./supadata.ts";
 import type { TranscriptSegment } from "./types.ts";
+import type { AiSubtitleRow, ReversePoolVideo } from "./reverse_captions.ts";
 
 /** Upserts a `video_captions` row; logs and swallows a failure (the cache is an optimisation). */
 async function upsertRow(db: Db, row: CaptionRow): Promise<void> {
@@ -76,5 +77,19 @@ export function captionsDeps(): CaptionsDeps {
     },
     trusted: (req) => isScheduler(req),
     now: () => new Date(),
+    // Wave 5 (reverse videos): the reverse pool row and its AI subtitles (migration 0030).
+    reverse: {
+      async pool(videoId) {
+        const { data, error } = await db.from("videos").select("id, language, pool_role").eq("id", videoId).maybeSingle();
+        if (error) throw new Error(`videos read failed: ${error.message}`);
+        return (data as ReversePoolVideo | null) ?? null;
+      },
+      async subtitles(videoId, lang) {
+        const { data, error } = await db.from("video_ai_subtitles").select("video_id, lang, variant, status, segments")
+          .eq("video_id", videoId).eq("lang", lang);
+        if (error) throw new Error(`video_ai_subtitles read failed: ${error.message}`);
+        return (data ?? []) as AiSubtitleRow[];
+      },
+    },
   };
 }

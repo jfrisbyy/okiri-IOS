@@ -1699,3 +1699,158 @@ export const NEWS_PROXY_RETIRED = {
   error: "news-proxy is retired: news comes from the feed (v2 pool)",
   replacement: "feed",
 } as const;
+
+// MARK: - First open: a full, live, easy feed (wave 5; pass 3 notes, 8 December 2026). Edit only inside this block.
+// Kept outside CONFIG so this package's hunk never touches another package's lines.
+
+export const FIRST_OPEN_CONFIG = {
+  /** The first sessions' mix (`starter: true`), by `starterStage` (0 = the very first session; the app moves
+   *  up a stage as the learner sees more content, then stops asking for the starter mix). Shares of the page's
+   *  slots, apportioned with largest remainders; a source with no rows hands its slots on along
+   *  `feedV2.fillOrder`. The mix starts gentle (the curated A1/A2 starter set, easy discover pieces, a little
+   *  easy news, broad trending) and widens (interest, adjacent and explore grow as behaviour tells taste).
+   *  `news` and `discover` take slots only when the request asks for news; `follows` only with follows.
+   *  Hook (reverse package): a `reverse` share added here, per stage, is apportioned like any other source. */
+  stageShares: [
+    { starter: 0.5, discover: 0.1, news: 0.08, trending: 0.14, fresh: 0.06, explore: 0.06, interest: 0.06 },
+    { starter: 0.34, discover: 0.08, news: 0.1, trending: 0.12, fresh: 0.08, explore: 0.08, adjacent: 0.05, interest: 0.15 },
+    { starter: 0.2, discover: 0.06, news: 0.12, trending: 0.1, fresh: 0.08, explore: 0.08, adjacent: 0.08, interest: 0.28 },
+  ] as Record<string, number>[],
+  /** Share a learner's follows hold in a first-session page (they asked for it; smaller than `feedV2.followShare`). */
+  followShare: 0.15,
+  /** Discover pieces' share of an ordinary (non-starter) page that asks for news: a small, steady source. */
+  discoverShare: 0.04,
+  /** Rows asked of `discover_candidates_v2` per discover slot. */
+  discoverOverFetch: 3,
+  /** Most discover pieces in one response, whatever the limit. */
+  discoverMaxPerResponse: 12,
+  /** Original kinds the discover source serves (Okiri's researched pieces; stories once they carry a source link). */
+  discoverKinds: ["discover", "story"] as string[],
+  /** In first-session pages, news is easy and safe: stories whose `tone_ok` is false (the news package's tone
+   *  classification; absent reads as true) and stories on sensitive topic nodes are left out. */
+  gentleNewsInStarter: true,
+  /** The highest stage the request may name; anything above reads as this. */
+  maxStage: 2,
+} as const;
+
+// MARK: - Reverse videos (wave 5; pass 3 notes, 8 December 2026: "Native-language help", "Reverse videos: how
+// they work"). Edit only inside this block. Kept outside CONFIG so this package's hunk never touches another's lines.
+
+/** One native language's reverse source: familiar content from that language's own region (never songs). */
+export interface ReverseNativeConfig {
+  /** ISO 639 code of the native language (the `videos.language` of its reverse videos). */
+  code: string;
+  /** English name, for logs and the subtitle prompts. */
+  displayName: string;
+  /** YouTube regions whose trending charts and searches are this language's familiar content, in turn. */
+  regionCodes: string[];
+  /** YouTube `relevanceLanguage` for the searches. */
+  relevanceLanguage: string;
+  /** Trending chart categories (null = the general chart). Music (10) is never listed: no songs (lyric rights). */
+  chartCategoryIds: (string | null)[];
+  /** Native-language searches for familiar moments (native text, never target text), with the card topic. */
+  searches: { q: string; topic: string }[];
+  /** Title fragments (lower case, native language) that mark a song or lyric video: never admitted. */
+  songTitleMarkers: string[];
+}
+
+export const REVERSE_CONFIG = {
+  /** The native languages that have a reverse source, by code. A learner whose native language is not here gets none. */
+  natives: {
+    en: {
+      code: "en",
+      displayName: "English",
+      regionCodes: ["US", "GB"],
+      relevanceLanguage: "en",
+      // general, film & animation, sports, gaming, comedy, entertainment
+      chartCategoryIds: [null, "1", "17", "20", "23", "24"],
+      searches: [
+        { q: "official trailer", topic: "film" },
+        { q: "famous movie scene", topic: "film" },
+        { q: "best sports moments", topic: "sports" },
+        { q: "viral moment", topic: "entertainment" },
+        { q: "funniest moments", topic: "comedy" },
+        { q: "iconic tv scene", topic: "entertainment" },
+      ],
+      songTitleMarkers: [
+        "official music video", "music video", "official audio", "(audio)", "lyric", "lyrics", "visualizer",
+        "karaoke", "(cover)", "acoustic version", "live performance", "ft.", "feat.",
+      ],
+    },
+  } as Record<string, ReverseNativeConfig>,
+  /** YouTube categories never admitted as reverse videos (10 = music: lyric translation rights). */
+  excludedCategoryIds: ["10"] as string[],
+  /** Longest reverse video, seconds: played whole as a Short-style card (CONFIG.durations.shortMaxSeconds). */
+  maxDurationSeconds: 180,
+  /** Shortest reverse video, seconds (a few seconds of speech gives nothing to read). */
+  minDurationSeconds: 15,
+  /** Fewest views for a reverse video: the point is content the learner may already know. */
+  minViewCount: 200_000,
+
+  // Ingest: the reverse source's own YouTube allowance (ledger kind `reverse`), inside the ingest share.
+  /** Wall-clock budget of one `reverse` run, ms. */
+  runTimeBudgetMs: 120_000,
+  /** YouTube units the reverse source may spend per Pacific day, all natives together. */
+  dailyYouTubeUnits: 400,
+  /** Hours between two runs of one (region, chart). */
+  chartIntervalHours: 12,
+  /** Results per chart call (1 unit). */
+  chartPageSize: 50,
+  /** Searches per run (100 units each) and hours before one search is due again. */
+  searchesPerRun: 1,
+  searchIntervalHours: 72,
+  /** Results asked for per search. */
+  searchPageSize: 25,
+  /** New reverse videos admitted per native language per UTC day (each later costs 1 Supadata credit + LLM). */
+  newVideosPerDay: 30,
+
+  // Subtitles: native captions (1 Supadata credit, the shared Supadata day) → target lines, once per video, shared.
+  subtitles: {
+    /** The two versions: simple (A1–A2: short sentences, frequent words, look-alike words where natural) and natural (B1+). */
+    variants: ["simple", "natural"] as string[],
+    /** The variant a level reads (mirrors Tuning.reverseSimpleUpTo: A1–A2 simple, B1+ natural). */
+    simpleUpTo: "A2" as CefrBand,
+    /** Most caption lines translated per video (a longer video is not served as reverse). */
+    maxLines: 90,
+    /** Fewest caption lines: fewer is not worth a card. */
+    minLines: 3,
+    /** Lines per translation and per checker call (CONFIG.llm.maxTokens.rewrite bounds the reply). */
+    linesPerBatch: 20,
+    /** Longest translated line, characters (a longer one is refused and redone). */
+    maxLineChars: 140,
+    /** Longest native line sent, characters (longer caption lines are cut at a word). */
+    maxSourceLineChars: 200,
+    /** Times a line the checker refused is translated again before it is dropped. */
+    checkerRetries: 1,
+    /** Largest share of lines that may be dropped (refused twice) before the whole version fails. */
+    maxDroppedShare: 0.1,
+    /** Videos subtitled per run (both versions, every target language the run covers). */
+    videosPerRun: 4,
+    /** Videos subtitled per target language per UTC day (global counter `reverse_subtitles:<target>`). */
+    videosPerDay: 40,
+    /** Native transcripts fetched per run (1 Supadata credit each, counted in the shared Supadata day). */
+    transcriptsPerRun: 6,
+    /** Days before a failed version is tried again. */
+    failedRetryDays: 7,
+    /** The label the app shows (English UI copy). */
+    label: "AI subtitles",
+  },
+
+  // Feed: the share of a page's video cards, by level; the device sends its learner-adjusted share within bounds.
+  feed: {
+    /** First-open stages (`starterStage` 0, 1, 2): the first session ~35%, then easing toward the level's share. */
+    starterStageShares: [0.35, 0.3, 0.25] as number[],
+    /** Share of the video slots by level (owner: A1 ~25%, A2 ~15%, B1 ~5–10%, B2+ only if liked). */
+    levelShares: { A1: 0.25, A2: 0.15, B1: 0.075, B2: 0, C1: 0, C2: 0 } as Record<string, number>,
+    /** B2+ learners who liked reverse videos: at most this share (only through the request's `reverseShare`). */
+    likedShare: 0.05,
+    /** The request's `reverseShare` may move the default down to 0 and up to default × this (bounds). */
+    maxMultiplier: 1.5,
+    /** Hard ceiling on any request's reverse share. */
+    maxShare: 0.5,
+    /** Rows asked of `reverse_candidates` per slot. */
+    overFetch: 3,
+    /** Most reverse cards in one response. */
+    maxPerResponse: 15,
+  },
+} as const;

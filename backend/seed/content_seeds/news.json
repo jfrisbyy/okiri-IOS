@@ -1,0 +1,3160 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-08",
+  "about": "News outlet SEEDS per language for the auto-vetted news agent (owner decision, 8 Dec 2026: vet the content, not a list of sources). Hints, not an approval list: the agent still vets each domain once (real news organisation, not satire, content farm, AI spam, look-alike or propaganda), caches the verdict with an expiry, and runs every article through tone, facts and level checks. reuse: rewrite_ok = facts-only rewrite in Okiri's own words with a link (CC BY outlets may also show the original); link_only = never process the text, link out; licence_needed = do not use the text until a written licence exists. domain_verified = the survey fetched this domain on 8 Dec 2026; other domains are the synthesizer's best knowledge and must be resolved by the agent.",
+  "rules": [
+    "Balance: where a brief marks media as polarised (hu, pl, tr, am, so, ru, zh, vi, ar), mix outlets across the spectrum; politics and conflict never auto-post.",
+    "Russian: no Russian state-owned media as a news source; international and independent outlets only; war topics never auto-posted (ru.md §6).",
+    "Global Voices CC BY is live only where recently active (ru daily, hr; pl dormant since May 2023, tr since Apr 2021; cs, el, sk feeds empty): check the feed date before treating it as a source.",
+    "ND outlets (Agência Pública, UN News): never level their text.",
+    "VOA archives are public domain but frozen (most since March 2025): evergreen features only; exclude wire copy (AP, Reuters, AFP) inside VOA pages.",
+    "Broadcaster RSS feeds, APIs and players (BBC, Radio France, FMM, RTVE, NPR, SBS, tagesschau API) are not ingested without a licence; their articles are read only as ordinary web pages by the agent.",
+    "Kids news for Okiri Kids is Okiri's own simplified text from the main pipeline with the kids topic allowlist; outlets with kind 'kids' are partnership targets, not sources."
+  ],
+  "languages": [
+    "fr",
+    "es",
+    "en",
+    "pt-BR",
+    "de",
+    "it",
+    "nl",
+    "tr",
+    "pl",
+    "id",
+    "vi",
+    "cs",
+    "sv",
+    "nb",
+    "da",
+    "fi",
+    "ro",
+    "hu",
+    "ms",
+    "hr",
+    "sk",
+    "af",
+    "gl",
+    "ca",
+    "sw",
+    "ln",
+    "ht",
+    "tl",
+    "ceb",
+    "jam",
+    "pcm",
+    "so",
+    "tw",
+    "kea",
+    "ja",
+    "ko",
+    "zh",
+    "hi",
+    "ru",
+    "ar",
+    "el",
+    "ha",
+    "am",
+    "zu"
+  ],
+  "outlets": [
+    {
+      "language": "fr",
+      "name": "Global Voices en français",
+      "domain": "fr.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY: original text may be shown and levelled with credit and change note",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "France 24",
+      "domain": "france24.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; France Médias Monde: TDM opt-out declared; never ingest feeds or video without licence",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "franceinfo",
+      "domain": "francetvinfo.fr",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; France TV terms bar scraping and AI training of its pages: facts via the agent's normal search only",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "Le Figaro",
+      "domain": "lefigaro.fr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "20 Minutes",
+      "domain": "20minutes.fr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "Le HuffPost",
+      "domain": "huffingtonpost.fr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "Konbini",
+      "domain": "konbini.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; youth culture",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "BFMTV",
+      "domain": "bfmtv.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; rolling news",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "CNEWS",
+      "domain": "cnews.fr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; politically marked channel: news guardrails, balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "RFI Journal en français facile",
+      "domain": "rfi.fr",
+      "kind": "easy_language",
+      "licence_note": "All rights reserved; FMM forbids AI use: partnership only (combine with the RFI request)",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "fr",
+      "name": "1jour1actu (Milan Presse)",
+      "domain": "1jour1actu.com",
+      "kind": "kids",
+      "licence_note": "Returned 403; all rights reserved [I]: Kids partnership only",
+      "reuse": "licence_needed",
+      "domain_verified": true
+    },
+    {
+      "language": "fr",
+      "name": "Mon Quotidien / Le Petit Quotidien (Play Bac)",
+      "domain": "playbacpresse.fr",
+      "kind": "kids",
+      "licence_note": "All rights reserved [I]: Kids partnership only",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "EFE",
+      "domain": "efe.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "El País",
+      "domain": "elpais.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "elDiario.es",
+      "domain": "eldiario.es",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "El Mundo",
+      "domain": "elmundo.es",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "RTVE Noticias",
+      "domain": "rtve.es",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; RTVE RSS terms bar economic exploitation: no feed ingest",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "BBC News Mundo",
+      "domain": "bbc.com/mundo",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; BBC feeds and computer analysis need a licence: no feed ingest",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "Infobae",
+      "domain": "infobae.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "La Nación (AR)",
+      "domain": "lanacion.com.ar",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; es-AR",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "El Tiempo (CO)",
+      "domain": "eltiempo.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; es-CO",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "Animal Político (MX)",
+      "domain": "animalpolitico.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; es-MX",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "DW Español",
+      "domain": "dw.com/es",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "Agencia SINC",
+      "domain": "agenciasinc.es",
+      "kind": "national",
+      "licence_note": "CC BY 4.0 incl. commercial: show and level original; cite SINC and author; third-party photos keep their own licences",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "es",
+      "name": "Global Voices en español",
+      "domain": "es.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY: original may be shown",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "es",
+      "name": "Planeta Fácil (Plena inclusión España)",
+      "domain": "plenainclusion.org",
+      "kind": "easy_language",
+      "licence_note": "Validated easy-read news; all rights reserved [I]: partnership",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "g1",
+      "domain": "g1.globo.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "Folha de S.Paulo",
+      "domain": "folha.uol.com.br",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "Estadão",
+      "domain": "estadao.com.br",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "UOL",
+      "domain": "uol.com.br",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "BBC News Brasil",
+      "domain": "bbc.com/portuguese",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "Nexo",
+      "domain": "nexojornal.com.br",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "Poder360",
+      "domain": "poder360.com.br",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "CNN Brasil",
+      "domain": "cnnbrasil.com.br",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "DW Brasil",
+      "domain": "dw.com/pt-br",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pt-BR",
+      "name": "Agência Pública",
+      "domain": "apublica.org",
+      "kind": "national",
+      "licence_note": "CC BY-ND, no cutting or editing, no resale: never level their text; facts-only rewrite like any outlet or a Tier C verbatim excerpt with link",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "pt-BR",
+      "name": "Agência Brasil (EBC)",
+      "domain": "agenciabrasil.ebc.com.br",
+      "kind": "public_broadcaster",
+      "licence_note": "Free reproduction with source, but commercial use needs licenciamento@ebc.com.br: outreach (likely cheap yes)",
+      "reuse": "licence_needed",
+      "domain_verified": true
+    },
+    {
+      "language": "pt-BR",
+      "name": "Jornal Joca",
+      "domain": "jornaljoca.com.br",
+      "kind": "kids",
+      "licence_note": "All rights reserved [I]: Kids partnership",
+      "reuse": "licence_needed",
+      "domain_verified": true
+    },
+    {
+      "language": "it",
+      "name": "ANSA",
+      "domain": "ansa.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "AGI",
+      "domain": "agi.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "Corriere della Sera",
+      "domain": "corriere.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "la Repubblica",
+      "domain": "repubblica.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "Il Post",
+      "domain": "ilpost.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "Rai News",
+      "domain": "rainews.it",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "Sky TG24",
+      "domain": "tg24.sky.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "La Stampa",
+      "domain": "lastampa.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "Il Sole 24 Ore",
+      "domain": "ilsole24ore.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "Internazionale",
+      "domain": "internazionale.it",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "it",
+      "name": "Global Voices in italiano",
+      "domain": "it.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY; low volume",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ca",
+      "name": "À Punt",
+      "domain": "apuntmedia.es",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Valencian: tag variety (full list in ca.md §3 with political-balance note)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ca",
+      "name": "Global Voices en català",
+      "domain": "ca.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "gl",
+      "name": "G24 (TVG)",
+      "domain": "crtvg.es",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article (list in gl.md §3)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "gl",
+      "name": "Nós Diario",
+      "domain": "nosdiario.gal",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "gl",
+      "name": "Praza",
+      "domain": "praza.gal",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ro",
+      "name": "TVR",
+      "domain": "tvr.ro",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article (list in ro.md §3)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ro",
+      "name": "Pro TV (Știrile ProTV)",
+      "domain": "stirileprotv.ro",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ro",
+      "name": "Digi24",
+      "domain": "digi24.ro",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ro",
+      "name": "Global Voices în română",
+      "domain": "ro.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY; low volume",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "tagesschau.de",
+      "domain": "tagesschau.de",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; the tagesschau API is non-commercial (60 calls/h): do not use it; CC BY-SA explainer videos are a separate self-host route",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "Deutschlandfunk",
+      "domain": "deutschlandfunk.de",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "Der Spiegel",
+      "domain": "spiegel.de",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "Die Zeit",
+      "domain": "zeit.de",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "Süddeutsche Zeitung",
+      "domain": "sueddeutsche.de",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "FAZ",
+      "domain": "faz.net",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "DW",
+      "domain": "dw.com/de",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "ORF (AT)",
+      "domain": "orf.at",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; tag de-AT",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "SRF (CH)",
+      "domain": "srf.ch",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; tag de-CH",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "NZZ (CH)",
+      "domain": "nzz.ch",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; tag de-CH",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "Global Voices auf Deutsch",
+      "domain": "de.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "nachrichtenleicht (Deutschlandfunk)",
+      "domain": "nachrichtenleicht.de",
+      "kind": "easy_language",
+      "licence_note": "Fetch refused today; licence for text and audio: outreach",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "DW Top-Thema / Langsam gesprochene Nachrichten",
+      "domain": "dw.com",
+      "kind": "easy_language",
+      "licence_note": "DW content terms not found: outreach",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "ORF \"einfach\"",
+      "domain": "orf.at",
+      "kind": "easy_language",
+      "licence_note": "Seen in search [I]: outreach",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "de",
+      "name": "logo! (ZDF)",
+      "domain": "zdf.de",
+      "kind": "kids",
+      "licence_note": "ZDF player non-commercial; YouTube channel @logo is the embed route (Kids)",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "NOS",
+      "domain": "nos.nl",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "VRT NWS",
+      "domain": "vrt.be/vrtnws",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; nl-BE",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "NRC",
+      "domain": "nrc.nl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "de Volkskrant",
+      "domain": "volkskrant.nl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "nu.nl",
+      "domain": "nu.nl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "De Standaard",
+      "domain": "standaard.be",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; nl-BE",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "RTL Nieuws",
+      "domain": "rtlnieuws.nl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "HLN",
+      "domain": "hln.be",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; nl-BE",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "Wablieft",
+      "domain": "wablieft.be",
+      "kind": "easy_language",
+      "licence_note": "Site terms unread: partnership",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "nl",
+      "name": "NOS Jeugdjournaal",
+      "domain": "nos.nl/jeugdjournaal",
+      "kind": "kids",
+      "licence_note": "Embed via YouTube channel only; text by partnership",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "AP",
+      "domain": "apnews.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "Reuters",
+      "domain": "reuters.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "BBC News",
+      "domain": "bbc.com/news",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; BBC feeds need a business licence: no feed ingest",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "The Guardian",
+      "domain": "theguardian.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "NPR",
+      "domain": "npr.org",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; NPR forbids modify/translate/derivative of its content: facts only",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "ABC News (AU)",
+      "domain": "abc.net.au/news",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; en-AU",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "CBC News",
+      "domain": "cbc.ca/news",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; en-CA",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "RTÉ News",
+      "domain": "rte.ie/news",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; en-IE",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "The Hindu",
+      "domain": "thehindu.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; en-IN",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "Premium Times (NG)",
+      "domain": "premiumtimesng.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; en-NG",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "en",
+      "name": "Global Voices",
+      "domain": "globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY \"even commercially\"; credit, licence link, change note",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "en",
+      "name": "VOA Learning English",
+      "domain": "learningenglish.voanews.com",
+      "kind": "easy_language",
+      "licence_note": "Public domain (VOA's own material; not wire copy); already levelled; archive ends Apr 2025",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "SVT Nyheter",
+      "domain": "svt.se/nyheter",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "SR Ekot",
+      "domain": "sverigesradio.se",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "Dagens Nyheter",
+      "domain": "dn.se",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "Svenska Dagbladet",
+      "domain": "svd.se",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "Expressen",
+      "domain": "expressen.se",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "Aftonbladet",
+      "domain": "aftonbladet.se",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "Göteborgs-Posten",
+      "domain": "gp.se",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "Svenska Yle (FI)",
+      "domain": "svenska.yle.fi",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Finland Swedish",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sv",
+      "name": "8 Sidor (MTM)",
+      "domain": "8sidor.se",
+      "kind": "easy_language",
+      "licence_note": "\"Copyright © 2026 8 Sidor\", no reuse terms: partnership (8sidor@8sidor.se)",
+      "reuse": "licence_needed",
+      "domain_verified": true
+    },
+    {
+      "language": "sv",
+      "name": "SR Klartext",
+      "domain": "sverigesradio.se/klartext",
+      "kind": "easy_language",
+      "licence_note": "Web only since 2021: partnership",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "NRK",
+      "domain": "nrk.no",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "Aftenposten",
+      "domain": "aftenposten.no",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "VG",
+      "domain": "vg.no",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "Dagbladet",
+      "domain": "dagbladet.no",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "TV 2",
+      "domain": "tv2.no",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "E24",
+      "domain": "e24.no",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; business",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "Framtida",
+      "domain": "framtida.no",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Nynorsk youth outlet: recognition material",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "nb",
+      "name": "Klar Tale",
+      "domain": "klartale.no",
+      "kind": "easy_language",
+      "licence_note": "© 2026, part paywall, weekly Lydavis audio: partnership",
+      "reuse": "licence_needed",
+      "domain_verified": true
+    },
+    {
+      "language": "da",
+      "name": "DR Nyheder",
+      "domain": "dr.dk/nyheder",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "da",
+      "name": "TV 2 (DK)",
+      "domain": "nyheder.tv2.dk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "da",
+      "name": "Politiken",
+      "domain": "politiken.dk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "da",
+      "name": "Berlingske",
+      "domain": "berlingske.dk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "da",
+      "name": "Jyllands-Posten",
+      "domain": "jp.dk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "da",
+      "name": "Information",
+      "domain": "information.dk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "da",
+      "name": "DR Ultra Nyt",
+      "domain": "dr.dk/ultra",
+      "kind": "kids",
+      "licence_note": "Embed via @drultranyt; text by partnership with DR",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "fi",
+      "name": "Yle",
+      "domain": "yle.fi",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fi",
+      "name": "Helsingin Sanomat",
+      "domain": "hs.fi",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fi",
+      "name": "Ilta-Sanomat",
+      "domain": "is.fi",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fi",
+      "name": "Iltalehti",
+      "domain": "iltalehti.fi",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fi",
+      "name": "MTV Uutiset",
+      "domain": "mtvuutiset.fi",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fi",
+      "name": "Turun Sanomat",
+      "domain": "ts.fi",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "fi",
+      "name": "Yle Selkouutiset",
+      "domain": "yle.fi/selkouutiset",
+      "kind": "easy_language",
+      "licence_note": "No reuse terms on page: partnership (best A2 Finnish source)",
+      "reuse": "licence_needed",
+      "domain_verified": true
+    },
+    {
+      "language": "af",
+      "name": "Netwerk24",
+      "domain": "netwerk24.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; paywall [I]",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "af",
+      "name": "Maroela Media",
+      "domain": "maroelamedia.co.za",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "af",
+      "name": "Die Burger",
+      "domain": "netwerk24.com",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; part of Netwerk24",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "af",
+      "name": "Beeld",
+      "domain": "netwerk24.com",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; part of Netwerk24",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "af",
+      "name": "Rapport",
+      "domain": "netwerk24.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; part of Netwerk24",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "af",
+      "name": "SABC Nuus",
+      "domain": "sabcnews.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "af",
+      "name": "RSG",
+      "domain": "rsg.co.za",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; radio",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "Telex",
+      "domain": "telex.hu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; polarised media: balance; never auto politics",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "444",
+      "domain": "444.hu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "HVG",
+      "domain": "hvg.hu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "Index",
+      "domain": "index.hu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "Magyar Nemzet",
+      "domain": "magyarnemzet.hu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "Népszava",
+      "domain": "nepszava.hu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "Portfolio",
+      "domain": "portfolio.hu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; business",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hu",
+      "name": "hirado.hu (MTVA)",
+      "domain": "hirado.hu",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state media: balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "PAP",
+      "domain": "pap.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "TVN24",
+      "domain": "tvn24.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance (pl.md §3.3)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "Polsat News",
+      "domain": "polsatnews.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "TVP Info",
+      "domain": "tvp.info",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "Onet",
+      "domain": "onet.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "Wirtualna Polska",
+      "domain": "wp.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "Rzeczpospolita",
+      "domain": "rp.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "Gazeta Wyborcza",
+      "domain": "wyborcza.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "OKO.press",
+      "domain": "oko.press",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pl",
+      "name": "Przegląd Sportowy",
+      "domain": "przegladsportowy.onet.pl",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; sport",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "ČT24",
+      "domain": "ct24.ceskatelevize.cz",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "iROZHLAS",
+      "domain": "irozhlas.cz",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "Seznam Zprávy",
+      "domain": "seznamzpravy.cz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "Deník N",
+      "domain": "denikn.cz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "Novinky.cz",
+      "domain": "novinky.cz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "iDNES.cz",
+      "domain": "idnes.cz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "Aktuálně.cz",
+      "domain": "aktualne.cz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "Respekt",
+      "domain": "respekt.cz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "cs",
+      "name": "ČT Zprávičky",
+      "domain": "decko.ceskatelevize.cz",
+      "kind": "kids",
+      "licence_note": "Daily children's news on Déčko [I]: Kids partnership with ČT",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "STVR Správy",
+      "domain": "spravy.stvr.sk",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "TASR",
+      "domain": "tasr.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "Aktuality.sk",
+      "domain": "aktuality.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "SME",
+      "domain": "sme.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "Denník N",
+      "domain": "dennikn.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "Pravda",
+      "domain": "pravda.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "Hospodárske noviny",
+      "domain": "hnonline.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "Postoj",
+      "domain": "postoj.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "TA3",
+      "domain": "ta3.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sk",
+      "name": "Noviny.sk",
+      "domain": "noviny.sk",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "HRT Vijesti",
+      "domain": "vijesti.hrt.hr",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "Index.hr",
+      "domain": "index.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "Jutarnji list",
+      "domain": "jutarnji.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "Večernji list",
+      "domain": "vecernji.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "24sata",
+      "domain": "24sata.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "tportal",
+      "domain": "tportal.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "Telegram",
+      "domain": "telegram.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "N1 Hrvatska",
+      "domain": "n1info.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; regional N1 sites may be Serbian or Bosnian: tag",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "Novi list",
+      "domain": "novilist.hr",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "HINA",
+      "domain": "hina.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "Faktograf",
+      "domain": "faktograf.hr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; fact-checking",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hr",
+      "name": "Global Voices na hrvatskom",
+      "domain": "hr.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY, commercial OK; active (latest 6 Sep 2026, ~10 items in 4 months)",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "ru",
+      "name": "BBC News Русская служба",
+      "domain": "bbc.com/russian",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; international outlet (Russian policy: no Russian state media)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "DW на русском",
+      "domain": "dw.com/ru",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "Meduza",
+      "domain": "meduza.io",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; independent, in exile",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "Novaya Gazeta Europe",
+      "domain": "novayagazeta.eu",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "RBC",
+      "domain": "rbc.ru",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; non-political sections only (ru.md §6)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "Kommersant",
+      "domain": "kommersant.ru",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; non-political sections only",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "Vedomosti",
+      "domain": "vedomosti.ru",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; non-political sections only",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "Arzamas",
+      "domain": "arzamas.academy",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; culture and history",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ru",
+      "name": "Global Voices по-русски",
+      "domain": "ru.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY; active daily (latest 8 Dec 2026)",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "ru",
+      "name": "Голос Америки (VOA Russian)",
+      "domain": "golosameriki.com",
+      "kind": "public_broadcaster",
+      "licence_note": "VOA's own material is public domain; publishing again Dec 2026; US-government framing: review",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "ERTNews",
+      "domain": "ertnews.gr",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "Kathimerini",
+      "domain": "kathimerini.gr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "EfSyn",
+      "domain": "efsyn.gr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "Naftemporiki",
+      "domain": "naftemporiki.gr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; business",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "in.gr",
+      "domain": "in.gr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "protothema",
+      "domain": "protothema.gr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "CNN Greece",
+      "domain": "cnn.gr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "LiFO",
+      "domain": "lifo.gr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "Phileleftheros (CY)",
+      "domain": "philenews.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Cyprus",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "el",
+      "name": "Sigmalive (CY)",
+      "domain": "sigmalive.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Cyprus",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "TRT Haber",
+      "domain": "trthaber.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state broadcaster: balance rule (tr.md §6)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Anadolu Ajansı",
+      "domain": "aa.com.tr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state wire agency: balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Hürriyet",
+      "domain": "hurriyet.com.tr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Sözcü",
+      "domain": "sozcu.com.tr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Cumhuriyet",
+      "domain": "cumhuriyet.com.tr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "BirGün",
+      "domain": "birgun.net",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Karar",
+      "domain": "karar.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "NTV",
+      "domain": "ntv.com.tr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Habertürk",
+      "domain": "haberturk.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "T24",
+      "domain": "t24.com.tr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "BBC News Türkçe",
+      "domain": "bbc.com/turkce",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "DW Türkçe",
+      "domain": "dw.com/tr",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Euronews Türkçe",
+      "domain": "tr.euronews.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tr",
+      "name": "Easy Turkish – Slow News in Turkish: Gündem",
+      "domain": "easyturkish.com",
+      "kind": "easy_language",
+      "licence_note": "Members-only podcast: partnership (Easy Languages)",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "NHK NEWS WEB",
+      "domain": "news.web.nhk",
+      "kind": "public_broadcaster",
+      "licence_note": "\"NHKウェブサイトはすべてNHKの著作物です\"; NHK asks to be contacted before any AI analysis of its text: link out, take facts from Kyodo/Jiji/papers until a contract (synthesis correction: the survey listed it as a rewrite seed)",
+      "reuse": "link_only",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "NHK NEWS WEB EASY",
+      "domain": "news.web.nhk/news/easy/",
+      "kind": "easy_language",
+      "licence_note": "All rights NHK: link-out and partnership only",
+      "reuse": "link_only",
+      "domain_verified": true
+    },
+    {
+      "language": "ja",
+      "name": "Asahi Shimbun",
+      "domain": "asahi.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "Yomiuri Shimbun",
+      "domain": "yomiuri.co.jp",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "Nikkei",
+      "domain": "nikkei.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; business",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "Mainichi Shimbun",
+      "domain": "mainichi.jp",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "Kyodo News",
+      "domain": "kyodonews.jp",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "Jiji Press",
+      "domain": "jiji.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ja",
+      "name": "Global Voices 日本語",
+      "domain": "ja.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY; low activity",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "Yonhap",
+      "domain": "yna.co.kr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "KBS News",
+      "domain": "news.kbs.co.kr",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "MBC News",
+      "domain": "imnews.imbc.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "SBS News",
+      "domain": "news.sbs.co.kr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "JTBC News",
+      "domain": "news.jtbc.co.kr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "YTN",
+      "domain": "ytn.co.kr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "Hankyoreh",
+      "domain": "hani.co.kr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "Chosun Ilbo",
+      "domain": "chosun.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "JoongAng Ilbo",
+      "domain": "joongang.co.kr",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "BBC News 코리아",
+      "domain": "bbc.com/korean",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ko",
+      "name": "정책브리핑 (korea.kr)",
+      "domain": "korea.kr",
+      "kind": "national",
+      "licence_note": "KOGL Type 1 for text only (commercial and derivatives allowed with credit); photos and video excluded; government policy topics: never auto-post politics",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "ko",
+      "name": "VOA Korea",
+      "domain": "voakorea.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain; publishing again; US-government framing on North Korea: review",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "Xinhua",
+      "domain": "news.cn",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state media: politics via review",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "People's Daily",
+      "domain": "people.com.cn",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state media: politics via review",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "China News Service",
+      "domain": "chinanews.com.cn",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state media",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "Caixin",
+      "domain": "caixin.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; business",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "Lianhe Zaobao (SG)",
+      "domain": "zaobao.com.sg",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Singapore",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "BBC News 中文",
+      "domain": "bbc.com/zhongwen",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "DW 中文",
+      "domain": "dw.com/zh",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "FT中文网",
+      "domain": "ftchinese.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "VOA 中文",
+      "domain": "voachinese.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain; publishing again; framing review",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zh",
+      "name": "Global Voices 中文",
+      "domain": "zh.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "BBC Hindi",
+      "domain": "bbc.com/hindi",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "DW Hindi",
+      "domain": "dw.com/hi",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "DD News",
+      "domain": "ddnews.gov.in",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state broadcaster",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "Dainik Bhaskar",
+      "domain": "bhaskar.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "Dainik Jagran",
+      "domain": "jagran.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "Amar Ujala",
+      "domain": "amarujala.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "Live Hindustan",
+      "domain": "livehindustan.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "Navbharat Times",
+      "domain": "navbharattimes.indiatimes.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "hi",
+      "name": "Global Voices हिन्दी",
+      "domain": "hi.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "BBC Arabic",
+      "domain": "bbc.com/arabic",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; conflict topics never auto",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "DW Arabic",
+      "domain": "dw.com/ar",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "Al Jazeera",
+      "domain": "aljazeera.net",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "Sky News Arabia",
+      "domain": "skynewsarabia.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "CNN Arabic",
+      "domain": "arabic.cnn.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "Independent Arabia",
+      "domain": "independentarabia.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "Asharq Al-Awsat",
+      "domain": "aawsat.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "Youm7",
+      "domain": "youm7.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Egyptian",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "Al-Shorouk",
+      "domain": "shorouknews.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Egyptian",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ar",
+      "name": "Global Voices العربية",
+      "domain": "ar.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "Antara",
+      "domain": "antaranews.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "Kompas",
+      "domain": "kompas.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "detik",
+      "domain": "detik.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "CNN Indonesia",
+      "domain": "cnnindonesia.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "Tempo",
+      "domain": "tempo.co",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "BBC News Indonesia",
+      "domain": "bbc.com/indonesia",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "DW Indonesia",
+      "domain": "dw.com/id",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "Narasi",
+      "domain": "narasi.tv",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "Global Voices Indonesia",
+      "domain": "id.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "id",
+      "name": "VOA Indonesia",
+      "domain": "voaindonesia.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain archive, frozen Mar 2025: evergreen features only",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Astro Awani",
+      "domain": "astroawani.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Berita RTM",
+      "domain": "berita.rtm.gov.my",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state broadcaster",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Bernama",
+      "domain": "bernama.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; national wire agency",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Berita Harian",
+      "domain": "bharian.com.my",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Harian Metro",
+      "domain": "hmetro.com.my",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Utusan Malaysia",
+      "domain": "utusan.com.my",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Sinar Harian",
+      "domain": "sinarharian.com.my",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ms",
+      "name": "Malaysiakini (BM)",
+      "domain": "malaysiakini.com/my",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "VnExpress",
+      "domain": "vnexpress.net",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "Tuổi Trẻ",
+      "domain": "tuoitre.vn",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "Thanh Niên",
+      "domain": "thanhnien.vn",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "Dân Trí",
+      "domain": "dantri.com.vn",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "VietnamPlus",
+      "domain": "vietnamplus.vn",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state news agency (VNA)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "VTV",
+      "domain": "vtv.vn",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state broadcaster",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "BBC News Tiếng Việt",
+      "domain": "bbc.com/vietnamese",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; politically sensitive in Vietnam [I]: review",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "vi",
+      "name": "VOA Tiếng Việt",
+      "domain": "voatiengviet.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain archive, frozen Mar 2025; non-political topics first",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "GMA News Balitambayan",
+      "domain": "gmanetwork.com/news/balitambayan",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "Pilipino Star Ngayon",
+      "domain": "philstar.com/pilipino-star-ngayon",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "Bombo Radyo",
+      "domain": "bomboradyo.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "RMN",
+      "domain": "rmn.ph",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "ABS-CBN News",
+      "domain": "news.abs-cbn.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "Abante",
+      "domain": "abante.com.ph",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "Bandera",
+      "domain": "bandera.inquirer.net",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tl",
+      "name": "Global Voices sa Filipino",
+      "domain": "fil.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ceb",
+      "name": "SunStar Superbalita Cebu",
+      "domain": "sunstar.com.ph/superbalitacebu",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; daily Cebuano text; courtesy outreach",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ceb",
+      "name": "SunStar Superbalita Davao",
+      "domain": "sunstar.com.ph/superbalitadavao",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ceb",
+      "name": "Banat",
+      "domain": "banat.news",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ceb",
+      "name": "Bombo Radyo Cebu",
+      "domain": "bomboradyo.com/cebu",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ceb",
+      "name": "Balitang Bisdak (GMA Regional TV)",
+      "domain": "gmanetwork.com/regionaltv",
+      "kind": "regional",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "sw",
+      "name": "BBC News Swahili",
+      "domain": "bbc.com/swahili",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "DW Kiswahili",
+      "domain": "dw.com/sw",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "Taifa Leo",
+      "domain": "taifaleo.nation.co.ke",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Kenya",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "Habari Leo",
+      "domain": "habarileo.co.tz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Tanzania",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "Mwananchi",
+      "domain": "mwananchi.co.tz",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Tanzania",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "UN News Kiswahili",
+      "domain": "news.un.org/sw",
+      "kind": "national",
+      "licence_note": "Republication only \"in their entirety, without any edits\" [I]: facts-only rewrite, never level their text",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "RFI Kiswahili",
+      "domain": "rfi.fr/sw",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; returned 403 to script; FMM forbids AI use of its content: facts via normal search only",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "Global Voices Kiswahili",
+      "domain": "sw.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY; small, irregular",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "sw",
+      "name": "VOA Swahili",
+      "domain": "voaswahili.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain archive, frozen Mar 2025",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ln",
+      "name": "Radio Okapi",
+      "domain": "radiookapi.net",
+      "kind": "national",
+      "licence_note": "No reuse licence; mostly French text; \"Journal lingala\" MP3 needs a licence (Fondation Hirondelle). Retell French-language Congolese news in Lingala with human review",
+      "reuse": "licence_needed",
+      "domain_verified": true
+    },
+    {
+      "language": "ln",
+      "name": "mbokamosika.com",
+      "domain": "mbokamosika.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; now mostly French",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "ht",
+      "name": "Le Nouvelliste",
+      "domain": "lenouvelliste.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; French-language: retell in Kreyòl",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "ht",
+      "name": "Ayibopost",
+      "domain": "ayibopost.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Kreyòl share unmeasured",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ht",
+      "name": "Haïti Liberté",
+      "domain": "haitiliberte.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; 403 to script",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ht",
+      "name": "VOA Kreyòl",
+      "domain": "voanouvel.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain archive, Kreyòl text, frozen Mar 2025 (NOT voalakay.com)",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "jam",
+      "name": "The Gleaner",
+      "domain": "jamaica-gleaner.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; English press: retell in Patwa (source_language en)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "jam",
+      "name": "Jamaica Observer",
+      "domain": "jamaicaobserver.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; English press: retell in Patwa",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "pcm",
+      "name": "BBC News Pidgin",
+      "domain": "bbc.com/pidgin",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; main Pidgin news seed; BBC text licence by outreach for showing originals",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "so",
+      "name": "BBC News Somali",
+      "domain": "bbc.com/somali",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "so",
+      "name": "VOA Somali",
+      "domain": "voasomali.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain archive, frozen Mar 2025",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "so",
+      "name": "Radio Ergo",
+      "domain": "radioergo.org",
+      "kind": "national",
+      "licence_note": "Humanitarian Somali radio; no reuse statement (bot check): outreach",
+      "reuse": "licence_needed",
+      "domain_verified": false
+    },
+    {
+      "language": "tw",
+      "name": "Akan Kaseɛbɔ",
+      "domain": "akannews.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Twi text; returned 406 to script",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "tw",
+      "name": "Adom News",
+      "domain": "adomonline.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "tw",
+      "name": "GhanaWeb TV Asemsebe",
+      "domain": "ghanaweb.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; video; also retell English Ghanaian news in Twi",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "kea",
+      "name": "RTC Cabo Verde",
+      "domain": "rtc.cv",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; Portuguese-language: retell in Kriolu",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ha",
+      "name": "BBC News Hausa",
+      "domain": "bbc.com/hausa",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "ha",
+      "name": "VOA Hausa",
+      "domain": "voahausa.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain archive, frozen Mar 2025",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "am",
+      "name": "BBC News Amharic",
+      "domain": "bbc.com/amharic",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance labels (am.md §6)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "am",
+      "name": "EBC",
+      "domain": "ebc.et",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; state broadcaster: balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "am",
+      "name": "Fana",
+      "domain": "fanabc.com",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; balance",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "am",
+      "name": "DW Amharic",
+      "domain": "dw.com/am",
+      "kind": "public_broadcaster",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "am",
+      "name": "VOA Amharic",
+      "domain": "amharic.voanews.com",
+      "kind": "public_broadcaster",
+      "licence_note": "Public domain archive, frozen Mar 2025 (12,235 videos)",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "am",
+      "name": "Global Voices Amharic",
+      "domain": "am.globalvoices.org",
+      "kind": "national",
+      "licence_note": "CC BY; small",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    },
+    {
+      "language": "zu",
+      "name": "Isolezwe",
+      "domain": "isolezwe.co.za",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zu",
+      "name": "Ilanga",
+      "domain": "ilanganews.co.za",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article",
+      "reuse": "rewrite_ok",
+      "domain_verified": false
+    },
+    {
+      "language": "zu",
+      "name": "Vuk'uzenzele",
+      "domain": "vukuzenzele.gov.za",
+      "kind": "national",
+      "licence_note": "Outlet terms; facts only: Okiri writes its own levelled text and links the article; South African state copyright [I]: facts only until checked",
+      "reuse": "rewrite_ok",
+      "domain_verified": true
+    }
+  ],
+  "excluded": [
+    {
+      "language": "ht",
+      "name": "Voa Lakay",
+      "domain": "voalakay.com",
+      "reason": "Look-alike: not shown to be Voice of America; lapsed domain. The real service is voanouvel.com."
+    },
+    {
+      "language": "en",
+      "name": "News in Levels",
+      "domain": "newsinlevels.com",
+      "reason": "All rights reserved learner-news product (a competitor), not a facts source [I]."
+    },
+    {
+      "language": "en",
+      "name": "Breaking News English",
+      "domain": "breakingnewsenglish.com",
+      "reason": "All rights reserved learner-news product (a competitor), not a facts source [I]."
+    }
+  ]
+}

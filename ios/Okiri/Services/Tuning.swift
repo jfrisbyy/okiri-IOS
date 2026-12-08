@@ -2763,4 +2763,25 @@ nonisolated extension Tuning {
     /// Attempts at the IFrame API host page before a player reports the API as unreachable (no direct-embed fallback:
     /// the app never drives YouTube's page outside the IFrame API).
     static let youTubeApiLoadAttempts: Int = 3
+
+    // MARK: Source pages (wave 5; pass 3 notes "Source pages", "Moments inside episodes", "On demand, not mirrored")
+
+    /// The `source` function (a channel's, outlet's or official account's page; works signed out).
+    static let sourcePageFunction: String = "source"
+    /// Timeout of one page request, and of the first-play call made before a page video plays, seconds.
+    static let sourcePageTimeout: Double = 10
+    static let sourcePagePlayTimeout: Double = 4
+    /// Opening a page is a light taste signal (lighter than a follow: `tasteFollowTopicDelta` 0.5, creator +1).
+    static let sourcePageTopicDelta: Double = 0.05
+    static let sourcePageCreatorDelta: Double = 0.15
+    /// An episode this many bands or more above the learner opens on its easiest moment, not at the start.
+    static let sourcePageHardAboveBands: Int = 1
+    /// "Keep watching from here" only when at least this much of the full video is left after the clip, seconds.
+    static let sourcePageResumeMinRemaining: Double = 20
+    /// Most moments in "Best moments" / "Highlights".
+    static let sourcePageBestMomentsMax: Int = 12
+    /// Most entries one section shows before "Show all".
+    static let sourcePageSectionPreview: Int = 12
+    /// Load the next uploads page when this close to the end of the last section.
+    static let sourcePageMoreThreshold: Int = 4
 }

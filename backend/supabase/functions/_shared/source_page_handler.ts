@@ -233,7 +233,7 @@ async function channelPage(
     }
   }
 
-  let uploads: SourceEpisode[] = [];
+  const uploads: SourceEpisode[] = [];
   if (cache && cache.uploads.length > 0) {
     const poolIds = new Set(pool.map((e) => e.videoId));
     const candidates = cache.uploads.filter((u) => typeof u.id === "string" && !poolIds.has(u.id));
@@ -245,7 +245,6 @@ async function channelPage(
     }
   }
   const episodes = mergeEpisodes(pool, uploads);
-  uploads = [];
   // Every source gets a page, but only checked content shows: nothing checked → no page.
   if (episodes.length === 0 && !channel) return null;
 

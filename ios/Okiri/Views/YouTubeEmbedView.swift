@@ -20,9 +20,19 @@
 //  never show YouTube's error page: the embed stays invisible until the video's first
 //  real frame (`hasFrame`), and a failed one stays invisible.
 //
-//  If the IFrame API does not come up in `Tuning.youTubeApiReadyTimeoutSeconds`, a
-//  player falls back to the direct embed URL it used before (one page per video),
-//  where errors are read from the page's player response and error overlay.
+//  If the IFrame API does not come up in `Tuning.youTubeApiReadyTimeoutSeconds`, the
+//  player reloads its host page (up to `Tuning.youTubeApiLoadAttempts` times; the next
+//  load tries again). There is no direct-embed fallback any more.
+//
+//  FE-19 (wave 5), the player identity fix (both modes; YouTube RMF "API Client
+//  Identity", docs/youtube-quota-application.md §6.2 item 2): the host page is loaded
+//  with the app's own origin, `https://<bundle id>` (`YouTubePlayerIdentity`), so the
+//  Referer YouTube sees is the bundle ID, and the same value goes in `origin` and
+//  `widget_referrer`; the web view keeps the system's own user agent; the page drives
+//  the player only through documented `YT.Player` calls (never YouTube's internal
+//  `movie_player`). The player parameters (`YouTubePlayerVars`) follow store mode:
+//  YouTube's controls and captions in store mode, Okiri's own chrome outside it. They
+//  are fixed for a page's life, so a change rebuilds the pool's pages (`configure`).
 //
 //  The controller OWNS a single WKWebView instance, so the same player can be
 //  re-parented between the portrait layout and the fullscreen cinema view, or between
@@ -64,16 +74,17 @@ final class YouTubePlayerController {
 
     /// Every refusal, for the pool (the feed drops the card). Called once per load.
     @ObservationIgnored var onFailure: ((PlaybackFailure) -> Void)?
+    /// The page's player parameters (origin, controls, captions); fixed for the page's life.
+    let vars: YouTubePlayerVars
 
     /// How a video is loaded into the page.
     enum LoadStyle: String {
         case play, prime, cue
     }
 
-    private enum Mode { case api, direct }
-
-    @ObservationIgnored private var mode: Mode = .api
     @ObservationIgnored private var apiReady = false
+    /// Host page loads that did not bring the IFrame API up (reset by every new load).
+    @ObservationIgnored private var apiAttempts = 0
     /// Bumped by every load; the page tags its messages with it, so a late message about
     /// the previous video is ignored.
     @ObservationIgnored private var generation = 0
@@ -81,16 +92,13 @@ final class YouTubePlayerController {
     @ObservationIgnored private var apiTimeout: Task<Void, Never>?
     @ObservationIgnored private var navigationProxy: NavigationProxy?
 
-    /// IFrame API host pages that never came up in this run; from two on, new players
-    /// start on the direct embed.
-    private static var apiFailures = 0
     private static let log = Logger(subsystem: "app.okiri", category: "player")
 
-    init(videoId: String, autoplay: Bool = true, startAt: Double? = nil) {
+    init(videoId: String, autoplay: Bool = true, startAt: Double? = nil, vars: YouTubePlayerVars? = nil) {
         self.videoId = videoId
         self.autoplay = autoplay
         self.startAt = startAt
-        if Self.apiFailures >= 2 { mode = .direct }
+        self.vars = vars ?? YouTubePlayerPool.shared.vars
         setupWebView()
         if !videoId.isEmpty { load(videoId: videoId, startAt: startAt, style: autoplay ? .play : .cue) }
     }
@@ -103,21 +111,19 @@ final class YouTubePlayerController {
 
     // MARK: Commands
 
-    func play() {
-        command("okiriPlay()", direct: "if(p&&p.playVideo) p.playVideo();")
-    }
+    func play() { command("okiriPlay()") }
 
-    func pause() { command("okiriPause()", direct: "if(p&&p.pauseVideo) p.pauseVideo();") }
+    func pause() { command("okiriPause()") }
 
     func seek(to time: Double) {
         let t = max(0, time.isFinite ? time : 0)
         currentTime = t
-        command("okiriSeek(\(t))", direct: "if(p&&p.seekTo) p.seekTo(\(t), true);")
+        command("okiriSeek(\(t))")
     }
 
     func setRate(_ rate: Double) {
         playbackRate = rate
-        command("okiriRate(\(rate))", direct: "if(p&&p.setPlaybackRate) p.setPlaybackRate(\(rate));")
+        command("okiriRate(\(rate))")
     }
 
     func togglePlay() { isPlaying ? pause() : play() }
@@ -149,23 +155,22 @@ final class YouTubePlayerController {
         currentTime = max(0, startAt ?? 0)
         duration = 0
         guard !videoId.isEmpty else { return }
-        switch mode {
-        case .api:
-            if apiReady { sendLoad() } else { armApiTimeout() }
-        case .direct:
-            loadDirect()
+        if apiReady {
+            sendLoad()
+        } else if apiTimeout == nil && apiAttempts >= max(1, Tuning.youTubeApiLoadAttempts) {
+            // Every attempt so far failed (offline, say): this load tries the host page again.
+            apiAttempts = 0
+            loadHost()
+            armApiTimeout()
+        } else {
+            armApiTimeout()
         }
     }
 
     /// A cued player becomes the next card: buffer it muted and pause on its first frame.
     func prime() {
         guard !videoId.isEmpty, failure == nil, !hasFrame else { return }
-        switch mode {
-        case .api:
-            if apiReady { evaluate("okiriPrime(\(generation))") } else { pendingStyle = .prime }
-        case .direct:
-            break   // the direct embed has no muted preload; the card plays it on arrival
-        }
+        if apiReady { evaluate("okiriPrime(\(generation))") } else { pendingStyle = .prime }
     }
 
     /// Stop the video and keep the page warm (a pool slot nobody wants right now).
@@ -177,7 +182,7 @@ final class YouTubePlayerController {
         hasFrame = false
         isPrimed = false
         failure = nil
-        if mode == .api, apiReady { evaluate("okiriStop()") } else if mode == .direct { webView?.stopLoading() }
+        if apiReady { evaluate("okiriStop()") }
     }
 
     /// Stop and release the page for good (memory warning, Watch closing). The
@@ -203,9 +208,6 @@ final class YouTubePlayerController {
         let proxy = ScriptProxy()
         proxy.controller = self
         userContent.add(proxy, name: "bridge")
-        // The direct embed's bridge; the API host page carries its own.
-        let script = WKUserScript(source: Self.directBridgeJS, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
-        userContent.addUserScript(script)
         config.userContentController = userContent
 
         let wv = WKWebView(frame: .zero, configuration: config)
@@ -214,18 +216,19 @@ final class YouTubePlayerController {
         wv.isOpaque = false
         wv.backgroundColor = .black
         wv.scrollView.backgroundColor = .black
-        wv.customUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+        // FE-19: the system's own user agent (no customUserAgent): the player is told the truth about the client.
         let nav = NavigationProxy()
         nav.controller = self
         wv.navigationDelegate = nav
         navigationProxy = nav
         self.webView = wv
-        if mode == .api { loadHost() }
+        loadHost()
     }
 
+    /// The IFrame API host page, with the app's own origin as its base URL (so the Referer is the bundle ID).
     private func loadHost() {
         apiReady = false
-        webView.loadHTMLString(Self.hostHTML, baseURL: URL(string: Tuning.youTubeEmbedOrigin))
+        webView.loadHTMLString(Self.hostHTML(vars), baseURL: URL(string: vars.origin))
     }
 
     private func sendLoad() {
@@ -248,18 +251,16 @@ final class YouTubePlayerController {
 
     private func apiDidTimeOut() {
         apiTimeout = nil
-        guard mode == .api, !apiReady, !videoId.isEmpty else { return }
-        Self.apiFailures += 1
-        Self.log.error("IFrame API did not come up; falling back to the direct embed")
-        mode = .direct
-        loadDirect()
-    }
-
-    private func loadDirect() {
-        let style = pendingStyle
-        if let url = URL(string: Self.embedURL(videoId, autoplay: style == .play, startAt: startAt)) {
-            webView.load(URLRequest(url: url))
+        guard !apiReady else { return }
+        apiAttempts += 1
+        guard apiAttempts < max(1, Tuning.youTubeApiLoadAttempts) else {
+            // No direct-embed fallback (FE-19): the card keeps its poster; the next load tries again.
+            Self.log.error("IFrame API did not come up after \(self.apiAttempts) attempts")
+            return
         }
+        Self.log.notice("IFrame API did not come up; reloading the host page")
+        loadHost()
+        if !videoId.isEmpty { armApiTimeout() }
     }
 
     /// The web content process died (memory): bring the page back with the same video, cued.
@@ -267,26 +268,16 @@ final class YouTubePlayerController {
         Self.log.error("player web content terminated; reloading")
         let id = videoId, start = startAt
         apiReady = false
-        if mode == .api { loadHost() }
+        loadHost()
         if !id.isEmpty { load(videoId: id, startAt: start, style: .cue) }
     }
 
-    private func command(_ api: String, direct: String) {
-        switch mode {
-        case .api: if apiReady { evaluate(api) }
-        case .direct: evaluate("(function(){var p=document.getElementById('movie_player');\(direct)})();")
-        }
+    private func command(_ api: String) {
+        if apiReady { evaluate(api) }
     }
 
     private func evaluate(_ js: String) {
         webView?.evaluateJavaScript(js + "; true;", completionHandler: nil)
-    }
-
-    private static func embedURL(_ id: String, autoplay: Bool = true, startAt: Double? = nil) -> String {
-        // controls=0 + fs=0 + disablekb=1 hides YouTube's own chrome; we render
-        // our own native controls on top in SwiftUI.
-        let start = startAt.map { $0.isFinite ? "&start=\(Int(max(0, $0)))" : "" } ?? ""
-        return "https://www.youtube.com/embed/\(id)?enablejsapi=1&playsinline=1&autoplay=\(autoplay ? 1 : 0)&controls=0&modestbranding=1&rel=0&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&origin=\(Tuning.youTubeEmbedOrigin)\(start)"
     }
 
     // MARK: Messages
@@ -295,17 +286,15 @@ final class YouTubePlayerController {
         guard let type = body["type"] as? String else { return }
         if type == "api" {
             apiReady = true
+            apiAttempts = 0
             apiTimeout?.cancel()
             apiTimeout = nil
             if !videoId.isEmpty { sendLoad() }
             return
         }
         // Everything else is about one load: drop what concerns an earlier one.
-        if mode == .api, let gen = body["gen"] as? Int, gen != generation { return }
+        if let gen = body["gen"] as? Int, gen != generation { return }
         switch type {
-        case "ready":   // the direct embed found its player
-            isReady = true
-            if let d = body["duration"] as? Double, d > 0 { duration = d }
         case "time", "state":
             if let c = body["current"] as? Double, c.isFinite { currentTime = c }
             if let d = body["duration"] as? Double, d > 0 { duration = d }
@@ -317,7 +306,6 @@ final class YouTubePlayerController {
                 } else if state == 2 || state == 0 {
                     isPlaying = false
                 }
-                if mode == .direct, state >= 0 { isReady = true }
             }
         case "primed":
             if let d = body["duration"] as? Double, d > 0 { duration = d }
@@ -362,7 +350,7 @@ final class YouTubePlayerController {
     /// The IFrame API host page. Commands: okiriLoad(gen, id, start, 'play'|'prime'|'cue'),
     /// okiriPrime(gen), okiriPlay(), okiriPause(), okiriSeek(t), okiriRate(r), okiriStop().
     /// Messages: api, state, time, primed, error — each tagged with the load's `gen`.
-    private static let hostHTML = """
+    private static func hostHTML(_ vars: YouTubePlayerVars) -> String { """
     <!DOCTYPE html><html><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
     <style>html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}\
@@ -375,9 +363,7 @@ final class YouTubePlayerController {
     function tick(){if(!P||!apiReady||!vid||priming)return;var s=-1;try{s=P.getPlayerState();}catch(e){}
       if(s===1)send({type:'time',current:num(function(){return P.getCurrentTime();}),duration:num(function(){return P.getDuration();}),state:s});}
     function onYouTubeIframeAPIReady(){
-      P=new YT.Player('player',{width:'100%',height:'100%',playerVars:{playsinline:1,controls:0,modestbranding:1,rel:0,
-        iv_load_policy:3,cc_load_policy:0,fs:0,disablekb:1,enablejsapi:1,origin:'\(Tuning.youTubeEmbedOrigin)',
-        widget_referrer:'\(Tuning.youTubeEmbedOrigin)'},
+      P=new YT.Player('player',{width:'100%',height:'100%',playerVars:\(vars.javaScriptObject),
         events:{
           onReady:function(){apiReady=true;if(poll)clearInterval(poll);poll=setInterval(tick,\(Tuning.youTubeTimePollMilliseconds));
             send({type:'api'});if(pending){var a=pending;pending=null;okiriLoad(a[0],a[1],a[2],a[3]);}},
@@ -409,55 +395,7 @@ final class YouTubePlayerController {
     <script src="https://www.youtube.com/iframe_api"></script>
     </body></html>
     """
-
-    /// Injected into the direct embed page (the fallback): finds the page's own player,
-    /// reports ready/time/state, and reads a refusal from the player response
-    /// (playabilityStatus) or the error overlay, as the IFrame API's codes.
-    private static let directBridgeJS = """
-    (function() {
-      if (!/\\/embed\\//.test(location.pathname)) return;
-      var pollId = null, ready = false, failed = false;
-      function send(obj) { try { window.webkit.messageHandlers.bridge.postMessage(obj); } catch(e) {} }
-      function refusal(p) {
-        try {
-          var r = p && p.getPlayerResponse && p.getPlayerResponse();
-          var s = r && r.playabilityStatus && r.playabilityStatus.status;
-          if (s && s !== 'OK') return s === 'ERROR' ? 100 : 150;
-        } catch(e) {}
-        var el = document.querySelector('.ytp-error');
-        if (el && el.offsetParent !== null) return 100;
-        return 0;
-      }
-      function check(p) {
-        if (failed) return true;
-        var code = refusal(p);
-        if (code) { failed = true; send({ type: 'error', code: code }); return true; }
-        return false;
-      }
-      function setup() {
-        var p = document.getElementById('movie_player');
-        if (check(p)) return true;
-        if (p && typeof p.getPlayerState === 'function') {
-          if (!ready) {
-            ready = true;
-            send({ type: 'ready', duration: p.getDuration() || 0 });
-            try { p.addEventListener('onError', function(c) { if (!failed) { failed = true; send({ type: 'error', code: c }); } }); } catch(e) {}
-          }
-          if (pollId) clearInterval(pollId);
-          pollId = setInterval(function() {
-            try {
-              if (check(p)) { clearInterval(pollId); return; }
-              send({ type: 'time', current: p.getCurrentTime(), duration: p.getDuration(), state: p.getPlayerState() });
-            } catch(e) {}
-          }, \(Tuning.youTubeTimePollMilliseconds));
-          return true;
-        }
-        return false;
-      }
-      var finder = setInterval(function() { if (setup()) clearInterval(finder); }, \(Tuning.youTubePlayerFinderMilliseconds));
-    })();
-    true;
-    """
+    }
 }
 
 // MARK: - Pool
@@ -478,6 +416,14 @@ final class YouTubePlayerPool {
     @ObservationIgnored private var players: [YouTubePlayerController] = []
     @ObservationIgnored private var currentCardId: String?
     @ObservationIgnored private var capacity = Tuning.feedPlayerPoolSize
+    /// FE-19: the parameters every new player page gets (store mode, identity, caption language).
+    @ObservationIgnored private(set) var vars = YouTubePlayerVars.make(
+        config: RemoteConfigState.current, bundleIdentifier: Bundle.main.bundleIdentifier, captionLanguage: nil)
+    /// The learner's target language, for YouTube's captions in store mode (`cc_lang_pref`).
+    @ObservationIgnored private var captionLanguage: String?
+    /// The last `sync` (a reconfiguration hands the cards new players at once).
+    @ObservationIgnored private var lastWants: [FeedPlayerPoolPlan.Want] = []
+    @ObservationIgnored private var lastItems: [FeedItem] = []
     @ObservationIgnored private var memoryObserver: NSObjectProtocol?
     private let parking: UIView
 
@@ -499,7 +445,7 @@ final class YouTubePlayerPool {
     /// App launch: one player loads the IFrame API now, so the first card is fast too.
     func warmUp() {
         guard players.isEmpty else { return }
-        add(YouTubePlayerController())
+        add(YouTubePlayerController(videoId: "", autoplay: false, startAt: nil, vars: vars))
         slots = [nil]
     }
 
@@ -516,10 +462,12 @@ final class YouTubePlayerPool {
     /// reloaded (a cued one ahead becomes primed once it is next); freed players load
     /// the newly wanted cards.
     func sync(_ wants: [FeedPlayerPoolPlan.Want], items: [FeedItem]) {
+        lastWants = wants
+        lastItems = items
         currentCardId = wants.first { $0.role == .current }?.id
         let byId = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let next = FeedPlayerPoolPlan.assign(wanted: wants.map(\.id), slots: slots, capacity: capacity)
-        while players.count < next.count { add(YouTubePlayerController()) }
+        while players.count < next.count { add(YouTubePlayerController(videoId: "", autoplay: false, startAt: nil, vars: vars)) }
         var updated = next
         if updated.count < players.count { updated += Array(repeating: nil, count: players.count - updated.count) }
         for (index, cardId) in updated.enumerated() {
@@ -542,8 +490,30 @@ final class YouTubePlayerPool {
         if updated != slots { slots = updated }
     }
 
+    /// FE-19: the parameters for a config and the learner's target language (nil keeps the last one). The pages are
+    /// fixed for their life, so when the parameters change (store mode switched, another identity, another caption
+    /// language in store mode) every player is torn down and the cards get new ones at once; otherwise a no-op.
+    func configure(config: RemoteConfig, captionLanguage: String?) {
+        if let captionLanguage { self.captionLanguage = captionLanguage }
+        let next = YouTubePlayerVars.make(config: config, bundleIdentifier: Bundle.main.bundleIdentifier,
+                                          captionLanguage: self.captionLanguage)
+        guard next != vars else { return }
+        vars = next
+        let wasWarm = !players.isEmpty
+        for player in players { player.tearDown() }
+        players = []
+        slots = []
+        if !lastWants.isEmpty {
+            sync(lastWants, items: lastItems)
+        } else if wasWarm {
+            warmUp()
+        }
+    }
+
     /// Every card lets go (a refresh): players stay warm, empty.
     func releaseAll() {
+        lastWants = []
+        lastItems = []
         for player in players { player.release() }
         currentCardId = nil
         slots = Array(repeating: nil, count: players.count)
@@ -631,12 +601,15 @@ struct YouTubeEmbedView: UIViewRepresentable {
         // YouTube's own chrome is hidden (controls=0) and the app draws its own
         // labelled transport controls, so the page's invisible buttons must not
         // reach VoiceOver; the host view supplies the accessible name.
-        wv.accessibilityElementsHidden = true
+        // FE-19 store mode (controls=1): YouTube's own controls are the player's UI, so
+        // VoiceOver reaches them and the container is not one opaque element.
+        let youTubeControls = controller.vars.controls
+        wv.accessibilityElementsHidden = !youTubeControls
         // With the only subtree hidden there would be nothing left for VoiceOver
         // to focus, so the container itself becomes the element that the SwiftUI
         // `.accessibilityLabel("Video: …")` names.
-        container.isAccessibilityElement = true
-        container.accessibilityTraits = .image
+        container.isAccessibilityElement = !youTubeControls
+        container.accessibilityTraits = youTubeControls ? [] : .image
         container.addSubview(wv)
         NSLayoutConstraint.activate([
             wv.leadingAnchor.constraint(equalTo: container.leadingAnchor),

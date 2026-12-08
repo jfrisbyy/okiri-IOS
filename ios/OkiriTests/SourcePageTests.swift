@@ -1,0 +1,332 @@
+//
+//  SourcePageTests.swift
+//  OkiriTests
+//
+//  Wave 5, source pages (pass 3 notes, 8 December 2026: "Source pages", "Moments inside episodes",
+//  "On demand, not mirrored", "Every source gets a page; only checked content shows"): the wire,
+//  the page model (header, sections by kind of source, "Easy for you" first, moments as chapters,
+//  "Keep watching from here", what a tap plays, "more" pages), the request and answers, and
+//  FeedModel's open signal, event and Follow. French and the synthetic "xx". Every title here is a
+//  placeholder ("Episode 1"), never target text a learner would see.
+//
+
+import Foundation
+import Testing
+@testable import Okiri
+
+@MainActor
+struct SourcePageTests {
+    private let now = EngineFixtures.now
+    private let languages: [TargetLanguageConfig] = [.french, .synthetic()]
+    private let channel = "UC" + String(repeating: "a", count: 22)
+    private let otherChannel = "UC" + String(repeating: "b", count: 22)
+
+    private func vid(_ n: Int) -> String { "vid" + String(format: "%08d", n) }
+
+    private func ref(_ kind: SourceRef.Kind = .video, id: String? = nil, name: String = "Channel") -> SourceRef {
+        SourceRef(kind: kind, id: id ?? channel, platform: kind == .video ? .youtube : kind == .news ? .news : .okiri, name: name)
+    }
+
+    /// A pool clip's feed item, as the server builds it (placeholders only).
+    private func clipItemJSON(_ n: Int, language: String, level: String = "A2") -> String {
+        """
+        {"v":2,"id":"yt:\(vid(n))","kind":"clip","language":"\(language)","topic":"entertainment","topics":[],
+         "level":"\(level)","levelIsEstimate":true,"title":"Episode \(n)",
+         "source":{"creator":"Channel","platform":"youtube","url":"https://www.youtube.com/watch?v=\(vid(n))"},
+         "publishedAt":"2026-12-0\(n)T10:00:00Z",
+         "video":{"videoId":"\(vid(n))","durationSeconds":1200,"clipStart":100,"clipEnd":160,"isShort":false,
+                  "thumbnailUrl":"https://img.youtube.com/vi/\(vid(n))/mqdefault.jpg","isTargetLanguageAudio":true,
+                  "requiresTargetTranscript":false},
+         "difficulty":null,"lex":null,"priors":null,"origin":{"source":"source_page","score":0,"propensity":1},
+         "starterBand":null,"sensitive":false,"channelId":"\(channel)","learnerFriendly":false}
+        """
+    }
+
+    private func articleJSON(_ n: Int, language: String, level: String = "B1") -> String {
+        """
+        {"v":2,"id":"news:story\(n):\(language):\(level)","kind":"news","language":"\(language)","topic":"news","topics":[],
+         "level":"\(level)","levelIsEstimate":false,"title":"Headline \(n)",
+         "source":{"creator":"Okiri","platform":"okiri","url":"https://outlet.example/\(n)"},
+         "publishedAt":"2026-12-0\(n)T08:00:00Z",
+         "news":{"storyId":"story\(n)","summary":"Paragraph \(n).","summaryLevel":"\(level)",
+                 "sourceOutlet":{"id":"outlet.example","name":"Outlet"},"originalUrl":"https://outlet.example/\(n)",
+                 "sourceLanguage":"en","sourceHeadline":"Source \(n)","bucket":"intl","countryCodes":[],"image":null},
+         "difficulty":null,"lex":null,"priors":null,"origin":{"source":"source_page","score":0,"propensity":1},
+         "starterBand":null,"sensitive":false,"channelId":null,"learnerFriendly":true}
+        """
+    }
+
+    /// A channel page: two pool clips (A2 with a moment; B2 with a moment), a never-played upload,
+    /// a reverse video, and one malformed episode that must be dropped.
+    private func channelPageJSON(language: String, layout: String = "shows", more: Bool = true) -> String {
+        """
+        {"v":1,"kind":"video","id":"\(channel)","language":"\(language)","level":"A2",
+         "profile":{"name":"Channel","pictureUrl":"https://yt3.example/p.jpg","platform":"youtube","followerCount":12345,
+                    "covers":["music","sports","film"],"levelRange":{"low":"A2","high":"B1"},"description":null},
+         "layout":"\(layout)",
+         "episodes":[
+           {"videoId":"\(vid(1))","title":"Episode 1","thumbnailUrl":"https://img.youtube.com/vi/\(vid(1))/mqdefault.jpg",
+            "durationSeconds":1200,"isShort":false,"publishedAt":"2026-12-01T10:00:00Z","viewCount":500,"level":"A2",
+            "levelIsEstimate":true,"levelPending":false,"inPool":true,"reverse":false,"topic":"entertainment",
+            "moments":[{"start":100,"end":160,"level":"A2"}],"item":\(clipItemJSON(1, language: language))},
+           {"videoId":"\(vid(2))","title":"Episode 2","thumbnailUrl":"","durationSeconds":2400,"isShort":false,
+            "publishedAt":"2026-12-02T10:00:00Z","viewCount":9000,"level":"B2","levelIsEstimate":true,"levelPending":false,
+            "inPool":true,"reverse":false,"topic":"entertainment",
+            "moments":[{"start":900,"end":960,"level":"B2"},{"start":300,"end":350,"level":"A2"}],"item":null},
+           {"videoId":"\(vid(3))","title":"Upload 3","thumbnailUrl":"https://img.youtube.com/vi/\(vid(3))/mqdefault.jpg",
+            "durationSeconds":600,"isShort":false,"publishedAt":"2026-12-03T10:00:00Z","viewCount":100000,"level":null,
+            "levelIsEstimate":false,"levelPending":true,"inPool":false,"reverse":false,"topic":"music","moments":[],"item":null},
+           {"videoId":"\(vid(4))","title":"Familiar 4","thumbnailUrl":"","durationSeconds":90,"isShort":true,
+            "publishedAt":"2026-11-30T10:00:00Z","viewCount":2000000,"level":null,"levelIsEstimate":false,
+            "levelPending":false,"inPool":true,"reverse":true,"topic":"film","moments":[],"item":null},
+           {"videoId":"bad","title":"Broken","durationSeconds":0}
+         ],
+         "articles":[],
+         "sections":[{"id":"easy","ids":["\(vid(1))"]},{"id":"latest","ids":["\(vid(3))","\(vid(2))","\(vid(1))","\(vid(4))"]},
+                     {"id":"popular","ids":["\(vid(4))","\(vid(3))","\(vid(2))","\(vid(1))"]}],
+         "uploads":"fresh","more":\(more)}
+        """
+    }
+
+    private func decode(_ json: String) throws -> SourcePageWire {
+        try JSONDecoder().decode(SourcePageWire.self, from: Data(json.utf8))
+    }
+
+    private func clipCard(channelId: String, clipEnd: Double = 160, duration: Int = 1200, kind: FeedKind = .clip) -> FeedItem {
+        var item = FeedItem(
+            id: "yt:\(vid(1))", kind: kind, topic: .entertainment, level: .A2, title: "Episode 1",
+            source: FeedSource(creator: "Channel", platform: .youtube, url: nil),
+            video: FeedVideo(videoId: vid(1), durationSeconds: duration, clipStart: kind == .clip ? 100 : nil,
+                             clipEnd: kind == .clip ? clipEnd : nil, isShort: kind == .short, thumbnailUrl: "",
+                             isTargetLanguageAudio: true, requiresTargetTranscript: false))
+        item.channelId = channelId
+        return item
+    }
+
+    // MARK: - Wire
+
+    @Test func thePageDecodesLeniently() throws {
+        for language in languages {
+            let wire = try decode(channelPageJSON(language: language.code))
+            #expect(wire.v == SourcePageWire.version && wire.language == language.code)
+            #expect(wire.episodes.count == 4, "the broken episode is dropped, never the page")
+            #expect(wire.episodes[0].item != nil && wire.episodes[0].moments.count == 1)
+            #expect(wire.profile.levelRange?.low == .A2 && wire.profile.covers == ["music", "sports", "film"])
+            #expect(wire.more)
+        }
+    }
+
+    // MARK: - The model
+
+    @Test func aShowPageLeadsWithEasyForYouThenBestMomentsThenEpisodes() throws {
+        for language in languages {
+            let wire = try decode(channelPageJSON(language: language.code))
+            let page = try #require(SourcePageModel.build(ref: ref(), wire: wire, language: language, learnerLevel: .A2))
+            #expect(page.layout == .shows)
+            #expect(page.sections.map(\.title) == ["Easy for you", "Best moments", "Episodes", "Popular"])
+            #expect(page.sections[0].entries.map(\.videoId) == [vid(1)])
+            // Moments: the A2 ones first (the B2 episode's easy moment is a chapter too), then the B2 one.
+            let moments = page.sections[1].moments
+            #expect(moments.map(\.moment.start) == [100, 300, 900])
+            #expect(page.sections[2].entries.map(\.videoId) == [vid(3), vid(2), vid(1), vid(4)])
+            let card = try #require(page.sections[0].entries.first?.card)
+            #expect(card.video?.videoId == vid(1) && card.video?.clipEnd == 160, "the pool card decodes as a feed card")
+            // Header.
+            #expect(page.header.name == "Channel")
+            #expect(page.header.pictureURL?.absoluteString == "https://yt3.example/p.jpg")
+            #expect(page.header.followersText == "12.3K followers on YouTube")
+            #expect(page.header.coversText == "Covers Music, Sports and Film & animation")
+            #expect(page.header.levelText == "Mostly A2–B1")
+            #expect(page.followHandle == FeedFollowHandle(kind: .channel, ref: channel, label: "Channel"))
+            #expect(page.canLoadMore && page.notice == nil)
+            // Entries.
+            let upload = try #require(page.allEntries.first { $0.videoId == vid(3) })
+            #expect(SourcePageText.level(of: upload) == "Level appears after first watch")
+            #expect(SourcePageText.level(of: page.sections[0].entries[0]) == "≈ A2")
+            let reverse = try #require(page.allEntries.first { $0.videoId == vid(4) })
+            #expect(reverse.reverse && reverse.level == nil && SourcePageText.level(of: reverse) == nil)
+            #expect(SourcePageText.reverseBadge(native: "en", target: language.code) == "EN → \(language.code.uppercased())")
+        }
+    }
+
+    @Test func theLayoutFollowsTheKindOfSource() throws {
+        let fr = TargetLanguageConfig.french
+        let shorts = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr", layout: "shorts")),
+                                                        language: fr, learnerLevel: .A2))
+        #expect(shorts.sections.map(\.style) == [.grid, .grid, .grid])
+        #expect(shorts.sections.map(\.title) == ["Easy for you", "Latest", "Popular"])
+        let podcast = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr", layout: "podcast")),
+                                                         language: fr, learnerLevel: .A2))
+        #expect(podcast.sections.map(\.title) == ["Easy for you", "Highlights", "Episodes", "Popular"])
+        let music = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr", layout: "music")),
+                                                       language: fr, learnerLevel: .A2))
+        #expect(music.sections.map(\.title) == ["Easy for you", "Latest songs", "Popular songs"])
+    }
+
+    @Test func anOutletPageIsItsArticlesAtTheLearnersLevel() throws {
+        for language in languages {
+            let json = """
+            {"v":1,"kind":"news","id":"outlet.example","language":"\(language.code)","level":"B1",
+             "profile":{"name":"Outlet","pictureUrl":null,"platform":"news","followerCount":null,"covers":["news"],
+                        "levelRange":{"low":"B1","high":"B1"},"description":null},
+             "layout":"news","episodes":[],
+             "articles":[\(articleJSON(1, language: language.code)),\(articleJSON(2, language: language.code)),{"broken":true}],
+             "sections":[{"id":"latest","ids":["news:story2:\(language.code):B1","news:story1:\(language.code):B1"]}],
+             "uploads":"none","more":false}
+            """
+            let page = try #require(SourcePageModel.build(ref: ref(.news, id: "outlet.example", name: "Outlet"),
+                                                          wire: decode(json), language: language, learnerLevel: .B1))
+            #expect(page.layout == .news)
+            #expect(page.sections.map(\.title) == ["At your level"])
+            #expect(page.sections[0].articles.map(\.id) == ["news:story2:\(language.code):B1", "news:story1:\(language.code):B1"])
+            #expect(page.sections[0].articles.allSatisfy { $0.article != nil })
+            #expect(page.header.levelText == "Rewritten at your level (B1)")
+            #expect(page.header.platformLabel == "News outlet" && page.header.followersText == nil)
+            #expect(page.followHandle.kind == .outlet && page.followHandle.ref == "outlet.example")
+            #expect(!page.canLoadMore)
+        }
+    }
+
+    @Test func anAnswerForAnotherSourceLanguageOrVersionIsRefused() throws {
+        let wire = try decode(channelPageJSON(language: "fr"))
+        #expect(SourcePageModel.build(ref: ref(), wire: wire, language: .synthetic(), learnerLevel: .A2) == nil)
+        #expect(SourcePageModel.build(ref: ref(id: otherChannel), wire: wire, language: .french, learnerLevel: .A2) == nil)
+        #expect(SourcePageModel.build(ref: ref(.news, id: channel.lowercased()), wire: wire, language: .french, learnerLevel: .A2) == nil)
+        let future = try decode(channelPageJSON(language: "fr").replacingOccurrences(of: "{\"v\":1,", with: "{\"v\":9,"))
+        #expect(SourcePageModel.build(ref: ref(), wire: future, language: .french, learnerLevel: .A2) == nil)
+    }
+
+    // MARK: - Moments inside episodes
+
+    @Test func openedFromAClipThePageOffersToKeepWatchingFromWhereItEnded() throws {
+        let wire = try decode(channelPageJSON(language: "fr"))
+        let page = try #require(SourcePageModel.build(ref: ref(), wire: wire, language: .french, learnerLevel: .A2,
+                                                      opening: clipCard(channelId: channel)))
+        let resume = try #require(page.resume)
+        #expect(resume.startSeconds == 160 && resume.videoId == vid(1))
+        #expect(resume.heading == "You were watching Episode 1" && resume.action == "Keep watching from here")
+        let target = page.playTarget(for: resume)
+        #expect(target.startAt == 160 && !target.needsFirstPlay && target.video.durationSeconds == 1200)
+        // Not from this source, a Short, or nothing left after the clip: no resume.
+        #expect(SourcePageModel.resume(from: clipCard(channelId: otherChannel), ref: ref()) == nil)
+        #expect(SourcePageModel.resume(from: clipCard(channelId: channel, kind: .short), ref: ref()) == nil)
+        #expect(SourcePageModel.resume(from: clipCard(channelId: channel, clipEnd: 1190), ref: ref()) == nil)
+        #expect(SourcePageModel.resume(from: nil, ref: ref()) == nil)
+    }
+
+    @Test func aTapPlaysTheEpisodeAndAHardOneOpensOnItsEasiestMoment() throws {
+        let page = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr")),
+                                                      language: .french, learnerLevel: .A2))
+        let easy = try #require(page.allEntries.first { $0.videoId == vid(1) })
+        #expect(page.playTarget(for: easy, learnerLevel: .A2).startAt == nil, "an easy episode plays from the start")
+        let hard = try #require(page.allEntries.first { $0.videoId == vid(2) })
+        #expect(hard.moments.first?.start == 300, "the B2 episode's A2 moment is its easiest")
+        #expect(page.playTarget(for: hard, learnerLevel: .A2).startAt == 300, "a hard episode opens on its easiest moment")
+        #expect(page.playTarget(for: hard, learnerLevel: .B2).startAt == nil, "not hard for a B2 learner")
+        let upload = try #require(page.allEntries.first { $0.videoId == vid(3) })
+        let first = page.playTarget(for: upload, learnerLevel: .A2)
+        #expect(first.needsFirstPlay && first.channelId == channel, "a never-played upload is added to the pool on first play")
+        let moment = try #require(page.sections.first { $0.style == .moments }?.moments.last)
+        #expect(page.playTarget(for: moment).startAt == moment.moment.start)
+    }
+
+    @Test func moreUploadsJoinTheLatestListOnce() throws {
+        let page = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr")),
+                                                      language: .french, learnerLevel: .A2))
+        let nextJSON = channelPageJSON(language: "fr", more: false)
+            .replacingOccurrences(of: vid(3), with: vid(7))
+        let next = try #require(SourcePageModel.build(ref: ref(), wire: decode(nextJSON), language: .french, learnerLevel: .A2))
+        let merged = page.appending(next)
+        let latest = try #require(merged.sections.first { $0.id == "latest" })
+        #expect(latest.entries.map(\.videoId) == [vid(3), vid(2), vid(1), vid(4), vid(7)], "only the new upload is added")
+        #expect(!merged.canLoadMore)
+    }
+
+    // MARK: - Text, requests, answers
+
+    @Test func theTextIsPlainEnglishUICopy() {
+        #expect(SourcePageText.compact(980) == "980" && SourcePageText.compact(12_345) == "12.3K")
+        #expect(SourcePageText.compact(1_000_000) == "1M" && SourcePageText.compact(2_450_000_000) == "2.4B")
+        #expect(SourcePageText.followers(1, platform: "okiri") == "1 follower")
+        #expect(SourcePageText.duration(245) == "4:05" && SourcePageText.duration(3723) == "1:02:03")
+        #expect(SourcePageText.moments(0) == nil && SourcePageText.moments(1) == "1 moment" && SourcePageText.moments(3) == "3 moments")
+        #expect(SourcePageText.monogram("Okiri Stories") == "OS" && SourcePageText.monogram("—") == "?")
+        #expect(SourcePageText.covers([]) == nil && SourcePageText.covers([.music]) == "Covers Music")
+        #expect(SourcePageText.levelRange(nil, isArticles: false, learnerLevel: .A2) == nil)
+        #expect(SourcePageText.platformLabel("okiri") == "By Okiri")
+    }
+
+    @Test func theRequestNamesTheSourceLanguageLevelAndNothingAboutTheLearner() {
+        for language in languages {
+            let q = SourcePageQuery(ref: ref(), languageCode: language.code, level: .B1, nativeCode: "en", countryCode: "fr", more: true)
+            let items = Dictionary(uniqueKeysWithValues: SourcePageRequests.queryItems(q).map { ($0.name, $0.value ?? "") })
+            #expect(items == ["kind": "video", "id": channel, "lang": language.code, "level": "B1", "native": "en",
+                              "country": "FR", "more": "1"])
+            let quiet = SourcePageQuery(ref: ref(.official, id: "news.okiri.app"), languageCode: language.code, level: .A1,
+                                        nativeCode: language.code, countryCode: "Europe", more: false)
+            #expect(Set(SourcePageRequests.queryItems(quiet).map(\.name)) == ["kind", "id", "lang", "level"])
+            let body = SourcePageRequests.playBody(videoId: vid(3), channelId: channel, languageCode: language.code)
+            #expect(body["action"] as? String == "play" && body["language"] as? String == language.code)
+        }
+    }
+
+    @Test func answersReadAsPagesLimitsAndFirstPlays() throws {
+        let data = Data(channelPageJSON(language: "fr").utf8)
+        if case .page(let wire) = SourcePageAnswers.page(status: 200, data: data) { #expect(wire.id == channel) } else {
+            Issue.record("a 200 is a page")
+        }
+        #expect(SourcePageAnswers.page(status: 200, data: Data("{}".utf8)) == .unavailable)
+        #expect(SourcePageAnswers.page(status: 404, data: Data()) == .noPage)
+        #expect(SourcePageAnswers.page(status: 429, data: Data()) == .limited)
+        #expect(SourcePageAnswers.page(status: 503, data: Data()) == .unavailable)
+        #expect(SourcePageAnswers.firstPlay(status: 200, data: Data()) == .ready)
+        #expect(SourcePageAnswers.firstPlay(status: 422, data: Data()) == .refused && !SourceFirstPlay.refused.mayPlay)
+        #expect(SourcePageAnswers.firstPlay(status: 429, data: Data()).mayPlay, "a limit never stops the video playing")
+    }
+
+    // MARK: - FeedModel: the light taste signal, the event and Follow
+
+    @Test func openingAPageIsALightTasteSignalAndAContractEvent() async throws {
+        let store = EngineFixtures.store()
+        let model = FeedModel(store: store, seed: 5)
+        let card = clipCard(channelId: channel)
+        let before = TasteEffect.of(.openedSource, fit: .unknown)
+        let follow = TasteEffect.of(.followed, fit: .unknown)
+        #expect(before.topic > 0 && before.topic < follow.topic, "lighter than a follow")
+        #expect(before.creator > 0 && before.creator < 1)
+        #expect(FeedCardAction(FeedSignal.openedSource) == nil, "not a card action")
+        let pendingBefore = store.telemetry.pendingEvents.count
+        model.openedSourcePage(ref(), from: card, origin: .card, layout: .shows, resumed: true, now: now)
+        let events = Array(store.telemetry.pendingEvents.dropFirst(pendingBefore))
+        let opened = try #require(events.first { $0.name == "source_page_open" })
+        #expect(opened.properties["kind"] == .string("video") && opened.properties["from"] == .string("card"))
+        #expect(opened.properties["layout"] == .string("shows") && opened.properties["resumed"] == .bool(true))
+        #expect(opened.properties["itemId"] != nil)
+        let contract = try FeedContractFixtures.eventsContract()
+        let wire = try JSONDecoder().decode([String: WireJSON].self, from: JSONEncoder().encode(opened))
+        #expect(TelemetryContractCheck.problems(wire, contract: contract).isEmpty)
+        // From a card of another source: the event, but no taste signal on that card.
+        model.openedSourcePage(ref(id: otherChannel), from: card, origin: .card, layout: nil, resumed: false, now: now)
+        let other = try #require(store.telemetry.pendingEvents.last { $0.name == "source_page_open" })
+        #expect(other.properties["itemId"] == nil)
+    }
+
+    @Test func followFromThePageUsesTheFollowList() throws {
+        let store = EngineFixtures.store()
+        let model = FeedModel(store: store, seed: 6)
+        let page = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr")),
+                                                      language: .french, learnerLevel: .A2))
+        #expect(!model.isFollowingSource(page))
+        #expect(model.toggleFollowSource(page, opening: nil, now: now) == .followed)
+        #expect(model.isFollowingSource(page))
+        let followEvent = try #require(store.telemetry.pendingEvents.last { $0.name == "follow" })
+        #expect(followEvent.properties["surface"] == .string("source_page"))
+        let contract = try FeedContractFixtures.eventsContract()
+        let wire = try JSONDecoder().decode([String: WireJSON].self, from: JSONEncoder().encode(followEvent))
+        #expect(TelemetryContractCheck.problems(wire, contract: contract).isEmpty)
+        #expect(model.toggleFollowSource(page, opening: nil, now: now) == nil)
+        #expect(!model.isFollowingSource(page))
+        let q = model.sourcePageQuery(for: ref(), more: true)
+        #expect(q.languageCode == model.language.code && q.level == store.learnerLevel && q.more)
+    }
+}

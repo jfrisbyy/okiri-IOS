@@ -76,6 +76,8 @@ nonisolated enum FeedSignal: Hashable, Sendable {
     /// FE-9: the learner followed or unfollowed the card's creator or outlet (FE-22 owns the list).
     case followed
     case unfollowed
+    /// Wave 5 (source pages): opened the card's source page — a light taste signal, lighter than a follow.
+    case openedSource
 
     /// What leaving a card says: a fast skip of any content card under
     /// `Tuning.feedFastSkipSeconds`, otherwise the fraction of a video card's
@@ -294,6 +296,9 @@ nonisolated struct TasteEffect: Hashable, Sendable {
             e.engagement = 1
         case .unfollowed:
             e.creator = -Tuning.tasteFollowTopicDelta
+        case .openedSource:
+            e.topic = Tuning.sourcePageTopicDelta
+            e.creator = Tuning.sourcePageCreatorDelta
         case .tooHard:
             e.tolerance = -Tuning.feedToleranceStep
         case .tooEasy:
@@ -522,7 +527,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
             // FE-9: a word tap is a difficulty signal, not taste (§2.6).
             break
         case .shared, .rewatched, .read, .followed, .unfollowed, .tooHard, .tooEasy, .translateToggled,
-             .learningCardSkipped, .learningCardAnswered:
+             .learningCardSkipped, .learningCardAnswered, .openedSource:
             // FE-9's signals teach taste v2 only; the level-1 view (the bars, today's ranker)
             // keeps its wave-1 inputs.
             break

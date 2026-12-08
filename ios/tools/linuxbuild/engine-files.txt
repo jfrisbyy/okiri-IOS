@@ -177,3 +177,10 @@ Services/FirstOpen.swift            # wave 5 first open: the first-open mix's st
 Services/ReverseVideos.swift        # wave 5 reverse videos: the card, the learner's share and memory, the mix and bridge, AI subtitles client
 Services/FeedModel+Reverse.swift    # wave 5 reverse videos: FeedModel's share per request and compose, the signals it learns from
 Services/LookAlikeWords.swift       # wave 5 look-alike words first: computed cognates (edit distance to the gloss), beginners' ordering
+Models/RemoteConfig.swift   # FE-19 remote config and kill switches (wave 5)
+Services/RemoteConfigStore.swift   # FE-19
+Services/StoreMode.swift   # FE-19 YouTube store mode and player identity
+Models/SourcePageWire.swift         # wave 5 source pages: the `source` function's answer (episodes, moments, articles, sections)
+Services/SourcePage.swift           # wave 5 source pages: the page model (header, layout sections, resume, play targets, text)
+Services/SourcePageService.swift    # wave 5 source pages: signed-out client of `source` (page, first play)
+Services/FeedModel+SourcePage.swift # wave 5 source pages: FeedModel's query, open signal and event, Follow from the page

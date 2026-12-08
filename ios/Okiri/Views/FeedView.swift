@@ -346,7 +346,9 @@ private struct FeedScreen: View {
     private var topChrome: some View {
         VStack(spacing: Space.sm) {
             ZStack {
-                SmartSearchTopButton(isOpen: $searchOpen)
+                if RemoteConfigStore.shared.isOn(.smartSearch) {   // FE-19 kill switch
+                    SmartSearchTopButton(isOpen: $searchOpen)
+                }
                 if let home {
                     homeButtons(home)
                 } else {

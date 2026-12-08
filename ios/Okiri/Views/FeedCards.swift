@@ -108,6 +108,10 @@ struct FeedCardPage: View {
     @State private var burstVisible = false
 
     var body: some View {
+        if presentation.layout == .unobstructed {   // FE-19 store mode: nothing in front of YouTube's player
+            StoreModeVideoPage(item: item, model: model, controller: controller, shouldPlay: shouldPlay,
+                               savedKeys: savedKeys, insets: insets, actions: actions, presentation: presentation)
+        } else {
         ZStack {
             card
                 .videoSpeedScrub(item.kind.isVideo ? controller : nil)   // wave 4: scrub sideways for speed
@@ -120,7 +124,11 @@ struct FeedCardPage: View {
         // Wave 5: every feed card is dark in both appearances (pass 3, light mode).
         .environment(\.colorScheme, .dark)
         .task(id: burstCount) { await runBurst() }
+        }
     }
+
+    /// FE-19: how this card's video is presented (store mode, the captions-overlay and speech switches).
+    private var presentation: VideoPresentation { VideoPresentation.of(item, config: RemoteConfigStore.shared.current) }
 
     /// What the cards read from the learner (headline stage, language names).
     private var context: FeedCardContext { model.cardContext }
@@ -239,7 +247,7 @@ struct FeedCardPage: View {
                     onMore: { actions.showDetails(item) }
                 )
             }
-            if item.kind.isVideo, let controller {
+            if item.kind.isVideo, presentation.okiriSubtitles == .overlay, let controller {   // FE-19 kill switch
                 FeedSubtitleView(item: item, model: model, controller: controller, savedKeys: savedKeys,
                                  onWord: { word, line in actions.lookUpWord(item, word, line) })
             }
@@ -254,7 +262,7 @@ struct FeedCardPage: View {
                     FeedBadgeChip(badge: badge, context: context)
                 }
                 Spacer(minLength: 0)
-                if item.kind.isVideo, let controller {
+                if item.kind.isVideo, presentation.sayIt, let controller {   // FE-19: speech switch
                     FeedSayItButton(item: item, model: model, controller: controller,
                                     onSay: { line in actions.sayLine(item, line) })
                 }
@@ -338,7 +346,7 @@ private struct FeedTapTargets: ViewModifier {
 /// Connects a card's player to the feed: plays only while the card should,
 /// keeps playback inside the card's window (clip loop, Short loop), keeps a
 /// preloaded player quiet, and reports playback and time samples.
-private struct FeedPlayerDriver: ViewModifier {
+struct FeedPlayerDriver: ViewModifier {   // FE-19: shared with StoreModeVideoPage
     let controller: YouTubePlayerController
     let window: ClipWindow?
     let shouldPlay: Bool
@@ -383,7 +391,7 @@ private struct FeedPlayerDriver: ViewModifier {
 /// The instant poster (docs/unavailable-videos.md): a card's web view stays invisible
 /// over its thumbnail until the video's first real frame, then cross-fades in; a video
 /// the player refused never shows (YouTube's error page is never on screen).
-private struct FeedPosterFade: ViewModifier {
+struct FeedPosterFade: ViewModifier {   // FE-19: shared with StoreModeVideoPage
     let controller: YouTubePlayerController
 
     private var visible: Bool {

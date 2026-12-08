@@ -105,6 +105,8 @@ final class FeedModel {
 
     @ObservationIgnored private let store: AppStore
     @ObservationIgnored private let sources: FeedSources
+    /// FE-19: the effective remote config (kill switches, store mode); tests pass their own.
+    @ObservationIgnored var remoteConfig: () -> RemoteConfig = { RemoteConfigState.current }
     @ObservationIgnored private var ranker: FeedRanker
     @ObservationIgnored private var insertRandom: LessonRandom
     /// Fetched candidates not yet composed into `items`.
@@ -517,6 +519,8 @@ final class FeedModel {
     private func compose(context: FeedRankContext, inputs: FeedComposeInputs, maxContent: Int, now: Date,
                          afterContent: Bool = false) {
         var context = context
+        let remote = remoteConfig()   // FE-19: the kill switches and store mode
+        let inputs = RemoteKillSwitches.inputs(inputs, config: remote)
         var plan = slotPlan(now: now, targets: inputs.conceptTargets)
         // Context signals: this learner's habits here, the connection, the sitting's length.
         contextTilt = currentContextTilt(now: now)
@@ -528,8 +532,8 @@ final class FeedModel {
             plan.firstLearningAfter = Tuning.firstSessionPackAfterCard
         }
         // Task #35: official Okiri cards only within their share of the recent feed.
-        let candidates = OfficialShare.candidates(pool, shown: items, follows: followList)
-        let reverseShare = composeReverseShare   // wave 5: reverse videos within this learner's share
+        let candidates = RemoteKillSwitches.candidates(OfficialShare.candidates(pool, shown: items, follows: followList), config: remote)
+        let reverseShare = RemoteKillSwitches.reverseShare(composeReverseShare, config: remote)   // wave 5: reverse videos within this learner's share
         let composition = ranker.compose(candidates: ReverseMix.candidates(candidates, shown: items, share: reverseShare), quickChecks: inputs.quick, speakPrompts: inputs.speak,
                                          context: context, cadence: cadence, maxContent: maxContent,
                                          excluding: Set(items.map { $0.id }),
@@ -849,6 +853,17 @@ final class FeedModel {
         guard let video = item.video, preparation[item.id] == nil else { return }
         let id = item.id
         preparation[id] = .loading
+        // FE-19 store mode: a third-party YouTube video plays with YouTube's captions only (no Okiri caption fetch).
+        switch StoreModeClipPlan.plan(for: item, config: remoteConfig()) {
+        case .fetchCaptions: break
+        case .drop: drop(id); return
+        case .youTubeCaptionsOnly:
+            if !video.isShort && video.clipWindow == nil {
+                setWindow(ClipFinder.fallbackWindow(durationSeconds: video.durationSeconds), for: id)
+            }
+            preparation[id] = .ready
+            return
+        }
         // Wave 5: a reverse card plays only with its checked AI subtitles in the feed language (never native lines).
         if ReverseVideo.isReverse(item) {
             let lines = await sources.reverseSubtitles(video.videoId, language.code, ReverseVideo.variant(for: store.learnerLevel))

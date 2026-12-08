@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 @main
 struct OkiriApp: App {
@@ -24,7 +25,16 @@ struct OkiriApp: App {
                 .environment(store)
                 // Warm one YouTube player at launch (the IFrame API loads once), so the
                 // feed's first video is as fast as the rest (docs/unavailable-videos.md).
-                .task { YouTubePlayerPool.shared.warmUp() }
+                // FE-19: the cached remote config first (store mode decides the player's
+                // parameters), then the server's answer, which rebuilds the players only
+                // when store mode or the player identity changed.
+                .task { await RemoteConfigLaunch.start(language: store.activeLanguageCode) }
+                .onChange(of: store.activeLanguageCode) { _, code in
+                    RemoteConfigLaunch.languageChanged(code)
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                    Task { await RemoteConfigLaunch.foreground() }
+                }
         }
     }
 }

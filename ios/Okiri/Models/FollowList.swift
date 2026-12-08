@@ -281,6 +281,8 @@ nonisolated extension FollowList {
 /// Where a follow or unfollow was made (the `follow` / `unfollow` event's `surface`).
 nonisolated enum FollowSurface: String, Hashable, Sendable {
     case card, ask, search, settings
+    /// Wave 5: the Follow button on a source's page.
+    case sourcePage = "source_page"
 }
 
 /// "Not interested" on a card from a followed channel or outlet: the view asks "Unfollow?"

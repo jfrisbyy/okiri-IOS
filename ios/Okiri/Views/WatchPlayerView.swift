@@ -129,6 +129,9 @@ struct WatchPlayerView: View {
     }
 
     var body: some View {
+        if RemoteConfigStore.shared.storeMode {   // FE-19 store mode: YouTube's player alone, no Okiri transcript
+            StoreModeWatchView(video: video, controller: controller, onNextVideo: onNextVideo)
+        } else {
         VStack(spacing: 0) {
             topBar
             videoArea
@@ -172,6 +175,7 @@ struct WatchPlayerView: View {
             )
             .environment(store)
             .presentationDetents([.medium, .large])
+        }
         }
     }
 

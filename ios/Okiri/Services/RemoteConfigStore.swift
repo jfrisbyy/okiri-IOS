@@ -65,6 +65,8 @@ nonisolated struct OfflineRemoteConfigTransport: RemoteConfigTransport {
 @Observable
 final class RemoteConfigStore {
     static let defaultsKey = "ff.remoteConfig.v1"
+    /// The build's last known channel (kept apart from the answer: it is known before any fetch).
+    static let channelKey = "ff.distributionChannel.v1"
     static let shared = RemoteConfigStore(defaults: .standard, transport: LiveRemoteConfigTransport())
 
     /// What the app runs (the server's answer, resolved for this build's channel).
@@ -89,6 +91,10 @@ final class RemoteConfigStore {
         self.publishes = publishes
         var start = RemoteConfig.defaults
         var startChannel = channel
+        if startChannel == .unknown, let raw = defaults?.string(forKey: Self.channelKey),
+           let saved = DistributionChannel(rawValue: raw) {
+            startChannel = saved
+        }
         var startFetched: Date? = nil
         if let data = defaults?.data(forKey: Self.defaultsKey),
            let entry = try? JSONDecoder().decode(RemoteConfigCacheEntry.self, from: data) {
@@ -96,7 +102,6 @@ final class RemoteConfigStore {
                 start = entry.config
                 startFetched = entry.fetchedAt
             }
-            if startChannel == .unknown { startChannel = entry.channel }
         }
         received = start
         fetchedAt = startFetched
@@ -118,8 +123,8 @@ final class RemoteConfigStore {
     func setChannel(_ channel: DistributionChannel) {
         guard channel != .unknown, channel != self.channel else { return }
         self.channel = channel
+        defaults?.set(channel.rawValue, forKey: Self.channelKey)
         publish()
-        persist()
     }
 
     /// Whether a refresh is due: never fetched, or the answer is older than its max age (bounded below).
@@ -158,7 +163,7 @@ final class RemoteConfigStore {
 
     private func persist() {
         guard let fetchedAt else { return }
-        let entry = RemoteConfigCacheEntry(config: received, fetchedAt: fetchedAt, channel: channel)
+        let entry = RemoteConfigCacheEntry(config: received, fetchedAt: fetchedAt)
         if let data = try? JSONEncoder().encode(entry) { defaults?.set(data, forKey: Self.defaultsKey) }
     }
 }

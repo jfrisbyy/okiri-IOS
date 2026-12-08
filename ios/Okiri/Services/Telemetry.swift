@@ -196,6 +196,8 @@ nonisolated enum TelemetryEventName: String, CaseIterable, Hashable, Sendable {
     case playbackUnavailable = "playback_unavailable"
     /// Swipe to first frame: ms from a video card coming on screen to its player PLAYING.
     case playbackFirstFrame = "playback_first_frame"
+    /// Wave 5 (source pages): a source's page opened (a light taste signal).
+    case sourcePageOpen = "source_page_open"
 }
 
 /// The privacy allowlist: which properties each event may carry. The ONLY place a
@@ -238,6 +240,7 @@ nonisolated enum TelemetryCatalog {
         .levelUp: ["level", "path", "vocabularyGate"],
         .playbackUnavailable: ["itemId", "videoId", "code", "surface", "country", "preloaded"],
         .playbackFirstFrame: ["itemId", "ms", "preloaded"],
+        .sourcePageOpen: ["kind", "ref", "from", "itemId", "layout", "resumed"],
     ]
 
     /// Names that never leave the device on ANY event, whatever an allowlist says:
@@ -350,7 +353,7 @@ nonisolated enum FeedCardAction: String, Hashable, Sendable {
         case .openedFull: self = .openFull
         case .shared: self = .share
         case .watched, .skippedFast, .lookedUpWord, .rewatched, .read, .tooHard, .tooEasy, .translateToggled,
-             .learningCardSkipped, .learningCardAnswered, .followed, .unfollowed:
+             .learningCardSkipped, .learningCardAnswered, .followed, .unfollowed, .openedSource:
             return nil
         }
     }

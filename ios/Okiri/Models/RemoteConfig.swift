@@ -174,8 +174,6 @@ nonisolated enum RemoteJSON: Decodable, Equatable, Sendable {
 nonisolated struct RemoteConfigCacheEntry: Codable, Equatable, Sendable {
     var config: RemoteConfig
     var fetchedAt: Date
-    /// The build's channel when it was last known (an App Store build stays in store mode while offline).
-    var channel: DistributionChannel = .unknown
 
     /// Whether the entry may still be used offline.
     func isUsable(now: Date, maxAgeDays: Double = Tuning.remoteConfigCacheMaxAgeDays) -> Bool {

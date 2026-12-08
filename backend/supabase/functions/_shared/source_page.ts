@@ -147,7 +147,7 @@ export function easeDistance(item: CefrBand, learner: CefrBand, aboveWeight: num
 export function levelRange(bands: readonly (CefrBand | null)[], share: number = SOURCE_PAGE_CONFIG.levelRangeShare): { low: CefrBand; high: CefrBand } | null {
   const ranks = bands.map(bandRank).filter((r) => r > 0).sort((a, b) => a - b);
   if (ranks.length === 0) return null;
-  const cut = Math.floor((ranks.length * (1 - Math.min(1, Math.max(0, share)))) / 2);
+  const cut = Math.floor((ranks.length * (1 - Math.min(1, Math.max(0, share)))) / 2 + 1e-9);
   const low = ranks[Math.min(cut, ranks.length - 1)];
   const high = ranks[Math.max(ranks.length - 1 - cut, 0)];
   return { low: CEFR_BANDS[Math.min(low, high) - 1], high: CEFR_BANDS[Math.max(low, high) - 1] };

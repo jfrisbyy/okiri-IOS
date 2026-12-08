@@ -722,4 +722,4 @@ Repository documents used:
 - `docs/redesign-pass3-notes.md` (the launch list)
 - `backend/supabase/functions/_shared/feed_v2_contract.ts`
 - `backend/supabase/functions/_shared/types.ts`
-- `backend/migrations/0024_official_items.sql`
+- `backend/migrations/0023_official_items.sql`

@@ -1624,3 +1624,10 @@ as thoroughly as possible and launch-ready, not a separate long project:
   messages. Everything is controlled by the teacher.
 - **Parent dashboard: the same idea, lighter.** Progress, usage, assigning, focus sliders, and a
   family feed with posts.
+- **More for teachers (owner, 8 Dec night):** a live class mode (the teacher starts it and every
+  student's app shows the same screen: Kahoot-style quiz games with a projector leaderboard, polls);
+  worksheets; direct messages from teacher to student (never student to student); a teacher AI
+  assistant in the dashboard that proposes changes from plain requests and applies them only after
+  the teacher confirms; uploading the teacher's own curriculum and materials (private to them) so
+  Okiri builds aligned lessons and weaves matching content into students' feeds; and a portfolio per
+  student (a growth record of their work and milestones).

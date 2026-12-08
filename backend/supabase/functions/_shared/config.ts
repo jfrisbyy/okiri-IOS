@@ -336,6 +336,32 @@ export const CONFIG = {
     mode: "native",
   },
 
+  // MARK: Shared captions — `captions` function and `video_captions` (migration 0025, docs/captions-for-everyone.md).
+  // Timed native captions of POOL videos, fetched once (by enrich, or on demand here) and served to every learner,
+  // signed in or not, with the public project key. Never a proxy for arbitrary video ids.
+  captions: {
+    /** Pool states whose videos are served (a video not in `videos`, or in another state, is refused). */
+    servedPoolStatuses: ["ready", "candidate"] as string[],
+    /** Transcript states for which no credit is spent on demand: enrich already found no native captions. */
+    noFetchTranscriptStatuses: ["none"] as string[],
+    /** On-demand Supadata fetches per UTC day, all callers together (global counter `captions_on_demand`). Override: CAPTIONS_ON_DEMAND_DAILY_CAP. */
+    onDemandDailyCap: 300,
+    /** Requests one client IP may make per UTC hour (cache hits included; NAT shares an IP, so generous). */
+    perIpHourlyRequests: 600,
+    /** On-demand fetches one client IP may trigger per UTC day. */
+    perIpDailyOnDemand: 30,
+    /** Days a fetched native transcript is served before it is fetched again (stale rows are still served when a refetch cannot run). */
+    cacheTtlDays: 30,
+    /** Days a "no native captions" answer is remembered. */
+    noneTtlDays: 7,
+    /** Hours a "video gone or restricted" answer is remembered. */
+    unavailableTtlHours: 24,
+    /** Timeout of one on-demand Supadata request, ms (the app gives the whole call Tuning.transcriptRequestTimeout = 15 s). */
+    requestTimeoutMs: 6_000,
+    /** Seconds the client may cache a served transcript. */
+    clientCacheSeconds: 3_600,
+  },
+
   // MARK: YouTube transport.
   youtube: {
     /** Data API v3 base URL. */
@@ -1302,6 +1328,7 @@ export const CONFIG_OVERRIDES = {
   YOUTUBE_DAILY_QUOTA: "quota.dailyUnits",
   YOUTUBE_USER_SEARCH_RESERVE: "quota.userSearchReserveUnits",
   SUPADATA_DAILY_CAP: "enrich.dailyTranscriptCap",
+  CAPTIONS_ON_DEMAND_DAILY_CAP: "captions.onDemandDailyCap",
   USER_SEARCH_DAILY_CAP: "search.perUserDailyCap",
   REWRITE_USER_DAILY_CAP: "costCaps.rewriteUserDaily",
   REWRITE_GLOBAL_DAILY_CAP: "costCaps.rewriteGlobalDaily",

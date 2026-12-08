@@ -2,9 +2,14 @@
 //  TranscriptService.swift
 //  Okiri
 //
-//  Fetches time-coded French transcripts for YouTube videos through a waterfall
-//  with TWO independent transport paths for resilience:
-//   1. The caption provider through the `transcript-proxy` function (key on the server) — fast path.
+//  Fetches time-coded French transcripts for YouTube videos. FIRST, for every
+//  video, the shared captions of the clip pool (the `captions` function): the
+//  server stores each pool video's native French captions once and serves them
+//  to every learner with the public project key, so a learner who has not
+//  signed in still gets captions to tap (docs/captions-for-everyone.md). When
+//  that has no lines, a waterfall with TWO independent transport paths runs:
+//   1. The caption provider through the `transcript-proxy` function (key on the server;
+//      needs a signed-in learner) — fast path.
 //   2. The app backend's transcript endpoints — backup path.
 //
 //  Each stage tries the direct path first, then the backend, and the whole
@@ -40,9 +45,11 @@ nonisolated enum TranscriptService {
     private static var hasBackend: Bool { !base.isEmpty }
     /// The caption provider is reached through the `transcript-proxy` function (its key lives on the server).
     private static var hasProvider: Bool { ProxyClient.isAvailable }
+    /// The shared captions need only the project URL and its public key (no sign-in).
+    private static var hasSharedCaptions: Bool { sharedCaptionsBase != nil && !publicKey.isEmpty }
 
     /// True when at least one transport path is configured.
-    static var isConfigured: Bool { hasBackend || hasProvider }
+    static var isConfigured: Bool { hasSharedCaptions || hasBackend || hasProvider }
 
     /// Fetch a transcript for a video: French when any French captions exist,
     /// otherwise the English captions tagged `.english` for `translateToFrench`.
@@ -75,6 +82,21 @@ nonisolated enum TranscriptService {
     /// path failed to answer the result is a failure, not "no captions".
     private static func runWaterfall(videoId: String) async -> TranscriptResult {
         var tracker = Tracker()
+
+        // 0) The pool's shared native French captions: one public request, no sign-in.
+        if hasSharedCaptions {
+            switch await sharedCaptions(videoId: videoId, lang: "fr") {
+            case .lines(let lines):
+                return .segments(lines, language: .french, origin: .nativeFrench)
+            case .noNativeCaptions:
+                // The server asked the provider for this pool video: no native French.
+                // The chain below may still find translated or English captions.
+                tracker.answered = true
+            case .notServed(let failure):
+                // Not a pool video (nil), or a limit or outage: the chain below decides.
+                if let failure { _ = tracker.note(.failure(failure)) }
+            }
+        }
 
         // 1) Native French captions.
         let native = await nativeFrench(videoId: videoId, tracker: &tracker)
@@ -164,6 +186,83 @@ nonisolated enum TranscriptService {
             if !direct.segments.isEmpty { return direct.segments }
         }
         return tracker.note(await backendTranscript(videoId: videoId, lang: "en"))
+    }
+
+    // MARK: - Shared captions (the `captions` function; public key, no sign-in)
+
+    /// What the shared captions said about one video.
+    nonisolated enum SharedCaptionsOutcome: Equatable, Sendable {
+        /// The video's native lines in the requested language.
+        case lines([TranscriptSegment])
+        /// A pool video the provider has no native captions for.
+        case noNativeCaptions
+        /// Nothing to say: not a pool video (nil), or a limit, outage or unreadable reply.
+        case notServed(MediaServiceFailure?)
+    }
+
+    private static var publicKey: String {
+        Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// `<project>/functions/v1`, or nil when the build has no project URL.
+    private static var sharedCaptionsBase: String? {
+        let raw = Config.EXPO_PUBLIC_SUPABASE_URL.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !raw.isEmpty, URL(string: raw)?.host != nil else { return nil }
+        let trimmed = raw.hasSuffix("/") ? String(raw.dropLast()) : raw
+        return "\(trimmed)/\(Tuning.proxyFunctionsPath)"
+    }
+
+    /// `<base>/captions?videoId=…&lang=…` (built the way ProxyClient builds function URLs).
+    static func sharedCaptionsURL(base: String, videoId: String, lang: String) -> URL? {
+        let trimmed = base.hasSuffix("/") ? String(base.dropLast()) : base
+        guard var components = URLComponents(string: "\(trimmed)/\(Tuning.captionsFunction)") else { return nil }
+        components.queryItems = [URLQueryItem(name: "videoId", value: videoId), URLQueryItem(name: "lang", value: lang)]
+        return components.url
+    }
+
+    /// The public request: the project key in `apikey` (and as the bearer when it is a legacy JWT
+    /// anon key; a publishable key goes in `apikey` only). No user session is attached.
+    static func sharedCaptionsRequest(base: String, key: String, videoId: String, lang: String) -> URLRequest? {
+        guard !key.isEmpty, let url = sharedCaptionsURL(base: base, videoId: videoId, lang: lang) else { return nil }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.timeoutInterval = Tuning.captionsRequestTimeout
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue(key, forHTTPHeaderField: "apikey")
+        if key.hasPrefix("eyJ") { request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
+        return request
+    }
+
+    private static func sharedCaptions(videoId: String, lang: String) async -> SharedCaptionsOutcome {
+        guard let base = sharedCaptionsBase,
+              let request = sharedCaptionsRequest(base: base, key: publicKey, videoId: videoId, lang: lang) else {
+            return .notServed(.noKey)
+        }
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard let http = response as? HTTPURLResponse else { return .notServed(.serviceError) }
+            return sharedCaptionsOutcome(statusCode: http.statusCode, data: data, requested: lang, videoId: videoId)
+        } catch {
+            return .notServed(MediaServiceFailure.classify(error))
+        }
+    }
+
+    /// A `captions` reply read for the requested language. 404 = not a pool video (no failure:
+    /// the rest of the chain decides); any other non-2xx = a limit or outage; a 200 whose lines
+    /// are in another language, or empty, is "no native captions" (talkmedia-10-1).
+    static func sharedCaptionsOutcome(statusCode: Int, data: Data, requested lang: String, videoId: String) -> SharedCaptionsOutcome {
+        if statusCode == 404 { return .notServed(nil) }
+        if let failure = MediaServiceFailure.classify(statusCode: statusCode) { return .notServed(failure) }
+        guard let decoded = try? JSONDecoder().decode(SharedCaptionsResponse.self, from: data) else { return .notServed(.serviceError) }
+        let reported = decoded.trackLang ?? decoded.lang
+        guard decoded.status == "ok", CaptionLanguage.matches(reported, requested: lang) else { return .noNativeCaptions }
+        let lines: [TranscriptSegment] = (decoded.segments ?? []).enumerated().compactMap { idx, seg in
+            let text = TranscriptText.cleanHTML(seg.text)
+            guard !text.isEmpty else { return nil }
+            return TranscriptSegment(id: seg.id ?? "captions-\(videoId)-\(idx)", text: text,
+                                     start: max(0, seg.start), duration: max(0, seg.duration))
+        }
+        return lines.isEmpty ? .noNativeCaptions : .lines(lines)
     }
 
     // MARK: - Direct provider transport
@@ -347,6 +446,20 @@ private nonisolated struct ProviderResponse: Decodable {
     let content: [Item]?
     let lang: String?
     let availableLangs: [String]?
+}
+
+/// The `captions` function's reply (backend/supabase/functions/_shared/captions.ts); seconds.
+private nonisolated struct SharedCaptionsResponse: Decodable {
+    struct Segment: Decodable {
+        let id: String?
+        let text: String
+        let start: Double
+        let duration: Double
+    }
+    let status: String
+    let lang: String?
+    let trackLang: String?
+    let segments: [Segment]?
 }
 
 private nonisolated struct BackendTranscriptResponse: Decodable {

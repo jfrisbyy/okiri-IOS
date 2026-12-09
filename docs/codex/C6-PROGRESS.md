@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | Create this tracker from the Wave 1 content branch | [x] |
 | 2 | B1 filename, sibling prerequisites, completeness, tests and unchanged Spanish A1/A2 | [x] |
-| 3 | Spanish, 49 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
+| 3 | Spanish, 49 pinned B1 concepts, both independent reviews and lexical screen | [x] |
 | 4 | German, 52 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
 | 5 | Italian, 47 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
 | 6 | Brazilian Portuguese, 46 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
@@ -35,3 +35,5 @@ Review the first ten Spanish B1 skills independently while the second Spanish ba
 - Spanish 40/49 at `eac00f13`. The private screen counts 3,650 in-band, 305 mixed, 233 unmapped and 71 above-limit pairs. All seven reviews on skills 11–20 have been incorporated. The next A/B review pair has addressed skills 21–30.
 - Spanish has all 49 mapped concepts at `4471d096`, with 490 original practice items and 147 probes. Its independent linguistic and pedagogical reads now cover every concept. Awaiting final author resolutions and precise limits of the lexical claims. German has both reads for skills 1–10 and B for 11–20.
 - German 30/52, freeze `0518459d`. The initial A/B findings have been applied, including accepted genitive variants, contrastive word-order blanks and the four sampled collateral lexical changes. The private German audit records 2,555 in-band, 147 mixed, 279 unmatched and 99 above-limit pairs. More German reviews are underway. The Spanish author has produced a resolved complete draft at `8bfbfa13`.
+
+- Final Spanish pack `b49a6e3c`: all 49 concepts passed `--full`, both readers’ findings are dispositioned, and the lexical review identifies each of 727 flagged occurrence groups. A final blind spot-check of changed material remains separately identified.

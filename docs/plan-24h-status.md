@@ -100,3 +100,11 @@ downloads; recorded audio (voices are the on-device iPhone voice today); the kid
 review queue; guided talk; learn-together mode; colouring and Simon says; children's privacy policy page at
 okiri.app/kids/privacy (the app links to it); App Store Kids Category metadata and review notes; Kids
 content for es/ln/sw.
+
+## Session 10, part 2 (second Kids session on this branch)
+
+- 2026-12-09 17:55 · Picked up from the handover. Docker + Swift 6.2 + Deno 2.9.9 up; `kidsbuild/run.sh` → lint
+  0 problems, 102 tests pass. Six parallel workstreams started in isolated worktrees: (1) parent sign-in +
+  device pairing + weekly pack downloads, (2) colouring + Simon says, (3) learn-together, (4) kids privacy
+  page + App Store Kids kit, (5) kids suitability judge + review queue, (6) es pack + more French (writer;
+  two independent reviewers follow). No ElevenLabs, no paid model calls. R6 not landed yet on p24-integrate.

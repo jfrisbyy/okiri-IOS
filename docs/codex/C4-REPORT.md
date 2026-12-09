@@ -2,7 +2,7 @@
 
 December 9, 2026. Counts below are newly verified dossiers, with pre-existing pitch-only entries excluded. A catalogue candidate requires its own recording, editorial approval and storefront decision before any release.
 
-215 independently checked pieces across 14 targets. 14 of 44 at the minimum of 15.
+252 independently checked pieces across 16 targets. 16 of 44 at the minimum of 15.
 
 | Target | Kept | Reviewed and refused | Below target / current source |
 |---|---:|---:|---|
@@ -46,10 +46,10 @@ December 9, 2026. Counts below are newly verified dossiers, with pre-existing pi
 | pcm | 0 | 0 | Dayrell collected English-language tellings; repurposing them would create a modern Nigerian Pidgin version. A community narrative or English translation is inadequate source evidence. [Gutenberg candidate](https://www.gutenberg.org/ebooks/34655) |
 | so | 0 | 0 | Schleicher’s printed Somali collection is identified, with old spelling and a mixture of genres. Verify eligible child-friendly passages and an exact gloss. [Archive candidate](https://archive.org/details/somalitexte00schlgoog) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/48598) |
 | tw | 18 | 0 | [Each verified edition and rights decision](../../content/rhymes/tw/). [Example source](https://archive.org/download/ashantiproverbst00rattuoft/page/87.jpg) |
-| kea | 0 | 0 | Parsons’ 1923 Cape Verdean source contains island-specific variants. Check the exact printed items and keyed answers. [Archive candidate](https://archive.org/details/folklorefromcape01pars) |
+| kea | 18 | 0 | [Each verified edition and rights decision](../../content/rhymes/kea/). [Example source](https://archive.org/download/folklorefromcape02pars/page/221.jpg) |
 | ha | 15 | 0 | [Each verified edition and rights decision](../../content/rhymes/ha/). [Example source](https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg) |
 | am | 0 | 0 | The original Amharic script does not survive in the Archive OCR of the 1907 collection. Read the printed pages and qualify the actual target-language text. [Archive candidate](https://archive.org/details/proverbesabyssi00fagoog) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/43019) |
-| zu | 0 | 0 | Callaway’s collection preserves isiZulu; several accompanying narratives involve violent or frightening circumstances. Check the short riddle section and its exact page wording. [Archive candidate](https://archive.org/details/cu31924026950968) |
+| zu | 19 | 0 | [Each verified edition and rights decision](../../content/rhymes/zu/). [Example source](https://archive.org/download/zuluenglishdict01colegoog/page/726.jpg) |
 
 ## Reading the counts
 

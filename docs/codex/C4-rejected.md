@@ -110,14 +110,6 @@ Unverified entries are bibliographic leads. No inferred title or OCR fragment is
 
 [V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Schleicher’s printed Somali collection is identified, with old spelling and a mixture of genres. Verify eligible child-friendly passages and an exact gloss. [Archive candidate](https://archive.org/details/somalitexte00schlgoog) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/48598)
 
-## kea
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Parsons’ 1923 Cape Verdean source contains island-specific variants. Check the exact printed items and keyed answers. [Archive candidate](https://archive.org/details/folklorefromcape01pars)
-
 ## am
 
 [V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The original Amharic script does not survive in the Archive OCR of the 1907 collection. Read the printed pages and qualify the actual target-language text. [Archive candidate](https://archive.org/details/proverbesabyssi00fagoog) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/43019)
-
-## zu
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Callaway’s collection preserves isiZulu; several accompanying narratives involve violent or frightening circumstances. Check the short riddle section and its exact page wording. [Archive candidate](https://archive.org/details/cu31924026950968)

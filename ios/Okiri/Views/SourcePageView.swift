@@ -212,12 +212,14 @@ struct SourcePageView: View {
             Text("This item can’t be opened right now. Pick another item or try again later.")
         }
         .fullScreenCover(item: $watch) { w in
-            let player = WatchPlayerView(video: w.video, startAt: w.startAt).environment(store)
 #if DEBUG
-            player.environment(\.sourcePageFixtureWatch, isFixture)
+            let player = isFixture
+                ? WatchPlayerView(sourcePageFixtureVideo: w.video, startAt: w.startAt)
+                : WatchPlayerView(video: w.video, startAt: w.startAt)
 #else
-            player
+            let player = WatchPlayerView(video: w.video, startAt: w.startAt)
 #endif
+            player.environment(store)
         }
         .fullScreenCover(item: $article) { a in
             NavigationStack {

@@ -103,6 +103,17 @@ final class YouTubePlayerController {
         if !videoId.isEmpty { load(videoId: videoId, startAt: startAt, style: autoplay ? .play : .cue) }
     }
 
+#if DEBUG
+    /// Records the Watch request for the injected source fixture without starting WebKit.
+    init(dormantVideoId: String, startAt: Double?) {
+        self.videoId = dormantVideoId
+        self.autoplay = true
+        self.startAt = startAt
+        self.vars = YouTubePlayerVars.make(config: RemoteConfigState.current,
+                                           bundleIdentifier: Bundle.main.bundleIdentifier, captionLanguage: nil)
+    }
+#endif
+
     /// A warm player with no video (the pool's spares): the API page loads now, so the
     /// first card does not wait for it.
     convenience init() {

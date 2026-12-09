@@ -31,12 +31,6 @@ private enum PlayerLayout {
     static let fullscreenPlaySize: CGFloat = 56
 }
 
-#if DEBUG
-extension EnvironmentValues {
-    @Entry var sourcePageFixtureWatch = false
-}
-#endif
-
 struct WatchPlayerView: View {
     let video: YTVideo
     /// "Next video" on the unavailable state (docs/unavailable-videos.md): the caller moves
@@ -47,7 +41,7 @@ struct WatchPlayerView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 #if DEBUG
-    @Environment(\.sourcePageFixtureWatch) private var sourcePageFixtureWatch
+    private var sourcePageFixtureWatch = false
 #endif
     /// The timestamp column holds text, so it widens with the learner's text size.
     @ScaledMetric(relativeTo: .caption) private var timeColumnWidth: CGFloat = 42
@@ -87,6 +81,14 @@ struct WatchPlayerView: View {
         self.onNextVideo = onNextVideo
         _controller = State(initialValue: YouTubePlayerController(videoId: video.videoId, startAt: startAt))
     }
+
+#if DEBUG
+    init(sourcePageFixtureVideo video: YTVideo, startAt: Double?) {
+        self.video = video
+        self.sourcePageFixtureWatch = true
+        _controller = State(initialValue: YouTubePlayerController(dormantVideoId: video.videoId, startAt: startAt))
+    }
+#endif
 
     struct SelectedWord: Identifiable {
         let id = UUID()

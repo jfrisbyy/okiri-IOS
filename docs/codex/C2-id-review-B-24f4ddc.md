@@ -1,0 +1,7 @@
+Independent Indonesian pedagogy B for skills 86–101, frozen personal copy with file SHA-256 `e97aa91f2c998eaa4453ae7cd9ca3c0b7c64259ee59c4e19d0f370f34a807c07`. Read all 16 teaching rules, 48 rendered probes and full option sets. This completes independent B coverage across all 101 skills at their reported revisions. No new live-learner or frequency gate is asserted.
+
+| Skill / string | Problem | Proposed change | Severity |
+| --- | --- | --- | --- |
+| `verb-chains.p1` `Dia datang mengambil payungnya` → “why does she come?” / “her umbrella” | English narrows an unspecified person to female; identifying the purpose never requires choosing gender. | “Why does this person come?” and “to collect their umbrella”, or name a person and give the corresponding context. | Minor |
+| `beliau-and-respectful-reference.p1`, options `beliau / gue / lo / aku` | Only `beliau` is third-person. It can be selected without knowing the respect distinction. | Include `dia` as a credible neutral third-person alternative and retain a specific instruction to choose the deferential form in this scene. | Moderate |
+| `group-task-language.p3` asks which pronoun in `Kita periksa bersama` includes the listener | Only one pronoun is printed, and its exact form is an option; the test can be solved by copying. | Ask whether the addressee should also help, or present two real short instructions using `kami`/`kita` in a specified participation setting. | Minor |

@@ -56,12 +56,14 @@ struct OkiriApp: App {
             // FE-19: the cached remote config first (store mode decides the player's
             // parameters), then the server's answer, which rebuilds the players only
             // when store mode or the player identity changed.
-            .task { await RemoteConfigLaunch.start(language: store.activeLanguageCode) }
+            // HQ v1.1: with the rollout context (the telemetry install id; it never leaves the device here).
+            .task { await RemoteConfigLaunch.start(language: store.activeLanguageCode, installId: store.telemetry.installId) }
             .onChange(of: store.activeLanguageCode) { _, code in
                 RemoteConfigLaunch.languageChanged(code)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-                Task { await RemoteConfigLaunch.foreground() }
+                let installId = store.telemetry.installId
+                Task { await RemoteConfigLaunch.foreground(installId: installId) }
             }
     }
 }

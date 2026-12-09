@@ -127,9 +127,10 @@ struct FeedCardPage: View {
         }
     }
 
-    /// FE-19: how this card's video is presented (store mode, the captions-overlay and speech switches).
+    /// FE-19: how this card's video is presented (store mode, the captions-overlay and speech switches; HQ v1.1 with
+    /// their rollouts for the feed's language).
     private var presentation: VideoPresentation {
-        var config = RemoteConfigStore.shared.current
+        var config = RemoteConfigStore.shared.resolved(language: model.language.code)
         if !config.storeMode, controller?.vars.controls == true {
             config.storeMode = true
             return VideoPresentation.make(rights: .thirdPartyYouTube, config: config)

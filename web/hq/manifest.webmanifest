@@ -1,0 +1,13 @@
+{
+  "name": "Okiri HQ",
+  "short_name": "Okiri HQ",
+  "description": "Okiri owner console.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1216",
+  "theme_color": "#2456d6",
+  "icons": [
+    { "src": "/static/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

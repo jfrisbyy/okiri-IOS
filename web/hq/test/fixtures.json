@@ -3117,6 +3117,39 @@
     "updated_at": "2026-12-08T09:12:44.123456+00:00"
    },
    {
+    "key": "rollouts",
+    "value": {
+     "kiri_chat": {
+      "on": true,
+      "pct": 50,
+      "apps": {
+       "kids": {
+        "on": false
+       }
+      },
+      "langs": {
+       "fr": {
+        "pct": 100
+       },
+       "ht": {
+        "on": false
+       }
+      }
+     },
+     "story_mode": {
+      "on": true,
+      "pct": 10,
+      "langs": {
+       "fr": {
+        "pct": 25
+       }
+      }
+     }
+    },
+    "description": "Per-app and per-language rollouts (docs/okiri-hq-v11.md section 1).",
+    "updated_at": "2026-12-09T08:00:00.654321+00:00"
+   },
+   {
     "key": "reverse_videos",
     "value": false,
     "description": "Kill switch: reverse videos (native audio, AI target subtitles).",
@@ -3225,5 +3258,380 @@
  "logs_disconnected": {
   "connected": false,
   "reason": "HQ_MANAGEMENT_TOKEN is not set (owner: add a Supabase management token as a function secret)."
+ },
+ "reliability": {
+  "installed": true,
+  "routing": [
+   {
+    "provider": "openrouter",
+    "preferred_slot": "primary",
+    "updated_at": "2026-12-08T10:00:00.111111+00:00"
+   },
+   {
+    "provider": "elevenlabs",
+    "preferred_slot": "standby",
+    "updated_at": "2026-12-09T06:30:00.222222+00:00"
+   }
+  ],
+  "events": [
+   {
+    "provider": "openrouter",
+    "slot": "primary",
+    "outcome": "ok",
+    "status": 200,
+    "n": 4120,
+    "last_at": "2026-12-09T11:58:00+00:00"
+   },
+   {
+    "provider": "openrouter",
+    "slot": "primary",
+    "outcome": "failover",
+    "status": 402,
+    "n": 37,
+    "last_at": "2026-12-09T09:14:00+00:00"
+   },
+   {
+    "provider": "openrouter",
+    "slot": "standby",
+    "outcome": "ok",
+    "status": 200,
+    "n": 36,
+    "last_at": "2026-12-09T09:14:01+00:00"
+   },
+   {
+    "provider": "elevenlabs",
+    "slot": "standby",
+    "outcome": "ok",
+    "status": 200,
+    "n": 880,
+    "last_at": "2026-12-09T11:40:00+00:00"
+   }
+  ],
+  "hourly": [
+   {
+    "hour": "2026-12-09T09:00:00+00:00",
+    "provider": "openrouter",
+    "failovers": 37,
+    "failures": 2,
+    "recoveries": 1
+   },
+   {
+    "hour": "2026-12-09T06:00:00+00:00",
+    "provider": "elevenlabs",
+    "failovers": 3,
+    "failures": 0,
+    "recoveries": 1
+   }
+  ],
+  "alerts_open": [
+   {
+    "id": 71,
+    "raised_at": "2026-12-09T09:14:00+00:00",
+    "last_seen": "2026-12-09T11:55:00+00:00",
+    "seen_count": 12,
+    "kind": "provider_failover",
+    "severity": "critical",
+    "message": "openrouter primary answered 402 <img src=x onerror=alert(1)> (key ***)",
+    "acked_at": null,
+    "ack_note": null
+   },
+   {
+    "id": 69,
+    "raised_at": "2026-12-09T03:00:00+00:00",
+    "last_seen": "2026-12-09T05:00:00+00:00",
+    "seen_count": 2,
+    "kind": "smoke_failed",
+    "severity": "warning",
+    "message": "health smoke: tts slow (2.9 s)",
+    "acked_at": "2026-12-09T05:10:00+00:00",
+    "ack_note": "known, watching"
+   }
+  ],
+  "alerts_recent": [
+   {
+    "id": 66,
+    "raised_at": "2026-12-08T20:00:00+00:00",
+    "resolved_at": "2026-12-08T21:00:00+00:00",
+    "kind": "ingest_stuck",
+    "severity": "warning",
+    "message": "news_ingest stuck for 45 min"
+   }
+  ],
+  "checks": [
+   {
+    "name": "llm_ping",
+    "ok": false,
+    "at": "2026-12-09T11:50:00+00:00",
+    "detail": "402 Payment Required",
+    "pass_rate": 0.62,
+    "runs": 96
+   },
+   {
+    "name": "tts_ping",
+    "ok": true,
+    "at": "2026-12-09T11:50:00+00:00",
+    "detail": {
+     "ms": 812
+    },
+    "pass_rate": 1,
+    "runs": 96
+   }
+  ],
+  "last_smoke_at": "2026-12-09T11:50:00+00:00",
+  "llm_today": {
+   "calls": 5210,
+   "settled": 5188
+  }
+ },
+ "reliability_not_installed": {
+  "installed": false,
+  "routing": [
+   {
+    "provider": "openrouter",
+    "preferred_slot": "primary",
+    "updated_at": "2026-12-08T10:00:00.111111+00:00"
+   },
+   {
+    "provider": "elevenlabs",
+    "preferred_slot": "standby",
+    "updated_at": "2026-12-09T06:30:00.222222+00:00"
+   }
+  ],
+  "events": [],
+  "hourly": [],
+  "alerts_open": [],
+  "alerts_recent": [],
+  "checks": [],
+  "last_smoke_at": null,
+  "llm_today": {
+   "calls": 0,
+   "settled": 0
+  }
+ },
+ "approvals_pending": {
+  "items": [
+   {
+    "id": 101,
+    "kind": "content",
+    "title": "Publish 'News in French' batch 12",
+    "summary": "6 videos passed checks.\nTwo reviewers signed off.",
+    "payload": {
+     "batch": 12,
+     "items": [
+      1,
+      2,
+      3
+     ],
+     "note": "<script>alert(1)</script>"
+    },
+    "source": "social-publish",
+    "link": "https://okiri.app/review/12",
+    "requested_at": "2026-12-09T10:00:00+00:00",
+    "expires_at": "2026-12-10T10:00:00+00:00",
+    "status": "pending",
+    "decided_at": null,
+    "decision_note": null,
+    "consumed_at": null,
+    "by_me": false
+   },
+   {
+    "id": 102,
+    "kind": "send",
+    "title": "Send newsletter <b>fr</b> issue 40",
+    "summary": "",
+    "payload": {
+     "list": "fr",
+     "issue": 40
+    },
+    "source": "social-newsletter",
+    "link": "javascript:alert(1)",
+    "requested_at": "2026-12-09T11:00:00+00:00",
+    "expires_at": null,
+    "status": "pending",
+    "decided_at": null,
+    "decision_note": null,
+    "consumed_at": null,
+    "by_me": false
+   },
+   {
+    "id": 103,
+    "kind": "job",
+    "title": "Re-run enrich for es",
+    "summary": "Backfill 400 transcripts.",
+    "payload": {},
+    "source": "ops",
+    "link": "/hq/#health",
+    "requested_at": "2026-12-09T11:30:00+00:00",
+    "expires_at": null,
+    "status": "pending",
+    "decided_at": null,
+    "decision_note": null,
+    "consumed_at": null,
+    "by_me": false
+   }
+  ],
+  "counts": {
+   "pending": 3,
+   "pending_by_kind": {
+    "content": 1,
+    "job": 1,
+    "send": 1,
+    "other": 0
+   },
+   "approved_7d": 4,
+   "rejected_7d": 1
+  },
+  "held_elsewhere": [
+   {
+    "source": "ai_reports",
+    "label": "Open AI reports",
+    "count": 3
+   },
+   {
+    "source": "official_items",
+    "label": "Official items in review",
+    "count": 0
+   }
+  ]
+ },
+ "approvals_decided": {
+  "items": [
+   {
+    "id": 95,
+    "kind": "content",
+    "title": "Publish batch 11",
+    "summary": "",
+    "payload": {
+     "batch": 11
+    },
+    "source": "social-publish",
+    "link": null,
+    "requested_at": "2026-12-07T10:00:00+00:00",
+    "expires_at": null,
+    "status": "approved",
+    "decided_at": "2026-12-07T12:00:00+00:00",
+    "decision_note": "looks good",
+    "consumed_at": "2026-12-07T12:05:00+00:00",
+    "by_me": true
+   },
+   {
+    "id": 96,
+    "kind": "send",
+    "title": "Send issue 39",
+    "summary": "",
+    "payload": {},
+    "source": "social-newsletter",
+    "link": null,
+    "requested_at": "2026-12-08T10:00:00+00:00",
+    "expires_at": null,
+    "status": "rejected",
+    "decided_at": "2026-12-08T11:00:00+00:00",
+    "decision_note": "typo in subject",
+    "consumed_at": null,
+    "by_me": false
+   }
+  ],
+  "counts": {
+   "pending": 3,
+   "pending_by_kind": {
+    "content": 1,
+    "job": 1,
+    "send": 1,
+    "other": 0
+   },
+   "approved_7d": 4,
+   "rejected_7d": 1
+  },
+  "held_elsewhere": [
+   {
+    "source": "ai_reports",
+    "label": "Open AI reports",
+    "count": 3
+   },
+   {
+    "source": "official_items",
+    "label": "Official items in review",
+    "count": 0
+   }
+  ]
+ },
+ "alerts": {
+  "open": [
+   {
+    "id": 71,
+    "raised_at": "2026-12-09T09:14:00+00:00",
+    "last_seen": "2026-12-09T11:55:00+00:00",
+    "seen_count": 12,
+    "kind": "provider_failover",
+    "severity": "critical",
+    "message": "openrouter primary answered 402 <img src=x onerror=alert(1)> (key ***)",
+    "acked_at": null,
+    "ack_note": null
+   },
+   {
+    "id": 69,
+    "raised_at": "2026-12-09T03:00:00+00:00",
+    "last_seen": "2026-12-09T05:00:00+00:00",
+    "seen_count": 2,
+    "kind": "smoke_failed",
+    "severity": "warning",
+    "message": "health smoke: tts slow (2.9 s)",
+    "acked_at": "2026-12-09T05:10:00+00:00",
+    "ack_note": "known, watching"
+   }
+  ],
+  "recent": [
+   {
+    "id": 66,
+    "raised_at": "2026-12-08T20:00:00+00:00",
+    "resolved_at": "2026-12-08T21:00:00+00:00",
+    "kind": "ingest_stuck",
+    "severity": "warning",
+    "message": "news_ingest stuck for 45 min"
+   }
+  ],
+  "notifications": [
+   {
+    "channel": "email",
+    "subject_kind": "alert",
+    "subject_id": 71,
+    "sent_at": "2026-12-09T09:15:00+00:00",
+    "ok": true,
+    "error": null
+   },
+   {
+    "channel": "push",
+    "subject_kind": "approval",
+    "subject_id": 101,
+    "sent_at": "2026-12-09T10:05:00+00:00",
+    "ok": false,
+    "error": "push service answered 500"
+   }
+  ],
+  "settings": {
+   "value": {
+    "email": true,
+    "push": true,
+    "min_severity": "warning",
+    "approvals": true
+   },
+   "updated_at": "2026-12-08T12:00:00.333333+00:00"
+  },
+  "push_subscriptions": [
+   {
+    "id": 5,
+    "label": "iPhone · Safari",
+    "host": "web.push.apple.com",
+    "created_at": "2026-12-01T09:00:00+00:00",
+    "revoked_at": null
+   },
+   {
+    "id": 4,
+    "label": "Old Mac",
+    "host": "fcm.googleapis.com",
+    "created_at": "2026-11-20T09:00:00+00:00",
+    "revoked_at": "2026-11-30T09:00:00+00:00"
+   }
+  ]
  }
 }

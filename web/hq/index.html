@@ -7,6 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <title>Okiri HQ</title>
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2456d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Okiri HQ">
 <link rel="stylesheet" href="hq.css">
 <script src="vendor/supabase-2.119.2.js" defer></script>
 <script src="config.js" defer></script>
@@ -86,14 +90,22 @@ update public.hq_admins set factor_id = '&lt;that id&gt;' where note = 'owner';<
       <button type="button" role="tab" data-tab="usage">Usage</button>
       <button type="button" role="tab" data-tab="spend">Spend</button>
       <button type="button" role="tab" data-tab="content">Content</button>
+      <button type="button" role="tab" data-tab="languages">Languages</button>
       <button type="button" role="tab" data-tab="health">Health</button>
+      <button type="button" role="tab" data-tab="providers">Providers</button>
+      <button type="button" role="tab" data-tab="approvals">Approvals <span class="badge" id="badge-approvals" hidden></span></button>
+      <button type="button" role="tab" data-tab="alerts">Alerts <span class="badge bad" id="badge-alerts" hidden></span></button>
       <button type="button" role="tab" data-tab="controls">Controls</button>
     </nav>
     <div class="tab-panel" id="panel-overview" role="tabpanel" data-panel="overview"></div>
     <div class="tab-panel" id="panel-usage" role="tabpanel" data-panel="usage" hidden></div>
     <div class="tab-panel" id="panel-spend" role="tabpanel" data-panel="spend" hidden></div>
     <div class="tab-panel" id="panel-content" role="tabpanel" data-panel="content" hidden></div>
+    <div class="tab-panel" id="panel-languages" role="tabpanel" data-panel="languages" hidden></div>
     <div class="tab-panel" id="panel-health" role="tabpanel" data-panel="health" hidden></div>
+    <div class="tab-panel" id="panel-providers" role="tabpanel" data-panel="providers" hidden></div>
+    <div class="tab-panel" id="panel-approvals" role="tabpanel" data-panel="approvals" hidden></div>
+    <div class="tab-panel" id="panel-alerts" role="tabpanel" data-panel="alerts" hidden></div>
     <div class="tab-panel" id="panel-controls" role="tabpanel" data-panel="controls" hidden></div>
   </section>
 </main>

@@ -26,6 +26,31 @@ window.OKIRI_HQ_CONFIG = Object.freeze({
   /** Function errors panel: hours of logs to ask the hq-logs Edge Function for. */
   LOGS_HOURS: 24,
 
+  /** Providers tab: window of provider events, failovers and health-check pass rates (hq_reliability, 1–168). */
+  RELIABILITY_HOURS: 24,
+
+  /** Web push: the PUBLIC VAPID key (base64url, uncompressed P-256 point), the same value as the hq-alerts
+   *  function's HQ_VAPID_PUBLIC_KEY secret. Public by design. Empty = "Enable push on this device" is not offered.
+   *  The owner fills this in (docs/okiri-hq-v11.md §4). */
+  VAPID_PUBLIC_KEY: "",
+
+  /** Languages tab: acceptance-suite check labels. Source: docs/languages/STANDARD.md §4.1 and §4.2. */
+  CHECK_LABELS: Object.freeze({
+    C1: "Map valid",
+    C2: "Map complete",
+    C3: "Notes complete",
+    C4: "Phonology complete",
+    C5: "Frequency plan licensed",
+    C6: "Reviewed",
+    R1: "Device config",
+    R2: "Server config",
+    R3: "Lexicon",
+    R4: "Speech synthesis",
+    R5: "Speech recognition",
+    R6: "Content seeds",
+    R7: "Proving content",
+  }),
+
   // ── Cost assumptions (Spend tab). Budgets mirror the backend caps; prices are ESTIMATES shown as such. ──────────
   COSTS: Object.freeze({
     /** Backend LLM tasks' daily ceiling, USD. Source: backend/supabase/functions/_shared/config.ts,

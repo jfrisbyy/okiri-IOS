@@ -204,3 +204,40 @@ Lands the four Codex packages C1–C4 (`docs/codex-handoff-2026-12-09.md`) and w
     is held: `ios/tools/kids/rhyme-candidates.json` (built and checked by `build_rhyme_candidates.py`; not bundled).
     Most holds are style notes ("spoken delivery", "figurative language", "historical spelling"), which the Kids
     rule treats like any other flag: loosening that is the Kids owner's call, not made here.
+- HANDOVER claude/p24-codex-integration @ c25b897d: content slices on top of the four landings: the C2 vocabulary
+  registers and drafts, the Q3 corrections, the Haitian marketing fix, the Kids staging catalogue, the lexicon
+  load commands. No Swift, no `backend/supabase`. Checks: 18/18 `validate_language_content.py --full`,
+  `content/foundation/tests` 8/8, `content/rhymes/validate.py` 684, `build_rhyme_candidates.py --check`,
+  `build_kids_content.py --check`, `kids_safety_lint` 0, marketing `node --test ideas/test/*.test.mjs` 50/50.
+- HANDOVER claude/p24-codex-integration @ 1a76b03e: **per-language Foundation curriculum, behind the gate**
+  (`docs/languages/pack-languages.md`). **Hot files touched, minimal and marked:**
+  - `AppStore.swift`: one stored-state block and one extension under `MARK: - Codex integration: per-language
+    curriculum`, and one-line substitutions at 30 call sites (`ConceptTaxonomy.…` and
+    `FoundationContentLoader.…` → the `curriculum…` helpers). French takes the old path at every site; a
+    language with no pack behaves as before.
+  - `TargetLanguageConfig.swift`: `gatedConfig` gains `capabilities` and `profile`; Spanish declares
+    `conceptMap` with its pack profile; `codexGated` adds pl, tr, id.
+  - `config.ts`: pl, tr, id blocks in `gatedLanguages` only.
+  - `engine-files.txt`: one line (`Services/LanguageCurriculum.swift`).
+  - Not touched: `FeedModel`, `Tuning`, `LanguagePair`, `project.pbxproj` (Resources is a synchronised group).
+  New: `LanguageCurriculum.swift`, `LanguageCurriculumTests.swift`,
+  `Resources/FoundationContent.es.latin-american-general.json` (0.8 MB), `content/foundation/tools/`
+  `build_target_pack.py` and `bundle_pack.py`. C2 packs go through the script line's target-pack pipeline
+  (manifest → `import_pack.py` → `import_foundation_pack.py`); `active_target_packs.json` stays empty.
+  Checks on this branch (from main `a23d9e8`): iOS harness **1938 tests in 167 suites passed, 7 known issues**
+  (EngineEval; Swift 6.2 toolchain run directly, no Docker here); `deno test` 923/0; `deno task check` clean;
+  `acceptance.py` tests 12/12; `bundle_pack.py es --check`; the five iOS lints clean; `sync_feed_fixtures --check`.
+  **Not verified:** nothing compiled on macOS: `DeckView.swift` and `RetentionView.swift` each change one
+  expression the Linux harness cannot see, so this needs the Xcode build gate. The harness ran before the
+  Spanish pack was rebuilt for Q3's Spanish probe fix (two strings and the `mode` key) and before
+  `spanishPackProfile.configVersion` was updated to match; neither is read by a test. No device run.
+  Trial merge onto `claude/p24-integrate` @ `f51b08c3`: clean except this status file. **F1:** please regenerate
+  `docs/languages/acceptance-report.*` on the integrated tree (I did not commit mine): es gains R7, pl/tr/id gain
+  R1 and R2. **F2 and F4** (hot-file work in flight): the `AppStore` substitutions are single lines; if one of
+  yours rewrites a line that calls `ConceptTaxonomy.seed()`, `.baseConceptIds`, `.refreshed(…)`,
+  `foundationContent(now)` or `probeContent(…)`, keep the `curriculum…` form.
+- **Which languages pass the gate: French only.** No language was switched on. Spanish passes R1, R2, R4–R7 and
+  fails R3 (lexicon not loaded); after that it is still blocked by `TargetAdmission`, because its pack profile
+  holds no device-measured evidence (and `content` and `sourceSelection` cannot be `ready` without starter media
+  under the target-pack rules: an owner decision, see the reference page). de, it, pt-BR, nl, sv, pl, tr, id fail
+  R3 and R7: their packs are not bundled while their vocabulary review has open rows.

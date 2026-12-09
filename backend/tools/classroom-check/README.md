@@ -71,3 +71,15 @@ deno test backend/tools/classroom-check/school_assignment_policy_test.ts
 ```
 
 The fixture runs S09's decision for the same reviewed synthetic item through the S10 assignment selector and verifies both French class policies, a lower grade ceiling, the teen college tier, a district restriction, and a withdrawn item. The separate loopback and PostgreSQL checks cover the request adapter and signed-in roster grant. Production feed and discovery transport consume their own class-policy bindings.
+
+## Dashboard and export CSV parity
+
+Fetch the S08 and S11 producer objects, then run:
+
+```sh
+git fetch origin refs/heads/codex/okiri-20261208/s08 refs/heads/codex/okiri-20261208/s11
+bash backend/tools/pg-check/run_classroom_progress_check.sh \
+  9da8c1013c56924472624c730baf1d53ef3f6421 2836a42f2dc26db15277492831e4ff3330433e2a
+```
+
+The runner uses the normal dashboard request handler and S11's export request, worker, and download services against real PostgreSQL roster and progress functions. It compares ordered CSV cells with the dashboard for equivalent UTC and explicit-offset windows, verifies the committed S08 audits, and blocks re-download after A enrollment is revoked. The same student's B dashboard remains available. Actor verification and export persistence use synthetic adapters in this check.

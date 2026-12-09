@@ -165,10 +165,13 @@ export type ClassProgressResult<T> = { ok: true; value: T } | { ok: false; reaso
 function parseInstant(value: string): number {
   // Semantics are independent of server timezone. Calendar-only values and
   // local wall time have ambiguous boundaries and are rejected.
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) return NaN;
-  const millis = Date.parse(value);
-  const canonical = value.includes(".") ? value.slice(0, -1).padEnd(23, "0") + "Z" : value.slice(0, -1) + ".000Z";
-  return Number.isFinite(millis) && new Date(millis).toISOString() === canonical ? millis : NaN;
+  const parts = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,3}))?(?:Z|[+-]\d{2}:\d{2})$/.exec(value);
+  if (!parts) return NaN;
+  const [, dateTime, fraction = ""] = parts;
+  const civilTime = dateTime + "." + fraction.padEnd(3, "0") + "Z";
+  const civilMillis = Date.parse(civilTime);
+  if (!Number.isFinite(civilMillis) || new Date(civilMillis).toISOString() !== civilTime) return NaN;
+  return Date.parse(value);
 }
 
 function allowedSubjects(

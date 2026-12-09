@@ -87,6 +87,8 @@ insert into public.classroom_activity_ledger (
   (:'class_b', :'student', :'b_grant', '25000000-0000-4000-8000-000000000105', '25000000-0000-4000-8000-000000000205',
    :'b_assignment', 'fr', 'synthetic-item', 'interpretive', true, true, 1, true, 400, :'date_from', :'date_from');
 
+\if :{?seed_classroom_export}
+\else
 select pg_temp.expect(
   not has_function_privilege('authenticated', 'public.read_classroom_progress_snapshot(uuid,text,uuid[],jsonb,timestamptz,timestamptz,timestamptz)', 'EXECUTE')
   and not has_function_privilege('anon', 'public.resolve_classroom_progress_grant(uuid,uuid,uuid,boolean,boolean,boolean,timestamptz)', 'EXECUTE')
@@ -241,4 +243,5 @@ select pg_temp.expect(
   public.resolve_classroom_progress_grant(:'teacher', :'class_a', null, true, true, true, :'view_at') is null,
   'An early archived class cannot be read during term'
 );
+\endif
 commit;

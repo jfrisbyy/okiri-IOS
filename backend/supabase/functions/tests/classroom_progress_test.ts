@@ -171,6 +171,21 @@ Deno.test("S08 historical staff decision may read in-term records after term but
   assert.deepEqual(await readClassDashboard(TEACHER, FILTER, deps), { ok: false, reason: "forbidden" });
 });
 
+Deno.test("explicit-offset export windows match their UTC instants", async () => {
+  const { deps } = synthetic();
+  const utc = await readClassProgressDataset(TEACHER, FILTER, deps);
+  assert(utc.ok);
+  const offset = await readClassProgressDataset(TEACHER, {
+    ...FILTER,
+    from: "2026-12-01T20:00:00-04:00",
+    until: "2026-12-07T05:30:00+05:30",
+  }, deps);
+  assert.deepEqual(offset, utc);
+  for (const from of ["2026-11-31T20:00:00-04:00", "2026-12-01T20:00:00+24:00"]) {
+    assert.deepEqual(await readClassProgressDataset(TEACHER, { ...FILTER, from }, deps), { ok: false, reason: "invalid_window" });
+  }
+});
+
 Deno.test("roster progress adapter withholds rows until signed-in audit confirms the exact query", async () => {
   const { grant, snapshot } = synthetic();
   const calls: { procedure: string; args: unknown }[] = [];

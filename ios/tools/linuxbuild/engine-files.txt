@@ -67,6 +67,8 @@ Services/MediaSupport.swift
 Services/NewsService.swift
 Services/PlaybackState.swift
 Services/ProxyClient.swift
+Services/LiveClassClient.swift
+Services/LiveClassRoomModel.swift
 Services/ProfileSummary.swift
 Services/ReadingLevelEstimator.swift
 Services/ScenariosService.swift

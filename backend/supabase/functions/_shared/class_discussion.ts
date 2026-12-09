@@ -7,6 +7,7 @@ export interface DiscussionPolicy {
   studentPosting: "off" | "approval" | "direct";
   allowedMedia: { text: boolean; photo: boolean; video: boolean };
   comments: boolean;
+  studentsMayStart: boolean;
   closed: boolean;
   closedRead: "members" | "teachers" | "none";
   postingWindow: { opensAt: string; closesAt: string } | null;
@@ -20,6 +21,7 @@ export const DEFAULT_DISCUSSION_POLICY: Readonly<DiscussionPolicy> = {
   studentPosting: "approval",
   allowedMedia: { text: true, photo: false, video: false },
   comments: true,
+  studentsMayStart: false,
   closed: false,
   closedRead: "members",
   postingWindow: null,
@@ -154,11 +156,14 @@ function validWindow(value: unknown): value is DiscussionPolicy["postingWindow"]
 
 function policyPatch(value: unknown): Extract<Action, { action: "controls" }>["policy"] | null {
   const patch = object(value);
-  if (!patch || !only(patch, ["studentPosting", "allowedMedia", "comments", "closed", "closedRead", "postingWindow"])) return null;
+  if (!patch || !only(patch, ["studentPosting", "allowedMedia", "comments", "studentsMayStart", "closed", "closedRead", "postingWindow"])) {
+    return null;
+  }
   if ("studentPosting" in patch && !choice(patch.studentPosting, POSTING_MODES)) return null;
   if ("closedRead" in patch && !choice(patch.closedRead, CLOSED_READ_MODES)) return null;
   if ("postingWindow" in patch && !validWindow(patch.postingWindow)) return null;
   if ("comments" in patch && typeof patch.comments !== "boolean") return null;
+  if ("studentsMayStart" in patch && typeof patch.studentsMayStart !== "boolean") return null;
   if ("closed" in patch && typeof patch.closed !== "boolean") return null;
   if ("allowedMedia" in patch) {
     const media = object(patch.allowedMedia);
@@ -170,7 +175,7 @@ function policyPatch(value: unknown): Extract<Action, { action: "controls" }>["p
 }
 
 function validPolicy(policy: DiscussionPolicy): boolean {
-  return !!policyPatch(policy) && Object.keys(policy).length === 6 && Object.keys(policy.allowedMedia).length === 3;
+  return !!policyPatch(policy) && Object.keys(policy).length === 7 && Object.keys(policy.allowedMedia).length === 3;
 }
 
 function content(body: Record<string, unknown>): DiscussionContent | null {
@@ -310,6 +315,9 @@ function contributionError(
   if (role !== "teacher" && (post.kind === "announcement" || post.kind === "prompt")) return fail("teacher_required", 403);
   if (role === "student" && post.text && [...post.text].length > 280) return fail("text_too_long", 400);
   if (post.parentId && !parent) return fail("thread_not_found", 404);
+  if (!parent && role === "student" && (!tx.policy.studentsMayStart || tx.limits?.studentsMayStart === false)) {
+    return fail("student_threads_disabled", 403);
+  }
   if (parent?.locked) return fail("thread_locked", 403);
   if (parent && (!tx.policy.comments || tx.limits?.comments === false)) return fail("comments_off", 403);
   const allows = (kind: keyof DiscussionPolicy["allowedMedia"]) =>
@@ -382,6 +390,7 @@ async function advance(
   if (!canRead(tx)) return fail("class_closed", 403);
   const post = await getPost(tx, review ? request.postId : request.draftId);
   if (!post || (!review && (post.authorId !== tx.accountId || post.grantId !== tx.grantId))) return fail("post_not_found", 404);
+  if (post.language !== tx.language) return fail("stale_class_language", 409);
   if (post.state === "rejected") return fail("moderation_blocked", 422);
   if (post.state === "published" || (!review && post.state === "held")) {
     return respond({ post: await visiblePost(deps, post) }, post.state === "held" ? 202 : 200);

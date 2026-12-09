@@ -2,7 +2,7 @@
 
 The checked-in Edge entry is `backend/supabase/functions/class-discussion/index.ts`. The journey runs the same endpoint factory on a loopback HTTP server with a scanner fixture. It signs into local Supabase Auth as synthetic accounts, completes staff TOTP, and checks the persisted row and live S08/S10 grant decisions in Supabase PostgreSQL.
 
-Use a disposable Supabase project with TOTP enrollment and verification enabled. Load base migrations 0002, 0003, 0004 and 0007, then 0048 and 0050 from S08 at `9da8c1013c56924472624c730baf1d53ef3f6421` and 0049 from S10 at `21717586d4b9dab3c3b91c238e4b14707b3c839f`. Apply 0048, 0049, 0050 and this branch's 0052 in numeric order. Migration 0052 is a review candidate.
+Use a disposable Supabase project with TOTP enrollment and verification enabled. Load base migrations 0002, 0003, 0004 and 0007, then 0048 and 0050 from S08 at `9da8c1013c56924472624c730baf1d53ef3f6421`, 0049 and 0051 from S10 at `d523601280b60b8c9bb154289070fa0d3fbabb21`, and 0052 from this branch. Apply the migrations in numeric order. Migration 0052 is a review candidate.
 
 Set `SUPABASE_URL`, `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `OKIRI_LOCAL_ANON_KEY` from this local project. Use `127.0.0.1` for both URLs. The runner creates random synthetic users and class records and removes them on completion.
 
@@ -29,4 +29,18 @@ Send JSON with `Content-Type: application/json` and `Authorization: Bearer <call
 | A student | `{"v":1,"classId":"<A>","action":"list"}` | 200 with A's language and published prompt and reply |
 | B-only student or revoked A student | Same A list request | 404 |
 
-A submission retry uses the original draft ID. The client should clear protected state whenever the active account or class changes and apply a response only when its originating account and class still match the active view. The server selects the account from the verified session and resolves current grants, class language and policy in the database. The candidate ships with conservative text limits and holds submissions until an approved first-party scanner is supplied. Media, production rollout and cross-service export authorization have separate validation requirements.
+A submission retry uses the original draft ID. The client should clear protected state whenever the active account or class changes and apply a response only when its originating account and class still match the active view. The server selects the account from the verified session and resolves current grants, class language and policy in the database. A replacement enrollment permits a fresh route and refuses replay of a draft bound to the revoked grant. The candidate ships with conservative text limits and holds submissions until an approved first-party scanner is supplied. Media, production rollout and cross-service export authorization have separate validation requirements.
+
+## Media, moderation and export checks
+
+Run the focused service tests from `backend/supabase/functions`.
+
+```sh
+deno test --frozen --allow-read \
+  tests/class_discussion_test.ts tests/class_moderation_test.ts \
+  tests/class_media_test.ts tests/class_export_test.ts
+```
+
+Provide `CLASS_MEDIA_LOCAL_STORAGE` for the optional local Storage case and grant Deno access to that environment variable, the loopback service and the synthetic files. For filesystem-backed export bytes, set `OKIRI_EXPORT_TEST_STORE` to a private disposable directory and grant Deno read and write access to it. The test uses synthetic role, scanner and export-job ports. The Storage case verifies a private playable derivative and authenticated denial of direct object access and signed-URL creation.
+
+The progress CSV consumes S10's `readClassProgressDataset` row shape. A worker should call it with the stored job's actor, exact class, optional student and window. Persist only the snapshot returned after the provider's scoped confirmation and audit, with its original school and window. Keep discussion export metadata-only unless a separate school-record media grant is verified. The export implementation reauthorizes after enqueue and before delivery through the supplied grant and audit ports. The production worker, school moderation queue, byte delivery and export job store still require their runtime adapters.

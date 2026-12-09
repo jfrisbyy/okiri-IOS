@@ -1,6 +1,5 @@
 import postgres from "npm:postgres@3.4.7";
 import {
-  type ClassDiscussionDeps,
   DEFAULT_DISCUSSION_POLICY,
   type DiscussionPolicy,
   type DiscussionPost,
@@ -8,10 +7,10 @@ import {
   type DiscussionTransaction,
   handleClassDiscussion,
 } from "../_shared/class_discussion.ts";
+import { type FirstPartyClassScanner, scanClassModeration } from "../_shared/class_moderation_scan.ts";
 import { adminClient, callerUserId, json, requireSecret } from "../_shared/runtime.ts";
 
 type Transaction = postgres.TransactionSql;
-type Scanner = ClassDiscussionDeps["scan"];
 
 interface Grant {
   grant_id: string;
@@ -140,7 +139,7 @@ function discussionTx(
   };
 }
 
-export function createDiscussionEndpoint(options: { scan?: Scanner; allowDirect?: boolean } = {}) {
+export function createDiscussionEndpoint(options: { scanner?: FirstPartyClassScanner; allowDirect?: boolean } = {}) {
   let sql: postgres.Sql | undefined;
 
   return async (req: Request): Promise<Response> => {
@@ -155,7 +154,7 @@ export function createDiscussionEndpoint(options: { scan?: Scanner; allowDirect?
         },
         now: () => new Date(),
         newId: () => crypto.randomUUID(),
-        scan: options.scan ?? (() => Promise.resolve("uncertain")),
+        scan: async (post) => (await scanClassModeration(options.scanner, post)).outcome,
         async withClass(accountId, classId, run) {
           if (!uuid(accountId) || !uuid(classId)) return null;
           sql ??= postgres(requireSecret("SUPABASE_DB_URL"), {
@@ -181,7 +180,7 @@ export function createDiscussionEndpoint(options: { scan?: Scanner; allowDirect?
               const result = await run(discussionTx(
                 tx,
                 { accountId, classId, role: currentRole, orgId: grant.org_id, grantId: grant.grant_id, language: grant.target_language },
-                settings?.policy ?? DEFAULT_DISCUSSION_POLICY,
+                { ...DEFAULT_DISCUSSION_POLICY, ...settings?.policy },
                 options.allowDirect === true,
               ));
               if (Date.now() >= grant.valid_until.getTime()) throw new Error("Discussion grant expired");

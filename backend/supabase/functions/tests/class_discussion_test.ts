@@ -15,12 +15,12 @@ function fixture() {
     ["A", {
       language: "fr",
       roles: new Map<string, DiscussionRole>([["teacher-a", "teacher"], ["student-ab", "student"], ["student-a", "student"]]),
-      policy: { ...structuredClone(DEFAULT_DISCUSSION_POLICY), studentPosting: "direct" } as DiscussionPolicy,
+      policy: { ...structuredClone(DEFAULT_DISCUSSION_POLICY), studentPosting: "direct", studentsMayStart: true } as DiscussionPolicy,
     }],
     ["B", {
       language: "es",
       roles: new Map<string, DiscussionRole>([["teacher-b", "teacher"], ["student-ab", "student"], ["student-b", "student"]]),
-      policy: { ...structuredClone(DEFAULT_DISCUSSION_POLICY), studentPosting: "direct" } as DiscussionPolicy,
+      policy: { ...structuredClone(DEFAULT_DISCUSSION_POLICY), studentPosting: "direct", studentsMayStart: true } as DiscussionPolicy,
     }],
   ]);
   const posts = new Map<string, DiscussionPost>();
@@ -226,6 +226,11 @@ Deno.test("class discussion applies comments, closure visibility and exclusive s
   const draft = await f.call("student-ab", "A", "compose", { kind: "reply", parentId: prompt.id, text: "À Rouen." });
   const id = draft.body.post!.id;
   const controls = (policy: Partial<DiscussionPolicy>) => f.call("teacher-a", "A", "controls", { policy });
+  await controls({ studentsMayStart: false });
+  assertEquals(
+    (await f.call("student-ab", "A", "compose", { kind: "post", text: "Synthetic root" })).body.error,
+    "student_threads_disabled",
+  );
   await controls({ comments: false });
   assertEquals((await f.call("student-ab", "A", "submit", { draftId: id })).body.error, "comments_off");
   assertEquals((await f.call("student-ab", "A", "controls", { policy: { comments: true } })).status, 403);

@@ -278,8 +278,11 @@ struct StoreModeTests {
         #expect(!model.needsPlayerCaptions(card))
         await model.prepareClip(for: card)
         #expect(model.needsPlayerCaptions(card))
+        #expect(model.canMountPlayer(for: card))
+        #expect(!model.canMountPlayer(for: required))
         await model.prepareClip(for: required)
         #expect(!model.needsPlayerCaptions(required))
+        #expect(!model.canMountPlayer(for: required))
 
         let available = FeedModel(store: EngineFixtures.store(), sources: sources(pages: [], asked: TranscriptAskLog()), seed: 5)
         available.remoteConfig = { self.config(storeMode: false) }

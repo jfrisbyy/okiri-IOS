@@ -318,7 +318,7 @@ private struct FeedScreen: View {
         return FeedCardPage(
             item: item,
             model: model,
-            controller: isCurrent ? players.controller(for: item) : nil,
+            controller: isCurrent && model.canMountPlayer(for: item) ? players.controller(for: item) : nil,
             shouldPlay: FeedPlayerPolicy.shouldPlay(isCurrent: isCurrent, screenVisible: screenActive,
                                                     overlayPresented: isOverlayPresented, userPaused: userPaused),
             isUserPaused: isCurrent && userPaused && item.kind.isVideo,

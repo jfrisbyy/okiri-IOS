@@ -832,6 +832,15 @@ final class FeedModel {
 
     // MARK: - Clips and subtitles
 
+    /// A window, a reverse video or an alternate-language clip must not play behind an unavailable notice.
+    func canMountPlayer(for item: FeedItem) -> Bool {
+        guard let video = item.video, preparation[item.id] != .unavailable else { return false }
+        if video.requiresTargetTranscript || ReverseVideo.isReverse(item) {
+            return preparation[item.id] == .ready && subtitles[item.id]?.isEmpty == false
+        }
+        return true
+    }
+
     /// Use the player's CC control when the timed-text lookup finished without a usable target-language track.
     func needsPlayerCaptions(_ item: FeedItem) -> Bool {
         guard let video = item.video, !video.requiresTargetTranscript, !ReverseVideo.isReverse(item),

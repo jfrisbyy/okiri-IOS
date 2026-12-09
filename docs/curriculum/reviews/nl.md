@@ -5,9 +5,9 @@ language: nl
 reviewer_a: reviewA:nl workflow agent 2026-12-09
 reviewer_b: reviewB:nl workflow agent 2026-12-09
 independent: yes
-findings_a: 19
+findings_a: 18
 findings_b: 25
-applied: 41
+applied: 40
 rejected: 0
 open: 0
 ```
@@ -22,14 +22,14 @@ This file holds two independent AI reviews of the four Dutch curriculum files an
 
 `validate.py` passes after the changes, and acceptance checks C1–C6 pass.
 
-**Outcome counts:** 44 findings (19 + 25), of which 41 were applied, 3 went to the owner and 0 were rejected. Each `owner` finding (B1, B2, B22) had its safe part applied, but it still needs an owner decision, recorded in the map's "Judgement calls to verify" (§6, calls 12 and 15). The map also gained calls 13 (the placement of the ten concepts added on 2026-12-09 and the re-levelled relative clauses) and 14 (Belgian verb-cluster order).
+**Outcome counts:** 43 findings (18 + 25), of which 40 were applied, 3 went to the owner and 0 were rejected. Each `owner` finding (B1, B2, B22) had its safe part applied, but it still needs an owner decision, recorded in the map's "Judgement calls to verify" (§6, calls 12 and 15). The map also gained calls 13 (the placement of the ten concepts added on 2026-12-09 and the re-levelled relative clauses) and 14 (Belgian verb-cluster order).
 
 ## Reviewer A (linguistic accuracy)
 
 | # | file | concept or section | severity | finding | outcome |
 |---|---|---|---|---|---|
 | A1 | map, notes | `g-and-ch-sounds` (A1 row, concepts block, note Form) | major | "a k sound only in loans and in -ng" is wrong: *ng* is the nasal [ŋ], and the loan plosive is [g] (*goal*), plus [g] by assimilation (*zakdoek*). | applied (map row, concepts block, §4 and note Form, tagged [V-doc phonology P1]) |
-| A2 | map, notes, phonology | §4 scoring list; `w-v-f-z-s-sounds` | major | Belgian and Surinamese Dutch have [w], so scoring "labiodental *w* vs English *w*" would mark accepted speakers wrong. | applied (*w* moved to "feedback only" in §4; [w] added to the header acceptance list, the description, the note Form and Pitfalls, and the phonology Target and Scoring) |
+| A2 | map, notes, phonology | §4 scoring list; `w-v-f-z-s-sounds` | major | Belgian and Surinamese Dutch have [w], so scoring "labiodental *w* vs English *w*" would mark accepted speakers wrong. | applied (§4 "reliably" list now says "once phoneme-level scoring exists"; *w* moved to "feedback only" in §4; [w] added to the header acceptance list, the description, the note Form and Pitfalls, and the phonology Target and Scoring) |
 | A3 | notes, map | `verb-clusters`, `belgian-dutch-features` vs `verb-cluster-variation` | major | B1 notes say Belgian usage prefers auxiliary-first; the C1 note says participle-first. | applied (all three notes and the map description now agree: both orders are standard [V Taaladvies], Belgian usage favours participle-first [I, verify]; map §6 call 14; see log 1) |
 | A4 | map | `epistemic-modals` (B2 row, concepts block) | major | The map says *mogen* for hearsay; the note corrects this to *moeten*, but the map was not fixed (STANDARD §2.2). | applied (description changed in both places; the "flagged" sentence in the note replaced by a pointer; logged here) |
 | A5 | notes | `indefinite-article-een`, `jobs-vocab`, `introducing-yourself` | major | es, pt-BR and fr also use a bare profession after the copula, so these languages get positive transfer, not the error. | applied (error limited to en and to zh-Hans or hi learners via English; es, pt-BR and fr marked positive; fr *c'est un* caution; [I]) |
@@ -46,9 +46,6 @@ This file holds two independent AI reviews of the four Dutch curriculum files an
 | A16 | notes | `professional-writing-register` Form | minor | Capital *U* is old-fashioned, not Belgian; it is kept for God. | applied ([V Taaladvies u-hoofdletter]; "Belgian" dropped) |
 | A17 | notes | `describing-people` Pitfalls | minor | Spanish *largo* = long, Portuguese *largo* = wide: two different traps. | applied ([I]) |
 | A18 | phonology | Sound and spelling, diacritics | minor | *è* alone is not a Dutch word. | applied (*hè* and French loans *crème*, *scène*, [I]) |
-| A19 | map | §4 "What can be scored automatically" (scoring list wording, raised with A2) | minor | The "reliably" list must not imply that today's scorer catches these errors. | applied (the list now says "once phoneme-level scoring exists", with a pointer to phonology Scoring; see B12) |
-
-Note on the count: Reviewer A's JSON has 18 objects. A19 is the §4 wording point that Reviewer A raised inside A2 ("Move w from 'reliably'…") and that the resolver logged separately because its fix covers the whole list. findings_a counts it.
 
 ## Reviewer B (pedagogy and completeness)
 
@@ -88,7 +85,7 @@ Note on the count: Reviewer A's JSON has 18 objects. A19 is the §4 wording poin
 | 2 | Recognition-only concepts and FE-21 (B1, B2) | (not raised) | Mark the descriptions and leave them out of the level-up count, or define a recognition proof | Descriptions marked; summary shows counts both ways (203 with FE-21, 194 without); `strong-language-awareness` gets a strength-rating proof | STANDARD §2.1 makes the level-up count the owner's FE-21 decision | owner |
 | 3 | NL–BE variant pair list (B22) | (not raised) | Name a concrete source and format | Format and location specified; the rule is off until the file exists | Authoring a reviewed list or licensing Van Dale or Taalunie labels is an owner decision (map §6 call 15) | owner |
 | 4 | Re-level `relative-clauses-die-dat` to A2 (B4) | (not raised; A's level-table finding treated it as B1) | Re-level to A2, or give a real `late:` reason | Re-levelled to A2 with the id unchanged; *wat* after *alles* moved to B2; placement in map §6 call 13 | Both prerequisites are A2 and STANDARD §3.3 puts g-relative-basic at A2. Nothing supported B1 beyond an [I] textbook-tradition claim | resolved |
-| 5 | Pronunciation scoring claims (A2, A19, B11, B12) | Move *w* to feedback only, because [w] is an accepted variant | No note should promise scoring that the phonology file says does not exist | Both applied: map §4 "reliably" now means "once phoneme scoring exists"; *w* feedback only; notes use listening as the proof | The two findings are compatible and together make map §4, the notes and the phonology file agree | resolved |
+| 5 | Pronunciation scoring claims (A2, B11, B12) | Move *w* to feedback only, because [w] is an accepted variant | No note should promise scoring that the phonology file says does not exist | Both applied: map §4 "reliably" now means "once phoneme scoring exists"; *w* feedback only; notes use listening as the proof | The two findings are compatible and together make map §4, the notes and the phonology file agree | resolved |
 | 6 | Untagged sentences in A1–B1 notes (A15) | Append a tag to every untagged sentence (mechanical pass) | (not raised) | Header rule (untagged = [I] unless Sources say otherwise) plus inline tags on the named examples and every entry edited today | Same approach as the Afrikaans resolution. The rule tells every reader the honest status without a 400-sentence edit made under time pressure | resolved |
 | 7 | Per-language Pitfalls coverage (B15) | (not raised) | Add per-language lines to about 70 entries | Fixed the entries B named and those that contradicted map §5; the rest keep "(all)" with [I] | The contradictions (verb-final order for hi, strong verbs for en and zh-Hans, reflexives) were the risk; generic "(all)" entries are not wrong, only less specific | resolved |
 | 8 | Article before a job (A5, B13) | Restrict the error to en; es, pt-BR and fr positive; fr *c'est un* caution | Same, plus zh-Hans and hi via English | Merged: en error; zh-Hans and hi via English; es, pt-BR and fr positive with the fr caution | The reviewers agree; the fixes combine | resolved |

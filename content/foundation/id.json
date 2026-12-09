@@ -761,7 +761,7 @@
           {
             "fr": "Ini rumah kita berdua.",
             "en": "This is the home of the two of us.",
-            "note": "The two residents include the listener."
+            "note": "The two people referred to include the listener."
           }
         ]
       },
@@ -785,14 +785,16 @@
           "ex": "Bu, kami dari kelas dua.",
           "exEn": "Ma'am, we're from class two.",
           "blank": "kami",
-          "alts": [],
+          "alts": [
+            "kita"
+          ],
           "testable": true
         },
         {
           "id": "kami-vs-kita.3",
           "fr": "Ini rumah kita berdua.",
           "en": "This is the home of the two of us.",
-          "note": "The two residents include the listener.",
+          "note": "The two people referred to include the listener.",
           "ex": "Ini rumah kita berdua.",
           "exEn": "This is the home of the two of us.",
           "blank": "kita",
@@ -807,7 +809,9 @@
           "ex": "Terima kasih sudah menunggu kami, Pak.",
           "exEn": "Thank you for waiting for us, sir.",
           "blank": "kami",
-          "alts": [],
+          "alts": [
+            "kita"
+          ],
           "testable": true
         },
         {
@@ -851,7 +855,9 @@
           "ex": "Ayah, kami sudah di sekolah.",
           "exEn": "Dad, we're already at school.",
           "blank": "kami",
-          "alts": [],
+          "alts": [
+            "kita"
+          ],
           "testable": true
         },
         {
@@ -862,7 +868,9 @@
           "ex": "Ini foto kami sebelum kamu datang.",
           "exEn": "This is a photo of us before you arrived.",
           "blank": "kami",
-          "alts": [],
+          "alts": [
+            "kita"
+          ],
           "testable": true
         },
         {
@@ -1326,7 +1334,10 @@
           "ex": "Saya tidak minum kopi.",
           "exEn": "I don't drink coffee.",
           "blank": "tidak",
-          "alts": [],
+          "alts": [
+            "nggak",
+            "enggak"
+          ],
           "testable": true
         },
         {
@@ -1348,7 +1359,10 @@
           "ex": "Dia nggak sibuk hari ini.",
           "exEn": "She isn't busy today.",
           "blank": "nggak",
-          "alts": [],
+          "alts": [
+            "enggak",
+            "tidak"
+          ],
           "testable": true
         },
         {
@@ -1381,7 +1395,10 @@
           "ex": "Kereta itu tidak berhenti di sini.",
           "exEn": "That train doesn't stop here.",
           "blank": "tidak",
-          "alts": [],
+          "alts": [
+            "nggak",
+            "enggak"
+          ],
           "testable": true
         },
         {
@@ -1403,7 +1420,10 @@
           "ex": "Aku nggak mau keluar.",
           "exEn": "I don't want to go out.",
           "blank": "nggak",
-          "alts": [],
+          "alts": [
+            "enggak",
+            "tidak"
+          ],
           "testable": true
         },
         {
@@ -1414,7 +1434,10 @@
           "ex": "Air ini tidak panas.",
           "exEn": "This water isn't hot.",
           "blank": "tidak",
-          "alts": [],
+          "alts": [
+            "nggak",
+            "enggak"
+          ],
           "testable": true
         },
         {
@@ -1510,7 +1533,9 @@
           "ex": "Saya sudah sarapan.",
           "exEn": "I've already had breakfast.",
           "blank": "sudah",
-          "alts": [],
+          "alts": [
+            "udah"
+          ],
           "testable": true
         },
         {
@@ -1521,7 +1546,9 @@
           "ex": "Aku lagi makan, tunggu sebentar.",
           "exEn": "I'm eating right now, wait a moment.",
           "blank": "lagi",
-          "alts": [],
+          "alts": [
+            "sedang"
+          ],
           "testable": true
         },
         {
@@ -1554,7 +1581,9 @@
           "ex": "Mereka sedang belajar di kamar.",
           "exEn": "They are studying in the room.",
           "blank": "sedang",
-          "alts": [],
+          "alts": [
+            "lagi"
+          ],
           "testable": true
         },
         {
@@ -1565,7 +1594,9 @@
           "ex": "Rani udah pulang, Bu.",
           "exEn": "Rani has already gone home, ma'am.",
           "blank": "udah",
-          "alts": [],
+          "alts": [
+            "sudah"
+          ],
           "testable": true
         },
         {
@@ -1609,7 +1640,9 @@
           "ex": "Kelas sudah mulai saat kami datang.",
           "exEn": "Class had already started when we came.",
           "blank": "sudah",
-          "alts": [],
+          "alts": [
+            "udah"
+          ],
           "testable": true
         }
       ],
@@ -7031,7 +7064,7 @@
           "exEn": "What are you looking for?",
           "blank": "apa",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.2",
@@ -7042,7 +7075,7 @@
           "exEn": "Who owns this bicycle?",
           "blank": "Siapa",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.3",
@@ -7053,7 +7086,7 @@
           "exEn": "We go to town.",
           "blank": "kota",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.4",
@@ -7064,7 +7097,7 @@
           "exEn": "This is my friend's name.",
           "blank": "nama",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.5",
@@ -7075,7 +7108,7 @@
           "exEn": "Which shop is open?",
           "blank": "buka",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.6",
@@ -7086,7 +7119,7 @@
           "exEn": "She has already forgotten the address.",
           "blank": "lupa",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.7",
@@ -7097,7 +7130,7 @@
           "exEn": "Where's my younger sibling's ball?",
           "blank": "bola",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.8",
@@ -7108,7 +7141,7 @@
           "exEn": "I only have two.",
           "blank": "dua",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.9",
@@ -7119,7 +7152,7 @@
           "exEn": "That book belongs to all of us.",
           "blank": "kita",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "full-final-a.10",
@@ -7130,7 +7163,7 @@
           "exEn": "That child's eyes are open.",
           "blank": "Mata",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7215,7 +7248,7 @@
           "exEn": "There's a child in the yard.",
           "blank": "anak",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.2",
@@ -7226,7 +7259,7 @@
           "exEn": "We sit in the front seats.",
           "blank": "duduk",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.3",
@@ -7237,7 +7270,7 @@
           "exEn": "Mum cooks for the guests.",
           "blank": "masak",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.4",
@@ -7248,7 +7281,7 @@
           "exEn": "My older sibling is well again.",
           "blank": "baik",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.5",
@@ -7259,7 +7292,7 @@
           "exEn": "I invite my younger sibling to play.",
           "blank": "adik",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.6",
@@ -7270,7 +7303,7 @@
           "exEn": "She takes a bus to the market.",
           "blank": "naik",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.7",
@@ -7281,7 +7314,7 @@
           "exEn": "Please close the bottle.",
           "blank": "tutup",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.8",
@@ -7292,7 +7325,7 @@
           "exEn": "We didn't have time to stop by.",
           "blank": "sempat",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.9",
@@ -7303,7 +7336,7 @@
           "exEn": "This water is enough for everyone.",
           "blank": "cukup",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "final-k-glottal-stop.10",
@@ -7314,7 +7347,7 @@
           "exEn": "The soup is still warm.",
           "blank": "hangat",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7583,7 +7616,7 @@
           "exEn": "The market closes this afternoon.",
           "blank": "Pasar",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.2",
@@ -7594,7 +7627,7 @@
           "exEn": "I buy warm bread.",
           "blank": "roti",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.3",
@@ -7605,7 +7638,7 @@
           "exEn": "There's a letter from the family.",
           "blank": "surat",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.4",
@@ -7616,7 +7649,7 @@
           "exEn": "We order a boiled egg.",
           "blank": "telur",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.5",
@@ -7627,7 +7660,7 @@
           "exEn": "That cart has two wheels.",
           "blank": "roda",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.6",
@@ -7638,7 +7671,7 @@
           "exEn": "Dad cleans his phone screen.",
           "blank": "layar",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.7",
@@ -7649,7 +7682,7 @@
           "exEn": "Tomorrow I’m going for a morning run.",
           "blank": "lari",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.8",
@@ -7660,7 +7693,7 @@
           "exEn": "We bought uncooked rice yesterday.",
           "blank": "beras",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.9",
@@ -7671,7 +7704,7 @@
           "exEn": "My younger sibling draws a snake.",
           "blank": "ular",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "r-sound.10",
@@ -7682,7 +7715,7 @@
           "exEn": "This fruit is red.",
           "blank": "merah",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -7767,7 +7800,7 @@
           "exEn": "I buy a new book.",
           "blank": "buku baru",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.2",
@@ -7778,7 +7811,7 @@
           "exEn": "That book is for my mother.",
           "blank": "ibu saya",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.3",
@@ -7789,7 +7822,7 @@
           "exEn": "We wait here.",
           "blank": "di sini",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.4",
@@ -7800,7 +7833,7 @@
           "exEn": "Now it's my younger sibling's turn.",
           "blank": "adik saya",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.5",
@@ -7811,7 +7844,7 @@
           "exEn": "I need two chairs.",
           "blank": "dua kursi",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.6",
@@ -7822,7 +7855,7 @@
           "exEn": "Please open the front door.",
           "blank": "pintu depan",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.7",
@@ -7833,7 +7866,7 @@
           "exEn": "We're coming tomorrow morning.",
           "blank": "besok pagi",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.8",
@@ -7844,7 +7877,7 @@
           "exEn": "She is eating rice.",
           "blank": "makan nasi",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.9",
@@ -7855,7 +7888,7 @@
           "exEn": "I bring one book.",
           "blank": "satu buku",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "even-stress.10",
@@ -7866,7 +7899,7 @@
           "exEn": "We're going home after eating.",
           "blank": "setelah makan",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -8135,7 +8168,7 @@
           "exEn": "Are you coming along tomorrow?",
           "blank": "Kamu ikut",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.2",
@@ -8146,7 +8179,7 @@
           "exEn": "You're coming along tomorrow.",
           "blank": "ikut",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.3",
@@ -8157,7 +8190,7 @@
           "exEn": "Who is coming along tomorrow?",
           "blank": "Siapa",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.4",
@@ -8168,7 +8201,7 @@
           "exEn": "Are we going home now?",
           "blank": "Kita pulang",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.5",
@@ -8179,7 +8212,7 @@
           "exEn": "We're going home now.",
           "blank": "pulang",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.6",
@@ -8190,7 +8223,7 @@
           "exEn": "Where are you all going?",
           "blank": "Ke mana",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.7",
@@ -8201,7 +8234,7 @@
           "exEn": "Has the tea gone cold already?",
           "blank": "sudah dingin",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.8",
@@ -8212,7 +8245,7 @@
           "exEn": "How much do the oranges cost?",
           "blank": "Berapa",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.9",
@@ -8223,7 +8256,7 @@
           "exEn": "Has Ms Rina arrived yet?",
           "blank": "sudah tiba",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "question-intonation.10",
@@ -8234,7 +8267,7 @@
           "exEn": "When does Dad leave?",
           "blank": "Kapan",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -9606,7 +9639,10 @@
           "ex": "Saya tidak membawa payung.",
           "exEn": "I'm not carrying an umbrella.",
           "blank": "tidak",
-          "alts": [],
+          "alts": [
+            "nggak",
+            "enggak"
+          ],
           "testable": true
         },
         {
@@ -9617,7 +9653,10 @@
           "ex": "Aku nggak bawa payung hari ini.",
           "exEn": "I'm not bringing an umbrella today.",
           "blank": "nggak",
-          "alts": [],
+          "alts": [
+            "enggak",
+            "tidak"
+          ],
           "testable": true
         },
         {
@@ -9628,7 +9667,9 @@
           "ex": "Kami sudah memesan kamar.",
           "exEn": "We've already booked a room.",
           "blank": "sudah",
-          "alts": [],
+          "alts": [
+            "udah"
+          ],
           "testable": true
         },
         {
@@ -9639,7 +9680,9 @@
           "ex": "Aku udah pesan kamar juga.",
           "exEn": "I've already booked a room too.",
           "blank": "udah",
-          "alts": [],
+          "alts": [
+            "sudah"
+          ],
           "testable": true
         },
         {
@@ -9650,7 +9693,9 @@
           "ex": "Air putih saja, terima kasih.",
           "exEn": "Just water, thank you.",
           "blank": "saja",
-          "alts": [],
+          "alts": [
+            "aja"
+          ],
           "testable": true
         },
         {
@@ -9661,7 +9706,9 @@
           "ex": "Yang biru aja, ya.",
           "exEn": "Just the blue one, okay?",
           "blank": "aja",
-          "alts": [],
+          "alts": [
+            "saja"
+          ],
           "testable": true
         },
         {
@@ -9672,7 +9719,9 @@
           "ex": "Bagaimana keadaan Ibu sekarang?",
           "exEn": "How are you now, ma'am?",
           "blank": "Bagaimana",
-          "alts": [],
+          "alts": [
+            "Gimana"
+          ],
           "testable": true
         },
         {
@@ -9683,7 +9732,9 @@
           "ex": "Gimana kabar kamu sekarang?",
           "exEn": "How are things with you now?",
           "blank": "Gimana",
-          "alts": [],
+          "alts": [
+            "Bagaimana"
+          ],
           "testable": true
         },
         {
@@ -9694,7 +9745,9 @@
           "ex": "Bentuknya seperti bintang.",
           "exEn": "Its shape is like a star.",
           "blank": "seperti",
-          "alts": [],
+          "alts": [
+            "kayak"
+          ],
           "testable": true
         },
         {
@@ -9705,7 +9758,9 @@
           "ex": "Warnanya kayak daun muda.",
           "exEn": "Its colour is like a young leaf.",
           "blank": "kayak",
-          "alts": [],
+          "alts": [
+            "seperti"
+          ],
           "testable": true
         }
       ],
@@ -9975,7 +10030,7 @@
           "exEn": "I buy ribbon for a gift.",
           "blank": "pita",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.2",
@@ -9986,7 +10041,7 @@
           "exEn": "That shoe shop is small.",
           "blank": "Toko",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.3",
@@ -9997,7 +10052,7 @@
           "exEn": "We read this word.",
           "blank": "kata",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.4",
@@ -10008,7 +10063,7 @@
           "exEn": "The tea is very bitter.",
           "blank": "pahit",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.5",
@@ -10019,7 +10074,7 @@
           "exEn": "Let the coffee cool first.",
           "blank": "dahulu",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.6",
@@ -10030,7 +10085,7 @@
           "exEn": "This is an inexpensive house near campus.",
           "blank": "murah",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.7",
@@ -10041,7 +10096,7 @@
           "exEn": "That road is far from here.",
           "blank": "jauh",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.8",
@@ -10052,7 +10107,7 @@
           "exEn": "We play on an empty plot.",
           "blank": "tanah",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.9",
@@ -10063,7 +10118,7 @@
           "exEn": "This tree stands upright.",
           "blank": "tegak",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "unaspirated-stops-and-final-h.10",
@@ -10074,7 +10129,7 @@
           "exEn": "My older sibling buys new fabric.",
           "blank": "kain",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -11047,7 +11102,7 @@
       "level": "A2",
       "category": "grammar",
       "teaching": {
-        "rule": "Ter- can indicate an unintended event, a resulting state or the highest degree of a quality. Use the entire situation to decide whether a word such as terbuka describes an open state or whether a form like tertinggi expresses a comparison.",
+        "rule": "Ter- can indicate an unintended event, a resulting state or the highest degree of a quality. In some negative contexts it expresses inability. Use the entire situation to decide whether a word such as terbuka describes an open state or whether a form like tertinggi expresses a comparison.",
         "commonMistake": "Do not interpret every ter- form as an accident. Pintu terbuka can describe the door as it stands.",
         "examples": [
           {
@@ -11160,12 +11215,12 @@
         },
         {
           "id": "ter-prefix.9",
-          "fr": "Kertasnya terlipat di dalam tas.",
-          "en": "The paper is folded inside the bag.",
-          "note": "Ter- describes its resulting condition.",
-          "ex": "Kertasnya terlipat di dalam tas.",
-          "exEn": "The paper is folded inside the bag.",
-          "blank": "terlipat",
+          "fr": "Tulisannya terlalu kecil, sampai tidak terbaca.",
+          "en": "The writing is so small it cannot be read.",
+          "note": "Here tidak terbaca expresses inability to read the writing.",
+          "ex": "Tulisannya terlalu kecil, sampai tidak terbaca.",
+          "exEn": "The writing is so small it cannot be read.",
+          "blank": "terbaca",
           "alts": [],
           "testable": true
         },
@@ -12664,7 +12719,7 @@
           "options": [
             "siapapun",
             "siapa-pun",
-            "siap apun"
+            "siapa punya"
           ],
           "mode": "recognition"
         },
@@ -13080,8 +13135,8 @@
             "note": "Casual nulis corresponds to menulis."
           },
           {
-            "fr": "Dia nyari kunci motornya.",
-            "en": "She's looking for her motorcycle key.",
+            "fr": "Rina nyari kunci motornya.",
+            "en": "Rina is looking for her motorcycle key.",
             "note": "Nyari pairs with mencari."
           }
         ],
@@ -13107,11 +13162,11 @@
         },
         {
           "id": "nasal-prefix-colloquial.2",
-          "fr": "Dia nyari kunci motornya.",
-          "en": "She's looking for her motorcycle key.",
+          "fr": "Rina nyari kunci motornya.",
+          "en": "Rina is looking for her motorcycle key.",
           "note": "Nyari pairs with mencari.",
-          "ex": "Dia nyari kunci motornya.",
-          "exEn": "She's looking for her motorcycle key.",
+          "ex": "Rina nyari kunci motornya.",
+          "exEn": "Rina is looking for her motorcycle key.",
           "blank": "nyari",
           "alts": [],
           "testable": true
@@ -13236,11 +13291,11 @@
         },
         {
           "id": "nasal-prefix-colloquial.p3",
-          "fr": "Dia nyari kunci motornya.",
-          "en": "She's looking for her motorcycle key.",
-          "ask": "What does this Indonesian sentence mean? “Dia nyari kunci motornya.”",
-          "ex": "Dia nyari kunci motornya.",
-          "exEn": "She's looking for her motorcycle key.",
+          "fr": "Rina nyari kunci motornya.",
+          "en": "Rina is looking for her motorcycle key.",
+          "ask": "What does this Indonesian sentence mean? “Rina nyari kunci motornya.”",
+          "ex": "Rina nyari kunci motornya.",
+          "exEn": "Rina is looking for her motorcycle key.",
           "options": [
             "She has found a motorcycle to buy.",
             "She's sending a motorcycle key.",
@@ -14472,10 +14527,10 @@
         },
         {
           "id": "feelings-vocab.9",
-          "fr": "Kami bangga pada kerja tim ini.",
+          "fr": "Kami bangga dengan hasil kerja tim ini.",
           "en": "We're proud of this team's work.",
           "note": "Bangga means “proud” here.",
-          "ex": "Kami bangga pada kerja tim ini.",
+          "ex": "Kami bangga dengan hasil kerja tim ini.",
           "exEn": "We're proud of this team's work.",
           "blank": "bangga",
           "alts": [],
@@ -14820,7 +14875,7 @@
           "id": "two-e-sounds.7",
           "fr": "Dia memilih keju untuk roti.",
           "en": "She chooses cheese for the bread.",
-          "note": "Keju begins with a schwa syllable.",
+          "note": "The e in keju is a full mid vowel, like the first vowel in meja.",
           "ex": "Dia memilih keju untuk roti.",
           "exEn": "She chooses cheese for the bread.",
           "blank": "keju",
@@ -14834,7 +14889,7 @@
           "note": "The location gives teras its terrace sense.",
           "ex": "Rani mengupas nanas di teras.",
           "exEn": "Rani peels a pineapple on the terrace.",
-          "blank": "nanas",
+          "blank": "teras",
           "alts": [],
           "testable": true
         },
@@ -15127,7 +15182,7 @@
           "exEn": "I send a short video.",
           "blank": "video",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.2",
@@ -15138,7 +15193,7 @@
           "exEn": "They look at an old photo.",
           "blank": "foto",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.3",
@@ -15149,7 +15204,7 @@
           "exEn": "The doctor explains the benefit of that vitamin.",
           "blank": "vitamin",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.4",
@@ -15160,7 +15215,7 @@
           "exEn": "The meeting discusses the safe zone.",
           "blank": "zona",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.5",
@@ -15171,7 +15226,7 @@
           "exEn": "The official asks for a copy of the visa.",
           "blank": "visa",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.6",
@@ -15182,7 +15237,7 @@
           "exEn": "We take part in a music festival.",
           "blank": "festival",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.7",
@@ -15193,7 +15248,7 @@
           "exEn": "Mum checks the train timetable.",
           "blank": "jadwal",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.8",
@@ -15204,7 +15259,7 @@
           "exEn": "Rani is stressed because of the exam.",
           "blank": "stres",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.9",
@@ -15215,7 +15270,7 @@
           "exEn": "She came to the clinic earlier today.",
           "blank": "klinik",
           "alts": [],
-          "testable": true
+          "testable": false
         },
         {
           "id": "loanword-sounds.10",
@@ -15226,7 +15281,7 @@
           "exEn": "We take a truck to the market.",
           "blank": "truk",
           "alts": [],
-          "testable": true
+          "testable": false
         }
       ],
       "probes": [
@@ -15261,14 +15316,14 @@
         {
           "id": "loanword-sounds.p3",
           "fr": "Pilih jawaban.",
-          "en": "z",
-          "ask": "Which written initial belongs to zona in zona aman?",
+          "en": "zona",
+          "ask": "Choose the standard Indonesian spelling for the borrowed word meaning zone.",
           "ex": "Zona aman ada di sini.",
           "exEn": "The safe zone is here.",
           "options": [
-            "v",
-            "f",
-            "j"
+            "sona",
+            "zouna",
+            "jona"
           ],
           "mode": "recognition"
         }
@@ -15634,9 +15689,9 @@
           "ex": "Kita bertemu di depan bioskop.",
           "exEn": "We'll meet in front of the cinema.",
           "options": [
-            "dengan siapa",
-            "dari siapa",
-            "karena hujan"
+            "samping sekolah",
+            "belakang pasar",
+            "dekat terminal"
           ],
           "mode": "recognition"
         }
@@ -15900,10 +15955,10 @@
         },
         {
           "id": "relaying-the-main-point.5",
-          "fr": "Menurut papan, toko tutup pukul tiga.",
+          "fr": "Menurut tulisan di papan itu, toko tutup pukul tiga.",
           "en": "According to the sign, the shop closes at three.",
           "note": "Pukul signals a clock time.",
-          "ex": "Menurut papan, toko tutup pukul tiga.",
+          "ex": "Menurut tulisan di papan itu, toko tutup pukul tiga.",
           "exEn": "According to the sign, the shop closes at three.",
           "blank": "pukul tiga",
           "alts": [],
@@ -15922,10 +15977,10 @@
         },
         {
           "id": "relaying-the-main-point.7",
-          "fr": "Pesan dari Rani bilang besok libur.",
+          "fr": "Dalam pesannya, Rani bilang besok libur.",
           "en": "Rani's message says tomorrow is a day off.",
           "note": "The day matters.",
-          "ex": "Pesan dari Rani bilang besok libur.",
+          "ex": "Dalam pesannya, Rani bilang besok libur.",
           "exEn": "Rani's message says tomorrow is a day off.",
           "blank": "besok libur",
           "alts": [],
@@ -15938,7 +15993,7 @@
           "note": "The listener need not pay separately for lunch.",
           "ex": "Harga sudah termasuk makan siang.",
           "exEn": "The price includes lunch.",
-          "blank": "Harga sudah termasuk makan",
+          "blank": "makan siang",
           "alts": [],
           "testable": true
         },
@@ -16181,14 +16236,14 @@
         {
           "id": "group-task-language.p3",
           "fr": "Pilih jawaban.",
-          "en": "kita",
-          "ask": "Which pronoun in Kita periksa bersama includes the people being addressed?",
+          "en": "the speaker and the people addressed",
+          "ask": "You hear Kita periksa bersama in a group task. Who is being asked to check?",
           "ex": "Kita periksa bersama.",
           "exEn": "Let's check it together.",
           "options": [
-            "kami",
-            "dia",
-            "mereka"
+            "the speaker alone",
+            "the people addressed without the speaker",
+            "only someone outside the group"
           ],
           "mode": "recognition"
         }
@@ -16475,10 +16530,10 @@
         {
           "id": "polite-requests.7",
           "fr": "Tunggu di depan, ya, Pak.",
-          "en": "Please wait in front, sir, okay?",
+          "en": "Please wait out front, sir.",
           "note": "Ya softens the instruction.",
           "ex": "Tunggu di depan, ya, Pak.",
-          "exEn": "Please wait in front, sir, okay?",
+          "exEn": "Please wait out front, sir.",
           "blank": "ya",
           "alts": [],
           "testable": true
@@ -17871,9 +17926,9 @@
         ],
         "contrast": [
           {
-            "fr": "Kami pulang makan di rumah.",
-            "en": "We go home to eat at home.",
-            "note": "The eating happens at home."
+            "fr": "Kami pulang makan bersama keluarga.",
+            "en": "We go home to eat with the family.",
+            "note": "The meal is the purpose of going home."
           }
         ]
       },
@@ -17902,11 +17957,11 @@
         },
         {
           "id": "verb-chains.3",
-          "fr": "Kami pulang makan di rumah.",
-          "en": "We go home to eat at home.",
-          "note": "The eating happens at home.",
-          "ex": "Kami pulang makan di rumah.",
-          "exEn": "We go home to eat at home.",
+          "fr": "Kami pulang makan bersama keluarga.",
+          "en": "We go home to eat with the family.",
+          "note": "The meal is the purpose of going home.",
+          "ex": "Kami pulang makan bersama keluarga.",
+          "exEn": "We go home to eat with the family.",
           "blank": "pulang makan",
           "alts": [],
           "testable": true
@@ -17994,9 +18049,9 @@
           "id": "verb-chains.p1",
           "fr": "Pilih jawaban.",
           "en": "to collect her umbrella",
-          "ask": "In Dia datang mengambil payungnya, why does she come?",
-          "ex": "Dia datang mengambil payungnya.",
-          "exEn": "She comes to collect her umbrella.",
+          "ask": "In Dita datang mengambil payungnya, why does Dita come?",
+          "ex": "Dita datang mengambil payungnya.",
+          "exEn": "Dita comes to collect her umbrella.",
           "options": [
             "to lend her coat",
             "to wait for a friend",
@@ -18488,10 +18543,10 @@
         {
           "id": "beliau-and-respectful-reference.6",
           "fr": "Guru kami datang. Kami menyambut beliau di pintu.",
-          "en": "Our teacher arrives. We greet her at the door.",
+          "en": "Our teacher arrives. We greet them at the door.",
           "note": "Beliau can also be the object.",
           "ex": "Guru kami datang. Kami menyambut beliau di pintu.",
-          "exEn": "Our teacher arrives. We greet her at the door.",
+          "exEn": "Our teacher arrives. We greet them at the door.",
           "blank": "beliau",
           "alts": [],
           "testable": true
@@ -18499,10 +18554,10 @@
         {
           "id": "beliau-and-respectful-reference.7",
           "fr": "Kepala sekolah memberi sambutan. Beliau berterima kasih kepada para guru.",
-          "en": "The principal gives a welcome. She thanks the teachers.",
+          "en": "The principal gives a welcome and thanks the teachers.",
           "note": "The title gives the reference.",
           "ex": "Kepala sekolah memberi sambutan. Beliau berterima kasih kepada para guru.",
-          "exEn": "The principal gives a welcome. She thanks the teachers.",
+          "exEn": "The principal gives a welcome and thanks the teachers.",
           "blank": "Beliau",
           "alts": [],
           "testable": true
@@ -18531,11 +18586,11 @@
         },
         {
           "id": "beliau-and-respectful-reference.10",
-          "fr": "Kami berharap beliau bisa hadir kembali.",
-          "en": "We hope the respected guest can attend again.",
-          "note": "Context supplies the guest being discussed.",
-          "ex": "Kami berharap beliau bisa hadir kembali.",
-          "exEn": "We hope the respected guest can attend again.",
+          "fr": "Pak Hasan baru pulang. Kami berharap beliau bisa hadir kembali.",
+          "en": "Mr Hasan has just left. We hope he can attend again.",
+          "note": "The title and name identify the respected person.",
+          "ex": "Pak Hasan baru pulang. Kami berharap beliau bisa hadir kembali.",
+          "exEn": "Mr Hasan has just left. We hope he can attend again.",
           "blank": "beliau",
           "alts": [],
           "testable": true
@@ -18548,9 +18603,9 @@
           "en": "beliau",
           "ask": "You are speaking respectfully about your retired teacher. Which third-person form best fits this register?",
           "ex": "Beliau pernah mengajar saya.",
-          "exEn": "She used to teach me.",
+          "exEn": "They used to teach me.",
           "options": [
-            "gue",
+            "dia",
             "lo",
             "aku"
           ],

@@ -64,6 +64,7 @@ Finish Swedish A2 in content/foundation/sv.json, resolve independent Indonesian 
 - 2f0ad3c Record Swedish level-fit findings and independent Indonesian A1 accuracy coverage
 - 7ed064f Checkpoint Indonesian 85 and add its separate accuracy assessment
 - 24f4ddc Checkpoint complete Indonesian and Swedish A1 with reviewed language revisions
+- 75196e0 Add final independent Indonesian reviews and Swedish introductory A2
 
 ## Current structural inventory
 
@@ -74,7 +75,7 @@ Finish Swedish A2 in content/foundation/sv.json, resolve independent Indonesian 
 | it | 52/52 | 45/45 | 970 | 291 |
 | pt-BR | 51/51 | 49/49 | 1000 | 300 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
-| sv | 58/58 | 10/47 | 680 | 204 |
+| sv | 58/58 | 20/47 | 780 | 234 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
 | tr | 65/65 | 47/47 | 1120 | 336 |
 | id | 55/55 | 46/46 | 1010 | 303 |

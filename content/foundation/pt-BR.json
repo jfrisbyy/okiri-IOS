@@ -527,8 +527,8 @@
             "luz",
             "luzez"
           ],
-          "ex": "Acenda as luzes.",
-          "exEn": "Turn on the lights."
+          "ex": "As luzes estão boas?",
+          "exEn": "Are the lights working well?"
         },
         {
           "id": "noun-plurals-regular.p3",
@@ -652,11 +652,11 @@
         },
         {
           "id": "subject-pronouns-br.8",
-          "fr": "Elas estudam juntas.",
-          "en": "They study together. (female group)",
+          "fr": "Elas trabalham juntas.",
+          "en": "They work together. (female group)",
           "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
-          "ex": "Elas estudam juntas.",
-          "exEn": "They study together. (female group)",
+          "ex": "Elas trabalham juntas.",
+          "exEn": "They work together. (female group)",
           "blank": "Elas",
           "alts": [],
           "testable": true
@@ -2654,11 +2654,11 @@
         },
         {
           "id": "possessives-and-dele.9",
-          "fr": "Suas filhas estudam aqui?",
-          "en": "Do your daughters study here?",
+          "fr": "Suas filhas moram aqui?",
+          "en": "Do your daughters live here?",
           "note": "Possessives agree with what is owned: minha casa, meus livros. In Brazil seu or sua often means your with você. To remove ambiguity about his or hers, put dele or dela after the noun.",
-          "ex": "Suas filhas estudam aqui?",
-          "exEn": "Do your daughters study here?",
+          "ex": "Suas filhas moram aqui?",
+          "exEn": "Do your daughters live here?",
           "blank": "Suas",
           "alts": [],
           "testable": true
@@ -4634,22 +4634,22 @@
         },
         {
           "id": "home-vocab.8",
-          "fr": "Puxe uma cadeira.",
-          "en": "Pull up a chair.",
+          "fr": "Preciso de uma cadeira.",
+          "en": "I need a chair.",
           "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
-          "ex": "Puxe uma cadeira.",
-          "exEn": "Pull up a chair.",
+          "ex": "Preciso de uma cadeira.",
+          "exEn": "I need a chair.",
           "blank": "cadeira",
           "alts": [],
           "testable": true
         },
         {
           "id": "home-vocab.9",
-          "fr": "Guarde o leite na geladeira.",
-          "en": "Put the milk in the fridge.",
+          "fr": "A água está na geladeira.",
+          "en": "The water is in the fridge.",
           "note": "Use room names to locate household objects. Cozinha is the kitchen, quarto the bedroom, and sala often the living room. Apartamento is an apartment. A two-bedroom flat has dois quartos.",
-          "ex": "Guarde o leite na geladeira.",
-          "exEn": "Put the milk in the fridge.",
+          "ex": "A água está na geladeira.",
+          "exEn": "The water is in the fridge.",
           "blank": "geladeira",
           "alts": [],
           "testable": true
@@ -5018,11 +5018,11 @@
         },
         {
           "id": "body-vocab.10",
-          "fr": "Meu nariz está entupido.",
-          "en": "My nose is blocked.",
+          "fr": "O nariz dele é pequeno.",
+          "en": "His nose is small.",
           "note": "Use the definite article with a part of the body when the owner is clear. To say something hurts, use meu braço dói or estou com dor no braço. Plural body parts take doem.",
-          "ex": "Meu nariz está entupido.",
-          "exEn": "My nose is blocked.",
+          "ex": "O nariz dele é pequeno.",
+          "exEn": "His nose is small.",
           "blank": "nariz",
           "alts": [],
           "testable": true
@@ -5177,11 +5177,11 @@
         },
         {
           "id": "clothing-vocab.8",
-          "fr": "Preciso de meias limpas.",
-          "en": "I need clean socks.",
+          "fr": "Preciso de meias novas.",
+          "en": "I need new socks.",
           "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
-          "ex": "Preciso de meias limpas.",
-          "exEn": "I need clean socks.",
+          "ex": "Preciso de meias novas.",
+          "exEn": "I need new socks.",
           "blank": "meias",
           "alts": [],
           "testable": true
@@ -5199,11 +5199,11 @@
         },
         {
           "id": "clothing-vocab.10",
-          "fr": "Os sapatos estão apertados.",
-          "en": "The shoes are tight.",
+          "fr": "Onde estão meus sapatos?",
+          "en": "Where are my shoes?",
           "note": "Learn clothes with their articles and the actions used in a shop. Experimentar roupa means try a garment on; vestir is to put it on or wear it, and calçar applies to shoes.",
-          "ex": "Os sapatos estão apertados.",
-          "exEn": "The shoes are tight.",
+          "ex": "Onde estão meus sapatos?",
+          "exEn": "Where are my shoes?",
           "blank": "sapatos",
           "alts": [],
           "testable": true
@@ -7081,8 +7081,8 @@
         ],
         "contrast": [
           {
-            "fr": "A rua está vazia.",
-            "en": "The street is empty.",
+            "fr": "Moro nesta rua.",
+            "en": "I live on this street.",
             "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds."
           }
         ],
@@ -7113,11 +7113,11 @@
         },
         {
           "id": "r-sounds-br.3",
-          "fr": "A rua está vazia.",
-          "en": "The street is empty.",
+          "fr": "Moro nesta rua.",
+          "en": "I live on this street.",
           "note": "Between vowels one r usually represents a short tap; rr represents a strong r. Initial r is also strong. Syllable-final r varies by region, so the spelling can stay constant across different sounds.",
-          "ex": "A rua está vazia.",
-          "exEn": "The street is empty.",
+          "ex": "Moro nesta rua.",
+          "exEn": "I live on this street.",
           "blank": "rua",
           "alts": [],
           "testable": false
@@ -7250,8 +7250,8 @@
         "rule": "Written accents can show stress and sometimes vowel quality: café has a stressed final open é, while avô has a closed stressed ô. A tilde marks nasality; a grave accent in à marks a contraction, not stress. Read these cues first.",
         "examples": [
           {
-            "fr": "O café esfriou.",
-            "en": "The coffee got cold.",
+            "fr": "O café está bom.",
+            "en": "The coffee is good.",
             "note": "Written accents can show stress and sometimes vowel quality: café has a stressed final open é, while avô has a closed stressed ô. A tilde marks nasality; a grave accent in à marks a contraction, not stress. Read these cues first."
           },
           {
@@ -7272,11 +7272,11 @@
       "items": [
         {
           "id": "stress-and-written-accents.1",
-          "fr": "O café esfriou.",
-          "en": "The coffee got cold.",
+          "fr": "O café está bom.",
+          "en": "The coffee is good.",
           "note": "Written accents can show stress and sometimes vowel quality: café has a stressed final open é, while avô has a closed stressed ô. A tilde marks nasality; a grave accent in à marks a contraction, not stress. Read these cues first.",
-          "ex": "O café esfriou.",
-          "exEn": "The coffee got cold.",
+          "ex": "O café está bom.",
+          "exEn": "The coffee is good.",
           "blank": "café",
           "alts": [],
           "testable": false

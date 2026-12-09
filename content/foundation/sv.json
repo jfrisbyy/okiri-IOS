@@ -3967,7 +3967,9 @@
           "exEn": "What did the teacher say?",
           "blank": "sa",
           "testable": true,
-          "alts": []
+          "alts": [
+            "sade"
+          ]
         },
         {
           "id": "past-tense-frequent-verbs.8",
@@ -7530,17 +7532,17 @@
         },
         {
           "id": "nine-vowels.p3",
-          "fr": "en by",
-          "en": "i",
+          "fr": "en by / ett bi",
+          "en": "rounded y in village, unrounded i in bee",
           "ex": "Det är en ny by på kartan.",
           "exEn": "There is a new village on the map.",
           "options": [
-            "u",
-            "å",
-            "ö"
+            "unrounded i in village, rounded y in bee",
+            "rounded y in both words",
+            "unrounded i in both words"
           ],
           "mode": "recognition",
-          "ask": "en by — Which letter could replace y to give bi, the word for a bee, with an unrounded vowel?"
+          "ask": "en by / ett bi — Which pair correctly matches the vowel and meaning?"
         }
       ]
     },
@@ -7791,11 +7793,11 @@
         },
         {
           "id": "sj-and-tj-sounds.4",
-          "fr": "Himlen har en klar stjärna.",
-          "en": "There is a bright star in the sky.",
+          "fr": "En klar stjärna syns på himlen.",
+          "en": "A bright star is visible in the sky.",
           "note": "In the reference variety, the sj and tj sounds are distinct. Sj can be written sj, skj or stj, and tj can be written tj or kj. Sk and k can represent these sounds before front vowels. The exact way sj sounds varies by speaker and region.",
-          "ex": "Himlen har en klar stjärna.",
-          "exEn": "There is a bright star in the sky.",
+          "ex": "En klar stjärna syns på himlen.",
+          "exEn": "A bright star is visible in the sky.",
           "blank": "stjärna",
           "testable": true,
           "alts": []
@@ -8084,8 +8086,8 @@
           "id": "soft-k-g-sk.p3",
           "fr": "karta / kind",
           "en": "kind",
-          "ex": "Jag har en karta över ön.",
-          "exEn": "I have a map of the island.",
+          "ex": "Hon har en röd kind.",
+          "exEn": "One of her cheeks is red.",
           "options": [
             "karta",
             "båda",
@@ -8436,17 +8438,17 @@
         },
         {
           "id": "word-stress.p2",
-          "fr": "pianist",
-          "en": "journalist",
-          "ex": "Hon är pianist.",
-          "exEn": "She is a pianist.",
+          "fr": "solist",
+          "en": "the final syllable, list",
+          "ex": "Nina är solist i kören.",
+          "exEn": "Nina is a soloist in the choir.",
           "options": [
-            "syster",
-            "station",
-            "äpple"
+            "the first syllable, so",
+            "both equally",
+            "neither syllable"
           ],
           "mode": "recognition",
-          "ask": "pianist — Which other word also ends in a stressed -ist?"
+          "ask": "solist — Which syllable receives the main stress in this word for a soloist?"
         },
         {
           "id": "word-stress.p3",
@@ -9370,7 +9372,7 @@
         },
         {
           "id": "consonant-clusters-and-r.p3",
-          "fr": "språk",
+          "fr": "”Language” in Swedish",
           "en": "språk",
           "ex": "Skriv ordet språk först.",
           "exEn": "Write the word language first.",
@@ -9380,7 +9382,7 @@
             "sepårk"
           ],
           "mode": "recognition",
-          "ask": "språk — Which spelling keeps the initial cluster intact?"
+          "ask": "”Language” in Swedish — Which spelling keeps the initial cluster intact?"
         }
       ]
     },
@@ -10507,8 +10509,8 @@
         ],
         "contrast": [
           {
-            "fr": "Ursäkta, vet du var tåget går?",
-            "en": "Excuse me, do you know where the train leaves from?",
+            "fr": "Ursäkta, vet du vilket spår tåget går från?",
+            "en": "Excuse me, do you know which track the train leaves from?",
             "note": "Singular du is possible when politely asking a stranger."
           }
         ],
@@ -10539,11 +10541,11 @@
         },
         {
           "id": "du-as-default.3",
-          "fr": "Ursäkta, vet du var tåget går?",
-          "en": "Excuse me, do you know where the train leaves from?",
+          "fr": "Ursäkta, vet du vilket spår tåget går från?",
+          "en": "Excuse me, do you know which track the train leaves from?",
           "note": "Singular du is possible when politely asking a stranger.",
-          "ex": "Ursäkta, vet du var tåget går?",
-          "exEn": "Excuse me, do you know where the train leaves from?",
+          "ex": "Ursäkta, vet du vilket spår tåget går från?",
+          "exEn": "Excuse me, do you know which track the train leaves from?",
           "blank": "du",
           "testable": true,
           "alts": []
@@ -10643,17 +10645,17 @@
         },
         {
           "id": "du-as-default.p2",
-          "fr": "Ursäkta, vet du var tåget går?",
+          "fr": "Ursäkta, vet du vilket spår tåget går från?",
           "en": "The speaker addresses one person; this can be polite.",
-          "ex": "Ursäkta, vet du var tåget går?",
-          "exEn": "Excuse me, do you know where the train leaves from?",
+          "ex": "Ursäkta, vet du vilket spår tåget går från?",
+          "exEn": "Excuse me, do you know which track the train leaves from?",
           "options": [
             "The speaker must be addressing several people.",
             "The listener is definitely a child.",
             "The speaker is insulting a stranger."
           ],
           "mode": "recognition",
-          "ask": "Ursäkta, vet du var tåget går? — What does singular du imply on its own here?"
+          "ask": "Ursäkta, vet du vilket spår tåget går från? — What does singular du imply on its own here?"
         },
         {
           "id": "du-as-default.p3",
@@ -10763,7 +10765,9 @@
           "exEn": "She put the pen on the table.",
           "blank": "la",
           "testable": true,
-          "alts": []
+          "alts": [
+            "lade"
+          ]
         },
         {
           "id": "past-tense-verb-groups.7",
@@ -10774,7 +10778,9 @@
           "exEn": "Lina said nothing after the meeting.",
           "blank": "sa",
           "testable": true,
-          "alts": []
+          "alts": [
+            "sade"
+          ]
         },
         {
           "id": "past-tense-verb-groups.8",
@@ -10997,17 +11003,17 @@
       "probes": [
         {
           "id": "supine-and-perfect.p1",
-          "fr": "Dörrarna är målade. Vi har målat dörrarna.",
+          "fr": "Dörrarna är målade. Vi har ___ dörrarna.",
           "en": "målat",
-          "ex": "Dörrarna är målade.",
-          "exEn": "The doors are painted.",
+          "ex": "Vi har målat dörrarna.",
+          "exEn": "We have painted the doors.",
           "options": [
             "målade",
             "målad",
             "målar"
           ],
           "mode": "recognition",
-          "ask": "Dörrarna är målade. Vi har målat dörrarna. — Which form follows har in the second sentence?"
+          "ask": "Dörrarna är målade. Vi har ___ dörrarna. — Which form follows har in the second sentence?"
         },
         {
           "id": "supine-and-perfect.p2",
@@ -11747,17 +11753,17 @@
         },
         {
           "id": "double-definiteness.p2",
-          "fr": "Det lilla ___ vinkar.",
-          "en": "barnet",
-          "ex": "Det lilla barnet vinkar.",
-          "exEn": "The little child waves.",
+          "fr": "Jag ser ___.",
+          "en": "det nya tåget",
+          "ex": "Jag ser det nya tåget.",
+          "exEn": "I see the new train.",
           "options": [
-            "barn",
-            "barnen",
-            "barns"
+            "det nytt tåget",
+            "den nya tåget",
+            "det nya tåg"
           ],
           "mode": "recognition",
-          "ask": "Complete the Swedish sentence for “The little child waves.”: Det lilla ___ vinkar."
+          "ask": "Jag ser ___. — Which complete phrase means “the new train”?"
         },
         {
           "id": "double-definiteness.p3",
@@ -11894,10 +11900,10 @@
         {
           "id": "comparative-superlative.9",
           "fr": "Jag köper helst gröna äpplen.",
-          "en": "I prefer green apples above all.",
+          "en": "I prefer to buy green apples.",
           "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
           "ex": "Jag köper helst gröna äpplen.",
-          "exEn": "I prefer green apples above all.",
+          "exEn": "I prefer to buy green apples.",
           "blank": "helst",
           "testable": true,
           "alts": []
@@ -12508,6 +12514,1843 @@
           ],
           "mode": "recognition",
           "ask": "Han frågar varför ___. — Choose the neutral embedded statement meaning “I am not answering”."
+        }
+      ]
+    },
+    {
+      "id": "subordinating-conjunctions",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+        "examples": [
+          {
+            "fr": "När jag slutar, går jag hem.",
+            "en": "When I finish, I go home.",
+            "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject."
+          },
+          {
+            "fr": "Eftersom tåget är sent, tar vi bussen.",
+            "en": "Because the train is late, we take the bus.",
+            "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag ringer om jag hinner.",
+            "en": "I will call if I have time.",
+            "note": "The condition follows the main clause."
+          }
+        ],
+        "commonMistake": "När jag är klar, ringer jag dig has inversion in the main clause. Do not move jag before ringer in this neutral fronted pattern."
+      },
+      "items": [
+        {
+          "id": "subordinating-conjunctions.1",
+          "fr": "När jag slutar, går jag hem.",
+          "en": "When I finish, I go home.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "När jag slutar, går jag hem.",
+          "exEn": "When I finish, I go home.",
+          "blank": "När",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.2",
+          "fr": "Eftersom tåget är sent, tar vi bussen.",
+          "en": "Because the train is late, we take the bus.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Eftersom tåget är sent, tar vi bussen.",
+          "exEn": "Because the train is late, we take the bus.",
+          "blank": "Eftersom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.3",
+          "fr": "Jag ringer om jag hinner.",
+          "en": "I will call if I have time.",
+          "note": "The condition follows the main clause.",
+          "ex": "Jag ringer om jag hinner.",
+          "exEn": "I will call if I have time.",
+          "blank": "hinner",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.4",
+          "fr": "Medan han lagar mat, dukar jag.",
+          "en": "While he cooks, I set the table.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Medan han lagar mat, dukar jag.",
+          "exEn": "While he cooks, I set the table.",
+          "blank": "Medan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.5",
+          "fr": "Vi väntar här tills dörren öppnas.",
+          "en": "We will wait here until the door opens.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Vi väntar här tills dörren öppnas.",
+          "exEn": "We will wait here until the door opens.",
+          "blank": "tills",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.6",
+          "fr": "Gå hem innan det blir mörkt.",
+          "en": "Go home before it gets dark.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Gå hem innan det blir mörkt.",
+          "exEn": "Go home before it gets dark.",
+          "blank": "innan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.7",
+          "fr": "Fast det är kallt, sitter vi ute.",
+          "en": "Although it is cold, we are sitting outside.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Fast det är kallt, sitter vi ute.",
+          "exEn": "Although it is cold, we are sitting outside.",
+          "blank": "Fast",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.8",
+          "fr": "Hon går in när hon hör sitt namn.",
+          "en": "She goes in when she hears her name.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Hon går in när hon hör sitt namn.",
+          "exEn": "She goes in when she hears her name.",
+          "blank": "när",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.9",
+          "fr": "Jag förstår att du är trött.",
+          "en": "I understand that you are tired.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Jag förstår att du är trött.",
+          "exEn": "I understand that you are tired.",
+          "blank": "att",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinating-conjunctions.10",
+          "fr": "Om du vill, följer jag med.",
+          "en": "If you want, I will come along.",
+          "note": "När gives a time, eftersom a reason, om a condition and medan two simultaneous actions. A subordinate clause can come first. The finite verb of the main clause then normally precedes its subject.",
+          "ex": "Om du vill, följer jag med.",
+          "exEn": "If you want, I will come along.",
+          "blank": "Om",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "subordinating-conjunctions.p1",
+          "fr": "Eftersom tåget är sent, tar vi bussen.",
+          "en": "the reason for taking the bus",
+          "ex": "Eftersom tåget är sent, tar vi bussen.",
+          "exEn": "Because the train is late, we take the bus.",
+          "options": [
+            "the time the bus leaves",
+            "the price of the ticket",
+            "a condition for cancelling the trip"
+          ],
+          "mode": "recognition",
+          "ask": "Eftersom tåget är sent, tar vi bussen. — What does eftersom introduce?"
+        },
+        {
+          "id": "subordinating-conjunctions.p2",
+          "fr": "Gå hem ___ det blir mörkt.",
+          "en": "innan",
+          "ex": "Gå hem innan det blir mörkt.",
+          "exEn": "Go home before it gets dark.",
+          "options": [
+            "efter",
+            "under",
+            "sedan dess"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Go home before it gets dark.”: Gå hem ___ det blir mörkt."
+        },
+        {
+          "id": "subordinating-conjunctions.p3",
+          "fr": "När klockan ringer, ___.",
+          "en": "börjar lektionen",
+          "ex": "När klockan ringer, börjar lektionen.",
+          "exEn": "When the bell rings, the lesson starts.",
+          "options": [
+            "lektionen börjar den",
+            "börja lektionen",
+            "började lektionen börjar"
+          ],
+          "mode": "recognition",
+          "ask": "När klockan ringer, ___. — Which order gives the ordinary main clause?"
+        }
+      ]
+    },
+    {
+      "id": "relative-som",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+        "examples": [
+          {
+            "fr": "Här är pojken som vann.",
+            "en": "Here is the boy who won.",
+            "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there."
+          },
+          {
+            "fr": "Boken som jag läser är ny.",
+            "en": "The book that I am reading is new.",
+            "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Boken jag läser är ny.",
+            "en": "The book I am reading is new.",
+            "note": "The object relative pronoun is left out here."
+          }
+        ],
+        "commonMistake": "In mannen som ringde, the man did the calling. In mannen jag ringde, I called the man. Dropping som changes what is possible in the first construction."
+      },
+      "items": [
+        {
+          "id": "relative-som.1",
+          "fr": "Här är pojken som vann.",
+          "en": "Here is the boy who won.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Här är pojken som vann.",
+          "exEn": "Here is the boy who won.",
+          "blank": "som",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.2",
+          "fr": "Boken som jag läser är ny.",
+          "en": "The book that I am reading is new.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Boken som jag läser är ny.",
+          "exEn": "The book that I am reading is new.",
+          "blank": "som",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.3",
+          "fr": "Boken jag läser är ny.",
+          "en": "The book I am reading is new.",
+          "note": "The object relative pronoun is left out here.",
+          "ex": "Boken jag läser är ny.",
+          "exEn": "The book I am reading is new.",
+          "blank": "läser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.4",
+          "fr": "Det är vägen där vi bor.",
+          "en": "That is the road where we live.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Det är vägen där vi bor.",
+          "exEn": "That is the road where we live.",
+          "blank": "där",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.5",
+          "fr": "Jag känner någon som kan laga den.",
+          "en": "I know someone who can repair it.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Jag känner någon som kan laga den.",
+          "exEn": "I know someone who can repair it.",
+          "blank": "som",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.6",
+          "fr": "Filmen vi såg var lång.",
+          "en": "The film we saw was long.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Filmen vi såg var lång.",
+          "exEn": "The film we saw was long.",
+          "blank": "såg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.7",
+          "fr": "Där är läraren som ringde.",
+          "en": "There is the teacher who called.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Där är läraren som ringde.",
+          "exEn": "There is the teacher who called.",
+          "blank": "som",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.8",
+          "fr": "Har du numret som jag bad om?",
+          "en": "Do you have the number I asked for?",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Har du numret som jag bad om?",
+          "exEn": "Do you have the number I asked for?",
+          "blank": "som",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.9",
+          "fr": "Vi går till huset där mormor växte upp.",
+          "en": "We are going to the house where Grandma grew up.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Vi går till huset där mormor växte upp.",
+          "exEn": "We are going to the house where Grandma grew up.",
+          "blank": "där",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-som.10",
+          "fr": "Ta med pennan som ligger här.",
+          "en": "Bring the pen that is lying here.",
+          "note": "Som introduces a relative clause about a person or thing. Keep som when it acts as the subject of that clause. You can often leave it out when it represents the object. Där can connect a place with an event there.",
+          "ex": "Ta med pennan som ligger här.",
+          "exEn": "Bring the pen that is lying here.",
+          "blank": "som",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-som.p1",
+          "fr": "pojken som vann",
+          "en": "the boy",
+          "ex": "Här är pojken som vann.",
+          "exEn": "Here is the boy who won.",
+          "options": [
+            "the speaker",
+            "an unnamed teacher",
+            "the listener"
+          ],
+          "mode": "recognition",
+          "ask": "pojken som vann — Who won?"
+        },
+        {
+          "id": "relative-som.p2",
+          "fr": "Boken jag läser är ny.",
+          "en": "The book is the object of läser.",
+          "ex": "Boken jag läser är ny.",
+          "exEn": "The book I am reading is new.",
+          "options": [
+            "The book is plural.",
+            "Jag means a place.",
+            "Läser is an imperative."
+          ],
+          "mode": "recognition",
+          "ask": "Boken jag läser är ny. — Why can som be left out before jag?"
+        },
+        {
+          "id": "relative-som.p3",
+          "fr": "Flickan ___ sjunger är min syster.",
+          "en": "som",
+          "ex": "Flickan som sjunger är min syster.",
+          "exEn": "The girl who is singing is my sister.",
+          "options": [
+            "där",
+            "vart",
+            "vad"
+          ],
+          "mode": "recognition",
+          "ask": "Flickan ___ sjunger är min syster. — Which relative word supplies the subject of sjunger?"
+        }
+      ]
+    },
+    {
+      "id": "time-prepositions",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+        "examples": [
+          {
+            "fr": "Vi bodde där i två år.",
+            "en": "We lived there for two years.",
+            "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning."
+          },
+          {
+            "fr": "Hon kom för en timme sedan.",
+            "en": "She came an hour ago.",
+            "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi ses om en vecka.",
+            "en": "We will meet in a week.",
+            "note": "The meeting lies ahead."
+          }
+        ],
+        "commonMistake": "Do not use om alone for the amount of time already spent. Jag läste i en timme and jag läser den på en timme describe different time perspectives."
+      },
+      "items": [
+        {
+          "id": "time-prepositions.1",
+          "fr": "Vi bodde där i två år.",
+          "en": "We lived there for two years.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Vi bodde där i två år.",
+          "exEn": "We lived there for two years.",
+          "blank": "i",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.2",
+          "fr": "Hon kom för en timme sedan.",
+          "en": "She came an hour ago.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Hon kom för en timme sedan.",
+          "exEn": "She came an hour ago.",
+          "blank": "sedan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.3",
+          "fr": "Vi ses om en vecka.",
+          "en": "We will meet in a week.",
+          "note": "The meeting lies ahead.",
+          "ex": "Vi ses om en vecka.",
+          "exEn": "We will meet in a week.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.4",
+          "fr": "Jag läste hela brevet på en minut.",
+          "en": "I read the whole letter in one minute.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Jag läste hela brevet på en minut.",
+          "exEn": "I read the whole letter in one minute.",
+          "blank": "på",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.5",
+          "fr": "Han ringde i morse.",
+          "en": "He called this morning.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Han ringde i morse.",
+          "exEn": "He called this morning.",
+          "blank": "i morse",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.6",
+          "fr": "Vi flyttade i går.",
+          "en": "We moved yesterday.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Vi flyttade i går.",
+          "exEn": "We moved yesterday.",
+          "blank": "i går",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.7",
+          "fr": "Vi ska vila i helgen.",
+          "en": "We are going to rest this weekend.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Vi ska vila i helgen.",
+          "exEn": "We are going to rest this weekend.",
+          "blank": "i helgen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.8",
+          "fr": "Jag har väntat i tio minuter.",
+          "en": "I have been waiting for ten minutes.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Jag har väntat i tio minuter.",
+          "exEn": "I have been waiting for ten minutes.",
+          "blank": "i",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.9",
+          "fr": "Om ett år är jag klar.",
+          "en": "In a year I will be finished.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Om ett år är jag klar.",
+          "exEn": "In a year I will be finished.",
+          "blank": "Om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "time-prepositions.10",
+          "fr": "Det hände för fem dagar sedan.",
+          "en": "It happened five days ago.",
+          "note": "I två år expresses duration. För två år sedan dates an event two years back; om en vecka points a week ahead. På en timme can express how long it takes to finish. I morse means this morning.",
+          "ex": "Det hände för fem dagar sedan.",
+          "exEn": "It happened five days ago.",
+          "blank": "sedan",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "time-prepositions.p1",
+          "fr": "Hon kom för en timme ___.",
+          "en": "sedan",
+          "ex": "Hon kom för en timme sedan.",
+          "exEn": "She came an hour ago.",
+          "options": [
+            "framåt",
+            "kvar",
+            "om"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She came an hour ago.”: Hon kom för en timme ___."
+        },
+        {
+          "id": "time-prepositions.p2",
+          "fr": "Vi ses ___ en vecka.",
+          "en": "om",
+          "ex": "Vi ses om en vecka.",
+          "exEn": "We will meet in a week.",
+          "options": [
+            "för",
+            "sedan",
+            "från"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We will meet in a week.”: Vi ses ___ en vecka."
+        },
+        {
+          "id": "time-prepositions.p3",
+          "fr": "Hon skrev hela listan på två minuter.",
+          "en": "the time needed to finish the list",
+          "ex": "Hon skrev hela listan på två minuter.",
+          "exEn": "She wrote the entire list in two minutes.",
+          "options": [
+            "how long ago she started",
+            "how long until she begins",
+            "the time between two lists"
+          ],
+          "mode": "recognition",
+          "ask": "Hon skrev hela listan på två minuter. — What do the two minutes measure?"
+        }
+      ]
+    },
+    {
+      "id": "particle-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+        "examples": [
+          {
+            "fr": "Jag kommer ihåg din adress.",
+            "en": "I remember your address.",
+            "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den."
+          },
+          {
+            "fr": "Vi tänker inte ge upp.",
+            "en": "We are not going to give up.",
+            "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon tycker om den.",
+            "en": "She likes it.",
+            "note": "Om takes stress in the liking expression."
+          }
+        ],
+        "commonMistake": "Do not separate memorised expressions word by word. Jag tycker om den means I like it. In ta på sig the particle and reflexive pronoun both belong to the expression."
+      },
+      "items": [
+        {
+          "id": "particle-verbs.1",
+          "fr": "Jag kommer ihåg din adress.",
+          "en": "I remember your address.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Jag kommer ihåg din adress.",
+          "exEn": "I remember your address.",
+          "blank": "ihåg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.2",
+          "fr": "Vi tänker inte ge upp.",
+          "en": "We are not going to give up.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Vi tänker inte ge upp.",
+          "exEn": "We are not going to give up.",
+          "blank": "upp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.3",
+          "fr": "Hon tycker om den.",
+          "en": "She likes it.",
+          "note": "Om takes stress in the liking expression.",
+          "ex": "Hon tycker om den.",
+          "exEn": "She likes it.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.4",
+          "fr": "Ta på dig jackan.",
+          "en": "Put your jacket on.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Ta på dig jackan.",
+          "exEn": "Put your jacket on.",
+          "blank": "på",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.5",
+          "fr": "Läraren skriver upp mitt namn.",
+          "en": "The teacher writes down my name.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Läraren skriver upp mitt namn.",
+          "exEn": "The teacher writes down my name.",
+          "blank": "upp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.6",
+          "fr": "Vi lämnar in nyckeln.",
+          "en": "We hand in the key.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Vi lämnar in nyckeln.",
+          "exEn": "We hand in the key.",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.7",
+          "fr": "Jag går ut en stund.",
+          "en": "I am going out for a while.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Jag går ut en stund.",
+          "exEn": "I am going out for a while.",
+          "blank": "ut",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.8",
+          "fr": "Slå på den, tack.",
+          "en": "Switch it on, please.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Slå på den, tack.",
+          "exEn": "Switch it on, please.",
+          "blank": "på",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.9",
+          "fr": "Han stänger av radion.",
+          "en": "He switches off the radio.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "Han stänger av radion.",
+          "exEn": "He switches off the radio.",
+          "blank": "av",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "particle-verbs.10",
+          "fr": "De delar ut papper till alla.",
+          "en": "They hand out papers to everyone.",
+          "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
+          "ex": "De delar ut papper till alla.",
+          "exEn": "They hand out papers to everyone.",
+          "blank": "ut",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "particle-verbs.p1",
+          "fr": "Jag kommer ihåg din adress.",
+          "en": "I remember your address.",
+          "ex": "Jag kommer ihåg din adress.",
+          "exEn": "I remember your address.",
+          "options": [
+            "I forget your address.",
+            "I write down your address.",
+            "I ask for your address."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "particle-verbs.p2",
+          "fr": "Vi lämnar in nyckeln.",
+          "en": "hand it in",
+          "ex": "Vi lämnar in nyckeln.",
+          "exEn": "We hand in the key.",
+          "options": [
+            "throw it away",
+            "lock it in",
+            "hand it around"
+          ],
+          "mode": "recognition",
+          "ask": "Vi lämnar in nyckeln. — What do we do with the key?"
+        },
+        {
+          "id": "particle-verbs.p3",
+          "fr": "Jag håller på med maten.",
+          "en": "They are working on the food.",
+          "ex": "Jag håller på med maten.",
+          "exEn": "I am busy with the food.",
+          "options": [
+            "They are giving up food.",
+            "They are putting the food away.",
+            "They have forgotten the food."
+          ],
+          "mode": "recognition",
+          "ask": "Jag håller på med maten. — What is the speaker saying here?"
+        }
+      ]
+    },
+    {
+      "id": "modal-forms-past",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+        "examples": [
+          {
+            "fr": "Jag kunde läsa redan då.",
+            "en": "I could read even then.",
+            "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation."
+          },
+          {
+            "fr": "Hon ville stanna en dag till.",
+            "en": "She wanted to stay one more day.",
+            "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi fick en nyckel av grannen.",
+            "en": "We got a key from the neighbour.",
+            "note": "A noun after fick names what we received."
+          }
+        ],
+        "commonMistake": "Fick en biljett names a thing received. Fick gå in normally describes being allowed to enter, while fick vänta can describe being made to wait."
+      },
+      "items": [
+        {
+          "id": "modal-forms-past.1",
+          "fr": "Jag kunde läsa redan då.",
+          "en": "I could read even then.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Jag kunde läsa redan då.",
+          "exEn": "I could read even then.",
+          "blank": "kunde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.2",
+          "fr": "Hon ville stanna en dag till.",
+          "en": "She wanted to stay one more day.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Hon ville stanna en dag till.",
+          "exEn": "She wanted to stay one more day.",
+          "blank": "ville",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.3",
+          "fr": "Vi fick en nyckel av grannen.",
+          "en": "We got a key from the neighbour.",
+          "note": "A noun after fick names what we received.",
+          "ex": "Vi fick en nyckel av grannen.",
+          "exEn": "We got a key from the neighbour.",
+          "blank": "fick",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.4",
+          "fr": "De skulle åka hem nästa dag.",
+          "en": "They were going to go home the next day.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "De skulle åka hem nästa dag.",
+          "exEn": "They were going to go home the next day.",
+          "blank": "skulle",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.5",
+          "fr": "Igår måste jag gå tidigt.",
+          "en": "Yesterday I had to leave early.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Igår måste jag gå tidigt.",
+          "exEn": "Yesterday I had to leave early.",
+          "blank": "måste",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.6",
+          "fr": "Till slut fick vi gå in.",
+          "en": "At last we were allowed to go in.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Till slut fick vi gå in.",
+          "exEn": "At last we were allowed to go in.",
+          "blank": "gå in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.7",
+          "fr": "Jag fick vänta i regnet.",
+          "en": "I had to wait in the rain.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Jag fick vänta i regnet.",
+          "exEn": "I had to wait in the rain.",
+          "blank": "vänta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.8",
+          "fr": "Som barn kunde han inte simma.",
+          "en": "As a child he could not swim.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Som barn kunde han inte simma.",
+          "exEn": "As a child he could not swim.",
+          "blank": "kunde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.9",
+          "fr": "Vi ville gärna ses igen.",
+          "en": "We really wanted to meet again.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Vi ville gärna ses igen.",
+          "exEn": "We really wanted to meet again.",
+          "blank": "ville",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-forms-past.10",
+          "fr": "Hon fick hjälp med väskan.",
+          "en": "She received help with the bag.",
+          "note": "Kunde, ville, skulle and fick commonly express past ability, desire, intention and permission. Måste also works in a past context. Fick can mean received, was allowed or had to, depending on what follows and the situation.",
+          "ex": "Hon fick hjälp med väskan.",
+          "exEn": "She received help with the bag.",
+          "blank": "fick",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-forms-past.p1",
+          "fr": "Hon ___ stanna en dag till.",
+          "en": "ville",
+          "ex": "Hon ville stanna en dag till.",
+          "exEn": "She wanted to stay one more day.",
+          "options": [
+            "vill",
+            "velat",
+            "vilja"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She wanted to stay one more day.”: Hon ___ stanna en dag till."
+        },
+        {
+          "id": "modal-forms-past.p2",
+          "fr": "Vi fick en nyckel av grannen.",
+          "en": "The neighbour gave us a key.",
+          "ex": "Vi fick en nyckel av grannen.",
+          "exEn": "We got a key from the neighbour.",
+          "options": [
+            "We had to return a key.",
+            "We asked for permission to enter.",
+            "The neighbour lost our key."
+          ],
+          "mode": "recognition",
+          "ask": "Vi fick en nyckel av grannen. — What happened?"
+        },
+        {
+          "id": "modal-forms-past.p3",
+          "fr": "Maja bad om lov och fick stanna.",
+          "en": "She was allowed to stay.",
+          "ex": "Maja bad om lov och fick stanna.",
+          "exEn": "Maja asked for permission and was allowed to stay.",
+          "options": [
+            "She was ordered to leave.",
+            "She received a place name.",
+            "She refused to stay."
+          ],
+          "mode": "recognition",
+          "ask": "Maja bad om lov och fick stanna. — What was the answer to her request?"
+        }
+      ]
+    },
+    {
+      "id": "man-generic",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+        "examples": [
+          {
+            "fr": "Här tar man en nummerlapp.",
+            "en": "Here you take a queue ticket.",
+            "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man."
+          },
+          {
+            "fr": "I Sverige är man ofta inomhus på vintern.",
+            "en": "In Sweden people are often indoors in winter.",
+            "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "En man väntar utanför.",
+            "en": "A man is waiting outside.",
+            "note": "Here man is a noun following an article."
+          }
+        ],
+        "commonMistake": "Man måste vänta need not describe a male person. In an impersonal instruction, it can apply to everyone in the situation."
+      },
+      "items": [
+        {
+          "id": "man-generic.1",
+          "fr": "Här tar man en nummerlapp.",
+          "en": "Here you take a queue ticket.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "Här tar man en nummerlapp.",
+          "exEn": "Here you take a queue ticket.",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.2",
+          "fr": "I Sverige är man ofta inomhus på vintern.",
+          "en": "In Sweden people are often indoors in winter.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "I Sverige är man ofta inomhus på vintern.",
+          "exEn": "In Sweden people are often indoors in winter.",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.3",
+          "fr": "En man väntar utanför.",
+          "en": "A man is waiting outside.",
+          "note": "Here man is a noun following an article.",
+          "ex": "En man väntar utanför.",
+          "exEn": "A man is waiting outside.",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.4",
+          "fr": "Om man frågar, hjälper de en.",
+          "en": "If you ask, they help you.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "Om man frågar, hjälper de en.",
+          "exEn": "If you ask, they help you.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.5",
+          "fr": "Ibland ändras ens planer snabbt.",
+          "en": "Sometimes one's plans change quickly.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "Ibland ändras ens planer snabbt.",
+          "exEn": "Sometimes one's plans change quickly.",
+          "blank": "ens",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.6",
+          "fr": "Här får man inte röka.",
+          "en": "Smoking is not allowed here.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "Här får man inte röka.",
+          "exEn": "Smoking is not allowed here.",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.7",
+          "fr": "När man är trött kan det vara svårt att läsa.",
+          "en": "When people are tired, reading can be difficult.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "När man är trött kan det vara svårt att läsa.",
+          "exEn": "When people are tired, reading can be difficult.",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.8",
+          "fr": "Det gör en glad att få brev.",
+          "en": "Receiving letters makes one happy.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "Det gör en glad att få brev.",
+          "exEn": "Receiving letters makes one happy.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.9",
+          "fr": "Man får ta med sitt eget glas.",
+          "en": "You may bring your own glass.",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "Man får ta med sitt eget glas.",
+          "exEn": "You may bring your own glass.",
+          "blank": "sitt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "man-generic.10",
+          "fr": "Vad gör man om bussen inte kommer?",
+          "en": "What do you do if the bus does not come?",
+          "note": "Use man as the subject when speaking generally about what people do. The corresponding object can be en and the possessive ens. This man is different from the noun en man, a man.",
+          "ex": "Vad gör man om bussen inte kommer?",
+          "exEn": "What do you do if the bus does not come?",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "man-generic.p1",
+          "fr": "En man väntar utanför.",
+          "en": "one male person",
+          "ex": "En man väntar utanför.",
+          "exEn": "A man is waiting outside.",
+          "options": [
+            "people generally",
+            "the speaker's possessions",
+            "the listener alone"
+          ],
+          "mode": "recognition",
+          "ask": "En man väntar utanför. — Which meaning does man have here?"
+        },
+        {
+          "id": "man-generic.p2",
+          "fr": "Ibland ändras ens planer snabbt.",
+          "en": "a generic possessive, “one's”",
+          "ex": "Ibland ändras ens planer snabbt.",
+          "exEn": "Sometimes one's plans change quickly.",
+          "options": [
+            "a plural noun",
+            "the verb “to change”",
+            "a personal name"
+          ],
+          "mode": "recognition",
+          "ask": "Ibland ändras ens planer snabbt. — What role does ens have?"
+        },
+        {
+          "id": "man-generic.p3",
+          "fr": "Vid entrén visar man sin biljett.",
+          "en": "visitors in general",
+          "ex": "Vid entrén visar man sin biljett.",
+          "exEn": "At the entrance you show your ticket.",
+          "options": [
+            "only male visitors",
+            "only the speaker",
+            "just one named person"
+          ],
+          "mode": "recognition",
+          "ask": "Vid entrén visar man sin biljett. — Who is this instruction for?"
+        }
+      ]
+    },
+    {
+      "id": "indefinite-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+        "examples": [
+          {
+            "fr": "Har du någon nyckel?",
+            "en": "Do you have a key?",
+            "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt."
+          },
+          {
+            "fr": "Har du något papper?",
+            "en": "Do you have any paper?",
+            "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi har inga äpplen kvar.",
+            "en": "We have no apples left.",
+            "note": "Inga goes with a plural noun."
+          }
+        ],
+        "commonMistake": "Compare jag har ingen bil and jag har inte köpt någon bil. A negated clause can use inte plus någon in place of a negative determiner."
+      },
+      "items": [
+        {
+          "id": "indefinite-pronouns.1",
+          "fr": "Har du någon nyckel?",
+          "en": "Do you have a key?",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Har du någon nyckel?",
+          "exEn": "Do you have a key?",
+          "blank": "någon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.2",
+          "fr": "Har du något papper?",
+          "en": "Do you have any paper?",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Har du något papper?",
+          "exEn": "Do you have any paper?",
+          "blank": "något",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.3",
+          "fr": "Vi har inga äpplen kvar.",
+          "en": "We have no apples left.",
+          "note": "Inga goes with a plural noun.",
+          "ex": "Vi har inga äpplen kvar.",
+          "exEn": "We have no apples left.",
+          "blank": "inga",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.4",
+          "fr": "Det är ingen fara.",
+          "en": "There is no danger.",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Det är ingen fara.",
+          "exEn": "There is no danger.",
+          "blank": "ingen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.5",
+          "fr": "Jag hör inget ljud.",
+          "en": "I hear no sound.",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Jag hör inget ljud.",
+          "exEn": "I hear no sound.",
+          "blank": "inget",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.6",
+          "fr": "Vi såg några fåglar.",
+          "en": "We saw some birds.",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Vi såg några fåglar.",
+          "exEn": "We saw some birds.",
+          "blank": "några",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.7",
+          "fr": "Jag har inte hittat någon plats.",
+          "en": "I have not found any seat.",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Jag har inte hittat någon plats.",
+          "exEn": "I have not found any seat.",
+          "blank": "någon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.8",
+          "fr": "Säg något snällt.",
+          "en": "Say something kind.",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Säg något snällt.",
+          "exEn": "Say something kind.",
+          "blank": "något",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.9",
+          "fr": "Ingen vet när de kommer.",
+          "en": "Nobody knows when they will arrive.",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Ingen vet när de kommer.",
+          "exEn": "Nobody knows when they will arrive.",
+          "blank": "Ingen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-pronouns.10",
+          "fr": "Det finns inget kaffe kvar.",
+          "en": "There is no coffee left.",
+          "note": "Use någon with a singular common-gender noun, något with a neuter noun and några for plural things. Ingen, inget and inga are negative counterparts. In speech the forms can sound shorter, such as nån or nåt.",
+          "ex": "Det finns inget kaffe kvar.",
+          "exEn": "There is no coffee left.",
+          "blank": "inget",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "indefinite-pronouns.p1",
+          "fr": "Har du ___ papper?",
+          "en": "något",
+          "ex": "Har du något papper?",
+          "exEn": "Do you have any paper?",
+          "options": [
+            "någon",
+            "några",
+            "inga"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Do you have any paper?”: Har du ___ papper?"
+        },
+        {
+          "id": "indefinite-pronouns.p2",
+          "fr": "Vi har ___ äpplen kvar.",
+          "en": "inga",
+          "ex": "Vi har inga äpplen kvar.",
+          "exEn": "We have no apples left.",
+          "options": [
+            "ingen",
+            "inget",
+            "något"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We have no apples left.”: Vi har ___ äpplen kvar."
+        },
+        {
+          "id": "indefinite-pronouns.p3",
+          "fr": "Har du ___ frågor till oss?",
+          "en": "några",
+          "ex": "Har du några frågor till oss?",
+          "exEn": "Do you have any questions for us?",
+          "options": [
+            "något",
+            "någon",
+            "inget"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Do you have any questions for us?”: Har du ___ frågor till oss?"
+        }
+      ]
+    },
+    {
+      "id": "skulle-vilja-politeness",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+        "examples": [
+          {
+            "fr": "Jag skulle vilja boka ett rum.",
+            "en": "I would like to book a room.",
+            "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use."
+          },
+          {
+            "fr": "Skulle du kunna öppna dörren?",
+            "en": "Could you open the door?",
+            "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kan jag få ett glas vatten?",
+            "en": "Could I have a glass of water?",
+            "note": "Få introduces the item requested."
+          }
+        ],
+        "commonMistake": "Skulle du kunna hjälpa mig? is normally a request for help in this setting. It need not refer to a past event."
+      },
+      "items": [
+        {
+          "id": "skulle-vilja-politeness.1",
+          "fr": "Jag skulle vilja boka ett rum.",
+          "en": "I would like to book a room.",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Jag skulle vilja boka ett rum.",
+          "exEn": "I would like to book a room.",
+          "blank": "vilja",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.2",
+          "fr": "Skulle du kunna öppna dörren?",
+          "en": "Could you open the door?",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Skulle du kunna öppna dörren?",
+          "exEn": "Could you open the door?",
+          "blank": "kunna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.3",
+          "fr": "Kan jag få ett glas vatten?",
+          "en": "Could I have a glass of water?",
+          "note": "Få introduces the item requested.",
+          "ex": "Kan jag få ett glas vatten?",
+          "exEn": "Could I have a glass of water?",
+          "blank": "få",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.4",
+          "fr": "Jag skulle gärna vilja veta priset.",
+          "en": "I would like to know the price.",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Jag skulle gärna vilja veta priset.",
+          "exEn": "I would like to know the price.",
+          "blank": "veta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.5",
+          "fr": "Skulle du kunna upprepa adressen?",
+          "en": "Could you repeat the address?",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Skulle du kunna upprepa adressen?",
+          "exEn": "Could you repeat the address?",
+          "blank": "upprepa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.6",
+          "fr": "Kan jag få låna din penna?",
+          "en": "Could I borrow your pen?",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Kan jag få låna din penna?",
+          "exEn": "Could I borrow your pen?",
+          "blank": "låna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.7",
+          "fr": "Jag skulle vilja sitta vid fönstret.",
+          "en": "I would like to sit by the window.",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Jag skulle vilja sitta vid fönstret.",
+          "exEn": "I would like to sit by the window.",
+          "blank": "sitta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.8",
+          "fr": "Skulle vi kunna byta tid?",
+          "en": "Could we change the time?",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Skulle vi kunna byta tid?",
+          "exEn": "Could we change the time?",
+          "blank": "byta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.9",
+          "fr": "Kan jag få be om notan?",
+          "en": "May I ask for the bill?",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Kan jag få be om notan?",
+          "exEn": "May I ask for the bill?",
+          "blank": "be",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "skulle-vilja-politeness.10",
+          "fr": "Skulle du kunna vänta utanför?",
+          "en": "Could you wait outside?",
+          "note": "Jag skulle vilja expresses a polite wish. Skulle du kunna asks someone to do something in a softer way. Kan jag få is useful for a request at a counter. The polite meaning comes from the phrasing, with du still common in everyday use.",
+          "ex": "Skulle du kunna vänta utanför?",
+          "exEn": "Could you wait outside?",
+          "blank": "vänta",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "skulle-vilja-politeness.p1",
+          "fr": "Skulle du ___ öppna dörren?",
+          "en": "kunna",
+          "ex": "Skulle du kunna öppna dörren?",
+          "exEn": "Could you open the door?",
+          "options": [
+            "kunde",
+            "kan",
+            "kunnat"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Could you open the door?”: Skulle du ___ öppna dörren?"
+        },
+        {
+          "id": "skulle-vilja-politeness.p2",
+          "fr": "Skulle du kunna upprepa adressen?",
+          "en": "Could you repeat the address?",
+          "ex": "Skulle du kunna upprepa adressen?",
+          "exEn": "Could you repeat the address?",
+          "options": [
+            "Could you change the address?",
+            "Could you write an address?",
+            "Did you forget the address?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "skulle-vilja-politeness.p3",
+          "fr": "Jag skulle vilja betala nu.",
+          "en": "bringing the bill or payment terminal",
+          "ex": "Jag skulle vilja betala nu.",
+          "exEn": "I would like to pay now.",
+          "options": [
+            "bringing another menu",
+            "telling them tomorrow's opening time",
+            "moving them to a new table"
+          ],
+          "mode": "recognition",
+          "ask": "Jag skulle vilja betala nu. — What would help this customer?"
+        }
+      ]
+    },
+    {
+      "id": "tag-questions-va-eller-hur",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+        "examples": [
+          {
+            "fr": "Du kommer i kväll, eller hur?",
+            "en": "You are coming tonight, aren't you?",
+            "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree."
+          },
+          {
+            "fr": "Vi ses klockan fyra, va?",
+            "en": "We are meeting at four, right?",
+            "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Visst är det fint här?",
+            "en": "It is lovely here, isn't it?",
+            "note": "The speaker is inviting agreement."
+          }
+        ],
+        "commonMistake": "In Du följer med, va? the final va checks an assumption. It is not the same use as a standalone Va? when somebody did not hear."
+      },
+      "items": [
+        {
+          "id": "tag-questions-va-eller-hur.1",
+          "fr": "Du kommer i kväll, eller hur?",
+          "en": "You are coming tonight, aren't you?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Du kommer i kväll, eller hur?",
+          "exEn": "You are coming tonight, aren't you?",
+          "blank": "eller hur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.2",
+          "fr": "Vi ses klockan fyra, va?",
+          "en": "We are meeting at four, right?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Vi ses klockan fyra, va?",
+          "exEn": "We are meeting at four, right?",
+          "blank": "va",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.3",
+          "fr": "Visst är det fint här?",
+          "en": "It is lovely here, isn't it?",
+          "note": "The speaker is inviting agreement.",
+          "ex": "Visst är det fint här?",
+          "exEn": "It is lovely here, isn't it?",
+          "blank": "Visst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.4",
+          "fr": "Hon är ny här, eller hur?",
+          "en": "She is new here, isn't she?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Hon är ny här, eller hur?",
+          "exEn": "She is new here, isn't she?",
+          "blank": "eller hur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.5",
+          "fr": "Du har min adress, va?",
+          "en": "You have my address, right?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Du har min adress, va?",
+          "exEn": "You have my address, right?",
+          "blank": "va",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.6",
+          "fr": "Vi kan ta bussen, eller?",
+          "en": "We could take the bus, couldn't we?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Vi kan ta bussen, eller?",
+          "exEn": "We could take the bus, couldn't we?",
+          "blank": "eller",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.7",
+          "fr": "Va? Jag hörde inte.",
+          "en": "What? I did not hear.",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Va? Jag hörde inte.",
+          "exEn": "What? I did not hear.",
+          "blank": "Va",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.8",
+          "fr": "Det var bra, eller hur?",
+          "en": "That was good, wasn't it?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Det var bra, eller hur?",
+          "exEn": "That was good, wasn't it?",
+          "blank": "eller hur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.9",
+          "fr": "Visst var det på tisdag?",
+          "en": "It was on Tuesday, wasn't it?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Visst var det på tisdag?",
+          "exEn": "It was on Tuesday, wasn't it?",
+          "blank": "Visst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "tag-questions-va-eller-hur.10",
+          "fr": "Du vill stanna, va?",
+          "en": "You want to stay, right?",
+          "note": "Eller hur and va at the end can invite confirmation. Visst at the start can also ask for agreement. The tone and context can range from a genuine check to an expectation of agreement. A final eller can leave the listener an opening to disagree.",
+          "ex": "Du vill stanna, va?",
+          "exEn": "You want to stay, right?",
+          "blank": "va",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "tag-questions-va-eller-hur.p1",
+          "fr": "Vi ses klockan fyra, va?",
+          "en": "whether they are meeting at four",
+          "ex": "Vi ses klockan fyra, va?",
+          "exEn": "We are meeting at four, right?",
+          "options": [
+            "how much a ticket costs",
+            "whether the listener can count",
+            "who owns the clock"
+          ],
+          "mode": "recognition",
+          "ask": "Vi ses klockan fyra, va? — What does the speaker check?"
+        },
+        {
+          "id": "tag-questions-va-eller-hur.p2",
+          "fr": "Va? Jag hörde inte.",
+          "en": "a repetition",
+          "ex": "Va? Jag hörde inte.",
+          "exEn": "What? I did not hear.",
+          "options": [
+            "agreement about a time",
+            "the price",
+            "a goodbye"
+          ],
+          "mode": "recognition",
+          "ask": "Va? Jag hörde inte. — What is the speaker asking for here?"
+        },
+        {
+          "id": "tag-questions-va-eller-hur.p3",
+          "fr": "Du tar med nyckeln, eller hur?",
+          "en": "Ja, jag tar med den.",
+          "ex": "Du tar med nyckeln, eller hur?",
+          "exEn": "You are bringing the key, aren't you?",
+          "options": [
+            "Nej, den är kvar hemma.",
+            "Nej, jag har ingen nyckel.",
+            "Nej, jag glömde den."
+          ],
+          "mode": "recognition",
+          "ask": "Du tar med nyckeln, eller hur? — Which reply confirms the assumption?"
+        }
+      ]
+    },
+    {
+      "id": "article-use-bare-nouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+        "examples": [
+          {
+            "fr": "Hon är lärare i Lund.",
+            "en": "She is a teacher in Lund.",
+            "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form."
+          },
+          {
+            "fr": "Vi spelar piano hemma.",
+            "en": "We play the piano at home.",
+            "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon har en röd bil.",
+            "en": "She has a red car.",
+            "note": "The colour describes a particular car."
+          }
+        ],
+        "commonMistake": "Har bil can state that someone has access to a car in general. Har en röd bil introduces one described car."
+      },
+      "items": [
+        {
+          "id": "article-use-bare-nouns.1",
+          "fr": "Hon är lärare i Lund.",
+          "en": "She is a teacher in Lund.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "Hon är lärare i Lund.",
+          "exEn": "She is a teacher in Lund.",
+          "blank": "lärare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.2",
+          "fr": "Vi spelar piano hemma.",
+          "en": "We play the piano at home.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "Vi spelar piano hemma.",
+          "exEn": "We play the piano at home.",
+          "blank": "piano",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.3",
+          "fr": "Hon har en röd bil.",
+          "en": "She has a red car.",
+          "note": "The colour describes a particular car.",
+          "ex": "Hon har en röd bil.",
+          "exEn": "She has a red car.",
+          "blank": "bil",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.4",
+          "fr": "Min syster har bil.",
+          "en": "My sister has a car.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "Min syster har bil.",
+          "exEn": "My sister has a car.",
+          "blank": "bil",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.5",
+          "fr": "Han har ont i magen.",
+          "en": "His stomach hurts.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "Han har ont i magen.",
+          "exEn": "His stomach hurts.",
+          "blank": "magen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.6",
+          "fr": "Jag spelar fotboll varje helg.",
+          "en": "I play football every weekend.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "Jag spelar fotboll varje helg.",
+          "exEn": "I play football every weekend.",
+          "blank": "fotboll",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.7",
+          "fr": "Bo är läkare i stan.",
+          "en": "Bo is a doctor in town.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "Bo är läkare i stan.",
+          "exEn": "Bo is a doctor in town.",
+          "blank": "läkare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.8",
+          "fr": "Barnet tar mig i handen.",
+          "en": "The child takes my hand.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "Barnet tar mig i handen.",
+          "exEn": "The child takes my hand.",
+          "blank": "handen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.9",
+          "fr": "De reser med tåg.",
+          "en": "They travel by train.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "De reser med tåg.",
+          "exEn": "They travel by train.",
+          "blank": "tåg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "article-use-bare-nouns.10",
+          "fr": "På vintern blir det mörkt tidigt.",
+          "en": "In winter it gets dark early.",
+          "note": "Swedish can leave out the article in common expressions for professions, activities and ordinary possessions, such as är läkare, spelar piano and har bil. Definite endings occur in many body-part or generic expressions where English chooses a different form.",
+          "ex": "På vintern blir det mörkt tidigt.",
+          "exEn": "In winter it gets dark early.",
+          "blank": "vintern",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "article-use-bare-nouns.p1",
+          "fr": "Vad arbetar hon som? Hon är ___.",
+          "en": "lärare",
+          "ex": "Hon är lärare i Lund.",
+          "exEn": "She is a teacher in Lund.",
+          "options": [
+            "ett lärare",
+            "läraret",
+            "lärarna"
+          ],
+          "mode": "recognition",
+          "ask": "Vad arbetar hon som? Hon är ___. — Choose the ordinary unmodified profession."
+        },
+        {
+          "id": "article-use-bare-nouns.p2",
+          "fr": "Han har ont i magen.",
+          "en": "His stomach hurts.",
+          "ex": "Han har ont i magen.",
+          "exEn": "His stomach hurts.",
+          "options": [
+            "His head hurts.",
+            "He has hurt his arm.",
+            "His back hurts."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "article-use-bare-nouns.p3",
+          "fr": "Mira spelar gitarr efter skolan.",
+          "en": "plays the guitar",
+          "ex": "Mira spelar gitarr efter skolan.",
+          "exEn": "Mira plays the guitar after school.",
+          "options": [
+            "plays football",
+            "studies guitar prices",
+            "buys a guitar"
+          ],
+          "mode": "recognition",
+          "ask": "Mira spelar gitarr efter skolan. — What does Mira do after school?"
         }
       ]
     }

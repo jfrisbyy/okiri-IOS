@@ -456,11 +456,11 @@
         },
         {
           "id": "definite-articles.4",
-          "fr": "los vasos",
-          "en": "the glasses",
+          "fr": "los libros",
+          "en": "the books",
           "note": "A masculine plural uses los.",
-          "ex": "Lava los vasos.",
-          "exEn": "Wash the glasses.",
+          "ex": "Dame los libros.",
+          "exEn": "Give me the books.",
           "blank": "los",
           "alts": [],
           "testable": true
@@ -717,8 +717,8 @@
         "rule": "Choose a subject pronoun to make clear who acts. Yo is I, tú is informal singular you, and usted addresses one person formally. In the Latin American variety taught here, ustedes addresses more than one person in both friendly and formal situations.",
         "examples": [
           {
-            "fr": "Hoy cocino yo.",
-            "en": "Today I'm the one who's cooking.",
+            "fr": "Hoy pago yo.",
+            "en": "Today I'm the one who's paying.",
             "note": "The speaker names themself for emphasis."
           },
           {
@@ -781,8 +781,8 @@
           "fr": "yo",
           "en": "I",
           "note": "The speaker names themself for emphasis.",
-          "ex": "Hoy cocino yo.",
-          "exEn": "Today I'm the one who's cooking.",
+          "ex": "Hoy pago yo.",
+          "exEn": "Today I'm the one who's paying.",
           "blank": "yo",
           "alts": [],
           "testable": true
@@ -1072,8 +1072,8 @@
         "rule": "Spanish verb endings often identify the speaker, so a sentence can start directly with the verb. Use a pronoun when you want to contrast people or when the hearer might otherwise be unsure who you mean.",
         "examples": [
           {
-            "fr": "Hoy cocino en casa.",
-            "en": "I'm cooking at home today.",
+            "fr": "Hoy trabajo en casa.",
+            "en": "I'm working at home today.",
             "note": "The -o ending identifies the speaker."
           },
           {
@@ -1135,12 +1135,12 @@
       "items": [
         {
           "id": "subject-pronoun-dropping.1",
-          "fr": "cocino en casa",
-          "en": "I cook at home",
+          "fr": "trabajo en casa",
+          "en": "I work at home",
           "note": "The -o ending identifies the speaker.",
-          "ex": "Hoy cocino en casa.",
-          "exEn": "I'm cooking at home today.",
-          "blank": "cocino",
+          "ex": "Hoy trabajo en casa.",
+          "exEn": "I'm working at home today.",
+          "blank": "trabajo",
           "alts": [],
           "testable": true
         },
@@ -1370,8 +1370,8 @@
           "fr": "están en casa",
           "en": "they're at home",
           "note": "Use estar for where people are.",
-          "ex": "Mis primos están en casa.",
-          "exEn": "My cousins are at home.",
+          "ex": "Mis hijos están en casa.",
+          "exEn": "My children are at home.",
           "blank": "están",
           "alts": [],
           "testable": true
@@ -3243,10 +3243,10 @@
         },
         {
           "id": "adjective-agreement.p2",
-          "fr": "Los vasos son ___. (small)",
+          "fr": "Los libros son ___. (small)",
           "en": "pequeños",
-          "ex": "Los vasos son pequeños.",
-          "exEn": "The glasses are small.",
+          "ex": "Los libros son pequeños.",
+          "exEn": "The books are small.",
           "options": [
             "pequeña",
             "pequeño",
@@ -4816,8 +4816,8 @@
         "rule": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
         "examples": [
           {
-            "fr": "Cocino en la cocina.",
-            "en": "I cook in the kitchen.",
+            "fr": "Estoy en la cocina.",
+            "en": "I am in the kitchen.",
             "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America."
           },
           {
@@ -4879,11 +4879,11 @@
       "items": [
         {
           "id": "home-vocab.1",
-          "fr": "Cocino en la cocina.",
-          "en": "I cook in the kitchen.",
+          "fr": "Estoy en la cocina.",
+          "en": "I am in the kitchen.",
           "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
-          "ex": "Cocino en la cocina.",
-          "exEn": "I cook in the kitchen.",
+          "ex": "Estoy en la cocina.",
+          "exEn": "I am in the kitchen.",
           "blank": "cocina",
           "alts": [],
           "testable": true
@@ -5031,10 +5031,10 @@
         },
         {
           "id": "colors-vocab.p2",
-          "fr": "Dos vasos ___. (blue)",
+          "fr": "Dos libros ___. (blue)",
           "en": "azules",
-          "ex": "Necesito dos vasos azules.",
-          "exEn": "I need two blue glasses.",
+          "ex": "Necesito dos libros azules.",
+          "exEn": "I need two blue books.",
           "options": [
             "azul",
             "azulas",
@@ -5157,11 +5157,11 @@
         },
         {
           "id": "colors-vocab.10",
-          "fr": "Los bolsos son azules.",
-          "en": "The bags are blue.",
+          "fr": "Mis ojos son azules.",
+          "en": "My eyes are blue.",
           "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
-          "ex": "Los bolsos son azules.",
-          "exEn": "The bags are blue.",
+          "ex": "Mis ojos son azules.",
+          "exEn": "My eyes are blue.",
           "blank": "azules",
           "alts": [],
           "testable": true
@@ -5336,11 +5336,11 @@
         },
         {
           "id": "body-vocab.10",
-          "fr": "Dobla la rodilla.",
-          "en": "Bend your knee.",
+          "fr": "Me duele la rodilla.",
+          "en": "My knee hurts.",
           "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
-          "ex": "Dobla la rodilla.",
-          "exEn": "Bend your knee.",
+          "ex": "Me duele la rodilla.",
+          "exEn": "My knee hurts.",
           "blank": "la rodilla",
           "alts": [],
           "testable": true
@@ -5367,8 +5367,8 @@
         ],
         "contrast": [
           {
-            "fr": "Mis zapatos están mojados.",
-            "en": "My shoes are wet.",
+            "fr": "Necesito zapatos nuevos.",
+            "en": "I need new shoes.",
             "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article."
           }
         ],
@@ -5440,11 +5440,11 @@
         },
         {
           "id": "clothing-vocab.3",
-          "fr": "Mis zapatos están mojados.",
-          "en": "My shoes are wet.",
+          "fr": "Necesito zapatos nuevos.",
+          "en": "I need new shoes.",
           "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
-          "ex": "Mis zapatos están mojados.",
-          "exEn": "My shoes are wet.",
+          "ex": "Necesito zapatos nuevos.",
+          "exEn": "I need new shoes.",
           "blank": "zapatos",
           "alts": [],
           "testable": true
@@ -7262,11 +7262,11 @@
         },
         {
           "id": "tapped-and-trilled-r.5",
-          "fr": "Lava la ropa.",
-          "en": "Wash the clothes.",
+          "fr": "Necesito ropa.",
+          "en": "I need clothes.",
           "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
-          "ex": "Lava la ropa.",
-          "exEn": "Wash the clothes.",
+          "ex": "Necesito ropa.",
+          "exEn": "I need clothes.",
           "blank": "ropa",
           "alts": [],
           "testable": true
@@ -7655,11 +7655,11 @@
         },
         {
           "id": "seseo-and-distincion.8",
-          "fr": "Primero cruzamos la plaza.",
-          "en": "First we cross the square.",
+          "fr": "Hay dos niños en la plaza.",
+          "en": "There are two children in the square.",
           "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
-          "ex": "Primero cruzamos la plaza.",
-          "exEn": "First we cross the square.",
+          "ex": "Hay dos niños en la plaza.",
+          "exEn": "There are two children in the square.",
           "blank": "plaza",
           "alts": [],
           "testable": true
@@ -11044,11 +11044,11 @@
         },
         {
           "id": "personal-a.7",
-          "fr": "Saludé al profesor.",
-          "en": "I greeted the teacher.",
+          "fr": "Vi al profesor.",
+          "en": "I saw the teacher.",
           "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
-          "ex": "Saludé al profesor.",
-          "exEn": "I greeted the teacher.",
+          "ex": "Vi al profesor.",
+          "exEn": "I saw the teacher.",
           "blank": "al profesor",
           "alts": [],
           "testable": true
@@ -14048,12 +14048,12 @@
         },
         {
           "id": "preposition-plus-infinitive.5",
-          "fr": "Lávate las manos antes de cocinar.",
-          "en": "Wash your hands before cooking.",
+          "fr": "Quiero hablar contigo antes de salir.",
+          "en": "I want to talk to you before leaving.",
           "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
-          "ex": "Lávate las manos antes de cocinar.",
-          "exEn": "Wash your hands before cooking.",
-          "blank": "cocinar",
+          "ex": "Quiero hablar contigo antes de salir.",
+          "exEn": "I want to talk to you before leaving.",
+          "blank": "salir",
           "alts": [],
           "testable": true
         },

@@ -9,3 +9,7 @@
 [V-doc] Accuracy A 11–40 at 7ed064f. The teacher thanks the learner unambiguously, väns is now the genitive blank, and paired statement/question examples explain tycker om. Formal reading-only denna/detta teaching rows have testable false. The nurse works the night shift, and the last-Monday probe and explanation both use “Jag kom hit i måndags.”
 
 [V-doc] B 31–40 at 7ed064f. The learner interprets the whole action gå ut through matched action phrases. A new unmodified occupation after är checks the bare noun. Written vowel-quantity exercise results remain separate from acoustic proficiency.
+
+[V-doc] A/B 41–58 at 24f4ddc. The vowel contrast now uses en by / ett bi, the star example uses ordinary wording, the train request names its departure track, and the soft-k feedback gives kind. The cluster probe no longer prints its key; an unfamiliar solist question tests the position of the stress. Pitch-accent and other print tasks demonstrate written recognition only.
+
+[V-doc] A/B 59–68 at 75196e0. Unqualified sa/la blanks accept sade/lade. A novel supine task contrasts a stated participle with a blank and gives the correct explanatory supine. A complete noun phrase now tests all three portions of double definiteness. The helst gloss retains “buy”.

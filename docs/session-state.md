@@ -23,3 +23,18 @@ The verified Wave 5 baseline is `a481fea`. Rork subsequently fixed the ElevenLab
 2. Load the pinned French Lexique 4.15 archive via `backend/tools/lexicon/seed_lexicon.sh fr` and generate starter packs. Production had zero French lemmas at this check. Check reverse-subtitle coverage, the empty story catalogue, caption backfill and headline-line failures.
 3. Follow up the one-off `captions-backfill-once` and `lesson-starter-fr-tonight` jobs at their documented cutoffs. Then check the first scheduled retention runs. No recurring Claude session is assumed to be active.
 4. Resume Wave 6 in the launch handoff. Full launch scope includes both apps, 44 languages, the teacher, parent and owner dashboards. The December 18 submission target still needs an actual iOS build and device verification.
+
+## Status at 22:41 UTC, 9 Dec (coordinator)
+
+main = `1509803` (native kit slice 1; fast-forwarded at the owner's request). No backend change since the last deploy.
+
+| Session | Model | Branch | State |
+|---|---|---|---|
+| F1 Integrator | 5.2 high | claude/p24-integrate | idle, waiting for handovers |
+| F2 Engine phase B | 5.2 high | claude/p24-engine | batch 1 handed over; non-hot streams in progress |
+| F7 Native UI | 5.2 high | claude/p24-native-ui | slice 1 on main; next slices in progress |
+| F8 Codex wave-1 integration | 5.2 med | claude/p24-codex-integration | per-language curriculum behind the gate, handed over |
+| F8b Codex wave-2 ready parts | 5.2 med | claude/p24-codex-integration | started 22:41 |
+| F9 Engine v3 study | 5.2 high | claude/p24-engine-v3-study | running |
+| Q3 Codex wave-1 QA | 5.1 med | claude/p24-codex-qa | done: 9/9 lesson languages stand (nl after a full read, 1 error); rhymes 43/43 |
+| Q4 Codex wave-2 QA | 5.1 med | claude/p24-codex-qa | started 22:41 |

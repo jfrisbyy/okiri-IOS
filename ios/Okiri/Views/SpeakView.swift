@@ -1240,7 +1240,7 @@ struct SpeakView: View {
                 .padding(.horizontal, Layout.gutter)
                 .accessibilityHidden(true)
             if stage == .prompt, !recording, micState.isReady {
-                Text("Audio is sent for transcription. Your transcript may be sent for feedback.")
+                Text("Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
                     .scaledFont(12)
                     .foregroundStyle(Theme.textSecondary)
                     .multilineTextAlignment(.center)

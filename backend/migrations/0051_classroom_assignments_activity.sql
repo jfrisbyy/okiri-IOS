@@ -548,4 +548,77 @@ language sql stable set search_path = ''
 as $$ select true $$;
 revoke all on function school.class_record_rollups_ready() from public, anon, authenticated, service_role;
 
+-- Confirm delivery of an already scoped, date-filtered snapshot. The actor and
+-- assurance come from the signed session. S08 owns each record audit; its
+-- full-term summaries stay inside this transaction.
+create function public.confirm_classroom_progress_read(
+  p_class_id uuid, p_student_id uuid, p_target_language text, p_from timestamptz,
+  p_until timestamptz, p_for_export boolean, p_revision text
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_actor uuid := auth.uid();
+  v_claims jsonb := auth.jwt();
+  v_now timestamptz := statement_timestamp();
+  v_mfa boolean := v_claims->>'aal' = 'aal2';
+  v_reauth boolean := school.has_recent_record_reauthentication(v_claims, v_now);
+  v_preferences text := nullif(current_setting('request.headers', true), '')::jsonb->>'prefer';
+  v_grant jsonb;
+  v_subject uuid;
+  v_action text;
+  v_reason text;
+begin
+  if v_actor is null or v_claims->>'is_anonymous' = 'true' or p_for_export is null or p_revision is null
+    or v_preferences ~* '(^|,)\s*tx\s*=\s*rollback\s*(,|$)'
+    or not coalesce(p_from < p_until and p_until <= v_now, false) then
+    return false;
+  end if;
+
+  v_grant := public.resolve_classroom_progress_grant(
+    v_actor, p_class_id, p_student_id, v_mfa, v_reauth, p_for_export, v_now
+  );
+  if v_grant ->> 'revision' is distinct from p_revision
+    or v_grant ->> 'targetLanguage' is distinct from p_target_language
+    or p_from < (v_grant->>'termStartsAt')::timestamptz
+    or p_until > (v_grant->>'termEndsAt')::timestamptz then
+    return false;
+  end if;
+
+  -- Follow the class → roster → groups lock order used by classroom writes.
+  -- Recheck the same decision after waiting for any archive or revocation.
+  perform 1 from public.classrooms c where c.id = p_class_id for share;
+  if not found then return false; end if;
+
+  perform 1 from school.class_memberships m
+    where m.class_id = p_class_id and (m.actor_id = v_actor or m.role = 'student')
+    order by m.id for share;
+  perform 1 from public.classroom_assignment_group_members g
+    where g.class_id = p_class_id order by g.group_id, g.roster_grant_id for share;
+
+  v_grant := public.resolve_classroom_progress_grant(
+    v_actor, p_class_id, p_student_id, v_mfa, v_reauth, p_for_export, v_now
+  );
+  if v_grant ->> 'revision' is distinct from p_revision then return false; end if;
+
+  v_action := case when p_for_export then 'export' else 'read' end;
+  v_reason := case
+    when p_for_export then 'gradebook'
+    when v_grant->>'role' = 'student' then 'self_progress'
+    else 'instruction'
+  end;
+  for v_subject in select subject::uuid from jsonb_array_elements_text(v_grant->'studentIds') s(subject) loop
+    perform public.school_student_record(p_class_id, p_target_language, v_subject, v_action, v_reason);
+  end loop;
+  return true;
+end;
+$$;
+
+revoke all on function public.confirm_classroom_progress_read(uuid, uuid, text, timestamptz, timestamptz, boolean, text)
+  from public, anon, authenticated, service_role;
+grant execute on function public.confirm_classroom_progress_read(uuid, uuid, text, timestamptz, timestamptz, boolean, text)
+  to authenticated;
+
 commit;

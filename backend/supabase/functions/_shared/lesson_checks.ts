@@ -95,7 +95,11 @@ function textProblems(path: string, value: string | null, max: number, required:
 export function questionProblems(q: LibraryQuestion, cfg: LibCfg = CONFIG.lessonLibrary): string[] {
   const p = q.id;
   const out: string[] = [];
-  out.push(...textProblems(`${p}.prompt`, q.prompt, cfg.maxPromptChars, true));
+  // The question line is required where the app shows it as the question: mc and fill-blank. A
+  // translate prompt is never shown (the app prints its own instruction above the statement) and a
+  // true/false prompt is a generic instruction the app supplies when it is empty.
+  const promptRequired = q.kind === "mc" || q.kind === "fill_blank";
+  out.push(...textProblems(`${p}.prompt`, q.prompt, cfg.maxPromptChars, promptRequired));
   out.push(...textProblems(`${p}.explanation`, q.explanation, cfg.maxExplanationChars, false));
   out.push(...textProblems(`${p}.hint`, q.hint, cfg.maxPromptChars, false));
   if (q.evidence !== evidenceOf(q.kind)) out.push(`${p}:evidence_mismatch`);
@@ -152,6 +156,14 @@ export function questionProblems(q: LibraryQuestion, cfg: LibCfg = CONFIG.lesson
         if (blankCount(q.prompt) !== 1) out.push(`${p}:fill_blank_count`);
         const printed = q.prompt.split(BLANK_TOKEN).join(" ");
         if (containsWholeWords(printed, answer)) out.push(`${p}:fill_blank_answer_printed`);
+        // "_____ est ..." answered "c'est", "j'ai _____ ami" answered "un ami": a multi-word answer whose
+        // last word is the word right after the blank doubles it once filled (8 December replay).
+        if (wordCount(answer) > 1) {
+          const lastWord = normalizeAnswer(answer).split(/[\s']+/u).filter(Boolean).pop() ?? "";
+          const after = q.prompt.split(BLANK_TOKEN)[1] ?? "";
+          const nextWord = normalizeAnswer(after).split(/[\s']+/u).filter(Boolean)[0]?.replace(/[^\p{L}\p{N}-]+/gu, "") ?? "";
+          if (lastWord && foldDiacritics(lastWord) === foldDiacritics(nextWord)) out.push(`${p}:fill_blank_answer_repeats_next_word`);
+        }
         if (q.promptLanguage !== "target") out.push(`${p}:fill_blank_prompt_language`);
       } else {
         out.push(...textProblems(`${p}.statement`, q.statement, cfg.maxPromptChars, true));
@@ -164,6 +176,22 @@ export function questionProblems(q: LibraryQuestion, cfg: LibCfg = CONFIG.lesson
   }
   if (q.conceptId !== null && !isSlug(q.conceptId)) out.push(`${p}:concept_id`);
   return out;
+}
+
+/**
+ * What an intro example must not print for a typed question: a translate answer whole; a
+ * fill-blank answer of two or more words whole; a one-word fill-blank answer together with the word
+ * that follows the blank (or precedes it when the blank ends the sentence). Null for tap questions.
+ */
+export function answerInContext(q: LibraryQuestion): string | null {
+  if (!isTypedKind(q.kind) || !q.answer) return null;
+  if (q.kind === "translate" || wordCount(q.answer) > 1) return q.answer;
+  const [before, after] = q.prompt.split(BLANK_TOKEN);
+  if (after === undefined) return q.answer;
+  const next = after.trim().split(/\s+/u)[0]?.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}'’-]+$/gu, "") ?? "";
+  if (next) return `${q.answer} ${next}`;
+  const prev = before.trim().split(/\s+/u).pop()?.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}'’-]+$/gu, "") ?? "";
+  return prev ? `${prev} ${q.answer}` : q.answer;
 }
 
 // ---------------------------------------------------------------------------
@@ -200,10 +228,14 @@ export function itemProblems(item: LibraryItem, cfg: LibCfg = CONFIG.lessonLibra
       const first = item.questions[0], last = item.questions[item.questions.length - 1];
       if (first && isTypedKind(first.kind)) out.push("questions:must_open_on_tap");
       if (last && !isTypedKind(last.kind)) out.push("questions:must_end_on_typed_recall");
-      // The worked example never prints what an item asks (the app's lesson-10-5 rule).
+      // The worked example never prints what an item asks (the app's lesson-10-5 rule): a typed
+      // answer IN ITS CONTEXT. A lone function word (an article lesson's "the") necessarily appears in
+      // any example of the rule, so a one-word fill-blank answer counts only together with the word
+      // next to its blank; a translate answer counts whole.
       if (item.intro?.example) {
         for (const q of item.questions) {
-          if (q.answer && containsWholeWords(item.intro.example, q.answer)) out.push(`${q.id}:answer_in_intro_example`);
+          const giveaway = answerInContext(q);
+          if (giveaway && containsWholeWords(item.intro.example, giveaway)) out.push(`${q.id}:answer_in_intro_example`);
         }
       }
       break;
@@ -262,6 +294,43 @@ export function promptLanguageFor(type: LibraryItemType, kind: QuestionKind, lev
   return "native";
 }
 
+// ---------------------------------------------------------------------------
+// Deterministic repairs (session 6, 9 December 2026). Each one only MOVES a string the model wrote
+// to the field the contract has for it, or DROPS something the rules would reject anyway; none
+// writes or changes text. They turn the 8 December rejection shapes (an `accepted` list repeating
+// the answer, a true/false claim or a translate text in `prompt`, a three-underscore blank) into
+// items the rules and the judge can then pass or fail on their merits.
+
+/** A run of three or more underscores is the blank (the model's "___" for BLANK_TOKEN). */
+const LOOSE_BLANK = /_{3,}/g;
+
+/** The other forms of a typed question that the rules accept: not the answer, not a repeat, an accent slip or a misfit. */
+export function cleanAlternatives(
+  kind: QuestionKind, answer: string, accepted: string[], closeEnough: string[],
+): { accepted: string[]; closeEnough: string[] } {
+  const a = normalizeAnswer(answer);
+  const answerKey = spellingKey(answer);
+  const seen = new Set([a]);
+  const keptAccepted: string[] = [];
+  for (const alt of accepted) {
+    const n = normalizeAnswer(alt);
+    if (!n || seen.has(n)) continue;
+    if (foldDiacritics(n) === foldDiacritics(a)) continue; // an accent slip, never a second answer
+    if (kind === "fill_blank" && wordCount(alt) !== wordCount(answer)) continue; // does not fit the blank
+    seen.add(n);
+    keptAccepted.push(alt);
+  }
+  const keptClose: string[] = [];
+  for (const close of closeEnough) {
+    const n = normalizeAnswer(close);
+    if (!n || seen.has(n)) continue;
+    if (!spellingKey(close).includes(answerKey)) continue; // a different word, not "the answer and a bit more"
+    seen.add(n);
+    keptClose.push(close);
+  }
+  return { accepted: keptAccepted, closeEnough: keptClose };
+}
+
 function readQuestion(raw: unknown, index: number, item: { type: LibraryItemType; level: CefrBand; conceptId: string | null }, cfg: LibCfg): LibraryQuestion | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
@@ -270,27 +339,86 @@ function readQuestion(raw: unknown, index: number, item: { type: LibraryItemType
   const role = (QUESTION_ROLES as readonly string[]).includes(r.role as string) ? r.role as QuestionRole : null;
   const typed = isTypedKind(kind);
   const answer = typed ? str(r.answer) : null;
+  let prompt = str(r.prompt) ?? "";
+  let statement = kind === "tf" || kind === "translate" ? str(r.statement) : null;
+  if (kind === "fill_blank") prompt = prompt.replace(LOOSE_BLANK, BLANK_TOKEN);
+  // A true/false claim or a translate text written in `prompt`: it belongs in `statement`.
+  if ((kind === "tf" || kind === "translate") && statement === null && prompt !== "" && !prompt.includes(BLANK_TOKEN)) {
+    statement = prompt;
+    prompt = "";
+  }
+  let accepted = typed ? strList(r.accepted, cfg.maxAlternatives * 2) : [];
+  let closeEnough = typed ? strList(r.closeEnough, cfg.maxAlternatives * 2) : [];
+  let hint = str(r.hint);
+  if (typed && answer) {
+    ({ accepted, closeEnough } = cleanAlternatives(kind, answer, accepted, closeEnough));
+    // A hint that prints the answer is dropped (a hint is optional; the question stands without it).
+    if (hint && containsWholeWords(hint, answer)) hint = null;
+  }
   return {
     id: `q${index + 1}`,
     kind,
     role: item.type === "comprehension_check" ? role : null,
     promptLanguage: promptLanguageFor(item.type, kind, item.level, cfg),
-    prompt: str(r.prompt) ?? "",
-    statement: kind === "tf" || kind === "translate" ? str(r.statement) : null,
+    prompt,
+    statement,
     options: kind === "mc" ? strList(r.options, 8) : [],
     correctIndex: kind === "mc" && Number.isInteger(r.correctIndex) ? Number(r.correctIndex) : null,
     correct: kind === "tf" && typeof r.correct === "boolean" ? r.correct : null,
     answer,
-    accepted: typed ? strList(r.accepted, cfg.maxAlternatives) : [],
-    closeEnough: typed ? strList(r.closeEnough, cfg.maxAlternatives) : [],
+    accepted: accepted.slice(0, cfg.maxAlternatives),
+    closeEnough: closeEnough.slice(0, cfg.maxAlternatives),
     form: str(r.form) ?? answer,
     meaning: str(r.meaning),
-    hint: str(r.hint),
+    hint,
     explanation: str(r.explanation),
     conceptId: item.type === "comprehension_check" ? (isSlug(r.conceptId) ? r.conceptId : null) : item.conceptId,
     targets: strList(r.targets, cfg.maxTargets).map(normalizeTarget),
     evidence: evidenceOf(kind),
   };
+}
+
+/**
+ * Fits the question list to the type's shape without writing anything: surplus questions are
+ * dropped (typed ones beyond the type's maximum first, then tap ones from the end), and a lesson's
+ * tap questions are put before its typed ones (recognition first, recall last). Ids follow the
+ * final order.
+ */
+export function fitQuestionsToShape(type: LibraryItemType, questions: LibraryQuestion[], cfg: LibCfg = CONFIG.lessonLibrary): LibraryQuestion[] {
+  const shape = cfg.shapes[type];
+  if (!shape) return questions;
+  const typedIdx = questions.map((q, i) => (isTypedKind(q.kind) ? i : -1)).filter((i) => i >= 0);
+  const tapIdx = questions.map((q, i) => (isTypedKind(q.kind) ? -1 : i)).filter((i) => i >= 0);
+  const keepTyped = typedIdx.slice(0, shape.typed[1]);
+  let keepTap = tapIdx;
+  const room = shape.questions[1] - keepTyped.length;
+  if (keepTap.length > room) keepTap = keepTap.slice(0, Math.max(0, room));
+  const keep = new Set([...keepTyped, ...keepTap]);
+  let out = questions.filter((_, i) => keep.has(i));
+  if (type === "micro_lesson" || type === "lesson_set" || type === "word_pack" || type === "phrase_pack") {
+    const first = out[0], last = out[out.length - 1];
+    if ((first && isTypedKind(first.kind)) || (last && !isTypedKind(last.kind))) {
+      out = [...out.filter((q) => !isTypedKind(q.kind)), ...out.filter((q) => isTypedKind(q.kind))];
+    }
+  }
+  return out.map((q, i) => ({ ...q, id: `q${i + 1}` }));
+}
+
+/**
+ * A pack drill question's targets, restricted to the pack's entry forms. When the model named none
+ * (or none that are entries), they are read off the question itself: the entries whose form is the
+ * question's form, answer or right option, else the entries printed in its answer, right option or
+ * filled sentence. Never a form that is not an entry.
+ */
+export function drillTargets(q: LibraryQuestion, forms: Set<string>): string[] {
+  const named = q.targets.filter((t) => forms.has(t));
+  if (named.length) return named;
+  const right = q.kind === "mc" && q.correctIndex !== null ? q.options[q.correctIndex] ?? null : null;
+  const exact = [q.form, q.answer, right].filter((s): s is string => !!s).map(normalizeTarget).filter((s) => forms.has(s));
+  if (exact.length) return [...new Set(exact)];
+  const texts = [q.answer, right, q.form, q.kind === "fill_blank" && q.answer ? q.prompt.split(BLANK_TOKEN).join(q.answer) : null, q.statement]
+    .filter((s): s is string => !!s);
+  return [...forms].filter((f) => texts.some((t) => containsWholeWords(t, f)));
 }
 
 function readEntry(raw: unknown): PackEntry | null {
@@ -322,10 +450,12 @@ export function readGenerated(
   const n = ctx.need;
   const base = { type: n.type, level: n.level, conceptId: n.conceptId };
   const rawQuestions = Array.isArray(reply.questions) ? reply.questions : [];
-  const questions = rawQuestions.map((q, i) => readQuestion(q, i, base, cfg)).filter((q): q is LibraryQuestion => q !== null);
-  if (questions.length === 0) return null;
+  const read = rawQuestions.map((q, i) => readQuestion(q, i, base, cfg)).filter((q): q is LibraryQuestion => q !== null);
+  if (read.length === 0) return null;
   const entries = Array.isArray(reply.entries) ? reply.entries.map(readEntry).filter((e): e is PackEntry => e !== null) : [];
   const isPack = n.type === "word_pack" || n.type === "phrase_pack" || n.type === "scenario_pack";
+  const forms = new Set(entries.map((e) => normalizeTarget(e.form)));
+  const questions = fitQuestionsToShape(n.type, isPack ? read.map((q) => ({ ...q, targets: drillTargets(q, forms) })) : read, cfg);
   const targets = isPack ? [...new Set(entries.map((e) => normalizeTarget(e.form)))] : n.targets;
   return {
     v: cfg.contractVersion,

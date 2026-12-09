@@ -1997,6 +1997,8 @@ flagged as off-band.
 11. **Every form in the map and these notes is [I].** The two AI reviewers check them against
     references they can open; nothing has been native-checked and nothing will be promised as
     such.
+12. **Script concept category** (pronunciation here, as ko; grammar in ru): one convention for
+    all non-Latin maps is still an owner decision (map judgement call 1).
 13. **Added by the resolver (9 Dec 2026):** (a) the learner-curriculum references named in the
     map (Kendriya Hindi Sansthan levels; Hindi-Urdu Flagship and STARTALK curricula) are
     unopened, so placements, including `ne-vaala-agent` and `indefinites-koi-kuch`, rest on AI
@@ -2005,8 +2007,6 @@ flagged as off-band.
     mastery-evidence and feed lines from B1 to C2 are category defaults, and refining them per
     block is content-authoring work; (d) the A1 chunk route for मैंने + fixed perfectives and the
     chunk-level A1 mastery of four grammar concepts are *(judgement)* calls to confirm.
-12. **Script concept category** (pronunciation here, as ko; grammar in ru): one convention for
-    all non-Latin maps is still an owner decision (map judgement call 1).
 
 ---
 

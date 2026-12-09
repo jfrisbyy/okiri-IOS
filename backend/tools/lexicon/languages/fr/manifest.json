@@ -1,0 +1,49 @@
+{
+  "language": "fr",
+  "plan_source": "Lexique 4.15 (New & Pallier, lexique.org; 25 November 2026), Lexique4.15.txt in Lexique415.zip, subtitle frequencies (316M words, OpenSubtitles 2018)",
+  "resources": [
+    {
+      "id": "lexique",
+      "url": "https://www.lexique.org/databases/Lexique/Lexique415.zip",
+      "kind": "data",
+      "sha256": "4919964adc4e45ef17c93bdc816152bc8f0857e4c29654299b517e366fd93166"
+    },
+    {
+      "id": "primary_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "url": "https://www.lexique.org/databases/Lexique/Lexique415.zip",
+      "quote": "Attribution-ShareAlike 4.0 International",
+      "terms_resource": "primary_terms",
+      "covers": [
+        "lexique"
+      ],
+      "attribution": "Lexique 4.15, New, Pallier et al., lexique.org; grant in Lexique 415/CC.BY.SA.txt in the pinned archive.",
+      "obligations": "Retain attribution and CC BY-SA 4.0 on any distributed adapted table."
+    }
+  ],
+  "version": "4.15",
+  "format": "legacy",
+  "method": "Existing French Lexique pipeline and its original sanity gates.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/fr.md",
+  "planned_mapping": "n/a (Lexique gives a lemma per form and part of speech; Okiri applies only mechanical folds and the 4.15 frequency repair, ios/tools/build_frequency_resource.py)",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Delegate normalization, homographs and editorial flags to the pinned existing French builder.",
+  "reviewed_on": "2026-12-09"
+}

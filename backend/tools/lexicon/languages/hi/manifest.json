@@ -1,0 +1,96 @@
+{
+  "language": "hi",
+  "plan_source": "wordfreq 3.1.1 (Robyn Speer), Hindi list `hi` (Wikipedia, web, Twitter, Reddit), used server-side through the library",
+  "resources": [
+    {
+      "id": "wordfreq",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/wordfreq/data/small_hi.msgpack.gz",
+      "kind": "data",
+      "sha256": "92ccbf70297d28e97af55a2a517b95c3d8b599e4cc943fb6d4612a3d44a86992"
+    },
+    {
+      "id": "frequency_declaration",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/README.md",
+      "kind": "evidence",
+      "sha256": "0f1db058e1df2e6bda2db5d0ea851a7111d2390ec16a9939d971ef53ea24f684"
+    },
+    {
+      "id": "frequency_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "data_notice",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/NOTICE.md",
+      "kind": "notice",
+      "sha256": "d9b104dafe63886af55e7cea7484824e32e12d4e1f57f319923dd643b36d6b15"
+    },
+    {
+      "id": "dictionary",
+      "url": "https://kaikki.org/dictionary/Hindi/kaikki.org-dictionary-Hindi.jsonl",
+      "kind": "data",
+      "sha256": "f4a417e93e7d494712a974e0ce167d071d01a75898917e194f4ca58ec7817e6c"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://kaikki.org/dictionary/",
+      "kind": "evidence",
+      "sha256": "cf9de3055d71ac51596e43a998724fc8ee192177fc7720f7227b02205e4b9e67"
+    },
+    {
+      "id": "dictionary_terms_pointer",
+      "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "kind": "evidence",
+      "sha256": "5baa4317d0a161c6f64e140e0c3e404bba8bf1f16ea9c08373e78ef7d45fddfb"
+    },
+    {
+      "id": "dictionary_license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "wordfreq, Robyn Speer and contributors; upstream attributions in pinned NOTICE.md.",
+      "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/README.md",
+      "quote": "redistributed under a Creative Commons Attribution-ShareAlike 4.0",
+      "terms_resource": "frequency_terms",
+      "covers": [
+        "wordfreq"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, Hindi entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors.",
+      "url": "https://kaikki.org/dictionary/",
+      "quote": "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.",
+      "terms_resource": "dictionary_license",
+      "covers": [
+        "dictionary"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "status": "ready",
+  "primary_format": "wordfreq",
+  "version": "wordfreq",
+  "format": "dictionary",
+  "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/hi.md",
+  "planned_mapping": "Okiri's own rule-based suffix stripper and Okiri-authored lexicon (okiri-own); Indic NLP Library 0.92 (MIT) for normalisation and tokenisation",
+  "script": "Devanagari",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    1000,
+    2000,
+    3000,
+    5000,
+    7500,
+    10000
+  ]
+}

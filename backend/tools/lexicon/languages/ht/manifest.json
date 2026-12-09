@@ -1,0 +1,109 @@
+{
+  "language": "ht",
+  "plan_source": "VOA Kreyòl (Voice of America Haitian Creole service, www.voanouvel.com), article text produced by VOA, counted by Okiri; v0 preview counted from the www.voanouvel.com documents of FineWeb-2 hat_Latn; re-ranked by Okiri's own corrected clip-pool captions once about 20 hours exist",
+  "resources": [
+    {
+      "id": "voa_notice",
+      "url": "https://www.voanews.com/p/5338.html",
+      "kind": "terms",
+      "sha256": "fc9ba322323059f16e470a47864a7ae42a82de818f8aedcc83b5cfc2b5dc9367"
+    },
+    {
+      "id": "article0",
+      "url": "https://www.voanouvel.com/a/7979620.html",
+      "kind": "data",
+      "sha256": "01e364b712c15ff757a4a731588165dde711a3996f2bcfcfd2664621cdfc817f"
+    },
+    {
+      "id": "article1",
+      "url": "https://www.voanouvel.com/a/7999338.html",
+      "kind": "data",
+      "sha256": "74d8b01161dce0f2d7f07bf6c8a43e6d5b41681a0328ae04336b50694f282d0f"
+    },
+    {
+      "id": "dictionary",
+      "url": "https://kaikki.org/dictionary/Haitian%20Creole/kaikki.org-dictionary-HaitianCreole.jsonl",
+      "kind": "data",
+      "sha256": "77c5919f4cfc66e1ee3461d371167cf7a61f4b2e7f49d318d6390f85680ab02e"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://kaikki.org/dictionary/",
+      "kind": "evidence",
+      "sha256": "cf9de3055d71ac51596e43a998724fc8ee192177fc7720f7227b02205e4b9e67"
+    },
+    {
+      "id": "dictionary_terms_pointer",
+      "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "kind": "evidence",
+      "sha256": "5baa4317d0a161c6f64e140e0c3e404bba8bf1f16ea9c08373e78ef7d45fddfb"
+    },
+    {
+      "id": "dictionary_license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "public-domain",
+      "attribution": "VOA Kreyòl / Voice of America. Named reporting: Margaret Besheer and James Pierre. Original article URLs identify the editions.",
+      "url": "https://www.voanews.com/p/5338.html",
+      "quote": "All text, audio and video material produced exclusively by the Voice of America is in the public domain.",
+      "terms_resource": "voa_notice",
+      "covers": [
+        "article0",
+        "article1"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, Haitian Creole entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors.",
+      "url": "https://kaikki.org/dictionary/",
+      "quote": "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.",
+      "terms_resource": "dictionary_license",
+      "covers": [
+        "dictionary"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "version": "VOA Haitian original reporting, two inspected editions",
+  "format": "dictionary",
+  "primary_format": "voa",
+  "articles": [
+    {
+      "id": "article0",
+      "authors": [
+        "VOA Kreyòl"
+      ],
+      "credit": "Korespondan VOA nan Nasyonzini, Margaret Besheer"
+    },
+    {
+      "id": "article1",
+      "authors": [
+        "James Pierre",
+        "VOA Kreyòl"
+      ],
+      "credit": "Nan mikwo jounalis VOA Kreyòl James Pierre"
+    }
+  ],
+  "status": "ready",
+  "method": "Two exclusively VOA-credited Haitian newsroom editions with on-page reporting credit; textual staff narration only. Reject wire credits, images, direct-quote paragraphs and mixed provenance. Only unambiguous source-observed dictionary mappings are ranked. Tiny first-party slice, not representative of general Kreyòl.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ht.md",
+  "planned_mapping": "Okiri's own spelling and short-form folding code (no third-party licence; Build below); no released Kreyòl lemmatiser fits [I]; the UD Haitian Creole treebanks (CC BY-SA 4.0) are used only as a hand-check test set",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    7000,
+    10000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

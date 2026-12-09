@@ -1,6 +1,6 @@
 {
   "language": "el",
-  "status": "blocked",
+  "status": "ready",
   "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018), content/2018/el/el_50k.txt and el_full.txt (Hermit Dave)",
   "resources": [
     {
@@ -20,6 +20,30 @@
       "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
       "kind": "terms",
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Greek-GUD/r2.17/README.md",
+      "kind": "evidence",
+      "sha256": "aa8a3451c97d8d2af3a04c0e96731e4e7ef44a093d60eb8dae4193712173c33c"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Greek-GUD/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Greek-GUD/r2.17/el_gud-ud-test.conllu",
+      "kind": "data",
+      "sha256": "e66595e7522d83532bc0c0657dcd05cb8edaa94cd13c03118baeda0b99cacd9f"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Greek-GUD/r2.17/el_gud-ud-train.conllu",
+      "kind": "data",
+      "sha256": "4dc85099cde6dbfb8dc5c0eb1f3c2366e3478c1650d515289a899325a4ceb678"
     }
   ],
   "grants": [
@@ -33,10 +57,25 @@
         "frequencies"
       ],
       "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Greek-GUD r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Greek-GUD/r2.17/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
     }
   ],
-  "reason": "Greek-GDT: no explicit allowed v4 licence in README metadata",
   "frequency_file": "el_full.txt",
+  "treebank": "Greek-GUD",
+  "version": "FrequencyWords 2018, ranked subset",
+  "format": "observed",
+  "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/el.md",
   "planned_mapping": "own lookup table from English-Wiktionary Greek inflection tables via kaikki.org (Wiktionary text CC BY-SA 4.0 [I]); fallback Simplemma (MIT [V, 9 Dec 2026])",
   "band_edges": [
@@ -47,5 +86,8 @@
     5000,
     8000,
     12000
-  ]
+  ],
+  "script": "Greek",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
 }

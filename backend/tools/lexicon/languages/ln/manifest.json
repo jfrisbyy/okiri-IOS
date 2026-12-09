@@ -1,0 +1,119 @@
+{
+  "language": "ln",
+  "plan_source": "WAXAL (Google Research, Diack et al. 2026), dataset google/WaxalNLP, config lin_asr: all 18,109 labelled transcripts (499,081 words) of image-prompted spontaneous Lingala speech, counted by Okiri's build; shipped ranking = radio-free mix (WAXAL 0.30, web 0.20, FLEURS 0.15, renormalised, 4x cap) with WAXAL as the primary",
+  "resources": [
+    {
+      "id": "transcript_train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2FWaxalNLP&config=lin_asr&split=train",
+      "revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+      "config": "lin_asr",
+      "split": "train",
+      "projection": "waxal_transcripts",
+      "kind": "data",
+      "limit": 100,
+      "sha256": "34ee73b95c3d4164e9fae41977deeabd1cc563f591eec274db84dc6108583b3d"
+    },
+    {
+      "id": "transcript_validation",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2FWaxalNLP&config=lin_asr&split=validation",
+      "revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+      "config": "lin_asr",
+      "split": "validation",
+      "projection": "waxal_transcripts",
+      "kind": "data",
+      "limit": 100,
+      "sha256": "bf6d9a7e70257a97633b23c42bb617bae93c7beac84463ffe8abee75ef713daa"
+    },
+    {
+      "id": "transcript_test",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2FWaxalNLP&config=lin_asr&split=test",
+      "revision": "5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+      "config": "lin_asr",
+      "split": "test",
+      "projection": "waxal_transcripts",
+      "kind": "data",
+      "limit": 100,
+      "sha256": "7ad7cb5bd43a87cc59126408f10eff3c7d4b7cd9f902eabfb7a01516cde18fe2"
+    },
+    {
+      "id": "waxal_declaration",
+      "url": "https://huggingface.co/datasets/google/WaxalNLP/raw/5f4d8ca24f2b9d168b2ee545f1febaaff4b40580/README.md",
+      "kind": "evidence",
+      "sha256": "60b3ffe00b11d23790e3176d42500f7ea83d8e6e663adef9f560ff438f5c475e"
+    },
+    {
+      "id": "waxal_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "dictionary",
+      "url": "https://kaikki.org/dictionary/Lingala/kaikki.org-dictionary-Lingala.jsonl",
+      "kind": "data",
+      "sha256": "751aa3b649306d43b8432a4cc4446f14f244da542440ad977c37176f028bf930"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://kaikki.org/dictionary/",
+      "kind": "evidence",
+      "sha256": "cf9de3055d71ac51596e43a998724fc8ee192177fc7720f7227b02205e4b9e67"
+    },
+    {
+      "id": "dictionary_terms_pointer",
+      "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "kind": "evidence",
+      "sha256": "5baa4317d0a161c6f64e140e0c3e404bba8bf1f16ea9c08373e78ef7d45fddfb"
+    },
+    {
+      "id": "dictionary_license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Digital Umuganda, Google Research, WAXAL v2.0.0 lin_asr.",
+      "url": "https://huggingface.co/datasets/google/WaxalNLP/raw/5f4d8ca24f2b9d168b2ee545f1febaaff4b40580/README.md",
+      "quote": "Digital Umuganda    | Fula, Lingala, Shona, Malagasy, Amharic, Oromo, Sidama, Tigrinya, Wolaytta | `CC-BY-SA-4.0`",
+      "terms_resource": "waxal_terms",
+      "covers": [
+        "transcript_train",
+        "transcript_validation",
+        "transcript_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, Lingala entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors.",
+      "url": "https://kaikki.org/dictionary/",
+      "quote": "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.",
+      "terms_resource": "dictionary_license",
+      "covers": [
+        "dictionary"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "version": "WAXAL v2.0.0 5f4d8ca24f2b9d168b2ee545f1febaaff4b40580",
+  "primary_format": "transcripts",
+  "sample_scope": "First 100 utterances of each of train, validation and test (300 total). Full projection received HTTP 429 and requires a future fetch. The measured denominator is this fixed sample.",
+  "status": "ready",
+  "format": "dictionary",
+  "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ln.md",
+  "planned_mapping": "Okiri's own conservative stemmer in ios/tools/frequency/ln/build_ln_frequency.py and segmenter ios/tools/frequency/ln/lntext.py (okiri-own code, no third-party licence); no public Lingala lemmatiser or UD treebank is known [I]",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Preserve diacritics. The text projection is exactly 100 approved-format utterance rows per split.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    1000,
+    2000,
+    3000,
+    4500,
+    6000
+  ]
+}

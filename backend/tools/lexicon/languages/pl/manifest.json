@@ -1,6 +1,6 @@
 {
   "language": "pl",
-  "status": "blocked",
+  "status": "ready",
   "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018, via OPUS), content/2018/pl/pl_full.txt; interim primary, lemmatised by Okiri with Morfeusz 2",
   "resources": [
     {
@@ -20,6 +20,24 @@
       "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
       "kind": "terms",
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/README.md",
+      "kind": "evidence",
+      "sha256": "aa805b01eafd740b933855775854498431547284925f882ea8364d86a3f7b9fc"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "e646e31fa73706dfecad49ae5c4f1948682cd6d49d43c6a2bade98b2b3250aa3"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/pl_pud-ud-test.conllu",
+      "kind": "data",
+      "sha256": "6dccca751cf1b701196d238b8f2a259afbddc07f45322839feb4acd99b7e90fb"
     }
   ],
   "grants": [
@@ -33,10 +51,24 @@
         "frequencies"
       ],
       "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Polish-PUD r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Polish-PUD/r2.17/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
     }
   ],
-  "reason": "Polish-PDB: no explicit allowed v4 licence in README metadata; Polish-LFG: no explicit allowed v4 licence in README metadata",
   "frequency_file": "pl_full.txt",
+  "treebank": "Polish-PUD",
+  "version": "FrequencyWords 2018, ranked subset",
+  "format": "observed",
+  "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/pl.md",
   "planned_mapping": "Morfeusz 2 with the SGJP/Polimorf inflection data (IPI PAN), two-clause BSD for the program and the inflection data [V, http://morfeusz.sgjp.pl/doc/license/ read 2026-12-09]; ambiguous forms split by NKJP 1M proportions (CC BY 4.0 [V])",
   "band_edges": [
@@ -47,5 +79,8 @@
     5000,
     8000,
     12000
-  ]
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
 }

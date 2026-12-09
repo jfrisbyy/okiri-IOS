@@ -1,0 +1,102 @@
+{
+  "language": "ar",
+  "plan_source": "MASC (Massive Arabic Speech Corpus, Hugging Face pain/MASC; 1,000 h from 700+ YouTube channels with their subtitles), filtered to Egyptian segments by dialect ID and counted by Okiri: the Egyptian spoken list, which leads A1–B1; interim primary until Okiri pool captions reach about 3M Egyptian words (then okiri-own)",
+  "resources": [
+    {
+      "id": "transcript_dev",
+      "url": "https://huggingface.co/datasets/pain/MASC/resolve/99bfbcb394b70e43d6f4ff21a9f61496808b3574/transcript/dev/dev.csv",
+      "kind": "data",
+      "sha256": "e8d5220c186686827d25657cb88fc247f8eac5da8d81ed83503b5479f77ddf50"
+    },
+    {
+      "id": "transcript_test",
+      "url": "https://huggingface.co/datasets/pain/MASC/resolve/99bfbcb394b70e43d6f4ff21a9f61496808b3574/transcript/test/test.csv",
+      "kind": "data",
+      "sha256": "8a1d13a6f7d428387f546b0ca2ebf0ff14651f5a6df2906d202c10be63bcd67a"
+    },
+    {
+      "id": "transcript_train",
+      "url": "https://huggingface.co/datasets/pain/MASC/resolve/99bfbcb394b70e43d6f4ff21a9f61496808b3574/transcript/train/train.csv",
+      "kind": "data",
+      "sha256": "dc843ac611b1b3aedf80b31fc424ad73644b6a2400a837264d5fdda8fda30067"
+    },
+    {
+      "id": "masc_declaration",
+      "url": "https://huggingface.co/datasets/pain/MASC/resolve/99bfbcb394b70e43d6f4ff21a9f61496808b3574/README.md",
+      "kind": "evidence",
+      "sha256": "94977b2cef12621fffb51da7efb59add7998fae176246c5f2509d528fef5fdcb"
+    },
+    {
+      "id": "masc_license",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "MASC (Massive Arabic Speech Corpus), pain/MASC dataset authors, Hugging Face. Underlying channels and speaker rights require separate review for redistribution.",
+      "url": "https://huggingface.co/datasets/pain/MASC/resolve/99bfbcb394b70e43d6f4ff21a9f61496808b3574/README.md",
+      "quote": "- cc-by-4.0",
+      "terms_resource": "masc_license",
+      "covers": [
+        "transcript_dev",
+        "transcript_test",
+        "transcript_train"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "status": "blocked",
+  "reason": "Pinned multi-dialect MASC transcript CSVs contain no approved Egyptian/MSA segment classification. The required dialect decision and compatible morphology have no archived input. Mixed Arabic cannot be labeled an Egyptian teaching lexicon.",
+  "version": "99bfbcb394b70e43d6f4ff21a9f61496808b3574",
+  "format": "masc",
+  "source_shape": {
+    "dev": [
+      "video_id",
+      "start",
+      "end",
+      "duration",
+      "text",
+      "type",
+      "file_path"
+    ],
+    "test": [
+      "video_id",
+      "start",
+      "end",
+      "duration",
+      "text",
+      "type",
+      "file_path"
+    ],
+    "train": [
+      "video_id",
+      "start",
+      "end",
+      "duration",
+      "text",
+      "type",
+      "file_path"
+    ]
+  },
+  "inspected_rows": {
+    "dev": 19521,
+    "test": 18006,
+    "train": 875873
+  },
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ar.md",
+  "planned_mapping": "CAMeL Tools 1.6.0 (MIT) for clitic segmentation, lemma and dialect ID, with the calima-egy-r13 and calima-msa-r13 morphology databases (GPL-2.0, server-side only)",
+  "script": "Arabic",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Do not mix dialects. Only accept a target-track decision bound to the exact transcript digest.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    900,
+    2000,
+    3500,
+    5500,
+    8000,
+    11000
+  ]
+}

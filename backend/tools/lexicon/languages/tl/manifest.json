@@ -1,0 +1,123 @@
+{
+  "language": "tl",
+  "plan_source": "FLEURS fil_ph (google/fleurs, Hugging Face), transcriptions of the train/dev/test TSVs (1,718 unique sentences), re-ranked by Okiri's own caption counts once the pool passes ~2M running words",
+  "resources": [
+    {
+      "id": "fleurs_train",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/fil_ph/train.tsv",
+      "kind": "data",
+      "sha256": "af55ce1e4bfa1e47b6675b9428d7268a53779e74144a956a844842c7210c529f"
+    },
+    {
+      "id": "fleurs_dev",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/fil_ph/dev.tsv",
+      "kind": "data",
+      "sha256": "c91a86fbc6b62fb914787afb017a827efdea66931e2bc40489bca9257c1f5846"
+    },
+    {
+      "id": "fleurs_test",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/fil_ph/test.tsv",
+      "kind": "data",
+      "sha256": "3e23f5be5ebf6ae133fb2f2c3a9f4ef21498fc2de0ce9161b02b94b3f2bb553b"
+    },
+    {
+      "id": "fleurs_declaration",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "kind": "evidence",
+      "sha256": "688f79f2a5c731af3796e9f683eb02f9b3f09d040decd8c5625d0f37098e71c6"
+    },
+    {
+      "id": "fleurs_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "flores_declaration",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "kind": "evidence",
+      "sha256": "0ba6a247bcc2a14825c8e69223c715276e44f9630bdb1bdbddbef9136acba7b5"
+    },
+    {
+      "id": "flores_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Tagalog-TRG/r2.17/README.md",
+      "kind": "evidence",
+      "sha256": "43348ab35821c53005f31f41ad262ed50c89ad419250190d791bef7c4ed5920a"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Tagalog-TRG/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Tagalog-TRG/r2.17/tl_trg-ud-test.conllu",
+      "kind": "data",
+      "sha256": "d21eb1072f6da530de2e0e3a9065a76ae36559efd43afc7c6d48264024afa8c1"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Google FLEURS, Conneau et al.",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "quote": "All datasets are licensed under the [Creative Commons license (CC-BY)](https://creativecommons.org/licenses/).",
+      "terms_resource": "fleurs_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "FLORES-200 underlying transcript material, Meta AI and collaborators.",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "quote": "* FLORES-200: CC-BY-SA 4.0",
+      "terms_resource": "flores_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Tagalog-TRG r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Tagalog-TRG/r2.17/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "treebank": "Tagalog-TRG",
+  "version": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "format": "fleurs",
+  "method": "Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/tl.md",
+  "planned_mapping": "Okiri's own Tagalog affix analyser (Okiri code, okiri-own; rules not derived from a licensed database), arbitrating calamanCy tl_calamancy_md 0.2.0 lemma proposals (MIT [V, read 9 Dec 2026 by the author]) server-side only",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    1000,
+    2000,
+    3000,
+    5000,
+    7000,
+    10000
+  ]
+}

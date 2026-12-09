@@ -1,0 +1,124 @@
+{
+  "language": "ha",
+  "plan_source": "FLEURS ha_ng transcripts (google/fleurs, data/ha_ng train.tsv, dev.tsv, test.tsv; text column only)",
+  "resources": [
+    {
+      "id": "fleurs_train",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ha_ng/train.tsv",
+      "kind": "data",
+      "sha256": "5d5dd8ea428b7a27b6ab7b81acfeb6924743914aeb69387c144daa4040b5868f"
+    },
+    {
+      "id": "fleurs_dev",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ha_ng/dev.tsv",
+      "kind": "data",
+      "sha256": "0c27752a248d418a3a96e4cbb5e57c548d0c99f17651080f51e893d4cd49b6b4"
+    },
+    {
+      "id": "fleurs_test",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/ha_ng/test.tsv",
+      "kind": "data",
+      "sha256": "59592d7ca3a5b0d32161a4d3e023d7a62698f98507208679a02ad126ea6d2884"
+    },
+    {
+      "id": "fleurs_declaration",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "kind": "evidence",
+      "sha256": "688f79f2a5c731af3796e9f683eb02f9b3f09d040decd8c5625d0f37098e71c6"
+    },
+    {
+      "id": "fleurs_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "flores_declaration",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "kind": "evidence",
+      "sha256": "0ba6a247bcc2a14825c8e69223c715276e44f9630bdb1bdbddbef9136acba7b5"
+    },
+    {
+      "id": "flores_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Hausa-NorthernAutogramm/r2.17/README.md",
+      "kind": "evidence",
+      "sha256": "95056306f05a8a44873117939c3aa02fba64ff18b4df3043577843cf1882ebee"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Hausa-NorthernAutogramm/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "899b1804a12ebc090b96339614eede1b64b686721b650a71430b55b5235f7f79"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Hausa-NorthernAutogramm/r2.17/ha_northernautogramm-ud-test.conllu",
+      "kind": "data",
+      "sha256": "fa2d317f13268e65c29bc4fa20d51a363116261b20098437dc957431ce2ffa4a"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Google FLEURS, Conneau et al.",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "quote": "All datasets are licensed under the [Creative Commons license (CC-BY)](https://creativecommons.org/licenses/).",
+      "terms_resource": "fleurs_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "FLORES-200 underlying transcript material, Meta AI and collaborators.",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "quote": "* FLORES-200: CC-BY-SA 4.0",
+      "terms_resource": "flores_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Hausa-NorthernAutogramm r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Hausa-NorthernAutogramm/r2.17/README.md",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "treebank": "Hausa-NorthernAutogramm",
+  "version": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "format": "fleurs",
+  "method": "Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ha.md",
+  "planned_mapping": "Okiri's own rule-based Hausa lemmatiser (Okiri code, no third-party licence; to be built, readiness brief §2.2); no open commercial Hausa lemmatiser exists (MasakhaPOS data is CC BY-NC 4.0)",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    7000,
+    10000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

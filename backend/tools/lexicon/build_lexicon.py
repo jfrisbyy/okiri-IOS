@@ -40,6 +40,17 @@ def normalize(text, language):
         raise ValueError("empty or control character in lexical field")
     return value
 
+def in_target_script(text, language):
+    # Count in the target writing system. A foreign spelling can still be a valid
+    # loan, but a decision to teach a particular romanization belongs to the pack.
+    scripts = {"am": ("ETHIOPIC",), "el": ("GREEK",), "ru": ("CYRILLIC",),
+               "hi": ("DEVANAGARI",), "ar": ("ARABIC",),
+               "ko": ("HANGUL", "CJK"), "zh": ("CJK",),
+               "ja": ("CJK", "HIRAGANA", "KATAKANA", "IDEOGRAPHIC")}
+    allowed = scripts.get(language, ("LATIN",))
+    letters = [c for c in text if c.isalpha() and c not in {"ʼ","ʻ"}]
+    return bool(letters) and all(unicodedata.name(c, "").startswith(allowed) for c in letters)
+
 def band(rank, edges):
     return 1 + bisect_left(edges, rank)
 
@@ -49,8 +60,9 @@ def validate(m, code):
     if m["status"] != "ready":
         raise ValueError(f"{code}: {m['status']}: {m['reason']}")
     edges = m.get("band_edges", EDGES)
-    if len(edges) != 7 or sorted(set(edges)) != edges or any(type(x) != int or x <= 0 for x in edges):
-        raise ValueError("expected seven distinct positive rank edges")
+    if (not isinstance(edges, list) or not 1 <= len(edges) <= 7
+            or any(type(x) != int or x <= 0 for x in edges) or sorted(set(edges)) != edges):
+        raise ValueError("expected one to seven increasing positive rank edges")
     ids = set()
     for resource in m["resources"]:
         key = resource["id"]
@@ -79,13 +91,19 @@ def validate(m, code):
 def fetch(resource, dest, cache):
     key = resource["sha256"]
     cached = cache / key if cache else None
-    source = cached.open("rb") if cached and cached.is_file() else urlopen(resource["url"], timeout=90)
-    digest = hashlib.sha256()
-    with source, dest.open("wb") as output:
-        while chunk := source.read(1024 * 1024):
-            digest.update(chunk)
-            output.write(chunk)
-    if digest.hexdigest() != key:
+    if cached and cached.is_file():
+        with cached.open("rb") as source, dest.open("wb") as output:
+            shutil.copyfileobj(source, output)
+    elif resource.get("projection") == "waxal_transcripts":
+        from waxal import copy_split
+        with dest.open("wb") as output:
+            copy_split(resource, output)
+    else:
+        with urlopen(resource["url"], timeout=90) as source, dest.open("wb") as output:
+            shutil.copyfileobj(source, output)
+    with dest.open("rb") as saved:
+        actual = hashlib.file_digest(saved, "sha256").hexdigest()
+    if actual != key:
         raise ValueError(f"{resource['id']}: SHA-256 mismatch")
 
 def save_json(path, value):
@@ -97,10 +115,14 @@ def write_tables(m, inputs, out, adapter):
     stats = {}
     forms = defaultdict(Counter)
     weights = defaultdict(Counter)
+    rejected_script_weight = 0
     for form, lemma, pos, count in adapter.parse(inputs, m, stats):
         form, lemma = normalize(form, language), normalize(lemma, language)
         if pos not in POS or not isfinite(count) or count <= 0:
             raise ValueError("invalid POS or weight in adapter")
+        if not in_target_script(lemma, language):
+            rejected_script_weight += count
+            continue
         forms[(form, lemma)][pos] += count
         weights[lemma][pos] += count
     if not weights:
@@ -125,7 +147,8 @@ def write_tables(m, inputs, out, adapter):
             counter = forms[(form, lemma)]
             f.write(f"{form}\t{lemma}\t{sum(counter.values()) / totals[form]:.12g}\t{major(counter)}\t\n")
     covered = sum(mass.values())
-    total = stats.get("source_token_mass", covered)
+    stats["excluded_lemma_script_weight"] = rejected_script_weight
+    total = stats.get("source_token_mass", covered + rejected_script_weight)
     if not isfinite(total) or total <= 0 or covered > total + max(1e-7, total * 1e-9):
         raise ValueError("invalid source-token denominator")
     return {"counts":{"lemmas":len(ranked),"form_lemma_pairs":len(forms),"distinct_forms":len(totals)},
@@ -149,6 +172,10 @@ def build(code, out, cache=None, languages=LANGUAGES):
          tempfile.TemporaryDirectory(dir=out.parent, prefix=".okiri-lex-build-") as stage_dir:
         inputs = {}
         for r in m["resources"]:
+            # Reviewer-captured web evidence has its own digest and quotation; mutable
+            # presentation HTML is not an input to the lexical transformation.
+            if r["kind"] == "evidence":
+                continue
             inputs[r["id"]] = Path(inputs_dir) / r["id"]
             fetch(r, inputs[r["id"]], cache)
         stage = Path(stage_dir) / "result"
@@ -163,6 +190,9 @@ def build(code, out, cache=None, languages=LANGUAGES):
         for grant in m["grants"]:
             terms = inputs[grant["terms_resource"]].read_text(encoding="utf-8-sig")
             notices.extend([grant["attribution"], grant["url"], grant["quote"], grant.get("obligations", ""), terms])
+        for r in m["resources"]:
+            if r["kind"] == "notice":
+                notices.append(inputs[r["id"]].read_text(encoding="utf-8-sig"))
         (stage / "LICENSE.txt").write_text("\n\n".join(notices) + "\n", encoding="utf-8")
         save_json(stage / "PROVENANCE.json", {**measure, "language":code, "version":m["version"],
                   "method":m["method"],"resources":m["resources"],"grants":m["grants"]})

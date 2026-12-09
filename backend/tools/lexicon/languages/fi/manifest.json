@@ -1,6 +1,6 @@
 {
   "language": "fi",
-  "status": "blocked",
+  "status": "ready",
   "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018), fi_full.txt",
   "resources": [
     {
@@ -20,6 +20,36 @@
       "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
       "kind": "terms",
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.17/README.txt",
+      "kind": "evidence",
+      "sha256": "29706c5d1a7d93ecaa361e6d0c1d5219643545312204e557cb85a8f0f587595f"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "d59ddaa61ea7bef197ae6de9301a5f7dd3f107744766f9049bf9da516d30419b"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.17/fi_tdt-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "e4c0f4d3afc4a66b71a64756d62f900d1e4c3b58d9bc548dea330f12f15d89b0"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.17/fi_tdt-ud-test.conllu",
+      "kind": "data",
+      "sha256": "3317528f16ab74333dce44051971e1ed0d115c8ffa1359a20f3bddb8e63498ee"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.17/fi_tdt-ud-train.conllu",
+      "kind": "data",
+      "sha256": "40ba7afc03560a71fcd05dfa7a2102d132315dacdeaec7f55f0f871e7f155299"
     }
   ],
   "grants": [
@@ -33,10 +63,26 @@
         "frequencies"
       ],
       "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Finnish-TDT r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.17/README.txt",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
     }
   ],
-  "reason": "Finnish-TDT: https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-TDT/r2.15/README.md HTTP Error 404: Not Found",
   "frequency_file": "fi_full.txt",
+  "treebank": "Finnish-TDT",
+  "version": "FrequencyWords 2018, ranked subset",
+  "format": "observed",
+  "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/fi.md",
   "planned_mapping": "Stanza 1.15.1 (code Apache-2.0 [V] PyPI) with its Finnish model trained on UD Finnish-TDT (CC BY-SA 4.0 [V]); model-weights terms [I]; Omorfi (GPL-3.0 [V]) server-side only for compound segmentation; plus Okiri's own colloquial-to-standard normaliser and clitic rules (okiri-own)",
   "band_edges": [
@@ -47,5 +93,8 @@
     5000,
     8000,
     12000
-  ]
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
 }

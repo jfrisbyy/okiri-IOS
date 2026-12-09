@@ -31,7 +31,7 @@
 - [ ] ko source, grant, mapping, measurement.
 - [ ] zh source, grant, mapping, measurement.
 - [ ] hi source, grant, mapping, measurement.
-- [ ] ar source, grant, mapping, measurement.
+- [BLOCKED] ar — inspected all 913,400 MASC rows. Exact Egyptian segment decisions and morphology are missing.
 - [ ] ms source, grant, mapping, measurement.
 - [ ] vi source, grant, mapping, measurement.
 - [ ] tl source, grant, mapping, measurement.
@@ -57,10 +57,10 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Extend source-native formats and check outstanding editions.
+Record final measured results in each language report. Swedish, Swahili and corrected rank-edge replays are running.
 
 ## Commits
 
-First checklist 3be970c. First measured increment includes 16 source builds with shape and integrity tests.
+First checklist 3be970c. The first measured increment 77b8060 includes 16 source builds with shape and integrity tests. Subsequent input acquisition covers all 44 targets.
 
 Starting main efee6dba8c60aa9cf6b05e11511801ed14cb69db.

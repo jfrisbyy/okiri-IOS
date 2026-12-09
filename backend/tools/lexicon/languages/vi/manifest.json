@@ -84,5 +84,17 @@
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/vi.md",
-  "planned_mapping": "none needed (Vietnamese does not inflect); the counting unit is the segmented word, from the pyvi segmenter (MIT, PyPI metadata read 2026-12-09 by the author [V]), with underthesea (Apache-2.0 [V]) as second candidate"
+  "planned_mapping": "none needed (Vietnamese does not inflect); the counting unit is the segmented word, from the pyvi segmenter (MIT, PyPI metadata read 2026-12-09 by the author [V]), with underthesea (Apache-2.0 [V]) as second candidate",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Multi-syllable written words may span whitespace or include a treebank separator. This edition joins only attested exact lexical keys.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
 }

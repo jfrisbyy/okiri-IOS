@@ -1,0 +1,55 @@
+{
+  "language": "cs",
+  "plan_source": "Czech National Corpus, comparative frequency list SYN2015, lemma file syn2015_lemma_utf8.tsv (Ústav Českého národního korpusu FF UK, Michal Křen; 100 million words of written Czech); interim primary, already lemmatised",
+  "resources": [
+    {
+      "id": "statistics",
+      "url": "https://wiki.korpus.cz/lib/exe/fetch.php/seznamy:syn2015_lemma_utf8.zip",
+      "kind": "data",
+      "sha256": "4536f9ac59b373f15eb002ae7befe9a4a6700a9c5b5c2b8aa80bbebd1c35fa4f"
+    },
+    {
+      "id": "primary_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "primary_declaration",
+      "url": "https://wiki.korpus.cz/doku.php/seznamy:srovnavaci_seznamy",
+      "kind": "evidence",
+      "sha256": "5deafb37c6cee5e5479b887f659cc289076c3379aa775ac90d822be8ab0adb59"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Český národní korpus: Srovnávací frekvenční seznamy. Ústav Českého národního korpusu FF UK, Praha 2016. Michal Křen.",
+      "url": "https://wiki.korpus.cz/doku.php/seznamy:srovnavaci_seznamy",
+      "quote": " CC BY 4.0 International</a>",
+      "terms_resource": "primary_terms",
+      "covers": [
+        "statistics"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "version": "SYN2015 2016 release",
+  "format": "czech",
+  "method": "CNC lemma frequency from the full ranked file. Citation-form mappings only.",
+  "status": "ready",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/cs.md",
+  "planned_mapping": "n/a for the primary (lemmatised by the CNC); the subtitle companion and Okiri's captions are lemmatised server-side by Okiri's Common Czech normaliser, then a UD Czech-CAC model (data CC BY-SA 4.0 [V, 9 Dec 2026]) in Stanza or UDPipe, with Simplemma (MIT [V, 9 Dec 2026]) for unknown forms",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Only the pre-lemmatized CNC citation spellings are available as form keys.",
+  "reviewed_on": "2026-12-09"
+}

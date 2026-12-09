@@ -93,5 +93,8 @@
     5000,
     8000,
     12000
-  ]
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Retain ß and umlauts when lowercasing.",
+  "reviewed_on": "2026-12-09"
 }

@@ -1,6 +1,6 @@
 {
   "language": "nl",
-  "status": "blocked",
+  "status": "ready",
   "plan_source": "FrequencyWords 2018 (OpenSubtitles 2018), nl_full.txt",
   "resources": [
     {
@@ -20,6 +20,36 @@
       "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
       "kind": "terms",
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "morphology_declaration",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-Alpino/r2.17/README.txt",
+      "kind": "evidence",
+      "sha256": "cb20b8bc9cdc5d1ed80f1892f61cab3bba3462532791094e2e02247031130b75"
+    },
+    {
+      "id": "morphology_license",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-Alpino/r2.17/LICENSE.txt",
+      "kind": "terms",
+      "sha256": "df653272772ee86b0098bfc640b0ab583f6ecf59bb6254b82feaba3aed3ed93c"
+    },
+    {
+      "id": "morph0",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-Alpino/r2.17/nl_alpino-ud-dev.conllu",
+      "kind": "data",
+      "sha256": "0444fc2590d7f522b5f201473940a40f0f1790770fcb568450581f12bcbcffd9"
+    },
+    {
+      "id": "morph1",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-Alpino/r2.17/nl_alpino-ud-test.conllu",
+      "kind": "data",
+      "sha256": "20d0f718cdc73b51dbb2744386c9d4ecb1a9df6a076efa81b4c008ace3801fc0"
+    },
+    {
+      "id": "morph2",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-Alpino/r2.17/nl_alpino-ud-train.conllu",
+      "kind": "data",
+      "sha256": "d6612a025ae77a8f58494458b987be6f39fdcaa40c94b5e2a5522e50c4166cfb"
     }
   ],
   "grants": [
@@ -33,10 +63,26 @@
         "frequencies"
       ],
       "obligations": "Attribute the source and changes; share adapted frequency database under CC BY-SA 4.0."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Universal Dependencies Dutch-Alpino r2.17; treebank authors and contributors named in the source README.",
+      "url": "https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-Alpino/r2.17/README.txt",
+      "quote": "License: CC BY-SA 4.0",
+      "terms_resource": "morphology_license",
+      "covers": [
+        "morph0",
+        "morph1",
+        "morph2"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
     }
   ],
-  "reason": "Dutch-Alpino: https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-Alpino/r2.15/README.md HTTP Error 404: Not Found",
   "frequency_file": "nl_full.txt",
+  "treebank": "Dutch-Alpino",
+  "version": "FrequencyWords 2018, ranked subset",
+  "format": "observed",
+  "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/nl.md",
   "planned_mapping": "Stanza 1.15.1 (code Apache-2.0 [V] https://pypi.org/pypi/stanza/json) with its Dutch model, trained on UD Dutch-Alpino [I] (treebank licence CC BY-SA 4.0 [V] https://universaldependencies.org/treebanks/nl_alpino/index.html); model-weights terms [I]; cross-check spaCy nl_core_news_sm 3.8.0 (CC BY-SA 4.0 [V] https://raw.githubusercontent.com/explosion/spacy-models/master/meta/nl_core_news_sm-3.8.0.json); plus Okiri's own rules for apostrophe clitics, compounds, diminutives and separable verbs (okiri-own)",
   "band_edges": [
@@ -47,5 +93,8 @@
     5000,
     8000,
     12000
-  ]
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
 }

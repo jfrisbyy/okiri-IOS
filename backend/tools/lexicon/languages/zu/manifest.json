@@ -1,0 +1,130 @@
+{
+  "language": "zu",
+  "plan_source": "FLEURS zu_za transcripts (google/fleurs, data/zu_za train.tsv, dev.tsv, test.tsv; transcription column only): 4,066 rows, 1,970 unique sentences, 30,205 running words",
+  "resources": [
+    {
+      "id": "fleurs_train",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/zu_za/train.tsv",
+      "kind": "data",
+      "sha256": "2571f6efab76fe80684c47220564f136523de5ebcd911596ed26b355cc097548"
+    },
+    {
+      "id": "fleurs_dev",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/zu_za/dev.tsv",
+      "kind": "data",
+      "sha256": "40b74049b747d3dc568d10f161a9e685619e8f0595d9e5d415011ebc37068fe2"
+    },
+    {
+      "id": "fleurs_test",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/zu_za/test.tsv",
+      "kind": "data",
+      "sha256": "7965e69f6c3980edcdf3799217ac8b685ce9db7f19b6f912212694fe461fbdd9"
+    },
+    {
+      "id": "fleurs_declaration",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "kind": "evidence",
+      "sha256": "688f79f2a5c731af3796e9f683eb02f9b3f09d040decd8c5625d0f37098e71c6"
+    },
+    {
+      "id": "fleurs_terms",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "id": "flores_declaration",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "kind": "evidence",
+      "sha256": "0ba6a247bcc2a14825c8e69223c715276e44f9630bdb1bdbddbef9136acba7b5"
+    },
+    {
+      "id": "flores_terms",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    {
+      "id": "dictionary",
+      "url": "https://kaikki.org/dictionary/Zulu/kaikki.org-dictionary-Zulu.jsonl",
+      "kind": "data",
+      "sha256": "99b07326ff1823f2c58865661ee9a8a2e136daec162bfe81d7352bb3cec3326c"
+    },
+    {
+      "id": "dictionary_declaration",
+      "url": "https://kaikki.org/dictionary/",
+      "kind": "evidence",
+      "sha256": "cf9de3055d71ac51596e43a998724fc8ee192177fc7720f7227b02205e4b9e67"
+    },
+    {
+      "id": "dictionary_terms_pointer",
+      "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
+      "kind": "evidence",
+      "sha256": "5baa4317d0a161c6f64e140e0c3e404bba8bf1f16ea9c08373e78ef7d45fddfb"
+    },
+    {
+      "id": "dictionary_license",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+      "kind": "terms",
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  ],
+  "grants": [
+    {
+      "license": "CC-BY-4.0",
+      "attribution": "Google FLEURS, Conneau et al.",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+      "quote": "All datasets are licensed under the [Creative Commons license (CC-BY)](https://creativecommons.org/licenses/).",
+      "terms_resource": "fleurs_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "FLORES-200 underlying transcript material, Meta AI and collaborators.",
+      "url": "https://raw.githubusercontent.com/facebookresearch/flores/main/README.md",
+      "quote": "* FLORES-200: CC-BY-SA 4.0",
+      "terms_resource": "flores_terms",
+      "covers": [
+        "fleurs_train",
+        "fleurs_dev",
+        "fleurs_test"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "attribution": "English Wiktionary contributors, Zulu entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors.",
+      "url": "https://kaikki.org/dictionary/",
+      "quote": "This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.",
+      "terms_resource": "dictionary_license",
+      "covers": [
+        "dictionary"
+      ],
+      "obligations": "Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies."
+    }
+  ],
+  "status": "ready",
+  "primary_format": "fleurs",
+  "version": "FLEURS 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "format": "dictionary",
+  "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/zu.md",
+  "planned_mapping": "ZulMorph 1.0.5 (PyPI zulmorph, Apache-2.0 as published, read 2026-12-09 by the author [V]) with Okiri's lemma rules; the NCHLT isiZulu Lemmatiser LemmaList (CC BY 2.5 ZA) as a cross-check only; the foma licence ZulMorph depends on is not yet read (owner row O5 in reviews/zu.md)",
+  "band_edges": [
+    500,
+    1000,
+    2000,
+    3000,
+    5000,
+    7000,
+    10000
+  ],
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",
+  "reviewed_on": "2026-12-09"
+}

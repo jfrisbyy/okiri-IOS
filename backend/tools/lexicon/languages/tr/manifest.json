@@ -84,5 +84,16 @@
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
   "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/tr.md",
-  "planned_mapping": "Zemberek-NLP, Apache-2.0 (LICENSE re-read 2026-12-09 [V]); cross-check TRmorph, MIT-style notice [V, 9 Dec 2026]; ambiguous forms split by UD Turkish-BOUN proportions (CC BY-SA 4.0 [V, 2026-12-09])"
+  "planned_mapping": "Zemberek-NLP, Apache-2.0 (LICENSE re-read 2026-12-09 [V]); cross-check TRmorph, MIT-style notice [V, 9 Dec 2026]; ambiguous forms split by UD Turkish-BOUN proportions (CC BY-SA 4.0 [V, 2026-12-09])",
+  "script": "Latin",
+  "normalization": "Unicode NFC and lowercase with source spellings retained. Convert I to ı and İ to i before Unicode lowercase.",
+  "reviewed_on": "2026-12-09",
+  "band_edges": [
+    1000,
+    2000,
+    3000,
+    5000,
+    8000,
+    12000
+  ]
 }

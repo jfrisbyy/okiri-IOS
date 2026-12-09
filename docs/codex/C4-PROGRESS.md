@@ -21,7 +21,7 @@
 [x] 17. nb — 16 independently checked pieces.
 [x] 18. da — 15 independently checked pieces.
 [x] 19. fi — 15 independently checked pieces.
-[ ] 20. af — verify 15–30 eligible pieces.
+[x] 20. af — 18 independently checked pieces.
 [x] 21. hu — 16 independently checked pieces.
 [x] 22. cs — 20 independently checked pieces.
 [x] 23. sk — 16 independently checked pieces.

@@ -217,7 +217,7 @@ private struct SpeakArchiveDetail: View {
             await refresh()
             if updated == nil, self.entry?.recap.state != .full { error = "Couldn’t finish this recap. Try again later." }
         } catch {
-            error = "Couldn’t finish this recap. Try again later."
+            self.error = "Couldn’t finish this recap. Try again later."
         }
     }
 
@@ -227,7 +227,7 @@ private struct SpeakArchiveDetail: View {
             try await archive.setStarred(starred, key: key)
             await refresh()
         } catch SpeakArchive.ArchiveError.starLimit {
-            error = "You can star up to \(SpeakArchiveRetention.maximumStars) journals."
+            self.error = "You can star up to \(SpeakArchiveRetention.maximumStars) journals."
         } catch {
             self.error = "Couldn’t update this journal."
         }

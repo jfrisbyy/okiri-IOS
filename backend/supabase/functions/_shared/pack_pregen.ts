@@ -14,7 +14,7 @@ import { CONFIG, PACK_PREGEN_CONFIG } from "./config.ts";
 import type { CefrBand } from "./config.ts";
 import { corePackProblems, resolveCorePack, trackPage } from "./core_packs.ts";
 import type { GetRequest, LessonNeed } from "./lesson_contract.ts";
-import { generateItem, getItem } from "./lesson_library.ts";
+import { countFailure, generateItem, getItem } from "./lesson_library.ts";
 import type { LibraryDeps } from "./lesson_library.ts";
 import { isNativeLanguage } from "./languages.ts";
 import { utcDayOf } from "./text_utils.ts";
@@ -35,6 +35,8 @@ export interface PackPregenStats {
   present: number;
   generated: number;
   failed: number;
+  /** R3: failed packs by reason (e.g. `{ "llm_error:402": 24 }`), so `ingest_runs.stats` says why. */
+  failedByReason: Record<string, number>;
   stopped: "done" | "max_per_run" | "time" | "global_cap" | "budget" | "no_lexicon";
 }
 
@@ -56,7 +58,7 @@ export function levelForBand(band: number, cfg: PackPregenConfig = PACK_PREGEN_C
 export async function runPackPregen(
   deps: LibraryDeps, plan: PackPregenPlan, timeLeft: () => number, cfg: PackPregenConfig = PACK_PREGEN_CONFIG,
 ): Promise<PackPregenStats> {
-  const stats: PackPregenStats = { packs: 0, present: 0, generated: 0, failed: 0, stopped: "done" };
+  const stats: PackPregenStats = { packs: 0, present: 0, generated: 0, failed: 0, failedByReason: {}, stopped: "done" };
   if (!deps.corePacks) return { ...stats, stopped: "no_lexicon" };
   const libCfg = deps.cfg;
   const natives = (plan.natives ?? [...cfg.natives]).filter((n) => n !== plan.language);
@@ -77,13 +79,13 @@ export async function runPackPregen(
           continue;
         }
         if (seen.error !== "no_shared_item") {
-          stats.failed++;
+          countFailure(stats, `lookup:${seen.error}`);
           continue;
         }
         if (stats.generated >= cfg.maxPerRun) return { ...stats, stopped: "max_per_run" };
         const pack = await resolveCorePack(deps.corePacks, plan.language, ref.packId);
         if (!pack) {
-          stats.failed++;
+          countFailure(stats, "pack_not_found");
           continue;
         }
         const genCfg = libCfg?.generation ?? CONFIG.lessonLibrary.generation;
@@ -94,7 +96,7 @@ export async function runPackPregen(
         });
         if (made.ok) stats.generated++;
         else if (made.error === "budget") return { ...stats, stopped: "budget" };
-        else stats.failed++;
+        else countFailure(stats, made.reason);
       }
     }
   }

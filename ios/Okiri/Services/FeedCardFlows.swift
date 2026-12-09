@@ -42,6 +42,34 @@ nonisolated enum FeedMicroLessonPhase: Hashable, Sendable {
     }
 }
 
+/// Progresses through committed answers. A cancelled timer cannot consume a later answer.
+nonisolated struct FeedMicroProgression {
+    struct Ticket: Hashable, Sendable {
+        let id = UUID()
+        let index: Int
+    }
+
+    private(set) var advanced = 0
+    private(set) var ticket: Ticket?
+
+    mutating func schedule(index: Int, phase: FeedMicroLessonPhase) {
+        guard phase == .answered(index), ticket == nil else { return }
+        ticket = Ticket(index: index)
+    }
+
+    mutating func hold() {
+        ticket = nil
+    }
+
+    mutating func continueAnswer(index: Int, phase: FeedMicroLessonPhase, automatic: Ticket? = nil) -> Bool {
+        guard phase == .answered(index), index >= advanced else { return false }
+        if let automatic, automatic.index != index || ticket != automatic { return false }
+        hold()
+        advanced = index + 1
+        return true
+    }
+}
+
 /// What the card says once an item is answered.
 nonisolated struct FeedMicroVerdict: Hashable, Sendable {
     let isCorrect: Bool

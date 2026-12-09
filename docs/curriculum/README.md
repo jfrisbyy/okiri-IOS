@@ -269,3 +269,40 @@ Owner summary: `../languages/round4b-readiness.md`.
   doubtful ones.
 - **Native review:** none of the maps has been checked by a native speaker. In place of a panel,
   the briefs propose one paid professional linguist per language, as a one-off owner decision.
+
+## Session 7 (9 December 2026): the standard, and sixteen languages through the gate
+
+`docs/languages/STANDARD.md` now defines what "fully scoped and reviewed" means for every language: the map plus
+four companion files per language (`notes/`, `phonology/`, `frequency/`, `reviews/`), a completeness checklist
+against 66 universal domains and the 103 shared ids (the map's new `## Completeness checklist` section), and the
+readiness gate. `ios/tools/languages/acceptance.py` checks it for all 44 launch languages; the latest table is
+`docs/languages/acceptance-report.md`.
+
+**Curriculum gate passed (C1–C6), all sixteen Romance and Germanic/Nordic languages plus English.** Each went
+through one workflow: completeness pass on the map (concepts added where a domain or a known difficulty had none;
+no id renamed or removed), notes for every concept, phonology, a frequency plan with its licence read on
+9 December 2026, two independent AI reviews (A: linguistic accuracy; B: pedagogy and completeness), and a
+resolution pass with a disagreement log. No native speaker checked any of it.
+
+| Map | A1 | A2 | B1 | B2 | C1 | C2 | Total | Review findings (A / B) | Applied | Rejected | Primary frequency source (licence) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| fr (new `fr.md`, identical to ConceptTaxonomy.swift) | 52 | 40 | 47 | 45 | 33 | 17 | 234 | 19 / 26 | 37 (+8 owner) | 0 | Lexique 4.15 (CC BY-SA 4.0) |
+| es | 55 | 48 | 49 | 42 | 31 | 18 | 243 | 24 / 26 | 50 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| pt-BR | 51 | 49 | 46 | 39 | 31 | 18 | 234 | 22 / 20 | 40 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| it | 52 | 45 | 47 | 39 | 33 | 17 | 233 | 19 / 24 | 40 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| ca | 55 | 46 | 44 | 42 | 22 | 16 | 225 | 26 / 24 | 48 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| gl | 54 | 45 | 33 | 29 | 24 | 17 | 202 | 19 / 26 | 44 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| ro | 55 | 47 | 43 | 30 | 24 | 16 | 215 | 20 / 26 | 46 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| de | 55 | 47 | 52 | 44 | 31 | 17 | 246 | 22 / 22 | 44 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| nl | 56 | 47 | 43 | 36 | 27 | 17 | 226 | 18 / 25 | 40 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| en | 54 | 48 | 54 | 42 | 32 | 17 | 247 | 23 / 23 | 45 | 0 | FrequencyWords 2018 (CC BY-SA 4.0); NGSL 1.2 companion |
+| sv | 58 | 47 | 45 | 38 | 27 | 17 | 232 | 27 / 22 | 49 | 0 | Språkbanken Twitter Mix statistics (CC BY 4.0) |
+| nb | 57 | 48 | 41 | 34 | 28 | 16 | 224 | 17 / 25 | 42 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) + Norsk Ordbank (CC BY 4.0) |
+| da | 56 | 50 | 39 | 32 | 27 | 16 | 220 | 21 / 26 | 46 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) + Dynaword spont (CC0) |
+| fi | 59 | 43 | 44 | 37 | 28 | 17 | 228 | 23 / 26 | 48 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| af | 52 | 41 | 39 | 32 | 24 | 16 | 204 | 23 / 22 | 43 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+| hu | 61 | 50 | 42 | 33 | 25 | 17 | 228 | 21 / 25 | 46 | 0 | FrequencyWords 2018 (CC BY-SA 4.0) |
+
+The counts in the older tables above predate this pass. Owner decisions raised by the reviews are in each map's
+"Judgement calls to verify" and each `reviews/<code>.md` disagreement log (status `owner`); the cross-language ones
+are listed in `docs/plan-24h-status.md`.

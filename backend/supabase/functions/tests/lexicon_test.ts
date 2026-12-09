@@ -115,7 +115,7 @@ Deno.test("a lexicon is ready only when its configured version is loaded", async
   const db = (loaded: unknown) => ({ rpc: () => Promise.resolve({ data: loaded, error: null }) });
   for (const { code, cfg } of languageRuns()) {
     const lang = cfg.languages[code];
-    assertEquals(await lexiconReady(db(1), lang), false, `${code}: no configured version (lexiconVersion null) → off`);
+    assertEquals(await lexiconReady(db(1), { ...lang, lexiconVersion: null }), false, `${code}: no configured version (lexiconVersion null) → off`);
     const on = { ...lang, lexiconVersion: 2 };
     assertEquals(await lexiconReady(db(2), on), true);
     assertEquals(await lexiconReady(db(3), on), true, "a newer load serves an older config");

@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "targetLanguage": "xx",
+  "nativeLanguage": "en",
+  "sessionId": "synthetic-unsupported-journal-v1",
+  "configuredTable": {
+    "version": 1,
+    "agentLanguages": [],
+    "recognisers": { "fr": "liveTagged", "en": "liveTagged" }
+  },
+  "expectedConfiguredSource": "unavailable",
+  "expectedOfflineSource": "afterSession"
+}

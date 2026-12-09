@@ -1,0 +1,151 @@
+{
+  "observedOn": "2026-12-09",
+  "originalStoryUrl": "https://africanstorybook.org/reader.php?id=7292",
+  "revision": "0df409752c86adc92685816e19e6085c4e4496f1",
+  "assets": [
+    {
+      "id": "gsn-0008-image-01",
+      "page": 1,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/01.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/01.jpg",
+      "httpStatus": 200,
+      "bytes": 28270,
+      "sha256": "f94e7f321b29d036d54a76dd6a14449cc32f5433e6bb048af58729eb13878d0d",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-02",
+      "page": 2,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/02.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/02.jpg",
+      "httpStatus": 200,
+      "bytes": 21451,
+      "sha256": "565f8217a2b4f33a4a4aadb6efa323dbfd621bd789219c01ca1b0b19fc1e01bc",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-03",
+      "page": 3,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/03.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/03.jpg",
+      "httpStatus": 200,
+      "bytes": 29737,
+      "sha256": "09741fa131821f2e2c00defd079e7254e8fd487929547fb4355a9a38b5e5eb9e",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-04",
+      "page": 4,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/04.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/04.jpg",
+      "httpStatus": 200,
+      "bytes": 25381,
+      "sha256": "4ddcad42ed94831998138a74fe16d9ae3305c88926f18f79d4dceb77677a4a95",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-05",
+      "page": 5,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/05.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/05.jpg",
+      "httpStatus": 200,
+      "bytes": 27713,
+      "sha256": "fae96fbd5a2d1711cc32698f0c893c164fa78848b7e59b6c243c8cad5e3238ef",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-06",
+      "page": 6,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/06.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/06.jpg",
+      "httpStatus": 200,
+      "bytes": 26118,
+      "sha256": "f3d2f8d0002ebe3321232ae18708b345697c3102acef92bdea63b6ac6eeacc12",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-07",
+      "page": 7,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/07.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/07.jpg",
+      "httpStatus": 200,
+      "bytes": 25764,
+      "sha256": "0646ccb636c17be13ffd1973f4d2eb60e8fd71f8c8b4f7ca9d81f3389dfee305",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-08",
+      "page": 8,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/08.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/08.jpg",
+      "httpStatus": 200,
+      "bytes": 30486,
+      "sha256": "216003c675e74df6ebf66206dfd3d2e5c18492736dda8519092e5b432612fb45",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    },
+    {
+      "id": "gsn-0008-image-09",
+      "page": 9,
+      "mediaType": "image/jpeg",
+      "canonicalUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/master/0008/09.jpg",
+      "immutableUrl": "https://raw.githubusercontent.com/global-asp/gsn-imagebank/0df409752c86adc92685816e19e6085c4e4496f1/0008/09.jpg",
+      "httpStatus": 200,
+      "bytes": 28262,
+      "sha256": "ab48033c03a99597dee59225e0f5161a8621d0fdac9a9b5ea834d32d147e0f3d",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/gsn-imagebank/blob/0df409752c86adc92685816e19e6085c4e4496f1/README.md#L7-L18",
+        "attribution": "Illustrations by Wiehan de Jager, published by African Storybook. Modified images distributed by the Global Storybooks Image Bank."
+      }
+    }
+  ]
+}

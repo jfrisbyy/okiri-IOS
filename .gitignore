@@ -2,4 +2,5 @@ node_modules
 .env
 .expo
 .rork
+.claude/worktrees/
 __pycache__/

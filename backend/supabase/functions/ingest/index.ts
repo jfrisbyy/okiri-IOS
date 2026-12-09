@@ -27,6 +27,7 @@ import type { QueryBankRow } from "../_shared/query_rotation.ts";
 import {
   adminClient, config, deadline, finishRun, preflight, recordSpend, requireSecret, runScheduled, spentToday, startRun,
 } from "../_shared/runtime.ts";
+import { errorMessage } from "../_shared/run_log.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { admitAndStore, knownVideoIds, loadChannelSets } from "../_shared/pool_store.ts";
 import type { AdmitInput } from "../_shared/pool_store.ts";
@@ -57,7 +58,6 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const nowIso = now.toISOString();
   const day = quotaDay(now, cfg.quota.resetTimeZone);
   const timeLeft = deadline(cfg.ingest.runTimeBudgetMs);
-  const runId = await startRun(db, "ingest");
   const stats: Record<string, number | string | boolean> = {
     charts: 0, chartItems: 0, channelsPolled: 0, searches: 0, newIds: 0, detailCalls: 0,
     admitted: 0, inserted: 0, rejected: 0, channelsDiscovered: 0, stoppedByQuota: false,
@@ -94,6 +94,8 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
   // Keep enough units for the details of what has been collected so far.
   const detailReserve = () => listCalls(pending.size + cfg.ingest.channelUploadsPageSize, cfg.quota.listBatchSize);
 
+  // Opened after the reads above, so a failing read never leaves a run row open (R3).
+  const runId = await startRun(db, "ingest");
   try {
     // 1. Charts.
     const { data: chartRows } = await db.from("chart_state").select("chart_key, last_run_at").eq("region_code", lang.regionCode);
@@ -257,11 +259,14 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
     if (!stopped) {
       stats.channelsDiscovered = await discoverChannels(db, yt, stored.admitted, channelSets.known, cfg, lang.code, nowIso, spend, () => !stopped && timeLeft() > 0);
     }
+  } catch (e) {
+    stats.error = errorMessage(e); // R3: a run that throws closes its row as 'error', the message in stats.
+    throw e;
   } finally {
     stats.stoppedByQuota = stopped;
     stats.unitsSpent = budget.spent;
     await recordSpend(db, day, "youtube", budget.tally(), calls);
-    await finishRun(db, runId, stopped ? "partial" : "ok", stats);
+    await finishRun(db, runId, stats.error !== undefined ? "error" : stopped ? "partial" : "ok", stats);
   }
   return stats;
 }

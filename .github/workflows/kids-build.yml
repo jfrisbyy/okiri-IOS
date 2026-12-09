@@ -1,0 +1,52 @@
+name: Okiri Kids build
+# Session 10 (docs/okiri-kids-v1-build.md): the real Xcode compile of the Kids target, which the Linux
+# harness cannot do for SwiftUI. Also builds the 18+ Okiri scheme, to prove the shared project file
+# still builds after the Kids targets were added.
+on:
+  push:
+    branches: [claude/p24-kids]
+    paths: ['ios/**', '.github/workflows/kids-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kids:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Kids safety lint
+        run: python3 -I ios/tools/kids_safety_lint.py
+      - name: Pick a simulator
+        id: sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
+          echo "device=$device" >> "$GITHUB_OUTPUT"
+      - name: Build and test OkiriKids
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild test -project ios/Okiri.xcodeproj -scheme OkiriKids \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.device }}" CODE_SIGNING_ALLOWED=NO \
+            -parallel-testing-enabled NO > kids.log 2>&1 && code=0 || code=$?
+          grep -E "error:|warning: .*OkiriKids|Test run|Suite|passed|failed|\*\* (BUILD|TEST)" kids.log | head -300 || true
+          exit $code
+      - name: Build Okiri (18+) to check the shared project file
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild build -project ios/Okiri.xcodeproj -scheme Okiri \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.device }}" CODE_SIGNING_ALLOWED=NO \
+            > okiri.log 2>&1 && code=0 || code=$?
+          grep -E "error:|\*\* BUILD" okiri.log | head -100 || true
+          exit $code
+      - name: Upload logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-build-logs
+          path: '*.log'

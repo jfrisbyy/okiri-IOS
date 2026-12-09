@@ -4,7 +4,28 @@
 code. It follows the structure of `can-do.md` §3 and cites only the can-do ids of
 `can-do.md` §1.
 
-**What this is.** The complete A1–C2 concept map for learners of English: 233 concepts,
+**Changes, 2026-12-09** (stage 1, map completeness, `docs/languages/STANDARD.md` §3). Added the
+`## Completeness checklist` section with its coverage block, and 11 concepts for learner
+difficulties or universal domains that had none (233 → 244 concepts; ids of existing concepts
+unchanged): A2 grammar `all-every-each`, `questions-ending-in-prepositions`,
+`capitals-and-punctuation`; A2 pronunciation `sibilants-and-affricates`,
+`final-consonant-voicing`; B1 grammar `adjective-order`, `so-neither-responses`,
+`negative-questions-and-answers`, `unaccusative-and-ergative-verbs`, `subject-verb-agreement`;
+B1 vocabulary `confusable-verb-pairs`. Their placements are from my knowledge of the EGP and of
+Swan & Smith [I] and join the EGP check of judgement call 3.
+
+**Changes, 2026-12-09, review resolution** (`docs/curriculum/reviews/en.md`). Three concepts
+added for gaps the reviews found (244 → 247; no id renamed or removed): A2 grammar
+`noun-modifiers-and-compounds` and `two-object-verbs`, A2 pronunciation
+`aspirated-voiceless-stops`. `capitals-and-punctuation` re-levelled A2 → A1 (id unchanged),
+because A1 proofs already grade capitals. Four non-pronunciation concepts are now marked
+recognition only (`strong-language-awareness`, `literary-and-journalistic-register`,
+`world-englishes-awareness`, `social-meaning-of-variation`). The Lingua Franca Core claims in §4
+and the B1 placement note were corrected against a summary of Jenkins's lists
+[V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98]; stale §3 and §7 frequency-source content now points to
+`docs/curriculum/frequency/en.md`.
+
+**What this is.** The complete A1–C2 concept map for learners of English: 247 concepts,
 worked backwards from the shared can-do statements to what English needs, not translated from
 the French map. Where the communicative target is the same as in other languages, the shared ids
 of `can-do.md` §2 are reused at their default level. All grammar and pronunciation ids are
@@ -49,15 +70,17 @@ consonant clusters; false friends for es, pt-BR and fr natives; question formati
   Core, for pronunciation priorities [I].
 - Milton & Alexiou's CEFR vocabulary-size table, for English X-Lex figures [V] (§3).
 
-**Evidence tags.** **[V]** = read at the source for this document. **[I]** = from my own
-knowledge, not checked at the source here. *(judgement)* = a placement or policy choice that is
+**Evidence tags.** **[V]** = read at the source for this document. **[V-doc]** = taken from
+another Okiri document (named). **[I]** = from my own knowledge, not checked at the source here. *(judgement)* = a placement or policy choice that is
 mine. **(verify)** = a specific claim to check before content is written on it. Source keys in
 the concept tables: **EGP**, **EVP**, **CI** (Core Inventory), **H&F** (Hawkins & Filipović),
 **PEU** (Swan), **LE** (Swan & Smith, with the native languages concerned), **LFC** (Jenkins
-2000), **Celce** (Celce-Murcia et al. 2010), **Roach** (Roach 2009), **Wells** (Wells 1982 or
+2000; core and non-core lists checked in a secondary summary, §4), **Celce** (Celce-Murcia et al. 2010), **Roach** (Roach 2009), **Wells** (Wells 1982 or
 2006), **Biber et al.** (1999), **Coxhead** (2000), **Kachru**, **Quirk et al.**, **Pullum &
 Huddleston** (2002), **§3.4** (`launch-languages.md` first-pass list), **CEFR** (a
-communicative target from the Companion Volume), **can-do §2** (a shared id).
+communicative target from the Companion Volume, [I] where the descriptor was not read), **can-do
+§2** (a shared id, [V-doc: `can-do.md` §2]). Source cells give these tags inline. Recognition-only concepts end their description with "recognition only" (STANDARD §2.1)
+and count for level-up only after the owner's FE-21 exemption.
 
 ---
 
@@ -66,8 +89,8 @@ communicative target from the Companion Volume), **can-do §2** (a shared id).
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Gets through simple, predictable exchanges when the other person slows down and helps | Handles routine daily tasks; talks about the past and plans in simple sentences | Independent: travel, work, opinions and stories on familiar topics | Talks with fluent speakers on most topics without strain; follows and builds an argument | Practical fluency: implicit meaning, register, slang, several accents, long complex texts | Understands virtually everything; conveys fine shades of meaning; mediates between texts, people and cultures |
-| **Concepts** | 53 | 41 | 48 | 42 | 32 | 17 |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 36 | 44 | 39 | 29 | 15 |
+| **Concepts** | 54 | 48 | 54 | 42 | 32 | 17 |
+| **Counted for level-up** (excluding pronunciation, D8, and recognition-only concepts) | 48 | 40 | 50 | 39 | 26 | 14 |
 | **Measured English vocabulary, X-Lex, of the top 5,000 lemmas** (Milton & Alexiou 2009) [V] | <1,500 | 1,500–2,500 | 2,750–3,250 | 3,250–3,750 | 3,750–4,500 | 4,500–5,000 |
 | **Okiri receptive target, cumulative lemmas** (D5 figures kept; §3) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed English, very slow, with visuals and subtitles in English and the native language | Slow, clear speech; graded video; English subtitles | Standard American or British speech at moderate speed on familiar topics | Normal speed: news, podcasts, most films and series in GA or Southern British | Fast, overlapping, informal speech and slang; several accents | Anything: dense debate, literary readings, regional accents, wordplay-heavy comedy |
@@ -76,16 +99,17 @@ communicative target from the Companion Volume), **can-do §2** (a shared id).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 25 | 20 | 23 | 20 | 11 | 3 | 102 |
-| Vocabulary | 15 | 9 | 8 | 7 | 4 | 2 | 45 |
-| Pronunciation | 6 | 5 | 4 | 3 | 3 | 2 | 23 |
+| Grammar | 26 | 24 | 28 | 20 | 11 | 3 | 112 |
+| Vocabulary | 15 | 9 | 9 | 7 | 4 | 2 | 46 |
+| Pronunciation | 6 | 8 | 4 | 3 | 3 | 2 | 26 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 2 | 2 | 2 | 2 | 5 | 3 | 16 |
-| **All concepts** | **53** | **41** | **48** | **42** | **32** | **17** | **233** |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 36 | 44 | 39 | 29 | 15 | 210 |
+| **All concepts** | **54** | **48** | **54** | **42** | **32** | **17** | **247** |
+| **Counted for level-up** (excluding pronunciation, D8, and recognition-only concepts) | 48 | 40 | 50 | 39 | 26 | 14 | 217 |
 
-By category: grammar 102, vocabulary 45, pronunciation 23, phrasing 47, register 16. The level-up rule counts every concept except pronunciation (owner
-decision D8 in `curriculum-map.md`). English is grammar-heavy at A1–B2 because the English
+By category: grammar 112, vocabulary 46, pronunciation 26, phrasing 47, register 16. The level-up rule counts every concept except pronunciation (owner
+decision D8 in `curriculum-map.md`) and, until the owner's FE-21 exemption, the four
+recognition-only concepts (three at C1, one at C2). English is grammar-heavy at A1–B2 because the English
 Grammar Profile places most of the tense-aspect system there, and pronunciation-heavy at A1–B1
 because the five native-language groups share several hard contrasts (§4) *(judgement)*.
 
@@ -103,8 +127,8 @@ source key.
 Serves `cando.a1.*` (`can-do.md` §1, A1). Settings: an American or British café, shop and
 ticket office; a simple online form with American date order.
 
-**Concepts (53)**
-- Grammar (25): `be-forms`, `obligatory-subject-dummy-it`, `subject-object-pronouns`, `svo-word-order`, `articles-a-an-the`, `plural-s-and-irregular-plurals`, `zero-article-generic`, `present-simple`, `third-person-s`, `be-questions-negatives`, `do-support-questions-negation`, `wh-questions`, `short-answers`, `there-is-there-are`, `have-for-possession`, `possessive-determiners`, `possessive-s`, `demonstratives-this-that`, `adjective-before-noun`, `can-ability`, `imperatives`, `prepositions-of-place`, `in-on-at-time`, `present-continuous`, `countable-uncountable-some-any`.
+**Concepts (54)**
+- Grammar (26): `be-forms`, `obligatory-subject-dummy-it`, `subject-object-pronouns`, `svo-word-order`, `articles-a-an-the`, `plural-s-and-irregular-plurals`, `zero-article-generic`, `present-simple`, `third-person-s`, `be-questions-negatives`, `do-support-questions-negation`, `wh-questions`, `short-answers`, `there-is-there-are`, `have-for-possession`, `possessive-determiners`, `possessive-s`, `demonstratives-this-that`, `adjective-before-noun`, `can-ability`, `imperatives`, `prepositions-of-place`, `in-on-at-time`, `present-continuous`, `countable-uncountable-some-any`, `capitals-and-punctuation`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (6): `alphabet-and-spelling-aloud`, `th-sounds`, `vowel-length-and-quality`, `word-stress`, `s-ending-pronunciation`, `spelling-sound-mismatch`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -137,6 +161,7 @@ ticket office; a simple online form with American date order.
 | `in-on-at-time` | grammar | *at* for clock times, *on* for days and dates, *in* for months, years and parts of the day, and time words that take no preposition | — | EGP; §3.4 [I] |
 | `present-continuous` | grammar | *be* plus *-ing* for what is happening now, with the *-ing* spelling rules | `be-forms` | EGP [I] |
 | `countable-uncountable-some-any` | grammar | Nouns that take no plural and no *a/an*; *some* in positives, offers and requests, *any* in questions and negatives | `articles-a-an-the`, `plural-s-and-irregular-plurals` | EGP; §3.4 [I] |
+| `capitals-and-punctuation` | grammar | Capitals for I, nationalities, languages, days and months; the apostrophe for possession and contraction only, never for plurals; quotation marks and the decimal point and thousands comma | `days-months-seasons`, `possessive-s` | PEU; LE es, pt, fr [I] |
 | `everyday-vocab` | vocabulary | The highest-frequency words and set phrases of a first conversation and a classroom | — | EVP A1; CEFR [I] |
 | `numbers-time` | vocabulary | Cardinal and ordinal numbers, prices in dollars and pounds, clock times both ways, and dates in American and British order | — | EVP A1; CEFR [I] |
 | `family-vocab` | vocabulary | Close and extended family, with the distinctions English does not make (one word for older and younger siblings) | — | EVP A1 [I] |
@@ -154,15 +179,15 @@ ticket office; a simple online form with American date order.
 | `common-verbs` | vocabulary | The most frequent action and state verbs, including the light verbs *have*, *make*, *do*, *get*, *take* | `present-simple` | EVP A1 [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names, including the vowel letters that natives of all five languages confuse, *zee* vs *zed*, and the symbols of an email address | — | CI; CEFR [I] |
 | `th-sounds` | pronunciation | The voiced and voiceless dental fricatives and their usual substitutes (t, d, s, z, f) | — | LE all five; LFC [I] |
-| `vowel-length-and-quality` | pronunciation | Tense vs lax vowel pairs (the FLEECE-KIT, GOOSE-FOOT and TRAP-DRESS contrasts) that five-vowel systems merge | — | LE; LFC; Wells lexical sets [I] |
+| `vowel-length-and-quality` | pronunciation | Tense vs lax pairs (FLEECE–KIT, GOOSE–FOOT), the TRAP–DRESS quality contrast that five-vowel systems merge, and the r-coloured NURSE vowel | — | LE; LFC; Wells lexical sets [I] |
 | `word-stress` | pronunciation | One strongly stressed syllable per word, reduced vowels elsewhere, and the usual patterns of two-syllable words | — | Celce; LFC [I] |
 | `s-ending-pronunciation` | pronunciation | The three pronunciations of *-s* (s, z, an extra syllable) on plurals, the third person and *'s* | `plural-s-and-irregular-plurals`, `third-person-s` | Celce; §3.4 [I] |
 | `spelling-sound-mismatch` | pronunciation | The commonest spelling patterns and their sounds, silent letters, and letter groups with more than one pronunciation | `alphabet-and-spelling-aloud` | Celce; §3.4 [I] |
-| `introducing-yourself` | phrasing | Name, age with *be*, nationality, where you live, job with *a/an* and languages spoken: the central A1 exchange | `be-forms`, `have-for-possession`, `articles-a-an-the`, `greetings-politeness` | CEFR; can-do §2 |
-| `likes-and-dislikes` | phrasing | Saying what you like, love or hate (with a noun or *-ing*), with no article for things in general, and asking about others' tastes | `present-simple`, `zero-article-generic`, `do-support-questions-negation` | CEFR; can-do §2 |
-| `everyday-transactions` | phrasing | Asking for things, prices and quantities in a shop, café or ticket office with fixed polite frames | `numbers-time`, `can-ability`, `countable-uncountable-some-any` | CEFR; can-do §2 |
-| `simple-online-posts` | phrasing | Posting a short greeting or statement, reacting to a post, and filling in an online form with personal details | `introducing-yourself`, `likes-and-dislikes` | CEFR; can-do §2 |
-| `relaying-simple-information` | phrasing | Passing on a name, time, price or place taken from a sign, a notice or another person | `numbers-time`, `there-is-there-are`, `prepositions-of-place` | CEFR; can-do §2 |
+| `introducing-yourself` | phrasing | Name, age with *be*, nationality, where you live, job with *a/an* and languages spoken: the central A1 exchange | `be-forms`, `have-for-possession`, `articles-a-an-the`, `greetings-politeness` | CEFR [I]; can-do §2 [V-doc] |
+| `likes-and-dislikes` | phrasing | Saying what you like, love or hate (with a noun or *-ing*), with no article for things in general, and asking about others' tastes | `present-simple`, `zero-article-generic`, `do-support-questions-negation` | CEFR [I]; can-do §2 [V-doc] |
+| `everyday-transactions` | phrasing | Asking for things, prices and quantities in a shop, café or ticket office with fixed polite frames | `numbers-time`, `can-ability`, `countable-uncountable-some-any` | CEFR [I]; can-do §2 [V-doc] |
+| `simple-online-posts` | phrasing | Posting a short greeting or statement, reacting to a post, and filling in an online form with personal details | `introducing-yourself`, `likes-and-dislikes` | CEFR [I]; can-do §2 [V-doc] |
+| `relaying-simple-information` | phrasing | Passing on a name, time, price or place taken from a sign, a notice or another person | `numbers-time`, `there-is-there-are`, `prepositions-of-place` | CEFR [I]; can-do §2 [V-doc] |
 | `greetings-politeness` | register | Greetings and goodbyes by time of day, the four core politeness words, and the expected reply to thanks and to apologies | — | CEFR; CI [I] |
 | `titles-and-first-names` | register | English has one *you*: politeness comes from titles with surnames, first-name use and softening words, not from a pronoun choice | `greetings-politeness` | PEU; LE hi, fr, es, pt [I] |
 
@@ -170,20 +195,24 @@ ticket office; a simple online form with American date order.
 share: an obligatory subject, fixed SVO order, articles, *do*-support and the third-person
 *-s* *(judgement)*. `present-continuous` and `countable-uncountable-some-any` are at A1, as in the
 EGP [I]. `going-to-future` and the past simple are at A2, not A1 as the French map does for its
-near future; A1 posting "what they did" (`cando.a1.online`) is served by fixed chunks in
-`simple-online-posts` *(judgement)*. The shared `question-intonation` id is **not used**: English
-marks yes/no questions with word order and *do*, so intonation is taught with questions, lists
-and tags at B1 (`intonation-questions-lists-tags`) *(judgement)*. `titles-and-first-names`
+near future; A1 posting "what they did" and A1 plans (`cando.a1.online`) are served by fixed
+chunks named and proved in the notes of `simple-online-posts` (single forms *was*, *were*, *went*,
+*had*, *liked*; *going to* + base for a plan) *(judgement)*. `capitals-and-punctuation` is at A1
+(re-levelled from A2 in review) because A1 writing (forms, names, days and months) already
+grades capitals. The shared `question-intonation` id is **not used** as a concept: intonation
+alone marks only declarative and echo questions, which are taught receptively at A1 inside
+`be-questions-negatives` and productively at B1 in `intonation-questions-lists-tags`
+*(judgement)*. `titles-and-first-names`
 replaces the French `tu-vs-vous`: English has one *you*, and its politeness is lexical.
 
 ### A2: Waystage
 
 Serves `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (41)**
-- Grammar (20): `past-simple-be-and-regular`, `past-simple-irregular`, `past-simple-questions-negatives`, `past-continuous`, `present-simple-vs-continuous`, `stative-verbs`, `going-to-future`, `future-arrangements-present-continuous`, `will-future-offers-decisions`, `present-perfect-experience`, `comparatives-superlatives`, `adverbs-of-frequency`, `adverbs-of-manner`, `quantifiers-much-many-a-lot`, `some-any-no-compounds`, `obligation-and-advice-modals`, `would-like-and-could`, `verb-patterns-to-and-ing`, `possessive-pronouns`, `prepositions-of-movement`.
+**Concepts (48)**
+- Grammar (24): `past-simple-be-and-regular`, `past-simple-irregular`, `past-simple-questions-negatives`, `past-continuous`, `present-simple-vs-continuous`, `stative-verbs`, `going-to-future`, `future-arrangements-present-continuous`, `will-future-offers-decisions`, `present-perfect-experience`, `comparatives-superlatives`, `adverbs-of-frequency`, `adverbs-of-manner`, `quantifiers-much-many-a-lot`, `some-any-no-compounds`, `obligation-and-advice-modals`, `would-like-and-could`, `verb-patterns-to-and-ing`, `possessive-pronouns`, `prepositions-of-movement`, `all-every-each`, `questions-ending-in-prepositions`, `noun-modifiers-and-compounds`, `two-object-verbs`.
 - Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `common-phrasal-verbs`.
-- Pronunciation (5): `ed-ending-pronunciation`, `consonant-clusters-no-added-vowel`, `labial-and-h-contrasts`, `schwa-and-weak-forms`, `sentence-stress-and-rhythm`.
+- Pronunciation (8): `ed-ending-pronunciation`, `consonant-clusters-no-added-vowel`, `labial-and-h-contrasts`, `schwa-and-weak-forms`, `sentence-stress-and-rhythm`, `sibilants-and-affricates`, `final-consonant-voicing`, `aspirated-voiceless-stops`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (2): `polite-requests`, `informal-messages`.
 
@@ -209,6 +238,10 @@ Serves `cando.a2.*` (`can-do.md` §1, A2).
 | `verb-patterns-to-and-ing` | grammar | The common verbs followed by *to* and those followed by *-ing*, and *to* for purpose | `present-simple` | EGP [I] |
 | `possessive-pronouns` | grammar | The independent possessive forms and the question word *whose* | `possessive-determiners` | EGP [I] |
 | `prepositions-of-movement` | grammar | Direction and path prepositions for routes, directions and travel | `prepositions-of-place` | EGP [I] |
+| `all-every-each` | grammar | every and each with a singular noun and verb, all with plural and uncountable nouns, each for individuals vs every for the whole group, and all vs whole | `countable-uncountable-some-any`, `third-person-s` | EGP; LE es, pt, fr, zh [I] |
+| `questions-ending-in-prepositions` | grammar | A preposition left at the end of a wh-question in normal speech and writing, where the five native languages put it before the question word | `wh-questions`, `prepositions-of-place` | PEU; LE es, pt, fr [I] |
+| `noun-modifiers-and-compounds` | grammar | A noun used before another noun as a modifier: head noun last, modifier noun singular; noun plus noun vs *'s* vs an *of* phrase | `possessive-s`, `plural-s-and-irregular-plurals` | PEU; LE es, pt, fr [I] |
+| `two-object-verbs` | grammar | Verbs with two objects: person before thing, or *to/for* plus person after the thing; a pronoun thing with *to* (the *give it to* pattern); verbs such as *explain*, *say*, *describe* and *suggest* that take only *to* plus person | `subject-object-pronouns` | PEU; LE es, pt, fr, zh, hi [I] |
 | `shopping-money-vocab` | vocabulary | Shops, payment, sizes, receipts, returns and discounts | `numbers-time` | EVP A2 [I] |
 | `travel-transport-vocab` | vocabulary | Tickets, timetables, stations, airports and hotels, with American and British variants | `places-town-vocab` | EVP A2 [I] |
 | `health-vocab` | vocabulary | Symptoms, the doctor and the pharmacy | `body-vocab` | EVP A2 [I] |
@@ -223,11 +256,14 @@ Serves `cando.a2.*` (`can-do.md` §1, A2).
 | `labial-and-h-contrasts` | pronunciation | The v-w and b-v contrasts and a breathy *h* distinct from both silence and a velar or uvular fricative | — | LE es, pt, hi, fr [I] |
 | `schwa-and-weak-forms` | pronunciation | The reduced vowel in unstressed syllables and the weak forms of articles, auxiliaries, prepositions and pronouns | `word-stress` | Celce; Roach [I] |
 | `sentence-stress-and-rhythm` | pronunciation | Content words stressed, function words reduced, and the stress-based rhythm that follows | `word-stress`, `schwa-and-weak-forms` | Celce; Roach [I] |
-| `everyday-connectors` | phrasing | Joining simple sentences with the core coordinators and *because*, *so*, *then*, *when* | `svo-word-order` | CEFR; can-do §2 |
-| `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting, and fixing a time and place | `would-like-and-could`, `future-arrangements-present-continuous`, `will-future-offers-decisions` | CEFR; can-do §2 |
-| `online-transactions` | phrasing | Booking, ordering, account forms and simple delivery problems | `everyday-transactions`, `would-like-and-could` | CEFR; can-do §2 |
-| `relaying-the-main-point` | phrasing | Passing on the main point of a short text, message or announcement in simple sentences | `relaying-simple-information`, `past-simple-be-and-regular` | CEFR; can-do §2 |
-| `group-task-language` | phrasing | Asking what others think, making suggestions and agreeing the next step on a simple practical task | `would-like-and-could`, `obligation-and-advice-modals` | CEFR; can-do §2 |
+| `sibilants-and-affricates` | pronunciation | The s-z, s-sh, sh-ch and j-y contrasts, and a voiced z kept distinct from s | `s-ending-pronunciation` | LE es, pt, hi, zh; LFC [I] |
+| `final-consonant-voicing` | pronunciation | Voiced vs voiceless final consonants, and the longer vowel before a voiced one that carries much of the difference | `consonant-clusters-no-added-vowel` | Celce; LE es, pt, zh; LFC [I] |
+| `aspirated-voiceless-stops` | pronunciation | Aspirated *p*, *t*, *k* at the start of a word or stressed syllable, kept apart from *b*, *d*, *g*, and no aspiration after *s* | `word-stress` | LFC (core); LE es, pt, fr [I] |
+| `everyday-connectors` | phrasing | Joining simple sentences with the core coordinators and *because*, *so*, *then*, *when* | `svo-word-order` | CEFR [I]; can-do §2 [V-doc] |
+| `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting, and fixing a time and place | `would-like-and-could`, `future-arrangements-present-continuous`, `will-future-offers-decisions` | CEFR [I]; can-do §2 [V-doc] |
+| `online-transactions` | phrasing | Booking, ordering, account forms and simple delivery problems | `everyday-transactions`, `would-like-and-could` | CEFR [I]; can-do §2 [V-doc] |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short text, message or announcement in simple sentences | `relaying-simple-information`, `past-simple-be-and-regular` | CEFR [I]; can-do §2 [V-doc] |
+| `group-task-language` | phrasing | Asking what others think, making suggestions and agreeing the next step on a simple practical task | `would-like-and-could`, `obligation-and-advice-modals` | CEFR [I]; can-do §2 [V-doc] |
 | `polite-requests` | register | Softening a request with a modal question frame and *please*, and why a bare imperative can sound abrupt in English | `would-like-and-could`, `greetings-politeness` | PEU; LE hi, zh [I] |
 | `informal-messages` | register | Short informal notes, texts and thank-you messages: openings, closings, contractions and common abbreviations | `everyday-connectors` | CEFR; CI [I] |
 
@@ -238,15 +274,20 @@ perfect for experience and the three present-tense futures sit here, as in the E
 and the EGP places most of its uses at B1 [I] (verify). `common-phrasal-verbs` is a vocabulary
 concept, not grammar: at A2 phrasal verbs are taught as lexical items, and their word order
 (`phrasal-verb-word-order`) comes at B1 *(judgement)*. Weak forms and stress-based rhythm start
-here because listening at A2 depends on them.
+here because listening at A2 depends on them. Three concepts were added here in review (`reviews/en.md`):
+`noun-modifiers-and-compounds` (A2 vocabulary is full of noun + noun compounds, and the
+of-chain and plural-modifier errors appear from the start), `two-object-verbs` (A2 transactions
+need the person-thing order, and the *explain me* error is an everyday calque) and
+`aspirated-voiceless-stops` (an LFC core feature, hard for es, pt-BR and fr speakers)
+*(judgement; levels to check with the EGP, judgement call 3)*.
 
 ### B1: Threshold
 
 Serves `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (48)**
-- Grammar (23): `present-perfect-vs-past-simple`, `present-perfect-for-since-just-yet`, `present-perfect-continuous`, `past-perfect`, `used-to-past-habits`, `future-forms-compared`, `zero-and-first-conditional`, `second-conditional`, `passive-present-past`, `defining-relative-clauses`, `reported-statements`, `indirect-questions`, `reported-questions-requests`, `subject-object-questions`, `question-tags`, `modals-of-deduction-present`, `gerunds-and-infinitives-extended`, `articles-specific-generic`, `phrasal-verb-word-order`, `so-such-too-enough`, `ed-ing-adjectives`, `reflexive-pronouns-and-each-other`, `quantifiers-both-either-neither`.
-- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `phrasal-verbs-by-particle`, `dependent-prepositions`, `us-uk-spelling-and-vocabulary`.
+**Concepts (54)**
+- Grammar (28): `present-perfect-vs-past-simple`, `present-perfect-for-since-just-yet`, `present-perfect-continuous`, `past-perfect`, `used-to-past-habits`, `future-forms-compared`, `zero-and-first-conditional`, `second-conditional`, `passive-present-past`, `defining-relative-clauses`, `reported-statements`, `indirect-questions`, `reported-questions-requests`, `subject-object-questions`, `question-tags`, `modals-of-deduction-present`, `gerunds-and-infinitives-extended`, `articles-specific-generic`, `phrasal-verb-word-order`, `so-such-too-enough`, `ed-ing-adjectives`, `reflexive-pronouns-and-each-other`, `quantifiers-both-either-neither`, `adjective-order`, `so-neither-responses`, `negative-questions-and-answers`, `unaccusative-and-ergative-verbs`, `subject-verb-agreement`.
+- Vocabulary (9): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `phrasal-verbs-by-particle`, `dependent-prepositions`, `us-uk-spelling-and-vocabulary`, `confusable-verb-pairs`.
 - Pronunciation (4): `rhotic-r-and-flap-t`, `linking-and-connected-speech`, `intonation-questions-lists-tags`, `compound-and-phrasal-verb-stress`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (2): `formal-register`, `indirectness-and-softening`.
@@ -263,7 +304,7 @@ Serves `cando.b1.*` (`can-do.md` §1, B1).
 | `second-conditional` | grammar | Unreal present and future conditions with a past form and *would*, and *were* in every person | `zero-and-first-conditional`, `past-simple-irregular` | EGP [I] |
 | `passive-present-past` | grammar | *be* plus past participle in the present and past simple, with and without a *by*-agent | `past-simple-irregular`, `be-forms` | EGP [I] |
 | `defining-relative-clauses` | grammar | *who*, *which*, *that*, *where*, *whose*; leaving out an object relative; no repeated pronoun inside the clause | `wh-questions` | EGP; LE zh, hi [I] |
-| `reported-statements` | grammar | *say* vs *tell*, backshift of tenses, and changes to pronouns and time words | `past-simple-irregular`, `present-perfect-experience` | EGP [I] |
+| `reported-statements` | grammar | *say* vs *tell*, backshift of tenses, and changes to pronouns and time words | `past-simple-irregular`, `present-perfect-experience`, `past-perfect` | EGP [I] |
 | `indirect-questions` | grammar | Polite question frames followed by statement word order and no *do* | `wh-questions` | EGP; LE hi [I] |
 | `reported-questions-requests` | grammar | *ask if/whether*, statement order in reported questions, and *tell/ask* plus object plus *to* | `reported-statements`, `indirect-questions` | EGP [I] |
 | `subject-object-questions` | grammar | Questions where *who* or *what* is the subject take no *do* | `wh-questions` | EGP [I] |
@@ -276,6 +317,11 @@ Serves `cando.b1.*` (`can-do.md` §1, B1).
 | `ed-ing-adjectives` | grammar | Participle adjectives: the *-ed* form for the person who feels, the *-ing* form for the cause | `adjective-before-noun` | EGP; LE es, pt, fr [I] |
 | `reflexive-pronouns-and-each-other` | grammar | Reflexive forms, *by* plus reflexive, reflexive vs *each other*, and verbs that are reflexive in Romance languages but not in English | `subject-object-pronouns` | EGP; LE es, pt, fr [I] |
 | `quantifiers-both-either-neither` | grammar | Quantifiers for two and for more than two, and their agreement with the verb | `quantifiers-much-many-a-lot` | EGP [I] |
+| `adjective-order` | grammar | The usual order of opinion, size, age, shape, colour, origin, material and purpose before a noun, and commas between adjectives of the same kind | `adjective-before-noun`, `common-adjectives` | EGP; PEU [I] |
+| `so-neither-responses` | grammar | Agreeing with so or neither plus auxiliary plus subject, too and either at the end, and the informal me too and me neither | `short-answers` | EGP; LE all five [I] |
+| `negative-questions-and-answers` | grammar | Negative yes/no questions for surprise and confirmation, and answering by the facts (yes for a positive fact) rather than by agreement with the question | `do-support-questions-negation`, `short-answers` | PEU; LE zh, hi [I] |
+| `unaccusative-and-ergative-verbs` | grammar | Verbs of happening, appearing and changing state that take no passive, and verbs such as open, break and increase used both with and without an object | `passive-present-past` | PEU; LE zh, es [I] |
+| `subject-verb-agreement` | grammar | Agreement across a long subject, with everyone and each, with uncountable nouns ending in -s, with plural-only nouns, and with collective nouns (usually singular in American English, either in British) | `third-person-s`, `countable-uncountable-some-any` | PEU; H&F; Quirk et al. [I] |
 | `work-and-study-vocab` | vocabulary | Workplaces, applications, schools and university, with American and British education terms | `jobs-vocab` | EVP B1 [I] |
 | `technology-internet-vocab` | vocabulary | Devices, apps, accounts and online actions | — | EVP B1 [I] |
 | `housing-vocab` | vocabulary | Renting, buying, repairs and neighbours, with American and British variants | `home-vocab` | EVP B1 [I] |
@@ -284,21 +330,22 @@ Serves `cando.b1.*` (`can-do.md` §1, B1).
 | `phrasal-verbs-by-particle` | vocabulary | Phrasal verbs grouped by what the particle adds (completion, continuation, separation, increase) | `common-phrasal-verbs` | EVP B1; PEU [I] |
 | `dependent-prepositions` | vocabulary | The prepositions that frequent adjectives, verbs and nouns require, learned as chunks | `prepositions-of-place` | EVP B1; PEU [I] |
 | `us-uk-spelling-and-vocabulary` | vocabulary | The regular spelling differences and the common word pairs, produced in American English and recognised in both | `spelling-sound-mismatch` | PEU; variety policy [I] |
-| `rhotic-r-and-flap-t` | pronunciation | The approximant *r* pronounced after vowels (General American), the flapped *t* between vowels, and dark *l* | `consonant-clusters-no-added-vowel` | Wells; Celce [I] |
+| `confusable-verb-pairs` | vocabulary | Verb pairs learners merge: make vs do, say vs tell, bring vs take, borrow vs lend, look, see and watch, hear vs listen, speak vs talk, rob vs steal, rise vs raise, lie vs lay | `common-verbs` | PEU; LE all five [I] |
+| `rhotic-r-and-flap-t` | pronunciation | The approximant *r* pronounced after vowels (General American), the flapped *t* between vowels, and dark *l*, with *l* kept distinct from *r* and *n* | `consonant-clusters-no-added-vowel` | Wells; Celce [I] |
 | `linking-and-connected-speech` | pronunciation | Consonant-to-vowel linking, linking *r* and the glides that join vowels | `sentence-stress-and-rhythm` | Celce; Roach [I] |
 | `intonation-questions-lists-tags` | pronunciation | Falls on question-word questions and statements, rises on yes/no questions and lists, and rising vs falling tags | `question-tags`, `sentence-stress-and-rhythm` | Celce; Roach [I] |
 | `compound-and-phrasal-verb-stress` | pronunciation | First-element stress in compound nouns, particle stress in phrasal verbs, and noun-verb stress pairs | `word-stress`, `common-phrasal-verbs` | Celce; Roach [I] |
-| `spoken-fillers` | phrasing | Hesitation sounds and the common discourse markers used to hold the floor and soften | — | CEFR; can-do §2 |
-| `idioms` | phrasing | The most frequent everyday idioms, learned as wholes and recognised in speech | — | EVP B1; can-do §2 |
-| `sequencing-a-story` | phrasing | Telling a story or a plot in order with sequencing words and a mix of past forms | `past-continuous`, `past-perfect` | CEFR; can-do §2 |
-| `expressing-opinion` | phrasing | Giving and asking for opinions, agreeing and disagreeing, with a brief reason | `everyday-connectors` | CEFR; can-do §2 |
-| `cause-and-consequence` | phrasing | Reasons and results with the common causal connectors and result clauses | `everyday-connectors`, `so-such-too-enough` | CEFR; can-do §2 |
-| `complaints-and-problems` | phrasing | Explaining a problem, complaining politely and asking for a solution | `polite-requests`, `present-perfect-vs-past-simple` | CEFR; can-do §2 |
-| `hopes-plans-ambitions` | phrasing | Talking about hopes, plans and ambitions with the right future form and verb pattern | `future-forms-compared`, `gerunds-and-infinitives-extended` | CEFR; can-do §2 |
-| `online-comments-and-replies` | phrasing | Commenting on posts about experiences and feelings, replying, and asking for or giving a clarification | `informal-messages`, `expressing-opinion` | CEFR; can-do §2 |
-| `summarising-a-short-text` | phrasing | Passing on the information in a clear, well-structured text in your own words | `relaying-the-main-point`, `reported-statements` | CEFR; can-do §2 |
-| `checking-understanding` | phrasing | Repeating back, confirming and asking for clarification | `question-tags`, `indirect-questions` | CEFR; can-do §2 |
-| `informal-go-between` | phrasing | Relaying the main sense of what one person says to another, face to face or in a group chat | `reported-statements`, `reported-questions-requests` | CEFR; can-do §2 |
+| `spoken-fillers` | phrasing | Hesitation sounds and the common discourse markers used to hold the floor and soften | — | CEFR [I]; can-do §2 [V-doc] |
+| `idioms` | phrasing | The most frequent everyday idioms, learned as wholes and recognised in speech | — | EVP B1 [I]; can-do §2 [V-doc] |
+| `sequencing-a-story` | phrasing | Telling a story or a plot in order with sequencing words and a mix of past forms | `past-continuous`, `past-perfect` | CEFR [I]; can-do §2 [V-doc] |
+| `expressing-opinion` | phrasing | Giving and asking for opinions, agreeing and disagreeing, with a brief reason | `everyday-connectors` | CEFR [I]; can-do §2 [V-doc] |
+| `cause-and-consequence` | phrasing | Reasons and results with the common causal connectors and result clauses | `everyday-connectors`, `so-such-too-enough` | CEFR [I]; can-do §2 [V-doc] |
+| `complaints-and-problems` | phrasing | Explaining a problem, complaining politely and asking for a solution | `polite-requests`, `present-perfect-vs-past-simple` | CEFR [I]; can-do §2 [V-doc] |
+| `hopes-plans-ambitions` | phrasing | Talking about hopes, plans and ambitions with the right future form and verb pattern | `future-forms-compared`, `gerunds-and-infinitives-extended` | CEFR [I]; can-do §2 [V-doc] |
+| `online-comments-and-replies` | phrasing | Commenting on posts about experiences and feelings, replying, and asking for or giving a clarification | `informal-messages`, `expressing-opinion` | CEFR [I]; can-do §2 [V-doc] |
+| `summarising-a-short-text` | phrasing | Passing on the information in a clear, well-structured text in your own words | `relaying-the-main-point`, `reported-statements` | CEFR [I]; can-do §2 [V-doc] |
+| `checking-understanding` | phrasing | Repeating back, confirming and asking for clarification | `question-tags`, `indirect-questions` | CEFR [I]; can-do §2 [V-doc] |
+| `informal-go-between` | phrasing | Relaying the main sense of what one person says to another, face to face or in a group chat | `reported-statements`, `reported-questions-requests` | CEFR [I]; can-do §2 [V-doc] |
 | `formal-register` | register | Formal letters and emails: openings, closings, no contractions, fuller forms, and American vs British letter conventions | `polite-requests` | CEFR; CI [I] |
 | `indirectness-and-softening` | register | Hedged refusals, past tense and modals as distance, and understatement as the default politeness strategy in English | `polite-requests`, `modals-of-deduction-present` | PEU; LE hi, zh, es [I] |
 
@@ -308,8 +355,10 @@ the first two conditionals, the basic passive, relative clauses and reported spe
 `article-nuance-advanced`, is at C1, because article errors persist to C1 for zh and hi natives
 (H&F [I]). `us-uk-spelling-and-vocabulary` is placed at B1, when learners meet both varieties
 in unscaffolded media *(judgement)*. `rhotic-r-and-flap-t` is the first GA-specific
-pronunciation concept; it is B1, not A1, because neither feature affects intelligibility much
-(LFC [I]) *(judgement)*. `indirectness-and-softening` is an English-specific register concept:
+pronunciation concept; it is B1 by judgement, as the concept that gathers the GA consonant
+allophones. The LFC counts syllable-final rhotic *r* as core and prefers non-flapped
+intervocalic *t* [V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98], so production of GA *r* is encouraged from A1 in every Say-it
+item (never required, varieties accepted), and the flap is taught for recognition *(judgement)*. `indirectness-and-softening` is an English-specific register concept:
 English politeness relies on indirectness more than Hindi, Chinese or Spanish do in comparable
 service and workplace exchanges (LE [I]).
 
@@ -338,7 +387,7 @@ Serves `cando.b2.*` (`can-do.md` §1, B2).
 | `causative-have-get` | grammar | *have* or *get* plus object plus past participle for services, and *get* plus object plus *to* | `passive-all-forms` | EGP [I] |
 | `future-continuous-and-perfect` | grammar | Actions in progress at a future time and actions completed by a future time | `future-forms-compared` | EGP [I] |
 | `past-perfect-continuous` | grammar | Duration of an activity up to a past point | `past-perfect`, `present-perfect-continuous` | EGP [I] |
-| `reporting-verbs` | grammar | Reporting verbs beyond *say* and *tell*, each with its pattern (*that*-clause, *-ing*, object plus *to*) | `reported-questions-requests`, `gerunds-and-infinitives-extended` | EGP [I] |
+| `reporting-verbs` | grammar | Reporting verbs beyond *say* and *tell*, each with its pattern (*that*-clause, *-ing*, object plus *to*) | `reported-questions-requests`, `gerunds-and-infinitives-extended`, `two-object-verbs` | EGP [I] |
 | `verb-patterns-meaning-change` | grammar | The verbs (remembering, stopping, trying, regretting) whose meaning depends on the form that follows | `gerunds-and-infinitives-extended` | EGP; PEU [I] |
 | `participle-clauses` | grammar | *-ing* and *-ed* clauses for time, reason and reduced relatives, and the dangling-participle error | `defining-relative-clauses`, `gerunds-and-infinitives-extended` | EGP [I] |
 | `cleft-sentences` | grammar | *it*-clefts and *what*-clefts for focus and contrast | `defining-relative-clauses` | EGP; PEU [I] |
@@ -356,15 +405,15 @@ Serves `cando.b2.*` (`can-do.md` §1, B2).
 | `contrastive-and-emphatic-stress` | pronunciation | Moving the main stress to signal contrast, correction and new information | `sentence-stress-and-rhythm` | Celce; LFC (nuclear stress core) [I] |
 | `stress-shift-in-word-families` | pronunciation | How stress moves with suffixes, and the vowel changes that follow | `word-stress`, `word-building` | Celce; Roach [I] |
 | `elision-and-assimilation` | pronunciation | Dropped and changed consonants at word boundaries, and the glottal stop, for listening first | `linking-and-connected-speech` | Celce; Roach [I] |
-| `argument-connectors` | phrasing | Adding, contrasting and concluding in an argued text, with the punctuation each connector takes | `cause-and-consequence` | CEFR; can-do §2 |
-| `concession-and-opposition` | phrasing | Conceding and contrasting with the concessive conjunctions and prepositions, kept apart by what follows them | `argument-connectors` | CEFR; can-do §2 |
-| `facilitating-a-discussion` | phrasing | Inviting reactions, building on others' ideas and keeping a group discussion moving | `expressing-opinion` | CEFR; can-do §2 |
-| `hedging-and-nuance` | phrasing | Hedging claims with modals, adverbs and tentative verbs | `modals-of-deduction-present`, `indirectness-and-softening` | CEFR; can-do §2 |
-| `online-collaboration` | phrasing | Linking contributions in a thread, handling misunderstandings and supporting a group's work | `online-comments-and-replies` | CEFR; can-do §2 |
-| `polite-disagreement` | phrasing | Disagreeing and defending a view without sounding blunt, as English expects | `expressing-opinion`, `indirectness-and-softening` | CEFR; can-do §2 |
-| `reformulating` | phrasing | Rephrasing, clarifying and correcting yourself mid-sentence | `checking-understanding` | CEFR; can-do §2 |
-| `relaying-detailed-arguments` | phrasing | Passing on the detail and the stance of arguments from complex texts in your field | `summarising-a-short-text`, `reporting-verbs` | CEFR; can-do §2 |
-| `structuring-an-argument` | phrasing | Essay and report structure: thesis, paragraphs with topic sentences, advantages and disadvantages, conclusion | `argument-connectors` | CEFR; can-do §2 |
+| `argument-connectors` | phrasing | Adding, contrasting and concluding in an argued text, with the punctuation each connector takes | `cause-and-consequence` | CEFR [I]; can-do §2 [V-doc] |
+| `concession-and-opposition` | phrasing | Conceding and contrasting with the concessive conjunctions and prepositions, kept apart by what follows them | `argument-connectors` | CEFR [I]; can-do §2 [V-doc] |
+| `facilitating-a-discussion` | phrasing | Inviting reactions, building on others' ideas and keeping a group discussion moving | `expressing-opinion` | CEFR [I]; can-do §2 [V-doc] |
+| `hedging-and-nuance` | phrasing | Hedging claims with modals, adverbs and tentative verbs | `modals-of-deduction-present`, `indirectness-and-softening` | CEFR [I]; can-do §2 [V-doc] |
+| `online-collaboration` | phrasing | Linking contributions in a thread, handling misunderstandings and supporting a group's work | `online-comments-and-replies` | CEFR [I]; can-do §2 [V-doc] |
+| `polite-disagreement` | phrasing | Disagreeing and defending a view without sounding blunt, as English expects | `expressing-opinion`, `indirectness-and-softening` | CEFR [I]; can-do §2 [V-doc] |
+| `reformulating` | phrasing | Rephrasing, clarifying and correcting yourself mid-sentence | `checking-understanding` | CEFR [I]; can-do §2 [V-doc] |
+| `relaying-detailed-arguments` | phrasing | Passing on the detail and the stance of arguments from complex texts in your field | `summarising-a-short-text`, `reporting-verbs` | CEFR [I]; can-do §2 [V-doc] |
+| `structuring-an-argument` | phrasing | Essay and report structure: thesis, paragraphs with topic sentences, advantages and disadvantages, conclusion | `argument-connectors` | CEFR [I]; can-do §2 [V-doc] |
 | `verb-noun-collocations` | phrasing | Which light verb goes with which noun (the make-do-take-have split) and other strong collocations | `common-verbs` | EVP; LE all five [I] |
 | `professional-writing-register` | register | Workplace emails and reports: directness, brevity and the plain-English norms of American and British business writing | `formal-register` | CEFR; CI [I] |
 | `phrasal-vs-latinate-register` | register | Choosing between a phrasal verb and its single Latinate equivalent by formality | `phrasal-verbs-by-particle`, `formal-register` | PEU; LE es, pt, fr [I] |
@@ -407,25 +456,26 @@ Serves `cando.c1.*` (`can-do.md` §1, C1).
 | `expressive-intonation` | pronunciation | Fall-rise and other tones for reservation, surprise, irony and implied meaning | `intonation-questions-lists-tags`, `contrastive-and-emphatic-stress` | Celce; Wells 2006 [I] |
 | `fast-speech-reduction` | pronunciation | The reduced forms of fast casual American and British speech, recognised and optionally produced | `elision-and-assimilation` | Celce; Roach [I] |
 | `major-varieties-recognition` | pronunciation | Recognising General American, Southern British and the main features of other major varieties, Indian English included | `rhotic-r-and-flap-t` | Wells 1982 [I] |
-| `debate-and-persuasion` | phrasing | Persuading, rebutting and conceding strategically in debate | `structuring-an-argument`, `polite-disagreement` | CEFR; can-do §2 |
-| `explaining-cultural-references` | phrasing | Explaining a reference, a custom or an implication to someone who does not share it | `proverbs-and-references` | CEFR; can-do §2 |
-| `idiomatic-fluency` | phrasing | Using idioms and fixed expressions naturally, and getting round a gap with circumlocution | `idioms`, `phrasal-verbs-idiomatic` | CEFR; can-do §2 |
-| `irony-and-understatement` | phrasing | Recognising and using irony, sarcasm and understatement, which carry much of English humour and politeness | `expressive-intonation`, `indirectness-and-softening` | CEFR; can-do §2 |
-| `steering-a-discussion` | phrasing | Guiding a group with open questions, summarising and weighing viewpoints | `facilitating-a-discussion` | CEFR; can-do §2 |
-| `storytelling-and-anecdote` | phrasing | Telling an engaging anecdote with timing, the narrative present and a rounded ending | `sequencing-a-story`, `cleft-sentences` | CEFR; can-do §2 |
-| `synthesis-of-sources` | phrasing | Combining several sources into one coherent account | `relaying-detailed-arguments` | CEFR; can-do §2 |
-| `wordplay-and-humour` | phrasing | Puns, double meanings and the humour of headlines and comedy | `idiomatic-fluency` | CEFR; can-do §2 |
-| `written-cohesion` | phrasing | Reference, substitution, lexical chains and paragraphing across a long text | `argument-connectors`, `ellipsis-and-substitution` | CEFR; can-do §2 |
-| `register-switching` | register | Moving between formal, neutral and informal English in speech and writing | `formal-register`, `phrasal-vs-latinate-register` | CEFR; can-do §2 |
-| `online-tone-and-register` | register | Adapting tone across platforms and resolving misunderstandings in writing | `register-switching` | CEFR; can-do §2 |
-| `strong-language-awareness` | register | Swearing, slurs and taboo words: how strong each is in American and British use, for recognition | `colloquial-and-slang-vocab` | CEFR; can-do §2 |
-| `literary-and-journalistic-register` | register | Recognising the style of literary prose, broadsheet journalism and headlines | `complex-noun-phrases` | CEFR; can-do §2 |
-| `world-englishes-awareness` | register | English as a lingua franca and as a national language (Indian, Nigerian, Singaporean English): legitimate norms, not errors | `major-varieties-recognition` | Kachru; Jenkins [I] |
+| `debate-and-persuasion` | phrasing | Persuading, rebutting and conceding strategically in debate | `structuring-an-argument`, `polite-disagreement` | CEFR [I]; can-do §2 [V-doc] |
+| `explaining-cultural-references` | phrasing | Explaining a reference, a custom or an implication to someone who does not share it | `proverbs-and-references` | CEFR [I]; can-do §2 [V-doc] |
+| `idiomatic-fluency` | phrasing | Using idioms and fixed expressions naturally, and getting round a gap with circumlocution | `idioms`, `phrasal-verbs-idiomatic` | CEFR [I]; can-do §2 [V-doc] |
+| `irony-and-understatement` | phrasing | Recognising and using irony, sarcasm and understatement, which carry much of English humour and politeness | `expressive-intonation`, `indirectness-and-softening` | CEFR [I]; can-do §2 [V-doc] |
+| `steering-a-discussion` | phrasing | Guiding a group with open questions, summarising and weighing viewpoints | `facilitating-a-discussion` | CEFR [I]; can-do §2 [V-doc] |
+| `storytelling-and-anecdote` | phrasing | Telling an engaging anecdote with timing, the narrative present and a rounded ending | `sequencing-a-story`, `cleft-sentences` | CEFR [I]; can-do §2 [V-doc] |
+| `synthesis-of-sources` | phrasing | Combining several sources into one coherent account | `relaying-detailed-arguments` | CEFR [I]; can-do §2 [V-doc] |
+| `wordplay-and-humour` | phrasing | Puns, double meanings and the humour of headlines and comedy | `idiomatic-fluency` | CEFR [I]; can-do §2 [V-doc] |
+| `written-cohesion` | phrasing | Reference, substitution, lexical chains and paragraphing across a long text | `argument-connectors`, `ellipsis-and-substitution` | CEFR [I]; can-do §2 [V-doc] |
+| `register-switching` | register | Moving between formal, neutral and informal English in speech and writing | `formal-register`, `phrasal-vs-latinate-register` | CEFR [I]; can-do §2 [V-doc] |
+| `online-tone-and-register` | register | Adapting tone across platforms and resolving misunderstandings in writing | `register-switching` | CEFR [I]; can-do §2 [V-doc] |
+| `strong-language-awareness` | register | Swearing, slurs and taboo words: how strong each is in American and British use; recognition only | `colloquial-and-slang-vocab` | CEFR [I]; can-do §2 [V-doc] |
+| `literary-and-journalistic-register` | register | Recognising the style of literary prose, broadsheet journalism and headlines; recognition only | `complex-noun-phrases` | CEFR [I]; can-do §2 [V-doc] |
+| `world-englishes-awareness` | register | English as a lingua franca and as a national language (Indian, Nigerian, Singaporean English): legitimate norms, not errors; recognition only | `major-varieties-recognition` | Kachru; Jenkins [I] |
 
 **Placement.** C1 grammar is about style and information structure, not new tenses: inversion,
 nominalisation, ellipsis and complex noun phrases. `mandative-subjunctive` is C1 because the
 GA standard taught here uses it more than British English does (PEU [I]). `world-englishes-awareness`
-is a register concept added at C1 to carry the variety policy: hi natives in particular meet
+is a register concept added at C1 to carry the variety policy (recognition only, like
+`strong-language-awareness` and `literary-and-journalistic-register`): hi natives in particular meet
 Indian English norms that differ from GA, and C1 listeners are expected to follow several
 accents *(judgement)*. `major-varieties-recognition` gives the C1 listening strand a
 pronunciation concept; the shared `regional-accents` stays at C2.
@@ -450,23 +500,23 @@ Serves `cando.c2.*` (`can-do.md` §1, C2).
 | `rare-and-literary-lexicon` | vocabulary | Low-frequency, literary and specialised vocabulary for reading literary works | `academic-lexicon` | EVP C2 [I] |
 | `prosody-for-precision` | pronunciation | Full control of stress, tone and pausing to make fine distinctions of meaning | `expressive-intonation` | Celce; Wells 2006 [I] |
 | `regional-accents` | pronunciation | Following regional and social accents across the English-speaking world after brief exposure | `major-varieties-recognition` | Wells 1982 [I] |
-| `allusion-and-wordplay` | phrasing | Following and using allusion, punning and literary reference | `wordplay-and-humour`, `proverbs-and-references` | CEFR; can-do §2 |
-| `building-consensus` | phrasing | Guiding discussion of complex topics towards agreement | `steering-a-discussion` | CEFR; can-do §2 |
-| `explaining-how-a-text-works` | phrasing | Explaining slant, register, understatement and irony in a text | `synthesis-of-sources`, `irony-and-understatement` | CEFR; can-do §2 |
-| `fine-modification` | phrasing | Precise intensifying, downtoning and qualifying of claims | `hedging-and-nuance` | CEFR; can-do §2 |
-| `genre-conventions` | phrasing | The conventions of reports, reviews, complex letters and articles, used for effect | `written-cohesion` | CEFR; can-do §2 |
-| `managing-online-friction` | phrasing | Anticipating and defusing misunderstanding and emotional reactions in writing | `online-tone-and-register` | CEFR; can-do §2 |
-| `self-repair-and-restructuring` | phrasing | Restructuring around a difficulty so smoothly that others hardly notice | `reformulating` | CEFR; can-do §2 |
-| `social-meaning-of-variation` | register | What accent, dialect and variety choices signal in the English-speaking world, Indian English and code-mixing included | `world-englishes-awareness`, `regional-accents` | CEFR; can-do §2; Kachru [I] |
-| `institutional-and-diplomatic-register` | register | Official, legal-adjacent and diplomatic English | `register-switching` | CEFR; can-do §2 |
-| `cross-cultural-mediation` | register | Mediating between people of different communities and expectations | `explaining-cultural-references` | CEFR; can-do §2 |
+| `allusion-and-wordplay` | phrasing | Following and using allusion, punning and literary reference | `wordplay-and-humour`, `proverbs-and-references` | CEFR [I]; can-do §2 [V-doc] |
+| `building-consensus` | phrasing | Guiding discussion of complex topics towards agreement | `steering-a-discussion` | CEFR [I]; can-do §2 [V-doc] |
+| `explaining-how-a-text-works` | phrasing | Explaining slant, register, understatement and irony in a text | `synthesis-of-sources`, `irony-and-understatement` | CEFR [I]; can-do §2 [V-doc] |
+| `fine-modification` | phrasing | Precise intensifying, downtoning and qualifying of claims | `hedging-and-nuance` | CEFR [I]; can-do §2 [V-doc] |
+| `genre-conventions` | phrasing | The conventions of reports, reviews, complex letters and articles, used for effect | `written-cohesion` | CEFR [I]; can-do §2 [V-doc] |
+| `managing-online-friction` | phrasing | Anticipating and defusing misunderstanding and emotional reactions in writing | `online-tone-and-register` | CEFR [I]; can-do §2 [V-doc] |
+| `self-repair-and-restructuring` | phrasing | Restructuring around a difficulty so smoothly that others hardly notice | `reformulating` | CEFR [I]; can-do §2 [V-doc] |
+| `social-meaning-of-variation` | register | What accent, dialect and variety choices signal in the English-speaking world, Indian English and code-mixing included; recognition only | `world-englishes-awareness`, `regional-accents` | CEFR [I]; can-do §2 [V-doc]; Kachru [I] |
+| `institutional-and-diplomatic-register` | register | Official, legal-adjacent and diplomatic English | `register-switching` | CEFR [I]; can-do §2 [V-doc] |
+| `cross-cultural-mediation` | register | Mediating between people of different communities and expectations | `explaining-cultural-references` | CEFR [I]; can-do §2 [V-doc] |
 
 **Placement.** C2 uses the shared communicative ids at their default level. Its three grammar
 concepts are recognition and choice, not new structures: literary and archaic forms, marked
 syntax and contested usage. `contested-usage` is English-specific: English has a large and
 visible prescriptive tradition, and C2 writers need to know which choices readers notice
 *(judgement)*. `social-meaning-of-variation` includes Indian English and Hindi-English
-code-mixing.
+code-mixing; it is recognition only.
 
 
 ### Spiral concepts across levels
@@ -533,19 +583,14 @@ prepositions, American and British pairs; B2 news, society, business, science, a
 building, idiomatic phrasal verbs; C1 academic vocabulary, proverbs and references, synonyms,
 colloquial words and slang; C2 connotation, rare and literary vocabulary.
 
-**Candidate frequency resources** (licence research belongs in `docs/vocabulary-frequency-plan.md`, D4):
-
-| Resource | What it gives | Licence and caveats |
-|---|---|---|
-| **SUBTLEX-US** (Brysbaert & New 2009) | Word frequencies from about 51 million words of American film and series subtitles; good predictor of word familiarity | Distributed free for research [I]; redistribution and commercial terms unclear (verify). Matches the GA production standard |
-| **SUBTLEX-UK** (van Heuven et al. 2014) | British subtitle frequencies (BBC broadcasts) | As SUBTLEX-US [I] (verify) |
-| **COCA** (Davies, Corpus of Contemporary American English) | About one billion words, balanced across spoken, fiction, magazines, newspapers, academic, web and TV/film; lemma lists with part of speech | Free top-5,000 sample lists; larger lists and data need a paid licence that restricts redistribution [I] (verify) |
-| **BNC** (British National Corpus, 1994) and **BNC2014** | 100 million words of British English; a spoken BNC2014 component | BNC XML edition licence allows research use and restricts redistribution of the text [I]; frequency lists derived from it are widely shared (verify) |
-| **New General Service List** (Browne, Culligan & Phillips 2013) | About 2,800 lemmas giving high coverage of general English; companion academic (NAWL) and spoken lists | Openly published; licence reported as Creative Commons (verify which) [I]. Probably the most usable base list for A1–B1 |
-| **Academic Word List** (Coxhead 2000) | 570 academic word families | Freely available for teaching [I]; feeds `academic-lexicon` |
-| **BNC/COCA word-family lists** (Nation) | 25 frequency bands of 1,000 word families | Free for research and teaching [I] (verify commercial use) |
-| **English Vocabulary Profile** | CEFR level per word sense | Free online access; no licence to redistribute the data [I] (verify). Use for level checks, not as a shipped list |
-| **EFLLex** (CEFRLex project, UCLouvain) | Lemma frequencies per CEFR level from EFL textbooks | Licence probably as FLELex, non-commercial (verify) [I] |
+**Frequency resources: superseded.** The candidate table that stood here (SUBTLEX-US, SUBTLEX-UK,
+COCA, BNC, NGSL, AWL, BNC/COCA lists, EVP, EFLLex, with unverified licences) is superseded by
+`docs/curriculum/frequency/en.md` §Sources (licences verified 2026-12-09) [V-doc]. Its result:
+primary **FrequencyWords 2018 (OpenSubtitles), CC BY-SA 4.0**; companion **NGSL 1.2 (2023), CC
+BY-SA 4.0, commercial use allowed** (official site newgeneralservicelist.com; the .org domain is
+not the project's); SUBTLEX-US states no licence on its page, COCA's full data is sold and the
+BNC licence forbids commercial use of extracts, so these are cross-checks only [V-doc:
+`frequency/en.md`]. The EVP stays a level check, not a shipped list [I].
 
 ---
 
@@ -557,19 +602,33 @@ on mergers [I]. Teach with Wells keywords (FLEECE, KIT, DRESS, TRAP, LOT, THOUGH
 GOOSE, NURSE, FACE, GOAT, PRICE, MOUTH, CHOICE, and the r-coloured vowels) rather than with
 minimal-pair words, which are content.
 
-**Segments, by priority.** The Lingua Franca Core (Jenkins 2000 [I]) is a useful priority
-order for intelligibility between non-native speakers: it treats most consonants, initial
-clusters, vowel length contrasts and nuclear stress as core, and the *th* sounds, dark *l* and
-weak forms as non-core for production. This map follows that order for the scored card, while
-still teaching everything:
-- **Core, scored from A1–A2:** vowel length and quality (`vowel-length-and-quality`), final
-  and initial clusters without an added vowel (`consonant-clusters-no-added-vowel`), the *-s* and
-  *-ed* endings (`s-ending-pronunciation`, `ed-ending-pronunciation`), v-w-b-h
-  (`labial-and-h-contrasts`), word stress (`word-stress`).
+**Segments, by priority.** The Lingua Franca Core (Jenkins 2000, 2002) is a useful priority
+order for intelligibility between non-native speakers. A secondary summary of Jenkins's lists
+[V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98] gives as **core**: the consonants (with *th* substitutable), rhotic
+syllable-final *r*, non-flapped intervocalic *t*, aspiration of word-initial *p t k*,
+pre-fortis clipping (shorter vowel before a voiceless consonant), no deletion in initial
+clusters, the checked–free vowel contrast kept by length, the NURSE vowel quality, and
+contrastive (nuclear) stress; and as **non-core**: *th*, dark *l*, finer vowel quality, weak
+forms, some connected-speech features, pitch movement for attitude, lexical (word) stress and
+stress-timed rhythm. This map uses that order for the scored card where it can, and departs from
+it by judgement where GA listeners need more, while still teaching everything:
+- **LFC core, scored from A1–A2:** vowel length, with NURSE quality
+  (`vowel-length-and-quality`; LFC priority is length, GA perception relies on quality for
+  FLEECE–KIT and GOOSE–FOOT, so the card teaches both, quality first for GA), pre-fortis clipping
+  (`final-consonant-voicing`), initial and final clusters (`consonant-clusters-no-added-vowel`),
+  aspiration (`aspirated-voiceless-stops`), the *-s* and *-ed* endings
+  (`s-ending-pronunciation`, `ed-ending-pronunciation`), v-w-b-h (`labial-and-h-contrasts`),
+  rhotic *r* encouraged in production from A1 (taught as a concept at B1,
+  `rhotic-r-and-flap-t`), and nuclear stress (`sentence-stress-and-rhythm`,
+  `contrastive-and-emphatic-stress`).
+- **LFC non-core, scored from A1 by judgement:** word stress (`word-stress`): the LFC lists
+  lexical stress as non-core, but misplaced stress is a main intelligibility problem for GA
+  listeners (Celce [I]), so Okiri scores it receptively from A1 *(judgement)*.
 - **Taught, lightly scored:** the *th* sounds (`th-sounds`): taught at A1 because every native
-  group substitutes them and they are highly salient, but low weight in the score because
-  substitution rarely blocks understanding (LFC [I]) *(judgement)*.
-- **GA features (B1):** post-vocalic *r*, the flap, dark *l* (`rhotic-r-and-flap-t`).
+  group substitutes them and they are highly salient, but low weight in the score because the
+  LFC lets them be substituted [V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98] *(judgement)*.
+- **GA features for recognition (B1):** the flap and dark *l* (`rhotic-r-and-flap-t`); the
+  LFC prefers [t] to the flap, so [t] is always accepted.
 
 **Weak forms and rhythm.** English reduces unstressed vowels to schwa and has weak forms of
 about 40 function words (articles, auxiliaries, prepositions, pronouns, conjunctions) [I].
@@ -626,11 +685,15 @@ hypothesis about frequent errors to check against learner data once it exists.
   duration up to now.
 - `some-any-no-compounds`: Spanish double negation; expect it carried over.
 - `false-friends`: *actualmente*, *embarazada*, *librería*, *asistir*, *realizar*, *sensible*,
-  *carpeta* and many verbs ending in *-ar*.
+  *carpeta*, *exquisito* (= delicious) and many verbs ending in *-ar*.
 - `verb-noun-collocations`: *hacer* covers both make and do.
 - `vowel-length-and-quality`, `schwa-and-weak-forms`: five full vowels and no reduction; expect
   tense-lax mergers and no schwa.
 - `consonant-clusters-no-added-vowel`: an added *e* before initial *s*-clusters.
+- `aspirated-voiceless-stops`: unaspirated *p t k*, heard as *b d g* by English listeners.
+- `two-object-verbs`: clitic transfer gives the *explain me* / *say me* error.
+- `noun-modifiers-and-compounds`: noun + *de* + noun order carried over (of-chains), and a plural
+  modifier noun.
 - `labial-and-h-contrasts`: b and v are one phoneme; *h* realised as the velar *jota*.
 - `th-sounds`: Peninsular speakers have the voiceless sound already; Latin American speakers
   substitute *s* or *t*.
@@ -652,7 +715,7 @@ hypothesis about frequent errors to check against learner data once it exists.
   repeated or continuing action, not a completed one; expect the past simple where English needs
   the present perfect, and misread present perfects.
 - `false-friends`: *pretender*, *puxar*, *empurrar*, *assistir*, *atualmente*, *livraria*,
-  *exquisito*, *esquisito*.
+  *esquisito*.
 - `consonant-clusters-no-added-vowel`: an added *i* after final stops and in clusters; *s*-cluster
   epenthesis.
 - `labial-and-h-contrasts`: Brazilian initial *r* is a glottal or velar fricative, so English *h*
@@ -662,6 +725,10 @@ hypothesis about frequent errors to check against learner data once it exists.
 - `vowel-length-and-quality`: seven oral vowels with open-closed contrasts, nasalisation before
   nasal consonants; expect nasalised English vowels.
 - `th-sounds`: substituted with *t*, *d*, *f* or *s*.
+- `aspirated-voiceless-stops`: unaspirated *p t k*.
+- `two-object-verbs`, `noun-modifiers-and-compounds`: clitic transfer (*explain me*), and
+  noun + *de* + noun order with a plural modifier.
+- `rhotic-r-and-flap-t`: syllable-final *l* vocalised to [w] [I].
 
 ### Hindi (hi)
 
@@ -670,15 +737,18 @@ hypothesis about frequent errors to check against learner data once it exists.
   indefiniteness); expect omission of *the* and over-use of *one*. A spiral concept to C1.
 - `svo-word-order`: Hindi is SOV with postpositions; expect verb-final order in early output.
 - `wh-questions`, `indirect-questions`: Hindi question words stay in place; Indian English
-  commonly keeps statement order in direct questions and inverts in indirect ones. Treat the
-  direct-question pattern as an error against GA; treat the indirect-question inversion as a
-  learner error too, but explain it as an Indian English feature at C1 *(judgement)*.
+  commonly keeps statement order in direct questions and inverts in indirect ones. Feedback for
+  both follows the per-feature list in judgement call 2 (proposed: error before C1, explained as
+  an Indian English feature at C1) *(judgement)*.
 - `question-tags`: Hindi *na* and the invariant Indian English tag; teach the auxiliary-matching
-  tag for GA and recognise the invariant one.
+  tag for GA and recognise the invariant one; feedback per judgement call 2.
 - `stative-verbs`, `present-simple-vs-continuous`: continuous forms with state verbs are common
-  in Indian English; feedback says "in American English" *(judgement)*.
+  in Indian English; feedback per judgement call 2 (proposed: "in American English")
+  *(judgement)*.
 - `present-perfect-vs-past-simple`: Indian English uses the present perfect with past time
-  adverbials more freely than GA.
+  adverbials more freely than GA; feedback per judgement call 2.
+- `countable-uncountable-some-any`: pluralised uncountables are frequent in Indian English;
+  feedback per judgement call 2.
 - `titles-and-first-names`, `polite-requests`, `indirectness-and-softening`: Hindi marks respect
   with *aap* and *ji*; English learners from Hindi may sound abrupt (imperatives) or over-formal
   (titles) by turns.
@@ -748,6 +818,9 @@ hypothesis about frequent errors to check against learner data once it exists.
 - `verb-noun-collocations`: *faire* covers both make and do.
 - `th-sounds`, `labial-and-h-contrasts`: *th* as s, z or f; *h* dropped, and sometimes added
   before vowels.
+- `aspirated-voiceless-stops`: unaspirated *p t k*.
+- `two-object-verbs`, `noun-modifiers-and-compounds`: clitic transfer (*explain me*), and
+  noun + *de* + noun order.
 - `word-stress`, `sentence-stress-and-rhythm`, `contrastive-and-emphatic-stress`: French stresses
   the end of the phrase; expect final-syllable stress and weak contrastive stress.
 - `vowel-length-and-quality`, `schwa-and-weak-forms`: no tense-lax length contrast; French
@@ -763,25 +836,52 @@ hypothesis about frequent errors to check against learner data once it exists.
    English awareness at C1–C2. The owner should confirm, and decide whether a learner may choose
    a British production model later (it would mean a second TTS voice set and grader profile).
 2. **Indian English in the grader.** Which Indian English features are flagged as "not American
-   English" and which as errors before C1 (§5, hi). Needs a short list agreed with a reviewer
-   who speaks Indian English.
+   English" and which as errors before C1 (§5, hi). Proposed per-feature list *(judgement; owner
+   to confirm; review B, `reviews/en.md`)*. **Error before C1** (marked against GA, explained as an
+   Indian English feature at C1): statement order in direct questions; inversion in indirect
+   questions; *discuss about*; pluralised uncountables (the *informations* type). **"In American
+   English"** (never marked wrong): continuous forms with state verbs; the invariant tag (*isn't
+   it*, *no*); *according to me*; the present perfect with past time adverbials. The header's
+   rule ("a form standard in a recognised variety is never marked wrong") applies to the second
+   group; the first group is treated as learner error because it breaks the GA rule being taught
+   and is not the formal written Indian English norm [I].
 3. **EGP placements.** Every grammar level here is from my knowledge of the EGP [I]. Check each
-   against the online EGP; the most likely moves are `going-to-future` (A1 or A2),
+   against the online EGP (not readable by a fetch on 2026-12-09: a JavaScript app). Check first
+   `defining-relative-clauses` (A2 or B1; if A2, re-level it, its prerequisite is A1, and drop
+   the `late:` row of g-relative-basic); the other likely moves are `going-to-future` (A1 or A2),
    `present-continuous` (A1), `present-perfect-for-since-just-yet` (A2 or B1),
-   `reflexive-pronouns-and-each-other` (A2 or B1), `quantifiers-both-either-neither` (A2 or B1),
+   `reflexive-pronouns-and-each-other` (A2 or B1; if A2, drop the `late:` row of
+   g-reflexive-middle), `quantifiers-both-either-neither` (A2 or B1), the three concepts added in
+   review (`noun-modifiers-and-compounds`, `two-object-verbs`, `aspirated-voiceless-stops`, A2),
    `cleft-sentences` (B2 or C1) and `mandative-subjunctive` (C1 or C2).
 4. **Past simple at A2, not A1** (A1 placement note). A1 posting about the past relies on chunks.
-5. **No `question-intonation` at A1.** English intonation of questions is taught at B1 with lists
-   and tags.
+5. **No `question-intonation` concept at A1.** Declarative and echo questions (rise only) are
+   taught receptively at A1 inside `be-questions-negatives`; productive question intonation at B1
+   with lists and tags.
 6. **The *th* sounds taught at A1 but weighted low** in the pronunciation score (LFC; §4).
-7. **Pronunciation concept count.** 233 concepts include 23 pronunciation concepts, which
-   do not count for level-up (D8). If D8 changes, A1 and A2 grow by 6 and 5 counted concepts.
-8. **Vocabulary targets kept at the French D5 figures** although English X-Lex figures are higher
-   at A2–C1 (§4).
+7. **Pronunciation concept count.** 247 concepts include 26 pronunciation concepts, which
+   do not count for level-up (D8). If D8 changes, A1 and A2 grow by 6 and 8 counted concepts.
+8. **Vocabulary targets kept at the French D5 figures.** English X-Lex figures are higher than the
+   French ones at every level (§3), and the D5 targets match English X-Lex at A2–B1 and exceed it
+   from B2, where X-Lex stops at 5,000.
 9. **Stress-based rhythm, not "stress-timing"** on teaching cards (§4).
 10. **False-friend lists** in §5 name native-language words only; the English sides come from the
    authoring pipeline and need checking per variety (some meanings differ between GA and British
    English).
+11. **A1 chunks for the past and plans** *(review B; owner may prefer to re-level)*. A1
+   `cando.a1.online` ("what they did") and A1 plans are served by single-form chunks named and
+   proved in `simple-online-posts`, and `going-to-future` stays at A2. The alternative is to
+   re-level `going-to-future` to A1 (validator-safe: its prerequisite `be-forms` is A1) and drop
+   the `late:` row of g-future-near; decide with the EGP check of call 3.
+12. **Recognition-only concepts** *(review B)*. `strong-language-awareness`,
+   `literary-and-journalistic-register`, `world-englishes-awareness` (C1) and
+   `social-meaning-of-variation` (C2) are recognition only and are not counted for level-up until
+   the owner grants the FE-21 exemption; `us-uk-spelling-and-vocabulary` was given a productive
+   proof (GA spelling produced in a typed answer) instead.
+13. **Item types the engine does not have yet** *(review B)*. Notes proofs that named
+   reorder-the-words, dictation, sorting, spot-the-error, pitch display or map items now give a
+   built fallback (see the notes header); the new item types are listed there as engine needs for
+   the owner to schedule or drop.
 
 ---
 
@@ -792,8 +892,13 @@ hypothesis about frequent errors to check against learner data once it exists.
   Paper in the proceedings of the 14th International Conference of Greek Linguistics
   (Aristotle University of Thessaloniki). Table 2, "Vocabulary size and the CEFR (Milton and
   Alexiou 2009)": English and French X-Lex figures. https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf [V]
+- Wikipedia, "Lingua Franca Core" (raw text,
+  https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw), the core and non-core
+  lists quoted from Jenkins 2002, pp. 96–98, read 2026-12-09 by the review resolver [V, secondary].
+
+**Okiri documents used [V-doc]**
 - `docs/curriculum/can-do.md`, `docs/curriculum-map.md`, `docs/launch-languages.md` §3.4,
-  `docs/lingala-pilot.md` §2.4 (repository documents) [V].
+  `docs/lingala-pilot.md` §2.4, `docs/curriculum/frequency/en.md` (repository documents) [V-doc].
 
 **Named from my knowledge, not checked here [I]**
 - English Profile. *English Grammar Profile* and *English Vocabulary Profile*, online
@@ -832,13 +937,17 @@ hypothesis about frequent errors to check against learner data once it exists.
   Psychology* 67(6), 1176–1190.
 - Davies, M. *The Corpus of Contemporary American English (COCA).* english-corpora.org.
 - The British National Corpus, XML edition (2007). BNC Consortium, University of Oxford.
-- Browne, C., Culligan, B. & Phillips, J. (2013). *The New General Service List.*
-  newgeneralservicelist.org.
+- Browne, C., Culligan, B. & Phillips, J. (2013; NGSL 1.2, 2023). *The New General Service List.*
+  newgeneralservicelist.com (the project's only official site; licence CC BY-SA 4.0, verified in
+  `frequency/en.md` [V-doc]).
 - Coxhead, A. (2000). "A new academic word list." *TESOL Quarterly* 34(2), 213–238.
 - Dürlich, L. & François, T. (2018). "EFLLex: A graded lexical resource for learners of English
   as a foreign language." *Proceedings of LREC 2018*.
 - Jenkins, J. (2000). *The Phonology of English as an International Language.* Oxford University
   Press.
+- Jenkins, J. (2002). "A sociolinguistically based, empirically researched pronunciation syllabus
+  for English as an International Language." *Applied Linguistics* 23(1), 83–103 (core lists
+  read only through the secondary summary above).
 - Celce-Murcia, M., Brinton, D. M. & Goodwin, J. M., with Griner, B. (2010). *Teaching
   Pronunciation: A Course Book and Reference Guide*, 2nd ed. Cambridge University Press.
 - Roach, P. (2009). *English Phonetics and Phonology*, 4th ed. Cambridge University Press.
@@ -856,14 +965,99 @@ hypothesis about frequent errors to check against learner data once it exists.
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4: every universal domain of §3.3, the one
+shared id this map leaves out, and every concept that is neither a shared id nor named in a
+domain row (`specific`). Shared ids present in the map need no row. Domain placements and notes
+are from the concept tables above and carry the same evidence: [I] unless stated. Four domains
+start above their latest level and say why (`late:`); one domain (`g-case-system`) is `n/a`.
+
+```coverage
+g-nominal-classification | countable-uncountable-some-any, subject-object-pronouns | No grammatical gender or noun class [I]; the classification that matters is countable vs uncountable, and he/she/it chosen by the referent, not by the noun
+g-determiners-definiteness | articles-a-an-the, zero-article-generic, articles-specific-generic, article-nuance-advanced | Indefinite, definite and zero article; a spiral concept to C1 because zh and hi have no articles (§5) [I]
+g-number | plural-s-and-irregular-plurals, countable-uncountable-some-any, subject-verb-agreement | Plural -s with irregular plurals, plural after numerals above one; agreement with collective and plural-only nouns at B1 [I]
+g-personal-reference | subject-object-pronouns, obligatory-subject-dummy-it, reflexive-pronouns-and-each-other | No pro-drop: every finite clause needs a subject, including empty it [I]; pronoun case (I/me) lives here
+g-present-nonpast | present-simple, third-person-s, present-continuous, present-simple-vs-continuous, stative-verbs | Simple and continuous present; the only person ending is third-singular -s [I]
+g-core-irregular-verbs | be-forms, have-for-possession, do-support-questions-negation, can-ability, past-simple-irregular | be, have, do (also as auxiliary), can; has, does, goes in third-person-s; irregular pasts at A2 [I]
+g-copula-existential | be-forms, there-is-there-are | be for identity, description and location; there is/are for existence [I]
+g-possession | possessive-determiners, possessive-s, have-for-possession, possessive-pronouns | Possessive determiners chosen by the owner, 's on the owner noun, have for possession [I]
+g-negation-basic | be-questions-negatives, do-support-questions-negation, short-answers | not after be and auxiliaries, do-support elsewhere [I]
+g-questions-basic | be-questions-negatives, do-support-questions-negation, wh-questions, short-answers, questions-ending-in-prepositions | Questions by subject-auxiliary inversion and do-support, not by intonation alone [I]
+g-modification-basic | adjective-before-noun, common-adjectives, noun-modifiers-and-compounds, ed-ing-adjectives, adjective-order | Invariable adjectives before the noun or after be; nouns as modifiers (head last, singular modifier) at A2; order of several adjectives at B1 [I]
+g-space-basic | prepositions-of-place, prepositions-of-movement | Prepositions for place and path; no case [I]
+g-modality-basic | can-ability, would-like-and-could, obligation-and-advice-modals | Modal auxiliaries take the bare infinitive, no -s and no do [I]
+g-future-near | going-to-future, future-arrangements-present-continuous, will-future-offers-decisions | late: be going to sits at A2 with the past simple (A1 placement note, judgement calls 4 and 11); A1 plans are served by the going to + base chunk named and proved in the notes of simple-online-posts (judgement)
+g-past-core | past-simple-be-and-regular, past-simple-irregular, past-simple-questions-negatives, present-perfect-experience, present-perfect-vs-past-simple | Past simple for finished events; the present perfect is a separate, persistent difficulty (§5) [I]
+g-past-aspect | past-continuous, used-to-past-habits, would-for-past-habits, past-perfect-continuous | Background vs event by the past continuous; habitual past by used to and would [I]
+g-future-simple | will-future-offers-decisions, future-forms-compared | will, contrasted with going to and the present forms at B1 [I]
+g-object-reference | subject-object-pronouns, two-object-verbs, phrasal-verb-word-order | Object pronoun forms (A1), two objects and to/for + person (A2), and pronoun objects inside phrasal verbs (B1); no object agreement [I]
+g-reflexive-middle | reflexive-pronouns-and-each-other, unaccusative-and-ergative-verbs | late: reflexives are needed far less often than in es, pt-BR and fr, where pronominal verbs are frequent; placed B1 by judgement (EGP placement to verify, judgement call 3); middle and two-way verbs (a passive over-used for happen-type verbs) are a B1 point [I]
+g-imperative | imperatives, polite-requests | Base-form imperative with don't and let's; softening at A2 [I]
+g-comparison | comparatives-superlatives | -er/-est vs more/most, as … as [I]
+g-adverbs | adverbs-of-frequency, adverbs-of-manner | -ly formation and mid vs end position [I]
+g-time-relations | in-on-at-time, present-continuous, past-continuous, present-perfect-experience, present-perfect-for-since-just-yet, present-perfect-continuous | In progress with the continuous; for (duration) vs during (within a period) as single forms in in-on-at-time, while + clause in past-continuous; for, since, just with the present perfect, not the present simple (§5) [I]
+g-deixis | demonstratives-this-that | this/that, these/those [I]
+g-quantity | countable-uncountable-some-any, quantifiers-much-many-a-lot, all-every-each, quantifiers-both-either-neither, so-such-too-enough | Quantifiers chosen by countability and number [I]
+g-relative-basic | defining-relative-clauses | late: defining relatives with who, which and that are placed at B1 following the EGP as recalled [I]; the first EGP check of judgement call 3 (re-level to A2 if the EGP puts subject relatives there)
+g-necessity-obligation | obligation-and-advice-modals, semi-modals-and-modal-nuance | have to, must, need, should; be to and had better at C1 [I]
+g-word-order-clauses | svo-word-order, adverbs-of-frequency, indirect-questions, fronting-and-end-weight, inversion-negative-adverbials | Fixed SVO in main and subordinate clauses; inversion only in questions and marked formal patterns; statement order in indirect questions [I]
+g-case-system | n/a | English has no case morphology on nouns; possessive 's is a phrase-level clitic (g-possession) and pronoun case is in g-personal-reference [I]
+g-conditional-hypothesis | zero-and-first-conditional, second-conditional | Real conditions with the present in the if-clause; unreal present with past form and would [I]
+g-mood-intro | second-conditional, wish-and-if-only | English irrealis is marked mainly by a backshifted past form (were in every person) rather than a separate mood; its first trigger is the second conditional [I]
+g-mood-full | wish-and-if-only, unreal-past-would-rather, mandative-subjunctive, inverted-conditionals | The unreal past after wish, would rather, it's time, and the base-form mandative subjunctive at C1 [I]
+g-anteriority-past | past-perfect, past-perfect-continuous | had plus past participle [I]
+g-pronoun-system-extended | possessive-pronouns, demonstratives-this-that, subject-object-questions, reflexive-pronouns-and-each-other, some-any-no-compounds | Independent possessives, demonstrative and interrogative pronouns; English has no adverbial pronouns like French en/y [I]
+g-relative-extended | non-defining-relative-clauses, relative-clauses-with-prepositions | late: non-defining relatives and preposition placement are placed at B2 following the EGP as recalled [I]; at B1 English relatives with where and whose are already in defining-relative-clauses (verify, judgement call 3)
+g-nonfinite-basic | verb-patterns-to-and-ing, gerunds-and-infinitives-extended | to-infinitive vs -ing complements and bare infinitive after make and let [I]
+g-reported-speech-basic | reported-statements, indirect-questions | say vs tell and backshift [I]
+g-negation-extended | some-any-no-compounds, quantifiers-both-either-neither, so-neither-responses, negative-questions-and-answers | Single negation with any/no forms, neither/nor, so/neither responses, and answering negative questions by the facts [I]
+g-passive | passive-present-past, passive-all-forms, impersonal-passive-reporting, unaccusative-and-ergative-verbs | be or get plus past participle, and the verbs that take no passive [I]
+g-counterfactual-past | third-conditional, mixed-conditionals, past-modals-regret-criticism, wish-and-if-only | Past perfect in the if-clause, would have in the result [I]
+g-reported-speech-full | reported-questions-requests, reporting-verbs | Reported questions with statement order, reporting verbs with their patterns [I]
+g-future-anteriority | zero-and-first-conditional, future-continuous-and-perfect, future-in-the-past | Present tense after when and if for future time (in zero-and-first-conditional, B1); future perfect at B2 [I]
+g-causative | gerunds-and-infinitives-extended, causative-have-get | make and let plus bare infinitive (B1), have and get plus object plus participle (B2) [I]
+g-information-structure | cleft-sentences, fronting-and-end-weight | it-clefts, what-clefts, fronting and end weight [I]
+g-nonfinite-advanced | participle-clauses, reduced-and-absolute-clauses | Participle and verbless clauses [I]
+g-indefinites | some-any-no-compounds, all-every-each, quantifiers-both-either-neither | some-/any-/no-/every- compounds and distributives [I]
+g-literary-forms | inversion-negative-adverbials, literary-and-archaic-grammar | English has no separate literary tense [I]; formal inversion is met at C1 and older forms (thou, -eth, formulaic subjunctives) are recognition at C2
+g-sequence-of-tenses | reported-statements, future-in-the-past | Backshift in reported speech (B1) and future in the past (B2) [I]
+g-formal-syntax | inversion-negative-adverbials, inverted-conditionals, reduced-and-absolute-clauses, mandative-subjunctive | Formal inversion, if-less conditionals, absolute clauses [I]
+g-aspectual-periphrases | used-to-past-habits, be-used-to-get-used-to, future-in-the-past, semi-modals-and-modal-nuance | used to, be/get used to, be about to, be bound to and similar periphrases [I]
+g-nominal-style | complex-noun-phrases, nominalisation | Nominalisation and heavy noun phrases at C1 [I]
+p-segmental-inventory | th-sounds, vowel-length-and-quality, labial-and-h-contrasts, sibilants-and-affricates, final-consonant-voicing, aspirated-voiceless-stops, consonant-clusters-no-added-vowel, rhotic-r-and-flap-t | The contrasts the five native groups merge (§4, §5) [I]
+p-sound-spelling | spelling-sound-mismatch, s-ending-pronunciation, ed-ending-pronunciation | Deep orthography; the -s and -ed endings [I]
+p-alphabet-script | alphabet-and-spelling-aloud, capitals-and-punctuation | Latin alphabet; letter names, capitals and punctuation conventions [I]
+p-prosody-word | word-stress, compound-and-phrasal-verb-stress, stress-shift-in-word-families | Lexical stress; no tone [I]
+p-intonation | intonation-questions-lists-tags, contrastive-and-emphatic-stress, expressive-intonation | Taught at B1 with lists and tags (shared question-intonation not used, see below) [I]
+p-connected-speech | schwa-and-weak-forms, sentence-stress-and-rhythm, linking-and-connected-speech, elision-and-assimilation, fast-speech-reduction | Weak forms, linking, elision, assimilation, glottal stop [I]
+p-varieties | major-varieties-recognition, regional-accents | GA and Southern British first, other varieties including Indian English [I]
+r-address-system | greetings-politeness, titles-and-first-names | One you; address by titles, names and softening words [I]
+r-spoken-vs-written | informal-messages, spoken-fillers, formal-register | Contractions, fillers and informal writing vs formal letters [I]
+r-register-levels | polite-requests, indirectness-and-softening, formal-register, phrasal-vs-latinate-register, register-switching | Formality through vocabulary choice (phrasal vs Latinate) and softening, not pronoun choice [I]
+r-informal-and-youth | colloquial-and-slang-vocab, strong-language-awareness, online-tone-and-register | Slang and taboo for recognition [I]
+v-variety-and-borrowing | us-uk-spelling-and-vocabulary, world-englishes-awareness, word-building | American vs British vocabulary and spelling; world Englishes; English borrows freely, so loanwords are taught as ordinary vocabulary and neologisms through word-building [I]
+v-confusable-verbs | confusable-verb-pairs, false-friends, verb-noun-collocations | make/do, say/tell, bring/take and similar pairs; false friends per native language [I]
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Forms and offices (B1), public life (B2), official and diplomatic English (C2) [I]
+shared:question-intonation | n/a | Intonation alone marks only declarative and echo questions; taught receptively at A1 inside be-questions-negatives and productively at B1 in intonation-questions-lists-tags (A1 placement note, judgement call 5) [I]
+specific | in-on-at-time, dependent-prepositions | English preposition choice for time and after verbs, nouns and adjectives: lexical, no case [I]
+specific | common-phrasal-verbs, phrasal-verbs-by-particle, phrasal-verbs-idiomatic | Phrasal verbs as vocabulary across A2–B2; their word order is in g-object-reference [I]
+specific | question-tags | Auxiliary-matching tags with reversed polarity, an English-specific checking device (hi invariant tag, §5) [I]
+specific | modals-of-deduction-present, past-modals-deduction, distancing-and-tentative-forms | Epistemic modals and past forms used for distance, beyond the basic modality domain [I]
+specific | verb-patterns-meaning-change, ellipsis-and-substitution | Verbs whose meaning changes with -ing or to; ellipsis with auxiliaries and substitution with so, not, one [I]
+specific | marked-syntax-for-effect, contested-usage | C2 stylistic word order and the prescriptive-usage debates English readers notice (judgement) [I]
+```
+
+---
+
 ## Implementation list
 
-One `concepts` block per level, in the seven-field format of `can-do.md` §4. Totals: 233
-concepts (grammar 102, vocabulary 45, pronunciation 23, phrasing 47, register 16). This is a per-language bundle loaded by language code (`lingala-pilot.md`
+One `concepts` block per level, in the seven-field format of `can-do.md` §4. Totals: 247
+concepts (grammar 112, vocabulary 46, pronunciation 26, phrasing 47, register 16). This is a per-language bundle loaded by language code (`lingala-pilot.md`
 §2.1), not an addition to the French `ConceptTaxonomy.swift`. Descriptions drop the italics used
 in the tables above.
 
-### A1 (53 concepts)
+### A1 (54 concepts)
 
 ```concepts
 be-forms | The verb be | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | Present forms of be and their contractions for identity, age, origin, feelings and location; never left out before an adjective or a place
@@ -891,6 +1085,7 @@ prepositions-of-place | Prepositions of place | grammar | A1 | - | cando.a1.gram
 in-on-at-time | in, on, at for time | grammar | A1 | - | cando.a1.grammar, cando.a1.listening | at for clock times, on for days and dates, in for months, years and parts of the day, and time words that take no preposition
 present-continuous | Present continuous | grammar | A1 | be-forms | cando.a1.grammar, cando.a1.online | be plus -ing for what is happening now, with the -ing spelling rules
 countable-uncountable-some-any | Countable and uncountable nouns, some and any | grammar | A1 | articles-a-an-the, plural-s-and-irregular-plurals | cando.a1.grammar, cando.a1.interaction | Nouns that take no plural and no a/an; some in positives, offers and requests, any in questions and negatives
+capitals-and-punctuation | Capital letters and punctuation | grammar | A1 | days-months-seasons, possessive-s | cando.a1.writing | Capitals for I, nationalities, languages, days and months; the apostrophe for possession and contraction only, never for plurals; quotation marks and the decimal point and thousands comma
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | The highest-frequency words and set phrases of a first conversation and a classroom
 numbers-time | Numbers, prices and time | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Cardinal and ordinal numbers, prices in dollars and pounds, clock times both ways, and dates in American and British order
 family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.speaking | Close and extended family, with the distinctions English does not make (one word for older and younger siblings)
@@ -908,7 +1103,7 @@ common-adjectives | Common adjectives | vocabulary | A1 | adjective-before-noun 
 common-verbs | Common verbs | vocabulary | A1 | present-simple | cando.a1.vocabulary, cando.a1.speaking | The most frequent action and state verbs, including the light verbs have, make, do, get, take
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | - | cando.a1.phonology, cando.a1.writing | Letter names, including the vowel letters that natives of all five languages confuse, zee vs zed, and the symbols of an email address
 th-sounds | The two th sounds | pronunciation | A1 | - | cando.a1.phonology | The voiced and voiceless dental fricatives and their usual substitutes (t, d, s, z, f)
-vowel-length-and-quality | Vowel length and quality | pronunciation | A1 | - | cando.a1.phonology | Tense vs lax vowel pairs (the FLEECE-KIT, GOOSE-FOOT and TRAP-DRESS contrasts) that five-vowel systems merge
+vowel-length-and-quality | Vowel length and quality | pronunciation | A1 | - | cando.a1.phonology | Tense vs lax pairs (FLEECE–KIT, GOOSE–FOOT), the TRAP–DRESS quality contrast that five-vowel systems merge, and the r-coloured NURSE vowel
 word-stress | Word stress | pronunciation | A1 | - | cando.a1.phonology | One strongly stressed syllable per word, reduced vowels elsewhere, and the usual patterns of two-syllable words
 s-ending-pronunciation | Saying the -s ending | pronunciation | A1 | plural-s-and-irregular-plurals, third-person-s | cando.a1.phonology | The three pronunciations of -s (s, z, an extra syllable) on plurals, the third person and 's
 spelling-sound-mismatch | Spelling and sound | pronunciation | A1 | alphabet-and-spelling-aloud | cando.a1.phonology, cando.a1.reading | The commonest spelling patterns and their sounds, silent letters, and letter groups with more than one pronunciation
@@ -921,7 +1116,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 titles-and-first-names | One you: titles and first names | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.online | English has one you: politeness comes from titles with surnames, first-name use and softening words, not from a pronoun choice
 ```
 
-### A2 (41 concepts)
+### A2 (48 concepts)
 
 ```concepts
 past-simple-be-and-regular | Past simple: was, were and -ed | grammar | A2 | be-forms, present-simple | cando.a2.grammar, cando.a2.speaking | was/were and the regular -ed past with its spelling rules, for finished events and states
@@ -944,6 +1139,10 @@ would-like-and-could | would like, could and may in requests | grammar | A2 | ca
 verb-patterns-to-and-ing | Verb plus to or -ing | grammar | A2 | present-simple | cando.a2.grammar | The common verbs followed by to and those followed by -ing, and to for purpose
 possessive-pronouns | Possessive pronouns and whose | grammar | A2 | possessive-determiners | cando.a2.grammar | The independent possessive forms and the question word whose
 prepositions-of-movement | Prepositions of movement | grammar | A2 | prepositions-of-place | cando.a2.listening, cando.a2.grammar | Direction and path prepositions for routes, directions and travel
+all-every-each | All, every and each | grammar | A2 | countable-uncountable-some-any, third-person-s | cando.a2.grammar | every and each with a singular noun and verb, all with plural and uncountable nouns, each for individuals vs every for the whole group, and all vs whole
+questions-ending-in-prepositions | Questions ending in a preposition | grammar | A2 | wh-questions, prepositions-of-place | cando.a2.interaction, cando.a2.grammar | A preposition left at the end of a wh-question in normal speech and writing, where the five native languages put it before the question word
+noun-modifiers-and-compounds | Nouns as modifiers and noun compounds | grammar | A2 | possessive-s, plural-s-and-irregular-plurals | cando.a2.grammar, cando.a2.writing | A noun used before another noun as a modifier: head noun last, modifier noun singular; noun plus noun vs 's vs an of phrase
+two-object-verbs | Verbs with two objects | grammar | A2 | subject-object-pronouns | cando.a2.grammar, cando.a2.interaction | Verbs with two objects: person before thing, or to/for plus person after the thing; a pronoun thing with to; verbs such as explain, say, describe and suggest that take only to plus person
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.reading | Shops, payment, sizes, receipts, returns and discounts
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary, cando.a2.listening | Tickets, timetables, stations, airports and hotels, with American and British variants
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the doctor and the pharmacy
@@ -958,6 +1157,9 @@ consonant-clusters-no-added-vowel | Consonant clusters and final consonants | pr
 labial-and-h-contrasts | v, w, b and h | pronunciation | A2 | - | cando.a2.phonology | The v-w and b-v contrasts and a breathy h distinct from both silence and a velar or uvular fricative
 schwa-and-weak-forms | Schwa and weak forms | pronunciation | A2 | word-stress | cando.a2.phonology, cando.a2.listening | The reduced vowel in unstressed syllables and the weak forms of articles, auxiliaries, prepositions and pronouns
 sentence-stress-and-rhythm | Sentence stress and rhythm | pronunciation | A2 | word-stress, schwa-and-weak-forms | cando.a2.phonology | Content words stressed, function words reduced, and the stress-based rhythm that follows
+sibilants-and-affricates | Sibilants and affricates | pronunciation | A2 | s-ending-pronunciation | cando.a2.phonology | The s-z, s-sh, sh-ch and j-y contrasts, and a voiced z kept distinct from s
+final-consonant-voicing | Final voiced and voiceless consonants | pronunciation | A2 | consonant-clusters-no-added-vowel | cando.a2.phonology, cando.a2.listening | Voiced vs voiceless final consonants, and the longer vowel before a voiced one that carries much of the difference
+aspirated-voiceless-stops | Aspirated p, t and k | pronunciation | A2 | word-stress | cando.a2.phonology, cando.a2.listening | Aspirated p, t, k at the start of a word or stressed syllable, kept apart from b, d, g, and no aspiration after s
 everyday-connectors | Everyday connectors | phrasing | A2 | svo-word-order | cando.a2.writing, cando.a2.speaking | Joining simple sentences with the core coordinators and because, so, then, when
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | would-like-and-could, future-arrangements-present-continuous, will-future-offers-decisions | cando.a2.interaction, cando.a2.online | Inviting, accepting, declining with a reason, suggesting, and fixing a time and place
 online-transactions | Online transactions | phrasing | A2 | everyday-transactions, would-like-and-could | cando.a2.online | Booking, ordering, account forms and simple delivery problems
@@ -967,7 +1169,7 @@ polite-requests | Polite requests | register | A2 | would-like-and-could, greeti
 informal-messages | Informal messages | register | A2 | everyday-connectors | cando.a2.writing, cando.a2.online | Short informal notes, texts and thank-you messages: openings, closings, contractions and common abbreviations
 ```
 
-### B1 (48 concepts)
+### B1 (54 concepts)
 
 ```concepts
 present-perfect-vs-past-simple | Present perfect vs past simple | grammar | B1 | present-perfect-experience, past-simple-irregular | cando.b1.grammar, cando.b1.speaking | Finished time vs time up to now and present relevance; no present perfect with a finished-time adverbial
@@ -980,7 +1182,7 @@ zero-and-first-conditional | Zero and first conditional | grammar | B1 | will-fu
 second-conditional | Second conditional | grammar | B1 | zero-and-first-conditional, past-simple-irregular | cando.b1.speaking, cando.b1.grammar | Unreal present and future conditions with a past form and would, and were in every person
 passive-present-past | Passive: present and past simple | grammar | B1 | past-simple-irregular, be-forms | cando.b1.reading, cando.b1.grammar | be plus past participle in the present and past simple, with and without a by-agent
 defining-relative-clauses | Defining relative clauses | grammar | B1 | wh-questions | cando.b1.grammar, cando.b1.writing | who, which, that, where, whose; leaving out an object relative; no repeated pronoun inside the clause
-reported-statements | Reported statements | grammar | B1 | past-simple-irregular, present-perfect-experience | cando.b1.mediation, cando.b1.grammar | say vs tell, backshift of tenses, and changes to pronouns and time words
+reported-statements | Reported statements | grammar | B1 | past-simple-irregular, present-perfect-experience, past-perfect | cando.b1.mediation, cando.b1.grammar | say vs tell, backshift of tenses, and changes to pronouns and time words
 indirect-questions | Indirect questions | grammar | B1 | wh-questions | cando.b1.interaction | Polite question frames followed by statement word order and no do
 reported-questions-requests | Reported questions and requests | grammar | B1 | reported-statements, indirect-questions | cando.b1.mediation | ask if/whether, statement order in reported questions, and tell/ask plus object plus to
 subject-object-questions | Subject and object questions | grammar | B1 | wh-questions | cando.b1.grammar | Questions where who or what is the subject take no do
@@ -993,6 +1195,11 @@ so-such-too-enough | so, such, too, enough | grammar | B1 | adjective-before-nou
 ed-ing-adjectives | -ed vs -ing adjectives | grammar | B1 | adjective-before-noun | cando.b1.grammar, cando.b1.vocabulary | Participle adjectives: the -ed form for the person who feels, the -ing form for the cause
 reflexive-pronouns-and-each-other | Reflexive pronouns and each other | grammar | B1 | subject-object-pronouns | cando.b1.grammar | Reflexive forms, by plus reflexive, reflexive vs each other, and verbs that are reflexive in Romance languages but not in English
 quantifiers-both-either-neither | both, either, neither, each, every, all, none | grammar | B1 | quantifiers-much-many-a-lot | cando.b1.grammar | Quantifiers for two and for more than two, and their agreement with the verb
+adjective-order | Order of several adjectives | grammar | B1 | adjective-before-noun, common-adjectives | cando.b1.grammar, cando.b1.speaking | The usual order of opinion, size, age, shape, colour, origin, material and purpose before a noun, and commas between adjectives of the same kind
+so-neither-responses | So and neither responses | grammar | B1 | short-answers | cando.b1.interaction, cando.b1.grammar | Agreeing with so or neither plus auxiliary plus subject, too and either at the end, and the informal me too and me neither
+negative-questions-and-answers | Negative questions and answering them | grammar | B1 | do-support-questions-negation, short-answers | cando.b1.interaction | Negative yes/no questions for surprise and confirmation, and answering by the facts (yes for a positive fact) rather than by agreement with the question
+unaccusative-and-ergative-verbs | Verbs with no passive and two-way verbs | grammar | B1 | passive-present-past | cando.b1.grammar | Verbs of happening, appearing and changing state that take no passive, and verbs such as open, break and increase used both with and without an object
+subject-verb-agreement | Subject-verb agreement | grammar | B1 | third-person-s, countable-uncountable-some-any | cando.b1.grammar, cando.b1.writing | Agreement across a long subject, with everyone and each, with uncountable nouns ending in -s, with plural-only nouns, and with collective nouns (usually singular in American English, either in British)
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.reading | Workplaces, applications, schools and university, with American and British education terms
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.online | Devices, apps, accounts and online actions
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, buying, repairs and neighbours, with American and British variants
@@ -1001,7 +1208,8 @@ false-friends | False friends | vocabulary | B1 | - | cando.b1.vocabulary | Cogn
 phrasal-verbs-by-particle | Phrasal verbs by particle meaning | vocabulary | B1 | common-phrasal-verbs | cando.b1.vocabulary, cando.b1.listening | Phrasal verbs grouped by what the particle adds (completion, continuation, separation, increase)
 dependent-prepositions | Dependent prepositions | vocabulary | B1 | prepositions-of-place | cando.b1.vocabulary, cando.b1.writing | The prepositions that frequent adjectives, verbs and nouns require, learned as chunks
 us-uk-spelling-and-vocabulary | American and British spelling and words | vocabulary | B1 | spelling-sound-mismatch | cando.b1.vocabulary, cando.b1.reading | The regular spelling differences and the common word pairs, produced in American English and recognised in both
-rhotic-r-and-flap-t | American r and the flapped t | pronunciation | B1 | consonant-clusters-no-added-vowel | cando.b1.phonology, cando.b1.listening | The approximant r pronounced after vowels (General American), the flapped t between vowels, and dark l
+confusable-verb-pairs | Confusable verb pairs | vocabulary | B1 | common-verbs | cando.b1.vocabulary | Verb pairs learners merge: make vs do, say vs tell, bring vs take, borrow vs lend, look, see and watch, hear vs listen, speak vs talk, rob vs steal, rise vs raise, lie vs lay
+rhotic-r-and-flap-t | American r and the flapped t | pronunciation | B1 | consonant-clusters-no-added-vowel | cando.b1.phonology, cando.b1.listening | The approximant r pronounced after vowels (General American), the flapped t between vowels, and dark l, with l kept distinct from r and n
 linking-and-connected-speech | Linking in connected speech | pronunciation | B1 | sentence-stress-and-rhythm | cando.b1.phonology, cando.b1.listening | Consonant-to-vowel linking, linking r and the glides that join vowels
 intonation-questions-lists-tags | Intonation in questions, lists and tags | pronunciation | B1 | question-tags, sentence-stress-and-rhythm | cando.b1.phonology, cando.b1.interaction | Falls on question-word questions and statements, rises on yes/no questions and lists, and rising vs falling tags
 compound-and-phrasal-verb-stress | Stress in compounds and phrasal verbs | pronunciation | B1 | word-stress, common-phrasal-verbs | cando.b1.phonology | First-element stress in compound nouns, particle stress in phrasal verbs, and noun-verb stress pairs
@@ -1035,7 +1243,7 @@ impersonal-passive-reporting | Impersonal passive reporting | grammar | B2 | pas
 causative-have-get | Causative have and get | grammar | B2 | passive-all-forms | cando.b2.grammar | have or get plus object plus past participle for services, and get plus object plus to
 future-continuous-and-perfect | Future continuous and future perfect | grammar | B2 | future-forms-compared | cando.b2.grammar | Actions in progress at a future time and actions completed by a future time
 past-perfect-continuous | Past perfect continuous | grammar | B2 | past-perfect, present-perfect-continuous | cando.b2.grammar, cando.b2.writing | Duration of an activity up to a past point
-reporting-verbs | Reporting verbs and their patterns | grammar | B2 | reported-questions-requests, gerunds-and-infinitives-extended | cando.b2.mediation, cando.b2.writing | Reporting verbs beyond say and tell, each with its pattern (that-clause, -ing, object plus to)
+reporting-verbs | Reporting verbs and their patterns | grammar | B2 | reported-questions-requests, gerunds-and-infinitives-extended, two-object-verbs | cando.b2.mediation, cando.b2.writing | Reporting verbs beyond say and tell, each with its pattern (that-clause, -ing, object plus to)
 verb-patterns-meaning-change | Verbs whose meaning changes with to or -ing | grammar | B2 | gerunds-and-infinitives-extended | cando.b2.grammar | The verbs (remembering, stopping, trying, regretting) whose meaning depends on the form that follows
 participle-clauses | Participle clauses | grammar | B2 | defining-relative-clauses, gerunds-and-infinitives-extended | cando.b2.writing, cando.b2.reading | -ing and -ed clauses for time, reason and reduced relatives, and the dangling-participle error
 cleft-sentences | Cleft sentences | grammar | B2 | defining-relative-clauses | cando.b2.speaking, cando.b2.writing | it-clefts and what-clefts for focus and contrast
@@ -1099,9 +1307,9 @@ wordplay-and-humour | Wordplay and humour | phrasing | C1 | idiomatic-fluency | 
 written-cohesion | Written cohesion | phrasing | C1 | argument-connectors, ellipsis-and-substitution | cando.c1.writing | Reference, substitution, lexical chains and paragraphing across a long text
 register-switching | Register switching | register | C1 | formal-register, phrasal-vs-latinate-register | cando.c1.writing, cando.c1.interaction | Moving between formal, neutral and informal English in speech and writing
 online-tone-and-register | Online tone and register | register | C1 | register-switching | cando.c1.online | Adapting tone across platforms and resolving misunderstandings in writing
-strong-language-awareness | Strong language awareness | register | C1 | colloquial-and-slang-vocab | cando.c1.listening, cando.c1.vocabulary | Swearing, slurs and taboo words: how strong each is in American and British use, for recognition
-literary-and-journalistic-register | Literary and journalistic register | register | C1 | complex-noun-phrases | cando.c1.reading | Recognising the style of literary prose, broadsheet journalism and headlines
-world-englishes-awareness | World Englishes awareness | register | C1 | major-varieties-recognition | cando.c1.listening, cando.c1.online | English as a lingua franca and as a national language (Indian, Nigerian, Singaporean English): legitimate norms, not errors
+strong-language-awareness | Strong language awareness | register | C1 | colloquial-and-slang-vocab | cando.c1.listening, cando.c1.vocabulary | Swearing, slurs and taboo words: how strong each is in American and British use; recognition only
+literary-and-journalistic-register | Literary and journalistic register | register | C1 | complex-noun-phrases | cando.c1.reading | Recognising the style of literary prose, broadsheet journalism and headlines; recognition only
+world-englishes-awareness | World Englishes awareness | register | C1 | major-varieties-recognition | cando.c1.listening, cando.c1.online | English as a lingua franca and as a national language (Indian, Nigerian, Singaporean English): legitimate norms, not errors; recognition only
 ```
 
 ### C2 (17 concepts)
@@ -1121,7 +1329,7 @@ fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance | can
 genre-conventions | Genre conventions | phrasing | C2 | written-cohesion | cando.c2.writing, cando.c2.speaking | The conventions of reports, reviews, complex letters and articles, used for effect
 managing-online-friction | Managing online friction | phrasing | C2 | online-tone-and-register | cando.c2.online | Anticipating and defusing misunderstanding and emotional reactions in writing
 self-repair-and-restructuring | Self-repair and restructuring | phrasing | C2 | reformulating | cando.c2.interaction, cando.c2.speaking | Restructuring around a difficulty so smoothly that others hardly notice
-social-meaning-of-variation | Social meaning of variation | register | C2 | world-englishes-awareness, regional-accents | cando.c2.mediation, cando.c2.listening | What accent, dialect and variety choices signal in the English-speaking world, Indian English and code-mixing included
+social-meaning-of-variation | Social meaning of variation | register | C2 | world-englishes-awareness, regional-accents | cando.c2.mediation, cando.c2.listening | What accent, dialect and variety choices signal in the English-speaking world, Indian English and code-mixing included; recognition only
 institutional-and-diplomatic-register | Institutional and diplomatic register | register | C2 | register-switching | cando.c2.writing, cando.c2.online | Official, legal-adjacent and diplomatic English
 cross-cultural-mediation | Cross-cultural mediation | register | C2 | explaining-cultural-references | cando.c2.mediation | Mediating between people of different communities and expectations
 ```

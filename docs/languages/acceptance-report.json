@@ -1,0 +1,3280 @@
+[
+ {
+  "code": "fr",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "shipped",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": true,
+    "messages": []
+   }
+  }
+ },
+ {
+  "code": "es",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "pt-BR",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "it",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ca",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "gl",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ro",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "de",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "nl",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "en",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "sv",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "nb",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "da",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": false,
+    "messages": [
+     "seeds: 2 channels (need 3), 7 outlets (need 2)"
+    ]
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "fi",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "af",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "hu",
+  "curriculum": true,
+  "runtime": false,
+  "wired": "gated",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": true,
+    "messages": []
+   },
+   "C3": {
+    "ok": true,
+    "messages": []
+   },
+   "C4": {
+    "ok": true,
+    "messages": []
+   },
+   "C5": {
+    "ok": true,
+    "messages": []
+   },
+   "C6": {
+    "ok": true,
+    "messages": []
+   },
+   "R1": {
+    "ok": true,
+    "messages": []
+   },
+   "R2": {
+    "ok": true,
+    "messages": []
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "pl",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/pl.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/pl.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/pl.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/pl.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code pl"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry pl"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "cs",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/cs.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/cs.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/cs.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/cs.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code cs"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry cs"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "sk",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/sk.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/sk.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/sk.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/sk.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code sk"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry sk"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "hr",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/hr.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/hr.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/hr.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/hr.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code hr"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry hr"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ru",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ru.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ru.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ru.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ru.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ru"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ru"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "el",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/el.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/el.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/el.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/el.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code el"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry el"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "tr",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/tr.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/tr.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/tr.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/tr.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code tr"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry tr"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ja",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ja.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ja.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ja.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ja.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ja"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ja"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ko",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ko.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ko.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ko.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ko.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ko"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ko"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "zh",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/zh.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/zh.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/zh.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/zh.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code zh"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry zh"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "hi",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/hi.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/hi.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/hi.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/hi.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code hi"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry hi"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ar",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ar.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ar.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ar.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ar.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ar"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ar"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "id",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/id.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/id.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/id.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/id.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code id"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry id"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ms",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ms.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ms.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ms.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ms.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ms"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ms"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "vi",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/vi.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/vi.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/vi.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/vi.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code vi"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry vi"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "tl",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/tl.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/tl.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/tl.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/tl.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code tl"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry tl"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ceb",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ceb.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ceb.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ceb.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ceb.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ceb"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ceb"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "sw",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/sw.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/sw.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/sw.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/sw.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code sw"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry sw"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ln",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ln.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ln.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ln.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ln.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ln"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ln"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ht",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ht.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ht.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ht.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ht.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ht"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ht"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": false,
+    "messages": [
+     "not in ElevenLabs Eleven v4 supported languages, elevenlabs.io/docs/overview/models, read 2026-12-09"
+    ]
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "jam",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/jam.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/jam.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/jam.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/jam.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code jam"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry jam"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "pcm",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/pcm.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/pcm.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/pcm.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/pcm.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code pcm"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry pcm"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": false,
+    "messages": [
+     "not in ElevenLabs Eleven v4 supported languages, elevenlabs.io/docs/overview/models, read 2026-12-09"
+    ]
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": false,
+    "messages": [
+     "seeds: 8 channels (need 3), 1 outlets (need 2)"
+    ]
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "so",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/so.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/so.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/so.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/so.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code so"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry so"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "tw",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/tw.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/tw.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/tw.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/tw.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code tw"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry tw"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": false,
+    "messages": [
+     "not in ElevenLabs Eleven v4 supported languages, elevenlabs.io/docs/overview/models, read 2026-12-09"
+    ]
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "kea",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/kea.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/kea.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/kea.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/kea.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code kea"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry kea"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": false,
+    "messages": [
+     "not in ElevenLabs Eleven v4 supported languages, elevenlabs.io/docs/overview/models, read 2026-12-09"
+    ]
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": false,
+    "messages": [
+     "seeds: 4 channels (need 3), 1 outlets (need 2)"
+    ]
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "ha",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/ha.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/ha.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/ha.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/ha.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code ha"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry ha"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "am",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/am.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/am.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/am.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/am.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code am"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry am"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": false,
+    "messages": [
+     "no route in CONFIG.speak.routing"
+    ]
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ },
+ {
+  "code": "zu",
+  "curriculum": false,
+  "runtime": false,
+  "wired": "-",
+  "checks": {
+   "C1": {
+    "ok": true,
+    "messages": []
+   },
+   "C2": {
+    "ok": false,
+    "messages": [
+     "no '## Completeness checklist' section",
+     "no ```coverage block"
+    ]
+   },
+   "C3": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/notes/zu.md"
+    ]
+   },
+   "C4": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/phonology/zu.md"
+    ]
+   },
+   "C5": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/frequency/zu.md"
+    ]
+   },
+   "C6": {
+    "ok": false,
+    "messages": [
+     "missing docs/curriculum/reviews/zu.md"
+    ]
+   },
+   "R1": {
+    "ok": false,
+    "messages": [
+     "no TargetLanguageConfig with code zu"
+    ]
+   },
+   "R2": {
+    "ok": false,
+    "messages": [
+     "no CONFIG.languages / CONFIG.gatedLanguages entry zu"
+    ]
+   },
+   "R3": {
+    "ok": false,
+    "messages": [
+     "lexiconVersion not set"
+    ]
+   },
+   "R4": {
+    "ok": true,
+    "messages": []
+   },
+   "R5": {
+    "ok": true,
+    "messages": []
+   },
+   "R6": {
+    "ok": true,
+    "messages": []
+   },
+   "R7": {
+    "ok": false,
+    "messages": [
+     "no conceptMap or starterSet capability"
+    ]
+   }
+  }
+ }
+]

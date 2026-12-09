@@ -257,6 +257,181 @@ struct ReadCaptureTests {
         return s
     }
 
+    @Test func aReviewedMeaningCannotAttestADifferentOpaqueSourceRevision() throws {
+        let store = quietStore()
+        let original = try contextualSource(scope: .synthetic, revision: "synthetic-révision")
+        let replacement = try contextualSource(scope: .synthetic, revision: "synthetic-re\u{0301}vision")
+        let first = try contextualDraft(store: store, source: original, token: 1, senseID: "bird", meaning: "crane bird")
+        let second = try contextualDraft(store: store, source: replacement, token: 1, senseID: "bird", meaning: "crane bird")
+        let reviewed = try #require(first.reviewedGloss)
+        let selection = try #require(second.contextualSelection)
+        #expect(reviewed.selection.spans.first?.revision == selection.spans.first?.revision,
+                "Swift String equality considers the Unicode spellings equivalent")
+        #expect(!reviewed.attests(selection))
+        store.maySaveContextualSelection = { selected, _ in replacement.validates(selected) }
+        var mismatched = second
+        mismatched.reviewedGloss = reviewed
+        #expect(store.capture(mismatched, now: now) == .rejected)
+
+        let pending = try #require(CaptureBuilder.contextualDraft(selection: reviewed.selection,
+            access: store.libraryAccess(in: .synthetic), sourceType: .listening, sourceTab: "watch",
+            lookup: .unavailable(.offline)))
+        store.maySaveContextualSelection = { selected, _ in original.validates(selected) }
+        guard case .saved(let queued) = store.capture(pending, now: now) else {
+            Issue.record("the original revision should be retained pending review"); return
+        }
+        store.maySaveContextualSelection = { selected, _ in replacement.validates(selected) }
+        guard case .saved(let saved) = store.capture(second, now: now) else {
+            Issue.record("the replacement revision should save with its own reviewed meaning"); return
+        }
+        #expect(saved.id != queued.id)
+        #expect(store.pendingTranslations.map(\.id) == [queued.id])
+    }
+
+    @Test func reviewedSensesSaveSeparatelyAndReopenWithTheirOriginalSchedule() throws {
+        let defaults = ScratchDefaults()
+        let store = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        store.beginSession(userId: "synthetic-owner")
+        let source = try contextualSource(scope: .synthetic)
+        store.maySaveContextualSelection = { selection, _ in source.validates(selection) }
+        let first = try contextualDraft(store: store, source: source, token: 1, senseID: "bird", meaning: "crane bird")
+        let second = try contextualDraft(store: store, source: source, token: 4, senseID: "machine", meaning: "lifting crane")
+        guard case .saved(let bird) = store.capture(first, now: now),
+              case .saved(let crane) = store.capture(second, now: now) else {
+            Issue.record("both fixture senses should create cards"); return
+        }
+        #expect(bird.id != crane.id)
+        #expect(bird.frenchWord == crane.frenchWord)
+        #expect(bird.originalContext?.sentence == source.cues[0].text)
+        #expect(bird.contextualSelection?.spans[0].range == 3..<7)
+        #expect(crane.contextualSelection?.spans[0].range == 19..<23)
+        #expect(crane.contextualSelection?.attributionID == "synthetic-attribution")
+        #expect(bird.reviewedSense?.examples.map(\.id) == ["synthetic-example"])
+        #expect(bird.exampleSentence != "Generated example")
+        let access = store.personalLibraryAccess
+        let matches = store.libraryMatches(query: "grue", access: access)
+        #expect(Set(matches.map(\.meaning)) == ["crane bird", "lifting crane"])
+        let birdRoute = try #require(matches.first { $0.reference.cardID == bird.id }?.reference)
+        store.recordReview(gapId: bird.id, correct: true, now: now.addingTimeInterval(300))
+        let reviewed = try #require(store.openLibraryCard(birdRoute, access: access))
+        #expect(reviewed.reviewCount == 1)
+        #expect(store.capture(first, now: now.addingTimeInterval(600)) == .duplicate(reviewed))
+        store.flush()
+
+        let relaunched = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        func freshBirdRoute() throws -> LibraryCardReference {
+            let matches = relaunched.libraryMatches(query: "grue", access: relaunched.personalLibraryAccess)
+            return try #require(matches.first { $0.reference.cardID == bird.id }?.reference)
+        }
+        #expect(relaunched.openLibraryCard(birdRoute, access: relaunched.personalLibraryAccess) == nil)
+        let reopenedRoute = try freshBirdRoute()
+        #expect(relaunched.openLibraryCard(reopenedRoute, access: relaunched.personalLibraryAccess) == reviewed)
+        #expect(relaunched.openLibraryCard(reopenedRoute, access: relaunched.personalLibraryAccess)?.fsrs == reviewed.fsrs)
+        #expect(relaunched.libraryMatches(query: "grue", access: relaunched.personalLibraryAccess).count == 2)
+
+        #expect(relaunched.switchTargetLanguage(to: "xx", now: now))
+        var overlappingID = reviewed
+        overlappingID.language = "xx"
+        overlappingID.englishTranslation = "other target"
+        relaunched.gaps = [overlappingID]
+        #expect(relaunched.openLibraryCard(birdRoute, access: access) == nil)
+        #expect(relaunched.openLibraryCard(birdRoute, access: relaunched.personalLibraryAccess) == nil)
+        #expect(relaunched.capture(first, now: now) == .rejected)
+        #expect(relaunched.gaps.first?.englishTranslation == "other target")
+        #expect(relaunched.switchTargetLanguage(to: "fr", now: now))
+        #expect(relaunched.openLibraryCard(reopenedRoute, access: relaunched.personalLibraryAccess) == nil)
+        let returnedRoute = try freshBirdRoute()
+        #expect(relaunched.openLibraryCard(returnedRoute, access: relaunched.personalLibraryAccess)?.reviewCount == 1)
+
+        relaunched.beginSession(userId: "synthetic-other-owner")
+        relaunched.gaps = [reviewed]
+        #expect(relaunched.openLibraryCard(birdRoute, access: relaunched.personalLibraryAccess) == nil)
+        #expect(relaunched.libraryMatches(query: "grue", access: access).isEmpty)
+    }
+
+    @Test func privateClassCaptureRequiresCurrentPermissionForThatSelection() throws {
+        let store = quietStore()
+        store.beginSession(userId: "synthetic-learner")
+        let firstClass = ContextualCaptureScope.classroom(id: "synthetic-a")
+        let secondClass = ContextualCaptureScope.classroom(id: "synthetic-b")
+        let allowed = try contextualSource(scope: firstClass)
+        let denied = try contextualSource(scope: secondClass)
+        let first = try contextualDraft(store: store, source: allowed, token: 1, senseID: "bird", meaning: "crane bird")
+        let second = try contextualDraft(store: store, source: denied, token: 1, senseID: "bird", meaning: "crane bird")
+        #expect(store.capture(first, now: now) == .rejected, "the absent policy denies by default")
+        store.maySaveContextualSelection = { selection, access in access.scope == firstClass && allowed.validates(selection) }
+        guard case .saved(let card) = store.capture(first, now: now) else {
+            Issue.record("the active fixture grant permits a private save"); return
+        }
+        #expect(store.capture(second, now: now) == .rejected)
+        #expect(store.gaps.count == 1)
+        let personal = store.personalLibraryAccess
+        let match = try #require(store.libraryMatches(query: "grue", access: personal).first)
+        #expect(store.openLibraryCard(match.reference, access: personal)?.contextualSelection?.scope == firstClass)
+        for scope in [firstClass, secondClass] {
+            let classAccess = store.libraryAccess(in: scope)
+            #expect(store.libraryMatches(query: "grue", access: classAccess).isEmpty)
+            #expect(store.openLibraryCard(match.reference, access: classAccess) == nil)
+            #expect(store.openLibraryCard(LibraryCardReference(cardID: card.id, access: classAccess), access: classAccess) == nil)
+        }
+        let replacement = try contextualSource(scope: firstClass, revision: "synthetic-revision-2")
+        store.maySaveContextualSelection = { selection, _ in replacement.validates(selection) }
+        #expect(store.capture(first, now: now) == .rejected, "the saved card doesn't bypass a changed source revision")
+        #expect(store.openLibraryCard(match.reference, access: personal)?.contextualSelection?.spans[0].revision == "synthetic-revision-1")
+    }
+
+    @Test func aPendingContextualCaptureCanReceiveTheReviewedMeaningInPlace() async throws {
+        let store = quietStore()
+        let source = try contextualSource(scope: .synthetic)
+        store.maySaveContextualSelection = { selection, _ in source.validates(selection) }
+        let reviewed = try contextualDraft(store: store, source: source, token: 1, senseID: "bird", meaning: "crane bird")
+        let selection = try #require(reviewed.contextualSelection)
+        let pending = try #require(CaptureBuilder.contextualDraft(selection: selection,
+            access: store.libraryAccess(in: .synthetic), sourceType: .listening, sourceTab: "watch",
+            lookup: .unavailable(.offline), note: "Synthetic private note"))
+        guard case .saved(let queued) = store.capture(pending, now: now) else {
+            Issue.record("the selection should be retained while the meaning is pending"); return
+        }
+        #expect(queued.needsTranslation)
+        let automatic = await store.resolvePendingTranslations { _, _ in
+            Issue.record("synthetic source text must stay off the legacy resolver")
+            return .unavailable(.serviceError)
+        }
+        #expect(automatic == 0)
+        guard case .saved(let complete) = store.capture(reviewed, now: now.addingTimeInterval(600)) else {
+            Issue.record("the reviewed sense should resolve the pending card"); return
+        }
+        #expect(complete.id == queued.id)
+        #expect(complete.fsrs == queued.fsrs)
+        #expect(complete.originalContext == queued.originalContext)
+        #expect(complete.explanation.contains("Synthetic private note"))
+        #expect(complete.reviewedSense?.senseID == "bird")
+        #expect(!complete.needsTranslation)
+        #expect(store.capture(pending, now: now) == .duplicate(complete))
+        #expect(store.gaps.count == 1)
+    }
+
+    private func contextualSource(scope: ContextualCaptureScope,
+                                  revision: String = "synthetic-revision-1") throws -> ContextualCaptureSource {
+        try #require(ContextualCaptureSource(scope: scope, targetLanguageCode: "fr", itemID: "synthetic-media",
+            attributionID: "synthetic-attribution",
+            cues: [.init(id: "synthetic-cue", revision: revision, text: "La grue observe la grue.", timestamp: 4,
+                         tokenRanges: [0..<2, 3..<7, 8..<15, 16..<18, 19..<23])], allowsCrossCueSelection: false))
+    }
+
+    private func contextualDraft(store: AppStore, source: ContextualCaptureSource, token: Int,
+                                 senseID: String, meaning: String) throws -> CaptureDraft {
+        let endpoint = ContextualCaptureSource.Token(cueID: "synthetic-cue", index: token)
+        let selection = try #require(source.select(from: endpoint, through: endpoint))
+        let gloss = WordGloss(term: "dictionary form", translation: meaning, explanation: "Synthetic meaning",
+                              example: "Generated example", exampleTranslation: "Generated translation")
+        let reviewed = ReviewedCaptureGloss(selection: selection, gloss: gloss,
+            sense: ReviewedSense(inventoryID: "synthetic-inventory", senseID: senseID,
+                examples: [.init(id: "synthetic-example", text: "Voilà la grue.", translation: "There is the crane.")]))
+        return try #require(CaptureBuilder.contextualDraft(selection: selection, access: store.libraryAccess(in: source.scope),
+            sourceType: .listening, sourceTab: "watch", lookup: .gloss(gloss), reviewed: reviewed))
+    }
+
     @Test func captureDerivesCategoryFromPartOfSpeechAndRegister() {
         let s = quietStore()
         func cat(_ draft: CaptureDraft) -> GapCategory? {

@@ -447,6 +447,16 @@ nonisolated struct FeedMicroLesson: Hashable, Sendable {
     /// The skill card's common mistake, when it has one.
     let commonMistake: String?
     let items: [FeedMicroItem]
+    var exampleSourceReference: SourceTextReference? = nil
+    /// Reviewed annotation of the worked example, supplied by its content adapter.
+    var exampleReadingAid: ScriptReadingAid? = nil
+
+    @MainActor
+    func readingPresentation(in store: AppStore) -> ScriptReadingAidPresentation {
+        guard let source = exampleFrench, let reference = exampleSourceReference,
+              let aid = exampleReadingAid else { return .unavailable }
+        return aid.presentation(for: SourceTextCue(reference: reference, text: source), conceptId: conceptId, in: store)
+    }
 }
 
 /// The learner's answers on one micro lesson card.
@@ -617,6 +627,9 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
     var clipEnd: Double?
     var durationSeconds: Int?
     var articleId: String?
+    var sourcePageRef: SourceRef?
+    /// Pool-backed entries can be rechecked against the current source catalogue.
+    var checksSourceEntryOnOpen: Bool?
     var topic: FeedTopic
     var savedAt: Date
 
@@ -633,13 +646,50 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
         clipEnd = item.video?.clipEnd
         durationSeconds = item.video?.durationSeconds
         articleId = item.article?.id
+        sourcePageRef = SourceRef.of(item)
+        checksSourceEntryOnOpen = item.origin != nil && sourcePageRef != nil
         topic = item.topic
         self.savedAt = savedAt
     }
 
+    init?(sourceVideo target: SourcePlayTarget, source: SourceRef, savedAt: Date) {
+        let video = target.video
+        guard (source.kind == .video || source.kind == .official),
+              let original = WatchOnYouTube.url(videoId: video.videoId, isShort: false) else { return nil }
+        if let window = target.moment {
+            guard window.start.isFinite, window.end.isFinite,
+                  window.start >= 0, window.end > window.start else { return nil }
+            let start = window.start == 0 ? 0 : window.start
+            id = "source:\(source.key):episode:\(video.videoId)@\(start)-\(window.end)"
+        } else {
+            id = "source:\(source.key):episode:\(video.videoId)"
+        }
+        kind = .clip
+        title = video.title
+        creator = video.channel
+        platform = .youtube
+        url = original.absoluteString
+        videoId = video.videoId
+        thumbnailUrl = video.thumbnailUrl
+        clipStart = target.moment?.start
+        clipEnd = target.moment?.end
+        durationSeconds = video.durationSeconds
+        articleId = nil
+        sourcePageRef = source
+        checksSourceEntryOnOpen = true
+        topic = .entertainment
+        self.savedAt = savedAt
+    }
+
+    var videoWindow: ClipWindow? {
+        guard kind == .clip, let clipStart, let clipEnd,
+              clipStart.isFinite, clipEnd.isFinite, clipStart >= 0, clipEnd > clipStart else { return nil }
+        return ClipWindow(start: clipStart, end: clipEnd)
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id, kind, title, creator, platform, url, videoId, thumbnailUrl
-        case clipStart, clipEnd, durationSeconds, articleId, topic, savedAt
+        case clipStart, clipEnd, durationSeconds, articleId, sourcePageRef, checksSourceEntryOnOpen, topic, savedAt
     }
 
     init(from decoder: Decoder) throws {
@@ -656,6 +706,8 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
         clipEnd = try? c.decodeIfPresent(Double.self, forKey: .clipEnd)
         durationSeconds = try? c.decodeIfPresent(Int.self, forKey: .durationSeconds)
         articleId = try? c.decodeIfPresent(String.self, forKey: .articleId)
+        sourcePageRef = try? c.decodeIfPresent(SourceRef.self, forKey: .sourcePageRef)
+        checksSourceEntryOnOpen = try? c.decodeIfPresent(Bool.self, forKey: .checksSourceEntryOnOpen)
         topic = (try? c.decodeIfPresent(FeedTopic.self, forKey: .topic)) ?? .entertainment
         savedAt = (try? c.decodeIfPresent(Date.self, forKey: .savedAt)) ?? Date(timeIntervalSince1970: 0)
     }

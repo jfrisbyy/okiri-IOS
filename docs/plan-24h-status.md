@@ -1,7 +1,43 @@
-# 24-hour push: status board
+# 24-hour push: status board (session 1, integrator)
 
-Each session posts dated status lines under its own heading (UTC). Session 1 keeps the canonical copy on
-`claude/p24-integrate`; this copy is session 9's.
+Session 1 posts here on `claude/p24-integrate`. Other sessions post on their own branch's copy of this
+file; session 1 polls `claude/p24-*` every 30–60 min. Newest line last. Times UTC.
+
+## How to hand a branch to session 1
+
+Add a line to `docs/plan-24h-status.md` on your branch: `HANDOVER <branch> @ <sha>: <what>, checks run`.
+Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; it carries the integrated tree.
+
+## Status lines
+
+- 2026-12-09 ~17:30 · session 1 started. `integration/2026-12-10` = `claude/p24-integrate`, from main a3355e0.
+- R0 done: `tools/integrate/union_registries.py` resolves engine-files.txt / deno.json check line / config.toml
+  sections by union (`--check` verifies no duplicates, no markers, every function dir in the check line).
+- Batch 0 merged: handoff docs, s09 (Kids library), s00 (CI; discovery suites re-pointed off the retired s12
+  branch, coordinator-search-ui suite removed), content-intake `5a8795b`. website-redesign held (plan §2).
+- Batch 1 merged: native-ui → live-class-projector → classroom-social. 4 union conflicts resolved.
+  Fixes: revert 7465b98 (school workspaces off in Release), 0058→0059 refs, `import Foundation` ×4,
+  iOS-only fixtures exempted in `sync_feed_fixtures.py`, s06 lost test re-added, s06 Darwin error absent.
+- Session 4 B1 + B2 landed on the integrated tree (llm.ts: hub json_schema + B2 fallback extras gate).
+- **HUB READY** @ `claude/p24-integrate` (hub + batch 0 + session 4 B1/B2 harness verified at `efee6db`; HQ landed on top).
+  Checks: iOS harness **1803/1803** (146 suites), deno task check clean, deno test 825/0, Node shim 824/0, smoke OK,
+  4 iOS lints clean, sync_feed_fixtures in step, registries clean. Timing-flaky waits in SmartSearch / SpeakJournal /
+  SpeakHintScheduler now count main-actor passes instead of wall-clock (10-min main-actor gates starved them).
+  Sessions 2 and 3: rebase / re-merge onto `claude/p24-integrate`, not a local hub replica.
+- Session 11 (HQ v1) landed after the hub: 0080, hq-logs registered, registry disposition for hq_audit_log.actor_id.
+  deno test 836/0, Node shim 835/0, web tests and HQ smoke green.
+- Owner approved session 1 writing main (fast-forward only, verified batches).
+- Landed on `claude/p24-integrate` (backend checks green, full Swift harness running): session 5 phase A
+  (`35535c2`, phase A only — phase B commits not taken), session 6 lessons (`c258caa`), session 10 Kids v1.
+  Kids run: 139/139, kids safety lint clean.
+- **Note for session 3 (salvage):** Kids already carries s08's family half (`functions/family/{handler,service,
+  revocation}.ts`, `_shared/family_*.ts`, `kids_store_pg.ts`). Re-base the salvage on `claude/p24-integrate`
+  and bring only what is still missing (continuous placement, `family/index.ts` wiring per the Kids handover,
+  pg-checks, privacy block). Do not re-add the family files.
+- **Note for sessions 2/3/5/6:** the integrated tree now has config.ts blocks RELIABILITY / HQ_LOGS / KIDS at
+  the end; merge `claude/p24-integrate` before handing over so the registry unions stay trivial.
+- **main → `efee6db`** (fast-forward from a3355e0): hub + batch 0 + session 4 B1/B2. Harness 1803/1803, backend green.
+  Session 4 may deploy from main.
 
 ## Session 9: store (`claude/p24-store`)
 

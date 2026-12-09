@@ -337,6 +337,26 @@ class Store:
                    "values (?,?,?,?,?,?,?)", (jid, kind, "queued", lang, json.dumps(inp), now, now))
         return jid
 
+    def put_caption_upload(self, jid: str, lang: str, inp: dict, request_digest: str) -> tuple[bool, str]:
+        """Claim one caption job across worker processes sharing this database."""
+        now = time.time()
+        cursor = self._exec(
+            "insert into jobs (id, kind, status, lang, input, created_at, updated_at) "
+            "values (?, 'caption', 'queued', ?, ?, ?, ?) on conflict(id) do nothing",
+            (jid, lang, json.dumps({**inp, "request_digest": request_digest}), now, now),
+        )
+        if cursor.rowcount:
+            return True, "queued"
+        existing = self._exec("select kind, status, input from jobs where id = ?", (jid,)).fetchone()
+        if (existing is None or existing["kind"] != "caption"
+                or json.loads(existing["input"]).get("request_digest") != request_digest):
+            raise StoreError("idempotency key already has another caption request")
+        return False, existing["status"]
+
+    def start_job(self, jid: str) -> bool:
+        return self._exec("update jobs set status = 'running', updated_at = ? where id = ? and status = 'queued'",
+                          (time.time(), jid)).rowcount == 1
+
     def update_job(self, jid: str, status: str, result: dict | None = None, error: str | None = None) -> None:
         self._exec("update jobs set status = ?, result = coalesce(?, result), error = ?, updated_at = ? "
                    "where id = ?", (status, json.dumps(result, ensure_ascii=False) if result is not None else None,
@@ -347,7 +367,7 @@ class Store:
 
         Privacy promise: a transcript is kept only until it is delivered. When the
         job is done or failed, the returned copy carries the result and the row's
-        result and input (audio URL, file name) are nulled in the same step, with
+        result and input (audio URL, file name; only the retry fingerprint stays) are nulled in the same step, with
         delivered_at set. A later read sees the status with result None and
         delivered True. A clip kept with consent is untouched (it lives in clips
         and captions, not in jobs).
@@ -355,8 +375,11 @@ class Store:
         with self._lock:
             job = self.get_job(jid)
             if job and job["status"] in ("done", "failed") and job["delivered_at"] is None:
-                self._exec("update jobs set result = null, input = '{}', delivered_at = ? where id = ?",
-                           (time.time(), jid))
+                # Only the upload retry fingerprint survives (a hash, no audio, URL or name), so a retried
+                # upload with the same Idempotency-Key still matches its job until the row is pruned.
+                kept = {k: v for k, v in job["input"].items() if k == "request_digest"}
+                self._exec("update jobs set result = null, input = ?, delivered_at = ? where id = ?",
+                           (json.dumps(kept), time.time(), jid))
         if job:
             job["delivered"] = job["delivered_at"] is not None or job["status"] in ("done", "failed")
         return job

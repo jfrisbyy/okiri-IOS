@@ -1,5 +1,7 @@
 # Dutch (`nl`): launch readiness brief
 
+> **Update, 9 December 2026 (session 7):** this language passed the curriculum gate of `docs/languages/STANDARD.md`. The current map, notes, phonology, frequency plan and review log are `docs/curriculum/nl.md`, `notes/nl.md`, `phonology/nl.md`, `frequency/nl.md` and `reviews/nl.md`; where this brief disagrees with them (concept counts, the frequency source, comma or variety rules), those files win. Status per check: `docs/languages/acceptance-report.md`.
+
 **Status:** for owner review, 8 December 2026. Documents only; nothing here changes code.
 The concept map is `docs/curriculum/nl.md` (216 concepts, A1–C2, passes `validate.py`).
 

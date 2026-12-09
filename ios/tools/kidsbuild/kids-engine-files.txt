@@ -1,0 +1,18 @@
+# Engine/ files the Kids harness compiles (paths relative to ios/OkiriKids/).
+# Every file in Engine/ belongs here: Engine/ is view-free and Foundation-only by contract.
+Engine/KidsModels.swift
+Engine/KidsTuning.swift
+Engine/KidsContentLoader.swift
+Engine/KidsMastery.swift
+Engine/AdventureComposer.swift
+Engine/KidsGames.swift
+Engine/KidsSpeechMatcher.swift
+Engine/KidsSession.swift
+Engine/KidsTimeLimits.swift
+Engine/KidsRewards.swift
+Engine/ParentalGate.swift
+Engine/KidsProgressStore.swift
+Engine/ParentSummary.swift
+Engine/KidsLearnTogether.swift
+Engine/KidsColouring.swift
+Engine/KidsSimonSays.swift

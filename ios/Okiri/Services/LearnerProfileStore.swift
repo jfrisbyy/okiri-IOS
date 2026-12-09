@@ -15,6 +15,10 @@
 import Foundation
 import Observation
 
+private func learnerReadLanguageCode(_ code: String) -> String {
+    code.trimmingCharacters(in: .whitespaces).lowercased()
+}
+
 @MainActor
 @Observable
 final class LearnerProfileStore {
@@ -37,6 +41,11 @@ final class LearnerProfileStore {
     // MARK: Reads
 
     func profile(language code: String) -> LearnerProfile { book.profiles[code] ?? LearnerProfile() }
+
+    /// Learner-facing inspection of one target's saved facts.
+    func kiriMemoryFacts(language code: String, now: Date = Date()) -> [KiriFact] {
+        KiriMemory.inspectableFacts(profile(language: learnerReadLanguageCode(code)), now: now)
+    }
 
     var memorySettings: KiriMemorySettings { book.memory }
 
@@ -133,6 +142,16 @@ final class LearnerProfileStore {
     }
 }
 
+/// The personal evidence and schedule for one concept in one exact target language.
+nonisolated struct LearnerConceptHistory: Hashable, Sendable {
+    let readiness: MasteryStatus
+    /// The most recent qualifying signal. Older rows may have proof without an exact timestamp.
+    let lastQualifyingSignalAt: Date?
+    let owedProof: [MasteryRequirement]
+    /// The earliest review or check-in opportunity, which may be upcoming.
+    let dueOpportunityAt: Date?
+}
+
 // MARK: - FE-17 Learner profile (AppStore; edit only inside this block)
 
 extension AppStore {
@@ -145,7 +164,41 @@ extension AppStore {
     }
 
     /// The current target language's profile.
-    var learnerProfile: LearnerProfile { learnerProfiles.profile(language: currentTargetLanguage.code) }
+    var learnerProfile: LearnerProfile { learnerProfiles.profile(language: activeLanguageCode) }
+
+    /// Read the signed-in learner's personal record without switching the active target.
+    func personalConceptHistory(conceptId: String, language requestedCode: String,
+                                now: Date = Date()) -> LearnerConceptHistory? {
+        let code = learnerReadLanguageCode(requestedCode)
+        guard isLearning(code) else { return nil }
+        let targetConcepts: [Concept]
+        let targetGaps: [GapItem]
+        if code == activeLanguageCode {
+            targetConcepts = concepts
+            targetGaps = gaps
+        } else {
+            guard let record = parkedLanguageRecord(code) else { return nil }
+            targetConcepts = record.concepts ?? []
+            targetGaps = record.gaps
+        }
+        guard let stored = targetConcepts.first(where: { $0.id == conceptId }),
+              stored.lastQualifyingEvidenceAt != nil || !stored.proof.isEmpty || stored.testedObservations > 0 else {
+            return nil
+        }
+        // Parked rows decode before their authored taxonomy metadata is restored on activation.
+        let concept = code != activeLanguageCode && code == LanguageOffer.authoredContentLanguageCode
+            ? ConceptTaxonomy.refreshed([stored]).first ?? stored : stored
+        let dueOnCard = targetGaps.lazy.filter { gap in
+            gap.conceptId == conceptId && !gap.isProbe && !gap.needsTranslation
+                && learnerReadLanguageCode(gap.language ?? TargetLanguageConfig.legacySaveLanguageCode) == code
+        }.map { gap in
+            gap.isDueForMasteryCheck(at: now) ? min(now, gap.nextReviewAt) : gap.nextReviewAt
+        }.min()
+        let dueOpportunity = [dueOnCard, concept.nextCheckInAt].compactMap { $0 }.min()
+        return LearnerConceptHistory(readiness: concept.masteryStatus,
+                                     lastQualifyingSignalAt: concept.lastQualifyingEvidenceAt,
+                                     owedProof: MasteryRule.needs(concept), dueOpportunityAt: dueOpportunity)
+    }
 
     /// Change a language's profile (the current one by default) and queue the account push.
     func updateLearnerProfile(language code: String? = nil, _ change: (inout LearnerProfile) -> Void) {
@@ -204,7 +257,23 @@ extension AppStore {
 
     /// What Kiri may say it remembers (nil without the learner's memory setting or the AI consent).
     func kiriPromptContext(consent: KiriMemoryConsent = PrivacyStoreKiriConsent(), now: Date = Date()) -> KiriPromptContext? {
-        KiriMemory.promptContext(learnerProfile, settings: learnerProfiles.memorySettings, consent: consent, now: now)
+        kiriPromptContext(language: activeLanguageCode, consent: consent, now: now)
+    }
+
+    /// Read Kiri's permitted prompt context for an exact personal target.
+    func kiriPromptContext(language requestedCode: String, consent: KiriMemoryConsent = PrivacyStoreKiriConsent(),
+                           now: Date = Date()) -> KiriPromptContext? {
+        let code = learnerReadLanguageCode(requestedCode)
+        guard isLearning(code) else { return nil }
+        return KiriMemory.promptContext(learnerProfiles.profile(language: code), settings: learnerProfiles.memorySettings,
+                                        consent: consent, now: now)
+    }
+
+    /// Read context for an in-flight Kiri request only while its learner activation is current.
+    func kiriPromptContext(activation: LearnerActivation, consent: KiriMemoryConsent = PrivacyStoreKiriConsent(),
+                           now: Date = Date()) -> KiriPromptContext? {
+        guard isCurrentActivation(activation) else { return nil }
+        return kiriPromptContext(language: activation.languageCode, consent: consent, now: now)
     }
 
     /// The learner's band is narrow: placed, or self-reported.
@@ -212,8 +281,9 @@ extension AppStore {
 
     /// FE-23: what the ask scheduler reads about the learner in `code` (the feed adds its news share).
     /// `taste` is the feed's (nil: the active language's taste for its own code, none for another).
-    func profilingFeedState(language code: String, now: Date, taste given: FeedTaste? = nil,
+    func profilingFeedState(language requestedCode: String, now: Date, taste given: FeedTaste? = nil,
                             newsShare: Double = 0) -> ProfilingFeedState {
+        let code = learnerReadLanguageCode(requestedCode)
         let profile = learnerProfiles.profile(language: code)
         let prefs = newsPreferences.preferences(language: code)
         let newsAnswered = profile.profiling.record(.newsWanted).answered > 0
@@ -224,15 +294,21 @@ extension AppStore {
             newsHidden: taste.isHidden(.news),
             newsShare: newsShare,
             newsSet: newsAnswered || !prefs.emphasis.isEmpty || prefs.countryOverride != nil,
-            levelKnown: hasCompletedAssessment || profile.levelSelfReport != nil,
+            levelKnown: assessmentCompleted(language: code) || profile.levelSelfReport != nil,
             countryKnown: prefs.country(deviceRegion: Locale.current.region?.identifier) != nil,
             followsCount: follows.list(language: code).activeCount,
             domainsWithEvidence: domains)
     }
 
+    private func assessmentCompleted(language code: String) -> Bool {
+        if code == activeLanguageCode { return hasCompletedAssessment }
+        return isLearning(code) && parkedLanguageRecord(code)?.hasCompletedAssessment == true
+    }
+
     /// FE-23: `profileCompleteness` of `code` (0…1): taste, news, level and goals.
-    func profileCompleteness(language code: String, now: Date = Date(), taste: FeedTaste? = nil) -> Double {
-        ProfilingAsks.profileCompleteness(profile: learnerProfiles.profile(language: code),
+    func profileCompleteness(language requestedCode: String, now: Date = Date(), taste: FeedTaste? = nil) -> Double {
+        let code = learnerReadLanguageCode(requestedCode)
+        return ProfilingAsks.profileCompleteness(profile: learnerProfiles.profile(language: code),
                                           feed: profilingFeedState(language: code, now: now, taste: taste))
     }
 

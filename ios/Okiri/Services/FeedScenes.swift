@@ -261,16 +261,22 @@ final class FeedSceneController {
         state.status = .replying
         states[item.id] = state
         let id = item.id
+        let activation = store.learnerActivation
         return Task { [weak self] in
-            guard let self else { return }
+            guard let self, store.isCurrentActivation(activation) else { return }
             if source.isJudged,
                let judgement = await self.store.judgeSceneReply(reply, conceptId: scene.conceptId,
                                                                 checker: self.responder.checker, now: now) {
-                self.states[id]?.judgements[turn.id] = judgement
+                guard store.isCurrentActivation(activation) else { return }
+                if self.states[id]?.turns.contains(where: { $0.id == turn.id }) == true {
+                    self.states[id]?.judgements[turn.id] = judgement
+                }
             } else {
+                guard store.isCurrentActivation(activation) else { return }
                 self.store.recordLearningActivity(now: now)
             }
-            await self.respond(id, scene: scene)
+            guard self.states[id]?.turns.contains(where: { $0.id == turn.id }) == true else { return }
+            await self.respond(id, scene: scene, activation: activation)
         }
     }
 
@@ -280,7 +286,8 @@ final class FeedSceneController {
         guard let scene = item.scene, case .failed = states[item.id]?.status else { return nil }
         states[item.id]?.status = .replying
         let id = item.id
-        return Task { [weak self] in await self?.respond(id, scene: scene) }
+        let activation = store.learnerActivation
+        return Task { [weak self] in await self?.respond(id, scene: scene, activation: activation) }
     }
 
     /// Scrolling away ends the scene. A reply the learner gave keeps its judgement;
@@ -293,7 +300,8 @@ final class FeedSceneController {
     /// Forget every scene (a feed refresh).
     func reset() { states = [:] }
 
-    private func respond(_ id: String, scene: FeedScene) async {
+    private func respond(_ id: String, scene: FeedScene, activation: LearnerActivation) async {
+        guard store.isCurrentActivation(activation) else { return }
         guard let history = states[id]?.turns, states[id]?.status.isOver == false,
               let scenario = FeedScenes.tutorScenario(for: scene) else {
             if states[id]?.status == .replying { states[id]?.status = .failed(.badResponse) }
@@ -301,7 +309,8 @@ final class FeedSceneController {
         }
         let level = store.learnerLevel
         let result = await responder.reply(scenario, level, history, store.concepts)
-        guard var state = states[id], !state.status.isOver else { return }
+        guard !Task.isCancelled, store.isCurrentActivation(activation),
+              var state = states[id], !state.status.isOver, state.turns == history else { return }
         switch result {
         case .failure(let failure):
             // A reply the guardrails withheld: the learner's message leaves the thread,
@@ -320,7 +329,8 @@ final class FeedSceneController {
         guard scene.mode == .text, states[id]?.status == .waiting, let thread = states[id]?.turns else { return }
         // A suggested reply for the next turn; none when the service cannot give one.
         if case .success(let hint) = await responder.hint(scenario, level, thread),
-           states[id]?.status == .waiting, states[id]?.turns.count == thread.count {
+           !Task.isCancelled, store.isCurrentActivation(activation),
+           states[id]?.status == .waiting, states[id]?.turns == thread {
             states[id]?.suggestions = [hint.french]  // language-lint: allow the conversation hint's target-language field name
         }
     }

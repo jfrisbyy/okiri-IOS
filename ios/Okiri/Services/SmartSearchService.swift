@@ -2,13 +2,15 @@
 //  SmartSearchService.swift
 //  Okiri
 //
-//  The smart search's network sources (docs/smart-search.md). Every one works
-//  SIGNED OUT: requests carry the public anon/publishable key, the learner's
+//  The smart search's network sources (docs/smart-search.md). Public paths work
+//  signed out. Requests carry the public anon/publishable key, the learner's
 //  session token when there is one, and the install id (`x-okiri-install`, the
 //  same UUID telemetry uses) that the backend limits per install, per IP and per
 //  day. Nothing here sends a user id; the query text goes only to `search` and
-//  `web-search`, which need it, and which keep it only in their shared caches.
+//  `web-search` for those searches and `typed-search` for catalogue discovery.
+//  The legacy search sources keep query text only in their shared caches.
 //
+//    • catalogue — `POST typed-search` (scope-bound query, preview and open);
 //    • videos — `POST search` (pool first, then live YouTube within caps);
 //    • web    — `POST web-search` (Perplexity cited pages + a short AI answer);
 //    • news and posts — `GET originals?topicIds=…` (the shared originals by the
@@ -28,9 +30,19 @@ nonisolated protocol SmartSearchSources: Sendable {
     func originals(topicIds: [Int]) async -> [SmartSearchResult]
 }
 
+/// Catalogue discovery and route resolution share the same scope-bound endpoint.
+nonisolated protocol SmartSearchTypedSources: Sendable {
+    func catalogue(query: SmartSearchTypedQuery, languageCode: String, scope: SmartSearchCatalogueScope,
+                   installId: String) async -> SmartSearchCatalogueResponse?
+    func catalogueTarget(_ target: SmartSearchCatalogueTarget, purpose: SmartSearchCataloguePurpose,
+                         languageCode: String, scope: SmartSearchCatalogueScope,
+                         installId: String) async -> SmartSearchCatalogueResponse?
+}
+
 /// The HTTP pieces, pure (tested).
 nonisolated enum SmartSearchRequests {
     static let installHeader = "x-okiri-install"
+    static let typedFunction = "typed-search"
     static let videoFunction = "search"
     static let webFunction = "web-search"
     static let originalsFunction = "originals"
@@ -39,8 +51,14 @@ nonisolated enum SmartSearchRequests {
     /// anon key: signed-out learners search too) and the install id.
     static func post(function: String, body: [String: Any], anonKey: String, sessionToken: String?,
                      installId: String, timeout: Double) -> URLRequest? {
-        guard let url = ProxyClient.functionURL(function),
-              let data = try? JSONSerialization.data(withJSONObject: body, options: [.sortedKeys]) else { return nil }
+        guard let data = try? JSONSerialization.data(withJSONObject: body, options: [.sortedKeys]) else { return nil }
+        return post(function: function, data: data, anonKey: anonKey, sessionToken: sessionToken,
+                    installId: installId, timeout: timeout)
+    }
+
+    static func post(function: String, data: Data, anonKey: String, sessionToken: String?,
+                     installId: String, timeout: Double) -> URLRequest? {
+        guard let url = ProxyClient.functionURL(function) else { return nil }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.timeoutInterval = timeout
@@ -85,6 +103,25 @@ nonisolated enum SmartSearchRequests {
             URLQueryItem(name: "topicIds", value: topicIds.map(String.init).joined(separator: ",")),
             URLQueryItem(name: "limit", value: String(Tuning.smartSearchNewsLimit)),
         ]
+    }
+
+    static func catalogueBody(query: SmartSearchTypedQuery, languageCode: String,
+                              scope: SmartSearchCatalogueScope) -> Data? {
+        try? JSONEncoder().encode(CatalogueBody(language: languageCode, scope: scope, query: query))
+    }
+
+    static func catalogueTargetBody(_ target: SmartSearchCatalogueTarget, purpose: SmartSearchCataloguePurpose,
+                                    languageCode: String, scope: SmartSearchCatalogueScope) -> Data? {
+        try? JSONEncoder().encode(CatalogueBody(language: languageCode, scope: scope, target: target, purpose: purpose))
+    }
+
+    private struct CatalogueBody: Encodable {
+        var v = 1
+        let language: String
+        let scope: SmartSearchCatalogueScope
+        var query: SmartSearchTypedQuery? = nil
+        var target: SmartSearchCatalogueTarget? = nil
+        var purpose: SmartSearchCataloguePurpose? = nil
     }
 
     /// How a `web-search` failure reads on screen.
@@ -133,7 +170,7 @@ nonisolated enum SmartSearchTopicMatch {
 }
 
 /// The live sources.
-nonisolated struct LiveSmartSearchSources: SmartSearchSources {
+nonisolated struct LiveSmartSearchSources: SmartSearchSources, SmartSearchTypedSources {
     var session: URLSession = .shared
 
     private var anonKey: String { OkiriBackend.key }
@@ -179,6 +216,33 @@ nonisolated struct LiveSmartSearchSources: SmartSearchSources {
         guard let (data, status) = await fetch(request), status == 200,
               let wire = try? JSONDecoder().decode(SmartSearchOriginalsWire.self, from: data) else { return [] }
         return wire.rows()
+    }
+
+    func catalogue(query: SmartSearchTypedQuery, languageCode: String, scope: SmartSearchCatalogueScope,
+                   installId: String) async -> SmartSearchCatalogueResponse? {
+        guard let body = SmartSearchRequests.catalogueBody(query: query, languageCode: languageCode, scope: scope),
+              let data = await fetchCatalogue(body, scope: scope, installId: installId) else { return nil }
+        return SmartSearchCatalogueResponse.decode(data, languageCode: languageCode, scope: scope, queryKind: query.kind)
+    }
+
+    func catalogueTarget(_ target: SmartSearchCatalogueTarget, purpose: SmartSearchCataloguePurpose,
+                         languageCode: String, scope: SmartSearchCatalogueScope,
+                         installId: String) async -> SmartSearchCatalogueResponse? {
+        guard let body = SmartSearchRequests.catalogueTargetBody(target, purpose: purpose, languageCode: languageCode, scope: scope),
+              let data = await fetchCatalogue(body, scope: scope, installId: installId) else { return nil }
+        return SmartSearchCatalogueResponse.decode(data, languageCode: languageCode, scope: scope, queryKind: nil, target: target)
+    }
+
+    private func fetchCatalogue(_ body: Data, scope: SmartSearchCatalogueScope, installId: String) async -> Data? {
+        guard ProxyClient.isAvailable else { return nil }
+        let token = await SupabaseManager.accessToken()
+        if case .class = scope, token == nil { return nil }
+        guard var request = SmartSearchRequests.post(function: SmartSearchRequests.typedFunction, data: body,
+                                                      anonKey: anonKey, sessionToken: token, installId: installId,
+                                                      timeout: Tuning.smartSearchNewsTimeoutSeconds) else { return nil }
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        guard let (data, status) = await fetch(request), status == 200 else { return nil }
+        return data
     }
 
     private func fetch(_ request: URLRequest) async -> (Data, Int)? {

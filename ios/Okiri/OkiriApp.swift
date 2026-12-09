@@ -32,6 +32,14 @@ struct OkiriApp: App {
                     .environment(store)
             } else if ProcessInfo.processInfo.arguments.contains("-test-watch-catalogue") {
                 WatchView(onClose: {}).environment(store)
+            } else if ProcessInfo.processInfo.arguments.contains("-test-smart-search-source-profile") {
+                SmartSearchSourceFixtureLauncher()
+            } else if ProcessInfo.processInfo.arguments.contains("-test-talk-replay") {
+                TalkReplayLaunchView()
+            } else if let replay = SpeakArchiveReplayLaunchView.options {
+                SpeakArchiveReplayLaunchView(options: replay).environment(auth)
+            } else if let entry = SpeakJournalReplayLaunchView.entry {
+                SpeakJournalReplayLaunchView(entry: entry).environment(auth)
             } else {
                 root
             }

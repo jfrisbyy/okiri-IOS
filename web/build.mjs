@@ -5,7 +5,7 @@
 //   node web/build.mjs --draft         preview build: unfilled placeholders are highlighted, pages are noindex
 //   options: --out <dir>  --company <file>  --include <dir> (merge a prebuilt site, e.g. marketing/out/site)  --quiet
 //
-// Sources: docs/legal/privacy-policy.md, docs/legal/terms.md, web/content/*.md, web/company.json, web/static/*.
+// Sources: docs/legal/privacy-policy.md, docs/legal/terms.md, docs/legal/kids-privacy-policy.md, web/content/*.md, web/company.json, web/static/*.
 // Output: clean URLs (/privacy/index.html …), 404.html, robots.txt, sitemap.xml, _headers and _redirects for
 // Cloudflare Pages. See web/README.md.
 
@@ -18,11 +18,13 @@ const REPO_DIR = path.resolve(WEB_DIR, "..");
 
 /** Values the owner must fill in before a production build. */
 export const REQUIRED_KEYS = [
-  "legal_name", "entity_description", "mailing_address", "support_email", "privacy_email", "governing_law", "effective_date",
-  "newsletter_provider",
+  "legal_name", "entity_description", "mailing_address", "contact_phone", "support_email", "privacy_email", "governing_law",
+  "effective_date", "newsletter_provider",
 ];
 
-/** The pages rendered from Markdown: route, source, nav title, description. */
+/** The pages rendered from Markdown: route, source, nav title, description. `kids` pages use the Okiri Kids header
+ *  and footer (no YouTube line: Okiri Kids uses no YouTube). The Kids app links to /kids/privacy
+ *  (ios/OkiriKids/Views/Parent/ParentAreaView.swift); web/test.mjs checks it. */
 export const DOC_PAGES = [
   { route: "/privacy/", src: "docs/legal/privacy-policy.md", nav: "Privacy", toc: true,
     description: "What the Okiri app and website collect, why, who we share it with, and your choices." },
@@ -32,9 +34,44 @@ export const DOC_PAGES = [
     description: "Get help with Okiri: contact, common questions and deleting your account." },
   { route: "/delete-account/", src: "web/content/delete-account.md",
     description: "How to delete your Okiri account and data, in the app or by email." },
+  { route: "/kids/", src: "web/content/kids.md", nav: "Okiri Kids", kids: true,
+    description: "Okiri Kids: first words, songs and stories in a new language for children aged 4 to 12. No ads, no chat, no tracking." },
+  { route: "/kids/privacy/", src: "docs/legal/kids-privacy-policy.md", nav: "Kids privacy", toc: true, kids: true,
+    description: "The Okiri Kids privacy policy and notice to parents: what the app keeps, what we store if a parent connects an account, and parents' rights." },
 ];
 
 export const ROUTES = ["/", ...DOC_PAGES.map((p) => p.route)];
+
+/** Okiri HQ, the owner dashboard (web/hq/): copied as-is to /hq/, never in the sitemap, disallowed in robots.txt,
+ *  and served with its own strict CSP (web/hq/README.md). Its tests, fixtures and READMEs are not published. */
+export const HQ_DIR = path.join(WEB_DIR, "hq");
+const HQ_UNPUBLISHED = (entry) => (entry.isDirectory() && entry.name === "test") || (entry.isFile() && entry.name === "README.md");
+
+/** The /hq/* CSP: scripts and styles from the site only, and connections only to the Supabase project in
+ *  web/hq/config.js (read from that file, so the URL lives in one place). */
+export function hqCsp(configFile = path.join(HQ_DIR, "config.js")) {
+  const m = fs.readFileSync(configFile, "utf8").match(/SUPABASE_URL:\s*"(https:\/\/[a-z0-9.-]+)\/?"/i);
+  if (!m) throw new Error(`${path.relative(REPO_DIR, configFile)}: SUPABASE_URL: "https://<ref>.supabase.co" not found`);
+  const origin = new URL(m[1]).origin;
+  return `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ${origin}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
+}
+
+/** Cloudflare Pages rules for /hq/*: detach the site-wide values ("! Name") and set HQ's own. */
+export function hqHeaderBlock() {
+  return [
+    "/hq/*",
+    "  ! Content-Security-Policy",
+    "  ! X-Frame-Options",
+    "  ! Referrer-Policy",
+    "  ! Cache-Control",
+    "  ! X-Robots-Tag",
+    `  Content-Security-Policy: ${hqCsp()}`,
+    "  X-Frame-Options: DENY",
+    "  Referrer-Policy: no-referrer",
+    "  Cache-Control: no-store",
+    "  X-Robots-Tag: noindex, nofollow",
+  ];
+}
 
 const PLACEHOLDER = /\{\{([A-Z0-9_]+)\}\}/g;
 
@@ -58,11 +95,12 @@ function writeFile(file, content) {
   fs.writeFileSync(file, content);
 }
 
-function copyDir(from, to) {
+function copyDir(from, to, skip = () => false) {
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, entry.name);
     const b = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(a, b);
+    if (skip(entry)) continue;
+    if (entry.isDirectory()) copyDir(a, b, skip);
     else { fs.mkdirSync(to, { recursive: true }); fs.copyFileSync(a, b); }
   }
 }
@@ -228,8 +266,10 @@ function localiseLinks(html, siteUrl) {
 // ---------------------------------------------------------------------------------------------------------------
 // Layout
 
-function layout({ route, title, description, body, draft, noindex = false }) {
-  const nav = [["/privacy/", "Privacy"], ["/terms/", "Terms"], ["/support/", "Support"]]
+function layout({ route, title, description, body, draft, noindex = false, landing = false, kids = false }) {
+  const nav = (landing ? [["mailto:{{SUPPORT_EMAIL}}", "Support"]]
+    : kids ? [["/kids/", "Okiri Kids"], ["/kids/privacy/", "Privacy"], ["mailto:{{SUPPORT_EMAIL}}", "Contact"]]
+    : [["/privacy/", "Privacy"], ["/terms/", "Terms"], ["/support/", "Support"]])
     .map(([href, label]) => `<a href="${href}"${href === route ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   const robots = draft || noindex ? '\n<meta name="robots" content="noindex">' : "";
   const canonical = noindex ? "" : `\n<link rel="canonical" href="{{SITE_URL}}${route}">`;
@@ -260,16 +300,17 @@ ${draft ? '<div class="draft-banner">Draft preview: highlighted values still nee
 ${body}
 </div></main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms/">Terms of Service</a><span aria-hidden="true">·</span><a href="/support/">Support</a><span aria-hidden="true">·</span><a href="/delete-account/">Delete account</a></nav>
-<p class="yt-attr">Developed with <a href="https://www.youtube.com">YouTube</a>. {{APP_NAME}} uses YouTube API Services. YouTube is a trademark of Google LLC.</p>
-<p>© ${new Date().getUTCFullYear()} {{LEGAL_NAME}} · <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
+${landing ? "" : kids ? `<nav aria-label="Legal"><a href="/kids/">Okiri Kids</a><span aria-hidden="true">·</span><a href="/kids/privacy/">Okiri Kids Privacy Policy</a><span aria-hidden="true">·</span><a href="/">Okiri</a></nav>`
+    : `<nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms/">Terms of Service</a><span aria-hidden="true">·</span><a href="/support/">Support</a><span aria-hidden="true">·</span><a href="/delete-account/">Delete account</a></nav>`}
+${kids ? "" : `<p class="yt-attr">Developed with <a href="https://www.youtube.com">YouTube</a>. {{APP_NAME}} uses YouTube API Services. YouTube is a trademark of Google LLC.</p>`}
+<p>© ${new Date().getUTCFullYear()} ${landing ? "{{APP_NAME}}" : "{{LEGAL_NAME}}"} · <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
 </div></footer>
 </body>
 </html>
 `;
 }
 
-function homeBody(values) {
+function homeBody(values, landing) {
   const store = values.app_store_url
     ? `<a class="button primary" href="{{APP_STORE_URL}}">Download on the App Store</a>`
     : `<span class="button disabled" aria-disabled="true">Coming soon to the App Store</span>`;
@@ -286,7 +327,7 @@ function homeBody(values) {
 <li><strong>Tap any word</strong><span>See what it means, save it, and meet it again later.</span></li>
 <li><strong>Speak with Kiri</strong><span>Practise out loud with an AI tutor. AI can make mistakes.</span></li>
 </ul>
-<p class="doc-meta home-contact">Questions? <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a> · <a href="/privacy/">Privacy Policy</a></p>`;
+<p class="doc-meta home-contact">Questions? <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>${landing ? "" : ` · <a href="/privacy/">Privacy Policy</a>`}</p>`;
 }
 
 function tocHtml(headings) {
@@ -298,11 +339,12 @@ function tocHtml(headings) {
 // Build
 
 export function parseArgs(argv) {
-  const args = { draft: false, quiet: false, out: path.join(WEB_DIR, "dist"), company: path.join(WEB_DIR, "company.json"), include: null };
+  const args = { draft: false, landing: false, quiet: false, out: path.join(WEB_DIR, "dist"), company: path.join(WEB_DIR, "company.json"), include: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--draft") args.draft = true;
     else if (a === "--quiet") args.quiet = true;
+    else if (a === "--landing") args.landing = true;
     else if (a === "--out") args.out = path.resolve(argv[++i]);
     else if (a === "--company") args.company = path.resolve(argv[++i]);
     else if (a === "--include") args.include = path.resolve(argv[++i]);
@@ -311,9 +353,11 @@ export function parseArgs(argv) {
   return args;
 }
 
-export function build({ draft = false, out, company, include = null, quiet = false }) {
+export function build({ draft = false, landing = false, out, company, include = null, quiet = false }) {
   const log = quiet ? () => {} : (m) => console.log(m);
   const values = loadCompany(company);
+  if (landing && include) throw new Error("--landing cannot be combined with --include.");
+  if (landing && isUnfilled(values.support_email)) values.support_email = "support@okiri.app";
   const missing = new Map(); // KEY -> Set(route)
   const pages = new Map(); // route -> html
 
@@ -327,9 +371,9 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     pages.set(route, page);
   };
 
-  finish("/", layout({ route: "/", title: `${values.app_name}: ${values.tagline.replace(/\.$/, "")}`, description: values.pitch, body: homeBody(values), draft }));
+  finish("/", layout({ route: "/", title: `${values.app_name}: ${values.tagline.replace(/\.$/, "")}`, description: values.pitch, body: homeBody(values, landing), draft, landing }));
 
-  for (const p of DOC_PAGES) {
+  for (const p of (landing ? [] : DOC_PAGES)) {
     const md = markdown(fs.readFileSync(path.join(REPO_DIR, p.src), "utf8"));
     let body = md.html;
     if (p.toc) {
@@ -337,15 +381,15 @@ export function build({ draft = false, out, company, include = null, quiet = fal
       const at = body.indexOf("<h2");
       body = at >= 0 ? body.slice(0, at) + toc + "\n" + body.slice(at) : body + toc;
     }
-    const title = `${(md.title ?? p.nav).replace(/^Okiri\s+/, "")} · ${values.app_name}`;
-    finish(p.route, layout({ route: p.route, title, description: p.description, body, draft }));
+    const title = p.kids ? (md.title ?? p.nav) : `${(md.title ?? p.nav).replace(/^Okiri\s+/, "")} · ${values.app_name}`;
+    finish(p.route, layout({ route: p.route, title, description: p.description, body, draft, kids: Boolean(p.kids) }));
   }
 
-  finish("/404.html", layout({ route: "/404.html", title: `Page not found · ${values.app_name}`, description: "This page doesn't exist.", noindex: true, draft,
-    body: `<h1>That page doesn't exist</h1><p>Try the <a href="/">home page</a>, <a href="/support/">Support</a>, the <a href="/privacy/">Privacy Policy</a> or the <a href="/terms/">Terms of Service</a>.</p>` }));
+  finish("/404.html", layout({ route: "/404.html", title: `Page not found · ${values.app_name}`, description: "This page doesn't exist.", noindex: true, draft, landing,
+    body: landing ? `<h1>Page not found</h1><p><a href="/">Back to Okiri</a></p>` : `<h1>That page doesn't exist</h1><p>Try the <a href="/">home page</a>, <a href="/support/">Support</a>, the <a href="/privacy/">Privacy Policy</a> or the <a href="/terms/">Terms of Service</a>.</p>` }));
 
   // Fail before writing anything when a production build has gaps.
-  const problems = draft ? [] : validateCompany(values);
+  const problems = draft || landing ? [] : validateCompany(values);
   if (!draft && (missing.size > 0 || problems.length > 0)) {
     if (missing.has("EFFECTIVE_DATE") && missing.has("LAST_UPDATED") && isUnfilled(values.last_updated)) missing.delete("LAST_UPDATED");
     const lines = [...missing].map(([key, routes]) => `  {{${key}}}  → set "${key.toLowerCase()}" in web/company.json   (used on ${[...routes].join(", ")})`);
@@ -384,13 +428,17 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     fs.mkdirSync(path.join(out, "static"), { recursive: true });
     fs.copyFileSync(path.join(WEB_DIR, "static", f), path.join(out, "static", f));
   }
+  if (fs.existsSync(HQ_DIR)) {
+    fs.rmSync(path.join(out, "hq"), { recursive: true, force: true });
+    copyDir(HQ_DIR, path.join(out, "hq"), HQ_UNPUBLISHED);
+  }
 
   const site = values.site_url;
   writeFile(path.join(out, "robots.txt"), draft
-    ? "User-agent: *\nDisallow: /\n"
-    : `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
+    ? "User-agent: *\nDisallow: /\nDisallow: /hq/\n"
+    : `User-agent: *\nAllow: /\nDisallow: /hq/\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
   writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
-    ROUTES.map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
+    (landing ? ["/"] : ROUTES).map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
 
   // Cloudflare Pages headers. The strict CSP covers our pages; with --include it is scoped to them, so the merged
   // site's own scripts and embeds keep working.
@@ -400,6 +448,7 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     "/*",
     "  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
     "  X-Content-Type-Options: nosniff",
+    "  Cache-Control: no-transform",
     "  Referrer-Policy: strict-origin-when-cross-origin",
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
     "  Cross-Origin-Opener-Policy: same-origin",
@@ -408,12 +457,13 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     "/static/*",
     "  Cache-Control: public, max-age=86400",
     ...(include ? ours.flatMap((r) => [r, "  X-Frame-Options: DENY", `  Content-Security-Policy: ${csp}`]) : []),
+    ...hqHeaderBlock(),
   ].join("\n") + "\n";
   // Keep the merged site's own rules except its catch-all (ours replaces it).
   const keptIncluded = includedHeaders.split(/\n(?=\S)/).filter((block) => block.trim() && !block.startsWith("/*\n") && block.trim() !== "/*").join("\n");
   writeFile(path.join(out, "_headers"), headers + (keptIncluded ? `\n# From the merged site\n${keptIncluded.trim()}\n` : ""));
 
-  writeFile(path.join(out, "_redirects"), [
+  if (!landing) writeFile(path.join(out, "_redirects"), [
     "/privacy-policy /privacy/ 301",
     "/privacy.html /privacy/ 301",
     "/tos /terms/ 301",
@@ -423,6 +473,8 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     "/contact /support/ 301",
     "/delete /delete-account/ 301",
     "/account-deletion /delete-account/ 301",
+    "/kids/privacy-policy /kids/privacy/ 301",
+    "/kids-privacy /kids/privacy/ 301",
   ].join("\n") + "\n");
 
   log(`${draft ? "draft" : "production"} build: ${pages.size} pages → ${path.relative(process.cwd(), out) || out}`);

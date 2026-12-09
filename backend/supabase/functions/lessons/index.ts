@@ -23,7 +23,7 @@
 // Security (audit H3/H4, 8 December 2026): a guest only reuses saved items (no generation, no source fetch:
 // `no_shared_item` until a signed-in learner or `lesson_starter` has made one); every signed-in learner's
 // generation counts against a daily cap; an outcome needs a signed-in learner and counts once per item.
-// Errors: 400 bad request · 404 { error: "no_shared_item" | "not_found" } · 422 source_unavailable ·
+// Errors: 400 bad request · 404 { error: "no_shared_item" | "not_found" | "pack_not_found" | "unknown_concept" } · 422 source_unavailable ·
 //         429 { error: "user_cap" | "global_cap" } · 503 budget · 502 generation_failed.
 //
 // Secrets: OPENROUTER_API_KEY; SUPADATA_API_KEY (optional, clip comprehension checks).
@@ -39,6 +39,12 @@ import { SupabaseOutcomeVotes } from "../_shared/lesson_store.ts";
 import { SupabaseEntitlements } from "../_shared/originals_store.ts";
 import { effectiveTier } from "../_shared/entitlements.ts";
 import { trackPage } from "../_shared/core_packs.ts";
+import { packedStarterConcepts } from "../_shared/target_pack.ts";
+
+function isLessonTarget(language: string): boolean {
+  const concepts = packedStarterConcepts(language);
+  return concepts === undefined ? isTargetLanguage(language) : concepts !== null;
+}
 
 function answer(outcome: GetOutcome, requestId: string): Response {
   const v = CONFIG.lessonLibrary.contractVersion;
@@ -50,6 +56,7 @@ function answer(outcome: GetOutcome, requestId: string): Response {
   switch (outcome.error) {
     case "no_shared_item":
     case "pack_not_found": return json({ error: outcome.error }, 404);
+    case "unknown_concept": return json({ error: outcome.error }, 404);
     case "source_unavailable": return json({ error: outcome.error }, 422);
     case "user_cap":
     case "global_cap": return json({ error: outcome.error }, 429, { "retry-after": "3600" });
@@ -72,13 +79,20 @@ Deno.serve(async (req) => {
   } catch {
     return json({ error: "body must be JSON" }, 400);
   }
-  const parsed = parseRequest(body, isTargetLanguage, isNativeLanguage);
+  const parsed = parseRequest(body, isLessonTarget, isNativeLanguage);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
+  const r = parsed.value;
+  if (r.op === "get" && r.need.conceptId !== null) {
+    const { language, conceptId } = r.need;
+    const concepts = packedStarterConcepts(language);
+    if (concepts && !concepts.some(({ id }) => id === conceptId)) {
+      return json({ error: "concept is outside the active target pack" }, 400);
+    }
+  }
 
   const db = adminClient();
   const now = () => new Date();
   const deps = libraryDeps(db, now);
-  const r = parsed.value;
   if (r.op === "track") {
     const page = deps.corePacks ? await trackPage(deps.corePacks, r.language, r.band, r.after, r.limit) : { packs: [], next: null };
     return json({ v: CONFIG.lessonLibrary.contractVersion, language: r.language, band: r.band, packs: page.packs, next: page.next });

@@ -264,7 +264,9 @@ extension AppStore {
     func judgeSceneReply(_ reply: String, conceptId: String, checker: any SceneUseChecker = LiveSceneUseChecker(),
                          now: Date = Date()) async -> SceneJudgement? {
         guard let target = sceneTarget(for: conceptId, now: now) else { return nil }
+        let activation = learnerActivation
         let judgement = await SceneJudgeService.judge(reply: reply, target: target, level: certifiedLevel, checker: checker)
+        guard !Task.isCancelled, isCurrentActivation(activation) else { return nil }
         recordSceneJudgement(judgement, conceptId: conceptId, now: now)
         return judgement
     }

@@ -20,6 +20,7 @@ interface Call {
   url: string;
   method: string;
   auth: string | null;
+  idempotencyKey: string | null;
   form: Record<string, string> | null;
 }
 
@@ -31,10 +32,19 @@ interface FakeConsent {
   withdrawn?: boolean;
 }
 
-function world(opts: { user?: string | null; configured?: boolean; cap?: number; consents?: FakeConsent[]; consentDown?: boolean } = {}) {
+function world(opts: {
+  user?: string | null;
+  configured?: boolean;
+  cap?: number;
+  consents?: FakeConsent[];
+  consentDown?: boolean;
+  beforeWorkerUpload?: () => Promise<void>;
+  dropFirstWorkerReply?: boolean;
+} = {}) {
   const calls: Call[] = [];
   const counts = new Map<string, number>();
   const jobs = new Map<string, unknown>();
+  const uploads = new Map<string, { id: string; audio: string }>();
   let next = 1;
   let now = NOW;
   const store = memoryTranscribeStore();
@@ -57,9 +67,19 @@ function world(opts: { user?: string | null; configured?: boolean; cap?: number;
         form = {};
         for (const [k, v] of init.body.entries()) form[k] = typeof v === "string" ? v : `<file ${(v as Blob).size}>`;
       }
-      calls.push({ url, method: init?.method ?? "GET", auth: headers.get("authorization"), form });
+      const idempotencyKey = headers.get("idempotency-key");
+      calls.push({ url, method: init?.method ?? "GET", auth: headers.get("authorization"), idempotencyKey, form });
       if (url.endsWith("/v1/captions/jobs/upload")) {
+        const file = init?.body instanceof FormData ? init.body.get("file") : null;
+        assert(file instanceof Blob && idempotencyKey);
+        const audio = new Uint8Array(await file.arrayBuffer()).join(",");
+        await opts.beforeWorkerUpload?.();
+        const existing = uploads.get(idempotencyKey);
+        if (existing && existing.audio !== audio) return new Response("{}", { status: 409 });
+        if (existing) return new Response(JSON.stringify({ job_id: existing.id, status: "queued" }), { status: 200 });
         const id = `job-0000-${String(next++).padStart(4, "0")}`;
+        uploads.set(idempotencyKey, { id, audio });
+        if (opts.dropFirstWorkerReply && uploads.size === 1) throw new Error("synthetic lost response");
         return new Response(JSON.stringify({ job_id: id, status: "queued" }), { status: 202 });
       }
       const job = jobs.get(decodeURIComponent(url.split("/").pop() ?? ""));
@@ -71,7 +91,7 @@ function world(opts: { user?: string | null; configured?: boolean; cap?: number;
       (opts.consents ?? []).some((r) => r.user === u && r.kind === kind && r.version >= minVersion && !r.withdrawn),
     ),
   };
-  return { d, calls, jobs, store, counts, advance: (s: number) => { now = new Date(now.getTime() + s * 1000); } };
+  return { d, calls, jobs, store, counts, uploads, advance: (s: number) => { now = new Date(now.getTime() + s * 1000); } };
 }
 
 const TRAINING: FakeConsent = { user: "user-1", kind: C.trainingConsentKind, version: C.trainingConsentMinVersion };
@@ -164,6 +184,42 @@ Deno.test("re-sends are idempotent: the same bytes are a duplicate with no secon
   // A session keeps its language and consent.
   assertEquals((await handleSpeakTranscribe(chunkReq(1, { language: "ht" }), d)).status, 409);
   assertEquals((await handleSpeakTranscribe(chunkReq(1, { consent: "training" }), d)).status, 409);
+});
+
+Deno.test("concurrent retries use one worker job and conflicting bytes get 409", async () => {
+  for (const secondFill of [0, 9]) {
+    const ready = Promise.withResolvers<void>();
+    let arrivals = 0;
+    const { d, calls, store, uploads } = world({
+      beforeWorkerUpload: () => {
+        if (++arrivals === 2) ready.resolve();
+        return ready.promise;
+      },
+    });
+    const replies = await Promise.all([
+      handleSpeakTranscribe(chunkReq(0), d),
+      handleSpeakTranscribe(chunkReq(0, { fill: secondFill }), d),
+    ]);
+    assertEquals(replies.map((reply) => reply.status).sort(), secondFill === 0 ? [200, 202] : [202, 409]);
+    assertEquals(calls.length, 2);
+    assertEquals(calls[0].idempotencyKey, calls[1].idempotencyKey);
+    assertEquals(uploads.size, 1);
+    assertEquals((await store.chunks("user-1", SID)).length, 1);
+  }
+});
+
+Deno.test("a retry recovers a worker job after the first reply is lost", async () => {
+  const { d, calls, uploads } = world({ dropFirstWorkerReply: true });
+  assertEquals((await handleSpeakTranscribe(chunkReq(0), d)).status, 504);
+  assertEquals((await handleSpeakTranscribe(chunkReq(0, { fill: 9 }), d)).status, 409);
+  const retry = await handleSpeakTranscribe(chunkReq(0), d);
+  assertEquals(retry.status, 200);
+  assertEquals(await retry.json(), fixtureJson("speak/transcribe_v1.json").duplicate);
+  assertEquals(uploads.size, 1);
+  const anotherLearner = await handleSpeakTranscribe(chunkReq(0), { ...d, userId: () => Promise.resolve("user-2") });
+  assertEquals(anotherLearner.status, 202);
+  assert(calls[0].idempotencyKey !== calls.at(-1)?.idempotencyKey);
+  assertEquals(uploads.size, 2);
 });
 
 Deno.test("the safety cap counts sessions, not chunks: a whole session's chunks are one count, and 30 sessions a day fit", async () => {

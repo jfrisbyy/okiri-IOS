@@ -23,6 +23,7 @@ Legal name:          (your full legal name, or the LLC's exact registered name, 
 Individual or LLC:   (individual / LLC; if LLC, the state it is registered in)
 Based in:            (state and country, e.g. "Texas, USA")
 Mailing address:     (one line; see the note below)
+Phone number:        (for the Okiri Kids privacy notice: COPPA asks for one. A business or virtual number is fine)
 Support email:       support@okiri.app   (keep this unless you want another)
 Privacy email:       privacy@okiri.app   (keep this unless you want another)
 Governing law:       (usually your state, e.g. "the State of Texas, USA")

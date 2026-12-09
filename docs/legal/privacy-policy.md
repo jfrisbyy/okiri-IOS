@@ -400,6 +400,8 @@ If we learn that someone under 18 is using Okiri, we will delete their account a
 believe someone under 18 has given us personal data, email [{{PRIVACY_EMAIL}}](mailto:{{PRIVACY_EMAIL}}) and we
 will delete it.
 
+Okiri Kids, our separate app for children, has its own [Okiri Kids Privacy Policy](https://okiri.app/kids/privacy).
+
 ## 14. Security {#security}
 
 We protect your data in transit (HTTPS) and at rest (our providers' encryption). Each learner can reach only their

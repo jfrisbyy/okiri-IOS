@@ -1,7 +1,8 @@
 # okiri.app: home, legal and support pages
 
-A tiny static site for **https://okiri.app**: the home page, `/privacy`, `/terms`, `/support` and
-`/delete-account`. The app links to these URLs (`Tuning.legalPrivacyPolicyURL`, `legalTermsURL`,
+A tiny static site for **https://okiri.app**: the home page, `/privacy`, `/terms`, `/support`,
+`/delete-account`, and for Okiri Kids `/kids` and `/kids/privacy` (Kids pages have their own header and footer,
+without the YouTube line). The app links to these URLs (`Tuning.legalPrivacyPolicyURL`, `legalTermsURL`,
 `legalSupportURL`), and App Store Connect and the YouTube quota form need them live.
 
 No dependencies, no JavaScript on the pages, no cookies, no analytics.
@@ -27,6 +28,8 @@ http://localhost:8080/. (Cloudflare's `_headers` and `_redirects` only apply onc
 | `/terms/` | `docs/legal/terms.md` |
 | `/support/` | `web/content/support.md` |
 | `/delete-account/` | `web/content/delete-account.md` |
+| `/kids/` (Okiri Kids stub) | `web/content/kids.md` |
+| `/kids/privacy/` (Okiri Kids privacy policy and COPPA notice; the Kids app links here) | `docs/legal/kids-privacy-policy.md` |
 | `/` (home), header, footer, 404 | `web/build.mjs` (`homeBody`, `layout`) |
 | Owner-specific values | `web/company.json` |
 

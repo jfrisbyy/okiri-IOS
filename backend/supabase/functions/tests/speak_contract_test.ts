@@ -9,6 +9,7 @@ import {
   bridgeProblems,
   recapProblems,
   segmentProblems,
+  segmentRequestProblems,
   sessionProblems,
   type SpeakActivity,
   SPEAK_TIERS,
@@ -59,6 +60,48 @@ Deno.test("bridge and span-detection pairs conform; a span that does not echo, o
   const echo = clone(doc.segment[0]);
   echo.response.spans[0].said = "invented words";
   assert(segmentProblems(echo.request, echo.response, V).some((p) => p.includes("echo")));
+});
+
+Deno.test("scoped segment batches validate revision, global indices, nested echoes and source capability", () => {
+  const request = {
+    v: V,
+    mode: "segment",
+    sessionId: "synthetic-journal",
+    language: "fr",
+    nativeLanguage: "en",
+    generation: 4,
+    revision: 2,
+    range: [8, 12],
+    sourceLanguages: ["es"],
+    words: ["ferretería", "Claude", "I", "said", "‘hardware store’"].map((w, i) => ({ w, i: i + 8 })),
+  };
+  const response = {
+    v: V,
+    sessionId: request.sessionId,
+    generation: request.generation,
+    revision: request.revision,
+    range: request.range,
+    spans: [
+      { at: [8, 8], l: "u", said: "ferretería", sourceLanguage: "es" },
+      { at: [9, 9], l: "u", said: "Claude" },
+      { at: [10, 12], l: "u", said: "I said ‘hardware store’", aside: true },
+    ],
+  };
+  assertEquals(segmentRequestProblems(request, V), []);
+  assertEquals(segmentProblems(request, response, V), []);
+  assert(segmentProblems(request, { ...response, revision: 1 }, V).some((p) => p.includes("scope")));
+  assert(segmentProblems(request, { ...response, generation: 3 }, V).some((p) => p.includes("scope")));
+  assert(segmentProblems(request, { ...response, range: [8, 11] }, V).some((p) => p.includes("scope")));
+  assert(segmentRequestProblems({ ...request, sourceLanguages: ["en"] }, V).some((p) => p.includes("capability")));
+  assert(segmentRequestProblems({ ...request, words: request.words.slice(1) }, V).some((p) => p.includes("range")));
+  assert(segmentRequestProblems({ ...request, words: [null] }, V).some((p) => p.includes("words")));
+
+  const span = response.spans[0];
+  const validateSpan = (candidate: unknown) => segmentProblems(request, { ...response, spans: [candidate] }, V);
+  assert(validateSpan({ ...span, sourceLanguage: "it" }).some((p) => p.includes("malformed")));
+  assert(validateSpan({ ...span, said: "ferreteria" }).some((p) => p.includes("echo")));
+  assert(validateSpan({ ...span, at: [8, Number.MAX_SAFE_INTEGER] }).some((p) => p.includes("echo")));
+  assert(segmentProblems(request, { ...response, spans: [span, span] }, V).some((p) => p.includes("overlaps")));
 });
 
 Deno.test("analysis pairs conform; a hallucinated span or a grammar switch without a concept is refused", () => {

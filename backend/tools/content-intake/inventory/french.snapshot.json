@@ -1,0 +1,918 @@
+{
+  "anchor": "0d19055578be35a8f4bad5be8c12d103cec221ca",
+  "frozenEvaluationTime": "2026-12-09T07:38:29.000Z",
+  "language": "fr",
+  "catalogue": {
+    "identity": "collection + edition ID; possible same-work matches across collections are not merged",
+    "distinctItems": 4575,
+    "formats": {
+      "audio": 353,
+      "images": 29,
+      "text": 4251
+    },
+    "roughDifficulty": {
+      "unknown": 4575
+    },
+    "formatDifficulty": {
+      "audio / unknown": 353,
+      "images / unknown": 29,
+      "text / unknown": 4251
+    },
+    "contentRegions": {
+      "unknown": 4575
+    },
+    "audience": {
+      "unknown": 4575
+    },
+    "rowsAllLanguages": 71437,
+    "eligibility": "unknown",
+    "verifiedEligible": {
+      "ordinaryPlayRead": 0,
+      "captionDisplay": 0,
+      "contextualAnnotation": 0,
+      "exactReturn": 0
+    },
+    "collections": [
+      {
+        "path": "backend/seed/catalogue/african_storybook.jsonl",
+        "rowsAllLanguages": 1902,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/aozora_bunko.jsonl",
+        "rowsAllLanguages": 4449,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/dbnl_pd.jsonl",
+        "rowsAllLanguages": 7447,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/global_storybooks.jsonl",
+        "rowsAllLanguages": 326,
+        "distinctItems": 29,
+        "formats": {
+          "audio": 29,
+          "images": 29,
+          "text": 29
+        },
+        "roughDifficulty": {
+          "unknown": 29
+        },
+        "formatDifficulty": {
+          "audio / unknown": 29,
+          "images / unknown": 29,
+          "text / unknown": 29
+        },
+        "contentRegions": {
+          "unknown": 29
+        },
+        "audience": {
+          "unknown": 29
+        },
+        "listedLicences": {
+          "CC BY 3.0": 20,
+          "CC BY 4.0": 9
+        },
+        "listedStrictPD": {
+          "n/a": 29
+        },
+        "listedStorefrontBlockCombinations": {
+          "none listed": 29
+        },
+        "kidsSuitabilityHints": {
+          "guess_yes": 29
+        },
+        "eligibility": "unknown",
+        "firstAdmissionBlocker": "no verified edition-asset rights record",
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/hindawi.jsonl",
+        "rowsAllLanguages": 1745,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/kalliope.jsonl",
+        "rowsAllLanguages": 1149,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/kb_adl.jsonl",
+        "rowsAllLanguages": 253,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/librivox.jsonl",
+        "rowsAllLanguages": 2516,
+        "distinctItems": 324,
+        "formats": {
+          "audio": 324
+        },
+        "roughDifficulty": {
+          "unknown": 324
+        },
+        "formatDifficulty": {
+          "audio / unknown": 324
+        },
+        "contentRegions": {
+          "unknown": 324
+        },
+        "audience": {
+          "unknown": 324
+        },
+        "listedLicences": {
+          "Public domain recording (LibriVox)": 324
+        },
+        "listedStrictPD": {
+          "false": 1,
+          "true": 271,
+          "unknown": 52
+        },
+        "listedStorefrontBlockCombinations": {
+          "ES,MX": 7,
+          "MX": 27,
+          "none listed": 290
+        },
+        "kidsSuitabilityHints": {
+          "unknown": 324
+        },
+        "eligibility": "unknown",
+        "firstAdmissionBlocker": "no verified edition-asset rights record",
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/librivox_en.jsonl",
+        "rowsAllLanguages": 12704,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/project_gutenberg.jsonl",
+        "rowsAllLanguages": 16064,
+        "distinctItems": 4222,
+        "formats": {
+          "text": 4222
+        },
+        "roughDifficulty": {
+          "unknown": 4222
+        },
+        "formatDifficulty": {
+          "text / unknown": 4222
+        },
+        "contentRegions": {
+          "unknown": 4222
+        },
+        "audience": {
+          "unknown": 4222
+        },
+        "listedLicences": {
+          "PD-US (Gutenberg)": 4222
+        },
+        "listedStrictPD": {
+          "false": 73,
+          "true": 2767,
+          "unknown": 1382
+        },
+        "listedStorefrontBlockCombinations": {
+          "ES,MX": 262,
+          "MX": 737,
+          "none listed": 3223
+        },
+        "kidsSuitabilityHints": {
+          "guess_yes": 97,
+          "unknown": 4125
+        },
+        "eligibility": "unknown",
+        "firstAdmissionBlocker": "no verified edition-asset rights record",
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/project_gutenberg_en.jsonl",
+        "rowsAllLanguages": 13638,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/standard_ebooks.jsonl",
+        "rowsAllLanguages": 1551,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      {
+        "path": "backend/seed/catalogue/wolne_lektury.jsonl",
+        "rowsAllLanguages": 7693,
+        "distinctItems": 0,
+        "formats": {},
+        "roughDifficulty": {},
+        "formatDifficulty": {},
+        "contentRegions": {},
+        "audience": {},
+        "listedLicences": {},
+        "listedStrictPD": {},
+        "listedStorefrontBlockCombinations": {},
+        "kidsSuitabilityHints": {},
+        "eligibility": "empty",
+        "firstAdmissionBlocker": null,
+        "verifiedEligible": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      }
+    ]
+  },
+  "discoverySeeds": [
+    {
+      "path": "backend/seed/content_seeds/channels.json",
+      "sourceRowsAllLanguages": 410,
+      "distinctFrenchSources": 14,
+      "frenchGroups": {
+        "kids": 8,
+        "main": 6
+      },
+      "enumeratedFrenchItems": null
+    },
+    {
+      "path": "backend/seed/content_seeds/news.json",
+      "sourceRowsAllLanguages": 342,
+      "distinctFrenchSources": 12,
+      "frenchGroups": {
+        "licence_needed": 3,
+        "rewrite_ok": 9
+      },
+      "enumeratedFrenchItems": null
+    },
+    {
+      "path": "backend/seed/content_seeds/texts.json",
+      "sourceRowsAllLanguages": 270,
+      "distinctFrenchSources": 12,
+      "frenchGroups": {
+        "audio / tier A": 1,
+        "audio / tier X": 1,
+        "comic / tier A": 1,
+        "comic / tier B": 1,
+        "comic / tier C": 1,
+        "image / tier A": 1,
+        "storybook / tier A": 1,
+        "text / tier A": 1,
+        "text / tier B": 2,
+        "text / tier X": 2
+      },
+      "enumeratedFrenchItems": null
+    }
+  ],
+  "officialDrafts": {
+    "path": "marketing/content/fr/",
+    "distinctItems": 10,
+    "formats": {
+      "news": 1,
+      "phrase": 1,
+      "rhyme": 1,
+      "series": 2,
+      "song": 1,
+      "story": 1,
+      "understand": 1,
+      "viral": 2
+    },
+    "roughDifficulty": {
+      "B1": 1,
+      "unknown": 9
+    },
+    "formatDifficulty": {
+      "news / unknown": 1,
+      "phrase / unknown": 1,
+      "rhyme / B1": 1,
+      "series / unknown": 2,
+      "song / unknown": 1,
+      "story / unknown": 1,
+      "understand / unknown": 1,
+      "viral / unknown": 2
+    },
+    "contentRegions": {
+      "unknown": 10
+    },
+    "audience": {
+      "unknown": 10
+    },
+    "firstAdmissionBlocker": "no checked-in published official item record",
+    "verifiedEligible": {
+      "ordinaryPlayRead": 0,
+      "captionDisplay": 0,
+      "contextualAnnotation": 0,
+      "exactReturn": 0
+    }
+  },
+  "native": {
+    "readingLibrary": {
+      "path": "ios/Okiri/Models/ReadingContent.swift",
+      "distinctItems": 9,
+      "formats": {
+        "text/article": 1,
+        "text/culture": 1,
+        "text/dialogue": 1,
+        "text/food": 1,
+        "text/history": 1,
+        "text/science": 1,
+        "text/story": 1,
+        "text/travel": 2
+      },
+      "roughDifficulty": {
+        "A1": 1,
+        "A2": 2,
+        "B1": 4,
+        "B2": 1,
+        "C1": 1
+      },
+      "formatDifficulty": {
+        "text/article / B1": 1,
+        "text/culture / B1": 1,
+        "text/dialogue / A1": 1,
+        "text/food / B1": 1,
+        "text/history / C1": 1,
+        "text/science / B2": 1,
+        "text/story / A2": 1,
+        "text/travel / A2": 1,
+        "text/travel / B1": 1
+      },
+      "contentRegions": {
+        "belgium": 1,
+        "france": 4,
+        "morocco": 1,
+        "quebec": 1,
+        "senegal": 1,
+        "tunisia": 1
+      },
+      "audience": {
+        "normal app": 9
+      },
+      "eligibleByReadingGate": {
+        "locked": {
+          "ordinaryPlayRead": 0,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        },
+        "foundation": {
+          "ordinaryPlayRead": 3,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        },
+        "unlocked": {
+          "ordinaryPlayRead": 9,
+          "captionDisplay": 0,
+          "contextualAnnotation": 0,
+          "exactReturn": 0
+        }
+      },
+      "foundation": {
+        "distinctItems": 3,
+        "formats": {
+          "text/dialogue": 1,
+          "text/story": 1,
+          "text/travel": 1
+        },
+        "roughDifficulty": {
+          "A1": 1,
+          "A2": 2
+        },
+        "formatDifficulty": {
+          "text/dialogue / A1": 1,
+          "text/story / A2": 1,
+          "text/travel / A2": 1
+        },
+        "contentRegions": {
+          "belgium": 1,
+          "france": 2
+        },
+        "audience": {
+          "normal app": 3
+        }
+      },
+      "items": [
+        {
+          "id": "r1",
+          "category": "story",
+          "region": "france",
+          "difficulty": "easy",
+          "level": "A2",
+          "audience": "normal app",
+          "formats": [
+            "text/story"
+          ]
+        },
+        {
+          "id": "r2",
+          "category": "food",
+          "region": "senegal",
+          "difficulty": "medium",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/food"
+          ]
+        },
+        {
+          "id": "r3",
+          "category": "science",
+          "region": "france",
+          "difficulty": "hard",
+          "level": "B2",
+          "audience": "normal app",
+          "formats": [
+            "text/science"
+          ]
+        },
+        {
+          "id": "r4",
+          "category": "travel",
+          "region": "morocco",
+          "difficulty": "medium",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/travel"
+          ]
+        },
+        {
+          "id": "r5",
+          "category": "dialogue",
+          "region": "france",
+          "difficulty": "beginner",
+          "level": "A1",
+          "audience": "normal app",
+          "formats": [
+            "text/dialogue"
+          ]
+        },
+        {
+          "id": "r6",
+          "category": "culture",
+          "region": "quebec",
+          "difficulty": "medium",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/culture"
+          ]
+        },
+        {
+          "id": "r8",
+          "category": "history",
+          "region": "tunisia",
+          "difficulty": "university",
+          "level": "C1",
+          "audience": "normal app",
+          "formats": [
+            "text/history"
+          ]
+        },
+        {
+          "id": "r9",
+          "category": "travel",
+          "region": "belgium",
+          "difficulty": "easy",
+          "level": "A2",
+          "audience": "normal app",
+          "formats": [
+            "text/travel"
+          ]
+        },
+        {
+          "id": "r10",
+          "category": "article",
+          "region": "france",
+          "difficulty": "medium",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/article"
+          ]
+        }
+      ]
+    },
+    "offlineNews": {
+      "path": "ios/Okiri/Services/NewsService.swift",
+      "distinctItems": 8,
+      "formats": {
+        "text/news sample": 8
+      },
+      "roughDifficulty": {
+        "A2": 2,
+        "B1": 4,
+        "B2": 2
+      },
+      "formatDifficulty": {
+        "text/news sample / A2": 2,
+        "text/news sample / B1": 4,
+        "text/news sample / B2": 2
+      },
+      "contentRegions": {
+        "africa": 1,
+        "canada": 1,
+        "europe": 6
+      },
+      "audience": {
+        "normal app": 8
+      },
+      "eligibleOfflineSamplePool": {
+        "ordinaryPlayRead": 8,
+        "captionDisplay": 0,
+        "contextualAnnotation": 0,
+        "exactReturn": 0
+      },
+      "eligibleConfiguredPersonalFeed": {
+        "ordinaryPlayRead": 0,
+        "captionDisplay": 0,
+        "contextualAnnotation": 0,
+        "exactReturn": 0
+      },
+      "items": [
+        {
+          "id": "n1",
+          "category": "environment",
+          "region": "europe",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        },
+        {
+          "id": "n2",
+          "category": "culture",
+          "region": "europe",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        },
+        {
+          "id": "n3",
+          "category": "technology",
+          "region": "europe",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        },
+        {
+          "id": "n4",
+          "category": "sports",
+          "region": "europe",
+          "level": "A2",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        },
+        {
+          "id": "n5",
+          "category": "society",
+          "region": "africa",
+          "level": "B1",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        },
+        {
+          "id": "n6",
+          "category": "society",
+          "region": "canada",
+          "level": "A2",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        },
+        {
+          "id": "n7",
+          "category": "economy",
+          "region": "europe",
+          "level": "B2",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        },
+        {
+          "id": "n8",
+          "category": "science",
+          "region": "europe",
+          "level": "B2",
+          "audience": "normal app",
+          "formats": [
+            "text/news sample"
+          ]
+        }
+      ]
+    },
+    "curatedWatch": {
+      "path": "ios/Okiri/Models/WatchCatalog.swift",
+      "distinctItems": 0,
+      "verifiedEligible": {
+        "ordinaryPlayRead": 0,
+        "captionDisplay": 0,
+        "contextualAnnotation": 0,
+        "exactReturn": 0
+      }
+    }
+  },
+  "activeRegistry": {
+    "path": "backend/supabase/functions/_shared/active_target_packs.json",
+    "allTargetEntries": 0,
+    "frenchTargetEntries": 0,
+    "approvedExportItems": 0,
+    "starterItemsWithClearedSourceAndEvidence": 0,
+    "firstAdmissionBlocker": "no non-synthetic active French target",
+    "audienceScopes": [
+      "personal",
+      "class",
+      "kids"
+    ],
+    "storefrontAndPlaybackCountryScopes": [
+      "FR",
+      "BE",
+      "CA",
+      "SN",
+      "US",
+      "ES",
+      "MX",
+      null
+    ],
+    "noItemsInEveryScope": {
+      "packMedia": {
+        "ordinaryPlayRead": 0,
+        "captionDisplay": 0,
+        "contextualAnnotation": 0,
+        "exactReturn": 0
+      },
+      "starterExcerpt": {
+        "ordinaryPlayRead": 0,
+        "captionDisplay": 0,
+        "contextualAnnotation": 0,
+        "exactReturn": 0
+      }
+    },
+    "scopesWithItemsToEvaluate": []
+  },
+  "configuredPersonalFeed": {
+    "checkedInEligibleBefore": {
+      "ordinaryPlayRead": 0,
+      "captionDisplay": 0,
+      "contextualAnnotation": 0,
+      "exactReturn": 0
+    },
+    "checkedInEligibleAfterDocumentedIntake": {
+      "ordinaryPlayRead": 0,
+      "captionDisplay": 0,
+      "contextualAnnotation": 0,
+      "exactReturn": 0
+    },
+    "deployedEligible": {
+      "ordinaryPlayRead": "unknown",
+      "captionDisplay": "unknown",
+      "contextualAnnotation": "unknown",
+      "exactReturn": "unknown"
+    },
+    "runtimePaths": {
+      "Pool videos: starter/trending/explore/personalized/follows": {
+        "origin": "videos and feed_candidates_v2; live serving, language, playback, caption and learner filters",
+        "checkedInItemRows": 0,
+        "deployedItems": null,
+        "deployedEligible": {
+          "ordinaryPlayRead": "unknown",
+          "captionDisplay": "unknown",
+          "contextualAnnotation": "unknown",
+          "exactReturn": "unknown"
+        }
+      },
+      "News": {
+        "origin": "originals, ready original_level_versions and news_candidates_v2; judged source and beginner tone",
+        "checkedInItemRows": 0,
+        "deployedItems": null,
+        "deployedEligible": {
+          "ordinaryPlayRead": "unknown",
+          "captionDisplay": "unknown",
+          "contextualAnnotation": "unknown",
+          "exactReturn": "unknown"
+        }
+      },
+      "Discover and stories": {
+        "origin": "originals, ready original_level_versions and discover_candidates_v2; approved sourced pieces",
+        "checkedInItemRows": 0,
+        "deployedItems": null,
+        "deployedEligible": {
+          "ordinaryPlayRead": "unknown",
+          "captionDisplay": "unknown",
+          "contextualAnnotation": "unknown",
+          "exactReturn": "unknown"
+        }
+      },
+      "Official Okiri": {
+        "origin": "official_items and official_candidates; published in-app rights tier",
+        "checkedInItemRows": 0,
+        "deployedItems": null,
+        "deployedEligible": {
+          "ordinaryPlayRead": "unknown",
+          "captionDisplay": "unknown",
+          "contextualAnnotation": "unknown",
+          "exactReturn": "unknown"
+        }
+      },
+      "Reverse videos": {
+        "origin": "reverse_candidates; separately checked target subtitles and native-language scope",
+        "checkedInItemRows": 0,
+        "deployedItems": null,
+        "deployedEligible": {
+          "ordinaryPlayRead": "unknown",
+          "captionDisplay": "unknown",
+          "contextualAnnotation": "unknown",
+          "exactReturn": "unknown"
+        }
+      },
+      "Direct YouTube fallback": {
+        "origin": "live chart/search response; per-video metadata and required transcript checks",
+        "checkedInItemRows": 0,
+        "deployedItems": null,
+        "deployedEligible": {
+          "ordinaryPlayRead": "unknown",
+          "captionDisplay": "unknown",
+          "contextualAnnotation": "unknown",
+          "exactReturn": "unknown"
+        }
+      }
+    }
+  }
+}

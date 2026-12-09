@@ -10,7 +10,6 @@ import http.server
 import json
 import os
 from pathlib import Path
-import re
 import secrets
 import socket
 import struct
@@ -208,26 +207,43 @@ def claims(token):
     return json.loads(base64.urlsafe_b64decode(segment + "=" * (-len(segment) % 4)))
 
 
-def signed_in_fixtures(auth, psql, classroom_ref):
+def signed_in_fixtures(auth, psql):
     accounts = {}
     ids = {}
-    for actor in ("teacher", "coteacher", "student", "b_student", "substitute", "parent", "teen"):
+    for actor in ("teacher", "student", "b_student", "teen"):
         status, session, _ = request(f"{auth}/signup", {"email": f"{actor}@example.test", "password": secrets.token_urlsafe(24)})
         expect(f"created local {actor} session", status == 200 and session.get("access_token"))
         accounts[actor] = session["access_token"]
         ids[actor] = claims(accounts[actor])["sub"]
-    fixture = git_show(classroom_ref, "backend/tools/pg-check/classroom_progress_fixture.sql")
-    fixture, _, _ = fixture.partition("select pg_temp.expect(\n  not has_function_privilege")
-    fixture = re.sub(r"^insert into auth\.users.+$", "", fixture, flags=re.MULTILINE)
-    for actor, user_id in ids.items():
-        fixture = re.sub(rf"^\\set {actor} '[^']+'$", lambda _: f"\\set {actor} '{user_id}'", fixture, flags=re.MULTILINE)
-    psql(fixture + f"""
+    school = "25000000-0000-4000-8000-000000000001"
+    receipts = psql(f"""
+begin;
+insert into school.orgs (id, kind) values ('{school}', 'school');
+insert into public.classrooms (id, organization_id, name, target_language, target_level, grade, term_starts_at, term_ends_at,
+  lifecycle_state, lifecycle_effective_at)
+values ('{CLASS_A}', '{school}', 'Synthetic French A', 'fr', 'A1', 'higher_ed', now() - interval '2 days',
+        now() + interval '2 days', 'active', now() - interval '2 days'),
+       ('{CLASS_B}', '{school}', 'Synthetic French B', 'fr', 'A1', 'higher_ed', now() - interval '2 days',
+        now() + interval '2 days', 'active', now() - interval '2 days');
 insert into school.class_memberships (class_id, actor_id, role, age_band, valid_from)
-values (:'class_a', '{ids['teen']}', 'student', '13_17', :'term_start');
+values ('{CLASS_A}', '{ids['teacher']}', 'teacher', null, now() - interval '2 days'),
+       ('{CLASS_A}', '{ids['student']}', 'student', '18_plus', now() - interval '2 days'),
+       ('{CLASS_B}', '{ids['student']}', 'student', '18_plus', now() - interval '2 days'),
+       ('{CLASS_B}', '{ids['b_student']}', 'student', '18_plus', now() - interval '2 days'),
+       ('{CLASS_A}', '{ids['teen']}', 'student', '13_17', now() - interval '2 days');
+set local role service_role;
+select public.persist_classroom_activity(
+  class_id, actor_id, id, age_band, gen_random_uuid(), gen_random_uuid(), null, 'fr', 'synthetic-item', 'presentational',
+  true, false, null, false, case when class_id = '{CLASS_A}' then 80 else 400 end, now() - interval '1 day', 1
+) ->> 'status'
+from school.class_memberships where actor_id = '{ids['student']}';
+reset role;
 insert into public.events(user_id, install_id, session_id, event_name, properties, client_ts)
-values (:'student', gen_random_uuid(), 'personal-speak', 'speak_session_complete', '{{"targetLanguage":"fr","activeSeconds":9999}}', now());
+values ('{ids['student']}', gen_random_uuid(), 'personal-speak', 'speak_session_complete',
+  '{{"targetLanguage":"fr","activeSeconds":9999}}', now());
 commit;
 """)
+    expect("the classroom activity writer credited each exact class", receipts.splitlines() == ["credited", "credited"])
     return accounts, ids
 
 
@@ -321,7 +337,7 @@ def main():
         tree = run("git", "-C", str(ROOT), "archive", args.roster_ref, "backend/supabase/functions", capture_output=True).stdout
         run("tar", "-xf", "-", "-C", str(root), input=tree)
         with services(args.roster_ref, args.classroom_ref) as (auth, rest, psql):
-            accounts, ids = signed_in_fixtures(auth, psql, args.classroom_ref)
+            accounts, ids = signed_in_fixtures(auth, psql)
             with edge_server(auth, rest, root, args.deno) as endpoint:
                 check(endpoint, auth, rest, psql, accounts, ids)
 

@@ -828,9 +828,10 @@ migration, 9 Dec 2026):
     either way today.
 20. **The A1 chunk route** (O10): मैंने + fixed perfectives and chunk-level A1 mastery for
     `ability-sakna`, `skills-with-aana`, `infinitive-want-chahna` and `having-ke-paas`.
-21. **Migration additions not reviewed** (O11): `manner-adverbs-hi`, `confusable-verbs-hi`, the
-    coverage block and the Use and Pitfalls text written for the vocabulary and pronunciation
-    entries of `notes/hi.md`; a short third AI review pass should read them.
+21. **Migration additions not reviewed** (O11): resolved 9 Dec 2026. A third AI checker
+    (reviewer C) read `manner-adverbs-hi`, `confusable-verbs-hi`, the coverage block, the Use and
+    Pitfalls text of the vocabulary and pronunciation entries, the phonology tables and the
+    frequency licence; its 12 findings are applied (`reviews/hi.md`, "Post-migration check").
 22. **Index drift outside this pass** (O12): `docs/curriculum/README.md` still lists hi at 201
     concepts; it should read 228 (A1 71, A2 48, B1 43, B2 29, C1 21, C2 16). Its owner updates it.
 23. **Editorial check of sensitive glosses** (O13): every gloss in `festivals-and-religion-vocab`
@@ -889,7 +890,7 @@ g-future-near | future-ga, ne-vaala-agent | No separate near-future form: the -�
 g-past-core | past-intransitive, ergative-ne, perfect-tenses | Perfective participle; split ergativity with ने from A2
 g-past-aspect | past-habitual-and-progressive | Past habitual -ता था and past progressive रहा था against the perfective
 g-future-simple | future-ga | The synthetic future -ऊँगा/-एगा/-ओगे/-एँगे with gender endings
-g-object-reference | differential-object-ko, pronouns-hi | Fused object pronouns (मुझे, उसे) and को on specific or animate objects; no object agreement except under ने
+g-object-reference | differential-object-ko, pronouns-hi | Fused object pronouns (मुझे, उसे) and को on specific or animate objects; the verb agrees with an object only when the subject is marked (ने, or the dative of obligation frames) and the object has no को [I]
 g-reflexive-middle | reflexive-apna, reflexive-khud-and-reciprocal | अपना, ख़ुद, आपस में; no reflexive verb form [I]
 g-imperative | imperatives-three-levels | Three levels matching तू, तुम, आप, plus the infinitive as instruction
 g-comparison | comparison-se-zyada, equality-jaisa-jitna | से + adjective (+ ज़्यादा/कम), सबसे; equality with जैसा and जितना

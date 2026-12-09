@@ -131,7 +131,7 @@ finding was applied only in part, and every item that needs the owner. Status is
 | O8 | Learner gender and casual agreement | (not raised) | (not raised; author's open question) | Both forms accepted without a setting; non-agreeing infinitives accepted in casual speech | Product decisions (`present-habitual`, `past-intransitive`, `copula-past-tha`, `infinitive-agreement`) | owner |
 | O9 | Pronunciation-card scoring of h-coloured vowels and nukta sounds | (not raised) | (not raised; author's open question) | Accepted either way, feedback only | Product decision under D8 | owner |
 | O10 | The A1 chunk route (A15, B4, B7) | Chunk note | Chunk with mastery | Adopted | A *(judgement)* call on course design to confirm | owner |
-| O11 | Migration additions not reviewed | (not seen) | (not seen) | See "Post-review changes (migration)" below | A short third AI review pass should read them | owner |
+| O11 | Migration additions not reviewed | (not seen) | (not seen) | Read by a third AI checker (reviewer C, 9 Dec 2026); 12 findings, all applied ("Post-migration check (reviewer C)" below) | The check it asked for is done | resolved |
 | O12 | Index drift (B12) | (not raised) | `docs/curriculum/README.md` out of date | Not changed (outside this pass) | Its owner updates hi to 228 (71/48/43/29/21/16) | owner |
 | O13 | Editorial check of sensitive glosses | (not raised) | (not raised; author's open question) | Glosses follow the brief §6 policy | Only AI reviewers have read the wording | owner |
 
@@ -166,3 +166,60 @@ which neither reviewer saw (owner row O11):
    logged (B2, B6, B9), except A14, whose core request (re-check placements against learner
    curricula) is undone and is now `owner` (O3). The interim verdict's open items 1–9 became
    owner rows O1–O13 and map judgement calls 11–23.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third, independent AI checker (workflow reviewer C, 9 December 2026; lens:
+linguistic accuracy and evidence honesty), given STANDARD.md §2, this file and the five Hindi
+files, and asked to read only the material added in the migration (the list above and owner row
+O11). AI only, as everything else here; no native speaker checked it.
+
+**Read.** The two new concepts (map rows, implementation lines, coverage rows and notes
+entries); the whole coverage block; all 80 Use and Pitfalls fields written in the migration for
+the vocabulary and pronunciation entries of `notes/hi.md` (every one read; the 34 pronunciation
+ones are also the Common errors fields of `phonology/hi.md`); the phonology inventory tables and
+every Minimal pairs field; the frequency gate block, Sources and Licence obligations.
+
+**Re-checked at the source [V, 9 Dec 2026].** Wikipedia "Hindustani phonology" raw text (HTTP
+200): the vowel and consonant tables, ऐ as [ɛː] (Ohala) or [æː] (Masica), final close vowels
+only long, the breathy sonorants and Ohala's cluster analysis, ɳ and ʂ in Sanskrit loans with n
+and ʃ in casual speech, gemination only medial after a short vowel, the loan-sound mergers: the
+phonology file states each as the source does. The wordfreq README (HTTP 200, sha256 prefix
+0f1db058e1df2e6b, the same file the migration pinned): the License section, the CSV answer and
+the Hindi row (Wikipedia, web, Twitter, Reddit; no subtitles); the licence URL
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.en (HTTP 200, "Attribution-ShareAlike
+4.0 International"). The primary did not change in the migration (git history of
+`notes/hi.md` §4.1 [V]); CC BY-SA 4.0 allows commercial use, so `commercial_use: yes` and
+`share_alike: yes` are right. Word-form ranks for C10 were computed with wordfreq 3.1.1 [V
+computed].
+
+**Found correct.** `manner-adverbs-hi` (A2, after `core-postpositions-hi` and
+`adjective-agreement-hi`) and `confusable-verbs-hi` (B1, after `common-verbs`,
+`compound-verbs-intro`, `skills-with-aana`): the forms, frames (मिलना with से and with को; लाना
+without ने), levels and prerequisites are sound [I]. Every minimal pair is a real pair of real
+words or a label: काल/खाल/गाल, दिन/दीन, पता/पत्ता, बचा/बच्चा, है/हैं, सास/साँस, पूछ/पूँछ,
+हंस/हँस (CHD [V]) [I]. No invented Hindi sentence was found in the migration text. The other
+coverage rows checked (determiners, possession, future, negation, passive, causative, the
+`specific` rows) are accurate [I].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes/hi.md; phonology/hi.md | `script-nasal-marks` | major | Chandrabindu was given for "feminine plurals -याँ, -एँ", but by the CHD rule the entry itself cites (§3.6.2.5 (ख) [V]) -एँ takes the dot because े rises above the headline (the बातें type); a grader following the note would flag the standard spelling. (The line predates the migration; the phonology copy is new.) Fix: -याँ keeps chandrabindu; -एँ takes the dot, with the reason. | applied |
+| C2 | notes/hi.md; phonology/hi.md | `script-varga-grid` (Pitfalls, Common errors) | minor | Listed as learner errors "ष as a separate sound" and "ण as a full retroflex n", but ʂ and ɳ are the formal Sanskritised values and casual speech has ʃ and n (Wikipedia, citing Ohala 1999 [V, secondary]). Fix: everyday ष = श, ʂ only in formal speech; ण accepted as ɳ or n. | applied |
+| C3 | notes/hi.md; phonology/hi.md | `vowel-length-and-quality` | minor | "es, pt-BR, fr speakers make length only, not quality": none of the three has a length contrast, so the usual error is merging the pairs. Fix: merge, or length without quality once told [I]. | applied |
+| C4 | notes/hi.md; phonology/hi.md | `phrase-stress-hi` | minor | "es, fr speakers stress the final syllable by habit": Spanish stress is mostly penultimate; only fr fits. Fix: fr only [I]. | applied |
+| C5 | notes/hi.md | `colors-vocab` | minor | "en learners place the colour after the noun": English puts it before; es, fr and pt-BR put it after. Fix: the native languages corrected [I]. | applied |
+| C6 | notes/hi.md | `daily-routine-vocab` | minor | नहाना given as a compound or conjunct verb; it is a simple verb. Fix: conjunct examples तैयार होना, नाश्ता करना, with the noun + करना/होना frame [I]. | applied |
+| C7 | notes/hi.md | `everyday-vocab` | minor | "a separate word for it/he/she (there is none)" read as if Hindi had no third-person pronoun. Fix: no article; no separate gendered he, she, it (वह/वो serves all three) [I]. | applied |
+| C8 | notes/hi.md | `large-numbers-lakh-crore` | minor | "ordinals after चौथा take -वाँ" omits the irregular छठा. Fix: "except छठा" [I]. | applied |
+| C9 | notes/hi.md | `food-drink-vocab` | minor | "रोटी, सब्ज़ी and दाल are not the English roti, vegetables and lentil soup in scope" made no checkable claim. Fix: सब्ज़ी is raw vegetables and the cooked dish; दाल the lentil and the dish [I]. | applied |
+| C10 | notes/hi.md | `confusable-verbs-hi` (Form) | minor | Evidence: "all in ranks 1–3,000 of the frequency list [I]" claimed a lemma rank nobody computed (the lemma yield is still open, O6). Fix: word-form ranks of the stems from wordfreq 3.1.1 (ले 129, मिल 214, छोड़ 391, पहचान 577, निकल 628) [V computed], with the noun reading of पहचान noted and lemma ranks left to the yield. | applied |
+| C11 | frequency/hi.md | Licence obligations (credits entry) | minor | The credits line named OpenSubtitles, Leeds and ParaCrawl as the data behind the list, but the README's Hindi row has no subtitles, and the SUBTLEX permission asks that work derived from wordfreq credit the SUBTLEX authors. Fix: the Hindi sources named from the language table; the README's full credits list, SUBTLEX included, reproduced in Credits [V]. | applied |
+| C12 | hi.md | Completeness checklist, `g-object-reference` | minor | "no object agreement except under ने" leaves out the dative-subject obligation frame (and infinitive agreement), where the verb also agrees with an unmarked object. Fix: agreement with an object only when the subject is marked (ने or the dative) and the object has no को [I]. | applied |
+
+**Reviewer C overall:** the migration additions hold up; one major (C1, a spelling rule that
+contradicted the cited standard) and eleven minors, all fixed in place. No id renamed or
+removed, no concept added, no owner row added; O11 is resolved and map item 21 is updated. The
+gate counts above (`findings_a`, `findings_b`, `applied`, `owner_rows`) are kept as they were for
+reviewers A and B, since the suite does not count reviewer C; after this pass 12 owner rows
+remain open to the owner (O1–O10, O12, O13), and `open` stays 0.

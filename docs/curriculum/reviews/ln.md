@@ -164,3 +164,61 @@ reviewer saw:
    lists, feed pre-teaching) drawn from `docs/lingala-frequency.md` [V-doc] and [I].
 6. **This file:** re-cut to the standard tables; outcomes mapped as above; interim open items
    became `owner` rows L3, L6, L7, L9–L18, L20, L21.
+
+## Post-migration check (reviewer C)
+
+**Scope and method.** An independent third AI check (workflow reviewer C, 9 December 2026;
+lens: linguistic accuracy and evidence honesty) of only the material listed in "Post-review
+changes (migration)" above, which neither Reviewer A nor Reviewer B saw. Read: STANDARD §2
+ground rules; the map's coverage block (all rows) and "Judgement calls to verify"; every
+migration-added **Use** and **Pitfalls** line of `notes/ln.md` (42 vocabulary, 16
+pronunciation, 30 phrasing and register entries: 118 lines, found by diffing against the
+interim notes of commit `c5a1683`); the whole of `phonology/ln.md`; the whole of
+`frequency/ln.md`. No reference grammar was opened; claims about Lingala were checked against
+the map's own rows and APiCS citations [V-doc map] and reviewer C's knowledge [I]. No native
+speaker was involved.
+
+**What was confirmed without change.**
+- **Frequency primary unchanged:** WAXAL `lin_asr` stays the primary. Re-checked with curl
+  today: https://huggingface.co/datasets/google/WaxalNLP/raw/main/README.md HTTP 200, MD5
+  `2a8ef87ced035e42e7e2560abb5a84eb` (identical to the pinned value), ASR provider row
+  "Digital Umuganda | Fula, Lingala, … | `CC-BY-SA-4.0`", "Current Version: 2.0.0", "Last
+  Updated: 03/2026"; HF API commit `5f4d8ca24f2b9d168b2ee545f1febaaff4b40580`, tags
+  `license:cc-by-sa-4.0`, `license:cc-by-4.0`; CC BY-SA 4.0 legal code HTTP 200 [V,
+  2026-12-09]. `commercial_use: yes` with `share_alike: yes` is accurate: CC BY-SA 4.0 has no
+  NonCommercial element; the share-alike consequences in "Licence obligations" are stated, and
+  the MMS NonCommercial question is honestly labelled a conservative judgement.
+- **Phonology:** the vowel, consonant and tone tables agree with the APiCS values the file
+  quotes (three heights, no nasal vowels, no schwa, only simple onsets, two-level tone with
+  analysable contours, polar questions by intonation only). The file gives **no concrete
+  minimal pair** other than APiCS ex. 60-173 (*ná-li-a* / *na-li-á*, re-read at the source by
+  the resolver [V]); every other "minimal pair" line is a label ("HH, HL, LH, LL", "prefix-tone
+  only", "variety pairs") with an attested-items-only rule, so nothing needed replacing.
+- **Coverage block:** the new placements (`g-anteriority-past` late, `g-future-anteriority`,
+  `g-adverbs`, `g-literary-forms`, `g-nonfinite-advanced`, `shared:professional-writing-register`
+  n/a) are honest and tagged; no concept was added, so there is no new concept to level-check.
+- **Spot-checked and correct** [I unless tagged]: numerals after the noun (`numbers-time`);
+  one word for yesterday and tomorrow, tense decides (`days-and-time-words`); one word for
+  hand/arm and finger/toe (`body-vocab`, APiCS F112–114 [V-doc map]); rain "falls/hits"
+  (`weather-nature-vocab`, F65 [V-doc map]); state verbs in -í (`feelings-vocab`); habitual
+  -aka for routines (`daily-routine-vocab`); one verb for hear/feel/smell (`common-verbs`);
+  *elamba* cloth/clothes (`clothing-vocab`); *mwâ* before the noun (`word-building`); direction
+  in the motion verb (`travel-directions-vocab`); sex-neutral kin terms (`family-vocab`); the
+  16 pronunciation Use/Pitfalls lines other than `question-intonation`; the 30 phrasing and
+  register Pitfalls other than the two below. None adds a Lingala sentence.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes; phonology | `question-intonation` (Pitfalls; Common errors) | minor | Wrong native-language error claim: fr and es were said to expect inversion, do-support or a particle and miss melody-only questions, but spoken French and Spanish (and pt-BR) also mark yes/no questions by intonation. **Fix:** the claim is now en only; fr, es, pt-BR keep only the tone-override risk [I]. | applied |
+| C2 | notes | `narrating-with-tense-shifts` (Pitfalls) | major | False claim about Lingala: said the unmarked form is "natural" where learners overuse -ákí in narrative, but the map defines the unmarked form as an unconditional future (B2, recognition only). **Fix:** rewritten from the map row: habitual or progressive for background, -í for results that matter now [V-doc map; I for the error]. | applied |
+| C3 | notes | `sequencing-a-story` (Pitfalls) | minor | Unsupported claim that Lingala "chains clauses or uses juxtaposition" instead of "then" sequencers, attributed to en and fr learners; no source read supports it. **Fix:** replaced by a neutral pitfall (events without time links; random tense switching) [I]. | applied |
+| C4 | notes | `health-vocab` (Pitfalls) | minor | Misleading: called "have" for pain an error, but Lingala "have" is "be with" and is a normal pain frame; the trap is missing the experiencer pattern. **Fix:** reworded to "using only the 'be with' frame and missing the experiencer pattern" [V-doc map; I for the error]. | applied |
+| C5 | notes | `home-vocab` (Pitfalls) | minor | Native-language error mis-stated: French marks the spoken plural mainly on the article, so the French-native risk is leaving the loan unmarked (or writing -s), not saying an -s. **Fix:** reworded [I]. | applied |
+| C6 | map | coverage `g-core-irregular-verbs` | minor | Overclaim: "verb morphology is regular" stated flatly. **Fix:** "largely regular (no irregular conjugation classes are claimed) [I]". | applied |
+| C7 | frequency | Targets and bands; Lessons and feed | nit | Migration duplicated the "Cumulative receptive targets" lead-in and the sentence on level-up bands. **Fix:** duplicates removed; no content lost. | applied |
+| C8 | frequency; notes | Sources (Leipzig rows); notes final source list | nit | Stale reference `notes/sw.md` §4.2: the Swahili notes were migrated and the Leipzig check now lives in `docs/curriculum/frequency/sw.md`, Sources table. **Fix:** references updated. | applied |
+
+**Totals (reviewer C):** 8 findings (1 major, 5 minor, 2 nits): 8 applied, 0 owner, 0
+rejected. No concept id, level, category or prerequisite changed; no new owner item, so the
+map's "Judgement calls to verify" is unchanged. No owner row of the log asked for this check
+(the migration itself is L19, already resolved), so no row needed closing.

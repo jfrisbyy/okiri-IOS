@@ -218,3 +218,48 @@ Made on 9 December 2026 by the session 8 migration agent, **not seen by either r
 5. **This file:** rewritten to the standard tables; every original finding kept; the interim
    resolution table kept unchanged; the disagreement log split into the standard columns, with
    rows D16–D22 added for the former open items, the migration and the frequency-primary change.
+
+## Post-migration check (reviewer C)
+
+Made on 9 December 2026 by a third, independent AI checker (workflow reviewer C; lens: linguistic
+accuracy and evidence honesty), over **only** the material listed in "Post-review changes
+(migration)" above, plus any line next to it that the check touched. It saw this standard, the
+five ko files and the review file, not the reviewers' working context. **AI only**: no native
+speaker checked this pass either; every Korean form it added is a label [I].
+
+**What was checked.** The map's coverage block (all 71 domain and `specific` rows) and judgement
+calls 11–23; in `notes/ko.md` all 144 Pitfalls lines written in the migration (vocabulary,
+pronunciation, phrasing, register) and the Pitfalls of all 119 grammar entries; in
+`phonology/ko.md` the vowel and consonant tables, the allophone notes, the hard-contrasts table,
+the Sound and spelling, Prosody, Connected speech, Varieties and Speech technology sections and
+every Minimal pairs line; the whole of `frequency/ko.md`. **Re-checked with curl today** [V]: the
+CC BY-SA 4.0 legal code (HTTP 200; the grant to "produce, reproduce, and Share Adapted Material"
+present; no NonCommercial term), the FrequencyWords README ("MIT License for code. CC-by-sa-4.0 for
+content."), `ko_50k.txt` (sha256 `8d00401b…d99d`, 695,053 bytes, 50,000 lines, 5,182,889 tokens, top
+forms 내가 and 난 in the top three: all as the gate block says) and the KOGL type 1 terms page
+(commercial use and derivatives statements present). The primary did change in the migration
+(NIKL → FrequencyWords, log D22); the new primary's licence and commercial-use claim are accurate.
+The `speech technology` [V-doc] figures match `docs/languages/ko.md` (CER 5.8, "Good" bucket).
+
+**Found sound** [I]: the IPA tables (seven monophthongs with ㅐ/ㅔ merged, the three stop series,
+alveolo-palatal affricates, ㅅ/ㅆ palatalised before /i/, ㄹ flap and lateral, the seven coda
+sounds, ㅢ by position); the 27 written finals; the accentual-phrase description; the sound-change
+table. Every Minimal pairs line is a family label, not a pair of invented words; the one concrete
+set (불/풀/뿔 in Speech technology notes) is three real words differing only in the stop series.
+No invented Korean sentence was found in any migration text. No id was renamed or removed.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `cause-and-consequence` (Pitfalls, migration text) | major | Said -(으)니까 before a request is the error "where -아/어서 is softer". False: -아/어서 cannot take a request or suggestion at all; that is the error to name. Rewritten: -아/어서 before a request (needs -(으)니까 or a separate sentence); 덕분에 for bad causes (때문에, 탓에) | applied |
+| C2 | notes | `workplace-honorifics` (Pitfalls, migration text) | major | Named raising a superior in front of a higher one as the error, while the same line says 압존법 is relaxed; current workplace etiquette raises both, so the pitfall was inverted. Rewritten: applying 압존법 in the workplace; forgetting -님 | applied |
+| C3 | notes | `body-vocab`, `health-vocab` (Pitfalls, migration text) | minor | Claimed en and es speakers make the person the subject of 아프다; Spanish *me duele* and English *my … hurts* already make the body part the subject. Rewritten: fr and pt-BR "have a pain" frames are the transfer risk; es and en transfer well [I] | applied |
+| C4 | notes | `common-verbs` (Pitfalls, migration text) | minor | Gave the correct form 공부 안 하다 as the example of the error. Now *안 공부하다 is marked as the error, 공부 안 하다 as correct | applied |
+| C5 | notes | `hanja-in-headlines-recognition` (Pitfalls, migration text) | minor | Vague ("a different abbreviation (e.g. single characters for countries)"), and single characters for countries (美, 中, 日) mostly match Chinese use. Rewritten: traditional forms, and headline senses that are Korean (北 for North Korea, 與/野 for ruling and opposition parties) [I] | applied |
+| C6 | map | Completeness checklist, `g-copula-existential` (migration text) | minor | "Copula only for identity" is too narrow: 이다 is the predicate for every noun predicate (identity and classification). Reworded | applied |
+| C7 | frequency | Checks, known data problems (migration text) | minor | The CC BY-SA 4.0 grant is FrequencyWords' own; the upstream OpenSubtitles corpus has no formal licence, which the French plan records (`vocabulary-frequency-plan.md`, OPUS row) but this file did not. Added as data problem (4), [V-doc]; Okiri uses counts only. Does not change the primary or the gate values | applied |
+| C8 | notes | `past-tense-ass-eoss` (Pitfalls; interim text, converted in the migration) | minor | "en speakers using past for present states of 결혼하다-type verbs the other way round" is garbled. Rewritten: en speakers use the present for states Korean expresses with the past of a change verb (결혼하다, 닮다 type) | applied |
+| C9 | notes, phonology | `script-double-batchim` (Teach and prove / Scoring; interim text) | minor | Listed 있 among the two-letter finals; its ㅆ is a doubled (tense) letter, not a two-letter final (ㄳ ㄵ …). Now listed apart, in both files | applied |
+
+**Totals:** 9 findings (2 major, 7 minor), 9 applied, 0 owner, 0 rejected. No owner row asked for
+this check (the log has none), so no row was closed; no new log row or judgement call is needed.
+The gate block counts above cover reviewers A and B and are unchanged; `open` stays 0.

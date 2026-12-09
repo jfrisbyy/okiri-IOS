@@ -310,7 +310,7 @@ Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 | `associative-plural-dem` | grammar | dem after a person's name for "that person and the people with them", the same marker as the plural; an dem after a noun or name for "and the rest" | *-dem* / *-dem* [V AP8 ex 8-36]; *an dem* [I] | `plural-dem` | AP8 F24 (associative = additive plural marker), F25 [V] |
 | `indefinite-pronouns-jam` | grammar | Somebody, something, everybody and anything as single words (smaddy, sinting); with no they give the negative forms of negative concord | *smaddy, sinting* / *smadi, sinting* [V AP8 ex 8-159 smadi; FW2 smadi 142×, smaddy 85×, sinting 78× [V computed]] | `pronouns-jam`, `negation-no`, `negative-concord-jam` | AP8 ex 8-159 [V]; FW2 [V computed]; others [I] |
 | `tag-questions-jam` | grammar | Tags that ask for agreement at the end of a statement (iihn, and a tag built on no plus true), and nuh after a command or request to soften or urge it | *iihn* [V WO 8 Dec; FW2 47× [V computed]]; tag on *no* + *true*, softening *nuh* [I] | `questions-jam`, `negation-no`, `imperative-mek-wi` | WO [V 8 Dec]; FW2 [V computed]; [I] |
-| `adverbs-jam` | grammar | Adverbs of frequency and manner come after the verb and its object; degree words sit before a predicate adjective (tuu, "too") or after it (bad, "very"), and only predicative adjectives take them; no adverb-forming ending is needed | *aaftin* "often" after the object [V AP8 ex 8-13]; *tuu* before, *bad* after the adjective [V AP8 F8 comment, ex 8-9, 8-10] | `common-adjectives`, `common-verbs` | AP8 F8 (50/50 before/after), F11 (verb-object-adverb), ex 8-9, 8-10, 8-13 [V 9 Dec]; no adverb-forming ending [I] |
+| `adverbs-jam` | grammar | Adverbs of frequency and manner come after the verb and its object; degree words sit before a predicate adjective (tuu, "too") or after it (bad, "very"), and only predicative adjectives take them; no adverb-forming ending is needed | *aaftin* "often" after the object [V AP8 ex 8-13]; *tuu* before, *bad* after the adjective [V AP8 F8 comment, ex 8-9, 8-10] | `common-adjectives`, `common-verbs` | AP8 F8 (50/50 before/after), F11 (verb-object-adverb, coded for frequency adverbs), ex 8-9, 8-10, 8-13 [V 9 Dec]; manner adverbs in the same slot and no adverb-forming ending [I] |
 | `shopping-money-vocab` | vocabulary | Shops, markets, prices in Jamaican dollars, change, phone credit and bank apps | — | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Route taxis, buses, roads, parishes and travelling between town and country | — | `directions-vocab` | CEFR; [I] |
 | `health-vocab` | vocabulary | Symptoms, the clinic and the pharmacy, and home remedies; the body part as the subject of "hurt" | — | `body-vocab` | CEFR; AP8 F66 [V] |
@@ -711,8 +711,11 @@ migration to the standard:
 21. **Frequency primary** (log row 11): confirm the Patwa Wikipedia dump (CC BY-SA 4.0) as primary,
     or have `odc-by-1.0` added to the standard's allowed set so that FineWeb-2 can return for the
     A1–A2 head (`docs/curriculum/frequency/jam.md`).
-22. **`adverbs-jam`** (log row 12): added in the migration without a reviewer pass; placement at A2
-    and the no-adverb-ending claim [I] to confirm.
+22. **`adverbs-jam`** (log row 12, resolved): added in the migration; checked afterwards by an
+    independent AI reviewer C (post-migration check in the review file), who confirmed the A2
+    placement, the prerequisites and the AP8 F8, F11 evidence against the CLDF export. Still [I]
+    and open to a published source: manner adverbs in the frequency-adverb slot (F11 covers
+    frequency adverbs only) and the no-adverb-ending claim.
 
 ---
 

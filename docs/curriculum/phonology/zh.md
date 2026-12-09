@@ -136,8 +136,9 @@ five-level Chao scale.
 - **Recognised at C1:** northeastern, Sichuan and Cantonese-influenced Mandarin; the sound of
   Cantonese and other Chinese languages in subtitled clips (`regional-mandarin-recognition`) [I].
 - **Recognised at C2:** strong regional accents at natural speed (`regional-accents`) [I].
-- **Beijing features** (heavy erhua, palatalised j q x in some young speakers) are heard but not
-  taught [V, secondary for the j q x note].
+- **Beijing features** (heavy erhua; j q x said as palatalised dentals [tsʲ tsʰʲ sʲ], close to z c s,
+  reported especially among children and women and officially regarded as substandard) are
+  heard but not taught [V, secondary for the j q x note: the article above, citing Duanmu 2000].
 
 **Hard contrasts per native language** (from the reviewed interim notes §3) [I]:
 - **en:** tones flattened under intonation (`four-tones`, `sentence-intonation-and-tones`);
@@ -176,7 +177,7 @@ decision D8).
 *A1 · pronunciation*
 - **Target:** 21 initials grouped by place (b p m f, d t n l, g k h, j q x, zh ch sh r, z c s); letters q, x, c, z, zh do not sound like English or Romance readings.
 - **Common errors:** en: q read as k, x as ks, c as k; pt-BR: x as [ʃ] (close) and q wrong; fr: j as French j; es: j as [x].
-- **Minimal pairs:** zhī/zī/jī (知/资/鸡), chī/cī/qī (吃/次 cì/七), shī/sī/xī (诗/四 sì/西), bā/pā (八/趴) [I].
+- **Minimal pairs:** zhī/zī/jī (知/资/鸡), chū/cū/qū (出/粗/区), shī/sī/xī (诗/丝/西), bā/pā (八/趴) [I].
 - **Scoring:** listen-and-choose (transcript-free); spoken items scored later by the audio scorer. Transcript matching (owner decision D8) cannot catch tone, aspiration, apical vowels, sandhi or erhua when the recogniser outputs the intended word; it can only catch an error that yields another word the recogniser prefers [V-doc: map § Pronunciation inventory notes].
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Hanyu Pinyin scheme (1958) [I]; HSK3 syllable list, 269 syllables at level 1 [I]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
 
@@ -320,7 +321,7 @@ decision D8).
 *A1 · pronunciation*
 - **Target:** dental z c s, retroflex zh ch sh r, alveolo-palatal j q x; j q x only before i and ü.
 - **Common errors:** en: x and sh merged, q as ch; es, pt-BR, fr: three series collapse into one or two; pt-BR: x and q read as [ʃ]; [ʃ] lies between pinyin x [ɕ] and sh [ʂ], a usable start for both that needs spread lips for x and a curled-back tongue for sh, and is wrong for the affricate q (review A16); hi: retroflex stops transferred.
-- **Minimal pairs:** zhū/zū/jū (猪/租/居), shí/sí/xí (十/四 sì/习), chū/cū/qū (出/粗/区) [I].
+- **Minimal pairs:** zhū/zū/jū (猪/租/居), shī/sī/xī (诗/丝/西), chū/cū/qū (出/粗/区) [I].
 - **Scoring:** perception minimal-pair families (zhī/zī/jī, shì/sì/xì); audio scorer later; Taiwan/southern zh→z merger accepted. Transcript matching (owner decision D8) cannot catch tone, aspiration, apical vowels, sandhi or erhua when the recogniser outputs the intended word; it can only catch an error that yields another word the recogniser prefers [V-doc: map § Pronunciation inventory notes].
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Duanmu 2007 [I]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; changed at review: `docs/curriculum/reviews/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
 
@@ -336,7 +337,7 @@ decision D8).
 *A1 · pronunciation*
 - **Target:** ü (front rounded) vs u; e (back unrounded); apical vowels after z c s / zh ch sh r.
 - **Common errors:** en, es, pt-BR, hi: ü said u; e said as English e or schwa; fr: positive transfer for ü but u misread.
-- **Minimal pairs:** nǚ/nǔ (女/努), lǜ/lù (绿/路), qù/cù (去/醋), hé/huó (和/活) [I].
+- **Minimal pairs:** nǚ/nǔ (女/努), lǜ/lù (绿/路), hé/hú (和/湖: e against u, unrounded against rounded) [I].
 - **Scoring:** perception pairs (lǜ/lù); audio scorer later. Transcript matching (owner decision D8) cannot catch tone, aspiration, apical vowels, sandhi or erhua when the recogniser outputs the intended word; it can only catch an error that yields another word the recogniser prefers [V-doc: map § Pronunciation inventory notes].
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Duanmu 2007 [I]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
 
@@ -408,7 +409,7 @@ decision D8).
 *B1 · pronunciation*
 - **Target:** zh/z, ch/c, sh/s merged, in/ing merged, no erhua, different neutral tones, some lexical differences; recognised, never marked wrong. Code-switching recognised too (review B12): English words inside Mandarin speech (urban professionals, Singapore and Malaysia creators) and switches into Cantonese or Hokkien in feed clips.
 - **Common errors:** learners judge these accents as wrong; misunderstanding 是 said sì.
-- **Minimal pairs:** Merged pairs to recognise: 是/四 (shì/sì), 吃/次 (chī/cì), 金/京 (jīn/jīng) [I].
+- **Minimal pairs:** Merged pairs to recognise: 是/四 (shì/sì), 知/资 (zhī/zī), 金/京 (jīn/jīng) [I].
 - **Scoring:** recognition; learner production with these features accepted. Transcript matching (owner decision D8) cannot catch tone, aspiration, apical vowels, sandhi or erhua when the recogniser outputs the intended word; it can only catch an error that yields another word the recogniser prefers [V-doc: map § Pronunciation inventory notes].
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Duanmu 2007 [I]; Azure and ElevenLabs list Taiwan Mandarin separately [V]; notes entry `docs/curriculum/notes/zh.md` [V-doc]; changed at review: `docs/curriculum/reviews/zh.md` [V-doc]; inventory above (Wikipedia, "Standard Chinese phonology", read 9 Dec 2026 [V, secondary]); the rest from Duanmu (2007) and the writer's knowledge [I].
 

@@ -743,7 +743,12 @@ Owner rows from the review log (`reviews/el.md`, migration to STANDARD.md, 9 Dec
     rank table (case B), `frequency/el.md`.
 21. **Swearing in Kids** (log O9): recommendation is never.
 22. **Migration additions** (log M1, M2): `confusable-verbs` (added) and the `aspect-nuances`
-    re-description were not seen by the two reviewers; the next review pass checks them.
+    re-description were not seen by the two reviewers. **Resolved 2026-12-09** by the
+    post-migration check (`reviews/el.md`, reviewer C): `confusable-verbs` wording corrected,
+    `aspect-nuances` correct as written.
+23. **Generic phrasing pitfalls** (`reviews/el.md` C5): the 72 phrasing and register entries carry
+    one templated Pitfalls line from the migration; decide whether each gets a bespoke line at
+    authoring time.
 
 ---
 

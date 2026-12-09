@@ -165,7 +165,10 @@ file.
   far above its use in natural speech, where it is avoided (`address-terms-and-titles`) [I]; such
   translationese items are demoted by hand, and the pool captions correct them over time. (2)
   Context-free lemmatisation of isolated forms (Build step 3). (3) 2018 data: newer loans and
-  internet vocabulary come from the pool captions.
+  internet vocabulary come from the pool captions. (4) Upstream text: the CC BY-SA 4.0 grant is
+  the FrequencyWords repository's; the OpenSubtitles corpus it counts carries no formal licence
+  of its own (`vocabulary-frequency-plan.md`, OPUS row, *inferred* there) [V-doc]. Okiri uses
+  counts only, never the subtitle text.
 - **Interim cross-check (author pass, 9 Dec 2026)** [V computed from the Leipzig
   `kor_news_2022_10K` sample with Kiwi]: 169,144 content tokens, 19,907 lemma types; 82.8% of NIKL
   grade A words occur in the sample, but only 27.4% are in its top 1,000: news ranks are a poor

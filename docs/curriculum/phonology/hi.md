@@ -186,7 +186,7 @@ identity is judged from the transcript; finer criteria are feedback only.
 
 ### `script-varga-grid`
 - **Target:** the five rows (velar, palatal, retroflex, dental, labial) and the columns (voiceless, aspirated, voiced, breathy voiced, nasal). Hindi values that differ from the grid: ष said like श; ण often said n; ङ and ञ occur only before a stop of their row ("Sound and spelling", gap 4). Level A1; teaching: grid card with audio per cell; mastery = place 20 letters on the grid.
-- **Common errors:** learners read ष as a separate sound, ण as a full retroflex n, and ङ and ञ as free-standing letters; the aspirated and breathy columns are read as a consonant + h.
+- **Common errors:** learners give ष a sound of its own where everyday Hindi says श (a retroflex ʂ is heard only in formal Sanskritised speech), expect ण always as a retroflex nasal where casual speech often has n (both accepted), and read ङ and ञ as free-standing letters; the aspirated and breathy columns are read as a consonant + h.
 - **Minimal pairs:** column contrasts within a row. Labels or single words from the map and notes [I].
 - **Scoring:** recognition of row and column; the sound contrasts are scored in `aspiration-and-voicing` and `dental-and-retroflex`.
 - **Sources:** CHD standard, §3.6.2 read 9 Dec 2026 [V]; the rest not read [I]; text from the old notes §2 block (seen by both reviewers) [I]; Common errors written in the migration [I]
@@ -206,7 +206,7 @@ identity is judged from the transcript; finer criteria are feedback only.
 - **Sources:** Ohala 1983 [I]; McGregor [I]; text from the old notes §2 block (seen by both reviewers) [I]; Common errors written in the migration [I]
 
 ### `script-nasal-marks`
-- **Target:** anusvara (ं) for a nasal consonant before a consonant (हिंदी), and, in the standard itself, for a nasal vowel whose vowel sign rises above the headline (में, मैं, हैं, नहीं: "to save space", CHD §3.6.2.5 (ख) [V, read 9 Dec 2026]); chandrabindu (ँ) for other nasal vowels (हाँ, आँख, यहाँ, and feminine plurals -याँ, -एँ); much print also uses the dot where chandrabindu is standard. Level A1; teaching: spot-the-nasal items; mastery = reading हाँ, मैं, में, हैं, हिंदी correctly.
+- **Target:** anusvara (ं) for a nasal consonant before a consonant (हिंदी), and, in the standard itself, for a nasal vowel whose vowel sign rises above the headline (में, मैं, हैं, नहीं: "to save space", CHD §3.6.2.5 (ख) [V, read 9 Dec 2026]); chandrabindu (ँ) for other nasal vowels (हाँ, आँख, यहाँ, and the feminine plural -याँ); the plural -एँ takes the dot by the same CHD rule, because े rises above the headline; much print also uses the dot where chandrabindu is standard. Level A1; teaching: spot-the-nasal items; mastery = reading हाँ, मैं, में, हैं, हिंदी correctly.
 - **Common errors:** learners treat the dot in में and हैं as sloppy spelling or read the dot as a full n everywhere; chandrabindu and anusvara are not distinguished in typing.
 - **Minimal pairs:** oral vs nasal vowel words (`nasal-vowels`). Labels or single words from the map and notes [I].
 - **Scoring:** recognition; answers with the dot for chandrabindu accepted (normaliser, `non-latin-foundation.md` §7.2 [V-doc]); chandrabindu with an above-headline sign is flagged as non-standard but not failed. Learners are told that में and हैं are the standard spellings, not sloppy ones.
@@ -277,7 +277,7 @@ identity is judged from the transcript; finer criteria are feedback only.
 
 ### `vowel-length-and-quality`
 - **Target:** short vs long pairs differing in quality (ɪ/iː, ʊ/uː, ə/aː); ऐ and औ as monophthongs. Level A1; teaching: discrimination then repetition; mastery = 80% discrimination.
-- **Common errors:** es, pt-BR, fr speakers make length only, not quality; en speakers reduce unstressed vowels; ऐ and औ said as diphthongs.
+- **Common errors:** es, pt-BR and fr speakers have no length contrast and merge the pairs (इ/ई, उ/ऊ) or, once told, add length without the quality difference; en speakers reduce unstressed vowels; ऐ and औ said as diphthongs.
 - **Minimal pairs:** the दिन/दीन type. Labels or single words from the map and notes [I].
 - **Scoring:** transcript where the word changes; otherwise feedback only.
 - **Sources:** Ohala 1983 [I]; text from the old notes §2 block (seen by both reviewers) [I]; Common errors written in the migration [I]
@@ -340,7 +340,7 @@ identity is judged from the transcript; finer criteria are feedback only.
 
 ### `phrase-stress-hi`
 - **Target:** weight-based word stress, phrase-final prominence; no tone. Level A2; teaching: shadowing; mastery (B10) = listening discrimination of phrase-final prominence, 80% on two days; "no tone-like pitch on every syllable" (zh-Hans learners) is a production-quality criterion that waits for phoneme scoring.
-- **Common errors:** zh-Hans speakers put a tone-like pitch on every syllable; en speakers stress-time and reduce vowels; es, fr speakers stress the final syllable by habit.
+- **Common errors:** zh-Hans speakers put a tone-like pitch on every syllable; en speakers stress-time and reduce vowels; fr speakers stress the final syllable by habit.
 - **Minimal pairs:** none.
 - **Scoring:** feedback only.
 - **Sources:** Ohala 1983 [I]; text from the old notes §2 block (seen by both reviewers) [I]; Common errors written in the migration [I]

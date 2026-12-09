@@ -958,7 +958,7 @@ g-number | counters-and-native-numbers, two-number-systems, plural-deul | Plural
 g-personal-reference | personal-pronouns-ko, sov-verb-final, possessive-ui-and-je, address-terms-and-titles | Pro-drop everywhere; humble 저 against plain 나; "you" avoided and replaced by titles and kinship terms
 g-present-nonpast | polite-haeyo-present, predicate-stem-and-dictionary-form, hapnida-style, plain-written-style | One non-past form per speech level
 g-core-irregular-verbs | polite-haeyo-present, existence-itda-eopda, irregular-b-and-d, irregular-eu-reu-and-l, irregular-s-and-h | 하다 → 해요 and 있다/없다 at A1; the stem-irregular classes (ㅂ, ㄷ, ㅡ, 르, ㄹ, ㅅ, ㅎ) at A2–B1
-g-copula-existential | copula-ieyo-yeyo, existence-itda-eopda | Copula only for identity; adjectives are predicates; 있다/없다 for location and existence
+g-copula-existential | copula-ieyo-yeyo, existence-itda-eopda | Copula for noun predicates (identity and classification); adjectives are predicates; 있다/없다 for location and existence
 g-possession | possessive-ui-and-je, existence-itda-eopda | Have = 있다/없다 with the possessor as topic
 g-negation-basic | negation-an-mot, long-negation-ji-anta, copula-ieyo-yeyo | Short 안/못, long -지 않다/-지 못하다, and 아니에요 for the copula
 g-questions-basic | question-words-ko, question-intonation | Same ending for statement and question in haeyo; question words in situ

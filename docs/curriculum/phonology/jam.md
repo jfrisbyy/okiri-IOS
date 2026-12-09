@@ -31,7 +31,7 @@ read 8 Dec 2026 [V 8 Dec, secondary]); the pairing of each JLU letter with an AP
 the author's reading [I].
 
 **Vowels.** APiCS codes four vowel heights (F121) and no schwa (F123 "[ə] does not exist") [V].
-Length is contrastive for three vowels; nasal vowels are "present in a prominent way" (F122) [V].
+Long counterparts are coded for three vowels (iː, aː, uː), so length is treated as contrastive for those three (an inference from the segment coding; APiCS has no separate length feature) [I]; nasal vowels are "present in a prominent way" (F122) [V].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -161,7 +161,7 @@ notes):
   *th* vs *t/d*, presence of *h*, *v* vs *b* (F190 comment: [v] spreading where older speakers had
   the bilabial plosive) [V], *s*-clusters (F118 comment) [V].
 - **West vs centre:** *h* kept in the west and dropped in central speech [V 8 Dec, WO]; APiCS codes
-  geographic and urban/rural variation in phonology (F327, F330: values coded, not described here)
+  geographic and urban/rural variation in phonology (F327, F330: both coded "limited", with no comment)
   [V]. Rhoticity varies along the continuum [I] (open).
 - **Diaspora:** London, Toronto and New York Patwa and Patwa words in MLE (W) [V 8 Dec];
   recognition only (`diaspora-patwa-recognition`, `regional-accents`).
@@ -186,8 +186,8 @@ notes):
 
 ### `palatal-ky-gy`
 - **Target:** *ky*, *gy* before some *a* vowels (can't-, girl-, cart-class) [V 8 Dec, W]; *w*-glide after *b* in the boy-class (spelling attested in FW2 [V computed], phonetics [I]); *tr*, *dr* as *chr*, *jr* (JLU *chrii*, AP8 ex 8-140 [V]; *jr* [I]); possible glide after *p* [I] (verify).
-- **Common errors:** en, es, fr: dropping the *y*-glide and so missing the can/can't contrast by ear; all: reading JLU *ch*/*j* before *r* as unrelated words *(judgement)*.
-- **Minimal pairs:** *kyan*/*kyaahn* (with `stress-and-rhythm-jam`); glide vs no glide and *chr* vs *tr* as accepted realisations, not contrasts.
+- **Common errors:** en, es, fr: dropping the *y*-glide (accepted in English-leaning speech) and not recognising *ky*/*gy* words by ear *(judgement)*; the glide is not the can/can't cue (both forms have it); all: reading JLU *ch*/*j* before *r* as unrelated words *(judgement)*.
+- **Minimal pairs:** none: glide vs no glide and *chr* vs *tr* are accepted realisations, not contrasts; the *kyan*/*kyaahn* pair differs by length and pitch, not the glide, and belongs to `stress-and-rhythm-jam`.
 - **Scoring:** transcript-only today; later alignment can detect glide and affrication; production accepted with or without them.
 - **Sources:** Wikipedia "Jamaican Patois" [V 8 Dec]; APiCS ex 8-140 [V]; FineWeb-2 counts [V computed]; [I] as marked.
 
@@ -228,15 +228,15 @@ notes):
 
 ### `question-intonation`
 - **Target:** a final rise with no other change marks a polar question (APiCS F103, ex 8-155) [V]; the other coded strategy, sentence-initial *a* (ex 8-154), belongs to `questions-jam`.
-- **Common errors:** zh-Hans: a final particle instead of the rise; en, fr: inversion or "do" on top; all: a rise added to the *a*-question *(judgement)*.
+- **Common errors:** zh-Hans: a final particle instead of the rise; en, fr: inversion or "do" on top; all: missing that a sentence-initial *a* marks a question (F103, ex 8-154) [V]; whether the *a*-question also rises is not described, so a rise there is not marked wrong [I] *(judgement)*.
 - **Minimal pairs:** statement vs question on the same words, by label (no invented sentence).
 - **Scoring:** transcript cannot show it; a coarse final-rise check after alignment.
 - **Sources:** APiCS F103, ex 8-154, 8-155 [V, 9 Dec 2026].
 
 ### `nasal-vowels-jam`
 - **Target:** nasal vowels where a final *n* is lost: subject *ihn*, *dehn* (F17 comment) [V], the article *wahn* vs the numeral *wan* (F29 comment) [V], *kyaahn* [V 8 Dec, WO]; F122 "present in a prominent way" [V].
-- **Common errors:** en, es, hi: hearing *dehn* and *dem* as one form; all: using nasality as the can/can't cue (AP8 writes positive "can" *kyahn* too, ex 8-119) [V]; reading *-hn* as a consonant *(judgement)*.
-- **Minimal pairs:** *dem*/*dehn* (object vs subject form); *wan*/*wahn* (numeral vs article) [V, F17 and F29 comments].
+- **Common errors:** en, es, hi: not recognising *dehn* as the subject-only variant of *dem* (one pronoun, F17 comment) [V]; all: using nasality as the can/can't cue (AP8 writes positive "can" *kyahn* too, ex 8-119) [V]; reading *-hn* as a consonant *(judgement)*.
+- **Minimal pairs:** *wan*/*wahn* (numeral vs article) [V, F29 comment]. *dem*/*dehn* is a variant pair, not a contrast: *dehn* is subject-only and *dem* occurs in every position (F17 comment) [V].
 - **Scoring:** transcript-only today; later alignment on the JLU form.
 - **Sources:** APiCS F17, F29, F122, nasal vowel segments 285–291 [V, 9 Dec 2026]; Wikipedia "Cassidy/JLU orthography" [V 8 Dec].
 

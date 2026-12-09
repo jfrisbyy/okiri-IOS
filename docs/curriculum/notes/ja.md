@@ -118,7 +118,7 @@ appears over kanji, and `kanji-set-a1` waits for `script-furigana-reading`.
 ### `particle-de`
 - **Form:** で for the place of an action and for means (バスで, 日本語で).
 - **Use:** the scene of an activity and the instrument or language used.
-- **Pitfalls:** で with いる and ある for where things are (for に); に for the place of eating, studying or working; es and pt-BR map both to *en* and choose at random.
+- **Pitfalls:** で with いる and ある for where things are (for に); に for the place of eating, studying or working; es and pt-BR map both to one preposition (es *en*, pt-BR *em*) and choose at random.
 - **Teach and prove:** taught after に as a contrast pair with the verb deciding; picture items (action vs existence). Mastery: correct に/で choice in free production about daily life. Evidence profile G (Conventions).
 - **Sources:** map row: JFS A1 [I]; this entry: the author's and resolver's knowledge [I] unless a tag in it says otherwise (session 8, 9 Dec 2026)
 
@@ -132,7 +132,7 @@ appears over kanji, and `kanji-set-a1` waits for `script-furigana-reading`.
 ### `particles-to-mo`
 - **Form:** と (and, with: complete list of nouns), も (also, too) replacing は, が, を, added after other particles (にも, でも).
 - **Use:** と joins nouns only, never clauses; も marks inclusion.
-- **Pitfalls:** と used to join verbs or sentences (en "and"); はも and をも stacked; も placed before the noun.
+- **Pitfalls:** と used to join verbs or sentences (en "and"); はも stacked, and をも produced in speech (it exists only as a literary emphatic) [I]; も placed before the noun.
 - **Teach and prove:** contrast with `te-form` at A2 for joining actions; substitution drills (は to も). Mastery: と never between clauses; も replacing は/が/を correctly. Evidence profile G (Conventions).
 - **Sources:** map row: JFS A1 [I]; this entry: the author's and resolver's knowledge [I] unless a tag in it says otherwise (session 8, 9 Dec 2026)
 
@@ -881,7 +881,7 @@ appears over kanji, and `kanji-set-a1` waits for `script-furigana-reading`.
 - **Sources:** map row: NHK accent dictionary (2016) [I]; Vance 2008 [I]; this entry: the author's and resolver's knowledge [I] unless a tag in it says otherwise (session 8, 9 Dec 2026)
 
 ### `moraic-n`
-- **Form:** ん as [m] before p, b, m; [n] before t, d, n, r, z; [ŋ] before k, g; a nasalised vowel or glide before vowels, s, h, y, w; uvular [ɴ] at the end of an utterance (the most frequent position).
+- **Form:** ん as [m] before p, b, m; [n] before t, d, n, r, z; [ŋ] before k, g; a nasalised vowel or glide before vowels, s, h, y, w; at the end of an utterance, traditionally described as uvular [ɴ], though instrumental studies find its place variable (`phonology/ja.md`, Inventory [V, secondary]).
 - **Use:** a full mora; ん + vowel vs な row (label: 単位/谷 type).
 - **Pitfalls:** ん not given a beat (zh-Hans, pt-BR); final ん said as an alveolar n (all groups); n + vowel linked.
 - **Teach and prove:** beat counting; listening. Mastery: correct beat count with ん. Evidence profile P (Conventions).

@@ -291,7 +291,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `home-vocab`
 - **Form:** house, compound, rooms, everyday objects; many object names are French loans with ba-. Size and band: about 40 lemmas.
 - **Use:** Describing where one lives and asking for everyday objects, many of them French loans with the ba- plural [V-doc map §6; I].
-- **Pitfalls:** fr: forming the plural of a French loan with a French -s instead of the ba- prefix; all: giving loans a class prefix they do not take [I]. Entry data that guards against these traps: class pair or ba- plural, loan flag.
+- **Pitfalls:** fr: leaving a French loan unmarked for plural (French marks the plural in speech mainly on the article), or writing a French -s, instead of adding the ba- prefix; all: giving loans a class prefix they do not take [I]. Entry data that guards against these traps: class pair or ba- plural, loan flag.
 - **Teach and prove:** room-and-object pictures with `locative-relational-nouns`. Mastery: describes where things are at home.
 - **Sources:** Map §6 row: CEFR. No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -382,7 +382,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `question-intonation`
 - **Form:** statement vs yes/no question by melody alone (APiCS F103 [V-doc map]).
 - **Use:** Yes/no questions are marked by intonation alone, so the melody is the only cue (APiCS F103, re-read 9 Dec 2026 [V]).
-- **Pitfalls:** en, fr, es: expecting inversion, do-support or a particle and missing a melody-only question; all: rising pitch that overrides lexical tone [I].
+- **Pitfalls:** en: expecting inversion or do-support and missing a melody-only question (fr, es and pt-BR also mark yes/no questions by intonation in speech, so for them the risk is only the next point); all: rising pitch that overrides lexical tone [I].
 - **Teach and prove:** "statement or question?" listening. Mastery: 80% on recognition, two days (profile P); lesson path only today. Minimal-pair families: same clause as statement and question (from captions, attested only). Scoring: recognition items; production judged by ASR punctuation is unreliable, so no score *(judgement)*. Full pronunciation entry: `docs/curriculum/phonology/ln.md`.
 - **Sources:** Map §6 row: APiCS F103; ex. 60-148 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -619,7 +619,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `health-vocab`
 - **Form:** illness, symptoms, doctor, pharmacy; many medical terms French. Size and band: about 40 items.
 - **Use:** Describing symptoms at a pharmacy or clinic, where many terms are French [I].
-- **Pitfalls:** All: building 'I have a pain' with 'have' instead of the experiencer pattern (`experiencer-constructions`) [I]. Entry data that guards against these traps: loan flag; experiencer pattern note (`experiencer-constructions`).
+- **Pitfalls:** All: using only the 'have' ("be with") frame for pain and missing the experiencer pattern ("the head hurts me", map row `experiencer-constructions` [V-doc map]) [I for the error]. Entry data that guards against these traps: loan flag; experiencer pattern note (`experiencer-constructions`).
 - **Teach and prove:** pharmacy role-play. Mastery: describes a symptom.
 - **Sources:** Map §6 row: CEFR. No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -947,7 +947,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `sequencing-a-story`
 - **Form:** Frame by label: -ákí events + time links (then, after, when).
 - **Use:** telling events in order.
-- **Pitfalls:** en, fr: carrying over 'then … then' sequencers where Lingala chains clauses or uses juxtaposition; all: switching tense form at random [I]. Register limits: none.
+- **Pitfalls:** All: listing events without time links, or switching tense form at random within the sequence [I]. Register limits: none.
 - **Teach and prove:** picture-story telling. Mastery: 6-event story in order.
 - **Sources:** Map §6 row: CEFR. No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1233,7 +1233,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `narrating-with-tense-shifts`
 - **Form:** Frame by label: foreground/background marking.
 - **Use:** keeping a story's time frame with past, habitual, progressive and -í; quoting speech directly.
-- **Pitfalls:** All: forcing English or French tense sequence onto Lingala narrative; overusing -ákí where the -í form or the unmarked form is natural [I]. Register limits: none.
+- **Pitfalls:** All: forcing English or French tense sequence onto Lingala narrative; overusing -ákí for background, where the habitual or progressive is natural, or for results that matter now, where the -í form is natural (map row `narrating-with-tense-shifts` [V-doc map]) [I for the error]. Register limits: none.
 - **Teach and prove:** retell a story from audio. Mastery: consistent time frame.
 - **Sources:** Map §6 row: B&M09; APiCS F95; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1765,7 +1765,7 @@ old §4 = `frequency/ln.md` (4.2 = "Sources", 4.3 = "Build", 4.6 = "Targets and 
 - `docs/vocabulary-frequency-plan.md` §1 (CC BY-SA reasoning, cases A–D).
 - `docs/content-sources/by-language/african-creole.md` §2 (Lingala sources and gaps).
 - `docs/curriculum/can-do.md` §2–§4; `docs/curriculum/notes/README.md`;
-  `docs/curriculum/notes/sw.md` §4.2 (Leipzig access).
+  `docs/curriculum/frequency/sw.md`, Sources table (Leipzig access; formerly `notes/sw.md` §4.2).
 
 **Named, not read today:** Meeuwis 2013 (APiCS Lingala, read for the map on 7 December);
 Meeuwis 2020; Brisard & Meeuwis 2009; Meeuwis 1995, 1997, 2001; Bokamba 1988; Meeuwis &

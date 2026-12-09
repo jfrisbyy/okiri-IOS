@@ -198,7 +198,7 @@ spelling carry no tone.
 
 ### `question-intonation`
 - **Target:** statement vs yes/no question by melody alone (APiCS F103 [V-doc map]). Yes/no questions are marked by intonation alone, so the melody is the only cue (APiCS F103, re-read 9 Dec 2026 [V]).
-- **Common errors:** en, fr, es: expecting inversion, do-support or a particle and missing a melody-only question; all: rising pitch that overrides lexical tone [I].
+- **Common errors:** en: expecting inversion or do-support and missing a melody-only question (fr, es and pt-BR also mark yes/no questions by intonation in speech, so for them the risk is only the next point); all: rising pitch that overrides lexical tone [I].
 - **Minimal pairs:** same clause as statement and question (from captions, attested only). Pairs are attested items only (APiCS examples or caption audio); none is invented [V-doc map §12].
 - **Scoring:** recognition items; production judged by ASR punctuation is unreliable, so no score *(judgement)*. Teaching and mastery: "statement or question?" listening. Mastery: 80% on recognition, two days (profile P); lesson path only today.
 - **Sources:** Map §6 row: APiCS F103; ex. 60-148 [V-doc `docs/curriculum/ln.md` §6, §10]. APiCS datapoints re-read today where listed in the gate block [V]. Common errors are [I].

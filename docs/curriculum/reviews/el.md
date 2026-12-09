@@ -105,9 +105,9 @@ of the interim verdict (O1–O11), and the post-review changes of the migration 
 | O9 | Swearing in Kids | (no finding) | (no finding) | Recommend never | Owner decision (map judgement call 21) | owner |
 | O10 | Migration to STANDARD.md | (no finding) | B10: notes header did not name the supersession | Done on 9 Dec 2026: five files, gate blocks, coverage block | Acceptance suite C1–C6 pass after the migration | resolved |
 | O11 | No native review | (no finding) | (no finding) | Every Greek label stays [I]; map judgement call 9 lists the labels to check | AI-only rule (STANDARD ground rules); a known limit, not a defect to fix | owner |
-| M1 | `confusable-verbs` added in the migration | (not reviewed) | (not reviewed) | Added so that domain `v-confusable-verbs` has a concept | Post-review change; checked by the next review pass (map judgement call 22) | owner |
-| M2 | `aspect-nuances` re-described in the migration | (not reviewed) | (not reviewed) | Phase verbs with an imperfective να-clause, for domain `g-aspectual-periphrases` | Post-review change; checked by the next review pass (map judgement call 22) | owner |
-| M3 | Generic Pitfalls lines and mapped fields in the notes | (not reviewed) | (not reviewed) | 118 entries got Pitfalls (and vocabulary Use) lines built from their existing fields | Post-review change; checked by the next review pass (map judgement call 22) | owner |
+| M1 | `confusable-verbs` added in the migration | (not reviewed) | (not reviewed) | Added so that domain `v-confusable-verbs` has a concept | Post-review change; checked by the post-migration check (reviewer C), which corrected the ξέρω/γνωρίζω and transfer wording (C1, C3); map judgement call 22 closed | resolved |
+| M2 | `aspect-nuances` re-described in the migration | (not reviewed) | (not reviewed) | Phase verbs with an imperfective να-clause, for domain `g-aspectual-periphrases` | Post-review change; checked by the post-migration check (reviewer C): correct, no change; map judgement call 22 closed | resolved |
+| M3 | Generic Pitfalls lines and mapped fields in the notes | (not reviewed) | (not reviewed) | 118 entries got Pitfalls (and vocabulary Use) lines built from their existing fields | Post-review change; checked by the post-migration check (reviewer C): no false claim found; the generic phrasing lines are a new owner row (C5, map judgement call 23) | resolved |
 
 ## Resolution details (interim pass, kept)
 
@@ -174,3 +174,56 @@ see them (log rows M1–M3, map judgement call 22):
    French edges.
 7. **Map:** the `## Completeness checklist` coverage block (from the interim notes §1) and
    judgement calls 12–22 (the owner rows) were added.
+
+## Post-migration check (reviewer C)
+
+Reviewer C is a third AI agent (lens: linguistic accuracy and evidence honesty), run on
+2026-12-09 after the migration, that checked **only** the material listed under "Post-review
+changes (migration)" above and log rows M1–M3. It did not re-review the two reviewers' material.
+No native speaker was involved. What was checked:
+
+- **New concept `confusable-verbs`** (map row, implementation line, notes entry, coverage row):
+  right category and level (B1; the verbs are A1 vocabulary, the contrast with frames is B1
+  work); prerequisites `common-verbs` and `two-stems-aspect` sensible. Its seven rank figures
+  were recomputed from a fresh download of `el_50k.txt` (sha256 matches `frequency/el.md`):
+  ξέρω 51, γνωρίζω 688, φεύγω 913, παίρνω 936, αφήνω 1,740, μένω 1,854, φέρνω 4,035 [V computed,
+  2026-12-09]. Wording fixed (C1, C3).
+- **Re-described `aspect-nuances`**: phase verbs (αρχίζω, σταματάω, συνεχίζω as labels) take να
+  with the imperfective stem; the stated learner error (perfective after a phase verb) is
+  plausible for aspect-less or differently-aspected native languages [I]. Correct; no change.
+- **Migration-written Pitfalls/Use/Form text**: all 118 new Pitfalls lines read (46 vocabulary,
+  72 phrasing and register), plus every grammar entry compared field by field against the
+  interim notes (commit 652f980): the grammar fields are renames only, except `aspect-nuances`.
+  Vocabulary claims checked and correct [I]: invariable colour words, gender forms of 1, 3 and 4,
+  the genitive month in dates, mostly neuter English loans, quantity + noun without "of", σε +
+  article contraction, κάνει/impersonal weather use. No invented Greek sentence was found. The
+  phrasing lines are generic but make no false claim (C5).
+- **Completeness coverage block** (map): every row's gloss read; no false claim found (e.g. είχα +
+  the invariable perfective form, θα + imperfect for unreal conditions, causatives with βάζω,
+  κάνω and αφήνω + να, no tense shift in reported speech) [I].
+- **Phonology tables**: the consonant table (Labial, Dental, Alveolar, Velar; t under Alveolar;
+  prenasal ᵐb ⁿd ᵑɡ; tap ɾ; approximant l) and the vowel chart (i u, e̞ o̞, central ɐ) match the
+  source exactly; the allophone, rhotic, stress-shift, enclitic and sandhi statements match it
+  [V: https://en.wikipedia.org/w/index.php?title=Modern_Greek_phonology&action=raw, read
+  2026-12-09]. The eight migration minimal-pair lines use labels only (no invented words); one
+  was misleading (C2). One source tag corrected (C4).
+- **Frequency file**: the primary did not change (FrequencyWords 2018 `el`). Licence re-checked
+  with curl: the README at the licence URL still reads "MIT License for code." / "CC-by-sa-4.0
+  for content." [V, 2026-12-09]; CC BY-SA 4.0 has no NonCommercial term, so `commercial_use: yes`
+  and `share_alike: yes` are accurate; the legal-code URL answers HTTP 200. `el_50k.txt`: 50,000
+  lines, sha256 7ec8f6de…978c, token total 251,785,885 and the coverage shares (51.5%, 75.2%,
+  80.8%, 84.0%, 87.8%, 91.0%, 93.5%) all reproduced [V computed]. The band edges match the
+  French config `[500, 1000, 2000, 3000, 5000, 8000, 12000]` [V-doc: `TargetLanguageConfig.swift`].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | el.md; notes/el.md | `confusable-verbs` (map row, implementation line, notes Form) | minor | The map split ξέρω and γνωρίζω as "a fact or a skill versus a person or place", the saber/conocer model. ξέρω is the everyday "know" for people too, in every register; γνωρίζω also means get to know or meet and is the more formal "know". The notes Pitfalls called ξέρω-with-a-person "casual speech". Rewritten in map, implementation line and notes; the bring/take item now says taking something to a place is usually πάω. | applied |
+| C2 | phonology/el.md | `alphabet-and-spelling-aloud`, minimal pairs (added in the migration) | minor | "ήτα, ιώτα and ύψιλον (all said with i)" reads as if the three names sound alike; ιώτα begins with a glide (commonly written γιώτα). Rewritten: the three letters read /i/ (and the two read /o/, όμικρον and ωμέγα) are told apart by name when spelling aloud. | applied |
+| C3 | notes/el.md | `confusable-verbs` Pitfalls | minor | Native-language error claims: fr partir/laisser was listed as a trap, but it splits as φεύγω/αφήνω do (positive transfer); the fr trap is quitter (φεύγω από for a place, αφήνω for a person). "en live against μένω" omitted that ζω is also heard for residence, which must not be marked wrong. es/pt-BR/fr saber/conocer-type over-strict mapping added. | applied |
+| C4 | phonology/el.md | Inventory, vowel paragraph source tag | nit | The tag credited the whole paragraph to the 2007 tables; the source cites Arvaniti 2007 pp. 25 and 28 for vowel quality and Arvaniti 1999 for the devoicing point. Tag corrected. | applied |
+| C5 | notes/el.md | 72 phrasing and register Pitfalls lines (log M3) | minor | The lines are one template ("Crossing the register boundary (X), and translating the frame word for word…"); no false claim, but where X is "neutral", "both" or "all" they say little. Bespoke pitfalls need authoring, not a checker's rewrite. | owner |
+
+Counts: 5 findings, 4 applied, 1 owner (map judgement call 23). The gate block counts above
+describe the two reviewers' pass and are left unchanged (the acceptance suite reads only `open`);
+after this check the disagreement log has 14 owner rows (M1–M3 now resolved) and this table 1.
+`open` stays 0.

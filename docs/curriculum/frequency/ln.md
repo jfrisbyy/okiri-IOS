@@ -43,7 +43,7 @@ consequences are in "Licence obligations". Not legal advice *(judgement)*.
 | **Omnilingual ASR** `facebook/omniASR-CTC-1B` | A commercially usable model to re-transcribe the radio | — | — | Apache-2.0 model and code; corpus CC BY 4.0 (model card, author pass); GitHub LICENSE not read (HTTP 429) | [V] | **Candidate companion**: would clear the radio column; Lingala WER not measured |
 | **Lexique 4.15** | French lemma list | French | — | CC BY-SA 4.0 [V-doc `vocabulary-frequency-plan.md` §1.1] | [V-doc] | **Companion** only to tag French loans; already share-alike |
 | **FrequencyWords** | — | — | No Lingala list (`content/2018/ln/ln_50k.txt` → 404, author pass) | — | [V] | **Rejected**: does not exist for Lingala |
-| **Leipzig Corpora Collection** | Sentences and counts | — | — | Not checked (download page behind an anti-bot challenge [V-doc `notes/sw.md` §4.2]) | [I] | **Rejected until read at the source** |
+| **Leipzig Corpora Collection** | Sentences and counts | — | — | Not checked (download page behind an anti-bot challenge [V-doc `docs/curriculum/frequency/sw.md`, Sources table]) | [I] | **Rejected until read at the source** |
 | **Okiri captions of feed clips** | Okiri's own counts | Feed clips | Grows with the pool | okiri-own; transcript storage terms open [V-doc `vocabulary-frequency-plan.md` §1.1] | [V-doc] | **Companion**, the long-term primary for conversation |
 
 **Why WAXAL is the primary.** It is the largest licence-clear spoken Lingala text available, its
@@ -87,7 +87,7 @@ licence allows commercial use, and Okiri's existing list is built on it [V-doc
 | Omnilingual ASR `facebook/omniASR-CTC-1B` | `license: apache-2.0`; "Apache-2.0 (for the model and code), CC-BY-4.0 for the `facebook/omnilingual-asr-corpus` dataset" [V, model card]. The GitHub LICENSE file was not read (HTTP 429) | **What would clear the radio column:** re-transcribe the CSRC sample with it. Lingala support and WER not checked today |
 | Lexique 4.15 | CC BY-SA 4.0 [V-doc `vocabulary-frequency-plan.md` §1.1] | Only to tag French loans; already share-alike, so it adds no new obligation |
 | FrequencyWords | No Lingala list (`content/2018/ln/ln_50k.txt` 404) [V] | None |
-| Leipzig Corpora Collection | Not checked today (its download page is behind an anti-bot challenge for other sessions [V-doc `notes/sw.md` §4.2]) | None until read at the source |
+| Leipzig Corpora Collection | Not checked today (its download page is behind an anti-bot challenge for other sessions [V-doc `docs/curriculum/frequency/sw.md`, Sources table]) | None until read at the source |
 | Okiri captions of feed clips | Okiri's own counts; transcript storage terms open [V-doc `vocabulary-frequency-plan.md` §1.1] | The long-term primary for conversation |
 
 **The commercial ranking today.** Balanced v2 (`lingala-frequency.md` §8.5) mixes in the
@@ -199,8 +199,6 @@ Cumulative receptive targets from the map §9 (planning numbers, *(judgement)*),
 justified language value rather than the 1k/2k/3k/5k/8k/12k default, because no Lingala corpus
 can rank beyond about 5,000 lemmas (map §9) [V-doc map]:
 
-Cumulative receptive targets from the map §9 (planning numbers, *(judgement)*), by stems:
-
 | Level | Cumulative Lingala lemmas | Rank band owned | Rankable today? |
 |---|---|---|---|
 | A1 | ~1,000 | 1–1,000 (core tiers 1–150, 151–500, 501–1,000) | Yes |
@@ -230,8 +228,7 @@ lemma (recognition and recall on two days) through the vocabulary model, and cou
 the level's lemma target in the level-up rule's "proven high-frequency words" part, which
 uses bands up to B2 only (map §9). They are not tied to a concept id and do not gate concept
 mastery. The V2 row of the old completeness table (now the map's checklist) is covered on that basis, not by the concepts alone. Survival items (greetings, prices, kin terms, market words) are taught at their
-concept's level whatever their rank, because no corpus contains conversation. The level-up
-rule's "proven high-frequency words" uses bands up to B2 only (map §9).
+concept's level whatever their rank, because no corpus contains conversation.
 
 **Which bands each vocabulary concept draws from.** The A1 vocabulary concepts draw from ranks
 1–1,000 of the radio-free ranking (for example `everyday-vocab`: about 300 lemmas from ranks

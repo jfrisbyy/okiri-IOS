@@ -611,8 +611,9 @@ Notes on concepts, not new concepts; keyed to ids.
 ### zh-Hans (Mandarin)
 
 - `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and
-  aspect are separate words, and the bare action verb reads as completed; a real transfer
-  advantage.
+  aspect are separate words, a real transfer advantage; but a bare Mandarin action verb does
+  not by itself read as completed (Mandarin marks completion with *le*), so the Kreyòl
+  completed reading must still be taught [I] (corrected by reviewer C, 9 Dec 2026).
 - `zero-copula`: Mandarin also uses no copula with adjectives; positive transfer.
 - `postposed-determiner-la`, `plural-yo`: no articles in Mandarin; the determiner is new.
 - `serial-verbs-motion`, `serial-verbs-arguments`: Mandarin serial verbs transfer well.
@@ -825,7 +826,7 @@ g-object-reference | object-pronoun-position | Object pronouns follow the verb i
 g-reflexive-middle | reflexive-tet-ko, reciprocal-youn-lot | Reflexive with tèt or kò + possessive; reciprocal youn … lòt (B1); no middle morphology
 g-imperative | imperative-and-ann, kite-let-and-se-pou-wishes | Bare verb, ann "let's", pa "don't" at A1; kite and se pou for third-person commands at B1
 g-comparison | comparatives-pase, comparison-advanced | pi + adjective + pase; superlative with pi + determiner; correlatives at B2
-g-adverbs | duration-and-frequency-ht, degree-and-intensifiers, reduplication-ht | No adverb-forming morphology [I]; adverbs are separate words placed after the verb phrase; frequency adverbs at A2, degree at B2, intensity by reduplication at B1
+g-adverbs | duration-and-frequency-ht, degree-and-intensifiers, reduplication-ht | No productive adverb-forming morphology beyond French-derived *-man* words such as *vrèman*, *sèlman* [I; reviewer C]; adverbs are separate words placed after the verb phrase; frequency adverbs at A2, degree at B2, intensity by reduplication at B1
 g-time-relations | duration-and-frequency-ht, completive-fin-sot, progressive-ap, time-clauses-le | depi, pandan and the native gen and fè elapsed-time frames; sot and fèk for "just"; ap for "in progress"
 g-deixis | demonstrative-sa | sa after the noun; sila for recognition; pointing chunks from A1
 g-quantity | quantifiers-ht, numbers-time | No measure words or classifiers

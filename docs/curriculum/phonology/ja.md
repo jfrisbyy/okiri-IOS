@@ -32,7 +32,8 @@ sentences.
 
 - Five vowels /a i u e o/, each short or long; length is phonemic (伯母さん/お祖母さん) [V, secondary].
 - /u/ is close back or near-back with unrounded or compressed lips and no salient
-  protrusion [V, secondary]; the rounded [u] of French or Portuguese is the transfer error [I]. No vowel reduction in unaccented position [I].
+  protrusion [V, secondary]; one lip-imaging study (Nogita and Yamane 2019, cited on the same
+  page) argues instead for slight protrusion and a fronted [ʉ], so the descriptions differ [V, secondary]; the rounded [u] of French or Portuguese is the transfer error [I]. No vowel reduction in unaccented position [I].
 - All vowels are more centralised in running speech than in careful single words [V, secondary,
   citing Vance 2008].
 
@@ -70,7 +71,6 @@ absence of a pitch fall can tell words apart (箸が, 橋が, 端が). Details i
 **Hard contrasts per native language** (interim notes §3, updated by the resolver after review
 findings A6, A7 and A9; all [I]):
 
-**Hard contrasts per native language:**
 | Native | Hardest contrasts | Positive transfer |
 |---|---|---|
 | en | long vs short vowels, っ, mora timing, pure vowels (no diphthongs), r flap, つ word-initially, ふ, pitch not stress | — |
@@ -356,7 +356,7 @@ decision D8); the script track's gate is the engine rule that A1 cannot complete
 - **Sources:** map row: NHK accent dictionary (2016) [I]; Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `moraic-n`
-- **Target:** ん as [m] before p, b, m; [n] before t, d, n, r, z; [ŋ] before k, g; a nasalised vowel or glide before vowels, s, h, y, w; uvular [ɴ] at the end of an utterance (the most frequent position); a full mora; ん + vowel vs な row (label: 単位/谷 type).
+- **Target:** ん as [m] before p, b, m; [n] before t, d, n, r, z; [ŋ] before k, g; a nasalised vowel or glide before vowels, s, h, y, w; at the end of an utterance, traditionally described as uvular [ɴ], though instrumental studies find its place variable (`phonology/ja.md`, Inventory [V, secondary]); a full mora; ん + vowel vs な row (label: 単位/谷 type).
 - **Common errors:** ん not given a beat (zh-Hans, pt-BR); final ん said as an alveolar n (all groups); n + vowel linked.
 - **Minimal pairs:** ん + vowel against the な row: 単位/谷 (tan'i/tani), 禁煙/記念 (kin'en/kinen) [I]; final ん as [ɴ] against an alveolar n (feedback label).
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: beat counting; listening. Mastery: correct beat count with ん. Evidence profile P (notes, Conventions).

@@ -692,9 +692,11 @@ status `owner`); each needs an owner decision, a published source or a corpus te
 23. **Habitual *kin*** (log 15): 0 tokens in UD; stays out unless a published source confirms it.
 24. **`strong-language-awareness` at C1** while skits reach learners from A2 (log 16): keep with the
     early warnings and A2 content-strength label, or add an earlier awareness concept.
-25. **Fields written during the migration** (log 17): the Use and Pitfalls of the vocabulary and
-    pronunciation notes, the Pitfalls of the phrasing and register notes, the coverage mapping choices
-    and the phonology consonant cells tagged [I] have not been through an independent review.
+25. **Fields written during the migration** (log 17): **resolved 9 December 2026.** An independent
+    third AI pass (`reviews/pcm.md`, "Post-migration check (reviewer C)") checked the Use and Pitfalls
+    of the vocabulary and pronunciation notes, the Pitfalls of the phrasing and register notes, the
+    coverage mapping choices, the phonology tables and the frequency licence; its 15 findings were
+    applied and none needs an owner decision.
 
 ---
 
@@ -736,15 +738,15 @@ Naija-specific concepts that no domain names. Evidence tags in the notes column 
 The single `late:` row (`g-relative-basic`) is a resolver decision logged in `reviews/pcm.md`.
 
 ```coverage
-g-nominal-classification | no-inflection-pcm | No grammatical gender, noun class or animacy marking (AP17 F40, F54, F58 [V]); the concept teaches the absence
+g-nominal-classification | no-inflection-pcm | No grammatical gender, noun class or animacy marking (no gender in pronouns, AP17 F13; no adjective agreement, F40 [V]; noun classes and animacy [I]); the concept teaches the absence
 g-determiners-definiteness | determiners-di-one | di and one, both optional; a bare noun can be definite, indefinite or generic (AP17 F28-F30 [V])
 g-number | plural-dem-pcm, numbers-time | Plural usually unmarked; NOUN + dem when it matters; English -s accepted
 g-personal-reference | pronouns-pcm, object-clitic-am | Not pro-drop; subject, object and emphatic forms differ mainly by tone; object am
 g-present-nonpast | bare-verb-reading-pcm, progressive-habitual-dey | Stative bare verb = present; dey + VERB for ongoing and habitual
-g-core-irregular-verbs | common-verbs, copula-na-be, have-get | No irregular or suppletive verbs; the high-frequency verbs (go, come, get, make, be) are invariant and taught with their marker frames
+g-core-irregular-verbs | common-verbs, copula-na-be, have-get | No irregular or suppletive verbs (AP17 F54 [V]); the high-frequency verbs (go, come, get, make, be) are invariant and taught with their marker frames
 g-copula-existential | copula-na-be, stative-verbs-as-adjectives, locative-dey, have-get | Three ways to say "is" (na/be, nothing, dey); e get for "there is"
 g-possession | possessive-before-noun-pcm, have-get, emphatic-possessive-own | Possessor before the noun; get for "have"
-g-negation-basic | negation-no-pcm | One negator no before verb or marker
+g-negation-basic | negation-no-pcm | One negator no before the verb and nearly every marker (irrealis for precedes it; the word never replaces no + don; AP17 F44, F100, F101 [V])
 g-questions-basic | questions-pcm | Rise alone, abi/shebi, fronted question words
 g-modification-basic | stative-verbs-as-adjectives, common-adjectives | Quality words are state verbs: no copula, no agreement
 g-space-basic | preposition-for-pcm, directions-vocab, place-words-on-top-pcm | for as all-purpose preposition; motion verbs often take none
@@ -763,8 +765,8 @@ g-deixis | demonstratives-dis-dat | dis, dat; dis one, dat one
 g-quantity | quantifiers-pcm, numbers-time | No measure words or classifiers
 g-relative-basic | relative-clauses-wey | late: all clause-building starts at B1 (resolver decision, reviews disagreement log 3, owner); wey is met as chunks in A2 clips
 g-necessity-obligation | obligation-must-suppose | must, suppose; readings [I]
-g-word-order-clauses | marker-combinations-pcm, serial-verbs-pcm, questions-pcm, topic-and-dislocation-pcm | SVO in main and subordinate clauses (AP17 F1 [V-doc map contrast notes]); fixed preverbal marker order; question words fronted; topic-first dislocation
-g-case-system | n/a | No case morphology on nouns; pronoun forms differ mainly by tone, covered in g-personal-reference
+g-word-order-clauses | marker-combinations-pcm, serial-verbs-pcm, questions-pcm, topic-and-dislocation-pcm | SVO in main and subordinate clauses (AP17 F1 [V]); fixed preverbal marker order; question words fronted; topic-first dislocation
+g-case-system | n/a | No case marking on full noun phrases (AP17 F58 [V]); pronoun subject and object forms (F59 [V]) are covered in g-personal-reference
 g-conditional-hypothesis | if-clauses-pcm, irrealis-for-conditional | if / if to say; for in the result of an unreal condition
 g-mood-intro | make-subjunctive, irrealis-for-conditional | make + CLAUSE for wishes and indirect commands; irrealis for
 g-anteriority-past | anterior-bin, marker-combinations-pcm | bin for the past before the past; bin don

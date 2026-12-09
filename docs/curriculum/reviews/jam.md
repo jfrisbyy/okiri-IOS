@@ -5,6 +5,7 @@ language: jam
 reviewer_a: workflow reviewA:jam 2026-12-09 (Claude, AI; lens: linguistic accuracy)
 reviewer_b: workflow reviewB:jam 2026-12-09 (Claude, AI; lens: pedagogy, completeness and evidence)
 resolver: workflow resolve:jam 2026-12-09 (Claude, AI); migration to STANDARD.md, session 8, 2026-12-09
+reviewer_c: workflow post-migration check jam 2026-12-09 (Claude, AI; lens: linguistic accuracy and evidence honesty; migration material only)
 independent: yes
 findings_a: 15
 findings_b: 14
@@ -117,7 +118,7 @@ question left to the owner. No finding was rejected outright. No row is `open`.
 | 9 | B14: index files still say 182 | — | README row and `docs/languages/jam.md` must change | Not changed (outside the session's file set); now 189 after the migration; map judgement call 19 | Session rule: only the jam curriculum files are edited | owner |
 | 10 | B7 and B13: single-concept can-dos and spoken reference | — | A second concept for `cando.c2.grammar`; a G28 concept | Not added: a concrete item in `topic-and-dislocation` covers spoken reference; `cando.b2.phonology` (only `fast-speech-reductions`) and `cando.c2.grammar` (only `deep-patwa-production`) left to the owner; map judgement call 20 | A new C2 grammar id or a can-do re-assignment is an owner decision | owner |
 | 11 | Frequency primary licence (migration) | Accepted the ODC-By quotes as accurate (licence finding B4 concerned obligations) | Recomputed the FineWeb-2 counts; asked for an owner decision on its promotion (B14) | Under `STANDARD.md` §2.4, ODC-By 1.0 is not in the allowed set, so the migration made Patwa Wikipedia (CC BY-SA 4.0) the primary and FineWeb-2 an internal cross-check; map judgement call 21 | The gate rule is session 7's; whether to add `odc-by-1.0` to the allowed set is an owner or session 7 decision | owner |
-| 12 | `adverbs-jam` added in the migration | Not reviewed | Not reviewed | Added for the checklist domain `g-adverbs` from AP8 F8, F11 and ex 8-9, 8-10, 8-13 [V]; the no-ending claim is [I]; map judgement call 22 | No concept covered adverb placement; neither reviewer saw the addition | owner |
+| 12 | `adverbs-jam` added in the migration | Not reviewed | Not reviewed | Added for the checklist domain `g-adverbs` from AP8 F8, F11 and ex 8-9, 8-10, 8-13 [V]; checked after the migration by reviewer C (C1, C2 below): placement A2, prerequisites and evidence confirmed, F11 narrowed to frequency adverbs; manner-adverb slot and no-ending claim stay [I] (map judgement call 22) | The check this row asked for is done; the remaining [I] items are evidence tags, not open decisions | resolved |
 
 ---
 
@@ -199,12 +200,77 @@ reviewer saw them.
 
 No blocker existed before or after the migration, so no blocker fix was needed.
 
+
+---
+
+## Post-migration check (reviewer C)
+
+An independent third AI pass (Claude, separate run; it saw neither reviewer's working, only the
+five jam files, `docs/languages/STANDARD.md` §2 and the sources) over **only** the material listed
+under "Post-review changes (migration)", with the lens linguistic accuracy and evidence honesty.
+Re-read on 9 December 2026 [V]: the APiCS CLDF export (`parameters.csv`, `codes.csv`,
+`values.csv`, `examples.csv`), language 8, features 8, 11, 13, 17, 18, 26, 29, 40, 51, 52, 54, 58,
+59, 66, 68, 74, 84, 87, 96, 103, 106, 108, 112, 117, 118–130, 131–291 (every segment), 317, 327,
+330, the 33 features cited in the coverage block's grammar rows, and examples 8-9, 8-10, 8-13,
+8-15, 8-17, 8-20, 8-21, 8-46, 8-81, 8-119, 8-150, 8-154, 8-155, 8-159.
+
+**What was checked.**
+- **New concept `adverbs-jam`:** right for Patwa (F8 and F11 values and comments, ex 8-9, 8-10,
+  8-13 all as cited); A2 is a sensible level (A1 prerequisites `common-adjectives`,
+  `common-verbs`, no later dependency); the notes entry overstated F11 and one stance claim
+  (C1, C2).
+- **Migration-written text:** all 132 entries whose interim block had no "Typical errors" line
+  were read (4 grammar, 48 phrasing, 40 vocabulary, 22 register, 18 pronunciation), plus the 7 new
+  **Form** fields; every [V] claim citing an APiCS feature was checked against its coded value or
+  comment. No invented Patwa sentence was found. Wrong or over-tagged claims: C3–C9.
+- **Phonology tables:** every IPA symbol in the vowel and consonant tables matches a segment
+  coded "exists" (or "only in loanwords", "minor allophone" as stated) for language 8, and no
+  coded segment is missing; the F124–F130 statements are accurate. Minimal pairs: *wan*/*wahn* is
+  a real pair (F29 comment); *dem*/*dehn* and the *kyan*/*kyaahn* pair under the glide concept
+  were not minimal pairs for what they claimed (C5, C6).
+- **Coverage block:** the 33 APiCS features cited in the grammar rows match their coded values
+  (e.g. F58, F59 neutral alignment for the `n/a` row; F25 plural = "they"; F62 obligatory
+  pronouns) [V].
+- **Frequency file:** the primary did change (FineWeb-2 → Patwa Wikipedia, as the post-review
+  list says). The dump directory https://dumps.wikimedia.org/jamwiki/20261201/ was re-fetched
+  (HTTP 200): `jamwiki-20261201-pages-articles.xml.bz2` downloaded, 957,333 bytes, sha256
+  matches the `version_pin`, sha1 matches the dump's own `sha1sums.txt` [V]. A rough recount gave
+  2,344 main-namespace pages, 552 redirects, 1,791 articles with text, as stated, and core-word
+  counts within a few of the file's (e.g. *unu* 2, *pikni* 4, *nyam* 1, *afi* 24, *haffi* 2)
+  [V computed]. The licence URL
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode.en was re-fetched with curl (HTTP
+  200): the grant ("reproduce and Share the Licensed Material … produce, reproduce, and Share
+  Adapted Material"), §3(b), the "Share" definition and the §4 database clause read as quoted,
+  and the text has no NonCommercial term, so `commercial_use: yes` and `share_alike: yes` are
+  accurate [V]; a jam.wikipedia.org article page links creativecommons.org/licenses/by-sa/4.0/
+  [V]. The ODC-By 1.0 quotes ("These rights explicitly include commercial use", "Conveying does
+  not include interaction with a user through a computer network") were re-read at
+  https://opendatacommons.org/licenses/by/1-0/ [V]. No change needed.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes, map | `adverbs-jam` (Form, map source cell) | minor | F11 is coded for **frequency** adverbs only ("Order of frequency adverb, verb, and object"); the entry and source cell put manner adverbs under the same [V]. Narrowed: frequency adverbs [V], manner adverbs in that slot [I]. Map judgement call 22 reworded. | applied |
+| C2 | notes | `adverbs-jam` (Use, Pitfalls) | minor | "*bad* as an intensifier is praise" is not in ex 8-10 (which shows only "very hot"); now intensifier [V], any further stance reading [I]. The en pitfall on adverb position was untagged; now *(judgement)*. | applied |
+| C3 | notes | `aspect-nuance-jam` (Pitfalls) | minor | Called a non-inchoative reading of progressive + adjective an error, but the F52 comment says some statives give a current-state reading (*bad*, "is being bad"). Rewritten: both readings exist, depending on the adjective [V]. | applied |
+| C4 | notes | `deep-patwa-recognition` (Pitfalls; Form) | minor | "*im* for all third persons" is wrong: *im* is any third-person **singular** (he, she, it; F13, ex 8-15), the plural is *dem*. Corrected in Pitfalls (migration text) and in Form. | applied |
+| C5 | notes, phonology | `palatal-ky-gy` (Pitfalls, Common errors, Minimal pairs) | major | False claim: dropping the *y*-glide makes learners "miss the can/can't contrast". Both *kyan* and *kyaahn* have the glide; the cue is length and pitch (F120 comment). The *kyan*/*kyaahn* pair listed as this concept's minimal pair does not differ in the glide. Pitfall rewritten *(judgement)*; minimal pair replaced by a label pointing to `stress-and-rhythm-jam`. | applied |
+| C6 | notes, phonology | `nasal-vowels-jam` (Pitfalls, Common errors, Minimal pairs) | major | "Hearing *dehn* and *dem* as the same form" was given as an error, and *dem*/*dehn* as an "object vs subject" minimal pair. Per the F17 comment they are one pronoun: *dehn* is a subject-only variant, *dem* occurs in every position, so this is a variant pair, not a contrast. Pitfall rewritten (not recognising *dehn* as *dem*); minimal pair reduced to *wan*/*wahn* [V] with the *dem*/*dehn* note. | applied |
+| C7 | notes | `health-vocab` (Pitfalls) | minor | Wrong native-language claim: Spanish *me duele la cabeza* already makes the body part the subject, so es does not belong with en and fr. es removed, with a note [I]; "dummy" wording dropped. | applied |
+| C8 | notes | `directions-vocab` (Pitfalls) | minor | F84 only codes that "come" and "go" directionals exist; the "speaker-centred vs English deixis" contrast was tagged [V] on it. Now: leaving out the directional is the [V]-backed pitfall; any deixis difference is [I] *(judgement)*. | applied |
+| C9 | notes, phonology | `question-intonation` (Pitfalls, Common errors) | minor | "The sentence-initial *a* question needs no rise" (notes) and "a rise added to the *a*-question" as an error (phonology) are not in F103 or ex 8-154. Now: missing that initial *a* marks a question [V]; whether it also rises is undescribed, so a rise is not marked wrong [I]. | applied |
+| C10 | phonology | Inventory (vowels) | minor | "Length is contrastive for three vowels" was stated as [V]; APiCS has no length feature, only coded long segments iː, aː, uː. Reworded as an inference from the segment coding [I]. | applied |
+| C11 | phonology | Varieties | minor | F327 and F330 were cited as "values coded, not described"; their value is "limited" (no comment). Value added [V]. | applied |
+
+No finding is a blocker; no owner decision is added (the [I] items above are evidence tags on
+taught facts already listed with the unverified forms, verdict item 5). Log row 12, which asked
+for this check, is now `resolved`. `open` stays 0.
+
 ---
 
 ## Verdict: PASS WITH OWNER ITEMS
 
 All majors are applied or, where they reach beyond the documents, logged as owner decisions
-(rows 3–6 and 8–12). The map validates: `python3 docs/curriculum/validate.py
+(rows 3–6 and 8–11; row 12 resolved by the post-migration check). The map validates: `python3 docs/curriculum/validate.py
 docs/curriculum/jam.md` → OK, 189 concepts (A1 48, A2 37, B1 38, B2 26, C1 24, C2 16). The notes
 have exactly one entry per id, in map order, with the five fields. No invented Patwa sentences.
 Both reviewers and the resolver are AI; no native speaker checked this work.
@@ -224,9 +290,10 @@ Both reviewers and the resolver are AI; no native speaker checked this work.
 5. Unverified [I] forms and senses: *wi* "will", *p*-glide, *dr* → *jr*, the can/can't pitch shape,
    food/tea/town/foot/bad, *an dem*, softening *nuh*, the tag on *no* + *true*, *wan aneda* with
    *dem* in the mesolect, mesolect *did* in counterfactual if-clauses, obeah's legal status,
-   nine-night (log rows 3, 8).
+   nine-night, and (from the post-migration check) manner adverbs in the F11 slot and the absence of
+   an adverb-forming ending (log rows 3, 8, 12).
 6. Sentence-initial *a* (ex 8-154): question particle or focus *a* (log row 4).
 7. Single-concept can-dos `cando.b2.phonology` and `cando.c2.grammar` (log row 10).
-8. `adverbs-jam` added in the migration without a reviewer pass (log row 12).
+8. ~~`adverbs-jam` added in the migration without a reviewer pass~~: checked by reviewer C after the migration (log row 12, resolved); its manner-adverb slot and no-ending claim join the [I] forms of item 5.
 9. No native, community or teacher review exists: Rastafari items, greeting norms, the grader's
    English-leniency test set and the pronunciation target set stay AI-checked only.

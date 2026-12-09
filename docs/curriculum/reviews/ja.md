@@ -4,6 +4,7 @@ reviewer_a: workflow reviewA:ja 2026-12-09 (linguistic accuracy)
 reviewer_b: workflow reviewB:ja 2026-12-09 (pedagogy and completeness)
 independent: yes
 resolver: workflow resolver:ja 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
+reviewer_c: workflow post-migration check:ja 2026-12-09 (linguistic accuracy and evidence honesty, migration additions only; 8 findings, 8 applied, 0 owner)
 findings_a: 14
 findings_b: 11
 applied: 22
@@ -116,10 +117,10 @@ call number is given).
 | D15 | Gendered-speech framing (interim O9) | No objection | No objection | Kept as "choices, not rules" in `first-person-and-speech-styles` and `casual-sentence-particles` | No Japanese speaker has read it (map call 10) | owner |
 | D16 | No native review (interim O11) | Forms correct at blocker level, from knowledge [I] | Evidence tags honest | Every Japanese form stays [I] | The keigo classes, counter sound changes, re-levelled placements and the eight resolver additions need a reference check before content is authored (map call 23) | owner |
 | D17 | Migration to STANDARD.md (interim O10) | — | — | Done on 9 Dec 2026: five files, gate blocks, coverage block, standard tables | This pass; the suite reports C1–C6 | resolved |
-| D18 | Migration choices nobody reviewed | — | — | The coverage block's domain choices, the phonology file's IPA tables and minimal pairs, and the frequency version pin are new (post-review changes below) | A later AI review pass or the owner checks them (map call 24) | owner |
+| D18 | Migration choices nobody reviewed | — | — | The coverage block's domain choices, the phonology file's IPA tables and minimal pairs, and the frequency version pin are new (post-review changes below); checked by reviewer C after the migration (section at the end), 8 fixes applied | Done by a third independent AI pass on 9 Dec 2026; no new owner item (map call 24, marked resolved) | resolved |
 
 **Counts:** 25 findings (A 14, B 11; 10 major, 15 minor, no blocker): 22 applied, 3 owner (A14,
-B1, B4), 0 rejected. Disagreement log: 18 rows, 5 resolved, 13 owner, 0 open.
+B1, B4), 0 rejected. Disagreement log: 18 rows, 6 resolved, 12 owner, 0 open (D18 resolved by the post-migration check, reviewer C).
 
 ---
 
@@ -235,3 +236,75 @@ residue outside this session's files, which is why the verdict is not a plain PA
 9. **O9.** The gendered-speech framing in `first-person-and-speech-styles` and `casual-sentence-particles`. Neither AI reviewer objected, but no Japanese speaker has read it.
 10. **O10.** Migrate both files to `docs/languages/STANDARD.md` (session 7). This review was checked against the interim `notes/README.md` format.
 11. **O11.** There is no native review. Every Japanese form is [I], and no reference grammar was opened by the author, the reviewers or the resolver. The keigo classes, counter sound changes, re-levelled placements and the eight new concepts most need a reference check before content is authored.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third independent AI pass (workflow post-migration check, 9 December 2026;
+lens: linguistic accuracy and evidence honesty), given only STANDARD.md §2, the post-review
+section above and the five ja files, never the reviewers' working context. Scope: only the
+material the migration added (post-review changes 1–5). **AI only:** no native speaker,
+phonetician or teacher checked this pass either; every Japanese form stays [I] unless tagged.
+
+**What was checked, with no change needed.**
+- **Coverage block** (map): all 65 domain rows read against the concept levels in the
+  implementation list; levels quoted in the notes (A1/A2/B1/B2/C1/C2) match the concept rows, the
+  `late:` row (`g-reflexive-middle`, B1) and the one `n/a` (`g-future-simple`) are sound
+  *(judgement)*. Two rows over-claimed (findings 1–2). No concept was added at the migration, so
+  no new prerequisite or notes entry needed checking.
+- **Notes** (`notes/ja.md`): a script compared every Form/Use/Pitfalls/Teach-and-prove sentence
+  with the interim file (commit 27a7682): apart from section-reference renames and the
+  "Evidence profile X (Conventions)" pointers, the only new field text is the `everyday-vocab`
+  Form line, which is correct. The 267 new **Sources** lines were compared with the map's source
+  cells by script: all 267 match, tags carried over unchanged [V computed]. Spot-checked for
+  accuracy (moved text, mostly grammar, 49 entries): `sov-predicate-final`, `copula-desu`,
+  `topic-particle-wa`, `subject-particle-ga`, `object-particle-o`, `particles-ni-e`, `particle-de`,
+  `particle-no`, `particles-to-mo`, `particles-kara-made`, `question-particle-ka`,
+  `question-words-ja`, `ko-so-a-do`, `masu-form-present`, `masu-past-and-negative`,
+  `i-adjectives`, `na-adjectives`, `existence-aru-iru`, `tai-want-to`, `counters-and-numbers`,
+  `verb-groups-dictionary-form`, `te-form`, `te-iru`, `plain-forms`, `potential-form`,
+  `kara-node-reason`, `conditionals-tara-to`, `experience-ta-koto-ga-aru`,
+  `time-clauses-toki-mae-ato`, `to-omou-thinking`, `feelings-vocab`, `conditionals-ba-nara`,
+  `passive-form`, `causative-form`, `te-shimau`, `te-oku-te-aru`, `evidentials-sou-rashii-mitai`,
+  `keigo-forms`, `jibun-reflexive`, `imperative-and-prohibitive-forms`, `koto-ni-naru-suru`,
+  `zu-ni-and-written-negatives`, `you-to-suru-attempt`, `okage-sei-cause`,
+  `additive-dake-de-naku`, `causative-passive`, `certainty-ni-chigainai`, `risk-kanenai-osore`,
+  `moraic-n`. No invented Japanese sentence was found; the forms are labels or single words. Two
+  pitfall lines and one form line corrected (findings 3, 6, 7).
+- **Phonology** (`phonology/ja.md`): the Wikipedia page "Japanese phonology" was re-read today
+  (raw wikitext, 9 Dec 2026) [V, secondary]. The vowel and consonant tables, the allophone rules
+  (ひ [ç], ふ [ɸ], し/じ/ち, つ [ts]), the lateral variants of /r/, the aspiration note, the
+  consonant counts (Smith 12, Okada 16, Vance 21) and the utterance-final ん note match it. Every
+  minimal pair tagged [V, secondary] is on that page with the stated reading: 伯母さん/お祖母さん,
+  怪訝/軽減, 蛭/ヒール, 都会/倒壊 (length); 垢/悪化, 異才/一歳, 幸/察知 (gemination); 箸が/橋が/端が
+  (pitch). The [I] pairs are real words and true contrasts as stated [I]: 病院/美容院 (small
+  against full-size よ), ビル/ビール, 天気/電気 and 金/銀 (voicing), 雨/飴 (head-high against flat),
+  単位/谷 and 禁煙/記念 (ん + vowel against the な row), いっぽん/にほん/さんぼん and
+  いっぷん/にふん/さんぷん, けふ/きょう. Pairs that are not sound contrasts are already labelled as
+  such. No pair needed replacing.
+- **Frequency** (`frequency/ja.md`): the primary did not change in substance (the caption pool is
+  still the long-term primary; the gate names wordfreq as today's interim bootstrap, as the
+  interim plan did; call 16 still covers the deviation). Re-checked today with curl: the
+  `licence_url` (CC BY-SA 4.0 legal code, HTTP 200) grants "reproduce and Share the Licensed
+  Material, in whole or in part; and produce, reproduce, and Share Adapted Material" and has no
+  NonCommercial or NoDerivatives term, so `commercial_use: yes` and `share_alike: yes` are
+  accurate [V]; the wordfreq README (licence section, "unlikely to be updated again", the CSV
+  answer, the Japanese source row: Wikipedia, subtitles, web, Twitter, Reddit) and NOTICE.md
+  (Robyn Speer naming rule) read as quoted [V]. The version pin was reproduced from the installed
+  wordfreq 3.1.1: sha256 `e6ab743b…ef26d8`, 1,217,884 bytes, 214,960 forms, total 0.990, and the
+  coverage at all six band ends (72.0 / 78.4 / 83.4 / 87.9 / 91.5 / 93.8%) [V computed]. No change.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | `ja.md` | coverage `g-core-irregular-verbs` | minor | "Only する and 来る are irregular" over-claims: 行く has an irregular te/ta form (行って) and ある an irregular plain negative (ない) [I]. Reworded: the two fully irregular verbs, with the single irregular forms named | applied |
+| C2 | `ja.md` | coverage `g-object-reference` | minor | "No object pronouns in normal use" is false: demonstrative and personal pronouns take を like any noun (それを) [I]; what Japanese lacks is object agreement and separate object forms. Reworded | applied |
+| C3 | `notes/ja.md`, `phonology/ja.md` | `moraic-n` (Form; Target) | minor | "uvular [ɴ] at the end of an utterance (the most frequent position)" is unsupported and contradicts the migration's own Inventory correction (traditional description; instrumental studies find the place variable [V, secondary]). Both lines now say so; the reviewed map row (which says uvular without the frequency claim) is unchanged | applied |
+| C4 | `phonology/ja.md` | Inventory, /u/ | minor | The source page cites a contrary study (Nogita and Yamane 2019: slight protrusion, fronted [ʉ]); the line stated only the compressed-lips view. Added with its tag | applied |
+| C5 | `phonology/ja.md` | Inventory, hard contrasts | minor | Duplicated heading line before the table removed | applied |
+| C6 | `notes/ja.md` | `particle-de` (Pitfalls) | minor | "es and pt-BR map both to *en*": the Portuguese preposition is *em*. Corrected | applied |
+| C7 | `notes/ja.md` | `particles-to-mo` (Pitfalls) | minor | をも was listed as a wrong stacking like はも; をも exists as a literary emphatic [I]. The error is now をも produced in speech | applied |
+| C8 | `reviews/ja.md`, `ja.md` | log D18, judgement call 24 | minor | The check D18 asked for is done: D18 is `resolved`, call 24 marked resolved, log counts updated (6 resolved, 12 owner) | applied |
+
+**Counts (reviewer C):** 8 findings (0 blocker, 0 major, 8 minor): 8 applied, 0 owner, 0
+rejected. The gate block's `findings_a`, `findings_b`, `applied`, `rejected` and `owner` keep
+counting the two original reviews; `open` stays 0. No id was renamed, removed or re-levelled; no
+target-language sentence was added.

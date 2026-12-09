@@ -286,7 +286,7 @@ named sound change that applies (one rule name per card).
 - **Target:** (A2) two-letter finals (ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ): one said before a consonant, both before a vowel. Two-letter finals in frequent words: which letter is said before a consonant, and both before a vowel.
 - **Common errors:** Saying both consonants of a two-letter final before a consonant; picking the wrong one of the pair.
 - **Minimal pairs:** the same stem before a consonant vs a vowel ending (families described by label; members to be drawn from the NIKL dictionary when authored [I]).
-- **Scoring:** reading recognition; pronunciation spelling. The frequent ones only (있, 없, 읽, 많, 앉, 괜찮); mastery = read 15 frequent forms correctly. Mastery profile S (`notes/ko.md`, Mastery profiles).
+- **Scoring:** reading recognition; pronunciation spelling. The frequent ones only (없, 읽, 많, 앉, 괜찮; 있 has the doubled letter ㅆ, not a two-letter final, and is taught beside them); mastery = read 15 frequent forms correctly. Mastery profile S (`notes/ko.md`, Mastery profiles).
 - **Sources:** Standard pronunciation rules ch. 4 [I]; map row, `docs/curriculum/ko.md` [V-doc]; interim notes block, reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
 ### `nasalisation-assimilation`

@@ -1144,7 +1144,7 @@ g-determiners-definiteness | no-articles-specific-reference | No articles; defin
 g-number | noun-classes-and-plurals, supplementary-ba-plural, associative-plural-ba | Plural by prefix swap; supplementary ba- on loans and kin; associative ba- + name
 g-personal-reference | subject-markers, independent-pronouns | Pro-drop through the subject prefix, animate/inanimate split in the third person; free pronouns for emphasis; no polite pronoun
 g-present-nonpast | present-perfect-i, progressive-be-ko, habitual-aka, aspect-choice-present | No single present: the -í form (states), the progressive and habitual -aka share it
-g-core-irregular-verbs | copula-to-be, having-and-there-is, common-verbs | Verb morphology is regular [I]; the core verbs are "be" with its short forms, "have" as "be with", and the high-frequency verbs of common-verbs
+g-core-irregular-verbs | copula-to-be, having-and-there-is, common-verbs | Verb morphology is largely regular (no irregular conjugation classes are claimed) [I]; the core verbs are "be" with its short forms, "have" as "be with", and the high-frequency verbs of common-verbs
 g-copula-existential | copula-to-be, having-and-there-is | One "be" for identity, description and location; existence with no dummy subject
 g-possession | connective-ya, possessive-na-pronoun, having-and-there-is | ya for nouns, na + pronoun for pronoun possessors, "have" = "be with"
 g-negation-basic | negation-te, yes-no-answers-and-tags | Clause-final té after the object; short answers and tags

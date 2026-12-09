@@ -3,7 +3,7 @@
 ```gate
 language: pcm
 variety: everyday urban Naija of BBC News Pidgin, Wazobia FM, skits and Afrobeats interviews (map decision 1); every regional, deep and English-leaning realisation accepted
-inventory_source: Faraclas 2013, APiCS Online language 17, features 119–130 (CLDF values.csv, parameters.csv and codes.csv read 9 December 2026) [V]; Ofulue and Esizimetor, Guide to Standard Naijá Orthography (letters and digraphs) [V-doc map]
+inventory_source: Faraclas 2013, APiCS Online language 17, features 119–130 and segment features 131–291 (CLDF values.csv, parameters.csv and codes.csv read 9 December 2026; segment features re-read by reviewer C the same day) [V]; Ofulue and Esizimetor, Guide to Standard Naijá Orthography (letters and digraphs) [V-doc map]
 pronunciation_concepts: 17
 written_by: session 8 migration agent, 9 December 2026, from the interim notes (`notes/pcm.md` old §3 and the 17 pronunciation blocks, reviewed by two AI reviewers) and the map's pronunciation section
 ```
@@ -27,8 +27,10 @@ design decision.
 ### Vowels
 
 Source: APiCS 17 F121 "four vowel heights", F122 "nasal vowels present only as minor allophones",
-F123 "[ə] does not exist" [V, read today]; seven oral vowels [V-doc map: Wikipedia, "Nigerian Pidgin",
-read 8 December 2026, secondary]; spelling columns from the SNO guide [V-doc map].
+F123 "[ə] does not exist" [V, read today]; the seven oral vowels i, e, ɛ, a, u, o, ɔ are each "exists
+(as a major allophone)" in the APiCS segment features F252–F259, with [ɪ] and [ʊ] only minor
+allophones (F263, F273) [V, reviewer C re-read]; also Wikipedia, "Nigerian Pidgin" [V-doc map,
+secondary]; spelling from the SNO guide [V-doc map].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -39,30 +41,35 @@ read 8 December 2026, secondary]; spelling columns from the SNO guide [V-doc map
 
 - Everyday spelling and SNO both write *e* for /e, ɛ/ and *o* for /o, ɔ/ [V-doc map, SNO guide].
 - No schwa: unstressed syllables keep full vowels (F123 [V]).
-- Nasal vowels are minor allophones only (F122 [V]), unlike Patwa.
-- Vowel length is not contrastive [I].
+- Nasal vowels are minor allophones only (F122 [V]; [ɛ̃] only in loanwords, F287 [V]), unlike Patwa
+  (APiCS 8 F122: present in a prominent way [V]).
+- Vowel length is not contrastive: long vowels exist only as minor allophones (F274–F281 [V]).
 
 ### Consonants
 
 Source: APiCS 17 F124 (both [f] and [v]), F125 (of the palato-alveolar sibilants only [ʃ]), F126
 ([z] a major allophone), F127 (neither [θ] nor [ð]), F128 ([ɲ] a major allophone), F129
-(prenasalised segments exist), F130 ([h] a major allophone) [V, read today]; [k͡p], [g͡b] from the
-SNO digraphs *kp*, *gb* [V-doc map, SNO guide]. Cells marked [I] are not stated by either source and
-are the author's knowledge.
+(prenasalised segments exist), F130 ([h] a major allophone) [V, read today]; every other cell from
+the APiCS segment features (F131–F221: "exists (as a major allophone)"), re-read by reviewer C on
+9 December 2026 [V]; [k͡p], [g͡b] also from the SNO digraphs *kp*, *gb* [V-doc map, SNO guide]. The
+rhotic is a flap [ɾ] (F184 exists; the trill [r], F183, does not) [V].
 
 | | Labial | Labio-dental | Alveolar | Palato-alveolar | Palatal | Velar | Labial-velar | Glottal |
 |---|---|---|---|---|---|---|---|---|
-| Plosive | p b [I] | | t d [I] | | | k g [I] | k͡p g͡b [V-doc SNO] | |
-| Nasal | m [I] | | n [I] | | ɲ [V F128] | ŋ [I] | | |
-| Fricative | | f v [V F124] | s [I] z [V F126] | ʃ [V F125] | | | | h [V F130] |
-| Affricate | | | | tʃ dʒ [I] | | | | |
-| Lateral, rhotic | | | l r [I] | | | | | |
-| Approximant | w [I] | | | | j [I] | | | |
+| Plosive | p b [V F131, F132] | | t d [V F133, F134] | | | k g [V F147, F149] | k͡p g͡b [V F151, F152; SNO] | |
+| Nasal | m [V F178] | | n [V F179] | | ɲ [V F128, F181] | ŋ [V F182] | | |
+| Fricative | | f v [V F124] | s [V F193] z [V F126] | ʃ [V F125] | | | | h [V F130] |
+| Affricate | | | | tʃ dʒ [V F139, F140] | | | | |
+| Flap, lateral | | | ɾ [V F184] l [V F209] | | | | | |
+| Approximant | w [V F221] | | | | j [V F218] | | | |
 
+- APiCS also records [kʷ] as a major allophone (F148) and [ʔ], [ɣ], [tʃʰ], [kʰ] and prenasalised
+  [ᵐb] as minor allophones (F155, F201, F161, F163, F231) [V]; none is taught as a separate sound.
 - No interdental fricatives (F127 [V]): English *th* corresponds to *t* and *d* (`th-stopping-pcm`).
-- Prenasalised segments occur in African-origin words (F129 [V]); their exact set is not listed [I].
-- [ʒ]: APiCS records only [ʃ] (F125 [V]); SNO nevertheless has a *zh* digraph [V-doc map]. Treat [ʒ]
-  as marginal, in loans and English-leaning speech [I].
+- Prenasalised segments exist (F129 [V]); the only one APiCS lists is [ᵐb], as a minor allophone
+  (F231 [V]); that they occur mainly in African-origin words is [I].
+- [ʒ]: APiCS records only [ʃ] (F125 [V]) and [ʒ] as "does not exist" (F196 [V]); SNO nevertheless has
+  a *zh* digraph [V-doc map]. Treat [ʒ] as marginal, in loans and English-leaning speech [I].
 
 ### Tone
 
@@ -78,8 +85,8 @@ comment [V, read today]; a pitch-accent analysis [V-doc map: Wikipedia, secondar
 
 Most lexical items have a single underlying tone that interacts with phrasal stress; African-origin
 items are tone-specified on every syllable and do not shift (F120 comment [V]). Minimal pairs used in
-teaching: *sista* "sister" vs *sìsta* "nurse"; locative *de* vs progressive *dè* (AP17 ex 17-213,
-17-214 [V-doc map]). Other linguists argue for a pitch-accent analysis [V-doc map, secondary]. Most
+teaching: *sista* "sister" vs *sìsta* "nurse"; *de* "be" (locative) vs *dè* (incompletive marker) (AP17 ex 17-213,
+17-214 [V, reviewer C re-read]). Other linguists argue for a pitch-accent analysis [V-doc map, secondary]. Most
 writing marks no tone; SNO marks only contrastive high tones [V-doc map, SNO guide].
 
 ## Sound and spelling
@@ -121,7 +128,7 @@ writing marks no tone; SNO marks only contrastive high tones [V-doc map, SNO gui
 - **Coda deletion and resurfacing:** "codas are partially or completely deleted in most environments,
   but word final codas often resurface before vowels and almost always resurface before certain items,
   such as the 3S.OBJ suffix -am or the particle o" (APiCS 17 F119 comment, quoted [V, read today]).
-- **Pronoun reduction:** *a* for *I*, *e* for *im* (AP17 F17 [V-doc map]); *na im* → *naim*
+- **Pronoun reduction:** *a* for *I* (dependent 1sg subject *à*, AP17 F17 comment [V]); *e* for *im* [I, as in notes `pronouns-pcm`]; *na im* → *naim*
   (UD *naim* 139 in train + dev [V computed UD]).
 - **Marker fusion** in fast chains; markers themselves are not dropped [I]
   (`connected-speech-pcm`, `fast-speech-reductions-pcm`).
@@ -179,7 +186,7 @@ alignment, which does not exist yet.
 - **Common errors:** en, hi and zh-Hans have no labial-velars and say *k*/*p* or *g*/*b*; *ny* said as *n* + *y* *(judgement)*.
 - **Minimal pairs:** *kp* vs *k*; *gb* vs *b*, in loans and ideophones (families; no attested pair cited [I]). Frequent words: *kpai* [V-doc map, BBC], *gbege* (UD 5 [V-doc map]).
 - **Scoring:** none today; later alignment check of *kp/gb* vs *k/b*.
-- **Sources:** SNO guide digraphs [V-doc map]; APiCS 17 F128–F130 [V]; AP17 ex 17-260, 17-220 [V-doc map].
+- **Sources:** SNO guide digraphs [V-doc map]; APiCS 17 F128–F130, F151, F152 [V]; AP17 ex 17-260 *kpákpá*, 17-220 *kpàtàkpátá* [V, reviewer C re-read].
 
 ### `everyday-spelling-pcm`
 - **Target:** reading and writing the BBC-style everyday spelling; every common variant accepted; *de* (subject "they") kept apart from *dey*.
@@ -210,7 +217,7 @@ alignment, which does not exist yet.
 - **Sources:** APiCS 17 F103 [V-doc map]; interim notes block [V-doc].
 
 ### `tone-and-pitch-pcm`
-- **Target:** high vs low on contrastive pairs; pronoun emphasis by tone (F120 [V]).
+- **Target:** high vs low on contrastive pairs (F120 [V]); independent (emphatic) vs dependent pronouns by tone (F17 comment [V]).
 - **Common errors:** zh-Hans over-tone every syllable; en ignore pitch *(judgement)*.
 - **Minimal pairs:** *sista* "sister" vs *sìsta* "nurse"; locative *de* vs progressive *dè* (AP17 ex 17-213, 17-214 [V-doc map]); plain vs emphatic pronoun (family).
 - **Scoring:** coarse F0 check on taught minimal pairs only, after alignment exists; never blocks level-up.
@@ -228,7 +235,7 @@ alignment, which does not exist yet.
 - **Common errors:** not recognising reduced pronouns; reading *naim* as "name" *(judgement)*.
 - **Minimal pairs:** full vs reduced pronoun; *na im* vs *naim*.
 - **Scoring:** transcript-only; the normaliser maps fused spellings.
-- **Sources:** AP17 F17, F119 [V-doc map; F119 V]; UD *naim* [V computed UD]; [I].
+- **Sources:** AP17 F17 comment (*à* for *I*), F119 [V]; *e* for *im* [I]; UD *naim* [V computed UD].
 
 ### `continuum-pronunciation-pcm`
 - **Target:** Naija vs English-leaning realisations of vowels, *th* and codas; hearing both.

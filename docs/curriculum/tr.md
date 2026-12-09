@@ -871,10 +871,16 @@ In rough order of impact:
     dersin?*, *doğru mu anladım?*, *bence öyle değil*, *rica etsem* and *verir misiniz?* as
     lexicalised formula labels. Owner (or the `can-do.md` owner): confirm that question formulas
     count as labels, not sentences.
-24. **Migration additions, not seen by the reviewers** (review log M1–M3): `pluperfect-misti`
-    and `confusable-verbs` (added, B1) and *-mış olacak* in `epistemic-modality`; the generic
-    **Pitfalls** lines written in the migration for notes entries that had none. All [I]; check
-    against Göksel and Kerslake before content is authored.
+24. **Migration additions, not seen by the reviewers** (review log M1–M3): **resolved.**
+    Reviewer C checked `pluperfect-misti`, `confusable-verbs`, *-mış olacak* in
+    `epistemic-modality`, the coverage rows, the Pitfalls lines written in the migration, the
+    phonology tables and minimal pairs and the frequency file, and fixed what was wrong
+    (`reviews/tr.md`, "Post-migration check (reviewer C)"). The check against Göksel and Kerslake
+    stays with item 21.
+25. **Generic Pitfalls lines** (review C9, owner row): 106 phrasing, register and vocabulary
+    entries in `notes/tr.md` carry one of three generic Pitfalls lines written in the migration.
+    They are true but name no concept-specific error or native language. Owner: whether
+    per-concept lines are written before lesson content is authored for those ids.
 
 ---
 
@@ -939,7 +945,7 @@ g-determiners-definiteness | no-definite-article-bir, accusative-specific-object
 g-number | plural-lar-ler, ordinals-distributives-tane | -lar/-ler; nouns stay singular after numerals, çok and birkaç; tane as a counter [I]
 g-personal-reference | personal-pronouns-and-drop, personal-endings-copula, pronoun-case-forms | Pro-drop: person is in the verb or copula ending; pronouns for contrast; case forms of the pronouns at A2 [I]
 g-present-nonpast | present-continuous-iyor, aorist-ir-ar, formal-continuous-makta | -iyor for now and these days (A1), the aorist for habits and offers (A2), -makta in formal writing (B2) [I]
-g-core-irregular-verbs | personal-endings-copula, having-benim-var, aorist-ir-ar, light-verbs-etmek-olmak | Turkish verbs are regular: be is the copula endings, have is var with a possessive, and the irregular part is the closed set of aorist -ir verbs (A2) [I]
+g-core-irregular-verbs | personal-endings-copula, having-benim-var, aorist-ir-ar, light-verbs-etmek-olmak | Turkish verbs are regular: be is the copula endings, have is var with a possessive, and the irregular part is the closed set of aorist -ir verbs (A2) plus de- and ye-, whose stem vowel rises before y-initial endings (diyecek, yiyecek; diyor and yiyor follow the regular -iyor narrowing) [I]
 g-copula-existential | personal-endings-copula, var-and-yok, copula-past-ydi, olmak-as-be | Zero copula in the third person present; person endings as copula; var and yok for existence; olmak outside the present [I]
 g-possession | possessive-suffixes, genitive-possessive-construction, having-benim-var, ki-adjective-suffix | Possessive endings and the genitive-possessive pair; have is a possessed noun with var or yok [I]
 g-negation-basic | verb-negation-and-degil, var-and-yok | -ma/-me in the verb, değil after nouns and adjectives, yok for there is not [I]
@@ -964,7 +970,7 @@ g-necessity-obligation | need-lazim-gerek, necessity-mali-lazim | lazım and ger
 g-word-order-clauses | sov-word-order, post-verbal-elements, marked-word-order, subject-relative-an, nominal-complements-dik-ma, stylistic-word-order | Verb-final in main and subordinate clauses; focus right before the verb; subordinate clauses are participles and verbal nouns placed before what they modify; words after the verb in speech [I]
 g-case-system | locative-da, dative-a, ablative-dan, accusative-specific-object, genitive-possessive-construction, with-ile-la, case-governing-verbs | Six cases (nominative, accusative, dative, locative, ablative, genitive) plus instrumental -(y)la, all at A1; verbs that govern a case at A2 [I]
 g-conditional-hypothesis | conditional-sa, unreal-conditional | Aorist + -sa for real conditions; bare -sa for hypotheses and wishes; -saydı for unreal ones [I]
-g-mood-intro | optative-alim, third-person-imperative-sin, conditional-sa, nominal-complements-dik-ma | No subjunctive inflection: the optative -(y)alım and -sın, the wish -sa, and -masını clauses after verbs of wanting and asking do its work [I]
+g-mood-intro | optative-alim, third-person-imperative-sin, conditional-sa, nominal-complements-dik-ma | No separate subjunctive paradigm in the Romance sense: the optative -(y)alım and -sın, the wish -sa, and -masını clauses after verbs of wanting and asking do its work [I]
 g-anteriority-past | pluperfect-misti | Added in the migration: -mıştı for the past before the past [I]
 g-pronoun-system-extended | pronoun-case-forms, ki-adjective-suffix, question-words, demonstratives-bu-su-o, reflexive-reciprocal, indefinite-pronouns | benimki-type possessive pronouns with -ki, case forms of demonstratives and question words, kendi [I]
 g-relative-extended | object-relative-dik, complex-participles, participle-case-chains | -dık plus possessive for every non-subject relative, -acağı for the future, participles with case endings [I]

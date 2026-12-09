@@ -261,7 +261,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `everyday-vocab`
 - **Form:** the core people, objects and daily-life words outside the topic sets; function words and pronouns are pinned by hand (brief §2.2), including the A1 connectors और, लेकिन, या (G17). Size and band: ~400 lemmas from ranks 1–1,000 of the `frequency/hi.md` list, after the topic sets take theirs. Each entry carries: Devanagari, learner romanisation, gender for nouns, plural class, oblique-invariant flag where it applies, register layer (everyday, Sanskrit-derived, Perso-Arabic, English), audio.
 - **Use:** the words of every A1 scene before any topic set: people, objects, time words and the pinned function words that hold a clause together (और, लेकिन, या).
-- **Pitfalls:** learners look for an article or a separate word for it/he/she (there is none; see `pronouns-hi`); every noun card must carry gender, and English-cognate guesses for gender are unreliable; spoken पर for but is heard as the postposition पर.
+- **Pitfalls:** learners look for an article (there is none) or for separate gendered words for he, she and it (वह/वो serves all three; see `pronouns-hi`); every noun card must carry gender, and English-cognate guesses for gender are unreliable; spoken पर for but is heard as the postposition पर.
 - **Teach and prove:** tap-to-learn plus spaced review; English loans natives use are accepted and labelled; mastery = recognition in audio and Devanagari, recall for the top 300.
 - **Sources:** CEFR can-do layer (`docs/curriculum/can-do.md`) [V-doc]; frequency plan (`docs/curriculum/frequency/hi.md`) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -289,7 +289,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `food-drink-vocab`
 - **Form:** roti, rice, dal, sabzi, chai, water, sweets, fruit; vegetarian defaults and asking about meat and egg; many dish names are proper names. Size and band: ~60 lemmas, ranks to 3,000 allowed for dish words (off-band flagged). Each entry carries: gender, countability (दाल is uncountable), audio.
 - **Use:** ordering at a dhaba or chai stall, cooking videos and hospitality, where vegetarian food is the default and asking about meat and egg is normal.
-- **Pitfalls:** translating dish names that are proper names; the gender of English food words (pizza, burger) is unpredictable; रोटी, सब्ज़ी and दाल are not the English roti, vegetables and lentil soup in scope.
+- **Pitfalls:** translating dish names that are proper names; the gender of English food words (pizza, burger) is unpredictable; सब्ज़ी is both raw vegetables and the cooked vegetable dish, and दाल both the lentil and the dish made from it.
 - **Teach and prove:** menu and market items; mastery = ordering and asking in role play.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -303,7 +303,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `colors-vocab`
 - **Form:** लाल, नीला, हरा, पीला, काला, सफ़ेद, भूरा, गुलाबी, नारंगी; which agree (-आ) and which do not. Size and band: ~12 lemmas. Each entry carries: agreement class.
 - **Use:** describing objects, clothes and shopping for them.
-- **Pitfalls:** learners inflect invariable colour words (गुलाबी, नारंगी, सफ़ेद) or forget to inflect the -आ ones (लाल stays the same, काला changes); en learners place the colour after the noun when copying a menu label.
+- **Pitfalls:** learners inflect invariable colour words (गुलाबी, नारंगी, सफ़ेद) or forget to inflect the -आ ones (लाल stays the same, काला changes); es, fr and pt-BR learners place the colour after the noun, as at home (Hindi puts it before).
 - **Teach and prove:** colour + noun of both genders; mastery = correct agreement for नीला and पीला with feminine nouns.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -401,7 +401,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `script-varga-grid`
 - **Form:** the five rows (velar, palatal, retroflex, dental, labial) and the columns (voiceless, aspirated, voiced, breathy voiced, nasal). Hindi values that differ from the grid: ष said like श; ण often said n; ङ and ञ occur only before a stop of their row (`phonology/hi.md` "Sound and spelling", gap 4).
 - **Use:** understanding why the letters are ordered as they are and predicting each letter's sound from its row and column.
-- **Pitfalls:** learners read ष as a separate sound, ण as a full retroflex n, and ङ and ञ as free-standing letters; the aspirated and breathy columns are read as a consonant + h.
+- **Pitfalls:** learners give ष a sound of its own where everyday Hindi says श (a retroflex ʂ is heard only in formal Sanskritised speech), expect ण always as a retroflex nasal where casual speech often has n (both accepted), and read ङ and ञ as free-standing letters; the aspirated and breathy columns are read as a consonant + h.
 - **Teach and prove:** grid card with audio per cell; mastery = place 20 letters on the grid. Scoring: recognition of row and column; the sound contrasts are scored in `aspiration-and-voicing` and `dental-and-retroflex`. Minimal pairs: column contrasts within a row.
 - **Sources:** Central Hindi Directorate spelling standard (2024), §3.6.2 read by the resolver 9 Dec 2026 [V]; the rest of the standard not read [I]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -420,7 +420,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Sources:** Ohala 1983 [I]; McGregor [I]; notes text by the AI author from the references as recalled, not re-read [I]; `docs/non-latin-foundation.md` [V-doc]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
 ### `script-nasal-marks`
-- **Form:** anusvara (ं) for a nasal consonant before a consonant (हिंदी), and, in the standard itself, for a nasal vowel whose vowel sign rises above the headline (में, मैं, हैं, नहीं: "to save space", CHD §3.6.2.5 (ख) [V, read 9 Dec 2026]); chandrabindu (ँ) for other nasal vowels (हाँ, आँख, यहाँ, and feminine plurals -याँ, -एँ); much print also uses the dot where chandrabindu is standard.
+- **Form:** anusvara (ं) for a nasal consonant before a consonant (हिंदी), and, in the standard itself, for a nasal vowel whose vowel sign rises above the headline (में, मैं, हैं, नहीं: "to save space", CHD §3.6.2.5 (ख) [V, read 9 Dec 2026]); chandrabindu (ँ) for other nasal vowels (हाँ, आँख, यहाँ, and the feminine plural -याँ); the plural -एँ takes the dot by the same CHD rule, because े rises above the headline; much print also uses the dot where chandrabindu is standard.
 - **Use:** reading nasal vowels and nasal consonants in frequent words (हाँ, में, हैं, हिंदी).
 - **Pitfalls:** learners treat the dot in में and हैं as sloppy spelling or read the dot as a full n everywhere; chandrabindu and anusvara are not distinguished in typing.
 - **Teach and prove:** spot-the-nasal items; mastery = reading हाँ, मैं, में, हैं, हिंदी correctly. Scoring: recognition; answers with the dot for chandrabindu accepted (normaliser, `non-latin-foundation.md` §7.2 [V-doc]); chandrabindu with an above-headline sign is flagged as non-standard but not failed. Learners are told that में and हैं are the standard spellings, not sloppy ones. Minimal pairs: oral vs nasal vowel words (`nasal-vowels`).
@@ -492,7 +492,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `vowel-length-and-quality`
 - **Form:** short vs long pairs differing in quality (ɪ/iː, ʊ/uː, ə/aː); ऐ and औ as monophthongs.
 - **Use:** short and long vowels that differ in quality as well as length, and the monophthongs ऐ and औ.
-- **Pitfalls:** es, pt-BR, fr speakers make length only, not quality; en speakers reduce unstressed vowels; ऐ and औ said as diphthongs.
+- **Pitfalls:** es, pt-BR and fr speakers have no length contrast and merge the pairs (इ/ई, उ/ऊ) or, once told, add length without the quality difference; en speakers reduce unstressed vowels; ऐ and औ said as diphthongs.
 - **Teach and prove:** discrimination then repetition; mastery = 80% discrimination. Scoring: transcript where the word changes; otherwise feedback only. Minimal pairs: the दिन/दीन type.
 - **Sources:** Ohala 1983 [I]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -774,7 +774,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `daily-routine-vocab`
 - **Form:** waking, bathing, meals, work, travel, sleep; compound verb chunks. Size and band: ~40 lemmas. Each entry carries: transitivity for ne.
 - **Use:** describing a day, routines and habits.
-- **Pitfalls:** routine verbs often appear as compound or conjunct verbs (नहाना, तैयार होना) and learners use a bare verb where natives use the compound; उठना is to get up, not to wake someone.
+- **Pitfalls:** many routine actions are conjunct verbs (तैयार होना, नाश्ता करना) and learners look for a single verb where natives use the noun + करना/होना frame; उठना is to get up, not to wake someone.
 - **Teach and prove:** day-description items; mastery = a routine in the habitual and the past.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -816,7 +816,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `large-numbers-lakh-crore`
 - **Form:** सौ, हज़ार, लाख, करोड़; comma grouping (1,00,000); ordinals पहला, दूसरा, तीसरा, चौथा, then -वाँ; fractions आधा, डेढ़, ढाई, सवा, पौना. Size and band: ~25 items, all high frequency in prices and news. Each entry carries: digit form with Indian grouping, audio, agreement for ordinals.
 - **Use:** prices, salaries, populations, news and business figures, all said and written in the Indian system.
-- **Pitfalls:** en, es, fr, pt-BR, zh-Hans learners convert to millions and misplace the comma grouping (1,00,000); ordinals after चौथा take -वाँ; fractions आधा, डेढ़, ढाई, सवा, पौना are separate words.
+- **Pitfalls:** en, es, fr, pt-BR, zh-Hans learners convert to millions and misplace the comma grouping (1,00,000); ordinals after चौथा take -वाँ, except छठा; fractions आधा, डेढ़, ढाई, सवा, पौना are separate words.
 - **Teach and prove:** price tags and headline numbers; mastery = convert lakh/crore figures in listening.
 - **Sources:** McGregor [I]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -865,7 +865,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 ### `phrase-stress-hi`
 - **Form:** weight-based word stress, phrase-final prominence; no tone.
 - **Use:** sounding natural in phrases; Hindi has no lexical tone and weak word stress.
-- **Pitfalls:** zh-Hans speakers put a tone-like pitch on every syllable; en speakers stress-time and reduce vowels; es, fr speakers stress the final syllable by habit.
+- **Pitfalls:** zh-Hans speakers put a tone-like pitch on every syllable; en speakers stress-time and reduce vowels; fr speakers stress the final syllable by habit.
 - **Teach and prove:** shadowing; mastery (B10) = listening discrimination of phrase-final prominence, 80% on two days; "no tone-like pitch on every syllable" (zh-Hans learners) is a production-quality criterion that waits for phoneme scoring. Scoring: feedback only. Minimal pairs: none.
 - **Sources:** Ohala 1983 [I]; notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
@@ -1110,7 +1110,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Sources:** McGregor [I]; register (judgement); notes text by the AI author from the references as recalled, not re-read [I]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
 ### `confusable-verbs-hi`
-- **Form:** the know set (जानना for facts and people, पहचानना for recognising, पता होना for having the information, आना with को for a skill or language), the bring and take set (लाना, ले आना, ले जाना), the leave set (छोड़ना, निकलना, चले जाना), and मिलना (meet with से; get with को). Size and band: about 12 verbs, all in ranks 1–3,000 of the `frequency/hi.md` list [I]. Each entry carries: the frame (को, से), transitivity and whether it takes ने.
+- **Form:** the know set (जानना for facts and people, पहचानना for recognising, पता होना for having the information, आना with को for a skill or language), the bring and take set (लाना, ले आना, ले जाना), the leave set (छोड़ना, निकलना, चले जाना), and मिलना (meet with से; get with को). Size and band: about 12 verbs; their stem forms are within the first 1,000 word forms of wordfreq 3.1.1 `hi` (ले 129, मिल 214, छोड़ 391, पहचान 577, निकल 628) [V computed, 9 Dec 2026, word forms not lemmas; पहचान is also the noun]; lemma ranks wait for the lemma yield (`frequency/hi.md`). Each entry carries: the frame (को, से), transitivity and whether it takes ने.
 - **Use:** choosing the right verb for knowing a fact, knowing a person, knowing how, bringing and taking, and leaving; these verbs occur in almost every conversation.
 - **Pitfalls:** en learners use one know verb for all (जानना for a skill instead of आना with को; जानना where recognising is meant, which is पहचानना; and for a known fact natives often prefer पता होना); ले जाना and ले आना are confused by direction; लाना takes no ने (B1 `ergative-edge-cases`); मिलना for meeting takes से, and for getting takes the receiver with को.
 - **Teach and prove:** contrast cards per set; choose-the-verb items in short situations; typed fill-blank; one scene target (telling someone what you know, bringing or taking something). Mastery: 8 of 10 choose-the-verb items and 4 of 5 productive uses on two days.

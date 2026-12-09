@@ -111,7 +111,7 @@ the map's full-treebank counts.
 ### `object-clitic-am`
 *A1 · grammar*
 - **Form:** *am* after the verb for a third-person object (him, her, it) [V-doc AP17 F59]; 1,235 [V computed UD], rank 12.
-- **Use:** the everyday third-person object; the coda of the verb resurfaces before it (§3).
+- **Use:** the everyday third-person object; the coda of the verb resurfaces before it (`phonology/pcm.md`).
 - **Pitfalls:** en hear "I am" and misparse; learners drop it and leave the verb bare; es/pt-BR/fr try to place it before the verb like their clitics.
 - **Teach and prove:** contrast with *me, you, dem* objects; recognition: who/what is *am* in a clip; recall and productive: type VERB + *am* in a slot.
 - **Sources:** Map row source: AP17 F59, ex 17-92 [V]; UD [V computed]; counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
@@ -238,7 +238,7 @@ the map's full-treebank counts.
 
 ### `everyday-vocab`
 *A1 · vocabulary*
-- **Form:** Scope: core nouns, verbs and function words of daily life; the Naija-only layer front-loaded (*pikin* 108, *sabi* 53, *wahala* 45, *oga* 70 [V computed UD]). Size and band: ~400 lemmas of the A1 ~1,000 band (§4), ranks 1–1,000 of the spoken list.
+- **Form:** Scope: core nouns, verbs and function words of daily life; the Naija-only layer front-loaded (*pikin* 108, *sabi* 53, *wahala* 45, *oga* 70 [V computed UD]). Size and band: ~400 lemmas of the A1 ~1,000 band (`frequency/pcm.md`), ranks 1–1,000 of the spoken list.
 - **Use:** Every first exchange: people, things, daily life; the Naija-only layer (*pikin, sabi, wahala, oga*) carries the language's identity and is front-loaded even where an English cognate exists [V-doc map vocabulary section].
 - **Pitfalls:** English natives recognise cognates and over-estimate their level (cognate inflation, map vocabulary section [V-doc]); es/zh-Hans/hi natives lack the English route and need sound correspondences early (map contrast notes [V-doc]); no gender or class traps (none exist) *(judgement)*.
 - **Teach and prove:** English-cognate words get recognition drills; Naija-only words get recall and production; the concept is proven on its Naija-only layer (recognition and recall on two days); receptive and productive word counts tracked apart (map vocabulary section). Each entry carries: display spelling, SNO spelling, variants, origin tag (en / pt / yo / ig / ha / other), tone pattern only where contrastive, English gloss.
@@ -361,7 +361,7 @@ the map's full-treebank counts.
 - **Form:** seven oral vowels written with five letters; open vs closed *e* and *o*; full vowels, no schwa [V-doc W, SNO, AP17 F121, F123]. The consonant notes (palatal nasal *ny*, prenasalised sounds, *h*) now sit in `labial-velars-kp-gb`.
 - **Use:** Every word; full vowels in every syllable give Naija its sound and keep cognates intelligible.
 - **Pitfalls:** en reduce unstressed vowels to schwa (AP17 F123: no schwa [V]); the open/closed *e* and *o* contrast is new for es (positive transfer otherwise), easy for pt-BR and fr (map contrast notes [V-doc]); everyday spelling hides the contrast *(judgement)*.
-- **Teach and prove:** listen-and-repeat; recognition: pick the vowel heard; outside level-up (D8). Scoring today: transcript-only today (no phonetic score); later alignment-based gross vowel identity (§3). Pairs and families: open/closed *e*; open/closed *o*; English schwa words said with full vowels.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** listen-and-repeat; recognition: pick the vowel heard; outside level-up (D8). Scoring today: transcript-only (no phonetic score); later alignment-based gross vowel identity (`phonology/pcm.md`). Pairs and families: open/closed *e*; open/closed *o*; English schwa words said with full vowels. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: W [V, secondary]; SNO guide [V]; AP17 F121, F123 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `th-stopping-pcm`
@@ -369,7 +369,7 @@ the map's full-treebank counts.
 - **Form:** English *th* corresponds to *t* and *d* (*ting, dis, dat*) [V-doc AP17 F127]; *dat* 902, *dis* 844 [V computed UD].
 - **Use:** Reading cognates the Naija way; recognising English-leaning speech.
 - **Pitfalls:** en produce *th* (accepted, never marked wrong); hi dental stops make *t/d* easy (map contrast notes [V-doc]); content must never call it "lazy English" *(judgement)*.
-- **Teach and prove:** reading BBC-style spelling aloud; framing as Naija phonology, never "lazy English". Scoring today: English *th* is shown, never scored wrong (map decision). Pairs and families: *t/th*, *d/th* in cognates.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** reading BBC-style spelling aloud; framing as Naija phonology, never "lazy English". Scoring today: English *th* is shown, never scored wrong (map decision). Pairs and families: *t/th*, *d/th* in cognates. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 F127 [V]; counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `final-consonants-pcm`
@@ -377,7 +377,7 @@ the map's full-treebank counts.
 - **Form:** codas partly or fully deleted; they resurface before vowels, *am* and *o* [V-doc AP17 F119].
 - **Use:** Hearing the same word with and without its coda; linking before *am* and *o*.
 - **Pitfalls:** Learners fail to recognise a verb whose coda resurfaces before *am* (AP17 F119 [V]); en hear "dropped letters" as errors *(judgement)*.
-- **Teach and prove:** listening: hear the verb before *am*; teaches recognition of the same word in two shapes. Scoring today: both realisations accepted. Pairs and families: verb + *am* vs verb alone (coda present vs absent).. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** listening: hear the verb before *am*; teaches recognition of the same word in two shapes. Scoring today: both realisations accepted. Pairs and families: verb + *am* vs verb alone (coda present vs absent). Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 F119 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `labial-velars-kp-gb`
@@ -385,7 +385,7 @@ the map's full-treebank counts.
 - **Form:** double-closure *kp* and *gb* vs plain *k, p, g, b* [V-doc SNO digraphs]; also the other consonants English lacks: palatal nasal *ny* [V-doc AP17 F128] and prenasalised sounds in African-origin words [V-doc AP17 F129]; *h* is present [V-doc AP17 F130] (map re-described 9 Dec 2026).
 - **Use:** Frequent words and ideophones of African origin (*kpai*, *gbege*).
 - **Pitfalls:** en, hi and zh-Hans have no labial-velars and say *k* or *p*, *g* or *b* *(judgement)*; *ny* is said as *n* + *y* *(judgement)*.
-- **Teach and prove:** articulation video; recognition in frequent words (*kpai*); hi and zh-Hans have no labial-velars, en neither. Scoring today: later alignment check of *kp/gb* vs *k/b* (§3); none today. Pairs and families: *kp* vs *k*; *gb* vs *b*, in loans and ideophones.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** articulation video; recognition in frequent words (*kpai*); hi and zh-Hans have no labial-velars, en neither. Scoring today: later alignment check of *kp/gb* vs *k/b* (`phonology/pcm.md`); none today. Pairs and families: *kp* vs *k*; *gb* vs *b*, in loans and ideophones. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: SNO guide (kp, gb digraphs) [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `everyday-spelling-pcm`
@@ -393,7 +393,7 @@ the map's full-treebank counts.
 - **Form:** BBC-style everyday spelling (*dey, wey, wetin*) as display; variants *sey/say/se* (complementiser), *make/meh*, *wan/wanna* all accepted [V-doc BBC]; *de* is NOT a variant of *dey* in a subject slot: in UD it is the subject pronoun "they" (1,076 of 1,104 nsubj [V computed UD]), so the normaliser folds *de* into *dey* only in a marker or verb slot.
 - **Use:** Reading captions, BBC News Pidgin and chat; writing in the app.
 - **Pitfalls:** Learners treat variants as errors; *de* in a subject slot is the pronoun "they", not *dey* ([V computed UD], notes `pronouns-pcm`) *(judgement)*.
-- **Teach and prove:** reading captions; matching variants; typing needs no special characters (S2). Scoring today: grader normalisation table (map decision 2); never a spelling penalty for a common variant. Pairs and families: English-spelled vs Naija-spelled cognates (*people/pipo*).. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** reading captions; matching variants; typing needs no special characters (S2). Scoring today: grader normalisation table (map decision 2); never a spelling penalty for a common variant. Pairs and families: English-spelled vs Naija-spelled cognates (*people/pipo*). Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: BBC [V]; UD README (English-based spelling of lexical words) [V]; counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `sno-spelling-layer`
@@ -409,7 +409,7 @@ the map's full-treebank counts.
 - **Form:** English letter names in Nigerian pronunciation.
 - **Use:** Spelling names, streets and phone numbers aloud.
 - **Pitfalls:** Letter names in a Nigerian accent differ in vowel quality from British or American names (to verify [I]).
-- **Teach and prove:** spell a name or phone number aloud; dictation item. Scoring today: transcript-only (letters recognised). Pairs and families: letters that differ in vowel quality from British/American names (verify [I]).. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** spell a name or phone number aloud; dictation item. Scoring today: transcript-only (letters recognised). Pairs and families: letters that differ in vowel quality from British/American names (verify [I]). Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `question-intonation`
@@ -417,14 +417,14 @@ the map's full-treebank counts.
 - **Form:** final rise turns a statement into a yes/no question (70% of yes/no questions per AP17 F103 [V-doc map]).
 - **Use:** Asking yes/no questions without a question word.
 - **Pitfalls:** zh-Hans and hi natives may add a particle instead of the rise; en natives add *do* *(judgement)*; the rise alone marks about 70% of yes/no questions (AP17 F103 [V-doc map]).
-- **Teach and prove:** classify clip lines as question or statement; imitate the rise. Scoring today: coarse F0 final-rise check only (§3). Pairs and families: statement vs question pairs from clips.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** classify clip lines as question or statement; imitate the rise. Scoring today: coarse F0 final-rise check only (`phonology/pcm.md`). Pairs and families: statement vs question pairs from clips. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 F103 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `introducing-yourself`
 *A1 · phrasing*
 - **Form:** *name* + *na* + NAME; SUBJ + *dey stay* + *for* + PLACE, taught as a fixed chunk before `progressive-habitual-dey` and `preposition-for-pcm` are analysed; SUBJ + *be* + JOB.
 - **Use:** name, age, origin, where you stay, work, family links to Nigeria. Register limits: peer-level; to elders add greeting and title first (`greetings-politeness`).
-- **Pitfalls:** en and fr natives use *be* before every complement, or *na* before places; *dey stay* is a fixed chunk at A1 and is misread as "is staying" {J}.
+- **Pitfalls:** en and fr natives use *be* before every complement, or *na* before places; *dey stay* is a fixed chunk at A1 and is misread as "is staying" *(judgement)*.
 - **Teach and prove:** guided self-introduction; proof route: a typed Text-scene turn with four facts, judged by SceneJudge; speaking it is practice until the chunked pcm recogniser passes its 50-attempt check (`docs/languages/pcm.md` §4).
 - **Sources:** Map row source: CEFR (as French D3); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -432,7 +432,7 @@ the map's full-treebank counts.
 *A1 · phrasing*
 - **Form:** SUBJ + *like* + THING; THING + *dey sweet* + PERSON (experiencer as object) [V-doc AP17 F67].
 - **Use:** food, music, people, places. Register limits: neutral; strong dislike words wait for B1.
-- **Pitfalls:** The reversed experiencer frame (THING + *dey sweet* + PERSON, AP17 F67 [V-doc]) is misread as the thing being sweet; learners produce only the English-like *like* frame (accepted) {J}.
+- **Pitfalls:** The reversed experiencer frame (THING + *dey sweet* + PERSON, AP17 F67 [V-doc]) is misread as the thing being sweet; learners produce only the English-like *like* frame (accepted) *(judgement)*.
 - **Teach and prove:** recognise the reversed experiencer frame (THING + *dey sweet* + PERSON, a chunk at A1; prerequisite `progressive-habitual-dey` added); recall: pick and type the frame; productive: two likes and one dislike in a Text scene.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); AP17 F67 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -440,7 +440,7 @@ the map's full-treebank counts.
 *A1 · phrasing*
 - **Form:** *how much* + NOUN; *abeg* + request; *make* + price as a fixed counter-offer chunk (A2 `make-subjunctive` analyses it; bargaining routines [I], verify).
 - **Use:** market stall, shop, bus, keke, okada; asking price, mild bargaining. Register limits: buyer–seller banter is normal; keep *abeg* polite.
-- **Pitfalls:** Bargaining routines are unverified [I]; learners drop *abeg* or use it with elders as if it were deference {J}.
+- **Pitfalls:** Bargaining routines are unverified [I]; learners drop *abeg* or use it with elders as if it were deference *(judgement)*.
 - **Teach and prove:** role-play with Kiri as seller as a typed Text scene (SceneJudge target: a price agreed and confirmed); voice is optional practice until the pcm recogniser is built.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -448,7 +448,7 @@ the map's full-treebank counts.
 *A1 · phrasing*
 - **Form:** greeting + particle *o*, used as a fixed chunk at A1 (`sentence-particles-o-sha` analyses *o* at A2); reaction interjections (B1 formalises).
 - **Use:** a greeting, reaction or short post in a group chat or comment thread. Register limits: forms and official fields stay in English.
-- **Pitfalls:** Learners fear chat spelling is wrong and write English; particle *o* over-used {J}.
+- **Pitfalls:** Learners fear chat spelling is wrong and write English; particle *o* over-used *(judgement)*.
 - **Teach and prove:** write a two-line post in everyday spelling; grader accepts variants.
 - **Sources:** Map row source: CEFR (as French D9); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -456,7 +456,7 @@ the map's full-treebank counts.
 *A1 · phrasing*
 - **Form:** *e sey* + information; *dem sey* + information, both taught as fixed lexical chunks at A1 (recall accepts the chunk); *sey* itself is analysed in `complement-sey` (A2).
 - **Use:** pass on a name, price, time or place from an English sign or another person. Register limits: informal relay between peers.
-- **Pitfalls:** Learners translate English signs word for word; *dem sey* read as "they said" only rather than "it is said" {J}.
+- **Pitfalls:** Learners translate English signs word for word; *dem sey* read as "they said" only rather than "it is said" *(judgement)*.
 - **Teach and prove:** read an English sign, type the relay in Naija (Text-scene target: all key facts kept).
 - **Sources:** Map row source: CEFR (as French D9); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -472,7 +472,7 @@ the map's full-treebank counts.
 *A1 · register*
 - **Form:** none; orientation concept.
 - **Use:** where Naija and English are used; status as a full language. Register limits: school, government and forms in English; daily life in Naija; switching is normal.
-- **Pitfalls:** Heritage learners carry the school stigma; others think Naija is slang or broken English (map "What this map is not" [V-doc]) {J}.
+- **Pitfalls:** Heritage learners carry the school stigma; others think Naija is slang or broken English (map "What this map is not" [V-doc]) *(judgement)*.
 - **Teach and prove:** short explainer card; recognition quiz on where each is used; heritage learners get the stigma note in Kiri's voice.
 - **Sources:** Map row source: AP17 language description [V]; W [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -707,22 +707,22 @@ the map's full-treebank counts.
 - **Form:** high vs low on contrastive pairs (*sista* "sister" vs "nurse"; locative vs progressive *dey*) [V-doc AP17 F120, ex 17-213, 17-214]; pronoun emphasis by tone.
 - **Use:** Telling apart the few contrastive pairs; pronoun emphasis.
 - **Pitfalls:** zh-Hans over-tone every syllable (Naija tone is sparse, map contrast notes [V-doc]); en ignore pitch entirely *(judgement)*.
-- **Teach and prove:** listening discrimination first; imitation with pitch trace; never blocks level-up. Scoring today: coarse F0 check on taught minimal pairs only (§3). Pairs and families: kin vs job word; locative vs progressive marker; plain vs emphatic pronoun.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** listening discrimination first; imitation with pitch trace; never blocks level-up. Scoring today: coarse F0 check on taught minimal pairs only (`phonology/pcm.md`). Pairs and families: kin vs job word; locative vs progressive marker; plain vs emphatic pronoun. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 F120 [V]; W (two tones, contested) [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `stress-and-rhythm-pcm`
 *A2 · pronunciation*
 - **Form:** full unstressed vowels give an even rhythm; most English-origin items carry one underlying tone that phrasal stress turns into a contour (stressed H becomes HL, stressed L becomes LH), while African-origin items are tone-specified on every syllable and do not shift; a rare downstepped high also occurs [V AP17 F120 comment]. This is why tone is scored only on taught minimal pairs.
 - **Use:** An even, full-vowel rhythm in every utterance.
-- **Pitfalls:** en import English stress-timing and reduce vowels; pt-BR reduce final vowels (notes §3 [V-doc]) *(judgement)*.
-- **Teach and prove:** shadowing short clip lines. Scoring today: none automatic today; shadowing feedback is qualitative. Pairs and families: English-stress cognates vs Naija rhythm.. Full entry in `phonology/pcm.md`.
+- **Pitfalls:** en import English stress-timing and reduce vowels; pt-BR reduce final vowels (interim notes old §3, now `phonology/pcm.md` [V-doc]) *(judgement)*.
+- **Teach and prove:** shadowing short clip lines. Scoring today: none automatic today; shadowing feedback is qualitative. Pairs and families: English-stress cognates vs Naija rhythm. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 F120 comment [V]; APiCS 17 CLDF values and examples re-read by the resolver on 9 Dec 2026 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `everyday-connectors`
 *A2 · phrasing*
 - **Form:** *and, but, or, because, so, den, also*; *abi* also as "or" (UD tags 24 of 48 *abi* as CCONJ cc [V computed UD]; reading [I], verify); *so* 1,087, *because* 332 [V computed UD].
 - **Use:** joining simple sentences. Register limits: neutral.
-- **Pitfalls:** *so* as a filler vs *so* as "therefore"; *abi* as "or" unverified [I] {J}.
+- **Pitfalls:** *so* as a filler vs *so* as "therefore"; *abi* as "or" unverified [I] *(judgement)*.
 - **Teach and prove:** join two clauses; listening for *so* as filler vs result.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); abi 'or' reading [I] (verify); counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -730,7 +730,7 @@ the map's full-treebank counts.
 *A2 · phrasing*
 - **Form:** *go* + VERB with a final rise; *make we* + VERB; refusals with *no fit* + VERB + reason.
 - **Use:** invite, accept, decline, fix time and place. Register limits: declining elders needs a softer route (verify [I]).
-- **Pitfalls:** Declining an elder bluntly with *no fit* (softer route to verify [I]); the final rise on *go* + VERB missed {J}.
+- **Pitfalls:** Declining an elder bluntly with *no fit* (softer route to verify [I]); the final rise on *go* + VERB missed *(judgement)*.
 - **Teach and prove:** chat role-play as a typed Text scene (SceneJudge target: arrangement fixed with time and place).
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -738,7 +738,7 @@ the map's full-treebank counts.
 *A2 · phrasing*
 - **Form:** *don* + *send* + amount; checking status with *don* + VERB.
 - **Use:** ordering and paying online, transfers. Register limits: forms and receipts stay English.
-- **Pitfalls:** Learners translate English receipt wording into invented Naija {J}.
+- **Pitfalls:** Learners translate English receipt wording into invented Naija *(judgement)*.
 - **Teach and prove:** chat with a seller; read an English receipt and relay it.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -746,7 +746,7 @@ the map's full-treebank counts.
 *A2 · phrasing*
 - **Form:** *dem sey* + gist (prerequisite `complement-sey`, now A2); *wetin* + reporting verb as the lead-in.
 - **Use:** pass on the gist of an English notice, a voice note or an announcement. Register limits: informal.
-- **Pitfalls:** Learners relay word for word instead of the gist; *sey* dropped after reporting verbs {J}.
+- **Pitfalls:** Learners relay word for word instead of the gist; *sey* dropped after reporting verbs *(judgement)*.
 - **Teach and prove:** mediation item: type the gist (Text-scene target: key points kept).
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -754,7 +754,7 @@ the map's full-treebank counts.
 *A2 · phrasing*
 - **Form:** *make we* + VERB; *wetin* + *you* + *tink*.
 - **Use:** a simple shared task. Register limits: peers; with elders, ask rather than propose *(judgement)*.
-- **Pitfalls:** Proposing directly to elders instead of asking {J}.
+- **Pitfalls:** Proposing directly to elders instead of asking *(judgement)*.
 - **Teach and prove:** group-planning scenario with Kiri.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -762,7 +762,7 @@ the map's full-treebank counts.
 *A2 · register*
 - **Form:** *abeg* + request; *you fit* + VERB; *please*.
 - **Use:** asking politely and for permission. Register limits: *abeg* is polite among equals but not deference to elders (verify [I]).
-- **Pitfalls:** *abeg* is polite among equals but not deference to elders (to verify [I]); en natives translate "could you possibly" literally {J}.
+- **Pitfalls:** *abeg* is polite among equals but not deference to elders (to verify [I]); en natives translate "could you possibly" literally *(judgement)*.
 - **Teach and prove:** choose the request form by pictured listener.
 - **Sources:** Map row source: [I] (verify); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -770,7 +770,7 @@ the map's full-treebank counts.
 *A2 · register*
 - **Form:** free spelling, abbreviations, English mixing, emoji.
 - **Use:** chat and social media. Register limits: chat spelling is never marked wrong; formal messages go to English or `formal-register`.
-- **Pitfalls:** Learners correct native chat spelling or think mixing with English is an error {J}.
+- **Pitfalls:** Learners correct native chat spelling or think mixing with English is an error *(judgement)*.
 - **Teach and prove:** read and answer chat threads; grader normalises spelling.
 - **Sources:** Map row source: [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -778,7 +778,7 @@ the map's full-treebank counts.
 *A2 · register*
 - **Form:** *oga, madam, sir, aunty, uncle, mama, baba, bros, sisi*; *madam* 19 [V computed UD].
 - **Use:** addressing bosses, elders, strangers and peers. Register limits: respect from titles, kin terms and greeting form, not pronouns [V-doc AP17 F18]; hi natives drop the *aap* reflex.
-- **Pitfalls:** hi natives look for a polite pronoun (*aap*): Naija pronouns carry no politeness (AP17 F18 [V-doc]); bare names to elders {J}.
+- **Pitfalls:** hi natives look for a polite pronoun (*aap*): Naija pronouns carry no politeness (AP17 F18 [V-doc]); bare names to elders *(judgement)*.
 - **Teach and prove:** pick the address term per picture (recognition); recall: type the term for a pictured person; productive: address an elder in a Text scene (SceneJudge target: no bare name to an elder).
 - **Sources:** Map row source: AP17 F18 [V]; titles [I]; counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -900,7 +900,7 @@ the map's full-treebank counts.
 *B1 · vocabulary*
 - **Form:** Scope: *hear* for any sense, *hand/leg*, *carry*, *tea*, *sister* "nurse" [V-doc AP17 F112, F115]. Size and band: ~40 items, keyed by native language.
 - **Use:** Reading and listening where English-looking words mean something else.
-- **Pitfalls:** *hear* for any sense (AP17 F115 [V-doc]), *hand* and *leg* (F112 [V-doc]), *carry*, *tea*, *sister* "nurse"; every English-reading group falls into them, which is the point of the concept *(judgement)*.
+- **Pitfalls:** *hear* for any sense (AP17 F115 [V-doc]), *hand* for hand and arm (F112 [V-doc]), *leg* for leg and foot ([I], map judgement call 20), *carry*, *tea*, *sister* "nurse"; every English-reading group falls into them, which is the point of the concept *(judgement)*.
 - **Teach and prove:** trap items in reading and listening; counterweight to cognate inflation. Each entry carries: English meaning vs Naija range; per-native notes.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); AP17 F112, F115 [V]; others [I] (verify); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -925,7 +925,7 @@ the map's full-treebank counts.
 - **Form:** reduction and fusion of pronouns, markers, particles (*a* for *I*, *e* for *im*, *naim*).
 - **Use:** Following normal-speed speech; reading fused spellings.
 - **Pitfalls:** Learners do not recognise *a* for *I*, *e* for *im*, *naim* for *na im* *(judgement)*.
-- **Teach and prove:** dictation of fast lines; shadowing. Scoring today: transcript-only; normaliser maps fused spellings. Pairs and families: full vs reduced pronoun; *na im* vs *naim*.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** dictation of fast lines; shadowing. Scoring today: transcript-only; normaliser maps fused spellings. Pairs and families: full vs reduced pronoun; *na im* vs *naim*. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 F17, F119 [V]; [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `continuum-pronunciation-pcm`
@@ -933,14 +933,14 @@ the map's full-treebank counts.
 - **Form:** Naija vs English-leaning realisations of vowels, *th*, codas.
 - **Use:** Hearing both realisations and choosing the Naija one when speaking Naija.
 - **Pitfalls:** Learners think the English-leaning form is "more correct"; both are accepted *(judgement)*.
-- **Teach and prove:** identify which way a speaker said it. Scoring today: both accepted; the card shows which was produced. Pairs and families: cognate pairs said both ways.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** identify which way a speaker said it. Scoring today: both accepted; the card shows which was produced. Pairs and families: cognate pairs said both ways. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 language description [V]; [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `spoken-fillers`
 *B1 · phrasing*
 - **Form:** *ehn* (289), *as in* (42), *you know* (147), *abi*, *so* [V computed UD].
 - **Use:** holding the floor. Register limits: informal speech; fewer in news.
-- **Pitfalls:** Over-use of *ehn* and *as in* in writing; fillers read as content {J}.
+- **Pitfalls:** Over-use of *ehn* and *as in* in writing; fillers read as content *(judgement)*.
 - **Teach and prove:** spot fillers (recognition); recall: pick the filler that fits a pause; productive: one filler in a typed Text-scene turn (a recorded turn is practice only until the pcm recogniser is built).
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); UD [V computed]; counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -948,7 +948,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** none invented; each idiom shown with its source clip.
 - **Use:** everyday idioms from real clips only. Register limits: flagged by register.
-- **Pitfalls:** Literal reading; invented idioms are forbidden, so only clip-attested idioms are shown {J}.
+- **Pitfalls:** Literal reading; invented idioms are forbidden, so only clip-attested idioms are shown *(judgement)*.
 - **Teach and prove:** meaning from clip context; no invented idioms anywhere.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -956,7 +956,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** *con*, *den*, *afta*, *naim*.
 - **Use:** telling events in order. Register limits: neutral.
-- **Pitfalls:** Learners use only *and then*; *con* read as "come" (`sequential-con`) {J}.
+- **Pitfalls:** Learners use only *and then*; *con* read as "come" (`sequential-con`) *(judgement)*.
 - **Teach and prove:** retell a skit's plot as a typed Text scene (SceneJudge target: the events in order with sequencers).
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -964,7 +964,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** *tink* + *sey* + CLAUSE; *wetin* + *you* + *tink* as the question frame.
 - **Use:** give and ask opinions. Register limits: blunt opinions are common among peers [I].
-- **Pitfalls:** *sey* dropped after *tink*; blunt opinions with elders [I] {J}.
+- **Pitfalls:** *sey* dropped after *tink*; blunt opinions with elders [I] *(judgement)*.
 - **Teach and prove:** opinion on a clip topic.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -972,7 +972,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** *because, so, na why, dat na why*.
 - **Use:** explaining reasons and results. Register limits: neutral.
-- **Pitfalls:** *na why* read as a question {J}.
+- **Pitfalls:** *na why* read as a question *(judgement)*.
 - **Teach and prove:** explain why something happened in a clip.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -980,7 +980,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** *abeg* + problem; NOUN + *no dey* + VERB (negated habitual) for what is failing.
 - **Use:** explaining a *wahala*, complaining firmly but politely. Register limits: escalation to English with officials *(judgement)*.
-- **Pitfalls:** Complaining too bluntly, or switching to English too early with peers {J}.
+- **Pitfalls:** Complaining too bluntly, or switching to English too early with peers *(judgement)*.
 - **Teach and prove:** complaint role-play with Kiri.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -988,7 +988,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** *wan* + VERB; *go* + VERB (*for* + VERB means "would/should have" and is not a plans frame). Prerequisites now `future-go`, `modals-wan-fit`.
 - **Use:** plans and wishes, hustle and japa talk (japa usage verify [I]). Register limits: neutral; emigration talk can be sensitive.
-- **Pitfalls:** Using *for* + VERB (would have, should have) as a plans frame (removed after review B11); japa usage unverified [I] {J}.
+- **Pitfalls:** Using *for* + VERB (would have, should have) as a plans frame (removed after review B11); japa usage unverified [I] *(judgement)*.
 - **Teach and prove:** talk about next year's plans.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -996,7 +996,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** reaction interjections, agreeing with *na so*, disagreeing softly.
 - **Use:** comment threads. Register limits: play vs insult (C1 `yabis-and-banter`).
-- **Pitfalls:** Reading banter as insult or insult as banter (`yabis-and-banter`) {J}.
+- **Pitfalls:** Reading banter as insult or insult as banter (`yabis-and-banter`) *(judgement)*.
 - **Teach and prove:** reply to three real comments (attested, content-filtered).
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1004,7 +1004,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** impersonal *dem*, *sey* reporting.
 - **Use:** retelling an English news item in Naija, as BBC Pidgin does. Register limits: semi-formal news register.
-- **Pitfalls:** Copying English passives instead of impersonal *dem* (`passive-dem-impersonal`) {J}.
+- **Pitfalls:** Copying English passives instead of impersonal *dem* (`passive-dem-impersonal`) *(judgement)*.
 - **Teach and prove:** mediation item graded on content and Naija grammar.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1012,7 +1012,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** *abi*; *get* with a final rise; *wetin* + *talk* for 'say again'.
 - **Use:** checking, confirming, asking for repetition. Register limits: the *wetin* + *talk* repair can sound abrupt to elders (verify [I]).
-- **Pitfalls:** The *wetin* + *talk* repair can sound abrupt to elders (verify [I]) {J}.
+- **Pitfalls:** The *wetin* + *talk* repair can sound abrupt to elders (verify [I]) *(judgement)*.
 - **Teach and prove:** repair scenarios.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1020,7 +1020,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** *e sey*; *dey ask* + *if*.
 - **Use:** relaying between a Naija speaker and an English or other-language speaker. Register limits: informal.
-- **Pitfalls:** Relaying in English to the Naija speaker; losing who said what {J}.
+- **Pitfalls:** Relaying in English to the Naija speaker; losing who said what *(judgement)*.
 - **Teach and prove:** three-way scenario with Kiri.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1028,7 +1028,7 @@ the map's full-treebank counts.
 *B1 · phrasing*
 - **Form:** interjection alone or + *o*.
 - **Use:** reactions: *na wa, chai, haba, kai, ehen, A'a*, an alveolar click meaning "no" [V AP17 F108, ex 17-189], the teeth-suck for disapproval [V-doc AP17 F108]. Register limits: the teeth-suck and some interjections are rude to elders [I]; early R4 warning here, and the A2 feed carries a content-strength label on skits.
-- **Pitfalls:** The teeth-suck and some interjections are rude to elders [I]; the alveolar click meaning "no" (AP17 F108, ex 17-189 [V-doc]) is missed by learners who do not expect clicks {J}.
+- **Pitfalls:** The teeth-suck and some interjections are rude to elders [I]; the alveolar click meaning "no" (AP17 F108, ex 17-189 [V-doc]) is missed by learners who do not expect clicks *(judgement)*.
 - **Teach and prove:** match interjection to emotion; recognition of rudeness.
 - **Sources:** Map row source: AP17 F108 [V]; APiCS 17 CLDF values and examples re-read by the resolver on 9 Dec 2026 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1036,7 +1036,7 @@ the map's full-treebank counts.
 *B1 · register*
 - **Form:** fewer particles, fuller forms, English loans.
 - **Use:** formal settings mostly switch to Nigerian English; formal Naija in BBC Pidgin, radio news, campaigns, the Pidgin Bible. Register limits: official writing stays English.
-- **Pitfalls:** Learners think formal Naija does not exist, or force particles into formal speech {J}.
+- **Pitfalls:** Learners think formal Naija does not exist, or force particles into formal speech *(judgement)*.
 - **Teach and prove:** classify clips as formal or informal Naija.
 - **Sources:** Map row source: BBC [V]; W [V]; [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1044,7 +1044,7 @@ the map's full-treebank counts.
 *B1 · register*
 - **Form:** none; recognition of switch points.
 - **Use:** natural switching to English and back. Register limits: English is never a mistake (map decision 3).
-- **Pitfalls:** Treating English inside Naija as a mistake (map decision 3 [V-doc]) {J}.
+- **Pitfalls:** Treating English inside Naija as a mistake (map decision 3 [V-doc]) *(judgement)*.
 - **Teach and prove:** mark switches in a clip and say what they signal.
 - **Sources:** Map row source: W (acrolect and decreolisation) [V]; [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1052,7 +1052,7 @@ the map's full-treebank counts.
 *B1 · register*
 - **Form:** distinctive markers per region as labels (verify each [I]).
 - **Use:** Warri/Sapele, Port Harcourt, Lagos, Eastern, Northern Naija. Register limits: all accepted in production.
-- **Pitfalls:** Stereotyping regions; regional markers per region are unverified [I] {J}.
+- **Pitfalls:** Stereotyping regions; regional markers per region are unverified [I] *(judgement)*.
 - **Teach and prove:** guess-the-region listening on two days. Recognition only (flag now in the map).
 - **Sources:** Map row source: W (dialects) [V]; AP17 language description [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1060,7 +1060,7 @@ the map's full-treebank counts.
 *B1 · register*
 - **Form:** insertion + Naija frame.
 - **Use:** Yoruba, Igbo, Hausa words inside Naija (*oya* 25, *wahala* 45, *jare* 2 [V computed UD]). Register limits: produce where a native would; regional colour.
-- **Pitfalls:** Producing insertions where a native would not; wrong origin attributions [I] {J}.
+- **Pitfalls:** Producing insertions where a native would not; wrong origin attributions [I] *(judgement)*.
 - **Teach and prove:** identify origin; accept insertions in production.
 - **Sources:** Map row source: UD [V computed]; origins [I] (verify each); counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1175,14 +1175,14 @@ the map's full-treebank counts.
 - **Form:** what drops in fast overlapping talk and what never does (markers stay).
 - **Use:** Skits, call-ins and vox pops at full speed.
 - **Pitfalls:** Learners lose the markers in fast chains, though markers do not drop [I] *(judgement)*.
-- **Teach and prove:** dictation of skit lines; gist under speed. Scoring today: transcript-only. Pairs and families: reduced vs full marker chains.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** dictation of skit lines; gist under speed. Scoring today: transcript-only. Pairs and families: reduced vs full marker chains. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: AP17 F119 [V]; [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `argument-connectors`
 *B2 · phrasing*
 - **Form:** *first*, *again*, *because*, *so*, *na why*.
 - **Use:** linking points. Register limits: semi-formal speech.
-- **Pitfalls:** Translating English connectors word for word {J}.
+- **Pitfalls:** Translating English connectors word for word *(judgement)*.
 - **Teach and prove:** structure a two-point case.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1190,7 +1190,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** *even sef*, *still*, *sha*, *but*.
 - **Use:** conceding and opposing. Register limits: neutral.
-- **Pitfalls:** *sha* read as "anyway" only; *even sef* misplaced {J}.
+- **Pitfalls:** *sha* read as "anyway" only; *even sef* misplaced *(judgement)*.
 - **Teach and prove:** concede then counter.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1198,7 +1198,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** *wetin* + *you* + *tink*; NAME + *o*; *abi*.
 - **Use:** inviting others in. Register limits: turn-giving to elders first [I].
-- **Pitfalls:** Inviting juniors before elders [I] {J}.
+- **Pitfalls:** Inviting juniors before elders [I] *(judgement)*.
 - **Teach and prove:** group-discussion scenario.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1206,7 +1206,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** *e be like*, *fit*, *maybe*, *small* [V-doc AP17 F63].
 - **Use:** softening claims. Register limits: neutral.
-- **Pitfalls:** *fit* read only as "can", missing "may" (AP17 F63 [V-doc]) {J}.
+- **Pitfalls:** *fit* read only as "can", missing "may" (AP17 F63 [V-doc]) *(judgement)*.
 - **Teach and prove:** rephrase a blunt claim.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); AP17 F63 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1214,7 +1214,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** task frames with *make we*, disagreement softeners.
 - **Use:** working online with several people. Register limits: chat register.
-- **Pitfalls:** Over-direct task orders in chat {J}.
+- **Pitfalls:** Over-direct task orders in chat *(judgement)*.
 - **Teach and prove:** shared-task chat.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1222,7 +1222,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** *no be* + CLAUSE as a softened denial; *abeg* + objection.
 - **Use:** disagreeing without offence. Register limits: elders not contradicted directly [I].
-- **Pitfalls:** Contradicting elders directly [I]; *no be* read as plain negation, not a softener {J}.
+- **Pitfalls:** Contradicting elders directly [I]; *no be* read as plain negation, not a softener *(judgement)*.
 - **Teach and prove:** disagree in a role-play.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1230,7 +1230,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** *as in* (42 [V computed UD]), *I mean*.
 - **Use:** saying it another way. Register limits: neutral.
-- **Pitfalls:** *as in* read as "for example" only {J}.
+- **Pitfalls:** *as in* read as "for example" only *(judgement)*.
 - **Teach and prove:** repair when Kiri does not understand.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1238,7 +1238,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** *sey*, *dem sey*, *add* + *sey*.
 - **Use:** detailed English argument retold in Naija. Register limits: semi-formal.
-- **Pitfalls:** Dropping the structure of the English argument {J}.
+- **Pitfalls:** Dropping the structure of the English argument *(judgement)*.
 - **Teach and prove:** mediation graded on argument structure.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1246,7 +1246,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** sequence words + focus *na*.
 - **Use:** opening, developing, closing. Register limits: speech and comment register.
-- **Pitfalls:** No signposting; focus *na* over-used {J}.
+- **Pitfalls:** No signposting; focus *na* over-used *(judgement)*.
 - **Teach and prove:** a typed argument (opening, two points, close) as a Text-scene target judged by SceneJudge; a spoken version is practice until the recogniser is built.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1254,7 +1254,7 @@ the map's full-treebank counts.
 *B2 · phrasing*
 - **Form:** VERB + NOUN by slot, attested pairs only.
 - **Use:** frequent pairings with *take, make, carry, give, put*. Register limits: neutral.
-- **Pitfalls:** English collocations transferred (*do* where Naija uses *make* or *carry*); only corpus-attested pairs are taught {J}.
+- **Pitfalls:** English collocations transferred (*do* where Naija uses *make* or *carry*); only corpus-attested pairs are taught *(judgement)*.
 - **Teach and prove:** collocation matching from corpus pairs.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1262,7 +1262,7 @@ the map's full-treebank counts.
 *B2 · register*
 - **Form:** written Naija conventions.
 - **Use:** professional writing (mostly English) and Naija in BBC Pidgin, advertising, campaigns. Register limits: contracts and official writing stay English.
-- **Pitfalls:** Writing contracts or official text in Naija {J}.
+- **Pitfalls:** Writing contracts or official text in Naija *(judgement)*.
 - **Teach and prove:** classify texts; write a short notice in Naija.
 - **Sources:** Map row source: BBC [V]; [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1270,7 +1270,7 @@ the map's full-treebank counts.
 *B2 · register*
 - **Form:** none.
 - **Use:** BBC Pidgin (since 2017), Wazobia FM, adverts, campaign speech. Register limits: neutrality in political content.
-- **Pitfalls:** Partisan framing; treating BBC Pidgin style as the only correct Naija {J}.
+- **Pitfalls:** Partisan framing; treating BBC Pidgin style as the only correct Naija *(judgement)*.
 - **Teach and prove:** compare a news item in Naija and English.
 - **Sources:** Map row source: W (BBC News Pidgin 2017) [V]; BBC [V]; Wazobia FM site [V reachable]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1278,7 +1278,7 @@ the map's full-treebank counts.
 *B2 · register*
 - **Form:** switch points.
 - **Use:** switching for emphasis, humour, authority, closeness. Register limits: never graded as error.
-- **Pitfalls:** Marking switches as errors, or switching where it signals distance {J}.
+- **Pitfalls:** Marking switches as errors, or switching where it signals distance *(judgement)*.
 - **Teach and prove:** explain why a speaker switched in a clip.
 - **Sources:** Map row source: [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1337,7 +1337,7 @@ the map's full-treebank counts.
 - **Form:** pitch and stress for emphasis, irony, emotion over lexical pitch.
 - **Use:** Emphasis, irony and emotion in talk and skits.
 - **Pitfalls:** Learners read an ironic contour literally; expressive pitch is layered on lexical pitch [I] *(judgement)*.
-- **Teach and prove:** identify attitude from audio. Scoring today: qualitative; no automatic score. Pairs and families: same words, different attitudes.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** identify attitude from audio. Scoring today: qualitative; no automatic score. Pairs and families: same words, different attitudes. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); AP17 F120 [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `sung-and-chanted-naija`
@@ -1345,14 +1345,14 @@ the map's full-treebank counts.
 - **Form:** melody overriding word pitch and length.
 - **Use:** Understanding lyrics. Recognition only.
 - **Pitfalls:** Melody overrides word pitch and length, so taught tone cues fail in songs *(judgement)*.
-- **Teach and prove:** song-card comprehension on two days. Recognition only (flag now in the map). Scoring today: none; listening only. Pairs and families: spoken vs sung lines (lyrics count-only, copyright).. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** song-card comprehension on two days. Recognition only (flag now in the map). Scoring today: none; listening only. Pairs and families: spoken vs sung lines (lyrics count-only, copyright). Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `debate-and-persuasion`
 *C1 · phrasing*
 - **Form:** focus, concession, rhetorical *abi*.
 - **Use:** persuading at length. Register limits: heated debate norms (verify [I]).
-- **Pitfalls:** Heated debate norms unverified [I]; overuse of rhetorical *abi* {J}.
+- **Pitfalls:** Heated debate norms unverified [I]; overuse of rhetorical *abi* *(judgement)*.
 - **Teach and prove:** a typed debate turn with Kiri in a Text scene (SceneJudge target: a claim, a concession, a rebuttal); live voice is practice until the recogniser is built.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1360,7 +1360,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** *na* + definition frames.
 - **Use:** explaining Nigerian references to outsiders without caricature. Register limits: respectful.
-- **Pitfalls:** Caricature and over-generalising one region {J}.
+- **Pitfalls:** Caricature and over-generalising one region *(judgement)*.
 - **Teach and prove:** mediation item.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1368,7 +1368,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** attested idioms only.
 - **Use:** idioms in real time. Register limits: by idiom.
-- **Pitfalls:** Forcing idioms where they do not fit {J}.
+- **Pitfalls:** Forcing idioms where they do not fit *(judgement)*.
 - **Teach and prove:** idioms in spontaneous replies.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1376,7 +1376,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** none.
 - **Use:** irony in skits and talk. Register limits: irony with elders risky [I].
-- **Pitfalls:** Irony with elders is risky [I]; literal reading of skit irony {J}.
+- **Pitfalls:** Irony with elders is risky [I]; literal reading of skit irony *(judgement)*.
 - **Teach and prove:** spot irony in clips.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1384,7 +1384,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** topic-shifters, *make we*.
 - **Use:** guiding a group. Register limits: seniority norms [I].
-- **Pitfalls:** Ignoring seniority norms [I] {J}.
+- **Pitfalls:** Ignoring seniority norms [I] *(judgement)*.
 - **Teach and prove:** chair a scenario.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1392,7 +1392,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** *con*, *naim*, ideophones, audience particles.
 - **Use:** telling a story the Naija way. Register limits: informal performance.
-- **Pitfalls:** Flat sequencing without *con* and *naim*; ideophones used without tone {J}.
+- **Pitfalls:** Flat sequencing without *con* and *naim*; ideophones used without tone *(judgement)*.
 - **Teach and prove:** a typed anecdote in a Text scene, judged on sequencers (*con*, *naim*) and particles; a recorded version is practice only.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1400,7 +1400,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** reporting frames.
 - **Use:** combining sources. Register limits: semi-formal.
-- **Pitfalls:** Losing source attribution; copying English structure {J}.
+- **Pitfalls:** Losing source attribution; copying English structure *(judgement)*.
 - **Teach and prove:** two English sources into one Naija account.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1408,7 +1408,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** none.
 - **Use:** jokes, puns, skit humour. Register limits: content filter.
-- **Pitfalls:** Jokes that cross the content filter; puns that work only in English {J}.
+- **Pitfalls:** Jokes that cross the content filter; puns that work only in English *(judgement)*.
 - **Teach and prove:** explain a skit joke.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1416,7 +1416,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** connectors and reference (B2 `reference-and-ellipsis-pcm`).
 - **Use:** linking longer written Naija. Register limits: BBC-style written register.
-- **Pitfalls:** Repeating nouns instead of using reference forms (`reference-and-ellipsis-pcm`) {J}.
+- **Pitfalls:** Repeating nouns instead of using reference forms (`reference-and-ellipsis-pcm`) *(judgement)*.
 - **Teach and prove:** write a short feature paragraph.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1424,7 +1424,7 @@ the map's full-treebank counts.
 *C1 · phrasing*
 - **Form:** none invented.
 - **Use:** teasing and roasting (term and norms verify [I]). Register limits: play vs real insult.
-- **Pitfalls:** Taking play as real insult or escalating play into insult; term and norms to verify [I] {J}.
+- **Pitfalls:** Taking play as real insult or escalating play into insult; term and norms to verify [I] *(judgement)*.
 - **Teach and prove:** classify exchanges as play or insult.
 - **Sources:** Map row source: [I] (verify term and norms); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1432,7 +1432,7 @@ the map's full-treebank counts.
 *C1 · register*
 - **Form:** none.
 - **Use:** moving between Naija, Nigerian English and insertions. Register limits: listener-driven.
-- **Pitfalls:** Using one register for every listener {J}.
+- **Pitfalls:** Using one register for every listener *(judgement)*.
 - **Teach and prove:** say the same thing to three listeners.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1440,7 +1440,7 @@ the map's full-treebank counts.
 *C1 · register*
 - **Form:** particles and spelling as tone signals.
 - **Use:** tone in comments and chats. Register limits: warmth vs anger cues.
-- **Pitfalls:** Misreading spelling and particles as anger or warmth {J}.
+- **Pitfalls:** Misreading spelling and particles as anger or warmth *(judgement)*.
 - **Teach and prove:** rate the tone of comments.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1448,7 +1448,7 @@ the map's full-treebank counts.
 *C1 · register*
 - **Form:** none shown beyond content-filter policy.
 - **Use:** insults and swearing in skits and lyrics; recognised, never taught for use. Register limits: age-rated.
-- **Pitfalls:** Reusing heard insults; under-estimating their strength. Never produced (recognition only) {J}.
+- **Pitfalls:** Reusing heard insults; under-estimating their strength. Never produced (recognition only) *(judgement)*.
 - **Teach and prove:** strength-rating items on two days; nothing is ever produced. Recognition only (flag now in the map).
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1456,7 +1456,7 @@ the map's full-treebank counts.
 *C1 · register*
 - **Form:** none.
 - **Use:** BBC Pidgin features, poetry, fiction (Sozaboy [I]), Nollywood scripts. Register limits: written registers.
-- **Pitfalls:** Treating SNO prose spellings and English-leaning sentence structure as errors [I] {J}.
+- **Pitfalls:** Treating SNO prose spellings and English-leaning sentence structure as errors [I] *(judgement)*.
 - **Teach and prove:** read short licensed extracts; one recognition item on written-register grammar (SNO prose spellings and English-leaning sentence structure) [I] (G30).
 - **Sources:** Map row source: BBC [V]; Sozaboy [I]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1464,8 +1464,8 @@ the map's full-treebank counts.
 *C1 · register*
 - **Form:** religious formulae by label (verify [I]).
 - **Use:** sermons, prayers, the Pidgin Bible; *God* 289 [V computed UD]. Register limits: respectful; never parodied.
-- **Pitfalls:** Parody of religious language; Bible text is excluded from ranking (frequency plan) {J}.
-- **Teach and prove:** sermon clip comprehension; one recognition item on the grammar of the Pidgin Bible register (formulaic openings, English-leaning connectors) [I] (G30); Bible text excluded from ranking (§4).
+- **Pitfalls:** Parody of religious language; Bible text is excluded from ranking (frequency plan) *(judgement)*.
+- **Teach and prove:** sermon clip comprehension; one recognition item on the grammar of the Pidgin Bible register (formulaic openings, English-leaning connectors) [I] (G30); Bible text excluded from ranking (`frequency/pcm.md`).
 - **Sources:** Map row source: FW2 [V computed]; [I]; counts in this entry: UD_Naija-NSC train + dev, `text_orthographic` tier, counted 9 Dec 2026 [V computed UD]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ## C2
@@ -1499,7 +1499,7 @@ the map's full-treebank counts.
 - **Form:** fine pitch and rhythm control.
 - **Use:** Shifting focus and meaning by pitch and rhythm.
 - **Pitfalls:** Over-marking focus with *na* where prosody alone would do [I] *(judgement)*.
-- **Teach and prove:** shadowing with rubric. Scoring today: none automatic. Pairs and families: focus shifts by prosody.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** shadowing with rubric. Scoring today: none automatic. Pairs and families: focus shifts by prosody. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `regional-accents`
@@ -1507,14 +1507,14 @@ the map's full-treebank counts.
 - **Form:** all regional and diaspora accents; Cameroonian and Ghanaian Pidgin for recognition.
 - **Use:** Following every regional and diaspora accent. Recognition only.
 - **Pitfalls:** Learners stereotype accents; Cameroonian and Ghanaian Pidgin are related but distinct languages (APiCS 16, 18 [V-doc map]) *(judgement)*.
-- **Teach and prove:** listening only, on two days. Recognition only (flag now in the map). Scoring today: recognition only. Pairs and families: region-identification sets.. Full entry in `phonology/pcm.md`.
+- **Teach and prove:** listening only, on two days. Recognition only (flag now in the map). Scoring today: recognition only. Pairs and families: region-identification sets. Full entry in `phonology/pcm.md`.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); AP languages 16, 18 [V exist]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
 ### `allusion-and-wordplay`
 *C2 · phrasing*
 - **Form:** none.
 - **Use:** allusions to lyrics, skits, catch-phrases. Register limits: dated references flagged.
-- **Pitfalls:** Dated references presented as current {J}.
+- **Pitfalls:** Dated references presented as current *(judgement)*.
 - **Teach and prove:** explain an allusion.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1522,7 +1522,7 @@ the map's full-treebank counts.
 *C2 · phrasing*
 - **Form:** *make we*, summarising frames.
 - **Use:** guiding to agreement. Register limits: seniority norms.
-- **Pitfalls:** Ignoring seniority norms [I] {J}.
+- **Pitfalls:** Ignoring seniority norms [I] *(judgement)*.
 - **Teach and prove:** consensus scenario.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1530,7 +1530,7 @@ the map's full-treebank counts.
 *C2 · phrasing*
 - **Form:** analysis in Naija.
 - **Use:** slant, register, irony in text, skit or lyric. Register limits: semi-formal.
-- **Pitfalls:** Analysing in English instead of Naija {J}.
+- **Pitfalls:** Analysing in English instead of Naija *(judgement)*.
 - **Teach and prove:** analyse a clip.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1538,7 +1538,7 @@ the map's full-treebank counts.
 *C2 · phrasing*
 - **Form:** hedges, particles.
 - **Use:** precise shades of meaning. Register limits: neutral.
-- **Pitfalls:** Stacking hedges and particles until meaning blurs {J}.
+- **Pitfalls:** Stacking hedges and particles until meaning blurs *(judgement)*.
 - **Teach and prove:** rewrite to shift nuance.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1546,7 +1546,7 @@ the map's full-treebank counts.
 *C2 · phrasing*
 - **Form:** genre markers.
 - **Use:** song, skit, sermon, news, column. Register limits: per genre.
-- **Pitfalls:** Using news register in skit or song contexts {J}.
+- **Pitfalls:** Using news register in skit or song contexts *(judgement)*.
 - **Teach and prove:** identify genre from a fragment.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1554,7 +1554,7 @@ the map's full-treebank counts.
 *C2 · phrasing*
 - **Form:** de-escalating frames.
 - **Use:** hostility and misunderstanding online. Register limits: chat.
-- **Pitfalls:** Escalating with insults or clicks in text {J}.
+- **Pitfalls:** Escalating with insults or clicks in text *(judgement)*.
 - **Teach and prove:** respond to hostile comment scenario.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1562,7 +1562,7 @@ the map's full-treebank counts.
 *C2 · phrasing*
 - **Form:** *as in*, restarts.
 - **Use:** restructuring around a difficulty. Register limits: neutral.
-- **Pitfalls:** Restarting in English instead of restructuring in Naija {J}.
+- **Pitfalls:** Restarting in English instead of restructuring in Naija *(judgement)*.
 - **Teach and prove:** spontaneous turn with forced repair.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1570,7 +1570,7 @@ the map's full-treebank counts.
 *C2 · register*
 - **Form:** none.
 - **Use:** what deep, middle and English-like speech say about the speaker. Register limits: avoid stereotyping.
-- **Pitfalls:** Stereotyping speakers by depth or region {J}.
+- **Pitfalls:** Stereotyping speakers by depth or region *(judgement)*.
 - **Teach and prove:** discuss clip speakers' choices.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); W [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1578,7 +1578,7 @@ the map's full-treebank counts.
 *C2 · register*
 - **Form:** public-communication frames.
 - **Use:** institutional language (mostly English) and Naija equivalents. Register limits: formal.
-- **Pitfalls:** Inventing Naija terms where institutions use English {J}.
+- **Pitfalls:** Inventing Naija terms where institutions use English *(judgement)*.
 - **Teach and prove:** render a public notice in Naija.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1586,7 +1586,7 @@ the map's full-treebank counts.
 *C2 · register*
 - **Form:** explanation frames.
 - **Use:** mediating between regions, diaspora and outsiders. Register limits: respectful.
-- **Pitfalls:** Caricature; flattening regional differences {J}.
+- **Pitfalls:** Caricature; flattening regional differences *(judgement)*.
 - **Teach and prove:** mediation scenario.
 - **Sources:** Map row source: CEFR (`can-do.md` §1 [V-doc]); map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1594,7 +1594,7 @@ the map's full-treebank counts.
 *C2 · register*
 - **Form:** none.
 - **Use:** status debate, NLA orthography, Naija in education. Register limits: argued from several sides.
-- **Pitfalls:** Arguing only one side; presenting SNO as the only correct spelling {J}.
+- **Pitfalls:** Arguing only one side; presenting SNO as the only correct spelling *(judgement)*.
 - **Teach and prove:** balanced spoken or written argument. ---
 - **Sources:** Map row source: W [V]; SNO guide [V]; map `docs/curriculum/pcm.md` and interim notes of 9 Dec 2026 [V-doc].
 
@@ -1609,7 +1609,7 @@ the map's full-treebank counts.
    `time-words-and-duration-pcm`, `reference-and-ellipsis-pcm`, the equality forms in
    `comparative-pass`): counts are [V computed], readings and word orders are [I].
 3. **`dey` vs `de`**: closed by the resolver. *de* is the subject pronoun "they" (PRON, 1,076 of
-   1,104 nsubj [V computed UD]); two keys, decided by slot (§4 rule 2; map `pronouns-pcm`).
+   1,104 nsubj [V computed UD]); two keys, decided by slot (`frequency/pcm.md`, Build, rule 2; map `pronouns-pcm`).
 4. **`meh`**: closed. It is UD's spelling of *make* (AUX 136, SCONJ 37 [V computed UD]); folded.
 5. **Habitual *kin*** reported for some varieties [I]: 0 tokens in UD train + dev [V computed];
    leave out unless a source confirms it.

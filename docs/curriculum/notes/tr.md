@@ -327,7 +327,7 @@ owner must add `strong-language-awareness` and `code-switching-recognition` (`re
 ### `numbers-time`
 - **Form:** 0–1,000,000, prices in lira and kuruş, clock times with *buçuk*, *çeyrek*, *geçiyor*, *var*, dates. Size and band: ~60 lemmas (placed by can-do, tagged outside the rank audit); entries carry the profile V fields. No *bir* before *yüz* and *bin*; time expressions take case endings (*-da*, *-a*); after digits the ending follows an apostrophe (*5'te*, `apostrophe-proper-nouns`).
 - **Use:** Numbers (regular tens and units, bin without bir), prices in lira and kuruş, saat üç, buçuk for half, çeyrek with geçiyor and var, and endings on numbers written in digits after an apostrophe (5'te) (map row).
-- **Pitfalls:** Learning a word without the data that changes its endings (the object form where the stem softens, drops a vowel or doubles; front endings on loans with a palatal final consonant) or without the case its verb governs; for hi and fr speakers, false friends among shared loans (`false-friends`) [I; generic line written in the migration, not seen by the reviewers].
+- **Pitfalls:** all: *bir* put before *yüz* and *bin*; the two clock frames mixed up (*geçiyor* with the accusative, *var* with the dative); the ending after a digit written without the apostrophe or with the wrong harmony (it follows the number as said, *5'te*); en: a separate word for past and to the hour [I; written by reviewer C from the Form line, replacing the generic migration line].
 - **Teach and prove:** listening for prices and times; typed numbers. Mastery: 90% on listening items of at least 12 items over two days. Mastery evidence: profile V (see Mastery profiles).
 - **Sources:** Map row: GK [I]. [V-doc: `docs/curriculum/tr.md`, row `numbers-time`; block as reviewed in `reviews/tr.md`].
 
@@ -552,7 +552,7 @@ owner must add `strong-language-awareness` and `code-switching-recognition` (`re
 ## A2
 
 ### `future-acak`
-- **Form:** *-(y)acak/-(y)ecek* + person ending, *k* → *ğ* before a vowel; spoken contractions recognised and accepted informally.
+- **Form:** *-(y)acak/-(y)ecek* + person ending, *k* → *ğ* before a vowel; spoken contractions recognised and accepted informally. *demek* and *yemek* raise their stem vowel before the *y* (labels: *diyecek*, *yiyecek*) [I; added by reviewer C for the coverage row `g-core-irregular-verbs`].
 - **Use:** plans and predictions; also firm intention; as a participle later (`object-relative-dik`).
 - **Pitfalls:** all: forgetting the softening in the first person; en: using *-iyor* for all futures (sometimes right: *-iyor* for scheduled near future).
 - **Teach and prove:** plan chunks, then person drills; listening for the contracted forms. Mastery: 85% correct over 15 items. Mastery evidence: profile G (see Mastery profiles).
@@ -1061,7 +1061,7 @@ owner must add `strong-language-awareness` and `code-switching-recognition` (`re
 ### `connected-speech-reductions`
 - **Form:** syllable-final *r* dropped, merged vowels around *ğ*, *n* → *m* before *b*, short-ending vowels lost, *h* weakened.
 - **Use:** Dropped and merged sounds of fast speech (r dropped at the end of a syllable, ğ vowels merged, n becoming m before b, the vowel of a short ending lost), recognised and never required (map row).
-- **Pitfalls:** all: missing words in fast speech because final *r* drops (*bi*, *şey*), *n* becomes *m* before *b*, and short vowels go; never an error in production, but a listening gap [I; written in the migration from the interim notes `phonology/tr.md`, not seen by the reviewers].
+- **Pitfalls:** all: missing words in fast speech because syllable-final *r* drops (*bi* for *bir*, *-iyo* for *-iyor*), *n* becomes *m* before *b*, and short vowels go; never an error in production, but a listening gap [I; written in the migration from the interim notes `phonology/tr.md`, not seen by the reviewers].
 - **Teach and prove:** slow/fast pairs; dictation of fast speech into standard spelling. Scoring: recognition only; never required. Mastery evidence: profile P (see Mastery profiles). Full pronunciation entry (target, errors, minimal pairs, scoring): `phonology/tr.md`.
 - **Sources:** Map row: ZO [I]; STC [I]. [V-doc: `docs/curriculum/tr.md`, row `connected-speech-reductions`; block as reviewed in `reviews/tr.md`].
 
@@ -1222,7 +1222,7 @@ owner must add `strong-language-awareness` and `code-switching-recognition` (`re
 ### `confusable-verbs`
 - **Form:** Verb pairs with their case frames, as single citation forms: *bilmek* (a fact, a skill) and *tanımak* (a person, a place); *getirmek* (bring here) and *götürmek* (take there); *ayrılmak* (leave a place, with *-dan*) and *bırakmak* (leave something behind, let). Size ~20 lemmas, placed by can-do, inside the B1 band of `frequency/tr.md`; entries carry the profile V fields plus the case frame [I].
 - **Use:** Everyday choices where the learner's language has one verb for two Turkish ones (or the reverse): knowing people versus facts, the direction of carrying, leaving and letting [I].
-- **Pitfalls:** en, es, fr, pt-BR: one verb for know (es and fr split it differently from Turkish), bring and take swapped by direction; all: *ayrılmak* without the ablative [I; written in the migration, not seen by the reviewers].
+- **Pitfalls:** en: one verb for know (es *saber/conocer*, fr *savoir/connaître* and pt-BR *saber/conhecer* split it much as Turkish does, a positive transfer); en, es, fr, pt-BR: bring and take swapped by direction; all: *ayrılmak* without the ablative, or *bırakmak* used for leaving a place [I; written in the migration, not seen by the reviewers].
 - **Teach and prove:** Pick-the-verb items in short situations; typed recall with the case frame; one correct use in a scene. Mastery evidence: profile V (≥ 12 graded items over two days).
 - **Sources:** Map row: GK [I]; CEFR. Added in the migration to STANDARD.md for domain `v-confusable-verbs` [V-doc: `docs/curriculum/tr.md`, Completeness checklist; `reviews/tr.md`, Post-review changes (migration)].
 
@@ -1293,9 +1293,9 @@ owner must add `strong-language-awareness` and `code-switching-recognition` (`re
 - **Sources:** Map row: GK [I]. [V-doc: `docs/curriculum/tr.md`, row `stacked-voice`; block as reviewed in `reviews/tr.md`].
 
 ### `epistemic-modality`
-- **Form:** *-mış olmalı*, *-mış olabilir*, *-mış olsaydı*, *-mış gibi*.
-- **Use:** inference about the past; as if.
-- **Pitfalls:** all: mixing obligation and inference readings of *-malı*.
+- **Form:** *-mış olmalı*, *-mış olabilir*, *-mış olsaydı*, *-mış gibi*; *-mış olacak* with the future person endings (label: *gelmiş olacağım*) [I; *-mış olacak* added in the migration for domain `g-future-anteriority`, entry completed by reviewer C].
+- **Use:** inference about the past; as if; *-mış olacak* for an action complete by a future time (will have done) and, in speech, for a confident inference (must have done) [I].
+- **Pitfalls:** all: mixing obligation and inference readings of *-malı*; reading *-mış olacak* only as a future when context makes it an inference about the past [I; second clause written by reviewer C].
 - **Teach and prove:** detective-style inference items. Mastery: 75% of at least 10 items over two days. Mastery evidence: profile G (see Mastery profiles).
 - **Sources:** Map row: GK [I]. [V-doc: `docs/curriculum/tr.md`, row `epistemic-modality`; block as reviewed in `reviews/tr.md`].
 
@@ -1634,7 +1634,7 @@ owner must add `strong-language-awareness` and `code-switching-recognition` (`re
 ### `strong-language-awareness`
 - **Form:** The frames as the map names them: Recognising swearing and insults, frequent in casual speech, and how strong each is; pejorative labels for groups and the contexts that make them so (Almancı can be one); taboo topics and references, including what Turkish law protects (Law 5816 on Atatürk's memory); recognition only [V-doc: map row].
 - **Use:** Situation: recognising swearing and insults and their strength; pejorative labels for groups (*Almancı* can be one, by context [V-doc: `docs/languages/tr.md` §6]); taboo topics and references, including what Law 5816 protects (Atatürk's memory) [V-doc: same]. Register boundary: recognition only; no production items; tagged in the feed. Feed rule (R4): clips tagged strong stay filtered until this concept is unlocked; from B2, clips tagged mild pass with a strength card.
-- **Pitfalls:** Choosing a form from the wrong point of the register scale for the situation, or treating a casual or regional form as an error [I; generic line written in the migration, not seen by the reviewers].
+- **Pitfalls:** all: misjudging how strong a word is (taking a strong insult for mild banter, or the reverse); reading a group label such as *Almancı* as always neutral or always hostile, without the context; repeating words heard in clips (no production is taught) [I; written by reviewer C from the Use line, replacing the generic migration line].
 - **Teach and prove:** strength-rating and "who is this said about, and how does it land" items. Mastery: 75% over at least 10 recognition items, on two days. Mastery evidence: profile R (see Mastery profiles).
 - **Sources:** Map row: CEFR. [V-doc: `docs/curriculum/tr.md`, row `strong-language-awareness`; block as reviewed in `reviews/tr.md`].
 

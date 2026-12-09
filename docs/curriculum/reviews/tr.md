@@ -112,9 +112,9 @@ changes the reviewers did not see. Owner rows are also in the map's "Judgement c
 | O10 | TTS acceptance list | — | — | Build and run the 50-item list against any commercial voice before launch | Not yet built (`phonology/tr.md`; map judgement call 22) | owner |
 | O11 | Migration to STANDARD.md | — | — | Done: the five files now follow `docs/languages/STANDARD.md` and the suite runs on them | This file and the migration of 9 December 2026 | resolved |
 | O12 | No native review | — | — | Every Turkish label stays [I]; no AI pass opened a reference grammar | AI-only rule of the push (map judgement call 21) | owner |
-| M1 | Added concepts (migration) | not seen | not seen | `pluperfect-misti` (B1 grammar, domain `g-anteriority-past`) and `confusable-verbs` (B1 vocabulary, domain `v-confusable-verbs`) added to the map with notes entries | STANDARD §3.3: a domain with no concept that is not n/a needs one; forms [I] (map judgement call 24) | owner |
-| M2 | Re-description (migration) | not seen | not seen | `epistemic-modality` widened with *-mış olacak* (will have done; must have done in speech) for domain `g-future-anteriority` | No concept named the future perfect; [I] (map judgement call 24) | owner |
-| M3 | New wording in notes and phonology (migration) | not seen | not seen | Generic or written **Pitfalls** lines for 108 phrasing, register and vocabulary entries, 16 pronunciation entries and 2 grammar entries; the minimal-pair lines and 16 common-error lines in `phonology/tr.md` | STANDARD §2.2 and §2.3 require every field; each such line is marked "written in the migration" and is [I] (map judgement call 24) | owner |
+| M1 | Added concepts (migration) | not seen | not seen | `pluperfect-misti` (B1 grammar, domain `g-anteriority-past`) and `confusable-verbs` (B1 vocabulary, domain `v-confusable-verbs`) added to the map with notes entries | STANDARD §3.3: a domain with no concept that is not n/a needs one; forms [I] (map judgement call 24) | resolved (checked by reviewer C, see Post-migration check) |
+| M2 | Re-description (migration) | not seen | not seen | `epistemic-modality` widened with *-mış olacak* (will have done; must have done in speech) for domain `g-future-anteriority` | No concept named the future perfect; [I] (map judgement call 24) | resolved (checked by reviewer C, see Post-migration check) |
+| M3 | New wording in notes and phonology (migration) | not seen | not seen | Generic or written **Pitfalls** lines for 108 phrasing, register and vocabulary entries, 16 pronunciation entries and 2 grammar entries; the minimal-pair lines and 16 common-error lines in `phonology/tr.md` | STANDARD §2.2 and §2.3 require every field; each such line is marked "written in the migration" and is [I] (map judgement call 24) | resolved (checked by reviewer C, see Post-migration check) |
 
 ## Resolution record (interim, kept)
 
@@ -184,3 +184,53 @@ M1–M3; map judgement call 24):
 No concept id was renamed, removed or re-levelled. `python3 docs/curriculum/validate.py
 docs/curriculum/tr.md` passes and `python3 ios/tools/languages/acceptance.py --lang tr` passes
 C1–C6 after the migration [V computed, 2026-12-09].
+
+## Post-migration check (reviewer C)
+
+Reviewer C: a third, independent AI checker (workflow post-migration check:tr, 2026-12-09; lens:
+linguistic accuracy and evidence honesty), given only the material listed under "Post-review
+changes (migration)" (log rows M1–M3, map judgement call 24) and `docs/languages/STANDARD.md` §2.
+It did not see the reviewers' runs. No native speaker and no reference grammar: Göksel and
+Kerslake, Lewis and Kornfilt were not opened, so every Turkish judgement below is [I] unless
+tagged.
+
+**What was checked.** (1) The two added concepts and the re-description: level, prerequisites,
+map rows, coverage rows and notes entries. (2) The coverage block rows written in the migration
+(all 70 rows read). (3) Pitfalls lines written in the migration: 30 entries read in full, all 16
+pronunciation entries, both grammar entries (`stylistic-word-order`,
+`orthography-and-norm-points`), `pluperfect-misti`, `confusable-verbs`, `epistemic-modality`, and
+9 entries carrying the three generic lines (`discourse-particles`, `introducing-yourself`,
+`situational-formulas`, `formal-register`, `strong-language-awareness`, `false-friends`,
+`numbers-time`, plus the full id lists of all three generic lines). (4) `phonology/tr.md`: both
+IPA tables, the allophone notes and the Sezer-stress statement against Wikipedia "Turkish
+phonology" re-fetched today (raw wikitext, HTTP 200) [V, secondary, 2026-12-09]; every minimal
+pair of the 23 concept entries. (5) `frequency/tr.md`: the primary, the gate block, the licence
+URL re-fetched with curl, the hand-pinned list against its cited source, the band edges, the
+compound rule and the feed paragraph.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes/tr.md | `epistemic-modality` | major | The map, the coverage row `g-future-anteriority`, the notes header and log row M2 say *-mış olacak* was added, but the notes entry still had only *-mış olmalı*, *-mış olabilir*, *-mış olsaydı*, *-mış gibi*: the domain claim had no teaching note. | applied: Form, Use and Pitfalls now give *-mış olacak* (will have done; in speech, must have done) [I] |
+| C2 | notes/tr.md | `confusable-verbs`, Pitfalls | major | False native-language claim: "es and fr split it differently from Turkish". Spanish *saber/conocer*, French *savoir/connaître* and Portuguese *saber/conhecer* split "know" much as *bilmek/tanımak* do; only en has one verb [I]. | applied: one verb for know is now en only, with es, fr, pt-BR named as positive transfer; *bırakmak* for leaving a place added |
+| C3 | notes/tr.md; phonology/tr.md | `connected-speech-reductions`, Common errors and Pitfalls | minor | "final *r* drops (*bi*, *şey*)": *şey* has no *r*, so it is not an example of *r* loss. | applied: examples now *bi* for *bir*, *-iyo* for *-iyor* (both files) |
+| C4 | notes/tr.md | `numbers-time`, Pitfalls | minor | The generic vocabulary line (stem changes, case governed, false friends) does not describe the errors of this concept, though its own Form line names them. | applied: concept-specific line from the Form line (*bir* before *yüz*/*bin*, *geçiyor* with accusative against *var* with dative, apostrophe and harmony after digits) [I] |
+| C5 | notes/tr.md | `strong-language-awareness`, Pitfalls | minor | The generic register line ("treating a casual or regional form as an error") does not fit a recognition-only strong-language concept. | applied: line on misjudged strength, context-blind reading of group labels such as *Almancı*, and no production, from the Use line [I] |
+| C6 | tr.md; notes/tr.md | coverage `g-core-irregular-verbs`; `future-acak` | minor | "Turkish verbs are regular … the irregular part is the closed set of aorist -ir verbs" leaves out *demek* and *yemek*, whose stem vowel rises before *y*-initial endings (*diyecek*, *yiyecek*), and no notes entry taught it. | applied: coverage row and `future-acak` Form name it [I] |
+| C7 | tr.md | coverage `g-mood-intro` | minor | "No subjunctive inflection" is too strong: the optative *-(y)a* paradigm is called subjunctive in some descriptions. | applied: "No separate subjunctive paradigm in the Romance sense" |
+| C8 | phonology/tr.md | `spoken-turkish-reductions`, Target | minor | Sentence starting in lower case ("recognised from the start") after the merge of the interim fields. | applied |
+| C9 | notes/tr.md | Pitfalls of 108 phrasing, register and vocabulary entries | minor | Three generic lines (50 phrasing, 40 vocabulary, 18 register entries; 106 after C4 and C5) are true and honestly tagged "generic", but they name no concept-specific error and no native language, so a lesson writer gets nothing from them that the profile does not already say. | owner: whether concept-specific Pitfalls are written before content is authored for those ids (map judgement call 25) |
+
+**Confirmed sound** (no change):
+- `pluperfect-misti`: *-mış* plus past copula, person endings of the *-dı* set, negative *-ma* before *-mış*, use as past before the past; B1 with prerequisites `reported-past-mis` and `copula-past-ydi` is sensible (some courses teach it at A2; no change proposed). Notes entry correct [I].
+- `confusable-verbs`: the three pairs and the case frames (*ayrılmak* with *-dan*) are right; B1 and the prerequisites `common-verbs` and `case-governing-verbs` fit [I].
+- `epistemic-modality` map row: *-mış olacak* for will have done and, in speech, must have done is right [I].
+- The other coverage rows read: no false claim found beyond C6 and C7 (passive allomorphs, causatives, case count, imperative set, comparison, no tense shift, Sezer and compound stress, 29 letters).
+- `phonology/tr.md` inventory: the consonant table (including the bracketed [c, ɟ], [ɫ], [ɰ]), the vowel table, the [β]/[w], *k/g/l* fronting, mid *e, o, œ*, /e/ lowering before coda sonorants, *ğ* as /ɣ/ in Zimmer and Orgun, the *kar/kâr* pair and Sezer stress all match the source re-read today [V, secondary, 2026-12-09].
+- Minimal pairs: every word pair is two real words differing in one segment or in the stated feature: *kır/kir*, *kıl/kil*, *sınır/sinir*, *on/ön*, *kul/kül*, *son/sön*, *bal/bel*, *cam/çam*, *su/şu*, *ise/işe*, *don/dön*, *kâr/kar*, *hâlâ/hala*, *eti/etti*, and the stress pair *gelme* [I]. Entries that are not segmental pairs (contours, reductions, varieties, loans) say so and use labels.
+- Pronunciation Common-errors lines written in the migration: no false native-language claim found other than C3 (French and Mandarin partial positives for *ö/ü*, Hindi geminates and voicing, Spanish penultimate habit, the *mi* contour) [I].
+- `frequency/tr.md`: the primary did not change (FrequencyWords 2018 `tr_full`, as reviewed). The licence URL https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md answered HTTP 200 today and its License section reads "MIT License for code." / "CC-by-sa-4.0 for content." [V, 2026-12-09]; the CC BY-SA 4.0 legal code (HTTP 200 today) contains no NonCommercial term and carries the share-alike condition quoted in the file [V, 2026-12-09]. So `primary_licence: CC-BY-SA-4.0`, `commercial_use: yes`, `share_alike: yes` are accurate. The hand-pinned list matches `docs/languages/tr.md` §2.2 step 5 word for word [V-doc]; the band edges are the D5 defaults and are tagged as a judgement; the compound rule and the feed paragraph are tagged as written in the migration.
+
+**Gate counts.** The gate block counts Reviewers A and B and is left as it was (the suite does not
+read the counts). Reviewer C: 9 findings, 8 applied, 1 owner (C9, map judgement call 25). Log
+rows M1–M3 are now resolved; the reference-grammar check they also asked for stays with map
+judgement call 21 (no AI pass opened Göksel and Kerslake).

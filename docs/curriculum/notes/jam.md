@@ -271,7 +271,7 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 ### `directions-vocab`
 - **Form:** go/come, up/down, near/far, left/right, landmarks (AP8 F79, F84) [V-doc map]. *Band:* ranks 1–1,000 of the normalised Patwa list (`frequency/jam.md`); Patwa-only items pulled forward. *Entry data:* everyday + JLU, serial-verb pattern note (*go*/*come* after another verb, A2).
 - **Use:** Asking and giving simple directions with go and come, up and down, near and far (map row).
-- **Pitfalls:** en: "go" and "come" used with English deixis instead of the speaker-centred use in serial chains (AP8 F84) [V]; all: missing the landmark-based way routes are given [I] *(judgement)*.
+- **Pitfalls:** en: leaving out the directional *go*/*come* after another verb (AP8 F84: "come" and "go" directionals exist) [V]; any deixis difference from English is [I] *(judgement)*; all: missing the landmark-based way routes are given [I] *(judgement)*.
 - **Teach and prove:** route-taxi listening; production giving a simple route.
 - **Sources:** map row: CEFR Companion Volume scale via `can-do.md` §1 [V-doc]; AP8 F79, F84 [V]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map); forms and senses tagged [I] are the author's knowledge, unverified; teaching and placement choices *(judgement)*.
 
@@ -320,8 +320,8 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 ### `palatal-ky-gy`
 - **Form:** *ky*, *gy* before some *a* vowels (can't-, girl-, cart-class) [V W 8 Dec]; w-glide after *b* in the boy-class (FW2 *bwoy* 95×, *bwai* 37× [V computed]; phonetics [I]), possibly also after *p* [I] (verify); *tr* and *dr* affricated to *chr* and *jr* (JLU *chrii* "tree", AP8 ex 8-140 [V]; *jr* [I]).
 - **Use:** k and g followed by a y-glide before some a vowels (can't, girl, cart), the matching w-glide after b in words like boy, and tr and dr said as chr and jr (tree, three, dry); defining sounds of the language (map row).
-- **Pitfalls:** en, es, fr: dropping the *y*-glide after *k*/*g* and so missing the can/can't contrast by ear; all: reading JLU *ch*/*j* before *r* as unrelated words *(judgement)*; the *p*-glide and *jr* are [I] (verify).
-- **Teach and prove:** listening first; production accepted with or without glide or affrication in English-leaning speech. *Scoring:* later alignment can detect glide and affrication; today transcript-only. *Minimal pairs:* *kyan* vs *kyaahn* (with `stress-and-rhythm-jam`); glide vs no glide and *chr* vs *tr* as accepted realisations; the JLU spellings *ch*/*j* before *r* explained so the reading layer is not a surprise.
+- **Pitfalls:** en, es, fr: dropping the *y*-glide after *k*/*g* (accepted in English-leaning speech) and not recognising *ky*/*gy* words by ear *(judgement)*; the glide is not the can/can't cue (both forms have it; the cue is length and pitch, `stress-and-rhythm-jam`) [V 8 Dec, WO]; all: reading JLU *ch*/*j* before *r* as unrelated words *(judgement)*; the *p*-glide and *jr* are [I] (verify).
+- **Teach and prove:** listening first; production accepted with or without glide or affrication in English-leaning speech. *Scoring:* later alignment can detect glide and affrication; today transcript-only. *Minimal pairs:* none for the glide (the can/can't pair differs by length and pitch, not the glide, and is taught in `stress-and-rhythm-jam`); glide vs no glide and *chr* vs *tr* as accepted realisations; the JLU spellings *ch*/*j* before *r* explained so the reading layer is not a surprise.
 - **Sources:** map row: W [V 8 Dec]; AP8 ex 8-140, F35 comment [V]; w-glide and *dr* [I]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map); FineWeb-2 `jam_Latn` counts, bible.is removed [V computed, 9 Dec 2026]; Wikipedia, "Jamaican Patois" and "Cassidy/JLU orthography" [V 8 Dec 2026, secondary]; forms and senses tagged [I] are the author's knowledge, unverified; teaching and placement choices *(judgement)*.
 
 ### `h-variation`
@@ -362,7 +362,7 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 ### `question-intonation`
 - **Form:** a final rise with no other change marks a polar question (AP8 F103, ex 8-155) [V]; the other coded strategy, sentence-initial *a* (ex 8-154), belongs to `questions-jam`.
 - **Use:** The final rise that turns a statement into a yes/no question with no other change; the other strategy, a sentence-initial a, is in questions-jam (map row).
-- **Pitfalls:** zh-Hans: adding a final particle instead of the rise; en, fr: adding inversion or "do" on top of the rise; all: missing that the sentence-initial *a* question needs no rise *(judgement)*.
+- **Pitfalls:** zh-Hans: adding a final particle instead of the rise; en, fr: adding inversion or "do" on top of the rise; all: missing that a sentence-initial *a* marks a question (AP8 F103, ex 8-154) [V]; whether the *a*-question also rises is not described [I] *(judgement)*.
 - **Teach and prove:** statement/question discrimination by ear; production paired with `questions-jam`. *Scoring:* coarse final-rise check after alignment; transcript cannot show it.
 - **Sources:** map row: AP8 F103, ex 8-154, 8-155 [V]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map); teaching and placement choices *(judgement)*.
 
@@ -544,9 +544,9 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 - **Sources:** map row: WO [V 8 Dec]; FW2 [V computed]; [I]; FineWeb-2 `jam_Latn` counts, bible.is removed [V computed, 9 Dec 2026]; Wikipedia, "Jamaican Patois" and "Cassidy/JLU orthography" [V 8 Dec 2026, secondary]; forms and senses tagged [I] are the author's knowledge, unverified.
 
 ### `adverbs-jam`
-- **Form:** adverbs of frequency and manner after the verb and its object (verb, object, adverb: *aaftin* "often" in AP8 ex 8-13; F11 "verb – object – adverb", 100%) [V]; degree words with predicative adjectives only, some before (*tuu* "too", ex 8-9), some after (*bad* "very", ex 8-10), coded 50/50 (F8 comment: "only predicative adjectives … may be modified with a degree word") [V]; no adverb-forming ending in everyday speech: a bare adjective serves as a manner adverb [I] (verify). Added in the STANDARD migration (9 Dec 2026).
-- **Use:** saying how often and how something is done, and how much a quality holds; degree words also carry stance (*bad* as an intensifier is praise or emphasis, not "bad") [V ex 8-10 for the intensifier reading].
-- **Pitfalls:** en: adding *-ly* (accepted as English-leaning, not taught), and putting a frequency adverb between subject and verb; es, fr, pt-BR: adverb-forming endings (*-mente*, *-ment*); all: a degree word on the wrong side of the adjective, or before an attributive adjective, which AP8 has no example of (F8 comment) [V]; en: reading post-adjectival *bad* as "bad" (`false-friends`) *(judgement)*.
+- **Form:** frequency adverbs after the verb and its object (verb, object, adverb: *aaftin* "often" in AP8 ex 8-13; F11 "verb – object – adverb", 100%) [V]; manner adverbs in the same slot [I] (F11 covers frequency adverbs only); degree words with predicative adjectives only, some before (*tuu* "too", ex 8-9), some after (*bad* "very", ex 8-10), coded 50/50 (F8 comment: "only predicative adjectives … may be modified with a degree word") [V]; no adverb-forming ending in everyday speech: a bare adjective serves as a manner adverb [I] (verify). Added in the STANDARD migration (9 Dec 2026).
+- **Use:** saying how often and how something is done, and how much a quality holds; post-adjectival *bad* is an intensifier, "very", not "bad" (ex 8-10 "The food is very hot") [V]; any further stance reading is [I].
+- **Pitfalls:** en: adding *-ly* (accepted as English-leaning, not taught), and putting a frequency adverb between subject and verb *(judgement)*; es, fr, pt-BR: adverb-forming endings (*-mente*, *-ment*); all: a degree word on the wrong side of the adjective, or before an attributive adjective, which AP8 has no example of (F8 comment) [V]; en: reading post-adjectival *bad* as "bad" (`false-friends`) *(judgement)*.
 - **Teach and prove:** after `common-adjectives` and `common-verbs`; R: "how often?" and "how much?" items on clip lines (feed: tagged MC); C: place the adverb or degree word in a given frame (choose-the-position); P (grammar): one typed or Say-it answer with a frequency adverb after the object or a degree word with a predicate adjective. Mastery follows the preamble rule.
 - **Sources:** APiCS language 8 (Farquharson 2013), features 8 and 11 with their comments and examples 8-9, 8-10, 8-13, read 9 Dec 2026 in the CLDF export (`values.csv`, `codes.csv`, `examples.csv`) [V]; the no-ending claim is the author's knowledge [I]; placement at A2 *(judgement)*.
 
@@ -567,7 +567,7 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 ### `health-vocab`
 - **Form:** about 40: symptoms, clinic, pharmacy, home remedies; body part as subject of "hurt" (AP8 F66) [V-doc map]. *Band:* ranks 1,001–2,000 of the normalised Patwa list (`frequency/jam.md`); Patwa-only items pulled forward. *Entry data:* everyday + JLU, construction note.
 - **Use:** Symptoms, the clinic and the pharmacy, and home remedies; the body part as the subject of "hurt" (map row).
-- **Pitfalls:** en, es, fr: a dummy "I have a headache" frame where the body part is the subject of "hurt" (AP8 F66) [V]; all: narrowing *han*/foot to English senses (`false-friends`).
+- **Pitfalls:** en, fr: an "I have a headache" frame where Patwa makes the body part the subject of "hurt" (AP8 F66) [V] (es *me duele la cabeza* already has the body part as subject [I]); all: narrowing *han*/foot to English senses (`false-friends`).
 - **Teach and prove:** "where does it hurt" production with the Patwa frame.
 - **Sources:** map row: CEFR Companion Volume scale via `can-do.md` §1 [V-doc]; AP8 F66 [V]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map).
 
@@ -609,8 +609,8 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 ### `nasal-vowels-jam`
 - **Form:** nasal vowels where final *n* is lost: subject forms *ihn*, *dehn* (AP8 F17) [V], the article *wahn* vs numeral *wan* (F29 comment) [V], *kyaahn* (WO [V 8 Dec]); F122 "present in a prominent way" [V-doc map].
 - **Use:** Vowels that turn nasal where a final n is lost (the subject forms of im and dem, the negative of can, the indefinite article wahn); written -hn in JLU, not in everyday spelling (map row).
-- **Pitfalls:** en, es, hi: hearing *dehn* and *dem* as the same form; all: using nasality as the can/can't cue (it is not reliable: AP8 writes positive "can" *kyahn* too, ex 8-119) [V]; reading JLU *-hn* as a consonant *(judgement)*.
-- **Teach and prove:** discrimination first; JLU *-hn* as visual cue. *Scoring:* later alignment on JLU; today transcript-only. *Minimal pairs:* *dem*/*dehn* (object vs subject form); *wan*/*wahn*; the can/can't pair is cued by length and pitch, not nasality (`stress-and-rhythm-jam`).
+- **Pitfalls:** en, es, hi: not recognising *dehn* as the subject-only variant of *dem* (they are one pronoun, AP8 F17 comment) [V]; all: using nasality as the can/can't cue (it is not reliable: AP8 writes positive "can" *kyahn* too, ex 8-119) [V]; reading JLU *-hn* as a consonant *(judgement)*.
+- **Teach and prove:** discrimination first; JLU *-hn* as visual cue. *Scoring:* later alignment on JLU; today transcript-only. *Minimal pairs:* *wan*/*wahn* (numeral vs article, F29 comment) [V]; *dem*/*dehn* is a variant pair, not a contrast (*dehn* is subject-only, *dem* is used in every position, F17 comment) [V]; the can/can't pair is cued by length and pitch, not nasality (`stress-and-rhythm-jam`).
 - **Sources:** map row: AP8 F17, F29 comment, F122 [V]; WO [V 8 Dec]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map); Wikipedia, "Jamaican Patois" and "Cassidy/JLU orthography" [V 8 Dec 2026, secondary]; teaching and placement choices *(judgement)*.
 
 ### `stress-and-rhythm-jam`
@@ -975,9 +975,9 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 - **Sources:** map row: AP8 F60, F61, F69, F85, F86 [V]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map).
 
 ### `deep-patwa-recognition`
-- **Form:** *im* for all third persons, *a* as preposition and copula, deeper vowels and vocabulary (AP8 description, F13) [V-doc map]. Recognition only.
+- **Form:** *im* for every third-person singular, whatever the gender, and for "it" (AP8 F13 "no gender distinctions"; ex 8-15 *im* = "she", "him", "it") [V]; plural stays *dem*; *a* as preposition and copula, deeper vowels and vocabulary (AP8 description, F13) [V-doc map]. Recognition only.
 - **Use:** rural speech, folk song, oral storytelling.
-- **Pitfalls:** all: reading deep *im* (for all third persons) as "him" only; reading *a* as an article where it is a preposition or copula *(judgement)*.
+- **Pitfalls:** all: reading deep *im* (any third-person singular: he, she, it; AP8 ex 8-15) as "him" only [V]; reading *a* as an article where it is a preposition or copula *(judgement)*.
 - **Teach and prove:** recognition with gloss support; needs the FE-21 exemption.
 - **Sources:** map row: AP8 language description, F13 [V]; W [V 8 Dec]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map); teaching and placement choices *(judgement)*.
 
@@ -1133,7 +1133,7 @@ zh-Hans, hi, pt-BR, fr; where nothing language-specific is known, the note says 
 ### `aspect-nuance-jam`
 - **Form:** inchoative readings of the progressive, habitual and future uses of *a*, completive nuance (AP8 F47, F52) [V-doc map].
 - **Use:** fine aspect choices in narrative.
-- **Pitfalls:** all: reading progressive + adjective as a plain progressive instead of inchoative (AP8 F52, ex 8-81) [V]; en: reading habitual *a* as "is doing now" *(judgement)*.
+- **Pitfalls:** all: reading every progressive + adjective as inchoative, or never: AP8 F52 codes the inchoative reading (ex 8-81 "He is becoming tired") but its comment says some statives give a current-state reading instead (*bad*: "is being bad") [V]; en: reading habitual *a* as "is doing now" *(judgement)*.
 - **Teach and prove:** paraphrase-choice items.
 - **Sources:** map row: AP8 F47, F52 [V]; APiCS language 8 (Farquharson 2013) through the CLDF export, items as cited above ([V] = read 9 Dec 2026; [V-doc map] = taken from the map); teaching and placement choices *(judgement)*.
 

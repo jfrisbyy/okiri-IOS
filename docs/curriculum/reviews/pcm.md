@@ -132,7 +132,7 @@ reproduced. `owner` rows are also numbered items 14–25 of the map's "Judgement
 | 14 | Map judgement calls 1–13 (verdict 9; notes Q9) | — | B10 | Each needs a published source or a corpus test, or stays [I] | AI-only rule | owner |
 | 15 | Habitual *kin* (verdict 10; notes Q5) | not raised | not raised | Stays out (0 tokens in UD train + dev); map judgement call 23 | Only a published source could add it | owner |
 | 16 | `strong-language-awareness` at C1 while skits reach learners from A2 (notes Q6) | not raised | B15 (R4 exposure) | Kept at C1 with early warnings in `interjections-and-clicks-pcm` and an A2 feed content-strength label; map judgement call 24 | Placement vs content policy is an owner choice | owner |
-| 17 | Fields written during the migration (see Post-review changes) | not reviewed | not reviewed | Listed below; map judgement call 25 | Neither reviewer saw them; a reviewer-B pass over them is the remedy | owner |
+| 17 | Fields written during the migration (see Post-review changes) | not reviewed | not reviewed | Listed below; checked by an independent third AI pass ("Post-migration check (reviewer C)", 15 findings, all applied); map judgement call 25 marked resolved | Neither reviewer saw them; reviewer C covered the coverage mapping, the new Use, Pitfalls and Sources text, the phonology tables and pairs, and the frequency licence | resolved |
 
 ## Resolution detail (kept from the interim record)
 
@@ -206,3 +206,60 @@ Made on 9 December 2026 by the migration agent, after the reviews; **neither rev
    unchanged; it clears the licence rule.
 5. **This file:** outcomes normalised; open items 3–10 of the interim verdict and the notes' open
    questions became `owner` log rows 9–16.
+
+## Post-migration check (reviewer C)
+
+Run on 9 December 2026 by a third, independent AI agent (workflow checker, separate run; lens:
+linguistic accuracy and evidence honesty), over **only** the material listed in "Post-review changes
+(migration)" above. No native speaker or Nigerian linguist was involved. What was read and re-checked:
+STANDARD.md §2; the map's coverage block (all 65 domain rows and 5 `specific` rows) and judgement
+calls 14–25; the Use and Pitfalls of all 61 vocabulary and pronunciation entries and the Pitfalls of
+all phrasing and register entries in the notes (every Pitfalls line carrying *(judgement)*, [I] or an
+undefined tag, about 80 entries), and the Sources field of all 56 grammar entries against the map's
+source column; the whole phonology file; the whole frequency file.
+
+Re-verified today: the APiCS CLDF export (`parameters.csv`, `values.csv`, `codes.csv`, `examples.csv`,
+`languages.csv` from https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/, HTTP 200):
+language 17 features F1, F13, F17, F18, F21, F23, F28–F30, F40, F41, F42, F44, F54, F58, F65–F68, F70,
+F90, F92, F100, F103, F108–F130 and the segment features F131–F291, every grammar feature number
+cited in the grammar Sources fields (names match the claims), examples 17-26, 17-64, 17-99 to
+17-105, 17-189, 17-190, 17-191, 17-198, 17-200 to 17-203, 17-213, 17-214, 17-220, 17-260, and
+language 8 (Jamaican) F122 [V]. The frequency licence: `LICENSE.txt` at the gate's `licence_url`
+(HTTP 200, CC BY-SA 4.0 wording as quoted), `README.md` ("License: CC BY-SA 4.0", contributors as
+listed), the CC BY-SA 4.0 legal code (HTTP 200; Effective Technological Measures clause and "same
+License Elements" clause present; "NonCommercial" absent), and `git ls-remote` of UD_Naija-NSC master
+= `8877d801f1ad9e5e7eb52f509d83f25d6695c2e1`, the gate's pin [V]. The primary source is unchanged by
+the migration; `commercial_use: yes` and `share_alike: yes` are accurate. The default band edges in
+`TargetLanguageConfig.swift` are `[500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000]`, so "the default's
+first four edges" is accurate [V-doc]. No concept was added by the migration (187, unchanged); no id
+was renamed or deleted in this check. Tone pairs *sista*/*sìsta* (ex 17-213) and *de*/*dè* (ex 17-214)
+are real APiCS pairs; *bába*/*baba* (SNO guide) was not re-read and stays [V-doc map].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | phonology | Inventory, consonant table | major | The rhotic was given as [r]; APiCS F183 (trill [r]) is "does not exist" and F184 (flap [ɾ]) is "exists (as a major allophone)" | applied: [ɾ] [V F184], row renamed "Flap, lateral" |
+| C2 | phonology | Inventory, consonant table | minor | "Cells marked [I] are not stated by either source": false, APiCS segment features F131–F221 state every one of them | applied: each cell tagged with its feature number [V]; gate `inventory_source` names the segment features |
+| C3 | phonology | Inventory, consonants | minor | [ʒ] kept as "marginal" without the APiCS value; F196 says it does not exist. [kʷ] (F148, major allophone) and the minor allophones [ʔ ɣ tʃʰ kʰ ᵐb] not mentioned | applied: F196 cited; one line lists F148, F155, F201, F161, F163, F231 |
+| C4 | phonology | Inventory, consonants | minor | "Prenasalised segments occur in African-origin words (F129 [V])": F129 has no comment and says nothing about origin | applied: F129 for existence, F231 for [ᵐb], origin claim tagged [I] |
+| C5 | phonology | Inventory, vowels | minor | Seven vowels sourced only to Wikipedia; "vowel length is not contrastive [I]" although APiCS records long vowels as minor allophones only; "unlike Patwa" untagged | applied: F252–F259, F263, F273, F274–F281, F287 and APiCS 8 F122 cited [V] |
+| C6 | phonology | `tone-and-pitch-pcm` Target | minor | Pronoun emphasis by tone attributed to F120; the source is F17 (independent vs dependent pronouns by tone) | applied |
+| C7 | phonology | Connected speech; `connected-speech-pcm` Sources | minor | *e* for *im* attributed to AP17 F17; F17 gives only dependent 1sg *à* | applied: *à* [V F17 comment], *e* for *im* [I] |
+| C8 | phonology | Tone; `labial-velars-kp-gb` Sources | minor | Examples 17-213, 17-214, 17-220, 17-260 tagged [V-doc map] although checkable; 17-214 is "be vs INCOMPLETIVE AUXILIARY" | applied: re-read, tagged [V], gloss aligned |
+| C9 | notes | 69 phrasing and register Pitfalls | minor | Pitfalls end with the tag `{J}`, which is not an evidence tag of the standard or the map legend (migration artefact) | applied: rendered *(judgement)* |
+| C10 | notes | `false-friends` Pitfalls | minor | *leg* for leg and foot cited to F112 [V-doc]; F112 is hand/arm only and the leg reading is [I] (map judgement call 20) | applied |
+| C11 | notes | 16 pronunciation Teach and prove; `object-clitic-am`, `everyday-vocab`, `religious-register-pcm`, `stress-and-rhythm-pcm`, open question 3 | minor | Cross-references to old §3 and §4, which moved to other files; doubled full stops; "transcript-only today … today" | applied: pointed to `phonology/pcm.md` and `frequency/pcm.md` |
+| C12 | map | coverage `g-nominal-classification` | minor | Cites F54 (suppletion) and F58 (case alignment), which say nothing about gender or noun class | applied: F13, F40 [V]; noun class and animacy [I] |
+| C13 | map | coverage `g-negation-basic` | minor | "One negator no before verb or marker" repeats the claim review A6 corrected in the concept (irrealis *for* precedes *no*; *never* replaces *no* + *don*) | applied: F44, F100, F101 [V] |
+| C14 | map | coverage `g-case-system` (n/a) | minor | Justification "pronoun forms differ mainly by tone" describes independent vs dependent pronouns (F17), not case | applied: F58 (no case on full NPs) and F59 (pronoun subject/object) [V]; `n/a` kept |
+| C15 | map | coverage `g-word-order-clauses`, `g-core-irregular-verbs` | minor | F1 tagged [V-doc map contrast notes] though checkable; "no suppletive verbs" unsourced | applied: F1 [V], F54 [V] |
+
+Not findings: the coverage mapping choices named in "Post-review changes" item 1 (`no-inflection-pcm`
+for `g-nominal-classification`, `common-verbs`/`copula-na-be`/`have-get` for `g-core-irregular-verbs`,
+`institutional-and-diplomatic-register` for `g-nominal-style`, `full-marker-system-pcm`/`make-subjunctive`
+for `g-mood-full`) are defensible for a language without the morphology; the vocabulary and
+pronunciation Use lines invent no Naija sentences; the native-language error claims are tagged
+*(judgement)* or [I] and none contradicts a checked source (the zh-Hans 比 vs Cantonese 過 order and the
+F65–F68, F108, F115–F117 claims were checked [V]). Outcomes: 15 applied, 0 owner, so nothing new goes to
+the map's judgement calls; log row 17 and map judgement call 25 are resolved. After the edits:
+`acceptance.py --lang pcm -v` C1–C6 pass, curriculum gate pass; `validate.py` 187 concepts, OK
+[V computed].

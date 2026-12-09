@@ -54,18 +54,23 @@ phonemes) is V15 [I, not re-read].
 Other marginal high nasal vowels and the nasal colouring of oral vowels next to a nasal consonant
 are (verify) [I]; the source read today notes "some ambiguity in the pronunciation of the high
 vowels … *i* and *ou* when followed in spelling by *n*" [V, secondary]. APiCS codes nasal vowels in
-Haitian as "present in a limited way" [V-doc `docs/curriculum/ht.md`, read there on 7 Dec 2026].
+Haitian as "present in a limited way" [V: APiCS CLDF `values.csv`, row 49-122-2, feature 122 "Nasal vowels", re-read by reviewer C on 2026-12-09].
 
 **Consonants and glides** (no front rounded vowels, `no-front-rounded-vowels`; *r* as a glide,
 `r-w-y-glides`):
 
-| | Labial | Alveolar | Post-alveolar | Velar | Glottal |
-|---|---|---|---|---|---|
-| Stops | *p* /p/, *b* /b/ | *t* /t/, *d* /d/ | | *k* /k/, *g* /ɡ/ | |
-| Fricatives | *f* /f/, *v* /v/ | *s* /s/, *z* /z/ | *ch* /ʃ/, *j* /ʒ/ | *r* /ɣ/ | *h* /h/ (a few words) |
-| Nasals | *m* /m/ | *n* /n/ | | *ng* /ŋ/ (loans) | |
-| Lateral | | *l* /l/ | | | |
-| Glides | *w* /w/ | | *y* /j/; *ui* /ɥi/ | | |
+| | Labial | Alveolar | Post-alveolar | Palatal | Velar | Glottal |
+|---|---|---|---|---|---|---|
+| Stops | *p* /p/, *b* /b/ | *t* /t/, *d* /d/ | | | *k* /k/, *g* /ɡ/ | |
+| Fricatives | *f* /f/, *v* /v/ | *s* /s/, *z* /z/ | *ch* /ʃ/, *j* /ʒ/ | | *r* /ɣ/ | *h* /h/ (a few words [I]) |
+| Nasals | *m* /m/ | *n* /n/ | | | *ng* /ŋ/ (loans; the source's example is the loan for "building") | |
+| Lateral | | *l* /l/ | | | | |
+| Glides | *w* /w/ (labial-velar) | | | *y* /j/; *ui* /ɥi/ (labial-palatal) | | |
+
+The place labels, "(a few words)" and "(loans)" are this file's [I]; the source lists each symbol
+with its IPA value and one example word only. The same source writes the indefinite *on*/*yon*
+as /õ/, /jõ/ in its "Articles" section, against [ɔ̃] in its table [V, secondary], so the exact
+quality of *on* is (verify) against V15.
 
 The cited table also lists *dj* /dʒ/ in loans and *ui* /ɥi/, "extremely rare, and maybe only" in
 the word for "eight", elsewhere replaced by /wi/ [V, secondary]. The source gives *r* as [ɣ] (the
@@ -82,8 +87,9 @@ The 1979 IPN orthography is near-phonemic: one letter or digraph per sound, no s
 only inside *ch*, *ou*, *oun*, *ui*; there is no *q* or *x* (in loans and names *x* stands for
 /ks/, /kz/ or /gz/) [V, secondary: same source]. Rules a learner needs:
 
-- **Grave accent before *n*.** A vowel with a grave accent before *n* is oral, so *àn* and *èn* are
-  oral vowel + /n/, against nasal *an* and *en* [V, secondary].
+- **Grave accent before *n*.** A vowel with a grave accent before *n* is oral, so *àn*, *èn* and
+  *òn* are oral vowel + /n/, against nasal *an*, *en* and *on* [V, secondary: the source lists all
+  three pairs].
 - **Nasal digraph before a vowel.** When a vowel follows inside the word, *an*, *en*, *on* (and
   sometimes *oun*) are read as an oral vowel + /n/ [V, secondary].
 - **Accents are spelling, not aids.** *è*, *ò* (and *à* before *n*) are part of the word and never
@@ -104,7 +110,7 @@ ORT79; IPA values as in the Inventory table]:
 | *ou* | [u] | *ou* |
 | *è* / *ò* | [ɛ] / [ɔ] | *ai*, *è* / *o* |
 | *an*, *en*, *on* | [ã], [ɛ̃], [ɔ̃] | *en*, *in*, *on* |
-| *àn*, *èn* | oral vowel + [n] | *anne*, *aine* |
+| *àn*, *èn*, *òn* | oral vowel + [n] | *anne*, *aine*, *onne*/*one* |
 | *w*, *y* | glides | *ou*, *oi*, *i*, *ill* |
 | *ui* | [ɥi] (rare; *wi* elsewhere) | *ui*: fr natives must not extend French *u* from it |
 | *oun* | nasal [ũ] (rare, mostly African-origin words) | *oun* |
@@ -160,7 +166,7 @@ quality or stress. Mastery and feed rules: notes header (`docs/curriculum/notes/
 
 ### `oral-vowels-ht`
 - **Target:** seven oral vowels *i e è a ò o ou* = /i e ɛ a ɔ o u/; *e/è* and *o/ò* are phonemic, and each letter has one value [V, secondary for the values; I, V15 for the analysis].
-- **Common errors:** es: no open/closed distinction; en: diphthongised *e* and *o*; zh-Hans: the *è/e* contrast; hi: *e/è* and *o/ò*; pt-BR and fr: positive transfer [I; interim notes].
+- **Common errors:** es: no open/closed distinction; en: diphthongised *e* and *o*; zh-Hans: the *è/e* contrast; pt-BR and fr: positive transfer; hi: largely positive transfer, since standard Hindi ए/ऐ and ओ/औ are close and open mid vowels (the interim notes listed hi as a difficulty; corrected by reviewer C) [I].
 - **Minimal pairs:** closed vs open mid vowel, front (*e*/*è*) and back (*o*/*ò*), as labels; actual pairs drawn from recorded clips and checked in VD07, never invented [I].
 - **Scoring:** transcript-only today (did the word come out right); later phoneme scoring of the mid-vowel pairs with forced alignment (MMS `hat`). Answerable today: listen to a recorded word (CMU or VOA audio, or a clip slice) and pick the vowel letter; spell the heard word.
 - **Sources:** Inventory table above [V, secondary]; V15; APiCS 49 [I]; interim notes block (resolver, 9 Dec 2026) [V-doc `docs/curriculum/notes/ht.md`].
@@ -170,7 +176,7 @@ quality or stress. Mastery and feed rules: notes header (`docs/curriculum/notes/
 - **Common errors:** en, es, zh-Hans: pronouncing a following [n] after the vowel; pt-BR: nasal diphthongs instead of monophthongs; fr: reading *en* as French *en* [ɑ̃]; hi, pt-BR, fr: otherwise positive transfer [I].
 - **Minimal pairs:** oral vowel + *n* against nasal vowel (*èn*/*en*, *àn*/*an*), as labels; words from recordings and VD07 only [I].
 - **Scoring:** transcript-only today; later oral vs nasal identity with forced alignment. Answerable today: listen and pick oral vowel + *n* or nasal vowel; spell the heard word. This concept gates `determiner-allomorphs`, `official-1979-spelling` and `nasal-assimilation`, so it must always have answerable items.
-- **Sources:** Inventory table above [V, secondary]; APiCS 49 "present in a limited way" [V-doc `docs/curriculum/ht.md`]; marginal vowels (verify) [I].
+- **Sources:** Inventory table above [V, secondary]; APiCS 49 feature 122 "present in a limited way" [V, CLDF re-read 2026-12-09]; marginal vowels (verify) [I].
 
 ### `no-front-rounded-vowels`
 - **Target:** French [y ø œ] correspond to Kreyòl *i*, *e*, *è*; the 1979 spelling has no front rounded vowel [V, secondary for the symbol set; I, V15 for the correspondence].
@@ -189,7 +195,7 @@ quality or stress. Mastery and feed rules: notes header (`docs/curriculum/notes/
 ### `official-1979-spelling`
 - **Target:** the 32 official symbols, one letter or digraph per sound: *ch*, *j*, *ou*, *ng*, *è*, *ò*, *an/en/on*, *àn/èn*, the rare *ui* and *oun*, *h* in a few words; no French spellings [V, secondary].
 - **Common errors:** fr: silent letters, *u* for /i/, *qu*, *c*, *é*, French word division; en: double letters and final *e*; heritage learners: writing by English or French intuition [I; map contrast notes].
-- **Minimal pairs:** *en*/*èn*, *an*/*àn* (accent changes the sound), as labels [V, secondary for the rule].
+- **Minimal pairs:** *en*/*èn*, *an*/*àn*, *on*/*òn* (accent changes the sound), as labels [V, secondary for the rule].
 - **Scoring:** spelling items graded against the 1979 norm from A2; at A1 a missing grave accent is corrected and does not count against the spelling score, a wrong letter does (map call 6). Sound-to-letter dictation from recorded words.
 - **Sources:** ORT79 [I]; the 32-symbol table [V, secondary]; map judgement call 6 [V-doc `docs/curriculum/ht.md`].
 
@@ -202,7 +208,7 @@ quality or stress. Mastery and feed rules: notes header (`docs/curriculum/notes/
 
 ### `question-intonation`
 - **Target:** a final rise turns a statement into a yes/no question when *èske* is dropped [I, V15].
-- **Common errors:** en, fr, es: adding inversion or *do*-style support words instead of relying on the rise; zh-Hans: adding a question particle by analogy [I].
+- **Common errors:** en: inversion or *do*-support habits instead of relying on the rise; fr, es: largely positive transfer (spoken French and Spanish also mark yes/no questions by a final rise), the risk being inversion carried over from formal French or from Spanish verb-subject order; zh-Hans: adding a question particle by analogy [I].
 - **Minimal pairs:** statement vs question with the same words, as a label; pairs cut from recorded clips or CMU/VOA audio, never invented.
 - **Scoring:** coarse rise detection only; transcript matching cannot hear the rise. Listen-and-classify items (statement or question) are answerable today.
 - **Sources:** V15 [I]; fallback recordings [V-doc `docs/content-sources/by-language/african-creole.md` §3.2; CMU licence read 9 Dec 2026, `frequency/ht.md`].
@@ -216,7 +222,7 @@ quality or stress. Mastery and feed rules: notes header (`docs/curriculum/notes/
 
 ### `final-stress-and-rhythm`
 - **Target:** stress on the final syllable of the word or phrase; no lexical tone, no vowel reduction [I, V15].
-- **Common errors:** en, es, pt-BR: penultimate habits and reduced vowels; zh-Hans: adding tones [I].
+- **Common errors:** en, es, pt-BR: stress placed by native word habits (often penultimate) instead of finally; en, pt-BR: reduced unstressed vowels (Spanish does not reduce them); fr: positive transfer (final prominence); zh-Hans: adding tones [I].
 - **Minimal pairs:** none (stress is not contrastive in Kreyòl) [I].
 - **Scoring:** transcript-only; later coarse stress placement. Answerable today: tap the stressed syllable of a heard word or phrase.
 - **Sources:** V15 [I]; map contrast notes (zh-Hans) [V-doc `docs/curriculum/ht.md`].

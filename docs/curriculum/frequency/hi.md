@@ -74,9 +74,12 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
 - **Glosses** are kept in a separate file keyed by lemma, so they are not Adapted Material of the
   list. Lesson content, app code, backend, clip-pool measurements and user data are not
   affected.
-- **Credits entry:** "Word frequencies: wordfreq by Robyn Speer (CC BY-SA 4.0), including data
-  from Wikipedia, the Leeds Internet Corpus, ParaCrawl and OpenSubtitles" (sources as named in
-  the README [V]).
+- **Credits entry:** "Word frequencies: wordfreq by Robyn Speer (CC BY-SA 4.0); the Hindi list
+  draws on Wikipedia, web text, Twitter and Reddit" (the README language table, Hindi row [V,
+  re-read 9 Dec 2026 by reviewer C]). The README's full credits list (Google Books Ngrams, the
+  Leeds Internet Corpus, Wikipedia, ParaCrawl, OPUS OpenSubtitles 2018 and the SUBTLEX lists,
+  whose permission asks that work derived from wordfreq credit the SUBTLEX authors) is reproduced
+  with it in About → Credits [V]; OpenSubtitles is not a source of the Hindi list.
 
 ## Build
 

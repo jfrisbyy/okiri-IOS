@@ -57,7 +57,9 @@ unchecked; *(judgement)* a choice.
 
 **Reason for the choice.** VOA Kreyòl is the only sizeable Kreyòl text whose licence clears
 STANDARD §2.4 outright (public domain, commercial use allowed, no share-alike, no derivatives
-limit) and that was read at the source today. It is edited, current and in the official spelling
+limit) and that was read at the source today. The Copyright Statement sits on voanews.com; the
+www.voanouvel.com footer links to the same page (https://www.voanews.com/p/5338.html), so it
+covers the Kreyòl site [V, both re-read by reviewer C on 2026-12-09]. It is edited, current and in the official spelling
 far more consistently than general web text, and it is not machine-translated (the interim
 filter's main problem: 62% of raw FineWeb-2 documents were dropped as probable MT). Its weaknesses
 are register and size: it is news (in the preview head: *prezidan*, *ameriken*, *peyi*), and 3.6M

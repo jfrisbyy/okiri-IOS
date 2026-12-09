@@ -134,7 +134,7 @@ the "feed" column says what counts once those items are tagged.
 ### `past-tense-ass-eoss`
 - **Form:** -았- / -었- / 했- + 어요, with the same contractions as the present.
 - **Use:** completed events and also states now holding after a change for some verbs (marrying, resembling, putting on), noted for recognition.
-- **Pitfalls:** harmony slips; tensing the next consonant missed in pronunciation; en speakers using past for present states of 결혼하다-type verbs the other way round.
+- **Pitfalls:** harmony slips; tensing the next consonant missed in pronunciation; en speakers using the present for states that Korean expresses with the past of a change verb (결혼하다, 닮다 type).
 - **Teach and prove:** "what I did" posts; mastery = correct past on unseen regular stems and in a short post. Mastery profile G (see Mastery profiles).
 - **Sources:** ISC level 1 [I]; map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
@@ -316,7 +316,7 @@ the "feed" column says what counts once those items are tagged.
 ### `body-vocab`
 - **Form:** body parts; 아프다 with the body part as subject. Each entry carries: lemma, image; homonym notes (배 belly / boat / pear).
 - **Use:** Situations of the map row: Body parts, and saying where something hurts.
-- **Pitfalls:** Making the person rather than the body part the subject of 아프다 (en, es, fr, pt-BR); 머리 for both head and hair not noticed.
+- **Pitfalls:** Building "have a pain" frames (fr avoir mal à, pt-BR estar com dor de) instead of the body part + 이/가 as the subject of 아프다; es (me duele) and en (my … hurts) already make the body part the subject (positive transfer) [I]; 머리 for both head and hair not noticed.
 - **Teach and prove:** Size and band: ~30 lemmas. Pharmacy role play; mastery = say where it hurts. Mastery profile V (see Mastery profiles).
 - **Sources:** ISC level 1 [I]; map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
@@ -372,7 +372,7 @@ the "feed" column says what counts once those items are tagged.
 ### `common-verbs`
 - **Form:** the 80 most frequent action verbs, including the noun + 하다 family. Each entry carries: lemma, haeyo form, transitivity, irregular class.
 - **Use:** Situations of the map row: The most frequent verbs, including the 하다 family that turns nouns into verbs.
-- **Pitfalls:** Splitting noun + 하다 verbs wrongly when negating (공부 안 하다); using 가지다 for have where Korean uses 있다 (en).
+- **Pitfalls:** Putting 안 before the whole noun + 하다 verb when negating (*안 공부하다 for the correct 공부 안 하다); using 가지다 for have where Korean uses 있다 (en).
 - **Teach and prove:** Size and band: ranks within the A1 band; 하다 verbs counted as one lemma (`frequency/ko.md`). Picture-verb matching; mastery = recall plus correct haeyo and past forms. Mastery profile V (see Mastery profiles).
 - **Sources:** CEFR; frequency list; map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
@@ -836,7 +836,7 @@ the "feed" column says what counts once those items are tagged.
 ### `health-vocab`
 - **Form:** symptoms, clinic and pharmacy words, 아프다 frames. Each entry carries: lemma, honorific forms used by staff (recognition).
 - **Use:** Situations of the map row: Symptoms, the pharmacy and the clinic; where it hurts with 아프다.
-- **Pitfalls:** Making the person rather than the body part the subject of 아프다 (en, es, fr, pt-BR); taking medicine with 마시다 where Korean says 약을 먹다 (en, fr, es, pt-BR).
+- **Pitfalls:** Building "have a pain" frames (fr avoir mal à, pt-BR estar com dor de) instead of the body part + 이/가 as the subject of 아프다 (es and en transfer well) [I]; taking medicine with 마시다 where Korean says 약을 먹다 (en, fr, es, pt-BR).
 - **Teach and prove:** Size and band: ~50 lemmas. Pharmacy role play; mastery = describe two symptoms. Mastery profile V (see Mastery profiles).
 - **Sources:** CEFR (shared id); ISC level 2 [I]; map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
@@ -893,7 +893,7 @@ the "feed" column says what counts once those items are tagged.
 - **Form:** two-letter finals (ㄳ ㄵ ㄶ ㄺ ㄻ ㄼ ㄽ ㄾ ㄿ ㅀ ㅄ): one said before a consonant, both before a vowel. Minimal-pair families: the same stem before a consonant vs a vowel ending.
 - **Use:** Two-letter finals in frequent words: which letter is said before a consonant, and both before a vowel. Scoring today: reading recognition; pronunciation spelling.
 - **Pitfalls:** Saying both consonants of a two-letter final before a consonant; picking the wrong one of the pair.
-- **Teach and prove:** The frequent ones only (있, 없, 읽, 많, 앉, 괜찮); mastery = read 15 frequent forms correctly. Mastery profile S (see Mastery profiles); details in `phonology/ko.md` (Concept notes) where the concept has an entry there.
+- **Teach and prove:** The frequent ones only (없, 읽, 많, 앉, 괜찮; 있 has the doubled letter ㅆ, not a two-letter final, and is taught beside them); mastery = read 15 frequent forms correctly. Mastery profile S (see Mastery profiles); details in `phonology/ko.md` (Concept notes) where the concept has an entry there.
 - **Sources:** Standard pronunciation rules ch. 4 [I]; map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
 ### `nasalisation-assimilation`
@@ -1279,7 +1279,7 @@ the "feed" column says what counts once those items are tagged.
 ### `cause-and-consequence`
 - **Form:** Frames by label: -아서, -(으)니까, N 때문에 / -기 때문에 (`reason-gi-ttaemune`), 덕분에 (good cause), 탓에 (blame, recognition).
 - **Use:** Situation: explaining why. Register boundary: 때문에 neutral; 덕분에 positive.
-- **Pitfalls:** -(으)니까 before a polite request to a senior where -아/어서 is softer; 덕분에 for bad causes.
+- **Pitfalls:** -아/어서 before a request or suggestion, which it cannot take (-(으)니까 or a separate sentence is needed) (all) [I]; 덕분에 for bad causes (때문에 or 탓에).
 - **Teach and prove:** Explain events; mastery = choose cause frame by valence. Mastery profile F (see Mastery profiles).
 - **Sources:** CEFR (shared id); map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
@@ -1638,7 +1638,7 @@ the "feed" column says what counts once those items are tagged.
 ### `workplace-honorifics`
 - **Form:** Frames by label: title + 님, speaking about a superior to a superior (압존법, now relaxed) [I].
 - **Use:** Situation: office hierarchy. Register boundary: modern offices vary; teach the safe default.
-- **Pitfalls:** Raising a superior when talking to a still higher superior (압존법 traditionally lowered them; now relaxed) or forgetting -님 on titles.
+- **Pitfalls:** Applying 압존법 (not raising a superior when talking to a still higher one) in the workplace, where current etiquette guidance raises both [I]; forgetting -님 on titles.
 - **Teach and prove:** Office scenarios; mastery = correct titles and honorifics. Mastery profile O (see Mastery profiles).
 - **Sources:** Sohn 1999 [I]; map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 
@@ -1675,7 +1675,7 @@ the "feed" column says what counts once those items are tagged.
 ### `hanja-in-headlines-recognition`
 - **Form:** single Hanja for countries and parties in headlines. Each entry carries: character, Hangul reading, meaning.
 - **Use:** Situations of the map row: The single Chinese characters newspapers use in headlines for countries and parties; recognition only.
-- **Pitfalls:** zh-Hans readers reading a Hanja with its Chinese sense where Korean headlines use a different abbreviation (e.g. single characters for countries). Map contrast notes: zh-Hans: readable at once.
+- **Pitfalls:** zh-Hans readers meeting traditional character forms, and single-character abbreviations whose headline sense is Korean (北 for North Korea, 與 and 野 for the ruling and opposition parties) [I]. Map contrast notes: zh-Hans: readable at once.
 - **Teach and prove:** Size and band: ~30 characters. Recognition only. Mastery profile R (see Mastery profiles).
 - **Sources:** Newspaper usage [I]; map row and contrast notes, `docs/curriculum/ko.md` [V-doc]; reviewed in `docs/curriculum/reviews/ko.md` [V-doc]
 

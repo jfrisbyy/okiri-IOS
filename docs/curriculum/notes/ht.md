@@ -108,7 +108,7 @@ every criterion ≥3 on two tasks on different days.
 ### `invariant-verbs`
 - **Form:** one form per word; no person, tense, gender or number endings [I, V15].
 - **Use:** frames the course: time and aspect are separate preverbal words, number and definiteness are postposed words.
-- **Pitfalls:** fr, es, pt: conjugating or adding gender agreement by analogy; en: a past *-ed* reflex on French-derived verbs; hi: expecting gender on verbs. *Contrast:* es (map contrast notes): `invariant-verbs`: no conjugation, no gender, no agreement; Spanish natives over-mark. zh-Hans (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and aspect are separate words, and the bare action verb reads as completed; a real transfer advantage. hi (map contrast notes): `invariant-verbs`: no gender or agreement, unlike Hindi verbs. pt-BR (map contrast notes): `invariant-verbs`, `postposed-determiner-la`: no conjugation; the article after the noun. fr (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `anterior-te`, `tma-combinations`: no conjugation; French natives look for tense in the verb and misread unmarked action verbs.
+- **Pitfalls:** fr, es, pt: conjugating or adding gender agreement by analogy; en: a past *-ed* reflex on French-derived verbs; hi: expecting gender on verbs. *Contrast:* es (map contrast notes): `invariant-verbs`: no conjugation, no gender, no agreement; Spanish natives over-mark. zh-Hans (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and aspect are separate words, a real transfer advantage; but a bare Mandarin action verb does not by itself read as completed (Mandarin marks completion with *le*), so the Kreyòl completed reading must still be taught [I] (reviewer C). hi (map contrast notes): `invariant-verbs`: no gender or agreement, unlike Hindi verbs. pt-BR (map contrast notes): `invariant-verbs`, `postposed-determiner-la`: no conjugation; the article after the noun. fr (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `anterior-te`, `tma-combinations`: no conjugation; French natives look for tense in the verb and misread unmarked action verbs.
 - **Teach and prove:** opening contrast card "French changes the verb / Kreyòl adds a word"; recognition first (spot the unchanged word). Mastery: no invented endings or agreement in 20 productive turns.
 - **Sources:** *Map row source:* V15 ch. on morphology; APiCS 49 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15].
 
@@ -122,7 +122,7 @@ every criterion ≥3 on two tasks on different days.
 ### `bare-verb-reading`
 - **Form:** verb with no marker [I, V15; map judgement call 3].
 - **Use:** state verbs (know, want, love, have) read as present; action verbs read as completed past unless context says otherwise.
-- **Pitfalls:** en, fr, es, pt: reading a bare action verb as present; zh: positive transfer from Mandarin. *Contrast:* en (map contrast notes): `bare-verb-reading`: an unmarked action verb is past, not present. en (map contrast notes): **Heritage learners** (English-dominant): strong `bare-verb-reading`, `progressive-ap`, `greetings-politeness` and listening; gaps in `anterior-te` and `tma-combinations`, in `official-1979-spelling` (they often write by English or French intuition), in `formal-register` and `address-and-respect-terms` beyond the family, and in `academic-lexicon`. Place by level check; offer spelling and register tracks early *(judgement)*. zh-Hans (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and aspect are separate words, and the bare action verb reads as completed; a real transfer advantage. fr (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `anterior-te`, `tma-combinations`: no conjugation; French natives look for tense in the verb and misread unmarked action verbs.
+- **Pitfalls:** en, fr, es, pt: reading a bare action verb as present; zh: positive transfer for separate time words, not for the completed reading (Mandarin marks completion with *le*) [I; reviewer C]. *Contrast:* en (map contrast notes): `bare-verb-reading`: an unmarked action verb is past, not present. en (map contrast notes): **Heritage learners** (English-dominant): strong `bare-verb-reading`, `progressive-ap`, `greetings-politeness` and listening; gaps in `anterior-te` and `tma-combinations`, in `official-1979-spelling` (they often write by English or French intuition), in `formal-register` and `address-and-respect-terms` beyond the family, and in `academic-lexicon`. Place by level check; offer spelling and register tracks early *(judgement)*. zh-Hans (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and aspect are separate words, a real transfer advantage; but a bare Mandarin action verb does not by itself read as completed (Mandarin marks completion with *le*), so the Kreyòl completed reading must still be taught [I] (reviewer C). fr (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `anterior-te`, `tma-combinations`: no conjugation; French natives look for tense in the verb and misread unmarked action verbs.
 - **Teach and prove:** contrast pairs (bare state verb vs bare action verb) from captioned clips, tagged by time; never invented pairs. If no captioned clip exists yet, items come from recorded, licence-clear audio and text: CMU Haitian Creole speech and its transcripts (permissive, acknowledgement required) and VOA Kreyòl audio and transcripts (public domain) [V-doc `african-creole.md` §3.2; CMU licence `frequency/ht.md`]; never invented (resolver, 9 Dec 2026). Mastery: correct time readings on listening items at the earn line.
 - **Sources:** *Map row source:* V15; L98 [I]; APiCS 49 (verify feature) [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15; map judgement call 3]; [V-doc `african-creole.md` §3.2; CMU licence `frequency/ht.md`]. Placement or policy choices marked *(judgement)*.
 
@@ -360,21 +360,21 @@ every criterion ≥3 on two tasks on different days.
 ### `alphabet-and-spelling-aloud`
 - **Form:** *Contrast:* letter names, accents and digraphs for spelling names aloud [I].
 - **Use:** *Map row:* Letter names, accents and digraphs needed to spell a name or an address aloud, including foreign names. Serves `cando.a1.phonology`, `cando.a1.writing`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* fr natives: French letter names; en natives: English letter names for vowels; all: naming the accent on *è*, *ò* [I].
 - **Teach and prove:** *Scoring:* transcript match of spelled sequences. spell a name or street from a recording; mastery 85%.
 - **Sources:** *Map row source:* CEFR; [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I].
 
 ### `question-intonation`
 - **Form:** *Contrast:* final rise turns a statement into a yes/no question when *èske* is dropped [I, V15].
 - **Use:** *Map row:* The final rise that makes a statement a yes/no question when èske is left out. Serves `cando.a1.phonology`, `cando.a1.interaction`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* en: inversion or *do*-support habits instead of relying on the rise; fr, es: largely positive transfer (spoken French and Spanish also mark yes/no questions by a final rise), the risk being inversion carried over from formal French or from Spanish verb-subject order; zh-Hans: adding a question particle by analogy [I].
 - **Teach and prove:** *Scoring:* coarse rise detection only; items use recorded pairs, never invented pairs. If no captioned clip exists yet, items come from recorded, licence-clear audio and text: CMU Haitian Creole speech and its transcripts (permissive, acknowledgement required) and VOA Kreyòl audio and transcripts (public domain) [V-doc `african-creole.md` §3.2; CMU licence `frequency/ht.md`]; never invented (resolver, 9 Dec 2026). listen and classify statement vs question; mastery 85%.
 - **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15]; [V-doc `african-creole.md` §3.2; CMU licence `frequency/ht.md`].
 
 ### `typing-kreyol-accents`
 - **Form:** *Contrast:* typing *è*, *ò*, *à* (long-press on phones, French or international layouts) and short forms without apostrophes [I; *(judgement)*].
 - **Use:** *Map row:* Typing è, ò and à by long-press or a French or international layout, and the short forms; the grader corrects missing accents at A1 and requires them from A2. Serves `cando.a1.writing`, `cando.a1.online`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* all: dropping the accent; fr: typing *é* or French spellings; en: apostrophes in short forms [I].
 - **Teach and prove:** *Scoring:* grader corrects missing accents at A1, requires them from A2 (map call 6); French-style spellings flagged, not silently accepted. one setup card per platform; typed answers. Mastery: accents present in A1 typed answers that need them, on two days at the earn line (the A1 grader corrects them for spelling but this concept counts whether the learner typed them) (resolver, 9 Dec 2026).
 - **Sources:** *Map row source:* ORT79 [I]; *(judgement)* [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I; *(judgement)*].
 
@@ -517,7 +517,7 @@ every criterion ≥3 on two tasks on different days.
 ### `completive-fin-sot`
 - **Form:** *fin* (FW2 213), *sot* (517), *fèk* (1745); *gen tan* (with *deja*) "already, managed to" [I; ranks V computed; *gen tan* (verify)].
 - **Use:** finished vs just done; *te fin* for "had finished".
-- **Pitfalls:** fr: *venir de* calque with *vin*; all: confusing *sot* "just" with *soti* "leave". *Contrast:* zh-Hans (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and aspect are separate words, and the bare action verb reads as completed; a real transfer advantage.
+- **Pitfalls:** fr: *venir de* calque with *vin*; all: confusing *sot* "just" with *soti* "leave". *Contrast:* zh-Hans (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and aspect are separate words, a real transfer advantage; but a bare Mandarin action verb does not by itself read as completed (Mandarin marks completion with *le*), so the Kreyòl completed reading must still be taught [I] (reviewer C).
 - **Teach and prove:** timeline items; mastery 85%.
 - **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, A2 table]. *Tags carried in this entry:* [I; ranks V computed; *gen tan* (verify)].
 
@@ -671,7 +671,7 @@ every criterion ≥3 on two tasks on different days.
 ### `final-stress-and-rhythm`
 - **Form:** *Contrast:* stress on the final syllable of the word or phrase; no lexical tone, no vowel reduction [I, V15].
 - **Use:** *Map row:* Stress on the last syllable of a word or phrase, with no lexical tone and no reduced vowels. Serves `cando.a2.phonology`.
-- **Pitfalls:** *Native notes:* en, es, pt: penultimate habits and reduced vowels; zh: must not add tones. *Contrast:* zh-Hans (map contrast notes): `final-stress-and-rhythm`: no tone; learners must not assign tones.
+- **Pitfalls:** *Native notes:* en, es, pt: stress placed by native word habits (often penultimate); en, pt: reduced unstressed vowels (Spanish does not reduce them; corrected by reviewer C) [I]; zh: must not add tones. *Contrast:* zh-Hans (map contrast notes): `final-stress-and-rhythm`: no tone; learners must not assign tones.
 - **Teach and prove:** *Scoring:* transcript-only; later coarse stress placement. recognition = tap the stressed syllable of a heard word or phrase. Mastery evidence: recognition items on two days; no production scoring yet (pronunciation stays outside level-up) (resolver, 9 Dec 2026).
 - **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, A2 table]. *Tags carried in this entry:* [I, V15].
 
@@ -898,14 +898,14 @@ every criterion ≥3 on two tasks on different days.
 ### `connected-speech-reductions`
 - **Form:** *Contrast:* fast-speech reductions of markers, pronouns and frequent words; determiner fusion [I].
 - **Use:** *Map row:* Fast-speech reductions of markers, pronouns and frequent words, and how the determiner fuses in rapid speech. Serves `cando.b1.phonology`, `cando.b1.listening`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* all: missing the marker in fused *t ap*, *p ap*; fr natives: expecting French liaison patterns [I].
 - **Teach and prove:** *Scoring:* listening comprehension only. dictation of reduced chunks from clips; mastery 85%.
 - **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, B1 table]. *Tags carried in this entry:* [I].
 
 ### `nasal-assimilation`
 - **Form:** *Contrast:* nasality spreading from nasal consonants and vowels, including the progressive nasalisation of a final vowel after *m* or *n* (the *mi*, *mou*, *ni*, *nou* endings that take *an*); why the determiner becomes *an*/*nan*/*lan* [I; determiner conditions V, secondary, see `determiner-allomorphs`].
 - **Use:** *Map row:* How nasality spreads from a nasal consonant or vowel to neighbouring sounds, including the progressive nasalisation of a final vowel after m or n (the mi, mou, ni, nou endings), and why the determiner changes shape. Serves `cando.b1.phonology`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* en, es: not hearing the nasal trigger; all: *a* on the "family" type (final *mi*, *mou*, *ni*, *nou*) [I; interim notes].
 - **Teach and prove:** *Scoring:* transcript; later nasal identity. predict the determiner from the heard noun; mastery 85%.
 - **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, B1 table]. *Tags carried in this entry:* [I; determiner conditions V, secondary, see `determiner-allomorphs`].
 
@@ -1125,7 +1125,7 @@ every criterion ≥3 on two tasks on different days.
 ### `focus-and-emphasis-prosody`
 - **Form:** *Contrast:* pitch and stress on focused words with clefts and doubling [I].
 - **Use:** *Map row:* Pitch and stress on focused words, alongside clefts and doubling. Serves `cando.b2.phonology`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* en: stressing the focused word without the cleft; fr: relying on *c'est … que* calques [I].
 - **Teach and prove:** *Scoring:* recognition items only; no automatic scoring planned. find-the-focus in clips; mastery 85%.
 - **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, B2 table]. *Tags carried in this entry:* [I].
 
@@ -1240,7 +1240,7 @@ every criterion ≥3 on two tasks on different days.
 ### `literary-and-older-forms-recognition-ht`
 - **Form:** etymological spellings of Sylvain (1901) and Durand (1883), pre-1979 orthographies, archaic and rural forms, French-modelled literary syntax [I; sources V-doc african-creole.md §3.1].
 - **Use:** reading the public-domain texts behind Okiri's Rhymes & tales; recognition only (FE-21 exemption needed).
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; the course-wide traps apply (map contrast notes): fr, es and pt natives look for inflection and put determiners before the noun, en natives insert a copula or an article.
+- **Pitfalls:** *Concept-specific [I] (reviewer C, replacing a general note that did not fit a recognition-only spelling concept):* reading etymological pre-1979 spellings with French letter values, and taking them as a model for the learner's own writing; fr natives are most exposed, since the older spellings look French.
 - **Teach and prove:** match an older spelling to its 1979 form. Mastery: recognition items on two days at the earn line. No production. Below C1, Rhymes & tales items show the 1979 respelling as the text to read and learn and the printed spelling only as a labelled image (map C1 note) (resolver, 9 Dec 2026).
 - **Sources:** *Map row source:* V15 [I]; *(judgement)* [V-doc `docs/curriculum/ht.md`, C1 table]. *Tags carried in this entry:* [I; sources V-doc african-creole.md §3.1].
 
@@ -1275,7 +1275,7 @@ every criterion ≥3 on two tasks on different days.
 ### `expressive-intonation`
 - **Form:** *Contrast:* irony, surprise, emotion carried by pitch.
 - **Use:** *Map row:* Intonation for irony, surprise and emotion. Serves `cando.c1.phonology`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* all: missing irony carried by pitch alone; fr natives: assuming French contours [I].
 - **Teach and prove:** *Scoring:* none automatic; listening items only. identify attitude in clips; mastery 85%.
 - **Sources:** *Map row source:* CEFR [V-doc `docs/curriculum/ht.md`, C1 table].
 
@@ -1418,14 +1418,14 @@ every criterion ≥3 on two tasks on different days.
 ### `prosody-for-precision`
 - **Form:** *Contrast:* full prosodic control.
 - **Use:** *Map row:* Full prosodic control for fine shades of meaning. Serves `cando.c2.phonology`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* all: flat final contour where a rise or fall carries meaning [I].
 - **Teach and prove:** *Scoring:* none automatic. recognition now (pick the meaning a recorded contour signals); once forced alignment exists, shadowing against recordings. Criteria: (1) focus on the intended word, (2) final rise or fall matches the model, (3) pace within the model's range. Pronunciation stays outside level-up. **Mastery:** Each criterion is scored 0–4 by the SceneJudge; pass = every criterion ≥3 on two tasks on different days (lesson path or Talk/Text scene; the feed can add recognition only) (resolver, 9 Dec 2026).
 - **Sources:** *Map row source:* CEFR [V-doc `docs/curriculum/ht.md`, C2 table].
 
 ### `regional-accents`
 - **Form:** *Contrast:* northern, southern, rural and diaspora accents at speed.
 - **Use:** *Map row:* Understanding northern, southern, rural and diaspora accents at speed; recognition only. Serves `cando.c2.phonology`, `cando.c2.listening`.
-- **Pitfalls:** *General [I]:* no concept-specific pitfall was recorded; French spelling and pronunciation habits are the main source of error (`official-1979-spelling`, `no-front-rounded-vowels`).
+- **Pitfalls:** *Common errors (from `phonology/ht.md`, concept notes; written at the migration, checked by reviewer C):* all: treating northern possessive and pronoun forms as mistakes [I].
 - **Teach and prove:** *Scoring:* listening only. accent identification and comprehension. **Recognition only** (map flag). Mastery: recognition items on two days at the earn line (resolver, 9 Dec 2026).
 - **Sources:** *Map row source:* CEFR; [I] [V-doc `docs/curriculum/ht.md`, C2 table].
 

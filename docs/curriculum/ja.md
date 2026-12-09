@@ -1022,7 +1022,9 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 24. **Migration choices nobody reviewed** (log D18): the coverage block's domain choices (for
     example `g-future-simple` n/a, `g-reflexive-middle` late, case realised by particles), the
     phonology file's IPA tables and minimal pairs, and the frequency file's version pin were made
-    at the migration and seen by neither AI reviewer.
+    at the migration and seen by neither AI reviewer. **Resolved 9 Dec 2026:** checked by a third
+    independent AI pass (reviewer C, `reviews/ja.md`, "Post-migration check (reviewer C)"); its
+    fixes are applied there and it raised no new owner item. Still AI only (call 23).
 ---
 
 ## Sources
@@ -1072,7 +1074,7 @@ map [V computed: acceptance suite, 9 Dec 2026]) and `specific` rows for the Japa
 that no domain or shared id covers, so every one of the 267 concepts is accounted for. The
 domain choices are the migration agent's *(judgement)*; the Japanese-language claims in the
 notes are [I]. Neither AI reviewer saw this block (`reviews/ja.md`, post-review changes;
-judgement call 24).
+judgement call 24, since checked by reviewer C: `reviews/ja.md`, post-migration check).
 
 ```coverage
 g-nominal-classification | counters-and-numbers | No grammatical gender or noun class [I]; nouns are classified only by the counter (classifier) a numeral takes, taught from A1
@@ -1080,7 +1082,7 @@ g-determiners-definiteness | topic-particle-wa, subject-particle-ga, ko-so-a-do 
 g-number | counters-and-numbers, plural-suffixes-tachi | Nouns are not marked for number [I]; numerals go through counters (A1); the optional -たち/-ら and 々 come at A2
 g-personal-reference | names-and-san, omission-and-particle-dropping, first-person-and-speech-styles, jibun-reflexive | Pronouns are avoided: name or title + さん for "you", known persons omitted (A1); the first-person set and 自分 later [I]
 g-present-nonpast | masu-form-present, verb-groups-dictionary-form, plain-forms | One non-past for present, habit and future; polite -ます at A1, the dictionary form and plain style at A2
-g-core-irregular-verbs | masu-form-present, common-verbs, existence-aru-iru, verb-groups-dictionary-form | Only する and 来る are irregular [I]; met as -ます chunks at A1 (with ある/いる), the verb groups at A2
+g-core-irregular-verbs | masu-form-present, common-verbs, existence-aru-iru, verb-groups-dictionary-form | The two fully irregular verbs are する and 来る; a few others have one irregular form (行く: 行って; ある: plain negative ない) [I]; met as -ます chunks at A1 (with ある/いる), the verb groups at A2
 g-copula-existential | copula-desu, existence-aru-iru | です/だ for identity and description; ある/いる for existence and location
 g-possession | particle-no, existence-aru-iru | の for possession; "have" is N が ある/いる [I]
 g-negation-basic | masu-past-and-negative, copula-desu | Negation is a verb or copula ending (-ません, じゃないです); short answers in the same forms
@@ -1092,7 +1094,7 @@ g-future-near | masu-form-present, volitional-and-invitations, hazu-tsumori-beki
 g-past-core | masu-past-and-negative, plain-forms | -ました at A1, plain -た at A2
 g-past-aspect | te-iru, te-shimau, aspect-tokoro | No imperfective past tense [I]; -ていた (state or ongoing in the past) and completion through -てしまう and ところ
 g-future-simple | n/a | No future tense distinct from the non-past [I]; plans and intention are in g-future-near (masu-form-present, volitional-and-invitations, hazu-tsumori-beki)
-g-object-reference | object-particle-o, omission-and-particle-dropping | No object pronouns in normal use or object agreement [I]; objects are marked by を and omitted when known
+g-object-reference | object-particle-o, omission-and-particle-dropping | No object agreement and no separate object forms of pronouns [I]; personal pronouns are avoided, objects are marked by を and omitted when known
 g-reflexive-middle | jibun-reflexive, transitive-intransitive-pairs | late: no reflexive verb form [I]; 自分 and the transitive/intransitive pairs (the Japanese middle) are N4-level material placed at B1 (DBJG Basic [I])
 g-imperative | kudasai-requests, te-requests-permission, imperative-and-prohibitive-forms | Requests by -てください first (A1–A2); the plain imperative and な prohibitive at B1
 g-comparison | comparison-yori-hou | より, のほうが, いちばん, 同じぐらい and ほど with a negative

@@ -214,7 +214,7 @@ unless tagged.
 - **Sources:** Map row: ZO [I]; GK [I]; interim notes block and §3 as reviewed [V-doc: `notes/tr.md` before the migration, `reviews/tr.md`].
 
 ### `spoken-turkish-reductions`
-- **Target:** *bi* for *bir*; *-iyo, -iyom, -iyosun*; *napıyosun*. The contracted future (*gelcem*) is introduced with `future-acak` at A2, not here. recognised from the start; produced in casual tasks; never required, never in formal writing. Map row: bi for bir, -iyo, -iyom and -iyosun for -iyor, -iyorum and -iyorsun, napıyosun: heard from the start, produced in casual speech, never required in writing; the contracted future (gelcem) comes with future-acak at A2.
+- **Target:** *bi* for *bir*; *-iyo, -iyom, -iyosun*; *napıyosun*. The contracted future (*gelcem*) is introduced with `future-acak` at A2, not here. Recognised from the start; produced in casual tasks; never required, never in formal writing. Map row: bi for bir, -iyo, -iyom and -iyosun for -iyor, -iyorum and -iyorsun, napıyosun: heard from the start, produced in casual speech, never required in writing; the contracted future (gelcem) comes with future-acak at A2.
 - **Common errors:** all: not recognising *-iyo*, *-iyom*, *bi* in clips, or treating them as errors; producing them in formal writing; zh-Hans, hi: inserting vowels into the reduced clusters [I; written in the migration from the interim notes §3, not seen by the reviewers].
 - **Minimal pairs:** Full and reduced pairs, not minimal pairs: *bir/bi*, *geliyorum/geliyom*, *ne yapıyorsun/napıyosun* (labels from the map row) [I].
 - **Scoring:** Transcript-only today (did the ASR hear the intended word); phoneme scoring later (owner decision D8).
@@ -271,7 +271,7 @@ unless tagged.
 
 ### `connected-speech-reductions`
 - **Target:** syllable-final *r* dropped, merged vowels around *ğ*, *n* → *m* before *b*, short-ending vowels lost, *h* weakened. Map row: Dropped and merged sounds of fast speech (r dropped at the end of a syllable, ğ vowels merged, n becoming m before b, the vowel of a short ending lost), recognised and never required.
-- **Common errors:** all: missing words in fast speech because final *r* drops (*bi*, *şey*), *n* becomes *m* before *b*, and short vowels go; never an error in production, but a listening gap [I; written in the migration from the interim notes §3, not seen by the reviewers].
+- **Common errors:** all: missing words in fast speech because syllable-final *r* drops (*bi* for *bir*, *-iyo* for *-iyor*), *n* becomes *m* before *b*, and short vowels go; never an error in production, but a listening gap [I; written in the migration from the interim notes §3, not seen by the reviewers].
 - **Minimal pairs:** Slow and fast pairs: *İstanbul* with [mb], *bir şey* against *bişey* [I].
 - **Scoring:** recognition only; never required.
 - **Sources:** Map row: ZO [I]; STC [I]; interim notes block and §3 as reviewed [V-doc: `notes/tr.md` before the migration, `reviews/tr.md`].

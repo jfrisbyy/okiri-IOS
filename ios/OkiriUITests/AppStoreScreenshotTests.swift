@@ -108,10 +108,14 @@ final class AppStoreScreenshotTests: XCTestCase {
     @MainActor
     func test06Kiri() throws {
         let app = launch()
-        if openAccountMenuItem("Talk", in: app) {
-            pause(Wait.settle)
-        } else {
-            note("Talk row not found in the account menu")
+        if openLearn(app) {
+            let talk = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Talk,")).firstMatch
+            if scrollTo(talk, in: app) {
+                talk.tap()
+                pause(Wait.settle)
+            } else {
+                note("Talk tile not found")
+            }
         }
         capture("06-kiri")
     }
@@ -138,14 +142,18 @@ final class AppStoreScreenshotTests: XCTestCase {
         capture("07-search")
     }
 
-    /// Profile, from the account menu's "Settings" row.
+    /// Profile (Settings), from the home's account menu.
     @MainActor
     func test08Profile() throws {
         let app = launch()
-        if openAccountMenuItem("Settings", in: app) {   // "Settings" opens the profile screen
-            pause(Wait.settle)
-        } else {
-            note("Settings not found in the account menu")
+        if openAccountMenu(app) {
+            let settings = app.buttons["Settings"]
+            if settings.waitForExistence(timeout: Wait.element) {
+                settings.tap()
+                pause(Wait.settle)
+            } else {
+                note("Settings not found in the account menu")
+            }
         }
         capture("08-profile")
     }
@@ -160,29 +168,27 @@ final class AppStoreScreenshotTests: XCTestCase {
         return app
     }
 
+    /// The home's account menu (top left since R6): My learning, Learn, Library, Talk, Speak, Settings.
     @MainActor
-    /// Opens the account menu at the top left of the native Home and taps one of its rows ("Learn", "Talk",
-    /// "My learning", "Settings"). The menu replaced the old Learn and avatar buttons on the integrated Home.
-    @MainActor
-    private func openAccountMenuItem(_ title: String, in app: XCUIApplication) -> Bool {
+    private func openAccountMenu(_ app: XCUIApplication) -> Bool {
         let account = app.buttons["home-account"]
         guard account.waitForExistence(timeout: Wait.launch) else {
             note("Account menu button not found")
             return false
         }
         account.tap()
-        let row = app.buttons[title]
-        guard row.waitForExistence(timeout: Wait.element) else {
-            note("Account menu row not found: \(title)")
-            return false
-        }
-        row.tap()
         return true
     }
 
     @MainActor
     private func openLearn(_ app: XCUIApplication) -> Bool {
-        guard openAccountMenuItem("Learn", in: app) else { return false }
+        guard openAccountMenu(app) else { return false }
+        let learn = app.buttons["Learn"]
+        guard learn.waitForExistence(timeout: Wait.element) else {
+            note("Learn not found in the account menu")
+            return false
+        }
+        learn.tap()
         let close = app.buttons["Close"]
         guard close.waitForExistence(timeout: Wait.element) else {
             note("Learn did not open")

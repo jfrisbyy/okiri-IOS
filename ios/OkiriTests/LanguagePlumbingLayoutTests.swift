@@ -20,6 +20,15 @@ final class LanguagePlumbingLayoutTests: XCTestCase {
         XCTAssertEqual(Array("ሀ\u{135D}").count, 1) // fidel + combining mark
     }
 
+    func testExistingReaderTokenizerDoesNotRetainSourceWhitespace() {
+        // The reader currently rejoins these tokens with U+0020; the original
+        // U+00A0 cannot be recovered from the token texts alone.
+        let source = "مرحبا\u{00A0}123 ABC عالم"
+        let tokens = KeyVocabulary.readerTokens(inLine: source).map(\.text)
+        XCTAssertEqual(tokens, ["مرحبا", "123", "ABC", "عالم"])
+        XCTAssertNotEqual(Array(tokens.joined(separator: " ").utf16), Array(source.utf16))
+    }
+
     func testJapaneseChineseAndNormalizationPreserveSource() {
         let japanese = "日本語"
         let chinese = "中文"

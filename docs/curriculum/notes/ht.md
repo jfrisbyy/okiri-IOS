@@ -106,7 +106,7 @@ every criterion ≥3 on two tasks on different days.
 ## A1
 
 ### `invariant-verbs`
-- **Form:** one form per word; no person, tense, gender or number endings [I, V15].
+- **Form:** one form per word; no person, tense, gender or number endings [V Wikipedia "Haitian Creole" (Grammar), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]; V15 [I].
 - **Use:** frames the course: time and aspect are separate preverbal words, number and definiteness are postposed words.
 - **Pitfalls:** fr, es, pt: conjugating or adding gender agreement by analogy; en: a past *-ed* reflex on French-derived verbs; hi: expecting gender on verbs. *Contrast:* es (map contrast notes): `invariant-verbs`: no conjugation, no gender, no agreement; Spanish natives over-mark. zh-Hans (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `completive-fin-sot`: like Mandarin, time and aspect are separate words, a real transfer advantage; but a bare Mandarin action verb does not by itself read as completed (Mandarin marks completion with *le*), so the Kreyòl completed reading must still be taught [I] (reviewer C). hi (map contrast notes): `invariant-verbs`: no gender or agreement, unlike Hindi verbs. pt-BR (map contrast notes): `invariant-verbs`, `postposed-determiner-la`: no conjugation; the article after the noun. fr (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `anterior-te`, `tma-combinations`: no conjugation; French natives look for tense in the verb and misread unmarked action verbs.
 - **Teach and prove:** opening contrast card "French changes the verb / Kreyòl adds a word"; recognition first (spot the unchanged word). Mastery: no invented endings or agreement in 20 productive turns.
@@ -148,28 +148,28 @@ every criterion ≥3 on two tasks on different days.
 - **Sources:** *Map row source:* V15; L98 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15, L98].
 
 ### `determiner-allomorphs`
-- **Form:** *la* after an oral consonant or glide that follows an oral vowel; *lan* after an oral consonant that follows a nasal vowel (the "lamp", "bank" type); *a* after an oral vowel (also after a nasal consonant + oral vowel other than *i*/*ou*, the "pineapple" type); *an* after a nasal vowel and after final *mi*, *mou*, *ni*, *nou* (the "family" type); *nan* after a nasal consonant, with *lan* as a free variant [V, secondary: https://en.wikipedia.org/wiki/Haitian_Creole, Articles section, read 9 Dec 2026; V15 and VD07 check still open, `reviews/ht.md` (owner rows)]. FW2: *la* 8, *a* 4, *an* 13, *lan* 49 (all ambiguous with other words) [V computed].
+- **Form:** *la* after an oral consonant or glide that follows an oral vowel; *lan* after an oral consonant that follows a nasal vowel (the "lamp", "bank" type); *a* after an oral vowel (also after a nasal consonant + oral vowel other than *i*/*ou*, the "pineapple" type); *an* after a nasal vowel and after final *mi*, *mou*, *ni*, *nou* (the "family" type); *nan* after a nasal consonant, with *lan* as a free variant [V Wikipedia "Haitian Creole" (Articles), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09; V15 and VD07 check still open, `reviews/ht.md` (owner rows)]. FW2: *la* 8, *a* 4, *an* 13, *lan* 49 (all ambiguous with other words) [V computed].
 - **Use:** one determiner, five shapes; written as a separate word.
 - **Pitfalls:** all: *la* everywhere; *a* on the "family" type (the *mi/mou/ni/nou* rule); fr: writing it joined or before the noun; en: not hearing the nasal trigger. *Contrast:* en (map contrast notes): `postposed-determiner-la`, `determiner-allomorphs`: the article after the noun, and after a relative clause (`relative-clauses-ki-zero`), is the most persistent error. fr (map contrast notes): `postposed-determiner-la`, `determiner-allomorphs`, `plural-yo`: the French article before the noun is the strongest interference; agglutinated French articles in Kreyòl nouns (`word-building`) are part of the noun, not an article.
 - **Teach and prove:** taught on sound (after `nasal-vowels-ht`): listen to the noun's last sound, pick the shape. **A1 mastery proof:** recognition of all five shapes as "the" (pick the meaning), recall and productive use of *la*/*a* by oral consonant vs vowel; other shapes produced at A1 are corrected, not failed. **From A2:** full five-way choice on known nouns at the earn line. Vocabulary entries carry a determiner-shape field so "family"-type nouns are flagged. No content on the nasal cases until V15 confirms the table (resolver, 9 Dec 2026).
-- **Sources:** *Map row source:* V15; VD07 [I]; rule table [V, secondary: Wikipedia "Haitian Creole", read 9 Dec 2026]; V15 check open [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [V, secondary: https://en.wikipedia.org/wiki/Haitian_Creole, Articles section, read 9 Dec 2026; V15 and VD07 check still open, `reviews/ht.md` (owner rows)]; [V computed].
+- **Sources:** *Map row source:* V15; VD07 [I]; rule table [V Wikipedia "Haitian Creole" (Orthography), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]; V15 check open [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [V Wikipedia "Haitian Creole" (Articles), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09; V15 and VD07 check still open, `reviews/ht.md` (owner rows)]; [V computed].
 
 ### `plural-yo`
-- **Form:** noun phrase + *yo* replacing the singular determiner [I, V15].
+- **Form:** noun phrase + *yo* replacing the singular determiner: definite nouns are made plural by following *yo*, indefinite plural nouns are unmarked [V Wikipedia "Haitian Creole" (Plural of nouns), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]; V15 [I].
 - **Use:** definite plural; bare nouns stay number-neutral; the noun never changes.
 - **Pitfalls:** fr, es, pt, en: adding *-s* or using *yo* plus *la*; all: confusing plural *yo* with the pronoun *yo*. *Contrast:* zh-Hans (map contrast notes): `postposed-determiner-la`, `plural-yo`: no articles in Mandarin; the determiner is new. fr (map contrast notes): `postposed-determiner-la`, `determiner-allomorphs`, `plural-yo`: the French article before the noun is the strongest interference; agglutinated French articles in Kreyòl nouns (`word-building`) are part of the noun, not an article.
 - **Teach and prove:** contrast "one known / several known / any" with pictures; items: choose *la*-shape vs *yo* vs bare. Mastery: 85% correct.
 - **Sources:** *Map row source:* V15; APiCS 49 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15].
 
 ### `indefinite-yon`
-- **Form:** *yon* (also *on* in fast speech [I]) and numerals before the noun [I, V15]; FW2 *yon* rank 6.
+- **Form:** *yon* and *on*, both used only with singular nouns [V Wikipedia "Haitian Creole" (Articles), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09] (*on* in fast speech [I]); numerals before the noun [I, V15]; FW2 *yon* rank 6.
 - **Use:** "a, one"; no plural indefinite article (bare noun or *kèk*).
 - **Pitfalls:** fr: *des*-style plural article; all: *yon* plus a postposed determiner on the same noun.
 - **Teach and prove:** contrast card "before = a/one, after = the"; items: place *yon* and numbers. Mastery: 85% correct placement.
 - **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I]; [I, V15].
 
 ### `possession-postposed-pronoun`
-- **Form:** possessed + possessor (pronoun or noun), optional determiner at the end; northern variant with *a* between them [I, V15; northern form (verify)].
+- **Form:** possessed + possessor (pronoun or noun), optional determiner at the end [I, V15]; the possessor or possessive pronoun follows the thing possessed [V Wikipedia "Haitian Creole" (Possession), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]; northern (Capois) variant with *a* or *an* before the possessive pronoun, "not considered the standard Kreyòl most often heard in the media or used in writing" [V Wikipedia "Haitian Creole" (Possession), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09].
 - **Use:** "my X", "X's Y" with no "of" word.
 - **Pitfalls:** fr, es, pt: possessor first (*mon*-style); en: *'s* order; all: misreading a noun + noun sequence.
 - **Teach and prove:** chunk with family words; items: order possessor and possessed, add the determiner. Mastery: 85% correct order in production.
@@ -183,14 +183,14 @@ every criterion ≥3 on two tasks on different days.
 - **Sources:** *Map row source:* V15; FSI [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15].
 
 ### `progressive-ap`
-- **Form:** *ap* (FW2 19), variants *ape* (4796), *pe* (1930) [I, V15; ranks V computed].
+- **Form:** *ap* "present progressive" [V Wikipedia "Haitian Creole" (tense markers), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09] (FW2 19), variants *ape* (4796), *pe* (1930) [I, V15; ranks V computed].
 - **Use:** action in progress; with a time word, a planned future; rarely with state verbs.
 - **Pitfalls:** en: *ap* with state verbs; fr: missing the future reading. *Contrast:* en (map contrast notes): **Heritage learners** (English-dominant): strong `bare-verb-reading`, `progressive-ap`, `greetings-politeness` and listening; gaps in `anterior-te` and `tma-combinations`, in `official-1979-spelling` (they often write by English or French intuition), in `formal-register` and `address-and-respect-terms` beyond the family, and in `academic-lexicon`. Place by level check; offer spelling and register tracks early *(judgement)*.
 - **Teach and prove:** timeline cards (now vs later with a time word); items: choose reading. Mastery: 85% correct readings and productive use for "now".
 - **Sources:** *Map row source:* V15; APiCS 49 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15; ranks V computed]. Placement or policy choices marked *(judgement)*.
 
 ### `near-future-pral`
-- **Form:** *pral* (FW2 48), *prale*, *apral*, *pra* [I, V15].
+- **Form:** *pral* "near or definite future", "going to" [V Wikipedia "Haitian Creole" (tense markers), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09] (FW2 48); *prale*, *apral*, *pra* [I, V15].
 - **Use:** imminent or planned future, "going to".
 - **Pitfalls:** fr: *aller* + infinitive calque with *ale*; all: confusing *pral* with *pa* in fast speech.
 - **Teach and prove:** contrast with `progressive-ap` + time word; recognition of variants. Mastery: productive *pral* for plans in 85% of slots.
@@ -323,18 +323,18 @@ every criterion ≥3 on two tasks on different days.
 - **Sources:** *Map row source:* CEFR; frequency list [V-doc `docs/curriculum/ht.md`, A1 table]. Placement or policy choices marked *(judgement)*.
 
 ### `oral-vowels-ht`
-- **Form:** *Contrast:* seven oral vowels *i e è a ò o ou*; *e/è* and *o/ò* are phonemic [I, V15]. *Minimal-pair families:* closed vs open mid vowel, front and back; drawn from recorded clips, never invented.
+- **Form:** *Contrast:* seven oral vowels *i e è a ò o ou*; *e/è* and *o/ò* are phonemic [V AKA Dezyèm Rezolisyon sou Òtograf (Sept 2023) §1.3 (/e/ against /ε/, /o/ against /ɔ/), akademikreyol.net, read 2026-12-09]; V15 [I]. *Minimal-pair families:* closed vs open mid vowel, front and back; drawn from recorded clips, never invented.
 - **Use:** *Map row:* i, e, è, a, ò, o, ou: the open and closed mid vowels are distinct sounds and distinct letters, and each letter has one value. Serves `cando.a1.phonology`.
 - **Pitfalls:** *Native notes:* es, en: no open/closed distinction (es) or diphthongs (en); pt, fr: positive transfer. *Contrast:* en (map contrast notes): `oral-vowels-ht`, `nasal-vowels-ht`: nasal vowels are new; English diphthongises *e* and *o*. es (map contrast notes): `oral-vowels-ht`: Spanish has five vowels; *è*/*e* and *ò*/*o* are new contrasts. zh-Hans (map contrast notes): `oral-vowels-ht`, `r-w-y-glides`: the *è*/*e* contrast and the glide *r*. pt-BR (map contrast notes): `oral-vowels-ht`: the open/closed *e* and *o* contrast transfers well.
 - **Teach and prove:** *Scoring:* transcript-only today (did the word come out right); later phoneme scoring of the mid-vowel pairs. recognition = listen to a recorded word (CMU or VOA audio, or a clip slice) and pick the vowel letter (*e*/*è*, *o*/*ò*); recall = spell the heard word. Both are answerable today without phoneme scoring. Mastery evidence: those items on two days at the earn line; production scoring waits for forced alignment (resolver, 9 Dec 2026).
 - **Sources:** *Map row source:* V15; APiCS 49 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15].
 
 ### `nasal-vowels-ht`
-- **Form:** *Contrast:* three nasal vowels *an*, *en*, *on*; the rare *oun* in a few words, mostly of African origin [V, secondary: Wikipedia "Haitian Creole", 9 Dec 2026]; other marginal high nasal vowels (verify); nasal colouring next to nasal consonants [V-doc `ht.md`: APiCS "present in a limited way"]. *Families:* oral vowel + *n* (written *èn*, *àn*) vs nasal vowel (*en*, *an*).
+- **Form:** *Contrast:* three nasal vowels *an*, *en*, *on*; the rare *oun* in a few words, mostly of African origin [V Wikipedia "Haitian Creole" (Orthography), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]; other marginal high nasal vowels (verify); nasal colouring next to nasal consonants [V-doc `ht.md`: APiCS "present in a limited way"]. *Families:* oral vowel + *n* (written *èn*, *àn*) vs nasal vowel (*en*, *an*).
 - **Use:** *Map row:* The three nasal vowels written an, en, on, the marginal oun (a few words, mostly of African origin) and other rare high nasal vowels, and the nasal colouring that oral vowels take next to a nasal consonant. Serves `cando.a1.phonology`, `cando.a1.reading`.
 - **Pitfalls:** *Native notes:* en, es, zh: pronounce a following [n]; hi, pt, fr: positive transfer. *Contrast:* en (map contrast notes): `oral-vowels-ht`, `nasal-vowels-ht`: nasal vowels are new; English diphthongises *e* and *o*. es (map contrast notes): `nasal-vowels-ht`: Spanish has no nasal vowels; learners pronounce *n* after the vowel. hi (map contrast notes): `nasal-vowels-ht`: Hindi has nasal vowels; positive transfer. pt-BR (map contrast notes): `nasal-vowels-ht`: positive transfer, but Kreyòl nasal vowels are not diphthongs.
 - **Teach and prove:** *Scoring:* transcript-only today; later oral vs nasal vowel identity. recognition = listen to a recorded word and pick oral vowel + *n* or nasal vowel (*àn*/*an*, *èn*/*en*); recall = spell the heard word. Answerable today. Mastery evidence: those items on two days at the earn line. This concept gates `determiner-allomorphs`, `official-1979-spelling` and `nasal-assimilation`, so it must always have answerable items (resolver, 9 Dec 2026).
-- **Sources:** *Map row source:* V15; APiCS 49 ("present in a limited way") [V]; marginal vowels (verify) [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [V, secondary: Wikipedia "Haitian Creole", 9 Dec 2026]; [V-doc `ht.md`: APiCS "present in a limited way"].
+- **Sources:** *Map row source:* V15; APiCS 49 ("present in a limited way") [V]; marginal vowels (verify) [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [V Wikipedia "Haitian Creole" (Orthography), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]; [V-doc `ht.md`: APiCS "present in a limited way"].
 
 ### `no-front-rounded-vowels`
 - **Form:** *Contrast:* French [y ø œ] correspond to Kreyòl *i*, *e*, *è* [I, V15].
@@ -351,11 +351,11 @@ every criterion ≥3 on two tasks on different days.
 - **Sources:** *Map row source:* V15; VD07 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [I, V15].
 
 ### `official-1979-spelling`
-- **Form:** *Contrast:* 32 symbols, one letter or digraph per sound: *ch*, *j*, *ou*, *ng*, *è*, *ò*, *an/en/on*, *àn/èn*, the rare *ui* ([ɥi], perhaps only in "eight") and *oun* (nasal, a few words), *h* in a few words [V, secondary: Wikipedia "Haitian Creole", Orthography, 9 Dec 2026; I for the rest].
+- **Form:** *Contrast:* 32 symbols, one letter or digraph per sound: *ch*, *j*, *ou*, *ng*, *è*, *ò*, *an/en/on*, *àn/èn*, the rare *ui* ([ɥi]; the AKA 2023 list writes the sound *u*, named "ui", and gives *uit*, *kuit*, *pwodui*, *sue* as examples [V AKA Dezyèm Rezolisyon sou Òtograf (Sept 2023) §1.7, akademikreyol.net, read 2026-12-09]) and *oun* (nasal, a few words), *h* in a few words [V Wikipedia "Haitian Creole" (Orthography), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09; I for the rest].
 - **Use:** *Map row:* The 1979 spelling: 32 symbols, one letter or digraph per sound, no silent letters; accented è and ò; ch, j, ou, ng, the rare ui and oun, and h in a few words; en (nasal) against èn (oral vowel plus n), the grave accent on à before n for an oral vowel; no French spellings. Below C1, older printed spellings appear only as labelled images beside the 1979 form. Serves `cando.a1.phonology`, `cando.a1.writing`, `cando.a1.reading`.
 - **Pitfalls:** *Native notes:* fr: silent letters, *u*, *qu*, *é*; en: double letters; heritage: writes by English or French intuition. *Contrast:* en (map contrast notes): `official-1979-spelling`: no silent letters; English spelling habits (*ou* for /u/ is shared, but double letters and final *e* are not). en (map contrast notes): **Heritage learners** (English-dominant): strong `bare-verb-reading`, `progressive-ap`, `greetings-politeness` and listening; gaps in `anterior-te` and `tma-combinations`, in `official-1979-spelling` (they often write by English or French intuition), in `formal-register` and `address-and-respect-terms` beyond the family, and in `academic-lexicon`. Place by level check; offer spelling and register tracks early *(judgement)*. fr (map contrast notes): `official-1979-spelling`, `standard-orthography-in-writing`: the main production risk. French natives write French spellings (silent letters, *u* for /i/, *qu*, *c*, *é*) and French word divisions; the grader must flag these, not silently accept them *(judgement)*.
 - **Teach and prove:** *Scoring:* spelling items graded against the 1979 norm from A2. At A1 a missing grave accent is corrected and **does not count against** the spelling score; a wrong letter does (map call 6) (resolver, 9 Dec 2026). sound-to-letter dictation from recorded words. Mastery: correct spelling of known words at the earn line (accents excluded at A1, included from A2). Older printed spellings (Rhymes & tales: Sylvain, Durand) appear below C1 only as a labelled image beside the 1979 text, never as text to learn (resolver, 9 Dec 2026).
-- **Sources:** *Map row source:* ORT79; V15 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [V, secondary: Wikipedia "Haitian Creole", Orthography, 9 Dec 2026; I for the rest]. Placement or policy choices marked *(judgement)*.
+- **Sources:** *Map row source:* ORT79; V15 [I] [V-doc `docs/curriculum/ht.md`, A1 table]. *Tags carried in this entry:* [V Wikipedia "Haitian Creole" (Orthography), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09; I for the rest]. Placement or policy choices marked *(judgement)*.
 
 ### `alphabet-and-spelling-aloud`
 - **Form:** *Contrast:* letter names, accents and digraphs for spelling names aloud [I].
@@ -431,7 +431,7 @@ every criterion ≥3 on two tasks on different days.
 ## A2
 
 ### `anterior-te`
-- **Form:** *te* (FW2 11), short *t* (81) [I, V15, L98].
+- **Form:** *te* "simple past" and the short *t* in *t ap* "past progressive" [V Wikipedia "Haitian Creole" (tense markers), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09] (FW2 11, short *t* 81); V15, L98 [I].
 - **Use:** past for state verbs and adjectives; past-before-past for action verbs; background in narratives.
 - **Pitfalls:** en, fr: *te* on every past action verb (overmarking); heritage: under-use in writing. *Contrast:* en (map contrast notes): **Heritage learners** (English-dominant): strong `bare-verb-reading`, `progressive-ap`, `greetings-politeness` and listening; gaps in `anterior-te` and `tma-combinations`, in `official-1979-spelling` (they often write by English or French intuition), in `formal-register` and `address-and-respect-terms` beyond the family, and in `academic-lexicon`. Place by level check; offer spelling and register tracks early *(judgement)*. fr (map contrast notes): `invariant-verbs`, `bare-verb-reading`, `anterior-te`, `tma-combinations`: no conjugation; French natives look for tense in the verb and misread unmarked action verbs.
 - **Teach and prove:** contrast bare action verb vs *te* + action verb in captioned clips; items: choose reading. Mastery: 85% correct readings, 85% correct productive choice.
@@ -446,10 +446,10 @@ every criterion ≥3 on two tasks on different days.
 
 ### `future-va`
 - **Form:** *va*, *a*, *ava*, *av* (FW2: *va* 521, *av* 3333) [I; ranks V computed].
-- **Use:** the plain or indefinite future, intentions and promises, less tied to a plan than *pral*; *pral* is the near or definite planned future; *ap* + time word for scheduled plans [V, secondary: Wikipedia "Haitian Creole" gives *pral* as near or definite future and *a* as the plain future; fine contrast (verify) against V15]. In written news *pral* and *ap* outnumber it [V computed ranks] (resolver, 9 Dec 2026).
+- **Use:** the plain or indefinite future, intentions and promises, less tied to a plan than *pral*; *pral* is the near or definite planned future; *ap* + time word for scheduled plans [V Wikipedia "Haitian Creole" (tense-marker table), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09: *pral* "near or definite future", *a* "future" with "some limitations on use"; the finer contrast is (verify) against V15]. In written news *pral* and *ap* outnumber it [V computed ranks] (resolver, 9 Dec 2026).
 - **Pitfalls:** all: confusing *a* (future) with *a* (determiner) and *a* (preposition).
 - **Teach and prove:** contrast with *pral* (planned/near vs plain/promise); disambiguation items for *a*. Mastery: correct choice at the earn line; content on the fine contrast waits for the V15 check.
-- **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, A2 table]. *Tags carried in this entry:* [I; ranks V computed]; [V, secondary: Wikipedia "Haitian Creole" gives *pral* as near or definite future and *a* as the plain future; fine contrast (verify) against V15]; [V computed ranks].
+- **Sources:** *Map row source:* V15 [I] [V-doc `docs/curriculum/ht.md`, A2 table]. *Tags carried in this entry:* [I; ranks V computed]; [V Wikipedia "Haitian Creole" (tense-marker table), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09: *pral* "near or definite future", *a* "future" with "some limitations on use"; the finer contrast is (verify) against V15]; [V computed ranks].
 
 ### `negation-with-tma`
 - **Form:** *pa* + marker(s) + verb; contractions *p ap*, *pa t* in speech [I].
@@ -1207,11 +1207,11 @@ every criterion ≥3 on two tasks on different days.
 - **Sources:** *Map row source:* CEFR; [I] [V-doc `docs/curriculum/ht.md`, B2 table].
 
 ### `standard-orthography-in-writing`
-- **Form:** *Content:* word division, hyphenation, the determiner written separately, the 1979 norm and the AKA 2017 proposals (adoption (verify), map call 7) [V-doc map].
-- **Use:** *Map row:* Word division, hyphenation and the determiner in careful writing; the 1979 spelling as the norm and the AKA's 2017 proposals. Serves `cando.b2.writing`, `cando.b2.reading`.
+- **Form:** *Content:* word division, hyphenation, the determiner written separately, the 1979 norm and the AKA resolutions of 2017 (First) and 2023 (Second, which takes priority where unclear) [V AKA Dezyèm Rezolisyon sou Òtograf (Sept 2023) Introduction, akademikreyol.net, read 2026-12-09] (adoption by writers (verify), map call 7).
+- **Use:** *Map row:* Word division, hyphenation and the determiner in careful writing; the 1979 spelling as the norm and the AKA's 2017 and 2023 orthography resolutions. Serves `cando.b2.writing`, `cando.b2.reading`.
 - **Pitfalls:** *Contrast:* fr (map contrast notes): `official-1979-spelling`, `standard-orthography-in-writing`: the main production risk. French natives write French spellings (silent letters, *u* for /i/, *qu*, *c*, *é*) and French word divisions; the grader must flag these, not silently accept them *(judgement)*.
 - **Teach and prove:** proofreading tasks; mastery 85%.
-- **Sources:** *Map row source:* ORT79; AKA [V for 2017 proposal, secondary] [V-doc `docs/curriculum/ht.md`, B2 table]. *Tags carried in this entry:* [V-doc map]. Placement or policy choices marked *(judgement)*.
+- **Sources:** *Map row source:* ORT79 [I]; AKA First Resolution (June 2017) and Second Resolution (Sept 2023) [V AKA Dezyèm Rezolisyon sou Òtograf (Sept 2023) Introduction, akademikreyol.net, read 2026-12-09] [V-doc `docs/curriculum/ht.md`, B2 table]. *Tags carried in this entry:* [V-doc map]. Placement or policy choices marked *(judgement)*.
 
 ### `media-kreyol-register`
 - **Form:** *Content:* radio news style, French-derived terms and calques; VOA Kreyòl as the main model (PD, [V-doc african-creole.md §3.2]).

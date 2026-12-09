@@ -12,6 +12,11 @@ owner: 3
 open: 0
 log_rows: 22
 log_owner: 14
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 4
+evidence_claims_corrected: 1
 ```
 
 # Korean (ko): reviews and disagreement log
@@ -263,3 +268,31 @@ No invented Korean sentence was found in any migration text. No id was renamed o
 **Totals:** 9 findings (2 major, 7 minor), 9 applied, 0 owner, 0 rejected. No owner row asked for
 this check (the log has none), so no row was closed; no new log row or judgement call is needed.
 The gate block counts above cover reviewers A and B and are unchanged; `open` stays 0.
+
+## Evidence pass (sources fetched)
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | KOGL licence types page | https://www.kogl.or.kr/info/licenseTypeInfo.do | fetched 2026-12-09 | type 1: attribution only, commercial use and derivatives allowed | 0 (frequency gate already [V]) | 0 |
+| 2 | KOGL type 1 page | https://www.kogl.or.kr/info/licenseType1.do | fetched 2026-12-09 | same terms; attribution, commercial use, derivatives | 0 | 0 |
+| 3 | NIKL learner vocabulary list (English page) | https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70 | fetched 2026-12-09 | 5,965 words, A 982 / B 2,111 / C 2,872, May 2003, KOGL type 1 | 0 (map [V] tags re-sourced with URL and date: 3) | 0 |
+| 4 | NIKL learner vocabulary list (Korean page) | https://www.korean.go.kr/front/etcData/etcDataView.do?mn_id=46&etc_seq=71 | fetched 2026-12-09 | same counts and licence | 0 | 0 |
+| 5 | NIKL newsletter 2018 no. 2, Kim Jungseop, ISC levels | https://www.korean.go.kr/nkview/nklife/2018_2/28_0202.pdf | fetched 2026-12-09 (PDF text read with pdftotext) | level grouping 1-2 / 3-4 / 5-6; stages 2010-2017; no CEFR mapping | 1 ([V, secondary] re-tagged as read) | 1 |
+| 6 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | MIT for code, CC-by-sa-4.0 for content; 2018 lists from OpenSubtitles2018 | 0 (already [V]) | 0 |
+| 7 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | grant not limited to noncommercial; ShareAlike 3(b) | 0 (already [V]) | 0 |
+| 8 | Kiwi LICENSE | https://raw.githubusercontent.com/bab2min/Kiwi/main/LICENSE | fetched 2026-12-09 | Apache License 2.0 | 0 (gate tag cites PyPI metadata) | 0 |
+| 9 | Leipzig API description | https://api.wortschatz-leipzig.de/ws/v3/api-docs | fetched 2026-12-09 | API licensed CC BY 4.0; no Korean corpus named | 0 | 0 |
+| 10 | Help:IPA/Korean (English Wikipedia; secondary, built on Lee 1999) | https://en.wikipedia.org/wiki/Help:IPA/Korean | fetched 2026-12-09 | lax-stop voicing, ㅅ palatalisation, coda neutralisation, vowel length | 4 | 0 |
+| 11 | PHOIBLE source page, Lee (1993) | https://phoible.org/sources/kor_lee1993 | fetched 2026-12-09 | Lee 1993 JIPA 23 is PHOIBLE's Korean source; inventory UZ 2197 | 0 (citation only) | 0 |
+| 12 | JIPA Lee 1993 illustration (Cambridge) | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/korean/ | unreachable: HTTP 404 | the illustration's own inventory | 0 | 0 |
+| 13 | Leipzig usage page | https://wortschatz-leipzig.de/usage | unreachable: Anubis anti-bot challenge | download licence (D17 stays open as an owner item) | 0 | 0 |
+
+Not fetched: TOPIK level descriptions (no URL cited), stdict.korean.go.kr (reachability only claim).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | ko.md | Reference descriptions, ISC | "four stages from 2010 to 2017, six levels" | 2010-2011 model study, four research stages, 2016 revision, 2017 application study; six levels plus an open-ended 6+; no CEFR equivalence stated | NIKL newsletter 2018 (row 5) |
+
+No tag was downgraded. The mapping of ISC levels to A1-C2 in the map remains the author's judgement; the article gives no mapping.

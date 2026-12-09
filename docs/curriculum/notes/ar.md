@@ -392,7 +392,7 @@ Say it before typing is proved.
 - **Use:** the map row: Lines, pages and books run right to left; digits and Latin words inside Arabic text run left to right, so a mixed line is read in both directions.
 - **Pitfalls:** reading digits inside an Arabic line right to left (all); losing the place when a Latin brand name or price breaks the line (all); assuming a book opens from the left (all except heritage learners).
 - **Teach and prove:** order-tapping items; mastery = 10 mixed lines tapped in the right order. Mastery profile: S. Scoring: tap-in-reading-order items; no audio. Minimal-pair families: mixed lines with prices and brand names. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
-- **Sources:** Unicode bidirectional algorithm, UAX 9 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
+- **Sources:** Unicode bidirectional algorithm, UAX 9 [V UAX 9 Unicode Bidirectional Algorithm v18.0.0 rev 52 (Arabic-Indic digits are class AN, shown left to right), unicode.org/reports/tr9/, read 2026-12-09]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
 ### `script-letters-set-1`
 - **Form:** ا ل م ن ي و ه ر ب ت in all positions.
@@ -490,7 +490,7 @@ Say it before typing is proved.
 - **Use:** the map row: The digits ٠١٢٣٤٥٦٧٨٩, used in Egypt on prices, number plates, buses and forms alongside 0 to 9; numbers are read left to right.
 - **Pitfalls:** confusing ٥ (5) with 0 and ٠ (0) with a dot (all); confusing the mirror shapes ٧ (7) and ٨ (8), and ٢ (2) with ٣ (3) (all); reading ٦ (6) as a Western 7 (all); reading multi-digit numbers right to left (all).
 - **Teach and prove:** match and dictation; mastery = 20 multi-digit numbers read. Mastery profile: S. Scoring: recognition and typing. Minimal-pair families: prices, plates, phone numbers. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
-- **Sources:** Unicode Arabic-Indic digits [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
+- **Sources:** Unicode Arabic-Indic digits [V Unicode Arabic chart U+0600–06FF, unicode.org/charts/PDF/U0600.pdf (Unicode 18.0.0): ARABIC-INDIC DIGIT ZERO to NINE at U+0660–0669, read 2026-12-09]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
 ### `script-handwriting-strokes`
 - **Form:** right-to-left strokes, body first, dots and marks last.

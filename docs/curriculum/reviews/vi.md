@@ -13,6 +13,11 @@ owner: 0
 owner_log_rows: 11
 blockers: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 8
+evidence_sources_unreachable: 3
+evidence_tags_upgraded: 4
+evidence_claims_corrected: 0
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/vi.md`
@@ -365,3 +370,32 @@ coverage block's other notes; the consonant, vowel and tone tables; the minimal 
 register-boundary and pronunciation Pitfalls. No id was renamed or deleted, no level or
 prerequisite changed, no example sentence was added. Gate counts are unchanged (the suite does
 not count reviewer C); `open` stays 0.
+
+---
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09. No example sentence was added; Vietnamese forms are unchanged.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | FrequencyWords README (licence) | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | "MIT License for code. CC-by-sa-4.0 for content."; 2018 lists from OPUS OpenSubtitles2018 (`licence_checked` stays, matches) | 0 | 0 |
+| 2 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | grant has no non-commercial limit; adapted material under same licence (matches "commercial_use: yes", "share_alike: yes") | 0 | 0 |
+| 3 | wordfreq README | https://github.com/rspeer/wordfreq | fetched 2026-12-09 | Vietnamese from Wikipedia, subtitles, web; data redistributable under CC BY-SA 4.0 (README does not say which terms apply to Vietnamese; the OpenSubtitles attribution terms also appear); "unlikely to be updated again"; tokeniser is the default Unicode UAX #29 rules with no Vietnamese exception | 1 | 0 |
+| 4 | OPUS OpenSubtitles page | https://opus.nlpl.eu/legacy/OpenSubtitles.php | fetched 2026-12-09 (first 100,000 of about 774,000 characters read; no licence statement in that part) | link to opensubtitles.org and citation of Lison and Tiedemann 2016 requested | 0 | 0 |
+| 5 | VnCoreNLP LICENSE.md | https://raw.githubusercontent.com/vncorenlp/VnCoreNLP/master/LICENSE.md | fetched 2026-12-09 | GNU GPL, "either version 3 of the License, or (at your option) any later version" (existing [V] holds); the repository landing page does not itself name the licence | 0 | 0 |
+| 6 | UD Vietnamese-VTB README | https://github.com/UniversalDependencies/UD_Vietnamese-VTB | fetched 2026-12-09 (README via raw.githubusercontent.com) | "License: CC BY-SA 4.0" (existing [V] holds) | 0 | 0 |
+| 7 | Wikipedia "Vietnamese phonology" | https://en.wikipedia.org/wiki/Vietnamese_phonology | fetched 2026-12-09 | Kirby 2011 citation (41(3): 381–392, doi:10.1017/S0025100311000181) and "Kirby (2011:384)" for the vowel charts; ă and â shorter, closed syllables only; six-tone table; Hanoi *hỏi* mid falling (31) per Nguyễn and Edmondson 1998 (the existing [V, secondary] tags hold) | 2 (the *ă*/*â* length claim; with row 8 the Kirby citation) | 0 |
+| 8 | Kirby 2011, JIPA 41(3), Cambridge landing page | https://www.cambridge.org/core/product/identifier/S0025100311000181/type/journal_article | fetched 2026-12-09 (abstract, authors, references only; full text is a PDF not read) | bibliographic details of the citation only | 1 (map line 138) + 1 (map Sources) | 0 |
+| 9 | Kirby 2011, author PDF | http://www.lel.ed.ac.uk/~jkirby/docs/kirby2011vietnamese.pdf | unreachable: served a "Please wait while your request is being verified" bot check, no PDF | none | 0 | 0 |
+| 10 | Circular 17/2015/TT-BGDĐT (KNL), thuvienphapluat.vn | https://thuvienphapluat.vn/van-ban/Giao-duc/Thong-tu-17-2015-TT-BGDDT-Khung-nang-luc-tieng-Viet-dung-cho-nguoi-nuoc-ngoai-282461.aspx | unreachable: HTTP 403 (bot challenge) | none; every level placement stays [I] | 0 | 0 |
+| 11 | Circular 17/2015/TT-BGDĐT, moet.gov.vn PDF | https://moet.gov.vn/content/vanbanphapluat/Lists/Vn%20bn%20Php%20lut/Attachments/1264/17_2015_TT_BGDDT.pdf | unreachable: HTTP 503 | none | 0 | 0 |
+
+Rows 7 and 8 together account for 4 upgrades: the *ă*/*â* length claim (`phonology/vi.md`), the wordfreq tokenisation claim (`frequency/vi.md`, row 3), and the Kirby citation in the map's source list and its Sources section. The Kirby vowel, tone and consonant claims themselves stay secondary ([V, secondary] via Wikipedia) because Kirby's text was not read; open owner row 11 (KNL descriptors) and the Hanoi *hỏi* item in D7 remain open for the same reason.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+
+No claim was contradicted by a fetched source.

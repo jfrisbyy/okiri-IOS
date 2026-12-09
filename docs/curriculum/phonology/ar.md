@@ -170,7 +170,7 @@ when it turns the word into another word. **Minimal pairs** are labels or single
 - **Common errors:** reading digits inside an Arabic line right to left (all); losing the place when a Latin brand name or price breaks the line (all); assuming a book opens from the left (all except heritage learners). [I]
 - **Minimal pairs:** mixed lines with prices and brand names. Example forms in the map row: ٢٥ جنيه [I]. All [I].
 - **Scoring:** tap-in-reading-order items; no audio. Teaching and mastery: order-tapping items; mastery = 10 mixed lines tapped in the right order. Mastery profile: S.
-- **Sources:** Unicode bidirectional algorithm, UAX 9 [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
+- **Sources:** Unicode bidirectional algorithm, UAX 9 [V UAX 9 Unicode Bidirectional Algorithm v18.0.0 rev 52 (Arabic-Indic digits are class AN, shown left to right), unicode.org/reports/tr9/, read 2026-12-09]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
 
 ### `script-letters-set-1`
 - **Target:** (A1, Script track) The ten most frequent letters first (ا ل م ن ي و ه ر ب ت), each met in a real word in the first lesson. Contrast to learn: ا ل م ن ي و ه ر ب ت in all positions.
@@ -268,7 +268,7 @@ when it turns the word into another word. **Minimal pairs** are labels or single
 - **Common errors:** confusing ٥ (5) with 0 and ٠ (0) with a dot (all); confusing the mirror shapes ٧ (7) and ٨ (8), and ٢ (2) with ٣ (3) (all); reading ٦ (6) as a Western 7 (all); reading multi-digit numbers right to left (all). [I]
 - **Minimal pairs:** prices, plates, phone numbers. Example forms in the map row: ٢٥ = 25 [I]. All [I].
 - **Scoring:** recognition and typing. Teaching and mastery: match and dictation; mastery = 20 multi-digit numbers read. Mastery profile: S.
-- **Sources:** Unicode Arabic-Indic digits [I]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
+- **Sources:** Unicode Arabic-Indic digits [V Unicode Arabic chart U+0600–06FF, unicode.org/charts/PDF/U0600.pdf (Unicode 18.0.0): ARABIC-INDIC DIGIT ZERO to NINE at U+0660–0669, read 2026-12-09]; old notes §2 and §3 [V-doc `docs/curriculum/notes/ar.md`, interim version]; statements [I] unless tagged.
 
 ### `script-handwriting-strokes`
 - **Target:** (A1, Script track) Tracing each letter right to left, body first and dots and marks last, then joined forms in short words; practised by finger tracing. Contrast to learn: right-to-left strokes, body first, dots and marks last.

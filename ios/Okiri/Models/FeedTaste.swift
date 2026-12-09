@@ -86,11 +86,15 @@ nonisolated struct DeclaredFeedInterests: Codable, Sendable {
     private(set) var declaration: Set<FeedTopic> = []
     private(set) var targetSeeds: [String: Set<FeedTopic>] = [:]
 
-    mutating func declare(_ topics: Set<FeedTopic>, tree: FeedTopicTree) {
-        declaration = topics.intersection(Self.broadTopics).filter { topic in
-            guard let node = tree.level1Node(for: topic) else { return false }
+    static func availableTopics(in tree: FeedTopicTree) -> [FeedTopic] {
+        FeedTopic.allCases.filter { topic in
+            guard broadTopics.contains(topic), let node = tree.level1Node(for: topic) else { return false }
             return tree.isTaste(node) && !tree.isSensitive(node)
         }
+    }
+
+    mutating func declare(_ topics: Set<FeedTopic>, tree: FeedTopicTree) {
+        declaration = topics.intersection(Self.availableTopics(in: tree))
     }
 
     mutating func startTarget(_ code: String) {

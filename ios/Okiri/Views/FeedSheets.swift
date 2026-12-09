@@ -170,9 +170,11 @@ struct FeedSettingsSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
+    @State private var futureTargetInterests: Set<FeedTopic>
 
     init(model: FeedModel) {
         self.model = model
+        _futureTargetInterests = State(initialValue: model.futureTargetInterests)
     }
 
     var body: some View {
@@ -181,6 +183,7 @@ struct FeedSettingsSheet: View {
                 header
                 cardTypes
                 levelSection
+                futureTargetInterestSection
                 FollowingSection(model: model)
                 NewsPreferencesSection()   // FE-14
                 LearnerProfileSection(model: model)   // FE-17/FE-23: every answer editable, Kiri's memory
@@ -276,6 +279,36 @@ struct FeedSettingsSheet: View {
         }
         .buttonStyle(GlassCapsuleButtonStyle(tint: selected ? Theme.primary : nil, fullWidth: true))
         .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private var futureTargetInterestSection: some View {
+        let options = model.futureTargetInterestOptions
+        if !options.isEmpty {
+            VStack(alignment: .leading, spacing: Space.md) {
+                sectionTitle("Interests for new languages")
+                Text("Choose topics to help pick your first cards when you start another language.")
+                    .scaledFont(14)
+                    .foregroundStyle(Theme.textMuted)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 128), spacing: Space.sm)], spacing: Space.sm) {
+                    ForEach(options) { topic in
+                        let selected = futureTargetInterests.contains(topic)
+                        Button {
+                            Haptics.select()
+                            var topics = futureTargetInterests
+                            if selected { topics.remove(topic) } else { topics.insert(topic) }
+                            model.setFutureTargetInterests(topics)
+                            futureTargetInterests = model.futureTargetInterests
+                        } label: {
+                            Label(topic.label, systemImage: selected ? "checkmark.circle.fill" : "circle")
+                                .scaledFont(14, weight: .semibold)
+                        }
+                        .buttonStyle(GlassCapsuleButtonStyle(tint: selected ? Theme.primary : nil, fullWidth: true))
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
+                }
+            }
+        }
     }
 
     // MARK: Learned

@@ -1810,6 +1810,19 @@ final class FeedModel {
     /// "What it learned about you", strongest first.
     var learnedTopics: [FeedTopicAffinity] { store.feedTaste.learnedTopics }
 
+    var futureTargetInterestOptions: [FeedTopic] {
+        guard store.isCurrentPersonalTasteScope(followScope) else { return [] }
+        return DeclaredFeedInterests.availableTopics(in: tasteTree)
+    }
+
+    var futureTargetInterests: Set<FeedTopic> {
+        store.declaredFeedInterests(in: followScope)
+    }
+
+    func setFutureTargetInterests(_ topics: Set<FeedTopic>) {
+        store.setDeclaredFeedInterests(topics, in: followScope, tree: tasteTree)
+    }
+
     /// Forget what the feed learned (settings stay).
     func resetTaste(now: Date = Date()) {
         guard readsActiveLearningTarget else { return }

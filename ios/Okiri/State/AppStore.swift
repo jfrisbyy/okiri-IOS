@@ -4344,7 +4344,7 @@ extension AppStore {
         isCurrentPersonalTasteScope(scope)
     }
 
-    private func isCurrentPersonalTasteScope(_ scope: FeedTasteScope) -> Bool {
+    func isCurrentPersonalTasteScope(_ scope: FeedTasteScope) -> Bool {
         scope.context == .personal && scope.targetLanguageCode == currentTargetLanguage.code
             && scope == feedTasteScope(targetLanguageCode: scope.targetLanguageCode)
     }
@@ -4353,6 +4353,11 @@ extension AppStore {
     func setDeclaredFeedInterests(_ topics: Set<FeedTopic>, in scope: FeedTasteScope, tree: FeedTopicTree) {
         guard isCurrentPersonalTasteScope(scope) else { return }
         updateDeclaredFeedInterests { $0.declare(topics, tree: tree) }
+    }
+
+    func declaredFeedInterests(in scope: FeedTasteScope) -> Set<FeedTopic> {
+        guard isCurrentPersonalTasteScope(scope) else { return [] }
+        return declaredFeedInterests(for: scope.learnerID).declaration
     }
 
     func declaredFeedInterestSeed(in scope: FeedTasteScope) -> Set<FeedTopic> {

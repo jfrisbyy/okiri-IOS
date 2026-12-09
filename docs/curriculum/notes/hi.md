@@ -424,7 +424,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Use:** reading nasal vowels and nasal consonants in frequent words (हाँ, में, हैं, हिंदी).
 - **Pitfalls:** learners treat the dot in में and हैं as sloppy spelling or read the dot as a full n everywhere; chandrabindu and anusvara are not distinguished in typing.
 - **Teach and prove:** spot-the-nasal items; mastery = reading हाँ, मैं, में, हैं, हिंदी correctly. Scoring: recognition; answers with the dot for chandrabindu accepted (normaliser, `non-latin-foundation.md` §7.2 [V-doc]); chandrabindu with an above-headline sign is flagged as non-standard but not failed. Learners are told that में and हैं are the standard spellings, not sloppy ones. Minimal pairs: oral vs nasal vowel words (`nasal-vowels`).
-- **Sources:** Central Hindi Directorate spelling standard (2024), §3.6.2 read by the resolver 9 Dec 2026 [V]; the rest of the standard not read [I]; notes text by the AI author from the references as recalled, not re-read [I]; CHD §3.6.2.3 and §3.6.2.5 read 9 Dec 2026 [V]; `docs/non-latin-foundation.md` [V-doc]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
+- **Sources:** Central Hindi Directorate spelling standard (2024), §3.6.2 read by the resolver 9 Dec 2026 [V]; the rest of the standard not read [I]; notes text by the AI author from the references as recalled, not re-read [I]; `docs/non-latin-foundation.md` [V-doc]; Use and Pitfalls written in the migration (9 Dec 2026) [I]
 
 ### `script-common-conjuncts`
 - **Form:** half forms, stacked forms and the virama; the 20 most frequent clusters only (क्य, स्त, प्र, त्र, क्ष, ज्ञ and the like); doubled letters for geminates. Readings that differ from the parts: क्ष read kʃ, ज्ञ read gy (not j + ñ). म्ह, न्ह, ल्ह are read as one breathy sonorant (तुम्हें, उन्हें, कुल्हाड़ी), not as n + a separate h.
@@ -521,35 +521,35 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Form:** name with मेरा नाम + है; origin with से; job with the copula; the expected questions recognised.
 - **Use:** first meetings; Indian small talk asks early about family, marriage, work and where you live.
 - **Pitfalls:** Register boundary: आप forms throughout; personal questions are normal and can be answered briefly.
-- **Teach and prove:** guided role play; mastery = a five-part self-introduction and answers to the four common questions. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** guided role play; mastery = a five-part self-introduction and answers to the four common questions. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `likes-and-dislikes`
 - **Form:** पसंद होना with को; अच्छा लगना as an unanalysed A1 chunk (analysed in A2 `lagna-constructions`); भी for me too; नहीं for not.
 - **Use:** food, films, cricket, music.
 - **Pitfalls:** Register boundary: neutral; English words natives use for hobbies accepted.
-- **Teach and prove:** preference survey items; mastery = three likes and one dislike with the dative frame. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** preference survey items; mastery = three likes and one dislike with the dative frame. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `everyday-transactions`
 - **Form:** कितने का, दीजिए, the price in rupees, polite bargaining with थोड़ा कम; भैया and दीदी as address.
 - **Use:** shop, market, auto-rickshaw, chai stall; UPI or cash.
 - **Pitfalls:** Register boundary: आप and kin-term address; bargaining is normal at markets, not in fixed-price shops.
-- **Teach and prove:** role plays with listening for prices; mastery = complete a purchase and an auto fare negotiation. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** role plays with listening for prices; mastery = complete a purchase and an auto fare negotiation. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `simple-online-posts`
 - **Form:** past intransitive, मैंने + a few fixed perfectives as chunks, पसंद, बहुत अच्छा; emoji; romanised Hindi accepted. Form filling: the field labels नाम, शहर, पता, फ़ोन नंबर.
 - **Use:** a short post or comment about what you did or liked.
 - **Pitfalls:** Register boundary: informal; Devanagari or romanised both accepted.
-- **Teach and prove:** guided post with two slots; mastery = a two-line post with correct agreement, one line using a मैंने chunk (no analysis of ने required), and a simple form filled with the right field content in 4/4 fields, on two days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** guided post with two slots; mastery = a two-line post with correct agreement, one line using a मैंने chunk (no analysis of ने required), and a simple form filled with the right field content in 4/4 fields, on two days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `relaying-simple-information`
 - **Form:** numbers and times; बजे; प्लेटफ़ॉर्म नंबर as a chunk; who has the ticket or key with के पास (the reason for the `having-ke-paas` prerequisite); inviting others to add something with आप + -इए imperative or a क्या question (labels).
 - **Use:** passing on a platform number, time, price or name from a sign or announcement.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** listen to a short announcement, type the fact; mastery = 9/10 facts correct, plus one invitation frame chosen correctly in 2/2 group-chat items. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** listen to a short announcement, type the fact; mastery = 9/10 facts correct, plus one invitation frame chosen correctly in 2/2 group-chat items. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `greetings-politeness`
@@ -744,7 +744,7 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Sources:** McGregor [I]; spoken frequency (judgement); notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `manner-adverbs-hi`
-- **Form:** a noun or adjective + से (ध्यान से, आराम से, जल्दी से); तरह से after an adjective or a possessive; the -ए forms ऐसे, वैसे, कैसे, जैसे and धीरे; -आ adjectives such as अच्छा also used as adverbs (agreement in that use varies [I]); adverbs placed before the verb, or before the object for focus.
+- **Form:** a noun or adjective + से (ध्यान से, आराम से, जल्दी से); तरह से after an adjective or a possessive; the -ए forms ऐसे, वैसे, कैसे, जैसे and धीरे; -आ adjectives such as अच्छा also used as adverbs (agreement in that use varies [I]); adverbs placed before the verb.
 - **Use:** how something is done: carefully, comfortably, quickly, this way, slowly; requests and instructions at A2 (`polite-requests`); English has a suffix (-ly) where Hindi uses a postposition or a phrase.
 - **Pitfalls:** en, es, fr, pt-BR learners look for a suffix and produce non-words or use the bare adjective; ऐसे and ऐसा confused (adverb and adjective); placement after the verb (en).
 - **Teach and prove:** contrast card adjective against adverb with से; choose-the-form and typed fill-blank before the verb; Say-it lines with ध्यान से and जल्दी से; one scene target (giving an instruction). Mastery: 8 of 10 recognition items and 4 of 5 productive items on two days, and one productive use in a scene. Feed: standard set (§ Preamble).
@@ -880,35 +880,35 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Form:** और, लेकिन/पर, इसलिए, तो, फिर, क्योंकि, या, न … न.
 - **Use:** joining ideas in speech and short messages.
 - **Pitfalls:** Register boundary: पर and मगर spoken; लेकिन neutral.
-- **Teach and prove:** और, लेकिन, या are already A1 (pinned in `everyday-vocab`); this concept adds इसलिए, क्योंकि, तो, फिर and न … न. The `conjunctive-kar` prerequisite is kept because -के/-कर is the commonest spoken "and then" link and is contrasted with और फिर. Mastery = three connectors in a short spoken turn. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** और, लेकिन, या are already A1 (pinned in `everyday-vocab`); this concept adds इसलिए, क्योंकि, तो, फिर and न … न. The `conjunctive-kar` prerequisite is kept because -के/-कर is the commonest spoken "and then" link and is contrasted with और फिर. Mastery = three connectors in a short spoken turn. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `invitations-and-arrangements`
 - **Form:** subjunctive suggestions; चलें-type proposals; the indirect no with देखना.
 - **Use:** inviting, suggesting a time, accepting, declining politely.
 - **Pitfalls:** Register boundary: indirect refusals are normal; a blunt no is rude.
-- **Teach and prove:** role play; mastery = accept and decline in two ways each. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** role play; mastery = accept and decline in two ways each. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `online-transactions`
 - **Form:** English UI words inside Hindi; imperatives of apps.
 - **Use:** delivery apps, UPI, train booking, OTP.
 - **Pitfalls:** Register boundary: app Hindi is formal; chat support is Hinglish.
-- **Teach and prove:** app-screen reading items; mastery = complete a booking flow. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** app-screen reading items; mastery = complete a booking flow. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `relaying-the-main-point`
 - **Form:** कहना कि and बताना कि as frames.
 - **Use:** passing on the gist of a message or announcement.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** listen and relay; mastery = main point in one sentence of the learner's own. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** listen and relay; mastery = main point in one sentence of the learner's own. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `group-task-language`
 - **Form:** सोचना with आप for asking views; subjunctive suggestions; ठीक है for agreement.
 - **Use:** planning with friends or colleagues.
 - **Pitfalls:** Register boundary: तुम among peers, आप in mixed groups.
-- **Teach and prove:** group-plan simulation; mastery = suggest, ask and agree. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** group-plan simulation; mastery = suggest, ask and agree. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `polite-requests`
@@ -1134,77 +1134,77 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Form:** मतलब, यार, अच्छा, वैसे, actually, basically.
 - **Use:** keeping a turn and softening.
 - **Pitfalls:** Register boundary: यार with friends only.
-- **Teach and prove:** filler-function items; mastery = two fillers used appropriately. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** filler-function items; mastery = two fillers used appropriately. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `idioms`
 - **Form:** idioms attested in Okiri captions only.
 - **Use:** frequent muhavare in speech and captions.
 - **Pitfalls:** Register boundary: some are informal.
-- **Teach and prove:** meaning-in-context items; mastery = 10 idioms recognised. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** meaning-in-context items; mastery = 10 idioms recognised. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `sequencing-a-story`
 - **Form:** पहले, फिर, उसके बाद, आख़िर में, -के chains.
 - **Use:** telling what happened.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** picture-story telling; mastery = five-step story with ने and agreement. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** picture-story telling; mastery = five-step story with ने and agreement. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `expressing-opinion`
 - **Form:** लगना with को, मेरे ख़याल से, मेरी राय में, क्योंकि.
 - **Use:** giving and justifying views.
 - **Pitfalls:** Register boundary: मेरी राय में is more formal.
-- **Teach and prove:** opinion prompts; mastery = opinion with a reason. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** opinion prompts; mastery = opinion with a reason. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `cause-and-consequence`
 - **Form:** क्योंकि, इसलिए, की वजह से, के कारण.
 - **Use:** explaining why.
 - **Pitfalls:** Register boundary: के कारण formal.
-- **Teach and prove:** cause-effect pairing; mastery = both directions used. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** cause-effect pairing; mastery = both directions used. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `complaints-and-problems`
 - **Form:** polite requests, problem description, subjunctive for what you want done.
 - **Use:** shop, office, landlord.
 - **Pitfalls:** Register boundary: firm but आप.
-- **Teach and prove:** complaint role play; mastery = problem + request. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** complaint role play; mastery = problem + request. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `hopes-plans-ambitions`
 - **Form:** सोचना, इरादा, subjunctive, conditionals.
 - **Use:** future plans and wishes.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** plans interview; mastery = three plans with reasons. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** plans interview; mastery = three plans with reasons. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `online-comments-and-replies`
 - **Form:** reactions, questions, agreement.
 - **Use:** comment sections in Hindi and Hinglish, romanised.
 - **Pitfalls:** Register boundary: hostile comments recognised, not produced.
-- **Teach and prove:** reply items; mastery = an appropriate reply. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** reply items; mastery = an appropriate reply. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `summarising-a-short-text`
 - **Form:** reported speech with कि; the passive of बताना as a frame.
 - **Use:** passing on the gist of an article.
 - **Pitfalls:** Register boundary: neutral to formal.
-- **Teach and prove:** summary of a short article; mastery = main points without copying. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** summary of a short article; mastery = main points without copying. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `checking-understanding`
 - **Form:** मतलब with a question rise, repeating back with कि.
 - **Use:** confirming what was said.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** confirmation items; mastery = check and confirm. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** confirmation items; mastery = check and confirm. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `informal-go-between`
 - **Form:** reported speech, कहना in the progressive.
 - **Use:** relaying between a Hindi speaker and someone else.
 - **Pitfalls:** Register boundary: keeps the original politeness level.
-- **Teach and prove:** three-way role play; mastery = accurate relay. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** three-way role play; mastery = accurate relay. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `formal-register`
@@ -1346,70 +1346,70 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Form:** इसके अलावा, दूसरी ओर, इसलिए, हालाँकि.
 - **Use:** building an argument.
 - **Pitfalls:** Register boundary: formal-neutral.
-- **Teach and prove:** essay outline; mastery = four connectors. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** essay outline; mastery = four connectors. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `concession-and-opposition`
 - **Form:** हालाँकि, फिर भी, के बावजूद.
 - **Use:** conceding and opposing.
 - **Pitfalls:** Register boundary: neutral-formal.
-- **Teach and prove:** argument items; mastery = concession + counterpoint. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** argument items; mastery = concession + counterpoint. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `facilitating-a-discussion`
 - **Form:** inviting views with आप and the subjunctive.
 - **Use:** moving a discussion along.
 - **Pitfalls:** Register boundary: formal-polite.
-- **Teach and prove:** moderator role; mastery = invite, summarise, move on. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** moderator role; mastery = invite, summarise, move on. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `hedging-and-nuance`
 - **Form:** शायद, लगना, presumptive, -सा.
 - **Use:** softening claims.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** hedge-insertion items; mastery = three hedges. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** hedge-insertion items; mastery = three hedges. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `online-collaboration`
 - **Form:** Hinglish task language.
 - **Use:** work group chats.
 - **Pitfalls:** Register boundary: colleague-polite.
-- **Teach and prove:** group-chat simulation; mastery = coordinate a task. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** group-chat simulation; mastery = coordinate a task. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `polite-disagreement`
 - **Form:** hedges, जी, indirect disagreement.
 - **Use:** disagreeing with elders and seniors.
 - **Pitfalls:** Register boundary: direct contradiction of elders is avoided.
-- **Teach and prove:** disagreement role play; mastery = disagree without offence. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** disagreement role play; mastery = disagree without offence. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `reformulating`
 - **Form:** मतलब, यानी, दूसरे शब्दों में.
 - **Use:** clarifying.
 - **Pitfalls:** Register boundary: यानी neutral; दूसरे शब्दों में formal.
-- **Teach and prove:** rephrase items; mastery = two reformulations. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** rephrase items; mastery = two reformulations. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `relaying-detailed-arguments`
 - **Form:** reported speech, passive with द्वारा.
 - **Use:** passing on arguments from a report.
 - **Pitfalls:** Register boundary: neutral-formal.
-- **Teach and prove:** report relay; mastery = three arguments relayed accurately. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** report relay; mastery = three arguments relayed accurately. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `structuring-an-argument`
 - **Form:** intro, points, conclusion markers.
 - **Use:** essays and talks.
 - **Pitfalls:** Register boundary: formal.
-- **Teach and prove:** essay task; mastery = a structured essay. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** essay task; mastery = a structured essay. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `verb-noun-collocations`
 - **Form:** noun + करना, होना, लेना, देना.
 - **Use:** fixed noun–verb pairs.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** collocation matching; mastery = 80%. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** collocation matching; mastery = 80%. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `professional-writing-register`
@@ -1488,63 +1488,63 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Form:** argument connectors, rhetorical questions.
 - **Use:** TV-debate and comment-thread style arguing, without shouting.
 - **Pitfalls:** Register boundary: firm but civil.
-- **Teach and prove:** debate task; mastery = a persuasive turn. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** debate task; mastery = a persuasive turn. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `explaining-cultural-references`
 - **Form:** explanation frames.
 - **Use:** explaining films, festivals, epics, cricket.
 - **Pitfalls:** Register boundary: neutral, respectful of all communities.
-- **Teach and prove:** explain-a-reference task; mastery = clear explanation. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** explain-a-reference task; mastery = clear explanation. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `idiomatic-fluency`
 - **Form:** attested idioms only.
 - **Use:** using muhavare naturally.
 - **Pitfalls:** Register boundary: informal ones flagged.
-- **Teach and prove:** use-in-context items; mastery = natural use of five idioms. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** use-in-context items; mastery = natural use of five idioms. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `irony-and-understatement`
 - **Form:** recognition of tone and wording.
 - **Use:** sarcasm and taunts (ताने) in speech and comedy.
 - **Pitfalls:** Register boundary: recognition first.
-- **Teach and prove:** clip items; mastery = 8/10. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** clip items; mastery = 8/10. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `steering-a-discussion`
 - **Form:** seniority-aware turn management.
 - **Use:** leading a meeting or family discussion.
 - **Pitfalls:** Register boundary: respectful plural for seniors.
-- **Teach and prove:** chair role; mastery = steer to a decision. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** chair role; mastery = steer to a decision. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `storytelling-and-anecdote`
 - **Form:** narrative tenses, fillers, timing.
 - **Use:** stand-up and storyteller style.
 - **Pitfalls:** Register boundary: informal.
-- **Teach and prove:** tell-an-anecdote task; mastery = a two-minute story. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** tell-an-anecdote task; mastery = a two-minute story. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `synthesis-of-sources`
 - **Form:** reporting and comparison frames.
 - **Use:** combining several articles or clips.
 - **Pitfalls:** Register boundary: formal.
-- **Teach and prove:** synthesis task; mastery = combined account. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** synthesis task; mastery = combined account. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `wordplay-and-humour`
 - **Form:** recognition of the play.
 - **Use:** puns across Hindi and English, rhymes, memes.
 - **Pitfalls:** Register boundary: informal.
-- **Teach and prove:** explain-the-joke items; mastery = 7/10. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** explain-the-joke items; mastery = 7/10. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `written-cohesion`
 - **Form:** formal connectives and reference.
 - **Use:** linking long formal texts.
 - **Pitfalls:** Register boundary: formal.
-- **Teach and prove:** essay task; mastery = cohesive essay. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** essay task; mastery = cohesive essay. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `register-switching`
@@ -1623,49 +1623,49 @@ abbreviations: en, es, zh-Hans, pt-BR, fr.
 - **Form:** recognition and explanation.
 - **Use:** allusions to epics, film dialogue and poetry.
 - **Pitfalls:** Register boundary: respectful of religious texts.
-- **Teach and prove:** explain items; mastery = 7/10. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** explain items; mastery = 7/10. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `building-consensus`
 - **Form:** hedged proposals, deference.
 - **Use:** agreement in a family or office hierarchy.
 - **Pitfalls:** Register boundary: seniority-aware.
-- **Teach and prove:** negotiation task. Mastery: a scene correct-use check (D7) that the learner's turn contains a hedged proposal frame, an आप-level deference marker to the senior and no तू, with the C2 rubric ≥ 3 of 4, on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** negotiation task. Mastery: a scene correct-use check (D7) that the learner's turn contains a hedged proposal frame, an आप-level deference marker to the senior and no तू, with the C2 rubric ≥ 3 of 4, on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `explaining-how-a-text-works`
 - **Form:** analysis vocabulary.
 - **Use:** explaining slant, framing, register in Hindi news.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** analysis task; mastery = clear explanation. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** analysis task; mastery = clear explanation. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `fine-modification`
 - **Form:** presumptive, subjunctive, hedges.
 - **Use:** fine shades of certainty and politeness.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** nuance items; mastery = 80%. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** nuance items; mastery = 80%. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `genre-conventions`
 - **Form:** fixed opening and closing formulas by label.
 - **Use:** invitations, condolences, speeches, columns.
 - **Pitfalls:** Register boundary: formal; community conventions differ.
-- **Teach and prove:** genre tasks; mastery = appropriate conventions. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** genre tasks; mastery = appropriate conventions. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `managing-online-friction`
 - **Form:** de-escalation frames.
 - **Use:** calming a heated comment thread.
 - **Pitfalls:** Register boundary: civil.
-- **Teach and prove:** thread simulation. Mastery: the reply contains an acknowledgement frame and a de-escalating proposal, no insult and no तू, in the thread's register (judge check), rubric ≥ 3 of 4, on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** thread simulation. Mastery: the reply contains an acknowledgement frame and a de-escalating proposal, no insult and no तू, in the thread's register (judge check), rubric ≥ 3 of 4, on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `self-repair-and-restructuring`
 - **Form:** मतलब, यानी, restarts.
 - **Use:** restructuring mid-sentence.
 - **Pitfalls:** Register boundary: neutral.
-- **Teach and prove:** spontaneous speech; mastery = smooth repair. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation above and checks for one frame by label used correctly.
+- **Teach and prove:** spontaneous speech; mastery = smooth repair. Mastery evidence: the named task, judge check that the turn uses a frame from "Frame by label" and keeps the register boundary; rubric ≥ 3 of 4 on two different days. Feed: standard set; the scene sets the situation in Use and checks for one frame by label used correctly.
 - **Sources:** CEFR can-do layer, shared id (`docs/curriculum/can-do.md` §2) [V-doc]; notes text by the AI author from the references as recalled, not re-read [I]
 
 ### `social-meaning-of-variation`

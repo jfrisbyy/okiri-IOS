@@ -44,6 +44,13 @@ needed), `community-and-belief-vocab`, `regional-variety-recognition`,
 `official-1979-spelling` to `simple-online-posts`. AI reviewers only; no native speaker
 checked any of it.
 
+**Migration (9 Dec 2026, session 8) to `docs/languages/STANDARD.md`.** Added the
+`## Completeness checklist` section (one coverage block; every universal domain has a row, two are
+`n/a`, one carries `late:`) and judgement calls 12–24 (the review file's owner rows). No concept
+was added, renamed, removed or re-levelled; still 197, `validate.py` OK. The notes were split into
+`notes/ht.md`, `phonology/ht.md` and `frequency/ht.md`; the frequency primary changed to VOA
+Kreyòl (call 24).
+
 **No CEFR reference description for Haitian Creole exists.** There is no *Plan curricular*,
 *Profile* or Beacco-style référentiel for Kreyòl, and I know of no published CEFR-levelled
 syllabus. The concept *content* rests on descriptive grammars and course materials (Valdman,
@@ -530,6 +537,9 @@ They are planning numbers, not research findings.
   - **Wikipedia ht** (CC BY-SA; many short stubs, low weight) [V there];
   - **the Bible** (excluded from ranking and register, as for Lingala; archaic and
     religious skew).
+  - **Primary since the migration (9 Dec 2026):** VOA Kreyòl news text (public domain, licence
+    read that day [V]), with CMU text as a companion and FineWeb-2 as a server-side cross-check;
+    the full plan is `docs/curriculum/frequency/ht.md` (judgement call 24).
 - Spelling in web text is inconsistent (French-influenced and pre-1979 spellings), so the
   list needs normalising to the 1979 spelling before counting *(judgement)*.
 
@@ -684,6 +694,49 @@ Notes on concepts, not new concepts; keyed to ids.
     revisit once the frequency list exists.
 11. **Greeting time switch** (`greetings-politeness`) and the "Haitian dollar" price
     convention (`numbers-time`): current usage (verify).
+
+**Owner decisions added at the migration to `docs/languages/STANDARD.md` (9 Dec 2026).** Each is
+an owner row in `docs/curriculum/reviews/ht.md` (disagreement log); calls 2–7, 9 and 11 above are
+owner rows there too.
+
+12. **A1 chunks and the A1 determiner scope** (`ye-clause-final`, `demonstrative-sa`,
+    `determiner-allomorphs`): clause-final *ye* and pointing *sa* are taught at A1 as chunks and
+    analysed at A2; `determiner-allomorphs` is proven at A1 on recognising five shapes and producing
+    *la*/*a*. Resolver judgements; a course-order check of *Ann pale kreyòl* would settle the *ye*
+    question.
+13. **V15/VD07 check of forms** (the 14 concepts added on 9 Dec 2026 and the forms added in
+    review: *ava*, *sila*, *gen tan*, inchoative *vin*, *toujou* "still", *detanzantan*, *kèk fwa*,
+    the *gen* and *fè* elapsed-time frames, *bon* as a clause-initial marker): all [I]; no content
+    on them, nor on the nasal determiner cases, until an AI reviewer pass checks them against V15
+    and VD07.
+14. **Feed-path evidence**: one default rule in the notes header covers every concept; the
+    `MasteryRule` owner decides whether per-concept feed items are needed in data.
+15. **Frequency licence questions for the lawyer**: Produced Work or Derivative Database under
+    ODC-By 1.0, and Common Crawl's advice on commercial use, now only for the server-side FineWeb-2
+    cross-check; to be added to `vocabulary-frequency-plan.md` §1.5 by its owner.
+16. **Items before the clip pool**: until CMU and VOA audio are cut and aligned, `bare-verb-reading`,
+    `question-intonation`, `object-pronoun-position`, `short-forms-in-speech` and the listening
+    items of the A1 sound concepts cannot be tested from real audio; whether reviewed,
+    pipeline-written lesson items are allowed is a policy question.
+17. **No native review**: every Kreyòl form, rule and placement is AI-written and AI-reviewed; none
+    is promised. The owner decides whether one is ever sought.
+18. **FE-21 exemption** for the recognition-only grammar ids `sentence-final-particles` and
+    `literary-and-older-forms-recognition-ht`.
+19. **`docs/curriculum/README.md` hand-off**: it still lists ht at 183 concepts and no ht
+    recognition-only ids; its owner should update it (197; the twelve ids in the completeness
+    checklist note).
+20. **Reading-gate base set** (the A1 base-concepts proposal in the summary): needs the FE-21
+    bundle owner.
+21. **Re-level of `sentence-final-particles` (C1 → B1)**, flagged recognition only: owner to
+    confirm.
+22. **Frequency build risks**: whether to drop more suspected machine-translated domains from the
+    FineWeb-2 cross-check; the Leipzig licence (unread); the spelling and short-form folding table
+    (AI-reviewed only, the biggest frequency risk).
+23. **Spoken inventories**: particles, fillers and idioms need inventories from corrected
+    captions; none is invented.
+24. **Frequency primary changed at the migration** from FineWeb-2 (ODC-By 1.0, not in STANDARD
+    §2.4's allowed set) to VOA Kreyòl (public domain, licence read 2026-12-09); the owner may add
+    ODC-By to the allowed set and restore the interim choice (`frequency/ht.md`).
 
 ---
 

@@ -66,6 +66,42 @@ struct ContextualSelectionTests {
         #expect(track.select(from: a, through: unspecified) == nil)
     }
 
+    @Test func canonicallyEquivalentCueIdentifiersAndRevisionsRequireFreshSelection() throws {
+        let revision = "revision-é"
+        let alias = revision.decomposedStringWithCanonicalMapping
+        #expect(revision == alias)
+        #expect(!revision.utf8.elementsEqual(alias.utf8))
+        let original = ContextualCaptureSource.Cue(id: "cue-é", revision: revision,
+            text: first.text, timestamp: first.timestamp, tokenRanges: first.tokenRanges)
+        let current = ContextualCaptureSource.Cue(id: original.id, revision: alias,
+            text: original.text, timestamp: original.timestamp, tokenRanges: original.tokenRanges)
+        let track = try source([original])
+        let token = ContextualCaptureSource.Token(cueID: original.id, index: 1)
+        let selection = try #require(track.select(from: token, through: token))
+        #expect(track.validates(selection))
+        let currentTrack = try source([current])
+        #expect(!currentTrack.validates(selection))
+        let currentSelection = try #require(currentTrack.select(from: token, through: token))
+        #expect(currentSelection == selection)
+        #expect(!currentSelection.exactlyMatches(selection))
+
+        let attribution = "source-é"
+        let originalAttribution = ContextualCaptureSelection(scope: selection.scope,
+            targetLanguageCode: selection.targetLanguageCode, itemID: selection.itemID,
+            attributionID: attribution, spans: selection.spans)
+        let aliasedAttribution = ContextualCaptureSelection(scope: selection.scope,
+            targetLanguageCode: selection.targetLanguageCode, itemID: selection.itemID,
+            attributionID: attribution.decomposedStringWithCanonicalMapping, spans: selection.spans)
+        #expect(originalAttribution == aliasedAttribution)
+        #expect(!originalAttribution.exactlyMatches(aliasedAttribution))
+
+        let aliasToken = ContextualCaptureSource.Token(cueID: original.id.decomposedStringWithCanonicalMapping, index: 1)
+        #expect(track.select(from: aliasToken, through: token) == nil)
+        let aliasCaption = TranscriptSegment(id: aliasToken.cueID, text: original.text, start: 1, duration: 1)
+        #expect(TranscriptCapture.matchingSource(track, itemID: "synthetic-item",
+            targetLanguageCode: "fr", segments: [aliasCaption], origin: .nativeFrench) == nil)
+    }
+
     @Test func onlyPersonalSelectionCarriesSourcePageIntent() throws {
         let ref = SourceRef(kind: .news, id: "example.invalid", platform: .news, name: "Synthetic source")
         let token = ContextualCaptureSource.Token(cueID: first.id, index: 1)
@@ -87,6 +123,27 @@ struct ContextualSelectionTests {
         var forged = privateSelection
         forged.sourcePageRef = ref
         #expect(!forged.isValid)
+    }
+
+    @Test func captionClearanceCanDisplayUnsegmentedTextWithoutAnAnnotationSource() {
+        let language = TranscriptLanguage.target("ja")
+        let caption = TranscriptSegment(id: "synthetic-cue", text: "猫と鳥。", start: 1,
+                                        duration: 1, language: language)
+        let track = ReviewedWatchDisplayTrack(scope: .personal, itemID: "synthetic-item",
+            itemRevision: "r1", targetLanguageCode: "ja", segments: [caption])
+        #expect(TranscriptCapture.approvedDisplayTranscript(track, itemID: "synthetic-item",
+            targetLanguageCode: "ja") == .segments([caption], language: language, origin: .nativeFrench))
+        #expect(TranscriptCapture.approvedDisplayTranscript(track, itemID: "different-item",
+            targetLanguageCode: "ja") == .noCaptions)
+        #expect(TranscriptCapture.approvedDisplayTranscript(track, itemID: "synthetic-item",
+            targetLanguageCode: "fr") == .noCaptions)
+        #expect(TranscriptCapture.approvedWatchTranscript([caption], source: nil, itemID: "synthetic-item",
+            targetLanguageCode: "ja") == .noCaptions)
+        let classroom = ReviewedWatchDisplayTrack(scope: .classroom(id: "synthetic-class"),
+            itemID: track.itemID, itemRevision: track.itemRevision, targetLanguageCode: track.targetLanguageCode,
+            segments: track.segments)
+        #expect(TranscriptCapture.approvedDisplayTranscript(classroom, itemID: track.itemID,
+            targetLanguageCode: track.targetLanguageCode) == .noCaptions)
     }
 
     @Test func watchedReviewedTrackKeepsCanonicalCueIDsAndRejectsStaleDisplayData() throws {

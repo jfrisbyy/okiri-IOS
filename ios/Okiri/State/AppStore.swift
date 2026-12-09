@@ -3497,11 +3497,11 @@ extension AppStore {
 
     private func savedContextualCard(selection: ContextualCaptureSelection, sense: ReviewedSense?) -> GapItem? {
         gaps.first { gap in
-            guard isInPersonalLibrary(gap), gap.contextualSelection != nil else { return false }
+            guard isInPersonalLibrary(gap), let original = gap.contextualSelection else { return false }
             if let sense, let saved = gap.reviewedSense {
                 return sense.inventoryID == saved.inventoryID && sense.senseID == saved.senseID
             }
-            return sense == nil && gap.contextualSelection == selection
+            return sense == nil && original.exactlyMatches(selection)
         }
     }
 
@@ -3604,7 +3604,7 @@ extension AppStore {
         gap.acceptedAnswers = alternatives.isEmpty ? nil : alternatives
         if let selection = gap.contextualSelection, gap.reviewedSense != nil,
            let index = gaps.firstIndex(where: {
-               $0.needsTranslation && isInPersonalLibrary($0) && $0.contextualSelection == selection
+               $0.needsTranslation && isInPersonalLibrary($0) && $0.contextualSelection?.exactlyMatches(selection) == true
            }) {
             finishContextualCapture(gap, at: index)
             return .saved(gaps[index])

@@ -141,11 +141,8 @@ nonisolated struct ReviewedCaptureGloss: Hashable {
     let sense: ReviewedSense
 
     func attests(_ selected: ContextualCaptureSelection) -> Bool {
-        selected.isValid && selected == selection && gloss.isUsable
+        selected.isValid && selected.exactlyMatches(selection) && gloss.isUsable
             && !sense.inventoryID.isEmpty && !sense.senseID.isEmpty
-            && zip(selected.spans, selection.spans).allSatisfy { current, reviewed in
-                current.sourceText.utf8.elementsEqual(reviewed.sourceText.utf8)
-            }
     }
 }
 

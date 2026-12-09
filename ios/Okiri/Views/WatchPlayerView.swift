@@ -36,6 +36,7 @@ struct WatchPlayerView: View {
     private var contextualSource: ContextualCaptureSource? = nil
     private var contextualItemID: String? = nil
     private var reviewedTranscript: [TranscriptSegment]? = nil
+    private var reviewedDisplayTrack: ReviewedWatchDisplayTrack? = nil
     private var contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil
     /// "Next video" on the unavailable state (docs/unavailable-videos.md): the caller moves
     /// on (the feed closes Watch and goes to the next card). Nil: the button closes Watch.
@@ -77,12 +78,14 @@ struct WatchPlayerView: View {
     /// feed items can share a single YouTube video ID.
     init(video: YTVideo, startAt: Double? = nil, contextualSource: ContextualCaptureSource? = nil,
          contextualItemID: String? = nil, reviewedTranscript: [TranscriptSegment]? = nil,
+         reviewedDisplayTrack: ReviewedWatchDisplayTrack? = nil,
          contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil,
          onNextVideo: (() -> Void)? = nil) {
         self.video = video
         self.contextualSource = contextualSource
         self.contextualItemID = contextualItemID
         self.reviewedTranscript = reviewedTranscript
+        self.reviewedDisplayTrack = reviewedDisplayTrack
         self.contextualGloss = contextualGloss
         self.onNextVideo = onNextVideo
         _controller = State(initialValue: YouTubePlayerController(videoId: video.videoId, startAt: startAt))
@@ -131,19 +134,24 @@ struct WatchPlayerView: View {
         let itemID: String?
         let reviewedSource: ContextualCaptureSource?
         let reviewedTranscript: [TranscriptSegment]?
+        let reviewedDisplayTrack: ReviewedWatchDisplayTrack?
     }
 
     private var transcriptLoadKey: TranscriptLoadKey {
         TranscriptLoadKey(attempt: attempt, language: store.currentTargetLanguage.code,
                           itemID: contextualItemID, reviewedSource: contextualSource,
-                          reviewedTranscript: reviewedTranscript)
+                          reviewedTranscript: reviewedTranscript, reviewedDisplayTrack: reviewedDisplayTrack)
+    }
+
+    private var allowsLegacyTranscriptLookup: Bool {
+        contextualSource == nil && reviewedTranscript == nil && reviewedDisplayTrack == nil
     }
 
     private var segments: [TranscriptSegment] { transcript.segments }
 
     private var selectableTranscript: ContextualCaptureSource? {
-        guard let contextualSource, let contextualItemID, contextualSource.scope == .personal,
-              controller.isReady, controller.failure == nil else { return nil }
+        guard reviewedDisplayTrack == nil, let contextualSource, let contextualItemID,
+              contextualSource.scope == .personal, controller.isReady, controller.failure == nil else { return nil }
         return TranscriptCapture.matchingSource(contextualSource, itemID: contextualItemID,
                                                targetLanguageCode: store.currentTargetLanguage.code,
                                                segments: segments, origin: transcript.origin)
@@ -194,7 +202,7 @@ struct WatchPlayerView: View {
                 controller: controller,
                 title: video.title,
                 activeSegment: activeSegment,
-                lookupEnabled: contextualSource == nil,
+                lookupEnabled: allowsLegacyTranscriptLookup,
                 origin: transcript.origin,
                 savedKeys: savedKeys,
                 speedIndex: $speedIndex,
@@ -261,7 +269,7 @@ struct WatchPlayerView: View {
                         text: seg.text,
                         savedKeys: savedKeys,
                         fontSize: 15,
-                        lookupEnabled: contextualSource == nil && seg.allowsWordLookup,
+                        lookupEnabled: allowsLegacyTranscriptLookup && seg.allowsWordLookup,
                         onWordTap: { word in openWord(word, context: seg.text) }
                     )
                     .padding(.horizontal, 12)
@@ -412,7 +420,7 @@ struct WatchPlayerView: View {
                 Image(systemName: "text.alignleft").font(.footnote.weight(.semibold)).foregroundStyle(Theme.primary).accessibilityHidden(true)
                 Text("Transcript").scaledFont(20, weight: .semibold).foregroundStyle(.white)
                 Spacer()
-                if contextualSource == nil {
+                if allowsLegacyTranscriptLookup {
                     HStack(spacing: 4) {
                         Image(systemName: "hand.tap.fill").font(.caption2).accessibilityHidden(true)
                         Text(coverage.isFrench ? TranscriptCopy.tapHint : TranscriptCopy.frenchOnlyTapHint).font(.caption2.weight(.medium))
@@ -495,7 +503,7 @@ struct WatchPlayerView: View {
                 text: seg.text,
                 isActive: isActive,
                 savedKeys: savedKeys,
-                lookupEnabled: contextualSource == nil && seg.allowsWordLookup,
+                lookupEnabled: allowsLegacyTranscriptLookup && seg.allowsWordLookup,
                 onWordTap: { word in openWord(word, context: seg.text) }
             )
         }
@@ -637,7 +645,10 @@ struct WatchPlayerView: View {
         transcript = .loading
         activeIndex = -1
         let result: TranscriptResult
-        if let reviewedTranscript {
+        if let reviewedDisplayTrack {
+            result = TranscriptCapture.approvedDisplayTranscript(reviewedDisplayTrack, itemID: contextualItemID,
+                                                                 targetLanguageCode: request.language)
+        } else if let reviewedTranscript {
             result = TranscriptCapture.approvedWatchTranscript(reviewedTranscript, source: contextualSource,
                                                                itemID: contextualItemID,
                                                                targetLanguageCode: request.language)

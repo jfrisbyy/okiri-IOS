@@ -1232,7 +1232,7 @@ struct GlossSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             GlossRichDetail(gloss: g, accent: Theme.primary, onTermTap: { path.append(WordRoute(term: $0, context: "")) })
-            if let selection, let reviewedGloss, selection == reviewedGloss.selection,
+            if let selection, let reviewedGloss, reviewedGloss.attests(selection),
                !reviewedGloss.sense.examples.isEmpty {
                 DisclosureGroup("Reviewed examples") {
                     ForEach(reviewedGloss.sense.examples, id: \.id) { example in
@@ -1316,7 +1316,7 @@ struct GlossSheet: View {
     private func loadGloss() async {
         lookup = .loading
         if let selection {
-            if let reviewedGloss, reviewedGloss.selection == selection, reviewedGloss.gloss.isUsable {
+            if let reviewedGloss, reviewedGloss.attests(selection) {
                 lookup = .loaded(reviewedGloss.gloss)
             } else {
                 lookup = .failed(.notConfigured)

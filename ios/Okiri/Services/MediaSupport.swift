@@ -283,6 +283,26 @@ nonisolated struct ContextualCaptureSelection: Codable, Hashable, Sendable {
     var surfaceForm: String {
         spans.compactMap(\.selectedText).joined(separator: " ")
     }
+
+    /// Wire identities and original text must survive normalization unchanged.
+    func exactlyMatches(_ other: ContextualCaptureSelection) -> Bool {
+        guard self == other,
+              itemID.utf8.elementsEqual(other.itemID.utf8),
+              targetLanguageCode.utf8.elementsEqual(other.targetLanguageCode.utf8)
+        else { return false }
+        if case let (.classroom(id), .classroom(otherID)) = (scope, other.scope),
+           !id.utf8.elementsEqual(otherID.utf8) { return false }
+        if let attributionID, let otherID = other.attributionID,
+           !attributionID.utf8.elementsEqual(otherID.utf8) { return false }
+        if let sourcePageRef, let otherRef = other.sourcePageRef,
+           !sourcePageRef.id.utf8.elementsEqual(otherRef.id.utf8) { return false }
+        return zip(spans, other.spans).allSatisfy { span, otherSpan in
+            span.cueID.utf8.elementsEqual(otherSpan.cueID.utf8)
+                && span.revision.utf8.elementsEqual(otherSpan.revision.utf8)
+                && span.sourceText.utf8.elementsEqual(otherSpan.sourceText.utf8)
+        }
+    }
+
 }
 
 /// A source supplied by the host once the content and caption policy allow selection.
@@ -341,8 +361,8 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
 
     /// Normalizes reverse drags into the original cue and text order.
     func select(from anchor: Token, through focus: Token) -> ContextualCaptureSelection? {
-        guard let a = cues.firstIndex(where: { $0.id == anchor.cueID }),
-              let b = cues.firstIndex(where: { $0.id == focus.cueID }),
+        guard let a = cues.firstIndex(where: { $0.id.utf8.elementsEqual(anchor.cueID.utf8) }),
+              let b = cues.firstIndex(where: { $0.id.utf8.elementsEqual(focus.cueID.utf8) }),
               cues[a].tokenRanges.indices.contains(anchor.index),
               cues[b].tokenRanges.indices.contains(focus.index),
               a == b || allowsCrossCueSelection else { return nil }
@@ -366,24 +386,32 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
     }
 
     /// Replaying both endpoints enforces current scope, revision, ordering and
-    /// segmentation. Byte comparison also catches canonically equivalent edits.
+    /// segmentation. Source identifiers and text are compared byte for byte.
     func validates(_ selection: ContextualCaptureSelection) -> Bool {
         guard selection.isValid,
               let first = selection.spans.first, let last = selection.spans.last,
               let a = cues.first(where: { $0.id == first.cueID })?
                   .tokenRanges.firstIndex(where: { $0.lowerBound == first.range.lowerBound }),
               let b = cues.first(where: { $0.id == last.cueID })?
-                  .tokenRanges.firstIndex(where: { $0.upperBound == last.range.upperBound }),
-              let current = select(from: Token(cueID: first.cueID, index: a),
-                                   through: Token(cueID: last.cueID, index: b)),
-              current == selection else { return false }
-        return zip(current.spans, selection.spans).allSatisfy {
-            $0.sourceText.utf8.elementsEqual($1.sourceText.utf8)
-        }
+                  .tokenRanges.firstIndex(where: { $0.upperBound == last.range.upperBound })
+        else { return false }
+        let current = select(from: Token(cueID: first.cueID, index: a),
+                             through: Token(cueID: last.cueID, index: b))
+        return current?.exactlyMatches(selection) == true
     }
 }
 
 // MARK: - Capturing a word from a transcript
+
+/// A current caption clearance from the host. Annotation rights and reviewed
+/// segmentation are separate, so this track is display-only.
+nonisolated struct ReviewedWatchDisplayTrack: Equatable, Sendable {
+    let scope: ContextualCaptureScope
+    let itemID: String
+    let itemRevision: String
+    let targetLanguageCode: String
+    let segments: [TranscriptSegment]
+}
 
 /// How a word tapped in a Watch transcript becomes a deck card.
 ///
@@ -399,12 +427,35 @@ nonisolated enum TranscriptCapture {
     /// The surface stamped on the capture (`OriginalContext.sourceTab`).
     static let sourceTab = "watch"
 
+    /// Show the original reviewed captions even when annotation is unavailable.
+    static func approvedDisplayTranscript(_ track: ReviewedWatchDisplayTrack, itemID: String?,
+                                          targetLanguageCode: String) -> TranscriptResult {
+        guard let itemID, track.scope == .personal,
+              !itemID.isEmpty, !track.itemRevision.isEmpty,
+              track.itemID.utf8.elementsEqual(itemID.utf8),
+              track.targetLanguageCode.utf8.elementsEqual(targetLanguageCode.utf8),
+              isDisplayable(track.segments, targetLanguageCode: targetLanguageCode)
+        else { return .noCaptions }
+        return .segments(track.segments, language: .target(code: targetLanguageCode), origin: .nativeFrench)
+    }
+
+    private static func isDisplayable(_ segments: [TranscriptSegment], targetLanguageCode: String) -> Bool {
+        guard !targetLanguageCode.isEmpty, !segments.isEmpty,
+              Set(segments.map(\.id)).count == segments.count else { return false }
+        let language = TranscriptLanguage.target(code: targetLanguageCode)
+        return segments.allSatisfy {
+            !$0.id.isEmpty && !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                && $0.language == language && $0.start.isFinite && $0.start >= 0
+                && $0.duration > 0 && ($0.start + $0.duration).isFinite
+        } && zip(segments, segments.dropFirst()).allSatisfy { $0.start <= $1.start }
+    }
+
     /// A trusted host may supply a reviewed caption track with its canonical
     /// cue IDs. The Watch player still establishes current playback availability.
     static func approvedWatchTranscript(_ segments: [TranscriptSegment], source: ContextualCaptureSource?,
                                         itemID: String?, targetLanguageCode: String) -> TranscriptResult {
         guard let source, let itemID, source.scope == .personal,
-              segments.allSatisfy({ $0.duration.isFinite && $0.duration > 0 }),
+              isDisplayable(segments, targetLanguageCode: targetLanguageCode),
               matchingSource(source, itemID: itemID, targetLanguageCode: targetLanguageCode,
                              segments: segments, origin: .nativeFrench) != nil else { return .noCaptions }
         return .segments(segments, language: .target(code: targetLanguageCode), origin: .nativeFrench)
@@ -415,11 +466,11 @@ nonisolated enum TranscriptCapture {
     static func matchingSource(_ source: ContextualCaptureSource, itemID: String,
                                targetLanguageCode: String, segments: [TranscriptSegment],
                                origin: TranscriptOrigin) -> ContextualCaptureSource? {
-        guard origin.isNativeFrench, source.itemID == itemID,
-              source.targetLanguageCode == targetLanguageCode,
+        guard origin.isNativeFrench, source.itemID.utf8.elementsEqual(itemID.utf8),
+              source.targetLanguageCode.utf8.elementsEqual(targetLanguageCode.utf8),
               source.cues.count == segments.count,
               zip(source.cues, segments).allSatisfy({ cue, segment in
-                  cue.id == segment.id && cue.timestamp == segment.start
+                  cue.id.utf8.elementsEqual(segment.id.utf8) && cue.timestamp == segment.start
                       && segment.language == .target(code: targetLanguageCode)
                       && cue.text.utf8.elementsEqual(segment.text.utf8)
               }) else { return nil }

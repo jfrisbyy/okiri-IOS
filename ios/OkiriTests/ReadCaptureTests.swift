@@ -257,6 +257,37 @@ struct ReadCaptureTests {
         return s
     }
 
+    @Test func aReviewedMeaningCannotAttestADifferentOpaqueSourceRevision() throws {
+        let store = quietStore()
+        let original = try contextualSource(scope: .synthetic, revision: "synthetic-révision")
+        let replacement = try contextualSource(scope: .synthetic, revision: "synthetic-re\u{0301}vision")
+        let first = try contextualDraft(store: store, source: original, token: 1, senseID: "bird", meaning: "crane bird")
+        let second = try contextualDraft(store: store, source: replacement, token: 1, senseID: "bird", meaning: "crane bird")
+        let reviewed = try #require(first.reviewedGloss)
+        let selection = try #require(second.contextualSelection)
+        #expect(reviewed.selection.spans.first?.revision == selection.spans.first?.revision,
+                "Swift String equality considers the Unicode spellings equivalent")
+        #expect(!reviewed.attests(selection))
+        store.maySaveContextualSelection = { selected, _ in replacement.validates(selected) }
+        var mismatched = second
+        mismatched.reviewedGloss = reviewed
+        #expect(store.capture(mismatched, now: now) == .rejected)
+
+        let pending = try #require(CaptureBuilder.contextualDraft(selection: reviewed.selection,
+            access: store.libraryAccess(in: .synthetic), sourceType: .listening, sourceTab: "watch",
+            lookup: .unavailable(.offline)))
+        store.maySaveContextualSelection = { selected, _ in original.validates(selected) }
+        guard case .saved(let queued) = store.capture(pending, now: now) else {
+            Issue.record("the original revision should be retained pending review"); return
+        }
+        store.maySaveContextualSelection = { selected, _ in replacement.validates(selected) }
+        guard case .saved(let saved) = store.capture(second, now: now) else {
+            Issue.record("the replacement revision should save with its own reviewed meaning"); return
+        }
+        #expect(saved.id != queued.id)
+        #expect(store.pendingTranslations.map(\.id) == [queued.id])
+    }
+
     @Test func reviewedSensesSaveSeparatelyAndReopenWithTheirOriginalSchedule() throws {
         let defaults = ScratchDefaults()
         let store = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns)

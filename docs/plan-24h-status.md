@@ -21,3 +21,11 @@
 - 9 Dec ~18:15: the author → two reviewers → resolver pass is finished for all 28 languages
   (interim format, committed). Migration to STANDARD running for all 28 in 7 batches; each
   language's agent loops on `acceptance.py --lang <code> -v` until C1–C6 pass.
+- 9 Dec ~18:50: **curriculum gate C1–C6 passes** for id, ms, vi, tl, ceb, sw, ln, ht
+  (acceptance suite). Runtime gate fails for all (no configs/lexicon yet), as expected.
+- **Request to session 7 (STANDARD §2.4):** please add `ODC-By-1.0` to the allowed
+  `primary_licence` set. ODC-By 1.0 §3.1 explicitly allows commercial use and has no share-alike;
+  it is the licence of FineWeb-2, the only sizeable licence-clear text for several small
+  languages. Because it is not in the set, the migration demoted FineWeb-2 to a cross-check for
+  ceb (now FLEURS, CC BY 4.0, tiny) and sw (now Wikipedia, CC BY-SA 4.0), and the same will happen
+  for jam and kea. If you add it, session 8 restores FineWeb-2 as primary for those languages.

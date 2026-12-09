@@ -1,55 +1,55 @@
 # Amharic (am): grammar and usage notes
-    
-    ```gate
-    language: am
-    concepts: 219
-    written_by: Claude, session 8 (languages B), interim notes 9 Dec 2026; migrated to docs/languages/STANDARD.md §2.2 on 2026-12-09
-    ```
-    
-    **Status.** One entry per concept of `docs/curriculum/am.md`, in map order (the implementation
-    list), grouped by level, in the five fields of `docs/languages/STANDARD.md` §2.2. Written by
-    Claude for session 8 on 9 December 2026 in the interim format (`docs/curriculum/notes/README.md`),
-    reviewed by two independent AI reviewers and a resolver (`docs/curriculum/reviews/am.md`), and
-    migrated to the standard the same day. **AI only:** no native speaker or Amharic linguist has
-    reviewed the map or these notes, and none is assumed or promised.
-    
-    **Where the interim sections went (migration, 9 Dec 2026).**
-    - §1 completeness check → the map's `## Completeness checklist` (the ```` ```coverage ```` block,
-      with the interim table kept beneath it).
-    - §2 per-concept notes → this file. The interim fields were carried over without loss:
-      - grammar: Form → **Form**, Meaning and use → **Use**, Typical errors → **Pitfalls**, Teach and
-        test → **Teach and prove**;
-      - vocabulary: Scope, Each entry carries and Frequency band → **Form** (the level's rank band
-        from `frequency/am.md` where the block named none); the map row's description → **Use**;
-        Errors → **Pitfalls**;
-      - pronunciation: Contrast → **Form**; the map row → **Use**; Scoring and the minimal pairs are
-        kept inside **Teach and prove**, and the full entry is in `docs/curriculum/phonology/am.md`;
-      - phrasing and register: Frame by label → **Form** (where a block had none, **Form** names the
-        prerequisites whose frames it uses), Situation → **Use**, Register boundary and Typical errors
-        → **Pitfalls**;
-      - the "recognition only" lines are kept in **Teach and prove**;
-      - **Sources** quotes the map row's source column and example forms with their tags.
-    
-      New in the migration (not seen by the reviewers; listed in `reviews/am.md`, "Post-review
-      changes (migration)"): the **Pitfalls** of the vocabulary, pronunciation, phrasing and register
-      entries that had no errors line, and of two grammar entries (`reciprocal-stems`,
-      `by-doing-be-me`), drawn from the map's contrast notes where one exists and otherwise the
-      author's [I]; the **Sources** field of every entry; and the whole entry for the new concept
-      `confusable-verbs-am`.
-    - §3 pronunciation, tone and phoneme notes → `docs/curriculum/phonology/am.md`.
-    - §4 frequency vocabulary plan → `docs/curriculum/frequency/am.md` (the primary changed: FLEURS
-      `am_et`, CC BY 4.0, replaces FineWeb-2, ODC-By 1.0, which is not in the standard's allowed set).
-    - §5 open questions → the end of this file and the owner rows of `reviews/am.md`.
-    
-    **Variety taught (from the map):** Standard Amharic as spoken in Addis Ababa, the Amharic of
-    EBC, Fana, BBC, VOA and DW Amharic and of Addis-made films and YouTube, written in fidel (the
-    Ge'ez abugida). Homophone letters are accepted silently in both spellings; spoken forms (ይሄ
-    beside ይህ) are taught as real usage; the Ethiopian clock and calendar are taught at A1 beside
-    the international ones; English mixing is a recognised register, never required. Gojjam, Gondar,
-    Wollo and rural northern Shewa speech and Ge'ez liturgical forms are recognition only
-    [V-doc: `docs/curriculum/am.md`, "Dialect, orthography and the variety decision"].
-    
-    **What was verified today (9 December 2026):**
+
+```gate
+language: am
+concepts: 219
+written_by: Claude, session 8 (languages B), interim notes 9 Dec 2026; migrated to docs/languages/STANDARD.md §2.2 on 2026-12-09
+```
+
+**Status.** One entry per concept of `docs/curriculum/am.md`, in map order (the implementation
+list), grouped by level, in the five fields of `docs/languages/STANDARD.md` §2.2. Written by
+Claude for session 8 on 9 December 2026 in the interim format (`docs/curriculum/notes/README.md`),
+reviewed by two independent AI reviewers and a resolver (`docs/curriculum/reviews/am.md`), and
+migrated to the standard the same day. **AI only:** no native speaker or Amharic linguist has
+reviewed the map or these notes, and none is assumed or promised.
+
+**Where the interim sections went (migration, 9 Dec 2026).**
+- §1 completeness check → the map's `## Completeness checklist` (the ```` ```coverage ```` block,
+  with the interim table kept beneath it).
+- §2 per-concept notes → this file. The interim fields were carried over without loss:
+  - grammar: Form → **Form**, Meaning and use → **Use**, Typical errors → **Pitfalls**, Teach and
+    test → **Teach and prove**;
+  - vocabulary: Scope, Each entry carries and Frequency band → **Form** (the level's rank band
+    from `frequency/am.md` where the block named none); the map row's description → **Use**;
+    Errors → **Pitfalls**;
+  - pronunciation: Contrast → **Form**; the map row → **Use**; Scoring and the minimal pairs are
+    kept inside **Teach and prove**, and the full entry is in `docs/curriculum/phonology/am.md`;
+  - phrasing and register: Frame by label → **Form** (where a block had none, **Form** names the
+    prerequisites whose frames it uses), Situation → **Use**, Register boundary and Typical errors
+    → **Pitfalls**;
+  - the "recognition only" lines are kept in **Teach and prove**;
+  - **Sources** quotes the map row's source column and example forms with their tags.
+
+  New in the migration (not seen by the reviewers; listed in `reviews/am.md`, "Post-review
+  changes (migration)"): the **Pitfalls** of the vocabulary, pronunciation, phrasing and register
+  entries that had no errors line, and of two grammar entries (`reciprocal-stems`,
+  `by-doing-be-me`), drawn from the map's contrast notes where one exists and otherwise the
+  author's [I]; the **Sources** field of every entry; and the whole entry for the new concept
+  `confusable-verbs-am`.
+- §3 pronunciation, tone and phoneme notes → `docs/curriculum/phonology/am.md`.
+- §4 frequency vocabulary plan → `docs/curriculum/frequency/am.md` (the primary changed: FLEURS
+  `am_et`, CC BY 4.0, replaces FineWeb-2, ODC-By 1.0, which is not in the standard's allowed set).
+- §5 open questions → the end of this file and the owner rows of `reviews/am.md`.
+
+**Variety taught (from the map):** Standard Amharic as spoken in Addis Ababa, the Amharic of
+EBC, Fana, BBC, VOA and DW Amharic and of Addis-made films and YouTube, written in fidel (the
+Ge'ez abugida). Homophone letters are accepted silently in both spellings; spoken forms (ይሄ
+beside ይህ) are taught as real usage; the Ethiopian clock and calendar are taught at A1 beside
+the international ones; English mixing is a recognised register, never required. Gojjam, Gondar,
+Wollo and rural northern Shewa speech and Ge'ez liturgical forms are recognition only
+[V-doc: `docs/curriculum/am.md`, "Dialect, orthography and the variety decision"].
+
+**What was verified today (9 December 2026):**
 - the WAXAL dataset card (`google/WaxalNLP`), its licence front matter and its ASR provider
   table, which gives Amharic (Digital Umuganda) as `CC-BY-SA-4.0` [V];
 - the WAXAL `amh` ASR transcripts, all 25 labelled parquet files (train, validation, test),
@@ -66,22 +66,22 @@
 - **not verified:** the Leipzig Corpora Collection (the Amharic download page returned an
   anti-bot challenge, not circumvented) and the HornMorpho licence file (GitHub refused the
   request from this session; the GPL-3.0 reading is [V-doc: `docs/languages/am.md` S17]).
-    - **added in the migration (9 December 2026):** the FLEURS `am_et` transcripts (CC BY 4.0,
-      commit `70bb2e84b976b7e960aa89f1c648e09c59f894dd`), downloaded and counted: 1,922 sentences,
-      31,914 Ethiopic word tokens [V computed]; the CC BY 4.0 legal code and ODC-By 1.0 §3.1 re-read
-      [V]; the Wikipedia *Amharic* "Phonology" section re-read for `phonology/am.md` [V, secondary].
-    
-    **Evidence tags.** As `STANDARD.md`: [V] verified on the date given against a named source;
-    [V-doc] from a named Okiri document; [V-att] a form attested in a named corpus; [V computed]
-    counted by script; [I] the author's or a reviewer's knowledge, unverified. The map's own tags are
-    quoted as: [M-att] → [V-att: FineWeb-2 `amh_Ethi` sample, via map] (the string occurs in the
-    FineWeb-2 test split; gloss and analysis still [I]); [M] → [V computed, via map]; "[V computed:
-    FW2]" means the written form occurs in the spam-filtered FineWeb-2 sample counted on 9 Dec 2026.
-    Grammar is [I] from memory of Leslau 1995 and 2000 and Appleyard 1995. Amharic forms here are
-    morphemes, affixes, function words and single citation forms used as labels; there are **no
-    example sentences** (`can-do.md` §3).
-    
-    **Order:** level, then category (grammar, vocabulary, pronunciation, phrasing, register), then map
+- **added in the migration (9 December 2026):** the FLEURS `am_et` transcripts (CC BY 4.0,
+  commit `70bb2e84b976b7e960aa89f1c648e09c59f894dd`), downloaded and counted: 1,922 sentences,
+  31,914 Ethiopic word tokens [V computed]; the CC BY 4.0 legal code and ODC-By 1.0 §3.1 re-read
+  [V]; the Wikipedia *Amharic* "Phonology" section re-read for `phonology/am.md` [V, secondary].
+
+**Evidence tags.** As `STANDARD.md`: [V] verified on the date given against a named source;
+[V-doc] from a named Okiri document; [V-att] a form attested in a named corpus; [V computed]
+counted by script; [I] the author's or a reviewer's knowledge, unverified. The map's own tags are
+quoted as: [M-att] → [V-att: FineWeb-2 `amh_Ethi` sample, via map] (the string occurs in the
+FineWeb-2 test split; gloss and analysis still [I]); [M] → [V computed, via map]; "[V computed:
+FW2]" means the written form occurs in the spam-filtered FineWeb-2 sample counted on 9 Dec 2026.
+Grammar is [I] from memory of Leslau 1995 and 2000 and Appleyard 1995. Amharic forms here are
+morphemes, affixes, function words and single citation forms used as labels; there are **no
+example sentences** (`can-do.md` §3).
+
+**Order:** level, then category (grammar, vocabulary, pronunciation, phrasing, register), then map
 order.
 
 **Default mastery evidence** (resolver pass, following
@@ -106,9 +106,9 @@ order.
   recognition-plus-recall frame above always applies.
 Native-language contrast notes are in the map's "Contrast notes per native language"; only the
 errors that change the teaching are repeated here. Fidel forms are labels; all glosses are [I].
-    
-    ---
-    
+
+---
+
 ## A1
 
 ### `sov-word-order-am`

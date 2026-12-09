@@ -36,7 +36,7 @@
 [x] 32. ms — 18 independently checked pieces.
 [x] 33. vi — 21 independently checked pieces.
 [x] 34. tl — 15 independently checked pieces.
-[ ] 35. ceb — verify 15–30 eligible pieces.
+[x] 35. ceb — 15 independently checked pieces.
 [x] 36. sw — 16 independently checked pieces.
 [ ] 37. ln — verify 15–30 eligible pieces.
 [x] 38. ht — 15 independently checked pieces.

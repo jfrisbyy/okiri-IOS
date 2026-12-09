@@ -45,7 +45,8 @@ function referenceFields(reference: SourceTextReference): readonly string[] {
   return [targetLanguage, itemId, cueId, textRevision, sourceLanguage];
 }
 
-function sameReference(a: SourceTextReference, b: SourceTextReference): boolean {
+function sameReference(a: SourceTextReference | undefined, b: SourceTextReference): boolean {
+  if (!a || typeof a !== "object") return false;
   const fields = referenceFields(b);
   return referenceFields(a).every((value, index) => typeof value === "string" && value.length > 0 && value === fields[index]);
 }
@@ -69,16 +70,21 @@ export function sourceSpanText(cue: SourceTextCue, span: SourceTextSpan): string
 }
 
 /** Validates imported or generated segments without reordering them or changing the source text. */
-export function validateSourceSegmentation(cue: SourceTextCue, batch: SourceSegmentation): boolean {
+export function validateSourceSegmentation(cue: SourceTextCue, input: unknown): boolean {
+  if (!input || typeof input !== "object") return false;
+  const batch = input as Partial<SourceSegmentation>;
   if (
     batch.offsetUnit !== "utf16" || !sameReference(batch.reference, cue.reference) ||
-    !batch.segmenterId || (batch.granularity !== "word" && batch.granularity !== "morpheme") ||
-    batch.segments.length === 0
+    typeof batch.segmenterId !== "string" || !batch.segmenterId ||
+    (batch.granularity !== "word" && batch.granularity !== "morpheme") ||
+    !Array.isArray(batch.segments) || batch.segments.length === 0
   ) return false;
 
   const boundaries = graphemeBoundaries(cue.text);
   let previousEnd = 0;
-  for (const { start, end, surface } of batch.segments) {
+  for (const segment of batch.segments) {
+    if (!segment || typeof segment !== "object") return false;
+    const { start, end, surface } = segment;
     if (start < previousEnd || !isGraphemeSpan(start, end, boundaries) || surface !== cue.text.slice(start, end)) return false;
     previousEnd = end;
   }

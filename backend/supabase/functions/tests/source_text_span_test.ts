@@ -82,6 +82,8 @@ Deno.test("source analyser lookup and segmentation cache separate target, cue re
   assert(!validateSourceSegmentation(cue, { ...a, segments: [{ ...a.segments[0], surface: expectedText.normalize() }] }));
   assert(!validateSourceSegmentation(cue, { ...a, segments: [{ start: 6, end: span.end, surface: cue.text.slice(6) }] }));
   assert(!validateSourceSegmentation(cue, { ...a, segments: [...a.segments, ...a.segments] }));
+  assert(!validateSourceSegmentation(cue, { ...a, segments: [null] }));
+  assert(!validateSourceSegmentation(cue, { ...a, segments: undefined }));
   assertEquals(cue.text, alternate.text);
 
   assertEquals(await sourceSegmentation(cue), { status: "unavailable", reason: "no_segmenter" });

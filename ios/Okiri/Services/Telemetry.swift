@@ -643,6 +643,9 @@ nonisolated struct FeedImpressionTracker: Hashable, Sendable {
         return due ? markImpressed(id) : false
     }
 
+    /// A rejected exposure clears the dwell clock without recording an impression.
+    mutating func cancelVisibility(_ id: String) { visibleSince[id] = nil }
+
     func wasImpressed(_ id: String) -> Bool { impressed.contains(id) }
 
     /// Start over (a refreshed feed counts its cards again).

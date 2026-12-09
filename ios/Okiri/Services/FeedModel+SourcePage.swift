@@ -34,25 +34,38 @@ extension FeedModel {
     /// a light taste signal on that card (`FeedSignal.openedSource`).
     func openedSourcePage(_ ref: SourceRef, from item: FeedItem?, origin: SourcePageOrigin,
                           layout: SourcePageLayout?, resumed: Bool, now: Date = Date()) {
+        guard isCurrentActivation else { return }
         let fromCard = item.flatMap { SourceRef.of($0)?.key == ref.key ? $0 : nil }
         profilingStore.telemetry.record(
             TelemetryEvents.sourcePageOpen(ref: ref, origin: origin, itemId: fromCard?.id, layout: layout, resumed: resumed),
             language: language.code, now: now)
-        if let fromCard { record(.openedSource, for: fromCard, now: now) }
+        guard origin == .card, layout != nil, let fromCard, let current = self.item(id: fromCard.id),
+              SourceRef.of(current)?.key == ref.key else { return }
+        let signal = ScopedFeedTasteSignal(
+            id: profilingStore.telemetry.makeId(), scope: followScope, contentTargetLanguageCode: language.code,
+            isEligible: taste.allows(current), isQualified: hasQualifiedImpression(current),
+            occurredAt: now, expiresAt: now.addingTimeInterval(60), engagement: .sourceOpen(item: current)
+        )
+        _ = profilingStore.receiveFeedTasteSignal(signal, tree: tasteTree, now: now)
     }
 
     /// Whether the page's source is followed.
-    func isFollowingSource(_ page: SourcePageModel) -> Bool { isFollowing(page.followHandle) }
+    func isFollowingSource(_ page: SourcePageModel) -> Bool {
+        isCurrentActivation && profilingStore.follows.list(scope: followScope).isFollowing(page.followHandle)
+    }
 
     /// Follow or unfollow from the page's button (FE-22; the account copy follows within seconds).
     @discardableResult
     func toggleFollowSource(_ page: SourcePageModel, opening item: FeedItem?, now: Date = Date()) -> FollowOutcome? {
-        let card = item.flatMap { SourceRef.of($0)?.key == page.ref.key ? $0 : nil }
-        if isFollowing(page.followHandle) {
-            unfollow(page.followHandle, on: card, surface: .sourcePage, now: now)
+        guard isCurrentActivation, profilingStore.canUsePersonalFollows(in: followScope) else { return nil }
+        let card = item.flatMap { self.item(id: $0.id) }.flatMap {
+            SourceRef.of($0)?.key == page.ref.key && hasQualifiedImpression($0) ? $0 : nil
+        }
+        if isFollowingSource(page) {
+            unfollow(page.followHandle, on: card, surface: .sourcePage, scope: followScope, now: now)
             return nil
         }
-        return follow(page.followHandle, on: card, surface: .sourcePage, now: now)
+        return follow(page.followHandle, on: card, surface: .sourcePage, scope: followScope, now: now)
     }
 }
 

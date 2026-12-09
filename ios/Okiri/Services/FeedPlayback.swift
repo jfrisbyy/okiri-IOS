@@ -16,6 +16,19 @@
 
 import Foundation
 
+/// A producer can stage a return to a canonical catalogue item for this feed activation.
+nonisolated struct FeedScopedReturn: Hashable, Sendable {
+    let id: UUID
+    let scope: FeedTasteScope
+    let itemID: String
+}
+
+/// One catalogue item that met the feed's visibility and dwell rules.
+nonisolated struct FeedQualifiedImpression: Hashable, Sendable {
+    let scope: FeedTasteScope
+    let itemID: String
+}
+
 // MARK: - Players
 
 nonisolated enum FeedPlayerPolicy {

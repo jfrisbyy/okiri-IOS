@@ -18,9 +18,9 @@ import Testing
 struct PlaybackAvailabilityTests {
     private let t0 = EngineFixtures.now
 
-    private func short(_ id: String) -> FeedItem {
+    private func short(_ id: String, title: String? = nil) -> FeedItem {
         let videoId = String((id + "___________").prefix(11))
-        return FeedItem(id: "yt:\(videoId)", kind: .short, topic: .music, level: nil, title: "t-\(id)",
+        return FeedItem(id: "yt:\(videoId)", kind: .short, topic: .music, level: nil, title: title ?? "t-\(id)",
                         source: FeedSource(creator: "c-\(id)", platform: .youtube, url: nil),
                         video: FeedVideo(videoId: videoId, durationSeconds: 40, isShort: true, thumbnailUrl: "",
                                          isTargetLanguageAudio: true, requiresTargetTranscript: false))
@@ -216,6 +216,126 @@ struct PlaybackAvailabilityTests {
         try TelemetryContractCheck.expectConforming(transport.batches, contract: contract, language: "fr")
     }
 
+    @Test func aVisibleVideoWithoutAFrameLeavesWithoutTasteOrCredit() async throws {
+        let store = EngineFixtures.store()
+        let cards = [short("timeout"), short("working"), short("preload")]
+        let model = FeedModel(store: store, sources: sources(cards), seed: 4)
+        model.firstCardBudgetMs = 0
+        await model.load(now: t0)
+        let failed = try #require(model.item(id: cards[0].id))
+        let working = try #require(model.item(id: cards[1].id))
+        let preload = try #require(model.item(id: cards[2].id))
+        var qualified: [FeedQualifiedImpression] = []
+        model.onQualifiedImpression = { qualified.append($0) }
+        model.playbackUnavailable(preload, code: 150, preloaded: true, now: t0)
+        model.cardDidAppear(failed, awaitingFrame: true, now: t0)
+        model.cardVisibilityChanged(failed, visibleShare: 1, now: t0.addingTimeInterval(31))
+        model.playbackUnavailable(failed, code: nil, preloaded: false, now: t0.addingTimeInterval(31))
+        model.cardDidDisappear(failed, watchedSeconds: 0, now: t0.addingTimeInterval(31))
+        #expect(model.item(id: failed.id) == nil && model.item(id: preload.id) == nil)
+        #expect(store.feedTaste.isUnplayable(videoId: try #require(preload.video?.videoId)))
+        #expect(!store.feedTaste.isUnplayable(videoId: try #require(failed.video?.videoId)))
+        #expect(!store.feedTaste.hasSeen(failed.id) && !store.feedTaste.hasSeen(preload.id))
+        #expect(qualified.isEmpty && model.flushWatchCredit(now: t0.addingTimeInterval(60)) == 0)
+
+        model.cardDidAppear(working, awaitingFrame: true, now: t0.addingTimeInterval(32))
+        model.cardPlaybackBecameUseful(working, now: t0.addingTimeInterval(32.2))
+        model.cardVisibilityChanged(working, visibleShare: 1, now: t0.addingTimeInterval(32.5))
+        #expect(qualified.map(\.itemID) == [working.id])
+        #expect(store.feedTaste.hasSeen(working.id))
+    }
+
+    @Test func pauseAndReconnectPreserveOnlyTheQualifiedForegroundExposure() async throws {
+        let store = EngineFixtures.store()
+        let card = short("reconnect")
+        let model = FeedModel(store: store, sources: sources([card]), seed: 4)
+        model.firstCardBudgetMs = 0
+        await model.load(now: t0)
+        let item = try #require(model.item(id: card.id))
+        var qualified: [FeedQualifiedImpression] = []
+        model.onQualifiedImpression = { qualified.append($0) }
+        model.cardDidAppear(item, awaitingFrame: true, now: t0)
+        model.cardPlaybackBecameUseful(item, now: t0)
+        model.playbackDidStart(now: t0)
+        model.cardVisibilityChanged(item, visibleShare: 0, now: t0.addingTimeInterval(0.1))
+        model.playbackDidStop(now: t0.addingTimeInterval(0.1))
+        let reconnect = t0.addingTimeInterval(180)
+        model.cardVisibilityChanged(item, visibleShare: 1, now: reconnect)
+        model.playbackDidStart(now: reconnect)
+        #expect(qualified.isEmpty)
+        model.cardVisibilityChanged(item, visibleShare: 1, now: reconnect.addingTimeInterval(0.3))
+        model.playbackDidStop(now: reconnect.addingTimeInterval(60))
+        #expect(qualified.map(\.itemID) == [item.id])
+        #expect(model.flushWatchCredit(now: reconnect.addingTimeInterval(120)) == 1)
+    }
+
+    @Test func delayedFrenchFetchAndCaptionsCannotReachTheNewFrenchReturnOrEitherCache() async throws {
+        let scratch = ScratchDefaults()
+        let spanish = TargetLanguageConfig.synthetic("es")
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, spanish])
+        let sharedFrench = short("shared", title: "old-fr")
+        let sharedSpanish = short("shared", title: "fresh-es")
+        let sharedFrenchReturn = short("shared", title: "new-fr")
+        let fetch = PlaybackFixtureReply<FeedSourceBatch>()
+        let captions = PlaybackFixtureReply<TranscriptResult>()
+        let old = FeedModel(store: store, sources: FeedSources(fetch: { request in
+            if request.page == 0 { return FeedSourceBatch(items: [sharedFrench]) }
+            return await fetch.hold()
+        }, transcript: { _ in await captions.hold() }), seed: 4)
+        old.firstCardBudgetMs = 0
+        old.remoteConfig = { .defaults }
+        await old.load(now: t0)
+        let oldItem = try #require(old.item(id: sharedFrench.id))
+        old.cardDidAppear(oldItem, awaitingFrame: true, now: t0)
+        let oldCaptionTask = Task { await old.prepareClip(for: oldItem) }
+        let oldFetchTask = Task { await old.loadMoreIfNeeded(currentIndex: old.items.count - 1, now: t0) }
+        await captions.waitUntilHeld()
+        await fetch.waitUntilHeld()
+
+        #expect(store.switchTargetLanguage(to: "es", now: t0))
+        let es = FeedModel(store: store, sources: sources([sharedSpanish]), seed: 4)
+        es.firstCardBudgetMs = 0
+        await es.load(now: t0)
+        #expect(es.item(id: sharedSpanish.id)?.title == "fresh-es")
+        #expect(es.stageReturn(FeedScopedReturn(id: UUID(), scope: old.followScope, itemID: sharedSpanish.id)) == nil)
+
+        #expect(store.switchTargetLanguage(to: "fr", now: t0))
+        let fresh = FeedModel(store: store, sources: sources([sharedFrenchReturn]), seed: 4)
+        await fresh.refresh(now: t0)
+        let newItem = try #require(fresh.item(id: sharedFrenchReturn.id))
+        #expect(newItem.title == "new-fr")
+        let request = FeedScopedReturn(id: UUID(), scope: fresh.followScope, itemID: newItem.id)
+        var returns: [FeedScopedReturn] = []
+        fresh.onQualifiedReturn = { returns.append($0) }
+        #expect(fresh.stageReturn(request) == newItem.id)
+        #expect(fresh.stageReturn(FeedScopedReturn(id: request.id, scope: old.followScope, itemID: newItem.id)) == nil)
+        fresh.cardDidAppear(newItem, awaitingFrame: true, now: t0)
+
+        await captions.release(.segments([TranscriptSegment(id: "old", text: "fixture", start: 0, duration: 1)],
+                                         language: .french, origin: .nativeFrench))
+        await fetch.release(FeedSourceBatch(items: [short("late")]))
+        await oldCaptionTask.value
+        await oldFetchTask.value
+        old.cardPlaybackBecameUseful(oldItem, now: t0)
+        old.cardVisibilityChanged(oldItem, visibleShare: 1, now: t0.addingTimeInterval(1))
+        old.playbackUnavailable(oldItem, code: 150, preloaded: true, now: t0.addingTimeInterval(1))
+        old.persistCache(now: t0.addingTimeInterval(1))
+        #expect(!old.isCurrentActivation && fresh.isCurrentActivation)
+        #expect(old.subtitleSegments(for: oldItem) == nil && old.item(id: short("late").id) == nil)
+        #expect(returns.isEmpty && !store.feedTaste.hasSeen(newItem.id))
+        #expect(!store.feedTaste.isUnplayable(videoId: try #require(newItem.video?.videoId)))
+        let owner = "guest:\(store.guestRecordId)"
+        #expect(store.feedCache.load(language: .french, ownerID: owner, now: t0).first?.title == "new-fr")
+        #expect(store.feedCache.load(language: spanish, ownerID: owner, now: t0).first?.title == "fresh-es")
+        #expect(store.feedCache.load(language: .french, ownerID: "guest:other", now: t0).isEmpty)
+
+        fresh.cardPlaybackBecameUseful(newItem, now: t0.addingTimeInterval(1.05))
+        fresh.cardVisibilityChanged(newItem, visibleShare: 1, now: t0.addingTimeInterval(1.35))
+        #expect(returns == [request])
+        #expect(fresh.stageReturn(request) == nil)
+        #expect(store.feedTaste.hasSeen(newItem.id))
+    }
+
     @Test func theFirstFrameReachesTelemetry() async throws {
         let store = EngineFixtures.store()
         let transport = StubTelemetryTransport()
@@ -226,5 +346,29 @@ struct PlaybackAvailabilityTests {
         _ = await store.telemetry.flush(now: t0.addingTimeInterval(60))
         let frame = try #require(transport.events.first { $0.name == "playback_first_frame" })
         #expect(frame.properties["ms"] == .int(240) && frame.properties["preloaded"] == .bool(true))
+    }
+}
+
+/// Suspends the fixture at the old delivery until both replacement activations exist.
+private actor PlaybackFixtureReply<Value: Sendable> {
+    private var waiting: CheckedContinuation<Value, Never>?
+    private var didHold: CheckedContinuation<Void, Never>?
+
+    func hold() async -> Value {
+        await withCheckedContinuation {
+            waiting = $0
+            didHold?.resume()
+            didHold = nil
+        }
+    }
+
+    func waitUntilHeld() async {
+        guard waiting == nil else { return }
+        await withCheckedContinuation { didHold = $0 }
+    }
+
+    func release(_ value: Value) {
+        waiting?.resume(returning: value)
+        waiting = nil
     }
 }

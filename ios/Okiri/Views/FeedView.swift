@@ -41,6 +41,9 @@ struct FeedHomeActions {
     var start: (LearnStart) -> Void
     /// The feed's own sheets and covers came or went (for `AppStore.setHomePresenting`).
     var overlayChanged: (Bool) -> Void = { _ in }
+    var scopedReturn: FeedScopedReturn? = nil
+    var onQualifiedImpression: (FeedQualifiedImpression) -> Void = { _ in }
+    var onQualifiedReturn: (FeedScopedReturn) -> Void = { _ in }
 }
 
 /// The For You feed. Reads the store from the environment. As the whole home
@@ -189,6 +192,7 @@ private struct FeedScreen: View {
     /// Swipe to first frame, for `playback_first_frame` (docs/unavailable-videos.md).
     @State private var firstFrame = FeedFirstFrameClock()
     @State private var usefulPlaybackID: String?
+    @State private var soughtReturnID: UUID?
     /// The page the scroll view is on.
     @State private var currentId: String?
     /// The card last reported as on screen (kept even if the feed drops it).
@@ -259,6 +263,11 @@ private struct FeedScreen: View {
         return currentId
     }
 
+    private struct ImpressionTaskKey: Equatable {
+        let itemID: String?
+        let returnID: UUID?
+    }
+
     private var visibleItemID: String? {
         guard screenActive, !isOverlayPresented, let currentId,
               let item = model.item(id: currentId), !item.kind.isVideo || usefulPlaybackID == currentId else { return nil }
@@ -276,9 +285,11 @@ private struct FeedScreen: View {
         .background(Theme.background.ignoresSafeArea())
         .task { await initialLoad() }
         .task(id: playbackDeadline) { await recoverMissingFrame() }
-        .task(id: visibleItemID) { await measureImpression() }
+        .task(id: ImpressionTaskKey(itemID: visibleItemID, returnID: soughtReturnID)) { await measureImpression() }
         .onAppear {
             isVisible = true
+            model.onQualifiedImpression = home?.onQualifiedImpression
+            model.onQualifiedReturn = home?.onQualifiedReturn
             claimPlayers()
             preloadRetained()
         }
@@ -288,6 +299,8 @@ private struct FeedScreen: View {
             players.relinquish()
         }
         .onChange(of: currentId) { old, new in pageChanged(from: old, to: new) }
+        .onChange(of: home?.scopedReturn, initial: true) { _, _ in seekScopedReturn() }
+        .onChange(of: model.items.map(\.id)) { _, _ in seekScopedReturn() }
         .onChange(of: model.preparation) { _, _ in
             preloadRetained()
             if let currentId, let item = model.item(id: currentId), model.preparationState(for: item) == .unavailable {
@@ -683,6 +696,13 @@ private struct FeedScreen: View {
 
     // MARK: Events
 
+    private func seekScopedReturn() {
+        let request = home?.scopedReturn
+        guard let itemID = model.stageReturn(request), soughtReturnID != request?.id else { return }
+        soughtReturnID = request?.id
+        currentId = itemID
+    }
+
     private func claimPlayers() {
         guard isVisible, model.isCurrentActivation else { return }
         let generation = model.playbackGeneration
@@ -800,11 +820,13 @@ private struct FeedScreen: View {
     /// ahead, the card is dropped before the learner reaches it.
     private func videoUnavailable(item: FeedItem, code: Int?, preloaded: Bool) {
         guard model.isCurrentActivation, model.item(id: item.id) != nil else { return }
-        let wasCurrent = model.item(id: currentId ?? "")?.video?.videoId == item.video?.videoId
-        let next = wasCurrent ? FeedPlayerPolicy.recoveryId(after: item, in: model.items) : nil
-        model.playbackUnavailable(item, code: code, preloaded: preloaded && !wasCurrent)
+        let failedCurrent = currentId.flatMap { model.item(id: $0) }.flatMap { current in
+            current.video?.videoId == item.video?.videoId ? current : nil
+        }
+        let next = failedCurrent.flatMap { FeedPlayerPolicy.recoveryId(after: $0, in: model.items) }
+        model.playbackUnavailable(item, code: code, preloaded: preloaded && failedCurrent == nil)
         players.forget(id: item.id)
-        if wasCurrent {
+        if failedCurrent != nil {
             firstFrame.cancel()
             shownItem = nil
             usefulPlaybackID = nil

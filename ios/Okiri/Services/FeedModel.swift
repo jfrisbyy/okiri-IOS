@@ -70,6 +70,11 @@ final class FeedModel {
     let activationID: UUID
     @ObservationIgnored private let cacheOwnerID: String
     private(set) var playbackGeneration = UUID()
+    @ObservationIgnored private var pendingReturn: FeedScopedReturn?
+    @ObservationIgnored private var consumedReturnIDs: Set<UUID> = []
+    @ObservationIgnored private var returnImpression = FeedImpressionTracker()
+    @ObservationIgnored var onQualifiedImpression: ((FeedQualifiedImpression) -> Void)?
+    @ObservationIgnored var onQualifiedReturn: ((FeedScopedReturn) -> Void)?
 
     var isCurrentActivation: Bool { store.feedActivationID == activationID }
 
@@ -145,6 +150,7 @@ final class FeedModel {
     /// Cards that have appeared at least once in this feed, including quick swipes.
     @ObservationIgnored private var shownItemIDs: Set<String> = []
     @ObservationIgnored private var awaitingFirstFrame: Set<String> = []
+    @ObservationIgnored private var videoExposureNeedsImpression: Set<String> = []
     @ObservationIgnored private var failedVideoIDs: Set<String> = []
     /// Foreground video time since the last credit.
     @ObservationIgnored private var watchSession: ActivitySession? = nil
@@ -264,6 +270,22 @@ final class FeedModel {
         self.tasteRandom = LessonRandom(seed: seed.map { $0 &+ 4 })
     }
 
+    /// Returns the composed card to seek to when this request still belongs to the feed.
+    func stageReturn(_ request: FeedScopedReturn?) -> String? {
+        guard isCurrentActivation else { return nil }
+        guard let request else {
+            pendingReturn = nil
+            returnImpression.reset()
+            return nil
+        }
+        guard request.scope == followScope, !consumedReturnIDs.contains(request.id) else { return nil }
+        if pendingReturn != request {
+            pendingReturn = request
+            returnImpression.reset()
+        }
+        return item(id: request.itemID)?.kind.isContent == true ? request.itemID : nil
+    }
+
     // MARK: - Reading
 
     /// The learner's taste as persisted.
@@ -365,6 +387,7 @@ final class FeedModel {
         playbackGeneration = UUID()
         appearedAt = [:]
         awaitingFirstFrame = []
+        videoExposureNeedsImpression = []
         failedVideoIDs = []
         items = []
         pool = []
@@ -381,6 +404,7 @@ final class FeedModel {
         sayItRevealed = []
         impressions.reset()
         shownItemIDs = []
+        returnImpression.reset()
         exitedCards = []
         requestIds = [:]
         flowState = FeedFlowState()
@@ -990,9 +1014,12 @@ final class FeedModel {
     /// may only play with target-language captions is dropped when they are not
     /// there; any other clip falls back to `ClipFinder.fallbackWindow`.
     func prepareClip(for item: FeedItem, generation: UUID? = nil) async {
+        // Prefetch is pinned to cards still held by this generation. Direct callers
+        // may also prepare a standalone item (for example a caption preview).
+        let needsMembership = generation != nil || self.item(id: item.id) != nil
         let generation = generation ?? playbackGeneration
-        guard acceptsPlayback(generation), !Task.isCancelled,
-              let video = item.video, self.item(id: item.id)?.video?.videoId == video.videoId,
+        guard acceptsPlayback(generation), !Task.isCancelled, let video = item.video,
+              !needsMembership || self.item(id: item.id)?.video?.videoId == video.videoId,
               preparation[item.id] == nil else { return }
         let id = item.id
         preparation[id] = .loading
@@ -1014,7 +1041,7 @@ final class FeedModel {
         if ReverseVideo.isReverse(item) {
             let lines = await sources.reverseSubtitles(video.videoId, language.code, ReverseVideo.variant(for: store.learnerLevel))
             guard acceptsPlayback(generation), !Task.isCancelled, preparation[id] == .loading,
-                  self.item(id: id)?.video?.videoId == video.videoId else { return }
+                  !needsMembership || self.item(id: id)?.video?.videoId == video.videoId else { return }
             guard !lines.isEmpty else { drop(id); return }
             subtitles[id] = lines
             preparation[id] = .ready
@@ -1022,7 +1049,7 @@ final class FeedModel {
         }
         let result = await sources.captions(video.videoId, language)   // wave 5: captions in the feed's target language
         guard acceptsPlayback(generation), !Task.isCancelled, preparation[id] == .loading,
-              self.item(id: id)?.video?.videoId == video.videoId else { return }
+              !needsMembership || self.item(id: id)?.video?.videoId == video.videoId else { return }
         switch result {
         case .segments(let segments, let lineLanguage, _):
             let inTarget = language.accepts(lineLanguage)
@@ -1083,7 +1110,9 @@ final class FeedModel {
         for card in items where card.video?.videoId == videoId {
             if appearedAt.removeValue(forKey: card.id) != nil { finishWatchCard(now: now, failed: true) }
             awaitingFirstFrame.remove(card.id)
-            _ = impressions.visibility(card.id, share: 0, now: .distantPast)
+            videoExposureNeedsImpression.remove(card.id)
+            impressions.cancelVisibility(card.id)
+            returnImpression.cancelVisibility(card.id)
             scenes.end(card.id)
         }
         removeCards(ofVideo: videoId)
@@ -1125,8 +1154,10 @@ final class FeedModel {
         }
         if awaitingFrame {
             awaitingFirstFrame.insert(item.id)
+            videoExposureNeedsImpression.insert(item.id)
         } else {
-            markUsefulExposure(item, initiallyVisible: initiallyVisible, now: now)
+            markUsefulExposure(item, now: now)
+            if initiallyVisible { cardVisibilityChanged(item, visibleShare: 1, now: now) }
         }
     }
 
@@ -1134,16 +1165,15 @@ final class FeedModel {
         guard isCurrentActivation, self.item(id: item.id)?.video?.videoId == item.video?.videoId,
               awaitingFirstFrame.remove(item.id) != nil else { return }
         appearedAt[item.id] = now
-        markUsefulExposure(item, initiallyVisible: true, now: now)
+        cardVisibilityChanged(item, visibleShare: 1, now: now)
     }
 
-    private func markUsefulExposure(_ item: FeedItem, initiallyVisible: Bool, now: Date) {
+    private func markUsefulExposure(_ item: FeedItem, now: Date) {
         var taste = store.feedTaste
         taste.markSeen(item.id)
         if case .levelUp(let level)? = item.progress?.moment { taste.levelBaseline = level }
         store.feedTaste = taste
         persist()
-        if initiallyVisible { cardVisibilityChanged(item, visibleShare: 1, now: now) }
         profilingCardAppeared(item, now: now)   // FE-23
     }
 
@@ -1153,6 +1183,20 @@ final class FeedModel {
     func cardVisibilityChanged(_ item: FeedItem, visibleShare: Double, now: Date = Date()) {
         guard isCurrentActivation, !awaitingFirstFrame.contains(item.id) else { return }
         if impressions.visibility(item.id, share: visibleShare, now: now) { recordImpression(item, now: now) }
+        if pendingReturn?.itemID == item.id,
+           returnImpression.visibility(item.id, share: visibleShare, now: now) { consumeReturn(for: item) }
+    }
+
+    private func consumeReturn(for item: FeedItem) {
+        guard isCurrentActivation, let pendingReturn, pendingReturn.scope == followScope,
+              pendingReturn.itemID == item.id, self.item(id: item.id)?.kind.isContent == true else { return }
+        consumedReturnIDs.insert(pendingReturn.id)
+        self.pendingReturn = nil
+        onQualifiedReturn?(pendingReturn)
+    }
+
+    func hasQualifiedImpression(_ item: FeedItem) -> Bool {
+        isCurrentActivation && impressions.wasImpressed(item.id)
     }
 
     /// A card left the screen after `watchedSeconds` of playback (videos): a fast
@@ -1161,8 +1205,9 @@ final class FeedModel {
         guard isCurrentActivation else { return }
         // Scrolling away ends a Talk or Text scene (pass 3).
         scenes.end(item.id)
-        guard let appeared = appearedAt.removeValue(forKey: item.id),
-              awaitingFirstFrame.remove(item.id) == nil else { return }
+        guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
+        defer { videoExposureNeedsImpression.remove(item.id) }
+        guard awaitingFirstFrame.remove(item.id) == nil else { return }
         if item.kind.isVideo { finishWatchCard(now: now) }
         store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
         let current = self.item(id: item.id) ?? item
@@ -1180,6 +1225,8 @@ final class FeedModel {
         }
         if current.kind.isContent { tasteCardLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now) }
         recordExit(current, dwell: dwell, watchedSeconds: watchedSeconds, now: now)
+        if pendingReturn?.itemID == item.id, returnImpression.left(item.id, now: now) { consumeReturn(for: item) }
+        guard isCurrentActivation else { return }
         // FE-12: the flow controller reads what just happened.
         if current.kind.isContent {
             contentLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now)
@@ -1793,6 +1840,7 @@ final class FeedModel {
     private func recordImpression(_ item: FeedItem, now: Date) {
         guard isCurrentActivation else { return }
         let current = self.item(id: item.id) ?? item
+        if videoExposureNeedsImpression.remove(current.id) != nil { markUsefulExposure(current, now: now) }
         let position = (items.firstIndex { $0.id == current.id } ?? currentIndex) + 1
         var context = FeedImpressionContext()
         context.requestId = requestIds[current.id]
@@ -1807,6 +1855,7 @@ final class FeedModel {
             context.slotPropensity = mark.slotPropensity
         }
         emit(TelemetryEvents.impression(current, position: position, context: context), now: now)
+        if current.kind.isContent { onQualifiedImpression?(FeedQualifiedImpression(scope: followScope, itemID: current.id)) }
         guard TelemetryEvents.defaultSlot(for: current.kind) == .learning else { return }
         let conceptId = current.proving?.conceptId ?? current.microLesson?.conceptId
             ?? current.quickCheck?.conceptId ?? current.sayIt?.conceptId

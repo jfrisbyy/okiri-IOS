@@ -237,3 +237,15 @@ store mode stays off live, caption pulls continue; this session changes neither)
      a `UIGestureRecognizerRepresentable`. Fixed in `ca9a426` with a modifier that attaches it only to plain text
      (the old mask). The compile check of this fix is waiting for a macOS runner (two runs not picked up).
   `.github/workflows/ios-screenshots.yml` now runs on any `ios/Okiri/**` change on this branch as a compile check.
+- 2026-12-09 21:20 — Phase B, part 2 (after "R6 landed"): merged `claude/p24-integrate` (cdffcc1). Conflicts: the
+  guest path in `PoolFeedService` now sits on the feed line's scoped circuit and eligibility filter
+  (`failed(at:scope:restFor:)`; the starter batch carries `fallbackLanguageCode`); `ContextualCaptureText` takes the
+  integrated fix; this file keeps session 1's text plus this section.
+  - **A14b** `FeedModel.buildComposeInputs`: no scene or Say-it cards for a guest (`guestAccessOverride` lets a
+    test on an account-less store keep them; one fixture in `MasteryRegressionTests` sets it).
+  - **A15b** `FeedModel.compose`: when the first page's pool failed and nothing stood in, the page is Today plus
+    Okiri's own practice cards (`composePracticeOnly`). It applies to signed-in learners in the same state too.
+  - Checks on the merged tree: full Linux harness 1936 tests, one failure (the fixture above), fixed; re-run of
+    PoolFeed, MasteryRegression, FeatureGate, FeedScene, FeedProving 71/71; 7 known issues (engine eval) as before;
+    `union_registries --check` clean; Backend tests workflow green on `3ff974d`. macOS build 48402999453 on
+    `3ff974d` is running: **no handover line until it is green.**

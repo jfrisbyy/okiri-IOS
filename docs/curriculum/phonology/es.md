@@ -8,9 +8,15 @@ pronunciation concept of that map (20 concepts: A1 10, A2 3, B1 2, B2 2, C1 1, C
 ```gate
 language: es
 variety: general Latin American standard (seseo, yeísmo, ustedes); Peninsular Spain accepted and taught for recognition, voseo for recognition from B1
-inventory_source: Martínez-Celdrán, E., Fernández-Planas, A. M. & Carrera-Sabaté, J. (2003). "Castilian Spanish." Illustrations of the IPA, Journal of the International Phonetic Association 33(2), 255–259, doi:10.1017/S0025100303001373 [V] (PDF read 2026-12-09 at cambridge.org via doi.org); Latin American adjustments from its "Dialectal differences" section [V] and Hualde, J. I. (2005), The Sounds of Spanish, Cambridge University Press [I]
+inventory_source: Avelino, H. (2018). "Mexico City Spanish." Illustrations of the IPA, Journal of the International Phonetic Association 48(2), 223–230, doi:10.1017/S0025100316000232 [V] (full text read 2026-12-09 at cambridge.org via doi.org) for the taught Latin American variety; co-source Martínez-Celdrán, E., Fernández-Planas, A. M. & Carrera-Sabaté, J. (2003). "Castilian Spanish." JIPA 33(2), 255–259, doi:10.1017/S0025100303001373 [V] (PDF read 2026-12-09) for the Peninsular recognition features; Coloma, G. (2018). "Argentine Spanish." JIPA 48(2), 243–250, doi:10.1017/S0025100317000275 [V] (full text read 2026-12-09) for Rioplatense; Hualde, J. I. (2005), The Sounds of Spanish, Cambridge University Press [I]
 pronunciation_concepts: 20
 ```
+
+**Revised 2026-12-09 (review resolution, `docs/curriculum/reviews/es.md`):** the Mexico City
+(Avelino 2018) and Argentine (Coloma 2018) JIPA illustrations were read and added as sources;
+two concept-note tags that claimed more than JIPA 2003 says were corrected. "Avelino 2018" and
+"Coloma 2018" below mean the articles in the gate block, read in Cambridge Core's full-text
+HTML (no page numbers there, so they are cited without pages).
 
 **Evidence tags** (STANDARD ground rules): **[V]** read today, 9 December 2026, source named;
 **[V-doc]** from the named Okiri document; **[V-att]** attested in a named corpus; **[I]** my
@@ -28,15 +34,23 @@ pairs; the two short phrases quoted from JIPA 2003 are marked as quotations.
 
 ## Inventory
 
-**Which description, and why it needs adjusting.** The only JIPA illustration for Spanish
-describes "formal Spanish spoken in Castile (Central Spain) by educated middle-aged speakers"
-[V JIPA 2003, p. 255]. Okiri teaches a general Latin American standard (map header, [V-doc
-`docs/curriculum/es.md`]). The article's own "Dialectal differences" section gives the two
-changes that turn its inventory into the taught one: seseo (no /θ/; "a laminal alveolar
-sibilant [s] is pronounced") and the loss of the lateral palatal /ʎ/ ("usually changed to a
-central palatal in all the large cities", and a postalveolar fricative in "some countries of
-South America") [V JIPA 2003, p. 258]. That Latin American standard speech in general has
-seseo and yeísmo is [I] (Hualde 2005).
+**Which description, and why.** JIPA has several illustrations for Spanish, among them
+Castilian (Martínez-Celdrán et al. 2003, "formal Spanish spoken in Castile (Central Spain) by
+educated middle-aged speakers" [V JIPA 2003, p. 255]), Mexico City (Avelino 2018) and Argentine
+(Coloma 2018) [V, all three read today]; Murcian (2015) and Eastern Andalusian (2020)
+illustrations also exist according to reviewer A, who found them listed in the English
+Wikipedia "Spanish phonology" article [I: not checked by the resolver, not read]. Okiri teaches a general Latin American standard (map header, [V-doc
+`docs/curriculum/es.md`]), so the taught inventory follows **Avelino 2018**, the educated
+middle-class speech of the Mexico City metropolitan area: no [θ], "pronounced as [s]", and a
+palatal fricative /ʝ/ that "varies in a continuum from an approximant to a fricative to an
+affricate" [V Avelino 2018]. JIPA 2003 stays the source for the Peninsular recognition
+features: its "Dialectal differences" section describes seseo (no /θ/; "a laminal alveolar
+sibilant [s] is pronounced") and says the lateral palatal /ʎ/ is "usually changed to a central
+palatal in all the large cities in the Iberian Peninsula", and becomes a postalveolar fricative
+in "some countries of South America" [V JIPA 2003, p. 258]. Coloma 2018 describes the Buenos
+Aires inventory as differing from Castilian by "the absence of /θ/, and the merger of /ɟʝ/ and
+/ʎ/ into a single phoneme" [V Coloma 2018]. That Latin American standard speech in general has
+seseo and yeísmo is [I] (Hualde 2005), consistent with both 2018 illustrations [V].
 
 ### Vowels
 
@@ -69,18 +83,23 @@ exist [V JIPA 2003, p. 256, example words *piel*, *hacia*, *radio*, *viuda*, *fu
 | Nasal | m | | | n | ɲ | |
 | Tap | | | | ɾ | | |
 | Trill | | | | r | | |
-| Fricative | | f | | s | ʝ | x |
+| Fricative | | f | | s | ʝ ¹ | x |
 | Lateral approximant | | | | l | | |
 
 17 consonant phonemes. Source: JIPA 2003 consonant table (p. 255) [V], minus /θ/ and /ʎ/ by its
-seseo and yeísmo notes (p. 258) [V]; the resulting 17-phoneme count for Latin American speech is
-[I] (Hualde 2005). JIPA 2003 places the voiced palatal as an affricate phoneme /ɟʝ/ with an
-approximant allophone [V, p. 255 and p. 258]; many descriptions write it /ʝ/ [I]. This file uses
-/ʝ/ for the phoneme and notes both allophones.
+seseo and yeísmo notes (p. 258) [V], checked against Avelino 2018's description of Mexico City
+Spanish (no [θ]; dento-alveolar /t d/; alveolar /n s l ɾ r/) [V Avelino 2018]; the resulting
+17-phoneme count is [I] (Hualde 2005; Avelino's consonant chart is an image that was not
+parsed). ¹ The palatal cell: Avelino 2018 calls it "the palatal fricative /ʝ/" with approximant,
+fricative and affricate realisations [V Avelino 2018], which is the row used here; JIPA 2003
+instead classes the phoneme as an affricate /ɟʝ/ with an approximant allophone and says "these
+consonants do not exist as fricatives" in Castilian [V JIPA 2003, p. 258]. Either way the
+learner hears an affricate after a pause or nasal and an approximant elsewhere.
 
 **Added for Peninsular recognition:** /θ/ (interdental fricative, spelled z and c before e, i)
 [V JIPA 2003, p. 255, *zona*]; /ʎ/ (spelled ll) survives in the Castilian description but is
-merged with /ʝ/ in the large cities of Spain [V JIPA 2003, p. 258]. Some Andean and Paraguayan
+merged with /ʝ/ "in all the large cities in the Iberian Peninsula" [V JIPA 2003, p. 258], so it
+may survive in non-urban Spain [I]. Some Andean and Paraguayan
 speech keeps /ʎ/ [I] (Hualde 2005).
 
 ### Main allophones (what the learner hears)
@@ -91,12 +110,12 @@ speech keeps /ʎ/ [I] (Hualde 2005).
 | /p t k/ | unaspirated in every position | fortis in onset, lenis and possibly voiced in coda | JIPA 2003, p. 258 [V] |
 | /t d/ | laminal denti-alveolar [t̪ d̪] | always | JIPA 2003, p. 257 [V] |
 | /ʝ/ | affricate [ɟʝ] / approximant [ʝ˕] | affricate after a nasal, [l] or a pause; approximant elsewhere (quoted: "el yate", "mi yate") | JIPA 2003, p. 258 [V] |
-| /ʝ/ (Rioplatense) | [ʒ] ~ [ʃ] | Argentina and Uruguay | JIPA 2003, p. 258 ("some countries of South America", [ʒ]) [V]; the devoiced [ʃ] of younger speakers [I] |
+| /ʝ/ (Rioplatense) | [ʃ] ~ [ʒ] | Buenos Aires (Argentina); Uruguay [I] | Coloma 2018: the phoneme is written /ʃ/, realised as voiceless [ʃ] in the variety described, with variation to [ʒ] "influenced by age, sex and social class"; current generations "use [ʃ] or [ʒ] in all cases" [V Coloma 2018]; JIPA 2003, p. 258 ("some countries of South America", [ʒ]) [V] |
 | /s/ | [s]; [z] before a voiced consonant; [h] or zero in coda | [z]: everywhere before a voiced consonant; [h] or zero: Andalusia, the Canaries and Latin America, in coda and word-final position | JIPA 2003, p. 258 [V] (*rasgo*, "los hombres"); which Latin American regions (Caribbean, coasts, Southern Cone; not central Mexico or the Andean highlands) [I] |
 | /x/ | [x]; uvular [χ]; glottal [h] | [χ]: before back vowels and [w] (Castilian); [h]: parts of Andalusia, the Canaries and Latin America | JIPA 2003, p. 258 [V] (*junio*, *jarrón*); the Caribbean, Central America and Colombia among the [h] areas [I] |
 | /n/ | place-assimilated [ɱ n̪ ɲ ŋ] | coda nasal takes the place of the next consonant | JIPA 2003, p. 258 [V] (*ánfora*, *antes*, *ancha*, *banco*) |
 | /l/ | dentalised or palatalised before dental or palatal consonants | | JIPA 2003, p. 258 [V] (*alto*, *colcha*) |
-| /ɾ/ ~ /r/ | contrast only between vowels; trill word-initially and after [l n s]; tap elsewhere | | JIPA 2003, p. 258 [V] (*caro*, *carro*) |
+| /ɾ/ ~ /r/ | contrast only between vowels; trill word-initially and after [l n s]; tap elsewhere | Mexico City: flap intervocalically, word-finally and in plosive–flap clusters; trill word-initially and intervocalically | JIPA 2003, p. 258 [V] (*caro*, *carro*); Avelino 2018 [V] |
 
 **Tones and pitch accent:** none. Spanish has lexical stress, which is distinctive [V JIPA 2003,
 p. 257]; pitch is used for intonation only (see Prosody).
@@ -204,8 +223,8 @@ verb forms with enclitic pronouns can be stressed on the fourth syllable from th
 
 | Feature | Taught (Latin American standard) | Accepted, recognition | Where (recognition) | Map concept |
 |---|---|---|---|---|
-| c(e,i), z | /s/ (seseo) | /θ/ (distinción) | central and northern Spain [V JIPA 2003]; ceceo in parts of Andalusia [V JIPA 2003, p. 258] | `seseo-and-distincion` |
-| ll vs y | one sound /ʝ/ (yeísmo) | /ʎ/ for ll; [ʒ ~ ʃ] for both | /ʎ/: Castilian description [V], some Andean and Paraguayan speech [I]; [ʒ]: "some countries of South America" [V JIPA 2003], Argentina and Uruguay [I] | `yeismo-variety`, `regional-consonant-variation` |
+| c(e,i), z | /s/ (seseo) | /θ/ (distinción) | Castile, central Spain [V JIPA 2003]; also northern Spain [I]; ceceo in parts of Andalusia [V JIPA 2003, p. 258] | `seseo-and-distincion` |
+| ll vs y | one sound /ʝ/ (yeísmo) | /ʎ/ for ll; [ʒ ~ ʃ] for both | /ʎ/: Castilian description [V], some Andean and Paraguayan speech [I]; [ʒ]: "some countries of South America" [V JIPA 2003]; [ʃ] ~ [ʒ] in Buenos Aires [V Coloma 2018]; Uruguay [I] | `yeismo-variety`, `regional-consonant-variation` |
 | coda s | [s] | [h] or zero | Andalusia, the Canaries, Latin America [V JIPA 2003, p. 258]; mainly the Caribbean, coastal areas, Chile, the Río de la Plata [I] | `regional-consonant-variation` |
 | j, g(e,i) | [x] | [h]; uvular [χ] | [h]: parts of Andalusia, the Canaries, Latin America [V JIPA 2003]; [χ] strong in central and northern Spain [I] | `regional-consonant-variation` |
 | coda r and l | distinct | merged or exchanged ([l] for r, [i̯] or [r] for both) | Caribbean (Puerto Rico, Dominican Republic, Cuba), parts of Andalusia [I] | `regional-consonant-variation` |
@@ -234,7 +253,8 @@ measured, and every "can catch" below assumes it is not.
 ### `five-vowels`
 
 - **Target:** the five vowels /i e a o u/ with the same quality stressed and unstressed, short,
-  steady and not glided; /e/ and /o/ true mid vowels, /a/ open central [V JIPA 2003, p. 256];
+  steady and not glided; /e/ and /o/ true mid vowels, /a/ open central [I] (Hualde 2005); JIPA
+  2003, p. 256 rejects Navarro Tomás's open and closed variants as unconfirmed [V];
   nasalised only allophonically [V JIPA 2003, p. 256].
 - **Common errors:**
   en: reduces unstressed vowels to schwa and diphthongises /e o/ toward [eɪ oʊ]; final -o and -e
@@ -286,8 +306,8 @@ measured, and every "can catch" below assumes it is not.
 ### `tapped-and-trilled-r`
 
 - **Target:** the tap [ɾ] and the trill [r], contrastive only between vowels (r against rr); the
-  trill word-initially and after l, n, s; the tap elsewhere, with either possible before a
-  consonant or pause [V JIPA 2003, p. 258]; word-final r a tap in careful speech [I] (Hualde
+  trill word-initially and after l, n, s; the tap elsewhere [V JIPA 2003, p. 258; Avelino 2018
+  for word-final and cluster taps]; either possible before a consonant or pause [I] (Hualde
   2005).
 - **Common errors:**
   en: uses the English approximant [ɹ] for both; the tap exists as the American t of "water"
@@ -352,8 +372,8 @@ measured, and every "can catch" below assumes it is not.
 ### `yeismo-variety`
 
 - **Target:** ll and y (consonant) said alike as /ʝ/ — affricate [ɟʝ] after a pause, nasal or
-  [l], approximant elsewhere [V JIPA 2003, p. 258]; recognise the Rioplatense [ʒ ~ ʃ] [V JIPA
-  2003 for [ʒ]; [I] for [ʃ]].
+  [l], approximant elsewhere [V JIPA 2003, p. 258; Avelino 2018 for the same continuum in Mexico
+  City]; recognise the Rioplatense [ʃ ~ ʒ] [V Coloma 2018; JIPA 2003 for [ʒ]].
 - **Common errors:**
   en: ll read as [l] and y as [j] glide only; the affricate [dʒ] used everywhere [I].
   fr: ll as [l] or [j]; y as [j] [I].
@@ -475,13 +495,15 @@ measured, and every "can catch" below assumes it is not.
 
 - **Target:** link a final consonant to the next word's vowel and merge vowels across word
   boundaries into one syllable; identical vowels fuse (quoted "la Alhambra" [la ˈlambɾa]) [V
-  JIPA 2003, p. 256]; no glottal stops before word-initial vowels [I].
+  JIPA 2003, p. 256]; no glottal stops before word-initial vowels [I]. Also practised here: onset
+  clusters of plosive or f + r or l (*pr*, *tr*, *bl*, *fl*) and the final consonants that linking
+  moves into the next onset [I] (Hualde 2005); the flap in plosive–flap clusters [V Avelino 2018].
 - **Common errors:**
   en: glottal stops before vowel-initial words; pauses between words [I].
   zh-Hans: each syllable separated; Mandarin syllables end only in a vowel or nasal, so final
   consonants are dropped or given an extra vowel [V-doc `es.md` contrast notes] [I].
   hi: breaks consonant clusters across word boundaries with a short vowel; pauses between
-  words [I].
+  words [I]. zh-Hans and hi: insert a vowel inside onset clusters (*pr*, *bl*) [I].
   fr: French linking habits help; the risk is nasalising vowel + n across the boundary [I].
   pt-BR: positive transfer; risk of adding [i] after final consonants [I].
 - **Minimal pairs:** none at word level (linking changes syllables, not words). Recognition
@@ -535,7 +557,8 @@ measured, and every "can catch" below assumes it is not.
 
 - **Target:** (recognition) recognise aspirated or dropped coda s, the Rioplatense [ʒ ~ ʃ] for ll
   and y, glottal [h] for j, weakened final d, and Caribbean r and l, so that a word heard in these
-  accents is still identified [V JIPA 2003, p. 258 for s, [h], [ʒ]; I for d, r and l].
+  accents is still identified [V JIPA 2003, p. 258 for s, [h], [ʒ]; V Coloma 2018 for [ʃ]; I for
+  d, r and l].
 - **Common errors:**
   All: hearing a plural without its s as a singular (aspirated s carries the plural); taking
   Rioplatense [ʃ] for ch; taking [h] for a silent h; learners copying regional features into
@@ -689,8 +712,16 @@ item below is "not measured" as to frequency.**
   doi:10.1017/S0025100303001373. Cambridge Core landing page and the full PDF read via
   https://doi.org/10.1017/S0025100303001373; bibliographic data from the page's citation metadata
   (published December 2003, online 6 February 2004).
+- Avelino, H. (2018). "Mexico City Spanish." *Journal of the International Phonetic
+  Association* 48(2), 223–230. doi:10.1017/S0025100316000232. Bibliographic data from the
+  Crossref API (api.crossref.org/works/10.1017/S0025100316000232); full text read in Cambridge
+  Core's HTML via https://doi.org/10.1017/S0025100316000232 (review resolution, 2026-12-09).
+- Coloma, G. (2018). "Argentine Spanish." *Journal of the International Phonetic Association*
+  48(2), 243–250. doi:10.1017/S0025100317000275. Crossref and Cambridge Core full text as above
+  (2026-12-09).
 - English Wikipedia, "Spanish phonology" (wikitext read through the MediaWiki API), used only to
-  locate references (Hualde 2005; Martínez Celdrán 2004); no claim here rests on it alone.
+  locate references (Hualde 2005; Martínez Celdrán 2004); reviewer A reports that it also lists
+  Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations [I, not checked or read]; no claim here rests on it alone.
 
 **Tried today and not readable:** RAE DPD entries *seseo*, *yeísmo*, *tilde* at
 https://www.rae.es/dpd/… returned HTTP 403 (bot check). Claims citing the DPD or OLE stay [I].

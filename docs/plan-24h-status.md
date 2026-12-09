@@ -30,3 +30,15 @@ time: additive, harness green (unmet goldens are `withKnownIssue`). The EngineEv
 - 2026-12-09 ~17:50 · **Phase B started.** Merged `claude/p24-integrate` @ 28489c7 (hub + session 4 B1). Order:
   non-hot fixes first (backend D, placement/mastery/scheduler/taste files not on the hot list), hot-file fixes
   (AppStore, FeedModel, …) after "R6 landed".
+- 2026-12-09 ~18:40 · **Backend batch done** (D1, D2, D3, D4, D5, D6, D7, D8, D10, D12, D15, D16; D18 documented).
+  `backend_eval.ts` 5/33 → **33/33**; `deno task test` 821/821; `deno task check` clean. New migrations
+  `0069_official_blocks.sql`, `0070_news_seen_any_level.sql` (not yet applied to any database; renumber at land
+  if 0069/0070 collide). `lesson_runtime.ts` (session 6's area) changed by two lines for D10: OOV tokens count
+  as band 8. Baseline full iOS harness on the merged hub: 1815 tests, 5 failures, all timing waits
+  (SpeakHintScheduler ×2, SpeakJournal ×1, SmartSearch ×2) under 4 concurrent builds; re-checking idle.
+  iOS non-hot streams (placement/level, mastery/scheduler, taste) in progress. R6 not landed yet.
+
+HANDOVER claude/p24-engine @ bf547a5: engine phase B batch 1 (backend only: feed assembly keeps every source's
+slots, news bucket dedupe + refill, server-side dislikes/blocks, œ/æ lexicon folding, object clitics, d'accord,
+title abbreviations, outlet-name guard, lesson OOV coverage; migrations 0069/0070). Checks: deno test 821/821,
+deno check clean, backend_eval 33/33. No hot files.

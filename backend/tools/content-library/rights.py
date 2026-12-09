@@ -12,8 +12,18 @@ PD_DECLARATIONS = {
     "project_gutenberg": "PD-US (Gutenberg)",
     "standard_ebooks": "PD-US text; Standard Ebooks' own work CC0",
 }
-# Explicitly covered storefronts. Others receive the most restrictive answer (spec §6.3).
-REVIEWED_STOREFRONTS = frozenset("US ES MX FR RU JP CA DE AT DK NL PL GB AU NZ BR IT".split())
+# ISO 3166-1 alpha-2 codes used in the catalogue (section 6.3).
+COUNTRY_CODES = frozenset("""
+AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ
+BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM
+DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS
+GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN
+KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ
+MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM
+PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV
+SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI
+VN VU WF WS YE YT ZA ZM ZW
+""".split())
 
 
 def assess(row, year=2026):
@@ -72,6 +82,7 @@ def available_in(decision, storefront):
     if decision["state"] not in ("PUBLIC_DOMAIN", "OPEN_LICENSED"):
         return False
     blocks = decision["storefront_blocks"]
-    if storefront not in REVIEWED_STOREFRONTS:
+    storefront = storefront.strip().upper() if isinstance(storefront, str) else None
+    if storefront not in COUNTRY_CODES:
         return not blocks
     return storefront not in blocks

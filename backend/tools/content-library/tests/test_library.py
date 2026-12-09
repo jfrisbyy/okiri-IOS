@@ -72,6 +72,7 @@ class Rights(unittest.TestCase):
         self.assertEqual(result["state"],"PUBLIC_DOMAIN")
         self.assertEqual(result["storefront_blocks"],["ES","FR","MX","RU"])
         self.assertTrue(available_in(result,"US"))
+        self.assertTrue(available_in(result,"se"))
         for zone in ["ES","MX","RU","FR",None,"ZZ"]:
             self.assertFalse(available_in(result,zone))
         self.assertEqual(assess(row(first_published=1931))["state"],"BLOCKED")
@@ -164,3 +165,44 @@ class AtomsAndWithdrawal(unittest.TestCase):
         self.assertEqual(plan("c",editions,atoms,family)["editions"],["A","B"])
         with self.assertRaises(ValueError):
             plan("missing",editions,atoms)
+
+class CliReplay(unittest.TestCase):
+    def test_atomic_replay_with_checked_local_text_and_prior_snapshot(self):
+        with tempfile.TemporaryDirectory() as home:
+            base = Path(home)
+            catalogue = base/"catalogue"
+            output = base/"result"
+            catalogue.mkdir()
+            for name in COLLECTIONS:
+                (catalogue/f"{name}.jsonl").touch()
+            a = row()
+            (catalogue/"kalliope.jsonl").write_text(json.dumps(a))
+            first, summary, _ = build(catalogue, output)
+            self.assertEqual(summary["atoms"],0)
+            self.assertEqual(build(catalogue,output)[0],first)
+            fixture = base/"tiny.txt"
+            fixture.write_text("Alpha.\n\nBeta.")
+            entry = {"collection":a["collection"],"id":a["id"],"path":"tiny.txt","form":"prose",
+                     "evidence_url":a["url"],"sha256":hashlib.sha256(fixture.read_bytes()).hexdigest()}
+            m = base/"text.json"
+            m.write_text(json.dumps([entry]))
+            second, summary, _ = build(catalogue,output,text_manifest=m)
+            self.assertNotEqual(first,second)
+            self.assertEqual(summary["atoms"],2)
+            records = list(read_records(output/second,"atoms"))
+            result = plan(a["collection"],read_records(output/second,"editions"),records,item=a["id"])
+            self.assertIn(records[0]["edition_version"],result["block_hashes"])
+            fixture.write_text("Edited without updating evidence.")
+            with self.assertRaisesRegex(ValueError,"SHA-256"):
+                build(catalogue,output,text_manifest=m)
+            self.assertEqual((output/"CURRENT").read_text().strip(),second)
+            self.assertTrue((output/first/"checksums.json").exists())
+
+    def test_schema_is_draft_and_every_table_enables_rls(self):
+        import re
+        ddl=(Path(__file__).resolve().parents[1]/"sql-draft/schema.sql").read_text()
+        self.assertTrue(ddl.startswith("-- DRAFT"))
+        tables=set(re.findall(r"CREATE TABLE (lib_\w+)",ddl))
+        enabled=set(re.findall(r"ALTER TABLE (lib_\w+) ENABLE ROW LEVEL SECURITY",ddl))
+        self.assertEqual(tables,enabled)
+        self.assertIn("lib_withdrawals",tables)

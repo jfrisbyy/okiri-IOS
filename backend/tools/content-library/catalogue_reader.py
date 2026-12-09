@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -54,6 +55,8 @@ def read_catalogue(path: Path):
                 for key in ("formats", "storefront_blocks"):
                     if not strings(row[key]):
                         raise ValueError(f"invalid {key}")
+                if any(not re.fullmatch(r"[A-Z]{2}", block) for block in row["storefront_blocks"]):
+                    raise ValueError("invalid storefront block")
                 for key in ("licence", "kids_suitable", "notes"):
                     if not isinstance(row[key], str):
                         raise ValueError(f"invalid {key}")

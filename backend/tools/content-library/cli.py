@@ -58,7 +58,7 @@ def build(catalogue, output, year=2026, text_manifest=None):
     items = list(sources(catalogue))
     work_ids = group(items)
     by_work = defaultdict(list)
-    languages, catalogues, reasons, states = Counter(), Counter(), Counter(), Counter()
+    reasons, states = Counter(), Counter()
     use = defaultdict(Counter)
     totals = defaultdict(Counter)
     samples = defaultdict(list)
@@ -71,8 +71,6 @@ def build(catalogue, output, year=2026, text_manifest=None):
         states[state] += 1
         if state == "UNKNOWN":
             reasons[rights["reason"]] += 1
-        catalogues[source.catalogue] += 1
-        languages[row["language"]] += 1
         totals[source.catalogue][state] += 1
         use[row["language"]][state] += 1
         record = {"id": edition_id(row), "source": row["collection"], "source_item": row["id"],
@@ -92,6 +90,7 @@ def build(catalogue, output, year=2026, text_manifest=None):
                 raise ValueError("local text has no atoms")
             all_atoms.extend(atoms)
             record["atom_status"] = "local_review"
+            record["edition_version"] = atoms[0]["edition_version"]
         editions.append(record)
         by_work[record["work_id"]].append(record)
         if len(samples[source.catalogue]) < 200:

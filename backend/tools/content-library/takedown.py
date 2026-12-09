@@ -3,8 +3,9 @@ from collections import defaultdict, deque
 
 
 def plan(collection, editions, atoms, derivatives=(), item=None):
-    affected_editions = sorted(e["id"] for e in editions if e["source"] == collection
-                               and (item is None or e["source_item"] == item))
+    matching = [e for e in editions if e["source"] == collection
+                and (item is None or e["source_item"] == item)]
+    affected_editions = sorted(e["id"] for e in matching)
     if not affected_editions:
         raise ValueError("unknown source or item")
     selected = set(affected_editions)
@@ -28,6 +29,7 @@ def plan(collection, editions, atoms, derivatives=(), item=None):
                 visited.add(dependent)
                 queue.append(("derivative", dependent))
     hashes = {a["content_hash"] for a in initial.values() if a.get("content_hash")}
+    hashes.update(e["edition_version"] for e in matching if e.get("edition_version"))
     hashes.update(index[k]["content_hash"] for k in visited if index[k].get("content_hash"))
     return {"mode": "plan_only", "source": collection, "item": item, "editions": affected_editions,
             "atoms": sorted(initial), "derivatives": sorted(visited), "block_hashes": sorted(hashes),

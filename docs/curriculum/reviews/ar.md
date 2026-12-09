@@ -125,7 +125,7 @@ The interim log's "open" items were each turned into an owner row in the migrati
 | OW9 | Egyptian house spelling | (not raised) | (not raised; author's open question) | Undecided | Owner picks ده/دا, إيه/ايه, هـ/ح (map judgement call 8) | owner |
 | OW10 | Faith, occasion and taboo content | (not raised) | (not raised; author's open question) | AI review only | Check `everyday-faith-formulas`, `occasion-formulas-egy`, `religious-occasions-register`, `quranic-echoes-recognition`, `taboo-and-sensitive-topics` against published guidance before shipping | owner |
 | OW11 | No native review | (AI only) | (AI only) | None promised | The owner accepts AI-only review or commissions a check | owner |
-| OW12 | Migration additions not reviewed | (not seen) | (not seen) | See "Post-review changes (migration)" | A short third AI review pass should read them | owner |
+| OW12 | Migration additions not reviewed | (not seen) | (not seen) | Read by a third AI pass (reviewer C, "Post-migration check (reviewer C)"): 11 findings, all applied, no new owner row | The check this row asked for is done (AI only, like A and B) | resolved |
 | OW13 | ODC-By 1.0 and the allowed licence set | (not raised) | (not raised) | MASC (CC BY 4.0) is the gate primary; FineWeb-2 `arb_Arab` (ODC-By 1.0) the MSA companion | Owner decides whether `odc-by-1.0` joins STANDARD §2.4's allowed set (as `frequency/am.md` also asks) or the MSA list moves to Hindawi or Leipzig | owner |
 
 ## Post-review changes (migration)
@@ -165,3 +165,52 @@ which neither reviewer saw (owner row OW12):
    unapplied remainder of A13, B2 and B3 logged (D8, D9, D10, OW4). The interim log's open items
    and the verdict's open items O1–O12 became owner rows OW1–OW11 (O2, "migrate to STANDARD.md",
    is done by this migration); OW12 and OW13 are new. All thirteen are map judgement calls 13–25.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third, independent AI checker (workflow reviewC:ar, 9 December 2026; lens:
+linguistic accuracy and evidence honesty), given STANDARD.md §2 and the five ar files, reading
+**only** the material listed under "Post-review changes (migration)": the four new concepts (map
+rows, level bullets, implementation rows, coverage rows, notes entries), the coverage block, the
+39 pronunciation **Pitfalls** / **Common errors** written in the migration, the phonology IPA
+tables and minimal pairs, the speech-technology content rules, and the frequency primary change.
+AI only: no native speaker or Arabic linguist checked this pass either. Every linguistic judgement
+below is [I] (no grammar or dictionary opened).
+
+**Checked and left as is.** The four new concepts are correct for Cairene Egyptian and MSA as
+described, at sensible levels (A2, B1, B1, B2) with sensible prerequisites
+(`future-perfect-yikuun` after `past-perfect-kaan-egy` and `kaana-and-sisters`;
+`confusable-verbs-egy` after `weak-verbs-egy`, since gaab, 2aal, wadda, mishi, khalla and 7aka are
+weak verbs) [I]. The 72 coverage rows (65 domain rows and 7 `specific` rows [V computed]): no false claim found [I]. The MSA consonant table has the
+28 phonemes with correct IPA and places (counted [V computed]); the Cairo correspondence table
+(ق ʔ/q, ج ɡ, ث t/s, ذ d/z, ظ dˤ/zˤ) and the vowel table are right [I]. Minimal pairs given as words
+are real minimal pairs: صيف / سيف, جمل / جمال (gamal / gamaal), درس / درّس (darasa / darrasa) [I];
+the rest are labels. 30 migration-written entries were read in full (the four new notes entries'
+Form, Use and Pitfalls, and 26 pronunciation Common errors). **Frequency:** the gate primary did
+change (FineWeb-2 `arb_Arab` interim → MASC); the licence claim is accurate: the CC BY 4.0 legal
+code was re-fetched with curl today (https://creativecommons.org/licenses/by/4.0/legalcode.en,
+HTTP 200; §2(a)(1) grant text present; no NonCommercial term), so `commercial_use: yes` and
+`share_alike: no` hold [V]; the MASC API record re-read today still gives `license:cc-by-4.0`,
+sha `99bfbcb394b70e43d6f4ff21a9f61496808b3574`, lastModified 2023-06-12, `gated: false` [V],
+matching `version_pin`.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | ar.md; notes/ar.md | `past-perfect-kaan-egy` | major | The map row, implementation row and notes glossed kaan + active participle as "had gone"; with motion verbs (kaan raayi7) the participle after kaan means "was going", so a lesson would teach the wrong meaning. Fix: gloss "had already eaten"; the motion-verb reading stated in Form and added to Pitfalls. | applied |
+| C2 | notes/ar.md | `manner-adverbs-egy` | minor | "hi and zh-Hans learners look for a dedicated adverb suffix" is wrong for hi (noun + से parallels bi- + noun: positive transfer) and vague for zh-Hans (the marker is 地). Fix: rewritten [I]. | applied |
+| C3 | notes/ar.md | `future-perfect-yikuun` | minor | Positive transfer named es and pt-BR only; fr has the same conjectural future perfect, and the conjectural use is rarer in spoken pt-BR. Fix: es, fr and pt, with the pt-BR hedge [I]. | applied |
+| C4 | notes/ar.md | `confusable-verbs-egy` | minor | "About 15 verbs in four sets", but the sets list 11. Fix: "eleven verbs". | applied |
+| C5 | phonology/ar.md; notes/ar.md | `script-eastern-digits` | minor | The look-alike digits were wrong: the mirror pair is ٧ (7) / ٨ (8), and ٦ (6) is the one read as a Western 7; ٦/٧ is not the usual confusion. Fix: rewritten. | applied |
+| C6 | phonology/ar.md; notes/ar.md | `khaa-and-ghayn` | minor | Listed zh-Hans for خ said as k or h, but pinyin h and Spanish j are [x], close to خ (positive transfer); es has [ɣ] for g between vowels, a start for غ. Fix: rewritten [I]. | applied |
+| C7 | phonology/ar.md; notes/ar.md | `script-dot-families` | minor | "ي loses its dots in some fonts at word end as ى" is false: ى is a separate letter; Egyptian print writes final -ii as dotless ى. Fix: rewritten. | applied |
+| C8 | phonology/ar.md; notes/ar.md | `script-positional-forms` | minor | "Reading the final ي and ى as two letters" marked as an error, but they are two letters in MSA. Fix: the error is not linking final ـي with initial يـ. | applied |
+| C9 | phonology/ar.md; notes/ar.md | `script-long-vowels`, `script-special-shapes` | minor | "Reading ى as ii" graded as an error everywhere, but in Egyptian print a final ى often stands for -ii. Fix: limited to MSA, with the Egyptian note. | applied |
+| C10 | phonology/ar.md; notes/ar.md | `script-harakat` | minor | "Stressing where the haraka sits (es, pt-BR, fr)": fr written accents do not mark stress. Fix: es and pt-BR, with the reason. | applied |
+| C11 | phonology/ar.md; notes/ar.md | `script-dagger-alif-and-wasla` | minor | اسم / أسماء listed under minimal pairs is a same-root wasla/qat' contrast, not a minimal pair. Fix: kept as a labelled contrast, marked "not a minimal pair". | applied |
+
+**Outcome.** 11 findings (1 major, 10 minor), all applied; no blocker, no rejection, no new owner
+row, so nothing is added to the map's "Judgement calls to verify"; owner row OW12, which asked
+for this check, is now `resolved` (map judgement call 24 marked resolved). The gate block counts
+(reviewers A and B) are unchanged; `owner_rows: 13` counts the OW rows of the log, one of which
+(OW12) is now resolved; `open: 0`. No id was renamed or deleted; no Arabic sentence was added
+(only single forms and labels).

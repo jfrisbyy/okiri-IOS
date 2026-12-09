@@ -269,8 +269,11 @@ FrequencyWords [V computed]).
 **Band edges** *(judgement)*: `TargetLanguageConfig.bandEdges` and `CONFIG.languages.zh.bandEdges`
 (when zh is wired behind the gate) = [300, 600, 1_500, 3_000, 5_500, 8_500, 11_000]: the map's
 cumulative word targets per level (not the D5 defaults 1k/2k/3k/5k/8k/12k, because the map's
-targets are set from HSK 3.0 word counts and character coverage), with one extra edge at 300 so
-the first A1 band matches the A1 character target. No config exists for zh yet (R1, R2 fail).
+targets are set from HSK 3.0 word counts and character coverage), with one extra edge at 300 because
+the configs take seven edges (the French config also splits A1 [V-doc: `CONFIG.languages.fr.bandEdges`;
+the edge-count test in `backend/supabase/functions/tests/languages_test.ts`]); 300 echoes the A1
+character target, a different unit (characters, not word ranks), so the sub-band is a pacing
+choice, not a measured count *(judgement)*. No config exists for zh yet (R1, R2 fail).
 
 ## Lessons and feed
 

@@ -185,3 +185,74 @@ passes `validate.py`.
    map's targets *(judgement)*; "Lessons and feed" maps each vocabulary concept to a band.
 5. **Reviews:** this file re-laid into the standard's tables; all 24 findings kept with their
    wording and severity; every interim open item and notes open question is an owner row.
+
+## Post-migration check (reviewer C)
+
+A third independent AI pass (reviewer C, 9 December 2026; lens: linguistic accuracy and evidence
+honesty) over **only** the material listed in "Post-review changes (migration)" above. Reviewer
+C read `STANDARD.md` §2, that section and the five so files. It opened no grammar or dictionary
+of Somali (Saeed, Orwin, Zorc and Osman were not available), so Somali claims it makes are [I].
+No native speaker or Somali linguist was involved.
+
+**What was checked.**
+- **Map:** no concept was added, renamed, deleted or re-levelled (219, as stated). All 69 lines of
+  the coverage block were read. Every referenced id exists. The two `late:` rows match STANDARD
+  §3.3 (`g-relative-basic` A2, `p-intonation` B1). No false claim about Somali was found in the
+  domain notes (zero copula with *waa* and a third-person noun predicate, object clitics with no
+  third person, *ka*/*ugu* comparison, *ha* + *-o* optative, *aan* + *-no* let's, infinitive +
+  *jir*/*doon*/*kar*, the four prefixing verbs, *is*/*isku*) [I]. One level slip (C10).
+  Judgement calls 13–26 match the owner rows of the log.
+- **Notes:** the 128 migration-default Pitfalls (5 texts, by category) and the 19 copied
+  map-contrast Pitfalls were listed by script. At least 30 entries were read in full, grammar
+  first: the 10 grammar defaults (`counterfactual-past`, `modifier-linkers-oo-ee`,
+  `topic-and-word-order`, `potential-mood-show`, `reference-tracking-long-text`,
+  `literary-word-order`, `impersonal-la-formal`, `alliteration-and-verse-forms`,
+  `maay-and-benaadir-recognition`, `fine-aspect-mood-choice`), the 16 non-pronunciation
+  map-contrast entries (`noun-gender-so`, `definite-article-ka-ta`, `waa-declarative`,
+  `subject-clitics-so`, `verb-agreement-so`, `question-words-so`, `islamic-everyday-formulas`,
+  `kin-and-address-terms`, `plural-gender-polarity`, `preverbal-prepositions`, `focus-baa-ayaa`,
+  `loanword-layers`, `diaspora-english-mixing`, `relative-clauses-so`,
+  `information-structure-choice`, `arabic-loan-layer`), and `days-months-seasons`,
+  `common-adjectives`, `common-verbs`, `introducing-yourself`, `dh-r-variation`, plus the 32
+  Form fields filled from map rows. No invented Somali sentence was found; the defaults are
+  honestly marked. Where a default did not fit the concept, it was replaced (C1–C5).
+- **Phonology:** the IPA tables were re-compared today with the same secondary source
+  (Wikipedia "Somali language", raw wikitext, sections Vowels, Consonants, Tone, Phonotactics)
+  [V, secondary]. All 22 consonants and their spellings, the lenition, [ɽ] and [χ] allophones,
+  the geminable set (with the source's odd /ɢ/, flagged honestly), the syllable and vowel-hiatus
+  facts, the tone vs pitch-accent debate and both of Orwin's harmony pairs (*duul* 'fly!' /
+  *du̘u̘l* 'attack!'; *keen* 'bring!' / *ke̘e̘n* 'he brought') match the source word for word.
+  Every Minimal pairs field was read. *ínan* 'boy' / *inán* 'girl' is the standard pitch–gender
+  example and *dul* / *duul* are both real words [I]; both stay tagged [I, verify] (map judgement
+  call 14). Everything else is labels, variant pairs marked as such, or "n/a". C8 and C9 make the
+  file say what the source says. The R4 claim (Somali on the Eleven v4 list) matches
+  `acceptance.py`.
+- **Frequency:** the primary did change (interim okiri-own pool transcripts → FLEURS `so_so`), and
+  the reason is honest (log row 17). Re-checked today with curl [V]:
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode.en returned HTTP 200 and is the BY-SA
+  4.0 legal code. The quoted §2(a)(1) wording is present, and the text contains no NonCommercial
+  or NoDerivatives term, so `commercial_use: yes` and `share_alike: yes` are right. The FLEURS
+  card (`license: cc-by-4.0`, the FLoRes dev/devtest sentence) and the FLoRes README ("FLORES-200:
+  CC-BY-SA 4.0") were re-read. The Hugging Face API gives commit
+  `70bb2e84b976b7e960aa89f1c648e09c59f894dd` (lastModified 2026-05-15T09:35:34Z). The three
+  `so_so` TSV files downloaded at that commit match the pinned sha256 values and line counts.
+  A recount with the file's tokeniser reproduced 1,996 unique sentences, 44,738 tokens, 12,352
+  forms and *ayaa*/*baa* 693/11 [V computed]. No change needed.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `common-verbs` | minor | The vocabulary migration default speaks only of nouns (article, gender, plural polarity), which is wrong for a verb list | applied: verb traps (citing a conjugated or infinitive form instead of the root; the usual preverbal preposition; vowel length; c/x/h) [I] |
+| C2 | notes | `common-adjectives` | minor | Same noun-only default on an adjective list | applied: adjective traps (placement after the noun, predicate use with the copula form, length, c/x/h) [I] |
+| C3 | notes, phonology | `dh-r-variation` | minor | The pronunciation default ("hear it as noise and do not reproduce it") misstates a concept where both variants are accepted and nothing has to be produced | applied in both files: treating *r* spellings as misspellings; reading *dh* as English *th* [I] |
+| C4 | notes | `alliteration-and-verse-forms` | minor | The grammar default (sentence marker, k/t, vowel length in endings) is about production and does not fit a recognition-only verse concept | applied: end rhyme sought instead of alliteration; vowel-initial words not treated as alliterating together [I, verify] |
+| C5 | notes | `maay-and-benaadir-recognition` | minor | Same unfitting grammar default on a recognition-only variety concept | applied: Maay forms taken for errors or for an accent; Benaadir confused with Maay [I] |
+| C6 | notes | `subject-clitics-so` | minor | The migration put the map's "es: pro-drop transfers well" next to the notes' "es: treat the clitic as optional" without reconciling them | applied: a bracket explains that the map note is about the independent pronoun; the clitic stays near-obligatory [I] |
+| C7 | notes | `focus-baa-ayaa`; `vowel-harmony-so`, `north-south-accent-recognition`, `clan-and-lineage-awareness`, `strong-language-awareness`, `religious-register-recognition`, `regional-accents` | minor | Migration artefacts: a stray "---" in Pitfalls; "recognition only **Recognition only.**." doubled in six Form or Use fills | applied: removed; wording otherwise unchanged |
+| C8 | phonology | Inventory, Vowels; gate `inventory_source` | minor | The front/back monophthong table is credited to Orwin (1994), but in the source the Orwin-cited table is the five-vowel one; the monophthong table has no citation of its own, and the source says the difference between the two series is unclear | applied: attribution corrected in the text and the gate line; front series = Orwin's advanced variants [V, secondary] |
+| C9 | phonology | Inventory allophones; Sound and spelling (*kh*) | minor | The source read in the migration says ⟨kh⟩ is rarely [x] in practice and is more often merged with /q/; the file gave only [x] | applied: noted under allophones and in the *kh* row [V, secondary] |
+| C10 | so.md | Completeness checklist, `p-intonation` | minor | The `late:` note says the map teaches intonation "at B2 and C1", but `prosody-for-precision` is C2 | applied: "from B2 to C2", with the three ids and levels |
+
+Reviewer C found no blocker or major finding and raised no owner row; the gate counts above
+(findings A and B, applied, owner) are those of the two original reviews and were left as they
+were, since the suite does not count reviewer C. No disagreement-log row was asked for this check, so
+none was closed. `open` stays 0.

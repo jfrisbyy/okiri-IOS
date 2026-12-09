@@ -892,7 +892,9 @@ migration to the shared standard, 9 December 2026):
 22. **OW10 Faith, occasion and taboo content:** check against published guidance before shipping.
 23. **OW11 AI-only review:** no native review was done or is promised.
 24. **OW12 Migration additions** (four concepts, written Pitfalls and Common errors, the
-    phonology tables, the frequency primary change) were not seen by the reviewers.
+    phonology tables, the frequency primary change) were not seen by the reviewers. *Resolved:*
+    checked by a third AI pass (reviewer C, 9 Dec 2026; `reviews/ar.md`, "Post-migration check
+    (reviewer C)"), eleven fixes applied, no new owner item.
 25. **OW13 ODC-By 1.0:** add `odc-by-1.0` to the standard's allowed licence set, or move the MSA
     list from FineWeb-2 `arb_Arab` to Hindawi or Leipzig (`frequency/ar.md`).
 

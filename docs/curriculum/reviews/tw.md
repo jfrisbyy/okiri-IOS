@@ -248,3 +248,53 @@ be closed inside these files (sources not openable, licences to confirm, policy 
 linguistic corrections rest on AI knowledge only.
 
 Both reviewers, the resolver and the migration are AI. No native speaker checked this work.
+
+---
+
+## Post-migration check (reviewer C)
+
+A third, independent AI pass (workflow checker, 9 December 2026; lens: linguistic accuracy and
+evidence honesty) over **only** the material listed under "Post-review changes (migration)".
+It did not see reviewers A and B's working, only this file and the five tw files. No native
+speaker or Akan linguist was involved; Twi judgements below are AI knowledge [I] unless tagged.
+
+**What was checked.** (1) `confusable-verbs`: map row, level, prerequisites, coverage row and
+notes entry. (2) The one sentence added to `past-state-na`. (3) The migration's new Pitfalls:
+all 45 vocabulary and 14 pronunciation entries, plus `question-intonation`; and, prioritising
+grammar, the Form, Use and Pitfalls fields of all 68 grammar entries as converted in the
+migration (well over the 25-entry minimum). (4) `phonology/tw.md`: the consonant, allophone and
+vowel tables and the tone statement were compared line by line with the source they cite,
+re-fetched today (`https://en.wikipedia.org/w/index.php?title=Twi-Fante_language&action=raw`,
+HTTP 200, 9 Dec 2026 [V, secondary]); every Minimal pairs line. (5) `frequency/tw.md`: the
+primary, the licence and the version pin, re-fetched today: CC BY 4.0 legal code at
+`https://creativecommons.org/licenses/by/4.0/legalcode.en` (HTTP 200; grant wording as quoted;
+no NonCommercial or NoDerivatives term) [V]; WAXAL card
+`https://huggingface.co/datasets/google/WaxalNLP/raw/main/README.md` (HTTP 200; ASR and TTS
+provider tables list University of Ghana Akan under `CC-BY-4.0`; top-level metadata lists
+`cc-by-sa-4.0` and `cc-by-4.0`; "Current Version: 2.0.0", "Last Updated: 03/2026") [V]; Hugging
+Face API revision `5f4d8ca24f2b9d168b2ee545f1febaaff4b40580`, lastModified 2026-09-01, gated
+False [V].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `confusable-verbs` Pitfalls | major | The pitfall said learners wrongly use *ka* (say) for "speak a language" and should use *kasa*. That is backwards: *ka* + language name is the usual frame for speaking a language, and *kasa* is "speak, talk" without such an object [I]. Rewritten so the trap is treating *ka* as "say" only | applied |
+| C2 | notes | `confusable-verbs` Form | minor | *te* glossed "understand" without the frame; "understand" is *te … ase* [I]. Gloss tightened; commands for bring and take with *fa* … *bra*, *fa* … *kɔ* added as labels (they are the common imperative serials) [I] | applied |
+| C3 | map, notes | `confusable-verbs` placement and edges | minor | Checked: B1 matches the domain's latest level (`STANDARD.md` §3.3); prerequisites `common-verbs` (A1), `instrumental-de` and `itive-ventive-prefixes` (A2) exist and are lower; coverage row `v-confusable-verbs` names it; glosses *hunu*/*hwɛ*, *te*/*tie*, *kyerɛ*, *sua*, *de* … *ba*/*kɔ* are right as far as AI knowledge goes [I]. No change | applied |
+| C4 | notes | `past-state-na` Use (added sentence) | minor | Checked: *na* with the perfect *a-* for "had done" is the standard description of the Akan past perfect as far as AI knowledge goes [I]; correctly tagged [I] and routed to judgement call 17. No change | applied |
+| C5 | notes | `word-building` Pitfalls | major | False claim: it said English speakers build compounds "in English order (modifier first) instead of possessor + possessed". Twi noun compounds are possessor or modifier first (*fie wura*), the same order as English; the transfer error belongs to es, fr, pt-BR (head first) [I]. Rewritten | applied |
+| C6 | notes | `places-town-vocab` Pitfalls | minor | "*dwam* and *gua* differ in use" is not right: *gua* (Asante) and *dwa* (Akuapem) both mean market, and *dwam* is "in public" [I]. Rewritten as a variety-recognition trap | applied |
+| C7 | notes | `family-vocab` Pitfalls | minor | "Using a bare kin noun without a possessive in address" flags normal usage as an error: bare *maame*, *papa*, *nana* are ordinary vocatives [I]. Moved the trap to reference (talking about a relative) | applied |
+| C8 | notes | `colors-vocab` Pitfalls | minor | "Over-using *kɔkɔɔ* for orange and brown" marks native usage as an error: the core term covers red, orange and reddish brown [I]. Reframed as en reading it as red only | applied |
+| C9 | notes | `shopping-money-vocab` Pitfalls | minor | The Twi plural *mpɛsewa* was given as the correct form with no attestation; it may be invented. Replaced by a statement that needs no unattested form (plural marking on loans varies; accepted either way) [I] | applied |
+| C10 | notes, phonology | `question-intonation` Pitfalls / Common errors | minor | Stray punctuation "a final rise.;" in the supplemented line. Fixed in both files | applied |
+| C11 | notes | other new Pitfalls (vocabulary 41, pronunciation 13) and grammar Form/Use/Pitfalls (68) | minor | Spot-checked; no false claim found about Twi or about the native-language errors (e.g. *nua* covering cousins, *wofa* and matriliny, *ɔhemmaa* as queen mother, *Ɔmampanin*, *kaseɛbɔ*, *atenten*, *kɔɔ*/*bra*, *mankɔ*, *merenkɔ*, *ɛnnɛra*/*ɔkyena*). No invented sentences; tags honest ([I] on unchecked claims) | applied |
+| C12 | phonology | Inventory tables, allophones, tone | minor | Re-fetched the cited source: the consonant table, the allophones (/k/ [tɕ~cç], /ɡ/ [dʑ~ɟʝ], /kʷ/ [tɕᶣ], /r/ [ɾ, r, ɽ], /w/ [w, ɥ] …), the vowel table and the H/M/L terracing statement match it [V, secondary]. The 22-letter alphabet and the missing *c, j, q, v, x, z* agree with its orthography table. No change | applied |
+| C13 | phonology | Minimal pairs (15 entries) | minor | All are labels or same/different instructions, none cited as dictionary pairs, so none is a false pair. The label examples are real words or forms: *kɔ* (go)/*ko* (fight), *me-pɛ*/*me-m-pɛ*, *ɔkɔ*/*odi*, *Kwadwo*, *Adwoa*, *mmienu*/*abien*, *firi*/*fi* [I]. No change | applied |
+| C14 | frequency | gate block, Sources, Licence obligations | minor | Primary unchanged (WAXAL `aka_asr`, CC BY 4.0); `commercial_use: yes` and `share_alike: no` are accurate for CC BY 4.0; licence URL, card wording and revision pin re-verified today (above). The top-level `cc-by-sa-4.0` metadata stays owner row 13 / judgement call 20. No change | applied |
+
+**Counts.** 14 rows, 3 of them corrections of false or invented claims (C1, C5, C9), 5 minor
+corrections (C2, C6, C7, C8, C10), 6 confirmations with no change. No new `owner` row: the
+remaining uncertainty (glosses and the *na* + perfect reading) is already judgement call 17.
+No owner row in the disagreement log asked for this check, so none is closed here. The gate
+block counts are for reviewers A and B and are unchanged; open stays 0. No id renamed or
+removed; no example sentence added.

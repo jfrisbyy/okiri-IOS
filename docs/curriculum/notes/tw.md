@@ -284,7 +284,7 @@ core audience [V-doc: map].
 ### `family-vocab`
 - **Form:** *maame*, *papa*/*agya*, *nua*, *ba*, *nana*, spouse words. Frequency band: *maame* rank 33 and *papa* rank 72 in the WAXAL Akan test split [V computed; corrected by the resolver]. Entry data: note that *nua* covers sibling and cousin (`abusua-and-kinship`).
 - **Use:** Situations (map row): Maame, papa or agya, nua (sibling, also cousin), ba, nana; the full matrilineal kin system comes at B1.
-- **Pitfalls:** en, es, fr, pt-BR: taking *nua* as "brother/sister" only, when it also covers cousins; everyone: using a bare kin noun without a possessive in address; heritage: knows the words passively, mixes *papa* and *agya* registers [I].
+- **Pitfalls:** en, es, fr, pt-BR: taking *nua* as "brother/sister" only, when it also covers cousins; everyone: leaving out the possessive (*me*, *wo*, *ne*) when talking about a relative, although bare *maame*, *papa* and *nana* are normal in address; heritage: knows the words passively, mixes *papa* and *agya* registers [I].
 - **Teach and prove:** family-tree items; heritage learners usually know these passively. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
 - **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nua* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
@@ -305,7 +305,7 @@ core audience [V-doc: map].
 ### `colors-vocab`
 - **Form:** *tuntum*, *fitaa*, *kɔkɔɔ* (the three core terms), colours named after things, English colour words. Frequency band: all three core terms are top-30 forms in WAXAL [V computed] (picture task bias).
 - **Use:** Situations (map row): The three core colour words (tuntum, fitaa, kɔkɔɔ), colours named after things, and English colour words in everyday use.
-- **Pitfalls:** en, es, fr, pt-BR: expecting a Twi word for every English colour; only three core terms are native and the rest are English or named after things; everyone: over-using *kɔkɔɔ* for orange and brown shades [I].
+- **Pitfalls:** en, es, fr, pt-BR: expecting a Twi word for every English colour; only three core terms are native and the rest are English or named after things; en: reading *kɔkɔɔ* as red only, when it also covers orange and reddish-brown shades [I].
 - **Teach and prove:** colour sorting; accept English colour words for green, blue and others. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
 - **Sources:** map source column: DOL88 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *fitaa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
@@ -319,7 +319,7 @@ core audience [V-doc: map].
 ### `places-town-vocab`
 - **Form:** market (*dwam*, *gua*), lorry station, church, school, hospital, chop bar, *Nkran*.
 - **Use:** Situations (map row): Market (dwam, gua), lorry station, church, school, hospital, chop bar, Kumasi and Accra (Nkran) place names.
-- **Pitfalls:** everyone: using one word for market where *dwam* and *gua* differ in use; en: saying Accra instead of *Nkran* in Twi speech (both are understood) [I].
+- **Pitfalls:** everyone: not recognising Akuapem *dwa* (market; *dwam*, in public) as the counterpart of Asante *gua*; en: saying Accra instead of *Nkran* in Twi speech (both are understood) [I].
 - **Teach and prove:** map tasks; listening to where someone is going. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
 - **Sources:** map source column: frequency list; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Nkran* [V-att WAX], *sukuu* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
@@ -410,7 +410,7 @@ core audience [V-doc: map].
 ### `question-intonation`
 - **Form:** yes/no questions are typically marked by a sentence-final low or falling pitch with lengthening of the final vowel (sometimes analysed as a low-toned question morpheme), not a global or final rise [I; to check against DOL88 and Kügler's Akan intonation work].
 - **Use:** What the learner must hear and say (map row): Yes/no questions are often marked at the end by a lengthened final vowel on a low or falling pitch, not a rising one, layered over word tones; anaa is optional.
-- **Pitfalls:** en, es, fr, pt-BR: a final rise.; zh-Hans, hi: may expect a question particle or a rise and miss the final lengthening; heritage: perceives the melody, may use an English rise when code-switching (old notes §3.4).
+- **Pitfalls:** en, es, fr, pt-BR: a final rise; zh-Hans, hi: may expect a question particle or a rise and miss the final lengthening; heritage: perceives the melody, may use an English rise when code-switching (old notes §3.4).
 - **Teach and prove:** statement versus question audio; production advisory. The reference voice's question audio is checked by the two AI reviewers against the description before any question-intonation item ships. Scoring: listening only. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
 - **Sources:** map source column: DOL88 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
@@ -636,7 +636,7 @@ core audience [V-doc: map].
 ### `shopping-money-vocab`
 - **Form:** cedis, pesewas (*sidi*, *mpɛsewa* [V-att WAX via map]), old-cedi counting in thousands, change, discount. Frequency band: domain pinned; price words from pool transcripts later.
 - **Use:** Situations (map row): Cedis and pesewas, market words, and the habit of counting money in old cedis (thousands) that learners must decode.
-- **Pitfalls:** everyone: misreading old-cedi amounts (counted in thousands) as new-cedi prices; en: saying *pesewas* with the English plural instead of *mpɛsewa* in Twi [I].
+- **Pitfalls:** everyone: misreading old-cedi amounts (counted in thousands) as new-cedi prices; en: adding the English plural -s to loans such as *pesewa* inside Twi (plural marking on loans varies and is accepted either way) [I].
 - **Teach and prove:** decode old-cedi amounts; buying simulations. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
 - **Sources:** map source column: WAX; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *sidi* [V-att WAX], *mpɛsewa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
@@ -951,9 +951,9 @@ core audience [V-doc: map].
 - **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ayie* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
 ### `confusable-verbs`
-- **Form:** the pairs and sets *hunu* (see) and *hwɛ* (look, watch); *te* (hear; also live, understand) and *tie* (listen); *ka* (say), *kasa* (speak, talk) and *kyerɛ* (tell, show); *sua* (learn) and *kyerɛ* (teach); bring and take as the serials *de* … *ba* and *de* … *kɔ* (`instrumental-de`, `itive-ventive-prefixes`) [I]. Size: about 20 verbs, domain-pinned (P); single citation forms only.
+- **Form:** the pairs and sets *hunu* (see) and *hwɛ* (look, watch); *te* (hear; also live, and understand in *te … ase*) and *tie* (listen); *ka* (say), *kasa* (speak, talk) and *kyerɛ* (tell, show); *sua* (learn) and *kyerɛ* (teach); bring and take as the serials *de* … *ba* and *de* … *kɔ* (`instrumental-de`, `itive-ventive-prefixes`), with *fa* … *bra* and *fa* … *kɔ* in commands (`serial-verbs-basic`) [I]. Size: about 20 verbs, domain-pinned (P); single citation forms only.
 - **Use:** the everyday verb choices English, Spanish and French learners get wrong because their languages split or merge the meanings differently: perception, speaking, teaching and learning, and moving things towards or away from the speaker (map row) [I].
-- **Pitfalls:** en, es, fr, pt-BR: using *hunu* (see) for "look" and *te* (hear) for "listen", or *ka* (say) for "speak a language" (*kasa*); everyone: using *kyerɛ* only as "show" and missing "teach"; en: looking for single verbs for bring and take instead of the serials *de* … *ba* and *de* … *kɔ* [I].
+- **Pitfalls:** en, es, fr, pt-BR: using *hunu* (see) for "look" and *te* (hear) for "listen"; treating *ka* as "say" only and reaching for *kasa* (speak, talk; used without a language object) to say "speak Twi", where *ka* + language is the usual frame [I]; everyone: using *kyerɛ* only as "show" and missing "teach"; en: looking for single verbs for bring and take instead of the serials *de* … *ba* and *de* … *kɔ* [I].
 - **Teach and prove:** contrast pairs with pictures and short audio (who is looking, who only sees); choose-the-verb items; typed recall of the verb on a later day; bring and take by the direction of the serial (*ba* towards, *kɔ* away). Evidence: the D6 convention above (vocabulary: recognition on day 1, recall of the verb on a later day; sentence building belongs to `serial-verbs-basic`). New in the migration (9 Dec 2026), not seen by the two reviewers.
 - **Sources:** CHR [I]; *(judgement)*; added in the migration of 9 December 2026 because the universal domain `v-confusable-verbs` (`docs/languages/STANDARD.md` §3.3) had no concept [V-doc]; map row `docs/curriculum/tw.md` [V-doc]; glosses [I], judgement call 17.
 
@@ -1158,7 +1158,7 @@ core audience [V-doc: map].
 ### `word-building`
 - **Form:** *-ni*/*-foɔ* agents, abstract nouns, compounds, *-ba* (member of). Entry data: derivation links in the lexicon.
 - **Use:** Situations (map row): Agent nouns in -ni/-foɔ, abstract nouns, compounds and -ba (child of, member of).
-- **Pitfalls:** everyone: adding *-ni* or *-foɔ* to stems that take other agent forms; en: building compounds in English order (modifier first) instead of possessor + possessed [I].
+- **Pitfalls:** everyone: adding *-ni* or *-foɔ* to stems that take other agent forms; es, fr, pt-BR: building noun compounds head first, as in their languages, instead of the Twi order possessor or modifier + head (*fie wura*, house owner); en: transfers well (same order) [I].
 - **Teach and prove:** derive and recognise. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
 - **Sources:** map source column: CHR [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *adwumapɛfoɔ* [V-att WAX], *ɔman ba* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 

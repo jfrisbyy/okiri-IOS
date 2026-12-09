@@ -317,3 +317,41 @@ Each session gets this prompt. Fill in `<N>` and `<name>`. Its source is branch 
 - Read, the library and comics.
 - Live social posting and outreach sends.
 - A device-tested release build: it needs the owner's Mac/Xcode or a Rork build, plus the Apple team.
+
+## Revision 2: Fable phase and Sonnet quality checks (9 Dec, ~19:20 UTC)
+
+**Models.** From 19:11 UTC, all work runs on Fable. Fable 5.2 is used for hard reasoning, Fable 5.1 and Fable 5 for lighter work (all three were probed and work). At most 4 sessions on 5.2 and 2 on 5.1/5 at once.
+
+| Session | Model, effort | Branch |
+|---|---|---|
+| F1 Integrator | 5.2, high | `claude/p24-integrate` |
+| F2 Engine phase B | 5.2, high | `claude/p24-engine` |
+| F3 Lessons (replay and import prep) | 5.2, medium | `claude/p24-lessons` |
+| F4 App Store phase B | 5.2, medium | `claude/p24-store` |
+| F5 Languages verification | 5.1, medium | `claude/p24-langs-a`, then `-b` |
+| Queued: deploy steward | 5, low | `claude/p24-backend` |
+| Queued: Kids continuation | 5.1, medium | `claude/p24-kids` |
+| Queued: HQ v1.1 | 5, low | `claude/p24-hq` |
+
+Sessions delegate mechanical work to Sonnet subagents and keep the judgement on Fable.
+
+**Quality checks on Sonnet's work (owner-approved):**
+
+- **Q1: lesson judge check.** Runs after F3 hands over. Fable 5.1, medium, on `claude/p24-lessons`.
+  1. Draw a stratified sample of what F3's Sonnet judge decided: at least 20% of items, at least 10 per item type, both passes and fails.
+  2. Re-judge the sample independently with Fable 5.1, using the exact production judge prompt, without seeing Sonnet's verdict.
+  3. Report agreement per item type, the false-pass rate (Sonnet passed, Fable failed) and the false-fail rate.
+  4. **Gate:**
+     - False-pass rate at most 5% for an item type: Sonnet's numbers for that type stand.
+     - Otherwise: re-judge every item of that type with Fable 5.1, and replace the numbers in `docs/lesson-quality-report.md`.
+  5. No item enters the import set for `lesson_library` until it has passed the Fable judge (sampled or full). The import itself still waits for the owner (O-LES1).
+- **Q2: language verification spot-check.** Runs before any language is marked ready, and after F5 finishes a batch of languages. Fable 5.1, medium, on the same branch.
+  1. Randomly sample 10% of the claims F5 upgraded from `[I]` to `[V]` or `[V-att]` (at least 5 per language).
+  2. Re-fetch each cited source and confirm the page says what the claim says.
+  3. **Gate:**
+     - Error rate at most 5% for a language: its upgrades stand.
+     - Otherwise: re-check all of that language's upgrades on Fable, and downgrade any claim that doesn't hold back to `[I]`.
+
+     Record the result next to C6 in that language's review file.
+
+Both checks write their results into the branch's `docs/plan-24h-status.md` and the relevant report.

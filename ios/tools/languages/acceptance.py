@@ -258,8 +258,7 @@ def swift_configs() -> dict[str, dict]:
 
 
 def ts_language_blocks(text: str, key: str) -> dict[str, dict]:
-    # The hub wraps the live map in a helper call (`languages: packedFeedLanguages({ ... })`).
-    m = re.search(r"\n  " + key + r":\s*(?:\w+\()?\{", text)
+    m = re.search(r"\n  " + key + r":\s*\{", text)
     if not m:
         return {}
     i, depth = m.end(), 1

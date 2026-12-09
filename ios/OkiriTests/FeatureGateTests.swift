@@ -115,7 +115,7 @@ struct FeatureGateTests {
                 #expect(!line.isEmpty && !line.lowercased().contains("build") && !line.lowercased().contains("not available"))
             }
             #expect(GuestAccessCopy.title(feature).hasPrefix("Sign in"))
-            #expect(GuestAccessCopy.hint(feature).contains("Sign in from your profile"))
+            #expect(GuestAccessCopy.hint(feature).contains("Sign in under Settings"))
         }
         let signedOut = [TranscriptCopy.signedOutTitle, TranscriptCopy.signedOutMessage, VideoFeedCopy.signedOutTitle,
                          VideoFeedCopy.signedOutMessage, SystemVoiceReason.signedOutNotice,

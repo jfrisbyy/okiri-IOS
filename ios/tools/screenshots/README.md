@@ -23,11 +23,11 @@ builds.
 | `01-feed` | For you (the home) | launch; waits for the feed's first card | live server |
 | `02-reader` | Magazine article | `-test-article-reader long` | bundled preview article (no photos) |
 | `03-word-tap` | Word sheet in that article | taps the first word button of 6+ letters | fixture text, live meaning |
-| `04-learn` | Learn | the level ring ("Learn") | preview record |
+| `04-learn` | Learn | the account menu (top left), "Learn" | preview record |
 | `05-lesson` | Mixed practice session | Learn, "Mix it up" | preview record's sample words |
-| `06-kiri` | Talk (Kiri's scenarios) | Learn, the "Talk" tile | bundled scenarios |
+| `06-kiri` | Talk (Kiri's scenarios) | the account menu, "Talk" | bundled scenarios |
 | `07-search` | Smart search with results | "Search", types the English query `travel` | live server |
-| `08-profile` | Profile | the avatar menu, "Open profile" | preview record |
+| `08-profile` | Profile | the account menu, "Settings" | preview record |
 
 A screen that does not settle still produces a capture, plus a line in `notes.txt` beside the
 PNGs, so one slow screen does not lose the set. Check every PNG before using it. The feed, the

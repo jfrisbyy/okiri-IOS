@@ -111,16 +111,16 @@ username or password to enter. (If the owner chooses a hidden review login inste
 >
 > **No account needed to start.** On first launch choose "English", then "French". The app opens on the For you feed as a guest.
 >
-> **Sign in (needed for the AI features):** tap the person icon at the top right → "Open profile" → "Create an account or sign in", then "Continue with Apple" with any Apple ID (or Google). There is no email or password login, so there is no demo account. The app also offers an account after about a minute of scrolling ("Create an account to save your progress"; "Not now" dismisses it). Everything is free in this version: there are no in-app purchases. As a guest, Talk, speaking feedback, new guides and word lookups show "Sign in to …" with a "Sign in" button; on video screens this is one line of text with no button, and nothing is ever shown over a video.
+> **Sign in (needed for the AI features):** tap the account button at the top left → "Settings" → "Create an account or sign in", then "Continue with Apple" with any Apple ID (or Google). There is no email or password login, so there is no demo account. The app also offers an account after about a minute of scrolling ("Create an account to save your progress"; "Not now" dismisses it). Everything is free in this version: there are no in-app purchases. As a guest, Talk, speaking feedback, new guides and word lookups show "Sign in to …" with a "Sign in" button; on video screens this is one line of text with no button, and nothing is ever shown over a video; sign in under Settings.
 >
 > **Where to find things:**
 > - Feed: swipe up. Tap a word in the subtitles of a video, or in an article, to see its meaning, hear it and save it.
-> - Learn: the level ring at the top left → "Learn" → "Practice": Speak, Talk, Read, Review, Listen, Watch.
-> - Talk (AI conversation): Learn → Talk → choose a scenario. Before anything is sent to an AI service, the app asks once: "Kiri and speaking use AI services" → "Allow and continue" or "Not now".
-> - Speaking feedback: Learn → Speak, or the "Say it" button on a video line. The microphone is used only while you hold or tap to speak.
+> - Learn: the account button at the top left → "Learn" → "Practice": Speak, Talk, Read, Review, Listen, Watch. "Talk" and "Speak" are also rows of that menu.
+> - Talk (AI conversation): account button → Talk → choose a scenario. Before anything is sent to an AI service, the app asks once: "Kiri and speaking use AI services" → "Allow and continue" or "Not now".
+> - Speaking feedback: account button → Speak, or the "Say it" button on a video line. The microphone is used only while you hold or tap to speak.
 > - Report an AI reply: long-press a tutor message → "Report this reply".
-> - Privacy and legal (AI permission switch, Privacy Policy, Terms, YouTube Terms, Google Privacy Policy, support): Profile → Settings → "Privacy and legal".
-> - Account deletion: Profile → Account → "Delete account" (signed in) or "Delete my data" (guest). It deletes the account and its data on our server.
+> - Privacy and legal (AI permission switch, Privacy Policy, Terms, YouTube Terms, Google Privacy Policy, support): account button → Settings → "Privacy and legal".
+> - Account deletion: account button → Settings → Account → "Delete account" (signed in) or "Delete my data" (guest). It deletes the account and its data on our server.
 >
 > **YouTube:** videos play in YouTube's embedded IFrame player under the YouTube API Services Terms; nothing is downloaded. Links to YouTube and publishers open outside the app.
 >

@@ -183,7 +183,7 @@ nonisolated enum GuestAccessCopy {
 
     /// One line for a video surface or a notice row: no button follows it.
     static func hint(_ feature: PaidFeature) -> String {
-        "\(what(feature)) Sign in from your profile to turn this on."
+        "\(what(feature)) Sign in under Settings in the account menu to turn this on."
     }
 
     private static func what(_ feature: PaidFeature) -> String {

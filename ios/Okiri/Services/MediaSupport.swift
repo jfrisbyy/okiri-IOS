@@ -132,7 +132,7 @@ nonisolated enum VideoFeedCopy {
     /// A guest (no session): trending and search go through a proxy that needs one. A quiet line, never a button
     /// on a video surface (store phase B).
     static let signedOutTitle = "Sign in to browse live videos"
-    static let signedOutMessage = "Trending and search need a free Okiri account. Sign in from your profile to turn them on."
+    static let signedOutMessage = "Trending and search need a free Okiri account. Sign in under Settings in the account menu to turn them on."
 
     /// Copy for a search that cannot run at all.
     static func searchTitle(_ failure: MediaServiceFailure) -> String {
@@ -201,11 +201,11 @@ nonisolated enum TranscriptCopy {
 
     /// The transcript notice a guest sees when no shared captions answered and the transcript service needs a session.
     static let signedOutTitle = "Sign in for interactive subtitles"
-    static let signedOutMessage = "This video's subtitles need a free Okiri account. Sign in from your profile to turn them on. You can still watch the video."
+    static let signedOutMessage = "This video's subtitles need a free Okiri account. Sign in under Settings in the account menu to turn them on. You can still watch the video."
 
     private static func stopReason(_ stop: TranscriptTranslationStop, signedOut: Bool) -> String {
         switch stop {
-        case .failed(.noKey) where signedOut: return "sign in from your profile to translate them into French."
+        case .failed(.noKey) where signedOut: return "sign in under Settings to translate them into French."
         case .failed(.noKey): return "French translation isn't available in this build."
         case .failed(.offline): return "you're offline, so they couldn't be translated."
         case .failed(.serviceError): return "the translation service didn't answer."

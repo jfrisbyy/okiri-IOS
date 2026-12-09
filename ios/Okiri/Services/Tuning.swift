@@ -783,7 +783,7 @@ nonisolated extension Tuning {
     /// News cards the feed shows at first, and how many more each "Load more" adds (read-10-10).
     static let newsFeedPageSize: Int = 8
     /// Seconds a finger must rest on the text before a drag selects a phrase instead of scrolling (read-10-10).
-    static let readerPhraseHoldSeconds: TimeInterval = 0.16
+    static let readerPhraseHoldSeconds: TimeInterval = 0.35
     /// Seconds the gloss sheet stays up after a save, so the "Saved" state is seen before it closes (read-10-10).
     static let glossSavedDismissDelaySeconds: TimeInterval = 0.6
 }

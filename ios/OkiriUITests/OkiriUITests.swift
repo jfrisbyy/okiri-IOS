@@ -33,18 +33,29 @@ final class OkiriUITests: XCTestCase {
 
     @MainActor
     func testArticleCanScrollBackToHeadlineFromFooter() throws {
-        let app = XCUIApplication()
-        app.launchArguments.append("-test-article-reader")
-        app.launch()
-        let headline = app.staticTexts["reader-headline"]
-        XCTAssertTrue(headline.waitForExistence(timeout: 10))
-        let reader = app.scrollViews.firstMatch
-        let footer = app.staticTexts["reader-about"]
-        for _ in 0..<10 where !footer.isHittable { reader.swipeUp() }
-        XCTAssertTrue(footer.isHittable)
-        XCTAssertFalse(headline.isHittable)
-        for _ in 0..<10 where !headline.isHittable { reader.swipeDown() }
-        XCTAssertTrue(headline.isHittable)
+        for fixture in ["short", "long"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-test-article-reader", fixture]
+            app.launch()
+            let reader = app.scrollViews["article-scroll"]
+            let headline = app.staticTexts["reader-headline"]
+            let footer = app.staticTexts["reader-about"]
+            XCTAssertTrue(headline.waitForExistence(timeout: 10))
+            let upper = reader.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+            let lower = reader.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78))
+            for _ in 0..<14 {
+                if footer.isHittable { break }
+                lower.press(forDuration: 0.02, thenDragTo: upper)
+            }
+            XCTAssertTrue(footer.isHittable, "Footer unreachable in \(fixture) article. \(app.debugDescription)")
+            XCTAssertFalse(headline.isHittable)
+            for _ in 0..<14 {
+                if headline.isHittable { break }
+                upper.press(forDuration: 0.02, thenDragTo: lower)
+            }
+            XCTAssertTrue(headline.isHittable, "Return swipe failed in \(fixture) article. \(app.debugDescription)")
+            app.terminate()
+        }
     }
 
     @MainActor

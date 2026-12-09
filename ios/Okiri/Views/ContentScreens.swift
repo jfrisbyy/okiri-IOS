@@ -15,6 +15,7 @@
 
 import Foundation
 import SwiftUI
+import UIKit
 
 // MARK: - Library reader
 
@@ -174,6 +175,24 @@ private enum ReaderLayout {
 
 // MARK: - Word-tappable reader core
 
+/// A normal swipe exceeds the movement tolerance before the hold begins, leaving
+/// scrolling to the reader. A stationary press can then drag across nearby words.
+private struct ReaderPhrasePress: UIGestureRecognizerRepresentable {
+    let action: (UIGestureRecognizer.State, CGPoint) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+        let press = UILongPressGestureRecognizer()
+        press.minimumPressDuration = Tuning.readerPhraseHoldSeconds
+        press.allowableMovement = 8
+        press.cancelsTouchesInView = false
+        return press
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        action(recognizer.state, context.converter.localLocation)
+    }
+}
+
 struct WordReader: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -247,6 +266,7 @@ struct WordReader: View {
                 }
             }
             .scrollIndicators(.hidden)
+            .accessibilityIdentifier("article-scroll")
             .ignoresSafeArea(edges: page.lead == nil ? [] : .top)
 
             if selectionMode { selectionHint }
@@ -305,7 +325,7 @@ struct WordReader: View {
         } else {
             if meta.kind != nil {
                 Color.clear.frame(height: MagazineSpace.heroDefaultHeight)
-                    .overlay { EditorialCoverArt() }.clipped()
+                    .overlay { EditorialCoverArt().allowsHitTesting(false) }.clipped()
             }
             ArticleMastheadView(masthead: meta.masthead ?? meta.sourceName ?? ReaderCopy.libraryMasthead,
                                 creditLabel: meta.creditLabel, regionLabel: meta.regionLabel,
@@ -448,7 +468,7 @@ struct WordReader: View {
         .onPreferenceChange(TokenFramesKey.self) { value in
             Task { @MainActor in tokenGeometry.frames = value }
         }
-        .simultaneousGesture(phraseDragGesture)
+        .gesture(phraseDragGesture)
     }
 
     @ViewBuilder
@@ -731,21 +751,15 @@ struct WordReader: View {
     /// Long-press-then-drag: hold briefly, then sweep your finger across the
     /// text to highlight a continuous phrase. The short hold lets the article
     /// scroll normally without being mistaken for a selection.
-    private var phraseDragGesture: some Gesture {
-        LongPressGesture(minimumDuration: Tuning.readerPhraseHoldSeconds)
-            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .named("reader")))
-            .onChanged { value in
-                if case .second(true, let drag) = value, let drag {
-                    updateSelection(at: drag.location)
-                }
+    private var phraseDragGesture: ReaderPhrasePress {
+        ReaderPhrasePress { state, point in
+            switch state {
+            case .began, .changed: updateSelection(at: point)
+            case .ended: finishSelection()
+            case .cancelled, .failed: endSelection()
+            default: break
             }
-            .onEnded { value in
-                if case .second(true, _) = value {
-                    finishSelection()
-                } else {
-                    endSelection()
-                }
-            }
+        }
     }
 
     /// Grow the highlighted range to include whichever word the finger is over —

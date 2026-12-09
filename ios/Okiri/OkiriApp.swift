@@ -36,6 +36,7 @@ struct OkiriApp: App {
 
 #if DEBUG
     private static var readerTestArticle: NewsArticle {
+        if ProcessInfo.processInfo.arguments.contains("short") { return ArticlePreviewData.news }
         var article = ArticlePreviewData.discover
         article.images = []
         return article

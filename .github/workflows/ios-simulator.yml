@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 35
     env:
       TEST_SUITE: ${{ inputs.suite }}
-      DISCOVERY_UI_TEST: testSmartSearchOpensCreatorProfilePlaysItemAndReturns
+      DISCOVERY_UI_TEST: testSearchSourceArticleAndBack
     steps:
       - uses: actions/checkout@v4
         with:

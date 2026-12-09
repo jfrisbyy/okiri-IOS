@@ -47,7 +47,15 @@ extension AppStore {
         return try libraryMediaReturns.eligibleRequests(in: context, authorize: authorizesLibraryMediaReturn)
     }
 
-    func authorizesLibraryMediaReturn(_ request: MediaReturnRequest) -> Bool {
+    /// The active feed reports a qualified presentation from its captured context.
+    /// Only successful persistence lets the feed retire the staged request.
+    func acknowledgeLibraryMediaReturn(requestID: UUID, shown: MediaReturnShowing) -> Bool {
+        guard let current = libraryMediaReturnContext, let libraryMediaReturns else { return false }
+        return (try? libraryMediaReturns.acknowledge(requestID: requestID, shown: shown, in: current,
+                                                     authorize: authorizesLibraryMediaReturn)) ?? false
+    }
+
+    private func authorizesLibraryMediaReturn(_ request: MediaReturnRequest) -> Bool {
         request.context == libraryMediaReturnContext && request.originScope == .personal
             && approvedLibraryMediaTarget(itemID: request.target.itemID, cue: request.cue) == request.target
     }

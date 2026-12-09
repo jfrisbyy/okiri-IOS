@@ -125,6 +125,35 @@ struct ContextualSelectionTests {
         #expect(!forged.isValid)
     }
 
+    @Test func watchRefreshesWhenTheExactItemOrReviewedRevisionChanges() throws {
+        let itemID = "synthetic-item-é"
+        let revision = "r-é"
+        let revisionAlias = revision.decomposedStringWithCanonicalMapping
+        let line = TranscriptSegment(id: first.id, text: first.text, start: 1, duration: 1)
+
+        func captureKey(itemID: String, revision: String) throws -> WatchTranscriptLoadKey {
+            let cue = ContextualCaptureSource.Cue(id: first.id, revision: revision,
+                text: first.text, timestamp: first.timestamp, tokenRanges: first.tokenRanges)
+            let track = try #require(ContextualCaptureSource(scope: .personal, targetLanguageCode: "fr",
+                itemID: itemID, attributionID: nil, cues: [cue], allowsCrossCueSelection: false))
+            return WatchTranscriptLoadKey(attempt: 0, language: "fr", itemID: itemID, reviewedSource: track,
+                reviewedTranscript: [line], reviewedDisplayTrack: nil)
+        }
+
+        let loaded = try captureKey(itemID: itemID, revision: revision)
+        #expect(try captureKey(itemID: itemID, revision: revision) == loaded)
+        #expect(try captureKey(itemID: itemID.decomposedStringWithCanonicalMapping, revision: revision) != loaded)
+        #expect(try captureKey(itemID: itemID, revision: revisionAlias) != loaded)
+
+        func displayKey(revision: String) -> WatchTranscriptLoadKey {
+            let display = ReviewedWatchDisplayTrack(scope: .personal, itemID: itemID, itemRevision: revision,
+                targetLanguageCode: "fr", segments: [line])
+            return WatchTranscriptLoadKey(attempt: 0, language: "fr", itemID: itemID, reviewedSource: nil,
+                reviewedTranscript: nil, reviewedDisplayTrack: display)
+        }
+        #expect(displayKey(revision: revision) != displayKey(revision: revisionAlias))
+    }
+
     @Test func captionClearanceCanDisplayUnsegmentedTextWithoutAnAnnotationSource() {
         let language = TranscriptLanguage.target("ja")
         let caption = TranscriptSegment(id: "synthetic-cue", text: "猫と鳥。", start: 1,

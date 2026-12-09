@@ -359,6 +359,12 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         self.allowsCrossCueSelection = allowsCrossCueSelection
     }
 
+    fileprivate var refreshStrings: [String] {
+        var identifiers = [itemID, targetLanguageCode, attributionID, sourcePageRef?.id].compactMap { $0 }
+        if case .classroom(let id) = scope { identifiers.append(id) }
+        return identifiers + cues.flatMap { [$0.id, $0.revision, $0.text] }
+    }
+
     /// Normalizes reverse drags into the original cue and text order.
     func select(from anchor: Token, through focus: Token) -> ContextualCaptureSelection? {
         guard let a = cues.firstIndex(where: { $0.id.utf8.elementsEqual(anchor.cueID.utf8) }),
@@ -411,6 +417,35 @@ nonisolated struct ReviewedWatchDisplayTrack: Equatable, Sendable {
     let itemRevision: String
     let targetLanguageCode: String
     let segments: [TranscriptSegment]
+}
+
+/// Identifies the captions a Watch load is allowed to publish. Swift's string
+/// equality alone would retain a loaded track after an opaque ID is replaced.
+nonisolated struct WatchTranscriptLoadKey: Equatable {
+    let attempt: Int
+    let language: String
+    let itemID: String?
+    let reviewedSource: ContextualCaptureSource?
+    let reviewedTranscript: [TranscriptSegment]?
+    let reviewedDisplayTrack: ReviewedWatchDisplayTrack?
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        guard lhs.attempt == rhs.attempt, lhs.language == rhs.language, lhs.itemID == rhs.itemID,
+              lhs.reviewedSource == rhs.reviewedSource, lhs.reviewedTranscript == rhs.reviewedTranscript,
+              lhs.reviewedDisplayTrack == rhs.reviewedDisplayTrack else { return false }
+        return lhs.refreshStrings.elementsEqual(rhs.refreshStrings) { $0.utf8.elementsEqual($1.utf8) }
+    }
+
+    private var refreshStrings: [String] {
+        var values = [language, itemID].compactMap { $0 }
+        values += reviewedSource?.refreshStrings ?? []
+        values += reviewedTranscript?.flatMap { [$0.id, $0.text, $0.language.code] } ?? []
+        if let track = reviewedDisplayTrack {
+            values += [track.itemID, track.itemRevision, track.targetLanguageCode]
+            values += track.segments.flatMap { [$0.id, $0.text, $0.language.code] }
+        }
+        return values
+    }
 }
 
 /// How a word tapped in a Watch transcript becomes a deck card.

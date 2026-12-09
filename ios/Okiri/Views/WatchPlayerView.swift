@@ -68,7 +68,7 @@ struct WatchPlayerView: View {
     /// leaving the player and coming back would re-translate settled lines.
     @State private var translationRunFor = 0
     /// A loaded request stays on screen when returning from fullscreen.
-    @State private var loadRunFor: TranscriptLoadKey? = nil
+    @State private var loadRunFor: WatchTranscriptLoadKey? = nil
 
     private let speeds: [Double] = Tuning.watchPlaybackSpeeds
 
@@ -128,19 +128,10 @@ struct WatchPlayerView: View {
         }
     }
 
-    private struct TranscriptLoadKey: Equatable {
-        let attempt: Int
-        let language: String
-        let itemID: String?
-        let reviewedSource: ContextualCaptureSource?
-        let reviewedTranscript: [TranscriptSegment]?
-        let reviewedDisplayTrack: ReviewedWatchDisplayTrack?
-    }
-
-    private var transcriptLoadKey: TranscriptLoadKey {
-        TranscriptLoadKey(attempt: attempt, language: store.currentTargetLanguage.code,
-                          itemID: contextualItemID, reviewedSource: contextualSource,
-                          reviewedTranscript: reviewedTranscript, reviewedDisplayTrack: reviewedDisplayTrack)
+    private var transcriptLoadKey: WatchTranscriptLoadKey {
+        WatchTranscriptLoadKey(attempt: attempt, language: store.currentTargetLanguage.code,
+                               itemID: contextualItemID, reviewedSource: contextualSource,
+                               reviewedTranscript: reviewedTranscript, reviewedDisplayTrack: reviewedDisplayTrack)
     }
 
     private var allowsLegacyTranscriptLookup: Bool {
@@ -181,6 +172,9 @@ struct WatchPlayerView: View {
         .background { Theme.background.ignoresSafeArea() }
         .ignoresSafeArea(edges: .bottom)
         .task(id: transcriptLoadKey) { await loadTranscript() }
+        .onChange(of: transcriptLoadKey) { _, _ in
+            if selectedWord?.selection != nil { selectedWord = nil }
+        }
         .onChange(of: selectableTranscript) { _, current in
             if let selection = selectedWord?.selection, current?.validates(selection) != true {
                 selectedWord = nil

@@ -124,6 +124,36 @@ struct LibraryMediaReturnTests {
         #expect(try returns.status(requestID: classRequest.id, in: classroom) == .pending)
     }
 
+    @Test func feedAcknowledgmentChecksCurrentLibraryContextAndRights() throws {
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        let access = store.personalLibraryAccess
+        let current = try #require(store.libraryMediaReturnContext)
+        store.savedFeedItems = [makeBookmark()]
+        var approved = true
+        store.libraryMediaReturnPolicy = { itemID, cue, caller in
+            approved && itemID == target.itemID && cue == nil && caller == access ? target : nil
+        }
+        let source = LibraryMediaReturnSource.bookmark(id: target.itemID, access: access)
+        let request = try #require(try store.requestLibraryMediaReturn(source, now: requestedAt))
+        let presentedAt = requestedAt.addingTimeInterval(1)
+        let showing = MediaReturnShowing(context: current, target: target, presentedAt: presentedAt,
+                                         qualifiedImpression: true, playback: .confirmedOnScreen)
+
+        #expect(store.switchTargetLanguage(to: "xx", now: requestedAt))
+        #expect(!store.acknowledgeLibraryMediaReturn(requestID: request.id, shown: showing))
+        #expect(store.switchTargetLanguage(to: "fr", now: requestedAt))
+        let laterShowing = MediaReturnShowing(context: current, target: target, presentedAt: presentedAt.addingTimeInterval(1),
+                                              qualifiedImpression: true, playback: .confirmedOnScreen)
+        approved = false
+        #expect(!store.acknowledgeLibraryMediaReturn(requestID: request.id, shown: laterShowing))
+        #expect(try store.pendingLibraryMediaReturns(access: access).map(\.id) == [request.id])
+        approved = true
+        #expect(store.acknowledgeLibraryMediaReturn(requestID: request.id, shown: laterShowing))
+        #expect(!store.acknowledgeLibraryMediaReturn(requestID: request.id, shown: laterShowing))
+        #expect(try store.pendingLibraryMediaReturns(access: access).isEmpty)
+    }
+
     private func makeBookmark() -> SavedFeedItem {
         let item = FeedItem(id: target.itemID, kind: .clip, topic: .entertainment, level: nil, title: "Synthetic clip",
             source: FeedSource(creator: "Synthetic creator", platform: .youtube, url: nil),

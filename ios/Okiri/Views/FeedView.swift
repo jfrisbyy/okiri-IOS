@@ -308,7 +308,20 @@ private struct FeedScreen: View {
         return currentId
     }
 
+    // The modifier chain is split into four views: as one expression the Xcode type checker gave up on it
+    // ("unable to type-check this expression in reasonable time", macOS build gate, 9 Dec).
     var body: some View {
+        observingHome
+            .fullScreenCover(item: $talkItem) { item in
+                FeedTalkCallView(item: item, onClose: { talkItem = nil })
+                    .environment(store)
+            }
+            .modifier(sheets)
+            .modifier(SourcePagePresentation(request: $sourcePage, model: model, store: store))   // wave 5: source pages
+    }
+
+    /// The pager and its chrome, with the feed's own tasks and its appear and disappear work.
+    private var framed: some View {
         GeometryReader { geo in
             ZStack(alignment: .top) {
                 content(safe: geo.safeAreaInsets)
@@ -341,6 +354,17 @@ private struct FeedScreen: View {
             home?.overlayChanged(false)
             players.relinquish()
         }
+    }
+
+    /// Whether the current card needs the player's own captions (nil with no current card).
+    private var currentNeedsPlayerCaptions: Bool? {
+        guard let currentId, let item = model.item(id: currentId) else { return nil }
+        return model.needsPlayerCaptions(item)
+    }
+
+    /// Reactions to the current card, the follow list and what the model has prepared.
+    private var observingCards: some View {
+        framed
         .onChange(of: currentId) { old, new in pageChanged(from: old, to: new) }
         .onChange(of: cardIsActive) { _, active in
             guard let item = shownItem, store.isCurrentActivation(activation) else { return }
@@ -362,7 +386,7 @@ private struct FeedScreen: View {
         .onChange(of: Set(model.followList.active.map(\.key))) { _, _ in
             if model.selection.stream == .following { refresh() }
         }
-        .onChange(of: currentId.flatMap { model.item(id: $0) }.map { model.needsPlayerCaptions($0) }) { _, _ in
+        .onChange(of: currentNeedsPlayerCaptions) { _, _ in
             preloadRetained()
         }
         .onChange(of: home?.scopedReturn, initial: true) { _, _ in seekScopedReturn() }
@@ -374,6 +398,11 @@ private struct FeedScreen: View {
                 videoUnavailable(item: item, code: nil, preloaded: false)
             }
         }
+    }
+
+    /// Reactions to playback, the connection, the scene and the home screen around the feed.
+    private var observingHome: some View {
+        observingCards
         .onChange(of: visibleItemID) { old, _ in
             if let old, let item = model.item(id: old) {
                 model.cardVisibilityChanged(item, visibleShare: 0)
@@ -398,12 +427,6 @@ private struct FeedScreen: View {
             if covered { stopWatching() }
         }
         .onChange(of: home?.refreshToken ?? 0) { _, _ in refreshToday() }
-        .fullScreenCover(item: $talkItem) { item in
-            FeedTalkCallView(item: item, onClose: { talkItem = nil })
-                .environment(store)
-        }
-        .modifier(sheets)
-        .modifier(SourcePagePresentation(request: $sourcePage, model: model, store: store))   // wave 5: source pages
     }
 
     // MARK: Content

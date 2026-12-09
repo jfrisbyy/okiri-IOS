@@ -49,7 +49,7 @@ phonemes) is V15 [I, not re-read].
 | *an* | /ã/ | nasal only when not followed by a vowel [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09] |
 | *en* | /ɛ̃/ | as above; the French *in* vowel, not French *en* [I for the comparison] |
 | *on* | /ɔ̃/ | as above (the interim notes wrote [õ]; the table read today gives [ɔ̃]) |
-| *oun* | /ũ/ | "rarely"; mostly words of African origin [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09] |
+| *oun* | /ũ/ | "rarely" (example *oungan*) [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]; "mostly words of African origin" [I; not on the page: Q2 2026-12-09] |
 
 Other marginal high nasal vowels and the nasal colouring of oral vowels next to a nasal consonant
 are (verify) [I]; the source read today notes "some ambiguity in the pronunciation of the high

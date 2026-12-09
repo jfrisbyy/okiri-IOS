@@ -1,0 +1,409 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "pt-BR",
+ "items": [
+  {
+   "id": "between-porto-alegre-and-cachoeira",
+   "kind": "song",
+   "title": "Quem me dera estar agora",
+   "title_en": "Between Porto Alegre and Cachoeira",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n21.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 14, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/between-porto-alegre-and-cachoeira.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "bread-for-the-little-hen",
+   "kind": "nursery_rhyme",
+   "title": "A bença, madrinha",
+   "title_en": "Bread for the Little Hen",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n142.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 135, Jogo de Sergipe, entire six-line rhyme before Outro (De Sergipe). Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Nursery rhyme. Read the exact text and literal gloss in content/rhymes/pt-BR/bread-for-the-little-hen.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "cheers-for-the-carnation-and-the-rose",
+   "kind": "song",
+   "title": "Viva o cravo, viva a rosa",
+   "title_en": "Cheers for the Carnation and the Rose",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n24.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 17, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/cheers-for-the-carnation-and-the-rose.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "five-finger-names",
+   "kind": "fingerplay",
+   "title": "Dedo mindinho",
+   "title_en": "Five Finger Names",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n141.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 134, Jogo dos dedos (Sergipe e Pernambuco), first complete separately set five-finger naming rhyme. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery",
+    "traditional playful finger names"
+   ],
+   "note_en": "Fingerplay. Read the exact text and literal gloss in content/rhymes/pt-BR/five-finger-names.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "flowers-from-bethlehem",
+   "kind": "song",
+   "title": "De Belem vieram flôres",
+   "title_en": "Flowers from Bethlehem",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n18.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 11, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery",
+    "traditional religious imagery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/flowers-from-bethlehem.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "foot-in-the-stirrup",
+   "kind": "song",
+   "title": "Eu boto o pé no estribo",
+   "title_en": "Foot in the Stirrup",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n14.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 7, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/foot-in-the-stirrup.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "four-hundred-napkins",
+   "kind": "song",
+   "title": "Quatrocentos guardanapos",
+   "title_en": "Four Hundred Napkins",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n29.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 22, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/four-hundred-napkins.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "getting-ready-to-go",
+   "kind": "song",
+   "title": "Amanhã vou-me embora",
+   "title_en": "Getting Ready to Go",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n20.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 13, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/getting-ready-to-go.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "go-and-hide",
+   "kind": "counting-out rhyme",
+   "title": "Tantanguê",
+   "title_en": "Go and Hide",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n139.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 132, Jogo do Tantanguê e do Pintainho (Sergipe), first complete, separately set hiding formula. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Counting-out rhyme. Read the exact text and literal gloss in content/rhymes/pt-BR/go-and-hide.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "help-me-friend",
+   "kind": "song",
+   "title": "Ajudai-me, companheiro",
+   "title_en": "Help Me Friend",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n19.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 12, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/help-me-friend.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "shepherds-and-lambs",
+   "kind": "song",
+   "title": "Os pastores com cordeiros",
+   "title_en": "Shepherds and Lambs",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n18.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 11, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery",
+    "traditional Christmas verse"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/shepherds-and-lambs.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "singing-in-sorocaba",
+   "kind": "song",
+   "title": "Quando eu era pequenino",
+   "title_en": "Singing in Sorocaba",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n24.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 17, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/singing-in-sorocaba.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cotton-basket",
+   "kind": "song",
+   "title": "Mandei fazer um balaio",
+   "title_en": "The Cotton Basket",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n40.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 33, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/the-cotton-basket.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-falling-little-pot",
+   "kind": "song",
+   "title": "Minha gente, venham vêr",
+   "title_en": "The Falling Little Pot",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n23.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 16, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/the-falling-little-pot.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-skunk-goes-dancing",
+   "kind": "song",
+   "title": "Onde vae, senhor zorrilho",
+   "title_en": "The Skunk Goes Dancing",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n30.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 23, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/the-skunk-goes-dancing.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-stars-can-tell-you",
+   "kind": "song",
+   "title": "Esta noite não fui fóra",
+   "title_en": "The Stars Can Tell You",
+   "author": "Historical Brazilian oral verse collected in Sylvio Roméro’s edition",
+   "source": {
+    "url": "https://archive.org/download/cantospopulares01romgoog/page/n28.jpg",
+    "edition": "Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 21, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historic orthography",
+    "spoken delivery"
+   ],
+   "note_en": "Folk song. Read the exact text and literal gloss in content/rhymes/pt-BR/the-stars-can-tell-you.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

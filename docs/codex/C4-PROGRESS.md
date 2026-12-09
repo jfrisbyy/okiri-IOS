@@ -8,7 +8,7 @@
 [x] 4. es — 15 independently checked pieces.
 [x] 5. de — 15 independently checked pieces.
 [x] 6. it — 15 independently checked pieces.
-[ ] 7. pt-BR — verify 15–30 eligible pieces.
+[x] 7. pt-BR — 16 independently checked pieces.
 [x] 8. nl — 15 independently checked pieces.
 [x] 9. sv — 15 independently checked pieces.
 [x] 10. pl — 15 independently checked pieces.

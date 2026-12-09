@@ -380,6 +380,8 @@ children under 13. We don't knowingly collect personal data from children under 
 If you believe a child under 13 has given us personal data, email
 [{{PRIVACY_EMAIL}}](mailto:{{PRIVACY_EMAIL}}) and we will delete it.
 
+Okiri Kids, our separate app for children, has its own [Okiri Kids Privacy Policy](https://okiri.app/kids/privacy).
+
 ## 14. Security {#security}
 
 We protect your data in transit (HTTPS) and at rest (our providers' encryption). Each learner can reach only their

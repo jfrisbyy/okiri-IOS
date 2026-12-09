@@ -124,7 +124,8 @@ alter table school.live_class_scores enable row level security;
 revoke all on school.live_class_kids_policy, school.live_class_cards, school.live_class_questions, school.live_class_sessions,
   school.live_class_commands, school.live_class_pairs, school.live_class_answers, school.live_class_results,
   school.live_class_scores from public, anon, authenticated, service_role;
-grant select, insert, update, delete on school.live_class_kids_policy, school.live_class_cards, school.live_class_questions to service_role;
+grant select, insert, update, delete on school.live_class_kids_policy to service_role;
+grant select, insert, update on school.live_class_cards, school.live_class_questions to service_role;
 
 create or replace function school.live_class_keep_source_revision() returns trigger
 language plpgsql set search_path = '' as $$
@@ -591,6 +592,7 @@ declare
   v_audience text;
   v_minimum_age smallint;
   v_role text;
+  v_requested_role text := p_body->>'role';
   v_board text;
   v_scoring text;
   v_action text;
@@ -619,6 +621,10 @@ begin
   ) then
     raise exception using errcode = 'OK401', message = 'authentication_required';
   end if;
+  if p_operation in ('classes','snapshot') and v_requested_role is not null
+      and v_requested_role not in ('host','student') then
+    raise exception using errcode = 'OK400', message = 'invalid_role';
+  end if;
 
   if p_operation = 'classes' then
     for v_class in
@@ -632,8 +638,8 @@ begin
     loop
       v_audience := school.live_class_audience(v_class,p_now);
       if v_audience is null then continue; end if;
-      v_grant := school.live_class_grant(v_class,v_actor,v_claims,v_audience,p_now);
-      if v_grant.id is null then continue; end if;
+      v_grant := school.live_class_grant(v_class,v_actor,v_claims,v_audience,p_now,coalesce(v_requested_role = 'host',false));
+      if v_grant.id is null or (v_requested_role = 'student' and v_grant.role <> 'student') then continue; end if;
       select s.* into v_room from school.live_class_sessions s
         where s.class_id = v_class.id and s.phase <> 'ended';
       if not school.live_class_room_is_current(v_room,v_class,v_audience,p_now) then v_room := null; end if;
@@ -682,8 +688,10 @@ begin
   end if;
 
   if p_operation <> 'display' then
-    v_grant := school.live_class_grant(v_class,v_actor,v_claims,v_audience,p_now,p_operation in ('start','command','pair'));
-    if v_grant.id is null or (p_operation = 'submit' and v_grant.role <> 'student') then
+    v_grant := school.live_class_grant(v_class,v_actor,v_claims,v_audience,p_now,p_operation in ('start','command','pair')
+      or coalesce(p_operation = 'snapshot' and v_requested_role = 'host',false));
+    if v_grant.id is null or ((p_operation = 'submit' or (p_operation = 'snapshot' and v_requested_role = 'student'))
+       and v_grant.role <> 'student') then
       raise exception using errcode = 'OK403', message = 'scope_denied';
     end if;
     v_role := case when v_grant.role = 'student' then 'student' else 'host' end;
@@ -704,6 +712,8 @@ begin
       if v_room.host_grant_id <> v_grant.id or v_room.start_hash <> v_initial_hash then
         raise exception using errcode = 'OK409', message = 'command_conflict';
       end if;
+      v_room := school.live_class_refresh_step(v_room,v_class,p_now);
+      v_room := school.live_class_refresh_board(v_room,p_now);
       return school.live_class_projection(v_room,v_class,v_role,v_grant.id,v_actor,p_now);
     end if;
     if exists (select from school.live_class_sessions s where s.class_id = v_class_id and s.phase <> 'ended') then

@@ -128,7 +128,8 @@ import Observation
             guard !Task.isCancelled, !retired else { return }
             pending = nil
             status = nil
-            install(update, authoritative: true)
+            // A mutation started before disconnect must not repopulate a suspended room.
+            if state != nil { install(update, authoritative: true) }
         } catch LiveClassClient.Failure.conflict {
             pending = nil
             status = "The session changed. Check the current activity and try again."
@@ -163,8 +164,8 @@ import Observation
             let update = try await client.transition(request, scope: scope)
             guard !Task.isCancelled, !retired, scope.permits(update), update.sessionID == sessionID else { return }
             pending = nil
-            install(update, authoritative: true)
-            if request.stepID == state?.step?.id {
+            if state != nil { install(update, authoritative: true) }
+            if request.stepID == stepID {
                 if update.submission?.status == "missed" {
                     status = "The answer window has closed."
                 } else {

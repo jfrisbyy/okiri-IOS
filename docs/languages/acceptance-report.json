@@ -65,7 +65,7 @@
   "code": "es",
   "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
@@ -92,16 +92,12 @@
     "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code es"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry es"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,

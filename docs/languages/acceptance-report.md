@@ -8,7 +8,7 @@ TTS table source: ElevenLabs Eleven v4 supported languages, elevenlabs.io/docs/o
 | Lang | C1 | C2 | C3 | C4 | C5 | C6 | R1 | R2 | R3 | R4 | R5 | R6 | R7 | Curriculum gate | Runtime gate | Wired |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | fr | pass | pass | pass | pass | pass | pass | pass | pass | FAIL | pass | pass | pass | pass | **pass** | fail | shipped |
-| es | pass | pass | pass | pass | pass | pass | FAIL | FAIL | FAIL | pass | pass | pass | FAIL | **pass** | fail | - |
+| es | pass | pass | pass | pass | pass | pass | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | pt-BR | pass | pass | pass | pass | pass | pass | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | it | pass | pass | pass | pass | pass | pass | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
 | ca | pass | pass | pass | pass | pass | pass | pass | pass | FAIL | pass | pass | pass | FAIL | **pass** | fail | gated |
@@ -58,8 +58,6 @@ TTS table source: ElevenLabs Eleven v4 supported languages, elevenlabs.io/docs/o
 - **R3:** lexiconVersion not set
 
 ### es
-- **R1:** no TargetLanguageConfig with code es
-- **R2:** no CONFIG.languages / CONFIG.gatedLanguages entry es
 - **R3:** lexiconVersion not set
 - **R7:** no conceptMap or starterSet capability
 

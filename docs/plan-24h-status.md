@@ -302,7 +302,7 @@ Only the wave-2 parts that passed their own package gates. Drafts stay on the Co
   `indonesia` and `ReadRegionGroup` gains `asia`. The glossary, questions and discussion prompt are bundled and
   not shown yet. Q4: no corrections required; its four optional wording notes are not applied.
   Checks: `validate_reader.py` 32 valid, reader tool tests 2/2, `bundle_readers.py --check`; iOS harness
-  **127 tests in 6 suites passed** (GradedReader, LanguageCurriculum, ReadCapture, GatedLanguages, TargetAdmission, MultiLanguage; full run in progress, result in the next line); the four iOS lints clean, `kids_safety_lint` 0, `sync_feed_fixtures --check`.
+  **127 tests in 6 suites passed** (GradedReader, LanguageCurriculum, ReadCapture, GatedLanguages, TargetAdmission, MultiLanguage) and the full run on `26ea4da` (Docker, `swift:6.2-noble`): **1948 tests in 169 suites passed, 7 known issues** (EngineEval, as before), one warning that is already on main (`LanguagePlumbingTests.swift:592`); the four iOS lints clean, `kids_safety_lint` 0, `sync_feed_fixtures --check`.
   **Not verified:** nothing compiled on macOS. `ReadView.swift` and `ContentScreens.swift` each change one
   expression the Linux harness cannot see (`swiftc -parse` passes on both): this needs the Xcode build gate, and
   the credit footer needs one look on a device. Trial merge onto `claude/p24-integrate` @ `f51b08c`: clean

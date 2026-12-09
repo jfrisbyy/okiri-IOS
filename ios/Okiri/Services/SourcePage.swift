@@ -31,7 +31,7 @@ nonisolated enum SourcePageLayout: String, Codable, Hashable, Sendable, CaseIter
 
 /// Where a page was opened from (`source_page_open.from`).
 nonisolated enum SourcePageOrigin: String, Hashable, Sendable {
-    case card, search, follows, page
+    case card, search, follows, library, page
 }
 
 /// One full video on the page.
@@ -53,7 +53,7 @@ nonisolated struct SourcePageEntry: Identifiable, Hashable, Sendable {
     let reverse: Bool
     let topic: FeedTopic?
     /// Our moments in it, easiest for the learner first.
-    let moments: [SourceMomentWire]
+    var moments: [SourceMomentWire]
     /// The pool's card (nil for an upload never played).
     let card: FeedItem?
 
@@ -64,7 +64,7 @@ nonisolated struct SourcePageEntry: Identifiable, Hashable, Sendable {
 nonisolated struct SourcePageMoment: Identifiable, Hashable, Sendable {
     let entry: SourcePageEntry
     let moment: SourceMomentWire
-    var id: String { "\(entry.videoId)@\(Int(moment.start))" }
+    var id: String { "\(entry.videoId)@\(moment.start)-\(moment.end)" }
 }
 
 /// One section of the page.
@@ -124,6 +124,49 @@ nonisolated struct SourcePlayTarget: Hashable, Sendable {
     let needsFirstPlay: Bool
     /// The channel to name in the first-play call.
     let channelId: String?
+    var moment: ClipWindow? = nil
+
+    var entryCheck: SourcePageEntryCheck { .episode(id: video.videoId, moment: moment) }
+}
+
+nonisolated enum SourcePageContinuation: Hashable, Sendable {
+    case legacyMore
+    case more(String)
+    case end
+    case unavailable(String?)
+
+    init(wire: SourcePageWire, kind: SourceRef.Kind) {
+        guard let pagination = wire.pagination else {
+            self = kind == .video && wire.more ? .legacyMore : .end
+            return
+        }
+        switch pagination.state {
+        case "more":
+            if let cursor = pagination.cursor, !cursor.isEmpty {
+                self = .more(cursor)
+            } else {
+                self = .unavailable(nil)
+            }
+        case "end": self = .end
+        default: self = .unavailable(pagination.cursor.flatMap { $0.isEmpty ? nil : $0 })
+        }
+    }
+
+    func nextQuery(from query: SourcePageQuery) -> SourcePageQuery? {
+        var next = query
+        switch self {
+        case .legacyMore:
+            next.more = true
+            next.pageVersion = nil
+        case .more(let cursor):
+            next.cursor = cursor
+        case .unavailable(let cursor):
+            next.cursor = cursor
+        case .end:
+            return nil
+        }
+        return next
+    }
 }
 
 /// The page, ready to draw.
@@ -135,11 +178,14 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
     let resume: SourcePageResume?
     /// A short note under the header (an outage of the on-demand list); nil when there is nothing to say.
     let notice: String?
-    /// More uploads can be fetched ("more on scroll").
-    let canLoadMore: Bool
-    /// The page as Follow keys it.
-    let followHandle: FeedFollowHandle
+    let continuation: SourcePageContinuation
+    let usesIncrementalContract: Bool
+    /// The explicit handle shown by the incremental listing.
+    let eligibleFollowHandle: FeedFollowHandle?
+    /// Keeps the existing FeedModel Follow adapter compatible with legacy listings.
+    var followHandle: FeedFollowHandle { eligibleFollowHandle ?? Self.followHandle(for: ref, name: header.name) }
 
+    var canLoadMore: Bool { continuation != .end }
     var isEmpty: Bool { sections.allSatisfy(\.isEmpty) && resume == nil }
 
     /// Every entry on the page, once (for "more" merges and lookups).
@@ -153,29 +199,39 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
     /// The page for `wire`, or nil when the answer is for another version, language or source.
     static func build(ref: SourceRef, wire: SourcePageWire, language: FeedLanguage, learnerLevel: CEFRLevel,
                       opening: FeedItem? = nil, tree: FeedTopicTree = .bundled,
-                      allowsReverse: Bool = true) -> SourcePageModel? {
+                      allowsReverse: Bool = true, scope: SourcePageScope = .personal) -> SourcePageModel? {
+        let matchesID = ref.kind == .video && wire.pagination != nil
+            ? wire.id == ref.id
+            : wire.id.lowercased() == ref.id.lowercased()
         guard wire.v == SourcePageWire.version, wire.language == language.code,
-              wire.kind == ref.kind.rawValue, wire.id.lowercased() == ref.id.lowercased() else { return nil }
+              wire.kind == ref.kind.rawValue, matchesID else { return nil }
         let layout = SourcePageLayout(rawValue: wire.layout) ?? (ref.kind == .news ? .news : .shows)
         // Wave 5 integration: reverse videos are off under the `reverse_videos` kill switch and in store mode (their
         // subtitles come from YouTube captions), so the page lists none then, as the feed composes none.
-        let entries = wire.episodes.compactMap { entry(from: $0, language: language, learnerLevel: learnerLevel, tree: tree) }
-            .filter { allowsReverse || !$0.reverse }
+        let entries = uniqueEntries(wire.episodes.compactMap {
+            entry(from: $0, language: language, learnerLevel: learnerLevel, tree: tree)
+        }.filter { allowsReverse || !$0.reverse })
         let byId = Dictionary(entries.map { ($0.videoId, $0) }, uniquingKeysWith: { a, _ in a })
-        let articles = wire.articles.compactMap { PoolFeedDecoding.item(from: $0, language: language, tree: tree) }
-            .filter { $0.article != nil }
+        let articles = uniqueArticles(wire.articles.compactMap {
+            PoolFeedDecoding.item(from: $0, language: language, tree: tree)
+        }.filter { $0.article != nil })
         let articleById = Dictionary(articles.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let ordered: [String: [String]] = Dictionary(wire.sections.map { ($0.id, $0.ids) }, uniquingKeysWith: { a, _ in a })
-        func list(_ id: String) -> [SourcePageEntry] { (ordered[id] ?? []).compactMap { byId[$0] } }
+        let sectionsByID = ordered.mapValues { ids in
+            var seen = Set<String>()
+            return ids.filter { seen.insert($0).inserted }
+        }
+        func list(_ id: String) -> [SourcePageEntry] { (sectionsByID[id] ?? []).compactMap { byId[$0] } }
         let easy = list("easy")
         let latest = list("latest").isEmpty ? entries : list("latest")
         let popular = list("popular")
-        let pieces = (ordered["latest"] ?? []).compactMap { articleById[$0] }
+        let pieces = (sectionsByID["latest"] ?? []).compactMap { articleById[$0] }
         let pageArticles = pieces.isEmpty ? articles : pieces
 
         var sections: [SourcePageSection] = []
         func add(_ s: SourcePageSection) { if !s.isEmpty { sections.append(s) } }
-        let best = bestMoments(entries, learnerLevel: learnerLevel)
+        let best = bestMoments(entries, learnerLevel: learnerLevel,
+                               limit: wire.pagination == nil ? Tuning.sourcePageBestMomentsMax : nil)
         switch layout {
         case .shorts:
             add(SourcePageSection(id: "easy", title: "Easy for you", style: .grid, entries: easy))
@@ -214,11 +270,18 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
             levelText: SourcePageText.levelRange(profile.levelRange, isArticles: layout == .news,
                                                  learnerLevel: learnerLevel),
             description: profile.description.flatMap { $0.isEmpty ? nil : $0 })
-        let notice: String? = ref.kind == .video && wire.uploads == "unavailable"
-            ? "Showing the videos already in Okiri. More from this channel will appear later." : nil
+        let notice: String? = wire.pagination == nil && ref.kind == .video && wire.uploads == "unavailable"
+            ? "Showing the videos already in Okiri. The channel uploads are unavailable right now." : nil
+        let eligibleFollowHandle = wire.followHandle.flatMap { handle -> FeedFollowHandle? in
+            guard scope == .personal, (handle.kind == .channel || handle.kind == .outlet),
+                  FollowList.isValid(kind: handle.kind, ref: handle.ref)
+            else { return nil }
+            return FeedFollowHandle(kind: handle.kind, ref: handle.ref, label: name)
+        }
         return SourcePageModel(ref: ref, header: header, layout: layout, sections: sections,
-                               resume: resume(from: opening, ref: ref), notice: notice,
-                               canLoadMore: ref.kind == .video && wire.more, followHandle: followHandle(for: ref, name: name))
+                               resume: resume(from: opening, ref: ref, allowsReverse: allowsReverse), notice: notice,
+                               continuation: SourcePageContinuation(wire: wire, kind: ref.kind),
+                               usesIncrementalContract: wire.pagination != nil, eligibleFollowHandle: eligibleFollowHandle)
     }
 
     /// An episode as the page shows it, or nil when it cannot play (no valid id or length).
@@ -228,7 +291,8 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
         let title = wire.title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { return nil }
         let moments = wire.moments
-            .filter { $0.start.isFinite && $0.end.isFinite && $0.start >= 0 && $0.end > $0.start }
+            .filter { $0.start.isFinite && $0.end.isFinite && $0.start >= 0
+                && $0.start < Double(wire.durationSeconds) && $0.end > $0.start }
             .sorted { a, b in
                 let da = ease(a.level, learnerLevel), db = ease(b.level, learnerLevel)
                 return da != db ? da < db : a.start < b.start
@@ -240,7 +304,7 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
             isShort: wire.isShort, publishedAt: wire.publishedAt.flatMap(SourcePageText.date), viewCount: wire.viewCount,
             level: wire.reverse ? nil : wire.level, levelIsEstimate: wire.levelIsEstimate,
             levelPending: wire.levelPending && !wire.reverse, inPool: wire.inPool, reverse: wire.reverse,
-            topic: wire.topic.flatMap { FeedTopic(rawValue: $0) }, moments: moments,
+            topic: wire.topic.flatMap { FeedTopic(rawValue: $0) }, moments: uniqueMoments(moments),
             card: wire.item.flatMap { PoolFeedDecoding.item(from: $0, language: language, tree: tree) })
     }
 
@@ -251,19 +315,21 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
         return d > 0 ? Double(d) * 1.5 : Double(-d)
     }
 
-    /// Every moment, easiest for the learner first (unlevelled last), at most `Tuning.sourcePageBestMomentsMax`.
-    static func bestMoments(_ entries: [SourcePageEntry], learnerLevel: CEFRLevel) -> [SourcePageMoment] {
+    /// Easiest moments first (unlevelled last). Legacy pages capped this section.
+    static func bestMoments(_ entries: [SourcePageEntry], learnerLevel: CEFRLevel, limit: Int?) -> [SourcePageMoment] {
         let all = entries.filter { !$0.isShort }.flatMap { e in e.moments.map { SourcePageMoment(entry: e, moment: $0) } }
-        return Array(all.enumerated().sorted { a, b in
+        let sorted = all.enumerated().sorted { a, b in
             let da = ease(a.element.moment.level, learnerLevel), db = ease(b.element.moment.level, learnerLevel)
             return da != db ? da < db : a.offset < b.offset
-        }.map(\.element).prefix(max(0, Tuning.sourcePageBestMomentsMax)))
+        }.map(\.element)
+        return Array(sorted.prefix(max(0, limit ?? sorted.count)))
     }
 
     /// "Keep watching from here": the opening card was a clip of this source with enough left after it.
-    static func resume(from item: FeedItem?, ref: SourceRef) -> SourcePageResume? {
+    static func resume(from item: FeedItem?, ref: SourceRef, allowsReverse: Bool = true) -> SourcePageResume? {
         guard let item, let source = SourceRef.of(item), source.key == ref.key, item.kind == .clip,
-              let video = item.video, let end = video.clipEnd, end.isFinite,
+              allowsReverse || !ReverseVideo.isReverse(item), let video = item.video,
+              let end = video.clipEnd, end.isFinite, end >= 0,
               Double(video.durationSeconds) - end >= Tuning.sourcePageResumeMinRemaining else { return nil }
         return SourcePageResume(videoId: video.videoId, title: item.title, channel: item.source.creator,
                                 thumbnailURL: URL(string: video.thumbnailUrl),
@@ -291,9 +357,16 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
         return target(entry, startAt: start)
     }
 
-    /// A moment plays its episode from the moment's start.
+    /// The Originals tab always opens the whole item from the beginning.
+    func originalTarget(for entry: SourcePageEntry) -> SourcePlayTarget {
+        target(entry, startAt: nil)
+    }
+
+    /// A moment plays only the requested excerpt.
     func playTarget(for moment: SourcePageMoment) -> SourcePlayTarget {
-        target(moment.entry, startAt: moment.moment.start)
+        var target = target(moment.entry, startAt: moment.moment.start)
+        target.moment = ClipWindow(start: moment.moment.start, end: moment.moment.end)
+        return target
     }
 
     /// "Keep watching from here".
@@ -315,20 +388,67 @@ nonisolated struct SourcePageModel: Hashable, Sendable {
 
     // MARK: More
 
-    /// The page after a "more" answer: the new uploads appended to the latest list, nothing repeated.
+    /// Appends an incremental answer in section order, retaining the header and opening clip.
     func appending(_ next: SourcePageModel) -> SourcePageModel {
-        let known = Set(allEntries.map(\.videoId))
-        let fresh = next.allEntries.filter { !known.contains($0.videoId) }
-        let target = sections.lastIndex { $0.id == "latest" && ($0.style == .episodes || $0.style == .grid) }
+        guard ref.key == next.ref.key else { return self }
         var updated = sections
-        if let target {
-            updated[target].entries.append(contentsOf: fresh)
-        } else if !fresh.isEmpty {
-            updated.append(SourcePageSection(id: "latest", title: "Latest", style: layout == .shorts ? .grid : .episodes,
-                                             entries: fresh))
+        if continuation == .legacyMore {
+            // The old answer repeats its entire inventory and can reorder its curated sections.
+            let known = Set(allEntries.map(\.videoId))
+            let fresh = next.allEntries.filter { !known.contains($0.videoId) }
+            if let index = updated.lastIndex(where: { $0.id == "latest" }) {
+                updated[index].entries.append(contentsOf: fresh)
+            } else if let latest = next.sections.first(where: { $0.id == "latest" }), !fresh.isEmpty {
+                updated.append(SourcePageSection(id: latest.id, title: latest.title, style: latest.style, entries: fresh))
+            }
+        } else {
+            let entries = Self.uniqueEntries(allEntries + next.allEntries)
+            let entriesByID = Dictionary(uniqueKeysWithValues: entries.map { ($0.id, $0) })
+            for incoming in next.sections {
+                if let index = updated.firstIndex(where: { $0.id == incoming.id }) {
+                    updated[index].entries = Self.uniqueEntries(updated[index].entries + incoming.entries)
+                    var momentIDs = Set(updated[index].moments.map(\.id))
+                    updated[index].moments.append(contentsOf: incoming.moments.filter { momentIDs.insert($0.id).inserted })
+                    updated[index].articles = Self.uniqueArticles(updated[index].articles + incoming.articles)
+                } else {
+                    updated.append(incoming)
+                }
+            }
+            for index in updated.indices {
+                updated[index].entries = updated[index].entries.map { entriesByID[$0.id] ?? $0 }
+                updated[index].moments = updated[index].moments.map {
+                    SourcePageMoment(entry: entriesByID[$0.entry.id] ?? $0.entry, moment: $0.moment)
+                }
+            }
         }
         return SourcePageModel(ref: ref, header: header, layout: layout, sections: updated, resume: resume,
-                               notice: notice, canLoadMore: next.canLoadMore, followHandle: followHandle)
+                               notice: next.notice, continuation: next.continuation,
+                               usesIncrementalContract: usesIncrementalContract || next.usesIncrementalContract,
+                               eligibleFollowHandle: next.eligibleFollowHandle)
+    }
+
+    private static func uniqueEntries(_ entries: [SourcePageEntry]) -> [SourcePageEntry] {
+        var positions: [String: Int] = [:]
+        var unique: [SourcePageEntry] = []
+        for entry in entries {
+            if let index = positions[entry.id] {
+                unique[index].moments = uniqueMoments(unique[index].moments + entry.moments)
+            } else {
+                positions[entry.id] = unique.count
+                unique.append(entry)
+            }
+        }
+        return unique
+    }
+
+    private static func uniqueMoments(_ moments: [SourceMomentWire]) -> [SourceMomentWire] {
+        var windows = Set<ClipWindow>()
+        return moments.filter { windows.insert(ClipWindow(start: $0.start, end: $0.end)).inserted }
+    }
+
+    private static func uniqueArticles(_ articles: [FeedItem]) -> [FeedItem] {
+        var ids = Set<String>()
+        return articles.filter { ids.insert($0.id).inserted }
     }
 }
 
@@ -429,6 +549,11 @@ nonisolated enum SourcePageText {
 
 // MARK: - Requests (pure)
 
+nonisolated enum SourcePageScope: Hashable, Sendable {
+    case personal
+    case classroom(String)
+}
+
 /// What a page request names.
 nonisolated struct SourcePageQuery: Hashable, Sendable {
     let ref: SourceRef
@@ -437,6 +562,14 @@ nonisolated struct SourcePageQuery: Hashable, Sendable {
     let nativeCode: String?
     let countryCode: String?
     var more: Bool = false
+    var pageVersion: Int? = nil
+    var cursor: String? = nil
+    var scope: SourcePageScope = .personal
+}
+
+nonisolated enum SourcePageEntryCheck: Hashable, Sendable {
+    case episode(id: String, moment: ClipWindow?)
+    case article(id: String)
 }
 
 nonisolated enum SourcePageRequests {
@@ -452,7 +585,31 @@ nonisolated enum SourcePageRequests {
         if let country = q.countryCode?.uppercased(), country.count == 2, country.allSatisfy({ $0.isASCII && $0.isLetter }) {
             items.append(URLQueryItem(name: "country", value: country))
         }
-        if q.more { items.append(URLQueryItem(name: "more", value: "1")) }
+        if let version = q.pageVersion {
+            items.append(URLQueryItem(name: "pageVersion", value: String(version)))
+            if let cursor = q.cursor { items.append(URLQueryItem(name: "cursor", value: cursor)) }
+        } else if q.more {
+            items.append(URLQueryItem(name: "more", value: "1"))
+        }
+        return items
+    }
+
+    /// GET an exact entry from the current catalogue without loading or changing a listing.
+    static func entryQueryItems(_ query: SourcePageQuery, entry: SourcePageEntryCheck) -> [URLQueryItem] {
+        var query = query
+        query.pageVersion = SourcePageWire.incrementalVersion
+        query.cursor = nil
+        var items = queryItems(query)
+        switch entry {
+        case .episode(let id, let moment):
+            items.append(URLQueryItem(name: "entryId", value: "episode:\(id)"))
+            if let moment {
+                items.append(URLQueryItem(name: "start", value: String(moment.start)))
+                items.append(URLQueryItem(name: "end", value: String(moment.end)))
+            }
+        case .article(let id):
+            items.append(URLQueryItem(name: "entryId", value: "article:\(id)"))
+        }
         return items
     }
 

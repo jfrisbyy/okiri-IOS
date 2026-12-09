@@ -76,6 +76,7 @@ nonisolated enum TalkModelClient {
         let data: Data
         let response: URLResponse
         do {
+            try Task.checkCancellation()
             (data, response) = try await URLSession.shared.data(for: request)
         } catch {
             return .failure(TalkServiceFailure.classify(error))
@@ -125,12 +126,32 @@ nonisolated enum ConverseService {
         history: [ChatTurn],
         concepts: [Concept]
     ) async -> Result<ConverseReply, TalkServiceFailure> {
+        await reply(dialogueRequest(scenario: scenario, level: level, history: history, concepts: concepts))
+    }
+
+    /// Project a frozen call and its committed transcript onto the dialogue fields
+    /// the providers need. Call, turn, profile, class and consent identifiers stay with the caller.
+    static func dialogueRequest(
+        scenario: ConverseScenario,
+        level: CEFRLevel,
+        history: [ChatTurn],
+        concepts: [Concept],
+        mode: SpeakCallMode = .inCharacter,
+        language: String = "fr",
+        nativeLanguage: String = "en"
+    ) -> ConverseDialogueRequest {
+        let locale = Locale(identifier: "en")
+        let target = locale.localizedString(forLanguageCode: language) ?? language
+        let native = locale.localizedString(forLanguageCode: nativeLanguage) ?? nativeLanguage
+        let roleInstruction = mode == .inCharacter
+            ? "Stay fully in character for this scenario."
+            : "Coach as Kiri, a supportive conversation partner. Help the learner express themselves and continue the exchange."
         let system = """
-        You are a friendly French conversation tutor role-playing a scenario with an English-speaking learner.
+        You are a friendly \(target) conversation tutor with a \(native)-speaking learner.
         Scenario: "\(scenario.title)" (\(scenario.titleFrench)). \(scenario.description)
-        Stay fully in character for this scenario. The learner's level is \(level.rawValue) (CEFR), so keep your French natural but level-appropriate — simpler at A1/A2, richer at B1+.
+        \(roleInstruction) The learner's level is \(level.rawValue) (CEFR), so keep your \(target) natural but level-appropriate — simpler at A1/A2, richer at B1+.
         Reply ONLY with minified JSON, no markdown, in this exact shape:
-        {"french":"your spoken reply in French (1-2 sentences, conversational)","english":"its English translation","correction":"a SHORT, kind English note on the mistake in the learner's last message, else empty string","correctedFrench":"the learner's last message rewritten correctly and naturally, else empty string","correctedEnglish":"English translation of correctedFrench, else empty string","conceptId":"the id from the list below that best names the mistake, else empty string"}
+        {"french":"your spoken reply in \(target) (1-2 sentences, conversational)","english":"its \(native) translation","correction":"a SHORT, kind \(native) note on the mistake in the learner's last message, else empty string","correctedFrench":"the learner's last message rewritten correctly and naturally, else empty string","correctedEnglish":"\(native) translation of correctedFrench, else empty string","conceptId":"the id from the list below that best names the mistake, else empty string"}
         Only fill correction/correctedFrench when the learner's last message actually had a grammar, vocabulary or usage mistake; if it was fine, leave all three empty.
         Concept ids you may use for conceptId (use the id exactly, or empty string):
         \(ConceptIdFilter.promptList(concepts))
@@ -146,13 +167,36 @@ nonisolated enum ConverseService {
             messages.append(["role": turn.role == .tutor ? "assistant" : "user", "content": turn.french])
         }
 
-        let result = await TalkModelClient.complete(messages: messages, temperature: Tuning.converseReplyTemperature,
-                                                    timeout: Tuning.converseReplyTimeout, guard: .inCharacter)
+        return ConverseDialogueRequest(messages: messages, mode: mode, language: language, concepts: concepts)
+    }
+
+    static func dialogueRequest(
+        config: SpeakCallConfig, scenario: ConverseScenario, history: [ChatTurn], concepts: [Concept]
+    ) -> ConverseDialogueRequest {
+        dialogueRequest(scenario: scenario, level: config.level ?? .A1, history: history, concepts: concepts,
+                        mode: config.mode, language: config.language, nativeLanguage: config.nativeLanguage)
+    }
+
+    /// The deployed proxy returns a complete, moderated reply. It contributes one approved speech
+    /// segment to the same consumer as an injected source of approved text chunks.
+    static func approvedDialogue(_ input: ConverseDialogueRequest) async throws -> ConverseReplyProviders.DialogueStream {
+        let reply = try await reply(input).get()
+        try Task.checkCancellation()
+        return AsyncThrowingStream { stream in
+            stream.yield(.text(reply.french, endsSegment: true))
+            stream.yield(.details(reply))
+            stream.finish()
+        }
+    }
+
+    private static func reply(_ input: ConverseDialogueRequest) async -> Result<ConverseReply, TalkServiceFailure> {
+        let result = await TalkModelClient.complete(messages: input.messages, temperature: Tuning.converseReplyTemperature,
+                                                    timeout: Tuning.converseReplyTimeout, guard: input.mode)
         switch result {
         case .failure(let failure):
             return .failure(failure)
         case .success(let content):
-            guard let reply = ConverseReplyParser.parse(content, concepts: concepts) else { return .failure(.badResponse) }
+            guard let reply = ConverseReplyParser.parse(content, concepts: input.concepts) else { return .failure(.badResponse) }
             return .success(reply)
         }
     }
@@ -176,5 +220,238 @@ nonisolated enum ConverseService {
             guard let reply = ConverseReplyParser.parse(content) else { return .failure(.badResponse) }
             return .success(reply)
         }
+    }
+}
+
+// MARK: - Cancellable Talk reply consumer
+
+nonisolated struct ConverseDialogueRequest {
+    let messages: [[String: String]]
+    let mode: SpeakCallMode
+    let language: String
+    fileprivate let concepts: [Concept]
+}
+
+/// Only text cleared by the dialogue provider's safety gate can enter this stream.
+/// Chunks preserve whitespace so completed speech reconstructs the exact reply prefix.
+nonisolated enum ConverseDialogueFrame {
+    case text(String, endsSegment: Bool)
+    case details(ConverseReply)
+}
+
+@MainActor
+struct ConverseReplyProviders {
+    typealias DialogueStream = AsyncThrowingStream<ConverseDialogueFrame, Error>
+    /// Each frame is a self-contained playable clip for the requested speech segment.
+    typealias AudioStream = AsyncThrowingStream<Data, Error>
+
+    let dialogue: (ConverseDialogueRequest) async throws -> DialogueStream
+    let synthesize: (_ text: String, _ language: String) async throws -> AudioStream
+}
+
+nonisolated struct TalkReplyAudioFrame<ID: Hashable> {
+    let id: ID
+    let sequence: Int
+    let data: Data
+}
+
+nonisolated enum TalkReplyPlaybackResult {
+    case played
+    case interrupted
+    case failed
+}
+
+@MainActor
+struct TalkReplyPlayback<ID: Hashable> {
+    /// Acknowledge audible start with the callback. Return .played only after the entire clip plays.
+    let play: (TalkReplyAudioFrame<ID>, @escaping @MainActor () -> Void) async -> TalkReplyPlaybackResult
+    /// Stop only this generation and discard its queued audio before returning.
+    let stop: (ID) -> Void
+}
+
+nonisolated enum TalkReplyFailure: Equatable {
+    case dialogue(TalkServiceFailure)
+    case synthesis(MediaServiceFailure)
+    case playback
+}
+
+nonisolated enum TalkReplyEvent {
+    case firstToken
+    case firstAudio
+    case playbackStarted
+    /// The cumulative exact prefix confirmed by completed, aligned speech segments.
+    case playedPrefix(String)
+    case completed(ConverseReply?)
+    case interrupted
+    case failed(TalkReplyFailure)
+}
+
+nonisolated struct TalkReplySignal<ID: Hashable> {
+    let id: ID
+    let event: TalkReplyEvent
+    let uptimeNanoseconds: UInt64
+}
+
+/// One worker per call. The caller allocates reply generations and holds the frozen
+/// admission context; providers receive only the projected dialogue and synthesis inputs.
+@MainActor
+final class ConverseReplyWorker<ID: Hashable> {
+    private struct ActiveReply {
+        let id: ID
+        let canContinue: @MainActor () -> Bool
+        var task: Task<Void, Never>?
+        var playingFrame: Int?
+        var hasStartedPlayback = false
+    }
+
+    private let providers: ConverseReplyProviders
+    private let playback: TalkReplyPlayback<ID>
+    private let observe: @MainActor (TalkReplySignal<ID>) -> Void
+    private var active: ActiveReply?
+    private var admitted: Set<ID> = []
+    private var finished = false
+
+    init(providers: ConverseReplyProviders, playback: TalkReplyPlayback<ID>,
+         observe: @escaping @MainActor (TalkReplySignal<ID>) -> Void) {
+        self.providers = providers
+        self.playback = playback
+        self.observe = observe
+    }
+
+    /// Reuse the original request on retry, with the newly admitted generation.
+    /// The gate checks the original scope and the current consent and entitlement.
+    @discardableResult
+    func start(id: ID, request: ConverseDialogueRequest, canContinue: @escaping @MainActor () -> Bool) -> Task<Void, Never>? {
+        guard !finished, !admitted.contains(id), canContinue() else { return nil }
+        if let previous = active?.id {
+            cancel(previous)
+            // Stopping the adapter can synchronously close or replace this reply.
+            guard !finished, active == nil, !admitted.contains(id), canContinue() else { return nil }
+        }
+        admitted.insert(id)
+        active = ActiveReply(id: id, canContinue: canContinue)
+        let task = Task { await consume(id, request: request) }
+        active?.task = task
+        return task
+    }
+
+    func cancel(_ id: ID) {
+        guard let reply = active, reply.id == id else { return }
+        active = nil
+        reply.task?.cancel()
+        playback.stop(id)
+    }
+
+    func finish() {
+        guard !finished else { return }
+        finished = true
+        if let id = active?.id { cancel(id) }
+    }
+
+    private func owns(_ id: ID) -> Bool {
+        guard let reply = active, reply.id == id else { return false }
+        guard reply.task?.isCancelled != true, reply.canContinue() else {
+            cancel(id)
+            return false
+        }
+        return true
+    }
+
+    private func emit(_ event: TalkReplyEvent, id: ID) {
+        observe(TalkReplySignal(id: id, event: event, uptimeNanoseconds: DispatchTime.now().uptimeNanoseconds))
+    }
+
+    private func end(_ event: TalkReplyEvent, id: ID) {
+        guard owns(id) else { return }
+        active = nil
+        emit(event, id: id)
+    }
+
+    private func consume(_ id: ID, request: ConverseDialogueRequest) async {
+        defer { cancel(id) }
+        guard owns(id) else { return }
+        var firstToken = true
+        var sequence = 0
+        var segment = ""
+        var playedPrefix = ""
+        var details: ConverseReply?
+
+        do {
+            let dialogue = try await providers.dialogue(request)
+            guard owns(id) else { return }
+            for try await frame in dialogue {
+                guard owns(id) else { return }
+                guard details == nil else { throw TalkServiceFailure.badResponse }
+                switch frame {
+                case .details(let reply):
+                    guard segment.isEmpty, !playedPrefix.isEmpty, reply.french == playedPrefix else {
+                        throw TalkServiceFailure.badResponse
+                    }
+                    details = reply
+                case .text(let text, let endsSegment):
+                    if firstToken, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        firstToken = false
+                        emit(.firstToken, id: id)
+                    }
+                    segment += text
+                    guard endsSegment else { continue }
+                    let spoken = segment.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard !spoken.isEmpty else { throw TalkServiceFailure.badResponse }
+                    guard owns(id),
+                          let nextSequence = await playSegment(spoken, language: request.language, id: id, sequence: sequence),
+                          owns(id) else { return }
+                    sequence = nextSequence
+                    playedPrefix += segment
+                    segment = ""
+                    emit(.playedPrefix(playedPrefix), id: id)
+                }
+            }
+            guard !playedPrefix.isEmpty, segment.isEmpty else { throw TalkServiceFailure.badResponse }
+            end(.completed(details), id: id)
+        } catch {
+            end(.failed(.dialogue(error as? TalkServiceFailure ?? TalkServiceFailure.classify(error))), id: id)
+        }
+    }
+
+    private func playSegment(_ text: String, language: String, id: ID, sequence: Int) async -> Int? {
+        var nextSequence = sequence
+        do {
+            let audio = try await providers.synthesize(text, language)
+            guard owns(id) else { return nil }
+            for try await data in audio {
+                guard owns(id) else { return nil }
+                guard !data.isEmpty else { throw MediaServiceFailure.serviceError }
+                let frame = TalkReplyAudioFrame(id: id, sequence: nextSequence, data: data)
+                if frame.sequence == 0 { emit(.firstAudio, id: id) }
+                guard owns(id) else { return nil }
+                active?.playingFrame = frame.sequence
+                let result = await playback.play(frame) { [weak self] in
+                    self?.acknowledgePlaybackStart(frame)
+                }
+                guard owns(id) else { return nil }
+                active?.playingFrame = nil
+                switch result {
+                case .played:
+                    nextSequence += 1
+                case .interrupted:
+                    end(.interrupted, id: id)
+                    return nil
+                case .failed:
+                    end(.failed(.playback), id: id)
+                    return nil
+                }
+            }
+            guard nextSequence > sequence else { throw MediaServiceFailure.serviceError }
+            return nextSequence
+        } catch {
+            end(.failed(.synthesis(error as? MediaServiceFailure ?? MediaServiceFailure.classify(error))), id: id)
+            return nil
+        }
+    }
+
+    private func acknowledgePlaybackStart(_ frame: TalkReplyAudioFrame<ID>) {
+        guard owns(frame.id), active?.playingFrame == frame.sequence, active?.hasStartedPlayback == false else { return }
+        active?.hasStartedPlayback = true
+        emit(.playbackStarted, id: frame.id)
     }
 }

@@ -9,7 +9,7 @@ import { CONFIG } from "./config.ts";
 import { openRouterProvider } from "./openrouter_privacy.ts";
 import type { ProviderPreferences } from "./openrouter_privacy.ts";
 
-export type LlmTask = "rewrite" | "piece" | "story" | "research" | "ideate" | "judge" | "classify";
+export type LlmTask = "rewrite" | "piece" | "story" | "research" | "ideate" | "judge" | "classify" | "speakAnalyze";
 
 export interface LlmRequest {
   task: LlmTask;
@@ -17,6 +17,9 @@ export interface LlmRequest {
   user: string;
   /** Ask for a JSON object back (response_format json_object where supported). */
   json?: boolean;
+  /** Server-owned provider response schema for a bounded structured task. */
+  jsonSchema?: { name: string; schema: Record<string, unknown> };
+  timeoutMs?: number;
   /** Override the task's default model. */
   model?: string;
   /**
@@ -111,7 +114,11 @@ export class OpenRouterClient implements LlmClient {
       usage: { include: true },
     };
     // Search models do not take response_format; their JSON is requested in the prompt.
-    if (req.json && req.task !== "research") body.response_format = { type: "json_object" };
+    if (req.jsonSchema) {
+      body.response_format = { type: "json_schema", json_schema: { ...req.jsonSchema, strict: true } };
+    } else if (req.json && req.task !== "research") {
+      body.response_format = { type: "json_object" };
+    }
     if (req.search) {
       if (req.search.domains?.length) body.search_domain_filter = req.search.domains;
       if (req.search.recency) body.search_recency_filter = req.search.recency;
@@ -121,7 +128,7 @@ export class OpenRouterClient implements LlmClient {
     // Privacy policy §6: only providers that neither keep nor train on the prompt (PRIVACY_CONFIG.openRouter).
     if (this.provider) body.provider = { ...this.provider };
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), CONFIG.llm.requestTimeoutMs);
+    const timer = setTimeout(() => ctl.abort(), req.timeoutMs ?? CONFIG.llm.requestTimeoutMs);
     try {
       const res = await this.fetchFn(`${CONFIG.llm.baseUrl}/chat/completions`, {
         method: "POST",
@@ -256,6 +263,8 @@ function defaultReply(task: LlmTask): string {
       return JSON.stringify({ subjects: ["Stub subject one", "Stub subject two"] });
     case "classify":
       return JSON.stringify({ topics: ["world"] });
+    case "speakAnalyze":
+      return JSON.stringify({ issues: [], switches: [], uses: [], wentWell: [] });
     case "rewrite":
       return JSON.stringify({ headline: "Stub headline", paragraphs: ["Stub paragraph one is short.", "Stub paragraph two is short."], targetWordsUsed: [] });
     case "piece":

@@ -1,7 +1,7 @@
 // lesson_starter — the starter-set batch job (wave 2): a small set of shared, checked library
 // items per concept per language, so day one is not empty and test probes stay consistent
-// (pass-3 notes, 8 December 2026). Run per language by the owner or CI with the language's
-// concept list from its map (docs/curriculum/<code>.md); the server holds no concept map.
+// Run per language by the owner or CI. An active target pack supplies its reviewed
+// concept list. Legacy targets take the caller's explicit concept list.
 //
 // POST /functions/v1/lesson_starter   header x-okiri-cron-secret   [?wait=1]
 //   { "language": "<code>", "concepts": [{ "id": "<concept id>", "level": "A1" }, ...],

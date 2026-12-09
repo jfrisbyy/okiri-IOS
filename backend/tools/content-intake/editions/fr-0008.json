@@ -1,0 +1,292 @@
+{
+  "catalogueId": "fr/0008",
+  "observedOn": "2026-12-09",
+  "title": "Qu’est-ce que tu fais ?",
+  "originalStory": {
+    "id": "7292",
+    "canonicalUrl": "https://africanstorybook.org/reader.php?id=7292",
+    "http": {
+      "url": "https://africanstorybook.org/reader.php?id=7292",
+      "curlExit": 56,
+      "proxyConnectStatus": 403,
+      "originHttpStatus": null
+    }
+  },
+  "edition": {
+    "id": "global-storybooks/fr/0008@82fa3996b32b57aeca92499dbe63f8a2a9b876ef",
+    "level": "Level 1",
+    "levelScale": "publisher scale",
+    "cefr": null,
+    "audienceApproval": null,
+    "language": "fr",
+    "canonicalUrl": "https://global-asp.github.io/storybooks-french/stories/fr/0008/",
+    "revision": "82fa3996b32b57aeca92499dbe63f8a2a9b876ef",
+    "path": "stories/fr/0008/index.html",
+    "immutableUrl": "https://raw.githubusercontent.com/global-asp/storybooks-french/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html",
+    "webSource": "https://github.com/global-asp/storybooks-french/blob/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html",
+    "coverEvidence": "https://github.com/global-asp/storybooks-french/blob/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html#L99-L104",
+    "colophonEvidence": "https://github.com/global-asp/storybooks-french/blob/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html#L313-L323",
+    "http": {
+      "livePage": {
+        "url": "https://global-asp.github.io/storybooks-french/stories/fr/0008/",
+        "curlExit": 56,
+        "proxyConnectStatus": 403,
+        "originHttpStatus": null
+      },
+      "immutableHtml": {
+        "httpStatus": 200,
+        "bytes": 21005,
+        "sha256": "50b723ced32321db027516a97dd785435e7ca98115bfa9fdf57f74434470537d"
+      },
+      "webSourceStatus": 200
+    },
+    "credits": [
+      {
+        "name": "Nina Orange",
+        "role": "author"
+      },
+      {
+        "name": "Wiehan de Jager",
+        "role": "illustrator"
+      },
+      {
+        "name": "Hélène",
+        "role": "translator"
+      },
+      {
+        "name": "Monique Bournot-Trites",
+        "role": "narrator"
+      },
+      {
+        "name": "Contes en français",
+        "role": "edition publisher"
+      },
+      {
+        "name": "African Storybook",
+        "role": "original publisher"
+      }
+    ]
+  },
+  "pageLocator": {
+    "page": 2,
+    "kind": "html-anchor",
+    "canonicalUrl": "https://global-asp.github.io/storybooks-french/stories/fr/0008/#text02",
+    "immutableEvidence": "https://github.com/global-asp/storybooks-french/blob/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html#L112-L128",
+    "illustrationId": "gsn-0008-image-02",
+    "audioAssetId": "gsn-fr-0008-audio-02"
+  },
+  "assets": {
+    "text": {
+      "mediaType": "text/html",
+      "sha256": "50b723ced32321db027516a97dd785435e7ca98115bfa9fdf57f74434470537d",
+      "durationMs": null,
+      "url": "https://raw.githubusercontent.com/global-asp/storybooks-french/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/storybooks-french/blob/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html#L313-L323",
+        "scope": "The edition colophon licenses this translated story and provides the edition credits."
+      }
+    },
+    "illustrations": {
+      "manifest": "0008-illustrations.json",
+      "assetCount": 9
+    },
+    "audio": {
+      "mediaType": "audio/mpeg",
+      "full": {
+        "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/fr-0008_what.mp3",
+        "durationMs": null,
+        "sha256": null,
+        "http": {
+          "url": "https://globalstorybooks.net/media/audio/fr/0008/fr-0008_what.mp3",
+          "curlExit": 56,
+          "proxyConnectStatus": 403,
+          "originHttpStatus": null
+        }
+      },
+      "pageClips": [
+        {
+          "page": 1,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/01.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 2,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/02.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": {
+            "url": "https://globalstorybooks.net/media/audio/fr/0008/mp3/02.mp3",
+            "curlExit": 56,
+            "proxyConnectStatus": 403,
+            "originHttpStatus": null
+          }
+        },
+        {
+          "page": 3,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/03.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 4,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/04.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 5,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/05.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 6,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/06.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 7,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/07.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 8,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/08.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 9,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/09.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        }
+      ],
+      "rightsEvidenceGap": "The verified Global Storybooks archive MP3 identifies Alexandra Danahy and Storybooks Canada in its own metadata. The requested edition credits Monique Bournot-Trites. The archive bytes and licence are evidence for the archive recording only.",
+      "archiveStoryLicenceEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L63-72",
+      "archiveNarratorEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L15-26",
+      "archiveLicenceScopeEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L114-116"
+    }
+  },
+  "media": {
+    "evidence": {
+      "itemId": "gsn-fr-0008-page-02",
+      "revision": null,
+      "editionId": "global-storybooks/fr/0008@82fa3996b32b57aeca92499dbe63f8a2a9b876ef",
+      "targetLanguage": "fr",
+      "sourceLanguage": "fr",
+      "source": {
+        "kind": "story",
+        "id": "gsn-fr-0008",
+        "canonicalUrl": "https://global-asp.github.io/storybooks-french/stories/fr/0008/",
+        "seriesId": null
+      },
+      "creator": {
+        "id": "nina-orange",
+        "role": "creator",
+        "displayName": "Nina Orange"
+      },
+      "publisher": {
+        "id": "storybooks-french",
+        "role": "publisher",
+        "displayName": "Contes en français"
+      },
+      "attribution": "Qu’est-ce que tu fais ? by Nina Orange, illustrated by Wiehan de Jager, translated by Hélène, and credited as read by Monique Bournot-Trites. Published in this edition by Contes en français, based on African Storybook 7292.",
+      "review": {
+        "status": "pending",
+        "evidence": null
+      },
+      "rights": {
+        "status": "uncleared",
+        "licence": null,
+        "evidence": null,
+        "uses": [],
+        "storefrontBlocks": null,
+        "audiences": [],
+        "audienceGrants": {}
+      },
+      "asset": {
+        "id": "gsn-fr-0008-audio-02",
+        "provider": "global-storybooks",
+        "providerId": "fr/0008/mp3/02.mp3",
+        "canonicalUrl": "https://globalstorybooks.net/media/audio/fr/0008/mp3/02.mp3",
+        "sha256": null,
+        "window": null
+      },
+      "playback": {
+        "status": "unverified",
+        "assetId": "gsn-fr-0008-audio-02",
+        "providerId": "fr/0008/mp3/02.mp3",
+        "durationMs": null,
+        "evidence": "Workspace CONNECT proxy returned 403 for the exact page MP3. No origin response or bytes were obtained.",
+        "region_allowed": null,
+        "region_blocked": null
+      }
+    },
+    "cues": [
+      {
+        "id": "gsn-fr-0008-page-02-cue",
+        "itemId": "gsn-fr-0008-page-02",
+        "itemRevision": null,
+        "revision": null,
+        "editionId": "global-storybooks/fr/0008@82fa3996b32b57aeca92499dbe63f8a2a9b876ef",
+        "assetId": "gsn-fr-0008-audio-02",
+        "language": "fr",
+        "text": "Je chante.",
+        "startMs": null,
+        "endMs": null,
+        "evidence": "https://github.com/global-asp/storybooks-french/blob/82fa3996b32b57aeca92499dbe63f8a2a9b876ef/stories/fr/0008/index.html#L112-L128",
+        "annotations": []
+      }
+    ]
+  },
+  "importer": {
+    "dryRun": "skipped_incomplete",
+    "firstSharedLearnerGate": "No active reviewed target-pack item reference in the checked-in registry.",
+    "firstMediaEvidenceGap": "Direct ordinary media projection requires approved review. Starter excerpt projection also requires a verified exact asset window and SHA-256 before checking review and excerpt rights.",
+    "nextEditorialAction": "Resolve the Monique Bournot-Trites recording identity with Contes en français using the exact full and page-02 URLs. Ask for the bytes or an immutable publisher object plus an explicit recording licence and credit."
+  },
+  "separateAudioReference": {
+    "recordingEdition": "Storybooks Canada",
+    "narrator": "Alexandra Danahy",
+    "fullAudio": {
+      "immutableUrl": "https://gitlab.com/global-asp/gsn-audio/-/raw/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/fr/0008/fr-0008_what.mp3",
+      "durationMs": 25896,
+      "httpStatus": 200,
+      "bytes": 195504,
+      "sha256": "3373e76ae1edb66dfc48474feaba1ffc588a3c92ee9d1b89c67e94866218d422"
+    },
+    "page02Audio": {
+      "immutableUrl": "https://gitlab.com/global-asp/gsn-audio/-/raw/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/fr/0008/mp3/02.mp3",
+      "durationMs": 2688,
+      "window": {
+        "startMs": 0,
+        "endMs": 2688
+      },
+      "httpStatus": 200,
+      "bytes": 18792,
+      "sha256": "73a8ecc71f264798004610db743138dfbf707cd5a17a8afbcac34bca674cb05b"
+    },
+    "rights": {
+      "licence": "CC-BY-3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "evidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L63-72",
+      "attributionEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L15-26",
+      "recordingCreditEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L108-116"
+    },
+    "verification": "ffprobe measured both durations and found the Alexandra Danahy and Storybooks Canada ID3 credits in the full MP3. ffmpeg decoded both files to a null output."
+  }
+}

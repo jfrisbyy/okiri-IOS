@@ -23,6 +23,8 @@ nonisolated enum SpeakScreen {
         /// A handed-in prompt that is not in the catalog, shown exactly as given.
         /// nil when the prompt was found (or none was handed in).
         var customPrompt: SpeakingPrompt?
+        /// The exact prompt supplied by the entry surface, including its ID.
+        var suppliedPrompt: SpeakingPrompt? = nil
     }
 
     /// The entry for `prompt`: straight into Guided on that prompt's category and
@@ -35,9 +37,11 @@ nonisolated enum SpeakScreen {
             return Entry(guided: false, categoryIndex: 0, promptIndex: 0, customPrompt: nil)
         }
         if let hit = locate(prompt, in: categories) {
-            return Entry(guided: true, categoryIndex: hit.category, promptIndex: hit.prompt, customPrompt: nil)
+            return Entry(guided: true, categoryIndex: hit.category, promptIndex: hit.prompt,
+                         customPrompt: nil, suppliedPrompt: prompt)
         }
-        return Entry(guided: true, categoryIndex: 0, promptIndex: 0, customPrompt: prompt)
+        return Entry(guided: true, categoryIndex: 0, promptIndex: 0,
+                     customPrompt: prompt, suppliedPrompt: prompt)
     }
 
     private static func locate(_ prompt: SpeakingPrompt, in categories: [PromptCategory]) -> (category: Int, prompt: Int)? {

@@ -41,6 +41,10 @@ nonisolated struct FeedSourceRequest: Hashable, Sendable {
     var shortsQueryOffset: Int = 0
     /// FE-8: the v2 pool request for this fetch; nil = the direct path only.
     var pool: FeedV2Request? = nil
+    /// Selected source discriminators. Nil preserves the unrestricted direct source.
+    var kinds: Set<FeedKind>? = nil
+
+    func includes(_ kind: FeedKind) -> Bool { kinds?.contains(kind) ?? true }
 }
 
 /// What one source fetch found.
@@ -107,12 +111,16 @@ nonisolated enum FeedSourceService {
         guard YouTubeService.hasKey else {
             return await fallbackBatch(request)
         }
-        let charts: [String?] = request.page == 0
+        let allowsVideo = request.includes(.short) || request.includes(.clip)
+        let charts: [String?] = !allowsVideo ? [] : request.page == 0
             ? language.chartCategoryIds
             : language.chartCategoryIds.filter { request.chartTokens[chartKey($0)] != nil }
-        let queries = shortsQueries(language: language, offset: request.shortsQueryOffset, count: request.shortsSearches)
+        let queries = request.includes(.short)
+            ? shortsQueries(language: language, offset: request.shortsQueryOffset, count: request.shortsSearches)
+            : []
         // FE-14: NewsAPI is retired; a configured build gets news from the pool only.
-        let newsCategory = NewsService.feedMayUseSamples ? newsCategory(language: language, page: request.page) : nil
+        let newsCategory = NewsService.feedMayUseSamples && request.includes(.news)
+            ? newsCategory(language: language, page: request.page) : nil
 
         enum Part: Sendable {
             case chart(String, String?, Result<YTPage, MediaServiceFailure>)
@@ -172,7 +180,7 @@ nonisolated enum FeedSourceService {
             batch.videoFailure = chartFailures.contains(.offline) ? .offline : (chartFailures.first ?? .serviceError)
             if request.page == 0 { videoItems += curatedVideoItems(language: language) }
         }
-        batch.items = deduplicated(videoItems + newsItems)
+        batch.items = deduplicated((videoItems + newsItems).filter { request.includes($0.kind) })
         return batch
     }
 
@@ -185,14 +193,16 @@ nonisolated enum FeedSourceService {
     /// which answers with its own curated stories when it has no key either.
     private static func fallbackBatch(_ request: FeedSourceRequest) async -> FeedSourceBatch {
         var batch = FeedSourceBatch()
-        batch.videoFailure = .noKey
-        var all: [FeedItem] = request.page == 0 ? curatedVideoItems(language: request.language) : []
-        if NewsService.feedMayUseSamples, let category = newsCategory(language: request.language, page: request.page) {
+        let allowsVideo = request.includes(.short) || request.includes(.clip)
+        if allowsVideo { batch.videoFailure = .noKey }
+        var all: [FeedItem] = allowsVideo && request.page == 0 ? curatedVideoItems(language: request.language) : []
+        if NewsService.feedMayUseSamples, request.includes(.news),
+           let category = newsCategory(language: request.language, page: request.page) {
             let result = await NewsService.fetch(category: category, language: request.language)
             all += items(from: result.articles)
             batch.newsFailure = result.failure
         }
-        batch.items = deduplicated(all)
+        batch.items = deduplicated(all.filter { request.includes($0.kind) })
         return batch
     }
 

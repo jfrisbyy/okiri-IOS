@@ -27,6 +27,40 @@ struct LibraryTests {
         return g
     }
 
+    @Test func sourceOriginalAndExcerptRestoreDistinctBookmarks() throws {
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults)
+        let access = store.personalLibraryAccess
+        let ref = SourceRef(kind: .video, id: "UCabcdefghijklmnopqrstuv", platform: .youtube, name: "Test source")
+        let video = YTVideo(videoId: "Source00001", title: "Test episode", channel: ref.name, thumbnailUrl: "",
+                            durationSeconds: 100, views: 0)
+        let original = SourcePlayTarget(video: video, startAt: nil, needsFirstPlay: false, channelId: ref.id)
+        let moment = SourcePlayTarget(video: video, startAt: 12, needsFirstPlay: false, channelId: ref.id,
+                                      moment: ClipWindow(start: 12, end: 25))
+        #expect(store.saveSourceVideo(original, source: ref, access: access, now: now))
+        #expect(store.saveSourceVideo(moment, source: ref, access: access, now: now))
+        #expect(store.saveSourceVideo(moment, source: ref, access: access, now: now))
+        #expect(!store.saveSourceVideo(original, source: ref, access: store.libraryAccess(in: .classroom(id: "class")), now: now))
+        store.flush()
+
+        let restored = AppStore(persistence: scratch.defaults)
+        #expect(restored.savedFeedItems.count == 2)
+        let excerpt = try #require(restored.savedFeedItems.first { $0.videoWindow != nil })
+        let full = try #require(restored.savedFeedItems.first { $0.videoWindow == nil })
+        #expect(excerpt.id != full.id)
+        #expect(excerpt.videoId == full.videoId)
+        #expect(excerpt.sourcePageRef == ref)
+        #expect(excerpt.checksSourceEntryOnOpen == true)
+        #expect(excerpt.videoWindow == moment.moment)
+        guard case .video(_, startAt: let excerptStart) = SavedClipDestination.of(excerpt),
+              case .video(_, startAt: let fullStart) = SavedClipDestination.of(full) else {
+            Issue.record("Expected both bookmarks to retain their provider destination.")
+            return
+        }
+        #expect(excerptStart == 12)
+        #expect(fullStart == nil)
+    }
+
     // MARK: Words and phrases
 
     @Test func theLibraryHoldsOnlyCardsTheLearnerHasMet() {
@@ -198,6 +232,138 @@ struct LibraryTests {
         let q = s.swipeReviewQueue(now: now)
         #expect(q.isDue && Set(q.gapIds) == ["met", "mine"])
         #expect(s.libraryCards(.words).map(\.id).sorted() == ["met", "mine"])
+    }
+
+    @Test func namedSetsShareOneScheduleAndRemovingMembershipKeepsTheCard() throws {
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults)
+        store.gaps = [card("shared", source: .reading), card("loose", source: .reading)]
+        let first = try #require(store.createLibraryReviewSet(named: "Clips", scope: store.libraryReviewScope))
+        let second = try #require(store.createLibraryReviewSet(named: "Phrases", scope: store.libraryReviewScope))
+        for set in [first, second] {
+            store.setLibraryReviewMembership(cardID: "shared", in: set.id, included: true)
+            store.setLibraryReviewMembership(cardID: "shared", in: set.id, included: true)
+        }
+        #expect(store.libraryReviewSet(first.id)?.cardIDs == ["shared"])
+        let queue = store.swipeReviewQueue(setID: first.id, now: now)
+        #expect(queue.isDue && queue.gapIds == ["shared"])
+        #expect(store.swipeReviewQueue(setID: second.id, now: now).isDue)
+        #expect(store.recordSwipeReview(gapId: "shared", in: queue, verdict: .knewIt, now: now))
+        let shared = try #require(store.gaps.first { $0.id == "shared" })
+        #expect(shared.reviewCount == 1 && shared.nextReviewAt > now)
+        #expect(!store.swipeReviewQueue(setID: second.id, now: now).isDue)
+        let otherQueue = store.swipeReviewQueue(setID: second.id, now: shared.nextReviewAt)
+        #expect(otherQueue.isDue && otherQueue.gapIds == ["shared"])
+        #expect(store.swipeReviewCard("shared", in: otherQueue)?.nextReviewAt == shared.nextReviewAt)
+
+        store.renameLibraryReviewSet(second.id, to: " Sentences ")
+        store.setLibraryReviewMembership(cardID: "shared", in: first.id, included: false)
+        #expect(!store.recordSwipeReview(gapId: "shared", in: queue, verdict: .again, now: now))
+        #expect(store.swipeReviewQueue(setID: first.id, now: now).isEmpty)
+        store.deleteLibraryReviewSet(first.id)
+        store.flush()
+
+        let reopened = AppStore(persistence: scratch.defaults)
+        #expect(reopened.libraryReviewSets.map(\.name) == ["Sentences"])
+        #expect(reopened.libraryReviewSet(second.id)?.cardIDs == ["shared"])
+        #expect(reopened.gaps.first { $0.id == "shared" }?.nextReviewAt == shared.nextReviewAt)
+        #expect(Set(reopened.libraryReviewCandidates.map(\.id)) == ["loose", "shared"])
+        reopened.deleteLibraryReviewSet(second.id)
+        #expect(reopened.libraryReviewSets.isEmpty)
+        #expect(Set(reopened.swipeReviewQueue(now: shared.nextReviewAt).gapIds) == ["loose", "shared"])
+    }
+
+    @Test func namedSetsAndOldQueuesStayWithTheirLearnerAndTarget() throws {
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
+        store.beginSession(userId: "synthetic-learner-a")
+        store.gaps = [card("overlapping", source: .reading)]
+        let first = try #require(store.createLibraryReviewSet(named: "French", scope: store.libraryReviewScope))
+        store.setLibraryReviewMembership(cardID: "overlapping", in: first.id, included: true)
+        let oldScope = store.libraryReviewScope
+        let oldQueue = store.swipeReviewQueue(setID: first.id, now: now)
+        #expect(store.switchTargetLanguage(to: "xx", now: now))
+        var other = card("overlapping", source: .reading)
+        other.language = "xx"
+        store.gaps = [other]
+        #expect(store.libraryReviewSets.isEmpty)
+        #expect(store.createLibraryReviewSet(named: "Stale", scope: oldScope) == nil)
+        #expect(!store.recordSwipeReview(gapId: "overlapping", in: oldQueue, verdict: .again, now: now))
+        #expect(store.gaps.first?.reviewCount == 0)
+        let second = try #require(store.createLibraryReviewSet(named: "Synthetic", scope: store.libraryReviewScope))
+        store.setLibraryReviewMembership(cardID: "overlapping", in: second.id, included: true)
+
+        #expect(store.switchTargetLanguage(to: "fr", now: now))
+        #expect(store.libraryReviewSet(first.id)?.cardIDs == ["overlapping"])
+        #expect(store.libraryReviewSet(second.id) == nil)
+        #expect(store.beginSession(userId: "synthetic-learner-b"))
+        store.gaps = [card("overlapping", source: .reading)]
+        #expect(store.libraryReviewSets.isEmpty)
+        #expect(!store.recordSwipeReview(gapId: "overlapping", in: oldQueue, verdict: .again, now: now))
+        #expect(store.gaps.first?.reviewCount == 0)
+    }
+
+    @Test func applyingAnAccountSnapshotWithoutSetFieldsKeepsLocalSets() throws {
+        let store = EngineFixtures.store(concepts: [], gaps: [card("shared", source: .reading)])
+        let snapshot = store.makeSnapshot()
+        let set = try #require(store.createLibraryReviewSet(named: "Local", scope: store.libraryReviewScope))
+        store.setLibraryReviewMembership(cardID: "shared", in: set.id, included: true)
+        store.apply(snapshot: snapshot)
+        #expect(store.libraryReviewSet(set.id)?.cardIDs == ["shared"])
+        #expect(store.swipeReviewQueue(setID: set.id, now: now).gapIds == ["shared"])
+    }
+
+    @Test func classOriginCardCanBeReviewedInPersonalSetsOnly() throws {
+        let store = EngineFixtures.store(concepts: [], gaps: [])
+        store.beginSession(userId: "synthetic-learner")
+        let classA = ContextualCaptureScope.classroom(id: "synthetic-class-a")
+        let classB = ContextualCaptureScope.classroom(id: "synthetic-class-b")
+        store.maySaveContextualSelection = { selection, access in
+            selection.scope == classA && access.scope == classA
+        }
+        let cue = ContextualCaptureSpan(cueID: "synthetic-cue", revision: "r1",
+                                        sourceText: "Le banc est vert.", range: 3..<7, timestamp: 1)
+        let gloss = WordGloss(term: "banc", translation: "bench", explanation: "",
+                              example: "", exampleTranslation: "")
+        let sense = ReviewedSense(inventoryID: "synthetic-inventory", senseID: "synthetic-seat", examples: [])
+        func draft(scope: ContextualCaptureScope) throws -> CaptureDraft {
+            let selection = ContextualCaptureSelection(scope: scope, targetLanguageCode: "fr",
+                itemID: "synthetic-item", attributionID: "synthetic-source", spans: [cue])
+            return try #require(CaptureBuilder.contextualDraft(selection: selection,
+                access: store.libraryAccess(in: scope), sourceType: .listening, sourceTab: "watch",
+                lookup: .gloss(gloss), reviewed: ReviewedCaptureGloss(selection: selection, gloss: gloss, sense: sense)))
+        }
+
+        guard case .saved(let card) = store.capture(try draft(scope: classA), now: now) else {
+            Issue.record("The fixture-authorized class capture should save to the personal Library")
+            return
+        }
+        guard case .rejected = store.capture(try draft(scope: classB), now: now) else {
+            Issue.record("Overlapping source identities must not grant the second class access")
+            return
+        }
+        #expect(card.contextualSelection?.scope == classA)
+        let set = try #require(store.createLibraryReviewSet(named: "Private", scope: store.libraryReviewScope))
+        let personal = store.personalLibraryAccess
+        store.setLibraryReviewMembership(cardID: card.id, in: set.id, included: true, access: personal)
+        let queue = store.swipeReviewQueue(setID: set.id, access: personal, now: now)
+        #expect(queue.isDue && queue.gapIds == [card.id])
+
+        for scope in [classA, classB] {
+            let classroom = store.libraryAccess(in: scope)
+            #expect(store.libraryReviewSet(set.id, access: classroom) == nil)
+            #expect(store.swipeReviewQueue(setID: set.id, access: classroom, now: now).isEmpty)
+            #expect(store.swipeReviewCard(card.id, in: queue, access: classroom) == nil)
+            #expect(!store.recordSwipeReview(gapId: card.id, in: queue, verdict: .again, access: classroom, now: now))
+            store.setLibraryReviewMembership(cardID: card.id, in: set.id, included: false, access: classroom)
+            store.renameLibraryReviewSet(set.id, to: "Classroom", access: classroom)
+            store.deleteLibraryReviewSet(set.id, access: classroom)
+        }
+        #expect(store.libraryReviewSet(set.id)?.cardIDs == [card.id])
+        #expect(store.libraryReviewSet(set.id)?.name == "Private")
+        #expect(store.swipeReviewCard(card.id, in: queue, access: personal)?.reviewCount == 0)
+        #expect(store.recordSwipeReview(gapId: card.id, in: queue, verdict: .knewIt, access: personal, now: now))
+        #expect(store.swipeReviewCard(card.id, in: queue, access: personal)?.reviewCount == 1)
     }
 
     // MARK: The lesson's level moment

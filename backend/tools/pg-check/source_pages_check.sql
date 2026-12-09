@@ -139,3 +139,70 @@ select pg_temp.expect('anon cannot call the exclusions', has_function_privilege(
 select pg_temp.expect('anon cannot call the enrich queue', has_function_privilege('anon', 'public.enrich_queue(integer, boolean)', 'execute'), false);
 select pg_temp.expect('service role calls source_videos', has_function_privilege('service_role', 'public.source_videos(jsonb)', 'execute'), true);
 select pg_temp.expect('service role calls the enrich queue', has_function_privilege('service_role', 'public.enrich_queue(integer, boolean)', 'execute'), true);
+
+-- V2 checks exact database boundary values before LIMIT. Keep these fixture mutations local.
+begin;
+insert into public.channels (id, title, status)
+values ('UCaaaaaaaaaaaaaaaaaaaaaa', 'Fixture creator A', 'pending') on conflict do nothing;
+update public.channels set status = 'approved' where id = 'UCaaaaaaaaaaaaaaaaaaaaaa';
+update public.videos set published_at = '2026-11-30T12:00:00.000001Z'
+where id in ('fr_cand_001', 'fr_ok_00001');
+update public.videos set published_at = null where id = 'en_rev__001';
+select pg_temp.video('fr_prvt_001', 'fr', p_published => now());
+update public.videos set privacy_status = 'private' where id = 'fr_prvt_001';
+
+select pg_temp.expect('keyset: visible rows fill the cap ahead of a null date',
+  (select array_agg(id) from public.source_video_catalogue(pg_temp.params('fr', '{"catalogue":true,"limit":2}'))),
+  array['fr_cand_001','fr_ok_00001']);
+select pg_temp.expect('keyset: tied timestamp advances by ID',
+  (select array_agg(id) from public.source_video_catalogue(pg_temp.params('fr',
+    '{"catalogue":true,"limit":2,"after":{"id":"fr_cand_001","publishedAt":"2026-11-30T12:00:00.000001Z"}}'))),
+  array['fr_ok_00001','en_rev__001']);
+select pg_temp.expect('keyset: final page reaches the row beyond the first cap',
+  (select array_agg(id) from public.source_video_catalogue(pg_temp.params('fr',
+    '{"catalogue":true,"limit":2,"after":{"id":"fr_ok_00001","publishedAt":"2026-11-30T12:00:00.000001Z"}}'))),
+  array['en_rev__001']);
+select pg_temp.expect('keyset: an exhausted null boundary has no rows',
+  (select count(*) from public.source_video_catalogue(pg_temp.params('fr',
+    '{"catalogue":true,"limit":2,"after":{"id":"en_rev__001","publishedAt":null}}'))), 0::bigint);
+select pg_temp.expect('keyset: exact entry can recheck outside the first capped read',
+  (select id from public.source_video_catalogue(pg_temp.params('fr', '{"catalogue":true,"limit":1,"entryId":"en_rev__001"}'))),
+  'en_rev__001');
+insert into public.rejected_videos (id, reason) values ('fr_ok_00001', 'fixture withdrawal after first page');
+select pg_temp.expect('keyset: continuation uses current eligibility after withdrawal',
+  (select array_agg(id) from public.source_video_catalogue(pg_temp.params('fr',
+    '{"catalogue":true,"limit":2,"after":{"id":"fr_cand_001","publishedAt":"2026-11-30T12:00:00.000001Z"}}'))),
+  array['en_rev__001']);
+select pg_temp.expect('keyset: previously eligible item cannot reopen after withdrawal',
+  (select count(*) from public.source_video_catalogue(pg_temp.params('fr', '{"catalogue":true,"limit":1,"entryId":"fr_ok_00001"}'))),
+  0::bigint);
+select pg_temp.expect('keyset: publisher ready selection precedes the read cap',
+  (select original_id from public.source_news_catalogue('{"catalogue":true,"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')),
+  '00000000-0000-4000-8000-000000000001');
+select pg_temp.expect('keyset: pending publisher version is queried separately',
+  (select original_id from public.source_news_catalogue('{"catalogue":true,"pending":true,"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')),
+  '00000000-0000-4000-8000-000000000002');
+update public.originals set quality_ok = false where id = '00000000-0000-4000-8000-000000000001';
+select pg_temp.expect('keyset: exact original rechecks the current negative quality verdict',
+  (select count(*) from public.source_news_catalogue('{"outletId":"outlet.example","language":"fr","level":"B1","limit":1,
+    "entryId":"news:00000000-0000-4000-8000-000000000001:fr:B1"}')), 0::bigint);
+update public.originals set quality_ok = null where id = '00000000-0000-4000-8000-000000000001';
+insert into public.news_sources (id, name, blocked) values ('outlet.example', 'Outlet', true);
+select pg_temp.expect('keyset: a newly blocked publisher has no eligible ready or pending source entries',
+  (select count(*) from public.source_news_catalogue('{"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')) +
+  (select count(*) from public.source_news_catalogue('{"pending":true,"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')), 0::bigint);
+update public.news_sources set blocked = false where id = 'outlet.example';
+select pg_temp.expect('keyset: configured outlet blocks apply before the read cap',
+  (select count(*) from public.source_news_catalogue('{"outletId":"outlet.example","language":"fr","level":"B1","limit":1,
+    "blockedOutlets":["outlet.example"]}')), 0::bigint);
+select pg_temp.expect('legacy source contract retains its existing publisher eligibility',
+  (select count(*) from public.source_news_items('{"outletId":"outlet.example","language":"fr","level":"B1","limit":10}')), 2::bigint);
+select pg_temp.expect('keyset: earlier fractional-microsecond article sorts after a video',
+  public.source_catalogue_after('2026-11-30T12:00:00.000001Z', 'article:news:a',
+    '{"id":"episode:b","publishedAt":"2026-11-30T12:00:00.000002Z"}'), true);
+select pg_temp.expect('keyset: tied article sorts before a video',
+  public.source_catalogue_after('2026-11-30T12:00:00.000002Z', 'article:news:a',
+    '{"id":"episode:b","publishedAt":"2026-11-30T12:00:00.000002Z"}'), false);
+select pg_temp.expect('keyset: anon cannot call the cursor helper',
+  has_function_privilege('anon', 'public.source_catalogue_after(timestamptz,text,jsonb)', 'execute'), false);
+rollback;

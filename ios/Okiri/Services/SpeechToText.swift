@@ -18,6 +18,11 @@ enum SpeechToText {
     /// Transcribes the audio file at `fileURL`. `language` is an optional ISO-639
     /// code (e.g. "fra", "eng"); leave nil to auto-detect.
     static func transcribe(fileURL: URL, language: String? = nil) async -> TranscriptionOutcome {
+        let journal = SpeakJournalTranscription.active
+        if let journal {
+            guard journal.isAuthorized(), !Task.isCancelled else { return .nothingHeard }
+            journal.retainRecording(fileURL)
+        }
         guard hasKey else { return .failed(.noKey) }
         guard let data = try? Data(contentsOf: fileURL), !data.isEmpty else { return .nothingHeard }
         guard let url = ProxyClient.functionURL(Tuning.proxySTTFunction) else { return .failed(.serviceUnavailable) }
@@ -43,7 +48,10 @@ enum SpeechToText {
         request.timeoutInterval = Tuning.speechToTextTimeout
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         request.httpBody = body
-        guard let signed = await ProxyClient.authorized(request) else { return .failed(.noKey) }
+        let expectedUser = journal?.origin.context.accountID
+        if journal != nil, expectedUser == nil { return .failed(.noKey) }
+        guard let signed = await ProxyClient.authorized(request, expectedUserID: expectedUser) else { return .failed(.noKey) }
+        if let journal, !journal.permits(signed) { return .failed(.noKey) }
         request = signed
 
         let respData: Data

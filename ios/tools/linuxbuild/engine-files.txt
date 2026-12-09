@@ -67,6 +67,8 @@ Services/MediaSupport.swift
 Services/NewsService.swift
 Services/PlaybackState.swift
 Services/ProxyClient.swift
+Services/LiveClassClient.swift
+Services/LiveClassRoomModel.swift
 Services/ProfileSummary.swift
 Services/ReadingLevelEstimator.swift
 Services/ScenariosService.swift
@@ -86,6 +88,7 @@ Services/TranslationService.swift
 Services/Tuning.swift
 Services/YouTubeService.swift
 State/AppStore.swift
+State/WorkspaceNavigation.swift
 Models/FeedWireV2.swift            # FE-0 feed contract (wire types)
 Models/TargetLanguageConfig.swift  # FE-21 language plumbing
 Models/LanguageKeyed.swift         # FE-21 language-keyed stores
@@ -186,3 +189,29 @@ Services/SourcePageService.swift    # wave 5 source pages: signed-out client of 
 Services/FeedModel+SourcePage.swift # wave 5 source pages: FeedModel's query, open signal and event, Follow from the page
 Services/VoiceRouting.swift           # task #41 TTS routing: router, shared-line key, SHA-256
 State/AppStore+VoiceRouting.swift     # task #41 the learner context the voice router reads
+Services/SpeechCaptureScope.swift
+Services/TalkLiveSession.swift
+Services/TalkProviderAudio.swift
+Services/TalkCallReplay.swift
+Services/SpeakFrenchRecognitionAdapter.swift
+Services/TalkFrenchRecognition.swift
+Services/TalkTurnPolicy.swift        # Talk endpoint, backchannel and interruption decisions
+Services/SpeakJournal.swift          # personal speech journal lifecycle
+Services/SpeakJournalRecognitionAdapter.swift # scoped live recognition packet adapter
+Services/SpeakJournalReplay.swift    # debug-only synthetic recognition replay
+Services/SpeakTranscriptTimeline.swift # incremental transcript from capture and chunks
+Services/SpeakAssistClient.swift       # scoped segment and bridge requests
+Services/SpeakHintScheduler.swift      # disposition and actual display acknowledgement
+Services/SpeakArchive.swift            # local personal journal archive
+Services/SpeakArchiveRecap.swift       # guarded recap rendering
+Services/SpeakAnalysisClient.swift     # scoped analysis transport
+Services/SpeakJournalEvidenceAdapter.swift # observations and assist provenance
+Services/LibraryMediaReturn.swift
+Services/MediaReturnStore.swift
+Models/FeedSelection.swift
+State/WorkspaceContext.swift
+Services/WorkspaceScopeClient.swift
+Services/FeedClassroomClient.swift
+Services/ClassroomSocialClient.swift
+Models/SourceTextSpan.swift
+Services/ScriptReadingAid.swift

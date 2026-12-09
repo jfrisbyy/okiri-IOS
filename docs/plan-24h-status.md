@@ -24,3 +24,9 @@ Session 1's board lives on `claude/p24-integrate`; this is session 5's copy. New
 HANDOVER claude/p24-engine @ <see git log>: phase A — engine accuracy harness + audit (new test files under
 ios/OkiriTests/EngineEval, tools under ios/tools/engine-eval and backend/tools/engine-eval, docs). Safe to land any
 time: additive, harness green (unmet goldens are `withKnownIssue`). The EngineEval suites add ~5 min to a full run.
+
+## Phase B
+
+- 2026-12-09 ~19:00 · **Phase B started.** Merged `claude/p24-integrate` @ 28489c7 (hub + session 4 B1). Order:
+  non-hot fixes first (backend D, placement/mastery/scheduler/taste files not on the hot list), hot-file fixes
+  (AppStore, FeedModel, …) after "R6 landed".

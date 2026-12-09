@@ -16,7 +16,8 @@ Nothing below is run in the repo, and no frequency dataset is committed.
            --out <scratch>/lexicon-fr-v1
 
 4. **Apply migration 0010** (after review) if it is not applied yet.
-5. **Load** in one transaction (ids are kept across versions; dropped lemmas are retired):
+5. **Load** in one transaction (the recorded build language must match the requested target;
+   ids are kept across versions and dropped lemmas are retired):
 
        DATABASE_URL=postgres://… bash backend/tools/lexicon/load_lexicon.sh fr 1 <scratch>/lexicon-fr-v1
 

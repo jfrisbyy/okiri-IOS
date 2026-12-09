@@ -1,0 +1,266 @@
+{
+  "catalogueId": "am/0008",
+  "observedOn": "2026-12-09",
+  "title": "ምን እየሰራህ ነው?",
+  "originalStory": {
+    "id": "7292",
+    "canonicalUrl": "https://africanstorybook.org/reader.php?id=7292",
+    "http": {
+      "url": "https://africanstorybook.org/reader.php?id=7292",
+      "curlExit": 56,
+      "proxyConnectStatus": 403,
+      "originHttpStatus": null
+    }
+  },
+  "edition": {
+    "id": "global-storybooks/am/0008@11be00e351ba7085a238185d25c9aab5be2c9832",
+    "level": "Level 1",
+    "levelScale": "publisher scale",
+    "cefr": null,
+    "audienceApproval": null,
+    "language": "am",
+    "canonicalUrl": "https://storybooksafricanlanguages.net/stories/am/0008/",
+    "revision": "11be00e351ba7085a238185d25c9aab5be2c9832",
+    "path": "stories/am/0008/index.html",
+    "immutableUrl": "https://raw.githubusercontent.com/global-asp/storybooks-african-languages/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html",
+    "webSource": "https://github.com/global-asp/storybooks-african-languages/blob/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html",
+    "coverEvidence": "https://github.com/global-asp/storybooks-african-languages/blob/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html#L84-L90",
+    "colophonEvidence": "https://github.com/global-asp/storybooks-african-languages/blob/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html#L323-L333",
+    "http": {
+      "livePage": {
+        "url": "https://storybooksafricanlanguages.net/stories/am/0008/",
+        "curlExit": 56,
+        "proxyConnectStatus": 403,
+        "originHttpStatus": null
+      },
+      "immutableHtml": {
+        "httpStatus": 200,
+        "bytes": 22720,
+        "sha256": "ed089f8adc7e4dbb082c8e2a5b5c9923429d61d470115daf2eeb1676378f1e47"
+      },
+      "webSourceStatus": 200
+    },
+    "credits": [
+      {
+        "name": "Nina Orange",
+        "role": "author"
+      },
+      {
+        "name": "Wiehan de Jager",
+        "role": "illustrator"
+      },
+      {
+        "name": "Mezemir Girma",
+        "role": "translator"
+      },
+      {
+        "name": "Abenezer Chane",
+        "role": "narrator"
+      },
+      {
+        "name": "Storybooks African Languages",
+        "role": "edition publisher"
+      },
+      {
+        "name": "African Storybook",
+        "role": "original publisher"
+      }
+    ]
+  },
+  "pageLocator": {
+    "page": 2,
+    "kind": "html-anchor",
+    "canonicalUrl": "https://storybooksafricanlanguages.net/stories/am/0008/#text02",
+    "immutableEvidence": "https://github.com/global-asp/storybooks-african-languages/blob/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html#L98-L116",
+    "illustrationId": "gsn-0008-image-02",
+    "audioAssetId": "gsn-am-0008-audio-02"
+  },
+  "assets": {
+    "text": {
+      "mediaType": "text/html",
+      "sha256": "ed089f8adc7e4dbb082c8e2a5b5c9923429d61d470115daf2eeb1676378f1e47",
+      "durationMs": null,
+      "url": "https://raw.githubusercontent.com/global-asp/storybooks-african-languages/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html",
+      "rights": {
+        "licence": "CC-BY-3.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "https://github.com/global-asp/storybooks-african-languages/blob/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html#L323-L333",
+        "scope": "The edition colophon licenses this translated story and provides the edition credits."
+      }
+    },
+    "illustrations": {
+      "manifest": "0008-illustrations.json",
+      "assetCount": 9
+    },
+    "audio": {
+      "mediaType": "audio/mpeg",
+      "full": {
+        "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/am-0008_what.mp3",
+        "durationMs": null,
+        "sha256": null,
+        "http": {
+          "url": "https://globalstorybooks.net/media/audio/am/0008/am-0008_what.mp3",
+          "curlExit": 56,
+          "proxyConnectStatus": 403,
+          "originHttpStatus": null
+        }
+      },
+      "pageClips": [
+        {
+          "page": 1,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/01.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 2,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/02.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": {
+            "url": "https://globalstorybooks.net/media/audio/am/0008/mp3/02.mp3",
+            "curlExit": 56,
+            "proxyConnectStatus": 403,
+            "originHttpStatus": null
+          }
+        },
+        {
+          "page": 3,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/03.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 4,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/04.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 5,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/05.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 6,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/06.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 7,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/07.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 8,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/08.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        },
+        {
+          "page": 9,
+          "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/09.mp3",
+          "durationMs": null,
+          "sha256": null,
+          "http": null
+        }
+      ],
+      "rightsEvidenceGap": "The audio archive README names Abenezer Chane and says story 0008 recordings in its archive are CC BY 3.0. There is no am/0008 tree at the checked archive revision. The README cannot identify the CDN file bytes or document their release by itself.",
+      "archiveStoryLicenceEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L63-72",
+      "archiveNarratorEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L15-26",
+      "archiveLicenceScopeEvidence": "https://gitlab.com/global-asp/gsn-audio/-/blob/a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656/README.md#L114-116"
+    }
+  },
+  "media": {
+    "evidence": {
+      "itemId": "gsn-am-0008-page-02",
+      "revision": null,
+      "editionId": "global-storybooks/am/0008@11be00e351ba7085a238185d25c9aab5be2c9832",
+      "targetLanguage": "am",
+      "sourceLanguage": "am",
+      "source": {
+        "kind": "story",
+        "id": "gsn-am-0008",
+        "canonicalUrl": "https://storybooksafricanlanguages.net/stories/am/0008/",
+        "seriesId": null
+      },
+      "creator": {
+        "id": "nina-orange",
+        "role": "creator",
+        "displayName": "Nina Orange"
+      },
+      "publisher": {
+        "id": "storybooks-african-languages",
+        "role": "publisher",
+        "displayName": "Storybooks African Languages"
+      },
+      "attribution": "ምን እየሰራህ ነው? by Nina Orange, illustrated by Wiehan de Jager, translated by Mezemir Girma, and credited as read by Abenezer Chane. Published in this edition by Storybooks African Languages, based on African Storybook 7292.",
+      "review": {
+        "status": "pending",
+        "evidence": null
+      },
+      "rights": {
+        "status": "uncleared",
+        "licence": null,
+        "evidence": null,
+        "uses": [],
+        "storefrontBlocks": null,
+        "audiences": [],
+        "audienceGrants": {}
+      },
+      "asset": {
+        "id": "gsn-am-0008-audio-02",
+        "provider": "global-storybooks",
+        "providerId": "am/0008/mp3/02.mp3",
+        "canonicalUrl": "https://globalstorybooks.net/media/audio/am/0008/mp3/02.mp3",
+        "sha256": null,
+        "window": null
+      },
+      "playback": {
+        "status": "unverified",
+        "assetId": "gsn-am-0008-audio-02",
+        "providerId": "am/0008/mp3/02.mp3",
+        "durationMs": null,
+        "evidence": "Workspace CONNECT proxy returned 403 for the exact page MP3. No origin response or bytes were obtained.",
+        "region_allowed": null,
+        "region_blocked": null
+      }
+    },
+    "cues": [
+      {
+        "id": "gsn-am-0008-page-02-cue",
+        "itemId": "gsn-am-0008-page-02",
+        "itemRevision": null,
+        "revision": null,
+        "editionId": "global-storybooks/am/0008@11be00e351ba7085a238185d25c9aab5be2c9832",
+        "assetId": "gsn-am-0008-audio-02",
+        "language": "am",
+        "text": "እየዘፈንኩ ነው።",
+        "startMs": null,
+        "endMs": null,
+        "evidence": "https://github.com/global-asp/storybooks-african-languages/blob/11be00e351ba7085a238185d25c9aab5be2c9832/stories/am/0008/index.html#L98-L116",
+        "annotations": []
+      }
+    ]
+  },
+  "importer": {
+    "dryRun": "skipped_incomplete",
+    "firstSharedLearnerGate": "No active reviewed target-pack item reference in the checked-in registry.",
+    "firstMediaEvidenceGap": "Direct ordinary media projection requires approved review. Starter excerpt projection also requires a verified exact asset window and SHA-256 before checking review and excerpt rights.",
+    "nextEditorialAction": "Ask Storybooks African Languages for the Abenezer Chane full and page-02 MP3s at the published URLs or as immutable objects, together with the licence and credit that apply to those files."
+  },
+  "audioArchiveProbe": {
+    "url": "https://gitlab.com/api/v4/projects/6909116/repository/tree?path=am%2F0008&ref=a2f9f1d20b3225d8bfa654e5b37fb68cc6b19656",
+    "httpStatus": 404
+  }
+}

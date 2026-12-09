@@ -302,6 +302,99 @@ extension LibraryCatalog {
     }
 }
 
+// MARK: - Named review sets
+
+nonisolated struct LibraryReviewSet: Codable, Identifiable, Hashable, Sendable {
+    let id: UUID
+    var name: String
+    var cardIDs: Set<String> = []
+}
+
+/// A review screen holds this value, so an open screen cannot follow card IDs
+/// into another learner's record or another target.
+nonisolated struct LibraryReviewScope: Hashable, Sendable {
+    let recordID: UUID
+    let learnerID: String?
+    let target: String
+}
+
+extension AppStore {
+    var libraryReviewScope: LibraryReviewScope {
+        LibraryReviewScope(recordID: libraryReviewRecordID, learnerID: lastSignedInUserId,
+                           target: activeLanguageCode)
+    }
+
+    var libraryReviewSets: [LibraryReviewSet] {
+        guard loadError == nil else { return [] }
+        return libraryReviewSetsByLanguage[activeLanguageCode] ?? []
+    }
+
+    var libraryReviewCandidates: [GapItem] {
+        guard loadError == nil else { return [] }
+        return gaps.filter { isInActiveLibrary($0) && LibraryCatalog.hasMet($0) }
+    }
+
+    func libraryReviewSet(_ id: UUID, access: LibraryAccess? = nil) -> LibraryReviewSet? {
+        guard canAccessLibraryReview(access) else { return nil }
+        return libraryReviewSets.first { $0.id == id }
+    }
+
+    private func canAccessLibraryReview(_ access: LibraryAccess?) -> Bool {
+        (access ?? personalLibraryAccess) == personalLibraryAccess
+    }
+
+    @discardableResult
+    func createLibraryReviewSet(named name: String, scope: LibraryReviewScope,
+                                access: LibraryAccess? = nil) -> LibraryReviewSet? {
+        let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty, scope == libraryReviewScope, loadError == nil,
+              canAccessLibraryReview(access) else { return nil }
+        let set = LibraryReviewSet(id: UUID(), name: title)
+        writeLibraryReviewSets(libraryReviewSets + [set])
+        return set
+    }
+
+    func renameLibraryReviewSet(_ id: UUID, to name: String, access: LibraryAccess? = nil) {
+        let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !title.isEmpty, canAccessLibraryReview(access) else { return }
+        updateLibraryReviewSet(id) { $0.name = title }
+    }
+
+    func deleteLibraryReviewSet(_ id: UUID, access: LibraryAccess? = nil) {
+        guard libraryReviewSet(id, access: access) != nil else { return }
+        writeLibraryReviewSets(libraryReviewSets.filter { $0.id != id })
+    }
+
+    func setLibraryReviewMembership(cardID: String, in setID: UUID, included: Bool,
+                                    access: LibraryAccess? = nil) {
+        let caller = access ?? personalLibraryAccess
+        guard canAccessLibraryReview(caller) else { return }
+        if included, openLibraryCard(LibraryCardReference(cardID: cardID, access: caller), access: caller) == nil {
+            return
+        }
+        updateLibraryReviewSet(setID) { set in
+            if included {
+                set.cardIDs.insert(cardID)
+            } else {
+                set.cardIDs.remove(cardID)
+            }
+        }
+    }
+
+    private func updateLibraryReviewSet(_ id: UUID, edit: (inout LibraryReviewSet) -> Void) {
+        var sets = libraryReviewSets
+        guard let index = sets.firstIndex(where: { $0.id == id }) else { return }
+        let previous = sets[index]
+        edit(&sets[index])
+        guard sets[index] != previous else { return }
+        writeLibraryReviewSets(sets)
+    }
+
+    private func isInActiveLibrary(_ gap: GapItem) -> Bool {
+        (gap.language ?? TargetLanguageConfig.legacySaveLanguageCode) == activeLanguageCode
+    }
+}
+
 // MARK: - Swipe review
 
 /// A swipe: right is "knew it", left is "again".
@@ -321,6 +414,8 @@ nonisolated struct SwipeReviewQueue: Hashable, Sendable {
     let gapIds: [String]
     /// True when the cards are due now; false for a review ahead of schedule.
     let isDue: Bool
+    var scope: LibraryReviewScope? = nil
+    var setID: UUID? = nil
 
     var isEmpty: Bool { gapIds.isEmpty }
     var count: Int { gapIds.count }
@@ -369,7 +464,7 @@ nonisolated enum SwipeReviewRules {
 /// One swipe review session: the cards in order and the verdicts so far.
 nonisolated struct SwipeReviewDeck: Hashable, Sendable {
     let gapIds: [String]
-    private(set) var verdicts: [SwipeVerdict] = []
+    private(set) var verdicts: [SwipeVerdict?] = []
 
     init(gapIds: [String]) {
         self.gapIds = gapIds
@@ -397,7 +492,7 @@ nonisolated struct SwipeReviewDeck: Hashable, Sendable {
 
     /// Judge the card on top; returns its id, nil when the deck is finished.
     @discardableResult
-    mutating func record(_ verdict: SwipeVerdict) -> String? {
+    mutating func record(_ verdict: SwipeVerdict?) -> String? {
         guard let id = currentId else { return nil }
         verdicts.append(verdict)
         return id
@@ -408,10 +503,41 @@ extension AppStore {
     /// The swipe review's cards right now (`SwipeReviewRules.queue`). Foundation
     /// cards of a concept still waiting on its prerequisites are left out, as
     /// `dueNow` leaves them out.
-    func swipeReviewQueue(now: Date = Date(), limit: Int = Tuning.swipeReviewSessionSize) -> SwipeReviewQueue {
+    func swipeReviewQueue(setID: UUID? = nil, access: LibraryAccess? = nil, now: Date = Date(),
+                          limit: Int = Tuning.swipeReviewSessionSize) -> SwipeReviewQueue {
+        guard canAccessLibraryReview(access) else {
+            return SwipeReviewQueue(gapIds: [], isDue: false)
+        }
         let blocked = prerequisiteBlockedConceptIds
-        let ahead = reviewQueue(at: now).filter { !isPrerequisiteBlocked($0, blocked: blocked) }
-        return SwipeReviewRules.queue(due: dueNow(at: now), ahead: ahead, now: now, limit: limit)
+        let members = setID.flatMap { libraryReviewSet($0)?.cardIDs }
+        let includes: (GapItem) -> Bool = { card in
+            self.isInActiveLibrary(card) && (setID == nil || members?.contains(card.id) == true)
+        }
+        let ahead = reviewQueue(at: now).filter { includes($0) && !isPrerequisiteBlocked($0, blocked: blocked) }
+        var queue = SwipeReviewRules.queue(due: dueNow(at: now).filter(includes), ahead: ahead,
+                                           now: now, limit: limit)
+        queue.scope = libraryReviewScope
+        queue.setID = setID
+        return queue
+    }
+
+    func swipeReviewCard(_ gapID: String, in queue: SwipeReviewQueue, access: LibraryAccess? = nil) -> GapItem? {
+        let caller = access ?? personalLibraryAccess
+        guard loadError == nil, queue.scope == libraryReviewScope, queue.gapIds.contains(gapID),
+              let card = openLibraryCard(LibraryCardReference(cardID: gapID, access: caller), access: caller),
+              SwipeReviewRules.isReviewable(card) else { return nil }
+        if let setID = queue.setID, libraryReviewSet(setID)?.cardIDs.contains(gapID) != true {
+            return nil
+        }
+        return card
+    }
+
+    @discardableResult
+    func recordSwipeReview(gapId: String, in queue: SwipeReviewQueue, verdict: SwipeVerdict,
+                           access: LibraryAccess? = nil, now: Date = Date()) -> Bool {
+        guard swipeReviewCard(gapId, in: queue, access: access) != nil else { return false }
+        recordSwipeReview(gapId: gapId, verdict: verdict, now: now)
+        return true
     }
 
     /// Book one swipe through the existing review scheduling. A self-judged card is
@@ -439,6 +565,31 @@ extension AppStore {
     /// offers no practice button (its full lesson lives in Learn).
     func libraryPracticeIds(conceptId: String) -> [String] {
         gaps(forConcept: conceptId).filter { !$0.isProbe }.map { $0.id }
+    }
+
+    /// The source page first verifies the exact episode or moment against its
+    /// current catalogue. Store the provider asset and window as separate identities.
+    @discardableResult
+    func saveSourceVideo(_ target: SourcePlayTarget, source: SourceRef, access: LibraryAccess,
+                         now: Date = Date()) -> Bool {
+        guard access == personalLibraryAccess, loadError == nil,
+              !feedTaste.isUnplayable(videoId: target.video.videoId),
+              let bookmark = SavedFeedItem(sourceVideo: target, source: source, savedAt: now) else { return false }
+        if isSourceVideoSaved(target, source: source, access: access) { return true }
+        savedFeedItems.insert(bookmark, at: 0)
+        if savedFeedItems.count > Tuning.feedSavedCap {
+            savedFeedItems.removeLast(savedFeedItems.count - Tuning.feedSavedCap)
+        }
+        save()
+        return true
+    }
+
+    func isSourceVideoSaved(_ target: SourcePlayTarget, source: SourceRef, access: LibraryAccess) -> Bool {
+        guard access == personalLibraryAccess else { return false }
+        return savedFeedItems.contains { bookmark in
+            bookmark.sourcePageRef?.key.utf8.elementsEqual(source.key.utf8) == true
+                && bookmark.videoId == target.video.videoId && bookmark.videoWindow == target.moment
+        }
     }
 
     /// Remove a saved clip from the Library (the same change the Profile grid makes).

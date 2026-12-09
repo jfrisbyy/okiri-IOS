@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "synthetic": true,
+  "target": {
+    "code": "fr",
+    "variety": "standard-european",
+    "locale": "fr-FR",
+    "direction": "ltr",
+    "registration": {
+      "displayName": "French",
+      "regionCode": "FR",
+      "relevanceLanguage": "fr",
+      "chartCategoryIds": [
+        null
+      ],
+      "textSearchConfig": "french",
+      "tokenizerId": "fr-elision-v1",
+      "bandEdges": [
+        500,
+        1000,
+        2000,
+        3000,
+        5000,
+        8000,
+        12000
+      ],
+      "lexiconVersion": null
+    },
+    "capabilities": {
+      "feed": true,
+      "lessonStarter": true,
+      "placement": true,
+      "speaking": true
+    },
+    "refs": {
+      "probeIds": [
+        "greet-probe"
+      ],
+      "conceptIds": [
+        "greetings"
+      ],
+      "sourceIds": [
+        "tone-source"
+      ],
+      "cueIds": [
+        "greet-cue"
+      ],
+      "senseIds": [
+        "greet-sense"
+      ],
+      "starterItemIds": [
+        "greet-item"
+      ],
+      "speakingRouteIds": [
+        "greet-route"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "id": "greet-audio",
+      "path": "tone.wav",
+      "sha256": "85541fe45ec7ce4930d5df67ed8d29e082314ce5d251181ed4fa9565673c1fc0",
+      "mediaType": "audio/wav"
+    }
+  ],
+  "sources": [
+    {
+      "id": "tone-source",
+      "origin": {
+        "provider": "fixture",
+        "id": "fr-generated-tone"
+      },
+      "seriesId": "fixture-tones",
+      "rights": {
+        "status": "cleared",
+        "licence": "CC0-1.0",
+        "evidence": "original mathematical sine wave generated for this fixture and dedicated CC0-1.0"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "greet-item",
+      "revision": 1,
+      "sourceId": "tone-source",
+      "assetIds": [
+        "greet-audio"
+      ],
+      "topicHandles": [
+        "fixture/greetings"
+      ],
+      "conceptIds": [
+        "greetings"
+      ],
+      "readiness": "playable",
+      "review": {
+        "status": "approved",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic fixture review marker for importer replay"
+      }
+    }
+  ],
+  "cues": [
+    {
+      "id": "greet-cue",
+      "itemId": "greet-item",
+      "assetId": "greet-audio",
+      "startMs": 0,
+      "endMs": 300
+    }
+  ],
+  "senses": [
+    {
+      "id": "greet-sense",
+      "cueId": "greet-cue",
+      "conceptId": "greetings"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "greetings",
+      "level": "A1",
+      "category": "vocabulary",
+      "name": "Greetings",
+      "description": "Synthetic greeting concept for a registration replay",
+      "prerequisiteIds": [],
+      "review": {
+        "status": "approved",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic fixture review marker for importer replay"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "greet-probe",
+      "conceptId": "greetings",
+      "promptId": "greet-prompt",
+      "answer": "Hello",
+      "options": [
+        "Hello",
+        "Good night",
+        "Thanks"
+      ],
+      "review": {
+        "status": "approved",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic fixture review marker for importer replay"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "id": "greet-prompt",
+      "conceptId": "greetings",
+      "text": "Bonjour",
+      "ask": "Which greeting is shown?",
+      "review": {
+        "status": "approved",
+        "reviewerId": "fixture-reviewer",
+        "evidence": "synthetic fixture review marker for importer replay"
+      }
+    }
+  ],
+  "speakingRoutes": [
+    {
+      "id": "greet-route",
+      "provider": "fixture",
+      "originId": "greeting-demo",
+      "promptId": "greet-prompt"
+    }
+  ]
+}

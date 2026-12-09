@@ -180,5 +180,20 @@ struct ScopedCloudSyncCoordinationTests {
         #expect(migrated.concept(conceptID)?.proof.isEmpty == true)
         #expect(migrated.switchTargetLanguage(to: "fr", now: now))
         #expect(migrated.concept(conceptID)?.proof.recognitionDays == ["2027-01-10"])
+
+        var backup = migrated.makeSnapshot()
+        backup.schemaVersion = nil
+        backup.activeLanguage = nil
+        backup.learnerLanguages = nil
+        backup.languages = nil
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let legacy = try decoder.decode(ProgressSnapshot.self, from: encoder.encode(backup))
+        let restored = store()
+        #expect(restored.switchTargetLanguage(to: "es", now: now))
+        restored.apply(snapshot: legacy)
+        #expect(restored.activeLanguageCode == "fr")
+        #expect(restored.concept(conceptID)?.proof.recognitionDays == ["2027-01-10"])
+        #expect(restored.parkedLanguageRecord("es")?.concepts?.first { $0.id == conceptID }?.proof.isEmpty == true)
     }
 }

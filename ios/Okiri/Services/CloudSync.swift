@@ -20,7 +20,8 @@ nonisolated struct ProgressSnapshot: Codable, Sendable {
     /// `schemaVersion` was written by a newer app and is never applied.
     static let currentSchemaVersion = 1
 
-    var schemaVersion: Int = ProgressSnapshot.currentSchemaVersion
+    /// A row without this key uses the first schema.
+    var schemaVersion: Int? = ProgressSnapshot.currentSchemaVersion
     var clientUpdatedAt: Date
 
     var gaps: [GapItem]

@@ -27,7 +27,7 @@
 - [x] hr — measured 14,930 lemmas and 32,081 form–lemma rows. [Report](../../backend/tools/lexicon/languages/hr/BUILD-REPORT.md)
 - [x] ru — measured 12,840 lemmas and 23,781 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ru/BUILD-REPORT.md)
 - [x] el — measured 2,601 lemmas and 4,474 form–lemma rows. [Report](../../backend/tools/lexicon/languages/el/BUILD-REPORT.md)
-- [ ] ja source, grant, mapping, measurement.
+- [x] ja — measured 15,732 lemmas and 17,987 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ja/BUILD-REPORT.md)
 - [ ] ko source, grant, mapping, measurement.
 - [ ] zh source, grant, mapping, measurement.
 - [ ] hi source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for ja.
+Publish checked report for ko.
 
 ## Commits
 

@@ -1,0 +1,64 @@
+# C1 lexicon builders
+
+- [x] Create this tracker.
+- [ ] Implement pinned, licence-checked, reproducible driver.
+- [ ] Document manifest and adaptation contract.
+- [ ] Prove loader headers, normalization, duplicate handling, bands and digest refusal.
+- [ ] es source, grant, mapping, measurement.
+- [ ] de source, grant, mapping, measurement.
+- [ ] it source, grant, mapping, measurement.
+- [ ] pt-BR source, grant, mapping, measurement.
+- [ ] nl source, grant, mapping, measurement.
+- [ ] sv source, grant, mapping, measurement.
+- [ ] pl source, grant, mapping, measurement.
+- [ ] tr source, grant, mapping, measurement.
+- [ ] id source, grant, mapping, measurement.
+- [ ] ca source, grant, mapping, measurement.
+- [ ] gl source, grant, mapping, measurement.
+- [ ] ro source, grant, mapping, measurement.
+- [ ] en source, grant, mapping, measurement.
+- [ ] nb source, grant, mapping, measurement.
+- [ ] da source, grant, mapping, measurement.
+- [ ] fi source, grant, mapping, measurement.
+- [ ] af source, grant, mapping, measurement.
+- [ ] hu source, grant, mapping, measurement.
+- [ ] cs source, grant, mapping, measurement.
+- [ ] sk source, grant, mapping, measurement.
+- [ ] hr source, grant, mapping, measurement.
+- [ ] ru source, grant, mapping, measurement.
+- [ ] el source, grant, mapping, measurement.
+- [ ] ja source, grant, mapping, measurement.
+- [ ] ko source, grant, mapping, measurement.
+- [ ] zh source, grant, mapping, measurement.
+- [ ] hi source, grant, mapping, measurement.
+- [ ] ar source, grant, mapping, measurement.
+- [ ] ms source, grant, mapping, measurement.
+- [ ] vi source, grant, mapping, measurement.
+- [ ] tl source, grant, mapping, measurement.
+- [ ] ceb source, grant, mapping, measurement.
+- [ ] sw source, grant, mapping, measurement.
+- [ ] ln source, grant, mapping, measurement.
+- [ ] ht source, grant, mapping, measurement.
+- [ ] jam source, grant, mapping, measurement.
+- [ ] pcm source, grant, mapping, measurement.
+- [ ] so source, grant, mapping, measurement.
+- [ ] tw source, grant, mapping, measurement.
+- [ ] kea source, grant, mapping, measurement.
+- [ ] ha source, grant, mapping, measurement.
+- [ ] am source, grant, mapping, measurement.
+- [ ] zu source, grant, mapping, measurement.
+- [ ] fr source, grant, mapping, measurement.
+- [ ] Emit per-language report and loader/rights exceptions.
+- [ ] Reconcile every item and publish final branch.
+
+## Decisions made
+
+Track the supplied roster by unique code (43 non-French plus French). Rank input and lexical mapping are separate requirements.
+
+## Next step
+
+Inspect each pinned frequency plan and prove source access and terms.
+
+## Commits
+
+Starting main efee6dba8c60aa9cf6b05e11511801ed14cb69db.

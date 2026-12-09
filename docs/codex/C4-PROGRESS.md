@@ -26,7 +26,7 @@
 [x] 22. cs — 20 independently checked pieces.
 [ ] 23. sk — verify 15–30 eligible pieces.
 [ ] 24. hr — verify 15–30 eligible pieces.
-[ ] 25. ru — verify 15–30 eligible pieces.
+[x] 25. ru — 20 independently checked pieces.
 [ ] 26. el — verify 15–30 eligible pieces.
 [ ] 27. ja — verify 15–30 eligible pieces.
 [ ] 28. ko — verify 15–30 eligible pieces.

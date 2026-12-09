@@ -174,7 +174,7 @@ nonisolated struct JournalLanguageID: Sendable {
 
     static func supports(target: String, native: String) -> Bool {
         let pair = LanguagePair.englishToFrench
-        return SpeakRouting.normalised(target) == pair.target.code && SpeakRouting.normalised(native) == pair.native.code
+        return SpeakRouting.normalised(target) == pair.targetCode && SpeakRouting.normalised(native) == pair.native.code
     }
 
     /// Require corroborating adjacent English forms in the same settled sentence.

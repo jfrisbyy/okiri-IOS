@@ -920,7 +920,6 @@ final class AppStore {
         guard let gap = gaps.first(where: { $0.id == gapId }), gap.conceptId == nil, !gap.isProbe else { return }
         let access = personalLibraryAccess
         let previous = tagChain
-        let access = personalLibraryAccess
         tagChain = Task { [weak self] in
             await previous?.value
             guard let self,

@@ -187,7 +187,8 @@ struct LessonLibraryTests {
     @Test(arguments: TargetLanguageConfig.testRuns)
     func typedRecallFromTheLibraryIsGradedAndRecordedLikeALessonAnswer(language: TargetLanguageConfig) async throws {
         let item = try #require(try response(.microLesson, as: language.code).item)
-        let s = EngineFixtures.store()
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        try #require(s.switchTargetLanguage(to: language.code, now: now))
         let conceptId = try #require(item.conceptId)
         try #require(s.concept(conceptId) != nil)
         #expect(s.adoptLibraryGaps(for: item, now: now) == 4)
@@ -215,7 +216,8 @@ struct LessonLibraryTests {
     @Test(arguments: TargetLanguageConfig.testRuns)
     func comprehensionAnswersAreRecognitionEvidenceOnlyAndOnlyForTheWordTheyTarget(language: TargetLanguageConfig) async throws {
         let item = try #require(try response(.comprehensionCheck, as: language.code).item)
-        let s = EngineFixtures.store()
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        try #require(s.switchTargetLanguage(to: language.code, now: now))
         let target = "everyday-vocab"
         try #require(s.concept(target) != nil)
         let before = try #require(s.concept(target))

@@ -19,6 +19,50 @@ struct BeginnerDifficultyEvaluationTests {
         _ = try await pair(.beginnerSport, seed: 1, catalogue: catalogue, cohort: "development")
     }
 
+    @Test(.enabled(if: FeedContractFixtures.data("beginner-holdout-seeds.txt") != nil),
+          arguments: [2_421_349_466, 2_653_264_142] as [UInt64])
+    func beginnerPairedPlacementPinsMissedRecordIdentityAndClock(seed: UInt64) {
+        // These pairs failed the initial-state check in the frozen matrix. Replay placement only.
+        let profile: SimArchetype = seed == 2_421_349_466 ? .b2Eclectic : .b1NewsJunkie
+        let catalogue = BeginnerInventoryPartition.holdout(SimWorld.french)
+        func setup(pinPlacement: Bool) -> InitialEvidence {
+            let sim = FeedSimulation(archetype: profile, catalogue: catalogue,
+                                     config: SimRunConfig(mode: .v2Quotas, seed: seed))
+            if pinPlacement {
+                sim.preparePlacement = { supplied, now in
+                    let pinned = Self.pinPlacement(supplied, at: now)
+                    for (index, (original, fixed)) in zip(supplied.missedGaps, pinned.missedGaps).enumerated() {
+                        let expectedID = UUID(uuidString: original.id) == nil ? original.id : "sim-placement-miss-\(index)"
+                        #expect(fixed.id == expectedID && fixed.createdAt == now && fixed.nextReviewAt == now)
+                        #expect(original.contentItemId == fixed.contentItemId)
+                        #expect(original.fsrs?.stability == fixed.fsrs?.stability && original.fsrs?.difficulty == fixed.fsrs?.difficulty)
+                        if let fsrs = fixed.fsrs, fsrs.reps == 0 { #expect(fsrs.dueAt == now) }
+                    }
+                    return pinned
+                }
+            }
+            sim.setUp()
+            return InitialEvidence(store: sim.store, now: sim.dayZero)
+        }
+        let rawControl = setup(pinPlacement: false)
+        let rawCandidate = setup(pinPlacement: false)
+        let gaps = Array(zip(rawControl.gaps, rawCandidate.gaps))
+        let differences = (
+            identity: gaps.count { $0.0.id != $0.1.id },
+            created: gaps.count { $0.0.createdAt != $0.1.createdAt },
+            due: gaps.count { $0.0.nextReviewAt != $0.1.nextReviewAt },
+            schedule: gaps.count { $0.0.fsrs != $0.1.fsrs }
+        )
+        #expect(rawControl.vocabulary == rawCandidate.vocabulary)
+        #expect(rawControl.taste == rawCandidate.taste && rawControl.mastery == rawCandidate.mastery)
+        #expect(rawControl.gaps.count == rawCandidate.gaps.count)
+        let pinnedControl = setup(pinPlacement: true)
+        let pinnedCandidate = setup(pinPlacement: true)
+        #expect(pinnedControl == pinnedCandidate)
+        #expect(pinnedControl.gaps.count == rawControl.gaps.count)
+        print("BEGINNER paired placement seed=\(seed) profile=\(profile.rawValue) rawGaps=\(gaps.count) idDifferences=\(differences.identity) createdDifferences=\(differences.created) dueDifferences=\(differences.due) scheduleDifferences=\(differences.schedule) pinnedEqual=\(pinnedControl == pinnedCandidate)")
+    }
+
     @Test(.enabled(if: FeedContractFixtures.data("beginner-holdout-enable.txt") != nil))
     func beginnerDifficultySealedHoldout() async throws {
         let data = try #require(FeedContractFixtures.data("beginner-holdout-seeds.txt"))
@@ -116,9 +160,9 @@ struct BeginnerDifficultyEvaluationTests {
         if let replay { sim.source.replaySupply(replay) } else { sim.source.recordSupply() }
         var initial: InitialEvidence?
         var fixed = FixedState()
+        sim.preparePlacement = Self.pinPlacement
         sim.prepare = { store, _ in
-            initial = InitialEvidence(vocabulary: store.vocabularySnapshot(now: EngineFixtures.now), taste: store.feedTaste,
-                                      mastery: store.concepts, gaps: store.gaps)
+            initial = InitialEvidence(store: store, now: EngineFixtures.now)
         }
         sim.configureModel = { model in
             model.recordsBeginnerEvidence = true
@@ -134,11 +178,37 @@ struct BeginnerDifficultyEvaluationTests {
         return Trajectory(sim: sim, initial: initial, fixed: fixed)
     }
 
+    /// The normal placement result stamps missed items with wall time and may
+    /// assign opaque UUIDs. Keep the real probe decisions and pin only those
+    /// synthetic input fields before the store builds either paired state.
+    private static func pinPlacement(_ supplied: PlacementResult, at now: Date) -> PlacementResult {
+        var result = supplied
+        result.missedGaps = result.missedGaps.enumerated().map { index, item in
+            var gap = item
+            if UUID(uuidString: gap.id) != nil { gap.id = "sim-placement-miss-\(index)" }
+            gap.createdAt = now
+            gap.nextReviewAt = now
+            if gap.fsrs?.reps == 0 {
+                gap.fsrs?.dueAt = now
+                if gap.fsrs?.lastReviewAt != nil { gap.fsrs?.lastReviewAt = now }
+            }
+            return gap
+        }
+        return result
+    }
+
     private struct InitialEvidence: Equatable {
         let vocabulary: VocabularySnapshot
         let taste: FeedTaste
         let mastery: [Concept]
         let gaps: [GapItem]
+
+        @MainActor init(store: AppStore, now: Date) {
+            vocabulary = store.vocabularySnapshot(now: now)
+            taste = store.feedTaste
+            mastery = store.concepts
+            gaps = store.gaps
+        }
     }
 
     private struct Trajectory {

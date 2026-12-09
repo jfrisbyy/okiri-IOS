@@ -127,6 +127,8 @@ final class FeedSimulation {
     private(set) var learnedWordsByDay: [Int] = []
     /// FE-23: `profileCompleteness` at the end of each day.
     private(set) var completenessByDay: [Double] = []
+    /// The paired evaluator can pin synthetic placement artifacts before the store applies them.
+    var preparePlacement: ((PlacementResult, Date) -> PlacementResult)? = nil
     /// Runs after the placement, before day 0 (gate set-ups).
     var prepare: ((AppStore, SyntheticViewer) -> Void)? = nil
     /// FE-10: runs on each session's `FeedModel` before it loads (tuning sweeps: e.g. a `RankerConfig`).
@@ -170,7 +172,8 @@ final class FeedSimulation {
                 engine.record(q, correct: q.conceptId.map { viewer.probe($0) } ?? false)
             }
         }
-        store.applyPlacement(engine.result(), isFirstRun: true, now: dayZero)
+        let placement = engine.result()
+        store.applyPlacement(preparePlacement?(placement, dayZero) ?? placement, isFirstRun: true, now: dayZero)
         prepare?(store, viewer)
         provenAtStart = store.provenConceptIds
     }

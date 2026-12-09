@@ -22,7 +22,7 @@
 [x] 18. da — 15 independently checked pieces.
 [x] 19. fi — 15 independently checked pieces.
 [ ] 20. af — verify 15–30 eligible pieces.
-[ ] 21. hu — verify 15–30 eligible pieces.
+[x] 21. hu — 16 independently checked pieces.
 [ ] 22. cs — verify 15–30 eligible pieces.
 [ ] 23. sk — verify 15–30 eligible pieces.
 [ ] 24. hr — verify 15–30 eligible pieces.
@@ -57,7 +57,7 @@ Use the public-domain-only text rule for material committed to the repository. S
 
 ## Next step
 
-Check every unresolved source in C4-REPORT.md against its named edition; next high-yield tranches include Brazilian/Slavic texts and Cape Verdean riddles.
+Independently check the Polish and Hungarian candidate sets, inspect the Romero/Ballesteros Brazilian and Galician texts, and complete the numbered Czech and Russian source investigation recorded in C4-rejected.md.
 
 ## Commit log
 

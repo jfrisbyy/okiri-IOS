@@ -266,17 +266,22 @@ export async function readChildSummary(actor: FamilyActor, familyId: string, chi
 }
 
 /** Deny the child scope and journal the opaque cleanup pointer in one Main write. */
-export function beginChildSeatRemoval(actor: FamilyActor, familyId: string, childRef: string, deps: FamilyDeps): Promise<ChildScope> {
+export function beginChildSeatRemoval(
+  actor: FamilyActor,
+  familyId: string,
+  childRef: string,
+  deps: FamilyDeps,
+): Promise<{ scope: ChildScope; state: "removing" | "removed" }> {
   requireFamilyRole(actor, "parent");
   return updateFamily(deps.main, familyId, (family) => {
     const seat = family.children.find((child) => child.childRef === childRef);
     if (!seat || seat.state === "unlinked" || seat.parentUserId !== actor.userId || !family.adultUserIds.includes(actor.userId)) {
       throw new FamilyError("forbidden");
     }
-    const result: ChildScope = { familyId, childRef, parentUserId: seat.parentUserId, role: "parent" };
-    if (seat.state === "removing" || seat.state === "removed") return { result };
+    const scope: ChildScope = { familyId, childRef, parentUserId: seat.parentUserId, role: "parent" };
+    if (seat.state === "removing" || seat.state === "removed") return { result: { scope, state: seat.state } };
     const children = family.children.map((child) => child === seat ? { ...child, state: "removing" as const } : child);
-    return { patch: { children }, result };
+    return { patch: { children }, result: { scope, state: "removing" } };
   });
 }
 

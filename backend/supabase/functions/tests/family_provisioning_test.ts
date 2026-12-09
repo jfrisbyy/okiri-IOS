@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { handleFamily } from "../family/handler.ts";
 import type { FamilyHandlerDeps } from "../family/handler.ts";
-import { authorizeFamilyChild, completeChildSeatRemoval, readPendingChildSeatRemovals } from "../family/service.ts";
+import { resumeKidsRevocations } from "../family/revocation.ts";
+import { authorizeFamilyChild, readPendingChildSeatRemovals } from "../family/service.ts";
 import type { ChildProfile, ChildScope, Family } from "../family/service.ts";
 
 const familyId = "b3a67542-617a-4e69-a958-fae0164b3636";
@@ -23,6 +24,7 @@ function fixture(childSeatLimit = 2) {
   const consentKey = (scope: ChildScope) => JSON.stringify([scope.familyId, scope.childRef, scope.parentUserId]);
   const route = (scope: ChildScope) => familyKey(scope.familyId, scope.childRef);
   let crashRef: string | null = null;
+  let kidsUnavailable = false;
   const routes: string[] = [];
   const deps: FamilyHandlerDeps = {
     now: () => now,
@@ -62,6 +64,13 @@ function fixture(childSeatLimit = 2) {
           nickname: profiles.get(route(scope))!.nickname,
         });
       },
+      purgeRevokedChild({ familyId, childRef }) {
+        if (kidsUnavailable) return Promise.reject(new Error("Kids unavailable after Main unlink"));
+        const key = familyKey(familyId, childRef);
+        retired.add(key);
+        profiles.delete(key);
+        return Promise.resolve();
+      },
     },
   };
 
@@ -72,14 +81,11 @@ function fixture(childSeatLimit = 2) {
     routes,
     advance: (ms: number) => now += ms,
     crashActivation: (childRef: string) => crashRef = childRef,
+    setKidsUnavailable: (value: boolean) => kidsUnavailable = value,
     setConsent: (childRef: string, enabled = true, targetFamilyId = familyId, parentUserId = parent.userId) => {
       const key = consentKey({ childRef, familyId: targetFamilyId, parentUserId, role: "parent" });
       if (enabled) consents.add(key);
       else consents.delete(key);
-    },
-    purge: (scope: ChildScope) => {
-      retired.add(route(scope));
-      profiles.delete(route(scope));
     },
     async post(body: Record<string, unknown>, token = "parent-token") {
       const response = await handleFamily(
@@ -210,15 +216,23 @@ Deno.test("family cleanup retains a seat until Kids purge and rejects a retired 
   const request = { action: "provision_child", childRef: firstChild, profile };
   await f.post(request);
   const removal = { action: "remove_child", childRef: firstChild };
-  assert.equal((await f.post(removal)).status, 202);
+  f.setKidsUnavailable(true);
+  assert.deepEqual(await f.post(removal), {
+    status: 202,
+    body: { v: 1, familyId, childRef: firstChild, status: "finishing" },
+  });
   assert.equal((await f.post(removal)).status, 202);
   assert.equal((await f.post({ action: "child_summary", childRef: firstChild })).status, 403);
   assert.equal((await f.post({ action: "provision_child", childRef: secondChild, profile })).body.error, "seat_limit");
   const [scope] = await readPendingChildSeatRemovals(f.deps.main, familyId);
   assert.equal(scope?.childRef, firstChild);
-  f.purge(scope);
-  await completeChildSeatRemoval(f.deps.main, scope);
-  await completeChildSeatRemoval(f.deps.main, scope);
+  f.setKidsUnavailable(false);
+  assert.deepEqual(await resumeKidsRevocations(familyId, f.deps), { deleted: 1, finishing: 0 });
+  f.setKidsUnavailable(true);
+  assert.deepEqual(await f.post(removal), {
+    status: 200,
+    body: { v: 1, familyId, childRef: firstChild, status: "deleted" },
+  });
   assert.deepEqual(await readPendingChildSeatRemovals(f.deps.main, familyId), []);
   assert.deepEqual(await f.post(request), { status: 409, body: { v: 1, error: "child_ref_retired", retryable: false } });
   assert.equal((await f.post({ action: "provision_child", childRef: secondChild, profile })).status, 200);

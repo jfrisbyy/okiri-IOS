@@ -1,6 +1,6 @@
+import { type KidsRevocationDeps, withdrawKidsConsent } from "./revocation.ts";
 import {
   acceptAdultInvite,
-  beginChildSeatRemoval,
   changeAdultSeat,
   createFamily,
   FamilyError,
@@ -9,9 +9,9 @@ import {
   readChildSummary,
   revokeAdultInvite,
 } from "./service.ts";
-import type { ChildProfile, FamilyActor, FamilyDeps } from "./service.ts";
+import type { ChildProfile, FamilyActor } from "./service.ts";
 
-export interface FamilyHandlerDeps extends FamilyDeps {
+export interface FamilyHandlerDeps extends KidsRevocationDeps {
   /** Verify the account token and return the signed-in adult's ID. */
   authenticateAdult(req: Request): Promise<string | null>;
 }
@@ -92,10 +92,11 @@ export async function handleFamily(req: Request, deps: FamilyHandlerDeps): Promi
       case "child_summary":
         if (!isOpaqueId(childRef)) return error(400, "invalid_request");
         return reply(200, { familyId, childRef, role: "parent", aggregate: await readChildSummary(actor, familyId, childRef, deps) });
-      case "remove_child":
+      case "remove_child": {
         if (!isOpaqueId(childRef)) return error(400, "invalid_request");
-        await beginChildSeatRemoval(actor, familyId, childRef, deps);
-        return reply(202, { familyId, childRef });
+        const status = await withdrawKidsConsent(actor, familyId, childRef, deps);
+        return reply(status === "deleted" ? 200 : 202, { familyId, childRef, status });
+      }
       default:
         return error(400, "invalid_request");
     }

@@ -986,14 +986,17 @@ private struct EditorialPhotoCounter: View {
     let count: Int
     let onPicture: Bool
 
+    /// The 1-based number of the photo shown.
+    private var shown: Int { min(page, count - 1) + 1 }
+
     var body: some View {
         if count > 1 {
-            Text("\(min(page, count - 1) + 1) / \(count)")
+            Text("\(shown) / \(count)")
                 .kitSans(Layout.smallSize, weight: .semibold)
                 .monospacedDigit()
                 .foregroundStyle(onPicture ? Color.white.opacity(0.9) : Theme.kitSoft)
                 .shadow(color: onPicture ? .black.opacity(0.6) : .clear, radius: 3, y: 1)
-                .accessibilityLabel("Photo \(min(page, count - 1) + 1) of \(count)")
+                .accessibilityLabel("Photo \(shown) of \(count)")
         }
     }
 }

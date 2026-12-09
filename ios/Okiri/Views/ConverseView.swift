@@ -14,10 +14,13 @@
 //  why it cannot be used (permission / no speech key / no input device).
 //
 //  Redesign (docs/redesign-spec.md, "Talk"): the scenario list is glass rows on
-//  the aura background, and a call is a call screen — a gradient orb for the
-//  partner, live captions as chat bubbles, glass captions / mute / hint
-//  buttons around the mic, a red hang-up, then the recap in glass. What the orb
-//  and the status line show is `CallScreen` (view-free, harness-tested).
+//  the aura background. A call is drawn in the native kit's "Live conversation"
+//  look (design/native-kit/references/interaction/speaking.jpg): cream paper,
+//  Kiri's mark and name with a quiet End in the header, the partner's line in
+//  play in a soft green block, earlier lines as a thread, suggested replies as
+//  outlined rows, paper captions / mute / hint buttons around a deep-green mic,
+//  then the recap on paper. What the status line shows is `CallScreen`
+//  (view-free, harness-tested).
 //
 
 import AVFoundation
@@ -1679,7 +1682,7 @@ private struct ConverseCallView: View {
 
     private func correctionCard(_ correction: ConverseCorrection) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(correction.originalFrench).kitSans(13).foregroundStyle(Theme.kitSoft).strikethrough()
+            Text(correction.originalFrench).strikethrough().kitSans(13).foregroundStyle(Theme.kitSoft)
                 .accessibilityLabel("You said: \(correction.originalFrench)")
             HStack(alignment: .top, spacing: Space.sm) {
                 Image(systemName: "arrow.turn.down.right").scaledFont(12).foregroundStyle(Theme.kitMoss)

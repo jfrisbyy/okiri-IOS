@@ -444,6 +444,7 @@ private struct FeedSceneHeader: View {
     let learnerTurns: Int
 
     private var maxTurns: Int { max(1, Tuning.feedSceneMaxLearnerTurns) }
+    private var shownTurns: Int { min(learnerTurns, maxTurns) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
@@ -471,11 +472,11 @@ private struct FeedSceneHeader: View {
                 .lineLimit(2)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Space.sm)
-            Text("\(min(learnerTurns, maxTurns)) / \(maxTurns)")
+            Text("\(shownTurns) / \(maxTurns)")
                 .kitSans(11)
                 .monospacedDigit()
                 .foregroundStyle(.white.opacity(0.7))
-                .accessibilityLabel("\(min(learnerTurns, maxTurns)) of \(maxTurns) replies")
+                .accessibilityLabel("\(shownTurns) of \(maxTurns) replies")
         }
     }
 }

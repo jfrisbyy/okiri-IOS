@@ -150,7 +150,8 @@ struct PlacementFlowTests {
         _ = run(&french) { _ in true }
         let result = french.result()
         store.applyPlacementTest(result, now: now)
-        let seed = try #require(store.concepts.first(where: \.isProvisional))
+        let provisionalSeed = store.concepts.first(where: \.isProvisional)
+        let seed = try #require(provisionalSeed)
         #expect(seed.nextCheckInAt != nil)
 
         #expect(store.switchTargetLanguage(to: "es", now: now))

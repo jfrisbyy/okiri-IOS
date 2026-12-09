@@ -3,7 +3,7 @@ import Testing
 @testable import Okiri
 
 /// Simulates a process stopping after committing the concept booking and before its planner marker.
-private nonisolated final class InterruptSpeakLedgerDefaults: UserDefaults, @unchecked Sendable {
+private nonisolated final class InterruptSpeakLedgerDefaults: UserDefaults {
     var interruptNextMarker = false
 
     override func set(_ value: Any?, forKey defaultName: String) {

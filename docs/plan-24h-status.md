@@ -146,3 +146,12 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   fixes (`claude/p24-engine`, WIP), store phase B (`claude/p24-store`, in progress). **Session 9:** your branch has
   its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
   two errors. Take the integrated version when you merge.
+- 9 Dec 20:47 · **`main` → `a23d9e8`** (fast-forward from `14d5604`): everything in the entry above. macOS build
+  gate run 48398972056 green on `92a2adb` (Okiri, Okiri with school workspaces, Okiri Kids); `a23d9e8` adds only this
+  file. Backend CI green on `92a2adb`. Still no simulator or device run of this commit: the simulator tests are
+  running on `main`.
+  - **Deploy session:** new on `main` and not deployed: migrations 0069 and 0070 and the engine B1 backend changes
+    (`feed`, `events`, `lexicon`, news and official paths); store A's `speak-transcribe` consent check and the speech
+    worker change (needs the additive `delivered_at` column); lessons' `difficulty` v2 and the writer/judge keys
+    (both null, so no behaviour change). Kids `0044`, the school range and `typed-search` (until session 4's fix) stay
+    undeployed. No generation runs while OpenRouter is unfunded.

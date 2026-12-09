@@ -1,0 +1,3460 @@
+{
+  "version": 1,
+  "language": "hi",
+  "direction": "ltr",
+  "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+  "source_refs": [
+    {
+      "id": "curriculum",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/hi.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "phonology",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/phonology/hi.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    }
+  ],
+  "units": [
+    {
+      "id": "hi-01",
+      "title": "A first word under the headline",
+      "symbols": [
+        {
+          "id": "hi-0905",
+          "forms": [
+            "अ"
+          ],
+          "name": "a independent vowel",
+          "romanisation": "a",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ə",
+          "hint": "A short central vowel, close to the first vowel of about.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "अब",
+              "reading": "ab",
+              "meaning": "now",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "अब",
+                "rank": 30
+              }
+            },
+            {
+              "word": "अगर",
+              "reading": "agar",
+              "meaning": "if",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "अगर",
+                "rank": 66
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0928",
+          "forms": [
+            "न"
+          ],
+          "name": "n letter",
+          "romanisation": "n",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "n",
+          "hint": "A light n, air escaping through the nose.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "उन",
+              "reading": "un",
+              "meaning": "those (oblique)",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "उन",
+                "rank": 13
+              }
+            },
+            {
+              "word": "मन",
+              "reading": "man",
+              "meaning": "mind",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "मन",
+                "rank": 146
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-092e",
+          "forms": [
+            "म"
+          ],
+          "name": "m letter",
+          "romanisation": "m",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "m",
+          "hint": "Hum with the lips closed.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "आम",
+              "reading": "ām",
+              "meaning": "mango",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "आम",
+                "rank": 189
+              }
+            },
+            {
+              "word": "में",
+              "reading": "mẽ",
+              "meaning": "in",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "में",
+                "rank": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0915",
+          "forms": [
+            "क"
+          ],
+          "name": "k letter",
+          "romanisation": "k",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "k",
+          "hint": "Close the back of the tongue, release without a strong puff.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "एक",
+              "reading": "ek",
+              "meaning": "one",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "एक",
+                "rank": 15
+              }
+            },
+            {
+              "word": "कई",
+              "reading": "kaī",
+              "meaning": "several",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कई",
+                "rank": 70
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0938",
+          "forms": [
+            "स"
+          ],
+          "name": "s letter",
+          "romanisation": "s",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "s",
+          "hint": "A plain s as in see.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "इस",
+              "reading": "is",
+              "meaning": "this (oblique)",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "इस",
+                "rank": 7
+              }
+            },
+            {
+              "word": "उस",
+              "reading": "us",
+              "meaning": "that (oblique)",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "उस",
+                "rank": 13
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0930",
+          "forms": [
+            "र"
+          ],
+          "name": "r letter",
+          "romanisation": "r",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɾ",
+          "hint": "Tap the tongue tip once behind the upper teeth.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "और",
+              "reading": "aur",
+              "meaning": "and",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "और",
+                "rank": 3
+              }
+            },
+            {
+              "word": "घर",
+              "reading": "ghar",
+              "meaning": "home",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "घर",
+                "rank": 71
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0905",
+          "prompt": "What sound or writing function does अ represent here?",
+          "answer": "ə"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0905",
+          "prompt": "Choose the vowel for a. A short central vowel, close to the first vowel of about.",
+          "answer": "अ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0928",
+          "prompt": "What sound or writing function does न represent here?",
+          "answer": "n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0928",
+          "prompt": "Choose the consonant for n. A light n, air escaping through the nose.",
+          "answer": "न"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092e",
+          "prompt": "What sound or writing function does म represent here?",
+          "answer": "m"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092e",
+          "prompt": "Choose the consonant for m. Hum with the lips closed.",
+          "answer": "म"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0915",
+          "prompt": "What sound or writing function does क represent here?",
+          "answer": "k"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0915",
+          "prompt": "Choose the consonant for k. Close the back of the tongue, release without a strong puff.",
+          "answer": "क"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0938",
+          "prompt": "What sound or writing function does स represent here?",
+          "answer": "s"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0938",
+          "prompt": "Choose the consonant for s. A plain s as in see.",
+          "answer": "स"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0930",
+          "prompt": "What sound or writing function does र represent here?",
+          "answer": "ɾ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0930",
+          "prompt": "Choose the consonant for r. Tap the tongue tip once behind the upper teeth.",
+          "answer": "र"
+        }
+      ],
+      "reading": {
+        "text": "मन",
+        "reading": "man",
+        "meaning": "mind",
+        "tokens": [
+          {
+            "id": "hi-092e",
+            "form": "म"
+          },
+          {
+            "id": "hi-0928",
+            "form": "न"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-02",
+      "title": "A vowel after its consonant",
+      "symbols": [
+        {
+          "id": "hi-0906",
+          "forms": [
+            "आ"
+          ],
+          "name": "ā independent vowel",
+          "romanisation": "ā",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "aː",
+          "hint": "An open long ah; hold it longer than the inherent vowel.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "आप",
+              "reading": "āp",
+              "meaning": "you (respectful)",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "आप",
+                "rank": 20
+              }
+            },
+            {
+              "word": "आई",
+              "reading": "āī",
+              "meaning": "came (feminine singular)",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "आई",
+                "rank": 24
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-093e",
+          "forms": [
+            "ा",
+            "◌ा"
+          ],
+          "name": "ā vowel sign",
+          "romanisation": "ā",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "aː",
+          "hint": "A tall right-hand sign changes the inherent vowel to long ah.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "साथ",
+              "reading": "sāth",
+              "meaning": "with",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "साथ",
+                "rank": 27
+              }
+            },
+            {
+              "word": "बात",
+              "reading": "bāt",
+              "meaning": "matter",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "बात",
+                "rank": 36
+              }
+            }
+          ],
+          "formation": "Attach ◌ा to the base, as in का. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-093f",
+          "forms": [
+            "ि",
+            "◌ि"
+          ],
+          "name": "i vowel sign",
+          "romanisation": "i",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɪ",
+          "hint": "This sign appears to the left on screen but is read after its consonant.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "दिन",
+              "reading": "din",
+              "meaning": "day",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "दिन",
+                "rank": 47
+              }
+            },
+            {
+              "word": "ऋषि",
+              "reading": "riṣi",
+              "meaning": "sage",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऋषि",
+                "rank": 1214
+              }
+            }
+          ],
+          "formation": "Attach ◌ि to the base, as in कि. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-0940",
+          "forms": [
+            "ी",
+            "◌ी"
+          ],
+          "name": "ī vowel sign",
+          "romanisation": "ī",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "iː",
+          "hint": "The tall sign on the right gives the preceding consonant a long ee.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "ठीक",
+              "reading": "ṭhīk",
+              "meaning": "correct",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ठीक",
+                "rank": 227
+              }
+            },
+            {
+              "word": "परीक्षा",
+              "reading": "parīkṣā",
+              "meaning": "examination",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "परीक्षा",
+                "rank": 332
+              }
+            }
+          ],
+          "formation": "Attach ◌ी to the base, as in की. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-092a",
+          "forms": [
+            "प"
+          ],
+          "name": "p letter",
+          "romanisation": "p",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "p",
+          "hint": "Close and release both lips with little extra air.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "पल",
+              "reading": "pal",
+              "meaning": "moment",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "पल",
+                "rank": 486
+              }
+            },
+            {
+              "word": "ऊपर",
+              "reading": "ūpar",
+              "meaning": "above",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऊपर",
+                "rank": 225
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0932",
+          "forms": [
+            "ल"
+          ],
+          "name": "l letter",
+          "romanisation": "l",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "l",
+          "hint": "A clear l with contact near the upper teeth.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "लोग",
+              "reading": "log",
+              "meaning": "people",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "लोग",
+                "rank": 28
+              }
+            },
+            {
+              "word": "दाल",
+              "reading": "dāl",
+              "meaning": "lentils",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "दाल",
+                "rank": 1120
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0906",
+          "prompt": "What sound or writing function does आ represent here?",
+          "answer": "aː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0906",
+          "prompt": "Choose the vowel for ā. An open long ah; hold it longer than the inherent vowel.",
+          "answer": "आ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-093e",
+          "prompt": "What sound or writing function does ◌ा represent here?",
+          "answer": "aː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-093e",
+          "prompt": "Choose the matra for ā. A tall right-hand sign changes the inherent vowel to long ah.",
+          "answer": "ा"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-093f",
+          "prompt": "What sound or writing function does ◌ि represent here?",
+          "answer": "ɪ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-093f",
+          "prompt": "Choose the matra for i. This sign appears to the left on screen but is read after its consonant.",
+          "answer": "ि"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0940",
+          "prompt": "What sound or writing function does ◌ी represent here?",
+          "answer": "iː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0940",
+          "prompt": "Choose the matra for ī. The tall sign on the right gives the preceding consonant a long ee.",
+          "answer": "ी"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092a",
+          "prompt": "What sound or writing function does प represent here?",
+          "answer": "p"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092a",
+          "prompt": "Choose the consonant for p. Close and release both lips with little extra air.",
+          "answer": "प"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0932",
+          "prompt": "What sound or writing function does ल represent here?",
+          "answer": "l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0932",
+          "prompt": "Choose the consonant for l. A clear l with contact near the upper teeth.",
+          "answer": "ल"
+        }
+      ],
+      "reading": {
+        "text": "नाम",
+        "reading": "nām",
+        "meaning": "name",
+        "tokens": [
+          {
+            "id": "hi-0928",
+            "form": "न"
+          },
+          {
+            "id": "hi-093e",
+            "form": "ा"
+          },
+          {
+            "id": "hi-092e",
+            "form": "म"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-03",
+      "title": "Short and long high vowels",
+      "symbols": [
+        {
+          "id": "hi-0907",
+          "forms": [
+            "इ"
+          ],
+          "name": "i independent vowel",
+          "romanisation": "i",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɪ",
+          "hint": "A short lax i when a vowel begins a syllable.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "इसका",
+              "reading": "iskā",
+              "meaning": "its",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "इसका",
+                "rank": 7
+              }
+            },
+            {
+              "word": "इतना",
+              "reading": "itnā",
+              "meaning": "this much",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "इतना",
+                "rank": 80
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0908",
+          "forms": [
+            "ई"
+          ],
+          "name": "ī independent vowel",
+          "romanisation": "ī",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "iː",
+          "hint": "A longer ee at the start of a syllable.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "भाई",
+              "reading": "bhāī",
+              "meaning": "brother",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "भाई",
+                "rank": 1240
+              }
+            },
+            {
+              "word": "आई",
+              "reading": "āī",
+              "meaning": "came (feminine singular)",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "आई",
+                "rank": 24
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0909",
+          "forms": [
+            "उ"
+          ],
+          "name": "u independent vowel",
+          "romanisation": "u",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ʊ",
+          "hint": "A short rounded vowel, as in a short oo.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "उन",
+              "reading": "un",
+              "meaning": "those (oblique)",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "उन",
+                "rank": 13
+              }
+            },
+            {
+              "word": "उस",
+              "reading": "us",
+              "meaning": "that (oblique)",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "उस",
+                "rank": 13
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-090a",
+          "forms": [
+            "ऊ"
+          ],
+          "name": "ū independent vowel",
+          "romanisation": "ū",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "uː",
+          "hint": "A long rounded oo at the start of a syllable.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "ऊँचा",
+              "reading": "ū̃cā",
+              "meaning": "tall",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऊँचा",
+                "rank": 1468
+              }
+            },
+            {
+              "word": "ऊपर",
+              "reading": "ūpar",
+              "meaning": "above",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऊपर",
+                "rank": 225
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0941",
+          "forms": [
+            "ु",
+            "◌ु"
+          ],
+          "name": "u vowel sign",
+          "romanisation": "u",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ʊ",
+          "hint": "The short u sign is written below its consonant.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "कुछ",
+              "reading": "kuch",
+              "meaning": "something",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कुछ",
+                "rank": 31
+              }
+            },
+            {
+              "word": "मुझे",
+              "reading": "mujhe",
+              "meaning": "to me",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "मुझे",
+                "rank": 23
+              }
+            }
+          ],
+          "formation": "Attach ◌ु to the base, as in कु. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-0942",
+          "forms": [
+            "ू",
+            "◌ू"
+          ],
+          "name": "ū vowel sign",
+          "romanisation": "ū",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "uː",
+          "hint": "The longer lower loop gives a long oo.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "हूँ",
+              "reading": "hū̃",
+              "meaning": "am",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "हूँ",
+                "rank": 1
+              }
+            },
+            {
+              "word": "दूर",
+              "reading": "dūr",
+              "meaning": "far",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "दूर",
+                "rank": 175
+              }
+            }
+          ],
+          "formation": "Attach ◌ू to the base, as in कू. Read the vowel after the consonant."
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0907",
+          "prompt": "What sound or writing function does इ represent here?",
+          "answer": "ɪ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0907",
+          "prompt": "Choose the vowel for i. A short lax i when a vowel begins a syllable.",
+          "answer": "इ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0908",
+          "prompt": "What sound or writing function does ई represent here?",
+          "answer": "iː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0908",
+          "prompt": "Choose the vowel for ī. A longer ee at the start of a syllable.",
+          "answer": "ई"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0909",
+          "prompt": "What sound or writing function does उ represent here?",
+          "answer": "ʊ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0909",
+          "prompt": "Choose the vowel for u. A short rounded vowel, as in a short oo.",
+          "answer": "उ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-090a",
+          "prompt": "What sound or writing function does ऊ represent here?",
+          "answer": "uː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-090a",
+          "prompt": "Choose the vowel for ū. A long rounded oo at the start of a syllable.",
+          "answer": "ऊ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0941",
+          "prompt": "What sound or writing function does ◌ु represent here?",
+          "answer": "ʊ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0941",
+          "prompt": "Choose the matra for u. The short u sign is written below its consonant.",
+          "answer": "ु"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0942",
+          "prompt": "What sound or writing function does ◌ू represent here?",
+          "answer": "uː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0942",
+          "prompt": "Choose the matra for ū. The longer lower loop gives a long oo.",
+          "answer": "ू"
+        }
+      ],
+      "reading": {
+        "text": "पुल",
+        "reading": "pul",
+        "meaning": "bridge",
+        "tokens": [
+          {
+            "id": "hi-092a",
+            "form": "प"
+          },
+          {
+            "id": "hi-0941",
+            "form": "ु"
+          },
+          {
+            "id": "hi-0932",
+            "form": "ल"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-04",
+      "title": "Mid vowels and simple stops",
+      "symbols": [
+        {
+          "id": "hi-090f",
+          "forms": [
+            "ए"
+          ],
+          "name": "ē independent vowel",
+          "romanisation": "ē",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "eː",
+          "hint": "A long steady e with no second vowel.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "एकता",
+              "reading": "ektā",
+              "meaning": "unity",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "एकता",
+                "rank": 1153
+              }
+            },
+            {
+              "word": "एक",
+              "reading": "ek",
+              "meaning": "one",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "एक",
+                "rank": 15
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0910",
+          "forms": [
+            "ऐ"
+          ],
+          "name": "ai independent vowel",
+          "romanisation": "ai",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɛː",
+          "hint": "A long open front vowel; the written romanisation ai is conventional.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "ऐसा",
+              "reading": "aisā",
+              "meaning": "like this",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऐसा",
+                "rank": 65
+              }
+            },
+            {
+              "word": "ऐतिहासिक",
+              "reading": "aitihāsik",
+              "meaning": "historical",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऐतिहासिक",
+                "rank": 985
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0947",
+          "forms": [
+            "े",
+            "◌े"
+          ],
+          "name": "ē vowel sign",
+          "romanisation": "ē",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "eː",
+          "hint": "A mark above the headline gives long steady e.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "देश",
+              "reading": "deś",
+              "meaning": "country",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "देश",
+                "rank": 49
+              }
+            },
+            {
+              "word": "ढेर",
+              "reading": "ḍher",
+              "meaning": "a heap",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ढेर",
+                "rank": 1339
+              }
+            }
+          ],
+          "formation": "Attach ◌े to the base, as in के. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-0948",
+          "forms": [
+            "ै",
+            "◌ै"
+          ],
+          "name": "ai vowel sign",
+          "romanisation": "ai",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɛː",
+          "hint": "Two upper strokes indicate the ai spelling.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "मैं",
+              "reading": "maĩ",
+              "meaning": "I",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "मैं",
+                "rank": 23
+              }
+            },
+            {
+              "word": "बैठना",
+              "reading": "baiṭhnā",
+              "meaning": "to sit",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "बैठना",
+                "rank": 167
+              }
+            }
+          ],
+          "formation": "Attach ◌ै to the base, as in कै. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-0917",
+          "forms": [
+            "ग"
+          ],
+          "name": "g letter",
+          "romanisation": "g",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɡ",
+          "hint": "A voiced stop, like the g at the start of go.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "ढंग",
+              "reading": "ḍhaṅg",
+              "meaning": "manner",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ढंग",
+                "rank": 1093
+              }
+            },
+            {
+              "word": "गाना",
+              "reading": "gānā",
+              "meaning": "song",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "गाना",
+                "rank": 383
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0924",
+          "forms": [
+            "त"
+          ],
+          "name": "t letter",
+          "romanisation": "t",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "t̪",
+          "hint": "Make a plain t with the tongue touching the upper teeth.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "रात",
+              "reading": "rāt",
+              "meaning": "night",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "रात",
+                "rank": 151
+              }
+            },
+            {
+              "word": "औरत",
+              "reading": "aurat",
+              "meaning": "woman",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "औरत",
+                "rank": 804
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-090f",
+          "prompt": "What sound or writing function does ए represent here?",
+          "answer": "eː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-090f",
+          "prompt": "Choose the vowel for ē. A long steady e with no second vowel.",
+          "answer": "ए"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0910",
+          "prompt": "What sound or writing function does ऐ represent here?",
+          "answer": "ɛː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0910",
+          "prompt": "Choose the vowel for ai. A long open front vowel; the written romanisation ai is conventional.",
+          "answer": "ऐ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0947",
+          "prompt": "What sound or writing function does ◌े represent here?",
+          "answer": "eː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0947",
+          "prompt": "Choose the matra for ē. A mark above the headline gives long steady e.",
+          "answer": "े"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0948",
+          "prompt": "What sound or writing function does ◌ै represent here?",
+          "answer": "ɛː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0948",
+          "prompt": "Choose the matra for ai. Two upper strokes indicate the ai spelling.",
+          "answer": "ै"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0917",
+          "prompt": "What sound or writing function does ग represent here?",
+          "answer": "ɡ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0917",
+          "prompt": "Choose the consonant for g. A voiced stop, like the g at the start of go.",
+          "answer": "ग"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0924",
+          "prompt": "What sound or writing function does त represent here?",
+          "answer": "t̪"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0924",
+          "prompt": "Choose the consonant for t. Make a plain t with the tongue touching the upper teeth.",
+          "answer": "त"
+        }
+      ],
+      "reading": {
+        "text": "तेल",
+        "reading": "tel",
+        "meaning": "oil",
+        "tokens": [
+          {
+            "id": "hi-0924",
+            "form": "त"
+          },
+          {
+            "id": "hi-0947",
+            "form": "े"
+          },
+          {
+            "id": "hi-0932",
+            "form": "ल"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-05",
+      "title": "Round vowels and neighboring letters",
+      "symbols": [
+        {
+          "id": "hi-0913",
+          "forms": [
+            "ओ"
+          ],
+          "name": "ō independent vowel",
+          "romanisation": "ō",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "oː",
+          "hint": "Long, steady o without an English closing glide.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "आओ",
+              "reading": "āo",
+              "meaning": "come",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "आओ",
+                "rank": 24
+              }
+            },
+            {
+              "word": "ओर",
+              "reading": "or",
+              "meaning": "side",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ओर",
+                "rank": 121
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0914",
+          "forms": [
+            "औ"
+          ],
+          "name": "au independent vowel",
+          "romanisation": "au",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɔː",
+          "hint": "A long open rounded vowel, written au.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "और",
+              "reading": "aur",
+              "meaning": "and",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "और",
+                "rank": 3
+              }
+            },
+            {
+              "word": "औरत",
+              "reading": "aurat",
+              "meaning": "woman",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "औरत",
+                "rank": 804
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-094b",
+          "forms": [
+            "ो",
+            "◌ो"
+          ],
+          "name": "ō vowel sign",
+          "romanisation": "ō",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "oː",
+          "hint": "A right-hand stem with a top mark gives long o.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "छोटा",
+              "reading": "choṭā",
+              "meaning": "small",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "छोटा",
+                "rank": 125
+              }
+            },
+            {
+              "word": "फ़ोन",
+              "reading": "fon",
+              "meaning": "telephone",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "फ़ोन",
+                "rank": 1357
+              }
+            }
+          ],
+          "formation": "Attach ◌ो to the base, as in को. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-094c",
+          "forms": [
+            "ौ",
+            "◌ौ"
+          ],
+          "name": "au vowel sign",
+          "romanisation": "au",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɔː",
+          "hint": "The right-hand sign with two top strokes gives the au vowel.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "कौन",
+              "reading": "kaun",
+              "meaning": "who",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कौन",
+                "rank": 133
+              }
+            },
+            {
+              "word": "मौका",
+              "reading": "maukā",
+              "meaning": "opportunity",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "मौका",
+                "rank": 387
+              }
+            }
+          ],
+          "formation": "Attach ◌ौ to the base, as in कौ. Read the vowel after the consonant."
+        },
+        {
+          "id": "hi-0926",
+          "forms": [
+            "द"
+          ],
+          "name": "d letter",
+          "romanisation": "d",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "d̪",
+          "hint": "A voiced dental d with the tongue tip against the upper teeth.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "याद",
+              "reading": "yād",
+              "meaning": "memory",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "याद",
+                "rank": 152
+              }
+            },
+            {
+              "word": "दूध",
+              "reading": "dūdh",
+              "meaning": "milk",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "दूध",
+                "rank": 479
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-092c",
+          "forms": [
+            "ब"
+          ],
+          "name": "b letter",
+          "romanisation": "b",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "b",
+          "hint": "Voice a stop with both lips closed.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "कब",
+              "reading": "kab",
+              "meaning": "when",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कब",
+                "rank": 216
+              }
+            },
+            {
+              "word": "बड़ा",
+              "reading": "baṛā",
+              "meaning": "big",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "बड़ा",
+                "rank": 53
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0939",
+          "forms": [
+            "ह"
+          ],
+          "name": "h letter",
+          "romanisation": "h",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɦ",
+          "hint": "A light voiced or breathy h.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "वह",
+              "reading": "vah",
+              "meaning": "that person",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "वह",
+                "rank": 13
+              }
+            },
+            {
+              "word": "हाथ",
+              "reading": "hāth",
+              "meaning": "hand",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "हाथ",
+                "rank": 159
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0913",
+          "prompt": "What sound or writing function does ओ represent here?",
+          "answer": "oː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0913",
+          "prompt": "Choose the vowel for ō. Long, steady o without an English closing glide.",
+          "answer": "ओ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0914",
+          "prompt": "What sound or writing function does औ represent here?",
+          "answer": "ɔː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0914",
+          "prompt": "Choose the vowel for au. A long open rounded vowel, written au.",
+          "answer": "औ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-094b",
+          "prompt": "What sound or writing function does ◌ो represent here?",
+          "answer": "oː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-094b",
+          "prompt": "Choose the matra for ō. A right-hand stem with a top mark gives long o.",
+          "answer": "ो"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-094c",
+          "prompt": "What sound or writing function does ◌ौ represent here?",
+          "answer": "ɔː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-094c",
+          "prompt": "Choose the matra for au. The right-hand sign with two top strokes gives the au vowel.",
+          "answer": "ौ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0926",
+          "prompt": "What sound or writing function does द represent here?",
+          "answer": "d̪"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0926",
+          "prompt": "Choose the consonant for d. A voiced dental d with the tongue tip against the upper teeth.",
+          "answer": "द"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092c",
+          "prompt": "What sound or writing function does ब represent here?",
+          "answer": "b"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092c",
+          "prompt": "Choose the consonant for b. Voice a stop with both lips closed.",
+          "answer": "ब"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0939",
+          "prompt": "What sound or writing function does ह represent here?",
+          "answer": "ɦ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0939",
+          "prompt": "Choose the consonant for h. A light voiced or breathy h.",
+          "answer": "ह"
+        }
+      ],
+      "reading": {
+        "text": "दाल",
+        "reading": "dāl",
+        "meaning": "lentils",
+        "tokens": [
+          {
+            "id": "hi-0926",
+            "form": "द"
+          },
+          {
+            "id": "hi-093e",
+            "form": "ा"
+          },
+          {
+            "id": "hi-0932",
+            "form": "ल"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-06",
+      "title": "Air and the place of articulation",
+      "symbols": [
+        {
+          "id": "hi-0916",
+          "forms": [
+            "ख"
+          ],
+          "name": "kh letter",
+          "romanisation": "kh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "kʰ",
+          "hint": "Release the back-of-mouth stop with an audible puff.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "खाना",
+              "reading": "khānā",
+              "meaning": "food",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "खाना",
+                "rank": 126
+              }
+            },
+            {
+              "word": "देखना",
+              "reading": "dekhnā",
+              "meaning": "to see",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "देखना",
+                "rank": 33
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0918",
+          "forms": [
+            "घ"
+          ],
+          "name": "gh letter",
+          "romanisation": "gh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɡʱ",
+          "hint": "Make a voiced g with breathy release.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "घंटा",
+              "reading": "ghaṇṭā",
+              "meaning": "hour",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "घंटा",
+                "rank": 296
+              }
+            },
+            {
+              "word": "घर",
+              "reading": "ghar",
+              "meaning": "home",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "घर",
+                "rank": 71
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-091a",
+          "forms": [
+            "च"
+          ],
+          "name": "c letter",
+          "romanisation": "c",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "tʃ",
+          "hint": "A plain ch-like affricate; ISO letter c names this sound.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "चार",
+              "reading": "cār",
+              "meaning": "four",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "चार",
+                "rank": 207
+              }
+            },
+            {
+              "word": "चाय",
+              "reading": "cāy",
+              "meaning": "tea",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "चाय",
+                "rank": 671
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-091b",
+          "forms": [
+            "छ"
+          ],
+          "name": "ch letter",
+          "romanisation": "ch",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "tʃʰ",
+          "hint": "An affricate with an extra puff, contrasting with plain ca.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "कुछ",
+              "reading": "kuch",
+              "meaning": "something",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कुछ",
+                "rank": 31
+              }
+            },
+            {
+              "word": "छोटा",
+              "reading": "choṭā",
+              "meaning": "small",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "छोटा",
+                "rank": 125
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-091c",
+          "forms": [
+            "ज"
+          ],
+          "name": "j letter",
+          "romanisation": "j",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "dʒ",
+          "hint": "A voiced affricate like the first sound in jump.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "जाना",
+              "reading": "jānā",
+              "meaning": "to go",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "जाना",
+                "rank": 8
+              }
+            },
+            {
+              "word": "ज्ञान",
+              "reading": "gyān",
+              "meaning": "knowledge",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ज्ञान",
+                "rank": 242
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-091d",
+          "forms": [
+            "झ"
+          ],
+          "name": "jh letter",
+          "romanisation": "jh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "dʒʱ",
+          "hint": "The j-like affricate with a breathy release.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "झूठ",
+              "reading": "jhūṭh",
+              "meaning": "a lie",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "झूठ",
+                "rank": 765
+              }
+            },
+            {
+              "word": "झंडा",
+              "reading": "jhaṇḍā",
+              "meaning": "flag",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "झंडा",
+                "rank": 1464
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0916",
+          "prompt": "What sound or writing function does ख represent here?",
+          "answer": "kʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0916",
+          "prompt": "Choose the consonant for kh. Release the back-of-mouth stop with an audible puff.",
+          "answer": "ख"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0918",
+          "prompt": "What sound or writing function does घ represent here?",
+          "answer": "ɡʱ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0918",
+          "prompt": "Choose the consonant for gh. Make a voiced g with breathy release.",
+          "answer": "घ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091a",
+          "prompt": "What sound or writing function does च represent here?",
+          "answer": "tʃ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091a",
+          "prompt": "Choose the consonant for c. A plain ch-like affricate; ISO letter c names this sound.",
+          "answer": "च"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091b",
+          "prompt": "What sound or writing function does छ represent here?",
+          "answer": "tʃʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091b",
+          "prompt": "Choose the consonant for ch. An affricate with an extra puff, contrasting with plain ca.",
+          "answer": "छ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091c",
+          "prompt": "What sound or writing function does ज represent here?",
+          "answer": "dʒ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091c",
+          "prompt": "Choose the consonant for j. A voiced affricate like the first sound in jump.",
+          "answer": "ज"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091d",
+          "prompt": "What sound or writing function does झ represent here?",
+          "answer": "dʒʱ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091d",
+          "prompt": "Choose the consonant for jh. The j-like affricate with a breathy release.",
+          "answer": "झ"
+        }
+      ],
+      "reading": {
+        "text": "जल",
+        "reading": "jal",
+        "meaning": "water",
+        "tokens": [
+          {
+            "id": "hi-091c",
+            "form": "ज"
+          },
+          {
+            "id": "hi-0932",
+            "form": "ल"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-07",
+      "title": "Curl the tongue back",
+      "symbols": [
+        {
+          "id": "hi-091f",
+          "forms": [
+            "ट"
+          ],
+          "name": "ṭ letter",
+          "romanisation": "ṭ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ʈ",
+          "hint": "Curl the tip of the tongue slightly back for this unvoiced stop.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "छोटा",
+              "reading": "choṭā",
+              "meaning": "small",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "छोटा",
+                "rank": 125
+              }
+            },
+            {
+              "word": "घंटा",
+              "reading": "ghaṇṭā",
+              "meaning": "hour",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "घंटा",
+                "rank": 296
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0920",
+          "forms": [
+            "ठ"
+          ],
+          "name": "ṭh letter",
+          "romanisation": "ṭh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ʈʰ",
+          "hint": "A curled-back unvoiced stop with aspiration.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "ठीक",
+              "reading": "ṭhīk",
+              "meaning": "correct",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ठीक",
+                "rank": 227
+              }
+            },
+            {
+              "word": "झूठ",
+              "reading": "jhūṭh",
+              "meaning": "a lie",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "झूठ",
+                "rank": 765
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0921",
+          "forms": [
+            "ड"
+          ],
+          "name": "ḍ letter",
+          "romanisation": "ḍ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɖ",
+          "hint": "A voiced curled-back stop. The extra dot below creates a different letter.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "डरना",
+              "reading": "ḍarnā",
+              "meaning": "to be afraid",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "डरना",
+                "rank": 1301
+              }
+            },
+            {
+              "word": "अंडा",
+              "reading": "aṇḍā",
+              "meaning": "egg",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "अंडा",
+                "rank": 1804
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0922",
+          "forms": [
+            "ढ"
+          ],
+          "name": "ḍh letter",
+          "romanisation": "ḍh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɖʱ",
+          "hint": "A voiced curled-back stop with a breathy release.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "ढंग",
+              "reading": "ḍhaṅg",
+              "meaning": "manner",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ढंग",
+                "rank": 1093
+              }
+            },
+            {
+              "word": "ढेर",
+              "reading": "ḍher",
+              "meaning": "a heap",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ढेर",
+                "rank": 1339
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0923",
+          "forms": [
+            "ण"
+          ],
+          "name": "ṇ letter",
+          "romanisation": "ṇ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɳ ~ n",
+          "hint": "For the traditional value, make an n with the tongue tip curled back.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "ऋण",
+              "reading": "riṇ",
+              "meaning": "debt",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऋण",
+                "rank": 1444
+              }
+            },
+            {
+              "word": "कारण",
+              "reading": "kāraṇ",
+              "meaning": "reason",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कारण",
+                "rank": 98
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0935",
+          "forms": [
+            "व"
+          ],
+          "name": "v letter",
+          "romanisation": "v",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ʋ",
+          "hint": "A sound between English v and w; avoid strong friction.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "वहाँ",
+              "reading": "vahā̃",
+              "meaning": "there",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "वहाँ",
+                "rank": 363
+              }
+            },
+            {
+              "word": "वक़्त",
+              "reading": "vaqt",
+              "meaning": "time",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "वक़्त",
+                "rank": 695
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091f",
+          "prompt": "What sound or writing function does ट represent here?",
+          "answer": "ʈ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091f",
+          "prompt": "Choose the consonant for ṭ. Curl the tip of the tongue slightly back for this unvoiced stop.",
+          "answer": "ट"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0920",
+          "prompt": "What sound or writing function does ठ represent here?",
+          "answer": "ʈʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0920",
+          "prompt": "Choose the consonant for ṭh. A curled-back unvoiced stop with aspiration.",
+          "answer": "ठ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0921",
+          "prompt": "What sound or writing function does ड represent here?",
+          "answer": "ɖ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0921",
+          "prompt": "Choose the consonant for ḍ. A voiced curled-back stop. The extra dot below creates a different letter.",
+          "answer": "ड"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0922",
+          "prompt": "What sound or writing function does ढ represent here?",
+          "answer": "ɖʱ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0922",
+          "prompt": "Choose the consonant for ḍh. A voiced curled-back stop with a breathy release.",
+          "answer": "ढ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0923",
+          "prompt": "What sound or writing function does ण represent here?",
+          "answer": "ɳ ~ n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0923",
+          "prompt": "Choose the consonant for ṇ. For the traditional value, make an n with the tongue tip curled back.",
+          "answer": "ण"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0935",
+          "prompt": "What sound or writing function does व represent here?",
+          "answer": "ʋ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0935",
+          "prompt": "Choose the consonant for v. A sound between English v and w; avoid strong friction.",
+          "answer": "व"
+        }
+      ],
+      "reading": {
+        "text": "ठीक",
+        "reading": "ṭhīk",
+        "meaning": "correct",
+        "tokens": [
+          {
+            "id": "hi-0920",
+            "form": "ठ"
+          },
+          {
+            "id": "hi-0940",
+            "form": "ी"
+          },
+          {
+            "id": "hi-0915",
+            "form": "क"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-08",
+      "title": "More stops and sibilants",
+      "symbols": [
+        {
+          "id": "hi-0925",
+          "forms": [
+            "थ"
+          ],
+          "name": "th letter",
+          "romanisation": "th",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "t̪ʰ",
+          "hint": "A dental t with a puff, unlike English th.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "साथ",
+              "reading": "sāth",
+              "meaning": "with",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "साथ",
+                "rank": 27
+              }
+            },
+            {
+              "word": "हाथ",
+              "reading": "hāth",
+              "meaning": "hand",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "हाथ",
+                "rank": 159
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0927",
+          "forms": [
+            "ध"
+          ],
+          "name": "dh letter",
+          "romanisation": "dh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "d̪ʱ",
+          "hint": "A voiced dental d with breathy release.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "धन",
+              "reading": "dhan",
+              "meaning": "wealth",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "धन",
+                "rank": 446
+              }
+            },
+            {
+              "word": "ध्यान",
+              "reading": "dhyān",
+              "meaning": "attention",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ध्यान",
+                "rank": 235
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-092b",
+          "forms": [
+            "फ"
+          ],
+          "name": "ph letter",
+          "romanisation": "ph",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "pʰ ~ f",
+          "hint": "A p with aspiration in the traditional series. Some words and speakers use f; compare the dotted spelling.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "फूल",
+              "reading": "phūl",
+              "meaning": "flower",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "फूल",
+                "rank": 1794
+              }
+            },
+            {
+              "word": "फेंकना",
+              "reading": "pheṅknā",
+              "meaning": "to throw",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "फेंकना",
+                "rank": 1626
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-092d",
+          "forms": [
+            "भ"
+          ],
+          "name": "bh letter",
+          "romanisation": "bh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "bʱ",
+          "hint": "A voiced lip closure followed by breath.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "भाषा",
+              "reading": "bhāṣā",
+              "meaning": "language",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "भाषा",
+                "rank": 132
+              }
+            },
+            {
+              "word": "भाई",
+              "reading": "bhāī",
+              "meaning": "brother",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "भाई",
+                "rank": 1240
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0936",
+          "forms": [
+            "श"
+          ],
+          "name": "ś letter",
+          "romanisation": "ś",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ʃ",
+          "hint": "A sh sound. This is the traditionally palatal spelling.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "शहर",
+              "reading": "śahar",
+              "meaning": "city",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "शहर",
+                "rank": 173
+              }
+            },
+            {
+              "word": "शाम",
+              "reading": "śām",
+              "meaning": "evening",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "शाम",
+                "rank": 358
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0937",
+          "forms": [
+            "ष"
+          ],
+          "name": "ṣ letter",
+          "romanisation": "ṣ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ʂ ~ ʃ",
+          "hint": "The traditional retroflex sh now sounds much like the palatal spelling for many speakers.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "कृषि",
+              "reading": "kriṣi",
+              "meaning": "agriculture",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कृषि",
+                "rank": 612
+              }
+            },
+            {
+              "word": "शिक्षा",
+              "reading": "śikṣā",
+              "meaning": "education",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "शिक्षा",
+                "rank": 198
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-092f",
+          "forms": [
+            "य"
+          ],
+          "name": "y letter",
+          "romanisation": "y",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "j",
+          "hint": "The consonant at the start of yes.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "समय",
+              "reading": "samay",
+              "meaning": "time",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "समय",
+                "rank": 59
+              }
+            },
+            {
+              "word": "कृपया",
+              "reading": "kripayā",
+              "meaning": "please",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कृपया",
+                "rank": 441
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0925",
+          "prompt": "What sound or writing function does थ represent here?",
+          "answer": "t̪ʰ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0925",
+          "prompt": "Choose the consonant for th. A dental t with a puff, unlike English th.",
+          "answer": "थ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0927",
+          "prompt": "What sound or writing function does ध represent here?",
+          "answer": "d̪ʱ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0927",
+          "prompt": "Choose the consonant for dh. A voiced dental d with breathy release.",
+          "answer": "ध"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092b",
+          "prompt": "What sound or writing function does फ represent here?",
+          "answer": "pʰ ~ f"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092b",
+          "prompt": "Choose the consonant for ph. A p with aspiration in the traditional series. Some words and speakers use f; compare the dotted spelling.",
+          "answer": "फ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092d",
+          "prompt": "What sound or writing function does भ represent here?",
+          "answer": "bʱ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092d",
+          "prompt": "Choose the consonant for bh. A voiced lip closure followed by breath.",
+          "answer": "भ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0936",
+          "prompt": "What sound or writing function does श represent here?",
+          "answer": "ʃ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0936",
+          "prompt": "Choose the consonant for ś. A sh sound. This is the traditionally palatal spelling.",
+          "answer": "श"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0937",
+          "prompt": "What sound or writing function does ष represent here?",
+          "answer": "ʂ ~ ʃ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0937",
+          "prompt": "Choose the consonant for ṣ. The traditional retroflex sh now sounds much like the palatal spelling for many speakers.",
+          "answer": "ष"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092f",
+          "prompt": "What sound or writing function does य represent here?",
+          "answer": "j"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092f",
+          "prompt": "Choose the consonant for y. The consonant at the start of yes.",
+          "answer": "य"
+        }
+      ],
+      "reading": {
+        "text": "भाषा",
+        "reading": "bhāṣā",
+        "meaning": "language",
+        "tokens": [
+          {
+            "id": "hi-092d",
+            "form": "भ"
+          },
+          {
+            "id": "hi-093e",
+            "form": "ा"
+          },
+          {
+            "id": "hi-0937",
+            "form": "ष"
+          },
+          {
+            "id": "hi-093e",
+            "form": "ा"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-09",
+      "title": "Three nasal spellings and a vowel",
+      "symbols": [
+        {
+          "id": "hi-0919",
+          "forms": [
+            "ङ"
+          ],
+          "name": "ṅ letter",
+          "romanisation": "ṅ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ŋ",
+          "hint": "The nasal at the end of sing. The full letter is uncommon in ordinary Hindi print.",
+          "kind": "consonant",
+          "examples": [],
+          "example_hold": "Fewer than two distinct reviewed in-band words demonstrate this spelling and value."
+        },
+        {
+          "id": "hi-091e",
+          "forms": [
+            "ञ"
+          ],
+          "name": "ñ letter",
+          "romanisation": "ñ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɲ",
+          "hint": "A traditional palatal nasal; in modern Hindi print it often occurs inside the conjunct for gy, where it does not sound like isolated ñ.",
+          "kind": "consonant",
+          "examples": [],
+          "example_hold": "Fewer than two distinct reviewed in-band words demonstrate this spelling and value."
+        },
+        {
+          "id": "hi-0902",
+          "forms": [
+            "ं",
+            "◌ं"
+          ],
+          "name": "ṃ mark",
+          "romanisation": "ṃ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "̃ ~ N",
+          "hint": "A dot above can mark a nasalized vowel or a following nasal consonant; read the whole word.",
+          "kind": "sign",
+          "examples": [
+            {
+              "word": "में",
+              "reading": "mẽ",
+              "meaning": "in",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "में",
+                "rank": 2
+              }
+            },
+            {
+              "word": "मैं",
+              "reading": "maĩ",
+              "meaning": "I",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "मैं",
+                "rank": 23
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0901",
+          "forms": [
+            "ँ",
+            "◌ँ"
+          ],
+          "name": "m̐ mark",
+          "romanisation": "m̐",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "̃",
+          "hint": "A small moon and dot nasalize the preceding vowel.",
+          "kind": "sign",
+          "examples": [
+            {
+              "word": "माँ",
+              "reading": "mā̃",
+              "meaning": "mother",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "माँ",
+                "rank": 143
+              }
+            },
+            {
+              "word": "हाँ",
+              "reading": "hā̃",
+              "meaning": "yes",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "हाँ",
+                "rank": 339
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-090b",
+          "forms": [
+            "ऋ"
+          ],
+          "name": "r̥ independent vowel",
+          "romanisation": "r̥",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "rɪ",
+          "hint": "In present-day Hindi this letter is generally heard as ri, as in the word for sage.",
+          "kind": "vowel",
+          "examples": [
+            {
+              "word": "ऋण",
+              "reading": "riṇ",
+              "meaning": "debt",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऋण",
+                "rank": 1444
+              }
+            },
+            {
+              "word": "ऋषि",
+              "reading": "riṣi",
+              "meaning": "sage",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ऋषि",
+                "rank": 1214
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0943",
+          "forms": [
+            "ृ",
+            "◌ृ"
+          ],
+          "name": "r̥ vowel sign",
+          "romanisation": "r̥",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "rɪ",
+          "hint": "This short sign below a consonant is read ri in common Hindi.",
+          "kind": "matra",
+          "examples": [
+            {
+              "word": "कृषि",
+              "reading": "kriṣi",
+              "meaning": "agriculture",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कृषि",
+                "rank": 612
+              }
+            },
+            {
+              "word": "कृपया",
+              "reading": "kripayā",
+              "meaning": "please",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "कृपया",
+                "rank": 441
+              }
+            }
+          ],
+          "formation": "Attach ◌ृ to the base, as in कृ. Read the vowel after the consonant."
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0919",
+          "prompt": "What sound or writing function does ङ represent here?",
+          "answer": "ŋ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0919",
+          "prompt": "Choose the consonant for ṅ. The nasal at the end of sing. The full letter is uncommon in ordinary Hindi print.",
+          "answer": "ङ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091e",
+          "prompt": "What sound or writing function does ञ represent here?",
+          "answer": "ɲ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091e",
+          "prompt": "Choose the consonant for ñ. A traditional palatal nasal; in modern Hindi print it often occurs inside the conjunct for gy, where it does not sound like isolated ñ.",
+          "answer": "ञ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0902",
+          "prompt": "What sound or writing function does ◌ं represent here?",
+          "answer": "̃ ~ N"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0902",
+          "prompt": "Choose the sign for ṃ. A dot above can mark a nasalized vowel or a following nasal consonant; read the whole word.",
+          "answer": "ं"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0901",
+          "prompt": "What sound or writing function does ◌ँ represent here?",
+          "answer": "̃"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0901",
+          "prompt": "Choose the sign for m̐. A small moon and dot nasalize the preceding vowel.",
+          "answer": "ँ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-090b",
+          "prompt": "What sound or writing function does ऋ represent here?",
+          "answer": "rɪ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-090b",
+          "prompt": "Choose the vowel for r̥. In present-day Hindi this letter is generally heard as ri, as in the word for sage.",
+          "answer": "ऋ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0943",
+          "prompt": "What sound or writing function does ◌ृ represent here?",
+          "answer": "rɪ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0943",
+          "prompt": "Choose the matra for r̥. This short sign below a consonant is read ri in common Hindi.",
+          "answer": "ृ"
+        }
+      ],
+      "reading": {
+        "text": "माँ",
+        "reading": "mā̃",
+        "meaning": "mother",
+        "tokens": [
+          {
+            "id": "hi-092e",
+            "form": "म"
+          },
+          {
+            "id": "hi-093e",
+            "form": "ा"
+          },
+          {
+            "id": "hi-0901",
+            "form": "ँ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-10",
+      "title": "The dot changes a consonant",
+      "symbols": [
+        {
+          "id": "hi-0921-093c",
+          "forms": [
+            "ड़"
+          ],
+          "name": "ṛ letter",
+          "romanisation": "ṛ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɽ",
+          "hint": "A curled-back flap made with one quick contact. The dot distinguishes it from the corresponding stop.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "पड़ना",
+              "reading": "paṛnā",
+              "meaning": "to fall",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "पड़ना",
+                "rank": 95
+              }
+            },
+            {
+              "word": "बड़ा",
+              "reading": "baṛā",
+              "meaning": "big",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "बड़ा",
+                "rank": 53
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0922-093c",
+          "forms": [
+            "ढ़"
+          ],
+          "name": "ṛh letter",
+          "romanisation": "ṛh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɽʱ",
+          "hint": "A curled-back flap with breathy release.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "बढ़ना",
+              "reading": "baṛhnā",
+              "meaning": "to grow",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "बढ़ना",
+                "rank": 150
+              }
+            },
+            {
+              "word": "पढ़ना",
+              "reading": "paṛhnā",
+              "meaning": "to read",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "पढ़ना",
+                "rank": 191
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-091c-093c",
+          "forms": [
+            "ज़"
+          ],
+          "name": "z letter",
+          "romanisation": "z",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "z",
+          "hint": "The dotted letter marks a voiced z; some speakers use j.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "नज़र",
+              "reading": "nazar",
+              "meaning": "gaze",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "नज़र",
+                "rank": 432
+              }
+            },
+            {
+              "word": "आवाज़",
+              "reading": "āvāz",
+              "meaning": "voice",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "आवाज़",
+                "rank": 709
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-092b-093c",
+          "forms": [
+            "फ़"
+          ],
+          "name": "f letter",
+          "romanisation": "f",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "f",
+          "hint": "The dotted letter marks the friction sound f as in fine.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "फ़िल्म",
+              "reading": "film",
+              "meaning": "film",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "फ़िल्म",
+                "rank": 642
+              }
+            },
+            {
+              "word": "फ़ोन",
+              "reading": "fon",
+              "meaning": "telephone",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "फ़ोन",
+                "rank": 1357
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0916-093c",
+          "forms": [
+            "ख़"
+          ],
+          "name": "ḵh letter",
+          "romanisation": "ḵh",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "x",
+          "hint": "A scrape at the back of the mouth in borrowed words; some speakers use kh.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "ख़ुद",
+              "reading": "khud",
+              "meaning": "oneself",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ख़ुद",
+                "rank": 1033
+              }
+            },
+            {
+              "word": "ख़बर",
+              "reading": "khabar",
+              "meaning": "news",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ख़बर",
+                "rank": 1926
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-0917-093c",
+          "forms": [
+            "ग़"
+          ],
+          "name": "ġ letter",
+          "romanisation": "ġ",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɣ",
+          "hint": "The voiced back-of-mouth friction sound in some loans; many speakers use g.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "ग़लत",
+              "reading": "ġalat",
+              "meaning": "wrong",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ग़लत",
+                "rank": 1944
+              }
+            }
+          ],
+          "example_hold": "Fewer than two distinct reviewed in-band words demonstrate this spelling and value."
+        },
+        {
+          "id": "hi-0915-093c",
+          "forms": [
+            "क़"
+          ],
+          "name": "q letter",
+          "romanisation": "q",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "q ~ k",
+          "hint": "A back-of-mouth stop farther back than k in some speakers' loanword pronunciation.",
+          "kind": "consonant",
+          "examples": [
+            {
+              "word": "ताक़त",
+              "reading": "tāqat",
+              "meaning": "strength",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ताक़त",
+                "rank": 1167
+              }
+            },
+            {
+              "word": "वक़्त",
+              "reading": "vaqt",
+              "meaning": "time",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "वक़्त",
+                "rank": 695
+              }
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0921-093c",
+          "prompt": "What sound or writing function does ड़ represent here?",
+          "answer": "ɽ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0921-093c",
+          "prompt": "Choose the consonant for ṛ. A curled-back flap made with one quick contact. The dot distinguishes it from the corresponding stop.",
+          "answer": "ड़"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0922-093c",
+          "prompt": "What sound or writing function does ढ़ represent here?",
+          "answer": "ɽʱ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0922-093c",
+          "prompt": "Choose the consonant for ṛh. A curled-back flap with breathy release.",
+          "answer": "ढ़"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091c-093c",
+          "prompt": "What sound or writing function does ज़ represent here?",
+          "answer": "z"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091c-093c",
+          "prompt": "Choose the consonant for z. The dotted letter marks a voiced z; some speakers use j.",
+          "answer": "ज़"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092b-093c",
+          "prompt": "What sound or writing function does फ़ represent here?",
+          "answer": "f"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092b-093c",
+          "prompt": "Choose the consonant for f. The dotted letter marks the friction sound f as in fine.",
+          "answer": "फ़"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0916-093c",
+          "prompt": "What sound or writing function does ख़ represent here?",
+          "answer": "x"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0916-093c",
+          "prompt": "Choose the consonant for ḵh. A scrape at the back of the mouth in borrowed words; some speakers use kh.",
+          "answer": "ख़"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0917-093c",
+          "prompt": "What sound or writing function does ग़ represent here?",
+          "answer": "ɣ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0917-093c",
+          "prompt": "Choose the consonant for ġ. The voiced back-of-mouth friction sound in some loans; many speakers use g.",
+          "answer": "ग़"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0915-093c",
+          "prompt": "What sound or writing function does क़ represent here?",
+          "answer": "q ~ k"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0915-093c",
+          "prompt": "Choose the consonant for q. A back-of-mouth stop farther back than k in some speakers' loanword pronunciation.",
+          "answer": "क़"
+        }
+      ],
+      "reading": {
+        "text": "पढ़",
+        "reading": "paṛh",
+        "meaning": "read (intimate imperative)",
+        "tokens": [
+          {
+            "id": "hi-092a",
+            "form": "प"
+          },
+          {
+            "id": "hi-0922-093c",
+            "form": "ढ़"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hi-11",
+      "title": "Suppress a vowel; join two letters",
+      "symbols": [
+        {
+          "id": "hi-094d",
+          "forms": [
+            "्",
+            "◌्"
+          ],
+          "name": "virāma mark",
+          "romanisation": "virāma",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "∅",
+          "hint": "The short mark below cancels the inherent vowel, often joining the consonant to the next one.",
+          "kind": "sign",
+          "examples": [
+            {
+              "word": "पत्र",
+              "reading": "patra",
+              "meaning": "letter",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "पत्र",
+                "rank": 398
+              }
+            },
+            {
+              "word": "दोस्त",
+              "reading": "dost",
+              "meaning": "friend",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "दोस्त",
+                "rank": 224
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi-092a-094d-0930",
+          "forms": [
+            "प्र"
+          ],
+          "name": "pra conjunct",
+          "romanisation": "pra",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "pr",
+          "hint": "P followed by a tap of r; the cluster shares a vowel.",
+          "kind": "conjunct",
+          "examples": [
+            {
+              "word": "प्रेम",
+              "reading": "prem",
+              "meaning": "love",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "प्रेम",
+                "rank": 268
+              }
+            },
+            {
+              "word": "प्रकार",
+              "reading": "prakār",
+              "meaning": "type",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "प्रकार",
+                "rank": 185
+              }
+            }
+          ],
+          "formation": "प + ् + र → प्र"
+        },
+        {
+          "id": "hi-0924-094d-0930",
+          "forms": [
+            "त्र"
+          ],
+          "name": "tra conjunct",
+          "romanisation": "tra",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "t̪r",
+          "hint": "Start with dental t and move straight into r.",
+          "kind": "conjunct",
+          "examples": [
+            {
+              "word": "मित्र",
+              "reading": "mitra",
+              "meaning": "friend",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "मित्र",
+                "rank": 385
+              }
+            },
+            {
+              "word": "पत्र",
+              "reading": "patra",
+              "meaning": "letter",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "पत्र",
+                "rank": 398
+              }
+            }
+          ],
+          "formation": "त + ् + र → त्र"
+        },
+        {
+          "id": "hi-0938-094d-0924",
+          "forms": [
+            "स्त"
+          ],
+          "name": "sta conjunct",
+          "romanisation": "sta",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "st̪",
+          "hint": "Move from s to the dental t without inserting a vowel between them.",
+          "kind": "conjunct",
+          "examples": [
+            {
+              "word": "रास्ता",
+              "reading": "rāstā",
+              "meaning": "path",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "रास्ता",
+                "rank": 355
+              }
+            },
+            {
+              "word": "दोस्त",
+              "reading": "dost",
+              "meaning": "friend",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "दोस्त",
+                "rank": 224
+              }
+            }
+          ],
+          "formation": "स + ् + त → स्त"
+        },
+        {
+          "id": "hi-0915-094d-0937",
+          "forms": [
+            "क्ष"
+          ],
+          "name": "kṣa conjunct",
+          "romanisation": "kṣa",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "kʃ",
+          "hint": "K followed by a sh sound; the conventional spelling preserves the ṣ letter.",
+          "kind": "conjunct",
+          "examples": [
+            {
+              "word": "शिक्षा",
+              "reading": "śikṣā",
+              "meaning": "education",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "शिक्षा",
+                "rank": 198
+              }
+            },
+            {
+              "word": "परीक्षा",
+              "reading": "parīkṣā",
+              "meaning": "examination",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "परीक्षा",
+                "rank": 332
+              }
+            }
+          ],
+          "formation": "क + ् + ष → क्ष"
+        },
+        {
+          "id": "hi-091c-094d-091e",
+          "forms": [
+            "ज्ञ"
+          ],
+          "name": "jña conjunct",
+          "romanisation": "jña",
+          "system": "ISO 15919-style letter transliteration; learner word readings reflect Standard Hindi schwa deletion",
+          "ipa": "ɡj",
+          "hint": "This traditional j-plus-ñ spelling is usually pronounced gy in modern Hindi.",
+          "kind": "conjunct",
+          "examples": [
+            {
+              "word": "विज्ञान",
+              "reading": "vigyān",
+              "meaning": "science",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "विज्ञान",
+                "rank": 696
+              }
+            },
+            {
+              "word": "ज्ञान",
+              "reading": "gyān",
+              "meaning": "knowledge",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ज्ञान",
+                "rank": 242
+              }
+            }
+          ],
+          "formation": "ज + ् + ञ → ज्ञ"
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-094d",
+          "prompt": "What sound or writing function does ◌् represent here?",
+          "answer": "∅"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-094d",
+          "prompt": "Choose the sign for virāma. The short mark below cancels the inherent vowel, often joining the consonant to the next one.",
+          "answer": "्"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-092a-094d-0930",
+          "prompt": "What sound or writing function does प्र represent here?",
+          "answer": "pr"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-092a-094d-0930",
+          "prompt": "Choose the conjunct for pra. P followed by a tap of r; the cluster shares a vowel.",
+          "answer": "प्र"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0924-094d-0930",
+          "prompt": "What sound or writing function does त्र represent here?",
+          "answer": "t̪r"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0924-094d-0930",
+          "prompt": "Choose the conjunct for tra. Start with dental t and move straight into r.",
+          "answer": "त्र"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0938-094d-0924",
+          "prompt": "What sound or writing function does स्त represent here?",
+          "answer": "st̪"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0938-094d-0924",
+          "prompt": "Choose the conjunct for sta. Move from s to the dental t without inserting a vowel between them.",
+          "answer": "स्त"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-0915-094d-0937",
+          "prompt": "What sound or writing function does क्ष represent here?",
+          "answer": "kʃ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-0915-094d-0937",
+          "prompt": "Choose the conjunct for kṣa. K followed by a sh sound; the conventional spelling preserves the ṣ letter.",
+          "answer": "क्ष"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "hi-091c-094d-091e",
+          "prompt": "What sound or writing function does ज्ञ represent here?",
+          "answer": "ɡj"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "hi-091c-094d-091e",
+          "prompt": "Choose the conjunct for jña. This traditional j-plus-ñ spelling is usually pronounced gy in modern Hindi.",
+          "answer": "ज्ञ"
+        }
+      ],
+      "reading": {
+        "text": "पत्र",
+        "reading": "patra",
+        "meaning": "letter",
+        "tokens": [
+          {
+            "id": "hi-092a",
+            "form": "प"
+          },
+          {
+            "id": "hi-0924-094d-0930",
+            "form": "त्र"
+          }
+        ]
+      }
+    }
+  ]
+}

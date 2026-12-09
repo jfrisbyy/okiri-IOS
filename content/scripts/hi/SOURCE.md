@@ -1,0 +1,15 @@
+# Hindi draft and source scope
+
+[V-doc] Standard Hindi. The letter metadata employs ISO 15919-style spelling values; the pedagogical word readings reflect schwa loss. IPA is specific to the indicated sound or orthographic function. The sequence includes pre-base short i, aspiration and retroflexion, nasal signs, dotted consonants, the virāma and common conjuncts. [Okiri Hindi map](https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/hi.md) · [Phonology](https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/phonology/hi.md)
+
+[V] Wikimedia Commons identifies the stroke-order animation for क as Opiaterein's own work under “Creative Commons Attribution 3.0”. A second resource is credited to JackPotte under “Creative Commons Attribution-Share Alike 3.0”. Both declarations were verified by the per-file Commons extmetadata endpoint on 9 December 2026. The referenced files demonstrate क. Other letters require an individual review. No graphic, geometry or pen sequence was copied. [Opiaterein demonstration](https://commons.wikimedia.org/wiki/File:Deva-%E0%A4%95-order.gif) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/legalcode) · [JackPotte demonstration](https://commons.wikimedia.org/wiki/File:Devanagari_k_%E0%A4%95.gif) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/legalcode)
+
+[I] The currently assessed units and their teaching choices are draft. Address the independent findings before releasing them.
+
+## Private example-word evidence
+
+[V] Rebuilt the private C1 frequency/form tables from the pinned source cache and admitted only original examples whose exact listed word and claimed rank passed the private join (maximum 2,000). The measured full-table digests are `b4a15f96aae94ac334e8797b7240a9dc09a6f090b2385a8b5461f4e6f353a9b5` for lemmas and `0acbc993344ace7a65dd15be5e732cfedebad3daa4d0693b87337849dbebe501` for forms. This package publishes per-example provenance and independently authored pedagogical content. The source wordlists remain outside Git. [C1 build report](https://github.com/jfrisbyy/okiri-IOS/blob/c3899f8e5461f4815db8bd620e2f5190768e7d2d/backend/tools/lexicon/languages/hi/BUILD-REPORT.md)
+
+[V] wordfreq, Robyn Speer and contributors; upstream attributions in pinned NOTICE.md. CC-BY-SA-4.0. The declaration reads “redistributed under a Creative Commons Attribution-ShareAlike 4.0”. Checked 9 December 2026. [Source declaration](https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/README.md) · [Terms](https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt)
+
+[V] English Wiktionary contributors, Hindi entries; extracted by Wiktextract / kaikki.org. See individual page history on en.wiktionary.org for contributing authors. CC-BY-SA-4.0. The declaration reads “This data is made available under the same licenses as Wiktionary - both CC-BY-SA and GFDL.”. Checked 9 December 2026. [Source declaration](https://kaikki.org/dictionary/) · [Terms](https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt)

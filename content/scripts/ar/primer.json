@@ -1,0 +1,1662 @@
+{
+  "version": 1,
+  "language": "ar",
+  "direction": "rtl",
+  "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+  "source_refs": [
+    {
+      "id": "curriculum",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/ar.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "phonology",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/phonology/ar.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "words",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/frequency/ar.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    }
+  ],
+  "units": [
+    {
+      "id": "ar-01",
+      "title": "Follow Arabic from right to left",
+      "symbols": [
+        {
+          "id": "ar-0627",
+          "name": "alif",
+          "forms": [
+            "ا"
+          ],
+          "romanisation": "ā",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "aː",
+          "hint": "An alif can write a long ah; initial alif often carries a hamza or signals a separate spelling convention.",
+          "examples": [
+            {
+              "word": "هذا",
+              "reading": "hāḏā",
+              "meaning": "this (masculine, MSA print)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "هذا",
+                "section": "(هذا",
+                "concept": "script-dagger-alif-and-wasla"
+              }
+            },
+            {
+              "word": "إزاي",
+              "reading": "izzāy",
+              "meaning": "how (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "إزاي",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "right",
+            "isolated": "ا",
+            "initial": null,
+            "medial": null,
+            "final": "ـا"
+          }
+        },
+        {
+          "id": "ar-0628",
+          "name": "bāʾ",
+          "forms": [
+            "ب"
+          ],
+          "romanisation": "b",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "b",
+          "hint": "Close the lips and voice a b. This letter has one dot below.",
+          "examples": [
+            {
+              "word": "بتاع",
+              "reading": "bitāʿ",
+              "meaning": "belonging to (masculine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "بتاع",
+                "section": "دي, مش",
+                "concept": "bitaa3-possession"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ب",
+            "initial": "بـ",
+            "medial": "ـبـ",
+            "final": "ـب"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-062a",
+          "name": "tāʾ",
+          "forms": [
+            "ت"
+          ],
+          "romanisation": "t",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "t",
+          "hint": "A plain t made near the upper teeth; it has two dots above.",
+          "examples": [
+            {
+              "word": "بتاع",
+              "reading": "bitāʿ",
+              "meaning": "belonging to (masculine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "بتاع",
+                "section": "دي, مش",
+                "concept": "bitaa3-possession"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ت",
+            "initial": "تـ",
+            "medial": "ـتـ",
+            "final": "ـت"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0645",
+          "name": "mīm",
+          "forms": [
+            "م"
+          ],
+          "romanisation": "m",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "m",
+          "hint": "Press the lips together and let the voice resonate through the nose.",
+          "examples": [
+            {
+              "word": "مش",
+              "reading": "miš",
+              "meaning": "not (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "مش",
+                "section": "دي, مش",
+                "concept": "negation-mish-ma-sh"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "م",
+            "initial": "مـ",
+            "medial": "ـمـ",
+            "final": "ـم"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-064e",
+          "name": "fatḥa",
+          "forms": [
+            "َ",
+            "◌َ"
+          ],
+          "romanisation": "a",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "a",
+          "hint": "One short sloping mark above the consonant gives a short open vowel.",
+          "examples": [],
+          "joining": {
+            "type": "mark",
+            "isolated": "◌َ",
+            "initial": null,
+            "medial": null,
+            "final": null
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0646",
+          "name": "nūn",
+          "forms": [
+            "ن"
+          ],
+          "romanisation": "n",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "n",
+          "hint": "For n, the tongue meets the ridge behind the front teeth; one dot is above.",
+          "examples": [
+            {
+              "word": "فين",
+              "reading": "fēn",
+              "meaning": "where (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "فين",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            },
+            {
+              "word": "عشان",
+              "reading": "ʿašān",
+              "meaning": "in order to (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "عشان",
+                "section": "دي, مش",
+                "concept": "bare-imperfect-uses"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ن",
+            "initial": "نـ",
+            "medial": "ـنـ",
+            "final": "ـن"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0627",
+          "prompt": "In pausal MSA reading, what sound or written function does ا have?",
+          "answer": "aː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0627",
+          "prompt": "Choose the spelling named alif. An alif can write a long ah; initial alif often carries a hamza or signals a separate spelling convention.",
+          "answer": "ا"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0628",
+          "prompt": "In pausal MSA reading, what sound or written function does ب have?",
+          "answer": "b"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0628",
+          "prompt": "Choose the spelling named bāʾ. Close the lips and voice a b. This letter has one dot below.",
+          "answer": "ب"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-062a",
+          "prompt": "In pausal MSA reading, what sound or written function does ت have?",
+          "answer": "t"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-062a",
+          "prompt": "Choose the spelling named tāʾ. A plain t made near the upper teeth; it has two dots above.",
+          "answer": "ت"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0645",
+          "prompt": "In pausal MSA reading, what sound or written function does م have?",
+          "answer": "m"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0645",
+          "prompt": "Choose the spelling named mīm. Press the lips together and let the voice resonate through the nose.",
+          "answer": "م"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-064e",
+          "prompt": "In pausal MSA reading, what sound or written function does ◌َ have?",
+          "answer": "a"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-064e",
+          "prompt": "Choose the spelling named fatḥa. One short sloping mark above the consonant gives a short open vowel.",
+          "answer": "َ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0646",
+          "prompt": "In pausal MSA reading, what sound or written function does ن have?",
+          "answer": "n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0646",
+          "prompt": "Choose the spelling named nūn. For n, the tongue meets the ridge behind the front teeth; one dot is above.",
+          "answer": "ن"
+        }
+      ],
+      "reading": {
+        "text": "بَاب",
+        "reading": "bāb",
+        "meaning": "door",
+        "tokens": [
+          {
+            "id": "ar-0628",
+            "form": "ب"
+          },
+          {
+            "id": "ar-064e",
+            "form": "َ"
+          },
+          {
+            "id": "ar-0627",
+            "form": "ا"
+          },
+          {
+            "id": "ar-0628",
+            "form": "ب"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-02",
+      "title": "Dots, long vowels and two joining patterns",
+      "symbols": [
+        {
+          "id": "ar-0648",
+          "name": "wāw",
+          "forms": [
+            "و"
+          ],
+          "romanisation": "w / ū",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "w ~ uː",
+          "hint": "It can be the glide at the start of we, or write long oo after a suitable vowel.",
+          "examples": [],
+          "joining": {
+            "type": "right",
+            "isolated": "و",
+            "initial": null,
+            "medial": null,
+            "final": "ـو"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-064a",
+          "name": "yāʾ",
+          "forms": [
+            "ي"
+          ],
+          "romanisation": "y / ī",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "j ~ iː",
+          "hint": "It can be the glide in yes, or write long ee after a suitable vowel.",
+          "examples": [
+            {
+              "word": "دي",
+              "reading": "di",
+              "meaning": "this (feminine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "دي",
+                "section": "دي, مش",
+                "concept": "demonstratives-egy"
+              }
+            },
+            {
+              "word": "إيه",
+              "reading": "ēh",
+              "meaning": "what (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "إيه",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ي",
+            "initial": "يـ",
+            "medial": "ـيـ",
+            "final": "ـي"
+          }
+        },
+        {
+          "id": "ar-0650",
+          "name": "kasra",
+          "forms": [
+            "ِ",
+            "◌ِ"
+          ],
+          "romanisation": "i",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "i",
+          "hint": "A short stroke below the consonant gives the short i vowel.",
+          "examples": [],
+          "joining": {
+            "type": "mark",
+            "isolated": "◌ِ",
+            "initial": null,
+            "medial": null,
+            "final": null
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-064f",
+          "name": "ḍamma",
+          "forms": [
+            "ُ",
+            "◌ُ"
+          ],
+          "romanisation": "u",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "u",
+          "hint": "A small curl above the consonant gives a short rounded u.",
+          "examples": [],
+          "joining": {
+            "type": "mark",
+            "isolated": "◌ُ",
+            "initial": null,
+            "medial": null,
+            "final": null
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0644",
+          "name": "lām",
+          "forms": [
+            "ل"
+          ],
+          "romanisation": "l",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "l",
+          "hint": "Touch the upper gum ridge for a clear l.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ل",
+            "initial": "لـ",
+            "medial": "ـلـ",
+            "final": "ـل"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-062f",
+          "name": "dāl",
+          "forms": [
+            "د"
+          ],
+          "romanisation": "d",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "d",
+          "hint": "A voiced tongue-tip stop. This letter does not join to the next letter on its left.",
+          "examples": [
+            {
+              "word": "ده",
+              "reading": "da",
+              "meaning": "this (masculine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "ده",
+                "section": "word forms",
+                "concept": "demonstratives-egy"
+              }
+            },
+            {
+              "word": "دي",
+              "reading": "di",
+              "meaning": "this (feminine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "دي",
+                "section": "دي, مش",
+                "concept": "demonstratives-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "right",
+            "isolated": "د",
+            "initial": null,
+            "medial": null,
+            "final": "ـد"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0648",
+          "prompt": "In pausal MSA reading, what sound or written function does و have?",
+          "answer": "w ~ uː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0648",
+          "prompt": "Choose the spelling named wāw. It can be the glide at the start of we, or write long oo after a suitable vowel.",
+          "answer": "و"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-064a",
+          "prompt": "In pausal MSA reading, what sound or written function does ي have?",
+          "answer": "j ~ iː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-064a",
+          "prompt": "Choose the spelling named yāʾ. It can be the glide in yes, or write long ee after a suitable vowel.",
+          "answer": "ي"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0650",
+          "prompt": "In pausal MSA reading, what sound or written function does ◌ِ have?",
+          "answer": "i"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0650",
+          "prompt": "Choose the spelling named kasra. A short stroke below the consonant gives the short i vowel.",
+          "answer": "ِ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-064f",
+          "prompt": "In pausal MSA reading, what sound or written function does ◌ُ have?",
+          "answer": "u"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-064f",
+          "prompt": "Choose the spelling named ḍamma. A small curl above the consonant gives a short rounded u.",
+          "answer": "ُ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0644",
+          "prompt": "In pausal MSA reading, what sound or written function does ل have?",
+          "answer": "l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0644",
+          "prompt": "Choose the spelling named lām. Touch the upper gum ridge for a clear l.",
+          "answer": "ل"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-062f",
+          "prompt": "In pausal MSA reading, what sound or written function does د have?",
+          "answer": "d"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-062f",
+          "prompt": "Choose the spelling named dāl. A voiced tongue-tip stop. This letter does not join to the next letter on its left.",
+          "answer": "د"
+        }
+      ],
+      "reading": {
+        "text": "يَد",
+        "reading": "yad",
+        "meaning": "hand",
+        "tokens": [
+          {
+            "id": "ar-064a",
+            "form": "ي"
+          },
+          {
+            "id": "ar-064e",
+            "form": "َ"
+          },
+          {
+            "id": "ar-062f",
+            "form": "د"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-03",
+      "title": "A family of teeth and dots",
+      "symbols": [
+        {
+          "id": "ar-0631",
+          "name": "rāʾ",
+          "forms": [
+            "ر"
+          ],
+          "romanisation": "r",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "r ~ ɾ",
+          "hint": "Tap or trill the tongue tip. The next letter on the left starts separately.",
+          "examples": [],
+          "joining": {
+            "type": "right",
+            "isolated": "ر",
+            "initial": null,
+            "medial": null,
+            "final": "ـر"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0633",
+          "name": "sīn",
+          "forms": [
+            "س"
+          ],
+          "romanisation": "s",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "s",
+          "hint": "A plain hiss like the start of see. The letter has teeth and no dots.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "س",
+            "initial": "سـ",
+            "medial": "ـسـ",
+            "final": "ـس"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0634",
+          "name": "šīn",
+          "forms": [
+            "ش"
+          ],
+          "romanisation": "š",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ʃ",
+          "hint": "The sound at the start of ship. Its three dots sit above the teeth.",
+          "examples": [
+            {
+              "word": "مش",
+              "reading": "miš",
+              "meaning": "not (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "مش",
+                "section": "دي, مش",
+                "concept": "negation-mish-ma-sh"
+              }
+            },
+            {
+              "word": "عشان",
+              "reading": "ʿašān",
+              "meaning": "in order to (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "عشان",
+                "section": "دي, مش",
+                "concept": "bare-imperfect-uses"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ش",
+            "initial": "شـ",
+            "medial": "ـشـ",
+            "final": "ـش"
+          }
+        },
+        {
+          "id": "ar-0632",
+          "name": "zāy",
+          "forms": [
+            "ز"
+          ],
+          "romanisation": "z",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "z",
+          "hint": "A voiced z, with one dot over the shape related to r.",
+          "examples": [
+            {
+              "word": "عايز",
+              "reading": "ʿāyiz",
+              "meaning": "wanting (masculine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "عايز",
+                "section": "دي, مش",
+                "concept": "wanting-and-can-egy"
+              }
+            },
+            {
+              "word": "إزاي",
+              "reading": "izzāy",
+              "meaning": "how (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "إزاي",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "right",
+            "isolated": "ز",
+            "initial": null,
+            "medial": null,
+            "final": "ـز"
+          }
+        },
+        {
+          "id": "ar-062b",
+          "name": "ṯāʾ",
+          "forms": [
+            "ث"
+          ],
+          "romanisation": "ṯ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "θ",
+          "hint": "In MSA use th as in thin. Many Egyptian words have t or s according to the word.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ث",
+            "initial": "ثـ",
+            "medial": "ـثـ",
+            "final": "ـث"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0630",
+          "name": "ḏāl",
+          "forms": [
+            "ذ"
+          ],
+          "romanisation": "ḏ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ð",
+          "hint": "In MSA use th as in this. Egyptian cognates often have d or z.",
+          "examples": [
+            {
+              "word": "هذه",
+              "reading": "hāḏihi",
+              "meaning": "this (feminine, MSA print)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "هذه",
+                "section": "(هذا",
+                "concept": "script-dagger-alif-and-wasla"
+              }
+            },
+            {
+              "word": "هذا",
+              "reading": "hāḏā",
+              "meaning": "this (masculine, MSA print)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "هذا",
+                "section": "(هذا",
+                "concept": "script-dagger-alif-and-wasla"
+              }
+            }
+          ],
+          "joining": {
+            "type": "right",
+            "isolated": "ذ",
+            "initial": null,
+            "medial": null,
+            "final": "ـذ"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0631",
+          "prompt": "In pausal MSA reading, what sound or written function does ر have?",
+          "answer": "r ~ ɾ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0631",
+          "prompt": "Choose the spelling named rāʾ. Tap or trill the tongue tip. The next letter on the left starts separately.",
+          "answer": "ر"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0633",
+          "prompt": "In pausal MSA reading, what sound or written function does س have?",
+          "answer": "s"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0633",
+          "prompt": "Choose the spelling named sīn. A plain hiss like the start of see. The letter has teeth and no dots.",
+          "answer": "س"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0634",
+          "prompt": "In pausal MSA reading, what sound or written function does ش have?",
+          "answer": "ʃ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0634",
+          "prompt": "Choose the spelling named šīn. The sound at the start of ship. Its three dots sit above the teeth.",
+          "answer": "ش"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0632",
+          "prompt": "In pausal MSA reading, what sound or written function does ز have?",
+          "answer": "z"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0632",
+          "prompt": "Choose the spelling named zāy. A voiced z, with one dot over the shape related to r.",
+          "answer": "ز"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-062b",
+          "prompt": "In pausal MSA reading, what sound or written function does ث have?",
+          "answer": "θ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-062b",
+          "prompt": "Choose the spelling named ṯāʾ. In MSA use th as in thin. Many Egyptian words have t or s according to the word.",
+          "answer": "ث"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0630",
+          "prompt": "In pausal MSA reading, what sound or written function does ذ have?",
+          "answer": "ð"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0630",
+          "prompt": "Choose the spelling named ḏāl. In MSA use th as in this. Egyptian cognates often have d or z.",
+          "answer": "ذ"
+        }
+      ],
+      "reading": {
+        "text": "دَرس",
+        "reading": "dars",
+        "meaning": "lesson",
+        "tokens": [
+          {
+            "id": "ar-062f",
+            "form": "د"
+          },
+          {
+            "id": "ar-064e",
+            "form": "َ"
+          },
+          {
+            "id": "ar-0631",
+            "form": "ر"
+          },
+          {
+            "id": "ar-0633",
+            "form": "س"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-04",
+      "title": "The bowl-shaped family and breath",
+      "symbols": [
+        {
+          "id": "ar-062c",
+          "name": "ǧīm",
+          "forms": [
+            "ج"
+          ],
+          "romanisation": "ǧ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "dʒ",
+          "hint": "Common broadcast MSA has j as in jump; Cairene commonly has hard g as in go.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ج",
+            "initial": "جـ",
+            "medial": "ـجـ",
+            "final": "ـج"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-062d",
+          "name": "ḥāʾ",
+          "forms": [
+            "ح"
+          ],
+          "romanisation": "ḥ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ħ",
+          "hint": "Use a voiceless narrowing deep in the throat, stronger and lower than English h.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ح",
+            "initial": "حـ",
+            "medial": "ـحـ",
+            "final": "ـح"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-062e",
+          "name": "ḫāʾ",
+          "forms": [
+            "خ"
+          ],
+          "romanisation": "ḫ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "x ~ χ",
+          "hint": "A voiceless scrape at the back of the mouth, as in Scottish loch.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "خ",
+            "initial": "خـ",
+            "medial": "ـخـ",
+            "final": "ـخ"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0647",
+          "name": "hāʾ",
+          "forms": [
+            "ه"
+          ],
+          "romanisation": "h",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "h",
+          "hint": "A light breath like English h, distinct from the deeper voiceless pharyngeal.",
+          "examples": [
+            {
+              "word": "ده",
+              "reading": "da",
+              "meaning": "this (masculine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "ده",
+                "section": "word forms",
+                "concept": "demonstratives-egy"
+              }
+            },
+            {
+              "word": "إيه",
+              "reading": "ēh",
+              "meaning": "what (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "إيه",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ه",
+            "initial": "هـ",
+            "medial": "ـهـ",
+            "final": "ـه"
+          }
+        },
+        {
+          "id": "ar-0639",
+          "name": "ʿayn",
+          "forms": [
+            "ع"
+          ],
+          "romanisation": "ʿ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ʕ",
+          "hint": "Narrow the pharynx while voicing; English has no close consonant equivalent.",
+          "examples": [
+            {
+              "word": "بتاع",
+              "reading": "bitāʿ",
+              "meaning": "belonging to (masculine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "بتاع",
+                "section": "دي, مش",
+                "concept": "bitaa3-possession"
+              }
+            },
+            {
+              "word": "عايز",
+              "reading": "ʿāyiz",
+              "meaning": "wanting (masculine, Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "عايز",
+                "section": "دي, مش",
+                "concept": "wanting-and-can-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ع",
+            "initial": "عـ",
+            "medial": "ـعـ",
+            "final": "ـع"
+          }
+        },
+        {
+          "id": "ar-063a",
+          "name": "ġayn",
+          "forms": [
+            "غ"
+          ],
+          "romanisation": "ġ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ɣ ~ ʁ",
+          "hint": "Voice the friction at the back of the mouth. It has a dot above.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "غ",
+            "initial": "غـ",
+            "medial": "ـغـ",
+            "final": "ـغ"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-062c",
+          "prompt": "In pausal MSA reading, what sound or written function does ج have?",
+          "answer": "dʒ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-062c",
+          "prompt": "Choose the spelling named ǧīm. Common broadcast MSA has j as in jump; Cairene commonly has hard g as in go.",
+          "answer": "ج"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-062d",
+          "prompt": "In pausal MSA reading, what sound or written function does ح have?",
+          "answer": "ħ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-062d",
+          "prompt": "Choose the spelling named ḥāʾ. Use a voiceless narrowing deep in the throat, stronger and lower than English h.",
+          "answer": "ح"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-062e",
+          "prompt": "In pausal MSA reading, what sound or written function does خ have?",
+          "answer": "x ~ χ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-062e",
+          "prompt": "Choose the spelling named ḫāʾ. A voiceless scrape at the back of the mouth, as in Scottish loch.",
+          "answer": "خ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0647",
+          "prompt": "In pausal MSA reading, what sound or written function does ه have?",
+          "answer": "h"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0647",
+          "prompt": "Choose the spelling named hāʾ. A light breath like English h, distinct from the deeper voiceless pharyngeal.",
+          "answer": "ه"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0639",
+          "prompt": "In pausal MSA reading, what sound or written function does ع have?",
+          "answer": "ʕ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0639",
+          "prompt": "Choose the spelling named ʿayn. Narrow the pharynx while voicing; English has no close consonant equivalent.",
+          "answer": "ع"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-063a",
+          "prompt": "In pausal MSA reading, what sound or written function does غ have?",
+          "answer": "ɣ ~ ʁ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-063a",
+          "prompt": "Choose the spelling named ġayn. Voice the friction at the back of the mouth. It has a dot above.",
+          "answer": "غ"
+        }
+      ],
+      "reading": {
+        "text": "حَلِيب",
+        "reading": "ḥalīb",
+        "meaning": "milk",
+        "tokens": [
+          {
+            "id": "ar-062d",
+            "form": "ح"
+          },
+          {
+            "id": "ar-064e",
+            "form": "َ"
+          },
+          {
+            "id": "ar-0644",
+            "form": "ل"
+          },
+          {
+            "id": "ar-0650",
+            "form": "ِ"
+          },
+          {
+            "id": "ar-064a",
+            "form": "ي"
+          },
+          {
+            "id": "ar-0628",
+            "form": "ب"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-05",
+      "title": "Contrast plain and emphatic consonants",
+      "symbols": [
+        {
+          "id": "ar-0635",
+          "name": "ṣād",
+          "forms": [
+            "ص"
+          ],
+          "romanisation": "ṣ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "sˤ",
+          "hint": "A retracted, darker s; compare the lighter s in sīn.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ص",
+            "initial": "صـ",
+            "medial": "ـصـ",
+            "final": "ـص"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0636",
+          "name": "ḍād",
+          "forms": [
+            "ض"
+          ],
+          "romanisation": "ḍ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "dˤ",
+          "hint": "A voiced stop like d with the back of the tongue drawn back.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ض",
+            "initial": "ضـ",
+            "medial": "ـضـ",
+            "final": "ـض"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0637",
+          "name": "ṭāʾ",
+          "forms": [
+            "ط"
+          ],
+          "romanisation": "ṭ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "tˤ",
+          "hint": "A retracted tongue-tip t; compare plain tāʾ.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ط",
+            "initial": "طـ",
+            "medial": "ـطـ",
+            "final": "ـط"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0638",
+          "name": "ẓāʾ",
+          "forms": [
+            "ظ"
+          ],
+          "romanisation": "ẓ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ðˤ",
+          "hint": "In careful MSA use a retracted voiced th; Cairene words often have a darker z or d.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ظ",
+            "initial": "ظـ",
+            "medial": "ـظـ",
+            "final": "ـظ"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0643",
+          "name": "kāf",
+          "forms": [
+            "ك"
+          ],
+          "romanisation": "k",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "k",
+          "hint": "A plain k consonant from the soft palate.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ك",
+            "initial": "كـ",
+            "medial": "ـكـ",
+            "final": "ـك"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0642",
+          "name": "qāf",
+          "forms": [
+            "ق"
+          ],
+          "romanisation": "q",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "q",
+          "hint": "A stop farther back than k in MSA. Much Cairene everyday vocabulary has a glottal stop here.",
+          "examples": [],
+          "joining": {
+            "type": "dual",
+            "isolated": "ق",
+            "initial": "قـ",
+            "medial": "ـقـ",
+            "final": "ـق"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0635",
+          "prompt": "In pausal MSA reading, what sound or written function does ص have?",
+          "answer": "sˤ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0635",
+          "prompt": "Choose the spelling named ṣād. A retracted, darker s; compare the lighter s in sīn.",
+          "answer": "ص"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0636",
+          "prompt": "In pausal MSA reading, what sound or written function does ض have?",
+          "answer": "dˤ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0636",
+          "prompt": "Choose the spelling named ḍād. A voiced stop like d with the back of the tongue drawn back.",
+          "answer": "ض"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0637",
+          "prompt": "In pausal MSA reading, what sound or written function does ط have?",
+          "answer": "tˤ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0637",
+          "prompt": "Choose the spelling named ṭāʾ. A retracted tongue-tip t; compare plain tāʾ.",
+          "answer": "ط"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0638",
+          "prompt": "In pausal MSA reading, what sound or written function does ظ have?",
+          "answer": "ðˤ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0638",
+          "prompt": "Choose the spelling named ẓāʾ. In careful MSA use a retracted voiced th; Cairene words often have a darker z or d.",
+          "answer": "ظ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0643",
+          "prompt": "In pausal MSA reading, what sound or written function does ك have?",
+          "answer": "k"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0643",
+          "prompt": "Choose the spelling named kāf. A plain k consonant from the soft palate.",
+          "answer": "ك"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0642",
+          "prompt": "In pausal MSA reading, what sound or written function does ق have?",
+          "answer": "q"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0642",
+          "prompt": "Choose the spelling named qāf. A stop farther back than k in MSA. Much Cairene everyday vocabulary has a glottal stop here.",
+          "answer": "ق"
+        }
+      ],
+      "reading": {
+        "text": "قَمَر",
+        "reading": "qamar",
+        "meaning": "moon",
+        "tokens": [
+          {
+            "id": "ar-0642",
+            "form": "ق"
+          },
+          {
+            "id": "ar-064e",
+            "form": "َ"
+          },
+          {
+            "id": "ar-0645",
+            "form": "م"
+          },
+          {
+            "id": "ar-064e",
+            "form": "َ"
+          },
+          {
+            "id": "ar-0631",
+            "form": "ر"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-06",
+      "title": "Complete the basic alphabet and marks",
+      "symbols": [
+        {
+          "id": "ar-0641",
+          "name": "fāʾ",
+          "forms": [
+            "ف"
+          ],
+          "romanisation": "f",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "f",
+          "hint": "Blow between upper teeth and lower lip as in fine; one dot above.",
+          "examples": [
+            {
+              "word": "فين",
+              "reading": "fēn",
+              "meaning": "where (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "فين",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "dual",
+            "isolated": "ف",
+            "initial": "فـ",
+            "medial": "ـفـ",
+            "final": "ـف"
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0621",
+          "name": "hamza",
+          "forms": [
+            "ء",
+            "أ",
+            "إ",
+            "ؤ",
+            "ئ"
+          ],
+          "romanisation": "ʾ",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ʔ",
+          "hint": "Briefly close the glottis as between the syllables of uh-oh. A hamza may stand alone or use a seat.",
+          "examples": [
+            {
+              "word": "إيه",
+              "reading": "ēh",
+              "meaning": "what (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "إيه",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            },
+            {
+              "word": "إزاي",
+              "reading": "izzāy",
+              "meaning": "how (Egyptian)",
+              "evidence": {
+                "source": "a1-map",
+                "entry": "إزاي",
+                "section": "دي, مش",
+                "concept": "questions-egy"
+              }
+            }
+          ],
+          "joining": {
+            "type": "none",
+            "isolated": "ء",
+            "initial": null,
+            "medial": null,
+            "final": null,
+            "note": "Joining here describes standalone hamza. The seated forms shown as alternates follow their carriers."
+          }
+        },
+        {
+          "id": "ar-0629",
+          "name": "tāʾ marbūṭa",
+          "forms": [
+            "ة"
+          ],
+          "romanisation": "a / t",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "a ~ t",
+          "hint": "Most often a final a in pausal reading, but a t is heard in a linked construct or with inflection.",
+          "examples": [],
+          "joining": {
+            "type": "right",
+            "isolated": "ة",
+            "initial": null,
+            "medial": null,
+            "final": "ـة",
+            "note": "This spelling is word-final. Isolated describes its display when no preceding join is possible."
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0649",
+          "name": "alif maqṣūra",
+          "forms": [
+            "ى"
+          ],
+          "romanisation": "ā",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "aː",
+          "hint": "At a word end this dotless shape writes long ā in Standard Arabic; compare the dotted yāʾ.",
+          "examples": [],
+          "joining": {
+            "type": "right",
+            "isolated": "ى",
+            "initial": null,
+            "medial": null,
+            "final": "ـى",
+            "note": "This spelling is word-final. Isolated describes its display when no preceding join is possible."
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0652",
+          "name": "sukūn",
+          "forms": [
+            "ْ",
+            "◌ْ"
+          ],
+          "romanisation": "∅",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "∅",
+          "hint": "A small circle above a consonant marks the absence of a following short vowel.",
+          "examples": [],
+          "joining": {
+            "type": "mark",
+            "isolated": "◌ْ",
+            "initial": null,
+            "medial": null,
+            "final": null
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        },
+        {
+          "id": "ar-0651",
+          "name": "šadda",
+          "forms": [
+            "ّ",
+            "◌ّ"
+          ],
+          "romanisation": "doubling",
+          "system": "DIN 31635-style transliteration (MSA); explicit Cairo reading for Egyptian words",
+          "ipa": "ː",
+          "hint": "Hold the consonant longer; the doubled sound counts twice in the sequence.",
+          "examples": [],
+          "joining": {
+            "type": "mark",
+            "isolated": "◌ّ",
+            "initial": null,
+            "medial": null,
+            "final": null
+          },
+          "example_hold": "Fewer than two distinct spellings have both frequency-plan and explicit A1 teaching evidence; the Egyptian C1 table is unavailable."
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0641",
+          "prompt": "In pausal MSA reading, what sound or written function does ف have?",
+          "answer": "f"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0641",
+          "prompt": "Choose the spelling named fāʾ. Blow between upper teeth and lower lip as in fine; one dot above.",
+          "answer": "ف"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0621",
+          "prompt": "In pausal MSA reading, what sound or written function does ء have?",
+          "answer": "ʔ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0621",
+          "prompt": "Choose the spelling named hamza. Briefly close the glottis as between the syllables of uh-oh. A hamza may stand alone or use a seat.",
+          "answer": "ء"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0629",
+          "prompt": "In pausal MSA reading, what sound or written function does ة have?",
+          "answer": "a ~ t"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0629",
+          "prompt": "Choose the spelling named tāʾ marbūṭa. Most often a final a in pausal reading, but a t is heard in a linked construct or with inflection.",
+          "answer": "ة"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0649",
+          "prompt": "In pausal MSA reading, what sound or written function does ى have?",
+          "answer": "aː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0649",
+          "prompt": "Choose the spelling named alif maqṣūra. At a word end this dotless shape writes long ā in Standard Arabic; compare the dotted yāʾ.",
+          "answer": "ى"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0652",
+          "prompt": "In pausal MSA reading, what sound or written function does ◌ْ have?",
+          "answer": "∅"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0652",
+          "prompt": "Choose the spelling named sukūn. A small circle above a consonant marks the absence of a following short vowel.",
+          "answer": "ْ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ar-0651",
+          "prompt": "In pausal MSA reading, what sound or written function does ◌ّ have?",
+          "answer": "ː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ar-0651",
+          "prompt": "Choose the spelling named šadda. Hold the consonant longer; the doubled sound counts twice in the sequence.",
+          "answer": "ّ"
+        }
+      ],
+      "reading": {
+        "text": "كِتَاب",
+        "reading": "kitāb",
+        "meaning": "book",
+        "tokens": [
+          {
+            "id": "ar-0643",
+            "form": "ك"
+          },
+          {
+            "id": "ar-0650",
+            "form": "ِ"
+          },
+          {
+            "id": "ar-062a",
+            "form": "ت"
+          },
+          {
+            "id": "ar-064e",
+            "form": "َ"
+          },
+          {
+            "id": "ar-0627",
+            "form": "ا"
+          },
+          {
+            "id": "ar-0628",
+            "form": "ب"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Independent Hindi primer pedagogy review
+
+[V-doc] SHA-256 `62e2a2a2d1638e7e78dd28f59b4817862a673b70cef6a71a3325cafd9577902d`, 69 symbols, 69 drills in each direction, 11 sequential unit readings. All eleven reading token IDs and written forms exactly match an item already encountered by the end of the current unit. No future symbol is required in the scored reading tokens. This check is confined to the printed representations; IPA labels do not verify an actual sound recording.
+
+| Priority | Location | Finding |
+|---|---|---|
+| Moderate | `hi-02`, `hi-04`, `hi-05` | The notes do explain that short-i appears on the left but follows its consonant in speech; independent ai/au and their dependent signs are present. The unit readings *नाम, तेल, दाल* do not require pre-base short-i, ai or au. Add targeted combinations using known letters (e.g. *मिल*, *कैसा*, *कौन*, after the needed symbols have been taught), each with a complete token segmentation. This exercises reading mechanics beyond matching a sign to its printed label. If limited to one reading per unit, rotate the affected units' readings. |
+| Moderate | `hi-11` | *पत्र* tests a combined त्र, which is useful, but the two isolated virāma drills ask for ∅ or the named sign. Supply a compositional contrast or extra taught-only reading showing which inherent vowel is cancelled in a sequence, or a drill explaining the difference between the independent consonant and its halant form. A lone ∅ is a convention; display its meaning explicitly to learners. |
+| Low | Word examples versus assessed readings | Examples in early letter cards such as *एक* and *कई* contain letters whose formal units come later. This is acceptable as a clearly marked preview or illustrated example. The renderer must not treat every example as a cumulative independent decoding test. The unit readings themselves pass the sequencing check. |
+| Low | `hi-09` | ङ and ञ have empty example arrays and a limited introductory role. Avoid implying full productive decoding through these rare independent signs; keep the explanation linked to later conjuncts. The ज्ञ note correctly warns that the conventional spelling alone does not give a modern reader the isolated-letter sequence as spoken. |
+
+[I] Nasalization and retroflex/aspirated contrasts deserve later live/audio assessment. The 138 reverse-direction prompts cover all listed symbols, but a text clue disambiguating an independent vowel and a dependent sign tests a different skill from hearing and producing a complete word. No A review was consulted.

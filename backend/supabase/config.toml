@@ -28,6 +28,11 @@ verify_jwt = false
 [functions.search]
 verify_jwt = false
 
+# The iOS catalogue query, preview and open routes serve public Personal discovery.
+# The typed-search handler verifies the requested scope before reading catalogue data.
+[functions.typed-search]
+verify_jwt = false
+
 [functions.events]
 verify_jwt = false
 

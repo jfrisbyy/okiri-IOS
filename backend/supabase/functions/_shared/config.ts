@@ -11,6 +11,8 @@
 //
 // Pure module: no Deno APIs at load time, so the unit tests import it freely.
 
+import { packedFeedLanguages } from "./target_pack.ts";
+
 export type CefrBand = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 
 /** CEFR bands in order; the index + 1 is the `band_rank` stored in the database. */
@@ -54,7 +56,7 @@ export const CONFIG = {
    */
   defaultLanguage: "fr",
   /** Every configured target language. French is the first configuration. */
-  languages: {
+  languages: packedFeedLanguages({
     fr: {
       code: "fr",
       displayName: "French",
@@ -67,7 +69,7 @@ export const CONFIG = {
       bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000],
       lexiconVersion: null,
     },
-  } as Record<string, LanguageConfig>,
+  }),
 
   // MARK: YouTube quota — 10,000 units a day per key, reset at midnight Pacific time.
   quota: {

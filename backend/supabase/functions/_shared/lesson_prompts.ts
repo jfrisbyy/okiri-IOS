@@ -10,6 +10,7 @@
 import { CONFIG } from "./config.ts";
 import type { CefrBand } from "./config.ts";
 import { nativeName, targetName } from "./languages.ts";
+import { packedStarterName } from "./target_pack.ts";
 import { BLANK_TOKEN, comprehensionInNative } from "./lesson_contract.ts";
 import type { LessonNeed, LibraryItem } from "./lesson_contract.ts";
 import type { Prompt } from "./prompts.ts";
@@ -82,7 +83,7 @@ export interface GenerationInput {
 /** The generation prompt for one need. */
 export function generationPrompt(input: GenerationInput): Prompt {
   const n = input.need;
-  const target = targetName(n.language);
+  const target = packedStarterName(n.language) ?? targetName(n.language);
   const native = input.nativeLanguage === null ? target : nativeName(input.nativeLanguage);
   const lines: string[] = [];
   lines.push(`You write graded practice for Okiri, a language-learning app. Target language: ${target}. CEFR level: ${n.level} (${LEVEL_TEXT[n.level]}).`);
@@ -119,7 +120,7 @@ export function generationPrompt(input: GenerationInput): Prompt {
 
 /** The judge: correct, natural target language and exactly one defensible answer per question. */
 export function lessonJudgePrompt(item: LibraryItem, sourceText: string | null): Prompt {
-  const target = targetName(item.language);
+  const target = packedStarterName(item.language) ?? targetName(item.language);
   const native = item.nativeLanguage === null ? null : nativeName(item.nativeLanguage);
   const view = {
     type: item.type, level: item.level, conceptId: item.conceptId, title: item.title, intro: item.intro, scenario: item.scenario,

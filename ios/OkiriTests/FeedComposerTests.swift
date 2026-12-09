@@ -100,7 +100,7 @@ enum ComposerFixtures {
 struct FeedComposerTests {
     @Test func frozenBasketballPoolReplaysTasteDiversityAndSeededExploration() throws {
         let now = EngineFixtures.now
-        let tree = FeedTopicTree.bundled
+        let tree = try FeedTopicTreeTests.shippedTree()
         let basketball = try #require(tree.id(forSlug: "basketball"))
         let tennis = try #require(tree.id(forSlug: "tennis"))
         func video(_ id: String, creator: String, topic: FeedTopic = .sports, node: Int) -> FeedItem {

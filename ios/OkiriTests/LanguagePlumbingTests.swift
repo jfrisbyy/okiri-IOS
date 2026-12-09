@@ -223,7 +223,7 @@ struct LanguagePlumbingTests {
         let scratch = ScratchDefaults()
         let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
-        let tree = FeedTopicTree.bundled
+        let tree = try FeedTopicTreeTests.shippedTree()
         let basketball = try #require(tree.id(forSlug: "basketball"))
         let frenchScope = store.feedTasteScope(targetLanguageCode: "fr")
         let school = store.feedTasteScope(targetLanguageCode: "fr", context: .school(classID: "class-fixture"))
@@ -301,7 +301,7 @@ struct LanguagePlumbingTests {
     @Test func declaredBroadInterestsCopyOnceAndLoseToTargetSettings() throws {
         let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let store = AppStore(persistence: nil, languageRegistry: [.french, es])
-        let tree = FeedTopicTree.bundled
+        let tree = try FeedTopicTreeTests.shippedTree()
         let french = store.feedTasteScope(targetLanguageCode: "fr")
         let parkedFrenchModel = FeedModel(store: store)
         store.setDeclaredFeedInterests([.sports, .politics], in: french, tree: tree)

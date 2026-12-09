@@ -402,6 +402,7 @@ export function build({ draft = false, landing = false, out, company, include = 
     "/*",
     "  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
     "  X-Content-Type-Options: nosniff",
+    "  Cache-Control: no-transform",
     "  Referrer-Policy: strict-origin-when-cross-origin",
     "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
     "  Cross-Origin-Opener-Policy: same-origin",

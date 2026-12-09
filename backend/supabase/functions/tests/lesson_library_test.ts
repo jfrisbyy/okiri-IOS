@@ -429,13 +429,13 @@ Deno.test("the starter job fills one shared item per concept and native language
     const h = harness();
     const plan = { language, concepts: [{ id: "negation", level: "A1" as const }, { id: "passe-compose-avoir", level: "A2" as const }], natives: ["en", "hi"] };
     const first = await runStarterSet(h.deps, plan, () => 1_000);
-    assertEquals(first, { generated: 4, present: 0, failed: 0, stopped: "done" });
+    assertEquals(first, { generated: 4, present: 0, failed: 0, unknownConcepts: [], stopped: "done" });
     for (const { item } of h.store.items.values()) {
       assert(!item.personal && item.theme === null && item.targets.length === 0);
       assertEquals(itemProblems(item), []);
     }
     const again = await runStarterSet(h.deps, plan, () => 1_000);
-    assertEquals(again, { generated: 0, present: 4, failed: 0, stopped: "done" });
+    assertEquals(again, { generated: 0, present: 4, failed: 0, unknownConcepts: [], stopped: "done" });
 
     const t = harness();
     assertEquals((await runStarterSet(t.deps, plan, () => 0)).stopped, "time");

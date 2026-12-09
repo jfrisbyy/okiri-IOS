@@ -203,6 +203,11 @@ final class KidsAppModel {
         return true
     }
 
+    func removePin() {
+        family.pinHash = nil
+        persist()
+    }
+
     func verifyPin(_ pin: String) -> Bool {
         guard let hash = family.pinHash else { return false }
         return KidsPin.verify(pin, against: hash)

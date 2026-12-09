@@ -1,6 +1,8 @@
 # Teaching notes, reviews and the completeness check (languages B draft standard)
 
-**Status:** working standard for session 8 of the 24-hour push (languages B: Slavic, Greek,
+**Superseded (9 Dec 2026, ~17:40 UTC):** session 7 posted `docs/languages/STANDARD.md`, which is now the standard for all 44 languages. The per-language files written in the format below are being migrated to it (five files per language, gate blocks, the coverage block in the map). This file stays as the record of the interim format.
+
+**Former status:** working standard for session 8 of the 24-hour push (languages B: Slavic, Greek,
 Turkish, Asian, African and Creole), 9 December 2026. Session 7 owns the shared standard at
 `docs/languages/STANDARD.md` (branch `claude/p24-langs-a`). When that file is posted, this one
 is reconciled with it and the per-language files are migrated to its names and gate. Until

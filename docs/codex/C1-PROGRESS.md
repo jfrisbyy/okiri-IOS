@@ -23,7 +23,7 @@
 - [x] af — measured 2,315 lemmas and 2,807 form–lemma rows. [Report](../../backend/tools/lexicon/languages/af/BUILD-REPORT.md)
 - [x] hu — measured 28,515 lemmas and 471,341 form–lemma rows. [Report](../../backend/tools/lexicon/languages/hu/BUILD-REPORT.md)
 - [x] cs — measured 122,139 lemmas and 122,139 form–lemma rows. [Report](../../backend/tools/lexicon/languages/cs/BUILD-REPORT.md)
-- [ ] sk source, grant, mapping, measurement.
+- [x] sk — measured 11,714 lemmas and 22,993 form–lemma rows. [Report](../../backend/tools/lexicon/languages/sk/BUILD-REPORT.md)
 - [ ] hr source, grant, mapping, measurement.
 - [ ] ru source, grant, mapping, measurement.
 - [ ] el source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for sk.
+Publish checked report for hr.
 
 ## Commits
 

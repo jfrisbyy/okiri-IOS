@@ -7,3 +7,5 @@
 [V-doc] B for concepts 21–30 at 97c6ae4. One of the three clock questions now tests the amount due in kronor and öre using four prices with comma decimals. The skoldörr question now contrasts skoldörr, skol dörr, dörrskol and skoladörr. The matched family relationships are retained.
 
 [V-doc] Accuracy A 11–40 at 7ed064f. The teacher thanks the learner unambiguously, väns is now the genitive blank, and paired statement/question examples explain tycker om. Formal reading-only denna/detta teaching rows have testable false. The nurse works the night shift, and the last-Monday probe and explanation both use “Jag kom hit i måndags.”
+
+[V-doc] B 31–40 at 7ed064f. The learner interprets the whole action gå ut through matched action phrases. A new unmodified occupation after är checks the bare noun. Written vowel-quantity exercise results remain separate from acoustic proficiency.

@@ -6596,17 +6596,17 @@
         },
         {
           "id": "jobs-vocab.p2",
-          "fr": "Jag arbetar som kock.",
-          "en": "cook",
-          "ex": "Jag arbetar som kock.",
-          "exEn": "I work as a cook.",
+          "fr": "Sofia är ___ på en restaurang.",
+          "en": "kock",
+          "ex": "Sofia är kock på en restaurang.",
+          "exEn": "Sofia is a cook in a restaurant.",
           "options": [
-            "baker",
-            "carpenter",
-            "waiter"
+            "ett kock",
+            "kocken en",
+            "kockar"
           ],
           "mode": "recognition",
-          "ask": "Jag arbetar som kock. — In this sentence, what does “kock” mean?"
+          "ask": "Sofia är ___ på en restaurang. — Give the plain occupational label without evaluating Sofia. Which is the normal unmodified profession after är?"
         },
         {
           "id": "jobs-vocab.p3",
@@ -7149,16 +7149,16 @@
         {
           "id": "common-verbs.p2",
           "fr": "Vi går ut efter maten.",
-          "en": "out",
+          "en": "go outside",
           "ex": "Vi går ut efter maten.",
           "exEn": "We go out after the meal.",
           "options": [
-            "in",
-            "down",
-            "home"
+            "go downstairs",
+            "go back inside",
+            "go to bed"
           ],
           "mode": "recognition",
-          "ask": "Vi går ut efter maten. — In this sentence, what does “ut” mean?"
+          "ask": "Vi går ut efter maten. — Which action do we take after eating?"
         },
         {
           "id": "common-verbs.p3",
@@ -10668,6 +10668,1846 @@
           ],
           "mode": "recognition",
           "ask": "Hej elever, ser ni tavlan? — Who is ni addressing?"
+        }
+      ]
+    },
+    {
+      "id": "past-tense-verb-groups",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+        "examples": [
+          {
+            "fr": "Igår pratade vi med grannen.",
+            "en": "Yesterday we talked to the neighbour.",
+            "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur."
+          },
+          {
+            "fr": "I fredags ringde hon mig.",
+            "en": "She called me last Friday.",
+            "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Han skrev sitt namn.",
+            "en": "He wrote his name.",
+            "note": "Skriva changes its vowel in the past."
+          }
+        ],
+        "commonMistake": "Do not rely on an ending alone. Skriva becomes skrev, and köpa becomes köpte. Learn each past form in a scene with a past time."
+      },
+      "items": [
+        {
+          "id": "past-tense-verb-groups.1",
+          "fr": "Igår pratade vi med grannen.",
+          "en": "Yesterday we talked to the neighbour.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "Igår pratade vi med grannen.",
+          "exEn": "Yesterday we talked to the neighbour.",
+          "blank": "pratade",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.2",
+          "fr": "I fredags ringde hon mig.",
+          "en": "She called me last Friday.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "I fredags ringde hon mig.",
+          "exEn": "She called me last Friday.",
+          "blank": "ringde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.3",
+          "fr": "Han skrev sitt namn.",
+          "en": "He wrote his name.",
+          "note": "Skriva changes its vowel in the past.",
+          "ex": "Han skrev sitt namn.",
+          "exEn": "He wrote his name.",
+          "blank": "skrev",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.4",
+          "fr": "Jag köpte en röd jacka igår.",
+          "en": "I bought a red jacket yesterday.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "Jag köpte en röd jacka igår.",
+          "exEn": "I bought a red jacket yesterday.",
+          "blank": "köpte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.5",
+          "fr": "Vi bodde där förut.",
+          "en": "We used to live there.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "Vi bodde där förut.",
+          "exEn": "We used to live there.",
+          "blank": "bodde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.6",
+          "fr": "Hon la pennan på bordet.",
+          "en": "She put the pen on the table.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "Hon la pennan på bordet.",
+          "exEn": "She put the pen on the table.",
+          "blank": "la",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.7",
+          "fr": "Lina sa inget efter mötet.",
+          "en": "Lina said nothing after the meeting.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "Lina sa inget efter mötet.",
+          "exEn": "Lina said nothing after the meeting.",
+          "blank": "sa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.8",
+          "fr": "De sålde sin bil i maj.",
+          "en": "They sold their car in May.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "De sålde sin bil i maj.",
+          "exEn": "They sold their car in May.",
+          "blank": "sålde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.9",
+          "fr": "Jag drack vatten efteråt.",
+          "en": "I drank water afterwards.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "Jag drack vatten efteråt.",
+          "exEn": "I drank water afterwards.",
+          "blank": "drack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-verb-groups.10",
+          "fr": "Vi stängde dörren bakom oss.",
+          "en": "We closed the door behind us.",
+          "note": "Regular Swedish past forms include -ade, -de and -te. Strong verbs often change their vowel instead. The same form applies to every person. Common short forms include sa and la; sade and lade also occur.",
+          "ex": "Vi stängde dörren bakom oss.",
+          "exEn": "We closed the door behind us.",
+          "blank": "stängde",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "past-tense-verb-groups.p1",
+          "fr": "I fredags ___ hon mig.",
+          "en": "ringde",
+          "ex": "I fredags ringde hon mig.",
+          "exEn": "She called me last Friday.",
+          "options": [
+            "ringer",
+            "ringa",
+            "ringt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She called me last Friday.”: I fredags ___ hon mig."
+        },
+        {
+          "id": "past-tense-verb-groups.p2",
+          "fr": "Han ___ sitt namn.",
+          "en": "skrev",
+          "ex": "Han skrev sitt namn.",
+          "exEn": "He wrote his name.",
+          "options": [
+            "skrivit",
+            "skriver",
+            "skriva"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “He wrote his name.”: Han ___ sitt namn."
+        },
+        {
+          "id": "past-tense-verb-groups.p3",
+          "fr": "Förra året ___ de med tåg.",
+          "en": "reste",
+          "ex": "Förra året reste de med tåg.",
+          "exEn": "Last year they travelled by train.",
+          "options": [
+            "reser",
+            "rest",
+            "resa"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Last year they travelled by train.”: Förra året ___ de med tåg."
+        }
+      ]
+    },
+    {
+      "id": "supine-and-perfect",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+        "examples": [
+          {
+            "fr": "Jag har målat köket.",
+            "en": "I have painted the kitchen.",
+            "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement."
+          },
+          {
+            "fr": "Vi har skrivit till dig.",
+            "en": "We have written to you.",
+            "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dörrarna är målade.",
+            "en": "The doors are painted.",
+            "note": "Målade describes the plural doors."
+          }
+        ],
+        "commonMistake": "Keep målat after har even with a plural subject. In dörrarna är målade the word describes the doors and has a different job."
+      },
+      "items": [
+        {
+          "id": "supine-and-perfect.1",
+          "fr": "Jag har målat köket.",
+          "en": "I have painted the kitchen.",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Jag har målat köket.",
+          "exEn": "I have painted the kitchen.",
+          "blank": "målat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.2",
+          "fr": "Vi har skrivit till dig.",
+          "en": "We have written to you.",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Vi har skrivit till dig.",
+          "exEn": "We have written to you.",
+          "blank": "skrivit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.3",
+          "fr": "Dörrarna är målade.",
+          "en": "The doors are painted.",
+          "note": "Målade describes the plural doors.",
+          "ex": "Dörrarna är målade.",
+          "exEn": "The doors are painted.",
+          "blank": "målade",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.4",
+          "fr": "Hon har köpt en ny cykel.",
+          "en": "She has bought a new bike.",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Hon har köpt en ny cykel.",
+          "exEn": "She has bought a new bike.",
+          "blank": "köpt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.5",
+          "fr": "De har sett filmen förut.",
+          "en": "They have seen the film before.",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "De har sett filmen förut.",
+          "exEn": "They have seen the film before.",
+          "blank": "sett",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.6",
+          "fr": "Har ni ätit frukost?",
+          "en": "Have you eaten breakfast?",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Har ni ätit frukost?",
+          "exEn": "Have you eaten breakfast?",
+          "blank": "ätit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.7",
+          "fr": "Pappa har sovit länge.",
+          "en": "Dad has slept for a long time.",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Pappa har sovit länge.",
+          "exEn": "Dad has slept for a long time.",
+          "blank": "sovit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.8",
+          "fr": "Vi har gjort allt idag.",
+          "en": "We have done everything today.",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Vi har gjort allt idag.",
+          "exEn": "We have done everything today.",
+          "blank": "gjort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.9",
+          "fr": "Jag har läst din fråga.",
+          "en": "I have read your question.",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Jag har läst din fråga.",
+          "exEn": "I have read your question.",
+          "blank": "läst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "supine-and-perfect.10",
+          "fr": "Har du tagit min plats?",
+          "en": "Have you taken my seat?",
+          "note": "Build the Swedish perfect with har plus a supine. Compare har målat, har köpt and har skrivit. The supine after har is unchanged by the subject. A participle describing a noun can instead show agreement.",
+          "ex": "Har du tagit min plats?",
+          "exEn": "Have you taken my seat?",
+          "blank": "tagit",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "supine-and-perfect.p1",
+          "fr": "Dörrarna är målade. Vi har målat dörrarna.",
+          "en": "målat",
+          "ex": "Dörrarna är målade.",
+          "exEn": "The doors are painted.",
+          "options": [
+            "målade",
+            "målad",
+            "målar"
+          ],
+          "mode": "recognition",
+          "ask": "Dörrarna är målade. Vi har målat dörrarna. — Which form follows har in the second sentence?"
+        },
+        {
+          "id": "supine-and-perfect.p2",
+          "fr": "Har ni ___ frukost?",
+          "en": "ätit",
+          "ex": "Har ni ätit frukost?",
+          "exEn": "Have you eaten breakfast?",
+          "options": [
+            "åt",
+            "äter",
+            "äta"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Have you eaten breakfast?”: Har ni ___ frukost?"
+        },
+        {
+          "id": "supine-and-perfect.p3",
+          "fr": "Barnen har ___ en karta.",
+          "en": "ritat",
+          "ex": "Barnen har ritat en karta.",
+          "exEn": "The children have drawn a map.",
+          "options": [
+            "ritade",
+            "ritar",
+            "ritad"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The children have drawn a map.”: Barnen har ___ en karta."
+        }
+      ]
+    },
+    {
+      "id": "perfect-vs-past",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+        "examples": [
+          {
+            "fr": "Jag såg filmen igår.",
+            "en": "I saw the film yesterday.",
+            "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters."
+          },
+          {
+            "fr": "Jag har sett filmen förut.",
+            "en": "I have seen the film before.",
+            "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Har du någon gång varit i Kiruna?",
+            "en": "Have you ever been to Kiruna?",
+            "note": "This asks about experience up to now."
+          }
+        ],
+        "commonMistake": "A stated finished time like klockan två i går generally calls for the simple past. Någon gång in a life-experience question often fits the perfect."
+      },
+      "items": [
+        {
+          "id": "perfect-vs-past.1",
+          "fr": "Jag såg filmen igår.",
+          "en": "I saw the film yesterday.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "Jag såg filmen igår.",
+          "exEn": "I saw the film yesterday.",
+          "blank": "såg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.2",
+          "fr": "Jag har sett filmen förut.",
+          "en": "I have seen the film before.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "Jag har sett filmen förut.",
+          "exEn": "I have seen the film before.",
+          "blank": "har sett",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.3",
+          "fr": "Har du någon gång varit i Kiruna?",
+          "en": "Have you ever been to Kiruna?",
+          "note": "This asks about experience up to now.",
+          "ex": "Har du någon gång varit i Kiruna?",
+          "exEn": "Have you ever been to Kiruna?",
+          "blank": "varit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.4",
+          "fr": "Förra veckan träffade vi Maja.",
+          "en": "We met Maja last week.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "Förra veckan träffade vi Maja.",
+          "exEn": "We met Maja last week.",
+          "blank": "träffade",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.5",
+          "fr": "Nyckeln är borta. Jag har letat överallt.",
+          "en": "The key is missing. I have looked everywhere.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "Nyckeln är borta. Jag har letat överallt.",
+          "exEn": "The key is missing. I have looked everywhere.",
+          "blank": "har letat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.6",
+          "fr": "Han ringde mig klockan tre i går.",
+          "en": "He called me at three yesterday.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "Han ringde mig klockan tre i går.",
+          "exEn": "He called me at three yesterday.",
+          "blank": "ringde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.7",
+          "fr": "Vi har bott här sedan maj.",
+          "en": "We have lived here since May.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "Vi har bott här sedan maj.",
+          "exEn": "We have lived here since May.",
+          "blank": "har bott",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.8",
+          "fr": "För två år sedan bodde jag i Lund.",
+          "en": "Two years ago I lived in Lund.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "För två år sedan bodde jag i Lund.",
+          "exEn": "Two years ago I lived in Lund.",
+          "blank": "bodde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.9",
+          "fr": "Hon har aldrig flugit.",
+          "en": "She has never flown.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "Hon har aldrig flugit.",
+          "exEn": "She has never flown.",
+          "blank": "har",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "perfect-vs-past.10",
+          "fr": "I måndags gick vi på bio.",
+          "en": "We went to the cinema last Monday.",
+          "note": "Use the simple past for an event located at a finished past time, such as i går or förra året. Use har plus the supine for experience or present relevance when the time is open. The whole context matters.",
+          "ex": "I måndags gick vi på bio.",
+          "exEn": "We went to the cinema last Monday.",
+          "blank": "gick",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "perfect-vs-past.p1",
+          "fr": "Jag ___ filmen igår.",
+          "en": "såg",
+          "ex": "Jag såg filmen igår.",
+          "exEn": "I saw the film yesterday.",
+          "options": [
+            "har sett",
+            "se",
+            "sett"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I saw the film yesterday.”: Jag ___ filmen igår."
+        },
+        {
+          "id": "perfect-vs-past.p2",
+          "fr": "Har du någon gång ___ i Kiruna?",
+          "en": "varit",
+          "ex": "Har du någon gång varit i Kiruna?",
+          "exEn": "Have you ever been to Kiruna?",
+          "options": [
+            "var",
+            "är",
+            "vara"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Have you ever been to Kiruna?”: Har du någon gång ___ i Kiruna?"
+        },
+        {
+          "id": "perfect-vs-past.p3",
+          "fr": "I fjol ___ vi huset.",
+          "en": "köpte",
+          "ex": "I fjol köpte vi huset.",
+          "exEn": "Last year we bought the house.",
+          "options": [
+            "har köpt",
+            "köper",
+            "köpt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Last year we bought the house.”: I fjol ___ vi huset."
+        }
+      ]
+    },
+    {
+      "id": "future-ska-and-kommer-att",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+        "examples": [
+          {
+            "fr": "Vi ska besöka farmor i helgen.",
+            "en": "We are going to visit Grandma this weekend.",
+            "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech."
+          },
+          {
+            "fr": "Det kommer att regna inatt.",
+            "en": "It is going to rain tonight.",
+            "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tåget går imorgon bitti.",
+            "en": "The train leaves tomorrow morning.",
+            "note": "The present tense and tomorrow express a scheduled departure."
+          }
+        ],
+        "commonMistake": "Compare jag ska ringa dig, an intention, with det kommer att regna, a prediction. An ordinary future time need not always have an auxiliary."
+      },
+      "items": [
+        {
+          "id": "future-ska-and-kommer-att.1",
+          "fr": "Vi ska besöka farmor i helgen.",
+          "en": "We are going to visit Grandma this weekend.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Vi ska besöka farmor i helgen.",
+          "exEn": "We are going to visit Grandma this weekend.",
+          "blank": "ska",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.2",
+          "fr": "Det kommer att regna inatt.",
+          "en": "It is going to rain tonight.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Det kommer att regna inatt.",
+          "exEn": "It is going to rain tonight.",
+          "blank": "regna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.3",
+          "fr": "Tåget går imorgon bitti.",
+          "en": "The train leaves tomorrow morning.",
+          "note": "The present tense and tomorrow express a scheduled departure.",
+          "ex": "Tåget går imorgon bitti.",
+          "exEn": "The train leaves tomorrow morning.",
+          "blank": "går",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.4",
+          "fr": "Jag ska lära mig svenska.",
+          "en": "I intend to learn Swedish.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Jag ska lära mig svenska.",
+          "exEn": "I intend to learn Swedish.",
+          "blank": "lära",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.5",
+          "fr": "Vi ses på lördag.",
+          "en": "We will see each other on Saturday.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Vi ses på lördag.",
+          "exEn": "We will see each other on Saturday.",
+          "blank": "lördag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.6",
+          "fr": "Priset kommer att stiga.",
+          "en": "The price is going to rise.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Priset kommer att stiga.",
+          "exEn": "The price is going to rise.",
+          "blank": "stiga",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.7",
+          "fr": "Hon börjar på måndag.",
+          "en": "She starts on Monday.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Hon börjar på måndag.",
+          "exEn": "She starts on Monday.",
+          "blank": "börjar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.8",
+          "fr": "Jag ska diska efter maten.",
+          "en": "I will do the dishes after the meal.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Jag ska diska efter maten.",
+          "exEn": "I will do the dishes after the meal.",
+          "blank": "ska",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.9",
+          "fr": "Det kommer nog att snöa i natt.",
+          "en": "It will probably snow tonight.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Det kommer nog att snöa i natt.",
+          "exEn": "It will probably snow tonight.",
+          "blank": "snöa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "future-ska-and-kommer-att.10",
+          "fr": "Vi flyttar nästa vecka.",
+          "en": "We are moving next week.",
+          "note": "A Swedish present form with a future time can describe a schedule. Ska often conveys a plan or intention; kommer att often predicts a result. Context matters, and att after kommer may be reduced or omitted in speech.",
+          "ex": "Vi flyttar nästa vecka.",
+          "exEn": "We are moving next week.",
+          "blank": "flyttar",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "future-ska-and-kommer-att.p1",
+          "fr": "Det kommer att ___ inatt.",
+          "en": "regna",
+          "ex": "Det kommer att regna inatt.",
+          "exEn": "It is going to rain tonight.",
+          "options": [
+            "regnar",
+            "regnade",
+            "regnat"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “It is going to rain tonight.”: Det kommer att ___ inatt."
+        },
+        {
+          "id": "future-ska-and-kommer-att.p2",
+          "fr": "Tåget går imorgon bitti.",
+          "en": "tomorrow morning",
+          "ex": "Tåget går imorgon bitti.",
+          "exEn": "The train leaves tomorrow morning.",
+          "options": [
+            "this morning",
+            "last night",
+            "every afternoon"
+          ],
+          "mode": "recognition",
+          "ask": "Tåget går imorgon bitti. — When does this scheduled departure happen?"
+        },
+        {
+          "id": "future-ska-and-kommer-att.p3",
+          "fr": "Jag lovar: jag ska hämta dig vid fem.",
+          "en": "picking the listener up around five",
+          "ex": "Jag lovar: jag ska hämta dig vid fem.",
+          "exEn": "I promise: I will pick you up around five.",
+          "options": [
+            "guessing what the weather will be",
+            "asking when the bus leaves",
+            "reporting an earlier pickup"
+          ],
+          "mode": "recognition",
+          "ask": "Jag lovar: jag ska hämta dig vid fem. — What does the speaker commit to?"
+        }
+      ]
+    },
+    {
+      "id": "attributive-adjective-indefinite",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+        "examples": [
+          {
+            "fr": "Vi behöver en stor väska.",
+            "en": "We need a large bag.",
+            "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra."
+          },
+          {
+            "fr": "Vi väljer ett stort rum.",
+            "en": "We choose a large room.",
+            "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi köper två stora väskor.",
+            "en": "We buy two large bags.",
+            "note": "The plural has -a."
+          }
+        ],
+        "commonMistake": "Use the adjective appropriate to the noun following it. In the indefinite neuter phrase, ett litet bord includes both the neuter article and the neuter adjective."
+      },
+      "items": [
+        {
+          "id": "attributive-adjective-indefinite.1",
+          "fr": "Vi behöver en stor väska.",
+          "en": "We need a large bag.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Vi behöver en stor väska.",
+          "exEn": "We need a large bag.",
+          "blank": "stor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.2",
+          "fr": "Vi väljer ett stort rum.",
+          "en": "We choose a large room.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Vi väljer ett stort rum.",
+          "exEn": "We choose a large room.",
+          "blank": "stort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.3",
+          "fr": "Vi köper två stora väskor.",
+          "en": "We buy two large bags.",
+          "note": "The plural has -a.",
+          "ex": "Vi köper två stora väskor.",
+          "exEn": "We buy two large bags.",
+          "blank": "stora",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.4",
+          "fr": "Han har en liten lägenhet.",
+          "en": "He has a small flat.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Han har en liten lägenhet.",
+          "exEn": "He has a small flat.",
+          "blank": "liten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.5",
+          "fr": "Jag tar ett litet äpple.",
+          "en": "I will take a small apple.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Jag tar ett litet äpple.",
+          "exEn": "I will take a small apple.",
+          "blank": "litet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.6",
+          "fr": "Vi har tre små barn.",
+          "en": "We have three little children.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Vi har tre små barn.",
+          "exEn": "We have three little children.",
+          "blank": "små",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.7",
+          "fr": "Kan vi ta en annan väg?",
+          "en": "Can we take another route?",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Kan vi ta en annan väg?",
+          "exEn": "Can we take another route?",
+          "blank": "annan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.8",
+          "fr": "Pröva ett annat ord.",
+          "en": "Try a different word.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Pröva ett annat ord.",
+          "exEn": "Try a different word.",
+          "blank": "annat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.9",
+          "fr": "Hon tog två andra bilder.",
+          "en": "She took two other pictures.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Hon tog två andra bilder.",
+          "exEn": "She took two other pictures.",
+          "blank": "andra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "attributive-adjective-indefinite.10",
+          "fr": "Jag vill ha en varm soppa.",
+          "en": "I would like a warm soup.",
+          "note": "Before an indefinite noun, an adjective generally agrees with its gender and number: en stor stol, ett stort rum, stora stolar. Little has the forms liten, litet and små. Annan similarly has ett-form annat and plural andra.",
+          "ex": "Jag vill ha en varm soppa.",
+          "exEn": "I would like a warm soup.",
+          "blank": "varm",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "attributive-adjective-indefinite.p1",
+          "fr": "Vi väljer ett ___ rum.",
+          "en": "stort",
+          "ex": "Vi väljer ett stort rum.",
+          "exEn": "We choose a large room.",
+          "options": [
+            "stor",
+            "stora",
+            "store"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We choose a large room.”: Vi väljer ett ___ rum."
+        },
+        {
+          "id": "attributive-adjective-indefinite.p2",
+          "fr": "Vi har tre ___ barn.",
+          "en": "små",
+          "ex": "Vi har tre små barn.",
+          "exEn": "We have three little children.",
+          "options": [
+            "litet",
+            "liten",
+            "lilla"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We have three little children.”: Vi har tre ___ barn."
+        },
+        {
+          "id": "attributive-adjective-indefinite.p3",
+          "fr": "Lisa skickar ett ___ brev.",
+          "en": "långt",
+          "ex": "Lisa skickar ett långt brev.",
+          "exEn": "Lisa sends a long letter.",
+          "options": [
+            "lång",
+            "långa",
+            "långe"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Lisa sends a long letter.”: Lisa skickar ett ___ brev."
+        }
+      ]
+    },
+    {
+      "id": "double-definiteness",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+        "examples": [
+          {
+            "fr": "Vi säljer den gamla bilen.",
+            "en": "We are selling the old car.",
+            "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing."
+          },
+          {
+            "fr": "Jag bor i det röda huset.",
+            "en": "I live in the red house.",
+            "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Han har ett rött hus.",
+            "en": "He has a red house.",
+            "note": "An indefinite phrase uses a different adjective form and no definite noun ending."
+          }
+        ],
+        "commonMistake": "Do not drop the noun's definite ending in the ordinary pattern. Den gamla bilen and en gammal bil differ in both adjective and noun."
+      },
+      "items": [
+        {
+          "id": "double-definiteness.1",
+          "fr": "Vi säljer den gamla bilen.",
+          "en": "We are selling the old car.",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "Vi säljer den gamla bilen.",
+          "exEn": "We are selling the old car.",
+          "blank": "bilen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.2",
+          "fr": "Jag bor i det röda huset.",
+          "en": "I live in the red house.",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "Jag bor i det röda huset.",
+          "exEn": "I live in the red house.",
+          "blank": "huset",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.3",
+          "fr": "Han har ett rött hus.",
+          "en": "He has a red house.",
+          "note": "An indefinite phrase uses a different adjective form and no definite noun ending.",
+          "ex": "Han har ett rött hus.",
+          "exEn": "He has a red house.",
+          "blank": "rött",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.4",
+          "fr": "De nya skorna passar bra.",
+          "en": "The new shoes fit well.",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "De nya skorna passar bra.",
+          "exEn": "The new shoes fit well.",
+          "blank": "skorna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.5",
+          "fr": "Var är den blå jackan?",
+          "en": "Where is the blue jacket?",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "Var är den blå jackan?",
+          "exEn": "Where is the blue jacket?",
+          "blank": "jackan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.6",
+          "fr": "Det lilla barnet vinkar.",
+          "en": "The little child waves.",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "Det lilla barnet vinkar.",
+          "exEn": "The little child waves.",
+          "blank": "barnet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.7",
+          "fr": "Jag tar den sista bussen.",
+          "en": "I will take the last bus.",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "Jag tar den sista bussen.",
+          "exEn": "I will take the last bus.",
+          "blank": "bussen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.8",
+          "fr": "De små fåglarna sjunger.",
+          "en": "The small birds are singing.",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "De små fåglarna sjunger.",
+          "exEn": "The small birds are singing.",
+          "blank": "fåglarna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.9",
+          "fr": "Den gamle mannen sitter där.",
+          "en": "The old man is sitting there.",
+          "note": "Gamle is a written masculine form in this phrase.",
+          "ex": "Den gamle mannen sitter där.",
+          "exEn": "The old man is sitting there.",
+          "blank": "mannen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "double-definiteness.10",
+          "fr": "Det öppna fönstret släpper in luft.",
+          "en": "The open window lets air in.",
+          "note": "A common definite adjective phrase has three parts: den, det or de, an adjective in its definite form, and a noun with its definite ending. Compare det stora huset with ett stort hus. A masculine -e form also occurs in writing.",
+          "ex": "Det öppna fönstret släpper in luft.",
+          "exEn": "The open window lets air in.",
+          "blank": "fönstret",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "double-definiteness.p1",
+          "fr": "Vi säljer den gamla ___.",
+          "en": "bilen",
+          "ex": "Vi säljer den gamla bilen.",
+          "exEn": "We are selling the old car.",
+          "options": [
+            "bil",
+            "bilar",
+            "bilarna"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We are selling the old car.”: Vi säljer den gamla ___."
+        },
+        {
+          "id": "double-definiteness.p2",
+          "fr": "Det lilla ___ vinkar.",
+          "en": "barnet",
+          "ex": "Det lilla barnet vinkar.",
+          "exEn": "The little child waves.",
+          "options": [
+            "barn",
+            "barnen",
+            "barns"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The little child waves.”: Det lilla ___ vinkar."
+        },
+        {
+          "id": "double-definiteness.p3",
+          "fr": "Den vita ___ står öppen.",
+          "en": "dörren",
+          "ex": "Den vita dörren står öppen.",
+          "exEn": "The white door is open.",
+          "options": [
+            "dörr",
+            "dörrar",
+            "dörrarna"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The white door is open.”: Den vita ___ står öppen."
+        }
+      ]
+    },
+    {
+      "id": "comparative-superlative",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+        "examples": [
+          {
+            "fr": "Min cykel är snabbare än din.",
+            "en": "My bike is faster than yours.",
+            "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences."
+          },
+          {
+            "fr": "Av syskonen är hon äldst.",
+            "en": "Of the siblings she is the oldest.",
+            "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag dricker hellre te än kaffe.",
+            "en": "I would rather drink tea than coffee.",
+            "note": "Hellre compares preferences instead of sizes."
+          }
+        ],
+        "commonMistake": "Högre än min and lika hög som min describe different comparisons. Gärna becomes hellre when you prefer one action to another."
+      },
+      "items": [
+        {
+          "id": "comparative-superlative.1",
+          "fr": "Min cykel är snabbare än din.",
+          "en": "My bike is faster than yours.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Min cykel är snabbare än din.",
+          "exEn": "My bike is faster than yours.",
+          "blank": "snabbare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.2",
+          "fr": "Av syskonen är hon äldst.",
+          "en": "Of the siblings she is the oldest.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Av syskonen är hon äldst.",
+          "exEn": "Of the siblings she is the oldest.",
+          "blank": "äldst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.3",
+          "fr": "Jag dricker hellre te än kaffe.",
+          "en": "I would rather drink tea than coffee.",
+          "note": "Hellre compares preferences instead of sizes.",
+          "ex": "Jag dricker hellre te än kaffe.",
+          "exEn": "I would rather drink tea than coffee.",
+          "blank": "hellre",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.4",
+          "fr": "Det här rummet är mindre än mitt.",
+          "en": "This room is smaller than mine.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Det här rummet är mindre än mitt.",
+          "exEn": "This room is smaller than mine.",
+          "blank": "mindre",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.5",
+          "fr": "Hennes idé var bättre än min.",
+          "en": "Her idea was better than mine.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Hennes idé var bättre än min.",
+          "exEn": "Her idea was better than mine.",
+          "blank": "bättre",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.6",
+          "fr": "Av de tre väskorna är den röda störst.",
+          "en": "Of the three bags the red one is the largest.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Av de tre väskorna är den röda störst.",
+          "exEn": "Of the three bags the red one is the largest.",
+          "blank": "störst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.7",
+          "fr": "Den nya vägen är kortare.",
+          "en": "The new road is shorter.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Den nya vägen är kortare.",
+          "exEn": "The new road is shorter.",
+          "blank": "kortare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.8",
+          "fr": "Vilken tid passar bäst?",
+          "en": "Which time works best?",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Vilken tid passar bäst?",
+          "exEn": "Which time works best?",
+          "blank": "bäst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.9",
+          "fr": "Jag köper helst gröna äpplen.",
+          "en": "I prefer green apples above all.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Jag köper helst gröna äpplen.",
+          "exEn": "I prefer green apples above all.",
+          "blank": "helst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.10",
+          "fr": "Den här filmen är mer intressant än den förra.",
+          "en": "This film is more interesting than the previous one.",
+          "note": "Often compare adjectives with -are and -ast, as in snabbare and snabbast. Some forms are irregular, such as bra, bättre, bäst and liten, mindre, minst. Use än for an unequal comparison, and hellre or helst for preferences.",
+          "ex": "Den här filmen är mer intressant än den förra.",
+          "exEn": "This film is more interesting than the previous one.",
+          "blank": "mer",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "comparative-superlative.p1",
+          "fr": "Min cykel är ___ än din.",
+          "en": "snabbare",
+          "ex": "Min cykel är snabbare än din.",
+          "exEn": "My bike is faster than yours.",
+          "options": [
+            "snabb",
+            "snabbast",
+            "snabba"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My bike is faster than yours.”: Min cykel är ___ än din."
+        },
+        {
+          "id": "comparative-superlative.p2",
+          "fr": "Jag dricker ___ te än kaffe.",
+          "en": "hellre",
+          "ex": "Jag dricker hellre te än kaffe.",
+          "exEn": "I would rather drink tea than coffee.",
+          "options": [
+            "gärna",
+            "helst",
+            "godare"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I would rather drink tea than coffee.”: Jag dricker ___ te än kaffe."
+        },
+        {
+          "id": "comparative-superlative.p3",
+          "fr": "Min bror är ___ än jag.",
+          "en": "yngre",
+          "ex": "Min bror är yngre än jag.",
+          "exEn": "My brother is younger than I am.",
+          "options": [
+            "ung",
+            "yngst",
+            "unga"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My brother is younger than I am.”: Min bror är ___ än jag."
+        }
+      ]
+    },
+    {
+      "id": "reflexive-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+        "examples": [
+          {
+            "fr": "Jag klär på mig efter duschen.",
+            "en": "I get dressed after my shower.",
+            "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not."
+          },
+          {
+            "fr": "Hon skyndar sig till tåget.",
+            "en": "She hurries to the train.",
+            "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Du sätter dig vid fönstret.",
+            "en": "You sit down by the window.",
+            "note": "Sätta sig describes moving into a seat."
+          }
+        ],
+        "commonMistake": "Hon tvättar sig and hon tvättar henne do not normally describe washing the same person. Use the surrounding scene to interpret the pronoun."
+      },
+      "items": [
+        {
+          "id": "reflexive-verbs.1",
+          "fr": "Jag klär på mig efter duschen.",
+          "en": "I get dressed after my shower.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Jag klär på mig efter duschen.",
+          "exEn": "I get dressed after my shower.",
+          "blank": "mig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.2",
+          "fr": "Hon skyndar sig till tåget.",
+          "en": "She hurries to the train.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Hon skyndar sig till tåget.",
+          "exEn": "She hurries to the train.",
+          "blank": "sig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.3",
+          "fr": "Du sätter dig vid fönstret.",
+          "en": "You sit down by the window.",
+          "note": "Sätta sig describes moving into a seat.",
+          "ex": "Du sätter dig vid fönstret.",
+          "exEn": "You sit down by the window.",
+          "blank": "dig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.4",
+          "fr": "Vi lär oss svenska tillsammans.",
+          "en": "We learn Swedish together.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Vi lär oss svenska tillsammans.",
+          "exEn": "We learn Swedish together.",
+          "blank": "oss",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.5",
+          "fr": "Barnen tvättar sig efter leken.",
+          "en": "The children wash themselves after playing.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Barnen tvättar sig efter leken.",
+          "exEn": "The children wash themselves after playing.",
+          "blank": "sig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.6",
+          "fr": "Klä på er, barn!",
+          "en": "Get dressed, children!",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Klä på er, barn!",
+          "exEn": "Get dressed, children!",
+          "blank": "er",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.7",
+          "fr": "Jag känner mig pigg idag.",
+          "en": "I feel alert today.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Jag känner mig pigg idag.",
+          "exEn": "I feel alert today.",
+          "blank": "mig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.8",
+          "fr": "Du måste vila dig en stund.",
+          "en": "You need to rest for a while.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Du måste vila dig en stund.",
+          "exEn": "You need to rest for a while.",
+          "blank": "dig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.9",
+          "fr": "Han rakar sig vid spegeln.",
+          "en": "He shaves at the mirror.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Han rakar sig vid spegeln.",
+          "exEn": "He shaves at the mirror.",
+          "blank": "sig",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reflexive-verbs.10",
+          "fr": "Vi bestämmer oss på fredag.",
+          "en": "We will make up our minds on Friday.",
+          "note": "In reflexive expressions the object points back to the subject. Compare jag tvättar mig, du tvättar dig and hon tvättar sig. Use oss and er for the appropriate plurals. Some verbs use a reflexive in Swedish where English does not.",
+          "ex": "Vi bestämmer oss på fredag.",
+          "exEn": "We will make up our minds on Friday.",
+          "blank": "oss",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "reflexive-verbs.p1",
+          "fr": "Hon skyndar ___ till tåget.",
+          "en": "sig",
+          "ex": "Hon skyndar sig till tåget.",
+          "exEn": "She hurries to the train.",
+          "options": [
+            "mig",
+            "oss",
+            "dig"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She hurries to the train.”: Hon skyndar ___ till tåget."
+        },
+        {
+          "id": "reflexive-verbs.p2",
+          "fr": "Vi lär ___ svenska tillsammans.",
+          "en": "oss",
+          "ex": "Vi lär oss svenska tillsammans.",
+          "exEn": "We learn Swedish together.",
+          "options": [
+            "sig",
+            "mig",
+            "er"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We learn Swedish together.”: Vi lär ___ svenska tillsammans."
+        },
+        {
+          "id": "reflexive-verbs.p3",
+          "fr": "Sara och Lea skyndar ___ hem.",
+          "en": "sig",
+          "ex": "Sara och Lea skyndar sig hem.",
+          "exEn": "Sara and Lea hurry home.",
+          "options": [
+            "henne",
+            "oss",
+            "er"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Sara and Lea hurry home.”: Sara och Lea skyndar ___ hem."
+        }
+      ]
+    },
+    {
+      "id": "sin-vs-hans",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+        "examples": [
+          {
+            "fr": "Maja läser sin bok.",
+            "en": "Maja reads her own book.",
+            "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka."
+          },
+          {
+            "fr": "Maja läser hennes bok.",
+            "en": "Maja reads another woman's book.",
+            "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lars säljer sitt hus.",
+            "en": "Lars sells his own house.",
+            "note": "Hus takes the neuter possessive sitt."
+          }
+        ],
+        "commonMistake": "Her in English can mean her own or somebody else's. First identify the clause's subject, then check which object is owned."
+      },
+      "items": [
+        {
+          "id": "sin-vs-hans.1",
+          "fr": "Maja läser sin bok.",
+          "en": "Maja reads her own book.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Maja läser sin bok.",
+          "exEn": "Maja reads her own book.",
+          "blank": "sin",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.2",
+          "fr": "Maja läser hennes bok.",
+          "en": "Maja reads another woman's book.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Maja läser hennes bok.",
+          "exEn": "Maja reads another woman's book.",
+          "blank": "hennes",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.3",
+          "fr": "Lars säljer sitt hus.",
+          "en": "Lars sells his own house.",
+          "note": "Hus takes the neuter possessive sitt.",
+          "ex": "Lars säljer sitt hus.",
+          "exEn": "Lars sells his own house.",
+          "blank": "sitt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.4",
+          "fr": "Barnen hämtar sina väskor.",
+          "en": "The children fetch their own bags.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Barnen hämtar sina väskor.",
+          "exEn": "The children fetch their own bags.",
+          "blank": "sina",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.5",
+          "fr": "Bo ringer sin mor.",
+          "en": "Bo calls his own mother.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Bo ringer sin mor.",
+          "exEn": "Bo calls his own mother.",
+          "blank": "sin",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.6",
+          "fr": "Lia tar hans paraply.",
+          "en": "Lia takes his umbrella.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Lia tar hans paraply.",
+          "exEn": "Lia takes his umbrella.",
+          "blank": "hans",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.7",
+          "fr": "De pratar med sina grannar.",
+          "en": "They are speaking to their own neighbours.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "De pratar med sina grannar.",
+          "exEn": "They are speaking to their own neighbours.",
+          "blank": "sina",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.8",
+          "fr": "Han visar upp sitt kort.",
+          "en": "He shows his own card.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Han visar upp sitt kort.",
+          "exEn": "He shows his own card.",
+          "blank": "sitt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.9",
+          "fr": "Hon letar efter sin nyckel.",
+          "en": "She is looking for her own key.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Hon letar efter sin nyckel.",
+          "exEn": "She is looking for her own key.",
+          "blank": "sin",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sin-vs-hans.10",
+          "fr": "Vi hjälper henne med hennes cykel.",
+          "en": "We help her with her bike.",
+          "note": "Sin, sitt and sina usually refer back to the subject of their own clause. They agree with the thing owned. Hans, hennes and deras can point to another owner. Compare Sara tar sin jacka with Sara tar hennes jacka.",
+          "ex": "Vi hjälper henne med hennes cykel.",
+          "exEn": "We help her with her bike.",
+          "blank": "hennes",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "sin-vs-hans.p1",
+          "fr": "Maja läser sin bok.",
+          "en": "Maja's own",
+          "ex": "Maja läser sin bok.",
+          "exEn": "Maja reads her own book.",
+          "options": [
+            "another woman's",
+            "the listener's",
+            "the speaker's"
+          ],
+          "mode": "recognition",
+          "ask": "Maja läser sin bok. — Whose book is it?"
+        },
+        {
+          "id": "sin-vs-hans.p2",
+          "fr": "Barnen hämtar ___ väskor.",
+          "en": "sina",
+          "ex": "Barnen hämtar sina väskor.",
+          "exEn": "The children fetch their own bags.",
+          "options": [
+            "sin",
+            "sitt",
+            "deras"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The children fetch their own bags.”: Barnen hämtar ___ väskor."
+        },
+        {
+          "id": "sin-vs-hans.p3",
+          "fr": "Nora ger sin son sitt fotoalbum.",
+          "en": "Nora's",
+          "ex": "Nora ger sin son sitt fotoalbum.",
+          "exEn": "Nora gives her son her own photo album.",
+          "options": [
+            "her son's",
+            "the listener's",
+            "the speaker's"
+          ],
+          "mode": "recognition",
+          "ask": "Nora ger sin son sitt fotoalbum. — Whose album is the sentence describing?"
+        }
+      ]
+    },
+    {
+      "id": "subordinate-clause-order",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+        "examples": [
+          {
+            "fr": "Jag vet att hon inte kommer.",
+            "en": "I know that she is not coming.",
+            "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order."
+          },
+          {
+            "fr": "Vi stannar om det inte regnar.",
+            "en": "We will stay if it does not rain.",
+            "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon kommer inte idag.",
+            "en": "She is not coming today.",
+            "note": "Inte follows the finite verb in this main clause."
+          }
+        ],
+        "commonMistake": "After eftersom or om do not invert the subject and verb as in an ordinary yes-or-no question. Word order changes when an entire subordinate clause goes first."
+      },
+      "items": [
+        {
+          "id": "subordinate-clause-order.1",
+          "fr": "Jag vet att hon inte kommer.",
+          "en": "I know that she is not coming.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Jag vet att hon inte kommer.",
+          "exEn": "I know that she is not coming.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.2",
+          "fr": "Vi stannar om det inte regnar.",
+          "en": "We will stay if it does not rain.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Vi stannar om det inte regnar.",
+          "exEn": "We will stay if it does not rain.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.3",
+          "fr": "Hon kommer inte idag.",
+          "en": "She is not coming today.",
+          "note": "Inte follows the finite verb in this main clause.",
+          "ex": "Hon kommer inte idag.",
+          "exEn": "She is not coming today.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.4",
+          "fr": "Han frågar om du redan har ätit.",
+          "en": "He asks whether you have already eaten.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Han frågar om du redan har ätit.",
+          "exEn": "He asks whether you have already eaten.",
+          "blank": "redan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.5",
+          "fr": "Jag går hem eftersom jag inte mår bra.",
+          "en": "I am going home because I do not feel well.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Jag går hem eftersom jag inte mår bra.",
+          "exEn": "I am going home because I do not feel well.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.6",
+          "fr": "De säger att vi alltid får plats.",
+          "en": "They say we always find room.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "De säger att vi alltid får plats.",
+          "exEn": "They say we always find room.",
+          "blank": "alltid",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.7",
+          "fr": "Vet du om han också kommer?",
+          "en": "Do you know whether he is coming too?",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Vet du om han också kommer?",
+          "exEn": "Do you know whether he is coming too?",
+          "blank": "också",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.8",
+          "fr": "Jag väntar tills du är klar.",
+          "en": "I will wait until you are ready.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Jag väntar tills du är klar.",
+          "exEn": "I will wait until you are ready.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.9",
+          "fr": "Vi hör att barnen inte sover.",
+          "en": "We hear that the children are not asleep.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Vi hör att barnen inte sover.",
+          "exEn": "We hear that the children are not asleep.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "subordinate-clause-order.10",
+          "fr": "Ring om du inte hittar hit.",
+          "en": "Call if you cannot find your way here.",
+          "note": "In the ordinary subordinate pattern the subject precedes the finite verb, and inte or another sentence adverb comes before that verb. Compare hon kommer inte with jag vet att hon inte kommer. Some spoken att clauses can instead keep main-clause order.",
+          "ex": "Ring om du inte hittar hit.",
+          "exEn": "Call if you cannot find your way here.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "subordinate-clause-order.p1",
+          "fr": "hon kommer inte → Jag vet att …",
+          "en": "hon inte kommer",
+          "ex": "Jag vet att hon inte kommer.",
+          "exEn": "I know that she is not coming.",
+          "options": [
+            "kommer inte hon",
+            "inte kommer hon",
+            "kommer hon inte"
+          ],
+          "mode": "recognition",
+          "ask": "hon kommer inte → Jag vet att … — Choose the usual neutral subordinate order taught here."
+        },
+        {
+          "id": "subordinate-clause-order.p2",
+          "fr": "Vi stannar om ___.",
+          "en": "det inte regnar",
+          "ex": "Vi stannar om det inte regnar.",
+          "exEn": "We will stay if it does not rain.",
+          "options": [
+            "regnar det inte",
+            "inte regnar det",
+            "regnar inte det"
+          ],
+          "mode": "recognition",
+          "ask": "Vi stannar om ___. — Which order gives an ordinary conditional clause?"
+        },
+        {
+          "id": "subordinate-clause-order.p3",
+          "fr": "Han frågar varför ___.",
+          "en": "jag inte svarar",
+          "ex": "Han frågar varför jag inte svarar.",
+          "exEn": "He asks why I am not answering.",
+          "options": [
+            "svarar inte jag",
+            "svarar jag inte",
+            "inte svarar jag"
+          ],
+          "mode": "recognition",
+          "ask": "Han frågar varför ___. — Choose the neutral embedded statement meaning “I am not answering”."
         }
       ]
     }

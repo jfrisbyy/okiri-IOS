@@ -1,79 +1,43 @@
-# C4 · Edition leads and withheld sources
+# C4 · Withheld pieces and screened sources
 
-Unverified entries are bibliographic leads. No inferred title or OCR fragment is used as source text. These figures count source leads rather than poems where a poem has not yet been identified.
-
-## tr
-
-[V] _Turkish Proverbs_ (1880) prints an English version and an Armenian-script tradition alongside Ottoman material. _Türkische Sprichwörter_ (1893) prints German translations. Their noisy OCR cannot supply a verbatim original-script saying. [1880 edition](https://archive.org/details/turkishproverbs00unkngoog) · [1893 edition](https://archive.org/details/bub_gb_VBkIAAAAIAAJ)
-
-[V] The bounded second catalogue search returned 7 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28turkish+OR+turcs+OR+turkische+OR+turc%29+AND+title%3A%28proverbs+OR+proverbs+OR+sentences+OR+proverbes+OR+sprichw%C3%B6rter%29%29+AND+date%3A%5B1700+TO+1930%5D&output=json&rows=35). [Türkische Sprichwörter](https://archive.org/details/11714034bsb) · [Choix de proverbes turcs](https://archive.org/details/MS.TURC.17a) · [Türkische Sprichwörter ins Deutsche übersetzt](https://archive.org/details/bub_gb_VBkIAAAAIAAJ)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The search returned the Turkish Jester and German versions, with no established period Turkish source wording for these pieces. Verify an original-language print source and script/variety. [Gutenberg candidate](https://www.gutenberg.org/ebooks/16244) · [Wikisource lead](https://tr.wikisource.org/wiki/Girid_Cezire_Tarihi)
+[V] Source screening and independent second readings were conducted December 9, 2026. The named candidate counts appear in [the coverage report](C4-REPORT.md). Source-level exclusions do not inflate individual rejection counts.
 
 ## id
 
-[V] The nominally Indonesian 1900 Padang volume Kitab Sariboe Pantoen contains distinctly Minangkabau forms in its numbered poems (e.g. the verbs for sleep and see and the local syntactic markers), although the digital catalogue gives id. The 1899 Batavia school reader’s own preface identifies a translation into Malay from Sundanese and says individual poems were replaced; it is not a secure source for anonymous Indonesian rhymes. [Padang collection](https://archive.org/details/Kitab_sariboe_pantoen) · [School reader preface](https://archive.org/details/kitabpembatjaanb00tiem)
-
-[V] The bounded second catalogue search returned 4 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28Minangkabau+OR+Maleische+OR+Javaansche+OR+Maleische%29+AND+title%3A%28spreekwoorden+OR+pantoens+OR+pantoen+OR+gezegden+OR+pantoen%29%29+AND+date%3A%5B1700+TO+1930%5D&output=json&rows=35). [EEN VERZAMELING VAN JAVAANSCHE SPREEKWOORDEN EN SPREEKWOORDELIJKE UITDRUKKINGEN. (Vervolg van blz. 2](https://archive.org/details/jstor-25733884) · [EENIGE MALEISCHE SPREEKWOORDEN EN SPREEKWIJZEN](https://archive.org/details/jstor-25735830) · [EEN VERZAMELING VAN JAVAANSCHE SPREEKWOORDEN EN SPREEKWOORDELIJKE UITDRUKKINGEN](https://archive.org/details/jstor-25733880)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The generic Pantun search returns Malay and modern web materials. The Indonesian locale and dated original need separate proof. [Wikisource lead](https://id.wikisource.org/wiki/Sastra_Lisan_Minangkabau/Kata_Pengantar)
+[V] The 1929 Balai Poestaka Pantoen Melajo edition from Weltevreden is catalogued in Indonesian, with 242 pages, but the bibliographic record supplies no inspectable text. The date and language of the separately catalogued Pantoen Melajoe edition were also checked. The historical Padang Kitab Sariboe Pantoen prints Minangkabau in its poems; Netscher’s 1854 source explicitly prints Raja Ali Haji’s Riau Malay in Jawi. The 1902 Batavia Boekoe Pantoen Karang-Karangan microfilm identifies Sino-Malay literature. Its attributed compiler/author uses a pseudonym, and the collected quatrains include sustained adult courtship or catastrophe narratives. [1929 school edition](https://openlibrary.org/books/OL45109609M) · [Other 1929 record](https://openlibrary.org/books/OL47908124M) · [Padang collection](https://archive.org/details/Kitab_sariboe_pantoen) · [1854 Riau text](https://archive.org/details/tijdschriftvoor02indogoog) · [1902 printed scan](https://commons.wikimedia.org/wiki/File:Boekoe_Pantoen_Karang-Karangan.pdf)
 
 ## af
 
-[V] The 1906 Afrikaanse gedigte is a collection of pieces contributed over three decades. Its subject sections include political and national mobilization, adult loss and graphic historical material. Several authors are signatures or pseudonyms. A surviving credit for an individual age-appropriate complete rhyme is required. [1906 collection](https://archive.org/details/afrikaansegedigt00afri)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The Afrikaans poetry search yielded multiple anthologies; separate original Afrikaans from translated verse and verify the contributor/date for each piece. [Gutenberg candidate](https://www.gutenberg.org/ebooks/16543)
-
-## el
-
-[V] Politis volume VI is the second part of the Paradoseis, chiefly scholarly notes rather than the original requested Paroimiai collection. [Actual title leaf](https://archive.org/download/meletaiperitoubi06poli/page/n8.jpg)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The 1927 Chambry edition is Ancient Greek. The source describes Modern Greek renderings as user-written unless otherwise indicated. A current Modern Greek text needs a separately eligible edition. [Wikisource lead](https://el.wikisource.org/wiki/%CE%91%CE%B9%CF%83%CF%8E%CF%80%CE%BF%CF%85_%CE%9C%CF%8D%CE%B8%CE%BF%CE%B9)
-
-## ko
-
-[V] The 1895 Korean Repository prints English renditions. The 1896 Landis column does print individual sayings in historical Hangul. The digital text does not preserve that script and the print pages were obtained for checking. [1896 original](https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n459.jpg)
-
-[V] The bounded second catalogue search returned 0 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28korean+OR+koreanische+OR+cor%C3%A9ens+OR+korea+AND+language%29+AND+title%3A%28folk+OR+proverbs+OR+songs+OR+riddles+OR+tales+OR+sprichw%C3%B6rter+OR+folklore%29%29+AND+date%3A%5B1750+TO+1930%5D&output=json&rows=35).
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Initial Gutenberg results are English-language folklore retellings. The archive and historical Korean Conundrums references do not alone establish original Korean text and page terms. [Archive candidate](https://archive.org/details/kyesochamnok2kwo008800) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/51002)
-
-## hi
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Fallon’s collection mixes several varieties, and the OCR does not preserve Indic characters. A second, scan-backed 1926 Rahim edition exists. Verify relevant editor and source readings. [Archive candidate](https://archive.org/details/hindustani-proverbs-dictionary-marwari-punjabi-maggah-bhojpuri-tirhuti) · [Wikisource lead](https://hi.wikisource.org/wiki/%E0%A4%B0%E0%A4%B9%E0%A5%80%E0%A4%AE-%E0%A4%95%E0%A4%B5%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80/%E0%A4%A6%E0%A5%8B%E0%A4%B9%E0%A5%87)
-
-## ar
-
-[V] The introduction to the 1875 Burckhardt volume explicitly identifies Cairo and the Delta; the edition is not Modern Standard Arabic. The 1806 Clarendon Arabic print of maxims attributed to Ali has a separate Arabic page with original vowel marks; the Library of Congress records no known restrictions. [Cairo edition](https://archive.org/details/arabicproverbsor00burc_0) · [Classical collection](https://archive.org/details/sententialiebnab00alii)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Burckhardt describes Egyptian usage; its retrieved OCR omits Arabic script. A second Kalila wa Dimna edition is 1937. Verify a pre-1931 original print witness and target variety. [Archive candidate](https://archive.org/details/arabicproverbso00burcgoog) · [Wikisource lead](https://ar.wikisource.org/wiki/%D9%83%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D8%AF%D9%85%D9%86%D8%A9)
+[V] Mansvelt’s 1884 Kaapsch-Hollandsch Idioticon has original Cape Dutch expressions interleaved with Dutch definitions and modernized quotations. The 1906 Afrikaanse gedigte dates a large collection but has mixed authors and political, violent or adult themes. Only works independently checkable by original wording, genre and rights can count. [Mansvelt](https://archive.org/details/proevevaneenkaa00mansgoog) · [1906 collection](https://archive.org/details/afrikaansegedigt00afri)
 
 ## ceb
 
-[V] The 1906 Maxfield–Millington _Visayan Folk-Tales_ was collected in Panay via teachers and pupils in Iloilo. It publishes English tellings. Panay and the generic Visayan label do not establish an original Cebuano telling. [Edition](https://archive.org/details/jstor-534602)
-
-[V] The bounded second catalogue search returned 7 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28bisaya+OR+visayan+OR+cebuano%29+AND+%28title%3A%28folklore+OR+libro+OR+refranes+OR+folk+OR+folk-lore+OR+bugtong+OR+adivinanzas%29%29%29+AND+date%3A%5B1700+TO+1930%5D&output=json&rows=35). [The Subanu; studies of a sub-Visayan mountain folk of Mindanao](https://archive.org/details/subanustudiesofs00finl) · [Visayan Folk-Tales. I](https://archive.org/details/jstor-534602) · [Visayan Folk-Tales. III](https://archive.org/details/jstor-534481)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Starr’s 1909 book labels entries Bisayan collectively, without resolving each one to Cebuano. A Tagalog item cannot fill this row. [Archive candidate](https://archive.org/details/aeh3478.0001.001.umich.edu)
+[V] Starr’s 1909 “Bis.” riddles are not uniformly identified as Cebuano. The source includes Hiligaynon linguistic forms. Maxfield–Millington publishes English tales from Panay (Iloilo). Cornell’s Wolff dictionary explicitly releases the relevant text into the public domain after 1982 and labels each selected traditional expression as a saying. [Starr](https://www.gutenberg.org/ebooks/14358) · [Panay collection](https://archive.org/details/jstor-534602) · [Cornell dedication](https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#xd20e156)
 
 ## ln
 
-[V] The 1904 _Grammaire et vocabulaire du lingala_ identifies the actual language and includes a dictionary. The text search for standalone proverbs and fables led to vocabulary entries, not independently attested pieces. [Edition](https://archive.org/details/grammaireetvoca00boecgoog)
-
-[V] The bounded second catalogue search returned 3 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28%28title%3A%28bangala+OR+lingala+OR+mangala%29+AND+%28title%3A%28proverbes+OR+grammaire+OR+tales+OR+folk+OR+proverbs+OR+fables+OR+grammaire+OR+textes+OR+dictionary%29%29%29%29+AND+date%3A%5B1700+TO+1930%5D&output=json&rows=35). [Suggestions pour une grammaire du "Bangala" (la "lingua franca" du haut ...](https://archive.org/details/suggestionspour00stapgoog) · [Suggestions for a grammar of "Bangala," the "lingua franca" of the Upper Congo : with dictionary](https://archive.org/details/suggestionsforgr00stap) · [Grammaire et vocabulaire du lingala ou langue du Haut-Congo](https://archive.org/details/grammaireetvoca00boecgoog)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The local Central African survey calls out the lack of a verified PD original. Source search has yet to locate a printed, demonstrably Lingala item.
+[V] The FSI Basic Course identifies a proverb at §8.7. Its p.78 occurrence duplicates p.82 and counts only once. The 1904 de Boeck grammar gives dictionary equivalents for “fable” and “conte”. Weeks’s period ethnography distinguishes the Boloki people’s speech from the Bangala trade language and does not establish fourteen additional printed Lingala originals. The 1955 Masapo ma Bangala is identified bibliographically, without a read public-domain determination for its texts. [FSI](https://www.fsi-language-courses.org/fsi-lingala-basic-course/) · [De Boeck](https://archive.org/details/grammaireetvoca00boecgoog) · [Weeks](https://archive.org/details/amongcongocannib00weekuoft) · [1955 record](https://openlibrary.org/works/OL45501220W)
 
 ## pcm
 
-[V] Several Pidgin-English songbooks identified by the search concern Chinese Pidgin English, not Nigerian Pidgin. The initial Dayrell collection prints English retellings. [Comparison edition](https://archive.org/details/pidginenglishsi00lelagoog)
-
-[V] The bounded second catalogue search returned 17 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28%22pidgin+English%22+OR+%22broken+English%22+OR+%22Pigeon+English%22%29+OR+title%3A%28Kru+AND+English%29%29+AND+date%3A%5B1750+TO+1930%5D&output=json&rows=35). [Pidgin-English sing-song, or, Songs and stories in the China-English dialect. With a vocabulary](https://archive.org/details/pidginenglishsi00lelagoog) · [Pidgin-English sing-song : or, songs and stories in the China-English dialect ; with a vocabulary](https://archive.org/details/pidginsingsong00lelarich) · [Pidgin-English sing-song; or, Songs and stories in the China-English dialect](https://archive.org/details/pidginenglishsin00lelaiala)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Dayrell collected English-language tellings; repurposing them would create a modern Nigerian Pidgin version. A community narrative or English translation is inadequate source evidence. [Gutenberg candidate](https://www.gutenberg.org/ebooks/34655)
+[V] Dayrell’s southern Nigerian folklore supplies English retellings. Burton prints Efik for the Old Calabar proverbs and other named local languages in separate sections. Airey’s 1906 “Pidgin Inglis” explicitly describes Chinese trade speech. Nigerian poet Aig-Imoukhuede’s 1982 book is modern authored work. An authenticated specific public-domain edition with Nigerian Pidgin originals remains missing. [Dayrell](https://www.gutenberg.org/ebooks/34655) · [Burton](https://archive.org/details/witandwisdomfro00burtgoog) · [Airey](https://archive.org/details/cu31924023988169) · [Modern poetry](https://archive.org/details/pidginstewsuffer00aigi)
 
 ## so
 
-[V] Kirk’s 1905 A Grammar of the Somali Language, Prose I–X, includes poisoning, beheading, forcing spouses, animal death or demeaning disability imagery in the inspected short stories. The songs introduced at pp. 170–171 include fighting, courtship or romance. His introduction explicitly notes uncertainty about words and nonliteral renderings. The isolated lines explaining alliteration and pacing are not complete traditional watering chants. [1905 grammar](https://archive.org/details/grammarofsomalil00kirkuoft)
+[V] **UNSURE (1).** Schleicher/Reinisch, Somali-Texte, p.87 fable II.6, the fox and raven. The reader could not distinguish every marked vowel and medial sign in the original. Kirk’s 1905 prose corpus contains violence, adult themes or disability stereotypes in the inspected short stories; his song introduction warns that the translations are nonliteral. His printed examples of a herding or watering refrain are excerpts. Burton’s proverbs printed in English do not establish the original. Larajasse’s explicit bilingual proverb on printed p.259 is about death and resurrection. No text from these sources was admitted. [Fable scan](https://archive.org/download/somalitexte00schlgoog/page/n110.jpg) · [Kirk](https://archive.org/details/grammarofsomalil00kirkuoft) · [Burton](https://archive.org/details/firstfootstepsin00rich) · [Larajasse](https://archive.org/details/practicalgramma00sampgoog)
 
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Schleicher’s printed Somali collection is identified, with old spelling and a mixture of genres. Verify eligible child-friendly passages and an exact gloss. [Archive candidate](https://archive.org/details/somalitexte00schlgoog) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/48598)
+## hr
+
+[V] **UNSURE (1).** Radetić p.78, the row beginning “Tko što dobio” has a damaged or ambiguous vowel after the comma. Fifteen other rows matched. [Edition](https://archive.org/details/pregledhrvatske00radegoog)
+
+## hi
+
+[V] **UNSURE (2).** In Kabir, printed p.154, forgiveness #1, the cluster after गंजि remains uncertain. At p.155, contentment #2, the long/short final vowel in सोइ/सोई remains unresolved. Two other entries were corrected to the printed बोलै and बदलै and then admitted. Separate suitability decision: p.154, forgiveness #4 juxtaposes death, anger and sin and was withheld from this child shortlist. [p.154](https://archive.org/download/dli.ministry.29057/page/n164.jpg) · [p.155](https://archive.org/download/dli.ministry.29057/page/n165.jpg)
+
+## ko
+
+[V] **UNSURE (7).** Landis #16, #61, #64 and #77 retain unresolved archaic glyphs or clusters; #87 has an unresolved difference between the source translation’s “stick” and the proposed “basket”; supplementary #32 has an unclear vowel and the image at #42 is eroded. Four earlier holds (#34, #43, #59 and #69) cleared after the under-dot historical Jamo were transcribed and reread. Separate suitability decision: #25 was accurately transcribed, but its stone-throwing retaliation falls outside this child shortlist. [First pages](https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n459.jpg) · [Second instalment](https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n583.jpg)
+
+## ar
+
+[V] **UNSURE (2).** At Burckhardt #3 the expected lām in the word for sky is absent from this impression; the proposed text was withheld. #258 has displaced vowel signs on its second verb. Eighteen other sayings passed. The accepted entries are Egyptian dialect media in the historical spelling. [No. 3](https://archive.org/download/arabicproverbsor00burc_0/page/n13.jpg) · [No. 258](https://archive.org/download/arabicproverbsor00burc_0/page/n92.jpg)

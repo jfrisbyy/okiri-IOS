@@ -57,8 +57,8 @@ Use the public-domain-only text rule for material committed to the repository. S
 
 ## Next step
 
-Check the 1896 Korean proverbs, original 1806 Arabic maxims, 1831 Modern Greek and 1880 Turkish sources, and the remaining language-specific gates in C4-rejected.md.
+Complete the remaining source and independent checks for Afrikaans, Cebuano and Indonesian, then audit the underfilled Central/East African and Pidgin targets.
 
 ## Commit log
 
-The branch history records every checkpoint. Run `git log --oneline -- docs/codex/C4-PROGRESS.md` to map each coverage increment to its SHA. First publications: d108aba (tracker), 514c18a (schema), feeec15 (eight languages), 11e1810 (Tagalog), b55f0b4 (Hausa/Haitian), 686a03e (Swahili), bca4176 (Asante Twi), d624d93 (Swedish), 980eb6a (Cape Verdean), fc699ca (isiZulu), 3c29084 (Amharic), 9883f37 (Finnish), ed5c633 (Hungarian), 8400bfe (Polish), c87d4e1 (Brazilian Portuguese), 3c48ceb (Galician), bfc6f61 (Chinese), 48ffec8 (Czech), 260d650 (Russian) and 3cad098 (Slovak).
+The tracker began at `d108aba` and the schema at `514c18a`. Reproduce the complete ordered publication log with `git log --reverse --format="%h %s" efee6db..HEAD`. Recent batch tips include `132b709` (Norwegian/Japanese report), `4d728b7` (Turkish), `12af296` (Greek), `c20581c` (Korean), `69156e9` (Hindi), `f7fa1b0` (Cebuano), and `58d07eb` (Lingala).

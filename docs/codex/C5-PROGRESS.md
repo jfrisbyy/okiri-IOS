@@ -19,10 +19,11 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Adjudicate the first ten Catalan lessons and write Catalan concepts 11–20 while independent review proceeds.
+Write Catalan 21–30, resolve frequency and review findings for the first twenty, and collect both independent reviews.
 
 ## Commit log
 
+- ddab749a Pin nine curricula and draft ten Catalan Foundation skills
 - 5424c201 Open Wave 2 Foundation content acceptance ledger
 
 For this checkpoint, include the current entry with `git log --oneline 9a6aa9d0..HEAD`.

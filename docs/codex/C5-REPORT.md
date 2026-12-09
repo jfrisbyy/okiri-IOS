@@ -4,7 +4,7 @@ The denominator counts each A1/A2 machine row from the pinned language map. The 
 
 | Language | A1 | A2 | Practice items | Probes | Private C1 | Skill × spelling | Above | Unmatched |
 |---|---:|---:|---:|---:|---|---:|---:|---:|
-| ca | 10/55 | 0/46 | 100 | 30 | Built | 374 | 38 | 52 |
+| ca | 20/55 | 0/46 | 200 | 60 | Built | 769 | 52 | 71 |
 | ro | 0/55 | 0/47 | 0 | 0 | Built | — | — | — |
 | nb | 0/57 | 0/48 | 0 | 0 | Built | — | — | — |
 | da | 0/56 | 0/50 | 0 | 0 | Built | — | — | — |

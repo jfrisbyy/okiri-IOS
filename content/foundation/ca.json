@@ -168,15 +168,15 @@
         },
         {
           "id": "noun-gender.p3",
-          "fr": "___ llum (the light)",
+          "fr": "___ llum del sol (sunlight)",
           "en": "la",
           "options": [
             "el",
             "els",
             "les"
           ],
-          "ex": "Apaga la llum.",
-          "exEn": "Turn off the light."
+          "ex": "La llum del sol entra a casa.",
+          "exEn": "Sunlight comes into the house."
         }
       ]
     },
@@ -571,7 +571,10 @@
           "ex": "En Pere arriba avui.",
           "exEn": "Pere arrives today.",
           "blank": "En Pere",
-          "alts": [],
+          "alts": [
+            "Pere",
+            "El Pere"
+          ],
           "testable": true,
           "note": "En introduces a familiar man's name."
         },
@@ -582,7 +585,10 @@
           "ex": "La Marta viu aquí.",
           "exEn": "Marta lives here.",
           "blank": "La Marta",
-          "alts": [],
+          "alts": [
+            "Marta",
+            "Na Marta"
+          ],
           "testable": true,
           "note": "La introduces a familiar woman's name."
         },
@@ -604,9 +610,11 @@
           "ex": "L’Oriol obre la porta.",
           "exEn": "Oriol opens the door.",
           "blank": "L’Oriol",
-          "alts": [],
+          "alts": [
+            "Oriol"
+          ],
           "testable": true,
-          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+          "note": "The Central example has an article. The bare name is standard in much of the Valencian region."
         },
         {
           "id": "personal-article.5",
@@ -615,9 +623,12 @@
           "ex": "L’Anna beu aigua.",
           "exEn": "Anna drinks water.",
           "blank": "L’Anna",
-          "alts": [],
+          "alts": [
+            "Anna",
+            "N’Anna"
+          ],
           "testable": true,
-          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+          "note": "The Central example has an article. The bare name is standard in much of the Valencian region."
         },
         {
           "id": "personal-article.6",
@@ -626,9 +637,12 @@
           "ex": "En Joan parla poc.",
           "exEn": "Joan doesn't talk much.",
           "blank": "En Joan",
-          "alts": [],
+          "alts": [
+            "Joan",
+            "El Joan"
+          ],
           "testable": true,
-          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+          "note": "The Central example has an article. The bare name is standard in much of the Valencian region."
         },
         {
           "id": "personal-article.7",
@@ -637,9 +651,12 @@
           "ex": "La Clara prepara el dinar.",
           "exEn": "Clara makes lunch.",
           "blank": "La Clara",
-          "alts": [],
+          "alts": [
+            "Clara",
+            "Na Clara"
+          ],
           "testable": true,
-          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+          "note": "The Central example has an article. The bare name is standard in much of the Valencian region."
         },
         {
           "id": "personal-article.8",
@@ -648,9 +665,12 @@
           "ex": "On és en Jordi?",
           "exEn": "Where is Jordi?",
           "blank": "en Jordi",
-          "alts": [],
+          "alts": [
+            "Jordi",
+            "el Jordi"
+          ],
           "testable": true,
-          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+          "note": "The Central example has an article. The bare name is standard in much of the Valencian region."
         },
         {
           "id": "personal-article.9",
@@ -659,9 +679,12 @@
           "ex": "Avui ve la Maria.",
           "exEn": "Maria is coming today.",
           "blank": "la Maria",
-          "alts": [],
+          "alts": [
+            "Maria",
+            "na Maria"
+          ],
           "testable": true,
-          "note": "In familiar Central Catalan, a speaker can put en before a man's consonant-initial name and la before a woman's. Before a vowel, use l’ with names such as Anna and Oriol. When calling to someone, use the name on its own."
+          "note": "The Central example has an article. The bare name is standard in much of the Valencian region."
         },
         {
           "id": "personal-article.10",
@@ -1060,15 +1083,15 @@
         {
           "id": "subject-pronouns.p3",
           "fr": "Vós sou aquí.",
-          "en": "You are here.",
+          "en": "One person is addressed respectfully.",
           "options": [
-            "We are here.",
-            "They are here.",
-            "I am here."
+            "Several friends are addressed casually.",
+            "The speaker is talking about themself.",
+            "Someone describes an absent group."
           ],
           "ex": "Vós sou aquí amb nosaltres.",
           "exEn": "You are here with us.",
-          "ask": "Recognize the address form in «Vós sou aquí». What does it mean?"
+          "ask": "Recognize the address form in «Vós sou aquí». Who is being addressed?"
         }
       ]
     },
@@ -1812,6 +1835,1793 @@
           ],
           "ex": "Els meus amics són de Lleida.",
           "exEn": "My friends are from Lleida."
+        }
+      ]
+    },
+    {
+      "id": "haver-hi-existential",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later.",
+        "commonMistake": "To introduce something, keep hi. To locate something already known, ask on és or on són.",
+        "examples": [
+          {
+            "fr": "Hi ha un llibre aquí.",
+            "en": "There is a book here.",
+            "note": "The new item follows hi ha."
+          },
+          {
+            "fr": "Hi ha dos homes al carrer.",
+            "en": "There are two men in the street.",
+            "note": "The reference form stays hi ha before a plural."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "On són els llibres?",
+            "en": "Where are the books?",
+            "note": "The books are already identified."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "haver-hi-existential.1",
+          "fr": "Hi ha un llibre aquí.",
+          "en": "There is a book here.",
+          "ex": "Hi ha un llibre aquí.",
+          "exEn": "There is a book here.",
+          "blank": "Hi ha",
+          "alts": [],
+          "testable": true,
+          "note": "The new item follows hi ha."
+        },
+        {
+          "id": "haver-hi-existential.2",
+          "fr": "Hi ha dos homes al carrer.",
+          "en": "There are two men in the street.",
+          "ex": "Hi ha dos homes al carrer.",
+          "exEn": "There are two men in the street.",
+          "blank": "Hi ha",
+          "alts": [
+            "Hi han"
+          ],
+          "testable": true,
+          "note": "The reference form stays hi ha before a plural."
+        },
+        {
+          "id": "haver-hi-existential.3",
+          "fr": "On són els llibres?",
+          "en": "Where are the books?",
+          "ex": "On són els llibres?",
+          "exEn": "Where are the books?",
+          "blank": "són",
+          "alts": [
+            "estan"
+          ],
+          "testable": true,
+          "note": "The books are already identified."
+        },
+        {
+          "id": "haver-hi-existential.4",
+          "fr": "No hi ha temps.",
+          "en": "There is no time.",
+          "ex": "No hi ha temps.",
+          "exEn": "There is no time.",
+          "blank": "hi ha",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later."
+        },
+        {
+          "id": "haver-hi-existential.5",
+          "fr": "Hi havia una dona a casa.",
+          "en": "There was a woman at home.",
+          "ex": "Hi havia una dona a casa.",
+          "exEn": "There was a woman at home.",
+          "blank": "Hi havia",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later."
+        },
+        {
+          "id": "haver-hi-existential.6",
+          "fr": "Demà hi haurà classe.",
+          "en": "There will be class tomorrow.",
+          "ex": "Demà hi haurà classe.",
+          "exEn": "There will be class tomorrow.",
+          "blank": "hi haurà",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later."
+        },
+        {
+          "id": "haver-hi-existential.7",
+          "fr": "Hi ha molta gent.",
+          "en": "There are a lot of people.",
+          "ex": "Hi ha molta gent.",
+          "exEn": "There are a lot of people.",
+          "blank": "Hi ha",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later."
+        },
+        {
+          "id": "haver-hi-existential.8",
+          "fr": "Al poble hi havia una escola.",
+          "en": "There used to be a school in the village.",
+          "ex": "Al poble hi havia una escola.",
+          "exEn": "There used to be a school in the village.",
+          "blank": "hi havia",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later."
+        },
+        {
+          "id": "haver-hi-existential.9",
+          "fr": "Hi ha lloc per a tu.",
+          "en": "There is room for you.",
+          "ex": "Hi ha lloc per a tu.",
+          "exEn": "There is room for you.",
+          "blank": "Hi ha",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later."
+        },
+        {
+          "id": "haver-hi-existential.10",
+          "fr": "Dilluns hi haurà música.",
+          "en": "There will be music on Monday.",
+          "ex": "Dilluns hi haurà música.",
+          "exEn": "There will be music on Monday.",
+          "blank": "hi haurà",
+          "alts": [],
+          "testable": true,
+          "note": "Introduce an available thing with hi ha, for one or several. The short word hi belongs with ha. Hi havia describes what was there earlier and hi haurà says what will be there later."
+        }
+      ],
+      "probes": [
+        {
+          "id": "haver-hi-existential.p1",
+          "fr": "Ara ___ una carta per a tu. (there is)",
+          "en": "hi ha",
+          "options": [
+            "hi havia",
+            "hi haurà",
+            "hi són"
+          ],
+          "ex": "Ara hi ha una carta a la taula.",
+          "exEn": "There is a letter on the table now."
+        },
+        {
+          "id": "haver-hi-existential.p2",
+          "fr": "Ahir ___ un cotxe aquí. (there was)",
+          "en": "hi havia",
+          "options": [
+            "hi haurà",
+            "hi som",
+            "hi són"
+          ],
+          "ex": "Ahir hi havia un cotxe al carrer.",
+          "exEn": "Yesterday there was a car in the street."
+        },
+        {
+          "id": "haver-hi-existential.p3",
+          "fr": "Demà hi haurà un partit.",
+          "en": "There will be a game tomorrow.",
+          "options": [
+            "There was a game yesterday.",
+            "The game has just finished.",
+            "There is no game tomorrow."
+          ],
+          "ex": "Demà hi haurà un partit al poble.",
+          "exEn": "There will be a game in the village tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "tenir-expressions",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son.",
+        "commonMistake": "English “I am hungry” corresponds to tinc gana. Use the noun for hunger after tenir.",
+        "examples": [
+          {
+            "fr": "Tinc la clau.",
+            "en": "I have the key.",
+            "note": "Tenir can indicate possession."
+          },
+          {
+            "fr": "La nena té set anys.",
+            "en": "The girl is seven years old.",
+            "note": "State an age with tenir and anys."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tenim set.",
+            "en": "We are thirsty.",
+            "note": "Here set means thirst; no number of years follows."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "tenir-expressions.1",
+          "fr": "Tinc la clau.",
+          "en": "I have the key.",
+          "ex": "Tinc la clau.",
+          "exEn": "I have the key.",
+          "blank": "Tinc",
+          "alts": [],
+          "testable": true,
+          "note": "Tenir can indicate possession."
+        },
+        {
+          "id": "tenir-expressions.2",
+          "fr": "La nena té set anys.",
+          "en": "The girl is seven years old.",
+          "ex": "La nena té set anys.",
+          "exEn": "The girl is seven years old.",
+          "blank": "té",
+          "alts": [],
+          "testable": true,
+          "note": "State an age with tenir and anys."
+        },
+        {
+          "id": "tenir-expressions.3",
+          "fr": "Tenim set.",
+          "en": "We are thirsty.",
+          "ex": "Tenim set.",
+          "exEn": "We are thirsty.",
+          "blank": "set",
+          "alts": [],
+          "testable": true,
+          "note": "Here set means thirst; no number of years follows."
+        },
+        {
+          "id": "tenir-expressions.4",
+          "fr": "Tens gana?",
+          "en": "Are you hungry?",
+          "ex": "Tens gana?",
+          "exEn": "Are you hungry?",
+          "blank": "gana",
+          "alts": [],
+          "testable": true,
+          "note": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son."
+        },
+        {
+          "id": "tenir-expressions.5",
+          "fr": "Ara tinc fred.",
+          "en": "I'm cold now.",
+          "ex": "Ara tinc fred.",
+          "exEn": "I'm cold now.",
+          "blank": "fred",
+          "alts": [],
+          "testable": true,
+          "note": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son."
+        },
+        {
+          "id": "tenir-expressions.6",
+          "fr": "Els nens tenen calor.",
+          "en": "The children are hot.",
+          "ex": "Els nens tenen calor.",
+          "exEn": "The children are hot.",
+          "blank": "calor",
+          "alts": [],
+          "testable": true,
+          "note": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son."
+        },
+        {
+          "id": "tenir-expressions.7",
+          "fr": "Avui tinc son.",
+          "en": "I'm sleepy today.",
+          "ex": "Avui tinc son.",
+          "exEn": "I'm sleepy today.",
+          "blank": "son",
+          "alts": [],
+          "testable": true,
+          "note": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son."
+        },
+        {
+          "id": "tenir-expressions.8",
+          "fr": "Teniu un moment?",
+          "en": "Do you all have a moment?",
+          "ex": "Teniu un moment?",
+          "exEn": "Do you all have a moment?",
+          "blank": "Teniu",
+          "alts": [],
+          "testable": true,
+          "note": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son."
+        },
+        {
+          "id": "tenir-expressions.9",
+          "fr": "El meu germà té deu anys.",
+          "en": "My brother is ten years old.",
+          "ex": "El meu germà té deu anys.",
+          "exEn": "My brother is ten years old.",
+          "blank": "té",
+          "alts": [],
+          "testable": true,
+          "note": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son."
+        },
+        {
+          "id": "tenir-expressions.10",
+          "fr": "Tenen un cotxe petit.",
+          "en": "They have a small car.",
+          "ex": "Tenen un cotxe petit.",
+          "exEn": "They have a small car.",
+          "blank": "Tenen",
+          "alts": [],
+          "testable": true,
+          "note": "Use tenir for things you have and for age in years. Several everyday conditions also use tenir plus a noun, including tenir gana, tenir set, tenir fred, tenir calor and tenir son."
+        }
+      ],
+      "probes": [
+        {
+          "id": "tenir-expressions.p1",
+          "fr": "Tinc ___ i vull menjar.",
+          "en": "gana",
+          "options": [
+            "son",
+            "fred",
+            "set"
+          ],
+          "ex": "Té gana i vol menjar.",
+          "exEn": "He is hungry and wants to eat."
+        },
+        {
+          "id": "tenir-expressions.p2",
+          "fr": "La meva filla ___ vuit anys.",
+          "en": "té",
+          "options": [
+            "és",
+            "està",
+            "fa"
+          ],
+          "ex": "La seva filla té vuit anys.",
+          "exEn": "His daughter is eight."
+        },
+        {
+          "id": "tenir-expressions.p3",
+          "fr": "Tens son?",
+          "en": "Are you sleepy?",
+          "options": [
+            "Are you thirsty?",
+            "Are you hungry?",
+            "Are you cold?"
+          ],
+          "ex": "Tens son aquesta nit?",
+          "exEn": "Are you sleepy tonight?"
+        }
+      ]
+    },
+    {
+      "id": "irregular-present-core",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn the most frequent present-tense verbs in short pairs. Vaig belongs to anar, faig to fer, dic to dir and veig to veure. Compare puc and podem, or vull and volem.",
+        "commonMistake": "A familiar infinitive does not guarantee a regular first person. For “I do” use faig.",
+        "examples": [
+          {
+            "fr": "Vaig al treball.",
+            "en": "I go to work.",
+            "note": "Vaig is a form of anar."
+          },
+          {
+            "fr": "Faig el sopar.",
+            "en": "I make dinner.",
+            "note": "Faig comes from fer."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Veig la porta.",
+            "en": "I see the door.",
+            "note": "Veig comes from veure."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "irregular-present-core.1",
+          "fr": "Vaig al treball.",
+          "en": "I go to work.",
+          "ex": "Vaig al treball.",
+          "exEn": "I go to work.",
+          "blank": "Vaig",
+          "alts": [],
+          "testable": true,
+          "note": "Vaig is a form of anar."
+        },
+        {
+          "id": "irregular-present-core.2",
+          "fr": "Faig el sopar.",
+          "en": "I make dinner.",
+          "ex": "Faig el sopar.",
+          "exEn": "I make dinner.",
+          "blank": "Faig",
+          "alts": [],
+          "testable": true,
+          "note": "Faig comes from fer."
+        },
+        {
+          "id": "irregular-present-core.3",
+          "fr": "Veig la porta.",
+          "en": "I see the door.",
+          "ex": "Veig la porta.",
+          "exEn": "I see the door.",
+          "blank": "Veig",
+          "alts": [],
+          "testable": true,
+          "note": "Veig comes from veure."
+        },
+        {
+          "id": "irregular-present-core.4",
+          "fr": "Dic el teu nom.",
+          "en": "I say your name.",
+          "ex": "Dic el teu nom.",
+          "exEn": "I say your name.",
+          "blank": "Dic",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the most frequent present-tense verbs in short pairs. Vaig belongs to anar, faig to fer, dic to dir and veig to veure. Compare puc and podem, or vull and volem."
+        },
+        {
+          "id": "irregular-present-core.5",
+          "fr": "Puc entrar ara.",
+          "en": "I can come in now.",
+          "ex": "Puc entrar ara.",
+          "exEn": "I can come in now.",
+          "blank": "Puc",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the most frequent present-tense verbs in short pairs. Vaig belongs to anar, faig to fer, dic to dir and veig to veure. Compare puc and podem, or vull and volem."
+        },
+        {
+          "id": "irregular-present-core.6",
+          "fr": "No vull aigua.",
+          "en": "I don't want water.",
+          "ex": "No vull aigua.",
+          "exEn": "I don't want water.",
+          "blank": "vull",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the most frequent present-tense verbs in short pairs. Vaig belongs to anar, faig to fer, dic to dir and veig to veure. Compare puc and podem, or vull and volem."
+        },
+        {
+          "id": "irregular-present-core.7",
+          "fr": "Sé la resposta.",
+          "en": "I know the answer.",
+          "ex": "Sé la resposta.",
+          "exEn": "I know the answer.",
+          "blank": "Sé",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the most frequent present-tense verbs in short pairs. Vaig belongs to anar, faig to fer, dic to dir and veig to veure. Compare puc and podem, or vull and volem."
+        },
+        {
+          "id": "irregular-present-core.8",
+          "fr": "Vinc amb tu.",
+          "en": "I'm coming with you.",
+          "ex": "Vinc amb tu.",
+          "exEn": "I'm coming with you.",
+          "blank": "Vinc",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the most frequent present-tense verbs in short pairs. Vaig belongs to anar, faig to fer, dic to dir and veig to veure. Compare puc and podem, or vull and volem."
+        },
+        {
+          "id": "irregular-present-core.9",
+          "fr": "Tinc una pregunta.",
+          "en": "I have a question.",
+          "ex": "Tinc una pregunta.",
+          "exEn": "I have a question.",
+          "blank": "Tinc",
+          "alts": [],
+          "testable": true,
+          "note": "Learn the most frequent present-tense verbs in short pairs. Vaig belongs to anar, faig to fer, dic to dir and veig to veure. Compare puc and podem, or vull and volem."
+        },
+        {
+          "id": "irregular-present-core.10",
+          "fr": "Som a casa.",
+          "en": "We are at home.",
+          "ex": "Som a casa.",
+          "exEn": "We are at home.",
+          "blank": "Som",
+          "alts": [
+            "Estem"
+          ],
+          "testable": true,
+          "note": "Estem can also be used for location."
+        }
+      ],
+      "probes": [
+        {
+          "id": "irregular-present-core.p1",
+          "fr": "Jo ___ una foto. (see)",
+          "en": "veig",
+          "options": [
+            "dic",
+            "vinc",
+            "vull"
+          ],
+          "ex": "Des de la porta veig la foto.",
+          "exEn": "I see the photo from the doorway."
+        },
+        {
+          "id": "irregular-present-core.p2",
+          "fr": "Nosaltres ___ venir. (can)",
+          "en": "podem",
+          "options": [
+            "puc",
+            "podeu",
+            "poden"
+          ],
+          "ex": "Podem venir avui.",
+          "exEn": "We can come today."
+        },
+        {
+          "id": "irregular-present-core.p3",
+          "fr": "Ella ___ el dinar. (make)",
+          "en": "fa",
+          "options": [
+            "fem",
+            "fan",
+            "faig"
+          ],
+          "ex": "La meva germana fa el dinar.",
+          "exEn": "My sister makes lunch."
+        }
+      ]
+    },
+    {
+      "id": "modal-plus-infinitive",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar.",
+        "commonMistake": "With haver de keep the linking de or d’. Voler and poder take the infinitive directly.",
+        "examples": [
+          {
+            "fr": "Vull parlar amb tu.",
+            "en": "I want to speak with you.",
+            "note": "Voler expresses what the speaker wants."
+          },
+          {
+            "fr": "Puc venir avui.",
+            "en": "I can come today.",
+            "note": "Poder expresses possibility or ability."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "He de tornar a casa.",
+            "en": "I have to return home.",
+            "note": "Haver de introduces an obligation."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "modal-plus-infinitive.1",
+          "fr": "Vull parlar amb tu.",
+          "en": "I want to speak with you.",
+          "ex": "Vull parlar amb tu.",
+          "exEn": "I want to speak with you.",
+          "blank": "Vull",
+          "alts": [],
+          "testable": true,
+          "note": "Voler expresses what the speaker wants."
+        },
+        {
+          "id": "modal-plus-infinitive.2",
+          "fr": "Puc venir avui.",
+          "en": "I can come today.",
+          "ex": "Puc venir avui.",
+          "exEn": "I can come today.",
+          "blank": "Puc",
+          "alts": [],
+          "testable": true,
+          "note": "Poder expresses possibility or ability."
+        },
+        {
+          "id": "modal-plus-infinitive.3",
+          "fr": "He de tornar a casa.",
+          "en": "I have to return home.",
+          "ex": "He de tornar a casa.",
+          "exEn": "I have to return home.",
+          "blank": "He de",
+          "alts": [],
+          "testable": true,
+          "note": "Haver de introduces an obligation."
+        },
+        {
+          "id": "modal-plus-infinitive.4",
+          "fr": "Hem de sortir ara.",
+          "en": "We have to leave now.",
+          "ex": "Hem de sortir ara.",
+          "exEn": "We have to leave now.",
+          "blank": "Hem de",
+          "alts": [],
+          "testable": true,
+          "note": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar."
+        },
+        {
+          "id": "modal-plus-infinitive.5",
+          "fr": "Pots obrir la porta?",
+          "en": "Can you open the door?",
+          "ex": "Pots obrir la porta?",
+          "exEn": "Can you open the door?",
+          "blank": "Pots",
+          "alts": [],
+          "testable": true,
+          "note": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar."
+        },
+        {
+          "id": "modal-plus-infinitive.6",
+          "fr": "Volen jugar al carrer.",
+          "en": "They want to play in the street.",
+          "ex": "Volen jugar al carrer.",
+          "exEn": "They want to play in the street.",
+          "blank": "Volen",
+          "alts": [],
+          "testable": true,
+          "note": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar."
+        },
+        {
+          "id": "modal-plus-infinitive.7",
+          "fr": "Ha d’anar a treballar.",
+          "en": "She has to go to work.",
+          "ex": "Ha d’anar a treballar.",
+          "exEn": "She has to go to work.",
+          "blank": "Ha d’anar",
+          "alts": [],
+          "testable": true,
+          "note": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar."
+        },
+        {
+          "id": "modal-plus-infinitive.8",
+          "fr": "Podeu seure aquí.",
+          "en": "You all may sit here.",
+          "ex": "Podeu seure aquí.",
+          "exEn": "You all may sit here.",
+          "blank": "Podeu",
+          "alts": [],
+          "testable": true,
+          "note": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar."
+        },
+        {
+          "id": "modal-plus-infinitive.9",
+          "fr": "No vull marxar.",
+          "en": "I don't want to leave.",
+          "ex": "No vull marxar.",
+          "exEn": "I don't want to leave.",
+          "blank": "vull",
+          "alts": [],
+          "testable": true,
+          "note": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar."
+        },
+        {
+          "id": "modal-plus-infinitive.10",
+          "fr": "Has de llegir la carta.",
+          "en": "You have to read the letter.",
+          "ex": "Has de llegir la carta.",
+          "exEn": "You have to read the letter.",
+          "blank": "Has de",
+          "alts": [],
+          "testable": true,
+          "note": "Put an infinitive after voler or poder: vull parlar, puc parlar. To express a requirement use haver de plus an infinitive. Before many vowels de elides, as in he d’anar."
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-plus-infinitive.p1",
+          "fr": "Nosaltres ___ esperar. (must)",
+          "en": "hem de",
+          "options": [
+            "volem",
+            "podem",
+            "anem a"
+          ],
+          "ex": "Hem de venir abans de les nou.",
+          "exEn": "We have to come before nine."
+        },
+        {
+          "id": "modal-plus-infinitive.p2",
+          "fr": "Ell pot entrar.",
+          "en": "He can come in.",
+          "options": [
+            "He wants to leave.",
+            "He must leave.",
+            "He cannot come in."
+          ],
+          "ex": "Ara ell pot entrar.",
+          "exEn": "Now he can come in."
+        },
+        {
+          "id": "modal-plus-infinitive.p3",
+          "fr": "Vull ___ amb vosaltres. (to eat)",
+          "en": "menjar",
+          "options": [
+            "menjo",
+            "mengem",
+            "mengen"
+          ],
+          "ex": "Vull menjar amb la família.",
+          "exEn": "I want to eat with the family."
+        }
+      ]
+    },
+    {
+      "id": "talking-about-plans",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip.",
+        "commonMistake": "The time word helps distinguish a scheduled event from something happening as you speak.",
+        "examples": [
+          {
+            "fr": "Demà treballo a casa.",
+            "en": "I'm working at home tomorrow.",
+            "note": "Demà gives the present a future setting."
+          },
+          {
+            "fr": "Penso trucar a la mare.",
+            "en": "I intend to call my mother.",
+            "note": "Pensar directly before an infinitive expresses a plan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vaig a l’escola a peu.",
+            "en": "I walk to school.",
+            "note": "Here the phrase after vaig is a destination."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "talking-about-plans.1",
+          "fr": "Demà treballo a casa.",
+          "en": "I'm working at home tomorrow.",
+          "ex": "Demà treballo a casa.",
+          "exEn": "I'm working at home tomorrow.",
+          "blank": "Demà",
+          "alts": [],
+          "testable": true,
+          "note": "Demà gives the present a future setting."
+        },
+        {
+          "id": "talking-about-plans.2",
+          "fr": "Penso trucar a la mare.",
+          "en": "I intend to call my mother.",
+          "ex": "Penso trucar a la mare.",
+          "exEn": "I intend to call my mother.",
+          "blank": "Penso",
+          "alts": [],
+          "testable": true,
+          "note": "Pensar directly before an infinitive expresses a plan."
+        },
+        {
+          "id": "talking-about-plans.3",
+          "fr": "Vaig a l’escola a peu.",
+          "en": "I walk to school.",
+          "ex": "Vaig a l’escola a peu.",
+          "exEn": "I walk to school.",
+          "blank": "a l’escola",
+          "alts": [],
+          "testable": true,
+          "note": "Here the phrase after vaig is a destination."
+        },
+        {
+          "id": "talking-about-plans.4",
+          "fr": "Dilluns sortim aviat.",
+          "en": "We're leaving early on Monday.",
+          "ex": "Dilluns sortim aviat.",
+          "exEn": "We're leaving early on Monday.",
+          "blank": "Dilluns",
+          "alts": [],
+          "testable": true,
+          "note": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip."
+        },
+        {
+          "id": "talking-about-plans.5",
+          "fr": "Aquesta tarda compro el llibre.",
+          "en": "I'm buying the book this afternoon.",
+          "ex": "Aquesta tarda compro el llibre.",
+          "exEn": "I'm buying the book this afternoon.",
+          "blank": "Aquesta tarda",
+          "alts": [],
+          "testable": true,
+          "note": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip."
+        },
+        {
+          "id": "talking-about-plans.6",
+          "fr": "Pensem quedar-nos aquí.",
+          "en": "We intend to stay here.",
+          "ex": "Pensem quedar-nos aquí.",
+          "exEn": "We intend to stay here.",
+          "blank": "Pensem",
+          "alts": [],
+          "testable": true,
+          "note": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip."
+        },
+        {
+          "id": "talking-about-plans.7",
+          "fr": "Demà venen els avis.",
+          "en": "The grandparents are coming tomorrow.",
+          "ex": "Demà venen els avis.",
+          "exEn": "The grandparents are coming tomorrow.",
+          "blank": "Demà",
+          "alts": [],
+          "testable": true,
+          "note": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip."
+        },
+        {
+          "id": "talking-about-plans.8",
+          "fr": "Divendres treballen al poble.",
+          "en": "They're working in the village on Friday.",
+          "ex": "Divendres treballen al poble.",
+          "exEn": "They're working in the village on Friday.",
+          "blank": "Divendres",
+          "alts": [],
+          "testable": true,
+          "note": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip."
+        },
+        {
+          "id": "talking-about-plans.9",
+          "fr": "Penses tornar demà?",
+          "en": "Do you plan to come back tomorrow?",
+          "ex": "Penses tornar demà?",
+          "exEn": "Do you plan to come back tomorrow?",
+          "blank": "Penses",
+          "alts": [],
+          "testable": true,
+          "note": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip."
+        },
+        {
+          "id": "talking-about-plans.10",
+          "fr": "A la nit sopem junts.",
+          "en": "We're having dinner together at night.",
+          "ex": "A la nit sopem junts.",
+          "exEn": "We're having dinner together at night.",
+          "blank": "sopem",
+          "alts": [],
+          "testable": true,
+          "note": "With a future time expression, the present can describe a plan. Demà treballo refers to tomorrow. Pensar plus an infinitive often expresses intention. A movement verb with a destination can instead describe an actual trip."
+        }
+      ],
+      "probes": [
+        {
+          "id": "talking-about-plans.p1",
+          "fr": "Demà dinem a casa.",
+          "en": "We are having lunch at home tomorrow.",
+          "options": [
+            "We had lunch at home yesterday.",
+            "We eat at home every day.",
+            "We are having lunch at school now."
+          ],
+          "ex": "Demà dinem a casa amb els avis.",
+          "exEn": "We're having lunch at home with our grandparents tomorrow."
+        },
+        {
+          "id": "talking-about-plans.p2",
+          "fr": "Penso ___ una carta. (to write)",
+          "en": "escriure",
+          "options": [
+            "escric",
+            "escrius",
+            "escriuen"
+          ],
+          "ex": "Penso escriure una carta al meu amic.",
+          "exEn": "I plan to write a letter to my friend."
+        },
+        {
+          "id": "talking-about-plans.p3",
+          "fr": "Ahir o demà? Dissabte parlem amb la mestra.",
+          "en": "The meeting is scheduled for Saturday.",
+          "options": [
+            "The speaker is describing last year's job.",
+            "The teacher has already left.",
+            "The speaker meets her every day."
+          ],
+          "ex": "Dissabte parlem amb la mestra.",
+          "exEn": "We're speaking with the teacher on Saturday.",
+          "ask": "A calendar entry reads «Dissabte parlem amb la mestra». What does it tell you?"
+        }
+      ]
+    },
+    {
+      "id": "estar-gerund-progressive",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action.",
+        "commonMistake": "Only estar changes for the subject. The gerund does not acquire a plural ending.",
+        "examples": [
+          {
+            "fr": "Estic parlant amb l’Anna.",
+            "en": "I'm talking to Anna.",
+            "note": "Parlar gives parlant."
+          },
+          {
+            "fr": "Estem perdent temps.",
+            "en": "We are wasting time.",
+            "note": "Perdre gives perdent."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El nen està dormint.",
+            "en": "The boy is sleeping.",
+            "note": "Dormir gives dormint."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "estar-gerund-progressive.1",
+          "fr": "Estic parlant amb l’Anna.",
+          "en": "I'm talking to Anna.",
+          "ex": "Estic parlant amb l’Anna.",
+          "exEn": "I'm talking to Anna.",
+          "blank": "parlant",
+          "alts": [],
+          "testable": true,
+          "note": "Parlar gives parlant."
+        },
+        {
+          "id": "estar-gerund-progressive.2",
+          "fr": "Estem perdent temps.",
+          "en": "We are wasting time.",
+          "ex": "Estem perdent temps.",
+          "exEn": "We are wasting time.",
+          "blank": "perdent",
+          "alts": [],
+          "testable": true,
+          "note": "Perdre gives perdent."
+        },
+        {
+          "id": "estar-gerund-progressive.3",
+          "fr": "El nen està dormint.",
+          "en": "The boy is sleeping.",
+          "ex": "El nen està dormint.",
+          "exEn": "The boy is sleeping.",
+          "blank": "dormint",
+          "alts": [],
+          "testable": true,
+          "note": "Dormir gives dormint."
+        },
+        {
+          "id": "estar-gerund-progressive.4",
+          "fr": "Què estàs fent?",
+          "en": "What are you doing?",
+          "ex": "Què estàs fent?",
+          "exEn": "What are you doing?",
+          "blank": "fent",
+          "alts": [],
+          "testable": true,
+          "note": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action."
+        },
+        {
+          "id": "estar-gerund-progressive.5",
+          "fr": "Estan llegint a classe.",
+          "en": "They're reading in class.",
+          "ex": "Estan llegint a classe.",
+          "exEn": "They're reading in class.",
+          "blank": "llegint",
+          "alts": [],
+          "testable": true,
+          "note": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action."
+        },
+        {
+          "id": "estar-gerund-progressive.6",
+          "fr": "Esteu mirant el partit?",
+          "en": "Are you all watching the game?",
+          "ex": "Esteu mirant el partit?",
+          "exEn": "Are you all watching the game?",
+          "blank": "mirant",
+          "alts": [],
+          "testable": true,
+          "note": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action."
+        },
+        {
+          "id": "estar-gerund-progressive.7",
+          "fr": "La mare està cuinant.",
+          "en": "My mother is cooking.",
+          "ex": "La mare està cuinant.",
+          "exEn": "My mother is cooking.",
+          "blank": "cuinant",
+          "alts": [],
+          "testable": true,
+          "note": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action."
+        },
+        {
+          "id": "estar-gerund-progressive.8",
+          "fr": "Estic obrint la porta.",
+          "en": "I'm opening the door.",
+          "ex": "Estic obrint la porta.",
+          "exEn": "I'm opening the door.",
+          "blank": "obrint",
+          "alts": [],
+          "testable": true,
+          "note": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action."
+        },
+        {
+          "id": "estar-gerund-progressive.9",
+          "fr": "Estem esperant el tren.",
+          "en": "We're waiting for the train.",
+          "ex": "Estem esperant el tren.",
+          "exEn": "We're waiting for the train.",
+          "blank": "esperant",
+          "alts": [],
+          "testable": true,
+          "note": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action."
+        },
+        {
+          "id": "estar-gerund-progressive.10",
+          "fr": "Ara està bevent aigua.",
+          "en": "She's drinking water now.",
+          "ex": "Ara està bevent aigua.",
+          "exEn": "She's drinking water now.",
+          "blank": "bevent",
+          "alts": [],
+          "testable": true,
+          "note": "Use estar plus a gerund to focus on an action in progress. Regular patterns include parlar → parlant, perdre → perdent and dormir → dormint. The form of estar shows who is doing the action."
+        }
+      ],
+      "probes": [
+        {
+          "id": "estar-gerund-progressive.p1",
+          "fr": "Ara mateix estem ___. (cantar)",
+          "en": "cantant",
+          "options": [
+            "cantem",
+            "canta",
+            "cantar"
+          ],
+          "ex": "Estem cantant tots junts.",
+          "exEn": "We're all singing together."
+        },
+        {
+          "id": "estar-gerund-progressive.p2",
+          "fr": "Els nens ___ jugant.",
+          "en": "estan",
+          "options": [
+            "estem",
+            "esteu",
+            "estic"
+          ],
+          "ex": "Els nens estan jugant a casa.",
+          "exEn": "The children are playing at home."
+        },
+        {
+          "id": "estar-gerund-progressive.p3",
+          "fr": "Està escrivint el nom.",
+          "en": "Someone is writing the name now.",
+          "options": [
+            "Someone already wrote the name.",
+            "We will read the name tomorrow.",
+            "Nobody knows the name."
+          ],
+          "ex": "Està escrivint el nom a la carta.",
+          "exEn": "Someone is writing the name on the letter."
+        }
+      ]
+    },
+    {
+      "id": "agradar-construction",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada.",
+        "commonMistake": "The person doing the liking does not determine whether to use agrada or agraden.",
+        "examples": [
+          {
+            "fr": "M’agrada aquest llibre.",
+            "en": "I like this book.",
+            "note": "One book takes singular agrada."
+          },
+          {
+            "fr": "M’agraden aquests llibres.",
+            "en": "I like these books.",
+            "note": "More than one book takes agraden."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ens agrada llegir.",
+            "en": "We like reading.",
+            "note": "The activity is the singular subject."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "agradar-construction.1",
+          "fr": "M’agrada aquest llibre.",
+          "en": "I like this book.",
+          "ex": "M’agrada aquest llibre.",
+          "exEn": "I like this book.",
+          "blank": "M’agrada",
+          "alts": [],
+          "testable": true,
+          "note": "One book takes singular agrada."
+        },
+        {
+          "id": "agradar-construction.2",
+          "fr": "M’agraden aquests llibres.",
+          "en": "I like these books.",
+          "ex": "M’agraden aquests llibres.",
+          "exEn": "I like these books.",
+          "blank": "M’agraden",
+          "alts": [],
+          "testable": true,
+          "note": "More than one book takes agraden."
+        },
+        {
+          "id": "agradar-construction.3",
+          "fr": "Ens agrada llegir.",
+          "en": "We like reading.",
+          "ex": "Ens agrada llegir.",
+          "exEn": "We like reading.",
+          "blank": "agrada",
+          "alts": [],
+          "testable": true,
+          "note": "The activity is the singular subject."
+        },
+        {
+          "id": "agradar-construction.4",
+          "fr": "Et fa mal el peu?",
+          "en": "Does your foot hurt?",
+          "ex": "Et fa mal el peu?",
+          "exEn": "Does your foot hurt?",
+          "blank": "fa",
+          "alts": [],
+          "testable": true,
+          "note": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada."
+        },
+        {
+          "id": "agradar-construction.5",
+          "fr": "Li agrada la música.",
+          "en": "She likes music.",
+          "ex": "Li agrada la música.",
+          "exEn": "She likes music.",
+          "blank": "agrada",
+          "alts": [],
+          "testable": true,
+          "note": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada."
+        },
+        {
+          "id": "agradar-construction.6",
+          "fr": "Us agraden les fotos?",
+          "en": "Do you all like the photos?",
+          "ex": "Us agraden les fotos?",
+          "exEn": "Do you all like the photos?",
+          "blank": "agraden",
+          "alts": [],
+          "testable": true,
+          "note": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada."
+        },
+        {
+          "id": "agradar-construction.7",
+          "fr": "Els agrada caminar.",
+          "en": "They like walking.",
+          "ex": "Els agrada caminar.",
+          "exEn": "They like walking.",
+          "blank": "agrada",
+          "alts": [],
+          "testable": true,
+          "note": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada."
+        },
+        {
+          "id": "agradar-construction.8",
+          "fr": "A mi m’encanta aquesta idea.",
+          "en": "I love this idea.",
+          "ex": "A mi m’encanta aquesta idea.",
+          "exEn": "I love this idea.",
+          "blank": "m’encanta",
+          "alts": [],
+          "testable": true,
+          "note": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada."
+        },
+        {
+          "id": "agradar-construction.9",
+          "fr": "Em fan mal les mans.",
+          "en": "My hands hurt.",
+          "ex": "Em fan mal les mans.",
+          "exEn": "My hands hurt.",
+          "blank": "fan",
+          "alts": [],
+          "testable": true,
+          "note": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada."
+        },
+        {
+          "id": "agradar-construction.10",
+          "fr": "A la mare li agrada el camp.",
+          "en": "My mother likes the countryside.",
+          "ex": "A la mare li agrada el camp.",
+          "exEn": "My mother likes the countryside.",
+          "blank": "li",
+          "alts": [],
+          "testable": true,
+          "note": "The thing liked controls the verb: m’agrada el llibre but m’agraden els llibres. The small pronoun before the verb identifies who has the feeling. An infinitive such as llegir normally takes singular agrada."
+        }
+      ],
+      "probes": [
+        {
+          "id": "agradar-construction.p1",
+          "fr": "A en Pau li ___ els cotxes.",
+          "en": "agraden",
+          "options": [
+            "agrada",
+            "agrado",
+            "agrades"
+          ],
+          "ex": "A en Pau li agraden els cotxes petits.",
+          "exEn": "Pau likes small cars."
+        },
+        {
+          "id": "agradar-construction.p2",
+          "fr": "A nosaltres ___ agrada cantar.",
+          "en": "ens",
+          "options": [
+            "us",
+            "et",
+            "li"
+          ],
+          "ex": "A nosaltres ens agrada cantar a casa.",
+          "exEn": "We like singing at home."
+        },
+        {
+          "id": "agradar-construction.p3",
+          "fr": "Et fa mal el braç?",
+          "en": "Does your arm hurt?",
+          "options": [
+            "Does my arm hurt?",
+            "Is she cold?",
+            "Are your hands clean?"
+          ],
+          "ex": "Et fa mal el braç avui?",
+          "exEn": "Does your arm hurt today?"
+        }
+      ]
+    },
+    {
+      "id": "negation-no-pas",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement.",
+        "commonMistake": "Pas can strengthen the negative. The ordinary model here still has no before the verb.",
+        "examples": [
+          {
+            "fr": "No tinc cotxe.",
+            "en": "I don't have a car.",
+            "note": "No immediately precedes tinc."
+          },
+          {
+            "fr": "No el veig.",
+            "en": "I don't see him.",
+            "note": "No goes before the unstressed object pronoun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Això no és pas fàcil.",
+            "en": "This really isn't easy.",
+            "note": "Recognize the reinforcing pas after és."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "negation-no-pas.1",
+          "fr": "No tinc cotxe.",
+          "en": "I don't have a car.",
+          "ex": "No tinc cotxe.",
+          "exEn": "I don't have a car.",
+          "blank": "No",
+          "alts": [],
+          "testable": true,
+          "note": "No immediately precedes tinc."
+        },
+        {
+          "id": "negation-no-pas.2",
+          "fr": "No el veig.",
+          "en": "I don't see him.",
+          "ex": "No el veig.",
+          "exEn": "I don't see him.",
+          "blank": "No",
+          "alts": [],
+          "testable": true,
+          "note": "No goes before the unstressed object pronoun."
+        },
+        {
+          "id": "negation-no-pas.3",
+          "fr": "Això no és pas fàcil.",
+          "en": "This really isn't easy.",
+          "ex": "Això no és pas fàcil.",
+          "exEn": "This really isn't easy.",
+          "blank": "pas",
+          "alts": [],
+          "testable": false,
+          "note": "Recognize the reinforcing pas after és."
+        },
+        {
+          "id": "negation-no-pas.4",
+          "fr": "Jo tampoc hi vaig.",
+          "en": "I'm not going there either.",
+          "ex": "Jo tampoc hi vaig.",
+          "exEn": "I'm not going there either.",
+          "blank": "tampoc",
+          "alts": [],
+          "testable": true,
+          "note": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement."
+        },
+        {
+          "id": "negation-no-pas.5",
+          "fr": "Avui no treballem.",
+          "en": "We're not working today.",
+          "ex": "Avui no treballem.",
+          "exEn": "We're not working today.",
+          "blank": "no",
+          "alts": [],
+          "testable": true,
+          "note": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement."
+        },
+        {
+          "id": "negation-no-pas.6",
+          "fr": "No m’agrada el cafè.",
+          "en": "I don't like coffee.",
+          "ex": "No m’agrada el cafè.",
+          "exEn": "I don't like coffee.",
+          "blank": "No",
+          "alts": [],
+          "testable": true,
+          "note": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement."
+        },
+        {
+          "id": "negation-no-pas.7",
+          "fr": "No vull més pa.",
+          "en": "I don't want any more bread.",
+          "ex": "No vull més pa.",
+          "exEn": "I don't want any more bread.",
+          "blank": "No",
+          "alts": [],
+          "testable": true,
+          "note": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement."
+        },
+        {
+          "id": "negation-no-pas.8",
+          "fr": "Ella tampoc parla francès.",
+          "en": "She doesn't speak French either.",
+          "ex": "Ella tampoc parla francès.",
+          "exEn": "She doesn't speak French either.",
+          "blank": "tampoc",
+          "alts": [],
+          "testable": true,
+          "note": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement."
+        },
+        {
+          "id": "negation-no-pas.9",
+          "fr": "No és pas lluny.",
+          "en": "It isn't far at all.",
+          "ex": "No és pas lluny.",
+          "exEn": "It isn't far at all.",
+          "blank": "pas",
+          "alts": [],
+          "testable": false,
+          "note": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement."
+        },
+        {
+          "id": "negation-no-pas.10",
+          "fr": "No, gràcies.",
+          "en": "No, thank you.",
+          "ex": "No, gràcies.",
+          "exEn": "No, thank you.",
+          "blank": "No",
+          "alts": [],
+          "testable": true,
+          "note": "Put no before the verb or before its unstressed pronouns: no el veig. Pas can reinforce a negative, as in no és pas nou. Use tampoc when adding another negative statement."
+        }
+      ],
+      "probes": [
+        {
+          "id": "negation-no-pas.p1",
+          "fr": "Ella no ve. Jo ___ vinc. (neither do I)",
+          "en": "tampoc",
+          "options": [
+            "també",
+            "sempre",
+            "sovint"
+          ],
+          "ex": "Jo tampoc vinc demà.",
+          "exEn": "I'm not coming tomorrow either."
+        },
+        {
+          "id": "negation-no-pas.p2",
+          "fr": "No la conec.",
+          "en": "I do not know her.",
+          "options": [
+            "I know her well.",
+            "She does not know me.",
+            "I have called her."
+          ],
+          "ex": "No la conec gaire.",
+          "exEn": "I don't know her well."
+        },
+        {
+          "id": "negation-no-pas.p3",
+          "fr": "No és pas vell.",
+          "en": "It really isn't old.",
+          "options": [
+            "It is already old.",
+            "It is sometimes old.",
+            "It used to be old."
+          ],
+          "ex": "Aquest cotxe no és pas vell.",
+          "exEn": "This car really isn't old."
+        }
+      ]
+    },
+    {
+      "id": "question-words-and-que",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question.",
+        "commonMistake": "Què asking for a thing has an accent. In a question such as Que vens?, que introduces a yes/no question.",
+        "examples": [
+          {
+            "fr": "Qui obre la porta?",
+            "en": "Who opens the door?",
+            "note": "The answer identifies a person."
+          },
+          {
+            "fr": "On vius ara?",
+            "en": "Where do you live now?",
+            "note": "The answer names a place."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Que tens fred?",
+            "en": "Are you cold?",
+            "note": "This unstressed opener introduces a yes/no question."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "question-words-and-que.1",
+          "fr": "Qui obre la porta?",
+          "en": "Who opens the door?",
+          "ex": "Qui obre la porta?",
+          "exEn": "Who opens the door?",
+          "blank": "Qui",
+          "alts": [],
+          "testable": true,
+          "note": "The answer identifies a person."
+        },
+        {
+          "id": "question-words-and-que.2",
+          "fr": "On vius ara?",
+          "en": "Where do you live now?",
+          "ex": "On vius ara?",
+          "exEn": "Where do you live now?",
+          "blank": "On",
+          "alts": [],
+          "testable": true,
+          "note": "The answer names a place."
+        },
+        {
+          "id": "question-words-and-que.3",
+          "fr": "Que tens fred?",
+          "en": "Are you cold?",
+          "ex": "Que tens fred?",
+          "exEn": "Are you cold?",
+          "blank": "Que",
+          "alts": [],
+          "testable": false,
+          "note": "This unstressed opener introduces a yes/no question."
+        },
+        {
+          "id": "question-words-and-que.4",
+          "fr": "Quan arriba el tren?",
+          "en": "When does the train arrive?",
+          "ex": "Quan arriba el tren?",
+          "exEn": "When does the train arrive?",
+          "blank": "Quan",
+          "alts": [],
+          "testable": true,
+          "note": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question."
+        },
+        {
+          "id": "question-words-and-que.5",
+          "fr": "Com es diu?",
+          "en": "What is their name?",
+          "ex": "Com es diu?",
+          "exEn": "What is their name?",
+          "blank": "Com",
+          "alts": [],
+          "testable": true,
+          "note": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question."
+        },
+        {
+          "id": "question-words-and-que.6",
+          "fr": "Què escoltes?",
+          "en": "What are you listening to?",
+          "ex": "Què escoltes?",
+          "exEn": "What are you listening to?",
+          "blank": "Què",
+          "alts": [],
+          "testable": true,
+          "note": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question."
+        },
+        {
+          "id": "question-words-and-que.7",
+          "fr": "Quina hora és?",
+          "en": "What time is it?",
+          "ex": "Quina hora és?",
+          "exEn": "What time is it?",
+          "blank": "Quina",
+          "alts": [],
+          "testable": true,
+          "note": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question."
+        },
+        {
+          "id": "question-words-and-que.8",
+          "fr": "Quants dies et quedes?",
+          "en": "How many days are you staying?",
+          "ex": "Quants dies et quedes?",
+          "exEn": "How many days are you staying?",
+          "blank": "Quants",
+          "alts": [],
+          "testable": true,
+          "note": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question."
+        },
+        {
+          "id": "question-words-and-que.9",
+          "fr": "Quin cotxe vols?",
+          "en": "Which car do you want?",
+          "ex": "Quin cotxe vols?",
+          "exEn": "Which car do you want?",
+          "blank": "Quin",
+          "alts": [],
+          "testable": true,
+          "note": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question."
+        },
+        {
+          "id": "question-words-and-que.10",
+          "fr": "Quina sort!",
+          "en": "What luck!",
+          "ex": "Quina sort!",
+          "exEn": "What luck!",
+          "blank": "Quina",
+          "alts": [],
+          "testable": true,
+          "note": "Use qui for a person, on for a place, quan for time and com for manner. Què can stand alone for “what?”. Quin or quina goes before a noun. In informal speech an opening unstressed que can introduce a yes/no question."
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-words-and-que.p1",
+          "fr": "___ vindrà? La mare.",
+          "en": "Qui",
+          "options": [
+            "Quan",
+            "On",
+            "Com"
+          ],
+          "ex": "Qui vindrà a casa? La mare.",
+          "exEn": "Who will come to the house? My mother."
+        },
+        {
+          "id": "question-words-and-que.p2",
+          "fr": "___ és el llibre? A la taula.",
+          "en": "On",
+          "options": [
+            "Qui",
+            "Quan",
+            "Quants"
+          ],
+          "ex": "On és el llibre de la mestra? A la taula.",
+          "exEn": "Where is the teacher's book? On the table."
+        },
+        {
+          "id": "question-words-and-que.p3",
+          "fr": "Que vols venir?",
+          "en": "The speaker asks whether you want to come.",
+          "options": [
+            "The speaker asks who is coming.",
+            "The speaker asks when to leave.",
+            "The speaker asks where you live."
+          ],
+          "ex": "Que vols venir amb mi?",
+          "exEn": "Would you like to come with me?"
+        }
+      ]
+    },
+    {
+      "id": "adjective-agreement",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes.",
+        "commonMistake": "A feminine noun can take gran without an extra -a. For a plural noun use grans.",
+        "examples": [
+          {
+            "fr": "El cotxe és petit.",
+            "en": "The car is small.",
+            "note": "Cotxe is masculine singular."
+          },
+          {
+            "fr": "La casa és petita.",
+            "en": "The house is small.",
+            "note": "Casa is feminine singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La porta és gran.",
+            "en": "The door is large.",
+            "note": "Gran has one singular form for both genders."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "adjective-agreement.1",
+          "fr": "El cotxe és petit.",
+          "en": "The car is small.",
+          "ex": "El cotxe és petit.",
+          "exEn": "The car is small.",
+          "blank": "petit",
+          "alts": [],
+          "testable": true,
+          "note": "Cotxe is masculine singular."
+        },
+        {
+          "id": "adjective-agreement.2",
+          "fr": "La casa és petita.",
+          "en": "The house is small.",
+          "ex": "La casa és petita.",
+          "exEn": "The house is small.",
+          "blank": "petita",
+          "alts": [],
+          "testable": true,
+          "note": "Casa is feminine singular."
+        },
+        {
+          "id": "adjective-agreement.3",
+          "fr": "La porta és gran.",
+          "en": "The door is large.",
+          "ex": "La porta és gran.",
+          "exEn": "The door is large.",
+          "blank": "gran",
+          "alts": [],
+          "testable": true,
+          "note": "Gran has one singular form for both genders."
+        },
+        {
+          "id": "adjective-agreement.4",
+          "fr": "Les cadires són petites.",
+          "en": "The chairs are small.",
+          "ex": "Les cadires són petites.",
+          "exEn": "The chairs are small.",
+          "blank": "petites",
+          "alts": [],
+          "testable": true,
+          "note": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes."
+        },
+        {
+          "id": "adjective-agreement.5",
+          "fr": "Els llibres són petits.",
+          "en": "The books are small.",
+          "ex": "Els llibres són petits.",
+          "exEn": "The books are small.",
+          "blank": "petits",
+          "alts": [],
+          "testable": true,
+          "note": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes."
+        },
+        {
+          "id": "adjective-agreement.6",
+          "fr": "Té els ulls blaus.",
+          "en": "They have blue eyes.",
+          "ex": "Té els ulls blaus.",
+          "exEn": "They have blue eyes.",
+          "blank": "blaus",
+          "alts": [],
+          "testable": true,
+          "note": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes."
+        },
+        {
+          "id": "adjective-agreement.7",
+          "fr": "La paret és blanca.",
+          "en": "The wall is white.",
+          "ex": "La paret és blanca.",
+          "exEn": "The wall is white.",
+          "blank": "blanca",
+          "alts": [],
+          "testable": true,
+          "note": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes."
+        },
+        {
+          "id": "adjective-agreement.8",
+          "fr": "Les finestres són grans.",
+          "en": "The windows are large.",
+          "ex": "Les finestres són grans.",
+          "exEn": "The windows are large.",
+          "blank": "grans",
+          "alts": [],
+          "testable": true,
+          "note": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes."
+        },
+        {
+          "id": "adjective-agreement.9",
+          "fr": "La camisa és groga.",
+          "en": "The shirt is yellow.",
+          "ex": "La camisa és groga.",
+          "exEn": "The shirt is yellow.",
+          "blank": "groga",
+          "alts": [],
+          "testable": true,
+          "note": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes."
+        },
+        {
+          "id": "adjective-agreement.10",
+          "fr": "Els dies són llargs.",
+          "en": "The days are long.",
+          "ex": "Els dies són llargs.",
+          "exEn": "The days are long.",
+          "blank": "llargs",
+          "alts": [],
+          "testable": true,
+          "note": "Many adjectives change for both gender and number: petit, petita, petits, petites. Others have one singular form for both genders and one plural, as in gran and grans. Follow the noun the adjective describes."
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-agreement.p1",
+          "fr": "Dues bosses ___. (petit)",
+          "en": "petites",
+          "options": [
+            "petita",
+            "petits",
+            "petit"
+          ],
+          "ex": "Veig dues bosses petites.",
+          "exEn": "I see two small bags."
+        },
+        {
+          "id": "adjective-agreement.p2",
+          "fr": "Una habitació ___. (gran)",
+          "en": "gran",
+          "options": [
+            "grans",
+            "granda",
+            "grandes"
+          ],
+          "ex": "Treballem en una habitació gran.",
+          "exEn": "We work in a large room."
+        },
+        {
+          "id": "adjective-agreement.p3",
+          "fr": "Les portes són ___. (blanc)",
+          "en": "blanques",
+          "options": [
+            "blancs",
+            "blanca",
+            "blances"
+          ],
+          "ex": "Les portes de casa són blanques.",
+          "exEn": "The doors at home are white."
         }
       ]
     }

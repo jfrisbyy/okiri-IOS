@@ -22,3 +22,5 @@ Source map and usage notes have the immutable pin in content/foundation/_maps/es
 On the a0355c9 pedagogy increment, places-town-vocab.p1 now asks where the medicine can be purchased, matching en la farmacia. Weather-vocab.p3 describes drops of water falling from the sky. Five-vowels and other text pronunciation probes exercise awareness of spelling and sound contrasts; auditory discrimination and spoken production remain unassessed without audio.
 
 Frequency supplement at a0355c9: replaced incidental madera in ser-vs-estar.7 with amigos. Corpus uncertainty and unresolved high-ranked incidental forms remain open for the batch.
+
+At da9bb7b, greetings-politeness.p3 and tu-usted-ustedes.p2 now state the intended meaning to close plausible alternatives. The notice in relaying-simple-information.p3 measures locating a stated detail. Question-intonation uses print only; auditory and speech evidence remain open.

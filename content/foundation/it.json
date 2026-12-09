@@ -4905,6 +4905,1839 @@
           "mode": "recognition"
         }
       ]
+    },
+    {
+      "id": "colors-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Colors can describe a thing or identify one item among several. Rosso, giallo and bianco agree with the noun in both gender and number. Blu and rosa usually keep the same form. Use the noun to work out which color form fits.",
+        "examples": [
+          {
+            "fr": "Il cappello è rosso.",
+            "en": "The hat is red.",
+            "note": "Rosso agrees with cappello."
+          },
+          {
+            "fr": "Cerco una matita gialla.",
+            "en": "I'm looking for a yellow pencil.",
+            "note": "Matita takes the feminine form gialla."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Porta due borse blu.",
+            "en": "Bring two blue bags.",
+            "note": "Blu generally stays unchanged."
+          }
+        ],
+        "commonMistake": "A plural noun does not automatically give every color an -i ending: due borse blu keeps blu."
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "rosso",
+          "en": "red (masculine singular)",
+          "note": "Rosso agrees with cappello.",
+          "ex": "Il cappello è rosso.",
+          "exEn": "The hat is red.",
+          "blank": "rosso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "gialla",
+          "en": "yellow (feminine singular)",
+          "note": "Matita takes the feminine form gialla.",
+          "ex": "Cerco una matita gialla.",
+          "exEn": "I'm looking for a yellow pencil.",
+          "blank": "gialla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "blu",
+          "en": "blue",
+          "note": "Blu generally stays unchanged.",
+          "ex": "Porta due borse blu.",
+          "exEn": "Bring two blue bags.",
+          "blank": "blu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "rosa",
+          "en": "pink",
+          "note": "The color word rosa usually stays the same.",
+          "ex": "I fiori sono rosa.",
+          "exEn": "The flowers are pink.",
+          "blank": "rosa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "bianca",
+          "en": "white (feminine singular)",
+          "note": "Bianca describes one tazza.",
+          "ex": "La tazza è bianca.",
+          "exEn": "The cup is white.",
+          "blank": "bianca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "neri",
+          "en": "black (masculine plural)",
+          "note": "Neri agrees with gatti.",
+          "ex": "Ho due gatti neri.",
+          "exEn": "I have two black cats.",
+          "blank": "neri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "verdi",
+          "en": "green (plural)",
+          "note": "Verde becomes verdi for plural nouns.",
+          "ex": "Prendo le mele verdi.",
+          "exEn": "I'll take the green apples.",
+          "blank": "verdi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "grigio",
+          "en": "gray (masculine singular)",
+          "note": "Grigio describes one cielo.",
+          "ex": "Guarda il cielo grigio.",
+          "exEn": "Look at the gray sky.",
+          "blank": "grigio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "azzurra",
+          "en": "light blue (feminine singular)",
+          "note": "Azzurro is commonly used for a lighter blue.",
+          "ex": "Mi piace la maglia azzurra.",
+          "exEn": "I like the light-blue top.",
+          "blank": "azzurra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "rosse",
+          "en": "red (feminine plural)",
+          "note": "Rosse agrees with the plural noun rose.",
+          "ex": "Sul tavolo ci sono rose rosse.",
+          "exEn": "There are red roses on the table.",
+          "blank": "rosse",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "Due sedie ___. (blue)",
+          "en": "blu",
+          "ex": "Ho due sedie blu.",
+          "exEn": "I have two blue chairs.",
+          "options": [
+            "verdi",
+            "rosse",
+            "bianche"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "Scegli la risposta.",
+          "en": "rosa",
+          "ex": "La giacca è rosa.",
+          "exEn": "The jacket is pink.",
+          "options": [
+            "verde",
+            "nero",
+            "giallo"
+          ],
+          "mode": "recognition",
+          "ask": "Which word means pink?"
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "Un muro bianco, due porte ___.",
+          "en": "bianche",
+          "ex": "Le due porte sono bianche.",
+          "exEn": "The two doors are white.",
+          "options": [
+            "bianco",
+            "bianca",
+            "bianchi"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "body-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn body parts together with their articles. Italian often uses an article when English uses a possessive, especially when the person affected is clear: mi fa male la testa. Common plurals include le mani, gli occhi and i piedi.",
+        "examples": [
+          {
+            "fr": "Mi fa male la testa.",
+            "en": "My head hurts.",
+            "note": "Mi makes it clear whose head hurts."
+          },
+          {
+            "fr": "Lavati le mani.",
+            "en": "Wash your hands.",
+            "note": "Le mani is a feminine plural."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Chiudi gli occhi.",
+            "en": "Close your eyes.",
+            "note": "Occhio starts with a vowel; the plural takes gli."
+          }
+        ],
+        "commonMistake": "Mano ends in -o but is feminine. Its plural le mani still takes a feminine article."
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "la testa",
+          "en": "the head",
+          "note": "Mi makes it clear whose head hurts.",
+          "ex": "Mi fa male la testa.",
+          "exEn": "My head hurts.",
+          "blank": "la testa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "le mani",
+          "en": "the hands",
+          "note": "Le mani is a feminine plural.",
+          "ex": "Lavati le mani.",
+          "exEn": "Wash your hands.",
+          "blank": "le mani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "gli occhi",
+          "en": "the eyes",
+          "note": "Occhio starts with a vowel; the plural takes gli.",
+          "ex": "Chiudi gli occhi.",
+          "exEn": "Close your eyes.",
+          "blank": "gli occhi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "il naso",
+          "en": "the nose",
+          "note": "Naso is masculine.",
+          "ex": "Toccati il naso.",
+          "exEn": "Touch your nose.",
+          "blank": "il naso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "la bocca",
+          "en": "the mouth",
+          "note": "Bocca is feminine singular.",
+          "ex": "Apri la bocca.",
+          "exEn": "Open your mouth.",
+          "blank": "la bocca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "un piede",
+          "en": "one foot",
+          "note": "The plural of piede is piedi.",
+          "ex": "Mi fa male un piede.",
+          "exEn": "One of my feet hurts.",
+          "blank": "un piede",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "le gambe",
+          "en": "the legs",
+          "note": "Plural gambe goes with fanno.",
+          "ex": "Mi fanno male le gambe.",
+          "exEn": "My legs hurt.",
+          "blank": "le gambe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "le orecchie",
+          "en": "the ears",
+          "note": "Orecchie is a common plural of orecchio.",
+          "ex": "Il gatto muove le orecchie.",
+          "exEn": "The cat moves its ears.",
+          "blank": "le orecchie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "i denti",
+          "en": "the teeth",
+          "note": "Use the article i when the owner is clear.",
+          "ex": "Mi lavo i denti.",
+          "exEn": "I brush my teeth.",
+          "blank": "i denti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "il braccio",
+          "en": "the arm",
+          "note": "Braccio is masculine in the singular.",
+          "ex": "Alza il braccio destro.",
+          "exEn": "Raise your right arm.",
+          "blank": "il braccio",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Avvicino il fiore al naso.",
+          "en": "il naso",
+          "ex": "Avvicino il fiore al naso.",
+          "exEn": "I hold the flower close to my nose.",
+          "options": [
+            "la bocca",
+            "il ginocchio",
+            "il braccio"
+          ],
+          "mode": "recognition",
+          "ask": "Which body part do you use to smell a flower?"
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "Una mano, due ___.",
+          "en": "mani",
+          "ex": "Ho le mani fredde.",
+          "exEn": "My hands are cold.",
+          "options": [
+            "mane",
+            "mano",
+            "manos"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Mi fa male la testa.",
+          "ex": "Oggi mi fa male la testa.",
+          "exEn": "My head hurts today.",
+          "options": [
+            "Mi fanno male i denti.",
+            "Mi fa male un piede.",
+            "Mi fa male il braccio."
+          ],
+          "mode": "recognition",
+          "ask": "Which expression means “my head hurts”?"
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "A clothing word can name the garment you need, the one you wear or the one you want to try on. Learning la giacca and le scarpe together with their articles helps you use them in a shop. Pantaloni normally appears in the plural.",
+        "examples": [
+          {
+            "fr": "Prendo la giacca prima di uscire.",
+            "en": "I grab my jacket before going out.",
+            "note": "Giacca is feminine."
+          },
+          {
+            "fr": "Appendo il cappotto qui.",
+            "en": "I hang the coat here.",
+            "note": "A cappotto is an outer coat."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Provo i pantaloni neri.",
+            "en": "I try on the black trousers.",
+            "note": "Use a plural article."
+          }
+        ],
+        "commonMistake": "When you mean a pair of trousers, say un paio di pantaloni or use the plural i pantaloni."
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "la giacca",
+          "en": "the jacket",
+          "note": "Giacca is feminine.",
+          "ex": "Prendo la giacca prima di uscire.",
+          "exEn": "I grab my jacket before going out.",
+          "blank": "la giacca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "il cappotto",
+          "en": "the coat",
+          "note": "A cappotto is an outer coat.",
+          "ex": "Appendo il cappotto qui.",
+          "exEn": "I hang the coat here.",
+          "blank": "il cappotto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "i pantaloni",
+          "en": "the trousers",
+          "note": "Use a plural article.",
+          "ex": "Provo i pantaloni neri.",
+          "exEn": "I try on the black trousers.",
+          "blank": "i pantaloni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "la camicia",
+          "en": "the shirt",
+          "note": "Camicia usually means a shirt with a collar and buttons.",
+          "ex": "Stiro la camicia.",
+          "exEn": "I iron the shirt.",
+          "blank": "la camicia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "le scarpe",
+          "en": "the shoes",
+          "note": "Scarpe is the plural of scarpa.",
+          "ex": "Mi tolgo le scarpe.",
+          "exEn": "I take off my shoes.",
+          "blank": "le scarpe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "la gonna",
+          "en": "the skirt",
+          "note": "Gonna is feminine.",
+          "ex": "Indossa la gonna blu.",
+          "exEn": "She wears the blue skirt.",
+          "blank": "la gonna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "il maglione",
+          "en": "the sweater",
+          "note": "Maglione is masculine despite ending in -e.",
+          "ex": "Metto il maglione di lana.",
+          "exEn": "I put on the wool sweater.",
+          "blank": "il maglione",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "i calzini",
+          "en": "the socks",
+          "note": "Calzini normally come in a pair.",
+          "ex": "Dove metto i calzini puliti?",
+          "exEn": "Where should I put the clean socks?",
+          "blank": "i calzini",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "la sciarpa",
+          "en": "the scarf",
+          "note": "A sciarpa goes around your neck.",
+          "ex": "Mi serve la sciarpa oggi.",
+          "exEn": "I need my scarf today.",
+          "blank": "la sciarpa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "il cappello",
+          "en": "the hat",
+          "note": "Cappello has two p's; capello means a hair.",
+          "ex": "Lascio il cappello a casa.",
+          "exEn": "I leave my hat at home.",
+          "blank": "il cappello",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "una sciarpa",
+          "ex": "Metto una sciarpa.",
+          "exEn": "I put on a scarf.",
+          "options": [
+            "una gonna",
+            "un calzino",
+            "una cintura"
+          ],
+          "mode": "recognition",
+          "ask": "Fa freddo al collo. What might you put on?"
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "Compro un paio di pantaloni.",
+          "en": "trousers",
+          "ex": "Compro un paio di pantaloni.",
+          "exEn": "I'm buying a pair of trousers.",
+          "options": [
+            "a jacket",
+            "a skirt",
+            "a hat"
+          ],
+          "mode": "recognition",
+          "ask": "Which garment is named in the plural in “un paio di pantaloni”?"
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Scegli la risposta.",
+          "en": "una scarpa",
+          "ex": "Mi metto una scarpa.",
+          "exEn": "I put on a shoe.",
+          "options": [
+            "una giacca",
+            "un maglione",
+            "un cappello"
+          ],
+          "mode": "recognition",
+          "ask": "Which item goes over a sock on your foot?"
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use fa caldo and fa freddo for the weather. Use a verb on its own for rain or snow: piove, nevica. Other weather reports use c’è or è, as in c’è vento or è nuvoloso. Learn these as phrases.",
+        "examples": [
+          {
+            "fr": "Oggi piove molto.",
+            "en": "It's raining a lot today.",
+            "note": "Piove normally needs no expressed subject."
+          },
+          {
+            "fr": "In montagna nevica.",
+            "en": "It's snowing in the mountains.",
+            "note": "Nevica describes falling snow."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "In estate qui fa caldo.",
+            "en": "It's hot here in summer.",
+            "note": "Use fa when describing the weather."
+          }
+        ],
+        "commonMistake": "Ho freddo describes how I feel. Fa freddo describes the weather, even if I am wearing a warm coat."
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "piove",
+          "en": "it's raining",
+          "note": "Piove normally needs no expressed subject.",
+          "ex": "Oggi piove molto.",
+          "exEn": "It's raining a lot today.",
+          "blank": "piove",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "nevica",
+          "en": "it's snowing",
+          "note": "Nevica describes falling snow.",
+          "ex": "In montagna nevica.",
+          "exEn": "It's snowing in the mountains.",
+          "blank": "nevica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "fa caldo",
+          "en": "it's hot outside",
+          "note": "Use fa when describing the weather.",
+          "ex": "In estate qui fa caldo.",
+          "exEn": "It's hot here in summer.",
+          "blank": "fa caldo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "fa freddo",
+          "en": "it's cold outside",
+          "note": "This describes the temperature outdoors.",
+          "ex": "Fuori fa freddo.",
+          "exEn": "It's cold outside.",
+          "blank": "fa freddo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "c’è vento",
+          "en": "it's windy",
+          "note": "C’è introduces the presence of wind.",
+          "ex": "Oggi c’è vento sulla spiaggia.",
+          "exEn": "It's windy at the beach today.",
+          "blank": "c’è vento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "c’è il sole",
+          "en": "it's sunny",
+          "note": "Il sole is the sun.",
+          "ex": "Finalmente c’è il sole.",
+          "exEn": "At last it's sunny.",
+          "blank": "c’è il sole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "è nuvoloso",
+          "en": "it's cloudy",
+          "note": "Nuvoloso describes a cloud-filled sky.",
+          "ex": "Stamattina è nuvoloso.",
+          "exEn": "It's cloudy this morning.",
+          "blank": "è nuvoloso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "la pioggia",
+          "en": "the rain",
+          "note": "Pioggia is the noun related to piove.",
+          "ex": "Sento la pioggia sul tetto.",
+          "exEn": "I hear the rain on the roof.",
+          "blank": "la pioggia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "la neve",
+          "en": "the snow",
+          "note": "Neve is feminine.",
+          "ex": "Guarda la neve sui tetti.",
+          "exEn": "Look at the snow on the roofs.",
+          "blank": "la neve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "la nebbia",
+          "en": "the fog",
+          "note": "Nebbia is fog near the ground.",
+          "ex": "Non vedo la strada per la nebbia.",
+          "exEn": "I can't see the road because of the fog.",
+          "blank": "la nebbia",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Piove.",
+          "ex": "Piove già da un’ora.",
+          "exEn": "It's been raining for an hour.",
+          "options": [
+            "C’è il sole.",
+            "Fa caldo.",
+            "Il cielo è sereno."
+          ],
+          "mode": "recognition",
+          "ask": "Which weather report suggests taking an umbrella?"
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "Scegli la risposta.",
+          "en": "Ho freddo.",
+          "ex": "Ho freddo anche con il cappotto.",
+          "exEn": "I feel cold even with my coat on.",
+          "options": [
+            "Nevica.",
+            "Fa caldo.",
+            "C’è vento."
+          ],
+          "mode": "recognition",
+          "ask": "How do you say that you personally feel cold?"
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "Non riesco a vedere la strada: c’è ___. (fog)",
+          "en": "la nebbia",
+          "ex": "C’è la nebbia.",
+          "exEn": "It's foggy.",
+          "options": [
+            "il sole",
+            "la luna",
+            "il caldo"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn places in town by the action you go there to do. Go to the farmacia for medicine, the posta to send a letter, or the stazione for a train. Notice the short place phrases in the examples.",
+        "examples": [
+          {
+            "fr": "Cerco la farmacia di turno.",
+            "en": "I'm looking for the pharmacy that's on duty.",
+            "note": "A farmacia sells medicine."
+          },
+          {
+            "fr": "Dov’è la stazione dei treni?",
+            "en": "Where is the train station?",
+            "note": "Dei treni specifies the kind of station."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Questa è la fermata del bus.",
+            "en": "This is the bus stop.",
+            "note": "Fermata names where passengers get on or off."
+          }
+        ],
+        "commonMistake": "Stazione usually needs more context if you mean a particular kind of station. Fermata is the ordinary word for a bus stop."
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "la farmacia",
+          "en": "the pharmacy",
+          "note": "A farmacia sells medicine.",
+          "ex": "Cerco la farmacia di turno.",
+          "exEn": "I'm looking for the pharmacy that's on duty.",
+          "blank": "la farmacia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "la stazione",
+          "en": "the station",
+          "note": "Dei treni specifies the kind of station.",
+          "ex": "Dov’è la stazione dei treni?",
+          "exEn": "Where is the train station?",
+          "blank": "la stazione",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "la fermata",
+          "en": "the stop",
+          "note": "Fermata names where passengers get on or off.",
+          "ex": "Questa è la fermata del bus.",
+          "exEn": "This is the bus stop.",
+          "blank": "la fermata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "la piazza",
+          "en": "the square",
+          "note": "Piazza means an open town square.",
+          "ex": "Attraversiamo la piazza.",
+          "exEn": "We cross the square.",
+          "blank": "la piazza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "il mercato",
+          "en": "the market",
+          "note": "A mercato may have many different sellers.",
+          "ex": "Visitiamo il mercato coperto.",
+          "exEn": "We visit the covered market.",
+          "blank": "il mercato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "la biblioteca",
+          "en": "the library",
+          "note": "A biblioteca is a place to borrow or read books.",
+          "ex": "A che ora apre la biblioteca?",
+          "exEn": "When does the library open?",
+          "blank": "la biblioteca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "la libreria",
+          "en": "the bookshop",
+          "note": "A libreria sells books.",
+          "ex": "Conosci la libreria in centro?",
+          "exEn": "Do you know the bookshop downtown?",
+          "blank": "la libreria",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "il parco",
+          "en": "the park",
+          "note": "Parco is masculine.",
+          "ex": "Il parco è aperto oggi.",
+          "exEn": "The park is open today.",
+          "blank": "Il parco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "la posta",
+          "en": "the post office",
+          "note": "La posta can name the office itself.",
+          "ex": "Ecco la posta, accanto al bar.",
+          "exEn": "There's the post office, next to the café.",
+          "blank": "la posta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "l’ospedale",
+          "en": "the hospital",
+          "note": "Ospedale starts with a vowel.",
+          "ex": "L’ospedale è vicino alla stazione.",
+          "exEn": "The hospital is near the station.",
+          "blank": "L’ospedale",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "in biblioteca",
+          "ex": "Vado in biblioteca a prendere un libro.",
+          "exEn": "I go to the library to borrow a book.",
+          "options": [
+            "in farmacia",
+            "alla fermata",
+            "al mercato del pesce"
+          ],
+          "mode": "recognition",
+          "ask": "Dove vai per prendere un libro in prestito?"
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Scegli la risposta.",
+          "en": "alla posta",
+          "ex": "Porto il pacco alla posta.",
+          "exEn": "I take the parcel to the post office.",
+          "options": [
+            "al parco",
+            "allo stadio",
+            "in biblioteca"
+          ],
+          "mode": "recognition",
+          "ask": "Where would you send a parcel?"
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Scegli la risposta.",
+          "en": "la libreria",
+          "ex": "La libreria vende libri usati.",
+          "exEn": "The bookshop sells used books.",
+          "options": [
+            "la biblioteca",
+            "la biglietteria",
+            "la macelleria"
+          ],
+          "mode": "recognition",
+          "ask": "Which is specifically a bookshop?"
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use a short instruction and a landmark to help someone find a place. Destra and sinistra change the direction, while dritto keeps the traveler going straight. Expressions such as accanto a and di fronte a locate a place relative to another.",
+        "examples": [
+          {
+            "fr": "Gira a destra dopo il ponte.",
+            "en": "Turn right after the bridge.",
+            "note": "Destra is the traveler's right."
+          },
+          {
+            "fr": "La farmacia è a sinistra.",
+            "en": "The pharmacy is on the left.",
+            "note": "Sinistra contrasts with destra."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vai dritto fino al bar.",
+            "en": "Go straight ahead as far as the café.",
+            "note": "No turn is needed."
+          }
+        ],
+        "commonMistake": "Di fronte alla banca means opposite the bank. It differs from davanti alla banca, which locates someone or something in front of the bank."
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "a destra",
+          "en": "to the right",
+          "note": "Destra is the traveler's right.",
+          "ex": "Gira a destra dopo il ponte.",
+          "exEn": "Turn right after the bridge.",
+          "blank": "a destra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "a sinistra",
+          "en": "to the left",
+          "note": "Sinistra contrasts with destra.",
+          "ex": "La farmacia è a sinistra.",
+          "exEn": "The pharmacy is on the left.",
+          "blank": "a sinistra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "dritto",
+          "en": "straight ahead",
+          "note": "No turn is needed.",
+          "ex": "Vai dritto fino al bar.",
+          "exEn": "Go straight ahead as far as the café.",
+          "blank": "dritto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "vicino",
+          "en": "nearby",
+          "note": "Qui vicino means close to the current place.",
+          "ex": "L’ufficio è qui vicino.",
+          "exEn": "The office is nearby.",
+          "blank": "vicino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "lontano",
+          "en": "far away",
+          "note": "Da introduces the reference point.",
+          "ex": "Il mare è lontano da qui.",
+          "exEn": "The sea is far from here.",
+          "blank": "lontano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "accanto",
+          "en": "beside",
+          "note": "Accanto a places two things side by side.",
+          "ex": "Il bar è accanto alla banca.",
+          "exEn": "The café is next to the bank.",
+          "blank": "accanto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "di fronte",
+          "en": "opposite",
+          "note": "Di fronte a points across from the other building.",
+          "ex": "Il museo è di fronte alla scuola.",
+          "exEn": "The museum is opposite the school.",
+          "blank": "di fronte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "il semaforo",
+          "en": "the traffic light",
+          "note": "A semaforo is a useful landmark.",
+          "ex": "Supera il semaforo.",
+          "exEn": "Go past the traffic light.",
+          "blank": "il semaforo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "l’incrocio",
+          "en": "the intersection",
+          "note": "Several streets meet at an incrocio.",
+          "ex": "Dopo l’incrocio vedrai un ponte.",
+          "exEn": "After the intersection you'll see a bridge.",
+          "blank": "l’incrocio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "in fondo",
+          "en": "at the far end",
+          "note": "Al corridoio completes the location.",
+          "ex": "La porta è in fondo al corridoio.",
+          "exEn": "The door is at the far end of the hall.",
+          "blank": "in fondo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Vai dritto.",
+          "ex": "Vai dritto fino alla piazza.",
+          "exEn": "Go straight ahead until the square.",
+          "options": [
+            "Gira a destra.",
+            "Gira a sinistra.",
+            "Torna indietro."
+          ],
+          "mode": "recognition",
+          "ask": "Which instruction tells you to keep walking without turning?"
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "La banca è accanto al bar.",
+          "en": "next to the café",
+          "ex": "La banca è accanto al bar.",
+          "exEn": "The bank is beside the café.",
+          "options": [
+            "inside the café",
+            "above the café",
+            "far from the café"
+          ],
+          "mode": "recognition",
+          "ask": "La banca è accanto al bar. Where is the bank?"
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Aspetta qui al semaforo.",
+          "en": "il semaforo",
+          "ex": "Aspetta qui al semaforo.",
+          "exEn": "Wait here at the traffic light.",
+          "options": [
+            "il ponte",
+            "la fontana",
+            "il museo"
+          ],
+          "mode": "recognition",
+          "ask": "Which landmark changes from red to green?"
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "When you say someone's job after essere, the title can stand alone: è medico. With fare use the article: fa il medico. Some job names have separate endings for men and women; insegnante has the same ending and the article can indicate gender.",
+        "examples": [
+          {
+            "fr": "Mio padre fa il medico.",
+            "en": "My father is a doctor.",
+            "note": "Fare uses the article here."
+          },
+          {
+            "fr": "Anna è infermiera.",
+            "en": "Anna is a nurse.",
+            "note": "The masculine counterpart is infermiere."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mia madre è insegnante.",
+            "en": "My mother is a teacher.",
+            "note": "The basic form insegnante serves both genders."
+          }
+        ],
+        "commonMistake": "Do not translate the English indefinite article mechanically. Sono insegnante is a complete way to introduce your profession."
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "medico",
+          "en": "doctor",
+          "note": "Fare uses the article here.",
+          "ex": "Mio padre fa il medico.",
+          "exEn": "My father is a doctor.",
+          "blank": "medico",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "infermiera",
+          "en": "female nurse",
+          "note": "The masculine counterpart is infermiere.",
+          "ex": "Anna è infermiera.",
+          "exEn": "Anna is a nurse.",
+          "blank": "infermiera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "insegnante",
+          "en": "teacher",
+          "note": "The basic form insegnante serves both genders.",
+          "ex": "Mia madre è insegnante.",
+          "exEn": "My mother is a teacher.",
+          "blank": "insegnante",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "cuoco",
+          "en": "male cook",
+          "note": "Cuoco has the feminine form cuoca.",
+          "ex": "Il cuoco prepara la cena.",
+          "exEn": "The cook prepares dinner.",
+          "blank": "cuoco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "cuoca",
+          "en": "female cook",
+          "note": "The article here is la.",
+          "ex": "Mia zia fa la cuoca.",
+          "exEn": "My aunt works as a cook.",
+          "blank": "cuoca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "commessa",
+          "en": "female shop assistant",
+          "note": "A commessa works with customers in a shop.",
+          "ex": "Chiedo alla commessa il prezzo.",
+          "exEn": "I ask the shop assistant the price.",
+          "blank": "commessa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "autista",
+          "en": "driver",
+          "note": "Autista keeps the -a with either gender.",
+          "ex": "Questo autista guida l’autobus.",
+          "exEn": "This driver drives the bus.",
+          "blank": "autista",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "cameriere",
+          "en": "male waiter",
+          "note": "The feminine form is cameriera.",
+          "ex": "Il cameriere porta il conto.",
+          "exEn": "The waiter brings the bill.",
+          "blank": "cameriere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "studentessa",
+          "en": "female student",
+          "note": "Studentessa is the feminine counterpart of studente.",
+          "ex": "È una studentessa di medicina.",
+          "exEn": "She's a medical student.",
+          "blank": "studentessa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "operaio",
+          "en": "male factory or manual worker",
+          "note": "In a self-introduction the full phrase is faccio l’operaio.",
+          "ex": "Lavora come operaio in una fabbrica.",
+          "exEn": "He works in a factory.",
+          "blank": "operaio",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "un insegnante",
+          "ex": "Luca è un insegnante di musica.",
+          "exEn": "Luca is a music teacher.",
+          "options": [
+            "un cuoco",
+            "un autista",
+            "un cameriere"
+          ],
+          "mode": "recognition",
+          "ask": "Chi insegna in una scuola?"
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Il cameriere porta il conto.",
+          "en": "a waiter",
+          "ex": "Il cameriere porta il conto.",
+          "exEn": "The waiter brings the bill.",
+          "options": [
+            "a bus driver",
+            "a doctor",
+            "a mechanic"
+          ],
+          "mode": "recognition",
+          "ask": "Which person would usually bring a restaurant bill?"
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "Marco è un cuoco. Anna è una ___.",
+          "en": "cuoca",
+          "ex": "Anna è una cuoca esperta.",
+          "exEn": "Anna is an experienced cook.",
+          "options": [
+            "cuochi",
+            "cuoco",
+            "cuoche"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Days of the week and months normally have a lowercase initial in Italian. Use a weekday on its own for a particular day and the article for a recurring habit. Use the ordinal primo on the first of the month, then ordinary numbers.",
+        "examples": [
+          {
+            "fr": "Ci vediamo lunedì.",
+            "en": "I'll see you on Monday.",
+            "note": "The final ì needs an accent."
+          },
+          {
+            "fr": "Il corso inizia martedì.",
+            "en": "The course begins on Tuesday.",
+            "note": "Martedì is a day of the week."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Torno mercoledì sera.",
+            "en": "I return on Wednesday evening.",
+            "note": "Sera follows the day."
+          }
+        ],
+        "commonMistake": "Lunedì parto refers to a particular Monday. Il lunedì lavoro usually describes a weekly habit."
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "lunedì",
+          "en": "Monday",
+          "note": "The final ì needs an accent.",
+          "ex": "Ci vediamo lunedì.",
+          "exEn": "I'll see you on Monday.",
+          "blank": "lunedì",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "martedì",
+          "en": "Tuesday",
+          "note": "Martedì is a day of the week.",
+          "ex": "Il corso inizia martedì.",
+          "exEn": "The course begins on Tuesday.",
+          "blank": "martedì",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "mercoledì",
+          "en": "Wednesday",
+          "note": "Sera follows the day.",
+          "ex": "Torno mercoledì sera.",
+          "exEn": "I return on Wednesday evening.",
+          "blank": "mercoledì",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "giovedì",
+          "en": "Thursday",
+          "note": "Normally write giovedì with a small g.",
+          "ex": "La visita è giovedì.",
+          "exEn": "The appointment is on Thursday.",
+          "blank": "giovedì",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "venerdì",
+          "en": "Friday",
+          "note": "Il signals a repeated weekly habit here.",
+          "ex": "Il venerdì mangiamo insieme.",
+          "exEn": "We eat together on Fridays.",
+          "blank": "venerdì",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "sabato",
+          "en": "Saturday",
+          "note": "Sabato has no written final accent.",
+          "ex": "Arrivano sabato mattina.",
+          "exEn": "They arrive on Saturday morning.",
+          "blank": "sabato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "domenica",
+          "en": "Sunday",
+          "note": "Domenica is feminine and takes la for this habit.",
+          "ex": "Riposo la domenica.",
+          "exEn": "I rest on Sundays.",
+          "blank": "domenica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "gennaio",
+          "en": "January",
+          "note": "Use primo for the first day of the month.",
+          "ex": "Il primo gennaio è festa.",
+          "exEn": "January first is a holiday.",
+          "blank": "gennaio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "primavera",
+          "en": "spring",
+          "note": "In commonly introduces the season.",
+          "ex": "In primavera il giardino è pieno di fiori.",
+          "exEn": "The garden is full of flowers in spring.",
+          "blank": "primavera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "inverno",
+          "en": "winter",
+          "note": "Inverno contrasts with estate, summer.",
+          "ex": "In inverno qui nevica.",
+          "exEn": "It snows here in winter.",
+          "blank": "inverno",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "Scegli la risposta.",
+          "en": "primo maggio",
+          "ex": "Ci vediamo il primo maggio.",
+          "exEn": "We'll meet on May first.",
+          "options": [
+            "due maggio",
+            "undici maggio",
+            "ultimo maggio"
+          ],
+          "mode": "recognition",
+          "ask": "Come si legge “1 maggio”?"
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "Il giovedì vado al corso.",
+          "en": "every Thursday",
+          "ex": "Il giovedì vado al corso.",
+          "exEn": "I go to class on Thursdays.",
+          "options": [
+            "only next Tuesday",
+            "once every summer",
+            "every evening"
+          ],
+          "mode": "recognition",
+          "ask": "Il giovedì vado al corso. How often is this normally understood to happen?"
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "Scegli la risposta.",
+          "en": "domenica",
+          "ex": "La domenica il negozio è chiuso.",
+          "exEn": "The shop is closed on Sundays.",
+          "options": [
+            "lunedì",
+            "venerdì",
+            "giovedì"
+          ],
+          "mode": "recognition",
+          "ask": "Which day follows sabato?"
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use everyday adjectives to describe and compare things in sight. Learn contrasts in pairs: caldo and freddo for temperature, pieno and vuoto for how much something contains. Match the adjective to the noun even when the verb separates them.",
+        "examples": [
+          {
+            "fr": "Il caffè è caldo.",
+            "en": "The coffee is hot.",
+            "note": "Caldo describes the drink's temperature."
+          },
+          {
+            "fr": "L’acqua è fredda.",
+            "en": "The water is cold.",
+            "note": "Fredda agrees with acqua."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il bicchiere è pieno.",
+            "en": "The glass is full.",
+            "note": "Pieno and vuoto express opposite quantities."
+          }
+        ],
+        "commonMistake": "The adjective describes the named object. Il caffè è caldo describes hot coffee, while ho caldo describes how I feel."
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "caldo",
+          "en": "hot",
+          "note": "Caldo describes the drink's temperature.",
+          "ex": "Il caffè è caldo.",
+          "exEn": "The coffee is hot.",
+          "blank": "caldo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "fredda",
+          "en": "cold (feminine)",
+          "note": "Fredda agrees with acqua.",
+          "ex": "L’acqua è fredda.",
+          "exEn": "The water is cold.",
+          "blank": "fredda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "pieno",
+          "en": "full",
+          "note": "Pieno and vuoto express opposite quantities.",
+          "ex": "Il bicchiere è pieno.",
+          "exEn": "The glass is full.",
+          "blank": "pieno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "vuota",
+          "en": "empty (feminine)",
+          "note": "Vuota has the feminine ending.",
+          "ex": "La scatola è vuota.",
+          "exEn": "The box is empty.",
+          "blank": "vuota",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "facile",
+          "en": "easy",
+          "note": "Facile has the same singular form for either gender.",
+          "ex": "La domanda è facile.",
+          "exEn": "The question is easy.",
+          "blank": "facile",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "difficile",
+          "en": "difficult",
+          "note": "Difficile contrasts with facile.",
+          "ex": "Per me è difficile correre qui.",
+          "exEn": "For me, running here is difficult.",
+          "blank": "difficile",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "pulito",
+          "en": "clean",
+          "note": "Pulito describes the plate.",
+          "ex": "Questo piatto è pulito.",
+          "exEn": "This plate is clean.",
+          "blank": "pulito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "sporca",
+          "en": "dirty (feminine)",
+          "note": "Sporca agrees with tovaglia.",
+          "ex": "La tovaglia è sporca.",
+          "exEn": "The tablecloth is dirty.",
+          "blank": "sporca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "nuovo",
+          "en": "new",
+          "note": "Nuovo describes the neighbor's recent arrival.",
+          "ex": "Ho un vicino nuovo.",
+          "exEn": "I have a new neighbor.",
+          "blank": "nuovo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "vecchia",
+          "en": "old (feminine)",
+          "note": "Vecchia is feminine singular.",
+          "ex": "Questa macchina è vecchia.",
+          "exEn": "This car is old.",
+          "blank": "vecchia",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "Il bicchiere non contiene niente. È ___.",
+          "en": "vuoto",
+          "ex": "Il bicchiere è vuoto.",
+          "exEn": "The glass is empty.",
+          "options": [
+            "pieno",
+            "pesante",
+            "dolce"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "Scegli la risposta.",
+          "en": "difficile",
+          "ex": "Questa prova è difficile.",
+          "exEn": "This test is difficult.",
+          "options": [
+            "caldo",
+            "vicino",
+            "chiaro"
+          ],
+          "mode": "recognition",
+          "ask": "Qual è il contrario di facile?"
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Le scarpe sono sporche.",
+          "ex": "Le scarpe sono sporche di fango.",
+          "exEn": "The shoes are dirty with mud.",
+          "options": [
+            "Le scarpe sono pulite.",
+            "Le scarpe sono nuove.",
+            "Le scarpe sono calde."
+          ],
+          "mode": "recognition",
+          "ask": "Which sentence describes dirty shoes?"
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use common verbs in the phrases where they occur: prendere il treno, fare la spesa and aprire la porta. Learn the infinitive together with its meaning and then choose a present form that fits the speaker.",
+        "examples": [
+          {
+            "fr": "Vorrei mangiare adesso.",
+            "en": "I'd like to eat now.",
+            "note": "The ending -are identifies this verb family."
+          },
+          {
+            "fr": "Posso bere un po’ d’acqua?",
+            "en": "Can I drink some water?",
+            "note": "Bere refers to drinking."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi piace leggere la sera.",
+            "en": "I like reading in the evening.",
+            "note": "Unchanged leggere follows piace here."
+          }
+        ],
+        "commonMistake": "An infinitive is useful after voglio or devo. On its own with a named subject, use a conjugated form such as leggo or legge."
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "mangiare",
+          "en": "to eat",
+          "note": "The ending -are identifies this verb family.",
+          "ex": "Vorrei mangiare adesso.",
+          "exEn": "I'd like to eat now.",
+          "blank": "mangiare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "bere",
+          "en": "to drink",
+          "note": "Bere refers to drinking.",
+          "ex": "Posso bere un po’ d’acqua?",
+          "exEn": "Can I drink some water?",
+          "blank": "bere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "leggere",
+          "en": "to read",
+          "note": "Unchanged leggere follows piace here.",
+          "ex": "Mi piace leggere la sera.",
+          "exEn": "I like reading in the evening.",
+          "blank": "leggere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "scrivere",
+          "en": "to write",
+          "note": "Scrivere can take a written message as its object.",
+          "ex": "Devo scrivere una mail.",
+          "exEn": "I have to write an email.",
+          "blank": "scrivere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "aprire",
+          "en": "to open",
+          "note": "Aprire contrasts with chiudere.",
+          "ex": "Puoi aprire la finestra?",
+          "exEn": "Can you open the window?",
+          "blank": "aprire",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "chiudere",
+          "en": "to close",
+          "note": "The infinitive here follows di.",
+          "ex": "Ricordati di chiudere il cancello.",
+          "exEn": "Remember to close the gate.",
+          "blank": "chiudere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "dormire",
+          "en": "to sleep",
+          "note": "Dormire is a regular -ire verb.",
+          "ex": "Voglio dormire un altro po’.",
+          "exEn": "I want to sleep a little longer.",
+          "blank": "dormire",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "comprare",
+          "en": "to buy",
+          "note": "Comprare is used for a purchase.",
+          "ex": "Andiamo a comprare la frutta.",
+          "exEn": "Let's go buy fruit.",
+          "blank": "comprare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "aspettare",
+          "en": "to wait for",
+          "note": "Aspettare goes straight before the person you await.",
+          "ex": "Posso aspettare Marco qui?",
+          "exEn": "Can I wait for Marco here?",
+          "blank": "aspettare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "camminare",
+          "en": "to walk",
+          "note": "Camminare describes going on foot.",
+          "ex": "Mi piace camminare nel parco.",
+          "exEn": "I like walking in the park.",
+          "blank": "camminare",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "Scegli la risposta.",
+          "en": "chiudere",
+          "ex": "Puoi chiudere la porta?",
+          "exEn": "Can you close the door?",
+          "options": [
+            "leggere",
+            "bere",
+            "camminare"
+          ],
+          "mode": "recognition",
+          "ask": "Which verb means the opposite of aprire?"
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Scegli la risposta.",
+          "en": "scrivere",
+          "ex": "Uso una penna per scrivere.",
+          "exEn": "I use a pen to write.",
+          "options": [
+            "dormire",
+            "bere",
+            "mangiare"
+          ],
+          "mode": "recognition",
+          "ask": "Cosa fai con una penna? (ordinary use)"
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "Which verb completes “Voglio ___ il giornale” meaning “I want to read the newspaper”?",
+          "en": "leggere",
+          "ex": "Voglio leggere il giornale.",
+          "exEn": "I want to read the newspaper.",
+          "options": [
+            "scrivere",
+            "aprire",
+            "comprare"
+          ],
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

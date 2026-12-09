@@ -8180,16 +8180,16 @@
         {
           "id": "sound-spelling-patterns.p3",
           "fr": "Vater",
-          "en": "V in Vater",
-          "ex": "Mein Vater lacht.",
-          "exEn": "My father is laughing.",
-          "options": [
-            "W in Wasser",
-            "J in Junge",
-            "Z in Zug"
-          ],
+          "en": "the f sound in Fisch",
+          "ex": "Mein Vater kommt gleich.",
+          "exEn": "My father will be here soon.",
           "mode": "recognition",
-          "ask": "Which first letter sounds like f in this word?"
+          "options": [
+            "the v sound in Wein",
+            "the b sound in Ball",
+            "the p sound in Post"
+          ],
+          "ask": "Which sound do you hear at the beginning of Vater in standard German?"
         }
       ]
     },
@@ -9617,42 +9617,42 @@
       "probes": [
         {
           "id": "relaying-simple-information.p1",
-          "fr": "Der Zug fährt von Gleis zwei ab, steht hier.",
-          "en": "It says here that the train leaves from track two.",
-          "ex": "Der Zug fährt von Gleis zwei ab, steht hier.",
-          "exEn": "It says here that the train leaves from track two.",
+          "fr": "Toms Kurs beginnt um Viertel nach acht.",
+          "en": "Tom's course starts at 8:15.",
+          "ex": "Toms Kurs beginnt um Viertel nach acht.",
+          "exEn": "Tom's course starts at 8:15.",
+          "mode": "recognition",
           "options": [
-            "The number is thirteen.",
-            "According to the schedule, the film starts at seven.",
-            "The door opens from nine onward."
-          ],
-          "mode": "recognition"
+            "Tom's course starts at 8:45.",
+            "Tom's course starts at 7:45.",
+            "Tom's course starts at 8:30."
+          ]
         },
         {
           "id": "relaying-simple-information.p2",
-          "fr": "Die Tür öffnet ab neun.",
-          "en": "The door opens from nine onward.",
-          "ex": "Die Tür öffnet ab neun.",
-          "exEn": "The door opens from nine onward.",
+          "fr": "Auf dem Schild steht: Raum zwölf.",
+          "en": "The sign says room twelve.",
+          "ex": "Auf dem Schild steht: Raum zwölf.",
+          "exEn": "The sign says room twelve.",
+          "mode": "recognition",
           "options": [
-            "Mia says we're meeting at the entrance.",
-            "The sign says closed.",
-            "Please check in with Ms. Klein."
-          ],
-          "mode": "recognition"
+            "The sign says room twenty.",
+            "The sign says room two.",
+            "The sign says room eleven."
+          ]
         },
         {
           "id": "relaying-simple-information.p3",
-          "fr": "Im Brief steht: Zimmer vier.",
-          "en": "The letter says room four.",
-          "ex": "Im Brief steht: Zimmer vier.",
-          "exEn": "The letter says room four.",
+          "fr": "Der Zug fährt von Gleis neun ab.",
+          "en": "The train leaves from track nine.",
+          "ex": "Der Zug fährt von Gleis neun ab.",
+          "exEn": "The train leaves from track nine.",
+          "mode": "recognition",
           "options": [
-            "It says here that the train leaves from track two.",
-            "It says here only until Friday.",
-            "The ticket costs eight euros."
-          ],
-          "mode": "recognition"
+            "The train leaves from track eight.",
+            "The train leaves from track ten.",
+            "The train leaves from track nineteen."
+          ]
         }
       ]
     },
@@ -11097,12 +11097,13 @@
           "en": "ans",
           "ex": "Wir gehen ans Fenster.",
           "exEn": "We walk up to the window.",
+          "mode": "recognition",
           "options": [
             "am",
-            "ins",
-            "aus dem"
+            "an der",
+            "an den"
           ],
-          "mode": "recognition"
+          "ask": "Walk up to the window. Which form of an fits Wir gehen ___ Fenster?"
         }
       ]
     },
@@ -12182,16 +12183,17 @@
         },
         {
           "id": "reflexive-verbs.p3",
-          "fr": "Er zieht ___ schnell an.",
+          "fr": "Er zieht ___ für die Arbeit an.",
           "en": "sich",
-          "ex": "Er zieht sich schnell an.",
-          "exEn": "He gets dressed quickly.",
+          "ex": "Er zieht sich für die Arbeit an.",
+          "exEn": "He gets himself dressed for work.",
+          "mode": "recognition",
           "options": [
+            "euch",
             "dich",
-            "wir",
-            "euch"
+            "mich"
           ],
-          "mode": "recognition"
+          "ask": "He is getting himself dressed. Choose the pronoun in Er zieht ___ für die Arbeit an."
         }
       ]
     },
@@ -14545,6 +14547,4020 @@
             "Please change trains at track five.",
             "Where is the platform?",
             "Our connecting service will not wait."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+        "examples": [
+          {
+            "fr": "Mir tut der Hals weh.",
+            "en": "My throat hurts.",
+            "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative."
+          },
+          {
+            "fr": "Sie hat Fieber.",
+            "en": "She has a fever.",
+            "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich brauche einen Termin beim Arzt.",
+            "en": "I need an appointment with the doctor.",
+            "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative."
+          }
+        ],
+        "commonMistake": "Mir tut der Hals weh describes my throat hurting. Ich tue weh on its own would not express the same thing."
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Mir tut der Hals weh.",
+          "en": "My throat hurts.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Mir tut der Hals weh.",
+          "exEn": "My throat hurts.",
+          "blank": "Hals",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Sie hat Fieber.",
+          "en": "She has a fever.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Sie hat Fieber.",
+          "exEn": "She has a fever.",
+          "blank": "Fieber",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Ich brauche einen Termin beim Arzt.",
+          "en": "I need an appointment with the doctor.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Ich brauche einen Termin beim Arzt.",
+          "exEn": "I need an appointment with the doctor.",
+          "blank": "Termin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Der Husten ist noch da.",
+          "en": "The cough is still there.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Der Husten ist noch da.",
+          "exEn": "The cough is still there.",
+          "blank": "Husten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Haben Sie ein Rezept?",
+          "en": "Do you have a prescription?",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Haben Sie ein Rezept?",
+          "exEn": "Do you have a prescription?",
+          "blank": "Rezept",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Meine Zähne tun weh.",
+          "en": "My teeth hurt.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Meine Zähne tun weh.",
+          "exEn": "My teeth hurt.",
+          "blank": "Zähne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Er bleibt heute im Bett.",
+          "en": "He is staying in bed today.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Er bleibt heute im Bett.",
+          "exEn": "He is staying in bed today.",
+          "blank": "Bett",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "Die Ärztin misst meinen Blutdruck.",
+          "en": "The doctor measures my blood pressure.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Die Ärztin misst meinen Blutdruck.",
+          "exEn": "The doctor measures my blood pressure.",
+          "blank": "Blutdruck",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Ich bin erkältet.",
+          "en": "I have a cold.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Ich bin erkältet.",
+          "exEn": "I have a cold.",
+          "blank": "erkältet",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "Der Verband ist trocken.",
+          "en": "The bandage is dry.",
+          "note": "To describe symptoms, name the body part or use common words such as Fieber and Husten. For appointments use einen Termin vereinbaren. With tut weh, the person in pain can appear in the dative.",
+          "ex": "Der Verband ist trocken.",
+          "exEn": "The bandage is dry.",
+          "blank": "Verband",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Der Husten ist noch da.",
+          "en": "The cough is still there.",
+          "ex": "Der Husten ist noch da.",
+          "exEn": "The cough is still there.",
+          "options": [
+            "Do you have a prescription?",
+            "My teeth hurt.",
+            "He is staying in bed today."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Er bleibt heute im Bett.",
+          "en": "He is staying in bed today.",
+          "ex": "Er bleibt heute im Bett.",
+          "exEn": "He is staying in bed today.",
+          "options": [
+            "I need an appointment with the doctor.",
+            "My throat hurts.",
+            "I have a cold."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "Der Verband ist trocken.",
+          "en": "The bandage is dry.",
+          "ex": "Der Verband ist trocken.",
+          "exEn": "The bandage is dry.",
+          "options": [
+            "The cough is still there.",
+            "The doctor measures my blood pressure.",
+            "She has a fever."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+        "examples": [
+          {
+            "fr": "Um sieben klingelt mein Wecker.",
+            "en": "My alarm goes off at seven.",
+            "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen."
+          },
+          {
+            "fr": "Ich ziehe mich nach dem Duschen an.",
+            "en": "I get dressed after showering.",
+            "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nach dem Essen räume ich auf.",
+            "en": "I tidy up after the meal.",
+            "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen."
+          }
+        ],
+        "commonMistake": "Keep the prefix when an activity verb splits. Ich stehe um sieben describes standing at seven unless the context supplies the missing action; aufstehen means getting up."
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Um sieben klingelt mein Wecker.",
+          "en": "My alarm goes off at seven.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Um sieben klingelt mein Wecker.",
+          "exEn": "My alarm goes off at seven.",
+          "blank": "Wecker",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Ich ziehe mich nach dem Duschen an.",
+          "en": "I get dressed after showering.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Ich ziehe mich nach dem Duschen an.",
+          "exEn": "I get dressed after showering.",
+          "blank": "mich",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Nach dem Essen räume ich auf.",
+          "en": "I tidy up after the meal.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Nach dem Essen räume ich auf.",
+          "exEn": "I tidy up after the meal.",
+          "blank": "auf",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Wir frühstücken in der Küche.",
+          "en": "We have breakfast in the kitchen.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Wir frühstücken in der Küche.",
+          "exEn": "We have breakfast in the kitchen.",
+          "blank": "frühstücken",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Am Morgen putze ich mir die Zähne.",
+          "en": "I brush my teeth in the morning.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Am Morgen putze ich mir die Zähne.",
+          "exEn": "I brush my teeth in the morning.",
+          "blank": "Zähne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Abends wasche ich das Geschirr ab.",
+          "en": "I wash the dishes in the evening.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Abends wasche ich das Geschirr ab.",
+          "exEn": "I wash the dishes in the evening.",
+          "blank": "ab",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Sie duscht vor der Arbeit.",
+          "en": "She takes a shower before work.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Sie duscht vor der Arbeit.",
+          "exEn": "She takes a shower before work.",
+          "blank": "duscht",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Nachmittags hole ich die Kinder ab.",
+          "en": "I pick up the children in the afternoon.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Nachmittags hole ich die Kinder ab.",
+          "exEn": "I pick up the children in the afternoon.",
+          "blank": "ab",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Nach dem Mittagessen mache ich eine Pause.",
+          "en": "I take a break after lunch.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Nach dem Mittagessen mache ich eine Pause.",
+          "exEn": "I take a break after lunch.",
+          "blank": "Pause",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Ich schlafe um zehn ein.",
+          "en": "I fall asleep at ten.",
+          "note": "Describe a routine in the order things happen. Some verbs split in a main clause, such as aufstehen and aufräumen. Others use a reflexive pronoun, as in sich anziehen.",
+          "ex": "Ich schlafe um zehn ein.",
+          "exEn": "I fall asleep at ten.",
+          "blank": "ein",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "Wir frühstücken in der Küche.",
+          "en": "We have breakfast in the kitchen.",
+          "ex": "Wir frühstücken in der Küche.",
+          "exEn": "We have breakfast in the kitchen.",
+          "options": [
+            "I brush my teeth in the morning.",
+            "I wash the dishes in the evening.",
+            "She takes a shower before work."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Sie duscht vor der Arbeit.",
+          "en": "She takes a shower before work.",
+          "ex": "Sie duscht vor der Arbeit.",
+          "exEn": "She takes a shower before work.",
+          "options": [
+            "I tidy up after the meal.",
+            "My alarm goes off at seven.",
+            "I take a break after lunch."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Ich schlafe um zehn ein.",
+          "en": "I fall asleep at ten.",
+          "ex": "Ich schlafe um zehn ein.",
+          "exEn": "I fall asleep at ten.",
+          "options": [
+            "We have breakfast in the kitchen.",
+            "I pick up the children in the afternoon.",
+            "I get dressed after showering."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+        "examples": [
+          {
+            "fr": "Am Sonntag gehe ich wandern.",
+            "en": "On Sunday I go hiking.",
+            "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together."
+          },
+          {
+            "fr": "Unsere Mannschaft trainiert heute.",
+            "en": "Our team is practicing today.",
+            "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich bin neu im Verein.",
+            "en": "I'm new to the club.",
+            "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together."
+          }
+        ],
+        "commonMistake": "A Verein can have many teams. Do not automatically translate both Verein and Mannschaft as team."
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Am Sonntag gehe ich wandern.",
+          "en": "On Sunday I go hiking.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Am Sonntag gehe ich wandern.",
+          "exEn": "On Sunday I go hiking.",
+          "blank": "wandern",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Unsere Mannschaft trainiert heute.",
+          "en": "Our team is practicing today.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Unsere Mannschaft trainiert heute.",
+          "exEn": "Our team is practicing today.",
+          "blank": "Mannschaft",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Ich bin neu im Verein.",
+          "en": "I'm new to the club.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Ich bin neu im Verein.",
+          "exEn": "I'm new to the club.",
+          "blank": "Verein",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "Wir spielen nach der Schule Schach.",
+          "en": "We play chess after school.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Wir spielen nach der Schule Schach.",
+          "exEn": "We play chess after school.",
+          "blank": "Schach",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Sie geht oft schwimmen.",
+          "en": "She often goes swimming.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Sie geht oft schwimmen.",
+          "exEn": "She often goes swimming.",
+          "blank": "schwimmen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Das Spiel beginnt um vier.",
+          "en": "The game starts at four.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Das Spiel beginnt um vier.",
+          "exEn": "The game starts at four.",
+          "blank": "Spiel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Er übt jeden Tag Gitarre.",
+          "en": "He practices guitar every day.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Er übt jeden Tag Gitarre.",
+          "exEn": "He practices guitar every day.",
+          "blank": "Gitarre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Mia geht am Freitag ins Konzert.",
+          "en": "Mia goes to a concert on Friday.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Mia geht am Freitag ins Konzert.",
+          "exEn": "Mia goes to a concert on Friday.",
+          "blank": "Konzert",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Der Trainer zeigt die Übung.",
+          "en": "The coach shows the exercise.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "Der Trainer zeigt die Übung.",
+          "exEn": "The coach shows the exercise.",
+          "blank": "Trainer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "In meiner Freizeit zeichne ich.",
+          "en": "I draw in my free time.",
+          "note": "Talk about free time with activity verbs such as wandern or schwimmen. Play a game with spielen and name an organized sports club with Verein. A Mannschaft is the team that plays together.",
+          "ex": "In meiner Freizeit zeichne ich.",
+          "exEn": "I draw in my free time.",
+          "blank": "Freizeit",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "Wir spielen nach der Schule Schach.",
+          "en": "We play chess after school.",
+          "ex": "Wir spielen nach der Schule Schach.",
+          "exEn": "We play chess after school.",
+          "options": [
+            "She often goes swimming.",
+            "The game starts at four.",
+            "He practices guitar every day."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "Er übt jeden Tag Gitarre.",
+          "en": "He practices guitar every day.",
+          "ex": "Er übt jeden Tag Gitarre.",
+          "exEn": "He practices guitar every day.",
+          "options": [
+            "I'm new to the club.",
+            "On Sunday I go hiking.",
+            "The coach shows the exercise."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "In meiner Freizeit zeichne ich.",
+          "en": "I draw in my free time.",
+          "ex": "In meiner Freizeit zeichne ich.",
+          "exEn": "I draw in my free time.",
+          "options": [
+            "We play chess after school.",
+            "Mia goes to a concert on Friday.",
+            "Our team is practicing today."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+        "examples": [
+          {
+            "fr": "Meine Freundin hat kurze Haare.",
+            "en": "My friend has short hair.",
+            "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns."
+          },
+          {
+            "fr": "Er ist sehr freundlich.",
+            "en": "He is very friendly.",
+            "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der freundliche Mann winkt.",
+            "en": "The friendly man waves.",
+            "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns."
+          }
+        ],
+        "commonMistake": "A person can be groß, tall, while their hair is lang, long. Use the word for the feature you are describing."
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Meine Freundin hat kurze Haare.",
+          "en": "My friend has short hair.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Meine Freundin hat kurze Haare.",
+          "exEn": "My friend has short hair.",
+          "blank": "kurze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "Er ist sehr freundlich.",
+          "en": "He is very friendly.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Er ist sehr freundlich.",
+          "exEn": "He is very friendly.",
+          "blank": "freundlich",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Der freundliche Mann winkt.",
+          "en": "The friendly man waves.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Der freundliche Mann winkt.",
+          "exEn": "The friendly man waves.",
+          "blank": "freundliche",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Sie hat braune Augen.",
+          "en": "She has brown eyes.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Sie hat braune Augen.",
+          "exEn": "She has brown eyes.",
+          "blank": "braune",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Unser Nachbar trägt einen Bart.",
+          "en": "Our neighbor wears a beard.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Unser Nachbar trägt einen Bart.",
+          "exEn": "Our neighbor wears a beard.",
+          "blank": "Bart",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Ihr Bruder ist groß.",
+          "en": "Her brother is tall.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Ihr Bruder ist groß.",
+          "exEn": "Her brother is tall.",
+          "blank": "groß",
+          "alts": [
+            "gross"
+          ],
+          "testable": true
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Sie trägt eine Brille.",
+          "en": "She wears glasses.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Sie trägt eine Brille.",
+          "exEn": "She wears glasses.",
+          "blank": "Brille",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Er ist sehr geduldig.",
+          "en": "He is very patient.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Er ist sehr geduldig.",
+          "exEn": "He is very patient.",
+          "blank": "geduldig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Die Frau hat lockige Haare.",
+          "en": "The woman has curly hair.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Die Frau hat lockige Haare.",
+          "exEn": "The woman has curly hair.",
+          "blank": "lockige",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "Tom ist ein ruhiger Mensch.",
+          "en": "Tom is a quiet person.",
+          "note": "Describe what you can observe and distinguish appearance from character. An adjective before a noun takes an ending; in er ist freundlich, the adjective after ist stays unchanged. Hair and eye descriptions often use plural nouns.",
+          "ex": "Tom ist ein ruhiger Mensch.",
+          "exEn": "Tom is a quiet person.",
+          "blank": "ruhiger",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Sie hat braune Augen.",
+          "en": "She has brown eyes.",
+          "ex": "Sie hat braune Augen.",
+          "exEn": "She has brown eyes.",
+          "options": [
+            "Our neighbor wears a beard.",
+            "Her brother is tall.",
+            "She wears glasses."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "Sie trägt eine Brille.",
+          "en": "She wears glasses.",
+          "ex": "Sie trägt eine Brille.",
+          "exEn": "She wears glasses.",
+          "options": [
+            "The friendly man waves.",
+            "My friend has short hair.",
+            "The woman has curly hair."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Tom ist ein ruhiger Mensch.",
+          "en": "Tom is a quiet person.",
+          "ex": "Tom ist ein ruhiger Mensch.",
+          "exEn": "Tom is a quiet person.",
+          "options": [
+            "She has brown eyes.",
+            "He is very patient.",
+            "He is very friendly."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+        "examples": [
+          {
+            "fr": "Mir ist langweilig.",
+            "en": "I am bored.",
+            "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to."
+          },
+          {
+            "fr": "Ich bin froh, dass du da bist.",
+            "en": "I am glad you are here.",
+            "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich freue mich auf das Fest.",
+            "en": "I'm looking forward to the party.",
+            "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to."
+          }
+        ],
+        "commonMistake": "Ich bin langweilig means I am boring. To say you feel bored, use Mir ist langweilig."
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Mir ist langweilig.",
+          "en": "I am bored.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Mir ist langweilig.",
+          "exEn": "I am bored.",
+          "blank": "langweilig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Ich bin froh, dass du da bist.",
+          "en": "I am glad you are here.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Ich bin froh, dass du da bist.",
+          "exEn": "I am glad you are here.",
+          "blank": "froh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Ich freue mich auf das Fest.",
+          "en": "I'm looking forward to the party.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Ich freue mich auf das Fest.",
+          "exEn": "I'm looking forward to the party.",
+          "blank": "auf",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Er hat Angst vor dem Hund.",
+          "en": "He is afraid of the dog.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Er hat Angst vor dem Hund.",
+          "exEn": "He is afraid of the dog.",
+          "blank": "Angst",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Nora ist heute traurig.",
+          "en": "Nora is sad today.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Nora ist heute traurig.",
+          "exEn": "Nora is sad today.",
+          "blank": "traurig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Alle sind vor dem Spiel nervös.",
+          "en": "Everyone is nervous before the game.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Alle sind vor dem Spiel nervös.",
+          "exEn": "Everyone is nervous before the game.",
+          "blank": "nervös",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Wir sind mit dem Zimmer zufrieden.",
+          "en": "We are satisfied with the room.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Wir sind mit dem Zimmer zufrieden.",
+          "exEn": "We are satisfied with the room.",
+          "blank": "zufrieden",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Sie ist überrascht, mich zu sehen.",
+          "en": "She is surprised to see me.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Sie ist überrascht, mich zu sehen.",
+          "exEn": "She is surprised to see me.",
+          "blank": "überrascht",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Ich fühle mich hier wohl.",
+          "en": "I feel comfortable here.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Ich fühle mich hier wohl.",
+          "exEn": "I feel comfortable here.",
+          "blank": "wohl",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Er ärgert sich über den Lärm.",
+          "en": "He is annoyed about the noise.",
+          "note": "Say how you feel with an adjective after sein, with a reflexive verb, or with a dative phrase. Ich bin froh describes a feeling; ich freue mich auf introduces something you are looking forward to.",
+          "ex": "Er ärgert sich über den Lärm.",
+          "exEn": "He is annoyed about the noise.",
+          "blank": "sich",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Er hat Angst vor dem Hund.",
+          "en": "He is afraid of the dog.",
+          "ex": "Er hat Angst vor dem Hund.",
+          "exEn": "He is afraid of the dog.",
+          "options": [
+            "Nora is sad today.",
+            "Everyone is nervous before the game.",
+            "We are satisfied with the room."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Wir sind mit dem Zimmer zufrieden.",
+          "en": "We are satisfied with the room.",
+          "ex": "Wir sind mit dem Zimmer zufrieden.",
+          "exEn": "We are satisfied with the room.",
+          "options": [
+            "I'm looking forward to the party.",
+            "I am bored.",
+            "I feel comfortable here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "Er ärgert sich über den Lärm.",
+          "en": "He is annoyed about the noise.",
+          "ex": "Er ärgert sich über den Lärm.",
+          "exEn": "He is annoyed about the noise.",
+          "options": [
+            "He is afraid of the dog.",
+            "She is surprised to see me.",
+            "I am glad you are here."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+        "examples": [
+          {
+            "fr": "Der Wald beginnt hinter dem Haus.",
+            "en": "The forest begins behind the house.",
+            "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea."
+          },
+          {
+            "fr": "Wir schwimmen im See.",
+            "en": "We swim in the lake.",
+            "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das Meer ist heute ruhig.",
+            "en": "The sea is calm today.",
+            "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea."
+          }
+        ],
+        "commonMistake": "Do not choose the meaning of See from the noun alone. The article in der See identifies a lake, while das Meer is a common word for the sea."
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "Der Wald beginnt hinter dem Haus.",
+          "en": "The forest begins behind the house.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Der Wald beginnt hinter dem Haus.",
+          "exEn": "The forest begins behind the house.",
+          "blank": "Wald",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Wir schwimmen im See.",
+          "en": "We swim in the lake.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Wir schwimmen im See.",
+          "exEn": "We swim in the lake.",
+          "blank": "See",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Das Meer ist heute ruhig.",
+          "en": "The sea is calm today.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Das Meer ist heute ruhig.",
+          "exEn": "The sea is calm today.",
+          "blank": "Meer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "Auf dem Berg liegt Schnee.",
+          "en": "There is snow on the mountain.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Auf dem Berg liegt Schnee.",
+          "exEn": "There is snow on the mountain.",
+          "blank": "Berg",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Der Fluss fließt durch die Stadt.",
+          "en": "The river flows through the city.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Der Fluss fließt durch die Stadt.",
+          "exEn": "The river flows through the city.",
+          "blank": "Fluss",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Zwei Pferde stehen auf der Wiese.",
+          "en": "Two horses are standing in the meadow.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Zwei Pferde stehen auf der Wiese.",
+          "exEn": "Two horses are standing in the meadow.",
+          "blank": "Pferde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "Die Kühe fressen Gras.",
+          "en": "The cows are eating grass.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Die Kühe fressen Gras.",
+          "exEn": "The cows are eating grass.",
+          "blank": "Kühe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "Ein Fuchs läuft über das Feld.",
+          "en": "A fox runs across the field.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Ein Fuchs läuft über das Feld.",
+          "exEn": "A fox runs across the field.",
+          "blank": "Fuchs",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "Am Weg wachsen Blumen.",
+          "en": "Flowers grow by the path.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Am Weg wachsen Blumen.",
+          "exEn": "Flowers grow by the path.",
+          "blank": "Blumen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Die Blätter werden gelb.",
+          "en": "The leaves are turning yellow.",
+          "note": "Name the landscape around you and the animals you see. Learn the plural alongside each noun, especially when a vowel changes as in Wald and Wälder. Der See is a lake; die See can refer to the sea.",
+          "ex": "Die Blätter werden gelb.",
+          "exEn": "The leaves are turning yellow.",
+          "blank": "Blätter",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Auf dem Berg liegt Schnee.",
+          "en": "There is snow on the mountain.",
+          "ex": "Auf dem Berg liegt Schnee.",
+          "exEn": "There is snow on the mountain.",
+          "options": [
+            "The river flows through the city.",
+            "Two horses are standing in the meadow.",
+            "The cows are eating grass."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "Die Kühe fressen Gras.",
+          "en": "The cows are eating grass.",
+          "ex": "Die Kühe fressen Gras.",
+          "exEn": "The cows are eating grass.",
+          "options": [
+            "The sea is calm today.",
+            "The forest begins behind the house.",
+            "Flowers grow by the path."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "Die Blätter werden gelb.",
+          "en": "The leaves are turning yellow.",
+          "ex": "Die Blätter werden gelb.",
+          "exEn": "The leaves are turning yellow.",
+          "options": [
+            "There is snow on the mountain.",
+            "A fox runs across the field.",
+            "We swim in the lake."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "confusable-verbs",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+        "examples": [
+          {
+            "fr": "Ich weiß, wo der Bahnhof ist.",
+            "en": "I know where the station is.",
+            "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request."
+          },
+          {
+            "fr": "Ich kenne die Stadt gut.",
+            "en": "I know the city well.",
+            "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mara studiert Medizin.",
+            "en": "Mara is studying medicine at university.",
+            "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request."
+          }
+        ],
+        "commonMistake": "Do not translate every English know with wissen. Ich kenne Mia is about knowing someone personally."
+      },
+      "items": [
+        {
+          "id": "confusable-verbs.1",
+          "fr": "Ich weiß, wo der Bahnhof ist.",
+          "en": "I know where the station is.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Ich weiß, wo der Bahnhof ist.",
+          "exEn": "I know where the station is.",
+          "blank": "weiß",
+          "alts": [
+            "weiss"
+          ],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.2",
+          "fr": "Ich kenne die Stadt gut.",
+          "en": "I know the city well.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Ich kenne die Stadt gut.",
+          "exEn": "I know the city well.",
+          "blank": "kenne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.3",
+          "fr": "Mara studiert Medizin.",
+          "en": "Mara is studying medicine at university.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Mara studiert Medizin.",
+          "exEn": "Mara is studying medicine at university.",
+          "blank": "studiert",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.4",
+          "fr": "Wir lernen neue Wörter.",
+          "en": "We are learning new words.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Wir lernen neue Wörter.",
+          "exEn": "We are learning new words.",
+          "blank": "lernen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.5",
+          "fr": "Darf ich dich etwas fragen?",
+          "en": "May I ask you a question?",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Darf ich dich etwas fragen?",
+          "exEn": "May I ask you a question?",
+          "blank": "fragen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.6",
+          "fr": "Wir bitten um eine Antwort.",
+          "en": "We ask for a response.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Wir bitten um eine Antwort.",
+          "exEn": "We ask for a response.",
+          "blank": "bitten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.7",
+          "fr": "Ich hole dich vom Bahnhof ab.",
+          "en": "I'll pick you up from the station.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Ich hole dich vom Bahnhof ab.",
+          "exEn": "I'll pick you up from the station.",
+          "blank": "hole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.8",
+          "fr": "Tom bringt dir die Zeitung.",
+          "en": "Tom brings you the newspaper.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Tom bringt dir die Zeitung.",
+          "exEn": "Tom brings you the newspaper.",
+          "blank": "bringt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.9",
+          "fr": "Meine Tante wohnt im zweiten Stock.",
+          "en": "My aunt lives on the second floor.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Meine Tante wohnt im zweiten Stock.",
+          "exEn": "My aunt lives on the second floor.",
+          "blank": "wohnt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "confusable-verbs.10",
+          "fr": "Ich fahre mit dem Zug nach Basel.",
+          "en": "I'm taking the train to Basel.",
+          "note": "Wissen commonly introduces a fact, while kennen can describe familiarity with a person or a place. Lernen means to learn; studieren often refers to studying at university. Use fragen for a question and bitten for a request.",
+          "ex": "Ich fahre mit dem Zug nach Basel.",
+          "exEn": "I'm taking the train to Basel.",
+          "blank": "fahre",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "confusable-verbs.p1",
+          "fr": "Ich ___, wo der Bahnhof ist.",
+          "en": "weiß",
+          "ex": "Ich weiß, wo der Bahnhof ist.",
+          "exEn": "I know where the station is.",
+          "options": [
+            "kenne",
+            "kennst",
+            "weißes"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "confusable-verbs.p2",
+          "fr": "Wir lernen neue Wörter.",
+          "en": "We are learning new words.",
+          "ex": "Wir lernen neue Wörter.",
+          "exEn": "We are learning new words.",
+          "options": [
+            "We already know the new words.",
+            "We are teaching the new words.",
+            "We are forgetting the new words."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "confusable-verbs.p3",
+          "fr": "Wir bitten um eine Antwort.",
+          "en": "We ask for a response.",
+          "ex": "Wir bitten um eine Antwort.",
+          "exEn": "We ask for a response.",
+          "options": [
+            "We have an answer already.",
+            "We are asking what an answer means.",
+            "We refuse to answer."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "glottal-stop-onsets",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "A stressed word or word part beginning with a vowel often starts afresh in German, with a brief closure in the throat. This can mark a boundary between two vowels, even inside a compound. Strength of the onset varies with speech style.",
+        "examples": [
+          {
+            "fr": "Sie isst ein Ei.",
+            "en": "She is eating an egg.",
+            "note": "The vowel at the start of Ei can have a fresh onset."
+          },
+          {
+            "fr": "Wir warten am Eingang.",
+            "en": "We wait at the entrance.",
+            "note": "The initial vowel begins a new word."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das Spiegelei ist fertig.",
+            "en": "The fried egg is ready.",
+            "note": "Ei begins the second part of the compound."
+          }
+        ],
+        "commonMistake": "Do not read two neighboring written vowels across a word boundary as a single vowel just because there is no letter for the fresh onset."
+      },
+      "items": [
+        {
+          "id": "glottal-stop-onsets.1",
+          "fr": "Sie isst ein Ei.",
+          "en": "She is eating an egg.",
+          "note": "The vowel at the start of Ei can have a fresh onset.",
+          "ex": "Sie isst ein Ei.",
+          "exEn": "She is eating an egg.",
+          "blank": "Ei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.2",
+          "fr": "Wir warten am Eingang.",
+          "en": "We wait at the entrance.",
+          "note": "The initial vowel begins a new word.",
+          "ex": "Wir warten am Eingang.",
+          "exEn": "We wait at the entrance.",
+          "blank": "Eingang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.3",
+          "fr": "Das Spiegelei ist fertig.",
+          "en": "The fried egg is ready.",
+          "note": "Ei begins the second part of the compound.",
+          "ex": "Das Spiegelei ist fertig.",
+          "exEn": "The fried egg is ready.",
+          "blank": "Spiegelei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.4",
+          "fr": "Der Eimer ist voll.",
+          "en": "The bucket is full.",
+          "note": "The noun starts with a stressed vowel.",
+          "ex": "Der Eimer ist voll.",
+          "exEn": "The bucket is full.",
+          "blank": "Eimer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.5",
+          "fr": "Ein Auto hält vor der Tür.",
+          "en": "A car stops outside the door.",
+          "note": "A stressed word or word part beginning with a vowel often starts afresh in German, with a brief closure in the throat. This can mark a boundary between two vowels, even inside a compound. Strength of the onset varies with speech style.",
+          "ex": "Ein Auto hält vor der Tür.",
+          "exEn": "A car stops outside the door.",
+          "blank": "Auto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.6",
+          "fr": "Bitte beachten Sie das Schild.",
+          "en": "Please pay attention to the sign.",
+          "note": "Achten begins with a vowel after be-.",
+          "ex": "Bitte beachten Sie das Schild.",
+          "exEn": "Please pay attention to the sign.",
+          "blank": "beachten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.7",
+          "fr": "Wir wollen das Spiel beenden.",
+          "en": "We want to end the game.",
+          "note": "Enden begins with a vowel after be-.",
+          "ex": "Wir wollen das Spiel beenden.",
+          "exEn": "We want to end the game.",
+          "blank": "beenden",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.8",
+          "fr": "Das Theater öffnet bald.",
+          "en": "The theater opens soon.",
+          "note": "A stressed word or word part beginning with a vowel often starts afresh in German, with a brief closure in the throat. This can mark a boundary between two vowels, even inside a compound. Strength of the onset varies with speech style.",
+          "ex": "Das Theater öffnet bald.",
+          "exEn": "The theater opens soon.",
+          "blank": "Theater",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.9",
+          "fr": "Hier liegt ein roter Apfel.",
+          "en": "A red apple is lying here.",
+          "note": "A stressed word or word part beginning with a vowel often starts afresh in German, with a brief closure in the throat. This can mark a boundary between two vowels, even inside a compound. Strength of the onset varies with speech style.",
+          "ex": "Hier liegt ein roter Apfel.",
+          "exEn": "A red apple is lying here.",
+          "blank": "Apfel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "glottal-stop-onsets.10",
+          "fr": "Das ist unser Abendessen.",
+          "en": "That is our evening meal.",
+          "note": "Essen begins the second part.",
+          "ex": "Das ist unser Abendessen.",
+          "exEn": "That is our evening meal.",
+          "blank": "Abendessen",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "glottal-stop-onsets.p1",
+          "fr": "Das ___ ist fertig.",
+          "en": "Ei",
+          "ex": "Das Spiegelei ist fertig.",
+          "exEn": "The fried egg is ready.",
+          "options": [
+            "Spiegel",
+            "Spiel",
+            "Leiter"
+          ],
+          "mode": "recognition",
+          "ask": "Which word begins the second part of Spiegelei?"
+        },
+        {
+          "id": "glottal-stop-onsets.p2",
+          "fr": "Bitte ___ Sie das Schild.",
+          "en": "after be and before achten",
+          "ex": "Bitte beachten Sie das Schild.",
+          "exEn": "Please pay attention to the sign.",
+          "options": [
+            "between ach and ten only",
+            "between b and eachten",
+            "after beach and before ten"
+          ],
+          "mode": "recognition",
+          "ask": "Where is the stem boundary in beachten?"
+        },
+        {
+          "id": "glottal-stop-onsets.p3",
+          "fr": "Das ist unser ___.",
+          "en": "Abend and Essen",
+          "ex": "Das ist unser Abendessen.",
+          "exEn": "That is our evening meal.",
+          "options": [
+            "Aben and dessen",
+            "Ab and Endessen",
+            "Abende and Sen"
+          ],
+          "mode": "recognition",
+          "ask": "Which pair of word parts makes Abendessen?"
+        }
+      ]
+    },
+    {
+      "id": "schwa-and-reduced-endings",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+        "examples": [
+          {
+            "fr": "Sag bitte zum Gast.",
+            "en": "Say “please” to the guest.",
+            "note": "The final e is unstressed."
+          },
+          {
+            "fr": "Wir bitten um Ruhe.",
+            "en": "We ask for quiet.",
+            "note": "The -en ending can be reduced."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der Tee ist bitter.",
+            "en": "The tea is bitter.",
+            "note": "The -er ending is different from final -e."
+          }
+        ],
+        "commonMistake": "Do not assume every written e has the full, strong vowel you hear in a stressed syllable. Compare the endings of bitte, bitten and bitter."
+      },
+      "items": [
+        {
+          "id": "schwa-and-reduced-endings.1",
+          "fr": "Sag bitte zum Gast.",
+          "en": "Say “please” to the guest.",
+          "note": "The final e is unstressed.",
+          "ex": "Sag bitte zum Gast.",
+          "exEn": "Say “please” to the guest.",
+          "blank": "bitte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.2",
+          "fr": "Wir bitten um Ruhe.",
+          "en": "We ask for quiet.",
+          "note": "The -en ending can be reduced.",
+          "ex": "Wir bitten um Ruhe.",
+          "exEn": "We ask for quiet.",
+          "blank": "bitten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.3",
+          "fr": "Der Tee ist bitter.",
+          "en": "The tea is bitter.",
+          "note": "The -er ending is different from final -e.",
+          "ex": "Der Tee ist bitter.",
+          "exEn": "The tea is bitter.",
+          "blank": "bitter",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.4",
+          "fr": "Die Tasse ist leer.",
+          "en": "The cup is empty.",
+          "note": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+          "ex": "Die Tasse ist leer.",
+          "exEn": "The cup is empty.",
+          "blank": "Tasse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.5",
+          "fr": "Auf dem Tisch stehen Tassen.",
+          "en": "There are cups on the table.",
+          "note": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+          "ex": "Auf dem Tisch stehen Tassen.",
+          "exEn": "There are cups on the table.",
+          "blank": "Tassen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.6",
+          "fr": "Ich wohne allein.",
+          "en": "I live alone.",
+          "note": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+          "ex": "Ich wohne allein.",
+          "exEn": "I live alone.",
+          "blank": "wohne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.7",
+          "fr": "Die Gäste wohnen hier.",
+          "en": "The guests are staying here.",
+          "note": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+          "ex": "Die Gäste wohnen hier.",
+          "exEn": "The guests are staying here.",
+          "blank": "wohnen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.8",
+          "fr": "Das Wasser läuft.",
+          "en": "The water is running.",
+          "note": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+          "ex": "Das Wasser läuft.",
+          "exEn": "The water is running.",
+          "blank": "Wasser",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.9",
+          "fr": "Die rote Blume duftet.",
+          "en": "The red flower smells pleasant.",
+          "note": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+          "ex": "Die rote Blume duftet.",
+          "exEn": "The red flower smells pleasant.",
+          "blank": "Blume",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "schwa-and-reduced-endings.10",
+          "fr": "Er trägt die Taschen.",
+          "en": "He carries the bags.",
+          "note": "An unstressed written e often has a weak central vowel. In common speech, -en can be reduced so that n itself carries a syllable. The ending -er often sounds vowel-like. These endings can carry useful grammatical information.",
+          "ex": "Er trägt die Taschen.",
+          "exEn": "He carries the bags.",
+          "blank": "Taschen",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "schwa-and-reduced-endings.p1",
+          "fr": "Die ___ ist leer.",
+          "en": "-e",
+          "ex": "Die Tasse ist leer.",
+          "exEn": "The cup is empty.",
+          "options": [
+            "-en",
+            "-er",
+            "-el"
+          ],
+          "mode": "recognition",
+          "ask": "Which ending is written in singular Tasse?"
+        },
+        {
+          "id": "schwa-and-reduced-endings.p2",
+          "fr": "Auf dem Tisch stehen ___.",
+          "en": "Tassen",
+          "ex": "Auf dem Tisch stehen Tassen.",
+          "exEn": "There are cups on the table.",
+          "options": [
+            "Tasse",
+            "Taster",
+            "Tafel"
+          ],
+          "mode": "recognition",
+          "ask": "Which form has the plural ending -en?"
+        },
+        {
+          "id": "schwa-and-reduced-endings.p3",
+          "fr": "Das ___ läuft.",
+          "en": "-er",
+          "ex": "Das Wasser läuft.",
+          "exEn": "The water is running.",
+          "options": [
+            "-en",
+            "-es",
+            "-em"
+          ],
+          "mode": "recognition",
+          "ask": "Which ending in Wasser is usually pronounced as an unstressed vowel-like sound?"
+        }
+      ]
+    },
+    {
+      "id": "affricates-and-clusters",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "German pf and z often represent a stop followed immediately by friction: pf and ts. Tz also represents ts. In clusters such as str- and -rbst, keep the consonants together without inserting a new vowel syllable.",
+        "examples": [
+          {
+            "fr": "Der Pfad ist schmal.",
+            "en": "The path is narrow.",
+            "note": "Pf starts with p and continues immediately into f."
+          },
+          {
+            "fr": "Die Zeit reicht noch.",
+            "en": "There is still enough time.",
+            "note": "Z represents ts."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die Katze schläft draußen.",
+            "en": "The cat sleeps outside.",
+            "note": "Tz represents the same affricate as z."
+          }
+        ],
+        "commonMistake": "Do not pronounce initial z in Zeit as English z in zoo. It begins with a t sound followed closely by s."
+      },
+      "items": [
+        {
+          "id": "affricates-and-clusters.1",
+          "fr": "Der Pfad ist schmal.",
+          "en": "The path is narrow.",
+          "note": "Pf starts with p and continues immediately into f.",
+          "ex": "Der Pfad ist schmal.",
+          "exEn": "The path is narrow.",
+          "blank": "Pfad",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.2",
+          "fr": "Die Zeit reicht noch.",
+          "en": "There is still enough time.",
+          "note": "Z represents ts.",
+          "ex": "Die Zeit reicht noch.",
+          "exEn": "There is still enough time.",
+          "blank": "Zeit",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.3",
+          "fr": "Die Katze schläft draußen.",
+          "en": "The cat sleeps outside.",
+          "note": "Tz represents the same affricate as z.",
+          "ex": "Die Katze schläft draußen.",
+          "exEn": "The cat sleeps outside.",
+          "blank": "Katze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.4",
+          "fr": "Ein Pferd läuft los.",
+          "en": "A horse sets off running.",
+          "note": "German pf and z often represent a stop followed immediately by friction: pf and ts. Tz also represents ts. In clusters such as str- and -rbst, keep the consonants together without inserting a new vowel syllable.",
+          "ex": "Ein Pferd läuft los.",
+          "exEn": "A horse sets off running.",
+          "blank": "Pferd",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.5",
+          "fr": "Die Pflanze braucht Licht.",
+          "en": "The plant needs light.",
+          "note": "German pf and z often represent a stop followed immediately by friction: pf and ts. Tz also represents ts. In clusters such as str- and -rbst, keep the consonants together without inserting a new vowel syllable.",
+          "ex": "Die Pflanze braucht Licht.",
+          "exEn": "The plant needs light.",
+          "blank": "Pflanze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.6",
+          "fr": "Der Platz ist besetzt.",
+          "en": "The seat is occupied.",
+          "note": "German pf and z often represent a stop followed immediately by friction: pf and ts. Tz also represents ts. In clusters such as str- and -rbst, keep the consonants together without inserting a new vowel syllable.",
+          "ex": "Der Platz ist besetzt.",
+          "exEn": "The seat is occupied.",
+          "blank": "Platz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.7",
+          "fr": "Im Herbst regnet es oft.",
+          "en": "It often rains in autumn.",
+          "note": "Several consonants stand together at the end.",
+          "ex": "Im Herbst regnet es oft.",
+          "exEn": "It often rains in autumn.",
+          "blank": "Herbst",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.8",
+          "fr": "Auf der Straße stehen Bäume.",
+          "en": "Trees stand on the street.",
+          "note": "Initial str- begins with a cluster.",
+          "ex": "Auf der Straße stehen Bäume.",
+          "exEn": "Trees stand on the street.",
+          "blank": "Straße",
+          "alts": [
+            "Strasse"
+          ],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.9",
+          "fr": "Der Strand ist leer.",
+          "en": "The beach is empty.",
+          "note": "German pf and z often represent a stop followed immediately by friction: pf and ts. Tz also represents ts. In clusters such as str- and -rbst, keep the consonants together without inserting a new vowel syllable.",
+          "ex": "Der Strand ist leer.",
+          "exEn": "The beach is empty.",
+          "blank": "Strand",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "affricates-and-clusters.10",
+          "fr": "Der Kopf tut nicht mehr weh.",
+          "en": "The head no longer hurts.",
+          "note": "Pf can also appear at the end of a word.",
+          "ex": "Der Kopf tut nicht mehr weh.",
+          "exEn": "The head no longer hurts.",
+          "blank": "Kopf",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "affricates-and-clusters.p1",
+          "fr": "Die ___ reicht noch.",
+          "en": "t then s",
+          "ex": "Die Zeit reicht noch.",
+          "exEn": "There is still enough time.",
+          "options": [
+            "p then f",
+            "sh then t",
+            "k then v"
+          ],
+          "mode": "recognition",
+          "ask": "Which sounds begin Zeit?"
+        },
+        {
+          "id": "affricates-and-clusters.p2",
+          "fr": "Ein ___ läuft los.",
+          "en": "p then f",
+          "ex": "Ein Pferd läuft los.",
+          "exEn": "A horse sets off running.",
+          "options": [
+            "t then s",
+            "s then t",
+            "k then s"
+          ],
+          "mode": "recognition",
+          "ask": "Which sounds begin Pferd?"
+        },
+        {
+          "id": "affricates-and-clusters.p3",
+          "fr": "Der ___ ist besetzt.",
+          "en": "tz",
+          "ex": "Der Platz ist besetzt.",
+          "exEn": "The seat is occupied.",
+          "options": [
+            "pl",
+            "at",
+            "la"
+          ],
+          "mode": "recognition",
+          "ask": "Which letters represent ts in Platz?"
+        }
+      ]
+    },
+    {
+      "id": "s-sounds",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In the spelling used in Germany and Austria, ß often follows a long vowel or a diphthong where ss would follow a short vowel. Swiss standard spelling uses ss for ß. Initial s before a vowel can be voiced in northern speech and voiceless farther south.",
+        "examples": [
+          {
+            "fr": "Die Straße ist breit.",
+            "en": "The street is wide.",
+            "note": "The long a precedes ß in German and Austrian standard spelling."
+          },
+          {
+            "fr": "Ich muss jetzt gehen.",
+            "en": "I have to go now.",
+            "note": "The short u precedes ss."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "In der Schweiz schreibt man Strasse.",
+            "en": "In Switzerland people write Strasse.",
+            "note": "Swiss standard spelling uses ss here."
+          }
+        ],
+        "commonMistake": "Do not mark Swiss Strasse incorrect for Straße. Read the sound and spelling in the context of the standard variety being used."
+      },
+      "items": [
+        {
+          "id": "s-sounds.1",
+          "fr": "Die Straße ist breit.",
+          "en": "The street is wide.",
+          "note": "The long a precedes ß in German and Austrian standard spelling.",
+          "ex": "Die Straße ist breit.",
+          "exEn": "The street is wide.",
+          "blank": "Straße",
+          "alts": [
+            "Strasse"
+          ],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.2",
+          "fr": "Ich muss jetzt gehen.",
+          "en": "I have to go now.",
+          "note": "The short u precedes ss.",
+          "ex": "Ich muss jetzt gehen.",
+          "exEn": "I have to go now.",
+          "blank": "muss",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.3",
+          "fr": "In der Schweiz schreibt man Strasse.",
+          "en": "In Switzerland people write Strasse.",
+          "note": "Swiss standard spelling uses ss here.",
+          "ex": "In der Schweiz schreibt man Strasse.",
+          "exEn": "In Switzerland people write Strasse.",
+          "blank": "Strasse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.4",
+          "fr": "Die Füße sind kalt.",
+          "en": "The feet are cold.",
+          "note": "Long ü precedes ß.",
+          "ex": "Die Füße sind kalt.",
+          "exEn": "The feet are cold.",
+          "blank": "Füße",
+          "alts": [
+            "Füsse"
+          ],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.5",
+          "fr": "Die Tasse steht im Schrank.",
+          "en": "The cup is in the cupboard.",
+          "note": "The stressed a is short.",
+          "ex": "Die Tasse steht im Schrank.",
+          "exEn": "The cup is in the cupboard.",
+          "blank": "Tasse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.6",
+          "fr": "Wir sind draußen am See.",
+          "en": "We are outside by the lake.",
+          "note": "The diphthong au precedes ß.",
+          "ex": "Wir sind draußen am See.",
+          "exEn": "We are outside by the lake.",
+          "blank": "draußen",
+          "alts": [
+            "draussen"
+          ],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.7",
+          "fr": "Die Sonne ist schon weg.",
+          "en": "The sun is already gone.",
+          "note": "Initial s varies across standard accents.",
+          "ex": "Die Sonne ist schon weg.",
+          "exEn": "The sun is already gone.",
+          "blank": "Sonne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.8",
+          "fr": "Wissen Sie die Nummer?",
+          "en": "Do you know the number?",
+          "note": "Short i precedes ss.",
+          "ex": "Wissen Sie die Nummer?",
+          "exEn": "Do you know the number?",
+          "blank": "Wissen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.9",
+          "fr": "Das Wasser ist klar.",
+          "en": "The water is clear.",
+          "note": "Wasser has a short a.",
+          "ex": "Das Wasser ist klar.",
+          "exEn": "The water is clear.",
+          "blank": "Wasser",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "s-sounds.10",
+          "fr": "Der Koffer ist groß.",
+          "en": "The suitcase is large.",
+          "note": "Long o precedes ß.",
+          "ex": "Der Koffer ist groß.",
+          "exEn": "The suitcase is large.",
+          "blank": "groß",
+          "alts": [
+            "gross"
+          ],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "s-sounds.p1",
+          "fr": "In der Schweiz schreibt man ___.",
+          "en": "ss",
+          "ex": "In der Schweiz schreibt man Strasse.",
+          "exEn": "In Switzerland people write Strasse.",
+          "options": [
+            "sz",
+            "sch",
+            "ts"
+          ],
+          "mode": "recognition",
+          "ask": "In Swiss standard spelling, which letter sequence replaces ß in Straße?"
+        },
+        {
+          "id": "s-sounds.p2",
+          "fr": "Die ___ steht im Schrank.",
+          "en": "short",
+          "ex": "Die Tasse steht im Schrank.",
+          "exEn": "The cup is in the cupboard.",
+          "options": [
+            "a long ee sound",
+            "a diphthong like au",
+            "an unstressed schwa"
+          ],
+          "mode": "recognition",
+          "ask": "What is the stressed vowel in Tasse like?"
+        },
+        {
+          "id": "s-sounds.p3",
+          "fr": "Der Koffer ist ___.",
+          "en": "gross",
+          "ex": "Der Koffer ist groß.",
+          "exEn": "The suitcase is large.",
+          "options": [
+            "grosz",
+            "grosch",
+            "grots"
+          ],
+          "mode": "recognition",
+          "ask": "When writing in Switzerland, which spelling corresponds to groß?"
+        }
+      ]
+    },
+    {
+      "id": "aspirated-fortis-plosives",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+        "examples": [
+          {
+            "fr": "Die Kasse ist besetzt.",
+            "en": "The checkout is occupied.",
+            "note": "Initial k may have a puff of air."
+          },
+          {
+            "fr": "Die Gasse ist schmal.",
+            "en": "The alley is narrow.",
+            "note": "Compare initial g with k in Kasse."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ein Paar Schuhe kostet viel.",
+            "en": "A pair of shoes costs a lot.",
+            "note": "Paar starts with p; Bar begins with b."
+          }
+        ],
+        "commonMistake": "Listen to the whole word and its meaning. A written contrast helps you prepare, but recognizing the letters does not establish that you can hear the contrast in speech."
+      },
+      "items": [
+        {
+          "id": "aspirated-fortis-plosives.1",
+          "fr": "Die Kasse ist besetzt.",
+          "en": "The checkout is occupied.",
+          "note": "Initial k may have a puff of air.",
+          "ex": "Die Kasse ist besetzt.",
+          "exEn": "The checkout is occupied.",
+          "blank": "Kasse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.2",
+          "fr": "Die Gasse ist schmal.",
+          "en": "The alley is narrow.",
+          "note": "Compare initial g with k in Kasse.",
+          "ex": "Die Gasse ist schmal.",
+          "exEn": "The alley is narrow.",
+          "blank": "Gasse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.3",
+          "fr": "Ein Paar Schuhe kostet viel.",
+          "en": "A pair of shoes costs a lot.",
+          "note": "Paar starts with p; Bar begins with b.",
+          "ex": "Ein Paar Schuhe kostet viel.",
+          "exEn": "A pair of shoes costs a lot.",
+          "blank": "Paar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.4",
+          "fr": "Die Bar ist geschlossen.",
+          "en": "The bar is closed.",
+          "note": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+          "ex": "Die Bar ist geschlossen.",
+          "exEn": "The bar is closed.",
+          "blank": "Bar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.5",
+          "fr": "Der Tank ist leer.",
+          "en": "The tank is empty.",
+          "note": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+          "ex": "Der Tank ist leer.",
+          "exEn": "The tank is empty.",
+          "blank": "Tank",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.6",
+          "fr": "Vielen Dank noch einmal.",
+          "en": "Thank you very much once again.",
+          "note": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+          "ex": "Vielen Dank noch einmal.",
+          "exEn": "Thank you very much once again.",
+          "blank": "Dank",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.7",
+          "fr": "Die Karte ist gültig.",
+          "en": "The ticket is valid.",
+          "note": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+          "ex": "Die Karte ist gültig.",
+          "exEn": "The ticket is valid.",
+          "blank": "Karte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.8",
+          "fr": "Der Tee ist kalt geworden.",
+          "en": "The tea has gone cold.",
+          "note": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+          "ex": "Der Tee ist kalt geworden.",
+          "exEn": "The tea has gone cold.",
+          "blank": "Tee",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.9",
+          "fr": "In der Dose ist Reis.",
+          "en": "There is rice in the tin.",
+          "note": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+          "ex": "In der Dose ist Reis.",
+          "exEn": "There is rice in the tin.",
+          "blank": "Dose",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "aspirated-fortis-plosives.10",
+          "fr": "Das Paket liegt vor der Tür.",
+          "en": "The parcel is outside the door.",
+          "note": "At the start of a stressed syllable, p, t and k often have a small puff of air in German Standard German. Compare Kasse and Gasse. The strength of aspiration varies in regional standard accents, so a weak puff alone is not evidence of a mistake.",
+          "ex": "Das Paket liegt vor der Tür.",
+          "exEn": "The parcel is outside the door.",
+          "blank": "Paket",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "aspirated-fortis-plosives.p1",
+          "fr": "Die ___ ist besetzt.",
+          "en": "Kasse and Gasse",
+          "ex": "Die Kasse ist besetzt.",
+          "exEn": "The checkout is occupied.",
+          "options": [
+            "Kasse and Tasse",
+            "Tank and Dank",
+            "Paar and Bar"
+          ],
+          "mode": "recognition",
+          "ask": "Which written pair contrasts a checkout and an alley?"
+        },
+        {
+          "id": "aspirated-fortis-plosives.p2",
+          "fr": "Ein ___ Schuhe kostet viel.",
+          "en": "p",
+          "ex": "Ein Paar Schuhe kostet viel.",
+          "exEn": "A pair of shoes costs a lot.",
+          "options": [
+            "b",
+            "t",
+            "g"
+          ],
+          "mode": "recognition",
+          "ask": "Which initial sound belongs to the word for a pair in Paar Schuhe?"
+        },
+        {
+          "id": "aspirated-fortis-plosives.p3",
+          "fr": "Vielen ___ noch einmal.",
+          "en": "Tank and Dank",
+          "ex": "Vielen Dank noch einmal.",
+          "exEn": "Thank you very much once again.",
+          "options": [
+            "Tasse and Kasse",
+            "Tag and Teig",
+            "Dach and Ding"
+          ],
+          "mode": "recognition",
+          "ask": "Which pair contrasts the initial consonants of tank and thanks?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-connectors",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+        "examples": [
+          {
+            "fr": "Wir bleiben hier, weil es regnet.",
+            "en": "We are staying here because it is raining.",
+            "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it."
+          },
+          {
+            "fr": "Wir bleiben hier, denn es regnet stark.",
+            "en": "We are staying here, for it is raining heavily.",
+            "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wir essen, dann gehen wir heim.",
+            "en": "We eat, then go home.",
+            "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it."
+          }
+        ],
+        "commonMistake": "Check which word opens the next clause. After weil, bin normally moves to the end, while denn ich bin keeps the subject before the finite verb."
+      },
+      "items": [
+        {
+          "id": "everyday-connectors.1",
+          "fr": "Wir bleiben hier, weil es regnet.",
+          "en": "We are staying here because it is raining.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Wir bleiben hier, weil es regnet.",
+          "exEn": "We are staying here because it is raining.",
+          "blank": "weil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.2",
+          "fr": "Wir bleiben hier, denn es regnet stark.",
+          "en": "We are staying here, for it is raining heavily.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Wir bleiben hier, denn es regnet stark.",
+          "exEn": "We are staying here, for it is raining heavily.",
+          "blank": "denn",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.3",
+          "fr": "Wir essen, dann gehen wir heim.",
+          "en": "We eat, then go home.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Wir essen, dann gehen wir heim.",
+          "exEn": "We eat, then go home.",
+          "blank": "dann",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.4",
+          "fr": "Sie weiß, dass der Zug wartet.",
+          "en": "She knows the train is waiting.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Sie weiß, dass der Zug wartet.",
+          "exEn": "She knows the train is waiting.",
+          "blank": "dass",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.5",
+          "fr": "Wenn du möchtest, koche ich.",
+          "en": "If you like, I'll cook.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Wenn du möchtest, koche ich.",
+          "exEn": "If you like, I'll cook.",
+          "blank": "Wenn",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.6",
+          "fr": "Ich lese und meine Schwester schreibt.",
+          "en": "I read and my sister writes.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Ich lese und meine Schwester schreibt.",
+          "exEn": "I read and my sister writes.",
+          "blank": "und",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.7",
+          "fr": "Wir fahren heute oder morgen.",
+          "en": "We are leaving today or tomorrow.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Wir fahren heute oder morgen.",
+          "exEn": "We are leaving today or tomorrow.",
+          "blank": "oder",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.8",
+          "fr": "Der Weg ist weit, aber schön.",
+          "en": "The route is long but beautiful.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Der Weg ist weit, aber schön.",
+          "exEn": "The route is long but beautiful.",
+          "blank": "aber",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.9",
+          "fr": "Ich komme nicht um drei, sondern um vier.",
+          "en": "I'm coming at four rather than three.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Ich komme nicht um drei, sondern um vier.",
+          "exEn": "I'm coming at four rather than three.",
+          "blank": "sondern",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-connectors.10",
+          "fr": "Ich hoffe, dass dir der Film gefällt.",
+          "en": "I hope you like the film.",
+          "note": "A connector tells your listener how two ideas fit together. Denn and aber introduce main clauses with ordinary word order. Weil, dass and wenn introduce clauses with the conjugated verb at the end. Dann can begin a new main clause with the verb after it.",
+          "ex": "Ich hoffe, dass dir der Film gefällt.",
+          "exEn": "I hope you like the film.",
+          "blank": "dass",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-connectors.p1",
+          "fr": "Wir bleiben hier, ___ es regnet.",
+          "en": "weil",
+          "ex": "Wir bleiben hier, weil es regnet.",
+          "exEn": "We are staying here because it is raining.",
+          "options": [
+            "dass",
+            "oder",
+            "dann"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-connectors.p2",
+          "fr": "Wir bleiben hier, ___ es regnet stark.",
+          "en": "denn",
+          "ex": "Wir bleiben hier, denn es regnet stark.",
+          "exEn": "We are staying here, for it is raining heavily.",
+          "options": [
+            "dass",
+            "wenn",
+            "sondern"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-connectors.p3",
+          "fr": "Wir essen, ___ gehen wir heim.",
+          "en": "dann",
+          "ex": "Wir essen, dann gehen wir heim.",
+          "exEn": "We eat, then go home.",
+          "options": [
+            "weil",
+            "oder",
+            "denn"
+          ],
+          "mode": "recognition",
+          "ask": "Which opening signals the next step in time?"
+        }
+      ]
+    },
+    {
+      "id": "invitations-and-arrangements",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+        "examples": [
+          {
+            "fr": "Hast du Lust auf einen Spaziergang?",
+            "en": "Do you feel like going for a walk?",
+            "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan."
+          },
+          {
+            "fr": "Ja, ich komme gern mit.",
+            "en": "Yes, I'd love to come along.",
+            "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Leider kann ich am Donnerstag nicht.",
+            "en": "Unfortunately I can't on Thursday.",
+            "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan."
+          }
+        ],
+        "commonMistake": "A reply such as Vielleicht leaves the plan open. Say when and where you will meet if you mean to confirm."
+      },
+      "items": [
+        {
+          "id": "invitations-and-arrangements.1",
+          "fr": "Hast du Lust auf einen Spaziergang?",
+          "en": "Do you feel like going for a walk?",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Hast du Lust auf einen Spaziergang?",
+          "exEn": "Do you feel like going for a walk?",
+          "blank": "Lust",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.2",
+          "fr": "Ja, ich komme gern mit.",
+          "en": "Yes, I'd love to come along.",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Ja, ich komme gern mit.",
+          "exEn": "Yes, I'd love to come along.",
+          "blank": "gern",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.3",
+          "fr": "Leider kann ich am Donnerstag nicht.",
+          "en": "Unfortunately I can't on Thursday.",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Leider kann ich am Donnerstag nicht.",
+          "exEn": "Unfortunately I can't on Thursday.",
+          "blank": "Leider",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.4",
+          "fr": "Passt dir Samstag besser?",
+          "en": "Would Saturday suit you better?",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Passt dir Samstag besser?",
+          "exEn": "Would Saturday suit you better?",
+          "blank": "Samstag",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.5",
+          "fr": "Wollen wir uns am Bahnhof treffen?",
+          "en": "Shall we meet at the station?",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Wollen wir uns am Bahnhof treffen?",
+          "exEn": "Shall we meet at the station?",
+          "blank": "treffen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.6",
+          "fr": "Können wir den Termin verschieben?",
+          "en": "Can we reschedule the appointment?",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Können wir den Termin verschieben?",
+          "exEn": "Can we reschedule the appointment?",
+          "blank": "verschieben",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.7",
+          "fr": "Wie wäre es mit Freitagabend?",
+          "en": "How about Friday evening?",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Wie wäre es mit Freitagabend?",
+          "exEn": "How about Friday evening?",
+          "blank": "mit",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.8",
+          "fr": "Ich muss für heute absagen.",
+          "en": "I have to cancel for today.",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Ich muss für heute absagen.",
+          "exEn": "I have to cancel for today.",
+          "blank": "absagen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.9",
+          "fr": "Um sechs vor dem Kino passt mir gut.",
+          "en": "Six outside the cinema works well for me.",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Um sechs vor dem Kino passt mir gut.",
+          "exEn": "Six outside the cinema works well for me.",
+          "blank": "passt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "invitations-and-arrangements.10",
+          "fr": "Ich gebe dir morgen Bescheid.",
+          "en": "I'll let you know tomorrow.",
+          "note": "Invite someone, give the time and place and respond clearly. Hast du Lust …? offers an activity. Leider kann ich nicht politely declines, and Können wir …? helps you suggest a new plan.",
+          "ex": "Ich gebe dir morgen Bescheid.",
+          "exEn": "I'll let you know tomorrow.",
+          "blank": "Bescheid",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "invitations-and-arrangements.p1",
+          "fr": "Passt dir Samstag besser?",
+          "en": "Would Saturday suit you better?",
+          "ex": "Passt dir Samstag besser?",
+          "exEn": "Would Saturday suit you better?",
+          "options": [
+            "Shall we meet at the station?",
+            "Can we reschedule the appointment?",
+            "How about Friday evening?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "invitations-and-arrangements.p2",
+          "fr": "Wie wäre es mit Freitagabend?",
+          "en": "How about Friday evening?",
+          "ex": "Wie wäre es mit Freitagabend?",
+          "exEn": "How about Friday evening?",
+          "options": [
+            "Unfortunately I can't on Thursday.",
+            "Do you feel like going for a walk?",
+            "Six outside the cinema works well for me."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "invitations-and-arrangements.p3",
+          "fr": "Ich gebe dir morgen Bescheid.",
+          "en": "I'll let you know tomorrow.",
+          "ex": "Ich gebe dir morgen Bescheid.",
+          "exEn": "I'll let you know tomorrow.",
+          "options": [
+            "Would Saturday suit you better?",
+            "I have to cancel for today.",
+            "Yes, I'd love to come along."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+        "examples": [
+          {
+            "fr": "Bitte wählen Sie ein Datum aus.",
+            "en": "Please select a date.",
+            "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded."
+          },
+          {
+            "fr": "Ich möchte zwei Karten buchen.",
+            "en": "I would like to book two tickets.",
+            "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ihre Bestellung wurde bestätigt.",
+            "en": "Your order has been confirmed.",
+            "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded."
+          }
+        ],
+        "commonMistake": "Eine Bestellbestätigung confirms an order. It does not necessarily mean that the parcel has arrived."
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Bitte wählen Sie ein Datum aus.",
+          "en": "Please select a date.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Bitte wählen Sie ein Datum aus.",
+          "exEn": "Please select a date.",
+          "blank": "aus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Ich möchte zwei Karten buchen.",
+          "en": "I would like to book two tickets.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Ich möchte zwei Karten buchen.",
+          "exEn": "I would like to book two tickets.",
+          "blank": "buchen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Ihre Bestellung wurde bestätigt.",
+          "en": "Your order has been confirmed.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Ihre Bestellung wurde bestätigt.",
+          "exEn": "Your order has been confirmed.",
+          "blank": "bestätigt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Bitte geben Sie Ihre Adresse ein.",
+          "en": "Please enter your address.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Bitte geben Sie Ihre Adresse ein.",
+          "exEn": "Please enter your address.",
+          "blank": "ein",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Ich habe eine E-Mail erhalten.",
+          "en": "I have received an email.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Ich habe eine E-Mail erhalten.",
+          "exEn": "I have received an email.",
+          "blank": "erhalten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Der Artikel ist ausverkauft.",
+          "en": "The item is sold out.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Der Artikel ist ausverkauft.",
+          "exEn": "The item is sold out.",
+          "blank": "ausverkauft",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Sie können die Buchung stornieren.",
+          "en": "You can cancel the booking.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Sie können die Buchung stornieren.",
+          "exEn": "You can cancel the booking.",
+          "blank": "stornieren",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Ich bezahle per Überweisung.",
+          "en": "I pay by bank transfer.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Ich bezahle per Überweisung.",
+          "exEn": "I pay by bank transfer.",
+          "blank": "Überweisung",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Hier steht die Bestellnummer.",
+          "en": "The order number is shown here.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Hier steht die Bestellnummer.",
+          "exEn": "The order number is shown here.",
+          "blank": "Bestellnummer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "Das Paket wurde heute verschickt.",
+          "en": "The parcel was sent today.",
+          "note": "Follow the sequence of a booking or order. Auswählen means select, bestellen means order and bestätigen means confirm. Look for the difference between an invitation to act and a message saying the action has already succeeded.",
+          "ex": "Das Paket wurde heute verschickt.",
+          "exEn": "The parcel was sent today.",
+          "blank": "verschickt",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Bitte geben Sie Ihre Adresse ein.",
+          "en": "Please enter your address.",
+          "ex": "Bitte geben Sie Ihre Adresse ein.",
+          "exEn": "Please enter your address.",
+          "options": [
+            "I have received an email.",
+            "The item is sold out.",
+            "You can cancel the booking."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Sie können die Buchung stornieren.",
+          "en": "You can cancel the booking.",
+          "ex": "Sie können die Buchung stornieren.",
+          "exEn": "You can cancel the booking.",
+          "options": [
+            "Your order has been confirmed.",
+            "Please select a date.",
+            "The order number is shown here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "Das Paket wurde heute verschickt.",
+          "en": "The parcel was sent today.",
+          "ex": "Das Paket wurde heute verschickt.",
+          "exEn": "The parcel was sent today.",
+          "options": [
+            "Please enter your address.",
+            "I pay by bank transfer.",
+            "I would like to book two tickets."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+        "examples": [
+          {
+            "fr": "Hier steht, dass der Eingang geschlossen ist.",
+            "en": "It says here that the entrance is closed.",
+            "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause."
+          },
+          {
+            "fr": "Die Nachricht sagt, dass Mia später kommt.",
+            "en": "The message says that Mia is coming later.",
+            "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der Lehrer schreibt, dass der Kurs ausfällt.",
+            "en": "The teacher writes that the class is cancelled.",
+            "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause."
+          }
+        ],
+        "commonMistake": "Check whether the notice says something has moved, been delayed or been cancelled. Those messages require different actions."
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "Hier steht, dass der Eingang geschlossen ist.",
+          "en": "It says here that the entrance is closed.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Hier steht, dass der Eingang geschlossen ist.",
+          "exEn": "It says here that the entrance is closed.",
+          "blank": "geschlossen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "Die Nachricht sagt, dass Mia später kommt.",
+          "en": "The message says that Mia is coming later.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Die Nachricht sagt, dass Mia später kommt.",
+          "exEn": "The message says that Mia is coming later.",
+          "blank": "kommt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "Der Lehrer schreibt, dass der Kurs ausfällt.",
+          "en": "The teacher writes that the class is cancelled.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Der Lehrer schreibt, dass der Kurs ausfällt.",
+          "exEn": "The teacher writes that the class is cancelled.",
+          "blank": "ausfällt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "Auf dem Plan steht, dass wir umsteigen müssen.",
+          "en": "The schedule says that we need to change trains.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Auf dem Plan steht, dass wir umsteigen müssen.",
+          "exEn": "The schedule says that we need to change trains.",
+          "blank": "umsteigen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Anna sagt, dass sie krank ist.",
+          "en": "Anna says that she is ill.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Anna sagt, dass sie krank ist.",
+          "exEn": "Anna says that she is ill.",
+          "blank": "krank",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "Der Aushang sagt: Treffpunkt am Tor.",
+          "en": "The notice says to meet at the gate.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Der Aushang sagt: Treffpunkt am Tor.",
+          "exEn": "The notice says to meet at the gate.",
+          "blank": "Tor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "Laut Durchsage fährt der Zug von Gleis drei.",
+          "en": "According to the announcement, the train leaves from track three.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Laut Durchsage fährt der Zug von Gleis drei.",
+          "exEn": "According to the announcement, the train leaves from track three.",
+          "blank": "drei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "Der Laden öffnet später, steht an der Tür.",
+          "en": "The sign on the door says the shop will open later.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Der Laden öffnet später, steht an der Tür.",
+          "exEn": "The sign on the door says the shop will open later.",
+          "blank": "später",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Kurz gesagt: Wir brauchen Bargeld.",
+          "en": "In short, we need cash.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Kurz gesagt: Wir brauchen Bargeld.",
+          "exEn": "In short, we need cash.",
+          "blank": "Bargeld",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "Ich sage ihr, dass der Termin morgen stattfindet.",
+          "en": "I'll tell her the appointment is taking place tomorrow.",
+          "note": "When passing on a short announcement, keep the part the listener needs for action. You can introduce a message with Auf dem Schild steht, dass ... and put the finite verb at the end of the dass clause.",
+          "ex": "Ich sage ihr, dass der Termin morgen stattfindet.",
+          "exEn": "I'll tell her the appointment is taking place tomorrow.",
+          "blank": "stattfindet",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "Auf dem Plan steht, dass wir umsteigen müssen.",
+          "en": "The schedule says that we need to change trains.",
+          "ex": "Auf dem Plan steht, dass wir umsteigen müssen.",
+          "exEn": "The schedule says that we need to change trains.",
+          "options": [
+            "Anna says that she is ill.",
+            "The notice says to meet at the gate.",
+            "According to the announcement, the train leaves from track three."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "Laut Durchsage fährt der Zug von Gleis drei.",
+          "en": "According to the announcement, the train leaves from track three.",
+          "ex": "Laut Durchsage fährt der Zug von Gleis drei.",
+          "exEn": "According to the announcement, the train leaves from track three.",
+          "options": [
+            "The teacher writes that the class is cancelled.",
+            "It says here that the entrance is closed.",
+            "In short, we need cash."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Ich sage ihr, dass der Termin morgen stattfindet.",
+          "en": "I'll tell her the appointment is taking place tomorrow.",
+          "ex": "Ich sage ihr, dass der Termin morgen stattfindet.",
+          "exEn": "I'll tell her the appointment is taking place tomorrow.",
+          "options": [
+            "The schedule says that we need to change trains.",
+            "The sign on the door says the shop will open later.",
+            "The message says that Mia is coming later."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "group-task-language",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+        "examples": [
+          {
+            "fr": "Was meinst du dazu?",
+            "en": "What do you think about that?",
+            "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement."
+          },
+          {
+            "fr": "Ich übernehme die Liste.",
+            "en": "I'll take care of the list.",
+            "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bist du damit einverstanden?",
+            "en": "Do you agree with that?",
+            "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement."
+          }
+        ],
+        "commonMistake": "If you want someone's opinion, ask Was meinst du? To find out whether the person agrees to a plan, ask Bist du einverstanden?"
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "Was meinst du dazu?",
+          "en": "What do you think about that?",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Was meinst du dazu?",
+          "exEn": "What do you think about that?",
+          "blank": "meinst",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Ich übernehme die Liste.",
+          "en": "I'll take care of the list.",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Ich übernehme die Liste.",
+          "exEn": "I'll take care of the list.",
+          "blank": "übernehme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Bist du damit einverstanden?",
+          "en": "Do you agree with that?",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Bist du damit einverstanden?",
+          "exEn": "Do you agree with that?",
+          "blank": "einverstanden",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Wer kann das Material holen?",
+          "en": "Who can get the supplies?",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Wer kann das Material holen?",
+          "exEn": "Who can get the supplies?",
+          "blank": "holen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Lass uns die Aufgaben teilen.",
+          "en": "Let's divide up the tasks.",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Lass uns die Aufgaben teilen.",
+          "exEn": "Let's divide up the tasks.",
+          "blank": "teilen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Das klingt gut für mich.",
+          "en": "That sounds good to me.",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Das klingt gut für mich.",
+          "exEn": "That sounds good to me.",
+          "blank": "gut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Ich habe einen Vorschlag.",
+          "en": "I have a suggestion.",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Ich habe einen Vorschlag.",
+          "exEn": "I have a suggestion.",
+          "blank": "Vorschlag",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Könntest du den Text lesen?",
+          "en": "Could you read the text?",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Könntest du den Text lesen?",
+          "exEn": "Could you read the text?",
+          "blank": "lesen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Wir helfen euch beim Aufräumen.",
+          "en": "We'll help you all tidy up.",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Wir helfen euch beim Aufräumen.",
+          "exEn": "We'll help you all tidy up.",
+          "blank": "helfen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Sind wir alle fertig?",
+          "en": "Are we all done?",
+          "note": "In a group task, invite other opinions, propose one small action, and agree who will do it. Ich übernehme ... offers to take responsibility; Bist du einverstanden? asks for agreement.",
+          "ex": "Sind wir alle fertig?",
+          "exEn": "Are we all done?",
+          "blank": "fertig",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "Wer kann das Material holen?",
+          "en": "Who can get the supplies?",
+          "ex": "Wer kann das Material holen?",
+          "exEn": "Who can get the supplies?",
+          "options": [
+            "Let's divide up the tasks.",
+            "That sounds good to me.",
+            "I have a suggestion."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "Ich habe einen Vorschlag.",
+          "en": "I have a suggestion.",
+          "ex": "Ich habe einen Vorschlag.",
+          "exEn": "I have a suggestion.",
+          "options": [
+            "Do you agree with that?",
+            "What do you think about that?",
+            "We'll help you all tidy up."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "Sind wir alle fertig?",
+          "en": "Are we all done?",
+          "ex": "Sind wir alle fertig?",
+          "exEn": "Are we all done?",
+          "options": [
+            "Who can get the supplies?",
+            "Could you read the text?",
+            "I'll take care of the list."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "telling-what-you-did",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+        "examples": [
+          {
+            "fr": "Zuerst haben wir gefrühstückt.",
+            "en": "First we had breakfast.",
+            "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear."
+          },
+          {
+            "fr": "Danach sind wir zum See gefahren.",
+            "en": "After that we went to the lake.",
+            "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Am Abend waren wir wieder zu Hause.",
+            "en": "In the evening we were back home.",
+            "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear."
+          }
+        ],
+        "commonMistake": "Do not omit the auxiliary verb in a past statement. With gehen, say wir sind gegangen; with kaufen, say wir haben gekauft."
+      },
+      "items": [
+        {
+          "id": "telling-what-you-did.1",
+          "fr": "Zuerst haben wir gefrühstückt.",
+          "en": "First we had breakfast.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Zuerst haben wir gefrühstückt.",
+          "exEn": "First we had breakfast.",
+          "blank": "Zuerst",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.2",
+          "fr": "Danach sind wir zum See gefahren.",
+          "en": "After that we went to the lake.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Danach sind wir zum See gefahren.",
+          "exEn": "After that we went to the lake.",
+          "blank": "Danach",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.3",
+          "fr": "Am Abend waren wir wieder zu Hause.",
+          "en": "In the evening we were back home.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Am Abend waren wir wieder zu Hause.",
+          "exEn": "In the evening we were back home.",
+          "blank": "waren",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.4",
+          "fr": "Gestern habe ich Lena getroffen.",
+          "en": "Yesterday I met Lena.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Gestern habe ich Lena getroffen.",
+          "exEn": "Yesterday I met Lena.",
+          "blank": "getroffen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.5",
+          "fr": "Wir sind durch den Park gelaufen.",
+          "en": "We walked through the park.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Wir sind durch den Park gelaufen.",
+          "exEn": "We walked through the park.",
+          "blank": "gelaufen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.6",
+          "fr": "Sie hat uns ein Foto gezeigt.",
+          "en": "She showed us a photo.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Sie hat uns ein Foto gezeigt.",
+          "exEn": "She showed us a photo.",
+          "blank": "gezeigt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.7",
+          "fr": "Dann mussten wir los.",
+          "en": "Then we had to leave.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Dann mussten wir los.",
+          "exEn": "Then we had to leave.",
+          "blank": "mussten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.8",
+          "fr": "Zum Schluss haben wir Tee getrunken.",
+          "en": "At the end we drank tea.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Zum Schluss haben wir Tee getrunken.",
+          "exEn": "At the end we drank tea.",
+          "blank": "getrunken",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.9",
+          "fr": "Später kam mein Bruder dazu.",
+          "en": "My brother joined us later.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Später kam mein Bruder dazu.",
+          "exEn": "My brother joined us later.",
+          "blank": "kam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "telling-what-you-did.10",
+          "fr": "Es war ein ruhiger Sonntag.",
+          "en": "It was a quiet Sunday.",
+          "note": "Tell your listener what happened first, what followed, and how it ended. In a spoken account, use the past participle with haben or sein, and add time words like zuerst, danach and später to make the sequence clear.",
+          "ex": "Es war ein ruhiger Sonntag.",
+          "exEn": "It was a quiet Sunday.",
+          "blank": "war",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "telling-what-you-did.p1",
+          "fr": "Gestern habe ich Lena getroffen.",
+          "en": "Yesterday I met Lena.",
+          "ex": "Gestern habe ich Lena getroffen.",
+          "exEn": "Yesterday I met Lena.",
+          "options": [
+            "We walked through the park.",
+            "She showed us a photo.",
+            "Then we had to leave."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "telling-what-you-did.p2",
+          "fr": "Dann mussten wir los.",
+          "en": "Then we had to leave.",
+          "ex": "Dann mussten wir los.",
+          "exEn": "Then we had to leave.",
+          "options": [
+            "In the evening we were back home.",
+            "First we had breakfast.",
+            "My brother joined us later."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "telling-what-you-did.p3",
+          "fr": "Es war ein ruhiger Sonntag.",
+          "en": "It was a quiet Sunday.",
+          "ex": "Es war ein ruhiger Sonntag.",
+          "exEn": "It was a quiet Sunday.",
+          "options": [
+            "Yesterday I met Lena.",
+            "At the end we drank tea.",
+            "After that we went to the lake."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+        "examples": [
+          {
+            "fr": "Könnten Sie das bitte wiederholen?",
+            "en": "Could you repeat that, please?",
+            "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness."
+          },
+          {
+            "fr": "Könntest du mir den Stift geben?",
+            "en": "Could you give me the pen?",
+            "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Würden Sie mir bitte die Tür öffnen?",
+            "en": "Would you open the door for me, please?",
+            "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness."
+          }
+        ],
+        "commonMistake": "Use Könntest du with a friend and Könnten Sie when addressing someone formally. Do not mix du endings with Sie."
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Könnten Sie das bitte wiederholen?",
+          "en": "Could you repeat that, please?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Könnten Sie das bitte wiederholen?",
+          "exEn": "Could you repeat that, please?",
+          "blank": "Könnten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Könntest du mir den Stift geben?",
+          "en": "Could you give me the pen?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Könntest du mir den Stift geben?",
+          "exEn": "Could you give me the pen?",
+          "blank": "Könntest",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "Würden Sie mir bitte die Tür öffnen?",
+          "en": "Would you open the door for me, please?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Würden Sie mir bitte die Tür öffnen?",
+          "exEn": "Would you open the door for me, please?",
+          "blank": "Würden",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "Ich hätte gern einen Platz am Gang.",
+          "en": "I would like an aisle seat.",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Ich hätte gern einen Platz am Gang.",
+          "exEn": "I would like an aisle seat.",
+          "blank": "hätte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Dürfte ich kurz fragen?",
+          "en": "May I ask a quick question?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Dürfte ich kurz fragen?",
+          "exEn": "May I ask a quick question?",
+          "blank": "fragen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Würdest du mir bitte zuhören?",
+          "en": "Would you listen to me, please?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Würdest du mir bitte zuhören?",
+          "exEn": "Would you listen to me, please?",
+          "blank": "Würdest",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Wäre es möglich, früher zu kommen?",
+          "en": "Would it be possible to come earlier?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Wäre es möglich, früher zu kommen?",
+          "exEn": "Would it be possible to come earlier?",
+          "blank": "möglich",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Können Sie bitte etwas langsamer sprechen?",
+          "en": "Could you speak a little more slowly, please?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Können Sie bitte etwas langsamer sprechen?",
+          "exEn": "Could you speak a little more slowly, please?",
+          "blank": "langsamer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "Darf ich Sie um Hilfe bitten?",
+          "en": "May I ask you for help?",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Darf ich Sie um Hilfe bitten?",
+          "exEn": "May I ask you for help?",
+          "blank": "bitten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Das wäre sehr freundlich von Ihnen.",
+          "en": "That would be very kind of you.",
+          "note": "Use könnte or würde with the appropriate du or Sie form to make a request less direct. Bitte can make the request courteous. A friendly tone and the situation also matter; grammar is only one part of politeness.",
+          "ex": "Das wäre sehr freundlich von Ihnen.",
+          "exEn": "That would be very kind of you.",
+          "blank": "freundlich",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "___ Sie das bitte wiederholen?",
+          "en": "Könnten",
+          "ex": "Könnten Sie das bitte wiederholen?",
+          "exEn": "Could you repeat that, please?",
+          "options": [
+            "Könntest",
+            "Könntet",
+            "Könnte"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "___ du mir den Stift geben?",
+          "en": "Könntest",
+          "ex": "Könntest du mir den Stift geben?",
+          "exEn": "Could you give me the pen?",
+          "options": [
+            "Könnten",
+            "Könntet",
+            "Könnte"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "___ du mir bitte zuhören?",
+          "en": "Würdest",
+          "ex": "Würdest du mir bitte zuhören?",
+          "exEn": "Would you listen to me, please?",
+          "options": [
+            "Würden",
+            "Würdet",
+            "Würde"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+        "examples": [
+          {
+            "fr": "Hi Ben, bist du da?",
+            "en": "Hi Ben, are you there?",
+            "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing."
+          },
+          {
+            "fr": "Danke dir für gestern!",
+            "en": "Thanks for yesterday!",
+            "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Liebe Grüße aus Köln!",
+            "en": "Best wishes from Cologne!",
+            "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing."
+          }
+        ],
+        "commonMistake": "LG is common as a friendly short closing. In a formal letter, use a suitably formal greeting and closing instead."
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Hi Ben, bist du da?",
+          "en": "Hi Ben, are you there?",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Hi Ben, bist du da?",
+          "exEn": "Hi Ben, are you there?",
+          "blank": "Hi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "Danke dir für gestern!",
+          "en": "Thanks for yesterday!",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Danke dir für gestern!",
+          "exEn": "Thanks for yesterday!",
+          "blank": "dir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Liebe Grüße aus Köln!",
+          "en": "Best wishes from Cologne!",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Liebe Grüße aus Köln!",
+          "exEn": "Best wishes from Cologne!",
+          "blank": "Liebe Grüße",
+          "alts": [
+            "Liebe Grüsse"
+          ],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Bis nachher, Mia!",
+          "en": "See you later, Mia!",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Bis nachher, Mia!",
+          "exEn": "See you later, Mia!",
+          "blank": "nachher",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Bin gleich da!",
+          "en": "I'll be there in a moment!",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Bin gleich da!",
+          "exEn": "I'll be there in a moment!",
+          "blank": "da",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Schreib mir, wenn du kannst.",
+          "en": "Write to me when you can.",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Schreib mir, wenn du kannst.",
+          "exEn": "Write to me when you can.",
+          "blank": "mir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "LG, deine Anna.",
+          "en": "Best wishes, your Anna.",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "LG, deine Anna.",
+          "exEn": "Best wishes, your Anna.",
+          "blank": "LG",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Alles Gute zum Geburtstag!",
+          "en": "All the best for your birthday!",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Alles Gute zum Geburtstag!",
+          "exEn": "All the best for your birthday!",
+          "blank": "Gute",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Meld dich mal wieder!",
+          "en": "Get in touch again sometime!",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Meld dich mal wieder!",
+          "exEn": "Get in touch again sometime!",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Gute Besserung, Leo!",
+          "en": "Get well soon, Leo!",
+          "note": "A short message to a friend may start with Hi or Hallo and close with Liebe Grüße. Du forms, brief updates and ordinary chat abbreviations suit familiar relationships. Check the recipient before using a casual closing.",
+          "ex": "Gute Besserung, Leo!",
+          "exEn": "Get well soon, Leo!",
+          "blank": "Gute Besserung",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "Bis nachher, Mia!",
+          "en": "See you later, Mia!",
+          "ex": "Bis nachher, Mia!",
+          "exEn": "See you later, Mia!",
+          "options": [
+            "I'll be there in a moment!",
+            "Write to me when you can.",
+            "Best wishes, your Anna."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "LG, deine Anna.",
+          "en": "Best wishes, your Anna.",
+          "ex": "LG, deine Anna.",
+          "exEn": "Best wishes, your Anna.",
+          "options": [
+            "Best wishes from Cologne!",
+            "Hi Ben, are you there?",
+            "Get in touch again sometime!"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "Gute Besserung, Leo!",
+          "en": "Get well soon, Leo!",
+          "ex": "Gute Besserung, Leo!",
+          "exEn": "Get well soon, Leo!",
+          "options": [
+            "See you later, Mia!",
+            "All the best for your birthday!",
+            "Thanks for yesterday!"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "softening-with-mal-and-doch",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+        "examples": [
+          {
+            "fr": "Schau mal, da ist ein Igel!",
+            "en": "Look, there's a hedgehog!",
+            "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative."
+          },
+          {
+            "fr": "Komm doch herein!",
+            "en": "Do come in!",
+            "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Probier doch mal die Suppe!",
+            "en": "Go on, try the soup!",
+            "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative."
+          }
+        ],
+        "commonMistake": "In a request, mal need not mean once in a literal numerical sense. Hör mal introduces a friendly request for attention."
+      },
+      "items": [
+        {
+          "id": "softening-with-mal-and-doch.1",
+          "fr": "Schau mal, da ist ein Igel!",
+          "en": "Look, there's a hedgehog!",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Schau mal, da ist ein Igel!",
+          "exEn": "Look, there's a hedgehog!",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.2",
+          "fr": "Komm doch herein!",
+          "en": "Do come in!",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Komm doch herein!",
+          "exEn": "Do come in!",
+          "blank": "doch",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.3",
+          "fr": "Probier doch mal die Suppe!",
+          "en": "Go on, try the soup!",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Probier doch mal die Suppe!",
+          "exEn": "Go on, try the soup!",
+          "blank": "doch mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.4",
+          "fr": "Hör mal kurz zu.",
+          "en": "Listen for a moment.",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Hör mal kurz zu.",
+          "exEn": "Listen for a moment.",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.5",
+          "fr": "Hilf mir mal mit der Tasche.",
+          "en": "Give me a hand with the bag.",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Hilf mir mal mit der Tasche.",
+          "exEn": "Give me a hand with the bag.",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.6",
+          "fr": "Setz dich doch zu uns.",
+          "en": "Come and sit with us.",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Setz dich doch zu uns.",
+          "exEn": "Come and sit with us.",
+          "blank": "doch",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.7",
+          "fr": "Zeig mir mal dein Foto.",
+          "en": "Show me your photo a moment.",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Zeig mir mal dein Foto.",
+          "exEn": "Show me your photo a moment.",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.8",
+          "fr": "Frag doch Anna!",
+          "en": "Why don't you ask Anna?",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Frag doch Anna!",
+          "exEn": "Why don't you ask Anna?",
+          "blank": "doch",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.9",
+          "fr": "Warte mal einen Moment.",
+          "en": "Just wait a moment.",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Warte mal einen Moment.",
+          "exEn": "Just wait a moment.",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "softening-with-mal-and-doch.10",
+          "fr": "Trink doch noch einen Tee.",
+          "en": "Do have another tea.",
+          "note": "In a friendly request, unstressed mal can make an action sound small and casual. Doch can encourage someone or express mild urging. Its effect depends on the tone and relationship. A strongly stressed Doch! can instead contradict a negative.",
+          "ex": "Trink doch noch einen Tee.",
+          "exEn": "Do have another tea.",
+          "blank": "doch",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "softening-with-mal-and-doch.p1",
+          "fr": "Probier doch mal die Suppe!",
+          "en": "Go on, try the soup!",
+          "ex": "Probier doch mal die Suppe!",
+          "exEn": "Go on, try the soup!",
+          "options": [
+            "You have already tried the soup.",
+            "Please leave the soup untouched.",
+            "Nobody should eat this soup."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "softening-with-mal-and-doch.p2",
+          "fr": "Hör mal kurz zu.",
+          "en": "Listen for a moment.",
+          "ex": "Hör mal kurz zu.",
+          "exEn": "Listen for a moment.",
+          "options": [
+            "Don't listen anymore.",
+            "Tell me the exact time.",
+            "Read silently for an hour."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "softening-with-mal-and-doch.p3",
+          "fr": "Frag doch Anna!",
+          "en": "Why don't you ask Anna?",
+          "ex": "Frag doch Anna!",
+          "exEn": "Why don't you ask Anna?",
+          "options": [
+            "Anna has already asked.",
+            "Nobody should ask Anna.",
+            "Anna has refused to answer."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "dach-variety-recognition",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Recognize everyday words from Austrian and Swiss Standard German. You may meet Jänner for Januar in Austria or Velo for Fahrrad in Switzerland. These are legitimate standard variants. This skill asks you to understand them when you encounter them.",
+        "examples": [
+          {
+            "fr": "In Wien beginnt der Kurs im Jänner.",
+            "en": "In Vienna the course begins in January.",
+            "note": "Jänner is an Austrian standard word for Januar."
+          },
+          {
+            "fr": "In Bern fährt sie mit dem Velo.",
+            "en": "In Bern she rides her bicycle.",
+            "note": "Velo is used in Swiss Standard German."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Am Schalter kauft er ein Billett.",
+            "en": "He buys a ticket at the counter.",
+            "note": "Swiss Billett corresponds to Fahrkarte in this context."
+          }
+        ],
+        "commonMistake": "Do not interpret a different regional name for a ticket or a food as an error. Match it to its meaning in the situation."
+      },
+      "items": [
+        {
+          "id": "dach-variety-recognition.1",
+          "fr": "In Wien beginnt der Kurs im Jänner.",
+          "en": "In Vienna the course begins in January.",
+          "note": "Jänner is an Austrian standard word for Januar.",
+          "ex": "In Wien beginnt der Kurs im Jänner.",
+          "exEn": "In Vienna the course begins in January.",
+          "blank": "Jänner",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.2",
+          "fr": "In Bern fährt sie mit dem Velo.",
+          "en": "In Bern she rides her bicycle.",
+          "note": "Velo is used in Swiss Standard German.",
+          "ex": "In Bern fährt sie mit dem Velo.",
+          "exEn": "In Bern she rides her bicycle.",
+          "blank": "Velo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.3",
+          "fr": "Am Schalter kauft er ein Billett.",
+          "en": "He buys a ticket at the counter.",
+          "note": "Swiss Billett corresponds to Fahrkarte in this context.",
+          "ex": "Am Schalter kauft er ein Billett.",
+          "exEn": "He buys a ticket at the counter.",
+          "blank": "Billett",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.4",
+          "fr": "Ich nehme eine Semmel, bitte.",
+          "en": "I would like a bread roll, please.",
+          "note": "Semmel is used in Austria and parts of Germany.",
+          "ex": "Ich nehme eine Semmel, bitte.",
+          "exEn": "I would like a bread roll, please.",
+          "blank": "Semmel",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.5",
+          "fr": "Wir kochen Erdäpfel.",
+          "en": "We are cooking potatoes.",
+          "note": "Austrian Erdäpfel corresponds to Kartoffeln.",
+          "ex": "Wir kochen Erdäpfel.",
+          "exEn": "We are cooking potatoes.",
+          "blank": "Erdäpfel",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.6",
+          "fr": "Am Stand gibt es Paradeiser.",
+          "en": "There are tomatoes at the stall.",
+          "note": "Paradeiser is a regional Austrian term for tomatoes.",
+          "ex": "Am Stand gibt es Paradeiser.",
+          "exEn": "There are tomatoes at the stall.",
+          "blank": "Paradeiser",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.7",
+          "fr": "Für das Rezept brauche ich Topfen.",
+          "en": "I need quark for the recipe.",
+          "note": "Topfen is a common Austrian term for this fresh dairy product.",
+          "ex": "Für das Rezept brauche ich Topfen.",
+          "exEn": "I need quark for the recipe.",
+          "blank": "Topfen",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.8",
+          "fr": "In Basel nehmen wir das Tram.",
+          "en": "In Basel we take the tram.",
+          "note": "Das Tram is a Swiss standard form.",
+          "ex": "In Basel nehmen wir das Tram.",
+          "exEn": "In Basel we take the tram.",
+          "blank": "Tram",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.9",
+          "fr": "Servus, wir sehen uns morgen!",
+          "en": "Bye, see you tomorrow!",
+          "note": "Servus can be a familiar greeting or farewell in Austria and southern Germany.",
+          "ex": "Servus, wir sehen uns morgen!",
+          "exEn": "Bye, see you tomorrow!",
+          "blank": "Servus",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "dach-variety-recognition.10",
+          "fr": "Grüezi miteinander!",
+          "en": "Hello, everyone!",
+          "note": "Recognize this greeting addressed to a group in Switzerland.",
+          "ex": "Grüezi miteinander!",
+          "exEn": "Hello, everyone!",
+          "blank": "Grüezi",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "dach-variety-recognition.p1",
+          "fr": "In Bern fährt sie mit dem Velo.",
+          "en": "In Bern she rides her bicycle.",
+          "ex": "In Bern fährt sie mit dem Velo.",
+          "exEn": "In Bern she rides her bicycle.",
+          "options": [
+            "In Bern she rides the tram.",
+            "In Bern she rides the bus.",
+            "In Bern she rides the train."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "dach-variety-recognition.p2",
+          "fr": "Wir kochen Erdäpfel.",
+          "en": "We are cooking potatoes.",
+          "ex": "Wir kochen Erdäpfel.",
+          "exEn": "We are cooking potatoes.",
+          "options": [
+            "We are cooking peas.",
+            "We are cooking beans.",
+            "We are cooking carrots."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "dach-variety-recognition.p3",
+          "fr": "Am Stand gibt es Paradeiser.",
+          "en": "There are tomatoes at the stall.",
+          "ex": "Am Stand gibt es Paradeiser.",
+          "exEn": "There are tomatoes at the stall.",
+          "options": [
+            "There are potatoes at the stall.",
+            "There are apples at the stall.",
+            "There are onions at the stall."
           ],
           "mode": "recognition"
         }

@@ -9537,7 +9537,7 @@
         },
         {
           "id": "greetings-politeness.p3",
-          "fr": "Para llamar la atención de un desconocido: «___, ¿tiene hora?»",
+          "fr": "Say “Excuse me” to a stranger: «___, ¿tiene hora?»",
           "en": "Disculpe",
           "ex": "Disculpe, ¿tiene hora?",
           "exEn": "Excuse me, do you have the time?",
@@ -9703,7 +9703,7 @@
         },
         {
           "id": "tu-usted-ustedes.p2",
-          "fr": "Señora, ¿cómo ___ llama usted?",
+          "fr": "Señora, ¿cómo ___ llama usted? (What is your name?)",
           "en": "se",
           "ex": "Señora, ¿cómo se llama usted?",
           "exEn": "Ma'am, what is your name?",
@@ -9834,6 +9834,1789 @@
           "ex": "Pase, por favor.",
           "exEn": "Please come in. (formal singular)",
           "blank": "Pase",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "preterito-indefinido-regular",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+        "examples": [
+          {
+            "fr": "Ayer hablé con Ana.",
+            "en": "Yesterday I spoke with Ana.",
+            "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear."
+          },
+          {
+            "fr": "Mi hermano habló primero.",
+            "en": "My brother spoke first.",
+            "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Anoche comí en casa.",
+            "en": "Last night I ate at home.",
+            "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear."
+          }
+        ],
+        "commonMistake": "Hablo is present first person; habló is past third person. The written accent changes both the stress and the interpretation."
+      },
+      "probes": [
+        {
+          "id": "preterito-indefinido-regular.p1",
+          "fr": "Ayer yo ___ a mi hermana. (llamar)",
+          "en": "llamé",
+          "ex": "Ayer llamé a mi hermana.",
+          "exEn": "Yesterday I called my sister.",
+          "options": [
+            "llamó",
+            "llama",
+            "llaman"
+          ]
+        },
+        {
+          "id": "preterito-indefinido-regular.p2",
+          "fr": "El martes ella ___ un libro. (recibir)",
+          "en": "recibió",
+          "ex": "El martes recibió un libro.",
+          "exEn": "On Tuesday she received a book.",
+          "options": [
+            "recibí",
+            "reciben",
+            "recibiste"
+          ]
+        },
+        {
+          "id": "preterito-indefinido-regular.p3",
+          "fr": "Ustedes ___ el pan ayer. (comprar)",
+          "en": "compraron",
+          "ex": "Ustedes compraron el pan ayer.",
+          "exEn": "You all bought the bread yesterday.",
+          "options": [
+            "compré",
+            "compra",
+            "compraste"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "preterito-indefinido-regular.1",
+          "fr": "Ayer hablé con Ana.",
+          "en": "Yesterday I spoke with Ana.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Ayer hablé con Ana.",
+          "exEn": "Yesterday I spoke with Ana.",
+          "blank": "hablé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.2",
+          "fr": "Mi hermano habló primero.",
+          "en": "My brother spoke first.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Mi hermano habló primero.",
+          "exEn": "My brother spoke first.",
+          "blank": "habló",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.3",
+          "fr": "Anoche comí en casa.",
+          "en": "Last night I ate at home.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Anoche comí en casa.",
+          "exEn": "Last night I ate at home.",
+          "blank": "comí",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.4",
+          "fr": "Ella comió temprano.",
+          "en": "She ate early.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Ella comió temprano.",
+          "exEn": "She ate early.",
+          "blank": "comió",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.5",
+          "fr": "El sábado vendimos la mesa.",
+          "en": "On Saturday we sold the table.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "El sábado vendimos la mesa.",
+          "exEn": "On Saturday we sold the table.",
+          "blank": "vendimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.6",
+          "fr": "Mis padres viajaron ayer.",
+          "en": "My parents traveled yesterday.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Mis padres viajaron ayer.",
+          "exEn": "My parents traveled yesterday.",
+          "blank": "viajaron",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.7",
+          "fr": "¿Viviste aquí de niño?",
+          "en": "Did you live here as a child?",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "¿Viviste aquí de niño?",
+          "exEn": "Did you live here as a child?",
+          "blank": "Viviste",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.8",
+          "fr": "Recibieron la carta el lunes.",
+          "en": "They received the letter on Monday.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Recibieron la carta el lunes.",
+          "exEn": "They received the letter on Monday.",
+          "blank": "Recibieron",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.9",
+          "fr": "Trabajaste hasta las seis.",
+          "en": "You worked until six.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Trabajaste hasta las seis.",
+          "exEn": "You worked until six.",
+          "blank": "Trabajaste",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-regular.10",
+          "fr": "Salimos del hotel a las nueve.",
+          "en": "We left the hotel at nine.",
+          "note": "Use the preterite for a finished event. For hablar the yo and third-person singular forms are hablé and habló. For comer and vivir, listen for and write -í and -ió. A time such as ayer often makes the completed reading clear.",
+          "ex": "Salimos del hotel a las nueve.",
+          "exEn": "We left the hotel at nine.",
+          "blank": "Salimos",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "preterito-indefinido-irregular",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+        "examples": [
+          {
+            "fr": "Fui a casa de Luis.",
+            "en": "I went to Luis's house.",
+            "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere."
+          },
+          {
+            "fr": "Fue un buen día.",
+            "en": "It was a good day.",
+            "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ayer tuve poco tiempo.",
+            "en": "Yesterday I had little time.",
+            "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere."
+          }
+        ],
+        "commonMistake": "Strong-stem forms such as tuve and hizo have no written accent on the ending. Use the accent in forms such as llegué."
+      },
+      "probes": [
+        {
+          "id": "preterito-indefinido-irregular.p1",
+          "fr": "Ayer yo ___ una pregunta. (hacer)",
+          "en": "hice",
+          "ex": "Ayer hice una pregunta.",
+          "exEn": "Yesterday I asked a question.",
+          "options": [
+            "hago",
+            "hizo",
+            "hicieron"
+          ]
+        },
+        {
+          "id": "preterito-indefinido-irregular.p2",
+          "fr": "Ana ___ al centro ayer. (ir)",
+          "en": "fue",
+          "ex": "Ana fue al centro ayer.",
+          "exEn": "Ana went downtown yesterday.",
+          "options": [
+            "fui",
+            "fuimos",
+            "vas"
+          ]
+        },
+        {
+          "id": "preterito-indefinido-irregular.p3",
+          "fr": "Yo ___ la clase a las dos. (empezar, yesterday)",
+          "en": "empecé",
+          "ex": "Ayer empecé la clase a las dos.",
+          "exEn": "Yesterday I started the class at two.",
+          "options": [
+            "empezó",
+            "empiezo",
+            "empezaron"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "preterito-indefinido-irregular.1",
+          "fr": "Fui a casa de Luis.",
+          "en": "I went to Luis's house.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Fui a casa de Luis.",
+          "exEn": "I went to Luis's house.",
+          "blank": "Fui",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.2",
+          "fr": "Fue un buen día.",
+          "en": "It was a good day.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Fue un buen día.",
+          "exEn": "It was a good day.",
+          "blank": "Fue",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.3",
+          "fr": "Ayer tuve poco tiempo.",
+          "en": "Yesterday I had little time.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Ayer tuve poco tiempo.",
+          "exEn": "Yesterday I had little time.",
+          "blank": "tuve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.4",
+          "fr": "Hicimos la tarea juntos.",
+          "en": "We did the homework together.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Hicimos la tarea juntos.",
+          "exEn": "We did the homework together.",
+          "blank": "Hicimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.5",
+          "fr": "Ana estuvo en el parque.",
+          "en": "Ana was in the park.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Ana estuvo en el parque.",
+          "exEn": "Ana was in the park.",
+          "blank": "estuvo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.6",
+          "fr": "Pude hablar con ella.",
+          "en": "I was able to speak with her.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Pude hablar con ella.",
+          "exEn": "I was able to speak with her.",
+          "blank": "Pude",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.7",
+          "fr": "Llegué a las ocho.",
+          "en": "I arrived at eight.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Llegué a las ocho.",
+          "exEn": "I arrived at eight.",
+          "blank": "Llegué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.8",
+          "fr": "Busqué mis llaves.",
+          "en": "I looked for my keys.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Busqué mis llaves.",
+          "exEn": "I looked for my keys.",
+          "blank": "Busqué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.9",
+          "fr": "Empecé el lunes.",
+          "en": "I started on Monday.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "Empecé el lunes.",
+          "exEn": "I started on Monday.",
+          "blank": "Empecé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-indefinido-irregular.10",
+          "fr": "El niño durmió bien anoche.",
+          "en": "The boy slept well last night.",
+          "note": "Some very common past forms use a different stem, such as tuve from tener, hice from hacer and estuve from estar. Ser and ir share fui, fuiste, fue, fuimos and fueron. The context tells you whether someone was something or went somewhere.",
+          "ex": "El niño durmió bien anoche.",
+          "exEn": "The boy slept well last night.",
+          "blank": "durmió",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "preterito-perfecto",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+        "examples": [
+          {
+            "fr": "He visto esa película.",
+            "en": "I have seen that movie.",
+            "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber."
+          },
+          {
+            "fr": "¿Has comido ya?",
+            "en": "Have you eaten yet?",
+            "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nosotras hemos terminado.",
+            "en": "We have finished.",
+            "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber."
+          }
+        ],
+        "commonMistake": "Even when several women speak, use hemos visto, never a plural or feminine ending on visto after haber."
+      },
+      "probes": [
+        {
+          "id": "preterito-perfecto.p1",
+          "fr": "Yo nunca ___ visitado Quito.",
+          "en": "he",
+          "ex": "Yo nunca he visitado Quito.",
+          "exEn": "I have never visited Quito.",
+          "options": [
+            "has",
+            "ha",
+            "han"
+          ]
+        },
+        {
+          "id": "preterito-perfecto.p2",
+          "fr": "Nosotras hemos ___ la carta. (escribir)",
+          "en": "escrito",
+          "ex": "Hemos escrito la carta.",
+          "exEn": "We've written the letter.",
+          "options": [
+            "escritas",
+            "escribido",
+            "escribimos"
+          ]
+        },
+        {
+          "id": "preterito-perfecto.p3",
+          "fr": "¿Tú ___ visto el mar?",
+          "en": "has",
+          "ex": "¿Tú has visto el mar?",
+          "exEn": "Have you seen the sea?",
+          "options": [
+            "he",
+            "ha",
+            "han"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "preterito-perfecto.1",
+          "fr": "He visto esa película.",
+          "en": "I have seen that movie.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "He visto esa película.",
+          "exEn": "I have seen that movie.",
+          "blank": "He visto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.2",
+          "fr": "¿Has comido ya?",
+          "en": "Have you eaten yet?",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "¿Has comido ya?",
+          "exEn": "Have you eaten yet?",
+          "blank": "Has comido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.3",
+          "fr": "Nosotras hemos terminado.",
+          "en": "We have finished.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "Nosotras hemos terminado.",
+          "exEn": "We have finished.",
+          "blank": "hemos terminado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.4",
+          "fr": "Nunca he viajado en avión.",
+          "en": "I've never traveled by plane.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "Nunca he viajado en avión.",
+          "exEn": "I've never traveled by plane.",
+          "blank": "he viajado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.5",
+          "fr": "Ya han llegado.",
+          "en": "They have already arrived.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "Ya han llegado.",
+          "exEn": "They have already arrived.",
+          "blank": "han llegado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.6",
+          "fr": "Todavía no ha llamado.",
+          "en": "She hasn't called yet.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "Todavía no ha llamado.",
+          "exEn": "She hasn't called yet.",
+          "blank": "ha llamado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.7",
+          "fr": "Hemos hablado del viaje.",
+          "en": "We've talked about the trip.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "Hemos hablado del viaje.",
+          "exEn": "We've talked about the trip.",
+          "blank": "Hemos hablado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.8",
+          "fr": "No he hecho la compra.",
+          "en": "I haven't done the shopping.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "No he hecho la compra.",
+          "exEn": "I haven't done the shopping.",
+          "blank": "he hecho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.9",
+          "fr": "¿Han abierto la puerta?",
+          "en": "Have you all opened the door?",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "¿Han abierto la puerta?",
+          "exEn": "Have you all opened the door?",
+          "blank": "Han abierto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preterito-perfecto.10",
+          "fr": "Ella ha vivido en Perú.",
+          "en": "She has lived in Peru.",
+          "note": "Use a present form of haber with a past participle: he hablado, has comido, hemos vivido. Common irregular participles include hecho, visto and dicho. The participle stays unchanged with haber.",
+          "ex": "Ella ha vivido en Perú.",
+          "exEn": "She has lived in Peru.",
+          "blank": "ha vivido",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "perfecto-vs-indefinido-variety",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+        "examples": [
+          {
+            "fr": "Hoy llamé a mi madre.",
+            "en": "I called my mother today.",
+            "note": "The simple preterite follows the taught regional preference."
+          },
+          {
+            "fr": "Hoy he llamado a mi madre.",
+            "en": "I've called my mother today.",
+            "note": "Recognize this common choice in much of Spain."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ayer llamé a mi padre.",
+            "en": "I called my father yesterday.",
+            "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event."
+          }
+        ],
+        "commonMistake": "Do not interpret a different past-tense choice by itself as a different date. Hoy identifies today in both examples."
+      },
+      "probes": [
+        {
+          "id": "perfecto-vs-indefinido-variety.p1",
+          "fr": "Completed today, taught Latin American simple form: hoy ___ a Ana. (I saw)",
+          "en": "vi",
+          "ex": "Hoy vi a Ana.",
+          "exEn": "I saw Ana today.",
+          "options": [
+            "veo",
+            "veré",
+            "veía"
+          ]
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.p2",
+          "fr": "Hoy he llamado a Luis.",
+          "en": "today",
+          "ex": "Hoy he llamado a Luis.",
+          "exEn": "I called Luis today.",
+          "options": [
+            "yesterday",
+            "last week",
+            "tomorrow"
+          ],
+          "ask": "When was the call?"
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.p3",
+          "fr": "Hoy comí aquí. / Hoy he comido aquí.",
+          "en": "a meal here today",
+          "ex": "Hoy comí aquí.",
+          "exEn": "I ate here today.",
+          "options": [
+            "tomorrow's meal",
+            "a childhood habit",
+            "a meal here last year"
+          ],
+          "ask": "Which event are both speakers reporting?"
+        }
+      ],
+      "items": [
+        {
+          "id": "perfecto-vs-indefinido-variety.1",
+          "fr": "Hoy llamé a mi madre.",
+          "en": "I called my mother today.",
+          "note": "The simple preterite follows the taught regional preference.",
+          "ex": "Hoy llamé a mi madre.",
+          "exEn": "I called my mother today.",
+          "blank": "llamé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.2",
+          "fr": "Hoy he llamado a mi madre.",
+          "en": "I've called my mother today.",
+          "note": "Recognize this common choice in much of Spain.",
+          "ex": "Hoy he llamado a mi madre.",
+          "exEn": "I've called my mother today.",
+          "blank": "he llamado",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.3",
+          "fr": "Ayer llamé a mi padre.",
+          "en": "I called my father yesterday.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "Ayer llamé a mi padre.",
+          "exEn": "I called my father yesterday.",
+          "blank": "llamé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.4",
+          "fr": "Hoy compré el pan.",
+          "en": "I bought the bread today.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "Hoy compré el pan.",
+          "exEn": "I bought the bread today.",
+          "blank": "compré",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.5",
+          "fr": "Esta mañana he comprado el pan.",
+          "en": "I've bought the bread this morning.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "Esta mañana he comprado el pan.",
+          "exEn": "I've bought the bread this morning.",
+          "blank": "he comprado",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.6",
+          "fr": "Esta semana vimos a Sara.",
+          "en": "We saw Sara this week.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "Esta semana vimos a Sara.",
+          "exEn": "We saw Sara this week.",
+          "blank": "vimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.7",
+          "fr": "Esta semana hemos visto a Sara.",
+          "en": "We've seen Sara this week.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "Esta semana hemos visto a Sara.",
+          "exEn": "We've seen Sara this week.",
+          "blank": "hemos visto",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.8",
+          "fr": "Hoy salió el tren temprano.",
+          "en": "The train left early today.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "Hoy salió el tren temprano.",
+          "exEn": "The train left early today.",
+          "blank": "salió",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.9",
+          "fr": "Hoy ha salido el tren temprano.",
+          "en": "The train has left early today.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "Hoy ha salido el tren temprano.",
+          "exEn": "The train has left early today.",
+          "blank": "ha salido",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "perfecto-vs-indefinido-variety.10",
+          "fr": "El año pasado viajé a Chile.",
+          "en": "I traveled to Chile last year.",
+          "note": "In much of Latin America, a completed event earlier today can use the simple preterite. In many parts of Spain you may hear the present perfect in that same setting. Context and local habit also matter. Recognize both ways of reporting the event.",
+          "ex": "El año pasado viajé a Chile.",
+          "exEn": "I traveled to Chile last year.",
+          "blank": "viajé",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "imperfecto",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+        "examples": [
+          {
+            "fr": "De niño jugaba aquí.",
+            "en": "As a child I used to play here.",
+            "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía."
+          },
+          {
+            "fr": "Mi abuela vivía cerca.",
+            "en": "My grandmother used to live nearby.",
+            "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Antes iba en tren.",
+            "en": "I used to go by train.",
+            "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía."
+          }
+        ],
+        "commonMistake": "Use the time frame and what you want to say. A sentence about repeated childhood visits can use iba even though you have stopped going."
+      },
+      "probes": [
+        {
+          "id": "imperfecto.p1",
+          "fr": "De niño, yo ___ a pie todos los días. (ir)",
+          "en": "iba",
+          "ex": "De niño iba a pie todos los días.",
+          "exEn": "As a child I walked every day.",
+          "options": [
+            "iré",
+            "voy",
+            "fueron"
+          ]
+        },
+        {
+          "id": "imperfecto.p2",
+          "fr": "Nosotros ___ amigos de niños. (ser)",
+          "en": "éramos",
+          "ex": "Nosotros éramos amigos de niños.",
+          "exEn": "We were friends as children.",
+          "options": [
+            "eran",
+            "era",
+            "eres"
+          ]
+        },
+        {
+          "id": "imperfecto.p3",
+          "fr": "Cada noche Ana ___ un libro. (leer, habitual past)",
+          "en": "leía",
+          "ex": "Cada noche Ana leía un libro.",
+          "exEn": "Each night Ana used to read a book.",
+          "options": [
+            "leerá",
+            "lee",
+            "leyeron"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "imperfecto.1",
+          "fr": "De niño jugaba aquí.",
+          "en": "As a child I used to play here.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "De niño jugaba aquí.",
+          "exEn": "As a child I used to play here.",
+          "blank": "jugaba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.2",
+          "fr": "Mi abuela vivía cerca.",
+          "en": "My grandmother used to live nearby.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Mi abuela vivía cerca.",
+          "exEn": "My grandmother used to live nearby.",
+          "blank": "vivía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.3",
+          "fr": "Antes iba en tren.",
+          "en": "I used to go by train.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Antes iba en tren.",
+          "exEn": "I used to go by train.",
+          "blank": "iba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.4",
+          "fr": "Éramos vecinos.",
+          "en": "We were neighbors.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Éramos vecinos.",
+          "exEn": "We were neighbors.",
+          "blank": "Éramos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.5",
+          "fr": "Ella leía todas las noches.",
+          "en": "She used to read every night.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Ella leía todas las noches.",
+          "exEn": "She used to read every night.",
+          "blank": "leía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.6",
+          "fr": "Cuando era niña, cantaba mucho.",
+          "en": "When she was a girl, she used to sing a lot.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Cuando era niña, cantaba mucho.",
+          "exEn": "When she was a girl, she used to sing a lot.",
+          "blank": "cantaba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.7",
+          "fr": "Veíamos el mar desde casa.",
+          "en": "We could see the sea from home.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Veíamos el mar desde casa.",
+          "exEn": "We could see the sea from home.",
+          "blank": "Veíamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.8",
+          "fr": "El pueblo era pequeño.",
+          "en": "The town was small.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "El pueblo era pequeño.",
+          "exEn": "The town was small.",
+          "blank": "era",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.9",
+          "fr": "Dormías hasta tarde.",
+          "en": "You used to sleep in late.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Dormías hasta tarde.",
+          "exEn": "You used to sleep in late.",
+          "blank": "Dormías",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfecto.10",
+          "fr": "Mis padres trabajaban juntos.",
+          "en": "My parents used to work together.",
+          "note": "Use the imperfect for a past habit, description or ongoing background. Regular -ar verbs have endings such as -aba, and -er and -ir verbs have -ía. Ser, ir and ver give era, iba and veía.",
+          "ex": "Mis padres trabajaban juntos.",
+          "exEn": "My parents used to work together.",
+          "blank": "trabajaban",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "indefinido-vs-imperfecto",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+        "examples": [
+          {
+            "fr": "Leía cuando llamaste.",
+            "en": "I was reading when you called.",
+            "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called."
+          },
+          {
+            "fr": "Sonó el teléfono mientras comíamos.",
+            "en": "The phone rang while we were eating.",
+            "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Cada domingo salíamos juntos.",
+            "en": "Every Sunday we used to go out together.",
+            "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called."
+          }
+        ],
+        "commonMistake": "The imperfect does not mean the action never ended. It presents the action from inside the scene, without focusing on its endpoint."
+      },
+      "probes": [
+        {
+          "id": "indefinido-vs-imperfecto.p1",
+          "fr": "I was studying when you arrived: yo ___ cuando llegaste.",
+          "en": "estudiaba",
+          "ex": "Estudiaba cuando llegaste.",
+          "exEn": "I was studying when you arrived.",
+          "options": [
+            "estudiaré",
+            "estudio",
+            "estudiaron"
+          ]
+        },
+        {
+          "id": "indefinido-vs-imperfecto.p2",
+          "fr": "A single arrival: de pronto ___ el doctor. (llegar)",
+          "en": "llegó",
+          "ex": "De pronto llegó el doctor.",
+          "exEn": "Suddenly the doctor arrived.",
+          "options": [
+            "llegaba siempre",
+            "llega mañana",
+            "llegarán"
+          ]
+        },
+        {
+          "id": "indefinido-vs-imperfecto.p3",
+          "fr": "The habit: de niña, Ana ___ allí todos los veranos. (ir)",
+          "en": "iba",
+          "ex": "De niña, Ana iba allí todos los veranos.",
+          "exEn": "As a child, Ana went there every summer.",
+          "options": [
+            "iré",
+            "voy",
+            "van"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "indefinido-vs-imperfecto.1",
+          "fr": "Leía cuando llamaste.",
+          "en": "I was reading when you called.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Leía cuando llamaste.",
+          "exEn": "I was reading when you called.",
+          "blank": "Leía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.2",
+          "fr": "Sonó el teléfono mientras comíamos.",
+          "en": "The phone rang while we were eating.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Sonó el teléfono mientras comíamos.",
+          "exEn": "The phone rang while we were eating.",
+          "blank": "Sonó",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.3",
+          "fr": "Cada domingo salíamos juntos.",
+          "en": "Every Sunday we used to go out together.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Cada domingo salíamos juntos.",
+          "exEn": "Every Sunday we used to go out together.",
+          "blank": "salíamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.4",
+          "fr": "Ese domingo salimos a las dos.",
+          "en": "That Sunday we left at two.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Ese domingo salimos a las dos.",
+          "exEn": "That Sunday we left at two.",
+          "blank": "salimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.5",
+          "fr": "Hacía frío cuando llegaron.",
+          "en": "It was cold when they arrived.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Hacía frío cuando llegaron.",
+          "exEn": "It was cold when they arrived.",
+          "blank": "Hacía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.6",
+          "fr": "Caminaba por el parque cuando vi a Ana.",
+          "en": "I was walking in the park when I saw Ana.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Caminaba por el parque cuando vi a Ana.",
+          "exEn": "I was walking in the park when I saw Ana.",
+          "blank": "vi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.7",
+          "fr": "Dormía cuando abrió la puerta.",
+          "en": "I was sleeping when she opened the door.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Dormía cuando abrió la puerta.",
+          "exEn": "I was sleeping when she opened the door.",
+          "blank": "Dormía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.8",
+          "fr": "De pronto empezó a llover.",
+          "en": "Suddenly it started raining.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "De pronto empezó a llover.",
+          "exEn": "Suddenly it started raining.",
+          "blank": "empezó",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.9",
+          "fr": "La casa era pequeña y tranquila.",
+          "en": "The house was small and quiet.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "La casa era pequeña y tranquila.",
+          "exEn": "The house was small and quiet.",
+          "blank": "era",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinido-vs-imperfecto.10",
+          "fr": "Al final cerraron la tienda.",
+          "en": "In the end they closed the shop.",
+          "note": "Use the imperfect to set the scene or describe what was in progress. Use the preterite to move the story forward with a completed event. The two can belong to the same sentence: I was reading when you called.",
+          "ex": "Al final cerraron la tienda.",
+          "exEn": "In the end they closed the shop.",
+          "blank": "cerraron",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "personal-a",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+        "examples": [
+          {
+            "fr": "Veo a mi hermana.",
+            "en": "I see my sister.",
+            "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action."
+          },
+          {
+            "fr": "Veo la casa blanca.",
+            "en": "I see the white house.",
+            "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Busco a mi perro Sol.",
+            "en": "I'm looking for my dog Sol.",
+            "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action."
+          }
+        ],
+        "commonMistake": "Do not add a to every object you know about. Veo la casa describes seeing a particular house without personal a."
+      },
+      "probes": [
+        {
+          "id": "personal-a.p1",
+          "fr": "Veo ___ Marta.",
+          "en": "a",
+          "ex": "Veo a Marta en la calle.",
+          "exEn": "I see Marta in the street.",
+          "options": [
+            "en",
+            "de",
+            "con"
+          ]
+        },
+        {
+          "id": "personal-a.p2",
+          "fr": "Saludo ___ médico. (a + el)",
+          "en": "al",
+          "ex": "Saludo al médico.",
+          "exEn": "I greet the doctor.",
+          "options": [
+            "del",
+            "a los",
+            "de la"
+          ]
+        },
+        {
+          "id": "personal-a.p3",
+          "fr": "Una mesa",
+          "en": "Veo la mesa.",
+          "ex": "Veo la mesa desde aquí.",
+          "exEn": "I see the table from here.",
+          "options": [
+            "Veo a la mesa.",
+            "Veo de la mesa.",
+            "Veo en la mesa."
+          ],
+          "ask": "Which sentence says I see the table?"
+        }
+      ],
+      "items": [
+        {
+          "id": "personal-a.1",
+          "fr": "Veo a mi hermana.",
+          "en": "I see my sister.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Veo a mi hermana.",
+          "exEn": "I see my sister.",
+          "blank": "a mi hermana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.2",
+          "fr": "Veo la casa blanca.",
+          "en": "I see the white house.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Veo la casa blanca.",
+          "exEn": "I see the white house.",
+          "blank": "la casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.3",
+          "fr": "Busco a mi perro Sol.",
+          "en": "I'm looking for my dog Sol.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Busco a mi perro Sol.",
+          "exEn": "I'm looking for my dog Sol.",
+          "blank": "a mi perro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.4",
+          "fr": "Conozco a esa mujer.",
+          "en": "I know that woman.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Conozco a esa mujer.",
+          "exEn": "I know that woman.",
+          "blank": "a esa mujer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.5",
+          "fr": "Llamaron a Luis.",
+          "en": "They called Luis.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Llamaron a Luis.",
+          "exEn": "They called Luis.",
+          "blank": "a Luis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.6",
+          "fr": "Visitamos a nuestra abuela.",
+          "en": "We visit our grandmother.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Visitamos a nuestra abuela.",
+          "exEn": "We visit our grandmother.",
+          "blank": "a nuestra abuela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.7",
+          "fr": "Saludé al profesor.",
+          "en": "I greeted the teacher.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Saludé al profesor.",
+          "exEn": "I greeted the teacher.",
+          "blank": "al profesor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.8",
+          "fr": "Espero a mi amiga.",
+          "en": "I'm waiting for my friend.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Espero a mi amiga.",
+          "exEn": "I'm waiting for my friend.",
+          "blank": "a mi amiga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.9",
+          "fr": "Compré el libro azul.",
+          "en": "I bought the blue book.",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "Compré el libro azul.",
+          "exEn": "I bought the blue book.",
+          "blank": "el libro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-a.10",
+          "fr": "¿Oyes a tu padre?",
+          "en": "Can you hear your father?",
+          "note": "Put a before a direct object that is a specific person: veo a Ana. A named pet can take it too. An ordinary thing usually does not. The person is still the object of the action.",
+          "ex": "¿Oyes a tu padre?",
+          "exEn": "Can you hear your father?",
+          "blank": "a tu padre",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "direct-object-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+        "examples": [
+          {
+            "fr": "El libro lo tengo aquí.",
+            "en": "I have the book here.",
+            "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund."
+          },
+          {
+            "fr": "La carta la leo mañana.",
+            "en": "I'll read the letter tomorrow.",
+            "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quiero comprarlo.",
+            "en": "I want to buy it. (masculine)",
+            "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund."
+          }
+        ],
+        "commonMistake": "A learner speaking the taught Latin American variety can use lo for a masculine singular person as direct object. The gender of the speaker does not decide the pronoun."
+      },
+      "probes": [
+        {
+          "id": "direct-object-pronouns.p1",
+          "fr": "¿La carta? Ya ___ envié.",
+          "en": "la",
+          "ex": "Ya la envié ayer.",
+          "exEn": "I already sent it yesterday.",
+          "options": [
+            "lo",
+            "los",
+            "las"
+          ]
+        },
+        {
+          "id": "direct-object-pronouns.p2",
+          "fr": "¿Los vasos? Voy a lavar___.",
+          "en": "los",
+          "ex": "Voy a lavarlos.",
+          "exEn": "I'm going to wash them.",
+          "options": [
+            "las",
+            "lo",
+            "la"
+          ]
+        },
+        {
+          "id": "direct-object-pronouns.p3",
+          "fr": "¿El mensaje? No ___ leí.",
+          "en": "lo",
+          "ex": "No lo leí anoche.",
+          "exEn": "I didn't read it last night.",
+          "options": [
+            "la",
+            "las",
+            "los"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "direct-object-pronouns.1",
+          "fr": "El libro lo tengo aquí.",
+          "en": "I have the book here.",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "El libro lo tengo aquí.",
+          "exEn": "I have the book here.",
+          "blank": "lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.2",
+          "fr": "La carta la leo mañana.",
+          "en": "I'll read the letter tomorrow.",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "La carta la leo mañana.",
+          "exEn": "I'll read the letter tomorrow.",
+          "blank": "la",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.3",
+          "fr": "Quiero comprarlo.",
+          "en": "I want to buy it. (masculine)",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "Quiero comprarlo.",
+          "exEn": "I want to buy it. (masculine)",
+          "blank": "comprarlo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.4",
+          "fr": "¿Las llaves? Las encontré.",
+          "en": "The keys? I found them.",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "¿Las llaves? Las encontré.",
+          "exEn": "The keys? I found them.",
+          "blank": "Las encontré",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.5",
+          "fr": "¿Los zapatos? Los guardé.",
+          "en": "The shoes? I put them away.",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "¿Los zapatos? Los guardé.",
+          "exEn": "The shoes? I put them away.",
+          "blank": "Los guardé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.6",
+          "fr": "La veo todos los días.",
+          "en": "I see her every day.",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "La veo todos los días.",
+          "exEn": "I see her every day.",
+          "blank": "La",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.7",
+          "fr": "No lo entiendo.",
+          "en": "I don't understand it.",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "No lo entiendo.",
+          "exEn": "I don't understand it.",
+          "blank": "lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.8",
+          "fr": "Voy a lavarlas.",
+          "en": "I'm going to wash them. (feminine)",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "Voy a lavarlas.",
+          "exEn": "I'm going to wash them. (feminine)",
+          "blank": "lavarlas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.9",
+          "fr": "Estoy leyéndolo.",
+          "en": "I'm reading it. (masculine)",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "Estoy leyéndolo.",
+          "exEn": "I'm reading it. (masculine)",
+          "blank": "leyéndolo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.10",
+          "fr": "La quiero abrir.",
+          "en": "I want to open it. (feminine)",
+          "note": "Replace a named direct object with lo, la, los or las. Match the object's gender and number. Put the pronoun before a conjugated verb or attach it to an infinitive or gerund.",
+          "ex": "La quiero abrir.",
+          "exEn": "I want to open it. (feminine)",
+          "blank": "La",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "indirect-object-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+        "examples": [
+          {
+            "fr": "Le doy el libro a Ana.",
+            "en": "I give Ana the book.",
+            "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence."
+          },
+          {
+            "fr": "Les doy una carta a mis padres.",
+            "en": "I give my parents a letter.",
+            "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Le cuento la historia a mi hijo.",
+            "en": "I tell my son the story.",
+            "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence."
+          }
+        ],
+        "commonMistake": "Match le or les to the recipient, not to the gift. Les doy una carta uses les even though there is only one letter."
+      },
+      "probes": [
+        {
+          "id": "indirect-object-pronouns.p1",
+          "fr": "A mis dos hermanas ___ mando una foto.",
+          "en": "les",
+          "ex": "A mis dos hermanas les mando una foto.",
+          "exEn": "I send my two sisters a photo.",
+          "options": [
+            "le",
+            "nos",
+            "te"
+          ]
+        },
+        {
+          "id": "indirect-object-pronouns.p2",
+          "fr": "A Luis ___ cuento un secreto.",
+          "en": "le",
+          "ex": "A Luis le cuento un secreto.",
+          "exEn": "I tell Luis a secret.",
+          "options": [
+            "les",
+            "te",
+            "nos"
+          ]
+        },
+        {
+          "id": "indirect-object-pronouns.p3",
+          "fr": "¿A mí? ___ dieron agua.",
+          "en": "Me",
+          "ex": "Me dieron agua.",
+          "exEn": "They gave me water.",
+          "options": [
+            "Te",
+            "Le",
+            "Les"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "indirect-object-pronouns.1",
+          "fr": "Le doy el libro a Ana.",
+          "en": "I give Ana the book.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Le doy el libro a Ana.",
+          "exEn": "I give Ana the book.",
+          "blank": "Le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.2",
+          "fr": "Les doy una carta a mis padres.",
+          "en": "I give my parents a letter.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Les doy una carta a mis padres.",
+          "exEn": "I give my parents a letter.",
+          "blank": "Les",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.3",
+          "fr": "Le cuento la historia a mi hijo.",
+          "en": "I tell my son the story.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Le cuento la historia a mi hijo.",
+          "exEn": "I tell my son the story.",
+          "blank": "Le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.4",
+          "fr": "Les escribo a mis abuelos.",
+          "en": "I write to my grandparents.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Les escribo a mis abuelos.",
+          "exEn": "I write to my grandparents.",
+          "blank": "Les",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.5",
+          "fr": "¿Le preguntas la hora a Luis?",
+          "en": "Will you ask Luis the time?",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "¿Le preguntas la hora a Luis?",
+          "exEn": "Will you ask Luis the time?",
+          "blank": "Le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.6",
+          "fr": "Nos envían una foto.",
+          "en": "They send us a photo.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Nos envían una foto.",
+          "exEn": "They send us a photo.",
+          "blank": "Nos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.7",
+          "fr": "Mi tía me trae pan.",
+          "en": "My aunt brings me bread.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Mi tía me trae pan.",
+          "exEn": "My aunt brings me bread.",
+          "blank": "me",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.8",
+          "fr": "Te digo la verdad.",
+          "en": "I'm telling you the truth.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Te digo la verdad.",
+          "exEn": "I'm telling you the truth.",
+          "blank": "Te",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.9",
+          "fr": "Le presté mi lápiz a Marta.",
+          "en": "I lent Marta my pencil.",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "Le presté mi lápiz a Marta.",
+          "exEn": "I lent Marta my pencil.",
+          "blank": "Le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.10",
+          "fr": "¿Qué les dices a tus amigos?",
+          "en": "What do you tell your friends?",
+          "note": "Use le for one recipient and les for more than one. In Le doy el libro a Ana, el libro is what I give and Ana is the recipient. Spanish commonly uses both le and the named recipient in one sentence.",
+          "ex": "¿Qué les dices a tus amigos?",
+          "exEn": "What do you tell your friends?",
+          "blank": "les",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "reflexive-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+        "examples": [
+          {
+            "fr": "Me levanto temprano.",
+            "en": "I get up early.",
+            "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave."
+          },
+          {
+            "fr": "¿Te lavas la cara?",
+            "en": "Do you wash your face?",
+            "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Se llama Andrés.",
+            "en": "His name is Andrés.",
+            "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave."
+          }
+        ],
+        "commonMistake": "With an infinitive you can say me voy a levantar or voy a levantarme. The pronoun still matches the person doing the action."
+      },
+      "probes": [
+        {
+          "id": "reflexive-verbs.p1",
+          "fr": "Yo ___ despierto temprano. (wake up myself)",
+          "en": "me",
+          "ex": "Yo me despierto temprano.",
+          "exEn": "I wake up early.",
+          "options": [
+            "te",
+            "nos",
+            "les"
+          ]
+        },
+        {
+          "id": "reflexive-verbs.p2",
+          "fr": "Nosotros ___ sentamos aquí. (sit down ourselves)",
+          "en": "nos",
+          "ex": "Nosotros nos sentamos aquí.",
+          "exEn": "We sit down here.",
+          "options": [
+            "me",
+            "te",
+            "les"
+          ]
+        },
+        {
+          "id": "reflexive-verbs.p3",
+          "fr": "Voy a levantar___. (get myself up)",
+          "en": "me",
+          "ex": "Voy a levantarme ahora.",
+          "exEn": "I'm going to get up now.",
+          "options": [
+            "te",
+            "nos",
+            "les"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "reflexive-verbs.1",
+          "fr": "Me levanto temprano.",
+          "en": "I get up early.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Me levanto temprano.",
+          "exEn": "I get up early.",
+          "blank": "Me",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.2",
+          "fr": "¿Te lavas la cara?",
+          "en": "Do you wash your face?",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "¿Te lavas la cara?",
+          "exEn": "Do you wash your face?",
+          "blank": "Te",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.3",
+          "fr": "Se llama Andrés.",
+          "en": "His name is Andrés.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Se llama Andrés.",
+          "exEn": "His name is Andrés.",
+          "blank": "Se",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.4",
+          "fr": "Nos vestimos rápido.",
+          "en": "We get dressed quickly.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Nos vestimos rápido.",
+          "exEn": "We get dressed quickly.",
+          "blank": "Nos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.5",
+          "fr": "Los niños se bañan.",
+          "en": "The children take a bath.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Los niños se bañan.",
+          "exEn": "The children take a bath.",
+          "blank": "se",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.6",
+          "fr": "Voy a sentarme aquí.",
+          "en": "I'm going to sit down here.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Voy a sentarme aquí.",
+          "exEn": "I'm going to sit down here.",
+          "blank": "sentarme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.7",
+          "fr": "Me voy a casa.",
+          "en": "I'm leaving for home.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Me voy a casa.",
+          "exEn": "I'm leaving for home.",
+          "blank": "Me voy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.8",
+          "fr": "¿A qué hora te acuestas?",
+          "en": "What time do you go to bed?",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "¿A qué hora te acuestas?",
+          "exEn": "What time do you go to bed?",
+          "blank": "te",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.9",
+          "fr": "Mi hermana se peina.",
+          "en": "My sister combs her hair.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Mi hermana se peina.",
+          "exEn": "My sister combs her hair.",
+          "blank": "se",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reflexive-verbs.10",
+          "fr": "Tenemos que levantarnos ya.",
+          "en": "We have to get up now.",
+          "note": "In many daily-routine verbs, the pronoun changes with the person: me levanto, te levantas, se levanta, nos levantamos and se levantan. Some verbs change meaning with se. Ir is go, while irse often means leave.",
+          "ex": "Tenemos que levantarnos ya.",
+          "exEn": "We have to get up now.",
+          "blank": "levantarnos",
           "alts": [],
           "testable": true
         }

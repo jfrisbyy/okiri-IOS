@@ -7,7 +7,7 @@ findings_a: 16
 findings_b: 14
 applied: 30
 rejected: 0
-owner: 11
+owner: 12
 open: 0
 ```
 
@@ -220,12 +220,13 @@ neither reviewer saw. All Twi claims in them are [I].
 2. **`past-state-na`, Use:** one sentence added: with the perfect *a-*, clause-initial *na*
    gives the past before the past [I]. It realises the domain `g-anteriority-past` in the
    coverage block. To verify (judgement call 17).
-3. **Coverage block** written from the interim §1 table: 66 domain rows, `shared:false-friends`
+3. **Coverage block** written from the interim §1 table: 65 domain rows (every §3.3 domain), `shared:false-friends`
    n/a, five `specific` rows; `g-relative-basic` carries a `late:` reason (relatives are B1);
    `g-case-system` is n/a. The interim tables moved verbatim into the map under it.
-4. **Notes rewritten to the five-field format.** Pitfalls were written new for the 44
-   vocabulary and 15 pronunciation entries that had no "Typical errors" line (from the old
-   hard-contrasts table for pronunciation, [I] for vocabulary). Sources fields name the map's
+4. **Notes rewritten to the five-field format.** Pitfalls were written new for the 45
+   vocabulary entries and 14 pronunciation entries that had no "Typical errors" line, and
+   supplemented for `question-intonation` (from the old hard-contrasts table for pronunciation,
+   [I] for vocabulary). Sources fields name the map's
    source codes and example cells.
 5. **Phonology:** the IPA consonant and vowel tables were checked against a secondary source
    read today (English Wikipedia "Twi-Fante language", citing Osam 1994 and Schachter 1968)

@@ -261,15 +261,15 @@ level-up), the notes have 218 blocks, and `validate.py` reports OK. Both reviewe
 resolver were AI. **No native speaker checked this work.**
 
 **Open items:**
-1. **(was open major, B2)** Count the CC BY check columns: Leyu and BDU transcripts (spoken) and the
+1. **(open major, B2)** Count the CC BY check columns: Leyu and BDU transcripts (spoken) and the
    ASb, Global Storybooks and StoryWeaver Amharic texts (learner). Compare their top-1,000 with
    filtered FineWeb-2 before the A1–A2 bands are frozen.
-2. **(was open major, B1/D7)** The owner confirms filtered FineWeb-2 as the interim primary ranking
+2. **(open major, B1/D7)** The owner confirms filtered FineWeb-2 as the interim primary ranking
    source and updates `docs/languages/am.md` §2.1.
-3. **(was open major, B9/D4)** The owner decides whether to drop `ethiopian-time-and-calendar` as a
+3. **(open major, B9/D4)** The owner decides whether to drop `ethiopian-time-and-calendar` as a
    prerequisite of `days-months-seasons`. The A1 overload is already removed through mastery
    evidence.
-4. **(was open, B6/D6)** Per-block feed lines and Talk-scene markers for the phrasing and register
+4. **(open, B6/D6)** Per-block feed lines and Talk-scene markers for the phrasing and register
    blocks not edited in this pass.
 5. **Grammar corrections rest on AI memory [I].** These need a reading of Leslau 1995 or 2000 at
    the page:
@@ -304,4 +304,4 @@ resolver were AI. **No native speaker checked this work.**
     - the map's judgement calls 1–12;
     - a paid linguist review, which is an owner decision and is not assumed.
 
-The interim open items 1–13 above are now the owner rows of the Disagreement log (D3, D4, D5, D7, O1–O9).
+The interim open items 1–13 above are now the owner rows of the Disagreement log (D3, D4, D5, D7, O1–O9); none is open.

@@ -1,0 +1,77 @@
+{
+  "id": "id:A1:siapa-yang-mulai",
+  "language": "id",
+  "level": "A1",
+  "title": "Siapa yang mulai?",
+  "source": {
+    "work": "Der Streit der Glieder des Menschen (Nias), no. 35",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 124",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n159/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rights_url": "https://archive.org/metadata/malaiischemarchen"
+  },
+  "paragraphs": [
+    "Mata membuka rapat pagi itu. “Aku mau tahu siapa yang paling penting di antara kita,” katanya. “Aku bisa melihat jalan sebelum Kaki mulai berjalan.” Telinga punya jawaban lain. “Aku bisa mendengar orang datang sebelum kamu melihat orang itu.” Hidung juga ingin bicara. Hidung bisa tahu ada makanan di rumah sebelah.",
+    "Tangan tidak setuju. “Kalau ada nasi di atas meja, siapa yang mengambilnya?” Mulut langsung terbuka. “Ya, tapi siapa yang makan?” Kaki sudah berdiri. Dari pagi sampai malam semua ingin bicara. Besok mereka mulai lagi. Sudah sembilan hari mereka terus bicara.",
+    "Selama itu Jantung hanya diam. Sekarang mereka mendengar bunyi kecil di dalam dada. “Kalian tahu dari mana gerakan pertama datang?” tanya Jantung. “Saat aku diam, apa Kaki masih bisa melangkah? Apa Tangan bisa membawa nasi ke Mulut?” Kaki duduk. Untuk pertama kali dalam sembilan hari, semua diam dan mendengarkan."
+  ],
+  "glossary": [
+    {
+      "term": "jantung",
+      "meaning_en": "heart"
+    },
+    {
+      "term": "dada",
+      "meaning_en": "chest"
+    },
+    {
+      "term": "melangkah",
+      "meaning_en": "take a step"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Siapa yang membuka rapat?",
+      "options": [
+        "Kaki",
+        "Tangan",
+        "Mulut",
+        "Mata"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang bisa dilakukan Telinga lebih dulu?",
+      "options": [
+        "Mendengar orang datang",
+        "Mengambil nasi",
+        "Membuka pintu",
+        "Melihat jalan"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Berapa lama mereka bicara sebelum Jantung ikut bicara?",
+      "options": [
+        "Satu pagi",
+        "Sembilan hari",
+        "Dua malam",
+        "Satu bulan"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Apa yang ditanyakan Jantung kepada Kaki?",
+      "options": [
+        "Apa Kaki suka makan nasi?",
+        "Apa Kaki bisa melihat rumah?",
+        "Apa Kaki bisa melangkah saat Jantung diam?",
+        "Apa Kaki bisa mendengar dari jauh?"
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Siapa yang membantumu di rumah? Apa yang ia lakukan?"
+}

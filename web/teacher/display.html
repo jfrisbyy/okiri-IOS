@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live class · Okiri Projector</title>
+  <link rel="stylesheet" href="/teacher/live/style.css">
+  <script type="module" src="/teacher/live/display.mjs"></script>
+</head>
+<body class="display">
+  <header class="mast"><span class="brand"><span class="brand-mark" aria-hidden="true">O</span> Okiri <span>Live class</span></span></header>
+  <main class="projection">
+    <section id="pairing" class="card login" aria-labelledby="pair-title">
+      <h1 id="pair-title">Connect projector</h1>
+      <p>Ask the teacher for the display code.</p>
+      <form id="display-pair">
+        <label>Display code<input id="pair-code" name="code" type="password" autocomplete="off" required></label>
+        <button type="submit">Connect</button>
+      </form>
+      <p id="display-feedback" class="feedback" role="status"></p>
+    </section>
+    <section id="presentation" class="presentation" hidden aria-label="Current live step">
+      <div class="projection-head">
+        <p id="display-phase" class="eyebrow"></p>
+        <p id="display-connection" class="connection" role="status"></p>
+      </div>
+      <div id="display-stage"></div>
+      <p id="display-timer" class="timer" aria-label="Time remaining"></p>
+    </section>
+  </main>
+</body>
+</html>

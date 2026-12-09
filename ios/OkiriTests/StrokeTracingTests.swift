@@ -10,10 +10,10 @@ struct StrokeTracingTests {
     private let reference = StrokeAssetReference(targetCode: "xx", assetID: "strokes-synthetic",
                                                  reviewedRevision: "synthetic-1")
 
-    private var approval: StrokeAssetApproval {
+    private func approval(for document: String, licence: String = "Repository test fixture") -> StrokeAssetApproval {
         StrokeAssetApproval(script: "Zyyy", source: "S05.4 authored engineering fixture",
-                            sourceVersion: "synthetic-1", licence: "Repository test fixture",
-                            attribution: "Okiri S05.4", reviewedGlyphs: [glyphID])
+                            sourceVersion: "synthetic-1", licence: licence, attribution: "Okiri S05.4",
+                            reviewedGlyphSHA256: [glyphID: SHA256Hex.hex(Array(document.utf8))])
     }
 
     private var document: String {
@@ -37,8 +37,8 @@ struct StrokeTracingTests {
         let file = try installedFile(document)
         defer { try? FileManager.default.removeItem(at: file) }
         let adapter = StrokeAssetAdapter(files: [reference: [glyphID: file]],
-                                         approvals: [reference: approval])
-        let glyph = try #require(adapter.load(reference, glyph: glyphID))
+                                         approvals: [reference: approval(for: document)])
+        let glyph = try #require(adapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID).glyph)
         #expect(glyph.approval.sourceVersion == "synthetic-1")
         let top = stroke(280)
         let middle = stroke(500)
@@ -66,61 +66,75 @@ struct StrokeTracingTests {
                                           reviewedRevision: reference.reviewedRevision)
         let stale = StrokeAssetReference(targetCode: reference.targetCode, assetID: reference.assetID,
                                          reviewedRevision: "synthetic-0")
-        let unlicensed = StrokeAssetApproval(script: "Zyyy", source: approval.source,
-                                             sourceVersion: approval.sourceVersion, licence: "",
-                                             attribution: approval.attribution, reviewedGlyphs: [glyphID])
         let adapter = StrokeAssetAdapter(files: [reference: [glyphID: file], stale: [glyphID: file]],
-                                         approvals: [reference: approval, stale: unlicensed])
+                                         approvals: [reference: approval(for: document),
+                                                     stale: approval(for: document, licence: "")])
 
-        #expect(adapter.load(reference, glyph: glyphID) != nil)
-        #expect(adapter.load(korean, glyph: glyphID) == nil)
-        #expect(adapter.load(stale, glyph: glyphID) == nil)
-        #expect(adapter.load(nil, glyph: glyphID) == nil)
-        #expect(adapter.load(reference, glyph: "other") == nil)
+        #expect(adapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID).glyph != nil)
+        guard case .unavailable(.differentTarget) =
+            adapter.resolve(activeTargetCode: "ko", reference: reference, glyph: glyphID)
+        else { Issue.record("A stale exercise from xx must close after switching to ko"); return }
+        guard case .unavailable(.missingApproval) =
+            adapter.resolve(activeTargetCode: "ko", reference: korean, glyph: glyphID)
+        else { Issue.record("Korean lookup borrowed a different target's approval"); return }
+        guard case .unavailable(.missingApproval) =
+            adapter.resolve(activeTargetCode: "xx", reference: stale, glyph: glyphID)
+        else { Issue.record("An unlicensed revision became available"); return }
+        guard case .unavailable(.unconfigured) =
+            adapter.resolve(activeTargetCode: "xx", reference: nil, glyph: glyphID)
+        else { Issue.record("Tracing requires a configured reference"); return }
 
-        let missingFile = StrokeAssetAdapter(files: [:], approvals: [reference: approval])
-        #expect(missingFile.load(reference, glyph: glyphID) == nil)
-        let unreviewed = StrokeAssetAdapter(files: [reference: [glyphID: file]], approvals: [:])
-        #expect(unreviewed.load(reference, glyph: glyphID) == nil)
+        let missingFile = StrokeAssetAdapter(files: [:], approvals: [reference: approval(for: document)])
+        guard case .unavailable(.missingLocalAsset) =
+            missingFile.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID)
+        else { Issue.record("An uninstalled asset became available"); return }
+        try Data(document.replacingOccurrences(of: "800", with: "810").utf8).write(to: file)
+        guard case .unavailable(.checksumMismatch) =
+            adapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID)
+        else { Issue.record("A valid JSON file with modified medians retained approval"); return }
     }
 
     @Test func rejectsMalformedOrdersAndRecognizesShortDirectedMedians() throws {
-        let malformed = try installedFile("""
+        let malformedDocument = """
             {"medians":[[[180,-50],[220,-50]],[[180,500],[800,500]]],"altOrders":[[0,0]]}
-            """)
+            """
+        let malformed = try installedFile(malformedDocument)
         defer { try? FileManager.default.removeItem(at: malformed) }
-        let valid = try installedFile("""
+        let validDocument = """
             {"medians":[[[180,-50],[220,-50]]]}
-            """)
+            """
+        let valid = try installedFile(validDocument)
         defer { try? FileManager.default.removeItem(at: valid) }
 
         let malformedAdapter = StrokeAssetAdapter(files: [reference: [glyphID: malformed]],
-                                                  approvals: [reference: approval])
-        #expect(malformedAdapter.load(reference, glyph: glyphID) == nil)
+                                                  approvals: [reference: approval(for: malformedDocument)])
+        #expect(malformedAdapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID).glyph == nil)
         let validAdapter = StrokeAssetAdapter(files: [reference: [glyphID: valid]],
-                                              approvals: [reference: approval])
-        let glyph = try #require(validAdapter.load(reference, glyph: glyphID))
+                                              approvals: [reference: approval(for: validDocument)])
+        let glyph = try #require(validAdapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID).glyph)
         let points = [TracePoint(x: 180, y: -50), TracePoint(x: 220, y: -50)]
         #expect(StrokeTracing.score([points], against: glyph) == .accepted)
         #expect(StrokeTracing.score([Array(points.reversed())], against: glyph) == .direction)
     }
 
     @Test func enforcesFinalDotAndHeadlineRules() throws {
-        let dotFile = try installedFile("""
+        let dotDocument = """
             {"medians":[[[180,280],[800,280]]],"rules":["dotsLast"],
              "dots":[{"at":[460,660],"count":1}]}
-            """)
+            """
+        let dotFile = try installedFile(dotDocument)
         defer { try? FileManager.default.removeItem(at: dotFile) }
-        let headlineFile = try installedFile("""
+        let headlineDocument = """
             {"medians":[[[180,280],[800,280]],[[180,500],[800,500]]],"rules":["headlineLast"]}
-            """)
+            """
+        let headlineFile = try installedFile(headlineDocument)
         defer { try? FileManager.default.removeItem(at: headlineFile) }
         let dotAdapter = StrokeAssetAdapter(files: [reference: [glyphID: dotFile]],
-                                            approvals: [reference: approval])
+                                            approvals: [reference: approval(for: dotDocument)])
         let headlineAdapter = StrokeAssetAdapter(files: [reference: [glyphID: headlineFile]],
-                                                 approvals: [reference: approval])
-        let dotGlyph = try #require(dotAdapter.load(reference, glyph: glyphID))
-        let headlineGlyph = try #require(headlineAdapter.load(reference, glyph: glyphID))
+                                                 approvals: [reference: approval(for: headlineDocument)])
+        let dotGlyph = try #require(dotAdapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID).glyph)
+        let headlineGlyph = try #require(headlineAdapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID).glyph)
         let dot = [TracePoint(x: 465, y: 655)]
         #expect(StrokeTracing.score([stroke(280), dot], against: dotGlyph) == .accepted)
         #expect(StrokeTracing.score([dot, stroke(280)], against: dotGlyph) == .dotsLast)

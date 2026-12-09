@@ -14,7 +14,8 @@ nonisolated struct StrokeAssetApproval: Sendable {
     let sourceVersion: String
     let licence: String
     let attribution: String
-    let reviewedGlyphs: Set<String>
+    /// Expected lowercase SHA-256 of each reviewed glyph document.
+    let reviewedGlyphSHA256: [String: String]
 
     fileprivate var hasProvenance: Bool {
         [script, source, sourceVersion, licence, attribution].allSatisfy {
@@ -53,18 +54,41 @@ nonisolated struct StrokeAssetAdapter {
     let files: [StrokeAssetReference: [String: URL]]
     let approvals: [StrokeAssetReference: StrokeAssetApproval]
 
-    func load(_ reference: StrokeAssetReference?, glyph: String) -> TraceGlyph? {
-        guard let reference, let file = files[reference]?[glyph], file.isFileURL,
-              let approval = approvals[reference], approval.hasProvenance,
-              approval.reviewedGlyphs.contains(glyph),
-              let data = try? Data(contentsOf: file),
-              let payload = try? JSONDecoder().decode(MedianDocument.self, from: data),
+    enum Resolution: Sendable {
+        case ready(TraceGlyph)
+        case unavailable(UnavailableReason)
+
+        var glyph: TraceGlyph? {
+            if case let .ready(glyph) = self { return glyph }
+            return nil
+        }
+    }
+
+    enum UnavailableReason: String, Sendable {
+        case unconfigured, differentTarget, missingApproval, missingLocalAsset
+        case checksumMismatch, invalidDocument
+    }
+
+    /// Pass the learner's current target independently of the reference carried by the exercise.
+    /// The caller must discard any previously resolved glyph when that context changes.
+    func resolve(activeTargetCode: String, reference: StrokeAssetReference?, glyph: String) -> Resolution {
+        guard let reference else { return .unavailable(.unconfigured) }
+        guard reference.targetCode == activeTargetCode else { return .unavailable(.differentTarget) }
+        guard let approval = approvals[reference], approval.hasProvenance,
+              let expectedSHA256 = approval.reviewedGlyphSHA256[glyph]
+        else { return .unavailable(.missingApproval) }
+        guard let file = files[reference]?[glyph], file.isFileURL,
+              let data = try? Data(contentsOf: file)
+        else { return .unavailable(.missingLocalAsset) }
+        guard SHA256Hex.hex(Array(data)) == expectedSHA256 else { return .unavailable(.checksumMismatch) }
+        guard let payload = try? JSONDecoder().decode(MedianDocument.self, from: data),
               payload.glyph == nil || payload.glyph == glyph,
               payload.script == nil || payload.script == approval.script,
               payload.source == nil || payload.source == approval.source,
-              payload.licence == nil || payload.licence == approval.licence
-        else { return nil }
-        return payload.prepare(glyph: glyph, approval: approval)
+              payload.licence == nil || payload.licence == approval.licence,
+              let prepared = payload.prepare(glyph: glyph, approval: approval)
+        else { return .unavailable(.invalidDocument) }
+        return .ready(prepared)
     }
 
     private struct MedianDocument: Decodable {

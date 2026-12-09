@@ -28,9 +28,11 @@ interface PackAdmissionProfile {
   surfaces: Record<string, { status: "ready" | "limited" | "blocked" | "unverified"; reason: string }>;
 }
 
-const packs: readonly ActiveTargetPack[] = active.targets as unknown as ActiveTargetPack[];
+const { targets: packs, targetProfiles: profiles = [] } = active as unknown as {
+  targets: ActiveTargetPack[];
+  targetProfiles?: PackAdmissionProfile[];
+};
 const byCode = new Map(packs.map((pack) => [pack.target.code, pack]));
-const profiles = (active.targetProfiles as unknown as PackAdmissionProfile[] | undefined) ?? [];
 const profileByCode = new Map(profiles.map((profile) => [profile.code, profile]));
 
 export function packedFeedLanguages(builtin: Record<string, LanguageConfig>): Record<string, LanguageConfig> {

@@ -227,8 +227,8 @@ function localiseLinks(html, siteUrl) {
 // ---------------------------------------------------------------------------------------------------------------
 // Layout
 
-function layout({ route, title, description, body, draft, noindex = false }) {
-  const nav = [["/privacy/", "Privacy"], ["/terms/", "Terms"], ["/support/", "Support"]]
+function layout({ route, title, description, body, draft, noindex = false, landing = false }) {
+  const nav = (landing ? [["mailto:{{SUPPORT_EMAIL}}", "Support"]] : [["/privacy/", "Privacy"], ["/terms/", "Terms"], ["/support/", "Support"]])
     .map(([href, label]) => `<a href="${href}"${href === route ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   const robots = draft || noindex ? '\n<meta name="robots" content="noindex">' : "";
   const canonical = noindex ? "" : `\n<link rel="canonical" href="{{SITE_URL}}${route}">`;
@@ -259,16 +259,16 @@ ${draft ? '<div class="draft-banner">Draft preview: highlighted values still nee
 ${body}
 </div></main>
 <footer class="site-footer"><div class="wrap">
-<nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms/">Terms of Service</a><span aria-hidden="true">·</span><a href="/support/">Support</a><span aria-hidden="true">·</span><a href="/delete-account/">Delete account</a></nav>
+${landing ? "" : `<nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">·</span><a href="/terms/">Terms of Service</a><span aria-hidden="true">·</span><a href="/support/">Support</a><span aria-hidden="true">·</span><a href="/delete-account/">Delete account</a></nav>`}
 <p class="yt-attr">Developed with <a href="https://www.youtube.com">YouTube</a>. {{APP_NAME}} uses YouTube API Services. YouTube is a trademark of Google LLC.</p>
-<p>© ${new Date().getUTCFullYear()} {{LEGAL_NAME}} · <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
+<p>© ${new Date().getUTCFullYear()} ${landing ? "{{APP_NAME}}" : "{{LEGAL_NAME}}"} · <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
 </div></footer>
 </body>
 </html>
 `;
 }
 
-function homeBody(values) {
+function homeBody(values, landing) {
   const store = values.app_store_url
     ? `<a class="button primary" href="{{APP_STORE_URL}}">Download on the App Store</a>`
     : `<span class="button disabled" aria-disabled="true">Coming soon to the App Store</span>`;
@@ -285,7 +285,7 @@ function homeBody(values) {
 <li><strong>Tap any word</strong><span>See what it means, save it, and meet it again later.</span></li>
 <li><strong>Speak with Kiri</strong><span>Practise out loud with an AI tutor. AI can make mistakes.</span></li>
 </ul>
-<p class="doc-meta home-contact">Questions? <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a> · <a href="/privacy/">Privacy Policy</a></p>`;
+<p class="doc-meta home-contact">Questions? <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>${landing ? "" : ` · <a href="/privacy/">Privacy Policy</a>`}</p>`;
 }
 
 function tocHtml(headings) {
@@ -297,11 +297,12 @@ function tocHtml(headings) {
 // Build
 
 export function parseArgs(argv) {
-  const args = { draft: false, quiet: false, out: path.join(WEB_DIR, "dist"), company: path.join(WEB_DIR, "company.json"), include: null };
+  const args = { draft: false, landing: false, quiet: false, out: path.join(WEB_DIR, "dist"), company: path.join(WEB_DIR, "company.json"), include: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--draft") args.draft = true;
     else if (a === "--quiet") args.quiet = true;
+    else if (a === "--landing") args.landing = true;
     else if (a === "--out") args.out = path.resolve(argv[++i]);
     else if (a === "--company") args.company = path.resolve(argv[++i]);
     else if (a === "--include") args.include = path.resolve(argv[++i]);
@@ -310,9 +311,11 @@ export function parseArgs(argv) {
   return args;
 }
 
-export function build({ draft = false, out, company, include = null, quiet = false }) {
+export function build({ draft = false, landing = false, out, company, include = null, quiet = false }) {
   const log = quiet ? () => {} : (m) => console.log(m);
   const values = loadCompany(company);
+  if (landing && include) throw new Error("--landing cannot be combined with --include.");
+  if (landing && isUnfilled(values.support_email)) values.support_email = "support@okiri.app";
   const missing = new Map(); // KEY -> Set(route)
   const pages = new Map(); // route -> html
 
@@ -326,9 +329,9 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     pages.set(route, page);
   };
 
-  finish("/", layout({ route: "/", title: `${values.app_name}: ${values.tagline.replace(/\.$/, "")}`, description: values.pitch, body: homeBody(values), draft }));
+  finish("/", layout({ route: "/", title: `${values.app_name}: ${values.tagline.replace(/\.$/, "")}`, description: values.pitch, body: homeBody(values, landing), draft, landing }));
 
-  for (const p of DOC_PAGES) {
+  for (const p of (landing ? [] : DOC_PAGES)) {
     const md = markdown(fs.readFileSync(path.join(REPO_DIR, p.src), "utf8"));
     let body = md.html;
     if (p.toc) {
@@ -340,11 +343,11 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     finish(p.route, layout({ route: p.route, title, description: p.description, body, draft }));
   }
 
-  finish("/404.html", layout({ route: "/404.html", title: `Page not found · ${values.app_name}`, description: "This page doesn't exist.", noindex: true, draft,
-    body: `<h1>That page doesn't exist</h1><p>Try the <a href="/">home page</a>, <a href="/support/">Support</a>, the <a href="/privacy/">Privacy Policy</a> or the <a href="/terms/">Terms of Service</a>.</p>` }));
+  finish("/404.html", layout({ route: "/404.html", title: `Page not found · ${values.app_name}`, description: "This page doesn't exist.", noindex: true, draft, landing,
+    body: landing ? `<h1>Page not found</h1><p><a href="/">Back to Okiri</a></p>` : `<h1>That page doesn't exist</h1><p>Try the <a href="/">home page</a>, <a href="/support/">Support</a>, the <a href="/privacy/">Privacy Policy</a> or the <a href="/terms/">Terms of Service</a>.</p>` }));
 
   // Fail before writing anything when a production build has gaps.
-  const problems = draft ? [] : validateCompany(values);
+  const problems = draft || landing ? [] : validateCompany(values);
   if (!draft && (missing.size > 0 || problems.length > 0)) {
     if (missing.has("EFFECTIVE_DATE") && missing.has("LAST_UPDATED") && isUnfilled(values.last_updated)) missing.delete("LAST_UPDATED");
     const lines = [...missing].map(([key, routes]) => `  {{${key}}}  → set "${key.toLowerCase()}" in web/company.json   (used on ${[...routes].join(", ")})`);
@@ -389,7 +392,7 @@ export function build({ draft = false, out, company, include = null, quiet = fal
     ? "User-agent: *\nDisallow: /\n"
     : `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n${extraSitemap ? `Sitemap: ${site}/${extraSitemap}\n` : ""}`);
   writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
-    ROUTES.map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
+    (landing ? ["/"] : ROUTES).map((r) => `  <url><loc>${esc(site + r)}</loc></url>`).join("\n")}\n</urlset>\n`);
 
   // Cloudflare Pages headers. The strict CSP covers our pages; with --include it is scoped to them, so the merged
   // site's own scripts and embeds keep working.
@@ -412,7 +415,7 @@ export function build({ draft = false, out, company, include = null, quiet = fal
   const keptIncluded = includedHeaders.split(/\n(?=\S)/).filter((block) => block.trim() && !block.startsWith("/*\n") && block.trim() !== "/*").join("\n");
   writeFile(path.join(out, "_headers"), headers + (keptIncluded ? `\n# From the merged site\n${keptIncluded.trim()}\n` : ""));
 
-  writeFile(path.join(out, "_redirects"), [
+  if (!landing) writeFile(path.join(out, "_redirects"), [
     "/privacy-policy /privacy/ 301",
     "/privacy.html /privacy/ 301",
     "/tos /terms/ 301",

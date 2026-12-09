@@ -111,7 +111,7 @@ test("production build with filled values: no placeholders, indexable, YouTube r
   assert.deepEqual(problems, []);
 
   const home = fs.readFileSync(path.join(out, "index.html"), "utf8");
-  assert.match(home, /<h1>Okiri<\/h1>/);
+  assert.match(home, /<h1>Learn from the way people <em>really speak\.<\/em><\/h1>/);
   assert.match(home, /Developed with <a href="https:\/\/www\.youtube\.com">YouTube<\/a>/);
   assert.match(home, /<a href="\/privacy\/">Privacy Policy<\/a>/);
   assert.match(home, /Coming soon to the App Store/);
@@ -149,7 +149,7 @@ test("--include merges a prebuilt site without losing the legal pages", () => {
   const out = tmp("merged");
   build({ draft: false, out, company: filledCompany(), include: extra, quiet: true });
   assert.ok(fs.existsSync(path.join(out, "french", "index.html")));
-  assert.match(fs.readFileSync(path.join(out, "index.html"), "utf8"), /<h1>Okiri<\/h1>/);
+  assert.match(fs.readFileSync(path.join(out, "index.html"), "utf8"), /<h1>Learn from the way people <em>really speak\.<\/em><\/h1>/);
   assert.ok(fs.existsSync(path.join(out, "sitemap-learn.xml")));
   assert.match(fs.readFileSync(path.join(out, "robots.txt"), "utf8"), /sitemap-learn\.xml/);
   const headers = fs.readFileSync(path.join(out, "_headers"), "utf8");

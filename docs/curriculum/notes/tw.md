@@ -380,7 +380,7 @@ core audience [V-doc: map].
 - **Sources:** map source column: UAO78 [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kɔ* vs *ko* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
 ### `alphabet-and-spelling-aloud`
-- **Form:** the 22-letter Akan alphabet [I] with ɛ and ɔ, letter names, typing ɛ and ɔ.
+- **Form:** the 22-letter Akan alphabet [V English Wikipedia "Akan language", https://en.wikipedia.org/wiki/Akan_language, read 2026-12-09] with ɛ and ɔ, letter names, typing ɛ and ɔ.
 - **Use:** What the learner must hear and say (map row): The Akan alphabet with ɛ and ɔ, how letters are named, and typing ɛ and ɔ on a phone keyboard.
 - **Pitfalls:** everyone: typing look-alike characters (Greek ε, ↄ) or chat stand-ins (*3*) for ɛ and ɔ; en: expecting c, j, q, v, x, z outside loans; heritage: spells by English habit.
 - **Teach and prove:** dictation of names and places; keyboard setup screen for ɛ/ɔ. Scoring: spelling tasks; look-alike characters and chat stand-ins normalised (`phonology/tw.md`, Sound and spelling). Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.

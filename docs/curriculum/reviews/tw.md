@@ -9,6 +9,11 @@ applied: 30
 rejected: 0
 owner: 12
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 9
+evidence_sources_unreachable: 3
+evidence_tags_upgraded: 3
+evidence_claims_corrected: 0
 ```
 
 # Twi (tw): reviews and disagreement log
@@ -298,3 +303,32 @@ remaining uncertainty (glosses and the *na* + perfect reading) is already judgem
 No owner row in the disagreement log asked for this check, so none is closed here. The gate
 block counts are for reviewers A and B and are unchanged; open stays 0. No id renamed or
 removed; no example sentence added.
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 9 December 2026. Sources are the ones the five Twi files cite; each was read for the claims listed.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | English Wikipedia, "Akan language" | https://en.wikipedia.org/wiki/Akan_language | fetched 2026-12-09 | 22-letter alphabet; c, j, q, v, x, z only in loanwords; seven vowel letters; 14-15 vowels, five unwritten nasal vowels; tongue-root harmony; Asante palatalisation and labialisation; three phonemic tones with terracing; 1978 unified orthography | 3 (alphabet in phonology and notes; letters line in map) | 0 |
+| 2 | English Wikipedia, "Twi-Fante language" (raw) | https://en.wikipedia.org/w/index.php?title=Twi-Fante_language&action=raw | fetched 2026-12-09 | existing [V, secondary] inventory tags: vowel count, nasal vowels, harmony, palatalisation, alphabet, tone count | 0 (tags already verified) | 0 |
+| 3 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched 2026-12-09 | grant, attribution, Adapter's License, database rights, no NC or SA term | 0 (already [V]) | 0 |
+| 4 | WAXAL dataset card | https://huggingface.co/datasets/google/WaxalNLP/raw/main/README.md | fetched 2026-12-09 | ASR and TTS rows "University of Ghana ... CC-BY-4.0"; version 2.0.0; last updated 03/2026; per-language licence caveat; top-level metadata lists cc-by-sa-4.0 and cc-by-4.0 | 0 (already [V]) | 0 |
+| 5 | Hugging Face API, WaxalNLP | https://huggingface.co/api/datasets/google/WaxalNLP | fetched 2026-12-09 | revision 5f4d8ca2..., lastModified 2026-09-01, gated false | 0 (already [V]) | 0 |
+| 6 | WALS, Akan (akn) page and Redden et al. 1963 record | https://wals.info/refdb/record/Redden-et-al-1963 | fetched 2026-12-09 | record exists: *Twi basic course*, Redden and Owusu, FSI 1963; the Akan page lists no feature values, only Dolphyne 1988, Schachter and Fromkin 1968, Stewart 1967 as sources | 0 | 0 |
+| 7 | MasakhaPOS README and Twi split | https://raw.githubusercontent.com/masakhane-io/masakhane-pos/main/README.md | fetched 2026-12-09 | POS data licence CC-BY-4.0-NC; `data/twi/train.txt` has 24,242 lines (counted) | 0 (already [V]) | 0 |
+| 8 | Common Voice 17 record | https://huggingface.co/api/datasets/mozilla-foundation/common_voice_17_0 | fetched 2026-12-09 | "Effective October 2025 ... exclusively available through Mozilla Data Collective" confirmed; no licence field; `tw` not listed in the metadata | 0 (already [V]) | 0 |
+| 9 | UGSpeechData (DOI redirect to scidb.cn) | https://doi.org/10.57760/sciencedb.22298 | fetched 2026-12-09, title only ("UGSpeechData: A Multilingual Speech Dataset of Ghanaian Languages"); page body not rendered | licence CC BY 4.0 not confirmed by this fetch; the existing [V] tag is left (earlier landing-page read) and stays an owner check | 0 | 0 |
+| 10 | Wikipedia "Akan orthography" | https://en.wikipedia.org/wiki/Akan_orthography | unreachable: 404 | alphabet | 0 | 0 |
+| 11 | PHOIBLE, Akan | https://phoible.org/languages/akan | unreachable: 404 | phoneme inventory | 0 | 0 |
+| 12 | WALS language page (feature values) | https://wals.info/languoid/lect/wals_code_akn | fetched, no feature rows (counted in row 6) | tone, vowel and consonant features | 0 | 0 |
+
+Not fetched (no URL cited or not obvious): JIPA Akan illustration (none exists to cite), Dolphyne 1988, Schachter and Fromkin 1968, Osam, Bureau of Ghana Languages orthography, FSI 1963 text. Their [I] tags stay.
+
+### Corrections and downgrades
+
+No claim was contradicted by a fetched source. One difference is already logged: Wikipedia (both the "Akan language" and "Twi-Fante language" articles) states three phonemic tones (H, M, L) with terracing, where the map teaches two level tones with downstep; the map's analysis and owner item 17 stand, and the claim stays [I]. No tag was downgraded.
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| none | | | | | |

@@ -169,7 +169,7 @@ language (old notes §3.5, corrected by the resolver for findings A16) [I]:
 - **Sources:** map source column: UAO78 [I]; DOL88 [I]; map example cell: *kɔ* vs *ko* [I]; map row, `docs/curriculum/tw.md` [V-doc]; interim notes §3 and the open-vowels-e-o block (reviewed, `reviews/tw.md`) [V-doc]. Practice: audio discrimination, then typing ɛ/ɔ.
 
 ### `alphabet-and-spelling-aloud`
-- **Target:** the 22-letter Akan alphabet [I] with ɛ and ɔ, letter names, typing ɛ and ɔ. Map row (A1): The Akan alphabet with ɛ and ɔ, how letters are named, and typing ɛ and ɔ on a phone keyboard.
+- **Target:** the 22-letter Akan alphabet [V English Wikipedia "Akan language", https://en.wikipedia.org/wiki/Akan_language, read 2026-12-09] with ɛ and ɔ, letter names, typing ɛ and ɔ. Map row (A1): The Akan alphabet with ɛ and ɔ, how letters are named, and typing ɛ and ɔ on a phone keyboard.
 - **Common errors:** everyone: typing look-alike characters (Greek ε, ↄ) or chat stand-ins (*3*) for ɛ and ɔ; en: expecting c, j, q, v, x, z outside loans; heritage: spells by English habit.
 - **Minimal pairs:** none needed (a spelling concept); letter pairs *e*/*ɛ*, *o*/*ɔ* and look-alikes (ɛ U+025B against Greek ε U+03B5) are the contrast sets [V-doc map, Unicode table].
 - **Scoring:** spelling tasks; look-alike characters and chat stand-ins normalised (Sound and spelling). Pronunciation is outside level-up (D8); ASR transcripts carry no tone, so transcript matching can check words and segments as spelled, never tone, ATR quality or unwritten nasality.

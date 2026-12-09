@@ -128,8 +128,9 @@ judgement call 10)*.
 **Orthography: the Unified Akan Orthography, as modern Asante writers use it.**
 - **The standard.** A unified Akan orthography was agreed in 1978, but Asante, Akuapem and
   Fante spellings persist [V-doc: `language-opportunity-research.md` §4.4, S26].
-- **Letters.** Seven written vowels including ɛ and ɔ; the digraphs ky, gy, hy, tw, dw, kw,
-  gw, hw, nw, ny; no c, j, q, v, x, z outside loanwords [I].
+- **Letters.** Seven written vowels including ɛ and ɔ (the 22-letter alphabet lists A E Ɛ I O Ɔ U)
+  and c, j, q, v, x, z used only in loanwords [V English Wikipedia "Akan language", https://en.wikipedia.org/wiki/Akan_language, read 2026-12-09]; the digraphs ky, gy, hy, tw, dw, kw,
+  gw, hw, nw, ny [I].
 - **Tone is not written.** Okiri writes no tone marks. Tone is taught by audio
   (`two-level-tones`, `grammatical-tone`), never tested by typing.
 - **Asante spellings in Okiri's own text.** Okiri writes the Asante forms that native Asante
@@ -850,6 +851,9 @@ Contrast notes are notes on concepts, not new concepts. All [I].
 - **FineWeb-2 `twi_Latn`** (`data/twi_Latn/train/000_00000.parquet`, 6,023 documents; domains,
   character counts and chat spellings measured):
   https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
+- **English Wikipedia "Akan language"** (alphabet of 22 letters and loanword letters; 1978
+  unified orthography; fourteen to fifteen vowels, five unwritten nasal vowels; three phonemic
+  tones with terracing): https://en.wikipedia.org/wiki/Akan_language (read 2026-12-09).
 - **Redden, Owusu et al. (1963), *Twi Basic Course*** (FSI): bibliographic record
   https://wals.info/refdb/record/Redden-et-al-1963 (seen in search results).
 - **Harvard African Language Program, Twi:** https://alp.fas.harvard.edu/twi.md (seen in

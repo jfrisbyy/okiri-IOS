@@ -130,7 +130,6 @@ final class FeedModel {
     let scenes: FeedSceneController
 
     @ObservationIgnored private let store: AppStore
-    /// A queue owner may supply one exact content id for this target and activation.
     @ObservationIgnored private let sources: FeedSources
     /// FE-19: the effective remote config (kill switches, store mode); tests pass their own.
     @ObservationIgnored var remoteConfig: () -> RemoteConfig = { RemoteConfigState.current }

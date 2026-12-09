@@ -32,7 +32,7 @@ Times are UTC, 9–10 Dec 2026. Newest last.
 - **17:00** s02's 5 failing tests diagnosed: all five build a `FeedModel` for a language the store is not on. Since b7394da, taste, asks, follows and the news mix are scoped to the active learner activation, so those writes were (correctly) skipped. The fix is in the tests and the simulator, not the product: a new `EngineFixtures.store(selecting:)` selects the language first. adaptive-material merged with the audit fixes; beginner-feed's research (docs, diagnostics, simulator support) taken without its product hooks.
 - **17:35** WIP checkpoint (unverified): the line is merged onto the hub (`claude/p24-integrate` @ 31b1010). One activation token: s01's `LearnerActivation`; `feedActivationID` is its epoch. FeedModel 37 hunks, FeedView 17 hunks resolved (hub structure kept, s02's playback generation, player ownership, useful-frame impressions, reconnect, returns and adaptive material layered on). learning-loop's own changes ported onto the hub's Speak journal (its ~20 copied files dropped). Harness on the hub merge next.
 
-### Handover (draft; finalized below when checks are green)
+### Handover
 
 **What the branch is.** `claude/p24-feed-line` = `claude/p24-integrate` (hub) + one merge of the pre-combined s02 line + learning-loop's own changes ported onto the hub. Land it with a normal merge (it already contains the hub). Pre-hub history is kept (`930af3c` is the s02-line tip before the hub merge).
 
@@ -70,3 +70,13 @@ Times are UTC, 9–10 Dec 2026. Newest last.
 9. **Learning loop** (no mounted entry point yet, as on its branch): an expression saved to the Library that the learner later needed help with in a Speak journal comes back in the feed as a typed recall of that exact card, graded only while the need is open.
 10. **Adaptive material** is dormant (no resolver). When wired, a prepared clip window or article version can open, with its own reviewed check and no Library save for the prepared window.
 11. No change to the filtered feeds (formats, Following, search) or the native Home beyond the above.
+
+**Checks run (on the tip of this branch, i.e. the hub @ 28489c7 + this line).**
+- iOS harness `bash ios/tools/linuxbuild/run.sh`: **1858 tests in 153 suites; 1856 pass**. The 2 failures are 30-second waits that time out only under full-run load (`SpeakJournalTests.liveMixedLanguageReplayClosesAndReopensUnderOriginalScope`, `SmartSearchTests.revokedClassDropsAnOutstandingPageAndRejectsSubmission`, the latter is hub code this line does not touch). Re-run alone: `--filter "SpeakJournalTests|SmartSearch"` 68/68 pass in 1.4 s. The touched suites (`SpeakJournal|PoolFeedTests|SpeakHintScheduler|SmartSearch|LearningLoop|DurableSpeak|SpeakEvidence|FeedProving`) 151/151. Same flake class as the hub's 8 timing tests; worth a longer deadline or an injected clock.
+- s02's 5 previously failing tests all pass; g11b: 18 of 18 runs tailored.
+- `deno task check` (Deno 2.5.6, the pinned `.dvmrc`): clean. `deno task test`: 805 passed, 0 failed. Node shim `run.mjs`: 804/0; `smoke.mjs`: all passed.
+- Lints: `foundation_lint`, `import_lint`, `language_lint`, `privacy_manifest_lint` clean. `sync_feed_fixtures.py --check`: 5 fixtures in step. `tools/integrate/union_registries.py --check`: clean.
+- Views: `swiftc -parse` clean on FeedView, ContentScreens, AppHomeView, FeedCards (not a type check).
+
+HANDOVER claude/p24-feed-line @ SHA_PLACEHOLDER: s02 feed line (s02 fixed + adaptive-material + beginner-feed research + learning-loop's own deltas) merged onto the hub, one activation token, checks above.
+

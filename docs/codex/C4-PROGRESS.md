@@ -42,7 +42,7 @@
 [x] 38. ht — 15 independently checked pieces.
 [x] 39. jam — 15 independently checked pieces.
 [ ] 40. pcm — verify 15–30 eligible pieces.
-[ ] 41. so — verify 15–30 eligible pieces.
+[x] 41. so — 16 independently checked pieces.
 [x] 42. tw — 18 independently checked pieces.
 [x] 43. kea — 18 independently checked pieces.
 [x] 44. ha — 15 independently checked pieces.

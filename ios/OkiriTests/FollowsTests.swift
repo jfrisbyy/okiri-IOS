@@ -482,7 +482,7 @@ private actor HeldFollowReply: FollowSyncTransport {
         newRequest.finish()
     }
 
-    func check(_ request: FollowCheckRequest) async -> FollowChannelCheck? { nil }
+    func check(_ request: FollowCheckRequest) async -> FollowCheckResponse? { nil }
 }
 
 /// The account side of the `follows` function, in memory (the server's merge rule).

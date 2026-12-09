@@ -15,6 +15,7 @@ evidence_sources_fetched: 21
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 51
 evidence_claims_corrected: 5
+q2_check: 6 sampled, 0 errors, upgrades stand
 ```
 
 **What this is.** Two independent AI reviews of the four Swedish files (`docs/curriculum/sv.md`,
@@ -170,3 +171,16 @@ was not fetched again: the frequency file already records that it returned an an
 
 No existing V tag had to be downgraded to [I]. Row 6 is a caveat on a new tag, not a contradiction
 (not counted in `evidence_claims_corrected`, which is 5: rows 1 to 5).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 6 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (60 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-sv-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `sv.md:69` | [V Wikipedia Hen (pronomen), sv.wikipedia.org, read 2026-12-… | hold | sv.wikipedia Hen raw: 'fjortonde upplagan ... utgavs i april 2015' |
+| 9 | `notes/sv.md:15` | [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12… | hold | Swedish grammar raw: masculine and feminine merged into common gender |
+| 10 | `notes/sv.md:21` | [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12… | hold | raw: definite singular -en/-n common, -et/-t neuter |
+| 33 | `notes/sv.md:458` | [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12… | hold | raw: *Det stora ordet* |
+| 42 | `notes/sv.md:831` | [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12… | hold | raw: Fundament, finite verb, subject if not fundament |
+| 51 | `phonology/sv.md:83` | [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-… | hold | Swedish phonology raw: 'unaspirated when preceded by /s/ within the same morpheme' |

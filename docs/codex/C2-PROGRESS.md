@@ -24,7 +24,9 @@
 
 ## Next step
 
-Continue the remaining authoring, collect separate accuracy/pedagogy reports for each source version, and resolve learner-facing findings. On this checkpoint the active authoring lanes are Dutch, Polish and Turkish. Brazilian Portuguese is frozen at 40. Preserve independent review status before release.
+Continue the active Indonesian, Turkish, and Brazilian Portuguese authoring lanes; start Swedish when the next one completes. Integrate independent A/B findings and rerun per-level coverage on changed candidates.
+
+
 
 ## Commit log
 
@@ -51,6 +53,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 - d51b08e Freeze full Polish, resolve Dutch follow-up and extend Italian accuracy review
 - 7c70e88 Complete Portuguese A1, confirm Indonesian subform policy and publish eight-language evidence
 - 099db45 Extend Portuguese and Indonesian; integrate Turkish, Dutch, and reviewer updates
+- d164b58 Expand active Foundation packs and attribute independent review of the new concept groups
 
 ## Current structural inventory
 
@@ -59,11 +62,11 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 | es | 55/55 | 48/48 | 1030 | 309 |
 | de | 55/55 | 47/47 | 1020 | 306 |
 | it | 52/52 | 45/45 | 970 | 291 |
-| pt-BR | 51/51 | 29/49 | 800 | 240 |
+| pt-BR | 51/51 | 39/49 | 900 | 270 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
 | sv | 0/58 | 0/47 | 0 | 0 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
-| tr | 65/65 | 15/47 | 800 | 240 |
-| id | 30/55 | 0/46 | 300 | 90 |
+| tr | 65/65 | 25/47 | 900 | 270 |
+| id | 40/55 | 0/46 | 400 | 120 |
 
 The report and individual review files identify the exact stage reached.

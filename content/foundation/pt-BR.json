@@ -11008,9 +11008,9 @@
           "ask": "Choose the plural of pão. «Dois ___ de queijo.»",
           "en": "pães",
           "options": [
-            "pãos",
-            "pões",
-            "pãosões"
+            "mãos",
+            "limões",
+            "pão"
           ],
           "ex": "Pedi mais dois pães.",
           "exEn": "I asked for two more bread rolls."
@@ -11034,9 +11034,9 @@
           "ask": "Choose the plural of mão. «Ela abriu as ___.»",
           "en": "mãos",
           "options": [
-            "mões",
             "mães",
-            "mãoses"
+            "pães",
+            "mão"
           ],
           "ex": "As mãos da criança estavam limpas.",
           "exEn": "The child's hands were clean."
@@ -11056,8 +11056,8 @@
             "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition."
           },
           {
-            "fr": "Atravessamos pela ponte.",
-            "en": "We crossed by way of the bridge.",
+            "fr": "Atravessamos o rio pela ponte.",
+            "en": "We crossed the river by way of the bridge.",
             "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition."
           }
         ],
@@ -11084,11 +11084,11 @@
         },
         {
           "id": "contractions-pelo-num-neste.2",
-          "fr": "Atravessamos pela ponte.",
-          "en": "We crossed by way of the bridge.",
+          "fr": "Atravessamos o rio pela ponte.",
+          "en": "We crossed the river by way of the bridge.",
           "note": "Por with o or a usually becomes pelo or pela. Em can combine with um to make num and with este to make neste. De with aquele gives daquele. Combinations preserve the meaning of the original preposition.",
-          "ex": "Atravessamos pela ponte.",
-          "exEn": "We crossed by way of the bridge.",
+          "ex": "Atravessamos o rio pela ponte.",
+          "exEn": "We crossed the river by way of the bridge.",
           "blank": "pela",
           "alts": [],
           "testable": true
@@ -11229,24 +11229,24 @@
       "category": "grammar",
       "level": "A2",
       "teaching": {
-        "rule": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+        "rule": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
         "examples": [
           {
             "fr": "Acabo de chegar.",
             "en": "I've just arrived.",
-            "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
+            "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
           },
           {
             "fr": "Ela acabou de sair.",
             "en": "She's just left.",
-            "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
+            "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
           }
         ],
         "contrast": [
           {
             "fr": "O filme acabou há pouco.",
             "en": "The film ended a little while ago.",
-            "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
+            "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running."
           }
         ],
         "commonMistake": "Do not interpret every instance of acabar as a recent past. O jogo acabou means the game ended; acabou de jogar means somebody just played."
@@ -11256,7 +11256,7 @@
           "id": "acabar-de-recent-past.1",
           "fr": "Acabo de chegar.",
           "en": "I've just arrived.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "Acabo de chegar.",
           "exEn": "I've just arrived.",
           "blank": "de",
@@ -11267,7 +11267,7 @@
           "id": "acabar-de-recent-past.2",
           "fr": "Ela acabou de sair.",
           "en": "She's just left.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "Ela acabou de sair.",
           "exEn": "She's just left.",
           "blank": "de",
@@ -11278,7 +11278,7 @@
           "id": "acabar-de-recent-past.3",
           "fr": "O filme acabou há pouco.",
           "en": "The film ended a little while ago.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "O filme acabou há pouco.",
           "exEn": "The film ended a little while ago.",
           "blank": "acabou",
@@ -11289,7 +11289,7 @@
           "id": "acabar-de-recent-past.4",
           "fr": "A gente acabou de comer.",
           "en": "We've just eaten.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "A gente acabou de comer.",
           "exEn": "We've just eaten.",
           "blank": "comer",
@@ -11300,7 +11300,7 @@
           "id": "acabar-de-recent-past.5",
           "fr": "O bebê começou a andar.",
           "en": "The baby started walking.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "O bebê começou a andar.",
           "exEn": "The baby started walking.",
           "blank": "a",
@@ -11311,7 +11311,7 @@
           "id": "acabar-de-recent-past.6",
           "fr": "Ele parou de falar.",
           "en": "He stopped talking.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "Ele parou de falar.",
           "exEn": "He stopped talking.",
           "blank": "de",
@@ -11322,7 +11322,7 @@
           "id": "acabar-de-recent-past.7",
           "fr": "Acabamos de receber a carta.",
           "en": "We've just received the letter.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "Acabamos de receber a carta.",
           "exEn": "We've just received the letter.",
           "blank": "receber",
@@ -11333,7 +11333,7 @@
           "id": "acabar-de-recent-past.8",
           "fr": "Elas acabaram de ligar.",
           "en": "They've just called.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "Elas acabaram de ligar.",
           "exEn": "They've just called.",
           "blank": "ligar",
@@ -11344,7 +11344,7 @@
           "id": "acabar-de-recent-past.9",
           "fr": "Comecei a trabalhar cedo.",
           "en": "I started working early.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "Comecei a trabalhar cedo.",
           "exEn": "I started working early.",
           "blank": "trabalhar",
@@ -11355,7 +11355,7 @@
           "id": "acabar-de-recent-past.10",
           "fr": "Ela parou de correr na esquina.",
           "en": "She stopped running at the corner.",
-          "note": "A present form of acabar de followed by an infinitive means an action has just happened. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
+          "note": "Acabar de plus an infinitive can express a recent action. Both acabo de chegar and, very commonly in Brazilian speech, acabei de chegar mean I have just arrived. Compare acabou de sair, has just left, with parou de correr, stopped running, and começou a correr, started running.",
           "ex": "Ela parou de correr na esquina.",
           "exEn": "She stopped running at the corner.",
           "blank": "correr",
@@ -12203,10 +12203,10 @@
         },
         {
           "id": "double-negation.5",
-          "fr": "Ela não vai nunca lá.",
+          "fr": "Ela não vai lá nunca.",
           "en": "She never goes there.",
           "note": "In standard Brazilian Portuguese não comes before the verb when ninguém, nada or nunca follows it: não vi ninguém. Put ninguém before the verb and that word can express the negation on its own: ninguém veio.",
-          "ex": "Ela não vai nunca lá.",
+          "ex": "Ela não vai lá nunca.",
           "exEn": "She never goes there.",
           "blank": "nunca",
           "alts": [],
@@ -12297,16 +12297,16 @@
         },
         {
           "id": "double-negation.p3",
-          "fr": "Não temos leite ___ açúcar.",
-          "ask": "Choose the word that continues the negative list. «Não temos leite ___ açúcar.»",
-          "en": "nem",
+          "fr": "Ninguém chegou.",
+          "ask": "Which neutral report keeps the meaning of Ninguém chegou, moving ninguém after the verb? «Ninguém chegou.»",
+          "en": "Não chegou ninguém.",
           "options": [
-            "porque",
-            "porém",
-            "então"
+            "Chegou alguém.",
+            "Chegou todo mundo.",
+            "Não chegou todo mundo."
           ],
-          "ex": "Não quero chá nem café.",
-          "exEn": "I want neither tea nor coffee."
+          "ex": "Não chegou ninguém antes das oito.",
+          "exEn": "Nobody arrived before eight."
         }
       ]
     },
@@ -12620,11 +12620,11 @@
         },
         {
           "id": "relative-que-onde.10",
-          "fr": "O livro de que gosto acabou.",
-          "en": "The book I'm fond of ended.",
+          "fr": "O livro de que gosto está na mesa.",
+          "en": "The book I like is on the table.",
           "note": "Use que to connect a noun with a clause describing it. Onde introduces a place in which something happens. In formal writing keep a preposition required by the verb, as in o livro de que gosto.",
-          "ex": "O livro de que gosto acabou.",
-          "exEn": "The book I'm fond of ended.",
+          "ex": "O livro de que gosto está na mesa.",
+          "exEn": "The book I like is on the table.",
           "blank": "de que",
           "alts": [],
           "testable": true
@@ -14479,6 +14479,1816 @@
           ],
           "ex": "A partida de domingo também terminou empatada.",
           "exEn": "Sunday's match also ended in a draw."
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+        "examples": [
+          {
+            "fr": "Meu tio é alto.",
+            "en": "My uncle is tall.",
+            "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters."
+          },
+          {
+            "fr": "A Bia é muito calma.",
+            "en": "Bia is very calm.",
+            "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hoje ele está quieto.",
+            "en": "He's quiet today.",
+            "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters."
+          }
+        ],
+        "commonMistake": "Ela está séria hoje describes how she seems today. Ela é séria can describe her usual character; either can be accurate in a suitable setting."
+      },
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Meu tio é alto.",
+          "en": "My uncle is tall.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "Meu tio é alto.",
+          "exEn": "My uncle is tall.",
+          "blank": "alto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "A Bia é muito calma.",
+          "en": "Bia is very calm.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "A Bia é muito calma.",
+          "exEn": "Bia is very calm.",
+          "blank": "calma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Hoje ele está quieto.",
+          "en": "He's quiet today.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "Hoje ele está quieto.",
+          "exEn": "He's quiet today.",
+          "blank": "quieto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Ela tem cabelo curto.",
+          "en": "She has short hair.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "Ela tem cabelo curto.",
+          "exEn": "She has short hair.",
+          "blank": "curto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "O Rui tem olhos castanhos.",
+          "en": "Rui has brown eyes.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "O Rui tem olhos castanhos.",
+          "exEn": "Rui has brown eyes.",
+          "blank": "castanhos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Minha irmã é tímida.",
+          "en": "My sister is shy.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "Minha irmã é tímida.",
+          "exEn": "My sister is shy.",
+          "blank": "tímida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Meu vizinho é gentil.",
+          "en": "My neighbor is kind.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "Meu vizinho é gentil.",
+          "exEn": "My neighbor is kind.",
+          "blank": "gentil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "Meu avô usa óculos.",
+          "en": "My grandfather wears glasses.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "Meu avô usa óculos.",
+          "exEn": "My grandfather wears glasses.",
+          "blank": "óculos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Ele tem uma barba curta.",
+          "en": "He has a short beard.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "Ele tem uma barba curta.",
+          "exEn": "He has a short beard.",
+          "blank": "barba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "A professora está séria agora.",
+          "en": "The teacher looks serious right now.",
+          "note": "Use ser for a characteristic, such as ela é calma, and estar for a current state, such as ela está quieta hoje. Use ter with features like cabelo or olhos. An affectionate diminutive can soften a description, but context matters.",
+          "ex": "A professora está séria agora.",
+          "exEn": "The teacher looks serious right now.",
+          "blank": "séria",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Minha irmã é calma, mas hoje está nervosa.",
+          "ask": "Which describes the speaker's sister's ordinary character? «Minha irmã é calma, mas hoje está nervosa.»",
+          "en": "She is usually calm.",
+          "options": [
+            "She is usually nervous.",
+            "She is usually loud.",
+            "She is usually sad."
+          ],
+          "ex": "Minha irmã costuma ser calma.",
+          "exEn": "My sister is usually calm."
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "Meu irmão tem cabelo curto e preto.",
+          "ask": "What does the speaker say about the hair? «Meu irmão tem cabelo curto e preto.»",
+          "en": "short and black",
+          "options": [
+            "short and blond",
+            "long and black",
+            "long and blond"
+          ],
+          "ex": "O cabelo dele é curto e preto.",
+          "exEn": "His hair is short and black."
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Como reconhecer o Rafael?",
+          "ask": "Choose the expression for wearing glasses. «Como reconhecer o Rafael?»",
+          "en": "Ele usa óculos.",
+          "options": [
+            "Ele usa botas.",
+            "Ele usa um casaco.",
+            "Ele usa boné."
+          ],
+          "ex": "Rafael usa óculos para ler.",
+          "exEn": "Rafael wears glasses to read."
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+        "examples": [
+          {
+            "fr": "Estou feliz com a notícia.",
+            "en": "I'm happy about the news.",
+            "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it."
+          },
+          {
+            "fr": "Fiquei triste quando ela partiu.",
+            "en": "I became sad when she left.",
+            "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ela está preocupada com o filho.",
+            "en": "She's worried about her son.",
+            "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it."
+          }
+        ],
+        "commonMistake": "Saudade can describe missing a person or a place. Do not reduce it to physical pain or a single universal English word."
+      },
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Estou feliz com a notícia.",
+          "en": "I'm happy about the news.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Estou feliz com a notícia.",
+          "exEn": "I'm happy about the news.",
+          "blank": "feliz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Fiquei triste quando ela partiu.",
+          "en": "I became sad when she left.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Fiquei triste quando ela partiu.",
+          "exEn": "I became sad when she left.",
+          "blank": "triste",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Ela está preocupada com o filho.",
+          "en": "She's worried about her son.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Ela está preocupada com o filho.",
+          "exEn": "She's worried about her son.",
+          "blank": "preocupada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "O Rui ficou surpreso.",
+          "en": "Rui was surprised.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "O Rui ficou surpreso.",
+          "exEn": "Rui was surprised.",
+          "blank": "surpreso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Estou com saudade de casa.",
+          "en": "I miss home.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Estou com saudade de casa.",
+          "exEn": "I miss home.",
+          "blank": "saudade",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Meu irmão está animado para o show.",
+          "en": "My brother is excited about the concert.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Meu irmão está animado para o show.",
+          "exEn": "My brother is excited about the concert.",
+          "blank": "animado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "A Bia ficou aliviada com a resposta.",
+          "en": "Bia felt relieved by the answer.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "A Bia ficou aliviada com a resposta.",
+          "exEn": "Bia felt relieved by the answer.",
+          "blank": "aliviada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "Senti vergonha do erro.",
+          "en": "I felt embarrassed by the mistake.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Senti vergonha do erro.",
+          "exEn": "I felt embarrassed by the mistake.",
+          "blank": "vergonha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Estou com raiva disso.",
+          "en": "I'm angry about that.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Estou com raiva disso.",
+          "exEn": "I'm angry about that.",
+          "blank": "raiva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Ela ficou contente com o convite.",
+          "en": "She was pleased by the invitation.",
+          "note": "Estar plus an adjective names an emotional state, while ficar can describe the moment that state changes. Brazilian speakers often use estar com medo or estar com saudade. Link the feeling with the event that explains it.",
+          "ex": "Ela ficou contente com o convite.",
+          "exEn": "She was pleased by the invitation.",
+          "blank": "contente",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Estou com saudade da minha irmã.",
+          "ask": "How does the speaker feel about their sister? «Estou com saudade da minha irmã.»",
+          "en": "They miss her.",
+          "options": [
+            "They fear her.",
+            "They are angry with her.",
+            "They are surprised by her."
+          ],
+          "ex": "Sinto saudade da minha irmã.",
+          "exEn": "I miss my sister."
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Depois da ligação, fiquei aliviado.",
+          "ask": "What happened after the call? «Depois da ligação, fiquei aliviado.»",
+          "en": "I felt relieved.",
+          "options": [
+            "I became worried.",
+            "I got angry.",
+            "I felt embarrassed."
+          ],
+          "ex": "A ligação me deixou aliviado.",
+          "exEn": "The call left me relieved."
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "A Bia está preocupada com a viagem.",
+          "ask": "Which word means worried? «A Bia está preocupada com a viagem.»",
+          "en": "preocupada",
+          "options": [
+            "viagem",
+            "está",
+            "com"
+          ],
+          "ex": "Ela parecia preocupada antes de sair.",
+          "exEn": "She seemed worried before leaving."
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+        "examples": [
+          {
+            "fr": "O rio passa pela cidade.",
+            "en": "The river runs through town.",
+            "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit."
+          },
+          {
+            "fr": "O lago fica atrás da casa.",
+            "en": "The lake is behind the house.",
+            "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vimos uma árvore enorme.",
+            "en": "We saw a huge tree.",
+            "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit."
+          }
+        ],
+        "commonMistake": "Mata can name an area of woods in a nature report. The context in a mata perto do rio points to a place."
+      },
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "O rio passa pela cidade.",
+          "en": "The river runs through town.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "O rio passa pela cidade.",
+          "exEn": "The river runs through town.",
+          "blank": "rio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "O lago fica atrás da casa.",
+          "en": "The lake is behind the house.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "O lago fica atrás da casa.",
+          "exEn": "The lake is behind the house.",
+          "blank": "lago",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Vimos uma árvore enorme.",
+          "en": "We saw a huge tree.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "Vimos uma árvore enorme.",
+          "exEn": "We saw a huge tree.",
+          "blank": "árvore",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "O pássaro cantou cedo.",
+          "en": "The bird sang early.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "O pássaro cantou cedo.",
+          "exEn": "The bird sang early.",
+          "blank": "pássaro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "O peixe pulou na água.",
+          "en": "The fish jumped in the water.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "O peixe pulou na água.",
+          "exEn": "The fish jumped in the water.",
+          "blank": "peixe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Um cavalo correu no campo.",
+          "en": "A horse ran across the field.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "Um cavalo correu no campo.",
+          "exEn": "A horse ran across the field.",
+          "blank": "cavalo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "Há muita sombra na mata.",
+          "en": "There's a lot of shade in the woods.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "Há muita sombra na mata.",
+          "exEn": "There's a lot of shade in the woods.",
+          "blank": "mata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "A montanha fica ao norte.",
+          "en": "The mountain is to the north.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "A montanha fica ao norte.",
+          "exEn": "The mountain is to the north.",
+          "blank": "montanha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "Vi uma vaca perto da cerca.",
+          "en": "I saw a cow near the fence.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "Vi uma vaca perto da cerca.",
+          "exEn": "I saw a cow near the fence.",
+          "blank": "vaca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "A flor abriu hoje.",
+          "en": "The flower opened today.",
+          "note": "Match common animals with the places described around them. Rio is river and lago is lake; mata can mean woods or forest. Use these words in short descriptions of what you see, hear or visit.",
+          "ex": "A flor abriu hoje.",
+          "exEn": "The flower opened today.",
+          "blank": "flor",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Atravessamos o rio de barco.",
+          "ask": "Which place contains flowing water in this description? «Atravessamos o rio de barco.»",
+          "en": "a river",
+          "options": [
+            "a hill",
+            "a forest",
+            "a field"
+          ],
+          "ex": "O rio corre para o mar.",
+          "exEn": "The river flows to the sea."
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "A criança viu um cavalo no campo.",
+          "ask": "Which animal did the child see? «A criança viu um cavalo no campo.»",
+          "en": "a horse",
+          "options": [
+            "a cow",
+            "a bird",
+            "a fish"
+          ],
+          "ex": "O cavalo bebeu água.",
+          "exEn": "The horse drank water."
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "Seguimos pela mata, entre as árvores.",
+          "ask": "What does mata mean here? «Seguimos pela mata, entre as árvores.»",
+          "en": "woods",
+          "options": [
+            "a city square",
+            "a riverbed",
+            "an open beach"
+          ],
+          "ex": "O caminho entra na mata.",
+          "exEn": "The path leads into the woods."
+        }
+      ]
+    },
+    {
+      "id": "ficar-uses",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+        "examples": [
+          {
+            "fr": "A escola fica perto do rio.",
+            "en": "The school is near the river.",
+            "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense."
+          },
+          {
+            "fr": "Ontem fiquei muito feliz.",
+            "en": "Yesterday I became very happy.",
+            "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vou ficar em casa hoje.",
+            "en": "I'm going to stay home today.",
+            "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense."
+          }
+        ],
+        "commonMistake": "O banco fica aqui gives a location. Eu fico aqui can mean I will stay here. The same form has a different sense with a different subject and setting."
+      },
+      "items": [
+        {
+          "id": "ficar-uses.1",
+          "fr": "A escola fica perto do rio.",
+          "en": "The school is near the river.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "A escola fica perto do rio.",
+          "exEn": "The school is near the river.",
+          "blank": "fica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.2",
+          "fr": "Ontem fiquei muito feliz.",
+          "en": "Yesterday I became very happy.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "Ontem fiquei muito feliz.",
+          "exEn": "Yesterday I became very happy.",
+          "blank": "fiquei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.3",
+          "fr": "Vou ficar em casa hoje.",
+          "en": "I'm going to stay home today.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "Vou ficar em casa hoje.",
+          "exEn": "I'm going to stay home today.",
+          "blank": "ficar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.4",
+          "fr": "Pode ficar com a caneta.",
+          "en": "You can keep the pen.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "Pode ficar com a caneta.",
+          "exEn": "You can keep the pen.",
+          "blank": "ficar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.5",
+          "fr": "Ela ficou de me ligar.",
+          "en": "She agreed to call me.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "Ela ficou de me ligar.",
+          "exEn": "She agreed to call me.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.6",
+          "fr": "O leite ficou frio.",
+          "en": "The milk went cold.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "O leite ficou frio.",
+          "exEn": "The milk went cold.",
+          "blank": "frio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.7",
+          "fr": "Onde fica a saída?",
+          "en": "Where is the exit?",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "Onde fica a saída?",
+          "exEn": "Where is the exit?",
+          "blank": "fica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.8",
+          "fr": "Nós ficamos lá até tarde.",
+          "en": "We stayed there until late.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "Nós ficamos lá até tarde.",
+          "exEn": "We stayed there until late.",
+          "blank": "ficamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.9",
+          "fr": "O céu ficou escuro.",
+          "en": "The sky grew dark.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "O céu ficou escuro.",
+          "exEn": "The sky grew dark.",
+          "blank": "escuro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ficar-uses.10",
+          "fr": "Ele vai ficar com o ingresso.",
+          "en": "He's going to keep the ticket.",
+          "note": "Ficar can locate a place, describe a change of state, or mean stay somewhere. Ficar com can mean keep something; ficar de plus an infinitive can report an arrangement. Look at the complement to identify the sense.",
+          "ex": "Ele vai ficar com o ingresso.",
+          "exEn": "He's going to keep the ticket.",
+          "blank": "ficar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ficar-uses.p1",
+          "fr": "O museu fica na praça.",
+          "ask": "Which meaning fits the place name? «O museu fica na praça.»",
+          "en": "is located",
+          "options": [
+            "becomes",
+            "keeps an object",
+            "agrees to act"
+          ],
+          "ex": "O museu fica no centro.",
+          "exEn": "The museum is downtown."
+        },
+        {
+          "id": "ficar-uses.p2",
+          "fr": "A Lia ficou de mandar o endereço.",
+          "ask": "What did Lia agree to do? «A Lia ficou de mandar o endereço.»",
+          "en": "send the address",
+          "options": [
+            "keep the address secret",
+            "stay at the address",
+            "ask for the address"
+          ],
+          "ex": "Ela ficou de mandar a foto também.",
+          "exEn": "She agreed to send the photo too."
+        },
+        {
+          "id": "ficar-uses.p3",
+          "fr": "Pode ficar com o livro.",
+          "ask": "What permission is given? «Pode ficar com o livro.»",
+          "en": "You can keep the book.",
+          "options": [
+            "You must return the book now.",
+            "You must locate the book.",
+            "You can buy a new book."
+          ],
+          "ex": "Pode ficar com este exemplar.",
+          "exEn": "You can keep this copy."
+        }
+      ]
+    },
+    {
+      "id": "saber-vs-conhecer",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+        "examples": [
+          {
+            "fr": "Eu sei a resposta.",
+            "en": "I know the answer.",
+            "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time."
+          },
+          {
+            "fr": "Ela conhece Recife.",
+            "en": "She knows Recife.",
+            "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Você sabe nadar?",
+            "en": "Can you swim?",
+            "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time."
+          }
+        ],
+        "commonMistake": "Eu sei quem ela é means I know who she is. Eu conheço ela in everyday conversation can mean I know her personally."
+      },
+      "items": [
+        {
+          "id": "saber-vs-conhecer.1",
+          "fr": "Eu sei a resposta.",
+          "en": "I know the answer.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Eu sei a resposta.",
+          "exEn": "I know the answer.",
+          "blank": "sei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.2",
+          "fr": "Ela conhece Recife.",
+          "en": "She knows Recife.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Ela conhece Recife.",
+          "exEn": "She knows Recife.",
+          "blank": "conhece",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.3",
+          "fr": "Você sabe nadar?",
+          "en": "Can you swim?",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Você sabe nadar?",
+          "exEn": "Can you swim?",
+          "blank": "sabe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.4",
+          "fr": "Eu conheço sua irmã.",
+          "en": "I know your sister.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Eu conheço sua irmã.",
+          "exEn": "I know your sister.",
+          "blank": "conheço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.5",
+          "fr": "Não sei o endereço.",
+          "en": "I don't know the address.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Não sei o endereço.",
+          "exEn": "I don't know the address.",
+          "blank": "sei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.6",
+          "fr": "Quer conhecer a cidade?",
+          "en": "Would you like to get to know the city?",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Quer conhecer a cidade?",
+          "exEn": "Would you like to get to know the city?",
+          "blank": "conhecer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.7",
+          "fr": "Ele sabe cozinhar.",
+          "en": "He knows how to cook.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Ele sabe cozinhar.",
+          "exEn": "He knows how to cook.",
+          "blank": "sabe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.8",
+          "fr": "Nós conhecemos o bairro.",
+          "en": "We know the neighborhood.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Nós conhecemos o bairro.",
+          "exEn": "We know the neighborhood.",
+          "blank": "conhecemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.9",
+          "fr": "Sei que hoje é sexta.",
+          "en": "I know that today is Friday.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Sei que hoje é sexta.",
+          "exEn": "I know that today is Friday.",
+          "blank": "Sei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conhecer.10",
+          "fr": "Conheci a Bia ontem.",
+          "en": "I met Bia yesterday.",
+          "note": "Use saber for facts and learned abilities: sei a resposta, sei nadar. Use conhecer for being acquainted with a person or familiar with a place. With a person, conhecer in the past can mean meet for the first time.",
+          "ex": "Conheci a Bia ontem.",
+          "exEn": "I met Bia yesterday.",
+          "blank": "Conheci",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "saber-vs-conhecer.p1",
+          "fr": "Você ___ dirigir?",
+          "ask": "Choose the verb for a learned skill. «Você ___ dirigir?»",
+          "en": "sabe",
+          "options": [
+            "conhece",
+            "encontra",
+            "visita"
+          ],
+          "ex": "Ele sabe dirigir à noite.",
+          "exEn": "He knows how to drive at night."
+        },
+        {
+          "id": "saber-vs-conhecer.p2",
+          "fr": "a nova professora",
+          "ask": "Which means knowing the person personally? «a nova professora»",
+          "en": "Conheço a nova professora.",
+          "options": [
+            "Sei o nome da professora.",
+            "Sei onde a professora mora.",
+            "Sei que ela chegou."
+          ],
+          "ex": "Conheci a professora na escola.",
+          "exEn": "I met the teacher at school."
+        },
+        {
+          "id": "saber-vs-conhecer.p3",
+          "fr": "Sei onde fica a loja.",
+          "ask": "What information is known? «Sei onde fica a loja.»",
+          "en": "the shop's location",
+          "options": [
+            "the owner's name",
+            "the staff personally",
+            "the opening time"
+          ],
+          "ex": "Sabemos onde fica a nova loja.",
+          "exEn": "We know where the new shop is."
+        }
+      ]
+    },
+    {
+      "id": "open-closed-e-o",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+        "examples": [
+          {
+            "fr": "Meu avô usa chapéu.",
+            "en": "My grandfather wears a hat.",
+            "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety."
+          },
+          {
+            "fr": "Minha avó canta bem.",
+            "en": "My grandmother sings well.",
+            "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tem um ovo no prato.",
+            "en": "There's an egg on the plate.",
+            "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety."
+          }
+        ],
+        "commonMistake": "The lack of a written accent does not prove the vowel is closed. A written comparison can name a contrast but cannot establish that you heard it."
+      },
+      "items": [
+        {
+          "id": "open-closed-e-o.1",
+          "fr": "Meu avô usa chapéu.",
+          "en": "My grandfather wears a hat.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Meu avô usa chapéu.",
+          "exEn": "My grandfather wears a hat.",
+          "blank": "avô",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.2",
+          "fr": "Minha avó canta bem.",
+          "en": "My grandmother sings well.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Minha avó canta bem.",
+          "exEn": "My grandmother sings well.",
+          "blank": "avó",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.3",
+          "fr": "Tem um ovo no prato.",
+          "en": "There's an egg on the plate.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Tem um ovo no prato.",
+          "exEn": "There's an egg on the plate.",
+          "blank": "ovo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.4",
+          "fr": "Os ovos estão cozidos.",
+          "en": "The eggs are cooked.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Os ovos estão cozidos.",
+          "exEn": "The eggs are cooked.",
+          "blank": "ovos",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.5",
+          "fr": "Só tenho um pé livre.",
+          "en": "I have only one free foot.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Só tenho um pé livre.",
+          "exEn": "I have only one free foot.",
+          "blank": "pé",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.6",
+          "fr": "Comprei três livros.",
+          "en": "I bought three books.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Comprei três livros.",
+          "exEn": "I bought three books.",
+          "blank": "três",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.7",
+          "fr": "Vamos tomar um café.",
+          "en": "Let's have a coffee.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Vamos tomar um café.",
+          "exEn": "Let's have a coffee.",
+          "blank": "café",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.8",
+          "fr": "Você quer sentar aqui?",
+          "en": "Would you like to sit here?",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Você quer sentar aqui?",
+          "exEn": "Would you like to sit here?",
+          "blank": "Você",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.9",
+          "fr": "As avós trocaram fotos.",
+          "en": "The grandmothers exchanged photos.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "As avós trocaram fotos.",
+          "exEn": "The grandmothers exchanged photos.",
+          "blank": "avós",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "open-closed-e-o.10",
+          "fr": "Os avôs conversaram no banco.",
+          "en": "The grandfathers talked on the bench.",
+          "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
+          "ex": "Os avôs conversaram no banco.",
+          "exEn": "The grandfathers talked on the bench.",
+          "blank": "avôs",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "open-closed-e-o.p1",
+          "fr": "avó / avô",
+          "ask": "Which written word has a closed stressed o? «avó / avô»",
+          "en": "avô",
+          "options": [
+            "avó",
+            "both words",
+            "neither word"
+          ],
+          "ex": "Meu avô morava longe.",
+          "exEn": "My grandfather lived far away."
+        },
+        {
+          "id": "open-closed-e-o.p2",
+          "fr": "café / você",
+          "ask": "How do the final vowels compare? «café / você»",
+          "en": "open é versus closed ê",
+          "options": [
+            "both are unstressed",
+            "both have closed ê",
+            "both have open é"
+          ],
+          "ex": "Você tomou café?",
+          "exEn": "Did you have coffee?"
+        },
+        {
+          "id": "open-closed-e-o.p3",
+          "fr": "ovo / ovos",
+          "ask": "What usually happens to the stressed o in the plural of ovo? «ovo / ovos»",
+          "en": "it changes from closed to open",
+          "options": [
+            "it becomes nasal",
+            "it becomes unstressed",
+            "it always disappears"
+          ],
+          "ex": "Um ovo caiu; os outros ovos ficaram na caixa.",
+          "exEn": "One egg fell; the other eggs stayed in the box."
+        }
+      ]
+    },
+    {
+      "id": "coda-l-vocalisation",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+        "examples": [
+          {
+            "fr": "O sol apareceu cedo.",
+            "en": "The sun came out early.",
+            "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary."
+          },
+          {
+            "fr": "Quero pouco sal.",
+            "en": "I want little salt.",
+            "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ele dormiu mal.",
+            "en": "He slept badly.",
+            "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary."
+          }
+        ],
+        "commonMistake": "Pronunciation alone does not always distinguish mal, badly, from mau, bad. Use the context and grammar to choose their spelling."
+      },
+      "items": [
+        {
+          "id": "coda-l-vocalisation.1",
+          "fr": "O sol apareceu cedo.",
+          "en": "The sun came out early.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "O sol apareceu cedo.",
+          "exEn": "The sun came out early.",
+          "blank": "sol",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.2",
+          "fr": "Quero pouco sal.",
+          "en": "I want little salt.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "Quero pouco sal.",
+          "exEn": "I want little salt.",
+          "blank": "sal",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.3",
+          "fr": "Ele dormiu mal.",
+          "en": "He slept badly.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "Ele dormiu mal.",
+          "exEn": "He slept badly.",
+          "blank": "mal",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.4",
+          "fr": "Foi um mau sinal.",
+          "en": "It was a bad sign.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "Foi um mau sinal.",
+          "exEn": "It was a bad sign.",
+          "blank": "mau",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.5",
+          "fr": "O papel está na pasta.",
+          "en": "The paper is in the folder.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "O papel está na pasta.",
+          "exEn": "The paper is in the folder.",
+          "blank": "papel",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.6",
+          "fr": "O anel ficou pequeno.",
+          "en": "The ring became too small.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "O anel ficou pequeno.",
+          "exEn": "The ring became too small.",
+          "blank": "anel",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.7",
+          "fr": "O gol foi lindo.",
+          "en": "The goal was beautiful.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "O gol foi lindo.",
+          "exEn": "The goal was beautiful.",
+          "blank": "gol",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.8",
+          "fr": "A lua já apareceu.",
+          "en": "The moon has already appeared.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "A lua já apareceu.",
+          "exEn": "The moon has already appeared.",
+          "blank": "lua",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.9",
+          "fr": "A parte alta da rua é calma.",
+          "en": "The upper part of the street is quiet.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "A parte alta da rua é calma.",
+          "exEn": "The upper part of the street is quiet.",
+          "blank": "alta",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-l-vocalisation.10",
+          "fr": "Esse local é seguro.",
+          "en": "This place is safe.",
+          "note": "In much of Brazil, l at the end of a syllable sounds like a u-like glide. This can make mal and mau sound alike. An l at the beginning of a syllable, as in lua, does not follow this coda pattern. Regional realizations vary.",
+          "ex": "Esse local é seguro.",
+          "exEn": "This place is safe.",
+          "blank": "local",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "coda-l-vocalisation.p1",
+          "fr": "sol / lua",
+          "ask": "Which l is syllable-final? «sol / lua»",
+          "en": "the l in sol",
+          "options": [
+            "the l in lua",
+            "both l sounds",
+            "neither l sound"
+          ],
+          "ex": "O sol e a lua aparecem no desenho.",
+          "exEn": "The sun and moon appear in the drawing."
+        },
+        {
+          "id": "coda-l-vocalisation.p2",
+          "fr": "papel",
+          "ask": "What sound can final l resemble in much of Brazil? «papel»",
+          "en": "a u-like glide",
+          "options": [
+            "an initial lh sound",
+            "a syllabic m",
+            "a strong r"
+          ],
+          "ex": "Dobrei o papel ao meio.",
+          "exEn": "I folded the paper in half."
+        },
+        {
+          "id": "coda-l-vocalisation.p3",
+          "fr": "Ela dormiu ___ ontem.",
+          "ask": "Choose the adverb in this sentence, even if the alternatives sound alike. «Ela dormiu ___ ontem.»",
+          "en": "mal",
+          "options": [
+            "mau",
+            "maus",
+            "má"
+          ],
+          "ex": "Ela dormiu mal por causa do barulho.",
+          "exEn": "She slept badly because of the noise."
+        }
+      ]
+    },
+    {
+      "id": "coda-s-variation",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+        "examples": [
+          {
+            "fr": "São dois dias de viagem.",
+            "en": "It's a two-day trip.",
+            "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing."
+          },
+          {
+            "fr": "As casas ficam perto.",
+            "en": "The houses are close by.",
+            "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pegue as chaves.",
+            "en": "Take the keys.",
+            "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing."
+          }
+        ],
+        "commonMistake": "A sh-like sound in dois from a Rio speaker is not a cue to spell the word with ch. Listen for the following sound and the speaker's variety."
+      },
+      "items": [
+        {
+          "id": "coda-s-variation.1",
+          "fr": "São dois dias de viagem.",
+          "en": "It's a two-day trip.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "São dois dias de viagem.",
+          "exEn": "It's a two-day trip.",
+          "blank": "dois",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.2",
+          "fr": "As casas ficam perto.",
+          "en": "The houses are close by.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "As casas ficam perto.",
+          "exEn": "The houses are close by.",
+          "blank": "casas",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.3",
+          "fr": "Pegue as chaves.",
+          "en": "Take the keys.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "Pegue as chaves.",
+          "exEn": "Take the keys.",
+          "blank": "as",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.4",
+          "fr": "Li três páginas hoje.",
+          "en": "I read three pages today.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "Li três páginas hoje.",
+          "exEn": "I read three pages today.",
+          "blank": "três",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.5",
+          "fr": "A festa foi na rua.",
+          "en": "The party was in the street.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "A festa foi na rua.",
+          "exEn": "The party was in the street.",
+          "blank": "festa",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.6",
+          "fr": "Estamos mesmo aqui.",
+          "en": "We really are here.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "Estamos mesmo aqui.",
+          "exEn": "We really are here.",
+          "blank": "mesmo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.7",
+          "fr": "Os meninos já saíram.",
+          "en": "The boys already left.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "Os meninos já saíram.",
+          "exEn": "The boys already left.",
+          "blank": "meninos",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.8",
+          "fr": "Os pés ficaram frios.",
+          "en": "Our feet got cold.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "Os pés ficaram frios.",
+          "exEn": "Our feet got cold.",
+          "blank": "pés",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.9",
+          "fr": "As botas estão novas.",
+          "en": "The boots are new.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "As botas estão novas.",
+          "exEn": "The boots are new.",
+          "blank": "botas",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "coda-s-variation.10",
+          "fr": "Esperei dez minutos.",
+          "en": "I waited ten minutes.",
+          "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
+          "ex": "Esperei dez minutos.",
+          "exEn": "I waited ten minutes.",
+          "blank": "dez",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "coda-s-variation.p1",
+          "fr": "dois",
+          "ask": "A speaker from Rio gives the final s a sh-like sound. What changes in the spelling? «dois»",
+          "en": "nothing; the word remains dois",
+          "options": [
+            "s must become ch",
+            "the i disappears",
+            "the word becomes singular"
+          ],
+          "ex": "Dois alunos chegaram juntos.",
+          "exEn": "Two students arrived together."
+        },
+        {
+          "id": "coda-s-variation.p2",
+          "fr": "os gatos / os patos",
+          "ask": "Which following sound can favor a voiced sibilant at the word boundary? «os gatos / os patos»",
+          "en": "the g in gatos",
+          "options": [
+            "the p in patos",
+            "both are voiced initial stops",
+            "neither word begins with a consonant"
+          ],
+          "ex": "Os gatos dormem na sala.",
+          "exEn": "The cats sleep in the living room."
+        },
+        {
+          "id": "coda-s-variation.p3",
+          "fr": "sala / festa",
+          "ask": "Which s is at the start of a syllable rather than in coda position? «sala / festa»",
+          "en": "the first s of sala",
+          "options": [
+            "the s in festa",
+            "both s sounds",
+            "neither s sound"
+          ],
+          "ex": "A festa aconteceu na sala.",
+          "exEn": "The party took place in the living room."
+        }
+      ]
+    },
+    {
+      "id": "am-ao-endings",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+        "examples": [
+          {
+            "fr": "Ontem eles chegaram tarde.",
+            "en": "Yesterday they arrived late.",
+            "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future."
+          },
+          {
+            "fr": "Amanhã chegarão cedo.",
+            "en": "Tomorrow they will arrive early.",
+            "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Elas falaram comigo ontem.",
+            "en": "They spoke to me yesterday.",
+            "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future."
+          }
+        ],
+        "commonMistake": "Do not infer the time from the similar nasal ending sound alone. Locate the main stress and check time cues such as ontem and amanhã."
+      },
+      "items": [
+        {
+          "id": "am-ao-endings.1",
+          "fr": "Ontem eles chegaram tarde.",
+          "en": "Yesterday they arrived late.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Ontem eles chegaram tarde.",
+          "exEn": "Yesterday they arrived late.",
+          "blank": "chegaram",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.2",
+          "fr": "Amanhã chegarão cedo.",
+          "en": "Tomorrow they will arrive early.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Amanhã chegarão cedo.",
+          "exEn": "Tomorrow they will arrive early.",
+          "blank": "chegarão",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.3",
+          "fr": "Elas falaram comigo ontem.",
+          "en": "They spoke to me yesterday.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Elas falaram comigo ontem.",
+          "exEn": "They spoke to me yesterday.",
+          "blank": "falaram",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.4",
+          "fr": "Os guias falarão amanhã.",
+          "en": "The guides will speak tomorrow.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Os guias falarão amanhã.",
+          "exEn": "The guides will speak tomorrow.",
+          "blank": "falarão",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.5",
+          "fr": "Os meninos voltaram hoje cedo.",
+          "en": "The boys returned early today.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Os meninos voltaram hoje cedo.",
+          "exEn": "The boys returned early today.",
+          "blank": "voltaram",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.6",
+          "fr": "Meus primos voltarão em julho.",
+          "en": "My cousins will return in July.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Meus primos voltarão em julho.",
+          "exEn": "My cousins will return in July.",
+          "blank": "voltarão",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.7",
+          "fr": "Os amigos mandaram a foto.",
+          "en": "The friends sent the photo.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Os amigos mandaram a foto.",
+          "exEn": "The friends sent the photo.",
+          "blank": "mandaram",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.8",
+          "fr": "Amanhã mandarão a resposta.",
+          "en": "Tomorrow they will send the answer.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Amanhã mandarão a resposta.",
+          "exEn": "Tomorrow they will send the answer.",
+          "blank": "mandarão",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.9",
+          "fr": "Eles passaram por aqui.",
+          "en": "They passed by here.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Eles passaram por aqui.",
+          "exEn": "They passed by here.",
+          "blank": "passaram",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "am-ao-endings.10",
+          "fr": "Os alunos passarão por aqui depois.",
+          "en": "The students will pass by here later.",
+          "note": "The last syllable of chegaram is unstressed: the emphasis falls on ga. In chegarão the last syllable rão is stressed. This contrast commonly distinguishes third-person plural completed past from the written future.",
+          "ex": "Os alunos passarão por aqui depois.",
+          "exEn": "The students will pass by here later.",
+          "blank": "passarão",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "am-ao-endings.p1",
+          "fr": "chegaram / chegarão",
+          "ask": "Which form has final stress? «chegaram / chegarão»",
+          "en": "chegarão",
+          "options": [
+            "chegaram",
+            "both words",
+            "neither word"
+          ],
+          "ex": "Eles chegarão na sexta.",
+          "exEn": "They will arrive on Friday."
+        },
+        {
+          "id": "am-ao-endings.p2",
+          "fr": "Ontem elas ___ para casa.",
+          "ask": "Choose the completed-past form for yesterday. «Ontem elas ___ para casa.»",
+          "en": "voltaram",
+          "options": [
+            "voltarão",
+            "voltar",
+            "voltaria"
+          ],
+          "ex": "Ontem voltaram depois do jogo.",
+          "exEn": "Yesterday they returned after the game."
+        },
+        {
+          "id": "am-ao-endings.p3",
+          "fr": "Os portões fecharão às oito.",
+          "ask": "What does the written notice say will happen? «Os portões fecharão às oito.»",
+          "en": "the gates will close at eight",
+          "options": [
+            "the gates closed yesterday",
+            "the gates are broken",
+            "the gates opened at eight"
+          ],
+          "ex": "Os portões fecharão cedo hoje.",
+          "exEn": "The gates will close early today."
+        }
+      ]
+    },
+    {
+      "id": "epenthetic-vowel-br",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+        "examples": [
+          {
+            "fr": "O advogado chegou cedo.",
+            "en": "The lawyer arrived early.",
+            "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i."
+          },
+          {
+            "fr": "Ela trabalha como advogada.",
+            "en": "She works as a lawyer.",
+            "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O pneu furou.",
+            "en": "The tire went flat.",
+            "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i."
+          }
+        ],
+        "commonMistake": "Do not prescribe an inserted vowel for every speaker or every cluster. A learner may hear an extra vowel-like sound even when the written form is unchanged."
+      },
+      "items": [
+        {
+          "id": "epenthetic-vowel-br.1",
+          "fr": "O advogado chegou cedo.",
+          "en": "The lawyer arrived early.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "O advogado chegou cedo.",
+          "exEn": "The lawyer arrived early.",
+          "blank": "advogado",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.2",
+          "fr": "Ela trabalha como advogada.",
+          "en": "She works as a lawyer.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "Ela trabalha como advogada.",
+          "exEn": "She works as a lawyer.",
+          "blank": "advogada",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.3",
+          "fr": "O pneu furou.",
+          "en": "The tire went flat.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "O pneu furou.",
+          "exEn": "The tire went flat.",
+          "blank": "pneu",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.4",
+          "fr": "Troquei dois pneus.",
+          "en": "I changed two tires.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "Troquei dois pneus.",
+          "exEn": "I changed two tires.",
+          "blank": "pneus",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.5",
+          "fr": "Gosto desse ritmo.",
+          "en": "I like this rhythm.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "Gosto desse ritmo.",
+          "exEn": "I like this rhythm.",
+          "blank": "ritmo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.6",
+          "fr": "O ritmo ficou mais lento.",
+          "en": "The rhythm became slower.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "O ritmo ficou mais lento.",
+          "exEn": "The rhythm became slower.",
+          "blank": "ritmo",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.7",
+          "fr": "O clube tem uma piscina.",
+          "en": "The club has a swimming pool.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "O clube tem uma piscina.",
+          "exEn": "The club has a swimming pool.",
+          "blank": "clube",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.8",
+          "fr": "Assinei um contrato hoje.",
+          "en": "I signed a contract today.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "Assinei um contrato hoje.",
+          "exEn": "I signed a contract today.",
+          "blank": "contrato",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.9",
+          "fr": "Não conheço esse rap.",
+          "en": "I don't know that rap track.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "Não conheço esse rap.",
+          "exEn": "I don't know that rap track.",
+          "blank": "rap",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "epenthetic-vowel-br.10",
+          "fr": "O pneu novo chegou.",
+          "en": "The new tire arrived.",
+          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "ex": "O pneu novo chegou.",
+          "exEn": "The new tire arrived.",
+          "blank": "pneu",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "epenthetic-vowel-br.p1",
+          "fr": "a tire",
+          "ask": "Which standard spelling fits even when a vowel is heard between the first two consonants? «a tire»",
+          "en": "pneu",
+          "options": [
+            "pineu",
+            "pineú",
+            "pnéu"
+          ],
+          "ex": "O pneu da bicicleta está cheio.",
+          "exEn": "The bicycle tire is inflated."
+        },
+        {
+          "id": "epenthetic-vowel-br.p2",
+          "fr": "advogado",
+          "ask": "Where can an additional i-like vowel be heard in this word? «advogado»",
+          "en": "between d and v",
+          "options": [
+            "before a",
+            "after the final o",
+            "between the two final vowels"
+          ],
+          "ex": "O advogado falou comigo.",
+          "exEn": "The lawyer spoke to me."
+        },
+        {
+          "id": "epenthetic-vowel-br.p3",
+          "fr": "ritmo",
+          "ask": "What happens to standard spelling if a speaker inserts a vowel in ritmo?",
+          "en": "it remains ritmo",
+          "options": [
+            "it must be ritimo",
+            "it loses the t",
+            "it must be rítmo"
+          ],
+          "ex": "Aprendi o ritmo da música.",
+          "exEn": "I learned the rhythm of the music."
         }
       ]
     }

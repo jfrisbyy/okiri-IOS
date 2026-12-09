@@ -9345,16 +9345,16 @@
         {
           "id": "soft-g.p1",
           "fr": "dağ",
-          "en": "ğ",
+          "en": "The vowel is typically lengthened.",
           "options": [
-            "g",
-            "k",
-            "y"
+            "Add a strong final g.",
+            "End in a sharp sh.",
+            "Change a to i."
           ],
           "ex": "Dağ yüksek.",
           "exEn": "The mountain is high.",
           "mode": "recognition",
-          "ask": "Which final letter is written here? dağ"
+          "ask": "How is final ğ usually realized after this back vowel? dağ"
         },
         {
           "id": "soft-g.p2",
@@ -10278,17 +10278,17 @@
         },
         {
           "id": "question-intonation.p2",
-          "fr": "Kim geldi?",
-          "en": "The identity of the person who came.",
+          "fr": "Ali geldi mi?",
+          "en": "The last syllable of geldi, before mi.",
           "options": [
-            "The time of arrival.",
-            "Whether it rained.",
-            "The number of tickets."
+            "The word mi alone.",
+            "The first vowel of Ali in every reading.",
+            "Both syllables of Ali equally."
           ],
-          "ex": "Kim geldi?",
-          "exEn": "Who came?",
+          "ex": "Ali geldi mi?",
+          "exEn": "Did Ali arrive?",
           "mode": "recognition",
-          "ask": "Which information is missing? Kim geldi?"
+          "ask": "In the neutral particle question, where is the usual pitch peak? Ali geldi mi?"
         },
         {
           "id": "question-intonation.p3",
@@ -11948,17 +11948,17 @@
         },
         {
           "id": "typing-turkish-letters.p3",
-          "fr": "görüşürüz",
-          "en": "See you.",
+          "fr": "Yarın ___!",
+          "en": "görüşürüz",
           "options": [
-            "Good morning.",
-            "Thank you.",
-            "Enjoy your meal."
+            "goruçuruz",
+            "gürüsörüz",
+            "goruşeriz"
           ],
           "ex": "Yarın görüşürüz.",
           "exEn": "See you tomorrow.",
           "mode": "recognition",
-          "ask": "Which farewell is written with the Turkish letters ö, ş and ü? görüşürüz"
+          "ask": "Choose the standard Turkish spelling of the farewell meaning see you. Yarın ___!"
         }
       ]
     },
@@ -12878,7 +12878,7 @@
           "ex": "Gidelim mi?",
           "exEn": "Shall we go?",
           "mode": "recognition",
-          "ask": "Who is invited to act? Gidelim mi?"
+          "ask": "What does this question propose? Gidelim mi?"
         }
       ]
     },
@@ -14719,6 +14719,1846 @@
           "exEn": "I called so that person would come.",
           "mode": "recognition",
           "ask": "Which person is intended to come? Onun gelmesi için aradım."
+        }
+      ]
+    },
+    {
+      "id": "hic-and-negative-pronouns",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For nobody or nothing in a negative statement, use kimse or hiçbir şey together with a negative verb. Hiç strengthens a negative and can mean ever in a question.",
+        "examples": [
+          {
+            "fr": "Kimse gelmedi.",
+            "en": "Nobody came.",
+            "note": "The verb is negative."
+          },
+          {
+            "fr": "Hiçbir şey almadım.",
+            "en": "I bought nothing.",
+            "note": "Hiçbir şey is followed by a negative verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Buraya hiç geldin mi?",
+            "en": "Have you ever been here?",
+            "note": "Hiç asks about any previous occasion."
+          }
+        ],
+        "commonMistake": "Do not translate English nobody by leaving the Turkish verb positive. Kimse gelmedi is the ordinary negative statement."
+      },
+      "items": [
+        {
+          "id": "hic-and-negative-pronouns.1",
+          "fr": "Kimse gelmedi.",
+          "en": "Nobody came.",
+          "ex": "Kimse gelmedi.",
+          "exEn": "Nobody came.",
+          "blank": "Kimse",
+          "note": "The verb is negative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.2",
+          "fr": "Hiçbir şey almadım.",
+          "en": "I bought nothing.",
+          "ex": "Hiçbir şey almadım.",
+          "exEn": "I bought nothing.",
+          "blank": "Hiçbir şey",
+          "note": "Hiçbir şey is followed by a negative verb.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.3",
+          "fr": "Buraya hiç geldin mi?",
+          "en": "Have you ever been here?",
+          "ex": "Buraya hiç geldin mi?",
+          "exEn": "Have you ever been here?",
+          "blank": "hiç",
+          "note": "Hiç asks about any previous occasion.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.4",
+          "fr": "Hiçbir zaman unutmayacağım.",
+          "en": "I will never forget.",
+          "ex": "Hiçbir zaman unutmayacağım.",
+          "exEn": "I will never forget.",
+          "blank": "Hiçbir zaman",
+          "note": "The time phrase combines with negative future.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.5",
+          "fr": "Hiçbir yere gitmedik.",
+          "en": "We did not go anywhere.",
+          "ex": "Hiçbir yere gitmedik.",
+          "exEn": "We did not go anywhere.",
+          "blank": "Hiçbir yere",
+          "note": "The phrase takes direction ending -e.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.6",
+          "fr": "Kimseyi görmedim.",
+          "en": "I did not see anyone.",
+          "ex": "Kimseyi görmedim.",
+          "exEn": "I did not see anyone.",
+          "blank": "Kimseyi",
+          "note": "The direct object form ends in -yi.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.7",
+          "fr": "Bugün hiç konuşmadı.",
+          "en": "This person did not speak at all today.",
+          "ex": "Bugün hiç konuşmadı.",
+          "exEn": "This person did not speak at all today.",
+          "blank": "hiç",
+          "note": "Hiç strengthens the negative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.8",
+          "fr": "Hiçbir sorun yok.",
+          "en": "There is no problem at all.",
+          "ex": "Hiçbir sorun yok.",
+          "exEn": "There is no problem at all.",
+          "blank": "Hiçbir",
+          "note": "Hiçbir is written together before a noun.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.9",
+          "fr": "Kimseden yardım istemedik.",
+          "en": "We did not ask anyone for help.",
+          "ex": "Kimseden yardım istemedik.",
+          "exEn": "We did not ask anyone for help.",
+          "blank": "Kimseden",
+          "note": "Kimseden marks the source.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hic-and-negative-pronouns.10",
+          "fr": "Hiçbirini seçmedim.",
+          "en": "I did not choose any of them.",
+          "ex": "Hiçbirini seçmedim.",
+          "exEn": "I did not choose any of them.",
+          "blank": "Hiçbirini",
+          "note": "The pronoun refers to a group of choices.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "hic-and-negative-pronouns.p1",
+          "fr": "Dün kimse ___. (nobody came)",
+          "en": "gelmedi",
+          "options": [
+            "geldi",
+            "geliyor",
+            "gelecek"
+          ],
+          "ex": "Dün kimse gelmedi.",
+          "exEn": "Nobody came yesterday.",
+          "mode": "recognition",
+          "ask": "Choose the verb for the intended negative statement. Dün kimse ___. (nobody came)"
+        },
+        {
+          "id": "hic-and-negative-pronouns.p2",
+          "fr": "Hiç denedin mi?",
+          "en": "Have you ever tried it?",
+          "options": [
+            "You never tried it.",
+            "You must try it.",
+            "I am trying it now."
+          ],
+          "ex": "Hiç denedin mi?",
+          "exEn": "Have you ever tried it?",
+          "mode": "recognition",
+          "ask": "What does hiç mean in this question? Hiç denedin mi?"
+        },
+        {
+          "id": "hic-and-negative-pronouns.p3",
+          "fr": "Hiçbir şey söylemedim.",
+          "en": "I did not say anything.",
+          "options": [
+            "I said something.",
+            "I heard nothing.",
+            "Nobody called me."
+          ],
+          "ex": "Hiçbir şey söylemedim.",
+          "exEn": "I did not say anything.",
+          "mode": "recognition",
+          "ask": "What is being denied? Hiçbir şey söylemedim."
+        }
+      ]
+    },
+    {
+      "id": "adverbs-and-ca",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "An adjective can describe manner without changing, as in yavaş yürü. Some manner expressions use -ca or -ce. Learn whole expressions such as sessizce and açıkça. Olarak can mean in the capacity of.",
+        "examples": [
+          {
+            "fr": "Yavaş yürü.",
+            "en": "Walk slowly.",
+            "note": "Yavaş directly describes walking."
+          },
+          {
+            "fr": "Sessizce içeri girdi.",
+            "en": "This person entered quietly.",
+            "note": "Sessizce describes manner."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Öğretmen olarak çalışıyor.",
+            "en": "This person works as a teacher.",
+            "note": "Olarak names the role."
+          }
+        ],
+        "commonMistake": "Use yavaş for slowly in yavaş yürü. Adding -ca to every adjective would produce unusual or different meanings."
+      },
+      "items": [
+        {
+          "id": "adverbs-and-ca.1",
+          "fr": "Yavaş yürü.",
+          "en": "Walk slowly.",
+          "ex": "Yavaş yürü.",
+          "exEn": "Walk slowly.",
+          "blank": "Yavaş",
+          "note": "Yavaş directly describes walking.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.2",
+          "fr": "Sessizce içeri girdi.",
+          "en": "This person entered quietly.",
+          "ex": "Sessizce içeri girdi.",
+          "exEn": "This person entered quietly.",
+          "blank": "Sessizce",
+          "note": "Sessizce describes manner.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.3",
+          "fr": "Öğretmen olarak çalışıyor.",
+          "en": "This person works as a teacher.",
+          "ex": "Öğretmen olarak çalışıyor.",
+          "exEn": "This person works as a teacher.",
+          "blank": "Öğretmen olarak",
+          "note": "Olarak names the role.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.4",
+          "fr": "Bunu açıkça söyledim.",
+          "en": "I said this openly.",
+          "ex": "Bunu açıkça söyledim.",
+          "exEn": "I said this openly.",
+          "blank": "açıkça",
+          "note": "Açık takes -ça.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.5",
+          "fr": "Ece hızlı koşuyor.",
+          "en": "Ece runs fast.",
+          "ex": "Ece hızlı koşuyor.",
+          "exEn": "Ece runs fast.",
+          "blank": "hızlı",
+          "note": "Hızlı modifies the verb directly.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.6",
+          "fr": "Türkçe konuşuyoruz.",
+          "en": "We are speaking Turkish.",
+          "ex": "Türkçe konuşuyoruz.",
+          "exEn": "We are speaking Turkish.",
+          "blank": "Türkçe",
+          "note": "Türkçe is a language name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.7",
+          "fr": "Dikkatlice baktı.",
+          "en": "This person looked carefully.",
+          "ex": "Dikkatlice baktı.",
+          "exEn": "This person looked carefully.",
+          "blank": "Dikkatlice",
+          "note": "Dikkatlice describes how.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.8",
+          "fr": "Kısaca anlatır mısın?",
+          "en": "Would you explain briefly?",
+          "ex": "Kısaca anlatır mısın?",
+          "exEn": "Would you explain briefly?",
+          "blank": "Kısaca",
+          "note": "Kısaca asks for a short account.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.9",
+          "fr": "Genel olarak iyi geçti.",
+          "en": "Overall, it went well.",
+          "ex": "Genel olarak iyi geçti.",
+          "exEn": "Overall, it went well.",
+          "blank": "Genel olarak",
+          "note": "Genel olarak considers the whole event.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "adverbs-and-ca.10",
+          "fr": "Güzel yazıyorsun.",
+          "en": "You write beautifully.",
+          "ex": "Güzel yazıyorsun.",
+          "exEn": "You write beautifully.",
+          "blank": "Güzel",
+          "note": "Güzel can describe writing style.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "adverbs-and-ca.p1",
+          "fr": "Sessizce çıktı.",
+          "en": "This person went out quietly.",
+          "options": [
+            "This person went out early.",
+            "This person ran quickly.",
+            "This person opened the door."
+          ],
+          "ex": "Sessizce çıktı.",
+          "exEn": "This person went out quietly.",
+          "mode": "recognition",
+          "ask": "How did the person leave? Sessizce çıktı."
+        },
+        {
+          "id": "adverbs-and-ca.p2",
+          "fr": "Doktor ___ çalışıyor.",
+          "en": "olarak",
+          "options": [
+            "kadar",
+            "önce",
+            "beri"
+          ],
+          "ex": "Doktor olarak çalışıyor.",
+          "exEn": "This person works as a doctor.",
+          "mode": "recognition",
+          "ask": "Choose the word that identifies a professional role. Doktor ___ çalışıyor."
+        },
+        {
+          "id": "adverbs-and-ca.p3",
+          "fr": "Kısaca anlat.",
+          "en": "Explain briefly.",
+          "options": [
+            "Speak louder.",
+            "Write in Turkish.",
+            "Take a long break."
+          ],
+          "ex": "Kısaca anlat.",
+          "exEn": "Explain briefly.",
+          "mode": "recognition",
+          "ask": "What kind of explanation is wanted? Kısaca anlat."
+        }
+      ]
+    },
+    {
+      "id": "productive-suffixes-ci-li-siz-lik",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Build related words by attaching a suffix. -cı can name a worker or seller, -lı can mean with, -sız means without, and -lık can create a noun for an object or quality. Their sounds change with the base.",
+        "examples": [
+          {
+            "fr": "Sütlü kahve istiyorum.",
+            "en": "I would like coffee with milk.",
+            "note": "-lü means with."
+          },
+          {
+            "fr": "Sütsüz kahve kaldı mı?",
+            "en": "Is there any coffee without milk?",
+            "note": "-süz means without."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Balıkçı sabah geliyor.",
+            "en": "The fish seller comes in the morning.",
+            "note": "-çı forms a person word after k."
+          }
+        ],
+        "commonMistake": "Compare sütlü, with milk, and sütsüz, without milk. The endings express opposite choices."
+      },
+      "items": [
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.1",
+          "fr": "Sütlü kahve istiyorum.",
+          "en": "I would like coffee with milk.",
+          "ex": "Sütlü kahve istiyorum.",
+          "exEn": "I would like coffee with milk.",
+          "blank": "Sütlü",
+          "note": "-lü means with.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.2",
+          "fr": "Sütsüz kahve kaldı mı?",
+          "en": "Is there any coffee without milk?",
+          "ex": "Sütsüz kahve kaldı mı?",
+          "exEn": "Is there any coffee without milk?",
+          "blank": "Sütsüz",
+          "note": "-süz means without.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.3",
+          "fr": "Balıkçı sabah geliyor.",
+          "en": "The fish seller comes in the morning.",
+          "ex": "Balıkçı sabah geliyor.",
+          "exEn": "The fish seller comes in the morning.",
+          "blank": "Balıkçı",
+          "note": "-çı forms a person word after k.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.4",
+          "fr": "Kitaplık doldu.",
+          "en": "The bookcase filled up.",
+          "ex": "Kitaplık doldu.",
+          "exEn": "The bookcase filled up.",
+          "blank": "Kitaplık",
+          "note": "-lık can name a thing for books.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.5",
+          "fr": "Tuzsuz çorba var mı?",
+          "en": "Is there soup without salt?",
+          "ex": "Tuzsuz çorba var mı?",
+          "exEn": "Is there soup without salt?",
+          "blank": "Tuzsuz",
+          "note": "Tuzsuz lacks salt.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.6",
+          "fr": "Şekerli çay içti.",
+          "en": "This person drank sweetened tea.",
+          "ex": "Şekerli çay içti.",
+          "exEn": "This person drank sweetened tea.",
+          "blank": "Şekerli",
+          "note": "Şekerli has sugar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.7",
+          "fr": "Çaycı bardakları getirdi.",
+          "en": "The tea server brought the glasses.",
+          "ex": "Çaycı bardakları getirdi.",
+          "exEn": "The tea server brought the glasses.",
+          "blank": "Çaycı",
+          "note": "-cı names a person associated with tea.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.8",
+          "fr": "Gözlüklü müşteri burada.",
+          "en": "The customer with glasses is here.",
+          "ex": "Gözlüklü müşteri burada.",
+          "exEn": "The customer with glasses is here.",
+          "blank": "Gözlüklü",
+          "note": "-lü describes having glasses.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.9",
+          "fr": "Anahtarlık aldım.",
+          "en": "I bought a key ring.",
+          "ex": "Anahtarlık aldım.",
+          "exEn": "I bought a key ring.",
+          "blank": "Anahtarlık",
+          "note": "-lık forms an object name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.10",
+          "fr": "Dostluk önemlidir.",
+          "en": "Friendship is important.",
+          "ex": "Dostluk önemlidir.",
+          "exEn": "Friendship is important.",
+          "blank": "Dostluk",
+          "note": "-luk can name an abstract quality.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.p1",
+          "fr": "Kahveye şeker koymayın. ___ olsun.",
+          "en": "Şekersiz",
+          "options": [
+            "Şekerli",
+            "Şekerci",
+            "Şekerlik"
+          ],
+          "ex": "Şekersiz olsun.",
+          "exEn": "I'd like it without sugar.",
+          "mode": "recognition",
+          "ask": "Which word expresses without sugar? Kahveye şeker koymayın. ___ olsun."
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.p2",
+          "fr": "Kitap satan kişi: ___.",
+          "en": "kitapçı",
+          "options": [
+            "kitaplık",
+            "kitapsız",
+            "kitaplı"
+          ],
+          "ex": "Kitapçı erken açıyor.",
+          "exEn": "The bookseller opens early.",
+          "mode": "recognition",
+          "ask": "Choose the person word. Kitap satan kişi: ___."
+        },
+        {
+          "id": "productive-suffixes-ci-li-siz-lik.p3",
+          "fr": "Tuzlu.",
+          "en": "With salt.",
+          "options": [
+            "Without salt.",
+            "A salt seller.",
+            "A salt shaker."
+          ],
+          "ex": "Bu yemek tuzlu.",
+          "exEn": "This food is salty.",
+          "mode": "recognition",
+          "ask": "Which meaning does the ending contribute? Tuzlu."
+        }
+      ]
+    },
+    {
+      "id": "question-particle-with-tenses",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "With the continuous or future, put the personal ending on the question particle, as in gelecek misin. In a simple past question the person already appears on the verb, as in geldin mi. Değil mi asks for confirmation.",
+        "examples": [
+          {
+            "fr": "Yarın gelecek misin?",
+            "en": "Will you come tomorrow?",
+            "note": "The person ending goes on the particle."
+          },
+          {
+            "fr": "Dün geldin mi?",
+            "en": "Did you come yesterday?",
+            "note": "The past verb already carries the person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sen de geliyorsun, değil mi?",
+            "en": "You are coming too, aren't you?",
+            "note": "The tag seeks confirmation."
+          }
+        ],
+        "commonMistake": "Keep mi separate in writing. Choose the position of the person marker according to the tense, not by copying the last question you heard."
+      },
+      "items": [
+        {
+          "id": "question-particle-with-tenses.1",
+          "fr": "Yarın gelecek misin?",
+          "en": "Will you come tomorrow?",
+          "ex": "Yarın gelecek misin?",
+          "exEn": "Will you come tomorrow?",
+          "blank": "misin",
+          "note": "The person ending goes on the particle.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.2",
+          "fr": "Dün geldin mi?",
+          "en": "Did you come yesterday?",
+          "ex": "Dün geldin mi?",
+          "exEn": "Did you come yesterday?",
+          "blank": "mi",
+          "note": "The past verb already carries the person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.3",
+          "fr": "Sen de geliyorsun, değil mi?",
+          "en": "You are coming too, aren't you?",
+          "ex": "Sen de geliyorsun, değil mi?",
+          "exEn": "You are coming too, aren't you?",
+          "blank": "değil mi",
+          "note": "The tag seeks confirmation.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.4",
+          "fr": "Ders bitiyor mu?",
+          "en": "Is class ending?",
+          "ex": "Ders bitiyor mu?",
+          "exEn": "Is class ending?",
+          "blank": "mu",
+          "note": "No extra person suffix for third person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.5",
+          "fr": "Kapıyı kapattınız mı?",
+          "en": "Did you close the door?",
+          "ex": "Kapıyı kapattınız mı?",
+          "exEn": "Did you close the door?",
+          "blank": "mı",
+          "note": "The polite past ending stays on the verb.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.6",
+          "fr": "Çay içer misiniz?",
+          "en": "Would you like some tea?",
+          "ex": "Çay içer misiniz?",
+          "exEn": "Would you like some tea?",
+          "blank": "misiniz",
+          "note": "The aorist question carries the polite ending on mi.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.7",
+          "fr": "Bugün mü, yarın mı gidiyoruz?",
+          "en": "Are we going today or tomorrow?",
+          "ex": "Bugün mü, yarın mı gidiyoruz?",
+          "exEn": "Are we going today or tomorrow?",
+          "blank": "mü",
+          "note": "Separate particles mark alternatives.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.8",
+          "fr": "Evde misin, yoksa dışarıda mı?",
+          "en": "Are you at home or outside?",
+          "ex": "Evde misin, yoksa dışarıda mı?",
+          "exEn": "Are you at home or outside?",
+          "blank": "misin",
+          "note": "Yoksa introduces the second possibility.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.9",
+          "fr": "Beni arayacak mısınız?",
+          "en": "Will you call me?",
+          "ex": "Beni arayacak mısınız?",
+          "exEn": "Will you call me?",
+          "blank": "mısınız",
+          "note": "The future is followed by the polite question form.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "question-particle-with-tenses.10",
+          "fr": "Yemek yedin mi?",
+          "en": "Have you eaten?",
+          "ex": "Yemek yedin mi?",
+          "exEn": "Have you eaten?",
+          "blank": "mi",
+          "note": "The person ending belongs to yedin.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-particle-with-tenses.p1",
+          "fr": "Sen dün geldin ___?",
+          "en": "mi",
+          "options": [
+            "misin",
+            "miyiz",
+            "misiniz"
+          ],
+          "ex": "Sen dün geldin mi?",
+          "exEn": "Did you come yesterday?",
+          "mode": "recognition",
+          "ask": "Choose the particle after the marked past. Sen dün geldin ___?"
+        },
+        {
+          "id": "question-particle-with-tenses.p2",
+          "fr": "Sen yarın gelecek ___?",
+          "en": "misin",
+          "options": [
+            "mi",
+            "miyiz",
+            "misiniz"
+          ],
+          "ex": "Sen yarın gelecek misin?",
+          "exEn": "Will you come tomorrow?",
+          "mode": "recognition",
+          "ask": "Choose the question for one listener. Sen yarın gelecek ___?"
+        },
+        {
+          "id": "question-particle-with-tenses.p3",
+          "fr": "Toplantı bugün, değil mi?",
+          "en": "The meeting is today, isn't it?",
+          "options": [
+            "When was the meeting?",
+            "Who canceled it?",
+            "Is it at home or at school?"
+          ],
+          "ex": "Toplantı bugün, değil mi?",
+          "exEn": "The meeting is today, isn't it?",
+          "mode": "recognition",
+          "ask": "What does the speaker seek? Toplantı bugün, değil mi?"
+        }
+      ]
+    },
+    {
+      "id": "light-verbs-etmek-olmak",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Common Turkish actions combine a noun with a light verb such as etmek, olmak, vermek or yapmak. Learn the pair with its meaning and its case, as in birine yardım etmek.",
+        "examples": [
+          {
+            "fr": "Bana yardım etti.",
+            "en": "This person helped me.",
+            "note": "Yardım goes with etmek and takes bana."
+          },
+          {
+            "fr": "Ece hasta oldu.",
+            "en": "Ece became ill.",
+            "note": "Olmak expresses a change of state."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bir karar verdik.",
+            "en": "We made a decision.",
+            "note": "The fixed verb with karar is vermek."
+          }
+        ],
+        "commonMistake": "Etmek and olmak cannot be freely swapped. Yardım etmek means to help, while hasta olmak means to become ill."
+      },
+      "items": [
+        {
+          "id": "light-verbs-etmek-olmak.1",
+          "fr": "Bana yardım etti.",
+          "en": "This person helped me.",
+          "ex": "Bana yardım etti.",
+          "exEn": "This person helped me.",
+          "blank": "yardım etti",
+          "note": "Yardım goes with etmek and takes bana.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.2",
+          "fr": "Ece hasta oldu.",
+          "en": "Ece became ill.",
+          "ex": "Ece hasta oldu.",
+          "exEn": "Ece became ill.",
+          "blank": "hasta oldu",
+          "note": "Olmak expresses a change of state.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.3",
+          "fr": "Bir karar verdik.",
+          "en": "We made a decision.",
+          "ex": "Bir karar verdik.",
+          "exEn": "We made a decision.",
+          "blank": "karar verdik",
+          "note": "The fixed verb with karar is vermek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.4",
+          "fr": "Size teşekkür ederim.",
+          "en": "Thank you.",
+          "ex": "Size teşekkür ederim.",
+          "exEn": "Thank you.",
+          "blank": "teşekkür ederim",
+          "note": "Teşekkür goes with etmek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.5",
+          "fr": "Dün alışveriş yaptık.",
+          "en": "We went shopping yesterday.",
+          "ex": "Dün alışveriş yaptık.",
+          "exEn": "We went shopping yesterday.",
+          "blank": "alışveriş yaptık",
+          "note": "Alışveriş combines with yapmak.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.6",
+          "fr": "Seni merak ettim.",
+          "en": "I wondered how you were.",
+          "ex": "Seni merak ettim.",
+          "exEn": "I wondered how you were.",
+          "blank": "merak ettim",
+          "note": "Merak etmek takes a direct object here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.7",
+          "fr": "Beni davet ettiler.",
+          "en": "They invited me.",
+          "ex": "Beni davet ettiler.",
+          "exEn": "They invited me.",
+          "blank": "davet ettiler",
+          "note": "Davet etmek forms the verb to invite.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.8",
+          "fr": "Lütfen dikkat edin.",
+          "en": "Please pay attention.",
+          "ex": "Lütfen dikkat edin.",
+          "exEn": "Please pay attention.",
+          "blank": "dikkat edin",
+          "note": "Dikkat etmek is a common pair.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.9",
+          "fr": "Sana haber verdim.",
+          "en": "I let you know.",
+          "ex": "Sana haber verdim.",
+          "exEn": "I let you know.",
+          "blank": "haber verdim",
+          "note": "Haber vermek conveys giving news.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "light-verbs-etmek-olmak.10",
+          "fr": "Çocuk mutlu oldu.",
+          "en": "The child became happy.",
+          "ex": "Çocuk mutlu oldu.",
+          "exEn": "The child became happy.",
+          "blank": "mutlu oldu",
+          "note": "Olmak expresses becoming.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "light-verbs-etmek-olmak.p1",
+          "fr": "Bize yardım ___. (they helped)",
+          "en": "ettiler",
+          "options": [
+            "oldular",
+            "verdiler",
+            "aldılar"
+          ],
+          "ex": "Bize yardım ettiler.",
+          "exEn": "They helped us.",
+          "mode": "recognition",
+          "ask": "Choose the verb paired with yardım. Bize yardım ___. (they helped)"
+        },
+        {
+          "id": "light-verbs-etmek-olmak.p2",
+          "fr": "Sonunda karar ___. (we decided)",
+          "en": "verdik",
+          "options": [
+            "aldınız",
+            "ettim",
+            "oldu"
+          ],
+          "ex": "Sonunda karar verdik.",
+          "exEn": "We finally decided.",
+          "mode": "recognition",
+          "ask": "Complete the expression for we made a decision. Sonunda karar ___. (we decided)"
+        },
+        {
+          "id": "light-verbs-etmek-olmak.p3",
+          "fr": "Hasta oldu.",
+          "en": "This person became ill.",
+          "options": [
+            "This person helped us.",
+            "This person made a purchase.",
+            "This person sent news."
+          ],
+          "ex": "Dün hasta oldu.",
+          "exEn": "This person became ill yesterday.",
+          "mode": "recognition",
+          "ask": "What does olmak express here? Hasta oldu."
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use a quantity and an item to order at a market, then ask how much it costs. İndirim means discount, nakit means cash and fiş means receipt. A price per kilo differs from a total price.",
+        "examples": [
+          {
+            "fr": "Elmanın kilosu kaç lira?",
+            "en": "How many lira is a kilo of apples?",
+            "note": "Kilosu gives the unit price."
+          },
+          {
+            "fr": "Toplam ne kadar tutuyor?",
+            "en": "How much does it come to altogether?",
+            "note": "Toplam gives the total."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bu üründe indirim var.",
+            "en": "There is a discount on this product.",
+            "note": "İndirim reduces the price."
+          }
+        ],
+        "commonMistake": "Check whether the seller says kilosu or toplam. Kilosu otuz lira is the price of one kilo."
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Elmanın kilosu kaç lira?",
+          "en": "How many lira is a kilo of apples?",
+          "ex": "Elmanın kilosu kaç lira?",
+          "exEn": "How many lira is a kilo of apples?",
+          "blank": "kilosu",
+          "note": "Kilosu gives the unit price.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Toplam ne kadar tutuyor?",
+          "en": "How much does it come to altogether?",
+          "ex": "Toplam ne kadar tutuyor?",
+          "exEn": "How much does it come to altogether?",
+          "blank": "Toplam",
+          "note": "Toplam gives the total.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Bu üründe indirim var.",
+          "en": "There is a discount on this product.",
+          "ex": "Bu üründe indirim var.",
+          "exEn": "There is a discount on this product.",
+          "blank": "indirim",
+          "note": "İndirim reduces the price.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "İki tane alacağım.",
+          "en": "I will take two.",
+          "ex": "İki tane alacağım.",
+          "exEn": "I will take two.",
+          "blank": "tane",
+          "note": "Tane counts individual items.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "Yarım kilo peynir istiyorum.",
+          "en": "I would like half a kilo of cheese.",
+          "ex": "Yarım kilo peynir istiyorum.",
+          "exEn": "I would like half a kilo of cheese.",
+          "blank": "kilo",
+          "note": "Kilo is a unit of weight.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Kasada ödeme yapılıyor.",
+          "en": "Payment is taken at the checkout.",
+          "ex": "Kasada ödeme yapılıyor.",
+          "exEn": "Payment is taken at the checkout.",
+          "blank": "Kasada",
+          "note": "Kasa is the checkout here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Fişimi kaybettim.",
+          "en": "I lost my receipt.",
+          "ex": "Fişimi kaybettim.",
+          "exEn": "I lost my receipt.",
+          "blank": "Fişimi",
+          "note": "Fişimi identifies my receipt as the object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Nakit ödeyebilir miyim?",
+          "en": "May I pay cash?",
+          "ex": "Nakit ödeyebilir miyim?",
+          "exEn": "May I pay cash?",
+          "blank": "Nakit",
+          "note": "Nakit describes cash payment.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Kartımda para kalmadı.",
+          "en": "There is no money left on my card.",
+          "ex": "Kartımda para kalmadı.",
+          "exEn": "There is no money left on my card.",
+          "blank": "para",
+          "note": "Para means money.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Fiyatı değişmiş.",
+          "en": "It turns out the price has changed.",
+          "ex": "Fiyatı değişmiş.",
+          "exEn": "It turns out the price has changed.",
+          "blank": "Fiyatı",
+          "note": "Fiyatı is its price.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Kilosu elli lira.",
+          "en": "It costs fifty lira per kilo.",
+          "options": [
+            "There are fifty pieces.",
+            "The total is five lira.",
+            "The price was halved."
+          ],
+          "ex": "Kilosu elli lira.",
+          "exEn": "It costs fifty lira per kilo.",
+          "mode": "recognition",
+          "ask": "What price is quoted? Kilosu elli lira."
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "İndirim var.",
+          "en": "There is a discount.",
+          "options": [
+            "The shop is closed.",
+            "The receipt is lost.",
+            "There is a new employee."
+          ],
+          "ex": "Bugün indirim var.",
+          "exEn": "There is a discount today.",
+          "mode": "recognition",
+          "ask": "What does the sign mean? İndirim var."
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Fişinizi alın.",
+          "en": "Take your receipt.",
+          "options": [
+            "Return the bag.",
+            "Choose a size.",
+            "Pay in cash."
+          ],
+          "ex": "Fişinizi alın, lütfen.",
+          "exEn": "Please take your receipt.",
+          "mode": "recognition",
+          "ask": "What is the cashier giving you? Fişinizi alın."
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "To board a vehicle, use its dative form with binmek, as in vapura binmek. To get off, use the ablative with inmek. Listen for the line, stop or platform in an announcement.",
+        "examples": [
+          {
+            "fr": "Vapura bindik.",
+            "en": "We boarded the ferry.",
+            "note": "Vapur takes -a with binmek."
+          },
+          {
+            "fr": "Bir sonraki durakta ineceğim.",
+            "en": "I will get off at the next stop.",
+            "note": "Durak becomes durakta for a location."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dolmuştan indim.",
+            "en": "I got off the shared minibus.",
+            "note": "Dolmuş takes -tan with inmek."
+          }
+        ],
+        "commonMistake": "Otobüse bindim means I got on the bus. Otobüsten indim means I got off it. The vehicle ending changes with the action."
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Vapura bindik.",
+          "en": "We boarded the ferry.",
+          "ex": "Vapura bindik.",
+          "exEn": "We boarded the ferry.",
+          "blank": "Vapura",
+          "note": "Vapur takes -a with binmek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Bir sonraki durakta ineceğim.",
+          "en": "I will get off at the next stop.",
+          "ex": "Bir sonraki durakta ineceğim.",
+          "exEn": "I will get off at the next stop.",
+          "blank": "durakta",
+          "note": "Durak becomes durakta for a location.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "Dolmuştan indim.",
+          "en": "I got off the shared minibus.",
+          "ex": "Dolmuştan indim.",
+          "exEn": "I got off the shared minibus.",
+          "blank": "Dolmuştan",
+          "note": "Dolmuş takes -tan with inmek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "Tren hangi perondan kalkıyor?",
+          "en": "Which platform does the train leave from?",
+          "ex": "Tren hangi perondan kalkıyor?",
+          "exEn": "Which platform does the train leave from?",
+          "blank": "perondan",
+          "note": "Peron is a platform.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Aktarma yapmamız gerekiyor.",
+          "en": "We need to change services.",
+          "ex": "Aktarma yapmamız gerekiyor.",
+          "exEn": "We need to change services.",
+          "blank": "Aktarma",
+          "note": "Aktarma means a transfer.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "Biletimi internetten aldım.",
+          "en": "I bought my ticket online.",
+          "ex": "Biletimi internetten aldım.",
+          "exEn": "I bought my ticket online.",
+          "blank": "internetten",
+          "note": "The ticket is the object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "Son sefer kaçta?",
+          "en": "What time is the last service?",
+          "ex": "Son sefer kaçta?",
+          "exEn": "What time is the last service?",
+          "blank": "sefer",
+          "note": "Sefer names a scheduled run.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Otobüs on dakika gecikti.",
+          "en": "The bus was ten minutes late.",
+          "ex": "Otobüs on dakika gecikti.",
+          "exEn": "The bus was ten minutes late.",
+          "blank": "gecikti",
+          "note": "Gecikmek means to be delayed.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Yolcular kapıda bekliyor.",
+          "en": "The passengers are waiting at the gate.",
+          "ex": "Yolcular kapıda bekliyor.",
+          "exEn": "The passengers are waiting at the gate.",
+          "blank": "Yolcular",
+          "note": "Yolcu is a passenger.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Gidiş dönüş bilet istiyorum.",
+          "en": "I would like a return ticket.",
+          "ex": "Gidiş dönüş bilet istiyorum.",
+          "exEn": "I would like a return ticket.",
+          "blank": "Gidiş dönüş",
+          "note": "Gidiş dönüş covers both directions.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "Otobüsten indim.",
+          "en": "I got off the bus.",
+          "options": [
+            "I boarded the bus.",
+            "I missed the bus.",
+            "I drove the bus."
+          ],
+          "ex": "Otobüsten indim.",
+          "exEn": "I got off the bus.",
+          "mode": "recognition",
+          "ask": "Which movement took place? Otobüsten indim."
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "Vapura binin.",
+          "en": "Board the ferry.",
+          "options": [
+            "Leave the station.",
+            "Change buses.",
+            "Wait at the gate."
+          ],
+          "ex": "Vapura binin.",
+          "exEn": "Board the ferry.",
+          "mode": "recognition",
+          "ask": "What does the instruction say? Vapura binin."
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "Aktarma yapacağız.",
+          "en": "We will transfer.",
+          "options": [
+            "We will fly nonstop.",
+            "We will pay a fine.",
+            "We will return the ticket."
+          ],
+          "ex": "Metroya aktarma yapacağız.",
+          "exEn": "We will transfer to the metro.",
+          "mode": "recognition",
+          "ask": "What will the travelers do? Aktarma yapacağız."
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe a symptom by naming what hurts or how you feel. Başım ağrıyor reports pain, and ateşim var reports a fever. Geçmiş olsun is a conventional wish for someone who is ill.",
+        "examples": [
+          {
+            "fr": "Boğazım ağrıyor.",
+            "en": "My throat hurts.",
+            "note": "Boğaz means throat."
+          },
+          {
+            "fr": "Ateşim var.",
+            "en": "I have a fever.",
+            "note": "Ateşim here refers to body temperature."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Geçmiş olsun, Ece.",
+            "en": "I hope you feel better, Ece.",
+            "note": "This is a conventional recovery wish."
+          }
+        ],
+        "commonMistake": "Recognize the difference between a symptom and a social reply. Geçmiş olsun expresses sympathy and recovery wishes."
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Boğazım ağrıyor.",
+          "en": "My throat hurts.",
+          "ex": "Boğazım ağrıyor.",
+          "exEn": "My throat hurts.",
+          "blank": "Boğazım",
+          "note": "Boğaz means throat.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Ateşim var.",
+          "en": "I have a fever.",
+          "ex": "Ateşim var.",
+          "exEn": "I have a fever.",
+          "blank": "Ateşim",
+          "note": "Ateşim here refers to body temperature.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Geçmiş olsun, Ece.",
+          "en": "I hope you feel better, Ece.",
+          "ex": "Geçmiş olsun, Ece.",
+          "exEn": "I hope you feel better, Ece.",
+          "blank": "Geçmiş olsun",
+          "note": "This is a conventional recovery wish.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Çok öksürüyorum.",
+          "en": "I am coughing a lot.",
+          "ex": "Çok öksürüyorum.",
+          "exEn": "I am coughing a lot.",
+          "blank": "öksürüyorum",
+          "note": "Öksürmek means to cough.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Biraz halsizim.",
+          "en": "I feel a little weak.",
+          "ex": "Biraz halsizim.",
+          "exEn": "I feel a little weak.",
+          "blank": "halsizim",
+          "note": "Halsiz describes low energy.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Doktora gideceğim.",
+          "en": "I will go to the doctor.",
+          "ex": "Doktora gideceğim.",
+          "exEn": "I will go to the doctor.",
+          "blank": "Doktora",
+          "note": "Doktor takes -a for the destination.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Randevu aldım.",
+          "en": "I made an appointment.",
+          "ex": "Randevu aldım.",
+          "exEn": "I made an appointment.",
+          "blank": "Randevu",
+          "note": "Randevu almak is the usual pair.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "Eczacı beni dinledi.",
+          "en": "The pharmacist listened to me.",
+          "ex": "Eczacı beni dinledi.",
+          "exEn": "The pharmacist listened to me.",
+          "blank": "Eczacı",
+          "note": "Eczacı means pharmacist.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "Başım dönüyor.",
+          "en": "I feel dizzy.",
+          "ex": "Başım dönüyor.",
+          "exEn": "I feel dizzy.",
+          "blank": "Başım dönüyor",
+          "note": "The phrase literally describes the head spinning.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "İlacımı evde bıraktım.",
+          "en": "I left my medicine at home.",
+          "ex": "İlacımı evde bıraktım.",
+          "exEn": "I left my medicine at home.",
+          "blank": "İlacımı",
+          "note": "İlacımı identifies my medicine as the object.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Ateşim var.",
+          "en": "I have a fever.",
+          "options": [
+            "I have an appointment.",
+            "My tooth is fine.",
+            "I have no medicine."
+          ],
+          "ex": "Ateşim var.",
+          "exEn": "I have a fever.",
+          "mode": "recognition",
+          "ask": "Which symptom is described? Ateşim var."
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Çok öksürüyorum.",
+          "en": "I am coughing a lot.",
+          "options": [
+            "I feel dizzy.",
+            "My arm hurts.",
+            "I am sleeping well."
+          ],
+          "ex": "Çok öksürüyorum.",
+          "exEn": "I am coughing a lot.",
+          "mode": "recognition",
+          "ask": "Which symptom does the person report? Çok öksürüyorum."
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "Arkadaşın hasta.",
+          "en": "Geçmiş olsun.",
+          "options": [
+            "Hoş bulduk.",
+            "Afiyet olsun.",
+            "İyi yolculuklar."
+          ],
+          "ex": "Geçmiş olsun, yakında görüşürüz.",
+          "exEn": "I hope you feel better. See you soon.",
+          "mode": "recognition",
+          "ask": "Choose the customary recovery wish. Arkadaşın hasta."
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Describe a routine with time words and the aorist. Her sabah kalkarım identifies something you do repeatedly. Learn the common verb forms as part of a sequence from waking up to going to bed.",
+        "examples": [
+          {
+            "fr": "Her gün erken kalkarım.",
+            "en": "I get up early every day.",
+            "note": "Kalkarım expresses a habit."
+          },
+          {
+            "fr": "Sabahları yüzümü yıkarım.",
+            "en": "I wash my face in the mornings.",
+            "note": "Sabahları marks repeated mornings."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Yatmadan önce dişlerimi fırçalarım.",
+            "en": "I brush my teeth before bed.",
+            "note": "The time phrase places the action."
+          }
+        ],
+        "commonMistake": "A habit and an action happening this minute can take different forms. Her gün okurum describes the habit of reading."
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Her gün erken kalkarım.",
+          "en": "I get up early every day.",
+          "ex": "Her gün erken kalkarım.",
+          "exEn": "I get up early every day.",
+          "blank": "kalkarım",
+          "note": "Kalkarım expresses a habit.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Sabahları yüzümü yıkarım.",
+          "en": "I wash my face in the mornings.",
+          "ex": "Sabahları yüzümü yıkarım.",
+          "exEn": "I wash my face in the mornings.",
+          "blank": "yıkarım",
+          "note": "Sabahları marks repeated mornings.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Yatmadan önce dişlerimi fırçalarım.",
+          "en": "I brush my teeth before bed.",
+          "ex": "Yatmadan önce dişlerimi fırçalarım.",
+          "exEn": "I brush my teeth before bed.",
+          "blank": "fırçalarım",
+          "note": "The time phrase places the action.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Genelde evde kahvaltı ederim.",
+          "en": "I usually have breakfast at home.",
+          "ex": "Genelde evde kahvaltı ederim.",
+          "exEn": "I usually have breakfast at home.",
+          "blank": "kahvaltı ederim",
+          "note": "Genelde means usually.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Sonra işe giderim.",
+          "en": "Then I go to work.",
+          "ex": "Sonra işe giderim.",
+          "exEn": "Then I go to work.",
+          "blank": "giderim",
+          "note": "Sonra orders the routine.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Öğlen biraz dinlenirim.",
+          "en": "I rest for a while at noon.",
+          "ex": "Öğlen biraz dinlenirim.",
+          "exEn": "I rest for a while at noon.",
+          "blank": "dinlenirim",
+          "note": "Öğlen identifies the time.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Akşam eve dönerim.",
+          "en": "I return home in the evening.",
+          "ex": "Akşam eve dönerim.",
+          "exEn": "I return home in the evening.",
+          "blank": "dönerim",
+          "note": "Dönerim is a habitual return.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Hafta içi erken yatarım.",
+          "en": "I go to bed early on weekdays.",
+          "ex": "Hafta içi erken yatarım.",
+          "exEn": "I go to bed early on weekdays.",
+          "blank": "yatarım",
+          "note": "Hafta içi means on weekdays.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Her pazar evi toplarım.",
+          "en": "I tidy the house every Sunday.",
+          "ex": "Her pazar evi toplarım.",
+          "exEn": "I tidy the house every Sunday.",
+          "blank": "toplarım",
+          "note": "Toplamak here means to tidy.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Gece yarısı uyurum.",
+          "en": "I sleep at midnight.",
+          "ex": "Gece yarısı uyurum.",
+          "exEn": "I sleep at midnight.",
+          "blank": "uyurum",
+          "note": "Uyurum states a routine.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "Sabahları kahvaltı ederim.",
+          "en": "I have breakfast in the mornings.",
+          "options": [
+            "I missed breakfast today.",
+            "I will eat soon.",
+            "I never make food."
+          ],
+          "ex": "Sabahları kahvaltı ederim.",
+          "exEn": "I have breakfast in the mornings.",
+          "mode": "recognition",
+          "ask": "Which routine is described? Sabahları kahvaltı ederim."
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Dişlerimi fırçalarım.",
+          "en": "I brush my teeth.",
+          "options": [
+            "I wash my face.",
+            "I go to bed.",
+            "I take the bus."
+          ],
+          "ex": "Her akşam dişlerimi fırçalarım.",
+          "exEn": "I brush my teeth every evening.",
+          "mode": "recognition",
+          "ask": "What is the activity? Dişlerimi fırçalarım."
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Hafta içi.",
+          "en": "On weekdays.",
+          "options": [
+            "At midnight.",
+            "Once a month.",
+            "Every summer."
+          ],
+          "ex": "Hafta içi çalışırım.",
+          "exEn": "I work on weekdays.",
+          "mode": "recognition",
+          "ask": "When does the routine happen? Hafta içi."
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "level": "A2",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name the activity and its usual verb. Turkish uses futbol oynamak for playing soccer and maç izlemek for watching a match. A club or a team can take part in a match.",
+        "examples": [
+          {
+            "fr": "Arkadaşlarla futbol oynadık.",
+            "en": "We played soccer with friends.",
+            "note": "Futbol combines with oynamak."
+          },
+          {
+            "fr": "Akşam maç izledik.",
+            "en": "We watched a match in the evening.",
+            "note": "Maç is a game or match."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Takımım bugün kazandı.",
+            "en": "My team won today.",
+            "note": "Takım means team."
+          }
+        ],
+        "commonMistake": "Oynamak and izlemek give different roles. Futbol oynuyorum means I play, while futbol izliyorum means I watch."
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Arkadaşlarla futbol oynadık.",
+          "en": "We played soccer with friends.",
+          "ex": "Arkadaşlarla futbol oynadık.",
+          "exEn": "We played soccer with friends.",
+          "blank": "futbol",
+          "note": "Futbol combines with oynamak.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Akşam maç izledik.",
+          "en": "We watched a match in the evening.",
+          "ex": "Akşam maç izledik.",
+          "exEn": "We watched a match in the evening.",
+          "blank": "maç",
+          "note": "Maç is a game or match.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Takımım bugün kazandı.",
+          "en": "My team won today.",
+          "ex": "Takımım bugün kazandı.",
+          "exEn": "My team won today.",
+          "blank": "Takımım",
+          "note": "Takım means team.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "Haftada iki kez yüzerim.",
+          "en": "I swim twice a week.",
+          "ex": "Haftada iki kez yüzerim.",
+          "exEn": "I swim twice a week.",
+          "blank": "yüzerim",
+          "note": "Yüzmek names swimming.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Parkta koşuya çıkıyorum.",
+          "en": "I go for a run in the park.",
+          "ex": "Parkta koşuya çıkıyorum.",
+          "exEn": "I go for a run in the park.",
+          "blank": "koşuya",
+          "note": "Koşuya çıkmak is to go running.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Sinema biletleri bitti.",
+          "en": "The movie tickets sold out.",
+          "ex": "Sinema biletleri bitti.",
+          "exEn": "The movie tickets sold out.",
+          "blank": "Sinema",
+          "note": "Sinema names cinema.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Müzik dinlemeyi severiz.",
+          "en": "We enjoy listening to music.",
+          "ex": "Müzik dinlemeyi severiz.",
+          "exEn": "We enjoy listening to music.",
+          "blank": "dinlemeyi",
+          "note": "Müzik takes dinlemek.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Satranç oynamayı öğrendim.",
+          "en": "I learned to play chess.",
+          "ex": "Satranç oynamayı öğrendim.",
+          "exEn": "I learned to play chess.",
+          "blank": "Satranç",
+          "note": "Satranç is chess.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Çay bahçesinde buluştuk.",
+          "en": "We met at the tea garden.",
+          "ex": "Çay bahçesinde buluştuk.",
+          "exEn": "We met at the tea garden.",
+          "blank": "Çay bahçesinde",
+          "note": "A çay bahçesi is a place to sit and have tea.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "Hafta sonu konsere gideceğiz.",
+          "en": "We will go to a concert on the weekend.",
+          "ex": "Hafta sonu konsere gideceğiz.",
+          "exEn": "We will go to a concert on the weekend.",
+          "blank": "konsere",
+          "note": "Konser takes -e for the destination.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "Maç izliyorum.",
+          "en": "I am watching a match.",
+          "options": [
+            "I am playing in the match.",
+            "I am refereeing it.",
+            "I am selling tickets."
+          ],
+          "ex": "Maç izliyorum.",
+          "exEn": "I am watching a match.",
+          "mode": "recognition",
+          "ask": "What is the speaker doing? Maç izliyorum."
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "Takımım kazandı.",
+          "en": "My team won.",
+          "options": [
+            "My team withdrew.",
+            "The match was canceled.",
+            "I lost my ticket."
+          ],
+          "ex": "Takımım kazandı.",
+          "exEn": "My team won.",
+          "mode": "recognition",
+          "ask": "What result is reported? Takımım kazandı."
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "Satranç oynayalım mı?",
+          "en": "Shall we play chess?",
+          "options": [
+            "Shall we watch a film?",
+            "Shall we go swimming?",
+            "Shall we sing?"
+          ],
+          "ex": "Satranç oynayalım mı?",
+          "exEn": "Shall we play chess?",
+          "mode": "recognition",
+          "ask": "Which activity is suggested? Satranç oynayalım mı?"
         }
       ]
     }

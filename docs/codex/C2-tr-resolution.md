@@ -37,3 +37,20 @@ Independent pedagogy and subsequent language batches are tracked separately.
 | Frequency | Retained proper names such as Ali, Elif and Ankara for reference and spelling. Retained kin terms, rounded-vowel pairs and target stem changes where they are the skill's subject. Replaced incidental kısık and koyu in early grammar contexts. The bridge did not map 199 distinct skill/surface pairs and flagged 193 above its threshold on this frozen edition. These figures do not establish that every remaining word satisfies a release rank after inflection. The published target map also admits can-do vocabulary outside a raw rank threshold. |
 
 The B review used a written tag and frequency bridge, not recorded playback. Hearing and speech acceptance require their own evidence.
+
+## Pedagogy B, concepts 61–70
+
+| Finding | Resolution |
+|---|---|
+| typing-turkish-letters.p3 | Replaced a translation item with a contextual Turkish spelling choice. Its cue leaves the farewell blank and the alternatives have distinct base letters after accent folding. |
+| optative-alim.p3 | The question now asks what the phrase proposes. The possible answers are translations of proposals. |
+
+## Pedagogy B, concepts 51–60
+
+[Pedagogy review](C2-tr-review-B-d51b08e.md)
+
+| Finding | Resolution |
+|---|---|
+| question-intonation.p1–3 | Replaced the kim lexical identification with a question about the predicted pitch peak immediately before mi. Retained the contrastive particle-scope questions and the separation between written reasoning and audible discrimination. |
+| word-stress-and-exceptions.p1–2 | Retained the written comparisons of negative-command and regular plural stress, as confirmed. |
+| soft-g.p1 | Replaced visual letter identification with a prediction of ğ after the back vowel in dağ. |

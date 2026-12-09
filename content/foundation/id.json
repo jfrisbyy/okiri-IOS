@@ -2174,7 +2174,7 @@
           "ex": "Ada dua pintu.",
           "exEn": "There are two doors.",
           "options": [
-            "pintu dua-duanya dua",
+            "dua pintu-pintu",
             "pintu-pintu satu",
             "sebuah pintu"
           ],
@@ -2339,11 +2339,11 @@
         },
         {
           "id": "numeral-classifiers.10",
-          "fr": "Kami membeli tiga tas.",
-          "en": "We bought three bags.",
+          "fr": "Kemarin kami membeli tiga tas.",
+          "en": "Yesterday we bought three bags.",
           "note": "The classifier can be omitted.",
-          "ex": "Kami membeli tiga tas.",
-          "exEn": "We bought three bags.",
+          "ex": "Kemarin kami membeli tiga tas.",
+          "exEn": "Yesterday we bought three bags.",
           "blank": "tiga tas",
           "alts": [],
           "testable": true
@@ -2380,15 +2380,15 @@
         },
         {
           "id": "numeral-classifiers.p3",
-          "fr": "Kami membeli tiga tas.",
-          "en": "We bought three bags.",
-          "ask": "What does this Indonesian sentence mean? “Kami membeli tiga tas.”",
-          "ex": "Kami membeli tiga tas.",
-          "exEn": "We bought three bags.",
+          "fr": "Pilih jawaban.",
+          "en": "tiga",
+          "ask": "In Kemarin kami membeli tiga tas, what shows the count even without a classifier?",
+          "ex": "Kemarin kami membeli tiga tas.",
+          "exEn": "Yesterday we bought three bags.",
           "options": [
-            "We bought a bag three times.",
-            "We sold a bag.",
-            "Three of us bought one pencil."
+            "kami",
+            "membeli",
+            "kemarin"
           ],
           "mode": "recognition"
         }
@@ -3462,8 +3462,8 @@
           "ex": "Tunggu di sini, ya.",
           "exEn": "Wait here, okay?",
           "options": [
-            "counting the minutes",
-            "naming a place",
+            "asking for the name of the waiting place",
+            "giving a yes answer to an earlier question",
             "marking yesterday"
           ],
           "mode": "recognition"
@@ -5517,6 +5517,1846 @@
             "My younger sibling wears a red T-shirt.",
             "My younger sibling takes off a red hat.",
             "My younger sibling buys new red shoes."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use panas for hot, hujan for rain, and banjir for flooding. Musim hujan and musim kemarau name the rainy and dry seasons. Weather can differ between islands, so describe the conditions someone reports.",
+        "commonMistake": "Hujan deras is heavy rain. Banjir means water has flooded a place and is a different report.",
+        "examples": [
+          {
+            "fr": "Hari ini panas sekali.",
+            "en": "It's very hot today.",
+            "note": "Panas describes the heat."
+          },
+          {
+            "fr": "Di sini sering hujan sore-sore.",
+            "en": "It often rains here in the late afternoon.",
+            "note": "Hujan describes the rain itself."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jalan depan rumah banjir.",
+            "en": "The road in front of the house is flooded.",
+            "note": "The water covers the road."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Hari ini panas sekali.",
+          "en": "It's very hot today.",
+          "note": "Panas describes the heat.",
+          "ex": "Hari ini panas sekali.",
+          "exEn": "It's very hot today.",
+          "blank": "panas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Di sini sering hujan sore-sore.",
+          "en": "It often rains here in the late afternoon.",
+          "note": "Hujan describes the rain itself.",
+          "ex": "Di sini sering hujan sore-sore.",
+          "exEn": "It often rains here in the late afternoon.",
+          "blank": "hujan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "Jalan depan rumah banjir.",
+          "en": "The road in front of the house is flooded.",
+          "note": "The water covers the road.",
+          "ex": "Jalan depan rumah banjir.",
+          "exEn": "The road in front of the house is flooded.",
+          "blank": "banjir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "Awan gelap mulai terlihat.",
+          "en": "Dark clouds are starting to appear.",
+          "note": "Gelap means “dark” here.",
+          "ex": "Awan gelap mulai terlihat.",
+          "exEn": "Dark clouds are starting to appear.",
+          "blank": "gelap",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "Hari ini cerah di pantai.",
+          "en": "It's bright and clear at the beach today.",
+          "note": "Cerah means “bright and clear” here.",
+          "ex": "Hari ini cerah di pantai.",
+          "exEn": "It's bright and clear at the beach today.",
+          "blank": "cerah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Angin kencang sejak pagi.",
+          "en": "There's been a strong wind since morning.",
+          "note": "Angin means “wind” here.",
+          "ex": "Angin kencang sejak pagi.",
+          "exEn": "There's been a strong wind since morning.",
+          "blank": "Angin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "Kami membawa payung saat musim hujan.",
+          "en": "We carry umbrellas during the rainy season.",
+          "note": "Musim hujan means “rainy season” here.",
+          "ex": "Kami membawa payung saat musim hujan.",
+          "exEn": "We carry umbrellas during the rainy season.",
+          "blank": "musim hujan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "Air sulit didapat pada musim kemarau.",
+          "en": "Water is hard to get during the dry season.",
+          "note": "Musim kemarau means “dry season” here.",
+          "ex": "Air sulit didapat pada musim kemarau.",
+          "exEn": "Water is hard to get during the dry season.",
+          "blank": "musim kemarau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "Tadi malam hujan deras.",
+          "en": "It rained heavily last night.",
+          "note": "Deras means “heavily” here.",
+          "ex": "Tadi malam hujan deras.",
+          "exEn": "It rained heavily last night.",
+          "blank": "deras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "Sekarang udaranya sejuk.",
+          "en": "The air is cool now.",
+          "note": "Sejuk means “pleasantly cool” here.",
+          "ex": "Sekarang udaranya sejuk.",
+          "exEn": "The air is cool now.",
+          "blank": "sejuk",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "Jalan depan rumah ___.",
+          "en": "banjir",
+          "ask": "Complete the Indonesian for “The road in front of the house is flooded.”: Jalan depan rumah ___.",
+          "ex": "Jalan depan rumah banjir.",
+          "exEn": "The road in front of the house is flooded.",
+          "options": [
+            "cerah",
+            "panas",
+            "kering"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "Kami membawa payung saat musim hujan.",
+          "en": "We carry umbrellas during the rainy season.",
+          "ask": "What does this Indonesian sentence mean? “Kami membawa payung saat musim hujan.”",
+          "ex": "Kami membawa payung saat musim hujan.",
+          "exEn": "We carry umbrellas during the rainy season.",
+          "options": [
+            "We put our umbrellas away for the dry season.",
+            "We bring jackets to the beach.",
+            "We have no umbrellas at home."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "Tadi malam hujan ___.",
+          "en": "deras",
+          "ask": "Complete the Indonesian for “It rained heavily last night.”: Tadi malam hujan ___.",
+          "ex": "Tadi malam hujan deras.",
+          "exEn": "It rained heavily last night.",
+          "options": [
+            "cerah",
+            "panas",
+            "sejuk"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Read the place name on a sign to figure out where to go. A warung is a small shop or food stall, a pasar is a market and a puskesmas is a community health centre. Some public signs contain longer words that you can recognise as a whole.",
+        "commonMistake": "A puskesmas provides health services. It is distinct from a pharmacy, an apotek.",
+        "examples": [
+          {
+            "fr": "Kami makan siang di warung.",
+            "en": "We have lunch at a small food stall.",
+            "note": "Warung has several small-shop uses."
+          },
+          {
+            "fr": "Ibu menjual buah di pasar.",
+            "en": "Mum sells fruit at the market.",
+            "note": "Pasar identifies a market."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saya periksa ke puskesmas.",
+            "en": "I'm going for a checkup at the community health centre.",
+            "note": "Puskesmas names the health centre."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "Kami makan siang di warung.",
+          "en": "We have lunch at a small food stall.",
+          "note": "Warung has several small-shop uses.",
+          "ex": "Kami makan siang di warung.",
+          "exEn": "We have lunch at a small food stall.",
+          "blank": "warung",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Ibu menjual buah di pasar.",
+          "en": "Mum sells fruit at the market.",
+          "note": "Pasar identifies a market.",
+          "ex": "Ibu menjual buah di pasar.",
+          "exEn": "Mum sells fruit at the market.",
+          "blank": "pasar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Saya periksa ke puskesmas.",
+          "en": "I'm going for a checkup at the community health centre.",
+          "note": "Puskesmas names the health centre.",
+          "ex": "Saya periksa ke puskesmas.",
+          "exEn": "I'm going for a checkup at the community health centre.",
+          "blank": "puskesmas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "Kami beli obat di apotek.",
+          "en": "We buy medicine at the pharmacy.",
+          "note": "Apotek means “pharmacy” here.",
+          "ex": "Kami beli obat di apotek.",
+          "exEn": "We buy medicine at the pharmacy.",
+          "blank": "apotek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "Ada minimarket di sebelah bank.",
+          "en": "There's a convenience store next to the bank.",
+          "note": "Minimarket means “convenience store” here.",
+          "ex": "Ada minimarket di sebelah bank.",
+          "exEn": "There's a convenience store next to the bank.",
+          "blank": "minimarket",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "Kereta berangkat dari stasiun.",
+          "en": "The train leaves from the station.",
+          "note": "Stasiun means “station” here.",
+          "ex": "Kereta berangkat dari stasiun.",
+          "exEn": "The train leaves from the station.",
+          "blank": "stasiun",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "Masjid itu dekat rumah nenek.",
+          "en": "That mosque is near Grandma's house.",
+          "note": "Masjid means “mosque” here.",
+          "ex": "Masjid itu dekat rumah nenek.",
+          "exEn": "That mosque is near Grandma's house.",
+          "blank": "Masjid",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Dia menuju gereja di ujung jalan.",
+          "en": "She heads to the church at the end of the street.",
+          "note": "Gereja means “church” here.",
+          "ex": "Dia menuju gereja di ujung jalan.",
+          "exEn": "She heads to the church at the end of the street.",
+          "blank": "gereja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "Tulisan “Jaga kebersihan” ada di taman.",
+          "en": "The sign “Keep it clean” is in the park.",
+          "note": "Recognition only: kebersihan means cleanliness.",
+          "ex": "Tulisan “Jaga kebersihan” ada di taman.",
+          "exEn": "The sign “Keep it clean” is in the park.",
+          "blank": "kebersihan",
+          "alts": [],
+          "testable": false
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "Di depan ada pos keamanan.",
+          "en": "There is a security post up ahead.",
+          "note": "Recognition only: read keamanan as a whole.",
+          "ex": "Di depan ada pos keamanan.",
+          "exEn": "There is a security post up ahead.",
+          "blank": "keamanan",
+          "alts": [],
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Kami beli obat di ___.",
+          "en": "apotek",
+          "ask": "Complete the Indonesian for “We buy medicine at the pharmacy.”: Kami beli obat di ___.",
+          "ex": "Kami beli obat di apotek.",
+          "exEn": "We buy medicine at the pharmacy.",
+          "options": [
+            "pasar",
+            "stasiun",
+            "gereja"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "Puskesmas",
+          "ask": "Which sign points to a community health centre?",
+          "ex": "Puskesmas ada di depan pasar.",
+          "exEn": "The community health centre is opposite the market.",
+          "options": [
+            "Stasiun",
+            "Pos keamanan",
+            "Minimarket"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Tulisan “Jaga kebersihan” ada di taman.",
+          "en": "The sign “Keep it clean” is in the park.",
+          "ask": "What does this Indonesian sentence mean? “Tulisan “Jaga kebersihan” ada di taman.”",
+          "ex": "Tulisan “Jaga kebersihan” ada di taman.",
+          "exEn": "The sign “Keep it clean” is in the park.",
+          "options": [
+            "The park is closed.",
+            "Pay before entering the park.",
+            "There is a playground in the park."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Follow the direction word after an action. Belok is turn, kiri is left and kanan right. Lurus means straight ahead. For distance, dekat is near and jauh is far.",
+        "commonMistake": "Ke kiri is motion to the left. Di kiri locates something on the left without telling you to turn.",
+        "examples": [
+          {
+            "fr": "Di lampu merah, belok kiri.",
+            "en": "At the traffic light, turn left.",
+            "note": "Kiri is the left-hand side."
+          },
+          {
+            "fr": "Setelah bank, belok kanan.",
+            "en": "After the bank, turn right.",
+            "note": "Kanan is the right-hand side."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jalan lurus sampai jembatan.",
+            "en": "Go straight as far as the bridge.",
+            "note": "Stay on the same route."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Di lampu merah, belok kiri.",
+          "en": "At the traffic light, turn left.",
+          "note": "Kiri is the left-hand side.",
+          "ex": "Di lampu merah, belok kiri.",
+          "exEn": "At the traffic light, turn left.",
+          "blank": "kiri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Setelah bank, belok kanan.",
+          "en": "After the bank, turn right.",
+          "note": "Kanan is the right-hand side.",
+          "ex": "Setelah bank, belok kanan.",
+          "exEn": "After the bank, turn right.",
+          "blank": "kanan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Jalan lurus sampai jembatan.",
+          "en": "Go straight as far as the bridge.",
+          "note": "Stay on the same route.",
+          "ex": "Jalan lurus sampai jembatan.",
+          "exEn": "Go straight as far as the bridge.",
+          "blank": "lurus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "Pasarnya dekat dari sini.",
+          "en": "The market is near here.",
+          "note": "Dekat means “near” here.",
+          "ex": "Pasarnya dekat dari sini.",
+          "exEn": "The market is near here.",
+          "blank": "dekat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "Stasiunnya masih jauh.",
+          "en": "The station is still far away.",
+          "note": "Jauh means “far” here.",
+          "ex": "Stasiunnya masih jauh.",
+          "exEn": "The station is still far away.",
+          "blank": "jauh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "Seberangi jalan di sini.",
+          "en": "Cross the street here.",
+          "note": "The action goes from one side to another.",
+          "ex": "Seberangi jalan di sini.",
+          "exEn": "Cross the street here.",
+          "blank": "Seberangi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "Rumahnya di sebelah kiri.",
+          "en": "The house is on the left.",
+          "note": "Sebelah kiri is the left side.",
+          "ex": "Rumahnya di sebelah kiri.",
+          "exEn": "The house is on the left.",
+          "blank": "sebelah kiri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "Lewati toko itu, lalu belok.",
+          "en": "Go past that shop, then turn.",
+          "note": "Belok means “turn” here.",
+          "ex": "Lewati toko itu, lalu belok.",
+          "exEn": "Go past that shop, then turn.",
+          "blank": "belok",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "Tunggu di depan sekolah.",
+          "en": "Wait in front of the school.",
+          "note": "Depan means “front” here.",
+          "ex": "Tunggu di depan sekolah.",
+          "exEn": "Wait in front of the school.",
+          "blank": "depan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "Kita datang dari belakang gedung.",
+          "en": "We came from behind the building.",
+          "note": "Belakang means “behind” here.",
+          "ex": "Kita datang dari belakang gedung.",
+          "exEn": "We came from behind the building.",
+          "blank": "belakang",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Di lampu merah, belok ___.",
+          "en": "kiri",
+          "ask": "Complete the Indonesian for “At the traffic light, turn left.”: Di lampu merah, belok ___.",
+          "ex": "Di lampu merah, belok kiri.",
+          "exEn": "At the traffic light, turn left.",
+          "options": [
+            "kanan",
+            "lurus",
+            "jauh"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "Setelah bank, belok ___.",
+          "en": "kanan",
+          "ask": "Complete the Indonesian for “After the bank, turn right.”: Setelah bank, belok ___.",
+          "ex": "Setelah bank, belok kanan.",
+          "exEn": "After the bank, turn right.",
+          "options": [
+            "kiri",
+            "jauh",
+            "dekat"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Jalan lurus sampai jembatan.",
+          "en": "Go straight as far as the bridge.",
+          "ask": "What does this Indonesian sentence mean? “Jalan lurus sampai jembatan.”",
+          "ex": "Jalan lurus sampai jembatan.",
+          "exEn": "Go straight as far as the bridge.",
+          "options": [
+            "Turn around at the bridge.",
+            "Cross under the bridge.",
+            "Take a left before the bridge."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn each job name as a whole. Indonesian can put it directly after the person's name. Some names begin with pe- or a related form, but recognising the whole word is enough here.",
+        "commonMistake": "Perawat is a nurse and dokter is a doctor. Both work in health care, but the names refer to different roles.",
+        "examples": [
+          {
+            "fr": "Sari guru di sekolah kami.",
+            "en": "Sari is a teacher at our school.",
+            "note": "Guru identifies who teaches."
+          },
+          {
+            "fr": "Paman saya sopir bus.",
+            "en": "My uncle is a bus driver.",
+            "note": "Sopir names a driver."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ani bekerja sebagai perawat.",
+            "en": "Ani works as a nurse.",
+            "note": "Sebagai introduces her role."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Sari guru di sekolah kami.",
+          "en": "Sari is a teacher at our school.",
+          "note": "Guru identifies who teaches.",
+          "ex": "Sari guru di sekolah kami.",
+          "exEn": "Sari is a teacher at our school.",
+          "blank": "guru",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Paman saya sopir bus.",
+          "en": "My uncle is a bus driver.",
+          "note": "Sopir names a driver.",
+          "ex": "Paman saya sopir bus.",
+          "exEn": "My uncle is a bus driver.",
+          "blank": "sopir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "Ani bekerja sebagai perawat.",
+          "en": "Ani works as a nurse.",
+          "note": "Sebagai introduces her role.",
+          "ex": "Ani bekerja sebagai perawat.",
+          "exEn": "Ani works as a nurse.",
+          "blank": "perawat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "Dokter itu memeriksa kaki saya.",
+          "en": "That doctor examines my leg.",
+          "note": "Dokter means “doctor” here.",
+          "ex": "Dokter itu memeriksa kaki saya.",
+          "exEn": "That doctor examines my leg.",
+          "blank": "Dokter",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "Petani menanam padi di sana.",
+          "en": "Farmers grow rice there.",
+          "note": "Petani means “farmers” here.",
+          "ex": "Petani menanam padi di sana.",
+          "exEn": "Farmers grow rice there.",
+          "blank": "Petani",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "Penjual roti itu tetangga kami.",
+          "en": "That bread seller is our neighbour.",
+          "note": "Penjual means “seller” here.",
+          "ex": "Penjual roti itu tetangga kami.",
+          "exEn": "That bread seller is our neighbour.",
+          "blank": "Penjual",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "Dia pelukis dari Bali.",
+          "en": "She is a painter from Bali.",
+          "note": "Pelukis means “painter” here.",
+          "ex": "Dia pelukis dari Bali.",
+          "exEn": "She is a painter from Bali.",
+          "blank": "pelukis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "Koki itu memasak sup.",
+          "en": "That cook makes soup.",
+          "note": "Koki means “cook” here.",
+          "ex": "Koki itu memasak sup.",
+          "exEn": "That cook makes soup.",
+          "blank": "Koki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "Saya bertanya kepada polisi.",
+          "en": "I ask a police officer.",
+          "note": "Polisi means “police officer” here.",
+          "ex": "Saya bertanya kepada polisi.",
+          "exEn": "I ask a police officer.",
+          "blank": "polisi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "Karyawan toko mulai bekerja pagi hari.",
+          "en": "The shop employees start work in the morning.",
+          "note": "Karyawan means “employees” here.",
+          "ex": "Karyawan toko mulai bekerja pagi hari.",
+          "exEn": "The shop employees start work in the morning.",
+          "blank": "Karyawan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Sari ___ di sekolah kami.",
+          "en": "guru",
+          "ask": "Complete the Indonesian for “Sari is a teacher at our school.”: Sari ___ di sekolah kami.",
+          "ex": "Sari guru di sekolah kami.",
+          "exEn": "Sari is a teacher at our school.",
+          "options": [
+            "koki",
+            "sopir",
+            "polisi"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Ani bekerja sebagai ___.",
+          "en": "perawat",
+          "ask": "Complete the Indonesian for “Ani works as a nurse.”: Ani bekerja sebagai ___.",
+          "ex": "Ani bekerja sebagai perawat.",
+          "exEn": "Ani works as a nurse.",
+          "options": [
+            "guru",
+            "koki",
+            "petani"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "Petani menanam padi di sana.",
+          "en": "Farmers grow rice there.",
+          "ask": "What does this Indonesian sentence mean? “Petani menanam padi di sana.”",
+          "ex": "Petani menanam padi di sana.",
+          "exEn": "Farmers grow rice there.",
+          "options": [
+            "The drivers stop here.",
+            "The police work there.",
+            "The cooks buy rice there."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Indonesian dates commonly put the day number before the month and year. Days and months have capital initials in standard spelling. Hari can precede a day name, and musim introduces a season.",
+        "commonMistake": "Minggu with a capital M names Sunday. A length of one week is satu minggu in ordinary spelling.",
+        "examples": [
+          {
+            "fr": "Toko tutup hari Senin.",
+            "en": "The shop is closed on Monday.",
+            "note": "Senin is the day after Minggu."
+          },
+          {
+            "fr": "Kami bertemu hari Jumat.",
+            "en": "We meet on Friday.",
+            "note": "Jumat is a weekday name."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hari Minggu saya ke pasar.",
+            "en": "On Sunday I go to the market.",
+            "note": "A capital initial identifies the named day."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Toko tutup hari Senin.",
+          "en": "The shop is closed on Monday.",
+          "note": "Senin is the day after Minggu.",
+          "ex": "Toko tutup hari Senin.",
+          "exEn": "The shop is closed on Monday.",
+          "blank": "Senin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "Kami bertemu hari Jumat.",
+          "en": "We meet on Friday.",
+          "note": "Jumat is a weekday name.",
+          "ex": "Kami bertemu hari Jumat.",
+          "exEn": "We meet on Friday.",
+          "blank": "Jumat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Hari Minggu saya ke pasar.",
+          "en": "On Sunday I go to the market.",
+          "note": "A capital initial identifies the named day.",
+          "ex": "Hari Minggu saya ke pasar.",
+          "exEn": "On Sunday I go to the market.",
+          "blank": "Minggu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "Saya tinggal satu minggu.",
+          "en": "I'm staying for one week.",
+          "note": "Here minggu is a period of seven days.",
+          "ex": "Saya tinggal satu minggu.",
+          "exEn": "I'm staying for one week.",
+          "blank": "minggu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "Rapatnya tanggal dua Mei.",
+          "en": "The meeting is on the second of May.",
+          "note": "The day number comes first.",
+          "ex": "Rapatnya tanggal dua Mei.",
+          "exEn": "The meeting is on the second of May.",
+          "blank": "Mei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "Adik lahir bulan Juni.",
+          "en": "My younger sibling was born in June.",
+          "note": "Juni means “June” here.",
+          "ex": "Adik lahir bulan Juni.",
+          "exEn": "My younger sibling was born in June.",
+          "blank": "Juni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "Tahun baru mulai pada bulan Januari.",
+          "en": "The new year starts in January.",
+          "note": "Januari means “January” here.",
+          "ex": "Tahun baru mulai pada bulan Januari.",
+          "exEn": "The new year starts in January.",
+          "blank": "Januari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "Hari setelah Selasa adalah Rabu.",
+          "en": "The day after Tuesday is Wednesday.",
+          "note": "Rabu means “Wednesday” here.",
+          "ex": "Hari setelah Selasa adalah Rabu.",
+          "exEn": "The day after Tuesday is Wednesday.",
+          "blank": "Rabu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "Kami mulai sekolah pada bulan Juli.",
+          "en": "We start school in July.",
+          "note": "Juli means “July” here.",
+          "ex": "Kami mulai sekolah pada bulan Juli.",
+          "exEn": "We start school in July.",
+          "blank": "Juli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "Waktu musim kemarau, jalan ini berdebu.",
+          "en": "During the dry season this road gets dusty.",
+          "note": "Musim kemarau means “dry season” here.",
+          "ex": "Waktu musim kemarau, jalan ini berdebu.",
+          "exEn": "During the dry season this road gets dusty.",
+          "blank": "musim kemarau",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "Pilih jawaban.",
+          "en": "the eighth of April 2026",
+          "ask": "A ticket says 8 April 2026. What is the travel date?",
+          "ex": "Kami berangkat pada 8 April 2026.",
+          "exEn": "We leave on 8 April 2026.",
+          "options": [
+            "the fourth of August 2026",
+            "the eighteenth of April 2026",
+            "the eighth of May 2026"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "Saya tinggal satu minggu.",
+          "en": "I'm staying for one week.",
+          "ask": "What does this Indonesian sentence mean? “Saya tinggal satu minggu.”",
+          "ex": "Saya tinggal satu minggu.",
+          "exEn": "I'm staying for one week.",
+          "options": [
+            "I'm staying only on Sunday.",
+            "I arrived last Sunday.",
+            "I stayed for one month."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "Hari setelah Selasa adalah ___.",
+          "en": "Rabu",
+          "ask": "Complete the Indonesian for “The day after Tuesday is Wednesday.”: Hari setelah Selasa adalah ___.",
+          "ex": "Hari setelah Selasa adalah Rabu.",
+          "exEn": "The day after Tuesday is Wednesday.",
+          "options": [
+            "Kamis",
+            "Senin",
+            "Sabtu"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn describing words in meaningful pairs. Besar and kecil describe size, panjang and pendek length, and cepat and lambat speed. The thing being described goes before the adjective in an ordinary noun phrase.",
+        "commonMistake": "Panjang is long in length. Lama is long in time or can describe something old when opposed to baru.",
+        "examples": [
+          {
+            "fr": "Tas belanja saya besar.",
+            "en": "My shopping bag is big.",
+            "note": "Besar describes size."
+          },
+          {
+            "fr": "Kotak obat ini kecil.",
+            "en": "This medicine box is small.",
+            "note": "Kecil is the size opposite of besar."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tali merah ini panjang.",
+            "en": "This red string is long.",
+            "note": "Panjang describes length."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "Tas belanja saya besar.",
+          "en": "My shopping bag is big.",
+          "note": "Besar describes size.",
+          "ex": "Tas belanja saya besar.",
+          "exEn": "My shopping bag is big.",
+          "blank": "besar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "Kotak obat ini kecil.",
+          "en": "This medicine box is small.",
+          "note": "Kecil is the size opposite of besar.",
+          "ex": "Kotak obat ini kecil.",
+          "exEn": "This medicine box is small.",
+          "blank": "kecil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "Tali merah ini panjang.",
+          "en": "This red string is long.",
+          "note": "Panjang describes length.",
+          "ex": "Tali merah ini panjang.",
+          "exEn": "This red string is long.",
+          "blank": "panjang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "Rambut Nina pendek.",
+          "en": "Nina's hair is short.",
+          "note": "Pendek means “short” here.",
+          "ex": "Rambut Nina pendek.",
+          "exEn": "Nina's hair is short.",
+          "blank": "pendek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Bus pagi lebih cepat.",
+          "en": "The morning bus is faster.",
+          "note": "Cepat means “fast” here.",
+          "ex": "Bus pagi lebih cepat.",
+          "exEn": "The morning bus is faster.",
+          "blank": "cepat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "Koneksi di kamar ini lambat.",
+          "en": "The connection in this room is slow.",
+          "note": "Lambat means “slow” here.",
+          "ex": "Koneksi di kamar ini lambat.",
+          "exEn": "The connection in this room is slow.",
+          "blank": "lambat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "Air dalam panci masih panas.",
+          "en": "The water in the pot is still hot.",
+          "note": "Panas means “hot” here.",
+          "ex": "Air dalam panci masih panas.",
+          "exEn": "The water in the pot is still hot.",
+          "blank": "panas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "Minuman itu terlalu dingin.",
+          "en": "That drink is too cold.",
+          "note": "Dingin means “cold” here.",
+          "ex": "Minuman itu terlalu dingin.",
+          "exEn": "That drink is too cold.",
+          "blank": "dingin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "Kursi kayu ini berat.",
+          "en": "This wooden chair is heavy.",
+          "note": "Berat means “heavy” here.",
+          "ex": "Kursi kayu ini berat.",
+          "exEn": "This wooden chair is heavy.",
+          "blank": "berat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "Kami membawa tas yang ringan.",
+          "en": "We are carrying light bags.",
+          "note": "Ringan means “light” here.",
+          "ex": "Kami membawa tas yang ringan.",
+          "exEn": "We are carrying light bags.",
+          "blank": "ringan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "Tali merah ini ___.",
+          "en": "panjang",
+          "ask": "Complete the Indonesian for “This red string is long.”: Tali merah ini ___.",
+          "ex": "Tali merah ini panjang.",
+          "exEn": "This red string is long.",
+          "options": [
+            "pendek",
+            "berat",
+            "cepat"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "Koneksi di kamar ini lambat.",
+          "en": "The connection in this room is slow.",
+          "ask": "What does this Indonesian sentence mean? “Koneksi di kamar ini lambat.”",
+          "ex": "Koneksi di kamar ini lambat.",
+          "exEn": "The connection in this room is slow.",
+          "options": [
+            "The room's connection is fast.",
+            "The room is too cold.",
+            "There is no chair in this room."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "Kami membawa tas yang ___.",
+          "en": "ringan",
+          "ask": "Complete the Indonesian for “We are carrying light bags.”: Kami membawa tas yang ___.",
+          "ex": "Kami membawa tas yang ringan.",
+          "exEn": "We are carrying light bags.",
+          "options": [
+            "mahal",
+            "panas",
+            "berat"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Connect common verbs across conversational and written settings. Bikin often corresponds to membuat, and lihat to melihat. Read the whole phrase, since English make, get and take have several different translations.",
+        "commonMistake": "Bikin means make in these examples. Beli, despite its similar shape, means buy.",
+        "examples": [
+          {
+            "fr": "Kami membuat kue untuk Ibu.",
+            "en": "We make a cake for Mum.",
+            "note": "Membuat is the fuller form."
+          },
+          {
+            "fr": "Aku bikin kopi buat kamu.",
+            "en": "I'm making coffee for you.",
+            "note": "Bikin is conversational."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tolong lihat jam di dinding.",
+            "en": "Please look at the clock on the wall.",
+            "note": "An instruction uses lihat."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Kami membuat kue untuk Ibu.",
+          "en": "We make a cake for Mum.",
+          "note": "Membuat is the fuller form.",
+          "ex": "Kami membuat kue untuk Ibu.",
+          "exEn": "We make a cake for Mum.",
+          "blank": "membuat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Aku bikin kopi buat kamu.",
+          "en": "I'm making coffee for you.",
+          "note": "Bikin is conversational.",
+          "ex": "Aku bikin kopi buat kamu.",
+          "exEn": "I'm making coffee for you.",
+          "blank": "bikin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Tolong lihat jam di dinding.",
+          "en": "Please look at the clock on the wall.",
+          "note": "An instruction uses lihat.",
+          "ex": "Tolong lihat jam di dinding.",
+          "exEn": "Please look at the clock on the wall.",
+          "blank": "lihat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Dita melihat teman lama di pasar.",
+          "en": "Dita sees an old friend at the market.",
+          "note": "Melihat gives the full form.",
+          "ex": "Dita melihat teman lama di pasar.",
+          "exEn": "Dita sees an old friend at the market.",
+          "blank": "melihat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Aku mau ambil buku dulu.",
+          "en": "I want to get my book first.",
+          "note": "Ambil means “get” here.",
+          "ex": "Aku mau ambil buku dulu.",
+          "exEn": "I want to get my book first.",
+          "blank": "ambil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Mereka mengambil kursi dari kelas.",
+          "en": "They take chairs from the classroom.",
+          "note": "Mengambil is the fuller form.",
+          "ex": "Mereka mengambil kursi dari kelas.",
+          "exEn": "They take chairs from the classroom.",
+          "blank": "mengambil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Saya pergi setelah sarapan.",
+          "en": "I leave after breakfast.",
+          "note": "Pergi means “leave” here.",
+          "ex": "Saya pergi setelah sarapan.",
+          "exEn": "I leave after breakfast.",
+          "blank": "pergi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Rika pulang bersama adik.",
+          "en": "Rika goes home with her younger sibling.",
+          "note": "Pulang means “goes home” here.",
+          "ex": "Rika pulang bersama adik.",
+          "exEn": "Rika goes home with her younger sibling.",
+          "blank": "pulang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Tanya ke Rudi dulu, ya.",
+          "en": "Ask Rudi first, okay?",
+          "note": "Tanya is common in a casual instruction.",
+          "ex": "Tanya ke Rudi dulu, ya.",
+          "exEn": "Ask Rudi first, okay?",
+          "blank": "Tanya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Kami menunggu bus yang berikutnya.",
+          "en": "We wait for the next bus.",
+          "note": "Menunggu means “wait for” here.",
+          "ex": "Kami menunggu bus yang berikutnya.",
+          "exEn": "We wait for the next bus.",
+          "blank": "menunggu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "Pilih jawaban.",
+          "en": "membuat",
+          "ask": "Which fuller verb means the same as bikin in bikin kue?",
+          "ex": "Budi membuat kue di rumah.",
+          "exEn": "Budi makes a cake at home.",
+          "options": [
+            "membeli",
+            "membaca",
+            "membawa"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Saya ___ setelah sarapan.",
+          "en": "pergi",
+          "ask": "Complete the Indonesian for “I leave after breakfast.”: Saya ___ setelah sarapan.",
+          "ex": "Saya pergi setelah sarapan.",
+          "exEn": "I leave after breakfast.",
+          "options": [
+            "tidur",
+            "makan",
+            "belajar"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "Rika pulang bersama adik.",
+          "en": "Rika goes home with her younger sibling.",
+          "ask": "What does this Indonesian sentence mean? “Rika pulang bersama adik.”",
+          "ex": "Rika pulang bersama adik.",
+          "exEn": "Rika goes home with her younger sibling.",
+          "options": [
+            "Rika brings her sibling a meal.",
+            "Rika waits at school alone.",
+            "Rika sends a letter home."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "six-vowels",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "The letters a, i, u and o generally have recognisable vowel values. The ordinary spelling e can represent either the central schwa or a fuller mid vowel. The optional ê can show schwa. Any é shown as a teaching cue is a reading aid.",
+        "commonMistake": "Do not read every written e as the vowel in meja. The first vowel of besar is a schwa in the reference described here.",
+        "examples": [
+          {
+            "fr": "Saya melihat meja kayu.",
+            "en": "I see a wooden table.",
+            "note": "The e in meja is a full mid vowel."
+          },
+          {
+            "fr": "Rumah paman besar.",
+            "en": "Uncle's house is big.",
+            "note": "The initial e in besar is a schwa."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia makan sate ayam.",
+            "en": "She eats chicken satay.",
+            "note": "The final e in sate is a full vowel."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "six-vowels.1",
+          "fr": "Saya melihat meja kayu.",
+          "en": "I see a wooden table.",
+          "note": "The e in meja is a full mid vowel.",
+          "ex": "Saya melihat meja kayu.",
+          "exEn": "I see a wooden table.",
+          "blank": "meja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.2",
+          "fr": "Rumah paman besar.",
+          "en": "Uncle's house is big.",
+          "note": "The initial e in besar is a schwa.",
+          "ex": "Rumah paman besar.",
+          "exEn": "Uncle's house is big.",
+          "blank": "besar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.3",
+          "fr": "Dia makan sate ayam.",
+          "en": "She eats chicken satay.",
+          "note": "The final e in sate is a full vowel.",
+          "ex": "Dia makan sate ayam.",
+          "exEn": "She eats chicken satay.",
+          "blank": "sate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.4",
+          "fr": "Tolong ambil gelas itu.",
+          "en": "Please get that glass.",
+          "note": "The initial e in gelas is a schwa.",
+          "ex": "Tolong ambil gelas itu.",
+          "exEn": "Please get that glass.",
+          "blank": "gelas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.5",
+          "fr": "Saya duduk di teras depan.",
+          "en": "I sit on the front terrace.",
+          "note": "In teras meaning terrace, the first vowel is a fuller e.",
+          "ex": "Saya duduk di teras depan.",
+          "exEn": "I sit on the front terrace.",
+          "blank": "teras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.6",
+          "fr": "Tas ini terlalu berat.",
+          "en": "This bag is too heavy.",
+          "note": "The first e in berat is a schwa.",
+          "ex": "Tas ini terlalu berat.",
+          "exEn": "This bag is too heavy.",
+          "blank": "berat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.7",
+          "fr": "Kami beli ikan segar.",
+          "en": "We buy fresh fish.",
+          "note": "Ikan starts with i.",
+          "ex": "Kami beli ikan segar.",
+          "exEn": "We buy fresh fish.",
+          "blank": "ikan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.8",
+          "fr": "Ada ular di kebun.",
+          "en": "There's a snake in the garden.",
+          "note": "Ular starts with u.",
+          "ex": "Ada ular di kebun.",
+          "exEn": "There's a snake in the garden.",
+          "blank": "ular",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.9",
+          "fr": "Dia memilih obat itu.",
+          "en": "She chooses that medicine.",
+          "note": "Obat starts with o.",
+          "ex": "Dia memilih obat itu.",
+          "exEn": "She chooses that medicine.",
+          "blank": "obat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "six-vowels.10",
+          "fr": "Ada api kecil di sana.",
+          "en": "There's a small fire there.",
+          "note": "Api starts with a.",
+          "ex": "Ada api kecil di sana.",
+          "exEn": "There's a small fire there.",
+          "blank": "api",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "six-vowels.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Ordinary e can represent two different vowels.",
+          "ask": "Why can the first written e in besar and meja sound different?",
+          "ex": "Meja itu besar.",
+          "exEn": "That table is big.",
+          "options": [
+            "Every e is silent.",
+            "E always takes the value of a.",
+            "Only final consonants affect spelling."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "six-vowels.p2",
+          "fr": "Pilih jawaban.",
+          "en": "the circumflex",
+          "ask": "Which optional mark in ê identifies a schwa in an Indonesian pronunciation guide?",
+          "ex": "Kata besar diawali bunyi konsonan.",
+          "exEn": "The word besar begins with a consonant sound.",
+          "options": [
+            "a hyphen after e",
+            "a full stop",
+            "doubling the letter e"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "six-vowels.p3",
+          "fr": "Pilih jawaban.",
+          "en": "gelas",
+          "ask": "In the reference pattern, which word starts with a consonant followed by schwa?",
+          "ex": "Gelas itu bersih.",
+          "exEn": "That glass is clean.",
+          "options": [
+            "meja",
+            "sate",
+            "toko"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "full-final-a",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In the standard Indonesian model, the final a of words such as apa is a full vowel. Keep that vowel audible when practising these examples. Regional speakers may vary. This written lesson describes a sound for later listening.",
+        "commonMistake": "Do not infer a change in the word’s meaning just because a different speaker uses a weaker final vowel.",
+        "examples": [
+          {
+            "fr": "Kamu cari apa?",
+            "en": "What are you looking for?",
+            "note": "The last vowel in apa is a full a in the model."
+          },
+          {
+            "fr": "Siapa yang punya sepeda ini?",
+            "en": "Who owns this bicycle?",
+            "note": "The final a in siapa remains audible."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kami pergi ke kota.",
+            "en": "We go to town.",
+            "note": "Kota ends in the target vowel."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "full-final-a.1",
+          "fr": "Kamu cari apa?",
+          "en": "What are you looking for?",
+          "note": "The last vowel in apa is a full a in the model.",
+          "ex": "Kamu cari apa?",
+          "exEn": "What are you looking for?",
+          "blank": "apa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.2",
+          "fr": "Siapa yang punya sepeda ini?",
+          "en": "Who owns this bicycle?",
+          "note": "The final a in siapa remains audible.",
+          "ex": "Siapa yang punya sepeda ini?",
+          "exEn": "Who owns this bicycle?",
+          "blank": "Siapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.3",
+          "fr": "Kami pergi ke kota.",
+          "en": "We go to town.",
+          "note": "Kota ends in the target vowel.",
+          "ex": "Kami pergi ke kota.",
+          "exEn": "We go to town.",
+          "blank": "kota",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.4",
+          "fr": "Ini nama teman saya.",
+          "en": "This is my friend's name.",
+          "note": "Finish nama with a full vowel.",
+          "ex": "Ini nama teman saya.",
+          "exEn": "This is my friend's name.",
+          "blank": "nama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.5",
+          "fr": "Toko mana yang buka?",
+          "en": "Which shop is open?",
+          "note": "Buka ends in a.",
+          "ex": "Toko mana yang buka?",
+          "exEn": "Which shop is open?",
+          "blank": "buka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.6",
+          "fr": "Dia sudah lupa alamatnya.",
+          "en": "She has already forgotten the address.",
+          "note": "Keep the last vowel of lupa.",
+          "ex": "Dia sudah lupa alamatnya.",
+          "exEn": "She has already forgotten the address.",
+          "blank": "lupa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.7",
+          "fr": "Mana bola adik?",
+          "en": "Where's my younger sibling's ball?",
+          "note": "Bola ends with the same vowel.",
+          "ex": "Mana bola adik?",
+          "exEn": "Where's my younger sibling's ball?",
+          "blank": "bola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.8",
+          "fr": "Saya hanya punya dua.",
+          "en": "I only have two.",
+          "note": "Dua ends in a.",
+          "ex": "Saya hanya punya dua.",
+          "exEn": "I only have two.",
+          "blank": "dua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.9",
+          "fr": "Buku itu milik kita.",
+          "en": "That book belongs to all of us.",
+          "note": "Kita ends in a full a.",
+          "ex": "Buku itu milik kita.",
+          "exEn": "That book belongs to all of us.",
+          "blank": "kita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "full-final-a.10",
+          "fr": "Mata anak itu terbuka.",
+          "en": "That child's eyes are open.",
+          "note": "Mata provides another final-a example.",
+          "ex": "Mata anak itu terbuka.",
+          "exEn": "That child's eyes are open.",
+          "blank": "Mata",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "full-final-a.p1",
+          "fr": "Pilih jawaban.",
+          "en": "a full audible a",
+          "ask": "How should the final a in kota sound in the standard Indonesian practice model?",
+          "ex": "Kami sampai di kota.",
+          "exEn": "We arrive in town.",
+          "options": [
+            "silent",
+            "always an i",
+            "only a nasal consonant"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "full-final-a.p2",
+          "fr": "Pilih jawaban.",
+          "en": "nama",
+          "ask": "Which word lets you practise the same final vowel as apa?",
+          "ex": "Itu nama anak saya.",
+          "exEn": "That's my child's name.",
+          "options": [
+            "kunci",
+            "buku",
+            "kursi"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "full-final-a.p3",
+          "fr": "Pilih jawaban.",
+          "en": "the word and the speaker's context",
+          "ask": "If a speaker's last vowel in kota differs slightly, what information is needed before changing its interpretation?",
+          "ex": "Kota itu dekat.",
+          "exEn": "That town is nearby.",
+          "options": [
+            "only the loudness of the room",
+            "the number of letters in English",
+            "the price of the trip"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "final-k-glottal-stop",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "In many native words, written final k in the reference Indonesian pronunciation is a brief closure in the throat. Final p and t can close without a strong audible release. Keep the endpoint distinct from adding a new vowel.",
+        "commonMistake": "Final-k patterns in loanwords and individual accents can vary. Practise a familiar example such as anak before generalising.",
+        "examples": [
+          {
+            "fr": "Ada anak di halaman.",
+            "en": "There's a child in the yard.",
+            "note": "The native word anak ends with written k."
+          },
+          {
+            "fr": "Kami duduk di kursi depan.",
+            "en": "We sit in the front seats.",
+            "note": "The target is the ending of duduk."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ibu masak untuk tamu.",
+            "en": "Mum cooks for the guests.",
+            "note": "Masak has a final-k closure."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "final-k-glottal-stop.1",
+          "fr": "Ada anak di halaman.",
+          "en": "There's a child in the yard.",
+          "note": "The native word anak ends with written k.",
+          "ex": "Ada anak di halaman.",
+          "exEn": "There's a child in the yard.",
+          "blank": "anak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.2",
+          "fr": "Kami duduk di kursi depan.",
+          "en": "We sit in the front seats.",
+          "note": "The target is the ending of duduk.",
+          "ex": "Kami duduk di kursi depan.",
+          "exEn": "We sit in the front seats.",
+          "blank": "duduk",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.3",
+          "fr": "Ibu masak untuk tamu.",
+          "en": "Mum cooks for the guests.",
+          "note": "Masak has a final-k closure.",
+          "ex": "Ibu masak untuk tamu.",
+          "exEn": "Mum cooks for the guests.",
+          "blank": "masak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.4",
+          "fr": "Kakak saya sudah baik.",
+          "en": "My older sibling is well again.",
+          "note": "Keep the word ending without adding a vowel.",
+          "ex": "Kakak saya sudah baik.",
+          "exEn": "My older sibling is well again.",
+          "blank": "baik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.5",
+          "fr": "Saya mengajak adik bermain.",
+          "en": "I invite my younger sibling to play.",
+          "note": "Adik ends in written k.",
+          "ex": "Saya mengajak adik bermain.",
+          "exEn": "I invite my younger sibling to play.",
+          "blank": "adik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.6",
+          "fr": "Dia naik bus ke pasar.",
+          "en": "She takes a bus to the market.",
+          "note": "Naik provides another final-k example.",
+          "ex": "Dia naik bus ke pasar.",
+          "exEn": "She takes a bus to the market.",
+          "blank": "naik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.7",
+          "fr": "Tolong tutup botolnya.",
+          "en": "Please close the bottle.",
+          "note": "Final p closes at the lips.",
+          "ex": "Tolong tutup botolnya.",
+          "exEn": "Please close the bottle.",
+          "blank": "tutup",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.8",
+          "fr": "Kami tidak sempat singgah.",
+          "en": "We didn't have time to stop by.",
+          "note": "Final t can end without a strong release.",
+          "ex": "Kami tidak sempat singgah.",
+          "exEn": "We didn't have time to stop by.",
+          "blank": "sempat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.9",
+          "fr": "Air ini cukup untuk semua.",
+          "en": "This water is enough for everyone.",
+          "note": "Cukup has final p.",
+          "ex": "Air ini cukup untuk semua.",
+          "exEn": "This water is enough for everyone.",
+          "blank": "cukup",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "final-k-glottal-stop.10",
+          "fr": "Supnya masih hangat.",
+          "en": "The soup is still warm.",
+          "note": "Hangat ends in t.",
+          "ex": "Supnya masih hangat.",
+          "exEn": "The soup is still warm.",
+          "blank": "hangat",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "final-k-glottal-stop.p1",
+          "fr": "Pilih jawaban.",
+          "en": "a brief closure in the throat",
+          "ask": "What is the usual reference ending of final k in anak?",
+          "ex": "Anak itu tidur.",
+          "exEn": "That child is asleep.",
+          "options": [
+            "a new vowel after k",
+            "a long s sound",
+            "a repeated ka syllable"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "final-k-glottal-stop.p2",
+          "fr": "Pilih jawaban.",
+          "en": "adik",
+          "ask": "Which word here ends in the native final-k pattern practised in duduk?",
+          "ex": "Adik sedang menulis.",
+          "exEn": "My younger sibling is writing.",
+          "options": [
+            "gelas",
+            "meja",
+            "air"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "final-k-glottal-stop.p3",
+          "fr": "Pilih jawaban.",
+          "en": "they can end without a strong release",
+          "ask": "What do final p in tutup and final t in hangat have in common in this description?",
+          "ex": "Tutup pintunya dulu.",
+          "exEn": "Close the door first.",
+          "options": [
+            "they both become vowels",
+            "they both change the meaning to plural",
+            "they require a following a"
           ],
           "mode": "recognition"
         }

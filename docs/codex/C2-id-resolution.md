@@ -1,0 +1,8 @@
+# Indonesian review resolutions
+
+[V-doc] The pinned Indonesian notes distinguish whole-concept recognition status from individual recognition-only subforms. The production item flag is explicitly off for individual subforms in the lesson. [I] Original examples and editorial judgments are AI-authored.
+
+| Frozen review | Location | Disposition |
+|---|---|---|
+| First ten, SHA-256 d54a1e38 | zero-copula, head-first-noun-phrase, yes-no-questions | Ask which separate word represents English “is”, compete the natural noun phrase against a reversed form, and contrast a yes/no invitation with three open information questions. Retained the audience distinction in kami-vs-kita. |
+| 099db45 | no-plural-and-reduplication, numeral-classifiers, particle-ya-and-tags | Added the doubled-noun transfer error as a competitor in an explicitly neutral count. Kemarin now supplies the time and the new classifier question tests what indicates the count. The final ya contrasts softening with a separate yes answer. |

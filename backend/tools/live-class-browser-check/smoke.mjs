@@ -44,9 +44,20 @@ try {
   await host.getByRole("button", { name: "Sign in", exact: true }).click();
   const mfa = host.getByLabel("Authentication code", { exact: true });
   await mfa.waitFor({ timeout: 15000 });
-  await mfa.fill(totp(required("LIVE_BROWSER_TOTP")));
-  await host.getByRole("button", { name: "Verify code", exact: true }).click();
   const classrooms = host.getByLabel("Class", { exact: true });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await mfa.fill(totp(required("LIVE_BROWSER_TOTP")));
+    await host.getByRole("button", { name: "Verify code", exact: true }).click();
+    try {
+      await classrooms.waitFor({ timeout: 5000 });
+      break;
+    } catch (error) {
+      if (attempt || !await host.getByText("That code did not verify.", { exact: false }).isVisible()) throw error;
+      // The fixture enrolls its authenticator just before this browser signs in.
+      // A provider enforcing one use per interval needs the next synthetic code.
+      await new Promise((resolve) => setTimeout(resolve, 30_100 - Date.now() % 30_000));
+    }
+  }
   await classrooms.waitFor({ timeout: 15000 });
   await classrooms.selectOption(required("LIVE_BROWSER_CLASS_ID"));
   const prompt = "Synthetic room poll";
@@ -64,6 +75,7 @@ try {
   const displayURL = new URL(display.url());
   assert.equal(displayURL.search, "");
   assert.equal(displayURL.hash, "");
+  assert.equal(await display.evaluate(() => window.opener === null), true);
   const observed = display.locator("#display-prompt").filter({ hasText: prompt });
   await host.getByRole("button", { name: "Open step", exact: true }).click();
   await observed.waitFor({ timeout: 15000 });
@@ -77,7 +89,12 @@ try {
   }
 
   await host.getByRole("button", { name: "Close step", exact: true }).click();
-  await host.getByRole("button", { name: "Reveal results", exact: true }).click();
+  const reveal = host.getByRole("button", { name: "Reveal results", exact: true });
+  await reveal.waitFor();
+  // Receive through the authoritative close plus the 1.5-second grace window.
+  await new Promise((resolve) => setTimeout(resolve, 1600));
+  await reveal.click();
+  host.once("dialog", (dialog) => dialog.accept());
   await host.getByRole("button", { name: "End session", exact: true }).click();
   await observed.waitFor({ state: "hidden", timeout: 15000 });
   console.log("Chromium: staff password and TOTP, class selection, paired display, poll and end passed.");

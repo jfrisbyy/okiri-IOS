@@ -1,0 +1,469 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "zh",
+ "items": [
+  {
+   "id": "ability-and-effort",
+   "kind": "proverb",
+   "title": "天資高。學力到",
+   "title_en": "Ability and effort",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/90.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 90, numbered proverb 533, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/ability-and-effort.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "attentive-reading",
+   "kind": "proverb",
+   "title": "只要用心讀。何愁書不熟",
+   "title_en": "Attentive reading",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/91.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 91, numbered proverb 535, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/attentive-reading.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "chewing-the-words",
+   "kind": "proverb",
+   "title": "字字要咬出汁漿來",
+   "title_en": "Chewing the words",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/93.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 93, numbered proverb 548, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/chewing-the-words.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "daily-progress",
+   "kind": "proverb",
+   "title": "功夫不日進則日退",
+   "title_en": "Daily progress",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/92.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 92, numbered proverb 542, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/daily-progress.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "do-not-swallow-dates-whole",
+   "kind": "proverb",
+   "title": "不能囫圇吞棗",
+   "title_en": "Do not swallow dates whole",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/93.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 93, numbered proverb 550, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language",
+    "metaphor for learning; no eating demonstration",
+    "adult-guided reading; use the learning metaphor without handling real food"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/do-not-swallow-dates-whole.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "gold-and-books",
+   "kind": "proverb",
+   "title": "黃金有價。書無價",
+   "title_en": "Gold and books",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/91.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 91, numbered proverb 538, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/gold-and-books.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "hearing-an-explanation",
+   "kind": "proverb",
+   "title": "三年讀書不如聽講",
+   "title_en": "Hearing an explanation",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/91.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 91, numbered proverb 537, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/hearing-an-explanation.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "opening-a-book",
+   "kind": "proverb",
+   "title": "開卷有益",
+   "title_en": "Opening a book",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/92.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 92, numbered proverb 545, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/opening-a-book.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "read-and-think",
+   "kind": "proverb",
+   "title": "熟讀深思",
+   "title_en": "Read and think",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/93.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 93, numbered proverb 549, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/read-and-think.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "reading-like-flowing-water",
+   "kind": "proverb",
+   "title": "讀書如流水",
+   "title_en": "Reading like flowing water",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/93.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 93, numbered proverb 553, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/reading-like-flowing-water.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-book-on-the-desk",
+   "kind": "proverb",
+   "title": "兩耳不聽窗外事一心只讀案前書",
+   "title_en": "The book on the desk",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/93.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 93, numbered proverb 551, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/the-book-on-the-desk.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-inkstone-field",
+   "kind": "proverb",
+   "title": "自古書有味。硯田無惡歲",
+   "title_en": "The inkstone field",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/90.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 90, numbered proverb 531, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/the-inkstone-field.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-key-to-a-skill",
+   "kind": "proverb",
+   "title": "千般易學。一竅難得",
+   "title_en": "The key to a skill",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/92.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 92, numbered proverb 544, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/the-key-to-a-skill.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-lamp-and-the-wick",
+   "kind": "proverb",
+   "title": "燈盞無油枉費心",
+   "title_en": "The lamp and the wick",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/88.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 88, numbered proverb 525, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language",
+    "lamp-wick and heart pun",
+    "the word for the wick also evokes effort or heartfelt intent"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/the-lamp-and-the-wick.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-work-of-words",
+   "kind": "proverb",
+   "title": "實字求解。虛字求神",
+   "title_en": "The work of words",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/92.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 92, numbered proverb 547, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/the-work-of-words.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wearing-through-an-inkstone",
+   "kind": "proverb",
+   "title": "磨穿鐵硯",
+   "title_en": "Wearing through an inkstone",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/92.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 92, numbered proverb 546, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/wearing-through-an-inkstone.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "working-hard-wood",
+   "kind": "proverb",
+   "title": "善學者如攻堅木",
+   "title_en": "Working hard wood",
+   "author": "Traditional Chinese saying, collected by William Scarborough",
+   "source": {
+    "url": "https://archive.org/download/cu31924023892981/page/93.jpg",
+    "edition": "William Scarborough, A Collection of Chinese Proverbs, Shanghai, American Presbyterian Mission Press, 1875; original numbered Chinese line only, Cornell University Library copy",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 93, numbered proverb 554, original Chinese register in the large-character row; parallel English and romanization omitted. Printer’s spacing for annotation is omitted"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Chinese",
+    "traditional characters",
+    "spoken delivery",
+    "figurative language"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/zh/working-hard-wood.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

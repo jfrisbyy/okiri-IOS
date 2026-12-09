@@ -5439,6 +5439,1820 @@
           "mode": "recognition"
         }
       ]
+    },
+    {
+      "id": "body-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+        "examples": [
+          {
+            "fr": "Mein Kopf tut weh.",
+            "en": "My head hurts.",
+            "note": "Der Kopf is the head."
+          },
+          {
+            "fr": "Meine Füße tun weh.",
+            "en": "My feet hurt.",
+            "note": "Die Füße is the plural of der Fuß."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich wasche mir die Hände.",
+            "en": "I wash my hands.",
+            "note": "Die Hände is the plural of die Hand."
+          }
+        ],
+        "commonMistake": "For a headache you can say Mein Kopf tut weh. The verb in Meine Füße tun weh changes because Füße is plural."
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Mein Kopf tut weh.",
+          "en": "My head hurts.",
+          "note": "Der Kopf is the head.",
+          "ex": "Mein Kopf tut weh.",
+          "exEn": "My head hurts.",
+          "blank": "Kopf",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Meine Füße tun weh.",
+          "en": "My feet hurt.",
+          "note": "Die Füße is the plural of der Fuß.",
+          "ex": "Meine Füße tun weh.",
+          "exEn": "My feet hurt.",
+          "blank": "Füße",
+          "alts": [
+            "Füsse"
+          ],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Ich wasche mir die Hände.",
+          "en": "I wash my hands.",
+          "note": "Die Hände is the plural of die Hand.",
+          "ex": "Ich wasche mir die Hände.",
+          "exEn": "I wash my hands.",
+          "blank": "Hände",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Öffnen Sie den Mund.",
+          "en": "Open your mouth.",
+          "note": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+          "ex": "Öffnen Sie den Mund.",
+          "exEn": "Open your mouth.",
+          "blank": "Mund",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Mein Bauch tut heute weh.",
+          "en": "My stomach hurts today.",
+          "note": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+          "ex": "Mein Bauch tut heute weh.",
+          "exEn": "My stomach hurts today.",
+          "blank": "Bauch",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Sie hält das Buch im Arm.",
+          "en": "She holds the book in her arm.",
+          "note": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+          "ex": "Sie hält das Buch im Arm.",
+          "exEn": "She holds the book in her arm.",
+          "blank": "Arm",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Ich habe etwas im Auge.",
+          "en": "I have something in my eye.",
+          "note": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+          "ex": "Ich habe etwas im Auge.",
+          "exEn": "I have something in my eye.",
+          "blank": "Auge",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Zeig mir dein Knie.",
+          "en": "Show me your knee.",
+          "note": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+          "ex": "Zeig mir dein Knie.",
+          "exEn": "Show me your knee.",
+          "blank": "Knie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Er trägt die Tasche auf der Schulter.",
+          "en": "He carries the bag on his shoulder.",
+          "note": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+          "ex": "Er trägt die Tasche auf der Schulter.",
+          "exEn": "He carries the bag on his shoulder.",
+          "blank": "Schulter",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Der Schnee ist auf meiner Nase.",
+          "en": "The snow is on my nose.",
+          "note": "Learn words for body parts with their articles and use them to say what hurts or what you are doing. German often uses the definite article where English uses my.",
+          "ex": "Der Schnee ist auf meiner Nase.",
+          "exEn": "The snow is on my nose.",
+          "blank": "Nase",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Öffnen Sie den Mund.",
+          "en": "Open your mouth.",
+          "ex": "Öffnen Sie den Mund.",
+          "exEn": "Open your mouth.",
+          "options": [
+            "My stomach hurts today.",
+            "She holds the book in her arm.",
+            "I have something in my eye."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "Ich habe etwas im Auge.",
+          "en": "I have something in my eye.",
+          "ex": "Ich habe etwas im Auge.",
+          "exEn": "I have something in my eye.",
+          "options": [
+            "I wash my hands.",
+            "My head hurts.",
+            "He carries the bag on his shoulder."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Der Schnee ist auf meiner Nase.",
+          "en": "The snow is on my nose.",
+          "ex": "Der Schnee ist auf meiner Nase.",
+          "exEn": "The snow is on my nose.",
+          "options": [
+            "Open your mouth.",
+            "Show me your knee.",
+            "My feet hurt."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+        "examples": [
+          {
+            "fr": "Die Hose ist zu lang.",
+            "en": "The trousers are too long.",
+            "note": "German uses the singular here."
+          },
+          {
+            "fr": "Die Schuhe sind zu klein.",
+            "en": "The shoes are too small.",
+            "note": "Der Schuh becomes die Schuhe in the plural."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich ziehe die Jacke an.",
+            "en": "I put on my jacket.",
+            "note": "Die Jacke is one garment."
+          }
+        ],
+        "commonMistake": "Saying eine Hose describes one pair of trousers. Zwei Hosen describes two pairs."
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Die Hose ist zu lang.",
+          "en": "The trousers are too long.",
+          "note": "German uses the singular here.",
+          "ex": "Die Hose ist zu lang.",
+          "exEn": "The trousers are too long.",
+          "blank": "Hose",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Die Schuhe sind zu klein.",
+          "en": "The shoes are too small.",
+          "note": "Der Schuh becomes die Schuhe in the plural.",
+          "ex": "Die Schuhe sind zu klein.",
+          "exEn": "The shoes are too small.",
+          "blank": "Schuhe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Ich ziehe die Jacke an.",
+          "en": "I put on my jacket.",
+          "note": "Die Jacke is one garment.",
+          "ex": "Ich ziehe die Jacke an.",
+          "exEn": "I put on my jacket.",
+          "blank": "Jacke",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Er trägt ein weißes Hemd.",
+          "en": "He is wearing a white shirt.",
+          "note": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+          "ex": "Er trägt ein weißes Hemd.",
+          "exEn": "He is wearing a white shirt.",
+          "blank": "Hemd",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Mein Pullover ist warm.",
+          "en": "My sweater is warm.",
+          "note": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+          "ex": "Mein Pullover ist warm.",
+          "exEn": "My sweater is warm.",
+          "blank": "Pullover",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "Die Socken sind nass.",
+          "en": "The socks are wet.",
+          "note": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+          "ex": "Die Socken sind nass.",
+          "exEn": "The socks are wet.",
+          "blank": "Socken",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "Der Rock ist blau.",
+          "en": "The skirt is blue.",
+          "note": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+          "ex": "Der Rock ist blau.",
+          "exEn": "The skirt is blue.",
+          "blank": "Rock",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Das Kleid passt gut.",
+          "en": "The dress fits well.",
+          "note": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+          "ex": "Das Kleid passt gut.",
+          "exEn": "The dress fits well.",
+          "blank": "Kleid",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Sie braucht eine Mütze.",
+          "en": "She needs a knitted cap.",
+          "note": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+          "ex": "Sie braucht eine Mütze.",
+          "exEn": "She needs a knitted cap.",
+          "blank": "Mütze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "Im Winter trage ich einen Schal.",
+          "en": "I wear a scarf in winter.",
+          "note": "Name garments and say what you wear, put on or take off. Hose is usually singular when you mean one pair of trousers. Schuhe and Socken often appear in the plural.",
+          "ex": "Im Winter trage ich einen Schal.",
+          "exEn": "I wear a scarf in winter.",
+          "blank": "Schal",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Er trägt ein weißes Hemd.",
+          "en": "He is wearing a white shirt.",
+          "ex": "Er trägt ein weißes Hemd.",
+          "exEn": "He is wearing a white shirt.",
+          "options": [
+            "My sweater is warm.",
+            "The socks are wet.",
+            "The skirt is blue."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "Der Rock ist blau.",
+          "en": "The skirt is blue.",
+          "ex": "Der Rock ist blau.",
+          "exEn": "The skirt is blue.",
+          "options": [
+            "I put on my jacket.",
+            "The trousers are too long.",
+            "She needs a knitted cap."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Im Winter trage ich einen Schal.",
+          "en": "I wear a scarf in winter.",
+          "ex": "Im Winter trage ich einen Schal.",
+          "exEn": "I wear a scarf in winter.",
+          "options": [
+            "He is wearing a white shirt.",
+            "The dress fits well.",
+            "The shoes are too small."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+        "examples": [
+          {
+            "fr": "Es regnet draußen.",
+            "en": "It is raining outside.",
+            "note": "Regnet is a verb and takes es directly."
+          },
+          {
+            "fr": "Es ist windig heute.",
+            "en": "It is windy today.",
+            "note": "Windig is an adjective used with ist."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die Sonne scheint wieder.",
+            "en": "The sun is shining again.",
+            "note": "Here the subject is die Sonne."
+          }
+        ],
+        "commonMistake": "Keep es in Es regnet. German normally needs that small subject even when no person is doing the action."
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Es regnet draußen.",
+          "en": "It is raining outside.",
+          "note": "Regnet is a verb and takes es directly.",
+          "ex": "Es regnet draußen.",
+          "exEn": "It is raining outside.",
+          "blank": "regnet",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Es ist windig heute.",
+          "en": "It is windy today.",
+          "note": "Windig is an adjective used with ist.",
+          "ex": "Es ist windig heute.",
+          "exEn": "It is windy today.",
+          "blank": "windig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "Die Sonne scheint wieder.",
+          "en": "The sun is shining again.",
+          "note": "Here the subject is die Sonne.",
+          "ex": "Die Sonne scheint wieder.",
+          "exEn": "The sun is shining again.",
+          "blank": "Sonne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "In den Bergen schneit es.",
+          "en": "It is snowing in the mountains.",
+          "note": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+          "ex": "In den Bergen schneit es.",
+          "exEn": "It is snowing in the mountains.",
+          "blank": "schneit",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "Heute ist es kalt.",
+          "en": "It is cold today.",
+          "note": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+          "ex": "Heute ist es kalt.",
+          "exEn": "It is cold today.",
+          "blank": "kalt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Morgen wird es warm.",
+          "en": "It is going to be warm tomorrow.",
+          "note": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+          "ex": "Morgen wird es warm.",
+          "exEn": "It is going to be warm tomorrow.",
+          "blank": "warm",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "Der Himmel ist blau.",
+          "en": "The sky is blue.",
+          "note": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+          "ex": "Der Himmel ist blau.",
+          "exEn": "The sky is blue.",
+          "blank": "Himmel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "Dicke Wolken kommen.",
+          "en": "Thick clouds are coming.",
+          "note": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+          "ex": "Dicke Wolken kommen.",
+          "exEn": "Thick clouds are coming.",
+          "blank": "Wolken",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "Im Herbst gibt es oft Nebel.",
+          "en": "There is often fog in autumn.",
+          "note": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+          "ex": "Im Herbst gibt es oft Nebel.",
+          "exEn": "There is often fog in autumn.",
+          "blank": "Nebel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "Wir warten auf besseres Wetter.",
+          "en": "We are waiting for better weather.",
+          "note": "Use es with common weather verbs such as regnen and schneien. With a description say es ist warm or es ist kalt. You can also name the sun, wind or clouds as the subject.",
+          "ex": "Wir warten auf besseres Wetter.",
+          "exEn": "We are waiting for better weather.",
+          "blank": "Wetter",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "In den Bergen schneit es.",
+          "en": "It is snowing in the mountains.",
+          "ex": "In den Bergen schneit es.",
+          "exEn": "It is snowing in the mountains.",
+          "options": [
+            "It is cold today.",
+            "It is going to be warm tomorrow.",
+            "The sky is blue."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "Der Himmel ist blau.",
+          "en": "The sky is blue.",
+          "ex": "Der Himmel ist blau.",
+          "exEn": "The sky is blue.",
+          "options": [
+            "The sun is shining again.",
+            "It is raining outside.",
+            "There is often fog in autumn."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "Wir warten auf besseres Wetter.",
+          "en": "We are waiting for better weather.",
+          "ex": "Wir warten auf besseres Wetter.",
+          "exEn": "We are waiting for better weather.",
+          "options": [
+            "It is snowing in the mountains.",
+            "Thick clouds are coming.",
+            "It is windy today."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+        "examples": [
+          {
+            "fr": "Wo ist die nächste Haltestelle?",
+            "en": "Where is the nearest stop?",
+            "note": "Die Haltestelle is a stopping point on a route."
+          },
+          {
+            "fr": "Der Bahnhof ist weit weg.",
+            "en": "The train station is far away.",
+            "note": "Der Bahnhof is a station."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "In der Bibliothek leihe ich Bücher aus.",
+            "en": "I borrow books from the library.",
+            "note": "Die Bibliothek lends books."
+          }
+        ],
+        "commonMistake": "Do not confuse die Bibliothek, where you borrow books, with der Buchladen, where you buy them."
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "Wo ist die nächste Haltestelle?",
+          "en": "Where is the nearest stop?",
+          "note": "Die Haltestelle is a stopping point on a route.",
+          "ex": "Wo ist die nächste Haltestelle?",
+          "exEn": "Where is the nearest stop?",
+          "blank": "Haltestelle",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Der Bahnhof ist weit weg.",
+          "en": "The train station is far away.",
+          "note": "Der Bahnhof is a station.",
+          "ex": "Der Bahnhof ist weit weg.",
+          "exEn": "The train station is far away.",
+          "blank": "Bahnhof",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "In der Bibliothek leihe ich Bücher aus.",
+          "en": "I borrow books from the library.",
+          "note": "Die Bibliothek lends books.",
+          "ex": "In der Bibliothek leihe ich Bücher aus.",
+          "exEn": "I borrow books from the library.",
+          "blank": "Bibliothek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "Im Buchladen kauft Tom ein Heft.",
+          "en": "Tom buys a notebook at the bookstore.",
+          "note": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+          "ex": "Im Buchladen kauft Tom ein Heft.",
+          "exEn": "Tom buys a notebook at the bookstore.",
+          "blank": "Buchladen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "Die Apotheke hat noch offen.",
+          "en": "The pharmacy is still open.",
+          "note": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+          "ex": "Die Apotheke hat noch offen.",
+          "exEn": "The pharmacy is still open.",
+          "blank": "Apotheke",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "Auf dem Markt gibt es Obst.",
+          "en": "There is fruit at the market.",
+          "note": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+          "ex": "Auf dem Markt gibt es Obst.",
+          "exEn": "There is fruit at the market.",
+          "blank": "Markt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "Das Rathaus liegt am Platz.",
+          "en": "The town hall is on the square.",
+          "note": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+          "ex": "Das Rathaus liegt am Platz.",
+          "exEn": "The town hall is on the square.",
+          "blank": "Rathaus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Im Park spielen Kinder.",
+          "en": "Children are playing in the park.",
+          "note": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+          "ex": "Im Park spielen Kinder.",
+          "exEn": "Children are playing in the park.",
+          "blank": "Park",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "Vor der Post wartet Sara.",
+          "en": "Sara is waiting outside the post office.",
+          "note": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+          "ex": "Vor der Post wartet Sara.",
+          "exEn": "Sara is waiting outside the post office.",
+          "blank": "Post",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "Das Museum öffnet um zehn.",
+          "en": "The museum opens at ten.",
+          "note": "Use common place names to find services in town. A Bahnhof serves trains and a Haltestelle is a stop on a bus or tram route. Learn each name with its article.",
+          "ex": "Das Museum öffnet um zehn.",
+          "exEn": "The museum opens at ten.",
+          "blank": "Museum",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Im Buchladen kauft Tom ein Heft.",
+          "en": "Tom buys a notebook at the bookstore.",
+          "ex": "Im Buchladen kauft Tom ein Heft.",
+          "exEn": "Tom buys a notebook at the bookstore.",
+          "options": [
+            "The pharmacy is still open.",
+            "There is fruit at the market.",
+            "The town hall is on the square."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Das Rathaus liegt am Platz.",
+          "en": "The town hall is on the square.",
+          "ex": "Das Rathaus liegt am Platz.",
+          "exEn": "The town hall is on the square.",
+          "options": [
+            "I borrow books from the library.",
+            "Where is the nearest stop?",
+            "Sara is waiting outside the post office."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Das Museum öffnet um zehn.",
+          "en": "The museum opens at ten.",
+          "ex": "Das Museum öffnet um zehn.",
+          "exEn": "The museum opens at ten.",
+          "options": [
+            "Tom buys a notebook at the bookstore.",
+            "Children are playing in the park.",
+            "The train station is far away."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+        "examples": [
+          {
+            "fr": "Gehen Sie bitte geradeaus.",
+            "en": "Please go straight ahead.",
+            "note": "Geradeaus means to continue without turning."
+          },
+          {
+            "fr": "Biegen Sie links ab.",
+            "en": "Turn left.",
+            "note": "Links tells you which way to turn."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die Bank ist rechts von der Post.",
+            "en": "The bank is to the right of the post office.",
+            "note": "Here rechts locates a building."
+          }
+        ],
+        "commonMistake": "Links and rechts describe different sides. Check whose direction of travel you are following before you turn."
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Gehen Sie bitte geradeaus.",
+          "en": "Please go straight ahead.",
+          "note": "Geradeaus means to continue without turning.",
+          "ex": "Gehen Sie bitte geradeaus.",
+          "exEn": "Please go straight ahead.",
+          "blank": "geradeaus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Biegen Sie links ab.",
+          "en": "Turn left.",
+          "note": "Links tells you which way to turn.",
+          "ex": "Biegen Sie links ab.",
+          "exEn": "Turn left.",
+          "blank": "links",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Die Bank ist rechts von der Post.",
+          "en": "The bank is to the right of the post office.",
+          "note": "Here rechts locates a building.",
+          "ex": "Die Bank ist rechts von der Post.",
+          "exEn": "The bank is to the right of the post office.",
+          "blank": "rechts",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "Gehen Sie über die Brücke.",
+          "en": "Go across the bridge.",
+          "note": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+          "ex": "Gehen Sie über die Brücke.",
+          "exEn": "Go across the bridge.",
+          "blank": "Brücke",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "An der Ampel halten wir an.",
+          "en": "We stop at the traffic light.",
+          "note": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+          "ex": "An der Ampel halten wir an.",
+          "exEn": "We stop at the traffic light.",
+          "blank": "Ampel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "Die Schule ist gegenüber.",
+          "en": "The school is opposite.",
+          "note": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+          "ex": "Die Schule ist gegenüber.",
+          "exEn": "The school is opposite.",
+          "blank": "gegenüber",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "Nehmen Sie die erste Straße links.",
+          "en": "Take the first street on the left.",
+          "note": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+          "ex": "Nehmen Sie die erste Straße links.",
+          "exEn": "Take the first street on the left.",
+          "blank": "erste",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "Der Laden ist gleich um die Ecke.",
+          "en": "The shop is just around the corner.",
+          "note": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+          "ex": "Der Laden ist gleich um die Ecke.",
+          "exEn": "The shop is just around the corner.",
+          "blank": "Ecke",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "Gehen Sie bis zur Kirche.",
+          "en": "Go as far as the church.",
+          "note": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+          "ex": "Gehen Sie bis zur Kirche.",
+          "exEn": "Go as far as the church.",
+          "blank": "bis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "Die Post ist neben dem Kino.",
+          "en": "The post office is next to the cinema.",
+          "note": "Listen for the turn, the side and the landmark in a set of directions. Nach links and nach rechts tell someone which way to turn. Geradeaus means to keep going straight ahead.",
+          "ex": "Die Post ist neben dem Kino.",
+          "exEn": "The post office is next to the cinema.",
+          "blank": "neben",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Gehen Sie über die Brücke.",
+          "en": "Go across the bridge.",
+          "ex": "Gehen Sie über die Brücke.",
+          "exEn": "Go across the bridge.",
+          "options": [
+            "We stop at the traffic light.",
+            "The school is opposite.",
+            "Take the first street on the left."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "Nehmen Sie die erste Straße links.",
+          "en": "Take the first street on the left.",
+          "ex": "Nehmen Sie die erste Straße links.",
+          "exEn": "Take the first street on the left.",
+          "options": [
+            "The bank is to the right of the post office.",
+            "Please go straight ahead.",
+            "Go as far as the church."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Die Post ist neben dem Kino.",
+          "en": "The post office is next to the cinema.",
+          "ex": "Die Post ist neben dem Kino.",
+          "exEn": "The post office is next to the cinema.",
+          "options": [
+            "Go across the bridge.",
+            "The shop is just around the corner.",
+            "Turn left."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+        "examples": [
+          {
+            "fr": "Meine Tante ist Lehrerin.",
+            "en": "My aunt is a teacher.",
+            "note": "No article is needed for the simple profession."
+          },
+          {
+            "fr": "Er ist Arzt.",
+            "en": "He is a doctor.",
+            "note": "Arzt names a job directly."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sie ist eine gute Köchin.",
+            "en": "She is a good cook.",
+            "note": "An adjective accompanies the job here."
+          }
+        ],
+        "commonMistake": "Do not automatically copy English a or an into Ich bin Arzt. Add the right article if you further describe the role, as in ein guter Arzt."
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Meine Tante ist Lehrerin.",
+          "en": "My aunt is a teacher.",
+          "note": "No article is needed for the simple profession.",
+          "ex": "Meine Tante ist Lehrerin.",
+          "exEn": "My aunt is a teacher.",
+          "blank": "Lehrerin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Er ist Arzt.",
+          "en": "He is a doctor.",
+          "note": "Arzt names a job directly.",
+          "ex": "Er ist Arzt.",
+          "exEn": "He is a doctor.",
+          "blank": "Arzt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "Sie ist eine gute Köchin.",
+          "en": "She is a good cook.",
+          "note": "An adjective accompanies the job here.",
+          "ex": "Sie ist eine gute Köchin.",
+          "exEn": "She is a good cook.",
+          "blank": "Köchin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "Mein Bruder ist Verkäufer.",
+          "en": "My brother is a sales assistant.",
+          "note": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+          "ex": "Mein Bruder ist Verkäufer.",
+          "exEn": "My brother is a sales assistant.",
+          "blank": "Verkäufer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "Aylin arbeitet als Fahrerin.",
+          "en": "Aylin works as a driver.",
+          "note": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+          "ex": "Aylin arbeitet als Fahrerin.",
+          "exEn": "Aylin works as a driver.",
+          "blank": "Fahrerin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "Der Bäcker beginnt sehr früh.",
+          "en": "The baker starts very early.",
+          "note": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+          "ex": "Der Bäcker beginnt sehr früh.",
+          "exEn": "The baker starts very early.",
+          "blank": "Bäcker",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "Die Ärztin ist im Zimmer.",
+          "en": "The female doctor is in the room.",
+          "note": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+          "ex": "Die Ärztin ist im Zimmer.",
+          "exEn": "The female doctor is in the room.",
+          "blank": "Ärztin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "Der Kellner bringt den Tee.",
+          "en": "The waiter brings the tea.",
+          "note": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+          "ex": "Der Kellner bringt den Tee.",
+          "exEn": "The waiter brings the tea.",
+          "blank": "Kellner",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "Meine Nachbarin ist Friseurin.",
+          "en": "My neighbor is a hairdresser.",
+          "note": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+          "ex": "Meine Nachbarin ist Friseurin.",
+          "exEn": "My neighbor is a hairdresser.",
+          "blank": "Friseurin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "Der Mechaniker repariert das Auto.",
+          "en": "The mechanic repairs the car.",
+          "note": "When naming a person's occupation after sein, the bare job title is common. Compare Sie ist Lehrerin with Sie ist eine gute Lehrerin. Many feminine job names add -in.",
+          "ex": "Der Mechaniker repariert das Auto.",
+          "exEn": "The mechanic repairs the car.",
+          "blank": "Mechaniker",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Mein Bruder ist Verkäufer.",
+          "en": "My brother is a sales assistant.",
+          "ex": "Mein Bruder ist Verkäufer.",
+          "exEn": "My brother is a sales assistant.",
+          "options": [
+            "Aylin works as a driver.",
+            "The baker starts very early.",
+            "The female doctor is in the room."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Die Ärztin ist im Zimmer.",
+          "en": "The female doctor is in the room.",
+          "ex": "Die Ärztin ist im Zimmer.",
+          "exEn": "The female doctor is in the room.",
+          "options": [
+            "She is a good cook.",
+            "My aunt is a teacher.",
+            "My neighbor is a hairdresser."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "Der Mechaniker repariert das Auto.",
+          "en": "The mechanic repairs the car.",
+          "ex": "Der Mechaniker repariert das Auto.",
+          "exEn": "The mechanic repairs the car.",
+          "options": [
+            "My brother is a sales assistant.",
+            "The waiter brings the tea.",
+            "He is a doctor."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+        "examples": [
+          {
+            "fr": "Am Mittwoch habe ich einen Termin.",
+            "en": "I have an appointment on Wednesday.",
+            "note": "Am introduces a particular day."
+          },
+          {
+            "fr": "Freitags spielen wir Karten.",
+            "en": "On Fridays we play cards.",
+            "note": "The adverb marks a habit."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Im Januar ist es oft kalt.",
+            "en": "It is often cold in January.",
+            "note": "Im introduces the month."
+          }
+        ],
+        "commonMistake": "Am Freitag points to a particular Friday in context. Freitags describes what happens on Fridays as a habit."
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Am Mittwoch habe ich einen Termin.",
+          "en": "I have an appointment on Wednesday.",
+          "note": "Am introduces a particular day.",
+          "ex": "Am Mittwoch habe ich einen Termin.",
+          "exEn": "I have an appointment on Wednesday.",
+          "blank": "Am",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "Freitags spielen wir Karten.",
+          "en": "On Fridays we play cards.",
+          "note": "The adverb marks a habit.",
+          "ex": "Freitags spielen wir Karten.",
+          "exEn": "On Fridays we play cards.",
+          "blank": "Freitags",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Im Januar ist es oft kalt.",
+          "en": "It is often cold in January.",
+          "note": "Im introduces the month.",
+          "ex": "Im Januar ist es oft kalt.",
+          "exEn": "It is often cold in January.",
+          "blank": "Im",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "Am Donnerstag kommt Lea.",
+          "en": "Lea is coming on Thursday.",
+          "note": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+          "ex": "Am Donnerstag kommt Lea.",
+          "exEn": "Lea is coming on Thursday.",
+          "blank": "Donnerstag",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "Samstags kaufe ich Gemüse.",
+          "en": "On Saturdays I buy vegetables.",
+          "note": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+          "ex": "Samstags kaufe ich Gemüse.",
+          "exEn": "On Saturdays I buy vegetables.",
+          "blank": "Samstags",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "Im Frühling blüht der Baum.",
+          "en": "The tree blooms in spring.",
+          "note": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+          "ex": "Im Frühling blüht der Baum.",
+          "exEn": "The tree blooms in spring.",
+          "blank": "Frühling",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "Der Sommer beginnt bald.",
+          "en": "Summer begins soon.",
+          "note": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+          "ex": "Der Sommer beginnt bald.",
+          "exEn": "Summer begins soon.",
+          "blank": "Sommer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "Im Herbst fallen die Blätter.",
+          "en": "The leaves fall in autumn.",
+          "note": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+          "ex": "Im Herbst fallen die Blätter.",
+          "exEn": "The leaves fall in autumn.",
+          "blank": "Herbst",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "Der Winter dauert lange.",
+          "en": "The winter lasts a long time.",
+          "note": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+          "ex": "Der Winter dauert lange.",
+          "exEn": "The winter lasts a long time.",
+          "blank": "Winter",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "Der Kurs endet im September.",
+          "en": "The course ends in September.",
+          "note": "German writes the names of weekdays, months and seasons with capitals. Use am with a weekday and im with a month or a season. A lowercase form such as freitags means regularly on Fridays.",
+          "ex": "Der Kurs endet im September.",
+          "exEn": "The course ends in September.",
+          "blank": "September",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "Am Donnerstag kommt Lea.",
+          "en": "Lea is coming on Thursday.",
+          "ex": "Am Donnerstag kommt Lea.",
+          "exEn": "Lea is coming on Thursday.",
+          "options": [
+            "On Saturdays I buy vegetables.",
+            "The tree blooms in spring.",
+            "Summer begins soon."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "Der Sommer beginnt bald.",
+          "en": "Summer begins soon.",
+          "ex": "Der Sommer beginnt bald.",
+          "exEn": "Summer begins soon.",
+          "options": [
+            "It is often cold in January.",
+            "I have an appointment on Wednesday.",
+            "The winter lasts a long time."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "Der Kurs endet im September.",
+          "en": "The course ends in September.",
+          "ex": "Der Kurs endet im September.",
+          "exEn": "The course ends in September.",
+          "options": [
+            "Lea is coming on Thursday.",
+            "The leaves fall in autumn.",
+            "On Fridays we play cards."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+        "examples": [
+          {
+            "fr": "Die Fahrt ist kurz.",
+            "en": "The journey is short.",
+            "note": "Kurz describes length or duration."
+          },
+          {
+            "fr": "Die Küche ist klein.",
+            "en": "The kitchen is small.",
+            "note": "Klein describes size."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das Ticket ist billig.",
+            "en": "The ticket is inexpensive.",
+            "note": "Billig describes the price."
+          }
+        ],
+        "commonMistake": "Use kurz for a short trip and klein for a small object. The English word little can cover meanings that German keeps apart."
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "Die Fahrt ist kurz.",
+          "en": "The journey is short.",
+          "note": "Kurz describes length or duration.",
+          "ex": "Die Fahrt ist kurz.",
+          "exEn": "The journey is short.",
+          "blank": "kurz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "Die Küche ist klein.",
+          "en": "The kitchen is small.",
+          "note": "Klein describes size.",
+          "ex": "Die Küche ist klein.",
+          "exEn": "The kitchen is small.",
+          "blank": "klein",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "Das Ticket ist billig.",
+          "en": "The ticket is inexpensive.",
+          "note": "Billig describes the price.",
+          "ex": "Das Ticket ist billig.",
+          "exEn": "The ticket is inexpensive.",
+          "blank": "billig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "Der Koffer ist leicht.",
+          "en": "The suitcase is light.",
+          "note": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+          "ex": "Der Koffer ist leicht.",
+          "exEn": "The suitcase is light.",
+          "blank": "leicht",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Die Straße ist sehr lang.",
+          "en": "The road is very long.",
+          "note": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+          "ex": "Die Straße ist sehr lang.",
+          "exEn": "The road is very long.",
+          "blank": "lang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "Der Kaffee ist noch heiß.",
+          "en": "The coffee is still hot.",
+          "note": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+          "ex": "Der Kaffee ist noch heiß.",
+          "exEn": "The coffee is still hot.",
+          "blank": "heiß",
+          "alts": [
+            "heiss"
+          ],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "Das Handtuch ist trocken.",
+          "en": "The towel is dry.",
+          "note": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+          "ex": "Das Handtuch ist trocken.",
+          "exEn": "The towel is dry.",
+          "blank": "trocken",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "Die Aufgabe ist schwer.",
+          "en": "The task is difficult.",
+          "note": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+          "ex": "Die Aufgabe ist schwer.",
+          "exEn": "The task is difficult.",
+          "blank": "schwer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "Unsere Wohnung ist ruhig.",
+          "en": "Our apartment is quiet.",
+          "note": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+          "ex": "Unsere Wohnung ist ruhig.",
+          "exEn": "Our apartment is quiet.",
+          "blank": "ruhig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "Das Brot ist frisch.",
+          "en": "The bread is fresh.",
+          "note": "An adjective after sein remains unchanged. Choose it for the property you mean: klein is about size, kurz is about length or duration, and billig is about price.",
+          "ex": "Das Brot ist frisch.",
+          "exEn": "The bread is fresh.",
+          "blank": "frisch",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "Der Koffer ist leicht.",
+          "en": "The suitcase is light.",
+          "ex": "Der Koffer ist leicht.",
+          "exEn": "The suitcase is light.",
+          "options": [
+            "The road is very long.",
+            "The coffee is still hot.",
+            "The towel is dry."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "Das Handtuch ist trocken.",
+          "en": "The towel is dry.",
+          "ex": "Das Handtuch ist trocken.",
+          "exEn": "The towel is dry.",
+          "options": [
+            "The ticket is inexpensive.",
+            "The journey is short.",
+            "Our apartment is quiet."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "Das Brot ist frisch.",
+          "en": "The bread is fresh.",
+          "ex": "Das Brot ist frisch.",
+          "exEn": "The bread is fresh.",
+          "options": [
+            "The suitcase is light.",
+            "The task is difficult.",
+            "The kitchen is small."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+        "examples": [
+          {
+            "fr": "Ich hole meine Tasche.",
+            "en": "I'll go and get my bag.",
+            "note": "Holen includes going to get something."
+          },
+          {
+            "fr": "Wir bringen dir Wasser.",
+            "en": "We are bringing you water.",
+            "note": "Bringen describes carrying something to someone."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich gehe zu Fuß nach Hause.",
+            "en": "I'm walking home.",
+            "note": "Zu Fuß makes the means of travel explicit."
+          }
+        ],
+        "commonMistake": "Do not translate every English go as fahren. Gehen describes going on foot when the means of travel matters."
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Ich hole meine Tasche.",
+          "en": "I'll go and get my bag.",
+          "note": "Holen includes going to get something.",
+          "ex": "Ich hole meine Tasche.",
+          "exEn": "I'll go and get my bag.",
+          "blank": "hole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Wir bringen dir Wasser.",
+          "en": "We are bringing you water.",
+          "note": "Bringen describes carrying something to someone.",
+          "ex": "Wir bringen dir Wasser.",
+          "exEn": "We are bringing you water.",
+          "blank": "bringen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Ich gehe zu Fuß nach Hause.",
+          "en": "I'm walking home.",
+          "note": "Zu Fuß makes the means of travel explicit.",
+          "ex": "Ich gehe zu Fuß nach Hause.",
+          "exEn": "I'm walking home.",
+          "blank": "gehe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Nora öffnet das Fenster.",
+          "en": "Nora opens the window.",
+          "note": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+          "ex": "Nora öffnet das Fenster.",
+          "exEn": "Nora opens the window.",
+          "blank": "öffnet",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Der Junge malt einen Baum.",
+          "en": "The boy draws a tree.",
+          "note": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+          "ex": "Der Junge malt einen Baum.",
+          "exEn": "The boy draws a tree.",
+          "blank": "malt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Wir suchen einen Tisch.",
+          "en": "We are looking for a table.",
+          "note": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+          "ex": "Wir suchen einen Tisch.",
+          "exEn": "We are looking for a table.",
+          "blank": "suchen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Sie findet den Weg.",
+          "en": "She finds the way.",
+          "note": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+          "ex": "Sie findet den Weg.",
+          "exEn": "She finds the way.",
+          "blank": "findet",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Ich schreibe meinen Namen.",
+          "en": "I write my name.",
+          "note": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+          "ex": "Ich schreibe meinen Namen.",
+          "exEn": "I write my name.",
+          "blank": "schreibe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Tom liest die Karte.",
+          "en": "Tom reads the card.",
+          "note": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+          "ex": "Tom liest die Karte.",
+          "exEn": "Tom reads the card.",
+          "blank": "liest",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Die Frau fragt nach dem Preis.",
+          "en": "The woman asks about the price.",
+          "note": "Practice high-frequency verbs in short everyday sentences. Learn the action together with a typical object or place: etwas holen means to go and get something, while etwas bringen means to bring it to someone.",
+          "ex": "Die Frau fragt nach dem Preis.",
+          "exEn": "The woman asks about the price.",
+          "blank": "fragt",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "Nora öffnet das Fenster.",
+          "en": "Nora opens the window.",
+          "ex": "Nora öffnet das Fenster.",
+          "exEn": "Nora opens the window.",
+          "options": [
+            "The boy draws a tree.",
+            "We are looking for a table.",
+            "She finds the way."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Sie findet den Weg.",
+          "en": "She finds the way.",
+          "ex": "Sie findet den Weg.",
+          "exEn": "She finds the way.",
+          "options": [
+            "I'm walking home.",
+            "I'll go and get my bag.",
+            "Tom reads the card."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "Die Frau fragt nach dem Preis.",
+          "en": "The woman asks about the price.",
+          "ex": "Die Frau fragt nach dem Preis.",
+          "exEn": "The woman asks about the price.",
+          "options": [
+            "Nora opens the window.",
+            "I write my name.",
+            "We are bringing you water."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "vowel-length",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "A long and a short vowel can distinguish words, as in bieten and bitten. The vowels often differ in quality as well as length. Double consonant letters usually signal that the preceding stressed vowel is short.",
+        "examples": [
+          {
+            "fr": "Wir bieten Hilfe an.",
+            "en": "We offer help.",
+            "note": "Bieten has a long vowel written ie."
+          },
+          {
+            "fr": "Wir bitten um Hilfe.",
+            "en": "We ask for help.",
+            "note": "Bitten has a short vowel before tt."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die Miete steigt.",
+            "en": "The rent is going up.",
+            "note": "The ie in Miete marks a long vowel."
+          }
+        ],
+        "commonMistake": "Do not pronounce the two t letters in bitten as two separate English t sounds. The spelling helps you recognize the short vowel before them."
+      },
+      "items": [
+        {
+          "id": "vowel-length.1",
+          "fr": "Wir bieten Hilfe an.",
+          "en": "We offer help.",
+          "note": "Bieten has a long vowel written ie.",
+          "ex": "Wir bieten Hilfe an.",
+          "exEn": "We offer help.",
+          "blank": "bieten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.2",
+          "fr": "Wir bitten um Hilfe.",
+          "en": "We ask for help.",
+          "note": "Bitten has a short vowel before tt.",
+          "ex": "Wir bitten um Hilfe.",
+          "exEn": "We ask for help.",
+          "blank": "bitten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.3",
+          "fr": "Die Miete steigt.",
+          "en": "The rent is going up.",
+          "note": "The ie in Miete marks a long vowel.",
+          "ex": "Die Miete steigt.",
+          "exEn": "The rent is going up.",
+          "blank": "Miete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.4",
+          "fr": "Die Mitte ist rot.",
+          "en": "The middle is red.",
+          "note": "The vowel before tt is short.",
+          "ex": "Die Mitte ist rot.",
+          "exEn": "The middle is red.",
+          "blank": "Mitte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.5",
+          "fr": "Das sind gute Öfen.",
+          "en": "Those are good ovens.",
+          "note": "The first vowel in Öfen is long.",
+          "ex": "Das sind gute Öfen.",
+          "exEn": "Those are good ovens.",
+          "blank": "Öfen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.6",
+          "fr": "Die Fenster sind offen.",
+          "en": "The windows are open.",
+          "note": "Offen has a short vowel before ff.",
+          "ex": "Die Fenster sind offen.",
+          "exEn": "The windows are open.",
+          "blank": "offen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.7",
+          "fr": "Der Staat baut Schulen.",
+          "en": "The state builds schools.",
+          "note": "The doubled aa represents a long vowel.",
+          "ex": "Der Staat baut Schulen.",
+          "exEn": "The state builds schools.",
+          "blank": "Staat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.8",
+          "fr": "Die Stadt ist klein.",
+          "en": "The city is small.",
+          "note": "The vowel in Stadt is short.",
+          "ex": "Die Stadt ist klein.",
+          "exEn": "The city is small.",
+          "blank": "Stadt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.9",
+          "fr": "Das Bett steht links.",
+          "en": "The bed is on the left.",
+          "note": "The stressed vowel before tt is short.",
+          "ex": "Das Bett steht links.",
+          "exEn": "The bed is on the left.",
+          "blank": "Bett",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "vowel-length.10",
+          "fr": "Das Beet hat Blumen.",
+          "en": "The flower bed has flowers.",
+          "note": "The doubled ee marks a long vowel.",
+          "ex": "Das Beet hat Blumen.",
+          "exEn": "The flower bed has flowers.",
+          "blank": "Beet",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "vowel-length.p1",
+          "fr": "Which word has a long vowel in Wir bieten Hilfe an?",
+          "en": "bieten",
+          "ex": "Wir bieten Hilfe an.",
+          "exEn": "We offer help.",
+          "options": [
+            "bitten",
+            "mit",
+            "sind"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "vowel-length.p2",
+          "fr": "Which word means state and has a long vowel?",
+          "en": "Staat",
+          "ex": "Der Staat baut Schulen.",
+          "exEn": "The state builds schools.",
+          "options": [
+            "Stadt",
+            "statt",
+            "Stamm"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "vowel-length.p3",
+          "fr": "Which word names a flower bed and has a long vowel?",
+          "en": "Beet",
+          "ex": "Das Beet hat Blumen.",
+          "exEn": "The flower bed has flowers.",
+          "options": [
+            "Bett",
+            "Brett",
+            "Becher"
+          ],
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

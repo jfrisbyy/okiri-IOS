@@ -3551,6 +3551,1786 @@
           "testable": true
         }
       ]
+    },
+    {
+      "id": "demonstratives",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+        "examples": [
+          {
+            "fr": "Este libro es mío.",
+            "en": "This book is mine.",
+            "note": "The book is close to the speaker."
+          },
+          {
+            "fr": "Esa bolsa es tuya.",
+            "en": "That bag is yours.",
+            "note": "The bag can be near the listener."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Qué es aquello?",
+            "en": "What is that over there?",
+            "note": "The object has not been named, so use a neuter form."
+          }
+        ],
+        "commonMistake": "Esto stands alone. Before a noun choose este or esta: este libro, esta silla."
+      },
+      "probes": [
+        {
+          "id": "demonstratives.p1",
+          "fr": "___ mesa aquí, junto a mí. (this)",
+          "en": "Esta",
+          "ex": "Esta mesa es pequeña.",
+          "exEn": "This table is small.",
+          "options": [
+            "Ese",
+            "Aquel",
+            "Esto"
+          ]
+        },
+        {
+          "id": "demonstratives.p2",
+          "fr": "¿Cómo se llama ___? (this unidentified thing here)",
+          "en": "esto",
+          "ex": "¿Cómo se llama esto?",
+          "exEn": "What is this called?",
+          "options": [
+            "estas",
+            "estos",
+            "aquellas"
+          ]
+        },
+        {
+          "id": "demonstratives.p3",
+          "fr": "___ árboles de allá. (those trees in the distance)",
+          "en": "Aquellos",
+          "ex": "Aquellos árboles son altos.",
+          "exEn": "Those trees way over there are tall.",
+          "options": [
+            "Aquella",
+            "Aquello",
+            "Estas"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "demonstratives.1",
+          "fr": "Este libro es mío.",
+          "en": "This book is mine.",
+          "note": "The book is close to the speaker.",
+          "ex": "Este libro es mío.",
+          "exEn": "This book is mine.",
+          "blank": "Este",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.2",
+          "fr": "Esa bolsa es tuya.",
+          "en": "That bag is yours.",
+          "note": "The bag can be near the listener.",
+          "ex": "Esa bolsa es tuya.",
+          "exEn": "That bag is yours.",
+          "blank": "Esa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.3",
+          "fr": "¿Qué es aquello?",
+          "en": "What is that over there?",
+          "note": "The object has not been named, so use a neuter form.",
+          "ex": "¿Qué es aquello?",
+          "exEn": "What is that over there?",
+          "blank": "aquello",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.4",
+          "fr": "Aquellas casas son nuevas.",
+          "en": "Those houses way over there are new.",
+          "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+          "ex": "Aquellas casas son nuevas.",
+          "exEn": "Those houses way over there are new.",
+          "blank": "Aquellas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.5",
+          "fr": "Estas llaves son mías.",
+          "en": "These keys are mine.",
+          "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+          "ex": "Estas llaves son mías.",
+          "exEn": "These keys are mine.",
+          "blank": "Estas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.6",
+          "fr": "¿Quieres esos zapatos?",
+          "en": "Do you want those shoes?",
+          "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+          "ex": "¿Quieres esos zapatos?",
+          "exEn": "Do you want those shoes?",
+          "blank": "esos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.7",
+          "fr": "No entiendo eso.",
+          "en": "I don't understand that.",
+          "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+          "ex": "No entiendo eso.",
+          "exEn": "I don't understand that.",
+          "blank": "eso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.8",
+          "fr": "Me gusta este color.",
+          "en": "I like this color.",
+          "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+          "ex": "Me gusta este color.",
+          "exEn": "I like this color.",
+          "blank": "este",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.9",
+          "fr": "Aquel parque es grande.",
+          "en": "That park way over there is big.",
+          "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+          "ex": "Aquel parque es grande.",
+          "exEn": "That park way over there is big.",
+          "blank": "Aquel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives.10",
+          "fr": "Esto es para ti.",
+          "en": "This is for you.",
+          "note": "Este points to something near the speaker, ese can point to something near the listener or already mentioned, and aquel points farther away. Match the noun in gender and number. Use esto, eso or aquello for an unidentified thing or an idea.",
+          "ex": "Esto es para ti.",
+          "exEn": "This is for you.",
+          "blank": "Esto",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "basic-prepositions",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+        "examples": [
+          {
+            "fr": "Voy a Lima.",
+            "en": "I'm going to Lima.",
+            "note": "A introduces the destination."
+          },
+          {
+            "fr": "Estoy en Lima.",
+            "en": "I'm in Lima.",
+            "note": "En introduces the location."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vengo de Lima.",
+            "en": "I come from Lima.",
+            "note": "De identifies the place of origin."
+          }
+        ],
+        "commonMistake": "English on and in can both correspond to en. Look at the relationship between the people, places and objects."
+      },
+      "probes": [
+        {
+          "id": "basic-prepositions.p1",
+          "fr": "Vivo ___ Bogotá. (in)",
+          "en": "en",
+          "ex": "Vivo en Bogotá.",
+          "exEn": "I live in Bogotá.",
+          "options": [
+            "a",
+            "hasta",
+            "con"
+          ]
+        },
+        {
+          "id": "basic-prepositions.p2",
+          "fr": "Voy ___ casa de Ana. (to)",
+          "en": "a",
+          "ex": "Voy a casa de Ana.",
+          "exEn": "I'm going to Ana's place.",
+          "options": [
+            "en",
+            "con",
+            "desde"
+          ]
+        },
+        {
+          "id": "basic-prepositions.p3",
+          "fr": "Ella viene ___ México. (from)",
+          "en": "de",
+          "ex": "Ella viene de México.",
+          "exEn": "She comes from Mexico.",
+          "options": [
+            "en",
+            "con",
+            "hasta"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "basic-prepositions.1",
+          "fr": "Voy a Lima.",
+          "en": "I'm going to Lima.",
+          "note": "A introduces the destination.",
+          "ex": "Voy a Lima.",
+          "exEn": "I'm going to Lima.",
+          "blank": "a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.2",
+          "fr": "Estoy en Lima.",
+          "en": "I'm in Lima.",
+          "note": "En introduces the location.",
+          "ex": "Estoy en Lima.",
+          "exEn": "I'm in Lima.",
+          "blank": "en",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.3",
+          "fr": "Vengo de Lima.",
+          "en": "I come from Lima.",
+          "note": "De identifies the place of origin.",
+          "ex": "Vengo de Lima.",
+          "exEn": "I come from Lima.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.4",
+          "fr": "Salgo con mi hermana.",
+          "en": "I'm going out with my sister.",
+          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+          "ex": "Salgo con mi hermana.",
+          "exEn": "I'm going out with my sister.",
+          "blank": "con",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.5",
+          "fr": "El libro está en la mesa.",
+          "en": "The book is on the table.",
+          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+          "ex": "El libro está en la mesa.",
+          "exEn": "The book is on the table.",
+          "blank": "en",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.6",
+          "fr": "Caminamos hasta la plaza.",
+          "en": "We walk as far as the square.",
+          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+          "ex": "Caminamos hasta la plaza.",
+          "exEn": "We walk as far as the square.",
+          "blank": "hasta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.7",
+          "fr": "Desde aquí veo el mar.",
+          "en": "I can see the sea from here.",
+          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+          "ex": "Desde aquí veo el mar.",
+          "exEn": "I can see the sea from here.",
+          "blank": "Desde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.8",
+          "fr": "Viajo en tren.",
+          "en": "I travel by train.",
+          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+          "ex": "Viajo en tren.",
+          "exEn": "I travel by train.",
+          "blank": "en",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.9",
+          "fr": "Esto es de Ana.",
+          "en": "This belongs to Ana.",
+          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+          "ex": "Esto es de Ana.",
+          "exEn": "This belongs to Ana.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "basic-prepositions.10",
+          "fr": "Café con leche, por favor.",
+          "en": "Coffee with milk, please.",
+          "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
+          "ex": "Café con leche, por favor.",
+          "exEn": "Coffee with milk, please.",
+          "blank": "con",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "contractions-al-del",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+        "examples": [
+          {
+            "fr": "Voy al banco.",
+            "en": "I'm going to the bank.",
+            "note": "A and el combine before banco."
+          },
+          {
+            "fr": "Salimos del banco.",
+            "en": "We're leaving the bank.",
+            "note": "De and el combine before banco."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Voy a la tienda.",
+            "en": "I'm going to the shop.",
+            "note": "La does not contract with a."
+          }
+        ],
+        "commonMistake": "Distinguish el parque, a place, from él, a person. Del parque contracts but de él does not."
+      },
+      "probes": [
+        {
+          "id": "contractions-al-del.p1",
+          "fr": "Voy ___ mercado. (a + el)",
+          "en": "al",
+          "ex": "Voy al mercado.",
+          "exEn": "I'm going to the market.",
+          "options": [
+            "del",
+            "a la",
+            "de la"
+          ]
+        },
+        {
+          "id": "contractions-al-del.p2",
+          "fr": "La luz ___ baño. (de + el)",
+          "en": "del",
+          "ex": "La luz del baño está encendida.",
+          "exEn": "The bathroom light is on.",
+          "options": [
+            "al",
+            "a los",
+            "de las"
+          ]
+        },
+        {
+          "id": "contractions-al-del.p3",
+          "fr": "Vengo ___ casa de Luis. (from Luis's house, with la)",
+          "en": "de la",
+          "ex": "Vengo de la casa de Luis.",
+          "exEn": "I'm coming from Luis's house.",
+          "options": [
+            "del",
+            "al",
+            "a los"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "contractions-al-del.1",
+          "fr": "Voy al banco.",
+          "en": "I'm going to the bank.",
+          "note": "A and el combine before banco.",
+          "ex": "Voy al banco.",
+          "exEn": "I'm going to the bank.",
+          "blank": "al",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.2",
+          "fr": "Salimos del banco.",
+          "en": "We're leaving the bank.",
+          "note": "De and el combine before banco.",
+          "ex": "Salimos del banco.",
+          "exEn": "We're leaving the bank.",
+          "blank": "del",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.3",
+          "fr": "Voy a la tienda.",
+          "en": "I'm going to the shop.",
+          "note": "La does not contract with a.",
+          "ex": "Voy a la tienda.",
+          "exEn": "I'm going to the shop.",
+          "blank": "a la",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.4",
+          "fr": "Vengo de la escuela.",
+          "en": "I'm coming from school.",
+          "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+          "ex": "Vengo de la escuela.",
+          "exEn": "I'm coming from school.",
+          "blank": "de la",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.5",
+          "fr": "Camino al parque.",
+          "en": "I walk to the park.",
+          "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+          "ex": "Camino al parque.",
+          "exEn": "I walk to the park.",
+          "blank": "al",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.6",
+          "fr": "La puerta del cuarto está abierta.",
+          "en": "The door of the room is open.",
+          "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+          "ex": "La puerta del cuarto está abierta.",
+          "exEn": "The door of the room is open.",
+          "blank": "del",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.7",
+          "fr": "Voy a los baños.",
+          "en": "I'm going to the restrooms.",
+          "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+          "ex": "Voy a los baños.",
+          "exEn": "I'm going to the restrooms.",
+          "blank": "a los",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.8",
+          "fr": "Hablo de los libros.",
+          "en": "I'm talking about the books.",
+          "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+          "ex": "Hablo de los libros.",
+          "exEn": "I'm talking about the books.",
+          "blank": "de los",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.9",
+          "fr": "Es un regalo de él.",
+          "en": "It's a gift from him.",
+          "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+          "ex": "Es un regalo de él.",
+          "exEn": "It's a gift from him.",
+          "blank": "de él",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "contractions-al-del.10",
+          "fr": "Vamos al cine juntos.",
+          "en": "We're going to the movies together.",
+          "note": "A followed by the article el becomes al. De followed by the article el becomes del. With la, los or las, write two words. Él with an accent is a person, so de él remains separate.",
+          "ex": "Vamos al cine juntos.",
+          "exEn": "We're going to the movies together.",
+          "blank": "al",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+        "examples": [
+          {
+            "fr": "Necesito una llave.",
+            "en": "I need a key.",
+            "note": "Use llave for the object that opens a lock."
+          },
+          {
+            "fr": "Busco mi bolso.",
+            "en": "I'm looking for my bag.",
+            "note": "Bolso here means a bag you carry."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La cuenta, por favor.",
+            "en": "The bill, please.",
+            "note": "In a restaurant this asks to pay."
+          }
+        ],
+        "commonMistake": "Use the meaning that fits the scene. Una cuenta can mean an account, but in a restaurant pedir la cuenta means to ask for the bill."
+      },
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "¿Qué abre una puerta con cerradura?",
+          "en": "una llave",
+          "ex": "Tengo una llave.",
+          "exEn": "I have a key.",
+          "options": [
+            "un lápiz",
+            "un vaso",
+            "un bolso"
+          ]
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "En un restaurante, «la cuenta» significa…",
+          "en": "the bill",
+          "ex": "¿Me trae la cuenta?",
+          "exEn": "Could you bring me the bill?",
+          "options": [
+            "the entrance",
+            "the glass",
+            "the table"
+          ]
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "«Dinero» significa…",
+          "en": "money",
+          "ex": "No llevo dinero.",
+          "exEn": "I don't have any money on me.",
+          "options": [
+            "paper",
+            "bag",
+            "key"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "Necesito una llave.",
+          "en": "I need a key.",
+          "note": "Use llave for the object that opens a lock.",
+          "ex": "Necesito una llave.",
+          "exEn": "I need a key.",
+          "blank": "llave",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "Busco mi bolso.",
+          "en": "I'm looking for my bag.",
+          "note": "Bolso here means a bag you carry.",
+          "ex": "Busco mi bolso.",
+          "exEn": "I'm looking for my bag.",
+          "blank": "bolso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "La cuenta, por favor.",
+          "en": "The bill, please.",
+          "note": "In a restaurant this asks to pay.",
+          "ex": "La cuenta, por favor.",
+          "exEn": "The bill, please.",
+          "blank": "cuenta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "¿Tienes un lápiz?",
+          "en": "Do you have a pencil?",
+          "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+          "ex": "¿Tienes un lápiz?",
+          "exEn": "Do you have a pencil?",
+          "blank": "lápiz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "Mi teléfono está aquí.",
+          "en": "My phone is here.",
+          "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+          "ex": "Mi teléfono está aquí.",
+          "exEn": "My phone is here.",
+          "blank": "teléfono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "¿Dónde está mi dinero?",
+          "en": "Where's my money?",
+          "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+          "ex": "¿Dónde está mi dinero?",
+          "exEn": "Where's my money?",
+          "blank": "dinero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Es mi nombre.",
+          "en": "It's my name.",
+          "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+          "ex": "Es mi nombre.",
+          "exEn": "It's my name.",
+          "blank": "nombre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "La puerta está cerrada.",
+          "en": "The door is closed.",
+          "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+          "ex": "La puerta está cerrada.",
+          "exEn": "The door is closed.",
+          "blank": "puerta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "Necesito papel.",
+          "en": "I need paper.",
+          "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+          "ex": "Necesito papel.",
+          "exEn": "I need paper.",
+          "blank": "papel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "El vaso tiene agua.",
+          "en": "There is water in the glass.",
+          "note": "Use everyday nouns in short requests so you learn both the object and the situation. Una llave opens a door. Un bolso carries things. In a shop, a name such as la cuenta can refer to the bill.",
+          "ex": "El vaso tiene agua.",
+          "exEn": "There is water in the glass.",
+          "blank": "vaso",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+        "examples": [
+          {
+            "fr": "Hay una silla libre.",
+            "en": "There is one free chair.",
+            "note": "Use una before a feminine noun."
+          },
+          {
+            "fr": "Necesito veintiún pesos.",
+            "en": "I need twenty-one pesos.",
+            "note": "Veintiuno loses the final o before a masculine noun."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Es la una.",
+            "en": "It's one o'clock.",
+            "note": "One o'clock takes singular es."
+          }
+        ],
+        "commonMistake": "Mil stays mil with a number: dos mil. A full million takes de before the counted noun: un millón de personas."
+      },
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "___ la una. (one o'clock)",
+          "en": "Es",
+          "ex": "Es la una de la tarde.",
+          "exEn": "It's one in the afternoon.",
+          "options": [
+            "Son",
+            "Somos",
+            "Están"
+          ]
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "___ mil pesos. (two thousand)",
+          "en": "Dos",
+          "ex": "Dos mil pesos es mucho dinero.",
+          "exEn": "Two thousand pesos is a lot of money.",
+          "options": [
+            "Dos cientos",
+            "Un millón de",
+            "Primero"
+          ]
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "___ personas. (two hundred)",
+          "en": "Doscientas",
+          "ex": "Hay doscientas personas aquí.",
+          "exEn": "There are two hundred people here.",
+          "options": [
+            "Doscientos",
+            "Doscienta",
+            "Dosciento"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "Hay una silla libre.",
+          "en": "There is one free chair.",
+          "note": "Use una before a feminine noun.",
+          "ex": "Hay una silla libre.",
+          "exEn": "There is one free chair.",
+          "blank": "una",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "Necesito veintiún pesos.",
+          "en": "I need twenty-one pesos.",
+          "note": "Veintiuno loses the final o before a masculine noun.",
+          "ex": "Necesito veintiún pesos.",
+          "exEn": "I need twenty-one pesos.",
+          "blank": "veintiún",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "Es la una.",
+          "en": "It's one o'clock.",
+          "note": "One o'clock takes singular es.",
+          "ex": "Es la una.",
+          "exEn": "It's one o'clock.",
+          "blank": "Es",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "Son las cuatro.",
+          "en": "It's four o'clock.",
+          "note": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+          "ex": "Son las cuatro.",
+          "exEn": "It's four o'clock.",
+          "blank": "Son",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "Hay doscientas personas.",
+          "en": "There are two hundred people.",
+          "note": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+          "ex": "Hay doscientas personas.",
+          "exEn": "There are two hundred people.",
+          "blank": "doscientas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Cuesta dos mil pesos.",
+          "en": "It costs two thousand pesos.",
+          "note": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+          "ex": "Cuesta dos mil pesos.",
+          "exEn": "It costs two thousand pesos.",
+          "blank": "dos mil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "Un millón de personas vive aquí.",
+          "en": "A million people live here.",
+          "note": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+          "ex": "Un millón de personas vive aquí.",
+          "exEn": "A million people live here.",
+          "blank": "Un millón de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Es el primer día.",
+          "en": "It's the first day.",
+          "note": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+          "ex": "Es el primer día.",
+          "exEn": "It's the first day.",
+          "blank": "primer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "Vivo en el tercer piso.",
+          "en": "I live on the third floor.",
+          "note": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+          "ex": "Vivo en el tercer piso.",
+          "exEn": "I live on the third floor.",
+          "blank": "tercer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "Es la segunda puerta.",
+          "en": "It's the second door.",
+          "note": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
+          "ex": "Es la segunda puerta.",
+          "exEn": "It's the second door.",
+          "blank": "segunda",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+        "examples": [
+          {
+            "fr": "Mi madre es médica.",
+            "en": "My mother is a doctor.",
+            "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters."
+          },
+          {
+            "fr": "Mi padre trabaja aquí.",
+            "en": "My father works here.",
+            "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mis padres viven juntos.",
+            "en": "My parents live together.",
+            "note": "Padres can include both a mother and a father."
+          }
+        ],
+        "commonMistake": "Mis padres commonly means my parents. Interpret the plural from the family being described."
+      },
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "La madre de mi madre es mi ___.",
+          "en": "abuela",
+          "ex": "Mi abuela vive aquí.",
+          "exEn": "My grandmother lives here.",
+          "options": [
+            "hija",
+            "hermana",
+            "prima"
+          ]
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "El hijo de mi tía es mi ___.",
+          "en": "primo",
+          "ex": "Mi primo se llama Leo.",
+          "exEn": "My cousin's name is Leo.",
+          "options": [
+            "padre",
+            "abuelo",
+            "tío"
+          ]
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "Mi madre y mi padre son mis ___.",
+          "en": "padres",
+          "ex": "Mis padres están aquí.",
+          "exEn": "My parents are here.",
+          "options": [
+            "hijos",
+            "tíos",
+            "primos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "Mi madre es médica.",
+          "en": "My mother is a doctor.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi madre es médica.",
+          "exEn": "My mother is a doctor.",
+          "blank": "madre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "Mi padre trabaja aquí.",
+          "en": "My father works here.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi padre trabaja aquí.",
+          "exEn": "My father works here.",
+          "blank": "padre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Mis padres viven juntos.",
+          "en": "My parents live together.",
+          "note": "Padres can include both a mother and a father.",
+          "ex": "Mis padres viven juntos.",
+          "exEn": "My parents live together.",
+          "blank": "padres",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "Tengo una hermana mayor.",
+          "en": "I have an older sister.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Tengo una hermana mayor.",
+          "exEn": "I have an older sister.",
+          "blank": "hermana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "Mi hermano se llama Luis.",
+          "en": "My brother's name is Luis.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi hermano se llama Luis.",
+          "exEn": "My brother's name is Luis.",
+          "blank": "hermano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "Mi abuela cocina muy bien.",
+          "en": "My grandmother cooks very well.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi abuela cocina muy bien.",
+          "exEn": "My grandmother cooks very well.",
+          "blank": "abuela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "Mi abuelo está en casa.",
+          "en": "My grandfather is at home.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi abuelo está en casa.",
+          "exEn": "My grandfather is at home.",
+          "blank": "abuelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "Mi tía es la hermana de mi madre.",
+          "en": "My aunt is my mother's sister.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi tía es la hermana de mi madre.",
+          "exEn": "My aunt is my mother's sister.",
+          "blank": "tía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "Mi primo vive en Chile.",
+          "en": "My male cousin lives in Chile.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi primo vive en Chile.",
+          "exEn": "My male cousin lives in Chile.",
+          "blank": "primo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "Mi hija tiene seis años.",
+          "en": "My daughter is six years old.",
+          "note": "Use family words to say how people are related. Hermano and hermana mean brother and sister. A plural such as mis hermanos can refer to brothers or to a group of brothers and sisters.",
+          "ex": "Mi hija tiene seis años.",
+          "exEn": "My daughter is six years old.",
+          "blank": "hija",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+        "examples": [
+          {
+            "fr": "Quisiera arroz.",
+            "en": "I'd like rice.",
+            "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain."
+          },
+          {
+            "fr": "¿Qué hay para el desayuno?",
+            "en": "What's for breakfast?",
+            "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quiero una papa asada.",
+            "en": "I want a baked potato.",
+            "note": "Papa is a common Latin American name for a potato."
+          }
+        ],
+        "commonMistake": "Ask what a regional word means in context. Two names can refer to the same food."
+      },
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "«Queso» significa…",
+          "en": "cheese",
+          "ex": "Quisiera pan con queso.",
+          "exEn": "I'd like bread with cheese.",
+          "options": [
+            "soup",
+            "juice",
+            "fish"
+          ]
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "La comida de la mañana es el ___.",
+          "en": "desayuno",
+          "ex": "Preparo el desayuno.",
+          "exEn": "I'm making breakfast.",
+          "options": [
+            "agua",
+            "arroz",
+            "pescado"
+          ]
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "En «jugo de naranja», ¿qué se bebe?",
+          "en": "orange juice",
+          "ex": "Hay jugo de naranja.",
+          "exEn": "There is orange juice.",
+          "options": [
+            "orange soup",
+            "cold milk",
+            "hot coffee"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Quisiera arroz.",
+          "en": "I'd like rice.",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "Quisiera arroz.",
+          "exEn": "I'd like rice.",
+          "blank": "arroz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "¿Qué hay para el desayuno?",
+          "en": "What's for breakfast?",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "¿Qué hay para el desayuno?",
+          "exEn": "What's for breakfast?",
+          "blank": "desayuno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "Quiero una papa asada.",
+          "en": "I want a baked potato.",
+          "note": "Papa is a common Latin American name for a potato.",
+          "ex": "Quiero una papa asada.",
+          "exEn": "I want a baked potato.",
+          "blank": "papa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "¿Tienes huevos?",
+          "en": "Do you have eggs?",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "¿Tienes huevos?",
+          "exEn": "Do you have eggs?",
+          "blank": "huevos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Como pan con queso.",
+          "en": "I eat bread with cheese.",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "Como pan con queso.",
+          "exEn": "I eat bread with cheese.",
+          "blank": "queso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Bebo agua todos los días.",
+          "en": "I drink water every day.",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "Bebo agua todos los días.",
+          "exEn": "I drink water every day.",
+          "blank": "agua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "Me gusta la sopa caliente.",
+          "en": "I like hot soup.",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "Me gusta la sopa caliente.",
+          "exEn": "I like hot soup.",
+          "blank": "sopa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "El pescado está listo.",
+          "en": "The fish is ready.",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "El pescado está listo.",
+          "exEn": "The fish is ready.",
+          "blank": "pescado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "¿Quieres jugo de naranja?",
+          "en": "Would you like orange juice?",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "¿Quieres jugo de naranja?",
+          "exEn": "Would you like orange juice?",
+          "blank": "jugo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "La cena está en la mesa.",
+          "en": "Dinner is on the table.",
+          "note": "Use quiero or quisiera with a food or drink to order it. Food names vary across the Spanish-speaking world. Papa is a common name for a potato in Latin America; you may hear patata in Spain.",
+          "ex": "La cena está en la mesa.",
+          "exEn": "Dinner is on the table.",
+          "blank": "cena",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+        "examples": [
+          {
+            "fr": "Cocino en la cocina.",
+            "en": "I cook in the kitchen.",
+            "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America."
+          },
+          {
+            "fr": "Dormimos en el dormitorio.",
+            "en": "We sleep in the bedroom.",
+            "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La sala tiene dos ventanas.",
+            "en": "The living room has two windows.",
+            "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America."
+          }
+        ],
+        "commonMistake": "El cuarto can mean a room generally, while el dormitorio specifically names a bedroom."
+      },
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "¿En qué habitación preparas la comida?",
+          "en": "la cocina",
+          "ex": "Preparo la cena en la cocina.",
+          "exEn": "I make dinner in the kitchen.",
+          "options": [
+            "el baño",
+            "el dormitorio",
+            "el armario"
+          ]
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "¿En qué mueble duermes?",
+          "en": "la cama",
+          "ex": "Duermo en una cama.",
+          "exEn": "I sleep in a bed.",
+          "options": [
+            "la lámpara",
+            "la mesa",
+            "la ventana"
+          ]
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "«Ventana» significa…",
+          "en": "window",
+          "ex": "La ventana está abierta.",
+          "exEn": "The window is open.",
+          "options": [
+            "wardrobe",
+            "sofa",
+            "lamp"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "Cocino en la cocina.",
+          "en": "I cook in the kitchen.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "Cocino en la cocina.",
+          "exEn": "I cook in the kitchen.",
+          "blank": "cocina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "Dormimos en el dormitorio.",
+          "en": "We sleep in the bedroom.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "Dormimos en el dormitorio.",
+          "exEn": "We sleep in the bedroom.",
+          "blank": "dormitorio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "La sala tiene dos ventanas.",
+          "en": "The living room has two windows.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "La sala tiene dos ventanas.",
+          "exEn": "The living room has two windows.",
+          "blank": "sala",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "El baño está a la derecha.",
+          "en": "The bathroom is on the right.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "El baño está a la derecha.",
+          "exEn": "The bathroom is on the right.",
+          "blank": "baño",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "La cama es cómoda.",
+          "en": "The bed is comfortable.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "La cama es cómoda.",
+          "exEn": "The bed is comfortable.",
+          "blank": "cama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "La lámpara está encendida.",
+          "en": "The lamp is on.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "La lámpara está encendida.",
+          "exEn": "The lamp is on.",
+          "blank": "lámpara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "Pongo la ropa en el armario.",
+          "en": "I put the clothes in the wardrobe.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "Pongo la ropa en el armario.",
+          "exEn": "I put the clothes in the wardrobe.",
+          "blank": "armario",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "La mesa tiene cuatro patas.",
+          "en": "The table has four legs.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "La mesa tiene cuatro patas.",
+          "exEn": "The table has four legs.",
+          "blank": "mesa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "Mi sofá está aquí.",
+          "en": "My sofa is here.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "Mi sofá está aquí.",
+          "exEn": "My sofa is here.",
+          "blank": "sofá",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "Abre la ventana, por favor.",
+          "en": "Open the window, please.",
+          "note": "Describe your home by naming the room and then an object in it. En la cocina means in the kitchen. A living room is often called la sala in Latin America.",
+          "ex": "Abre la ventana, por favor.",
+          "exEn": "Open the window, please.",
+          "blank": "ventana",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+        "examples": [
+          {
+            "fr": "Tengo una falda roja.",
+            "en": "I have a red skirt.",
+            "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules."
+          },
+          {
+            "fr": "Lleva zapatos rojos.",
+            "en": "He's wearing red shoes.",
+            "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quiero la camisa verde.",
+            "en": "I want the green shirt.",
+            "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules."
+          }
+        ],
+        "commonMistake": "A feminine noun does not change verde to an -a form. Say una camisa verde."
+      },
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "Una chaqueta ___. (red)",
+          "en": "roja",
+          "ex": "Tengo una chaqueta roja.",
+          "exEn": "I have a red jacket.",
+          "options": [
+            "rojo",
+            "rojos",
+            "rojas"
+          ]
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "Dos vasos ___. (blue)",
+          "en": "azules",
+          "ex": "Necesito dos vasos azules.",
+          "exEn": "I need two blue glasses.",
+          "options": [
+            "azul",
+            "azulas",
+            "azula"
+          ]
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "«Amarillo» significa…",
+          "en": "yellow",
+          "ex": "El papel es amarillo.",
+          "exEn": "The paper is yellow.",
+          "options": [
+            "gray",
+            "green",
+            "white"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "Tengo una falda roja.",
+          "en": "I have a red skirt.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Tengo una falda roja.",
+          "exEn": "I have a red skirt.",
+          "blank": "roja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "Lleva zapatos rojos.",
+          "en": "He's wearing red shoes.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Lleva zapatos rojos.",
+          "exEn": "He's wearing red shoes.",
+          "blank": "rojos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "Quiero la camisa verde.",
+          "en": "I want the green shirt.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Quiero la camisa verde.",
+          "exEn": "I want the green shirt.",
+          "blank": "verde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "Son flores blancas.",
+          "en": "They're white flowers.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Son flores blancas.",
+          "exEn": "They're white flowers.",
+          "blank": "blancas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "Los pantalones son negros.",
+          "en": "The pants are black.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Los pantalones son negros.",
+          "exEn": "The pants are black.",
+          "blank": "negros",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "El cielo está gris.",
+          "en": "The sky is gray.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "El cielo está gris.",
+          "exEn": "The sky is gray.",
+          "blank": "gris",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "El vestido es azul.",
+          "en": "The dress is blue.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "El vestido es azul.",
+          "exEn": "The dress is blue.",
+          "blank": "azul",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "Las paredes son amarillas.",
+          "en": "The walls are yellow.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Las paredes son amarillas.",
+          "exEn": "The walls are yellow.",
+          "blank": "amarillas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "Me gustan los ojos verdes.",
+          "en": "I like green eyes.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Me gustan los ojos verdes.",
+          "exEn": "I like green eyes.",
+          "blank": "verdes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "Los bolsos son azules.",
+          "en": "The bags are blue.",
+          "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
+          "ex": "Los bolsos son azules.",
+          "exEn": "The bags are blue.",
+          "blank": "azules",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "body-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+        "examples": [
+          {
+            "fr": "Me duele la cabeza.",
+            "en": "My head hurts.",
+            "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts."
+          },
+          {
+            "fr": "Me duelen los pies.",
+            "en": "My feet hurt.",
+            "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Me lavo las manos.",
+            "en": "I wash my hands.",
+            "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts."
+          }
+        ],
+        "commonMistake": "Match duele or duelen to the part that hurts, not to the person who feels the pain."
+      },
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Me ___ los pies. (hurt)",
+          "en": "duelen",
+          "ex": "Me duelen los pies.",
+          "exEn": "My feet hurt.",
+          "options": [
+            "duele",
+            "duelo",
+            "dolor"
+          ]
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "Me lavo ___ manos. (my hands)",
+          "en": "las",
+          "ex": "Me lavo las manos.",
+          "exEn": "I wash my hands.",
+          "options": [
+            "la",
+            "los",
+            "el"
+          ]
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "«La espalda» significa…",
+          "en": "the back",
+          "ex": "Me duele la espalda hoy.",
+          "exEn": "My back hurts today.",
+          "options": [
+            "the knee",
+            "the mouth",
+            "the foot"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Me duele la cabeza.",
+          "en": "My head hurts.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Me duele la cabeza.",
+          "exEn": "My head hurts.",
+          "blank": "la cabeza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Me duelen los pies.",
+          "en": "My feet hurt.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Me duelen los pies.",
+          "exEn": "My feet hurt.",
+          "blank": "los pies",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Me lavo las manos.",
+          "en": "I wash my hands.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Me lavo las manos.",
+          "exEn": "I wash my hands.",
+          "blank": "las manos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Cierra los ojos.",
+          "en": "Close your eyes.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Cierra los ojos.",
+          "exEn": "Close your eyes.",
+          "blank": "los ojos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Abre la boca.",
+          "en": "Open your mouth.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Abre la boca.",
+          "exEn": "Open your mouth.",
+          "blank": "la boca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Levanta el brazo.",
+          "en": "Raise your arm.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Levanta el brazo.",
+          "exEn": "Raise your arm.",
+          "blank": "el brazo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Me duele la espalda.",
+          "en": "My back hurts.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Me duele la espalda.",
+          "exEn": "My back hurts.",
+          "blank": "la espalda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Tiene el pelo corto.",
+          "en": "She has short hair.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Tiene el pelo corto.",
+          "exEn": "She has short hair.",
+          "blank": "el pelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Me lavo la cara.",
+          "en": "I wash my face.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Me lavo la cara.",
+          "exEn": "I wash my face.",
+          "blank": "la cara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Dobla la rodilla.",
+          "en": "Bend your knee.",
+          "note": "Spanish often uses a definite article for a body part when the surrounding words already show whose body it is. Me duele la cabeza means my head hurts. Use duelen when more than one part hurts.",
+          "ex": "Dobla la rodilla.",
+          "exEn": "Bend your knee.",
+          "blank": "la rodilla",
+          "alts": [],
+          "testable": true
+        }
+      ]
     }
   ]
 }

@@ -46,6 +46,12 @@ for f in 0014_feed_candidates_v2.sql 0016_lesson_library.sql 0017_speak_transcri
 done
 for i in 1 2; do echo "apply 0035_privacy_retention.sql ($i)"; psql_run -f /migrations/0035_privacy_retention.sql; done
 for i in 1 2; do echo "apply 0044_kids_family.sql ($i)"; psql_run -f /migrations/0044_kids_family.sql; done
+# privacy_check.sql reads school.orgs since the hub landed (as run_privacy_check.sh applies). 0044 itself
+# does not depend on the school range: it is applied first, above.
+for f in 0048_school_organizations.sql 0050_school_roster.sql; do
+  echo "apply $f"
+  psql_run -f "/migrations/$f"
+done
 psql_run -f /check/account_deletion_check.sql
 psql_run -f /check/privacy_check.sql
 psql_run -f /check/kids_family_check.sql

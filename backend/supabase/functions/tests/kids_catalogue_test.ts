@@ -75,12 +75,15 @@ Deno.test("a repeated import keeps stable reviewed assets and allowlists transfe
   const kids = new MemoryKidsCatalogueStore();
   const manifest = await exportKidsCatalogue(origin, NOW);
   assert.deepEqual(manifest.rows, [clean]);
-  assert.doesNotMatch(JSON.stringify(manifest), /fixture-(?:user|private|class|reviewer|workspace)|https:/);
+  assert.doesNotMatch(
+    JSON.stringify(manifest),
+    /fixture-(?:user|private|class|reviewer|workspace)|pending|expired|unclear|external|https:/,
+  );
   await importKidsCatalogue(kids, manifest, NOW);
   await importKidsCatalogue(kids, manifest, NOW + 1);
   assert.equal(await readKidsCatalogue(kids, NOW + 1), null);
   await activateKidsCatalogue(kids, 1, NOW + 1);
-  assert.deepEqual(await readKidsCatalogue(kids, NOW + 1), { version: 1, validUntil: NOW + 60_000, rows: [clean] });
+  assert.deepEqual(await readKidsCatalogue(kids, NOW + 1), { version: 1, safetyVersion: 1, validUntil: NOW + 60_000, rows: [clean] });
   await assert.rejects(importKidsCatalogue(kids, { ...manifest, rows: [entry("replacement")] }, NOW + 1), /conflicting/);
   assert.deepEqual((await readKidsCatalogue(kids, NOW + 1))?.rows, [clean]);
 });
@@ -100,13 +103,44 @@ Deno.test("an interrupted activation leaves the previous permitted version and a
     }),
     /interrupted/,
   );
-  assert.deepEqual(await readKidsCatalogue(kids, NOW + 1), { version: 1, validUntil: NOW + 60_000, rows: [rhyme] });
+  assert.deepEqual(await readKidsCatalogue(kids, NOW + 1), { version: 1, safetyVersion: 2, validUntil: NOW + 60_000, rows: [rhyme] });
 
   await refreshKidsCatalogue(origin, kids, NOW + 2);
   assert.equal((await readKidsCatalogue(kids, NOW + 2))?.version, 2);
+  const originWithoutTombstone = new MemoryKidsCatalogueOrigin(snapshot(3, [rhyme, story], { publishedAt: NOW + 3 }));
+  await refreshKidsCatalogue(originWithoutTombstone, kids, NOW + 3);
   await rollbackKidsCatalogue(kids, 1, NOW + 3);
-  assert.deepEqual((await readKidsCatalogue(kids, NOW + 3))?.rows, [rhyme]);
+  assert.deepEqual(await readKidsCatalogue(kids, NOW + 3), { version: 1, safetyVersion: 3, validUntil: NOW + 60_000, rows: [rhyme] });
   assert.equal(await readKidsCatalogue(kids, NOW + 60_000), null);
+});
+
+Deno.test("a refreshed full snapshot applies omissions and current review on older packs", async () => {
+  const initial = entry("retained");
+  const edited = entry("retained", { maturity: "10+", appeal: { tweens: 1 } });
+  const oldAsset = entry("asset-swap");
+  const swapWithoutReview = { ...oldAsset, assetRef: "audio/asset-swap-new.opus" };
+  const assetSwap = {
+    ...swapWithoutReview,
+    item: {
+      ...oldAsset.item,
+      revision: "r2",
+      rights: { ...oldAsset.item.rights, revision: "r2" },
+      review: { ...oldAsset.item.review, revision: "r2" },
+    },
+  };
+  const origin = new MemoryKidsCatalogueOrigin(snapshot(1, [initial, entry("omitted"), oldAsset]));
+  const kids = new MemoryKidsCatalogueStore();
+  await refreshKidsCatalogue(origin, kids, NOW);
+  origin.replace(snapshot(2, [edited, swapWithoutReview]));
+  await assert.rejects(refreshKidsCatalogue(origin, kids, NOW + 1), /conflicting Kids catalogue revision asset/);
+  assert.equal((await readKidsCatalogue(kids, NOW + 1))?.safetyVersion, 1);
+  origin.replace(snapshot(3, [edited, assetSwap]));
+  await refreshKidsCatalogue(origin, kids, NOW + 1, async () => {
+    assert.deepEqual((await readKidsCatalogue(kids, NOW + 1))?.rows, [edited]);
+  });
+  assert.deepEqual((await readKidsCatalogue(kids, NOW + 1))?.rows, [assetSwap, edited]);
+  await rollbackKidsCatalogue(kids, 1, NOW + 1);
+  assert.deepEqual((await readKidsCatalogue(kids, NOW + 1))?.rows, [edited]);
 });
 
 Deno.test("item removals survive missed versions and a refresh cannot race a newer activation", async () => {
@@ -115,7 +149,10 @@ Deno.test("item removals survive missed versions and a refresh cannot race a new
   const kids = new MemoryKidsCatalogueStore();
   await refreshKidsCatalogue(origin, kids, NOW);
   origin.replace(snapshot(2, [entry("rhyme", { withdrawn: true })]));
-  origin.replace(snapshot(3, [entry("new-rhyme")]));
+  origin.replace(snapshot(3, [entry("new-rhyme"), rhyme]));
+  const manifest = await exportKidsCatalogue(origin, NOW + 1);
+  assert.deepEqual(manifest.withdrawnItemIds, [rhyme.item.id]);
+  assert.deepEqual(manifest.rows, [entry("new-rhyme")]);
 
   await assert.rejects(
     refreshKidsCatalogue(origin, kids, NOW + 1, async () => {

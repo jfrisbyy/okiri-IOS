@@ -12,6 +12,7 @@ export interface KidsCatalogueSourceSnapshot {
   readonly version: number;
   readonly publishedAt: number;
   readonly validUntil: number;
+  /** Full source snapshot. An omitted revision loses permission to serve on refresh. */
   readonly rows: readonly KidsCatalogueEntry[];
   /** Cumulative tombstones, including removals between snapshots a consumer might skip. */
   readonly withdrawnAssetRefs: readonly string[];
@@ -24,11 +25,12 @@ export interface KidsCatalogueOrigin {
 
 export interface KidsCatalogueManifest extends KidsCatalogueSourceSnapshot {
   readonly schemaVersion: 1;
-  readonly blockedRevisions: readonly string[];
 }
 
 export interface KidsCatalogueRead {
   readonly version: number;
+  /** Monotonic safety watermark. Rollback changes the pack version while keeping this watermark. */
+  readonly safetyVersion: number;
   readonly validUntil: number;
   readonly rows: readonly KidsCatalogueEntry[];
 }
@@ -61,7 +63,7 @@ function sortedUnique(values: readonly string[]): string[] {
   return [...new Set(values)].sort();
 }
 
-function revisionKey(item: Pick<KidsCatalogueRow, "id" | "revision">): string {
+function revisionKey(item: KidsCatalogueRow): string {
   return `${item.id}/${item.revision}`;
 }
 
@@ -102,12 +104,10 @@ function projectEntry({ item, assetRef, attribution }: KidsCatalogueEntry): Kids
 function projectManifest(
   snapshot: KidsCatalogueSourceSnapshot,
   now: number,
-  blockedRevisions: readonly string[] = [],
 ): KidsCatalogueManifest {
   assertCurrent(snapshot, now);
   const withdrawnItems = new Set(snapshot.withdrawnItemIds.filter((id) => CONTENT_ID.test(id)));
   const withdrawnAssets = new Set(snapshot.withdrawnAssetRefs.filter(assetRefIsLocal));
-  const blocked = new Set(blockedRevisions);
   const rows: KidsCatalogueEntry[] = [];
   const ids = new Set<string>();
   for (const entry of snapshot.rows) {
@@ -118,10 +118,7 @@ function projectManifest(
     if (!CONTENT_ID.test(item.id) || !CONTENT_ID.test(item.revision)) continue;
     if (ids.has(item.id)) throw new Error("duplicate Kids catalogue item");
     ids.add(item.id);
-    if (!reviewableReference(entry) || !evaluateKidsPublication(item, snapshot.publishedAt).allowed) {
-      blocked.add(revisionKey(item));
-      continue;
-    }
+    if (!reviewableReference(entry) || !evaluateKidsPublication(item, snapshot.publishedAt).allowed) continue;
     rows.push(projectEntry(entry));
   }
   return {
@@ -131,10 +128,6 @@ function projectManifest(
     validUntil: snapshot.validUntil,
     withdrawnAssetRefs: sortedUnique([...withdrawnAssets]),
     withdrawnItemIds: sortedUnique([...withdrawnItems]),
-    blockedRevisions: sortedUnique([...blocked].filter((key) => {
-      const parts = key.split("/");
-      return parts.length === 2 && parts.every((part) => CONTENT_ID.test(part));
-    })),
     rows: rows.filter(({ item, assetRef }) => !withdrawnItems.has(item.id) && !withdrawnAssets.has(assetRef))
       .sort((a, b) => a.item.id < b.item.id ? -1 : 1),
   };
@@ -146,7 +139,7 @@ export async function exportKidsCatalogue(origin: KidsCatalogueOrigin, now: numb
 
 export async function importKidsCatalogue(store: KidsCatalogueStore, manifest: KidsCatalogueManifest, now: number): Promise<void> {
   if (manifest.schemaVersion !== 1) throw new Error("unsupported Kids catalogue schema");
-  await store.stage(projectManifest(manifest, now, manifest.blockedRevisions));
+  await store.stage(projectManifest(manifest, now));
 }
 
 export async function activateKidsCatalogue(store: KidsCatalogueStore, version: number, now: number): Promise<void> {
@@ -207,9 +200,10 @@ export class MemoryKidsCatalogueStore implements KidsCatalogueStore {
   #versions = new Map<number, KidsCatalogueManifest>();
   #active: KidsCatalogueManifest | null = null;
   #latest: KidsCatalogueManifest | null = null;
+  #approvedItems = new Map<string, KidsCatalogueEntry>();
+  #revisionAssets = new Map<string, string>();
   #withdrawnAssets = new Set<string>();
   #withdrawnItems = new Set<string>();
-  #blocked = new Set<string>();
   #assetExpiry = new Map<string, number>();
 
   stage(manifest: KidsCatalogueManifest): void {
@@ -222,14 +216,18 @@ export class MemoryKidsCatalogueStore implements KidsCatalogueStore {
       throw new Error("stale Kids catalogue version");
     }
     const staged = structuredClone(manifest);
+    for (const { item, assetRef } of staged.rows) {
+      const previous = this.#revisionAssets.get(revisionKey(item));
+      if (previous !== undefined && previous !== assetRef) throw new Error("conflicting Kids catalogue revision asset");
+    }
     this.#versions.set(staged.version, staged);
     this.#latest = staged;
+    this.#approvedItems = new Map(staged.rows.map((entry) => [entry.item.id, entry]));
     for (const { item, assetRef } of staged.rows) {
-      this.#blocked.delete(revisionKey(item));
+      this.#revisionAssets.set(revisionKey(item), assetRef);
       const expiry = item.rights.expiresAt;
       if (expiry !== null) this.#assetExpiry.set(assetRef, Math.min(expiry, this.#assetExpiry.get(assetRef) ?? expiry));
     }
-    for (const revision of staged.blockedRevisions) this.#blocked.add(revision);
     for (const ref of staged.withdrawnAssetRefs) this.#withdrawnAssets.add(ref);
     for (const id of staged.withdrawnItemIds) this.#withdrawnItems.add(id);
   }
@@ -249,12 +247,14 @@ export class MemoryKidsCatalogueStore implements KidsCatalogueStore {
     if (!this.#active || !this.#latest || !Number.isSafeInteger(now) || now < this.#latest.publishedAt) return null;
     const validUntil = Math.min(this.#active.validUntil, this.#latest.validUntil);
     if (now >= validUntil) return null;
-    const rows = this.#active.rows.flatMap(({ item, assetRef, attribution }) => {
-      if (this.#withdrawnItems.has(item.id) || this.#withdrawnAssets.has(assetRef) || this.#blocked.has(revisionKey(item))) return [];
-      const expiresAt = this.#assetExpiry.get(assetRef) ?? item.rights.expiresAt;
-      const current = { ...item, rights: { ...item.rights, expiresAt } };
-      return evaluateKidsPublication(current, now).allowed ? [{ item: current, assetRef, attribution }] : [];
+    const rows = this.#active.rows.flatMap(({ item, assetRef }) => {
+      if (this.#withdrawnItems.has(item.id) || this.#withdrawnAssets.has(assetRef)) return [];
+      const approved = this.#approvedItems.get(item.id);
+      if (!approved || approved.item.revision !== item.revision || approved.assetRef !== assetRef) return [];
+      const expiresAt = this.#assetExpiry.get(assetRef) ?? approved.item.rights.expiresAt;
+      const current = { ...approved.item, rights: { ...approved.item.rights, expiresAt } };
+      return evaluateKidsPublication(current, now).allowed ? [{ ...approved, item: current }] : [];
     });
-    return structuredClone({ version: this.#active.version, validUntil, rows });
+    return structuredClone({ version: this.#active.version, safetyVersion: this.#latest.version, validUntil, rows });
   }
 }

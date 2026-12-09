@@ -228,9 +228,9 @@ Lands the four Codex packages C1–C4 (`docs/codex-handoff-2026-12-09.md`) and w
   (EngineEval; Swift 6.2 toolchain run directly, no Docker here); `deno test` 923/0; `deno task check` clean;
   `acceptance.py` tests 12/12; `bundle_pack.py es --check`; the five iOS lints clean; `sync_feed_fixtures --check`.
   **Not verified:** nothing compiled on macOS: `DeckView.swift` and `RetentionView.swift` each change one
-  expression the Linux harness cannot see, so this needs the Xcode build gate. The harness ran before the
-  Spanish pack was rebuilt for Q3's Spanish probe fix (two strings and the `mode` key) and before
-  `spanishPackProfile.configVersion` was updated to match; neither is read by a test. No device run.
+  expression the Linux harness cannot see, so this needs the Xcode build gate. The full harness ran just before
+  the Spanish pack was rebuilt for Q3's Spanish probe fix; the language suites (LanguageCurriculum, GatedLanguages,
+  TargetAdmission, MultiLanguage: 32 tests) were re-run on the final tree and pass. No device run.
   Trial merge onto `claude/p24-integrate` @ `f51b08c3`: clean except this status file. **F1:** please regenerate
   `docs/languages/acceptance-report.*` on the integrated tree (I did not commit mine): es gains R7, pl/tr/id gain
   R1 and R2. **F2 and F4** (hot-file work in flight): the `AppStore` substitutions are single lines; if one of

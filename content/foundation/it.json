@@ -7474,6 +7474,742 @@
           "ask": "Which contains the gli sound heard in figlio?"
         }
       ]
+    },
+    {
+      "id": "stress-and-written-accents",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "One syllable carries the main stress in an Italian word. Many words are stressed on the next-to-last syllable, but many common ones differ. Write an accent on the stressed final vowel of a word with more than one syllable, as in città. Ordinary internal stress is usually unmarked.",
+        "examples": [
+          {
+            "fr": "Amo questa città.",
+            "en": "I love this city.",
+            "note": "The last syllable is stressed and the à is written."
+          },
+          {
+            "fr": "Prendiamo un caffè.",
+            "en": "Let's have a coffee.",
+            "note": "Write the grave accent on the stressed final è."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Perché parti oggi?",
+            "en": "Why are you leaving today?",
+            "note": "The final é has an acute accent."
+          }
+        ],
+        "commonMistake": "Write the acute accent in perché and the grave accent in caffè. The difference is part of their standard spelling, even where regional pronunciations vary."
+      },
+      "items": [
+        {
+          "id": "stress-and-written-accents.1",
+          "fr": "città",
+          "en": "city",
+          "note": "The last syllable is stressed and the à is written.",
+          "ex": "Amo questa città.",
+          "exEn": "I love this city.",
+          "blank": "città",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.2",
+          "fr": "caffè",
+          "en": "coffee",
+          "note": "Write the grave accent on the stressed final è.",
+          "ex": "Prendiamo un caffè.",
+          "exEn": "Let's have a coffee.",
+          "blank": "caffè",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.3",
+          "fr": "perché",
+          "en": "why or because",
+          "note": "The final é has an acute accent.",
+          "ex": "Perché parti oggi?",
+          "exEn": "Why are you leaving today?",
+          "blank": "Perché",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.4",
+          "fr": "università",
+          "en": "university",
+          "note": "Stress falls on the final syllable.",
+          "ex": "Questa università riapre domani.",
+          "exEn": "This university reopens tomorrow.",
+          "blank": "università",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.5",
+          "fr": "libertà",
+          "en": "freedom",
+          "note": "The final à is stressed.",
+          "ex": "Amo la libertà.",
+          "exEn": "I love freedom.",
+          "blank": "libertà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.6",
+          "fr": "lunedì mattina",
+          "en": "Monday morning",
+          "note": "Write the final accent in lunedì even before another word.",
+          "ex": "Torno lunedì mattina.",
+          "exEn": "I'm returning on Monday morning.",
+          "blank": "lunedì mattina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.7",
+          "fr": "però",
+          "en": "however",
+          "note": "The final ò is stressed.",
+          "ex": "È buono, però costa molto.",
+          "exEn": "It's good, but it costs a lot.",
+          "blank": "però",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.8",
+          "fr": "così",
+          "en": "this way",
+          "note": "The accented final ì receives the stress.",
+          "ex": "Si scrive così.",
+          "exEn": "It's written this way.",
+          "blank": "così",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.9",
+          "fr": "tavolo",
+          "en": "table (stress on the first syllable)",
+          "note": "Stress falls on ta; this three-syllable word has no written accent.",
+          "ex": "Metto tutto sul tavolo.",
+          "exEn": "I put everything on the table.",
+          "blank": "tavolo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accents.10",
+          "fr": "telefono",
+          "en": "telephone (stress on le)",
+          "note": "In the noun telefono the stressed syllable is le.",
+          "ex": "Rispondo al telefono.",
+          "exEn": "I answer the phone.",
+          "blank": "telefono",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "stress-and-written-accents.p1",
+          "fr": "Scegli la risposta.",
+          "en": "caffè",
+          "ex": "Vorrei un caffè.",
+          "exEn": "I'd like a coffee.",
+          "options": [
+            "caffe",
+            "caffé",
+            "càffe"
+          ],
+          "mode": "recognition",
+          "ask": "Which is the standard spelling for “coffee”?"
+        },
+        {
+          "id": "stress-and-written-accents.p2",
+          "fr": "Scegli la risposta.",
+          "en": "città",
+          "ex": "Questa città è grande.",
+          "exEn": "This city is big.",
+          "options": [
+            "casa",
+            "tavolo",
+            "libro"
+          ],
+          "mode": "recognition",
+          "ask": "Which word has stress on its last vowel?"
+        },
+        {
+          "id": "stress-and-written-accents.p3",
+          "fr": "Scegli la risposta.",
+          "en": "perché",
+          "ex": "Resto perché piove.",
+          "exEn": "I'm staying because it's raining.",
+          "options": [
+            "pérche",
+            "perche",
+            "pèrche"
+          ],
+          "mode": "recognition",
+          "ask": "Which spelling means “because”?"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "To spell a name aloud, give each letter's Italian name: B is bi, C is ci, G is gi and H is acca. A double letter can be introduced with doppia. Ask someone to spell a name if you are taking down a booking or address.",
+        "examples": [
+          {
+            "fr": "Bari comincia con bi.",
+            "en": "Bari begins with B.",
+            "note": "Bi names the letter, not its sound inside a word."
+          },
+          {
+            "fr": "La prima lettera di Como si chiama ci.",
+            "en": "The first letter of Como is called C.",
+            "note": "The name ci has a soft beginning even though Como starts with hard c."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho si scrive con acca.",
+            "en": "The spelling of ho includes H.",
+            "note": "H contributes to the spelling without a sound here."
+          }
+        ],
+        "commonMistake": "H can be silent in a word but it has its own name, acca, when you spell the word aloud."
+      },
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "bi",
+          "en": "the letter B",
+          "note": "Bi names the letter, not its sound inside a word.",
+          "ex": "Bari comincia con bi.",
+          "exEn": "Bari begins with B.",
+          "blank": "bi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "ci",
+          "en": "the letter C",
+          "note": "The name ci has a soft beginning even though Como starts with hard c.",
+          "ex": "La prima lettera di Como si chiama ci.",
+          "exEn": "The first letter of Como is called C.",
+          "blank": "ci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "acca",
+          "en": "the letter H",
+          "note": "H contributes to the spelling without a sound here.",
+          "ex": "Ho si scrive con acca.",
+          "exEn": "The spelling of ho includes H.",
+          "blank": "acca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "gi",
+          "en": "the letter G",
+          "note": "Gi is the name of G.",
+          "ex": "Genova comincia con gi.",
+          "exEn": "Genoa begins with G.",
+          "blank": "gi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "effe",
+          "en": "the letter F",
+          "note": "Effe is a two-syllable letter name.",
+          "ex": "Firenze comincia con effe.",
+          "exEn": "Florence begins with F.",
+          "blank": "effe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "elle",
+          "en": "the letter L",
+          "note": "The name has a double l.",
+          "ex": "In Lima c’è una elle.",
+          "exEn": "There is an L in Lima.",
+          "blank": "elle",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "emme",
+          "en": "the letter M",
+          "note": "Distinguish emme from enne.",
+          "ex": "Milano comincia con emme.",
+          "exEn": "Milan begins with M.",
+          "blank": "emme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "enne",
+          "en": "the letter N",
+          "note": "Enne names N.",
+          "ex": "Napoli comincia con enne.",
+          "exEn": "Naples begins with N.",
+          "blank": "enne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "erre",
+          "en": "the letter R",
+          "note": "Erre is the name of R.",
+          "ex": "Roma comincia con erre.",
+          "exEn": "Rome begins with R.",
+          "blank": "erre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "doppia esse",
+          "en": "double S",
+          "note": "Doppia signals two consecutive letters.",
+          "ex": "Rossi si scrive con doppia esse.",
+          "exEn": "Rossi is spelled with double S.",
+          "blank": "doppia esse",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "Scegli la risposta.",
+          "en": "H",
+          "ex": "Acca è il nome della lettera H.",
+          "exEn": "Acca is the name of the letter H.",
+          "options": [
+            "A",
+            "C",
+            "G"
+          ],
+          "mode": "recognition",
+          "ask": "Quale lettera si chiama acca?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "Scegli la risposta.",
+          "en": "mare",
+          "ex": "Scrivo la parola mare.",
+          "exEn": "I'm writing the word mare.",
+          "options": [
+            "male",
+            "mano",
+            "mero"
+          ],
+          "mode": "recognition",
+          "ask": "You hear “emme, a, erre, e.” Which word was spelled?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "Scegli la risposta.",
+          "en": "doppia esse",
+          "ex": "Dico doppia esse mentre faccio lo spelling di Rossi.",
+          "exEn": "I say double S when spelling Rossi.",
+          "options": [
+            "doppia erre",
+            "doppia enne",
+            "doppia emme"
+          ],
+          "mode": "recognition",
+          "ask": "How would you spell the middle consonants of Rossi?"
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "A statement and a yes/no question can have exactly the same words. In writing, look for the question mark. In speech, listen to the movement of the voice and the context. Regional Italian has several question melodies. Compare an invitation or check with a simple report.",
+        "examples": [
+          {
+            "fr": "Vieni domani?",
+            "en": "Are you coming tomorrow?",
+            "note": "A listener is asked to confirm tomorrow's plan."
+          },
+          {
+            "fr": "Vieni domani.",
+            "en": "You're coming tomorrow.",
+            "note": "The period presents this as a statement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "È qui?",
+            "en": "Is it here?",
+            "note": "The question requests confirmation."
+          }
+        ],
+        "commonMistake": "Do not assume that every question must end with exactly the same pitch rise. Printed punctuation and listening are different ways of identifying a question."
+      },
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Vieni domani?",
+          "en": "Are you coming tomorrow?",
+          "note": "A listener is asked to confirm tomorrow's plan.",
+          "ex": "Vieni domani?",
+          "exEn": "Are you coming tomorrow?",
+          "blank": "Vieni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Vieni domani.",
+          "en": "You're coming tomorrow.",
+          "note": "The period presents this as a statement.",
+          "ex": "Vieni domani.",
+          "exEn": "You're coming tomorrow.",
+          "blank": "Vieni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "È qui?",
+          "en": "Is it here?",
+          "note": "The question requests confirmation.",
+          "ex": "È qui?",
+          "exEn": "Is it here?",
+          "blank": "È",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "È qui.",
+          "en": "It's here.",
+          "note": "The same words can give the answer.",
+          "ex": "È qui.",
+          "exEn": "It's here.",
+          "blank": "È",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "Hai tempo?",
+          "en": "Do you have time?",
+          "note": "This asks about availability.",
+          "ex": "Hai tempo?",
+          "exEn": "Do you have time?",
+          "blank": "Hai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "Abbiamo tempo.",
+          "en": "We have time.",
+          "note": "The speaker reassures someone.",
+          "ex": "Abbiamo tempo.",
+          "exEn": "We have time.",
+          "blank": "Abbiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "Partite ora?",
+          "en": "Are you all leaving now?",
+          "note": "The sentence checks what a group is doing.",
+          "ex": "Partite ora?",
+          "exEn": "Are you all leaving now?",
+          "blank": "Partite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "Il treno parte?",
+          "en": "Is the train leaving?",
+          "note": "Word order alone does not turn this into a question.",
+          "ex": "Il treno parte?",
+          "exEn": "Is the train leaving?",
+          "blank": "parte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "La porta è aperta?",
+          "en": "Is the door open?",
+          "note": "An answer such as sì would fit.",
+          "ex": "La porta è aperta?",
+          "exEn": "Is the door open?",
+          "blank": "aperta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "La porta è aperta.",
+          "en": "The door is open.",
+          "note": "The speaker states what they know.",
+          "ex": "La porta è aperta.",
+          "exEn": "The door is open.",
+          "blank": "aperta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Sì, possiamo partire.",
+          "ex": "Sì, possiamo partire.",
+          "exEn": "Yes, we can leave.",
+          "options": [
+            "Tre euro, grazie.",
+            "In via Roma.",
+            "Giovedì scorso."
+          ],
+          "mode": "recognition",
+          "ask": "Someone asks “Sei pronto?” What is a natural response?"
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Luca vuole sapere se arrivi alle nove.",
+          "en": "Arrivi alle nove?",
+          "ex": "Luca vuole sapere se arrivi alle nove.",
+          "exEn": "Luca wants to know whether you arrive at nine.",
+          "options": [
+            "Arrivi alle nove.",
+            "Arrivi alle nove!",
+            "Alle nove in punto."
+          ],
+          "mode": "recognition",
+          "ask": "Which punctuation shows that Luca is seeking confirmation?"
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Marta arriva stasera?",
+          "en": "the speaker’s intonation and context",
+          "ex": "Marta arriva stasera?",
+          "exEn": "Is Marta arriving tonight?",
+          "options": [
+            "an audible question mark",
+            "an obligatory extra verb",
+            "an obligatory change of verb ending"
+          ],
+          "mode": "recognition",
+          "ask": "What can tell a listener that the same words are a yes/no question in speech?"
+        }
+      ]
+    },
+    {
+      "id": "r-tap-and-trill",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "The usual Italian r is made near the ridge just behind the upper teeth. A single r between vowels often has one brief contact; a double rr is longer. Listen to caro and carro as a pair. Regional and individual pronunciations vary.",
+        "examples": [
+          {
+            "fr": "Mangio una pera.",
+            "en": "I'm eating a pear.",
+            "note": "Pera has a single r between vowels."
+          },
+          {
+            "fr": "Faccio un giro in bici.",
+            "en": "I'm going for a bike ride.",
+            "note": "Giro has a short intervocalic r in the reference pronunciation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dalla piazza vedo la torre.",
+            "en": "I can see the tower from the square.",
+            "note": "Hold rr longer than single r."
+          }
+        ],
+        "commonMistake": "A written rr can change the meaning of a word. Do not lengthen an ordinary single r just because your own accent uses a strongly rolled sound."
+      },
+      "items": [
+        {
+          "id": "r-tap-and-trill.1",
+          "fr": "pera",
+          "en": "pear",
+          "note": "Pera has a single r between vowels.",
+          "ex": "Mangio una pera.",
+          "exEn": "I'm eating a pear.",
+          "blank": "pera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.2",
+          "fr": "giro in bici",
+          "en": "bike ride",
+          "note": "Giro has a short intervocalic r in the reference pronunciation.",
+          "ex": "Faccio un giro in bici.",
+          "exEn": "I'm going for a bike ride.",
+          "blank": "giro in bici",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.3",
+          "fr": "la torre",
+          "en": "the tower",
+          "note": "Hold rr longer than single r.",
+          "ex": "Dalla piazza vedo la torre.",
+          "exEn": "I can see the tower from the square.",
+          "blank": "la torre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.4",
+          "fr": "correre",
+          "en": "to run",
+          "note": "The infinitive contains rr and then a single r.",
+          "ex": "Mi piace correre la mattina.",
+          "exEn": "I like running in the morning.",
+          "blank": "correre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.5",
+          "fr": "terra",
+          "en": "earth or ground",
+          "note": "Double rr belongs inside terra.",
+          "ex": "C’è della terra sul pavimento.",
+          "exEn": "There's some soil on the floor.",
+          "blank": "terra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.6",
+          "fr": "mare",
+          "en": "sea",
+          "note": "The r between the vowels is single.",
+          "ex": "Il mare è calmo.",
+          "exEn": "The sea is calm.",
+          "blank": "mare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.7",
+          "fr": "birra",
+          "en": "beer",
+          "note": "Double rr is written in birra.",
+          "ex": "Sul banco c’è una birra.",
+          "exEn": "There's a beer on the counter.",
+          "blank": "birra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.8",
+          "fr": "il carro rosso",
+          "en": "the red cart",
+          "note": "Compare the double rr of carro with the initial r of rosso.",
+          "ex": "Vedo il carro rosso.",
+          "exEn": "I see the red cart.",
+          "blank": "il carro rosso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.9",
+          "fr": "cara",
+          "en": "dear (feminine singular)",
+          "note": "Cara has one r.",
+          "ex": "È una cara amica.",
+          "exEn": "She's a dear friend.",
+          "blank": "cara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "r-tap-and-trill.10",
+          "fr": "ferro",
+          "en": "iron",
+          "note": "Ferro has double rr.",
+          "ex": "La chiave è di ferro.",
+          "exEn": "The key is made of iron.",
+          "blank": "ferro",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "r-tap-and-trill.p1",
+          "fr": "Scegli la risposta.",
+          "en": "carro",
+          "ex": "Il carro è fermo.",
+          "exEn": "The cart is stationary.",
+          "options": [
+            "caro",
+            "canto",
+            "campo"
+          ],
+          "mode": "recognition",
+          "ask": "Which word in “caro / carro” names a cart?"
+        },
+        {
+          "id": "r-tap-and-trill.p2",
+          "fr": "Scegli la risposta.",
+          "en": "pera",
+          "ex": "Questa pera è matura.",
+          "exEn": "This pear is ripe.",
+          "options": [
+            "terra",
+            "torre",
+            "ferro"
+          ],
+          "mode": "recognition",
+          "ask": "Which word has a single r between vowels?"
+        },
+        {
+          "id": "r-tap-and-trill.p3",
+          "fr": "Leggo mare e birra.",
+          "en": "single r versus double rr",
+          "ex": "Leggo mare e birra.",
+          "exEn": "I read mare and birra.",
+          "options": [
+            "a silent h",
+            "the final vowel only",
+            "an accent on the r"
+          ],
+          "mode": "recognition",
+          "ask": "Which written feature distinguishes the r in mare from the r in birra?"
+        }
+      ]
     }
   ]
 }

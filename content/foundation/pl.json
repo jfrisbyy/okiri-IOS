@@ -1,0 +1,1816 @@
+{
+  "version": 2,
+  "language": "pl",
+  "skills": [
+    {
+      "id": "noun-gender-and-endings",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn the noun together with ten, ta or to. A consonant often points to masculine, -a to feminine and -o or -e to neuter. Some people words and some consonant-final nouns need to be learned individually.",
+        "examples": [
+          {
+            "fr": "ten telefon",
+            "en": "this phone",
+            "note": "The consonant-final noun takes masculine ten."
+          },
+          {
+            "fr": "ta kawa",
+            "en": "this coffee",
+            "note": "The -a noun takes feminine ta."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "ten mężczyzna",
+            "en": "this man",
+            "note": "This noun ends in -a but is masculine."
+          }
+        ],
+        "commonMistake": "Do not assign feminine gender to every noun ending in -a. Kolega (a male friend) takes ten."
+      },
+      "items": [
+        {
+          "id": "noun-gender-and-endings.1",
+          "fr": "Ten dom jest mały.",
+          "en": "This house is small.",
+          "ex": "Ten dom jest mały.",
+          "exEn": "This house is small.",
+          "note": "Dom is masculine.",
+          "blank": "Ten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.2",
+          "fr": "Ta szkoła jest duża.",
+          "en": "This school is big.",
+          "ex": "Ta szkoła jest duża.",
+          "exEn": "This school is big.",
+          "note": "Szkoła is feminine.",
+          "blank": "Ta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.3",
+          "fr": "To okno jest nowe.",
+          "en": "This window is new.",
+          "ex": "To okno jest nowe.",
+          "exEn": "This window is new.",
+          "note": "Okno is neuter.",
+          "blank": "To",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.4",
+          "fr": "Ten stół jest wolny.",
+          "en": "This table is free.",
+          "ex": "Ten stół jest wolny.",
+          "exEn": "This table is free.",
+          "note": "Stół is masculine.",
+          "blank": "Ten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.5",
+          "fr": "Ta noc jest długa.",
+          "en": "This night is long.",
+          "ex": "Ta noc jest długa.",
+          "exEn": "This night is long.",
+          "note": "Noc ends in a consonant but is feminine.",
+          "blank": "Ta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.6",
+          "fr": "To dziecko już śpi.",
+          "en": "This child is already asleep.",
+          "ex": "To dziecko już śpi.",
+          "exEn": "This child is already asleep.",
+          "note": "Dziecko is grammatically neuter.",
+          "blank": "To",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.7",
+          "fr": "Ta mama pracuje tutaj.",
+          "en": "This mother works here.",
+          "ex": "Ta mama pracuje tutaj.",
+          "exEn": "This mother works here.",
+          "note": "Mama is feminine.",
+          "blank": "Ta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.8",
+          "fr": "Ten kolega mieszka blisko.",
+          "en": "This male friend lives nearby.",
+          "ex": "Ten kolega mieszka blisko.",
+          "exEn": "This male friend lives nearby.",
+          "note": "Kolega is masculine despite its ending.",
+          "blank": "Ten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.9",
+          "fr": "To morze jest zimne.",
+          "en": "This sea is cold.",
+          "ex": "To morze jest zimne.",
+          "exEn": "This sea is cold.",
+          "note": "Morze is neuter.",
+          "blank": "To",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-and-endings.10",
+          "fr": "Ta wiadomość jest ważna.",
+          "en": "This message is important.",
+          "ex": "Ta wiadomość jest ważna.",
+          "exEn": "This message is important.",
+          "note": "Wiadomość is a feminine noun ending in -ść.",
+          "blank": "Ta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-gender-and-endings.p1",
+          "ask": "Which demonstrative agrees with miasto (city)?",
+          "fr": "___ miasto",
+          "en": "to",
+          "options": [
+            "ten",
+            "ta",
+            "te"
+          ],
+          "ex": "To miasto jest małe.",
+          "exEn": "This city is small."
+        },
+        {
+          "id": "noun-gender-and-endings.p2",
+          "ask": "Which word agrees with kolega (male friend)?",
+          "fr": "___ kolega",
+          "en": "ten",
+          "options": [
+            "ta",
+            "to",
+            "te"
+          ],
+          "ex": "Ten kolega jest z Polski.",
+          "exEn": "This male friend is from Poland."
+        },
+        {
+          "id": "noun-gender-and-endings.p3",
+          "ask": "Which noun is feminine despite its final consonant?",
+          "fr": "dom · noc · telefon · stół",
+          "en": "noc",
+          "options": [
+            "dom",
+            "telefon",
+            "stół"
+          ],
+          "ex": "Noc jest krótka.",
+          "exEn": "The night is short."
+        }
+      ]
+    },
+    {
+      "id": "no-articles",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Polish has no words that you must insert for English a, an or the. A bare noun can introduce something new or refer back to it. Add ten, ta or to when you need to identify which one.",
+        "examples": [
+          {
+            "fr": "Widzę psa.",
+            "en": "I see a dog.",
+            "note": "A new dog is introduced without an article."
+          },
+          {
+            "fr": "Pies je.",
+            "en": "The dog is eating.",
+            "note": "Pies can refer back to the same dog."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Chcę ten chleb.",
+            "en": "I want this bread.",
+            "note": "Ten singles out the bread being indicated."
+          }
+        ],
+        "commonMistake": "Do not translate every English the as ten. An ordinary noun can already refer to something both speakers know."
+      },
+      "items": [
+        {
+          "id": "no-articles.1",
+          "fr": "Mam bilet.",
+          "en": "I have a ticket.",
+          "ex": "Mam bilet.",
+          "exEn": "I have a ticket.",
+          "note": "An indefinite English article has no separate Polish word here.",
+          "blank": "bilet",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.2",
+          "fr": "Gdzie jest bilet?",
+          "en": "Where is the ticket?",
+          "ex": "Gdzie jest bilet?",
+          "exEn": "Where is the ticket?",
+          "note": "A shared ticket can be identified by context.",
+          "blank": "bilet",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.3",
+          "fr": "Kupuję chleb.",
+          "en": "I am buying bread.",
+          "ex": "Kupuję chleb.",
+          "exEn": "I am buying bread.",
+          "note": "The noun can stand directly after the verb.",
+          "blank": "chleb",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.4",
+          "fr": "Chleb jest świeży.",
+          "en": "The bread is fresh.",
+          "ex": "Chleb jest świeży.",
+          "exEn": "The bread is fresh.",
+          "note": "The bread already under discussion needs no article.",
+          "blank": "Chleb",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.5",
+          "fr": "Czy masz telefon?",
+          "en": "Do you have a phone?",
+          "ex": "Czy masz telefon?",
+          "exEn": "Do you have a phone?",
+          "note": "The noun follows masz without a determiner.",
+          "blank": "telefon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.6",
+          "fr": "Telefon jest w domu.",
+          "en": "The phone is at home.",
+          "ex": "Telefon jest w domu.",
+          "exEn": "The phone is at home.",
+          "note": "Context can identify the phone.",
+          "blank": "Telefon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.7",
+          "fr": "To jest sklep.",
+          "en": "This is a shop.",
+          "ex": "To jest sklep.",
+          "exEn": "This is a shop.",
+          "note": "The Polish complement needs no article.",
+          "blank": "sklep",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.8",
+          "fr": "Sklep jest otwarty.",
+          "en": "The shop is open.",
+          "ex": "Sklep jest otwarty.",
+          "exEn": "The shop is open.",
+          "note": "A familiar shop can be named with a bare noun.",
+          "blank": "Sklep",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.9",
+          "fr": "Poproszę ten sok.",
+          "en": "I would like this juice.",
+          "ex": "Poproszę ten sok.",
+          "exEn": "I would like this juice.",
+          "note": "Ten points out one particular juice.",
+          "blank": "ten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "no-articles.10",
+          "fr": "Biorę tę torbę.",
+          "en": "I am taking this bag.",
+          "ex": "Biorę tę torbę.",
+          "exEn": "I am taking this bag.",
+          "note": "Tę identifies the bag in direct-object position.",
+          "blank": "tę",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "no-articles.p1",
+          "ask": "A friend says Mam kota. Kot śpi. Which noun refers back to the animal just mentioned?",
+          "fr": "Mam kota. Kot śpi.",
+          "en": "kot",
+          "options": [
+            "mam",
+            "śpi",
+            "no word refers back"
+          ],
+          "ex": "Mam kota. Kot śpi.",
+          "exEn": "I have a cat. The cat is sleeping."
+        },
+        {
+          "id": "no-articles.p2",
+          "ask": "How many articles does Polish require in To jest dom when it means “This is a house”?",
+          "fr": "To jest dom.",
+          "en": "none",
+          "options": [
+            "one before dom",
+            "one before jest",
+            "one after dom"
+          ],
+          "ex": "To jest dom.",
+          "exEn": "This is a house."
+        },
+        {
+          "id": "no-articles.p3",
+          "ask": "Which sentence specifically points out “this table” to a seller?",
+          "fr": "stół",
+          "en": "Chcę ten stół.",
+          "options": [
+            "Chcę stół.",
+            "Mam stół.",
+            "Gdzie jest stół?"
+          ],
+          "ex": "Chcę ten stół.",
+          "exEn": "I want this table."
+        }
+      ]
+    },
+    {
+      "id": "personal-pronouns-and-drop",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The verb ending often identifies the speaker or listener, so leave the subject pronoun out when it is clear. Add a pronoun to contrast people or to clarify who is acting, especially with the third person.",
+        "examples": [
+          {
+            "fr": "Mieszkam tutaj.",
+            "en": "I live here.",
+            "note": "The ending identifies the speaker."
+          },
+          {
+            "fr": "A ty gdzie mieszkasz?",
+            "en": "And where do you live?",
+            "note": "Ty shifts the focus to the listener."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ja zostaję, a oni idą.",
+            "en": "I am staying and they are going.",
+            "note": "Overt pronouns contrast two sides."
+          }
+        ],
+        "commonMistake": "Do not read a missing pronoun as a missing subject. The ending of idziemy already identifies we."
+      },
+      "items": [
+        {
+          "id": "personal-pronouns-and-drop.1",
+          "fr": "Ja czytam, a ty piszesz.",
+          "en": "I am reading and you are writing.",
+          "ex": "Ja czytam, a ty piszesz.",
+          "exEn": "I am reading and you are writing.",
+          "note": "Ja contrasts the speaker with the listener.",
+          "blank": "Ja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.2",
+          "fr": "Ty pracujesz, a ja odpoczywam.",
+          "en": "You are working and I am resting.",
+          "ex": "Ty pracujesz, a ja odpoczywam.",
+          "exEn": "You are working and I am resting.",
+          "note": "Ty makes the contrast explicit.",
+          "blank": "Ty",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.3",
+          "fr": "On tam mieszka, a ona tutaj.",
+          "en": "He lives there and she lives here.",
+          "ex": "On tam mieszka, a ona tutaj.",
+          "exEn": "He lives there and she lives here.",
+          "note": "The third-person ending alone does not mark gender.",
+          "blank": "On",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.4",
+          "fr": "Ona ma czas, a on nie.",
+          "en": "She has time and he does not.",
+          "ex": "Ona ma czas, a on nie.",
+          "exEn": "She has time and he does not.",
+          "note": "Ona identifies the female person.",
+          "blank": "Ona",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.5",
+          "fr": "My mamy czas, a wy nie.",
+          "en": "We have time and you do not.",
+          "ex": "My mamy czas, a wy nie.",
+          "exEn": "We have time and you do not.",
+          "note": "My contrasts the speaker's group with the listeners.",
+          "blank": "My",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.6",
+          "fr": "Wy macie bilety, a my nie.",
+          "en": "You have tickets and we do not.",
+          "ex": "Wy macie bilety, a my nie.",
+          "exEn": "You have tickets and we do not.",
+          "note": "Wy addresses more than one person.",
+          "blank": "Wy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.7",
+          "fr": "Piotr i Jan? Oni pracują razem.",
+          "en": "Piotr and Jan? They work together.",
+          "ex": "Piotr i Jan? Oni pracują razem.",
+          "exEn": "Piotr and Jan? They work together.",
+          "note": "Oni refers back to these men.",
+          "blank": "Oni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.8",
+          "fr": "Anna i Ewa? One idą razem.",
+          "en": "Anna and Ewa? They are going together.",
+          "ex": "Anna i Ewa? One idą razem.",
+          "exEn": "Anna and Ewa? They are going together.",
+          "note": "One refers back to these women.",
+          "blank": "One",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.9",
+          "fr": "Wracam już do domu.",
+          "en": "I am going home now.",
+          "ex": "Wracam już do domu.",
+          "exEn": "I am going home now.",
+          "note": "The ending of wracam identifies the speaker.",
+          "blank": "Wracam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "personal-pronouns-and-drop.10",
+          "fr": "Wracamy do szkoły.",
+          "en": "We are going back to school.",
+          "ex": "Wracamy do szkoły.",
+          "exEn": "We are going back to school.",
+          "note": "The ending identifies the speaker's group.",
+          "blank": "Wracamy",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "personal-pronouns-and-drop.p1",
+          "ask": "Who is coming back in Wracamy jutro?",
+          "fr": "Wracamy jutro.",
+          "en": "we",
+          "options": [
+            "I",
+            "you singular",
+            "they"
+          ],
+          "ex": "Wracamy jutro.",
+          "exEn": "We are coming back tomorrow."
+        },
+        {
+          "id": "personal-pronouns-and-drop.p2",
+          "ask": "Which pronoun refers back to only Kasia and Ewa?",
+          "fr": "Kasia i Ewa już są. ___ czekają.",
+          "en": "One",
+          "options": [
+            "Oni",
+            "Ona",
+            "Wy"
+          ],
+          "ex": "Kasia i Ewa już są. One czekają.",
+          "exEn": "Kasia and Ewa are here already. They are waiting."
+        },
+        {
+          "id": "personal-pronouns-and-drop.p3",
+          "ask": "What does the explicit ja emphasize in this exchange?",
+          "fr": "Ty idziesz, a ja zostaję.",
+          "en": "the contrast between you and me",
+          "options": [
+            "a question about time",
+            "a group including the listener",
+            "a person outside the conversation"
+          ],
+          "ex": "Ty idziesz, a ja zostaję.",
+          "exEn": "You are going and I am staying."
+        }
+      ]
+    },
+    {
+      "id": "byc-present",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Choose the present form of być to match the person. Use jestem for I, jesteś for you singular, jest for one other person, jesteśmy for we, jesteście for you plural and są for they. The absence expression nie ma works differently.",
+        "examples": [
+          {
+            "fr": "Jestem tutaj.",
+            "en": "I am here.",
+            "note": "Jestem identifies the speaker."
+          },
+          {
+            "fr": "Oni są tutaj.",
+            "en": "They are here.",
+            "note": "Są is the third-person plural."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nie ma mleka.",
+            "en": "There is no milk.",
+            "note": "Nie ma expresses absence."
+          }
+        ],
+        "commonMistake": "Keep jest and są distinct. Say Nie ma kawy for “There is no coffee,” with the absence expression nie ma."
+      },
+      "items": [
+        {
+          "id": "byc-present.1",
+          "fr": "Jestem w szkole.",
+          "en": "I am at school.",
+          "ex": "Jestem w szkole.",
+          "exEn": "I am at school.",
+          "note": "The speaker uses jestem.",
+          "blank": "Jestem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.2",
+          "fr": "Czy jesteś w pracy?",
+          "en": "Are you at work?",
+          "ex": "Czy jesteś w pracy?",
+          "exEn": "Are you at work?",
+          "note": "One familiar listener takes jesteś.",
+          "blank": "jesteś",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.3",
+          "fr": "Mama jest w sklepie.",
+          "en": "Mum is at the shop.",
+          "ex": "Mama jest w sklepie.",
+          "exEn": "Mum is at the shop.",
+          "note": "One person takes jest.",
+          "blank": "jest",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.4",
+          "fr": "Jesteśmy w domu.",
+          "en": "We are at home.",
+          "ex": "Jesteśmy w domu.",
+          "exEn": "We are at home.",
+          "note": "The speaker and others take jesteśmy.",
+          "blank": "Jesteśmy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.5",
+          "fr": "Czy jesteście gotowi?",
+          "en": "Are you all ready?",
+          "ex": "Czy jesteście gotowi?",
+          "exEn": "Are you all ready?",
+          "note": "Several listeners take jesteście.",
+          "blank": "jesteście",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.6",
+          "fr": "Moje dzieci są tutaj.",
+          "en": "My children are here.",
+          "ex": "Moje dzieci są tutaj.",
+          "exEn": "My children are here.",
+          "note": "A plural subject takes są.",
+          "blank": "są",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.7",
+          "fr": "Tu jest woda.",
+          "en": "There is water here.",
+          "ex": "Tu jest woda.",
+          "exEn": "There is water here.",
+          "note": "A present singular thing takes jest.",
+          "blank": "jest",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.8",
+          "fr": "Tu są bilety.",
+          "en": "There are tickets here.",
+          "ex": "Tu są bilety.",
+          "exEn": "There are tickets here.",
+          "note": "Plural tickets take są.",
+          "blank": "są",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.9",
+          "fr": "W domu nie ma chleba.",
+          "en": "There is no bread at home.",
+          "ex": "W domu nie ma chleba.",
+          "exEn": "There is no bread at home.",
+          "note": "Nie ma expresses the absence of bread.",
+          "blank": "nie ma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "byc-present.10",
+          "fr": "Dziś nie ma lekcji.",
+          "en": "There is no lesson today.",
+          "ex": "Dziś nie ma lekcji.",
+          "exEn": "There is no lesson today.",
+          "note": "The absence expression stays nie ma.",
+          "blank": "nie ma",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "byc-present.p1",
+          "ask": "Complete the sentence spoken by two friends about themselves.",
+          "fr": "My ___ gotowi.",
+          "en": "jesteśmy",
+          "options": [
+            "jestem",
+            "jesteście",
+            "są"
+          ],
+          "ex": "My jesteśmy gotowi.",
+          "exEn": "We are ready."
+        },
+        {
+          "id": "byc-present.p2",
+          "ask": "Ask several friends if they are at home.",
+          "fr": "Czy ___ w domu?",
+          "en": "jesteście",
+          "options": [
+            "jesteś",
+            "jestem",
+            "jesteśmy"
+          ],
+          "ex": "Czy jesteście w domu?",
+          "exEn": "Are you all at home?"
+        },
+        {
+          "id": "byc-present.p3",
+          "ask": "How do you say the water is absent?",
+          "fr": "Tu ___ wody.",
+          "en": "nie ma",
+          "options": [
+            "nie są",
+            "nie jesteście",
+            "nie jestem"
+          ],
+          "ex": "Tu nie ma wody.",
+          "exEn": "There is no water here."
+        }
+      ]
+    },
+    {
+      "id": "to-jest-and-instrumental-chunks",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When pointing out who someone is, use to jest and the dictionary form of the role. To tell someone your own job, use jestem and the instrumental form, often -em for masculine or -ą for feminine nouns.",
+        "examples": [
+          {
+            "fr": "To jest nauczyciel.",
+            "en": "This is a teacher.",
+            "note": "To jest introduces the dictionary form."
+          },
+          {
+            "fr": "Jestem nauczycielem.",
+            "en": "I am a teacher.",
+            "note": "After jestem, the masculine job name takes -em."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jestem nauczycielką.",
+            "en": "I am a teacher (female speaker).",
+            "note": "The feminine job name takes -ą."
+          }
+        ],
+        "commonMistake": "Do not attach the ordinary instrumental job ending after to jest in this identifying pattern."
+      },
+      "items": [
+        {
+          "id": "to-jest-and-instrumental-chunks.1",
+          "fr": "To jest lekarz.",
+          "en": "This is a doctor.",
+          "ex": "To jest lekarz.",
+          "exEn": "This is a doctor.",
+          "note": "The pointing pattern takes the dictionary form.",
+          "blank": "lekarz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.2",
+          "fr": "On jest lekarzem.",
+          "en": "He is a doctor.",
+          "ex": "On jest lekarzem.",
+          "exEn": "He is a doctor.",
+          "note": "A role after on jest takes the instrumental.",
+          "blank": "lekarzem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.3",
+          "fr": "To jest aktorka.",
+          "en": "This is an actress.",
+          "ex": "To jest aktorka.",
+          "exEn": "This is an actress.",
+          "note": "Keep the dictionary form after to jest.",
+          "blank": "aktorka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.4",
+          "fr": "Ona jest aktorką.",
+          "en": "She is an actress.",
+          "ex": "Ona jest aktorką.",
+          "exEn": "She is an actress.",
+          "note": "Aktorka changes to aktorką after ona jest.",
+          "blank": "aktorką",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.5",
+          "fr": "To jest student.",
+          "en": "This is a male student.",
+          "ex": "To jest student.",
+          "exEn": "This is a male student.",
+          "note": "To jest takes student.",
+          "blank": "student",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.6",
+          "fr": "Piotr jest studentem.",
+          "en": "Piotr is a student.",
+          "ex": "Piotr jest studentem.",
+          "exEn": "Piotr is a student.",
+          "note": "Student takes the instrumental ending.",
+          "blank": "studentem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.7",
+          "fr": "To jest studentka.",
+          "en": "This is a female student.",
+          "ex": "To jest studentka.",
+          "exEn": "This is a female student.",
+          "note": "Studentka stays in the dictionary form here.",
+          "blank": "studentka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.8",
+          "fr": "Anna jest studentką.",
+          "en": "Anna is a student.",
+          "ex": "Anna jest studentką.",
+          "exEn": "Anna is a student.",
+          "note": "Studentka becomes studentką.",
+          "blank": "studentką",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.9",
+          "fr": "Mój brat jest kucharzem.",
+          "en": "My brother is a cook.",
+          "ex": "Mój brat jest kucharzem.",
+          "exEn": "My brother is a cook.",
+          "note": "Kucharz becomes kucharzem after jest.",
+          "blank": "kucharzem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.10",
+          "fr": "Moja siostra jest lekarką.",
+          "en": "My sister is a doctor.",
+          "ex": "Moja siostra jest lekarką.",
+          "exEn": "My sister is a doctor.",
+          "note": "Lekarka becomes lekarką after jest.",
+          "blank": "lekarką",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "to-jest-and-instrumental-chunks.p1",
+          "ask": "Introduce the man: “This is a teacher.”",
+          "fr": "To jest ___.",
+          "en": "nauczyciel",
+          "options": [
+            "nauczycielem",
+            "nauczycielowi",
+            "nauczyciela"
+          ],
+          "ex": "To jest nauczyciel.",
+          "exEn": "This is a teacher."
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.p2",
+          "ask": "Anna states her job. Complete “I am a doctor.”",
+          "fr": "Jestem ___.",
+          "en": "lekarką",
+          "options": [
+            "lekarka",
+            "lekarki",
+            "lekarkę"
+          ],
+          "ex": "Jestem lekarką.",
+          "exEn": "I am a doctor."
+        },
+        {
+          "id": "to-jest-and-instrumental-chunks.p3",
+          "ask": "Which version uses the role form after jestem correctly?",
+          "fr": "student",
+          "en": "Jestem studentem.",
+          "options": [
+            "Jestem student.",
+            "Jestem studenta.",
+            "Jestem studentowi."
+          ],
+          "ex": "Jestem studentem.",
+          "exEn": "I am a male student."
+        }
+      ]
+    },
+    {
+      "id": "present-conjugation-types",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn I and you singular together. Compare czytam and czytasz, robię and robisz, and piszę and piszesz. The I ending alone does not always predict the you ending, and the stem itself can change.",
+        "examples": [
+          {
+            "fr": "Mam czas.",
+            "en": "I have time.",
+            "note": "Mam pairs with masz."
+          },
+          {
+            "fr": "Co robisz?",
+            "en": "What are you doing?",
+            "note": "Robisz pairs with robię."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Co piszesz?",
+            "en": "What are you writing?",
+            "note": "Piszesz pairs with piszę."
+          }
+        ],
+        "commonMistake": "Do not build every you form by changing -ę to -esz. The you form paired with robię is robisz."
+      },
+      "items": [
+        {
+          "id": "present-conjugation-types.1",
+          "fr": "Czytam list.",
+          "en": "I am reading a letter.",
+          "ex": "Czytam list.",
+          "exEn": "I am reading a letter.",
+          "note": "The I form ends in -am.",
+          "blank": "Czytam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.2",
+          "fr": "Czy czytasz to samo?",
+          "en": "Are you reading the same thing?",
+          "ex": "Czy czytasz to samo?",
+          "exEn": "Are you reading the same thing?",
+          "note": "The you form pairs with czytam.",
+          "blank": "czytasz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.3",
+          "fr": "Robię obiad.",
+          "en": "I am making lunch.",
+          "ex": "Robię obiad.",
+          "exEn": "I am making lunch.",
+          "note": "Robię pairs with robisz.",
+          "blank": "Robię",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.4",
+          "fr": "Co robisz jutro?",
+          "en": "What are you doing tomorrow?",
+          "ex": "Co robisz jutro?",
+          "exEn": "What are you doing tomorrow?",
+          "note": "The you form uses -isz.",
+          "blank": "robisz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.5",
+          "fr": "Piszę do mamy.",
+          "en": "I am writing to Mum.",
+          "ex": "Piszę do mamy.",
+          "exEn": "I am writing to Mum.",
+          "note": "Compare piszę with piszesz.",
+          "blank": "Piszę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.6",
+          "fr": "Czy piszesz do brata?",
+          "en": "Are you writing to your brother?",
+          "ex": "Czy piszesz do brata?",
+          "exEn": "Are you writing to your brother?",
+          "note": "The you form ends in -esz.",
+          "blank": "piszesz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.7",
+          "fr": "Mówię po polsku.",
+          "en": "I speak Polish.",
+          "ex": "Mówię po polsku.",
+          "exEn": "I speak Polish.",
+          "note": "The I form of mówić is mówię.",
+          "blank": "Mówię",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.8",
+          "fr": "Czy mówisz po polsku?",
+          "en": "Do you speak Polish?",
+          "ex": "Czy mówisz po polsku?",
+          "exEn": "Do you speak Polish?",
+          "note": "The you form is mówisz.",
+          "blank": "mówisz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.9",
+          "fr": "Pracuję rano.",
+          "en": "I work in the morning.",
+          "ex": "Pracuję rano.",
+          "exEn": "I work in the morning.",
+          "note": "Pracuję pairs with pracujesz.",
+          "blank": "Pracuję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-conjugation-types.10",
+          "fr": "Gdzie pracujesz?",
+          "en": "Where do you work?",
+          "ex": "Gdzie pracujesz?",
+          "exEn": "Where do you work?",
+          "note": "Pracujesz addresses one familiar person.",
+          "blank": "pracujesz",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-conjugation-types.p1",
+          "ask": "Switch from “I read” to “you read.”",
+          "fr": "Ja czytam, ty ___.",
+          "en": "czytasz",
+          "options": [
+            "czytam",
+            "czyta",
+            "czytamy"
+          ],
+          "ex": "Ja czytam, ty czytasz.",
+          "exEn": "I read, you read."
+        },
+        {
+          "id": "present-conjugation-types.p2",
+          "ask": "Which I form pairs with robisz?",
+          "fr": "Ty robisz, ja ___.",
+          "en": "robię",
+          "options": [
+            "robisz",
+            "robi",
+            "robimy"
+          ],
+          "ex": "Ty robisz, ja robię.",
+          "exEn": "You do it, I do it."
+        },
+        {
+          "id": "present-conjugation-types.p3",
+          "ask": "Which form completes a question to one friend using pisać?",
+          "fr": "Czy ty ___ list?",
+          "en": "piszesz",
+          "options": [
+            "piszę",
+            "piszą",
+            "piszemy"
+          ],
+          "ex": "Czy ty piszesz list?",
+          "exEn": "Are you writing a letter?"
+        }
+      ]
+    },
+    {
+      "id": "negation-nie-and-double",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Put the separate word nie before a finite verb to negate it. Nikt (nobody), nic (nothing), nigdy (never) and nigdzie (nowhere) normally keep that same negation in a full negative sentence.",
+        "examples": [
+          {
+            "fr": "Nie czytam.",
+            "en": "I am not reading.",
+            "note": "Nie precedes the verb as a separate word."
+          },
+          {
+            "fr": "Nikt nie czyta.",
+            "en": "Nobody is reading.",
+            "note": "Nikt and nie work together."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Czytam, ale nic nie piszę.",
+            "en": "I am reading, but I am not writing anything.",
+            "note": "Nic does not replace verb negation."
+          }
+        ],
+        "commonMistake": "English “nobody came” already sounds negative, but Polish keeps nie with the verb: Nikt nie przyszedł."
+      },
+      "items": [
+        {
+          "id": "negation-nie-and-double.1",
+          "fr": "Dziś nie pracuję.",
+          "en": "I am not working today.",
+          "ex": "Dziś nie pracuję.",
+          "exEn": "I am not working today.",
+          "note": "Place nie before pracuję.",
+          "blank": "nie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.2",
+          "fr": "Nikt nie czeka.",
+          "en": "Nobody is waiting.",
+          "ex": "Nikt nie czeka.",
+          "exEn": "Nobody is waiting.",
+          "note": "Nikt refers to the absent people.",
+          "blank": "Nikt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.3",
+          "fr": "Nic nie słyszę.",
+          "en": "I cannot hear anything.",
+          "ex": "Nic nie słyszę.",
+          "exEn": "I cannot hear anything.",
+          "note": "Nic supplies the negative object.",
+          "blank": "Nic",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.4",
+          "fr": "Nigdy tam nie bywam.",
+          "en": "I never go there.",
+          "ex": "Nigdy tam nie bywam.",
+          "exEn": "I never go there.",
+          "note": "Nigdy adds the time meaning never.",
+          "blank": "Nigdy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.5",
+          "fr": "Nigdzie dziś nie idę.",
+          "en": "I am not going anywhere today.",
+          "ex": "Nigdzie dziś nie idę.",
+          "exEn": "I am not going anywhere today.",
+          "note": "Nigdzie adds the place meaning nowhere.",
+          "blank": "Nigdzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.6",
+          "fr": "Ona nie mieszka tutaj.",
+          "en": "She does not live here.",
+          "ex": "Ona nie mieszka tutaj.",
+          "exEn": "She does not live here.",
+          "note": "The verb mieszka is negated.",
+          "blank": "nie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.7",
+          "fr": "Nic nie wiem.",
+          "en": "I do not know anything.",
+          "ex": "Nic nie wiem.",
+          "exEn": "I do not know anything.",
+          "note": "Nic still needs nie before wiem.",
+          "blank": "nie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.8",
+          "fr": "Nikt mnie nie zna.",
+          "en": "Nobody knows me.",
+          "ex": "Nikt mnie nie zna.",
+          "exEn": "Nobody knows me.",
+          "note": "Mnie can intervene between nikt and nie.",
+          "blank": "nie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.9",
+          "fr": "Nigdy nie piję kawy.",
+          "en": "I never drink coffee.",
+          "ex": "Nigdy nie piję kawy.",
+          "exEn": "I never drink coffee.",
+          "note": "Nie is required with nigdy and the verb.",
+          "blank": "nie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nie-and-double.10",
+          "fr": "Nigdzie go nie widzę.",
+          "en": "I do not see him anywhere.",
+          "ex": "Nigdzie go nie widzę.",
+          "exEn": "I do not see him anywhere.",
+          "note": "Nie still accompanies widzę.",
+          "blank": "nie",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "negation-nie-and-double.p1",
+          "ask": "Complete the full negative sentence “Nobody is sleeping.”",
+          "fr": "Nikt ___ śpi.",
+          "en": "nie",
+          "options": [
+            "co",
+            "czy",
+            "tak"
+          ],
+          "ex": "Nikt nie śpi.",
+          "exEn": "Nobody is sleeping."
+        },
+        {
+          "id": "negation-nie-and-double.p2",
+          "ask": "Choose the word for “never” in this sentence.",
+          "fr": "___ nie jem rano.",
+          "en": "Nigdy",
+          "options": [
+            "Nigdzie",
+            "Nic",
+            "Nikt"
+          ],
+          "ex": "Nigdy nie jem rano.",
+          "exEn": "I never eat in the morning."
+        },
+        {
+          "id": "negation-nie-and-double.p3",
+          "ask": "Which sentence says “I am not buying anything”?",
+          "fr": "nic / kupuję",
+          "en": "Nic nie kupuję.",
+          "options": [
+            "Nic kupuję.",
+            "Nie kupuję tam.",
+            "Kupuję tam."
+          ],
+          "ex": "Nic nie kupuję.",
+          "exEn": "I am not buying anything."
+        }
+      ]
+    },
+    {
+      "id": "case-system-intro",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Polish nouns can change form when their job changes. Start with a question for a whole phrase: kto for the person doing something, kogo for the person seen, komu for the recipient, z kim for a companion and o kim for the person discussed.",
+        "examples": [
+          {
+            "fr": "Mama czyta.",
+            "en": "Mum is reading.",
+            "note": "Kto czyta? asks who is doing it."
+          },
+          {
+            "fr": "Widzę mamę.",
+            "en": "I see Mum.",
+            "note": "Kogo widzę? asks whom I see."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Daję mamie wodę.",
+            "en": "I give Mum water.",
+            "note": "Komu daję wodę? asks who receives it."
+          }
+        ],
+        "commonMistake": "The same person can be named several ways in one conversation. Pick the form for the job in the sentence, not a single ending for every job."
+      },
+      "items": [
+        {
+          "id": "case-system-intro.1",
+          "fr": "Kto tutaj pracuje?",
+          "en": "Who works here?",
+          "ex": "Kto tutaj pracuje?",
+          "exEn": "Who works here?",
+          "note": "Kto asks for the person doing the work.",
+          "blank": "Kto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.2",
+          "fr": "Co leży na stole?",
+          "en": "What is lying on the table?",
+          "ex": "Co leży na stole?",
+          "exEn": "What is lying on the table?",
+          "note": "Co asks about the thing that is lying there.",
+          "blank": "Co",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.3",
+          "fr": "Kogo znasz?",
+          "en": "Whom do you know?",
+          "ex": "Kogo znasz?",
+          "exEn": "Whom do you know?",
+          "note": "Kogo asks for the person known.",
+          "blank": "Kogo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.4",
+          "fr": "Czego nie masz?",
+          "en": "What do you not have?",
+          "ex": "Czego nie masz?",
+          "exEn": "What do you not have?",
+          "note": "Czego asks for the missing object after nie masz.",
+          "blank": "Czego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.5",
+          "fr": "Komu dajesz bilet?",
+          "en": "Who are you giving the ticket to?",
+          "ex": "Komu dajesz bilet?",
+          "exEn": "Who are you giving the ticket to?",
+          "note": "Komu asks for the recipient.",
+          "blank": "Komu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.6",
+          "fr": "Z kim idziesz do domu?",
+          "en": "Who are you going home with?",
+          "ex": "Z kim idziesz do domu?",
+          "exEn": "Who are you going home with?",
+          "note": "Z kim asks for a companion.",
+          "blank": "Z kim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.7",
+          "fr": "O kim mówicie?",
+          "en": "Who are you talking about?",
+          "ex": "O kim mówicie?",
+          "exEn": "Who are you talking about?",
+          "note": "O kim asks about the person discussed.",
+          "blank": "O kim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.8",
+          "fr": "O czym czytasz?",
+          "en": "What are you reading about?",
+          "ex": "O czym czytasz?",
+          "exEn": "What are you reading about?",
+          "note": "O czym asks for the topic.",
+          "blank": "O czym",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.9",
+          "fr": "Idę z bratem.",
+          "en": "I am going with my brother.",
+          "ex": "Idę z bratem.",
+          "exEn": "I am going with my brother.",
+          "note": "Z kim? Z bratem answers the companion question.",
+          "blank": "bratem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "case-system-intro.10",
+          "fr": "Myślę o mamie.",
+          "en": "I am thinking about Mum.",
+          "ex": "Myślę o mamie.",
+          "exEn": "I am thinking about Mum.",
+          "note": "O kim? O mamie names the person being thought about.",
+          "blank": "mamie",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "case-system-intro.p1",
+          "ask": "Which question asks for the recipient in Daję Ani chleb?",
+          "fr": "Daję Ani chleb.",
+          "en": "Komu daję chleb?",
+          "options": [
+            "Kto daje chleb?",
+            "Z kim idę?",
+            "O kim mówię?"
+          ],
+          "ex": "Daję Ani chleb.",
+          "exEn": "I give Ania bread."
+        },
+        {
+          "id": "case-system-intro.p2",
+          "ask": "Which question could receive the answer Z tatą?",
+          "fr": "Z tatą.",
+          "en": "Z kim idziesz?",
+          "options": [
+            "Komu to dajesz?",
+            "Kto idzie?",
+            "Kogo widzisz?"
+          ],
+          "ex": "Idę z tatą.",
+          "exEn": "I am going with Dad."
+        },
+        {
+          "id": "case-system-intro.p3",
+          "ask": "Which form names the person doing the reading?",
+          "fr": "Mama czyta.",
+          "en": "mama",
+          "options": [
+            "mamę",
+            "mamie",
+            "mamą"
+          ],
+          "ex": "Mama czyta.",
+          "exEn": "Mum is reading."
+        }
+      ]
+    },
+    {
+      "id": "nominative-plural-basic",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn a plural with the noun. Common patterns include dom and domy, książka and książki, klucz and klucze, and okno and okna. Frequent plurals such as dzieci and ludzie are best learned as whole words.",
+        "examples": [
+          {
+            "fr": "Dom jest nowy.",
+            "en": "The house is new.",
+            "note": "One house is dom."
+          },
+          {
+            "fr": "Domy są nowe.",
+            "en": "The houses are new.",
+            "note": "More than one gives domy."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dzieci są w szkole.",
+            "en": "The children are at school.",
+            "note": "The plural of dziecko is dzieci."
+          }
+        ],
+        "commonMistake": "Do not add the same ending to every noun. Learn dziecko and dzieci as a pair."
+      },
+      "items": [
+        {
+          "id": "nominative-plural-basic.1",
+          "fr": "Sklepy są już otwarte.",
+          "en": "The shops are open already.",
+          "ex": "Sklepy są już otwarte.",
+          "exEn": "The shops are open already.",
+          "note": "Sklep has plural sklepy.",
+          "blank": "Sklepy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.2",
+          "fr": "Na stole leżą książki.",
+          "en": "Books are lying on the table.",
+          "ex": "Na stole leżą książki.",
+          "exEn": "Books are lying on the table.",
+          "note": "Książka changes to książki.",
+          "blank": "książki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.3",
+          "fr": "Tu są moje klucze.",
+          "en": "My keys are here.",
+          "ex": "Tu są moje klucze.",
+          "exEn": "My keys are here.",
+          "note": "Klucz takes -e in the plural.",
+          "blank": "klucze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.4",
+          "fr": "Te okna są duże.",
+          "en": "These windows are large.",
+          "ex": "Te okna są duże.",
+          "exEn": "These windows are large.",
+          "note": "Okno has the plural okna.",
+          "blank": "okna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.5",
+          "fr": "Moje dzieci śpią.",
+          "en": "My children are sleeping.",
+          "ex": "Moje dzieci śpią.",
+          "exEn": "My children are sleeping.",
+          "note": "Dzieci is the plural of dziecko.",
+          "blank": "dzieci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.6",
+          "fr": "Ci ludzie tu mieszkają.",
+          "en": "These people live here.",
+          "ex": "Ci ludzie tu mieszkają.",
+          "exEn": "These people live here.",
+          "note": "Learn ludzie as the plural corresponding to człowiek.",
+          "blank": "ludzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.7",
+          "fr": "Domy stoją blisko siebie.",
+          "en": "The houses stand close together.",
+          "ex": "Domy stoją blisko siebie.",
+          "exEn": "The houses stand close together.",
+          "note": "Dom becomes domy.",
+          "blank": "Domy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.8",
+          "fr": "Tu stoją dwa stoły.",
+          "en": "Two tables stand here.",
+          "ex": "Tu stoją dwa stoły.",
+          "exEn": "Two tables stand here.",
+          "note": "Stół changes its vowel in stoły.",
+          "blank": "stoły",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.9",
+          "fr": "Nowe szkoły są blisko.",
+          "en": "The new schools are nearby.",
+          "ex": "Nowe szkoły są blisko.",
+          "exEn": "The new schools are nearby.",
+          "note": "Szkoła becomes szkoły.",
+          "blank": "szkoły",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nominative-plural-basic.10",
+          "fr": "Te miasta są małe.",
+          "en": "These cities are small.",
+          "ex": "Te miasta są małe.",
+          "exEn": "These cities are small.",
+          "note": "Miasto has the plural miasta.",
+          "blank": "miasta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "nominative-plural-basic.p1",
+          "ask": "Complete “These windows are white.”",
+          "fr": "Te ___ są białe.",
+          "en": "okna",
+          "options": [
+            "okno",
+            "oknem",
+            "oknu"
+          ],
+          "ex": "Te okna są białe.",
+          "exEn": "These windows are white."
+        },
+        {
+          "id": "nominative-plural-basic.p2",
+          "ask": "Which word names more than one child?",
+          "fr": "jedno dziecko → więcej niż jedno",
+          "en": "dzieci",
+          "options": [
+            "dziecka",
+            "dzieckiem",
+            "dziecku"
+          ],
+          "ex": "Dwoje dzieci czeka.",
+          "exEn": "Two children are waiting."
+        },
+        {
+          "id": "nominative-plural-basic.p3",
+          "ask": "Which plural belongs with klucz?",
+          "fr": "jeden klucz → dwa ___",
+          "en": "klucze",
+          "options": [
+            "klucz",
+            "kluczem",
+            "kluczowi"
+          ],
+          "ex": "Mam dwa klucze.",
+          "exEn": "I have two keys."
+        }
+      ]
+    },
+    {
+      "id": "accusative-singular",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "After verbs such as widzę or mam, a direct object often changes form. Feminine -a commonly becomes -ę and many masculine names for living beings gain -a. An ordinary inanimate masculine noun such as stół and a neuter noun such as okno keep their basic form.",
+        "examples": [
+          {
+            "fr": "Mam torbę.",
+            "en": "I have a bag.",
+            "note": "Torba becomes torbę as the object."
+          },
+          {
+            "fr": "Mam kota.",
+            "en": "I have a cat.",
+            "note": "Kot becomes kota as the object."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mam rower.",
+            "en": "I have a bike.",
+            "note": "Rower stays unchanged as the object."
+          }
+        ],
+        "commonMistake": "Do not put a masculine inanimate noun into the same form as a person. Compare widzę dom with widzę brata."
+      },
+      "items": [
+        {
+          "id": "accusative-singular.1",
+          "fr": "Widzę siostrę.",
+          "en": "I see my sister.",
+          "ex": "Widzę siostrę.",
+          "exEn": "I see my sister.",
+          "note": "Siostra takes -ę.",
+          "blank": "siostrę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.2",
+          "fr": "Mam psa.",
+          "en": "I have a dog.",
+          "ex": "Mam psa.",
+          "exEn": "I have a dog.",
+          "note": "Pies has the object form psa.",
+          "blank": "psa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.3",
+          "fr": "Lubię kawę.",
+          "en": "I like coffee.",
+          "ex": "Lubię kawę.",
+          "exEn": "I like coffee.",
+          "note": "Kawa becomes kawę.",
+          "blank": "kawę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.4",
+          "fr": "Czy masz mapę?",
+          "en": "Do you have a map?",
+          "ex": "Czy masz mapę?",
+          "exEn": "Do you have a map?",
+          "note": "Mapa changes to mapę.",
+          "blank": "mapę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.5",
+          "fr": "Widzę stół.",
+          "en": "I see a table.",
+          "ex": "Widzę stół.",
+          "exEn": "I see a table.",
+          "note": "This masculine inanimate object stays stół.",
+          "blank": "stół",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.6",
+          "fr": "Myję okno.",
+          "en": "I am washing a window.",
+          "ex": "Myję okno.",
+          "exEn": "I am washing a window.",
+          "note": "This neuter noun stays okno.",
+          "blank": "okno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.7",
+          "fr": "Widzę brata.",
+          "en": "I see my brother.",
+          "ex": "Widzę brata.",
+          "exEn": "I see my brother.",
+          "note": "Brat changes to brata.",
+          "blank": "brata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.8",
+          "fr": "Mam łóżko.",
+          "en": "I have a bed.",
+          "ex": "Mam łóżko.",
+          "exEn": "I have a bed.",
+          "note": "Łóżko keeps its form.",
+          "blank": "łóżko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.9",
+          "fr": "Kupuję wodę.",
+          "en": "I am buying water.",
+          "ex": "Kupuję wodę.",
+          "exEn": "I am buying water.",
+          "note": "Woda takes -ę as the object.",
+          "blank": "wodę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accusative-singular.10",
+          "fr": "Znam Adama.",
+          "en": "I know Adam.",
+          "ex": "Znam Adama.",
+          "exEn": "I know Adam.",
+          "note": "This masculine personal name takes -a.",
+          "blank": "Adama",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "accusative-singular.p1",
+          "ask": "Complete “I see a female friend.”",
+          "fr": "Widzę ___. (koleżanka)",
+          "en": "koleżankę",
+          "options": [
+            "koleżanka",
+            "koleżanką",
+            "koleżance"
+          ],
+          "ex": "Widzę koleżankę.",
+          "exEn": "I see a female friend."
+        },
+        {
+          "id": "accusative-singular.p2",
+          "ask": "Which ordinary object form completes “I have a computer”?",
+          "fr": "Mam ___. (komputer)",
+          "en": "komputer",
+          "options": [
+            "komputerze",
+            "komputerem",
+            "komputerowi"
+          ],
+          "ex": "Mam komputer.",
+          "exEn": "I have a computer."
+        },
+        {
+          "id": "accusative-singular.p3",
+          "ask": "Complete “I like this cat.”",
+          "fr": "Lubię tego ___. (kot)",
+          "en": "kota",
+          "options": [
+            "kot",
+            "kotem",
+            "kotu"
+          ],
+          "ex": "Lubię tego kota.",
+          "exEn": "I like this cat."
+        }
+      ]
+    }
+  ]
+}

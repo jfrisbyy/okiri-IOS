@@ -13401,6 +13401,1787 @@
           "testable": true
         }
       ]
+    },
+    {
+      "id": "apocope-adjectives",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+        "examples": [
+          {
+            "fr": "Es un buen amigo.",
+            "en": "He is a good friend.",
+            "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning."
+          },
+          {
+            "fr": "Tuve un mal día.",
+            "en": "I had a bad day.",
+            "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Es una gran amiga.",
+            "en": "She is a great friend.",
+            "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning."
+          }
+        ],
+        "commonMistake": "Un gran hombre describes a great man. Un hombre grande can describe a physically large man. Position can change more than the ending."
+      },
+      "probes": [
+        {
+          "id": "apocope-adjectives.p1",
+          "fr": "Es un ___ lugar para vivir. (bueno)",
+          "en": "buen",
+          "ex": "Es un buen lugar para vivir.",
+          "exEn": "It's a good place to live.",
+          "options": [
+            "buena",
+            "buenos",
+            "bueno"
+          ]
+        },
+        {
+          "id": "apocope-adjectives.p2",
+          "fr": "Llegó el ___ invitado. (tercero)",
+          "en": "tercer",
+          "ex": "Llegó el tercer invitado.",
+          "exEn": "The third guest arrived.",
+          "options": [
+            "tercera",
+            "terceros",
+            "tercero"
+          ]
+        },
+        {
+          "id": "apocope-adjectives.p3",
+          "fr": "No vi a ___ vecino. (ninguno)",
+          "en": "ningún",
+          "ex": "No vi a ningún vecino hoy.",
+          "exEn": "I didn't see any neighbors today.",
+          "options": [
+            "ninguna",
+            "ningunas",
+            "ninguno"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "apocope-adjectives.1",
+          "fr": "Es un buen amigo.",
+          "en": "He is a good friend.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "Es un buen amigo.",
+          "exEn": "He is a good friend.",
+          "blank": "buen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.2",
+          "fr": "Tuve un mal día.",
+          "en": "I had a bad day.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "Tuve un mal día.",
+          "exEn": "I had a bad day.",
+          "blank": "mal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.3",
+          "fr": "Es una gran amiga.",
+          "en": "She is a great friend.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "Es una gran amiga.",
+          "exEn": "She is a great friend.",
+          "blank": "gran",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.4",
+          "fr": "Llegó el primer tren.",
+          "en": "The first train arrived.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "Llegó el primer tren.",
+          "exEn": "The first train arrived.",
+          "blank": "primer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.5",
+          "fr": "Mi oficina está en el tercer piso.",
+          "en": "My office is on the third floor.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "Mi oficina está en el tercer piso.",
+          "exEn": "My office is on the third floor.",
+          "blank": "tercer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.6",
+          "fr": "No hay ningún problema.",
+          "en": "There is no problem at all.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "No hay ningún problema.",
+          "exEn": "There is no problem at all.",
+          "blank": "ningún",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.7",
+          "fr": "¿Tienes algún plan?",
+          "en": "Do you have a plan in mind?",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "¿Tienes algún plan?",
+          "exEn": "Do you have a plan in mind?",
+          "blank": "algún",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.8",
+          "fr": "Quiero una buena mesa.",
+          "en": "I want a good table.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "Quiero una buena mesa.",
+          "exEn": "I want a good table.",
+          "blank": "buena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.9",
+          "fr": "El primero ya salió.",
+          "en": "The first one has already left.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "El primero ya salió.",
+          "exEn": "The first one has already left.",
+          "blank": "primero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "apocope-adjectives.10",
+          "fr": "Visitamos una casa grande.",
+          "en": "We visited a large house.",
+          "note": "Some words have a shorter form directly before a masculine singular noun. Compare un día bueno with un buen día, or tercero with el tercer piso. Grande often becomes gran before a singular noun of either gender, with a possible change in meaning.",
+          "ex": "Visitamos una casa grande.",
+          "exEn": "We visited a large house.",
+          "blank": "grande",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "futuro-simple",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+        "examples": [
+          {
+            "fr": "Te llamaré mañana.",
+            "en": "I'll call you tomorrow.",
+            "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise."
+          },
+          {
+            "fr": "Ella vendrá después.",
+            "en": "She'll come later.",
+            "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tendremos tiempo.",
+            "en": "We'll have time.",
+            "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise."
+          }
+        ],
+        "commonMistake": "Do not remove the -ar, -er or -ir ending of a regular infinitive before adding the future ending."
+      },
+      "probes": [
+        {
+          "id": "futuro-simple.p1",
+          "fr": "Yo te ___ mañana. (llamar, simple future)",
+          "en": "llamaré",
+          "ex": "Te llamaré por la tarde.",
+          "exEn": "I'll call you in the afternoon.",
+          "options": [
+            "llamarás",
+            "llamará",
+            "llamamos"
+          ]
+        },
+        {
+          "id": "futuro-simple.p2",
+          "fr": "Nosotros ___ tiempo. (tener, simple future)",
+          "en": "tendremos",
+          "ex": "Tendremos tiempo el lunes.",
+          "exEn": "We'll have time on Monday.",
+          "options": [
+            "tendré",
+            "tendrán",
+            "tendrá"
+          ]
+        },
+        {
+          "id": "futuro-simple.p3",
+          "fr": "Luis ___ la comida. (hacer, simple future)",
+          "en": "hará",
+          "ex": "Luis hará la comida mañana.",
+          "exEn": "Luis will make the meal tomorrow.",
+          "options": [
+            "haré",
+            "harán",
+            "harás"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "futuro-simple.1",
+          "fr": "Te llamaré mañana.",
+          "en": "I'll call you tomorrow.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Te llamaré mañana.",
+          "exEn": "I'll call you tomorrow.",
+          "blank": "llamaré",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.2",
+          "fr": "Ella vendrá después.",
+          "en": "She'll come later.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Ella vendrá después.",
+          "exEn": "She'll come later.",
+          "blank": "vendrá",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.3",
+          "fr": "Tendremos tiempo.",
+          "en": "We'll have time.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Tendremos tiempo.",
+          "exEn": "We'll have time.",
+          "blank": "Tendremos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.4",
+          "fr": "¿Podrás ayudarme?",
+          "en": "Will you be able to help me?",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "¿Podrás ayudarme?",
+          "exEn": "Will you be able to help me?",
+          "blank": "Podrás",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.5",
+          "fr": "Lo haré esta tarde.",
+          "en": "I'll do it this afternoon.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Lo haré esta tarde.",
+          "exEn": "I'll do it this afternoon.",
+          "blank": "haré",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.6",
+          "fr": "Saldrán a las nueve.",
+          "en": "They'll leave at nine.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Saldrán a las nueve.",
+          "exEn": "They'll leave at nine.",
+          "blank": "Saldrán",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.7",
+          "fr": "Comeremos en casa.",
+          "en": "We'll eat at home.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Comeremos en casa.",
+          "exEn": "We'll eat at home.",
+          "blank": "Comeremos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.8",
+          "fr": "Mañana lloverá.",
+          "en": "It will rain tomorrow.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Mañana lloverá.",
+          "exEn": "It will rain tomorrow.",
+          "blank": "lloverá",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.9",
+          "fr": "¿Dónde vivirás?",
+          "en": "Where will you live?",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "¿Dónde vivirás?",
+          "exEn": "Where will you live?",
+          "blank": "vivirás",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "futuro-simple.10",
+          "fr": "Mi hija estudiará en Lima.",
+          "en": "My daughter will study in Lima.",
+          "note": "For the simple future, add the same endings to the infinitive of regular verbs: -é, -ás, -á, -emos, -án in the taught forms. Some verbs change the stem, such as tener to tendr- or hacer to har-. The future can express a prediction or a promise.",
+          "ex": "Mi hija estudiará en Lima.",
+          "exEn": "My daughter will study in Lima.",
+          "blank": "estudiará",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "prepositional-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+        "examples": [
+          {
+            "fr": "Esta carta es para mí.",
+            "en": "This letter is for me.",
+            "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo."
+          },
+          {
+            "fr": "¿Es para ti el café?",
+            "en": "Is the coffee for you?",
+            "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ven conmigo al parque.",
+            "en": "Come with me to the park.",
+            "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo."
+          }
+        ],
+        "commonMistake": "Write mí with an accent when it means me, but ti has no accent. Do not say con mí when you mean conmigo."
+      },
+      "probes": [
+        {
+          "id": "prepositional-pronouns.p1",
+          "fr": "Para ___, esta clase es útil. (me)",
+          "en": "mí",
+          "ex": "Para mí, esta clase es útil.",
+          "exEn": "For me, this class is useful.",
+          "options": [
+            "mi",
+            "yo",
+            "me"
+          ]
+        },
+        {
+          "id": "prepositional-pronouns.p2",
+          "fr": "¿Vienes ___? (with me)",
+          "en": "conmigo",
+          "ex": "¿Vienes conmigo hoy?",
+          "exEn": "Are you coming with me today?",
+          "options": [
+            "contigo",
+            "consigo",
+            "de mí"
+          ]
+        },
+        {
+          "id": "prepositional-pronouns.p3",
+          "fr": "Entre tú y ___. (me)",
+          "en": "yo",
+          "ex": "Es un secreto entre tú y yo.",
+          "exEn": "It's a secret between you and me.",
+          "options": [
+            "mí",
+            "me",
+            "conmigo"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "prepositional-pronouns.1",
+          "fr": "Esta carta es para mí.",
+          "en": "This letter is for me.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Esta carta es para mí.",
+          "exEn": "This letter is for me.",
+          "blank": "mí",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.2",
+          "fr": "¿Es para ti el café?",
+          "en": "Is the coffee for you?",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "¿Es para ti el café?",
+          "exEn": "Is the coffee for you?",
+          "blank": "ti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.3",
+          "fr": "Ven conmigo al parque.",
+          "en": "Come with me to the park.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Ven conmigo al parque.",
+          "exEn": "Come with me to the park.",
+          "blank": "conmigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.4",
+          "fr": "Quiero hablar contigo.",
+          "en": "I want to talk with you.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Quiero hablar contigo.",
+          "exEn": "I want to talk with you.",
+          "blank": "contigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.5",
+          "fr": "Pensó en mí ayer.",
+          "en": "He thought about me yesterday.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Pensó en mí ayer.",
+          "exEn": "He thought about me yesterday.",
+          "blank": "mí",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.6",
+          "fr": "Hablaron de ti.",
+          "en": "They talked about you.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Hablaron de ti.",
+          "exEn": "They talked about you.",
+          "blank": "ti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.7",
+          "fr": "Se llevó el libro consigo.",
+          "en": "She took the book with her.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Se llevó el libro consigo.",
+          "exEn": "She took the book with her.",
+          "blank": "consigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.8",
+          "fr": "Esto queda entre tú y yo.",
+          "en": "This stays between you and me.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Esto queda entre tú y yo.",
+          "exEn": "This stays between you and me.",
+          "blank": "entre tú y yo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.9",
+          "fr": "A mí me gusta el cine.",
+          "en": "I like the movies myself.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "A mí me gusta el cine.",
+          "exEn": "I like the movies myself.",
+          "blank": "mí",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns.10",
+          "fr": "Según tú, es fácil.",
+          "en": "According to you, it's easy.",
+          "note": "After many prepositions, use mí for the speaker and ti for the listener: para mí, de ti. Con combines into conmigo and contigo. After entre, use subject forms in expressions such as entre tú y yo.",
+          "ex": "Según tú, es fácil.",
+          "exEn": "According to you, it's easy.",
+          "blank": "tú",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "preposition-plus-infinitive",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+        "examples": [
+          {
+            "fr": "Antes de salir, cierro la puerta.",
+            "en": "Before going out, I close the door.",
+            "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person."
+          },
+          {
+            "fr": "Después de comer, camino un poco.",
+            "en": "After eating, I walk a little.",
+            "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Se fue sin decir nada.",
+            "en": "She left without saying anything.",
+            "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person."
+          }
+        ],
+        "commonMistake": "In antes de salir, salir stays in the infinitive. Use a separate conjugated clause if you need to state a different subject."
+      },
+      "probes": [
+        {
+          "id": "preposition-plus-infinitive.p1",
+          "fr": "Después de ___, lavo los platos. (eat)",
+          "en": "comer",
+          "ex": "Después de comer, lavo los platos.",
+          "exEn": "After eating, I wash the dishes.",
+          "options": [
+            "como",
+            "comiendo",
+            "comemos"
+          ]
+        },
+        {
+          "id": "preposition-plus-infinitive.p2",
+          "fr": "Sale sin ___ nada. (say)",
+          "en": "decir",
+          "ex": "Sale sin decir nada.",
+          "exEn": "He goes out without saying anything.",
+          "options": [
+            "digo",
+            "dice",
+            "diciendo"
+          ]
+        },
+        {
+          "id": "preposition-plus-infinitive.p3",
+          "fr": "Antes de ___, compré agua. (leave)",
+          "en": "salir",
+          "ex": "Antes de salir, compré agua.",
+          "exEn": "Before leaving, I bought water.",
+          "options": [
+            "salgo",
+            "saliendo",
+            "salí"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "preposition-plus-infinitive.1",
+          "fr": "Antes de salir, cierro la puerta.",
+          "en": "Before going out, I close the door.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Antes de salir, cierro la puerta.",
+          "exEn": "Before going out, I close the door.",
+          "blank": "salir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.2",
+          "fr": "Después de comer, camino un poco.",
+          "en": "After eating, I walk a little.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Después de comer, camino un poco.",
+          "exEn": "After eating, I walk a little.",
+          "blank": "comer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.3",
+          "fr": "Se fue sin decir nada.",
+          "en": "She left without saying anything.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Se fue sin decir nada.",
+          "exEn": "She left without saying anything.",
+          "blank": "decir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.4",
+          "fr": "Estudio para aprender más.",
+          "en": "I study to learn more.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Estudio para aprender más.",
+          "exEn": "I study to learn more.",
+          "blank": "aprender",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.5",
+          "fr": "Lávate las manos antes de cocinar.",
+          "en": "Wash your hands before cooking.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Lávate las manos antes de cocinar.",
+          "exEn": "Wash your hands before cooking.",
+          "blank": "cocinar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.6",
+          "fr": "Hablamos después de trabajar.",
+          "en": "We talk after working.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Hablamos después de trabajar.",
+          "exEn": "We talk after working.",
+          "blank": "trabajar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.7",
+          "fr": "Entró sin llamar.",
+          "en": "He went in without knocking.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Entró sin llamar.",
+          "exEn": "He went in without knocking.",
+          "blank": "llamar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.8",
+          "fr": "Necesito tiempo para leer.",
+          "en": "I need time to read.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Necesito tiempo para leer.",
+          "exEn": "I need time to read.",
+          "blank": "leer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.9",
+          "fr": "Esperó antes de responder.",
+          "en": "She waited before answering.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Esperó antes de responder.",
+          "exEn": "She waited before answering.",
+          "blank": "responder",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "preposition-plus-infinitive.10",
+          "fr": "Descansamos después de caminar.",
+          "en": "We rest after walking.",
+          "note": "When an action follows expressions such as después de, antes de, sin or para, use the infinitive. After eating is después de comer, even though English uses an -ing form. The infinitive does not change for person.",
+          "ex": "Descansamos después de caminar.",
+          "exEn": "We rest after walking.",
+          "blank": "caminar",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "quantifiers",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+        "examples": [
+          {
+            "fr": "Tengo todas las llaves.",
+            "en": "I have all the keys.",
+            "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged."
+          },
+          {
+            "fr": "Cada niño tiene un libro.",
+            "en": "Each child has a book.",
+            "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vuelvo otro día.",
+            "en": "I'll come back another day.",
+            "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged."
+          }
+        ],
+        "commonMistake": "Use demasiadas preguntas before the feminine plural preguntas, but trabajo demasiado when saying how much you work."
+      },
+      "probes": [
+        {
+          "id": "quantifiers.p1",
+          "fr": "___ los días camino. (all)",
+          "en": "Todos",
+          "ex": "Todos los días camino al parque.",
+          "exEn": "I walk to the park every day.",
+          "options": [
+            "Toda",
+            "Todo",
+            "Todas"
+          ]
+        },
+        {
+          "id": "quantifiers.p2",
+          "fr": "Tengo ___ preguntas. (too many)",
+          "en": "demasiadas",
+          "ex": "Tengo demasiadas preguntas hoy.",
+          "exEn": "I have too many questions today.",
+          "options": [
+            "demasiados",
+            "demasiada",
+            "demasiado"
+          ]
+        },
+        {
+          "id": "quantifiers.p3",
+          "fr": "Volveré ___ semana. (another)",
+          "en": "otra",
+          "ex": "Volveré otra semana.",
+          "exEn": "I'll come back another week.",
+          "options": [
+            "otro",
+            "otras",
+            "otros"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "quantifiers.1",
+          "fr": "Tengo todas las llaves.",
+          "en": "I have all the keys.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Tengo todas las llaves.",
+          "exEn": "I have all the keys.",
+          "blank": "todas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.2",
+          "fr": "Cada niño tiene un libro.",
+          "en": "Each child has a book.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Cada niño tiene un libro.",
+          "exEn": "Each child has a book.",
+          "blank": "Cada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.3",
+          "fr": "Vuelvo otro día.",
+          "en": "I'll come back another day.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Vuelvo otro día.",
+          "exEn": "I'll come back another day.",
+          "blank": "otro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.4",
+          "fr": "Hay demasiadas sillas.",
+          "en": "There are too many chairs.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Hay demasiadas sillas.",
+          "exEn": "There are too many chairs.",
+          "blank": "demasiadas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.5",
+          "fr": "Hoy trabajamos demasiado.",
+          "en": "We work too much today.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Hoy trabajamos demasiado.",
+          "exEn": "We work too much today.",
+          "blank": "demasiado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.6",
+          "fr": "Leí todo el mensaje.",
+          "en": "I read the whole message.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Leí todo el mensaje.",
+          "exEn": "I read the whole message.",
+          "blank": "todo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.7",
+          "fr": "Muchos amigos vinieron.",
+          "en": "Many friends came.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Muchos amigos vinieron.",
+          "exEn": "Many friends came.",
+          "blank": "Muchos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.8",
+          "fr": "Queda poca leche.",
+          "en": "There is little milk left.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Queda poca leche.",
+          "exEn": "There is little milk left.",
+          "blank": "poca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.9",
+          "fr": "Tenemos bastantes vasos.",
+          "en": "We have enough glasses.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Tenemos bastantes vasos.",
+          "exEn": "We have enough glasses.",
+          "blank": "bastantes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantifiers.10",
+          "fr": "Necesito otra mesa.",
+          "en": "I need another table.",
+          "note": "Todo agrees with its noun and often comes before an article. Cada stays the same and normally takes a singular noun. Otro already means another, so otro día needs no additional un. Mucho and demasiado agree before nouns, but an adverb modifying a verb stays unchanged.",
+          "ex": "Necesito otra mesa.",
+          "exEn": "I need another table.",
+          "blank": "otra",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "pero-vs-sino",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+        "examples": [
+          {
+            "fr": "Es pequeño, pero sirve.",
+            "en": "It's small, but it works.",
+            "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb."
+          },
+          {
+            "fr": "No es té, sino café.",
+            "en": "It isn't tea but coffee.",
+            "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "No salió, sino que se quedó en casa.",
+            "en": "She didn't go out; instead she stayed home.",
+            "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb."
+          }
+        ],
+        "commonMistake": "No es mi tía, sino mi madre corrects who someone is. Es mi tía, pero vive lejos adds a different detail."
+      },
+      "probes": [
+        {
+          "id": "pero-vs-sino.p1",
+          "fr": "No es mi primo, ___ mi hermano. (replace one relationship)",
+          "en": "sino",
+          "ex": "No es mi primo, sino mi hermano.",
+          "exEn": "He isn't my cousin but my brother.",
+          "options": [
+            "porque",
+            "aunque",
+            "entonces"
+          ]
+        },
+        {
+          "id": "pero-vs-sino.p2",
+          "fr": "Quiero salir, ___ llueve. (but)",
+          "en": "pero",
+          "ex": "Quiero salir, pero llueve.",
+          "exEn": "I want to go out, but it's raining.",
+          "options": [
+            "sino",
+            "sino que",
+            "entonces"
+          ]
+        },
+        {
+          "id": "pero-vs-sino.p3",
+          "fr": "No escribió una carta, ___ llamó. (instead she called)",
+          "en": "sino que",
+          "ex": "No escribió, sino que llamó.",
+          "exEn": "She didn't write; instead she called.",
+          "options": [
+            "sino el",
+            "de que",
+            "a que"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "pero-vs-sino.1",
+          "fr": "Es pequeño, pero sirve.",
+          "en": "It's small, but it works.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "Es pequeño, pero sirve.",
+          "exEn": "It's small, but it works.",
+          "blank": "pero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.2",
+          "fr": "No es té, sino café.",
+          "en": "It isn't tea but coffee.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "No es té, sino café.",
+          "exEn": "It isn't tea but coffee.",
+          "blank": "sino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.3",
+          "fr": "No salió, sino que se quedó en casa.",
+          "en": "She didn't go out; instead she stayed home.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "No salió, sino que se quedó en casa.",
+          "exEn": "She didn't go out; instead she stayed home.",
+          "blank": "sino que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.4",
+          "fr": "Queremos ir, pero no podemos.",
+          "en": "We want to go, but we can't.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "Queremos ir, pero no podemos.",
+          "exEn": "We want to go, but we can't.",
+          "blank": "pero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.5",
+          "fr": "No pedí agua, sino leche.",
+          "en": "I didn't order water; I ordered milk.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "No pedí agua, sino leche.",
+          "exEn": "I didn't order water; I ordered milk.",
+          "blank": "sino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.6",
+          "fr": "Está lejos, pero voy a pie.",
+          "en": "It's far, but I'm walking.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "Está lejos, pero voy a pie.",
+          "exEn": "It's far, but I'm walking.",
+          "blank": "pero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.7",
+          "fr": "No es azul, sino verde.",
+          "en": "It isn't blue but green.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "No es azul, sino verde.",
+          "exEn": "It isn't blue but green.",
+          "blank": "sino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.8",
+          "fr": "No compró pan, sino que lo hizo.",
+          "en": "He didn't buy bread; he made it.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "No compró pan, sino que lo hizo.",
+          "exEn": "He didn't buy bread; he made it.",
+          "blank": "sino que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.9",
+          "fr": "Me gusta, pero es caro.",
+          "en": "I like it, but it's expensive.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "Me gusta, pero es caro.",
+          "exEn": "I like it, but it's expensive.",
+          "blank": "pero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pero-vs-sino.10",
+          "fr": "No vine el lunes, sino el martes.",
+          "en": "I didn't come Monday but Tuesday.",
+          "note": "Pero adds a contrast without replacing the first idea. After denying one thing, use sino to replace it with the correct alternative. Use sino que if the replacement contains its own conjugated verb.",
+          "ex": "No vine el lunes, sino el martes.",
+          "exEn": "I didn't come Monday but Tuesday.",
+          "blank": "sino",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "exclamatives",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+        "examples": [
+          {
+            "fr": "¡Qué bonito!",
+            "en": "How beautiful!",
+            "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens."
+          },
+          {
+            "fr": "¡Qué casa tan grande!",
+            "en": "What a big house!",
+            "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¡Cuánta gente!",
+            "en": "What a lot of people!",
+            "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens."
+          }
+        ],
+        "commonMistake": "¡Qué bonito! is an exclamation, while ¿qué es? is a question. The accent in qué appears in both uses."
+      },
+      "probes": [
+        {
+          "id": "exclamatives.p1",
+          "fr": "¡___ calor! (What heat!)",
+          "en": "Qué",
+          "ex": "¡Qué calor hace hoy!",
+          "exEn": "It's so hot today!",
+          "options": [
+            "Que",
+            "Quien",
+            "Donde"
+          ]
+        },
+        {
+          "id": "exclamatives.p2",
+          "fr": "¡___ personas hay aquí! (So many people!)",
+          "en": "Cuántas",
+          "ex": "¡Cuántas personas hay aquí!",
+          "exEn": "There are so many people here!",
+          "options": [
+            "Cuántos",
+            "Cuánto",
+            "Cuánta"
+          ]
+        },
+        {
+          "id": "exclamatives.p3",
+          "fr": "¡Qué historia ___ interesante! (so interesting)",
+          "en": "tan",
+          "ex": "¡Qué historia tan interesante!",
+          "exEn": "What an interesting story!",
+          "options": [
+            "tanta",
+            "tantos",
+            "tantas"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "exclamatives.1",
+          "fr": "¡Qué bonito!",
+          "en": "How beautiful!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Qué bonito!",
+          "exEn": "How beautiful!",
+          "blank": "Qué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.2",
+          "fr": "¡Qué casa tan grande!",
+          "en": "What a big house!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Qué casa tan grande!",
+          "exEn": "What a big house!",
+          "blank": "tan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.3",
+          "fr": "¡Cuánta gente!",
+          "en": "What a lot of people!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Cuánta gente!",
+          "exEn": "What a lot of people!",
+          "blank": "Cuánta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.4",
+          "fr": "¡Qué rápido corre!",
+          "en": "How fast she runs!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Qué rápido corre!",
+          "exEn": "How fast she runs!",
+          "blank": "Qué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.5",
+          "fr": "¡Qué día más largo!",
+          "en": "What a long day!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Qué día más largo!",
+          "exEn": "What a long day!",
+          "blank": "más",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.6",
+          "fr": "¡Cuántas flores!",
+          "en": "So many flowers!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Cuántas flores!",
+          "exEn": "So many flowers!",
+          "blank": "Cuántas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.7",
+          "fr": "¡Cómo llueve!",
+          "en": "How it's raining!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Cómo llueve!",
+          "exEn": "How it's raining!",
+          "blank": "Cómo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.8",
+          "fr": "¡Qué buena noticia!",
+          "en": "What good news!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Qué buena noticia!",
+          "exEn": "What good news!",
+          "blank": "Qué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.9",
+          "fr": "¡Cuánto tiempo!",
+          "en": "It's been so long!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Cuánto tiempo!",
+          "exEn": "It's been so long!",
+          "blank": "Cuánto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "exclamatives.10",
+          "fr": "¡Qué bien canta!",
+          "en": "How well he sings!",
+          "note": "Use ¡Qué…! to react to a noun, adjective or adverb. Qué carries an accent in an exclamation. With a noun you can add tan or más before an adjective. Cuánto agrees with a following noun; cómo can emphasize the way an action happens.",
+          "ex": "¡Qué bien canta!",
+          "exEn": "How well he sings!",
+          "blank": "Qué",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "si-clauses-real",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+        "examples": [
+          {
+            "fr": "Si tengo tiempo, voy.",
+            "en": "If I have time, I go.",
+            "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si."
+          },
+          {
+            "fr": "Si llueve, nos quedamos en casa.",
+            "en": "If it rains, we stay home.",
+            "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Si sale el sol, iremos al parque.",
+            "en": "If the sun comes out, we'll go to the park.",
+            "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si."
+          }
+        ],
+        "commonMistake": "Si tengo tiempo, iré contains tengo after si and iré in the result. For this real condition, do not use si tendré."
+      },
+      "probes": [
+        {
+          "id": "si-clauses-real.p1",
+          "fr": "Si yo ___ dinero mañana, iré. (tener, real condition)",
+          "en": "tengo",
+          "ex": "Si tengo dinero mañana, iré.",
+          "exEn": "If I have money tomorrow, I'll go.",
+          "options": [
+            "tendré",
+            "tendría",
+            "tuviera"
+          ]
+        },
+        {
+          "id": "si-clauses-real.p2",
+          "fr": "Si tú ___ pronto, llámame. (llegar, real condition)",
+          "en": "llegas",
+          "ex": "Si llegas pronto, llámame.",
+          "exEn": "If you arrive soon, call me.",
+          "options": [
+            "llegarás",
+            "llegaría",
+            "llegue"
+          ]
+        },
+        {
+          "id": "si-clauses-real.p3",
+          "fr": "Si ___ frío, lleva abrigo. (hacer, real condition)",
+          "en": "hace",
+          "ex": "Si hace frío, lleva abrigo.",
+          "exEn": "If it's cold, wear a coat.",
+          "options": [
+            "hará",
+            "haría",
+            "hiciera"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "si-clauses-real.1",
+          "fr": "Si tengo tiempo, voy.",
+          "en": "If I have time, I go.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Si tengo tiempo, voy.",
+          "exEn": "If I have time, I go.",
+          "blank": "tengo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.2",
+          "fr": "Si llueve, nos quedamos en casa.",
+          "en": "If it rains, we stay home.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Si llueve, nos quedamos en casa.",
+          "exEn": "If it rains, we stay home.",
+          "blank": "llueve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.3",
+          "fr": "Si sale el sol, iremos al parque.",
+          "en": "If the sun comes out, we'll go to the park.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Si sale el sol, iremos al parque.",
+          "exEn": "If the sun comes out, we'll go to the park.",
+          "blank": "sale",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.4",
+          "fr": "Llámame si llegas tarde.",
+          "en": "Call me if you arrive late.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Llámame si llegas tarde.",
+          "exEn": "Call me if you arrive late.",
+          "blank": "llegas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.5",
+          "fr": "Si tienes hambre, come algo.",
+          "en": "If you're hungry, eat something.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Si tienes hambre, come algo.",
+          "exEn": "If you're hungry, eat something.",
+          "blank": "tienes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.6",
+          "fr": "Si quiere, puede pasar.",
+          "en": "If you like, you may come in.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Si quiere, puede pasar.",
+          "exEn": "If you like, you may come in.",
+          "blank": "quiere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.7",
+          "fr": "Vamos a pie si no llueve.",
+          "en": "We'll walk if it doesn't rain.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Vamos a pie si no llueve.",
+          "exEn": "We'll walk if it doesn't rain.",
+          "blank": "llueve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.8",
+          "fr": "Si vienen mañana, los veré.",
+          "en": "If they come tomorrow, I'll see them.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Si vienen mañana, los veré.",
+          "exEn": "If they come tomorrow, I'll see them.",
+          "blank": "vienen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.9",
+          "fr": "Si puedo, te ayudo.",
+          "en": "If I can, I'll help you.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Si puedo, te ayudo.",
+          "exEn": "If I can, I'll help you.",
+          "blank": "puedo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "si-clauses-real.10",
+          "fr": "Abre la puerta si llama Ana.",
+          "en": "Open the door if Ana knocks.",
+          "note": "Use si with the present indicative for a real possibility: si llueve. The result can be a present statement, a command or a future prediction. The future meaning does not require a future form after si.",
+          "ex": "Abre la puerta si llama Ana.",
+          "exEn": "Open the door if Ana knocks.",
+          "blank": "llama",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+        "examples": [
+          {
+            "fr": "¿Tiene esta talla?",
+            "en": "Do you have this size?",
+            "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names."
+          },
+          {
+            "fr": "Pago con tarjeta.",
+            "en": "I'll pay by card.",
+            "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Necesito el recibo.",
+            "en": "I need the receipt.",
+            "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names."
+          }
+        ],
+        "commonMistake": "Cambio can mean change from a purchase. A question such as ¿Me da cambio? depends on the payment situation."
+      },
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Una camisa muy pequeña: necesitas otra ___.",
+          "en": "talla",
+          "ex": "Necesito una talla más grande.",
+          "exEn": "I need a larger size.",
+          "options": [
+            "fecha",
+            "hora",
+            "calle"
+          ]
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "Para saber cuánto pagaste pides el ___.",
+          "en": "recibo",
+          "ex": "Guarda el recibo.",
+          "exEn": "Keep the receipt.",
+          "options": [
+            "vestido",
+            "parque",
+            "tren"
+          ]
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Dos paquetes de diez pesos cuestan ___ pesos.",
+          "en": "veinte",
+          "ex": "Son veinte pesos en total.",
+          "exEn": "It's twenty pesos altogether.",
+          "options": [
+            "cinco",
+            "diez",
+            "doce"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "¿Tiene esta talla?",
+          "en": "Do you have this size?",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "¿Tiene esta talla?",
+          "exEn": "Do you have this size?",
+          "blank": "talla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Pago con tarjeta.",
+          "en": "I'll pay by card.",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "Pago con tarjeta.",
+          "exEn": "I'll pay by card.",
+          "blank": "tarjeta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Necesito el recibo.",
+          "en": "I need the receipt.",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "Necesito el recibo.",
+          "exEn": "I need the receipt.",
+          "blank": "recibo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "¿Cuánto es en total?",
+          "en": "How much is it altogether?",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "¿Cuánto es en total?",
+          "exEn": "How much is it altogether?",
+          "blank": "total",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "¿Tiene cambio?",
+          "en": "Do you have change?",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "¿Tiene cambio?",
+          "exEn": "Do you have change?",
+          "blank": "cambio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Quisiera un kilo de arroz.",
+          "en": "I'd like a kilo of rice.",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "Quisiera un kilo de arroz.",
+          "exEn": "I'd like a kilo of rice.",
+          "blank": "kilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Quiero probarme la camisa.",
+          "en": "I'd like to try the shirt on.",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "Quiero probarme la camisa.",
+          "exEn": "I'd like to try the shirt on.",
+          "blank": "probarme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "El precio incluye el envío.",
+          "en": "The price includes delivery.",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "El precio incluye el envío.",
+          "exEn": "The price includes delivery.",
+          "blank": "precio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Cuesta veinte pesos.",
+          "en": "It costs twenty pesos.",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "Cuesta veinte pesos.",
+          "exEn": "It costs twenty pesos.",
+          "blank": "pesos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "¿Puedo devolverlo?",
+          "en": "Can I return it?",
+          "note": "When shopping, ask for the price, size or quantity. Talla is used for a clothing size and número often for a shoe size. Check the currency and total before paying; Latin American countries have different currency names.",
+          "ex": "¿Puedo devolverlo?",
+          "exEn": "Can I return it?",
+          "blank": "devolverlo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+        "examples": [
+          {
+            "fr": "Necesito un boleto de ida.",
+            "en": "I need a one-way ticket.",
+            "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return."
+          },
+          {
+            "fr": "Quiero ida y vuelta.",
+            "en": "I want a round trip.",
+            "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La salida es a las seis.",
+            "en": "Departure is at six.",
+            "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return."
+          }
+        ],
+        "commonMistake": "Salida can name a departure or an exit. Look for a time next to it to identify a train or bus departure."
+      },
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "Ida y vuelta",
+          "en": "the outward and return journeys",
+          "ex": "Quiero un boleto de ida y vuelta.",
+          "exEn": "I'd like a round-trip ticket.",
+          "options": [
+            "only the outward journey",
+            "only a hotel room",
+            "only a meal"
+          ],
+          "ask": "En un boleto, «ida y vuelta» incluye…"
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "En la estación espero el tren en el ___.",
+          "en": "andén",
+          "ex": "Espero en el andén.",
+          "exEn": "I'm waiting on the platform.",
+          "options": [
+            "hotel",
+            "baño",
+            "recibo"
+          ]
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "En un hotel se reserva normalmente una ___.",
+          "en": "habitación",
+          "ex": "Reservo una habitación para dos.",
+          "exEn": "I'm booking a room for two.",
+          "options": [
+            "salida",
+            "parada",
+            "maleta"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Necesito un boleto de ida.",
+          "en": "I need a one-way ticket.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "Necesito un boleto de ida.",
+          "exEn": "I need a one-way ticket.",
+          "blank": "boleto de ida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Quiero ida y vuelta.",
+          "en": "I want a round trip.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "Quiero ida y vuelta.",
+          "exEn": "I want a round trip.",
+          "blank": "ida y vuelta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "La salida es a las seis.",
+          "en": "Departure is at six.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "La salida es a las seis.",
+          "exEn": "Departure is at six.",
+          "blank": "salida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "El andén está a la izquierda.",
+          "en": "The platform is on the left.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "El andén está a la izquierda.",
+          "exEn": "The platform is on the left.",
+          "blank": "andén",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "¿Dónde está mi maleta?",
+          "en": "Where is my suitcase?",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "¿Dónde está mi maleta?",
+          "exEn": "Where is my suitcase?",
+          "blank": "maleta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "Ya reservé una habitación.",
+          "en": "I've already booked a room.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "Ya reservé una habitación.",
+          "exEn": "I've already booked a room.",
+          "blank": "habitación",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "El autobús llega tarde.",
+          "en": "The bus arrives late.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "El autobús llega tarde.",
+          "exEn": "The bus arrives late.",
+          "blank": "autobús",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Tomo el tren de las dos.",
+          "en": "I take the two-o'clock train.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "Tomo el tren de las dos.",
+          "exEn": "I take the two-o'clock train.",
+          "blank": "tren",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "¿Dónde se recoge el equipaje?",
+          "en": "Where do you collect your luggage?",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "¿Dónde se recoge el equipaje?",
+          "exEn": "Where do you collect your luggage?",
+          "blank": "equipaje",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Voy a pie al hotel.",
+          "en": "I walk to the hotel.",
+          "note": "Use everyday travel words to buy a ticket, find a platform and check in at a hotel. Bus, autobús and other names vary by region. A boleto de ida is for one direction; ida y vuelta includes the return.",
+          "ex": "Voy a pie al hotel.",
+          "exEn": "I walk to the hotel.",
+          "blank": "a pie",
+          "alts": [],
+          "testable": true
+        }
+      ]
     }
   ]
 }

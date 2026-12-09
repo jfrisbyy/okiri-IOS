@@ -1,0 +1,1843 @@
+{
+  "version": 2,
+  "language": "nl",
+  "skills": [
+    {
+      "id": "de-vs-het",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+        "examples": [
+          {
+            "fr": "De deur is dicht.",
+            "en": "The door is closed.",
+            "note": "Deur is a de-word."
+          },
+          {
+            "fr": "Het huis is groot.",
+            "en": "The house is large.",
+            "note": "Huis is a het-word."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De huizen zijn nieuw.",
+            "en": "The houses are new.",
+            "note": "The plural takes de even for a het-word."
+          }
+        ],
+        "commonMistake": "Do not carry het into the plural: het boek becomes de boeken."
+      },
+      "items": [
+        {
+          "id": "de-vs-het.1",
+          "fr": "De deur is dicht.",
+          "en": "The door is closed.",
+          "note": "Deur is a de-word.",
+          "ex": "De deur is dicht.",
+          "exEn": "The door is closed.",
+          "blank": "De",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.2",
+          "fr": "Het huis is groot.",
+          "en": "The house is large.",
+          "note": "Huis is a het-word.",
+          "ex": "Het huis is groot.",
+          "exEn": "The house is large.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.3",
+          "fr": "De huizen zijn nieuw.",
+          "en": "The houses are new.",
+          "note": "The plural takes de even for a het-word.",
+          "ex": "De huizen zijn nieuw.",
+          "exEn": "The houses are new.",
+          "blank": "De",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.4",
+          "fr": "Het meisje zingt.",
+          "en": "The girl is singing.",
+          "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+          "ex": "Het meisje zingt.",
+          "exEn": "The girl is singing.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.5",
+          "fr": "De stad is klein.",
+          "en": "The city is small.",
+          "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+          "ex": "De stad is klein.",
+          "exEn": "The city is small.",
+          "blank": "De",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.6",
+          "fr": "Het kind lacht.",
+          "en": "The child laughs.",
+          "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+          "ex": "Het kind lacht.",
+          "exEn": "The child laughs.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.7",
+          "fr": "De fiets is rood.",
+          "en": "The bike is red.",
+          "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+          "ex": "De fiets is rood.",
+          "exEn": "The bike is red.",
+          "blank": "De",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.8",
+          "fr": "Het raam staat open.",
+          "en": "The window is open.",
+          "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+          "ex": "Het raam staat open.",
+          "exEn": "The window is open.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.9",
+          "fr": "De kinderen spelen.",
+          "en": "The children are playing.",
+          "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+          "ex": "De kinderen spelen.",
+          "exEn": "The children are playing.",
+          "blank": "De",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "de-vs-het.10",
+          "fr": "Het brood is vers.",
+          "en": "The bread is fresh.",
+          "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
+          "ex": "Het brood is vers.",
+          "exEn": "The bread is fresh.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "de-vs-het.p1",
+          "fr": "___ kind lacht.",
+          "en": "Het",
+          "ex": "Het kind lacht.",
+          "exEn": "The child laughs.",
+          "options": [
+            "De",
+            "Een paar",
+            "Twee"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The child laughs.”: ___ kind lacht."
+        },
+        {
+          "id": "de-vs-het.p2",
+          "fr": "___ kinderen spelen.",
+          "en": "De",
+          "ex": "De kinderen spelen.",
+          "exEn": "The children are playing.",
+          "options": [
+            "Het",
+            "Een",
+            "Dat"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The children are playing.”: ___ kinderen spelen."
+        },
+        {
+          "id": "de-vs-het.p3",
+          "fr": "___ kopje is leeg.",
+          "en": "Het",
+          "ex": "Het kopje is leeg.",
+          "exEn": "The little cup is empty.",
+          "options": [
+            "De",
+            "Die",
+            "Twee"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The little cup is empty.”: ___ kopje is leeg."
+        }
+      ]
+    },
+    {
+      "id": "indefinite-article-een",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+        "examples": [
+          {
+            "fr": "Ik zie een hond.",
+            "en": "I see a dog.",
+            "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters."
+          },
+          {
+            "fr": "Hij koopt een boek.",
+            "en": "He buys a book.",
+            "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zij is arts.",
+            "en": "She is a doctor.",
+            "note": "There is no article in the simple profession label."
+          }
+        ],
+        "commonMistake": "Keep the article out of a simple job label after zijn: Zij is arts. Add an article in a longer description such as een goede arts."
+      },
+      "items": [
+        {
+          "id": "indefinite-article-een.1",
+          "fr": "Ik zie een hond.",
+          "en": "I see a dog.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Ik zie een hond.",
+          "exEn": "I see a dog.",
+          "blank": "een",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.2",
+          "fr": "Hij koopt een boek.",
+          "en": "He buys a book.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Hij koopt een boek.",
+          "exEn": "He buys a book.",
+          "blank": "een",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.3",
+          "fr": "Zij is arts.",
+          "en": "She is a doctor.",
+          "note": "There is no article in the simple profession label.",
+          "ex": "Zij is arts.",
+          "exEn": "She is a doctor.",
+          "blank": "arts",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.4",
+          "fr": "Er staan stoelen buiten.",
+          "en": "There are chairs outside.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Er staan stoelen buiten.",
+          "exEn": "There are chairs outside.",
+          "blank": "stoelen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.5",
+          "fr": "Wij huren een kamer.",
+          "en": "We rent a room.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Wij huren een kamer.",
+          "exEn": "We rent a room.",
+          "blank": "een",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.6",
+          "fr": "Wat een dag!",
+          "en": "What a day!",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Wat een dag!",
+          "exEn": "What a day!",
+          "blank": "een",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.7",
+          "fr": "Ik wil één kaart, niet twee.",
+          "en": "I want one ticket, not two.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Ik wil één kaart, niet twee.",
+          "exEn": "I want one ticket, not two.",
+          "blank": "één",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.8",
+          "fr": "Bram is bakker.",
+          "en": "Bram is a baker.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Bram is bakker.",
+          "exEn": "Bram is a baker.",
+          "blank": "bakker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.9",
+          "fr": "Er ligt een appel op tafel.",
+          "en": "There is an apple on the table.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Er ligt een appel op tafel.",
+          "exEn": "There is an apple on the table.",
+          "blank": "een",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "indefinite-article-een.10",
+          "fr": "Ik koop bloemen voor Sara.",
+          "en": "I'm buying flowers for Sara.",
+          "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
+          "ex": "Ik koop bloemen voor Sara.",
+          "exEn": "I'm buying flowers for Sara.",
+          "blank": "bloemen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "indefinite-article-een.p1",
+          "fr": "Zij is ___ .",
+          "en": "arts",
+          "ex": "Zij is arts.",
+          "exEn": "She is a doctor.",
+          "options": [
+            "het arts",
+            "artsen",
+            "de artsen"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the simple profession label meaning “She is a doctor.”"
+        },
+        {
+          "id": "indefinite-article-een.p2",
+          "fr": "___ kaart, niet twee",
+          "en": "één",
+          "ex": "Ik wil één kaart, niet twee.",
+          "exEn": "I want one ticket, not two.",
+          "options": [
+            "het",
+            "de",
+            "een paar"
+          ],
+          "mode": "recognition",
+          "ask": "Which spelling makes the contrast in number explicit?"
+        },
+        {
+          "id": "indefinite-article-een.p3",
+          "fr": "We zoeken ___ hotel.",
+          "en": "een",
+          "ex": "We zoeken een hotel.",
+          "exEn": "We're looking for a hotel.",
+          "options": [
+            "het",
+            "de",
+            "en"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We're looking for a hotel.”: We zoeken ___ hotel."
+        }
+      ]
+    },
+    {
+      "id": "personal-pronouns-full-and-reduced",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+        "examples": [
+          {
+            "fr": "Je bent vroeg.",
+            "en": "You're early.",
+            "note": "Je is the ordinary unstressed form."
+          },
+          {
+            "fr": "Wij komen, maar zij blijven thuis.",
+            "en": "We are coming, but they are staying home.",
+            "note": "Wij puts the speaker's group in contrast with another."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ze komen morgen allebei.",
+            "en": "They are both coming tomorrow.",
+            "note": "Komen and allebei point to two people."
+          }
+        ],
+        "commonMistake": "Do not translate ze automatically as she. Ze komen is plural; ze komt is singular."
+      },
+      "items": [
+        {
+          "id": "personal-pronouns-full-and-reduced.1",
+          "fr": "Je bent vroeg.",
+          "en": "You're early.",
+          "note": "Je is the ordinary unstressed form.",
+          "ex": "Je bent vroeg.",
+          "exEn": "You're early.",
+          "blank": "Je",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.2",
+          "fr": "Wij komen, maar zij blijven thuis.",
+          "en": "We are coming, but they are staying home.",
+          "note": "Wij puts the speaker's group in contrast with another.",
+          "ex": "Wij komen, maar zij blijven thuis.",
+          "exEn": "We are coming, but they are staying home.",
+          "blank": "Wij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.3",
+          "fr": "Ze komen morgen allebei.",
+          "en": "They are both coming tomorrow.",
+          "note": "Komen and allebei point to two people.",
+          "ex": "Ze komen morgen allebei.",
+          "exEn": "They are both coming tomorrow.",
+          "blank": "Ze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.4",
+          "fr": "Ik woon in Utrecht.",
+          "en": "I live in Utrecht.",
+          "note": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+          "ex": "Ik woon in Utrecht.",
+          "exEn": "I live in Utrecht.",
+          "blank": "Ik",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.5",
+          "fr": "U bent aan de beurt, mevrouw.",
+          "en": "It is your turn, ma'am.",
+          "note": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+          "ex": "U bent aan de beurt, mevrouw.",
+          "exEn": "It is your turn, ma'am.",
+          "blank": "U",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.6",
+          "fr": "Is hij al thuis?",
+          "en": "Is he home yet?",
+          "note": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+          "ex": "Is hij al thuis?",
+          "exEn": "Is he home yet?",
+          "blank": "hij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.7",
+          "fr": "We lopen naar school.",
+          "en": "We walk to school.",
+          "note": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+          "ex": "We lopen naar school.",
+          "exEn": "We walk to school.",
+          "blank": "We",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.8",
+          "fr": "Jullie mogen hier zitten.",
+          "en": "You all may sit here.",
+          "note": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+          "ex": "Jullie mogen hier zitten.",
+          "exEn": "You all may sit here.",
+          "blank": "Jullie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.9",
+          "fr": "Zij komt, niet haar broer.",
+          "en": "She's coming, not her brother.",
+          "note": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+          "ex": "Zij komt, niet haar broer.",
+          "exEn": "She's coming, not her brother.",
+          "blank": "Zij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.10",
+          "fr": "Ons kind slaapt. Het is moe.",
+          "en": "Our child is asleep. It is tired.",
+          "note": "Use je, we and ze in ordinary unstressed speech. Their full forms jij, wij and zij are useful when contrasting people. Ze or zij can mean she or they; the verb and the context help you distinguish them.",
+          "ex": "Ons kind slaapt. Het is moe.",
+          "exEn": "Our child is asleep. It is tired.",
+          "blank": "Het",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "personal-pronouns-full-and-reduced.p1",
+          "fr": "Ze komen morgen allebei.",
+          "en": "They are both coming tomorrow.",
+          "ex": "Ze komen morgen allebei.",
+          "exEn": "They are both coming tomorrow.",
+          "options": [
+            "She is coming tomorrow alone.",
+            "We are both coming tomorrow.",
+            "You are both coming tomorrow."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.p2",
+          "fr": "Jullie mogen hier zitten.",
+          "en": "You all may sit here.",
+          "ex": "Jullie mogen hier zitten.",
+          "exEn": "You all may sit here.",
+          "options": [
+            "We may sit here.",
+            "They may sit here.",
+            "He may sit here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "personal-pronouns-full-and-reduced.p3",
+          "fr": "Ze drinken allebei water.",
+          "en": "They both drink water.",
+          "ex": "Ze drinken allebei water.",
+          "exEn": "They both drink water.",
+          "options": [
+            "She drinks water alone.",
+            "We both drink water.",
+            "You both drink water."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "present-tense-endings",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+        "examples": [
+          {
+            "fr": "Ik werk vandaag.",
+            "en": "I am working today.",
+            "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now."
+          },
+          {
+            "fr": "Jij werkt morgen.",
+            "en": "You are working tomorrow.",
+            "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wij werken samen.",
+            "en": "We work together.",
+            "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now."
+          }
+        ],
+        "commonMistake": "Keep the plural ending when a plural subject is a noun: de kinderen spelen uses the same verb as wij spelen."
+      },
+      "items": [
+        {
+          "id": "present-tense-endings.1",
+          "fr": "Ik werk vandaag.",
+          "en": "I am working today.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Ik werk vandaag.",
+          "exEn": "I am working today.",
+          "blank": "werk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.2",
+          "fr": "Jij werkt morgen.",
+          "en": "You are working tomorrow.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Jij werkt morgen.",
+          "exEn": "You are working tomorrow.",
+          "blank": "werkt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.3",
+          "fr": "Wij werken samen.",
+          "en": "We work together.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Wij werken samen.",
+          "exEn": "We work together.",
+          "blank": "werken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.4",
+          "fr": "Hij woont in Delft.",
+          "en": "He lives in Delft.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Hij woont in Delft.",
+          "exEn": "He lives in Delft.",
+          "blank": "woont",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.5",
+          "fr": "Ik kook vanavond.",
+          "en": "I'm cooking tonight.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Ik kook vanavond.",
+          "exEn": "I'm cooking tonight.",
+          "blank": "kook",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.6",
+          "fr": "De kinderen spelen buiten.",
+          "en": "The children play outside.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "De kinderen spelen buiten.",
+          "exEn": "The children play outside.",
+          "blank": "spelen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.7",
+          "fr": "Jullie maken soep.",
+          "en": "You all make soup.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Jullie maken soep.",
+          "exEn": "You all make soup.",
+          "blank": "maken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.8",
+          "fr": "U leert snel.",
+          "en": "You learn quickly (formal).",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "U leert snel.",
+          "exEn": "You learn quickly (formal).",
+          "blank": "leert",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.9",
+          "fr": "Mijn zus fietst elke dag.",
+          "en": "My sister cycles every day.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Mijn zus fietst elke dag.",
+          "exEn": "My sister cycles every day.",
+          "blank": "fietst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-endings.10",
+          "fr": "Ze wachten op de trein.",
+          "en": "They are waiting for the train.",
+          "note": "In a regular present statement, ik takes the stem, jij and hij usually take the stem plus -t, and plural subjects take the infinitive form. Dutch uses these forms both for habits and for things happening now.",
+          "ex": "Ze wachten op de trein.",
+          "exEn": "They are waiting for the train.",
+          "blank": "wachten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-tense-endings.p1",
+          "fr": "De kinderen ___ buiten.",
+          "en": "spelen",
+          "ex": "De kinderen spelen buiten.",
+          "exEn": "The children play outside.",
+          "options": [
+            "speelt",
+            "speel",
+            "gespeeld"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The children play outside.”: De kinderen ___ buiten."
+        },
+        {
+          "id": "present-tense-endings.p2",
+          "fr": "U ___ snel.",
+          "en": "leert",
+          "ex": "U leert snel.",
+          "exEn": "You learn quickly (formal).",
+          "options": [
+            "leren",
+            "leerde",
+            "leerden"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “You learn quickly (formal).”: U ___ snel."
+        },
+        {
+          "id": "present-tense-endings.p3",
+          "fr": "Bas ___ naar de klok.",
+          "en": "kijkt",
+          "ex": "Bas kijkt naar de klok.",
+          "exEn": "Bas looks at the clock.",
+          "options": [
+            "kijken",
+            "kijk",
+            "gekeken"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Bas looks at the clock.”: Bas ___ naar de klok."
+        }
+      ]
+    },
+    {
+      "id": "verb-stem-spelling",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+        "examples": [
+          {
+            "fr": "Ik maak een foto.",
+            "en": "I take a picture.",
+            "note": "Maken has one a in its open syllable; maak needs aa."
+          },
+          {
+            "fr": "Ik loop naar huis.",
+            "en": "I walk home.",
+            "note": "The long vowel in lopen is preserved."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik zet de tas neer.",
+            "en": "I put the bag down.",
+            "note": "Zetten has tt, but zet ends in one t."
+          }
+        ],
+        "commonMistake": "Do not simply remove -en without checking the spelling. Ik maak keeps the long vowel in maken."
+      },
+      "items": [
+        {
+          "id": "verb-stem-spelling.1",
+          "fr": "Ik maak een foto.",
+          "en": "I take a picture.",
+          "note": "Maken has one a in its open syllable; maak needs aa.",
+          "ex": "Ik maak een foto.",
+          "exEn": "I take a picture.",
+          "blank": "maak",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.2",
+          "fr": "Ik loop naar huis.",
+          "en": "I walk home.",
+          "note": "The long vowel in lopen is preserved.",
+          "ex": "Ik loop naar huis.",
+          "exEn": "I walk home.",
+          "blank": "loop",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.3",
+          "fr": "Ik zet de tas neer.",
+          "en": "I put the bag down.",
+          "note": "Zetten has tt, but zet ends in one t.",
+          "ex": "Ik zet de tas neer.",
+          "exEn": "I put the bag down.",
+          "blank": "zet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.4",
+          "fr": "Ik leef hier graag.",
+          "en": "I like living here.",
+          "note": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+          "ex": "Ik leef hier graag.",
+          "exEn": "I like living here.",
+          "blank": "leef",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.5",
+          "fr": "Ik lees een brief.",
+          "en": "I read a letter.",
+          "note": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+          "ex": "Ik lees een brief.",
+          "exEn": "I read a letter.",
+          "blank": "lees",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.6",
+          "fr": "Ik pak de doos.",
+          "en": "I take the box.",
+          "note": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+          "ex": "Ik pak de doos.",
+          "exEn": "I take the box.",
+          "blank": "pak",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.7",
+          "fr": "Ik geef hem een pen.",
+          "en": "I give him a pen.",
+          "note": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+          "ex": "Ik geef hem een pen.",
+          "exEn": "I give him a pen.",
+          "blank": "geef",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.8",
+          "fr": "Ik reis met de bus.",
+          "en": "I travel by bus.",
+          "note": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+          "ex": "Ik reis met de bus.",
+          "exEn": "I travel by bus.",
+          "blank": "reis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.9",
+          "fr": "Ik slaap al beter.",
+          "en": "I'm sleeping better now.",
+          "note": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+          "ex": "Ik slaap al beter.",
+          "exEn": "I'm sleeping better now.",
+          "blank": "slaap",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-stem-spelling.10",
+          "fr": "Ik bel mijn oma.",
+          "en": "I call my grandma.",
+          "note": "When you make a verb stem, keep the original vowel sound. A long vowel often needs two letters in a closed stem, as in lopen → loop. A doubled consonant becomes single at the end, and final v and z normally become f and s.",
+          "ex": "Ik bel mijn oma.",
+          "exEn": "I call my grandma.",
+          "blank": "bel",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-stem-spelling.p1",
+          "fr": "Ik ___ hier graag.",
+          "en": "leef",
+          "ex": "Ik leef hier graag.",
+          "exEn": "I like living here.",
+          "options": [
+            "lev",
+            "leev",
+            "leve"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I like living here.”: Ik ___ hier graag."
+        },
+        {
+          "id": "verb-stem-spelling.p2",
+          "fr": "Ik ___ met de bus.",
+          "en": "reis",
+          "ex": "Ik reis met de bus.",
+          "exEn": "I travel by bus.",
+          "options": [
+            "reiz",
+            "reize",
+            "reisen"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I travel by bus.”: Ik ___ met de bus."
+        },
+        {
+          "id": "verb-stem-spelling.p3",
+          "fr": "Ik ___ het blauwe boek.",
+          "en": "kies",
+          "ex": "Ik kies het blauwe boek.",
+          "exEn": "I choose the blue book.",
+          "options": [
+            "kiez",
+            "kiese",
+            "kieze"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I choose the blue book.”: Ik ___ het blauwe boek."
+        }
+      ]
+    },
+    {
+      "id": "jij-inversion-drops-t",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+        "examples": [
+          {
+            "fr": "Jij woont hier.",
+            "en": "You live here.",
+            "note": "Before the verb, jij takes the regular -t."
+          },
+          {
+            "fr": "Woon jij hier?",
+            "en": "Do you live here?",
+            "note": "Following jij means the added -t disappears."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Woont u hier?",
+            "en": "Do you live here? (formal)",
+            "note": "Inversion with u retains the t."
+          }
+        ],
+        "commonMistake": "Check what je is doing. In Woont je broer hier? the subject is je broer, not je meaning you, so woont keeps its t."
+      },
+      "items": [
+        {
+          "id": "jij-inversion-drops-t.1",
+          "fr": "Jij woont hier.",
+          "en": "You live here.",
+          "note": "Before the verb, jij takes the regular -t.",
+          "ex": "Jij woont hier.",
+          "exEn": "You live here.",
+          "blank": "woont",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.2",
+          "fr": "Woon jij hier?",
+          "en": "Do you live here?",
+          "note": "Following jij means the added -t disappears.",
+          "ex": "Woon jij hier?",
+          "exEn": "Do you live here?",
+          "blank": "Woon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.3",
+          "fr": "Woont u hier?",
+          "en": "Do you live here? (formal)",
+          "note": "Inversion with u retains the t.",
+          "ex": "Woont u hier?",
+          "exEn": "Do you live here? (formal)",
+          "blank": "Woont",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.4",
+          "fr": "Morgen werk je thuis.",
+          "en": "Tomorrow you work from home.",
+          "note": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+          "ex": "Morgen werk je thuis.",
+          "exEn": "Tomorrow you work from home.",
+          "blank": "werk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.5",
+          "fr": "Loop jij mee?",
+          "en": "Are you walking with us?",
+          "note": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+          "ex": "Loop jij mee?",
+          "exEn": "Are you walking with us?",
+          "blank": "Loop",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.6",
+          "fr": "Loopt je vader mee?",
+          "en": "Is your father walking with us?",
+          "note": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+          "ex": "Loopt je vader mee?",
+          "exEn": "Is your father walking with us?",
+          "blank": "Loopt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.7",
+          "fr": "Zit je goed?",
+          "en": "Are you sitting comfortably?",
+          "note": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+          "ex": "Zit je goed?",
+          "exEn": "Are you sitting comfortably?",
+          "blank": "Zit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.8",
+          "fr": "Wat vind jij mooi?",
+          "en": "What do you find beautiful?",
+          "note": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+          "ex": "Wat vind jij mooi?",
+          "exEn": "What do you find beautiful?",
+          "blank": "vind",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.9",
+          "fr": "Word je morgen tien?",
+          "en": "Are you turning ten tomorrow?",
+          "note": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+          "ex": "Word je morgen tien?",
+          "exEn": "Are you turning ten tomorrow?",
+          "blank": "Word",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jij-inversion-drops-t.10",
+          "fr": "Komt hij vandaag?",
+          "en": "Is he coming today?",
+          "note": "When the subject jij or je follows a present-tense verb, use the stem without the added -t. Keep a t that already belongs to the stem, as in zit. The polite subject u keeps its normal form.",
+          "ex": "Komt hij vandaag?",
+          "exEn": "Is he coming today?",
+          "blank": "Komt",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "jij-inversion-drops-t.p1",
+          "fr": "Morgen ___ je thuis.",
+          "en": "werk",
+          "ex": "Morgen werk je thuis.",
+          "exEn": "Tomorrow you work from home.",
+          "options": [
+            "werkt",
+            "werken",
+            "gewerkt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Tomorrow you work from home.”: Morgen ___ je thuis."
+        },
+        {
+          "id": "jij-inversion-drops-t.p2",
+          "fr": "___ je vader mee?",
+          "en": "Loopt",
+          "ex": "Loopt je vader mee?",
+          "exEn": "Is your father walking with us?",
+          "options": [
+            "Loop",
+            "Lopen",
+            "Gelopen"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Is your father walking with us?”: ___ je vader mee?"
+        },
+        {
+          "id": "jij-inversion-drops-t.p3",
+          "fr": "___ jij de deur open?",
+          "en": "Maak",
+          "ex": "Maak jij de deur open?",
+          "exEn": "Will you open the door?",
+          "options": [
+            "Maakt",
+            "Maken",
+            "Gemaakt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Will you open the door?”: ___ jij de deur open?"
+        }
+      ]
+    },
+    {
+      "id": "zijn-and-hebben",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+        "examples": [
+          {
+            "fr": "Ik ben achttien jaar.",
+            "en": "I am eighteen years old.",
+            "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives."
+          },
+          {
+            "fr": "Jij hebt een fiets.",
+            "en": "You have a bicycle.",
+            "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "We hebben honger.",
+            "en": "We are hungry.",
+            "note": "Honger is a noun with hebben."
+          }
+        ],
+        "commonMistake": "A Dutch speaker says Ik ben tien for age and Ik heb honger for hunger. Do not choose the helper by translating English I am word for word."
+      },
+      "items": [
+        {
+          "id": "zijn-and-hebben.1",
+          "fr": "Ik ben achttien jaar.",
+          "en": "I am eighteen years old.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "Ik ben achttien jaar.",
+          "exEn": "I am eighteen years old.",
+          "blank": "ben",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.2",
+          "fr": "Jij hebt een fiets.",
+          "en": "You have a bicycle.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "Jij hebt een fiets.",
+          "exEn": "You have a bicycle.",
+          "blank": "hebt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.3",
+          "fr": "We hebben honger.",
+          "en": "We are hungry.",
+          "note": "Honger is a noun with hebben.",
+          "ex": "We hebben honger.",
+          "exEn": "We are hungry.",
+          "blank": "hebben",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.4",
+          "fr": "De boeken zijn zwaar.",
+          "en": "The books are heavy.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "De boeken zijn zwaar.",
+          "exEn": "The books are heavy.",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.5",
+          "fr": "U bent onze gast.",
+          "en": "You are our guest.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "U bent onze gast.",
+          "exEn": "You are our guest.",
+          "blank": "bent",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.6",
+          "fr": "Mia heeft dorst.",
+          "en": "Mia is thirsty.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "Mia heeft dorst.",
+          "exEn": "Mia is thirsty.",
+          "blank": "heeft",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.7",
+          "fr": "Ik heb geen auto.",
+          "en": "I do not have a car.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "Ik heb geen auto.",
+          "exEn": "I do not have a car.",
+          "blank": "heb",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.8",
+          "fr": "Ze is uit België.",
+          "en": "She is from Belgium.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "Ze is uit België.",
+          "exEn": "She is from Belgium.",
+          "blank": "is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.9",
+          "fr": "Jullie zijn op tijd.",
+          "en": "You all are on time.",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "Jullie zijn op tijd.",
+          "exEn": "You all are on time.",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "zijn-and-hebben.10",
+          "fr": "Ben jij de leraar?",
+          "en": "Are you the teacher?",
+          "note": "Use zijn for identity, age, location and origin, and hebben for possession and expressions such as honger hebben. Learn their irregular forms as units. Plural zijn and hebben are the same as their infinitives.",
+          "ex": "Ben jij de leraar?",
+          "exEn": "Are you the teacher?",
+          "blank": "jij",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "zijn-and-hebben.p1",
+          "fr": "De boeken ___ zwaar.",
+          "en": "zijn",
+          "ex": "De boeken zijn zwaar.",
+          "exEn": "The books are heavy.",
+          "options": [
+            "is",
+            "ben",
+            "heeft"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The books are heavy.”: De boeken ___ zwaar."
+        },
+        {
+          "id": "zijn-and-hebben.p2",
+          "fr": "Mia ___ dorst.",
+          "en": "heeft",
+          "ex": "Mia heeft dorst.",
+          "exEn": "Mia is thirsty.",
+          "options": [
+            "ben",
+            "zijn",
+            "hebben"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Mia is thirsty.”: Mia ___ dorst."
+        },
+        {
+          "id": "zijn-and-hebben.p3",
+          "fr": "Mijn vrienden ___ tijd.",
+          "en": "hebben",
+          "ex": "Mijn vrienden hebben tijd.",
+          "exEn": "My friends have time.",
+          "options": [
+            "heeft",
+            "ben",
+            "is"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “My friends have time.”: Mijn vrienden ___ tijd."
+        }
+      ]
+    },
+    {
+      "id": "verb-second",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+        "examples": [
+          {
+            "fr": "Morgen werkt Noor thuis.",
+            "en": "Tomorrow Noor works at home.",
+            "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb."
+          },
+          {
+            "fr": "Noor werkt morgen thuis.",
+            "en": "Noor works at home tomorrow.",
+            "note": "Noor can start the statement instead of the time."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Op maandag begint de les vroeg.",
+            "en": "On Mondays class starts early.",
+            "note": "Op maandag fills one position."
+          }
+        ],
+        "commonMistake": "Count phrases rather than individual words. Morgen om acht is one time phrase even though it has three words."
+      },
+      "items": [
+        {
+          "id": "verb-second.1",
+          "fr": "Morgen werkt Noor thuis.",
+          "en": "Tomorrow Noor works at home.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "Morgen werkt Noor thuis.",
+          "exEn": "Tomorrow Noor works at home.",
+          "blank": "werkt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.2",
+          "fr": "Noor werkt morgen thuis.",
+          "en": "Noor works at home tomorrow.",
+          "note": "Noor can start the statement instead of the time.",
+          "ex": "Noor werkt morgen thuis.",
+          "exEn": "Noor works at home tomorrow.",
+          "blank": "werkt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.3",
+          "fr": "Op maandag begint de les vroeg.",
+          "en": "On Mondays class starts early.",
+          "note": "Op maandag fills one position.",
+          "ex": "Op maandag begint de les vroeg.",
+          "exEn": "On Mondays class starts early.",
+          "blank": "begint",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.4",
+          "fr": "Hier woont mijn broer.",
+          "en": "My brother lives here.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "Hier woont mijn broer.",
+          "exEn": "My brother lives here.",
+          "blank": "woont",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.5",
+          "fr": "Vandaag eten we soep.",
+          "en": "Today we are having soup.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "Vandaag eten we soep.",
+          "exEn": "Today we are having soup.",
+          "blank": "eten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.6",
+          "fr": "Dit boek lees ik graag.",
+          "en": "I like reading this book.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "Dit boek lees ik graag.",
+          "exEn": "I like reading this book.",
+          "blank": "lees",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.7",
+          "fr": "Om vier uur sluit de winkel.",
+          "en": "The shop closes at four.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "Om vier uur sluit de winkel.",
+          "exEn": "The shop closes at four.",
+          "blank": "sluit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.8",
+          "fr": "In de tuin speelt een kind.",
+          "en": "A child is playing in the yard.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "In de tuin speelt een kind.",
+          "exEn": "A child is playing in the yard.",
+          "blank": "speelt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.9",
+          "fr": "Na school fietsen we samen.",
+          "en": "After school we cycle together.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "Na school fietsen we samen.",
+          "exEn": "After school we cycle together.",
+          "blank": "fietsen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second.10",
+          "fr": "Daar staat onze bus.",
+          "en": "Our bus is standing over there.",
+          "note": "In a Dutch main statement the conjugated verb generally occupies the second position. One whole time, place or object phrase can fill the first position. If that phrase comes first, put the subject after the verb.",
+          "ex": "Daar staat onze bus.",
+          "exEn": "Our bus is standing over there.",
+          "blank": "staat",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-second.p1",
+          "fr": "hier • wonen • mijn broer",
+          "en": "Hier woont mijn broer.",
+          "ex": "Hier woont mijn broer.",
+          "exEn": "My brother lives here.",
+          "options": [
+            "Hier mijn broer woont.",
+            "Woont hier mijn broer?",
+            "Mijn broer woont hier."
+          ],
+          "mode": "recognition",
+          "ask": "Which statement starts with Hier and says where my brother lives?"
+        },
+        {
+          "id": "verb-second.p2",
+          "fr": "om vier uur • de winkel • sluiten",
+          "en": "Om vier uur sluit de winkel.",
+          "ex": "Om vier uur sluit de winkel.",
+          "exEn": "The shop closes at four.",
+          "options": [
+            "Om vier uur de winkel sluit.",
+            "Sluit de winkel om vier uur?",
+            "De winkel sluit om vier uur."
+          ],
+          "mode": "recognition",
+          "ask": "Start with Om vier uur. Which word order works?"
+        },
+        {
+          "id": "verb-second.p3",
+          "fr": "Na het eten • Sam • bellen",
+          "en": "belt Sam zijn moeder",
+          "ex": "Na het eten belt Sam zijn moeder.",
+          "exEn": "After the meal Sam calls his mother.",
+          "options": [
+            "Sam zijn moeder belt",
+            "zijn belt Sam moeder",
+            "Sam belt zijn moeder"
+          ],
+          "mode": "recognition",
+          "ask": "Start a statement with Na het eten. Which words come next?"
+        }
+      ]
+    },
+    {
+      "id": "questions-and-question-words",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+        "examples": [
+          {
+            "fr": "Wie is dat?",
+            "en": "Who is that?",
+            "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information."
+          },
+          {
+            "fr": "Wanneer vertrekt de trein?",
+            "en": "When does the train leave?",
+            "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Komt de trein vandaag?",
+            "en": "Is the train coming today?",
+            "note": "The finite verb starts this yes/no question."
+          }
+        ],
+        "commonMistake": "Hoeveel asks how much or how many. Wanneer asks when; a price cannot answer a question about a date."
+      },
+      "items": [
+        {
+          "id": "questions-and-question-words.1",
+          "fr": "Wie is dat?",
+          "en": "Who is that?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Wie is dat?",
+          "exEn": "Who is that?",
+          "blank": "Wie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.2",
+          "fr": "Wanneer vertrekt de trein?",
+          "en": "When does the train leave?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Wanneer vertrekt de trein?",
+          "exEn": "When does the train leave?",
+          "blank": "Wanneer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.3",
+          "fr": "Komt de trein vandaag?",
+          "en": "Is the train coming today?",
+          "note": "The finite verb starts this yes/no question.",
+          "ex": "Komt de trein vandaag?",
+          "exEn": "Is the train coming today?",
+          "blank": "Komt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.4",
+          "fr": "Waar is het station?",
+          "en": "Where is the station?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Waar is het station?",
+          "exEn": "Where is the station?",
+          "blank": "Waar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.5",
+          "fr": "Hoeveel kost de tas?",
+          "en": "How much does the bag cost?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Hoeveel kost de tas?",
+          "exEn": "How much does the bag cost?",
+          "blank": "Hoeveel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.6",
+          "fr": "Hoe heet je?",
+          "en": "What's your name?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Hoe heet je?",
+          "exEn": "What's your name?",
+          "blank": "Hoe",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.7",
+          "fr": "Waarom ga je weg?",
+          "en": "Why are you leaving?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Waarom ga je weg?",
+          "exEn": "Why are you leaving?",
+          "blank": "Waarom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.8",
+          "fr": "Welke jas is van jou?",
+          "en": "Which coat is yours?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Welke jas is van jou?",
+          "exEn": "Which coat is yours?",
+          "blank": "Welke",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.9",
+          "fr": "Wat eet je vanavond?",
+          "en": "What are you eating tonight?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Wat eet je vanavond?",
+          "exEn": "What are you eating tonight?",
+          "blank": "Wat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-question-words.10",
+          "fr": "Wat voor muziek hoor je?",
+          "en": "What kind of music do you hear?",
+          "note": "A direct yes/no question often begins with the finite verb. A question asking for information starts with a word or phrase such as wie, wanneer, hoeveel or wat voor een. Match the word to the missing information.",
+          "ex": "Wat voor muziek hoor je?",
+          "exEn": "What kind of music do you hear?",
+          "blank": "Wat voor",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "questions-and-question-words.p1",
+          "fr": "___ is het station?",
+          "en": "Waar",
+          "ex": "Waar is het station?",
+          "exEn": "Where is the station?",
+          "options": [
+            "Hoeveel",
+            "Wie",
+            "Waarom"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Where is the station?”: ___ is het station?"
+        },
+        {
+          "id": "questions-and-question-words.p2",
+          "fr": "___ ga je weg?",
+          "en": "Waarom",
+          "ex": "Waarom ga je weg?",
+          "exEn": "Why are you leaving?",
+          "options": [
+            "Welke",
+            "Hoeveel",
+            "Wie"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Why are you leaving?”: ___ ga je weg?"
+        },
+        {
+          "id": "questions-and-question-words.p3",
+          "fr": "___ kinderen komen er?",
+          "en": "Hoeveel",
+          "ex": "Hoeveel kinderen komen er?",
+          "exEn": "How many children are coming?",
+          "options": [
+            "Wie",
+            "Waar",
+            "Waarom"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “How many children are coming?”: ___ kinderen komen er?"
+        }
+      ]
+    },
+    {
+      "id": "niet-vs-geen",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+        "examples": [
+          {
+            "fr": "Ik heb geen pen.",
+            "en": "I don't have a pen.",
+            "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it."
+          },
+          {
+            "fr": "De pen is niet blauw.",
+            "en": "The pen isn't blue.",
+            "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wij drinken geen melk.",
+            "en": "We don't drink milk.",
+            "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it."
+          }
+        ],
+        "commonMistake": "Use niet directly before an adjective in De soep is niet warm. Geen belongs to a noun phrase such as geen soep."
+      },
+      "items": [
+        {
+          "id": "niet-vs-geen.1",
+          "fr": "Ik heb geen pen.",
+          "en": "I don't have a pen.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Ik heb geen pen.",
+          "exEn": "I don't have a pen.",
+          "blank": "geen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.2",
+          "fr": "De pen is niet blauw.",
+          "en": "The pen isn't blue.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "De pen is niet blauw.",
+          "exEn": "The pen isn't blue.",
+          "blank": "niet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.3",
+          "fr": "Wij drinken geen melk.",
+          "en": "We don't drink milk.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Wij drinken geen melk.",
+          "exEn": "We don't drink milk.",
+          "blank": "geen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.4",
+          "fr": "Ik begrijp het niet.",
+          "en": "I don't understand it.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Ik begrijp het niet.",
+          "exEn": "I don't understand it.",
+          "blank": "niet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.5",
+          "fr": "Dat is niet mijn tas.",
+          "en": "That is not my bag.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Dat is niet mijn tas.",
+          "exEn": "That is not my bag.",
+          "blank": "niet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.6",
+          "fr": "Er zijn geen stoelen vrij.",
+          "en": "There are no chairs available.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Er zijn geen stoelen vrij.",
+          "exEn": "There are no chairs available.",
+          "blank": "geen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.7",
+          "fr": "Hij heeft geen geld meer.",
+          "en": "He has no money left.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Hij heeft geen geld meer.",
+          "exEn": "He has no money left.",
+          "blank": "geen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.8",
+          "fr": "Ze werkt vandaag niet.",
+          "en": "She isn't working today.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Ze werkt vandaag niet.",
+          "exEn": "She isn't working today.",
+          "blank": "niet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.9",
+          "fr": "Ik wil geen koffie.",
+          "en": "I don't want any coffee.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "Ik wil geen koffie.",
+          "exEn": "I don't want any coffee.",
+          "blank": "geen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "niet-vs-geen.10",
+          "fr": "De deur is niet open.",
+          "en": "The door isn't open.",
+          "note": "Geen negates an indefinite noun or a bare plural or mass noun. Niet usually negates an adjective, a verb phrase or a specific identified thing. Listen for whether the speaker denies having something or denies a description of it.",
+          "ex": "De deur is niet open.",
+          "exEn": "The door isn't open.",
+          "blank": "niet",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "niet-vs-geen.p1",
+          "fr": "Er zijn ___ stoelen vrij.",
+          "en": "geen",
+          "ex": "Er zijn geen stoelen vrij.",
+          "exEn": "There are no chairs available.",
+          "options": [
+            "niet",
+            "niets",
+            "niemand"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “There are no chairs available.”: Er zijn ___ stoelen vrij."
+        },
+        {
+          "id": "niet-vs-geen.p2",
+          "fr": "De deur is ___ open.",
+          "en": "niet",
+          "ex": "De deur is niet open.",
+          "exEn": "The door isn't open.",
+          "options": [
+            "geen",
+            "niets",
+            "niemand"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The door isn't open.”: De deur is ___ open."
+        },
+        {
+          "id": "niet-vs-geen.p3",
+          "fr": "Wij hebben ___ kinderen.",
+          "en": "geen",
+          "ex": "Wij hebben geen kinderen.",
+          "exEn": "We don't have children.",
+          "options": [
+            "niet",
+            "niemand",
+            "niets"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We don't have children.”: Wij hebben ___ kinderen."
+        }
+      ]
+    }
+  ]
+}

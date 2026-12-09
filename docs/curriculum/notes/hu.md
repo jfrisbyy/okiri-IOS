@@ -2,7 +2,7 @@
 
 ```gate
 language: hu
-concepts: 227
+concepts: 228
 written_by: workflow notes agents, 2026-12-09
 ```
 
@@ -66,7 +66,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** PH, low vowel lengthening [I]; RO, noun stems [I].
 
 ### `present-indefinite-conjugation`
-- **Form:** Present indefinite endings: back *-ok, -sz, -∅, -unk, -tok, -nak*; front *-ek, -sz, -∅, -ünk, -tek, -nek*; front rounded *-ök, -sz, -∅, -ünk, -tök, -nek*. Stems ending in *s*, *sz*, *z* take *-ol/-el/-öl* in the 2nd singular (*olvasol*, *nézel*). Stems ending in two consonants or *-ít* add a linking vowel (*mondasz*, *mondotok*, *mondanak*). *-ik* verbs end in *-ik* in the 3rd singular (*lakik*).
+- **Form:** Present indefinite endings: back *-ok, -sz, -∅, -unk, -tok, -nak*; front *-ek, -sz, -∅, -ünk, -tek, -nek*; front rounded *-ök, -sz, -∅, -ünk, -tök, -nek*. Stems ending in *s*, *sz*, *z* take *-ol/-el/-öl* in the 2nd singular (*olvasol*, *nézel*). Stems ending in two consonants or *-ít* add a linking vowel (*mondasz*, *mondotok*, *mondanak*). *-ik* verbs end in *-ik* in the 3rd singular (*lakik*). The first person *-m* of the traditional *-ik* verbs the A1 and A2 can-dos need (*lakom*, *eszem*, *iszom*, *dolgozom*, *fázom*, *játszom*, *találkozom*) is taught here as forms; the rule and the register split come in `ik-verbs` (B1) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
 - **Use:** Used with no object or an indefinite object (*egy*, bare nouns, *valamit*, first/second-person pronoun objects). The 3rd singular is the bare stem, which is also the dictionary form.
 - **Pitfalls:** en and zh-Hans speakers (little or no person marking) drop or freeze endings, often to the 3rd singular. es, pt-BR and fr speakers transfer the idea of person endings (positive) but confuse *-sz* with *-ol* after sibilants. Everyone forgets that the dictionary form is not an infinitive.
 - **Teach and prove:** Conjugation tiles, typed fill-blank, transform person; Say-it. One productive use = a correctly conjugated present indefinite verb (right person, harmony and sibilant rule) in a free typed or spoken answer.
@@ -82,7 +82,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `definite-conjugation`
 - **Form:** Present definite endings: back *-om, -od, -ja, -juk, -játok, -ják*; front *-em, -ed, -i, -jük, -itek, -ik*; rounded *-öm, -öd, -i, -jük, -itek, -ik*. After a sibilant the *j* assimilates (*olvassa*, *mossa*). Definite objects: proper nouns, nouns with a definite article, third-person pronouns, the reflexive pronoun, demonstratives and subordinate clauses; possessed nouns also count [I].
 - **Use:** The conjugation is chosen by the object, not the subject. First- and second-person pronoun objects take the indefinite conjugation; the 1sg → 2nd person case has its own ending (`lak-lek-form`). No object, or an indefinite one, keeps the indefinite.
-- **Pitfalls:** The largest single error source for every learner. en, zh-Hans and hi speakers have nothing comparable; es, pt-BR and fr speakers have object clitics (a small bridge) but no verb split. Typical errors: indefinite with *a/az* objects, definite with *egy* objects, definite with *engem/téged*.
+- **Pitfalls:** The largest single error source for every learner. en, zh-Hans and hi speakers have nothing comparable; es, pt-BR and fr speakers have object clitics (a small bridge) but no verb split. Typical errors: indefinite with *a/az* objects, definite with *egy* objects, definite with *engem/téged*; indefinite with objects that are definite without an article, such as *melyik* + noun and *minden* + noun (all groups) [I].
 - **Teach and prove:** Two-step tiles (is the object definite? then the ending); choose-the-conjugation pairs with *a* vs *egy* objects; typed fill-blank. One productive use = the correct conjugation chosen for a definite object in a free typed answer (not a choose item).
 - **Sources:** Wikipedia, *Hungarian verbs*, definite conjugation (triggers: proper nouns, definite article, third-person, reflexive and demonstrative pronouns, subordinate clauses; 1st/2nd-person objects take the indefinite) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]; RO, definite conjugation [I]; Szi [I].
 
@@ -115,10 +115,10 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO, negation [I]; KK, negation [I].
 
 ### `yes-no-questions`
-- **Form:** Same word order as the statement; question marked by intonation (`question-intonation`) and *?* in writing. Answers: *igen*, *nem*, or repeating the verb or just the prefix (*Meg.*). A clitic *-e* also forms direct questions in formal or older style; it is mainly used in indirect questions (`indirect-questions-e`) [I].
-- **Use:** The basic way to ask; the short echo answer with the verb or prefix sounds natural where *igen* alone can sound curt [I].
+- **Form:** Same word order as the statement; question marked by intonation (`question-intonation`) and *?* in writing. Answers: *igen*, *nem*, or repeating the verb; the echo with the prefix alone comes with `prefix-separation` (A2). A clitic *-e* also forms direct questions in formal or older style; it is mainly used in indirect questions (`indirect-questions-e`) [I].
+- **Use:** The basic way to ask; the short echo answer with the verb sounds natural where *igen* alone can sound curt [I].
 - **Pitfalls:** en speakers want inversion or do-support; fr speakers add *est-ce que*-like words; zh-Hans speakers add a final particle; hi speakers put *kyā* first [I]. es and pt-BR speakers transfer intonation questions positively, but with their own final rise.
-- **Teach and prove:** Statement-to-question listening pairs; answer with verb/prefix echo items; Say-it with contour. One productive use = a yes/no question asked without added words and answered with a correct echo form.
+- **Teach and prove:** Statement-to-question listening pairs; answer with verb echo items; Say-it with contour. One productive use = a yes/no question asked without added words and answered with a correct echo form.
 - **Sources:** KK, interrogatives [I]; Kiss, ch. on question formation [I].
 
 ### `question-words`
@@ -171,7 +171,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO, dative [I]; Wikipedia, *Hungarian noun phrase*, case table [V: https://en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09].
 
 ### `possessive-suffixes-singular`
-- **Form:** One possessed thing: back *-m, -d, -a/-ja, -nk, -tok, -uk/-juk*; front *-m, -d, -e/-je, -nk, -tek, -ük/-jük*; after consonants a linking vowel (*-om/-em/-öm*, *-od/-ed/-öd*). Stem-final *a/e* lengthens (*almám*). The *-j-* variants follow certain stems; the plain form follows others, learnt with the word.
+- **Form:** One possessed thing: back *-m, -d, -a/-ja, -nk, -tok, -uk/-juk*; front *-m, -d, -e/-je, -nk, -tek, -ük/-jük*; front rounded 2nd plural *-tök* (with a linking vowel *-ötök*); after consonants a linking vowel (*-om/-em/-öm*, *-od/-ed/-öd*). Persons: my, your, his or her, our, your (pl.), their. Stem-final *a/e* lengthens (*almám*). The *-j-* variants follow certain stems; the plain form follows others, learnt with the word.
 - **Use:** Possession is marked on the thing owned, in speech as much as in writing; the pronoun owner (*az én*) is added only for contrast.
 - **Pitfalls:** en, es, pt-BR, fr and hi speakers use a separate possessive word and forget the suffix; zh-Hans speakers attach *de*-like words. Choosing *-a* vs *-ja* (kalap → *kalapja*). Mixing 3pl *-uk* with plural possessed *-aik*.
 - **Teach and prove:** Stem + suffix tiles; family and objects scenes with typed answers. One productive use = a correct possessive form of an untrained noun typed in a free answer.
@@ -199,8 +199,8 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO, demonstratives [I].
 
 ### `infinitive-after-verbs`
-- **Form:** Infinitive *-ni* on the stem, with a linking vowel after clusters (*mondani*); irregular *enni, inni, menni, jönni, tenni, venni, vinni, hinni, aludni, lenni*. After *szeret*, *akar*, *tud*, *tetszik*, and in *szeretnék* (I would like).
-- **Use:** Wanting, liking, being able; *tud* + infinitive for ability and know-how. *szeretnék* + infinitive or + object is the A1 polite request.
+- **Form:** Infinitive *-ni* on the stem, with a linking vowel after clusters (*mondani*); irregular *enni, inni, menni, jönni, tenni, venni, vinni, hinni, aludni, lenni*. After *szeret*, *akar*, *tud*, and in *szeretnék* (I would like). *tetszik* + infinitive is not "like doing": it is the respectful address form of `tetszik-address` (A2) [I].
+- **Use:** Wanting, liking (*szeret* + infinitive), being able; *tud* + infinitive for ability and know-how. *szeretnék* + infinitive or + object is the A1 polite request.
 - **Pitfalls:** en speakers look for "to"; es, pt-BR and fr speakers transfer the pattern well (positive) but conjugate both verbs; zh-Hans and hi speakers produce the bare stem. Mixing *tud* (can) with *-hat* (may) later (`potential-hat-het`).
 - **Teach and prove:** Choose the infinitive; typed fill-blank after modal verbs; scene target ordering. One productive use = verb + correct infinitive form in a free answer.
 - **Sources:** RO, infinitive [I].
@@ -231,7 +231,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** The words of A1 can-dos: people, things, time, place, basic actions.
 - **Pitfalls:** Learning only the dictionary form and failing on endings; few cognates for any native group except international loans; zh-Hans and hi speakers have no Indo-European bridge at all.
 - **Teach and prove:** Picture match, typed recall with the object form, listening. One productive use = a word produced in a free answer with the correct ending.
-- **Sources:** Frequency plan (`docs/curriculum/frequency/hu.md`, in preparation) and map vocabulary targets [V-doc: `docs/curriculum/hu.md`]; stem lists in RO [I].
+- **Sources:** Frequency plan `docs/curriculum/frequency/hu.md` §Lessons and feed (bands 1–2, pinned lists first) [V-doc] and map vocabulary targets [V-doc: `docs/curriculum/hu.md`]; stem lists in RO [I].
 
 ### `numbers-time`
 - **Form:** *egy, kettő* (alone)/*két* (before a noun), *három … tíz*, *tizen-* (11–19), *húsz*, *huszon-* (21–29), *harminc*, *száz*, *ezer*; numbers to 2000 written as one word [I]. Time: *óra*, *perc*, *fél* (half), *negyed*, *háromnegyed*, counted towards the next hour; forint (*Ft*); dates year first (*2026. december 9.*).
@@ -283,9 +283,9 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR clothing domain via `can-do.md` [V-doc]; singular for pairs [I].
 
 ### `weather-vocab`
-- **Form:** *esik* (it rains, it falls), *havazik*, *fúj a szél*, *süt a nap*, *meleg van*, *hideg van*, *felhős*, *napos*, *köd*.
+- **Form:** *esik* (it rains, it falls), *havazik*, *szél* with *fúj*, *nap* with *süt*, *meleg* and *hideg* with *van*, *felhős*, *napos*, *köd*; A1 topic words from frequency bands 1–3 (`docs/curriculum/frequency/hu.md`, Lessons and feed) [V-doc].
 - **Use:** Subjectless weather statements; *meleg van* for the weather, *melegem van* and *fázom* for how a person feels.
-- **Pitfalls:** en, es, pt-BR and fr speakers say *meleg vagyok* for "I'm hot", which means "I'm gay" [I]; en and fr speakers look for a dummy subject.
+- **Pitfalls:** en speakers say *meleg vagyok* for "I'm hot", which means "I'm gay" [I]. es (*tengo calor/frío*), fr (*j'ai chaud/froid*) and pt-BR (*estou com calor*) speakers have a near bridge to *melegem van*, but calque it for cold as *hidegem van* where Hungarian says *fázom* [I]. en and fr speakers look for a dummy subject [I].
 - **Teach and prove:** Picture items, choose *van* vs personal form. One productive use = a weather statement in a free answer.
 - **Sources:** RO [I]; map row `weather-vocab` [V-doc: `docs/curriculum/hu.md`].
 
@@ -375,9 +375,9 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `spoken-hungarian-reductions`
 - **Form:** Short forms of speech and chat: *asszem* (*azt hiszem*), *nemtom* (*nem tudom*), *szal* (*szóval*), *mer* (*mert*), *oszt* (and then, regional/rustic) [I].
-- **Use:** Understood from A1; produced in informal speech and chat only.
+- **Use:** Understood from A1; production is taught in `informal-messages` (A2), after the full forms (*mert* in `subordinators-basic`, *azt hiszem* with the definite conjugation).
 - **Pitfalls:** Learners of all groups use them in formal writing, or fail to parse them in clips.
-- **Teach and prove:** Listening match to full form; informal chat items accept them. Productive use = an informal answer using one correctly (optional); not counted for level-up.
+- **Teach and prove:** Recognition only: listening match to full form; informal chat items accept them but do not require them. Not counted for level-up (pronunciation, D8).
 - **Sources:** KON [I]; frequency-first decision in `docs/curriculum/hu.md` [V-doc].
 
 ### `alphabet-and-spelling-aloud`
@@ -395,16 +395,16 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** PH, intonation [I]; Kiss [I].
 
 ### `introducing-yourself`
-- **Form:** Name (*… vagyok*, *a nevem …*), origin (*-ból/-ből* or a nationality adjective, lower case: *angol*, *spanyol*), *lakom*/*lakik* + local case, age (*… éves vagyok*), job, languages (*beszélek* + *-ul/-ül*: *magyarul*, *angolul*).
+- **Form:** Name (*… vagyok*, *a nevem …*), origin (*-ból/-ből* or a nationality adjective, lower case: *angol*, *spanyol*), *lakom*/*lakik* + local case (the first person *lakom* taught as a form in `present-indefinite-conjugation`), age (*… éves vagyok*), job, languages (*beszélek* + *-ul/-ül*: *magyarul*, *angolul*, learnt here as A1 chunks before the *-ul/-ül* ending is taught in `translative-essive-and-ert` at B1).
 - **Use:** First meetings with *te* or *ön*; family name first in Hungarian contexts.
-- **Pitfalls:** es, pt-BR, fr and hi speakers express age with "have" (*van … évem*); en speakers capitalise nationalities; all forget *-ul* for languages.
+- **Pitfalls:** es, pt-BR and fr speakers express age with "have" (*van … évem*) [I]; hi speakers, whose age construction uses 'be' (*... sāl kā*), transfer well here [I]; en speakers capitalise nationalities [I]; all forget *-ul* for languages [I].
 - **Teach and prove:** Scene target: introduce yourself; typed form-filling. One productive use = a self-introduction line with correct copula, case and *-ul* form.
 - **Sources:** CEFR introduction can-do via `can-do.md` [V-doc]; RO [I].
 
 ### `likes-and-dislikes`
 - **Form:** *szeret* + object (definite or indefinite) or infinitive; *tetszik* with the liker in the dative and the liked thing as subject; *nem szeret*, *utál*.
 - **Use:** *szeret* for habits and things in general; *tetszik* for impressions of a specific thing.
-- **Pitfalls:** es speakers transfer *gustar* to *tetszik* (positive); en, fr, pt-BR speakers make the liker the subject of *tetszik*; conjugation choice after *szeret*.
+- **Pitfalls:** es speakers transfer *gustar* to *tetszik* (positive) [I]; en, fr, pt-BR speakers make the liker the subject of *tetszik* [I]; conjugation choice after *szeret*. All groups: *tetszik* + *-ni* does not mean "like doing"; use *szeret* + *-ni* [I].
 - **Teach and prove:** Choose *szeret/tetszik*; scene target. One productive use = a like/dislike statement with correct conjugation in a free answer.
 - **Sources:** RO [I]; can-do via `can-do.md` [V-doc].
 
@@ -444,7 +444,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO [I]; KON [I]; contrast notes es, pt-BR, fr [V-doc: `docs/curriculum/hu.md`].
 
 ### `names-and-titles`
-- **Form:** Family name first (*Kovács Anna*); *úr* after the name (*Kovács úr*); *néni*/*bácsi* after a given name for older people; *-né* married names (*Kovácsné*) recognised.
+- **Form:** Family name first (*Kovács Anna*); *úr* after the family name (*Kovács úr*) and *asszony* after a woman's name as a formal title (*Kovács Anna asszony*-type order) [I]; *néni*/*bácsi* after a given name for older people (given name + *néni*/*bácsi*, against family name + *úr*) [I]; *-né* married names (*Kovácsné*) recognised.
 - **Use:** Addressing and introducing people.
 - **Pitfalls:** en, es, pt-BR, fr and hi speakers put titles first and given names first.
 - **Teach and prove:** Choose correct form of address. One productive use = an address form in correct order.
@@ -467,17 +467,17 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO, verbal prefixes [I]; KK [I].
 
 ### `prefix-separation`
-- **Form:** Neutral order: prefix + verb (*bemegy*). After *nem*, a question word or a focus: verb + prefix as a separate word. With an auxiliary (*akar*, *fog*, *tud*, *szeretne*) in a neutral sentence, the prefix moves before the auxiliary; in commands the prefix follows the verb (`imperative-basic`).
+- **Form:** Neutral order: prefix + verb (*bemegy*). After *nem*, a question word or a focus: verb + prefix as a separate word. With an auxiliary (*akar*, *fog*, *tud*, *szeretne*) in a neutral sentence, the prefix moves before the auxiliary; in commands the prefix follows the verb (`imperative-basic`). A yes/no question with a prefixed verb is answered with the prefix alone (*Meg.*, *Be.*) [I].
 - **Use:** Governs word order in almost every sentence with a prefixed verb.
 - **Pitfalls:** All groups keep the prefix attached after *nem* (*nem bemegyek*); en speakers transfer phrasal-verb order inconsistently; zh-Hans and hi speakers have no model.
-- **Teach and prove:** Word-order tiles under negation, questions and focus; transform neutral → negative. One productive use = a correctly separated prefix in a free answer.
+- **Teach and prove:** Word-order tiles under negation, questions and focus; transform neutral → negative; prefix-echo answer items (answer a yes/no question with the prefix alone). One productive use = a correctly separated prefix in a free answer.
 - **Sources:** Kiss, ch. on verbal modifiers [I]; RO [I]; contrast notes en [V-doc: `docs/curriculum/hu.md`].
 
 ### `future-and-fog`
-- **Form:** Present tense with a time word; *fog* (*fogok, fogsz, fog, fogunk, fogtok, fognak*; definite *fogom* …) + infinitive; *lesz* (will be). The prefix of the infinitive moves before *fog* in a neutral sentence.
+- **Form:** Present tense with a time word; *fog* (*fogok, fogsz, fog, fogunk, fogtok, fognak*; definite *fogom* …) + infinitive; *lesz* (will be). The prefix of the infinitive moves before *fog* in a neutral sentence. Completion before a future point (Hungarian has no future perfect): a prefixed present or *fog* with *mire* or *addigra* [I].
 - **Use:** The present (often with a perfective prefix) is the usual future; *fog* adds emphasis or prediction [I].
 - **Pitfalls:** en, es, pt-BR and fr speakers overuse *fog*; definiteness goes on *fog*, not the infinitive.
-- **Teach and prove:** Choose present vs *fog*; typed plans. One productive use = a future statement with a correct form in a free answer.
+- **Teach and prove:** Choose present vs *fog*; typed plans; a *mire*/*addigra* choose item for completion before a future point. One productive use = a future statement with a correct form in a free answer.
 - **Sources:** RO, future [I].
 
 ### `possessed-plural-and-cases`
@@ -530,7 +530,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO [I].
 
 ### `time-expressions-cases`
-- **Form:** *-kor* (clock times), *-n* (days), *-ig* (until), *-tól … -ig*, *múlva* (in, after a period), *óta* (since, for), *ezelőtt*/*-val ezelőtt* (ago), *jövő héten*, *múlt héten*, *tavaly*, *idén*.
+- **Form:** *-kor* (clock times), *-n* (days), *-ig* (until), *-tól … -ig*, *múlva* (in, after a period), *óta* (since, for), *ezelőtt*/*-val ezelőtt* (ago), *jövő héten*, *múlt héten*, *tavaly*, *idén*; *-án/-én* on the day of the month in dates (*elsején*, *ötödikén*); recent past with *az előbb*, *épp most*, *nemrég* [I].
 - **Use:** Arranging, narrating.
 - **Pitfalls:** es, pt-BR and fr speakers translate *hace*/*il y a* structure; en speakers confuse *óta* with *ezelőtt*.
 - **Teach and prove:** Calendar items; typed time phrases. One productive use = a correct time expression in a free answer.
@@ -622,7 +622,7 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `describing-people`
 - **Form:** A2 band: *magas*, *alacsony*, *sovány*, *kövér*, *szőke*, *barna*, *kedves*, *okos*, *vicces*, *szorgalmas*; *-ú/-ű* compound adjectives (*kék szemű*, *hosszú hajú*).
-- **Use:** Appearance and character.
+- **Use:** Appearance and character. Subject and object relatives *aki*, *akit*, *ami*, *amit* are taught here as A2 chunks for describing people and things; the full case-marked relative system is `relative-clauses` (B1) [I].
 - **Pitfalls:** es, pt-BR and fr speakers inflect adjectives; *kövér* is blunt [I]; *-ú/-ű* compounds formed with possessive-like errors.
 - **Teach and prove:** Describe-a-picture items. One productive use = a correct description in a free answer.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
@@ -630,7 +630,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `feelings-vocab`
 - **Form:** A2 band: *boldog*, *szomorú*, *fáradt*, *ideges*, *mérges*, *unatkozik*, *fél* (afraid; with *-tól*); *jól vagyok*, *rosszul vagyok*, *fázom*, *melegem van*.
 - **Use:** Moods and physical states.
-- **Pitfalls:** *rosszul vagyok* means "I feel ill", not "I'm doing badly" for en speakers [I]; en, es and fr speakers say *hideg vagyok* for "I'm cold" (should be *fázom*).
+- **Pitfalls:** *rosszul vagyok* means "I feel ill", not "I'm doing badly" for en speakers [I]; en speakers say *hideg vagyok* for "I'm cold" (should be *fázom*) [I]; es, fr and pt-BR speakers calque their have-construction as *hidegem van* [I].
 - **Teach and prove:** Mood scenes, choose the construction. One productive use = a feeling expressed with the correct construction.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
@@ -740,7 +740,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO, verbs of reflexive meaning [I]; KK [I].
 
 ### `manner-adverbs-an-en`
-- **Form:** *-an/-en* (*gyorsan*, *szépen*), *-n* after vowels (*olcsón*), *-ul/-ül* for some (*rosszul*); irregular *jól*; some lengthen (*lassú* → *lassan*) [I].
+- **Form:** *-an/-en* (*gyorsan*, *szépen*), *-n* after vowels (*olcsón*), *-ul/-ül* for some (*rosszul*); irregular *jól*; final *a*/*e* lengthen (*drága* → *drágán*); some *-ú*/*-ű* adjectives drop the vowel (*lassú* → *lassan*) [I].
 - **Use:** How something is done.
 - **Pitfalls:** en (colloquial), zh-Hans and hi speakers use the adjective form as adverb; es, pt-BR and fr speakers transfer *-mente/-ment* in concept (positive).
 - **Teach and prove:** Transform adjective → adverb; typed answers. One productive use = a correct manner adverb in a free answer.
@@ -782,10 +782,10 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** PH [I]; RO [I]; Wikipedia, *Hungarian grammar* (*i* usually invariant in suffixes) [V: https://en.wikipedia.org/wiki/Hungarian_grammar, read 2026-12-09].
 
 ### `confusable-verb-pairs`
-- **Form:** *tud* / *ismer* (know a fact / know a person or place), *hoz* / *visz* (bring / take), *jön* / *megy* (come / go), *kér* / *kérdez* (ask for / ask a question), *tanul* / *tanít* (learn / teach).
+- **Form:** *tud* / *ismer* (know a fact / know a person or place), *hoz* / *visz* (bring / take), *jön* / *megy* (come / go), *jár* / *megy* (go regularly, attend / go once), *kér* / *kérdez* (ask for / ask a question), *tanul* / *tanít* (learn / teach). Frequency: picked by contrast, then ordered by rank (`docs/curriculum/frequency/hu.md`, Lessons and feed) [V-doc].
 - **Use:** Basic distinctions.
-- **Pitfalls:** en speakers merge *tud/ismer* and say *jövök* for "I'm coming" towards the listener (Hungarian usually *megyek*) [I]; fr speakers merge *kér/kérdez* (*demander*) and *tanul/tanít* (*apprendre*); es, pt-BR, zh-Hans and hi speakers transfer *saber/conocer*-type splits positively [I].
-- **Teach and prove:** Choose items. One productive use = a correct choice in a free answer.
+- **Pitfalls:** en speakers merge *tud/ismer* and say *jövök* for "I'm coming" towards the listener (Hungarian usually *megyek*) [I]; fr speakers merge *kér/kérdez* (*demander*) and *tanul/tanít* (*apprendre*); es, pt-BR, zh-Hans and hi speakers transfer *saber/conocer*-type splits positively [I]; all groups use *megy* for regular attendance where Hungarian uses *jár* (school, work, a course) [I].
+- **Teach and prove:** Choose items, then typed fill-blank and translate items with the verb not given. One productive use = a correct choice in a free answer.
 - **Sources:** RO [I]; contrast notes [V-doc: `docs/curriculum/hu.md`].
 
 ### `diminutives-and-short-forms`
@@ -840,7 +840,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO [I].
 
 ### `ik-verbs`
-- **Form:** 3sg *-ik*; 1sg written *-m* for traditional verbs (*eszem*, *iszom*), often said *-k*; most other *-ik* verbs normally take *-k*.
+- **Form:** 3sg *-ik*. 1sg *-m* expected for a closed list of traditional *-ik* verbs, among them *alszik*, *dolgozik*, *emlékszik*, *érkezik*, *eszik*, *fázik*, *fekszik*, *foglalkozik*, *haragszik*, *iszik*, *játszik*, *lakik*, *találkozik*, *tartozik*, *unatkozik*, *változik*, *vetkőzik* (the full list of about fifty is in the source); with these the *-k* form can make a speaker "appear uneducated" [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Most other *-ik* verbs normally take *-k*, and *-zik* verbs made from nouns (*biciklizik*, *gitározik*) "almost exclusively take the -k"; *-m* on them (*hazudom*) is hypercorrect [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
 - **Use:** Both understood; *-m* forms for writing and educated speech.
 - **Pitfalls:** Hypercorrect *-m* on verbs that take *-k*; all groups.
 - **Teach and prove:** Choose forms by register. One productive use = a correct 1sg *-ik* form in a written answer.
@@ -861,7 +861,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RO [I].
 
 ### `causative-tat-tet`
-- **Form:** *-at/-et* after one-syllable stems (*írat*), *-tat/-tet* after vowel + *t* (*láttat*) and longer stems (*olvastat*); *megjavíttat*.
+- **Form:** *-tat/-tet* after vowel + *t* (*láttat*, *megjavíttat*) and after stems of two or more syllables (*olvastat*); *-at/-et* after consonant + *t* (*fest* → *festet*) and after one-syllable stems ending in a consonant other than *t* (*írat*); a few one-syllable verbs take *-tat/-tet* (*éltet*, *léptet*, *buktat*) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
 - **Use:** Having something done; the doer in *-val/-vel* [I].
 - **Pitfalls:** fr (*faire faire*), es and pt-BR (*mandar/hacer*) speakers use a periphrasis; en "have something done".
 - **Teach and prove:** Transform. One productive use = a correct causative form.
@@ -876,9 +876,9 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `aspect-through-prefixes`
 - **Form:** Perfective prefixes, above all *meg-* and *el-* (*ír* / *megír*, *olvas* / *elolvas*, *eszik* / *megeszik*); progressive reading when the prefix follows the verb in a neutral (non-focus, non-negated) sentence [I].
-- **Use:** Hungarian has no aspect tenses: a prefixed verb presents the action as completed or reaching a result, the bare verb as activity or process. With the present tense a perfective verb often refers to the future [I].
+- **Use:** Hungarian has no aspect tenses: a prefixed verb presents the action as completed or reaching a result, the bare verb as activity or process. With the present tense a perfective verb often refers to the future [I]. Anteriority in the past (no pluperfect): *már*, *előtte*, *miután* and the completive prefix show what happened first [I].
 - **Pitfalls:** es, pt-BR and fr speakers try to map their imperfect/perfective tenses onto prefixed vs bare verbs one to one; en speakers map progressive *-ing* onto bare verbs; zh-Hans *le* is a partial bridge [I]; hi speakers' compound verbs (*khā lenā*) are a partial bridge [I].
-- **Teach and prove:** Choose prefixed vs bare verb for a completed or ongoing picture; reading items contrasting pairs. One productive use = an aspect-appropriate prefixed or bare verb in a free narrative.
+- **Teach and prove:** Choose prefixed vs bare verb for a completed or ongoing picture; reading items contrasting pairs; ordering items for two past events marked with *már*, *előtte* or *miután*. One productive use = an aspect-appropriate prefixed or bare verb in a free narrative.
 - **Sources:** KK, aspect [I]; Kiss, verbal modifiers [I].
 
 ### `passive-alternatives`
@@ -1078,7 +1078,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].
 
 ### `spoken-vs-written-hungarian`
-- **Form:** Spoken *-k* for written *-m* in traditional *-ik* verbs, *-ba* for *-ban*, short forms (*asszem*, *mer*).
+- **Form:** Spoken *-k* for written *-m* in traditional *-ik* verbs; *-ba* for *-ban*, recognised as socially marked speech, not taught as a neutral spoken variant [V: https://en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; short forms (*asszem*, *mer*).
 - **Use:** Knowing which forms writing avoids and why, without mocking speakers.
 - **Pitfalls:** All groups use spoken forms in formal writing, or correct native speech.
 - **Teach and prove:** Register-sorting items. One productive use = a correct written-register form.
@@ -1180,7 +1180,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `news-and-media-vocab`
 - **Form:** The field of news and the press: *hír*, *hírek*, *újság*, *cikk*, *tudósító*, *riport*, *adás*, *műsor*, *címlap*, *szerkesztő*, *sajtó*, *közlemény*, *interjú*. B2 band: mostly outside the core 3,000 lemmas, ranked by the frequency file [I].
 - **Use:** Following broadcast and online news and talking about it.
-- **Pitfalls:** *újság* is the newspaper, not "news" (*hír*); *riport* is a reportage or interview piece, while a business report is *jelentés*; *adás* is a broadcast. Romance speakers match *informació* against *hír* too broadly.
+- **Pitfalls:** *újság* is the newspaper, not "news" (*hír*); *riport* is a reportage or interview piece, while a business report is *jelentés*; *adás* is a broadcast. es (*información*), pt-BR (*informação*) and fr (*information*) speakers match *információ* against *hír* too broadly [I].
 - **Teach and prove:** Feed-clip vocabulary taps, match, typed recall from a gloss. One productive use: a correct field word in a typed or spoken answer.
 - **Sources:** CEFR B2 vocabulary target [V-doc: docs/curriculum/can-do.md]; word list [I], to be ranked from `docs/curriculum/frequency/hu.md`.
 
@@ -1208,7 +1208,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `arts-culture-vocab`
 - **Form:** *irodalom*, *regény*, *vers*, *költő*, *író*, *rendező*, *színház*, *előadás*, *darab*, *kiállítás*, *hangverseny*, *néptánc*, *népdal*, *táncház*. B2 band [I].
 - **Use:** Talking about books, films, theatre, music and folk arts, including the *táncház* (dance-house) tradition.
-- **Pitfalls:** *előadás* is a performance and a lecture; *darab* is a play (also a piece); *költő* (poet) against *író* (writer). Romance speakers confuse *koncert* with *hangverseny* (the same thing, the second more formal).
+- **Pitfalls:** *előadás* is a performance and a lecture; *darab* is a play (also a piece); *költő* (poet) against *író* (writer). Register: *hangverseny* is formal and *koncert* everyday; learners of every group who meet only *koncert* in speech miss *hangverseny* in programmes and listings [I].
 - **Teach and prove:** Match, typed recall, feed taps. One productive use: a correct field word in a typed or spoken answer.
 - **Sources:** CEFR B2 [V-doc: docs/curriculum/can-do.md]; word list [I].
 
@@ -1328,7 +1328,7 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `colloquial-grammar-recognition`
 - **Form:** -ba/-be used for the inessive -ban/-ben; the -k first person of -ik verbs (*eszek*, *iszok*); the indicative-subjunctive merger in t-final verbs (suksükölés: *tanítsuk* for indicative *tanítjuk*); *aszongya* for *azt mondja*; nákolás (-nák/-nék for the first-person-plural conditional) [I].
-- **Use:** Heard constantly in casual speech; some (-k first person, -ba) are near-universal in speech, others (suksükölés) are socially stigmatised. The learner understands them and their social meaning.
+- **Use:** Heard in casual speech. The *-k* first person is normal for most *-ik* verbs and only marked with the traditional ones [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. *-ba/-be* for *-ban/-ben* "carries a connotation of rural or unsophisticated speech" [V: https://en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09], and suksükölés is socially stigmatised [I]; both belong with the forms recognised for their social meaning. The learner understands them and their social meaning.
 - **Pitfalls:** Learners of all native languages either copy them into writing or treat speakers who use them as uneducated; Okiri never mocks them. Suksükölés is misheard as a real subjunctive.
 - **Teach and prove:** Recognition only: listening items, match-to-standard, explain-the-signal items.
 - **Sources:** KON, stigmatised forms and the Budapest Sociolinguistic Interview [I]; map variety section [V-doc: docs/curriculum/hu.md].
@@ -1421,7 +1421,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Understatement (*nem rossz*), ironic *persze*, *na persze*, *hát persze*; intonation from `expressive-intonation`.
 - **Use:** Recognising and using irony, common in Hungarian humour and conversation [I].
 - **Pitfalls:** Literal readings, especially by zh-Hans and hi speakers [I]; irony misread in writing online.
-- **Teach and prove:** Listening items (literal or ironic?), Say-it. One productive use: recognising irony correctly in three feed items; production is advisory.
+- **Teach and prove:** Listening items (literal or ironic?), Say-it, and a typed rewrite of a plain judgement into an understated one with *nem* + a positive adjective (*nem rossz*). One productive use = a correct understatement typed in a free answer; recognising irony in feed items is practice, not proof.
 - **Sources:** CEFR C1 [V-doc: docs/curriculum/can-do.md]; [I].
 
 ### `steering-a-discussion`

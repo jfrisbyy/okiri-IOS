@@ -300,6 +300,8 @@ final class AppStore {
     /// Every language's speaking-evidence ledger (`SpeakEvidenceLedger`), loaded on first
     /// use (nil = not read yet). Device-only, written through on each booking.
     @ObservationIgnored fileprivate var speakEvidenceLedgersStore: LanguageKeyed<SpeakEvidenceLedger>? = nil
+    /// Idempotency receipts encoded with the corresponding local concept record.
+    @ObservationIgnored private var speakEvidenceReceipts = LanguageKeyed<[SpeakEvidenceReceipt]>()
 
     // MARK: - First open stored state (wave 5; edit only inside this block)
     /// The account ask's device state (`SignUpPrompt.swift`), made on first use (`signUpPrompt`).
@@ -2108,7 +2110,7 @@ final class AppStore {
         case .corrupt: gaps = []; fail(.corruptGaps)
         }
 
-        switch decodeArray(Concept.self, key: conceptsKey, defaults: defaults, decoder: decoder) {
+        switch loadConcepts(from: defaults, decoder: decoder) {
         case .absent: concepts = ConceptTaxonomy.seed()
         case .decoded(let items): concepts = items
         case .corrupt: concepts = ConceptTaxonomy.seed(); fail(.corruptConcepts)
@@ -2881,11 +2883,14 @@ final class AppStore {
         if let data = try? encoder.encode(fullLessonPasses) { defaults.set(data, forKey: fullLessonPassesKey) }
         defaults.set(hasAskedForAccount, forKey: accountAskedKey)
         // The three big blobs last, either here or off the MainActor (store-5-1).
+        let receipts = speakEvidenceReceipts[activeLanguageCode] ?? []
         if encodeBlobsInline {
             cancelPendingBlobWrite()
-            write(Self.encodeBlobs(gaps: gaps, concepts: concepts, errors: errors), to: defaults)
+            write(Self.encodeBlobs(gaps: gaps, concepts: concepts, errors: errors,
+                                   language: activeLanguageCode, receipts: receipts), to: defaults)
         } else {
-            scheduleBlobWrite(gaps: gaps, concepts: concepts, errors: errors)
+            scheduleBlobWrite(gaps: gaps, concepts: concepts, errors: errors,
+                              language: activeLanguageCode, receipts: receipts)
         }
     }
 
@@ -2894,7 +2899,8 @@ final class AppStore {
     /// land in the order they were requested; a generation stamp lets a newer
     /// request (or an inline `flush()`) drop an older one, whose data it already
     /// supersedes.
-    private func scheduleBlobWrite(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord]) {
+    private func scheduleBlobWrite(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord],
+                                   language: String, receipts: [SpeakEvidenceReceipt]) {
         blobWriteGeneration &+= 1
         let generation = blobWriteGeneration
         let previous = blobWriteTask
@@ -2902,7 +2908,8 @@ final class AppStore {
             await previous?.value
             guard !Task.isCancelled, let self, self.blobWriteGeneration == generation,
                   let defaults = self.persistence else { return }
-            let blobs = await Self.encodeBlobsOffMainActor(gaps: gaps, concepts: concepts, errors: errors)
+            let blobs = await Self.encodeBlobsOffMainActor(gaps: gaps, concepts: concepts, errors: errors,
+                                                          language: language, receipts: receipts)
             guard !Task.isCancelled, self.blobWriteGeneration == generation else { return }
             self.write(blobs, to: defaults)
             self.blobWriteTask = nil
@@ -2922,18 +2929,20 @@ final class AppStore {
         if let data = blobs.errors { defaults.set(data, forKey: errorsKey) }
     }
 
-    private nonisolated static func encodeBlobs(gaps: [GapItem], concepts: [Concept],
-                                                errors: [ErrorRecord]) -> EncodedBlobs {
+    private nonisolated static func encodeBlobs(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord],
+                                               language: String, receipts: [SpeakEvidenceReceipt]) -> EncodedBlobs {
         let encoder = makeEncoder()
+        let savedConcepts = receipts.isEmpty ? try? encoder.encode(concepts)
+            : try? encoder.encode(SpeakEvidenceConceptsBlob(language: language, concepts: concepts, receipts: receipts))
         return EncodedBlobs(gaps: try? encoder.encode(gaps),
-                            concepts: try? encoder.encode(concepts),
+                            concepts: savedConcepts,
                             errors: try? encoder.encode(errors))
     }
 
-    private nonisolated static func encodeBlobsOffMainActor(gaps: [GapItem], concepts: [Concept],
-                                                            errors: [ErrorRecord]) async -> EncodedBlobs {
+    private nonisolated static func encodeBlobsOffMainActor(gaps: [GapItem], concepts: [Concept], errors: [ErrorRecord],
+                                                           language: String, receipts: [SpeakEvidenceReceipt]) async -> EncodedBlobs {
         await Task.detached(priority: .utility) {
-            encodeBlobs(gaps: gaps, concepts: concepts, errors: errors)
+            encodeBlobs(gaps: gaps, concepts: concepts, errors: errors, language: language, receipts: receipts)
         }.value
     }
 
@@ -2972,6 +2981,36 @@ private nonisolated struct EncodedBlobs: Sendable {
     var gaps: Data?
     var concepts: Data?
     var errors: Data?
+}
+
+/// Local envelopes that commit the updated concepts and their idempotency receipts in one value.
+private nonisolated struct SpeakEvidenceConceptsBlob: Codable {
+    let language: String
+    let concepts: [Concept]
+    let receipts: [SpeakEvidenceReceipt]
+
+    init(language: String, concepts: [Concept], receipts: [SpeakEvidenceReceipt]) {
+        self.language = language
+        self.concepts = concepts
+        self.receipts = receipts
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        language = try container.decode(String.self, forKey: .language)
+        receipts = try container.decode([SpeakEvidenceReceipt].self, forKey: .receipts)
+        let wrapped = try container.decode([FailableDecodable<Concept>].self, forKey: .concepts)
+        concepts = wrapped.compactMap(\.value)
+        if !wrapped.isEmpty && concepts.isEmpty {
+            throw DecodingError.dataCorruptedError(forKey: .concepts, in: container,
+                                                   debugDescription: "No saved concepts could be read")
+        }
+    }
+}
+
+private nonisolated struct SpeakEvidenceParkedBlob: Codable {
+    let records: LanguageKeyed<LanguageRecord>
+    let receipts: LanguageKeyed<[SpeakEvidenceReceipt]>
 }
 
 /// Outcome of reading one persisted blob.
@@ -4581,7 +4620,88 @@ extension AppStore {
 
 extension AppStore {
     /// Defaults key of every language's speaking-evidence ledger. Device-only.
-    static let speakEvidenceLedgersKey = "ff.speakEvidence.v1"
+    nonisolated static let speakEvidenceLedgersKey = "ff.speakEvidence.v1"
+
+    var speakEvidenceLearner: SpeakEvidenceLearner {
+        lastSignedInUserId.map(SpeakEvidenceLearner.account) ?? .guest(guestRecordId)
+    }
+
+    func speakEvidenceConcepts(for language: String) -> [Concept]? {
+        if language == activeLanguageCode { return concepts }
+        guard let record = parkedLanguageRecords[language] else { return nil }
+        return ConceptTaxonomy.refreshed(record.concepts ?? [])
+    }
+
+    func speakEvidenceReceipt(for origin: SpeakEvidenceOrigin) -> SpeakEvidenceReceipt? {
+        speakEvidenceReceipts[origin.languageCode]?.first { $0.origin.identifiesSameEvent(as: origin) }
+    }
+
+    func recordSpeakLearningActivity(_ origin: SpeakEvidenceOrigin) {
+        guard masteryDays.insert(origin.dayKey).inserted else { return }
+        if origin.languageCode == activeLanguageCode {
+            if journeyStartedAt == nil { journeyStartedAt = origin.occurredAt }
+        } else if var record = parkedLanguageRecords[origin.languageCode], record.journeyStartedAt == nil {
+            record.journeyStartedAt = origin.occurredAt
+            parkedLanguageRecords[origin.languageCode] = record
+            learnerLanguagesDirty = true
+        }
+        save()
+    }
+
+    func applySpeakEvidence(_ decisions: [SpeakEvidenceDecision], origin: SpeakEvidenceOrigin) {
+        let language = origin.languageCode
+        for decision in decisions {
+            recordAuthorizedPersonalConceptAnswer(conceptId: decision.conceptId, correct: decision.correct,
+                                                  weight: decision.weight, evidence: decision.correct ? [.productive] : [],
+                                                  targetLanguageCode: language, occurredAt: origin.occurredAt,
+                                                  originalDayKey: origin.dayKey)
+        }
+        var receipts = speakEvidenceReceipts[language] ?? []
+        if let index = receipts.firstIndex(where: { $0.origin.identifiesSameEvent(as: origin) }) {
+            receipts[index].decisions += decisions
+        } else {
+            receipts.append(SpeakEvidenceReceipt(origin: origin, decisions: decisions))
+        }
+        speakEvidenceReceipts[language] = receipts
+        save()
+    }
+
+    private func loadConcepts(from defaults: UserDefaults, decoder: JSONDecoder) -> BlobResult<[Concept]> {
+        if let data = defaults.data(forKey: conceptsKey),
+           let saved = try? decoder.decode(SpeakEvidenceConceptsBlob.self, from: data) {
+            guard saved.language == activeLanguageCode else {
+                preserveCorrupt(data, key: conceptsKey, in: defaults)
+                return .corrupt
+            }
+            speakEvidenceReceipts[saved.language] = saved.receipts
+            return .decoded(saved.concepts)
+        }
+        return decodeArray(Concept.self, key: conceptsKey, defaults: defaults, decoder: decoder)
+    }
+
+    /// Verify the receipt before the independent planner ledger may mark it processed.
+    func persistSpeakEvidenceBooking(_ receipt: SpeakEvidenceReceipt) -> Bool {
+        guard let defaults = persistence else { return true }
+        let language = receipt.origin.languageCode
+        let active = language == activeLanguageCode
+        let decoder = Self.makeDecoder()
+        func committed() -> Bool {
+            if active, let data = defaults.data(forKey: conceptsKey),
+               let saved = try? decoder.decode(SpeakEvidenceConceptsBlob.self, from: data) {
+                return saved.language == language && saved.receipts.contains(receipt)
+            }
+            if !active, let data = defaults.data(forKey: Self.languageRecordsKey),
+               let saved = try? decoder.decode(SpeakEvidenceParkedBlob.self, from: data) {
+                return saved.receipts[language]?.contains(receipt) == true
+            }
+            return false
+        }
+        guard !committed() else { return true }
+        if !active { learnerLanguagesDirty = true }
+        if !hasPendingWrite { save() }
+        flush()
+        return committed()
+    }
 
     /// Every language's ledger, read from this store's defaults domain on first use (an
     /// in-memory store starts empty; an unreadable blob starts over).
@@ -4602,18 +4722,23 @@ extension AppStore {
     }
 
     /// Replace one language's ledger and write every ledger through.
-    func storeSpeakEvidenceLedger(_ ledger: SpeakEvidenceLedger, language code: String) {
+    @discardableResult
+    func storeSpeakEvidenceLedger(_ ledger: SpeakEvidenceLedger, language code: String) -> Bool {
         var keyed = speakEvidenceLedgers
         keyed[code] = ledger
-        speakEvidenceLedgersStore = keyed
-        if let defaults = persistence, let data = try? JSONEncoder().encode(keyed) {
+        if let defaults = persistence {
+            guard let data = try? JSONEncoder().encode(keyed) else { return false }
             defaults.set(data, forKey: Self.speakEvidenceLedgersKey)
+            guard defaults.data(forKey: Self.speakEvidenceLedgersKey) == data else { return false }
         }
+        speakEvidenceLedgersStore = keyed
+        return true
     }
 
     /// A reset, sign-out or another learner taking over: every language's ledger goes.
     fileprivate func resetSpeakEvidenceLedgers() {
         speakEvidenceLedgersStore = LanguageKeyed()
+        speakEvidenceReceipts = LanguageKeyed()
         persistence?.removeObject(forKey: Self.speakEvidenceLedgersKey)
     }
 }
@@ -5004,7 +5129,11 @@ extension AppStore {
             learnerLanguages = .migrating(legacyActive: pair?.target.code ?? TargetLanguageConfig.legacySaveLanguageCode)
         }
         if let data = defaults.data(forKey: Self.languageRecordsKey) {
-            if let keyed = try? decoder.decode(LanguageKeyed<LanguageRecord>.self, from: data) {
+            if let saved = try? decoder.decode(SpeakEvidenceParkedBlob.self, from: data) {
+                parkedLanguageRecords = saved.records
+                speakEvidenceReceipts = saved.receipts
+                speakEvidenceReceipts[learnerLanguages.active] = nil
+            } else if let keyed = try? decoder.decode(LanguageKeyed<LanguageRecord>.self, from: data) {
                 parkedLanguageRecords = keyed
             } else {
                 // Never lose a language: the unreadable blob is kept beside its key.
@@ -5026,8 +5155,12 @@ extension AppStore {
         if let data = try? encoder.encode(learnerLanguages) { defaults.set(data, forKey: Self.learnerLanguagesKey) }
         if parkedLanguageRecords.languageCodes.isEmpty {
             defaults.removeObject(forKey: Self.languageRecordsKey)
-        } else if let data = try? encoder.encode(parkedLanguageRecords) {
-            defaults.set(data, forKey: Self.languageRecordsKey)
+        } else {
+            var receipts = LanguageKeyed<[SpeakEvidenceReceipt]>()
+            for code in parkedLanguageRecords.languageCodes { receipts[code] = speakEvidenceReceipts[code] }
+            let data = receipts.languageCodes.isEmpty ? try? encoder.encode(parkedLanguageRecords)
+                : try? encoder.encode(SpeakEvidenceParkedBlob(records: parkedLanguageRecords, receipts: receipts))
+            if let data { defaults.set(data, forKey: Self.languageRecordsKey) }
         }
     }
 

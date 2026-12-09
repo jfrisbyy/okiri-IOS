@@ -25,11 +25,54 @@
 //  word target, a missing PHRASE a phrase target, missing GRAMMAR a concept signal
 //  (the concept is needed; it is not an error).
 //
-//  Idempotent by session id: re-analysis after "Keep talking" books only the
-//  difference. The ledger is kept per target language. Pure, plus the store glue.
+//  Re-analysis after "Keep talking" books only the difference. Proof is booked
+//  against the learner, scope and target captured when the session began.
 //
 
 import Foundation
+
+nonisolated enum SpeakEvidenceLearner: Codable, Hashable, Sendable {
+    case account(String)
+    case guest(String)
+}
+
+nonisolated enum SpeakEvidenceScope: Codable, Hashable, Sendable {
+    case personal
+    case classroom(String)
+}
+
+/// Serializable alongside an offline request. This binding contains no transcript or audio.
+nonisolated struct SpeakEvidenceOrigin: Codable, Hashable, Sendable {
+    let learner: SpeakEvidenceLearner
+    let scope: SpeakEvidenceScope
+    let languageCode: String
+    let eventId: String
+    // Store as a number so local or queue date encoders cannot drop subsecond precision.
+    private let originalTime: TimeInterval
+    let dayKey: String
+    let source: SpeakActivity
+
+    var occurredAt: Date { Date(timeIntervalSinceReferenceDate: originalTime) }
+
+    init(learner: SpeakEvidenceLearner, scope: SpeakEvidenceScope, languageCode: String,
+         eventId: String, occurredAt: Date, dayKey: String, source: SpeakActivity) {
+        self.learner = learner
+        self.scope = scope
+        self.languageCode = Self.normalized(languageCode)
+        self.eventId = eventId
+        self.originalTime = occurredAt.timeIntervalSinceReferenceDate
+        self.dayKey = dayKey
+        self.source = source
+    }
+
+    static func normalized(_ code: String) -> String {
+        code.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    func identifiesSameEvent(as other: Self) -> Bool {
+        learner == other.learner && scope == other.scope && languageCode == other.languageCode && eventId == other.eventId
+    }
+}
 
 // MARK: - Pattern matches on a transcript
 
@@ -145,8 +188,8 @@ nonisolated private struct SpeakSwitchItem {
     let asked: Bool
 }
 
-nonisolated struct SpeakEvidenceDecision: Hashable, Sendable {
-    nonisolated enum Reason: String, Hashable, Sendable {
+nonisolated struct SpeakEvidenceDecision: Codable, Hashable, Sendable {
+    nonisolated enum Reason: String, Codable, Hashable, Sendable {
         /// A pattern match the model confirmed.
         case creditConfirmed
         /// A pattern match the model did not answer (or the analysis failed): it stands.
@@ -158,10 +201,22 @@ nonisolated struct SpeakEvidenceDecision: Hashable, Sendable {
     let correct: Bool
     let weight: Double
     let reason: Reason
+
+    var bookingKey: String { (correct ? "c:" : "m:") + conceptId }
+}
+
+/// Saved with the mutated concept record before the planner ledger is marked processed.
+nonisolated struct SpeakEvidenceReceipt: Codable, Equatable, Sendable {
+    let origin: SpeakEvidenceOrigin
+    var decisions: [SpeakEvidenceDecision]
+}
+
+nonisolated enum SpeakEvidenceBookingStatus: Hashable, Sendable {
+    case noEvidence, booked, duplicate, held, rejected
 }
 
 nonisolated struct SpeakEvidencePlan: Hashable, Sendable {
-    let decisions: [SpeakEvidenceDecision]
+    var decisions: [SpeakEvidenceDecision]
     let ledger: SpeakEvidenceLedger
     let guarded: [GuardedIssue]
     let quality: SpeakSessionQuality
@@ -169,6 +224,8 @@ nonisolated struct SpeakEvidencePlan: Hashable, Sendable {
     let tooShort: Bool
     /// The session counts for the day (`recordLearningActivity`).
     let countsActivity: Bool
+    var matches: [SpeakMatchOutcome] = []
+    var bookingStatus: SpeakEvidenceBookingStatus = .noEvidence
 }
 
 nonisolated enum SpeakEvidencePlanner {
@@ -199,6 +256,22 @@ nonisolated enum SpeakEvidencePlanner {
         var newKeys: [String] = []
         let weight = Tuning.speakEvidenceWeight
         let guarded = analysis.map { SpeechEvidenceGuard.guardIssues($0.issues, context) } ?? []
+        let verdicts = Dictionary(grouping: analysis?.uses ?? [], by: \.m).mapValues { Set($0.map(\.verdict)) }
+        let guardedMatches = matches.map { SpeechEvidenceGuard.guardMatch($0, context, quality: quality) }
+        let rejectedMatches = zip(matches, guardedMatches).compactMap { match, outcome in
+            outcome.counts && verdicts[match.m] == [.incorrect] ? match : nil
+        }
+        let countedIssues = guarded.filter(\.counts)
+        let outcomes = zip(matches, guardedMatches).map { match, outcome in
+            guard outcome.counts else { return outcome }
+            let verdict = verdicts[match.m] ?? []
+            let conflictingIssue = countedIssues.contains { $0.issue.conceptId == match.conceptId && $0.issue.range.overlaps(match.range) }
+            let conflictingMatch = rejectedMatches.contains { $0.conceptId == match.conceptId && $0.range.overlaps(match.range) }
+            if verdict.count > 1 || (verdict != [.incorrect] && (conflictingIssue || conflictingMatch)) {
+                return SpeakMatchOutcome(conceptId: match.conceptId, failed: [.conflictingGrade])
+            }
+            return outcome
+        }
 
         // Credits and rejected matches (pattern first, D7).
         var credits: [String: SpeakEvidenceDecision.Reason] = [:]
@@ -207,8 +280,8 @@ nonisolated enum SpeakEvidencePlanner {
         func noteMiss(_ conceptId: String) {
             if !missOrder.contains(conceptId) { missOrder.append(conceptId) }
         }
-        for match in matches where SpeechEvidenceGuard.matchCounts(match, context, quality: quality) {
-            switch analysis?.uses.first(where: { $0.m == match.m })?.verdict {
+        for (match, outcome) in zip(matches, outcomes) where outcome.counts {
+            switch verdicts[match.m]?.first {
             case .incorrect?:
                 noteMiss(match.conceptId)
             case .correct?:
@@ -223,7 +296,7 @@ nonisolated enum SpeakEvidencePlanner {
                 }
             }
         }
-        for item in guarded where item.counts {
+        for item in countedIssues {
             guard let conceptId = item.issue.conceptId else { continue }
             noteMiss(conceptId)
         }
@@ -252,7 +325,7 @@ nonisolated enum SpeakEvidencePlanner {
             ledger.prune(now: now)
         }
         return SpeakEvidencePlan(decisions: decisions, ledger: ledger, guarded: guarded, quality: quality,
-                                 tooShort: false, countsActivity: true)
+                                 tooShort: false, countsActivity: true, matches: outcomes)
     }
 
     /// Books each switch once per session. With no analysis, the bridges shown live
@@ -345,6 +418,7 @@ extension AppStore {
     /// The pattern matches of a session against every in-band concept with authored
     /// target forms (the matches the analysis is asked to confirm, §2.2).
     func speakMatches(for session: SpeakSession, now: Date = Date()) -> [SpeakMatch] {
+        guard SpeakEvidenceOrigin.normalized(session.language) == activeLanguageCode else { return [] }
         let learnerRank = CEFRLevel.allCases.firstIndex(of: session.level) ?? 0
         let targets = concepts.compactMap { concept -> SceneTarget? in
             guard concept.category != .pronunciation,
@@ -355,24 +429,70 @@ extension AppStore {
         return SpeakMatchFinder.matches(in: session, targets: targets)
     }
 
-    /// Book a speaking session (journal, call or written entry) through the scene door:
-    /// pattern-first credits and guarded misses at `Tuning.speakEvidenceWeight`, switches
-    /// into word, phrase and concept targets, the day for the streak, idempotent by
-    /// session id. Returns the plan it applied.
+    /// Capture before an asynchronous request. The session and offline retry keep this same origin.
+    func speakEvidenceOrigin(for session: SpeakSession, scope: SpeakEvidenceScope = .personal) -> SpeakEvidenceOrigin? {
+        guard SpeakEvidenceOrigin.normalized(session.language) == activeLanguageCode else { return nil }
+        return speakEvidenceOrigin(eventId: session.id, occurredAt: session.startedAt, source: session.activity, scope: scope)
+    }
+
+    func speakEvidenceOrigin(eventId: String, occurredAt: Date, source: SpeakActivity,
+                             scope: SpeakEvidenceScope = .personal) -> SpeakEvidenceOrigin? {
+        guard loadError == nil, !eventId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              occurredAt.timeIntervalSinceReferenceDate.isFinite,
+              languageConfig(code: activeLanguageCode) != nil else { return nil }
+        return SpeakEvidenceOrigin(learner: speakEvidenceLearner, scope: scope, languageCode: activeLanguageCode,
+                                   eventId: eventId, occurredAt: occurredAt, dayKey: dayKey(occurredAt), source: source)
+    }
+
+    /// Book a speaking session in the progress record captured by the adapter.
     @discardableResult
-    func recordSpeakSession(_ session: SpeakSession, analysis: SpeakAnalysis?, matches: [SpeakMatch],
-                            promptDeclaresRegister: Bool = false, now: Date = Date()) -> SpeakEvidencePlan {
-        let key: any PhoneticKeying = TargetLanguageConfig.config(code: session.language).map { PhoneticKeys.key(for: $0) }
-            ?? IdentityPhoneticKey()
-        let context = SpeechGuardContext(session: session, key: key, learnerLevel: session.level,
-                                         concepts: speakConceptInfo(now: now), promptDeclaresRegister: promptDeclaresRegister)
-        let plan = SpeakEvidencePlanner.plan(session: session, analysis: analysis, matches: matches, context: context,
-                                             ledger: speakEvidenceLedger(language: session.language), now: now)
-        if plan.countsActivity { recordLearningActivity(now: now) }
-        for decision in plan.decisions {
-            recordProductiveUse(conceptId: decision.conceptId, correct: decision.correct, weight: decision.weight, now: now)
+    func recordSpeakSession(_ session: SpeakSession, origin: SpeakEvidenceOrigin, analysis: SpeakAnalysis?,
+                            matches: [SpeakMatch], promptDeclaresRegister: Bool = false) -> SpeakEvidencePlan {
+        func stopped(_ status: SpeakEvidenceBookingStatus) -> SpeakEvidencePlan {
+            SpeakEvidencePlan(decisions: [], ledger: SpeakEvidenceLedger(), guarded: [],
+                              quality: SpeechEvidenceGuard.quality(of: session),
+                              tooShort: SpeakEvidencePlanner.isTooShort(session), countsActivity: false,
+                              bookingStatus: status)
         }
-        storeSpeakEvidenceLedger(plan.ledger, language: session.language)
+        guard origin.learner == speakEvidenceLearner, !origin.eventId.isEmpty,
+              origin.eventId == session.id, origin.source == session.activity,
+              origin.occurredAt == session.startedAt, origin.occurredAt.timeIntervalSinceReferenceDate.isFinite,
+              origin.languageCode == SpeakEvidenceOrigin.normalized(session.language),
+              analysis.map({ $0.sessionId == session.id }) ?? true else { return stopped(.rejected) }
+        // School evidence requires the class recorder's authority. This store owns personal progress.
+        guard origin.scope == .personal, loadError == nil, isLearning(origin.languageCode),
+              let config = languageConfig(code: origin.languageCode),
+              let scopedConcepts = speakEvidenceConcepts(for: origin.languageCode) else { return stopped(.held) }
+        let previous = speakEvidenceReceipt(for: origin)
+        guard previous.map({ $0.origin == origin }) ?? true else { return stopped(.rejected) }
+
+        let teachable = origin.languageCode == activeLanguageCode ? teachableConceptIds(now: origin.occurredAt) : []
+        let info = scopedConcepts.reduce(into: [String: SpeakConceptInfo]()) { result, concept in
+            result[concept.id] = SpeakConceptInfo(id: concept.id, level: concept.cefrLevel, category: concept.category,
+                                                 provenMastered: concept.isProvenMastered, teachable: teachable.contains(concept.id))
+        }
+        let ledger = speakEvidenceLedger(language: origin.languageCode)
+        let context = SpeechGuardContext(session: session, key: PhoneticKeys.key(for: config), learnerLevel: session.level,
+                                         concepts: info, promptDeclaresRegister: promptDeclaresRegister)
+        var plan = SpeakEvidencePlanner.plan(session: session, analysis: analysis, matches: matches, context: context,
+                                             ledger: ledger, now: origin.occurredAt)
+        let previouslyBooked = Set(previous?.decisions.map(\.bookingKey) ?? [])
+        plan.decisions.removeAll { previouslyBooked.contains($0.bookingKey) }
+        if plan.countsActivity { recordSpeakLearningActivity(origin) }
+
+        if !plan.decisions.isEmpty {
+            applySpeakEvidence(plan.decisions, origin: origin)
+        }
+        if let receipt = speakEvidenceReceipt(for: origin), !persistSpeakEvidenceBooking(receipt) {
+            return stopped(.held)
+        }
+        if plan.ledger != ledger, !storeSpeakEvidenceLedger(plan.ledger, language: origin.languageCode) {
+            plan.bookingStatus = .held
+        } else if !plan.decisions.isEmpty {
+            plan.bookingStatus = .booked
+        } else if previous != nil || ledger.booked[origin.eventId] != nil {
+            plan.bookingStatus = .duplicate
+        }
         return plan
     }
 }

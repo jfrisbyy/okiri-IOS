@@ -54,8 +54,9 @@ nonisolated enum SpeakAnalysisParser {
             return SpeakSwitch(range: item.range, said: item.said, target: item.target, kind: item.kind,
                                conceptId: conceptId, asked: item.asked, lex: item.lex)
         }
-        var seenUses: Set<String> = []
-        let uses = raw.uses.filter { sentMatchIds.contains($0.m) && seenUses.insert($0.m).inserted }
+        // Retain contradictory grades so the evidence planner can reject the match.
+        var seenUses: Set<SpeakUse> = []
+        let uses = raw.uses.filter { sentMatchIds.contains($0.m) && seenUses.insert($0).inserted }
         let wentWell = raw.wentWell.compactMap { item -> SpeakWentWell? in
             guard item.range.last < session.words.count else { return nil }
             return SpeakWentWell(range: item.range, conceptId: concept(item.conceptId))

@@ -4,7 +4,7 @@
 
 [x] 1. Create the C8 tracker.
 [x] 2. Document the reader schema and review process.
-[ ] 3. Implement and test structural validation.
+[x] 3. Implement and test structural validation.
 [ ] 4. French — 8 A1, 8 A2, 8 B1.
 [ ] 5. Spanish — 8 A1, 8 A2, 8 B1.
 [ ] 6. German — 8 A1, 8 A2, 8 B1.

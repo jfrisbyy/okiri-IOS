@@ -37,7 +37,7 @@
 [ ] 33. vi — verify 15–30 eligible pieces.
 [x] 34. tl — 15 independently checked pieces.
 [ ] 35. ceb — verify 15–30 eligible pieces.
-[ ] 36. sw — verify 15–30 eligible pieces.
+[x] 36. sw — 16 independently checked pieces.
 [ ] 37. ln — verify 15–30 eligible pieces.
 [x] 38. ht — 15 independently checked pieces.
 [x] 39. jam — 15 independently checked pieces.

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { mkdir } from "node:fs/promises";
+import { setTimeout as wait } from "node:timers/promises";
 
 const required = (name) => {
   const value = process.env[name];
@@ -91,7 +92,7 @@ try {
   const started = host.waitForResponse((response) =>
     response.url().endsWith("/teacher/live/api") && response.request().postDataJSON()?.operation === "start"
   );
-  await host.getByRole("button", { name: "Start live class", exact: true }).click();
+  await button("Start live class").press("Enter");
   const startResponse = await started;
   assert.equal(startResponse.status(), 200, "Teacher starts the authored plan");
   const { sessionID } = await startResponse.json();
@@ -124,7 +125,14 @@ try {
   assert.equal(await display.getByText(required("LIVE_BROWSER_EMAIL"), { exact: false }).count(), 0);
   const captureDir = process.env.LIVE_BROWSER_CAPTURE_DIR;
   if (captureDir) await mkdir(captureDir, { recursive: true });
+  async function capture(name) {
+    if (!captureDir) return;
+    await display.screenshot({ path: `${captureDir}/projector-${name}.png` });
+    await host.screenshot({ path: `${captureDir}/staff-${name}.png`, mask: [host.locator("#display-code")] });
+  }
   const displayPrompt = display.locator("#display-prompt");
+  let pollingDisplay;
+  let releaseRetry;
   for (const [index, step] of steps.entries()) {
     await button("Open step").click();
     await button("Close step").waitFor();
@@ -143,10 +151,30 @@ try {
     await displayPrompt.filter({ hasText: text }).waitFor({ timeout: 15000 });
     assert.equal(await display.getByText("Correct answer", { exact: false }).count(), 0);
     if (step.kind === "card") await display.getByText(active.step.caption, { exact: true }).waitFor();
-    if (captureDir) {
-      const name = `${String(index + 1).padStart(2, "0")}-${step.kind}`;
-      await display.screenshot({ path: `${captureDir}/projector-${name}.png` });
-      await host.screenshot({ path: `${captureDir}/staff-${name}.png`, mask: [host.locator("#display-code")] });
+    const stage = `${String(index + 1).padStart(2, "0")}-${step.kind}`;
+    await capture(`${stage}-open`);
+    if (full && index === 1) {
+      let failures = 0;
+      const retryRelease = new Promise((resolve) => { releaseRetry = resolve; });
+      let retryConnected;
+      const retry = new Promise((resolve) => { retryConnected = resolve; });
+      pollingDisplay = await context.newPage();
+      await pollingDisplay.route("**/teacher/live/api", async (route) => {
+        if (route.request().headers().accept !== "text/event-stream") return route.continue();
+        if (++failures === 2) {
+          retryConnected();
+          await retryRelease;
+        }
+        return route.abort("connectionreset");
+      });
+      await pollingDisplay.goto(new URL("/teacher/live/display", url).href);
+      const pairingCode = pollingDisplay.getByLabel("Display code");
+      await pairingCode.fill(await host.locator("#display-code").inputValue());
+      await pairingCode.press("Enter");
+      await Promise.race([
+        retry,
+        wait(10000, undefined, { ref: false }).then(() => { throw new Error("Projector did not retry its stream"); }),
+      ]);
     }
     if (full && step.kind !== "card") {
       for (const token of studentTokens) {
@@ -166,6 +194,13 @@ try {
         const revealed = await learner(studentTokens[0], "snapshot");
         assert.equal(revealed.phase, "revealed");
         assert.equal(revealed.result.counts["option-1"], 2);
+        if (index === 1) {
+          releaseRetry();
+          await pollingDisplay.getByText("Updating every 2 seconds", { exact: true }).waitFor({ timeout: 15000 });
+          await pollingDisplay.getByText("2 responses", { exact: false }).waitFor({ timeout: 15000 });
+          await pollingDisplay.close();
+        }
+        await capture(`${stage}-reveal`);
       }
     }
     if (index + 1 < steps.length) await button("Next step").click();
@@ -174,9 +209,10 @@ try {
   host.once("dialog", (dialog) => dialog.accept());
   await host.getByRole("button", { name: "End session", exact: true }).click();
   await displayPrompt.filter({ hasText: steps.at(-1).prompt }).waitFor({ state: "hidden", timeout: 15000 });
+  await capture("08-end");
   if (full) {
     assert.equal((await learner(studentTokens[0], "snapshot")).phase, "ended");
-    console.log("Chromium and two signed-in learners: shared card, poll, two quizzes, three exit questions and end passed.");
+    console.log("Chromium and two signed-in learners: shared card, poll, two quizzes, three exit questions, projector polling recovery and end passed.");
   } else {
     console.log("Chromium: staff password and TOTP, class selection, paired display, poll and end passed.");
   }

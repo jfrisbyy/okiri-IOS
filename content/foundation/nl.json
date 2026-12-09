@@ -131,11 +131,11 @@
         },
         {
           "id": "de-vs-het.10",
-          "fr": "Het brood is vers.",
-          "en": "The bread is fresh.",
+          "fr": "Het brood is op.",
+          "en": "The bread is all gone.",
           "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
-          "ex": "Het brood is vers.",
-          "exEn": "The bread is fresh.",
+          "ex": "Het brood is op.",
+          "exEn": "The bread is all gone.",
           "blank": "Het",
           "testable": true,
           "alts": []
@@ -525,16 +525,17 @@
         },
         {
           "id": "personal-pronouns-full-and-reduced.p2",
-          "fr": "Jullie mogen hier zitten.",
-          "en": "You all may sit here.",
-          "ex": "Jullie mogen hier zitten.",
-          "exEn": "You all may sit here.",
+          "fr": "Wij koken, maar zij halen het eten op.",
+          "en": "The speaker contrasts two groups and their jobs.",
+          "ex": "Wij koken, maar zij halen het eten op.",
+          "exEn": "We cook, but they pick up the food.",
           "options": [
-            "We may sit here.",
-            "They may sit here.",
-            "He may sit here."
+            "They make both verbs singular.",
+            "They express formal address to a customer.",
+            "They turn the statement into a yes-or-no question."
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Wij koken, maar zij halen het eten op. — Why do the stressed forms wij and zij fit this sentence?"
         },
         {
           "id": "personal-pronouns-full-and-reduced.p3",
@@ -2362,17 +2363,17 @@
         },
         {
           "id": "possessives-and-reduced-forms.p2",
-          "fr": "___ huizen zijn klein.",
-          "en": "Onze",
-          "ex": "Onze huizen zijn klein.",
-          "exEn": "Our houses are small.",
+          "fr": "Kijk, je tas staat hier.",
+          "en": "the listener’s bag",
+          "ex": "Kijk, je tas staat hier.",
+          "exEn": "Look, your bag is here.",
           "options": [
-            "Ons",
-            "We",
-            "Wij"
+            "the speaker’s bag",
+            "another woman’s bag",
+            "a group’s bag"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “Our houses are small.”: ___ huizen zijn klein."
+          "ask": "Kijk, je tas staat hier. — Whose bag does the speaker point out?"
         },
         {
           "id": "possessives-and-reduced-forms.p3",
@@ -6243,9 +6244,9 @@
           "ex": "Bij de bakker kopen we brood.",
           "exEn": "We buy bread at the baker's.",
           "options": [
-            "pharmacy",
-            "town hall",
-            "school"
+            "at the pharmacy",
+            "at the town hall",
+            "at the school"
           ],
           "mode": "recognition",
           "ask": "Bij de bakker kopen we brood. — In this sentence, what does “Bij de bakker” mean?"
@@ -8078,17 +8079,17 @@
         },
         {
           "id": "r-variants.p3",
-          "fr": "ring",
-          "en": "raam",
+          "fr": "twee stemmen zeggen: deur",
+          "en": "Both can be acceptable pronunciations of deur.",
           "ex": "De ring past goed.",
           "exEn": "The ring fits well.",
           "options": [
-            "peer",
-            "deur",
-            "vuur"
+            "Only the strongly rolled form can mean door.",
+            "The softer form must be the plural.",
+            "The written final letter changes with the accent."
           ],
           "mode": "recognition",
-          "ask": "Which word has its r in the same initial position as ring?"
+          "ask": "twee stemmen zeggen: deur — One speaker gives the final r a stronger tongue contact than the other. What can you conclude from that difference alone?"
         }
       ]
     },
@@ -10243,7 +10244,7 @@
       "probes": [
         {
           "id": "u-vs-jij.p1",
-          "fr": "Is dit ___ tas, meneer?",
+          "fr": "Meneer, is dit ___ tas?",
           "en": "uw",
           "ex": "Is dit uw tas, meneer?",
           "exEn": "Is this your bag, sir?",
@@ -10253,11 +10254,11 @@
             "mijn"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “Is this your bag, sir?”: Is dit ___ tas, meneer?"
+          "ask": "Meneer, is dit ___ tas? — You address this man using u. Which form asks if the bag belongs to him?"
         },
         {
           "id": "u-vs-jij.p2",
-          "fr": "Is dit ___ fiets, Ben?",
+          "fr": "Ben, is dit ___ fiets?",
           "en": "jouw",
           "ex": "Is dit jouw fiets, Ben?",
           "exEn": "Is this your bike, Ben?",
@@ -10267,7 +10268,7 @@
             "haar"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “Is this your bike, Ben?”: Is dit ___ fiets, Ben?"
+          "ask": "Ben, is dit ___ fiets? — You and your close friend Ben use je with each other. Which word asks whether it is his bike?"
         },
         {
           "id": "u-vs-jij.p3",
@@ -10281,7 +10282,7 @@
             "mijn"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “Sir, is this your card?”: Meneer, is dit ___ kaart?"
+          "ask": "Meneer, is dit ___ kaart? — Use formal address to ask the customer whether the card belongs to him."
         }
       ]
     },
@@ -15621,7 +15622,7 @@
       "category": "pronunciation",
       "level": "A2",
       "teaching": {
-        "rule": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+        "rule": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Changes in quality as well as length can distinguish words. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
         "examples": [
           {
             "fr": "De man draagt een jas.",
@@ -15681,7 +15682,7 @@
           "id": "vowel-minimal-pairs.4",
           "fr": "De boer melkt de koe.",
           "en": "The farmer milks the cow.",
-          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Changes in quality as well as length can distinguish words. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
           "ex": "De boer melkt de koe.",
           "exEn": "The farmer milks the cow.",
           "blank": "boer",
@@ -15703,7 +15704,7 @@
           "id": "vowel-minimal-pairs.6",
           "fr": "Na het fietsen is mijn neus rood.",
           "en": "After cycling my nose is red.",
-          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Changes in quality as well as length can distinguish words. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
           "ex": "Na het fietsen is mijn neus rood.",
           "exEn": "After cycling my nose is red.",
           "blank": "neus",
@@ -15725,7 +15726,7 @@
           "id": "vowel-minimal-pairs.8",
           "fr": "Mijn huid voelt droog aan.",
           "en": "My skin feels dry.",
-          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Changes in quality as well as length can distinguish words. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
           "ex": "Mijn huid voelt droog aan.",
           "exEn": "My skin feels dry.",
           "blank": "huid",
@@ -15747,7 +15748,7 @@
           "id": "vowel-minimal-pairs.10",
           "fr": "De muur is pas geverfd.",
           "en": "The wall has just been painted.",
-          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Use familiar meaningful pairs such as buur and boer to anchor listening. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
+          "note": "Dutch vowel contrasts distinguish words such as man and maan, buur and boer, and hout and huid. Changes in quality as well as length can distinguish words. Printed prompts can test the word intended in context; acoustic discrimination needs audio.",
           "ex": "De muur is pas geverfd.",
           "exEn": "The wall has just been painted.",
           "blank": "muur",
@@ -16508,16 +16509,16 @@
         {
           "id": "relaying-the-main-point.p2",
           "fr": "De les begint vandaag om tien uur.",
-          "en": "today's start time",
+          "en": "It starts at ten today.",
           "ex": "De mail zegt dat de les om tien uur begint.",
           "exEn": "The email says that the class starts at ten.",
           "options": [
-            "tomorrow's teacher",
-            "the cost of the lesson",
-            "the new classroom number"
+            "It starts at eleven today.",
+            "It starts at nine today.",
+            "It starts at half past ten today."
           ],
           "mode": "recognition",
-          "ask": "De les begint vandaag om tien uur. — What detail must be passed on?"
+          "ask": "De les begint vandaag om tien uur. — Which message gives today's correct start time?"
         },
         {
           "id": "relaying-the-main-point.p3",
@@ -18367,6 +18368,558 @@
             "We have never lived here."
           ],
           "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "verb-spelling-d-and-t",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+        "examples": [
+          {
+            "fr": "Mijn broer wordt morgen achttien.",
+            "en": "My brother turns eighteen tomorrow.",
+            "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t."
+          },
+          {
+            "fr": "Word jij ook zo moe van lawaai?",
+            "en": "Do you also get so tired from noise?",
+            "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Het is gisteren gebeurd.",
+            "en": "It happened yesterday.",
+            "note": "Here is combines with a participle."
+          }
+        ],
+        "commonMistake": "Word jij and hij wordt can sound alike. Check the subject and its position. A participle such as gebeurd differs from finite gebeurt."
+      },
+      "items": [
+        {
+          "id": "verb-spelling-d-and-t.1",
+          "fr": "Mijn broer wordt morgen achttien.",
+          "en": "My brother turns eighteen tomorrow.",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Mijn broer wordt morgen achttien.",
+          "exEn": "My brother turns eighteen tomorrow.",
+          "blank": "wordt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.2",
+          "fr": "Word jij ook zo moe van lawaai?",
+          "en": "Do you also get so tired from noise?",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Word jij ook zo moe van lawaai?",
+          "exEn": "Do you also get so tired from noise?",
+          "blank": "Word",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.3",
+          "fr": "Het is gisteren gebeurd.",
+          "en": "It happened yesterday.",
+          "note": "Here is combines with a participle.",
+          "ex": "Het is gisteren gebeurd.",
+          "exEn": "It happened yesterday.",
+          "blank": "gebeurd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.4",
+          "fr": "Wat gebeurt er in de keuken?",
+          "en": "What is happening in the kitchen?",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Wat gebeurt er in de keuken?",
+          "exEn": "What is happening in the kitchen?",
+          "blank": "gebeurt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.5",
+          "fr": "Ik vind de film grappig.",
+          "en": "I find the film funny.",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Ik vind de film grappig.",
+          "exEn": "I find the film funny.",
+          "blank": "vind",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.6",
+          "fr": "Vindt je vader die stoel prettig?",
+          "en": "Does your father find that chair comfortable?",
+          "note": "Je vader is third person, unlike the subject jij.",
+          "ex": "Vindt je vader die stoel prettig?",
+          "exEn": "Does your father find that chair comfortable?",
+          "blank": "Vindt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.7",
+          "fr": "Heb je al betaald?",
+          "en": "Have you paid yet?",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Heb je al betaald?",
+          "exEn": "Have you paid yet?",
+          "blank": "betaald",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.8",
+          "fr": "Zij betaalt met haar kaart.",
+          "en": "She pays with her card.",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Zij betaalt met haar kaart.",
+          "exEn": "She pays with her card.",
+          "blank": "betaalt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.9",
+          "fr": "Hij heeft de doos gepakt.",
+          "en": "He took the box.",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Hij heeft de doos gepakt.",
+          "exEn": "He took the box.",
+          "blank": "gepakt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-spelling-d-and-t.10",
+          "fr": "Het huis is vorig jaar gebouwd.",
+          "en": "The house was built last year.",
+          "note": "A present-tense stem ending in d keeps its d and normally adds t for hij or a preceding jij. When jij follows the verb, the extra t drops. For weak participles, the final consonant of the original stem determines -d or -t.",
+          "ex": "Het huis is vorig jaar gebouwd.",
+          "exEn": "The house was built last year.",
+          "blank": "gebouwd",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-spelling-d-and-t.p1",
+          "fr": "Mijn broer ___ morgen achttien.",
+          "en": "wordt",
+          "ex": "Mijn broer wordt morgen achttien.",
+          "exEn": "My brother turns eighteen tomorrow.",
+          "options": [
+            "word",
+            "geworden",
+            "worden"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “My brother turns eighteen tomorrow.”: Mijn broer ___ morgen achttien."
+        },
+        {
+          "id": "verb-spelling-d-and-t.p2",
+          "fr": "Het is gisteren ___.",
+          "en": "gebeurd",
+          "ex": "Het is gisteren gebeurd.",
+          "exEn": "It happened yesterday.",
+          "options": [
+            "gebeurt",
+            "gebeuren",
+            "gebeurde"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “It happened yesterday.”: Het is gisteren ___."
+        },
+        {
+          "id": "verb-spelling-d-and-t.p3",
+          "fr": "___ jij deze plek geschikt?",
+          "en": "Vind",
+          "ex": "Vind jij deze plek geschikt?",
+          "exEn": "Do you think this spot is suitable?",
+          "options": [
+            "Vindt",
+            "Vinden",
+            "Gevonden"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Do you think this spot is suitable?”: ___ jij deze plek geschikt?"
+        }
+      ]
+    },
+    {
+      "id": "confusable-verbs",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+        "examples": [
+          {
+            "fr": "Ik ken de buren al jaren.",
+            "en": "I have known the neighbours for years.",
+            "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives."
+          },
+          {
+            "fr": "Weet jij hoe laat het is?",
+            "en": "Do you know what time it is?",
+            "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik leg de krant op de bank.",
+            "en": "I put the newspaper down on the sofa.",
+            "note": "Leggen describes moving it into this position."
+          }
+        ],
+        "commonMistake": "Compare ik leg de krant op tafel with de krant ligt op tafel. Choosing the wrong verb can turn a state into an action or the reverse."
+      },
+      "items": [
+        {
+          "id": "confusable-verbs.1",
+          "fr": "Ik ken de buren al jaren.",
+          "en": "I have known the neighbours for years.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "Ik ken de buren al jaren.",
+          "exEn": "I have known the neighbours for years.",
+          "blank": "ken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.2",
+          "fr": "Weet jij hoe laat het is?",
+          "en": "Do you know what time it is?",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "Weet jij hoe laat het is?",
+          "exEn": "Do you know what time it is?",
+          "blank": "Weet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.3",
+          "fr": "Ik leg de krant op de bank.",
+          "en": "I put the newspaper down on the sofa.",
+          "note": "Leggen describes moving it into this position.",
+          "ex": "Ik leg de krant op de bank.",
+          "exEn": "I put the newspaper down on the sofa.",
+          "blank": "leg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.4",
+          "fr": "De krant ligt nog op de bank.",
+          "en": "The newspaper is still lying on the sofa.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "De krant ligt nog op de bank.",
+          "exEn": "The newspaper is still lying on the sofa.",
+          "blank": "ligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.5",
+          "fr": "Zij zet de vaas voorzichtig neer.",
+          "en": "She sets the vase down carefully.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "Zij zet de vaas voorzichtig neer.",
+          "exEn": "She sets the vase down carefully.",
+          "blank": "zet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.6",
+          "fr": "De vaas staat naast het bed.",
+          "en": "The vase stands next to the bed.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "De vaas staat naast het bed.",
+          "exEn": "The vase stands next to the bed.",
+          "blank": "staat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.7",
+          "fr": "Ik haal mijn dochter straks van school.",
+          "en": "I am picking my daughter up from school later.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "Ik haal mijn dochter straks van school.",
+          "exEn": "I am picking my daughter up from school later.",
+          "blank": "haal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.8",
+          "fr": "Ik breng deze bloemen naar mijn tante.",
+          "en": "I am taking these flowers to my aunt.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "Ik breng deze bloemen naar mijn tante.",
+          "exEn": "I am taking these flowers to my aunt.",
+          "blank": "breng",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.9",
+          "fr": "Mijn oom leert mij zwemmen.",
+          "en": "My uncle teaches me to swim.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "Mijn oom leert mij zwemmen.",
+          "exEn": "My uncle teaches me to swim.",
+          "blank": "leert",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "confusable-verbs.10",
+          "fr": "Mijn zoon leert zwemmen in het bad.",
+          "en": "My son is learning to swim in the pool.",
+          "note": "Kennen expresses familiarity with a person or place. Weten expresses knowing a fact. Leggen and zetten describe placing something, while liggen and staan describe its position. The movement verbs halen, brengen and nemen convey different perspectives.",
+          "ex": "Mijn zoon leert zwemmen in het bad.",
+          "exEn": "My son is learning to swim in the pool.",
+          "blank": "leert",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "confusable-verbs.p1",
+          "fr": "Ik ___ de buren al jaren.",
+          "en": "ken",
+          "ex": "Ik ken de buren al jaren.",
+          "exEn": "I have known the neighbours for years.",
+          "options": [
+            "weet",
+            "word",
+            "ben"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I have known the neighbours for years.”: Ik ___ de buren al jaren."
+        },
+        {
+          "id": "confusable-verbs.p2",
+          "fr": "Ik ___ de krant op de bank.",
+          "en": "leg",
+          "ex": "Ik leg de krant op de bank.",
+          "exEn": "I put the newspaper down on the sofa.",
+          "options": [
+            "lig",
+            "sta",
+            "zit"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I put the newspaper down on the sofa.”: Ik ___ de krant op de bank."
+        },
+        {
+          "id": "confusable-verbs.p3",
+          "fr": "Ik neem een paraplu mee naar buiten.",
+          "en": "The speaker takes it along.",
+          "ex": "Ik neem een paraplu mee naar buiten.",
+          "exEn": "I am taking an umbrella outside with me.",
+          "options": [
+            "The speaker leaves it behind.",
+            "Someone brings it to the speaker from outside.",
+            "The speaker asks someone outside to pick it up."
+          ],
+          "mode": "recognition",
+          "ask": "Ik neem een paraplu mee naar buiten. — What happens to the umbrella?"
+        }
+      ]
+    },
+    {
+      "id": "relative-clauses-die-dat",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+        "examples": [
+          {
+            "fr": "De vrouw die naast ons woont, is verpleegkundige.",
+            "en": "The woman who lives next to us is a nurse.",
+            "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause."
+          },
+          {
+            "fr": "Het lied dat je hoort, is nieuw.",
+            "en": "The song that you hear is new.",
+            "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De liedjes die zij zingt, zijn bekend.",
+            "en": "The songs she sings are well known.",
+            "note": "The plural takes die even though the singular takes het."
+          }
+        ],
+        "commonMistake": "Check both the noun being described and its number. Het boek dat ... becomes de boeken die ... ."
+      },
+      "items": [
+        {
+          "id": "relative-clauses-die-dat.1",
+          "fr": "De vrouw die naast ons woont, is verpleegkundige.",
+          "en": "The woman who lives next to us is a nurse.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "De vrouw die naast ons woont, is verpleegkundige.",
+          "exEn": "The woman who lives next to us is a nurse.",
+          "blank": "die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.2",
+          "fr": "Het lied dat je hoort, is nieuw.",
+          "en": "The song that you hear is new.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "Het lied dat je hoort, is nieuw.",
+          "exEn": "The song that you hear is new.",
+          "blank": "dat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.3",
+          "fr": "De liedjes die zij zingt, zijn bekend.",
+          "en": "The songs she sings are well known.",
+          "note": "The plural takes die even though the singular takes het.",
+          "ex": "De liedjes die zij zingt, zijn bekend.",
+          "exEn": "The songs she sings are well known.",
+          "blank": "die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.4",
+          "fr": "Dit is het dorp waar ik woon.",
+          "en": "This is the village where I live.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "Dit is het dorp waar ik woon.",
+          "exEn": "This is the village where I live.",
+          "blank": "waar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.5",
+          "fr": "Ik zoek de sleutel die op tafel lag.",
+          "en": "I am looking for the key that was on the table.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "Ik zoek de sleutel die op tafel lag.",
+          "exEn": "I am looking for the key that was on the table.",
+          "blank": "die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.6",
+          "fr": "Het kind dat lacht, is mijn neefje.",
+          "en": "The child who is laughing is my nephew.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "Het kind dat lacht, is mijn neefje.",
+          "exEn": "The child who is laughing is my nephew.",
+          "blank": "dat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.7",
+          "fr": "De winkel waar ik werk, is klein.",
+          "en": "The shop where I work is small.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "De winkel waar ik werk, is klein.",
+          "exEn": "The shop where I work is small.",
+          "blank": "waar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.8",
+          "fr": "Het raam dat klemt, moet dicht.",
+          "en": "The window that sticks needs to be closed.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "Het raam dat klemt, moet dicht.",
+          "exEn": "The window that sticks needs to be closed.",
+          "blank": "dat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.9",
+          "fr": "De kinderen die buiten spelen, zijn van onze buren.",
+          "en": "The children playing outside are our neighbours' children.",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "De kinderen die buiten spelen, zijn van onze buren.",
+          "exEn": "The children playing outside are our neighbours' children.",
+          "blank": "die",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relative-clauses-die-dat.10",
+          "fr": "Waar is het kaartje dat ik je gaf?",
+          "en": "Where is the ticket that I gave you?",
+          "note": "In a relative clause referring to a de-word or a plural noun, use die. For a singular het-word use dat. A place can be described with waar. The finite verb normally comes at or near the end of the relative clause.",
+          "ex": "Waar is het kaartje dat ik je gaf?",
+          "exEn": "Where is the ticket that I gave you?",
+          "blank": "dat",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-clauses-die-dat.p1",
+          "fr": "Het lied ___ je hoort, is nieuw.",
+          "en": "dat",
+          "ex": "Het lied dat je hoort, is nieuw.",
+          "exEn": "The song that you hear is new.",
+          "options": [
+            "die",
+            "wie",
+            "waar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The song that you hear is new.”: Het lied ___ je hoort, is nieuw."
+        },
+        {
+          "id": "relative-clauses-die-dat.p2",
+          "fr": "De liedjes ___ zij zingt, zijn bekend.",
+          "en": "die",
+          "ex": "De liedjes die zij zingt, zijn bekend.",
+          "exEn": "The songs she sings are well known.",
+          "options": [
+            "dat",
+            "wie",
+            "waar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The songs she sings are well known.”: De liedjes ___ zij zingt, zijn bekend."
+        },
+        {
+          "id": "relative-clauses-die-dat.p3",
+          "fr": "De jas ___ je aanhebt, is mooi.",
+          "en": "die",
+          "ex": "De jas die je aanhebt, is mooi.",
+          "exEn": "The coat you are wearing is lovely.",
+          "options": [
+            "dat",
+            "wat",
+            "waar"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The coat you are wearing is lovely.”: De jas ___ je aanhebt, is mooi."
         }
       ]
     }

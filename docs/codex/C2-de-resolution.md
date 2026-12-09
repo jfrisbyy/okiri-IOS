@@ -28,3 +28,5 @@ Curriculum reference: a944b49147553693990e89ca92b7fe14ae762da1. These notes refe
 Assessment UI follow-up. Custom recognition questions include the source cue in the rendered ask unless its words already occur there. This preserves the learner's context when AssessmentView displays only q.prompt.
 
 Independent accuracy A, full 102-skill 58c4b94 follow-up. The displayed asks now carry “Das Schwimmen macht mir Spaß.” and “Wer bringt den Kuchen?”. In the first example, the capitalized noun follows Das within the sentence. Quotation marks clarify the literal word in “Sag »bitte« zum Gast.” Two ownership examples now identify the aunt's coat and son's schoolbag. The posted hours use “Der Eingang ist ab neun geöffnet.” The teamwork reply moves für mich before gut, and the nose probe uses “seine Nase”. The noun rule now limits adjective lowercase to ordinary adjectival use inside a sentence.
+
+Map correction e88933bd. The German ich/ach rule describes the southern standard word-final -ig variant as a voiceless [ɡ̊] that can sound k-like. The description is limited to this ending.

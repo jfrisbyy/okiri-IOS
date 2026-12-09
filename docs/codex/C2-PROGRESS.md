@@ -46,6 +46,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 - 8c48b7c Freeze complete Italian and expand Dutch, Polish, Turkish and Portuguese content
 - ccb8b1c Resolve full Spanish linguistic review and record independent Dutch and Turkish findings
 - 4ce809a Refresh nine curriculum snapshots and validate custom assessment clozes
+- 26abdc6 Extend Dutch, Turkish and Polish, record Dutch pedagogy review, and simplify Italian examples
 
 ## Current structural inventory
 
@@ -55,7 +56,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 | de | 55/55 | 47/47 | 1020 | 306 |
 | it | 52/52 | 45/45 | 970 | 291 |
 | pt-BR | 40/51 | 0/49 | 400 | 120 |
-| nl | 56/56 | 44/47 | 1000 | 300 |
+| nl | 56/56 | 47/47 | 1030 | 309 |
 | sv | 0/58 | 0/47 | 0 | 0 |
 | pl | 61/61 | 39/46 | 1000 | 300 |
 | tr | 50/65 | 0/47 | 500 | 150 |

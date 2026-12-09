@@ -194,3 +194,7 @@ verify_jwt = false
 
 [functions.classroom-progress]
 verify_jwt = false
+
+# Live Class verifies user JWTs or a bounded display token at the endpoint.
+[functions.live-class]
+verify_jwt = false

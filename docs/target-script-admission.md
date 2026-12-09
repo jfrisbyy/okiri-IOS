@@ -196,3 +196,72 @@ carries timing and text, and the hook trusts matching host data. Injected captio
 without segmentation currently yield no captions. S07 owns the host connection and
 a display-only fallback. Its French simulator reader test selector is
 `OkiriUITests/ReaderSelectionUITests/testTapAndForwardAndReversePhraseDragOpenTheirGlosses`.
+
+### S06 reviewed-teaching validation arrived
+
+S06 `eab8d8c4bdc68c45e634d173a66e4fd24246bae9` accepts the optional `concepts[].teaching`
+field under the approved enclosing concept. At disposable backend pin
+`702412a774b95671dd92e36f3bc3b56d890f161e`, the pack verifier preserved the exact
+synthetic worked example and its reading through staging and Foundation projection.
+It rejected a wrong target, a wrong concept, changed source units and an empty reading.
+Feed, starter, track and lesson pack retained their 400 → 200 → 400 activation behavior.
+This closes the earlier schema gap. S06's checked-in production export still has
+zero active target and profile entries.
+
+The projected synthetic Korean Foundation file had SHA-256
+`db088ac95bfc8aa08f947e7785e05e28f7c8bf11ad02af5f041928ff982d21bb`. A Swift 6.2 replay
+linked against the compiled app objects at `ca2a474b4a6ec6fda5a3d7a052fbe698288f2421`.
+The default policy and a wrong target both refused the projection. Explicit synthetic
+opt-in built four micro-lesson questions from five projected gaps and preserved
+UTF-16 `1112 1161 11AB AE00`. Qualified S01 history faded the aid, invoking the local
+reveal action left the history unchanged, and a slip returned the aid. Missing and stale readings preserved
+the source. The live feed still needs a reviewed active curriculum and UIKit replay.
+
+### Combined learner replay
+
+Local integration pin `ca2a474b4a6ec6fda5a3d7a052fbe698288f2421` passed 309 Swift
+Testing cases in 22 suites and four layout XCTest cases. The producer pins were
+S01 `77cf9c17296bea3dafedea6eeb8d80bfc79bbafc`, S06
+`9678b01a891308c83d1ab239bf9a29a2c7ac92aa`, and S07
+`706446e818786b9d000ab27486496f4e7bf70b2c`. The later S06 teaching change affects
+the importer and had the separate verified projection above.
+
+The combined Korean replay exercised the signed-in picker, activation invalidation,
+checked Watch caption admission, contextual selection, attested save, Library reopen
+after relaunch, marked-input refusal, committed grading, and switch to French and back
+to the same saved card. The replay used synthetic source and learner data. Combined
+S06 Lesson Library and MicroPack fixtures and S07 Library return fixtures use explicit
+synthetic opt-in. The reset merge retains both S01 activation invalidation and S07
+personal return cleanup. The Library request, undo, and feed delivery ownership remains
+with S07 and S02.
+
+```sh
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh --scratch-path /tmp/okiri-overnight-build --jobs 4 --filter 'ScriptCaptureJourneyTests|AnswerGraderTests|LanguagePlumbing|ReadCaptureTests|ContextualLibraryFlowTests|ContextualSelectionTests|LibraryTests|TargetAdmissionTests|RemoteConfigTests|StrokeTracingTests|PlacementFlowTests|LearnerJourneyTests|ScopedLearnerHistoryReadsTests|ScopedMasteryRuleTests|ScopedCloudSyncCoordinationTests|MultiLanguageTests|FeedPassTwoTests|LibraryMediaReturnTests|MediaReturnStoreTests|MicroPackTests'
+```
+
+### Latest S07 caption and capture replay
+
+S07 `a26a6346c61db91376f9b74754239d0fc959b56c` added a separate caption-only mode.
+At disposable pin `90f02050888818058ed49602880089691b57d4ac` with S06
+`eab8d8c4bdc68c45e634d173a66e4fd24246bae9`, four Deno tests and a focused Swift 6.2
+replay passed. Overlay-only Korean displayed exact caption bytes and both Watch lookup
+gates stayed off. Segmented reviewed fixture data reached contextual lookup. The exact
+Watch predicate rejected byte-different item and cue identities. Selection validation
+and the bridge rejected old or mixed revisions. One host refresh case is still open
+with S07. The task load key can compare canonically equivalent but byte-different item
+IDs equal, so check an in-place replacement against the native player at the next
+device run.
+
+### Remaining acceptance gates
+
+- S06 and editorial review supply active Korean and Russian profiles, actual
+  original cues with reviewed word ranges, teaching data, and approved trace
+  medians with their licence and hashes.
+- S07 connects the approved source to the normal Read and Watch hosts and owns
+  mixed-direction paragraph layout and revision refresh. Reopen the exact card
+  from Library after saving an original cue through that entry point.
+- S00 supplies release selection and a native runner for the S05 acceptance
+  checks. Exercise first launch and signed-in add-language placement, real IME
+  composition through Check and Done, reading aid reveal and return, directional
+  trace feedback and Arabic visual drag, and French restoration. Replay the
+  effective FE-19 switch and class denial with that selected reviewed scope.

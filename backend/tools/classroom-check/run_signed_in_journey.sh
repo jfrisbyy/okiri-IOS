@@ -150,6 +150,19 @@ if [[ -n "$storage" ]]; then
   OKIRI_LOCAL_ANON_KEY="$SUPABASE_ANON_KEY" CLIP_POOL_CRON_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" \
     "$deno_bin" run --config=backend/supabase/functions/deno.json --frozen --allow-env --allow-net=127.0.0.1 \
     --allow-read=backend/supabase/functions/tests/fixtures/class_media backend/tools/class-media-check/journey.ts
+  export OKIRI_LOCAL_ANON_KEY="$SUPABASE_ANON_KEY"
+  (
+    cd backend/supabase/functions
+    "$deno_bin" run --frozen --allow-env --allow-net=127.0.0.1 ../../tools/class-discussion-check/journey.ts
+    "$deno_bin" run --frozen --allow-env --allow-net=127.0.0.1 \
+      --allow-read=tests/fixtures/class_media ../../tools/class-moderation-check/journey.ts
+    "$deno_bin" run --frozen --allow-env --allow-net=127.0.0.1 \
+      --allow-read=tests/fixtures/class_media --allow-run="$deno_bin" ../../tools/class-export-check/journey.ts --media-fixture --delegated-fixture
+    if [[ "${CLASSROOM_STAFF_BROWSER:-0}" == 1 ]]; then
+      "$deno_bin" run --frozen --allow-env --allow-net=127.0.0.1 \
+        --allow-read=../../../web/classroom-staff --allow-run=node ../../tools/classroom-social-check/staff_browser.ts
+    fi
+  )
   school_state > "$run_dir/state-before"
   apply_school_migrations
   school_state > "$run_dir/state-after"

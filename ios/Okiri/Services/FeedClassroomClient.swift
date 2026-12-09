@@ -8,6 +8,21 @@ nonisolated struct FeedClassMembership: Identifiable, Hashable, Sendable {
     let title: String
     let expiresAt: Date
     let rosterRevision: String
+    let role: WorkspaceGrant.Role
+
+    init(accountID: UUID, classID: UUID, grantID: UUID, target: String, title: String,
+         expiresAt: Date, rosterRevision: String, role: WorkspaceGrant.Role = .student) {
+        self.accountID = accountID
+        self.classID = classID
+        self.grantID = grantID
+        self.target = target
+        self.title = title
+        self.expiresAt = expiresAt
+        self.rosterRevision = rosterRevision
+        self.role = role
+    }
+
+    var isStaff: Bool { role == .teacher || role == .coTeacher }
 
     var id: UUID { grantID }
     var targetName: String { TargetLanguageConfig.config(code: target)?.displayName ?? target.uppercased() }
@@ -16,8 +31,8 @@ nonisolated struct FeedClassMembership: Identifiable, Hashable, Sendable {
     }
 
     func permits(_ grant: WorkspaceGrant, now: Date = Date()) -> Bool {
-        grant.origin == origin && grant.grantID == grantID && grant.role == .student
-            && (grant.ageTier == .teen || grant.ageTier == .adult)
+        grant.origin == origin && grant.grantID == grantID && grant.role == role
+            && (isStaff || role == .student && (grant.ageTier == .teen || grant.ageTier == .adult))
             && grant.expiresAt > now && expiresAt > now
     }
 }
@@ -54,7 +69,22 @@ nonisolated struct FeedClassroomClient {
     func directory(accountID: String?) async -> FeedClassDirectoryState {
         guard Self.enabled, let accountID, let actor = UUID(uuidString: accountID) else { return .disabled }
         guard ProxyClient.isAvailable, let base = URL(string: OkiriBackend.url) else { return .unavailable }
-        let url = base.appendingPathComponent("rest/v1/rpc/school_learner_workspace_directory")
+        async let students = directoryRows(base: base, actor: actor, staff: false)
+        async let staff = directoryRows(base: base, actor: actor, staff: true)
+        let (studentDirectory, staffDirectory) = await (students, staff)
+        let memberships = (studentDirectory.memberships + staffDirectory.memberships).sorted {
+            let result = $0.title.localizedStandardCompare($1.title)
+            return result == .orderedSame ? $0.id.uuidString < $1.id.uuidString : result == .orderedAscending
+        }
+        if memberships.isEmpty && studentDirectory == .unavailable && staffDirectory == .unavailable {
+            return .unavailable
+        }
+        return .available(memberships)
+    }
+
+    private func directoryRows(base: URL, actor: UUID, staff: Bool) async -> FeedClassDirectoryState {
+        let directory = staff ? "school_staff_workspace_directory" : "school_learner_workspace_directory"
+        let url = base.appendingPathComponent("rest/v1/rpc/" + directory)
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.httpMethod = "POST"
         request.httpBody = Data("{}".utf8)
@@ -62,7 +92,7 @@ nonisolated struct FeedClassroomClient {
         guard let signed = await ProxyClient.authorized(request), Self.belongs(signed, to: actor),
               let (data, response) = try? await session.data(for: signed),
               (response as? HTTPURLResponse)?.statusCode == 200 else { return .unavailable }
-        return Self.decodeDirectory(data, actor: actor, now: Date())
+        return Self.decodeDirectory(data, actor: actor, now: Date(), staff: staff)
     }
 
     /// The selected grant may have expired, changed role or been replaced by
@@ -74,9 +104,29 @@ nonisolated struct FeedClassroomClient {
         return grant
     }
 
+    func permitsAdultSocial(_ membership: FeedClassMembership, grant: WorkspaceGrant) async throws -> Bool {
+        guard membership.permits(grant), membership.isStaff || grant.ageTier == .adult else { return false }
+        guard Self.enabled, let base = URL(string: OkiriBackend.url) else { return false }
+        let url = base.appendingPathComponent("rest/v1/rpc/school_adult_classroom_social_allowed")
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.httpMethod = "POST"
+        request.httpBody = try JSONEncoder().encode(["p_class": membership.classID.lowercase, "p_grant": membership.grantID.lowercase])
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        guard let signed = await ProxyClient.authorized(request, expectedUserID: membership.accountID.lowercase) else {
+            throw ClassroomSocialError.request(401, nil)
+        }
+        let (data, response) = try await session.data(for: signed)
+        try Task.checkCancellation()
+        guard let status = (response as? HTTPURLResponse)?.statusCode, status == 200 else {
+            throw ClassroomSocialError.invalidResponse
+        }
+        let allowed = try JSONDecoder().decode(Bool.self, from: data)
+        return membership.permits(grant) && allowed
+    }
+
     /// The progress endpoint checks and audits this learner's current class read.
     func progress(for membership: FeedClassMembership, grant: WorkspaceGrant, now: Date = Date()) async -> FeedClassProgress? {
-        guard Self.enabled, membership.permits(grant, now: now) else { return nil }
+        guard Self.enabled, membership.role == .student, membership.permits(grant, now: now) else { return nil }
         let stamp = ISO8601DateFormatter()
         let input: [String: String] = [
             "classId": membership.classID.uuidString.lowercased(),
@@ -94,10 +144,10 @@ nonisolated struct FeedClassroomClient {
         return projection
     }
 
-    static func decodeDirectory(_ data: Data, actor: UUID, now: Date) -> FeedClassDirectoryState {
+    static func decodeDirectory(_ data: Data, actor: UUID, now: Date, staff: Bool = false) -> FeedClassDirectoryState {
         guard let rows = try? JSONDecoder().decode([GrantRow].self, from: data) else { return .unavailable }
         var classes = Set<WorkspaceOrigin>()
-        let memberships = rows.compactMap { $0.membership(actor: actor, now: now) }
+        let memberships = rows.compactMap { $0.membership(actor: actor, now: now, staff: staff) }
             .sorted { $0.grantID.uuidString < $1.grantID.uuidString }
             .filter { classes.insert($0.origin).inserted }
             .sorted {
@@ -136,8 +186,10 @@ nonisolated struct FeedClassroomClient {
         let policy_revision: String
         let class_name: String
 
-        func membership(actor: UUID, now: Date) -> FeedClassMembership? {
-            guard role == .student, age_band == .teen || age_band == .adult,
+        func membership(actor: UUID, now: Date, staff: Bool) -> FeedClassMembership? {
+            let permittedRole = staff ? role == .teacher || role == .coTeacher
+                : role == .student && (age_band == .teen || age_band == .adult)
+            guard permittedRole,
                   TargetLanguageConfig.config(code: target_language) != nil,
                   let starts = Self.timestamp(valid_from), let ends = Self.timestamp(valid_until),
                   starts <= now, now < ends,
@@ -146,7 +198,7 @@ nonisolated struct FeedClassroomClient {
             guard !title.isEmpty else { return nil }
             return FeedClassMembership(accountID: actor, classID: class_id, grantID: grant_id,
                                        target: target_language, title: title,
-                                       expiresAt: ends, rosterRevision: policy_revision)
+                                       expiresAt: ends, rosterRevision: policy_revision, role: role)
         }
 
         private static func timestamp(_ value: String) -> Date? {

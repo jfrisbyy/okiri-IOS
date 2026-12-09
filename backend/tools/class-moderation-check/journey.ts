@@ -443,6 +443,36 @@ try {
       })).status,
       200,
     );
+    const own = await publish(
+      learner.token,
+      "Synthetic author's contribution",
+      root.id,
+    );
+    equal(own.status, 200);
+    equal(
+      (await request(moderationRoute, reporter.token, classA, "delete", {
+        postId: own.id,
+      })).status,
+      404,
+    );
+    for (let retry = 0; retry < 2; retry++) {
+      equal(
+        (await request(moderationRoute, learner.token, classA, "delete", {
+          postId: own.id,
+        })).status,
+        200,
+      );
+    }
+    equal(
+      (await request(moderationRoute, reporter.token, classA, "preview", {
+        postId: own.id,
+      })).status,
+      404,
+    );
+    const [deletes] =
+      await sql`select count(*)::int as total from school.discussion_moderation_audit
+      where class_id=${classA} and post_id=${own.id} and action='delete'`;
+    equal(deletes.total, 1);
     const mediaRoute = "/functions/v1/class-media";
     const mediaScope = { classId: classA, threadId: root.id };
     const mediaControl = async (
@@ -553,10 +583,20 @@ try {
       })).status,
       200,
     );
-    const removed = await fetch(mediaUrl, { headers: auth(reporter.token) });
+    const removed = await fetch(mediaUrl, {
+      headers: { ...auth(reporter.token), range: "bytes=0-11" },
+    });
     equal(removed.status, 404);
     equal((await removed.arrayBuffer()).byteLength, 0);
     await sql`update school.class_memberships set revoked_at = now() where class_id = ${classA} and actor_id = ${learner.id}`;
+    await sql`insert into school.class_memberships(class_id,actor_id,role,age_band)
+      values (${classA},${learner.id},'student','18_plus')`;
+    equal(
+      (await request(moderationRoute, learner.token, classA, "delete", {
+        postId: clear.id,
+      })).status,
+      404,
+    );
     equal(
       (await request(moderationRoute, null, classA, "retain", {}, true)).body
         .derivativeCleanupScheduled,
@@ -651,7 +691,7 @@ try {
       200,
     );
     console.log(
-      `Class moderation journey passed: A/B MFA scope, scan outcomes, report hiding, review, peer blocks and retention. Private playback SHA-256 ${deliveryHash}. Missing scanner and removed media returned zero bytes. Released hold led to deletion of all Storage variants.`,
+      `Class moderation journey passed: A/B MFA scope, scan outcomes, report hiding, review, peer blocks, own deletion, fresh-grant denial and retention. Private playback SHA-256 ${deliveryHash}. Missing scanner and removed media returned zero bytes. Released hold led to deletion of all Storage variants.`,
     );
   } finally {
     await server.shutdown();

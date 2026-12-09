@@ -42,6 +42,8 @@ const SCHOOL_SCOPE = {
 const SCHOOL_RECORDS = new Set([
   "public.classroom_activity_ledger.student_id",
   "public.classroom_assignments.target_id",
+  // Education-record audit identities follow the term and hold cleanup in 0062.
+  "school.social_audit.actor_id",
 ]);
 
 const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email|actor_id|subject_id|child_ref)$|user_id$|install_id$|learner_id$/;
@@ -130,15 +132,15 @@ export function learnerColumns(file: string, sql: string): Column[] {
     const table = `${(m[1] ?? "public.").toLowerCase()}${m[2].toLowerCase()}`;
     cols.push({ file, table, column: m[3].toLowerCase(), type: m[4].toLowerCase(), authFk: /references auth\.users/i.test(m[5]) });
   }
-  return cols.filter((c) => {
-    if (c.table === "public.classroom_assignments" && c.column === "subject_id") return c.authFk;
-    return c.authFk || LEARNER_NAME.test(c.column) || SCHOOL_RECORDS.has(`${c.table}.${c.column}`);
-  });
+  return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column) || SCHOOL_RECORDS.has(`${c.table}.${c.column}`));
 }
 
 // Account deletion drops these school links through the declared auth foreign keys.
 const SCHOOL_DISCUSSION_CASCADES = new Set([
   "school.discussion_posts.author_id",
+  "school.discussion_identities.actor_id",
+  "school.social_parent_links.parent_id",
+  "school.social_ballots.learner_id",
   "school.discussion_reactions.author_id",
   "school.discussion_reports.reporter_id",
   "school.discussion_blocks.blocker_id",
@@ -189,8 +191,8 @@ Deno.test("registry: every learner column in every migration has a scoped dispos
   assertEquals(
     uncovered.map((c) => `${c.file}: ${c.table}.${c.column} (${c.type}${c.authFk ? ", references auth.users" : ""})`),
     [],
-    "Register the learner column under the owning store's deletion or retention path. For a main account column, " +
-      "use the UUID user_id sweep or handle it in delete_user_data and the explicit list in user_data_coverage().",
+    "name the learner column user_id (uuid) so the sweep covers it, or handle it explicitly in delete_user_data and add it to " +
+      "EXPLICIT here and to the explicit list in user_data_coverage()",
   );
 });
 

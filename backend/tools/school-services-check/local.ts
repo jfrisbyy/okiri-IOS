@@ -97,5 +97,8 @@ export async function account(staff: boolean) {
     verified.data?.access_token,
     `GoTrue TOTP verification failed (${verified.error?.status})`,
   );
-  return { id, baseToken, token: verified.data.access_token };
+  return {
+    id, baseToken, token: verified.data.access_token,
+    browser: { email, password, totp: factor.data.totp.secret },
+  };
 }

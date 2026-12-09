@@ -3,6 +3,7 @@ import {
   type ClassExportBinding,
   type ClassExportDiscussionRow,
   ClassExportError,
+  type ClassExportIncidentModeration,
   type ClassExportJob,
   type ClassExportPorts,
   type ClassExportProgressRow,
@@ -27,6 +28,10 @@ interface Post {
   created_at: Date;
   status: "live" | "held" | "removed";
   body: string | null;
+  feed_retained: boolean;
+  on_hold: boolean;
+  preserve_moderation: boolean;
+  moderation_cutoff: Date;
 }
 
 type PersistedRow = ClassExportProgressRow | ClassExportDiscussionRow;
@@ -41,11 +46,14 @@ async function approvedAttachment(sql: Sql, scope: ClassExportBinding, postId: s
       and p.thread_id = m.thread_id and p.author_id = m.account_id
       and p.payload->>'grantId' = m.grant_id::text and p.payload->'media'->>'id' = m.id::text
       and p.payload->'media'->>'kind' = m.payload->>'kind'
-    join school.discussion_posts root on root.id = p.thread_id and root.class_id = p.class_id
+    join school.discussion_posts root on root.id = p.thread_id and root.class_id = p.class_id and root.org_id = p.org_id
+    join public.classrooms c on c.id = p.class_id and c.organization_id = p.org_id
+    left join school.discussion_retention_settings retention on retention.class_id = c.id
     where p.id = ${postId} and p.class_id = ${scope.classId} and p.org_id = ${scope.schoolId}
       and (${student}::uuid is null or p.author_id = ${student}::uuid)
       and p.payload->>'language' = ${scope.targetLanguage} and p.payload->>'state' = 'published'
-      and root.payload->>'state' = 'published'
+      and root.payload->>'state' = 'published' and root.payload->>'language' = ${scope.targetLanguage}
+      and statement_timestamp() < c.term_ends_at + coalesce(retention.feed_days_after_term, 30) * interval '24 hours'
       and m.revoked_at is null and m.payload->>'state' = 'ready'
       and exists (
         select 1 from school.roster_grants(m.account_id, true, clock_timestamp()) g
@@ -67,6 +75,26 @@ async function approvedAttachment(sql: Sql, scope: ClassExportBinding, postId: s
   return { media, variant, asset, scanId };
 }
 
+async function incidentModeration(sql: Sql, classId: string, post: Post): Promise<ClassExportIncidentModeration> {
+  const cutoff = post.moderation_cutoff;
+  const { id, on_hold: onHold, preserve_moderation: preserve } = post;
+  const [{ reports, actions }] = await sql<Pick<ClassExportIncidentModeration, "reports" | "actions">[]>`
+    select coalesce((
+      select jsonb_agg(totals order by totals.reason) from (
+        select reason, count(*) as total, count(reviewed_at) as reviewed
+        from school.discussion_reports
+        where class_id = ${classId} and post_id = ${id} and (${preserve} or created_at >= ${cutoff})
+        group by reason
+      ) totals
+    ), '[]'::jsonb) as reports, coalesce((
+      select jsonb_agg(jsonb_build_object('action', action, 'at', created_at) order by created_at, id)
+      from school.discussion_moderation_audit
+      where class_id = ${classId} and post_id = ${id} and (${preserve} or created_at >= ${cutoff})
+    ), '[]'::jsonb) as actions
+  `;
+  return { onHold, reports, actions: actions.map(({ action, at }) => ({ action, at: new Date(at).toISOString() })) };
+}
+
 async function* liveDiscussion(sql: Sql, binding: ClassExportBinding, media?: MediaScope): AsyncGenerator<ClassExportDiscussionRow> {
   const student = binding.scope.kind === "student" ? binding.scope.studentId : null;
   const incident = binding.scope.kind === "incident" ? binding.scope.incidentId : null;
@@ -75,15 +103,25 @@ async function* liveDiscussion(sql: Sql, binding: ClassExportBinding, media?: Me
     const posts: Post[] = await sql<Post[]>`
       select p.id, p.author_id, p.parent_id, p.created_at,
         case
-          when p.payload->>'state' = 'rejected' then 'removed'
+          when not expiry.feed_retained or p.payload->>'state' = 'rejected' or root.payload->>'state' = 'rejected' then 'removed'
           when p.payload->>'state' = 'published' and root.payload->>'state' = 'published' then 'live'
           else 'held'
         end as status,
-        case when p.payload->>'state' = 'published' and root.payload->>'state' = 'published' then p.payload->>'text' end as body
+        case when expiry.feed_retained and p.payload->>'state' = 'published' and root.payload->>'state' = 'published' then p.payload->>'text' end as body,
+        expiry.feed_retained, expiry.moderation_cutoff, h.post_id is not null as on_hold,
+        h.post_id is not null or coalesce((p.payload->>'retainReportedUntil')::timestamptz > statement_timestamp(), false) as preserve_moderation
       from school.discussion_posts p
-      join school.discussion_posts root on root.id = p.thread_id and root.class_id = p.class_id
+      join school.discussion_posts root on root.id = p.thread_id and root.class_id = p.class_id and root.org_id = p.org_id
+      join public.classrooms c on c.id = p.class_id and c.organization_id = p.org_id
+      left join school.discussion_retention_settings retention on retention.class_id = c.id
+      left join school.discussion_moderation_holds h on h.class_id = p.class_id and h.post_id = p.id
+        and (h.hold_until is null or h.hold_until > statement_timestamp()) and ${incident}::uuid is not null
+      cross join lateral (
+        select statement_timestamp() < c.term_ends_at + coalesce(retention.feed_days_after_term, 30) * interval '24 hours' as feed_retained,
+          statement_timestamp() - coalesce(retention.moderation_days, 365) * interval '24 hours' as moderation_cutoff
+      ) expiry
       where p.class_id = ${binding.classId} and p.org_id = ${binding.schoolId}
-        and p.payload->>'language' = ${binding.targetLanguage}
+        and p.payload->>'language' = ${binding.targetLanguage} and root.payload->>'language' = ${binding.targetLanguage}
         and p.created_at >= ${binding.window.start} and p.created_at < ${binding.window.end}
         and p.payload->>'state' in ('published', 'held', 'rejected')
         and (${student}::uuid is null or p.author_id = ${student}::uuid)
@@ -95,6 +133,8 @@ async function* liveDiscussion(sql: Sql, binding: ClassExportBinding, media?: Me
       order by p.id limit ${PAGE}
     `;
     for (const post of posts) {
+      const moderation = incident ? await incidentModeration(sql, binding.classId, post) : undefined;
+      if (!post.feed_retained && !post.preserve_moderation && !moderation?.reports.length && !moderation?.actions.length) continue;
       const attachment = post.status === "live" && media ? await approvedAttachment(sql, binding, post.id, media.school) : null;
       yield {
         id: post.id,
@@ -106,7 +146,7 @@ async function* liveDiscussion(sql: Sql, binding: ClassExportBinding, media?: Me
         kind: post.parent_id ? "reply" : "post",
         parentId: post.parent_id,
         status: post.status,
-        ...(incident === null ? {} : { incidentId: incident }),
+        ...(incident === null ? {} : { incidentId: incident, moderation }),
         body: post.body,
         attachments: attachment
           ? [{
@@ -230,6 +270,15 @@ export function exportDataset(
       if (!mediaScope || snapshot.binding.mediaGrantId === null) return null;
       const approved = await approvedAttachment(sql, snapshot.binding, recordId, mediaScope.school);
       if (!approved || approved.media.mediaId !== attachmentId) return null;
+      const [saved] = await sql<{ revision: string }[]>`
+        select attachment.value->>'sourceRevision' as revision
+        from school.class_export_rows r
+        join school.class_export_snapshots s on s.job_id = r.job_id
+        cross join lateral jsonb_array_elements(r.row->'attachments') as attachment(value)
+        where s.job_id = ${snapshot.jobId} and s.id = ${snapshot.id}
+          and r.row->>'id' = ${recordId} and attachment.value->>'id' = ${attachmentId}
+      `;
+      if (saved?.revision !== approved.asset.sha256 + ":" + approved.scanId) return null;
       const { asset, variant } = approved;
       const bytes = await mediaScope.storage.get("class-media/" + attachmentId + "/" + variant, asset.byteLength);
       if (!bytes || bytes.byteLength !== asset.byteLength || await classMediaSha256(bytes) !== asset.sha256) return null;

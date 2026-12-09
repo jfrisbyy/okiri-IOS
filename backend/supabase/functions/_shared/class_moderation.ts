@@ -20,8 +20,10 @@ export interface ClassModerationRow {
   id: string;
   classId: string;
   authorId: string;
+  authorGrantId?: string;
   parentId: string | null;
   text: string | null;
+  description?: string | null;
   media: ClassModerationMedia | null;
   state: "live" | "held" | "removed";
   reason:
@@ -50,6 +52,7 @@ export interface ClassModerationPolicy {
 }
 
 interface ClassModerationGrant {
+  grantId?: string;
   accountId: string;
   classId: string;
   /** Stable class identity, distinct from a bearer credential. */
@@ -145,7 +148,7 @@ async function project(tx: ClassModerationTx, row: ClassModerationRow, now: Date
   const { id, classId, authorId, parentId, text } = row;
   const voiceExpired = row.media?.kind === "voice" && !(now.getTime() < Date.parse(tx.policy.termEndsAt));
   const media = row.media && !voiceExpired && (await tx.mediaAvailable?.(row)) ? row.media : null;
-  return { id, classId, authorId, parentId, text, media };
+  return { id, classId, authorId, parentId, text, media, ...(media && row.description ? { description: row.description } : {}) };
 }
 
 function writeAudit(
@@ -277,7 +280,7 @@ export function createClassModeration(deps: ClassModerationDeps) {
     async deleteOwn(accountId: string, classId: string, itemId: string) {
       return await withClass(accountId, classId, async (tx) => {
         const row = await scopedItem(tx, itemId);
-        if (!row || row.authorId !== tx.grant.memberId) return null;
+        if (!row || row.authorId !== tx.grant.memberId || row.authorGrantId !== tx.grant.grantId) return null;
         if (row.reason === "author_deleted") return true;
         const now = deps.now();
         const retainReportedUntil = row.reports.length ? new Date(now.getTime() + 30 * DAY_MS).toISOString() : row.retainReportedUntil;
@@ -326,10 +329,14 @@ async function applyClassRetention(tx: ClassModerationTx, now: Date) {
         continue;
       }
     }
-    if (clearMedia || (deleteBody && (row.text !== null || row.state !== "removed")) || reports.length !== row.reports.length) {
+    if (
+      clearMedia || (deleteBody && (row.text !== null || row.description != null || row.state !== "removed")) ||
+      reports.length !== row.reports.length
+    ) {
       await tx.put({
         ...row,
         text: deleteBody ? null : row.text,
+        ...(deleteBody ? { description: null } : {}),
         state: deleteBody ? "removed" : row.state,
         reason: expired && row.state !== "removed" ? "retention_expired" : row.reason,
         media: clearMedia ? null : row.media,

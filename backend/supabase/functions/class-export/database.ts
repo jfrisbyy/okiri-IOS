@@ -131,12 +131,23 @@ export async function authorizeExport(sql: Sql, input: Authorization): Promise<C
     : await sql<ScopeGrant[]>`
       select c.org_id as school_id, c.target_language,
              case when ${mode} = 'incident' then incident.grant_id else admin.grant_id end as grant_id,
-             c.policy_revision || ':' || coalesce(incident.records, '') as scope_revision,
+             case when ${mode} = 'incident' then
+               c.policy_revision || ':' || incident.records || ':' || incident_staff.grant_id::text
+             else c.policy_revision || ':' end as scope_revision,
              case when ${includeMedia} then media.id else null end as media_grant_id
       from school.roster_record_classes(${at}::timestamptz) c
       left join lateral school.roster_record_grant(
         ${accountId}::uuid, true, ${at}::timestamptz, 'school_admin', c.class_id, c.org_id
       ) admin(grant_id) on true
+      left join lateral (
+        select coalesce(admin.grant_id, (
+          select g.grant_id
+          from school.roster_grants(${accountId}::uuid, true, ${at}::timestamptz) g
+          where g.class_id = c.class_id and g.org_id = c.org_id and g.role in ('teacher', 'co_teacher')
+          order by g.grant_id limit 1
+        )) as grant_id
+      ) incident_staff on ${mode} = 'incident'
+      left join school.discussion_retention_settings retention on retention.class_id = c.class_id
       left join lateral (
         select g.id as grant_id, (
           select encode(sha256(convert_to(string_agg(p.post_id::text, ',' order by p.post_id), 'UTF8')), 'hex')
@@ -159,8 +170,9 @@ export async function authorizeExport(sql: Sql, input: Authorization): Promise<C
       where c.class_id = ${classId} and c.org_id is not null
         and ${window.start}::timestamptz >= c.term_start and ${window.end}::timestamptz <= least(c.term_end, ${at}::timestamptz)
         and (
-          (${mode} = 'incident' and incident.records is not null)
+          (${mode} = 'incident' and incident.records is not null and incident_staff.grant_id is not null)
           or (${mode} = 'school_admin' and admin.grant_id is not null and
+              ${at}::timestamptz < c.term_end + coalesce(retention.feed_days_after_term, 30) * interval '24 hours' and
               (${expectedGrant}::uuid is null or ${expectedGrant}::uuid = admin.grant_id))
         )
         and (not ${includeMedia} or media.id is not null)

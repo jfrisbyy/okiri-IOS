@@ -4,11 +4,11 @@
 language: zu
 primary_source: FLEURS zu_za transcripts (google/fleurs, data/zu_za train.tsv, dev.tsv, test.tsv; transcription column only): 4,066 rows, 1,970 unique sentences, 30,205 running words
 primary_url: https://huggingface.co/datasets/google/fleurs
-primary_licence: CC-BY-4.0
-licence_url: https://creativecommons.org/licenses/by/4.0/legalcode.en
-licence_checked: 2026-12-09 [V] (CC BY 4.0 legal code read at licence_url; FLEURS dataset card read at primary_url, YAML "license: cc-by-4.0", and the Hub API tag license:cc-by-4.0)
+primary_licence: CC-BY-SA-4.0
+licence_url: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+licence_checked: 2026-12-09 [V] (CC BY-SA 4.0 legal code and the FLORES README read with curl; FLEURS card CC BY 4.0 read earlier the same day) (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
 commercial_use: yes
-share_alike: no
+share_alike: yes (cautious reading, lead session 9 Dec: FLEURS transcripts are FLORES-200 sentences; the FLORES README, read with curl 2026-12-09 [V], says "FLORES-200: CC-BY-SA 4.0"; the FLEURS card says CC BY 4.0; counsel decides, see reviews)
 lemmatised: no
 lemmatiser: ZulMorph 1.0.5 (PyPI zulmorph, Apache-2.0 as published, read 2026-12-09 by the author [V]) with Okiri's lemma rules; the NCHLT isiZulu Lemmatiser LemmaList (CC BY 2.5 ZA) as a cross-check only; the foma licence ZulMorph depends on is not yet read (owner row O5 in reviews/zu.md)
 version_pin: google/fleurs commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (lastModified 2026-05-15), read via the Hugging Face API 2026-12-09 [V]; sha256 train.tsv 2571f6ef…548, dev.tsv 40b74049…fe2, test.tsv 7965e69f…fd9
@@ -88,6 +88,9 @@ bands).
 transcripts (all clear), with ranks past the core waiting for the pool.
 
 ## Licence obligations
+
+**Lead change (9 Dec):** the gate now declares the stricter licence of the underlying FLORES-200 text, CC BY-SA 4.0: a rank file bundled in the app ships as a separate CC BY-SA 4.0 file with attribution (FLORES-200/Meta, FLEURS/Google). Server-side ranking triggers nothing. Counsel decides which licence governs (owner).
+
 
 Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
 - **FLEURS (CC BY 4.0):** attribution only, no share-alike. A lemma rank table derived from the

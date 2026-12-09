@@ -398,3 +398,7 @@ residue is folded into the existing O1 and map call 13). No blocker, no concept 
 re-levelled or deleted, no open item. The gate counts above are those of reviewers A and B and
 the resolver and are unchanged; open stays 0. No owner row of the disagreement log asked for this
 check (M2's "it has had no review" is now answered by C1), so none was removed.
+
+## Lead note (9 Dec 2026): FLEURS licence made consistent
+
+FLEURS transcripts are FLORES-200 sentences; the FLORES README says "FLORES-200: CC-BY-SA 4.0" (re-read with curl by the lead today [V]). `frequency/zu.md` now declares `CC-BY-SA-4.0` with `share_alike: yes`, as for ha, ceb and am. Commercial use is unaffected. Counsel decides (owner item).

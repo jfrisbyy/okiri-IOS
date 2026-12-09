@@ -19,3 +19,5 @@ Times UTC. Newest last.
 - 2026-12-09 — ingest/refresh open their run row after their first reads (closes the last R3 gap).
 - Production read (read-only): live `settle_llm_spend` equals 0020's, so 0037's replacement only adds the counter; Vault `project_url`/`clip_pool_cron_secret` present; 10 crashed `ingest_runs` rows still open (the first smoke will flag them). `provider_events`/`ops_alerts` absent, as expected.
 - Leftover functions (`tmp_lexicon_load`, `converse`, `gemini-converse`, `gemini-live-token`): no caller in `ios/` (grep). The MCP has no delete tool and only main code is deployed, so removal waits: the owner deletes them in the dashboard (Edge Functions → … → Delete), or I retire them with 410 stubs once a retirement commit is on main.
+
+HANDOVER claude/p24-backend @ 3080684: B1 (Deno check + pin, smoke, fr lexiconVersion) + B2 (R3 observability, reliability layer, migration 0037, health_smoke). Checks: Node shim 673/673, deno task test 673/673, deno task check clean (2.5.6, 2.9.9), smoke OK, 0037 pg-check OK (PG16 local, applied twice). Hot files: config.toml and deno.json, append-only health_smoke entries.

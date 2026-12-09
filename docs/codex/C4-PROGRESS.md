@@ -32,7 +32,7 @@
 [ ] 28. ko — verify 15–30 eligible pieces.
 [x] 29. zh — 17 independently checked pieces.
 [ ] 30. hi — verify 15–30 eligible pieces.
-[ ] 31. ar — verify 15–30 eligible pieces.
+[x] 31. ar — 18 independently checked pieces.
 [x] 32. ms — 18 independently checked pieces.
 [x] 33. vi — 21 independently checked pieces.
 [x] 34. tl — 15 independently checked pieces.

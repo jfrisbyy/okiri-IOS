@@ -155,3 +155,28 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     worker change (needs the additive `delivered_at` column); lessons' `difficulty` v2 and the writer/judge keys
     (both null, so no behaviour change). Kids `0044`, the school range and `typed-search` (until session 4's fix) stay
     undeployed. No generation runs while OpenRouter is unfunded.
+- 9 Dec 21:50 · **Simulator tests on `main`** (`native-ui-candidate.yml`, two groups). Both commits compiled and ran.
+  - `14d5604`: home-and-playback 60 of 60; speech 17 of 18.
+  - `a23d9e8`: home-and-playback 59 of 60; speech 17 of 18.
+  - `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` failed on both. Cause: the DEBUG test host
+    `TalkReplayLaunchView` built its store without `allowsSyntheticLanguages`, so since the script line the store
+    refused the test's switch to its synthetic language. Fixed in `ca5898e` (DEBUG-only view). Not yet re-run.
+  - `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` failed on `a23d9e8` only (the gloss
+    header did not appear within 8 s after the tap or drag); it passed on `14d5604`. The failed jobs are re-running to
+    tell a flake from a regression. Result to follow here.
+- 9 Dec 21:50 · Landed on `claude/p24-integrate` (docs and evaluation results; no product code besides the test host
+  fix): session 6 Q1 (`ff5e805`), session 7 Q2 (`97cc66e`), session 8 Q2 (`6de1b64`). deno test 923/0, registries
+  clean, acceptance report regenerated (gates unchanged).
+- 9 Dec 21:50 · **BOUNCED: session 4's typed-search fix (`claude/p24-backend` @ `11c5a1e`, tip `8fd3c12`).** Reasons:
+  1. `deno task test` fails with it: `typed-search edge: guest request, class denial, and empty or unavailable
+     transport` (`tests/typed_search_test.ts:357`) expects a signed-out request to get 200 with hits and now gets
+     401 "sign in required". The Node shim skips this test (it is Deno-only), which is why 886/886 looked clean.
+  2. It is a product change, not only a hardening: the app sends signed-out catalogue searches to `typed-search`
+     (`SmartSearchService.swift`: "signed-out learners search too"), guest mode is the App Review demo path, and
+     the audit asked for "a per-install/IP rate limiter like `search`" next to the verified-user gate for personal
+     access. As written, a guest's catalogue search returns 401.
+  To re-hand over: either keep guests served under a per-install and per-IP limit (as `search` does) with the
+  personal scope reserved for verified users, or get the owner's decision that guests lose catalogue search and
+  change the test and the app's guest path with it. Run `deno task test` (Deno 2.5.6) before handing over. The two
+  deploy-record commits on that branch are docs and will land with the re-handover. `typed-search` and `0036` stay
+  undeployed meanwhile.

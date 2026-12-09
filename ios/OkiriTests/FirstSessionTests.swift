@@ -263,7 +263,7 @@ struct FeedContextTests {
         let batch = await fetch(request)
         #expect(batch.poolFailure == nil && !batch.items.isEmpty, "the ordinary request's page is served")
         #expect(transport.requests.map(\.starter) == [true, false], "one starter ask, then one ordinary ask")
-        #expect(circuit.allows(Date()), "the pool is not rested")
+        #expect(circuit.allows(Date(), scope: PoolFeedScope(languageCode: language.code)), "the pool is not rested")
         // A curated starter set answers at once: no second ask.
         let curated = StubPoolTransport([.response(full)])
         let again = PoolFeedService.poolFirst(

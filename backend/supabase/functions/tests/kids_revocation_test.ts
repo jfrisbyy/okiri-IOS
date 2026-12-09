@@ -1,4 +1,12 @@
 import assert from "node:assert/strict";
+import {
+  FAMILY_CONSENT_NOTICE,
+  FamilyConsent,
+  type FamilyConsentState,
+  type FamilyConsentStore,
+  KIDS_FAMILY_DEVICE_ACTION,
+} from "../_shared/family_consent.ts";
+import { type FamilyHandlerDeps, handleFamily } from "../family/handler.ts";
 import { type KidsRevocationDeps, resumeKidsRevocations, withdrawKidsConsent } from "../family/revocation.ts";
 import {
   authorizeFamilyChild,
@@ -165,4 +173,122 @@ Deno.test("Kids revocation requires the linked parent even when another adult ow
   await assert.rejects(withdrawKidsConsent(owner, familyId, childRef, f.deps), { message: "forbidden" });
   assert.deepEqual(f.purges, []);
   await authorizeFamilyChild(parent, familyId, childRef, f.deps);
+});
+
+Deno.test("the parent route resumes a real consent withdrawal with device and school grants in the same Kids profile", async () => {
+  const f = fixture();
+  const schoolId = "00000000-0000-4000-8000-000000000004";
+  const schoolOfficial = "synthetic-school-official";
+  const deviceId = "synthetic-kids-device";
+  const paired = { profileId: childRef, workspaceId: familyId, deviceId, action: KIDS_FAMILY_DEVICE_ACTION };
+  let interrupted = true;
+  let state: FamilyConsentState = {
+    profileId: childRef,
+    learnerUserId: "synthetic-learner",
+    product: "kids",
+    ageTier: "child",
+    family: { workspaceId: familyId, parentUserId: parent.userId, requiresParentalConsent: true },
+    schools: [{ workspaceId: schoolId, authorizerUserIds: [schoolOfficial] }],
+    receipts: [],
+    deviceLink: null,
+    recentDeviceCodes: [],
+    devices: [],
+  };
+  const store: FamilyConsentStore = {
+    async transact(profileId, update) {
+      if (profileId !== childRef) return null;
+      const draft = structuredClone(state);
+      const result = await update({
+        state: draft,
+        consumeParentConfirmation: (id, scope) =>
+          id === "synthetic-consent" && scope.workspaceId === familyId && scope.parentUserId === parent.userId
+            ? { method: "email_plus", delivery: "synthetic" }
+            : null,
+        consumeDeviceGate: (id, scope) => id === "synthetic-device-gate" && scope.deviceId === deviceId,
+      });
+      state = draft;
+      return result;
+    },
+  };
+  const key = await crypto.subtle.generateKey({ name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const openRuntime = () => {
+    const consent = new FamilyConsent({
+      store,
+      now: () => new Date("2026-12-09T00:00:00Z"),
+      deviceLinkKey: key,
+      allowSyntheticConfirmation: true,
+    });
+    const deps: FamilyHandlerDeps = {
+      ...f.deps,
+      authenticateAdult: (request) => Promise.resolve(request.headers.get("authorization") === "Bearer parent" ? parent.userId : null),
+      kids: {
+        ...f.deps.kids,
+        async hasConsent(scope) {
+          const grant = (await consent.grants(scope.childRef))?.family;
+          return grant?.workspaceId === scope.familyId && grant.parentUserId === scope.parentUserId;
+        },
+        async summary(scope) {
+          return await this.hasConsent(scope) && f.kidsRecords.has(scope.childRef) ? { minutes: 6, sessions: 1, itemsProven: 2 } : null;
+        },
+        async purgeRevokedChild(scope) {
+          const decision = await consent.withdrawFamily(scope.childRef, scope.familyId, parent.userId);
+          if (!decision.ok) throw new Error("Kids scope did not match the pending family removal");
+          if (interrupted) {
+            interrupted = false;
+            throw new Error("interrupted after Kids consent committed and before erasure");
+          }
+          await f.deps.kids.purgeRevokedChild(scope);
+        },
+      },
+    };
+    const post = (action: "child_summary" | "remove_child") =>
+      handleFamily(
+        new Request("https://example.invalid/functions/v1/family", {
+          method: "POST",
+          headers: { authorization: "Bearer parent" },
+          body: JSON.stringify({ v: 1, action, role: "parent", familyId, childRef }),
+        }),
+        deps,
+      );
+    return { consent, deps, post };
+  };
+
+  const original = openRuntime();
+  const notice = FAMILY_CONSENT_NOTICE;
+  assert.equal(
+    (await original.consent.confirmParent(childRef, familyId, parent.userId, notice.parental_consent, "synthetic-consent")).ok,
+    true,
+  );
+  assert.equal((await original.consent.authorizeSchool(childRef, schoolId, schoolOfficial, notice.school_authorization)).ok, true);
+  const linked = await original.consent.issueDeviceLink(childRef, familyId, parent.userId);
+  assert.ok(linked.ok);
+  assert.equal((await original.consent.redeemDeviceLink(paired, { kind: "qr", value: linked.value.qr }, "synthetic-device-gate")).ok, true);
+  assert.deepEqual((await original.consent.grants(childRef))?.family?.deviceIds, [deviceId]);
+  assert.equal((await original.post("child_summary")).status, 200);
+
+  const removing = await original.post("remove_child");
+  assert.equal(removing.status, 202);
+  assert.equal((await removing.json()).status, "finishing");
+  assert.equal(f.state(), "removing");
+  assert.equal((await original.post("child_summary")).status, 403);
+  assert.equal((await original.consent.grants(childRef))?.family, null);
+  assert.deepEqual(state.devices, []);
+  assert.equal(state.deviceLink, null);
+  assert.ok(f.kidsRecords.has(childRef));
+
+  const restarted = openRuntime();
+  assert.deepEqual(await resumeKidsRevocations(familyId, restarted.deps), { deleted: 1, finishing: 0 });
+  assert.equal(f.state(), "removed");
+  assert.equal(f.kidsRecords.has(childRef), false);
+  assert.equal((await restarted.post("child_summary")).status, 403);
+  assert.deepEqual(await restarted.consent.redeemDeviceLink(paired, { kind: "qr", value: linked.value.qr }, "synthetic-device-gate"), {
+    ok: false,
+    reason: "scope_not_found",
+  });
+  assert.deepEqual(await restarted.consent.confirmParent(childRef, familyId, parent.userId, notice.parental_consent, "synthetic-consent"), {
+    ok: false,
+    reason: "scope_not_found",
+  });
+  assert.deepEqual((await restarted.consent.grants(childRef))?.school, [{ workspaceId: schoolId }]);
+  checkSchoolAndPersonal(f);
 });

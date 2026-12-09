@@ -71,3 +71,12 @@ store mode stays off live, caption pulls continue; this session changes neither)
   screens were captured at 1320×2868. Known gaps: the word sheet shows the translation error (no LLM for guests),
   and search shows third-party thumbnails. The lesson capture was fixed and is re-running on push. Phase A is done.
   Waiting for "R6 landed" (hub ready was posted on `claude/p24-integrate`) before Phase B.
+- 2026-12-09 19:20 — Merged `claude/p24-integrate` (ad6ffef) into `claude/p24-store`. Conflict notes: the speech
+  worker keeps session 4's idempotent uploads, and delivery now clears everything except the retry fingerprint (a hash).
+  The speak_transcribe test options were unioned; web REQUIRED_KEYS = integrate's list + `newsletter_provider`.
+- HANDOVER claude/p24-store @ a344d1a: store phase A (18+ in app/terms/policy, privacy-policy gaps, no beta or
+  subscription copy, server-side training consent, speech-worker transcript retention, submission sheet + checklist,
+  screenshot workflow, IPA secret scan). Checks on the merged tree: iOS harness 1820 passed (7 known issues come from
+  the engine eval suites), Node shim 879/0, speech worker 86 passed, web 12/12, iOS lints clean (foundation, import,
+  kids safety, language, privacy manifest), union_registries --check clean, sync_feed_fixtures --check clean.
+  No hot files. Phase B (guest sign-in CTA, guest feed fallback) waits for "R6 landed".

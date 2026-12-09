@@ -25,7 +25,7 @@ licence_checked: 2026-12-09 [V] (licence statement "CC-by-sa-4.0 for content" re
 commercial_use: yes
 share_alike: yes
 lemmatised: no
-lemmatiser: COR1 1.5.1.0 full-form lexicon (Dansk Sprognævn; "Licens: CC0" [V] https://ordregister.dk/doc/Gamle-udgaver.html) for lookup, with Stanza 1.15.1 (code Apache-2.0 [V] https://pypi.org/pypi/stanza/json) and its Danish model, trained on UD Danish-DDT [I] (treebank "License: CC BY-SA 4.0" [V] https://universaldependencies.org/treebanks/da_ddt/index.html; model-weights terms [I]) for unknown forms and homographs in running text; plus Okiri's own rules for spoken forms, ASCII spellings and compounds (okiri-own)
+lemmatiser: COR1 1.5.1.0 full-form lexicon (Dansk Sprognævn; CC0 [I, inferred from the old-versions page, where "Licens: CC0" stands under the historical downloads [V] https://ordregister.dk/doc/Gamle-udgaver.html; the main page states no licence for COR1 1.5.1.0 [V] https://ordregister.dk, read 2026-12-09; to confirm with Dansk Sprognævn]) for lookup, with Stanza 1.15.1 (code Apache-2.0 [V] https://pypi.org/pypi/stanza/json) and its Danish model, trained on UD Danish-DDT [I] (treebank "License: CC BY-SA 4.0" [V] https://universaldependencies.org/treebanks/da_ddt/index.html; model-weights terms [I]) for unknown forms and homographs in running text; plus Okiri's own rules for spoken forms, ASCII spellings and compounds (okiri-own)
 version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9aa541c6 (HEAD on 2026-12-09 by git ls-remote); content/2018/da/da_full.txt, 9,581,891 bytes, 688,551 lines, sha256 4a935f9edcb610082f71d5961e30fa8e147fd980c2dbfdf8c8d985c10ebe8115
 ```
 
@@ -33,7 +33,8 @@ version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9a
 - **Primary: FrequencyWords 2018 `da_full.txt`** (OpenSubtitles 2018 word counts), content
   **CC BY-SA 4.0** [V]. 88,649,523 running words, 688,551 word forms [V computed]. Ranks are
   dependable far past the C2 target: the form at rank 12,000 still occurs 270 times [V computed].
-  It is forms, not lemmas, so it is lemmatised with COR1 (CC0 [V]) and Stanza (Apache-2.0 [V]).
+  It is forms, not lemmas, so it is lemmatised with COR1 (CC0 inferred for 1.5.1.0 [I], see
+  Sources row 4) and Stanza (Apache-2.0 [V]).
 - **Spoken companion: Danish Dynaword `spont`** (Aarhus University conversations), **CC0** per
   its card [V]. Real conversation, but small (639,835 words by my tokeniser) and full of
   experiment-task words, so it re-weights only discourse particles, interjections and function
@@ -65,6 +66,7 @@ version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9a
 | 10 | **wordfreq** (rspeer) | Blended word frequencies | Wikipedia, subtitles, web, Twitter for Danish | Danish: 4 sources, not "Large" [V README table] | Data CC BY-SA 4.0, code Apache; "the data is unlikely to be updated again"; the author asks that it not be converted to CSV [V https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md] | [V] | **Rejected** (sunset, forms only, smaller than source 1, attribution request) |
 | 11 | **Leipzig Corpora Collection**, Danish news and web | Word counts | Leipzig | Not checked | CC BY 4.0 per Wiktionary [V-doc `vocabulary-frequency-plan.md` §1.1, unverified at source]; https://wortschatz.uni-leipzig.de/en/download/Danish served an "Anubis" bot check to scripts today [V]. I did not try to get round it | Licence unverified | **Not used** until the terms are read in a browser |
 | 12 | **SUBTLEX-style list for Danish** | — | — | — | — | None known to me [I] | — |
+| 13 | **COR.TALE** (a COR2 resource, Dansk Sprognævn) | Spoken-form entries keyed to COR lemmas [I for the content] | — | 630k entries [V https://ordregister.dk, COR2 table, read 2026-12-09] | "CC0" in the COR2 licence column [V same page] | [V] listing read; not downloaded | **Candidate companion** for the spoken-form table of Build step 4 (to evaluate before the build; added in the review resolution) |
 
 **Why this choice.**
 - **Licence first.** The primary must allow commercial use and derivatives (STANDARD §2.4).
@@ -81,6 +83,15 @@ version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9a
 - **Spoken first.** The map asks for spoken sources first [V-doc `docs/curriculum/da.md` §3].
   Source 1 is subtitle speech, large enough for all eight bands; source 2 corrects it towards
   conversation at the top.
+- **A deliberate departure from the French reference.** `vocabulary-frequency-plan.md` §1.3,
+  item 6, says: "**Do not** use wordfreq (sunset, forms only), raw FrequencyWords (forms only,
+  uncleaned)" [V-doc]. French had a cleaned, lemmatised CC BY-SA alternative (Lexique), so raw
+  FrequencyWords was not needed there. Danish has no such list: `spont` is too small to rank
+  12,000 lemmas, the DSL lemma list has a non-compete clause outside the allowed set, and Dynaword
+  `opensubtitles` has a doubtful CC0 label (rows 2, 7, 8). So the raw list is the primary, and the
+  cleaning and lemmatising that French got from Lexique is done in this plan's Build steps 3–7
+  (ASCII spellings, spoken and apostrophe forms, artefacts and names, lemmatisation, re-weighting)
+  *(judgement)*. Logged as a deliberate deviation in `docs/curriculum/reviews/da.md`.
 - **Not `da_50k.txt`.** The full list is pinned; the 50k file is a prefix of it [I], and the full
   file keeps the long tail for band 8.
 
@@ -102,7 +113,9 @@ Fallback") [V].
 | **C. One word's rank shown in the UI** | Nothing on its own; covered by B [V-doc §1.2] |
 | **D. Okiri content** (lessons, glosses, examples, app, backend, user data) | Nothing is released. **Glosses live in a separate file keyed by lemma**, never as columns of the CC BY-SA table [V-doc §1.2] |
 
-- **COR1 and `spont` are CC0** [V; COR1 inferred for 1.5.1.0, see Sources row 4]: no condition,
+- **`spont` is CC0** [V]; **COR1 1.5.1.0 is CC0 by inference only** [I, inferred from the
+  old-versions page; to confirm with Dansk Sprognævn before the form-to-lemma map ships; map §6
+  call 11]: no condition,
   so mixing them into the CC BY-SA file is allowed; the file stays CC BY-SA 4.0 because it is
   adapted from source 1 *(judgement)*. The form-to-lemma map, if it copies COR1 rows, may be
   credited to Dansk Sprognævn as a courtesy.
@@ -116,9 +129,10 @@ Fallback") [V].
 - **Credits entry** (About → Credits, and the published TSV header): "Danish word frequencies
   adapted from FrequencyWords by Hermit Dave (CC BY-SA 4.0), built from OpenSubtitles 2018, and
   re-weighted with the Aarhus University conversation transcripts in Danish Dynaword (CC0);
-  lemmatised with Det Centrale Ordregister COR1 (Dansk Sprognævn, CC0) and Stanza (Apache-2.0).
+  lemmatised with Det Centrale Ordregister COR1 (Dansk Sprognævn) and Stanza (Apache-2.0).
   Modified by Okiri. Licence: https://creativecommons.org/licenses/by-sa/4.0/". English wording
-  only; no Danish text is authored here.
+  only; no Danish text is authored here. The credits name no licence for COR1 until Dansk
+  Sprognævn confirms CC0 for 1.5.1.0 [I, inferred].
 - **For a lawyer before launch:** whether OpenSubtitles' own terms reach a third-party count list
   (FrequencyWords asserts CC BY-SA for its content [V], but the underlying subtitles are not
   FrequencyWords' work) [I]; and whether DSL's non-compete clause would cover Okiri if source 7
@@ -146,7 +160,8 @@ Fallback") [V].
    *have*, *give*, *ikke*, *skulle*, *kunne* [I] and record each as a **spoken form** of that
    lemma (the feed for `high-frequency-spoken-forms`); add the counts to the lemma. Ambiguous bare
    forms (for example *ka*, *gi*) get their share split by the `spont` running-text readings
-   *(judgement)*.
+   *(judgement)*. Before the build, evaluate COR.TALE (Sources row 13, CC0 [V]) as the
+   form-to-lemma table for spoken forms *(judgement)*.
 5. **Filter artefacts and names.**
    - **Digits:** no form with a digit is in the top 5,000 [V computed]; drop any later ones,
      numbers come from the pinned list.
@@ -171,7 +186,7 @@ Fallback") [V].
      are flagged for review, not ranked [V-doc `docs/languages/da.md` §2.3, the contamination
      check].
 6. **Lemmatise** with COR1 full-form lookup, Stanza for forms COR1 lacks, then Okiri's rules:
-   - **Enclitic definite article and plurals** to the base: *stationen* (rank 2,002) → *station*
+   - **Enclitic definite article and plurals** to the base: *stationen* (rank 2,000) → *station*
      [V computed rank; I lemma]. Genitive *-s* without an apostrophe (*verdens*, rank 1,009 [V
      computed]) → the base noun [I].
    - **Homographs** cannot be split in a word list: *nå* (rank 199; interjection and the verb
@@ -199,15 +214,16 @@ Fallback") [V].
    interjection, discourse particle, pronoun or conjunction, the score is the larger of the
    source-1 and the `spont` per-million value *(judgement)*: `spont` ranks *øh* 24th (source 1:
    955), *altså* 36th (294), *jo* 31st (91), *sådan* 17th (110), *nå* 50th (199) [V computed]. Content
-   words are **not** re-weighted from `spont` (task bias). Beyond lemma rank 5,000, blend in
-   Dynaword `ft`, `danske-taler` and `naat` at weight 0.2 for formal and public-affairs words
+   words are **not** re-weighted from `spont` (task bias). Beyond lemma rank 3,000 (bands 5–8),
+   blend in Dynaword `ft`, `danske-taler` and `naat` at weight 0.2 for formal and public-affairs words
    *(judgement)*. When pool captions pass 2M words, re-rank bands 1–5 from pool + source 1
    *(judgement)*.
 8. **Hand-pinned lists** (ranked by hand, kept at the top of their bands whatever the counts)
    [V-doc `docs/languages/da.md` §2.2; forms I]:
    - **numbers:** *en*/*et* to *tyve*, the tens, *hundrede*, *tusind*, *million*, ordinals, with
      units before tens; **the score-based tens are rare in subtitles** (*halvtreds* rank 10,923,
-     *tres* 14,772, *firs* 30,505, *halvfems* 35,322 [V computed]) and are pinned into band 1 for
+     *tres* 14,772, *firs* 30,505, *halvfems* 35,322, *halvfjerds* 45,282 with 35 tokens [V
+     computed; *halvfjerds* and *stationen* re-checked in the review resolution, 2026-12-09]) and are pinned into band 1 for
      `vigesimal-tens`; prices in kroner;
    - **pronouns:** *jeg*, *du*, *De*, *han*, *hun*, *den*, *det*, *vi*, *I*, *de*, *man*, the object
      forms, *sig*, and the possessives with *sin*;
@@ -253,45 +269,58 @@ particles and fillers; bands 5–8 carry the formal-speech blend.
 
 ## Lessons and feed
 
-**Vocabulary concepts and the bands they draw from** (all 44 vocabulary concepts of
-`docs/curriculum/da.md` [V-doc]; band numbers per the edges above; "pinned" = the hand lists in
-Build step 8) *(judgement)*:
+**Level to band** (from the edges above; the source of record for lessons and the feed)
+*(judgement)*:
 
-| Level | Concept | Bands | Notes |
-|---|---|---|---|
-| A1 | `everyday-vocab` | 1–2 | Order straight from the rank list; nouns with gender and plural |
-| A1 | `common-verbs` | 1–2 | Past forms marked; spoken forms (*ha*, *gi*, *sku*) attached as notes |
-| A1 | `common-adjectives` | 1–2 | Pairs of opposites may pull a partner from band 3 |
-| A1 | `numbers-time` | pinned + 1–3 | Numbers pinned whole |
-| A1 | `vigesimal-tens` | pinned | Rare in source 1 (ranks 10,923–35,322); pinned regardless |
-| A1 | `ordinals-and-dates` | pinned + 2–4 | Ordinals pinned; score-based ordinals recognition only |
-| A1 | `family-vocab` | pinned + 1–3 | |
-| A1 | `days-months-seasons` | pinned | Closed sets |
-| A1 | `colors-vocab` | pinned + 2–4 | Closed set |
-| A1 | `directions-vocab` | 1–3 | |
-| A1 | `food-drink-vocab`, `home-vocab`, `body-vocab`, `weather-vocab`, `places-town-vocab`, `jobs-vocab` | 2–4 | Topic sets ordered by rank; survival words below band 4 allowed, flagged |
-| A1 | `clothing-vocab` | 3–5 | Subtitles under-represent clothing [I] |
-| A2 | `confusable-verb-pairs` | 1–2 | The verbs named in the map (*vide*, *kende*, *kunne*; *gå*, *køre*; *lægge*, *stille*, *sætte* [V-doc map]) |
-| A2 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | 2–5 | Most new items from bands 3–4; particle verbs ranked from running text |
-| B1 | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` | 3–5 | Admin words weighted by the formal-speech blend (rare in subtitles [I]); English loans in technology keep their Danish gender |
-| B1 | `false-friends` | any band ≤ 5 | Keyed by native language; selection by contrast, order by rank |
-| B1 | `particle-verb-meanings` | 2–5 | Particle verbs as lemmas from running-text counts (Build step 6) |
-| B2 | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab` | 4–6 | `ft`, `danske-taler`, `naat` weight matters here |
-| B2 | `word-building` | 3–6 | Affixes and compounds whose parts are known; compounds credited via the splitter |
-| C1 | `academic-lexicon`, `synonym-precision` | 5–7 | |
-| C1 | `colloquial-lexicon` | 3–7 | Source 1 is film speech, a good fit; `english-in-danish` items kept apart |
-| C1 | `proverbs-and-references` | not ranked | Multi-word units; rank of the rarest content word used only as a difficulty hint |
-| C2 | `connotation-and-nuance` | 5–8 | |
-| C2 | `rare-and-literary-lexicon` | 7–8 | |
+| Level | A1 | A2 | B1 | B2 | C1 | C2 | beyond C2 |
+|---|---|---|---|---|---|---|---|
+| Band(s) the level owns | 1–2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| Lemma ranks | 1–1,000 | 1,001–2,000 | 2,001–3,000 | 3,001–5,000 | 5,001–8,000 | 8,001–12,000 | > 12,000 |
+
+**Learner band** = the highest band of the learner's current level (an A1 learner is in band 2,
+an A2 learner in band 3, and so on) *(judgement)*.
+
+**Vocabulary concepts and the bands they draw from** (all 44 vocabulary concepts of
+`docs/curriculum/da.md` [V-doc]; "pinned" = the hand lists in Build step 8). **Core bands** never
+go above the band of the concept's level; **allowed exceptions** are survival words the can-do
+needs from a higher band, flagged in the data and capped at 30% of a lesson's new items
+*(judgement)*:
+
+| Level | Concept | Core bands | Allowed exceptions (flagged) | Notes |
+|---|---|---|---|---|
+| A1 | `everyday-vocab` | 1–2 | none | Order straight from the rank list; nouns with gender and plural |
+| A1 | `common-verbs` | 1–2 | none | Past forms marked; spoken forms (*ha*, *gi*, *sku*) attached as notes |
+| A1 | `common-adjectives` | 1–2 | a partner of an opposite pair from band 3 | |
+| A1 | `numbers-time` | pinned + 1–2 | none | Numbers pinned whole |
+| A1 | `vigesimal-tens` | pinned | — | Rare in source 1 (ranks 10,923–45,282); pinned regardless |
+| A1 | `ordinals-and-dates` | pinned + 1–2 | none | Ordinals pinned; score-based ordinals recognition only |
+| A1 | `family-vocab` | pinned + 1–2 | survival words from band 3 | |
+| A1 | `days-months-seasons`, `colors-vocab` | pinned | — | Closed sets |
+| A1 | `directions-vocab` | 1–2 | survival words from band 3 | |
+| A1 | `food-drink-vocab`, `home-vocab`, `body-vocab`, `weather-vocab`, `places-town-vocab`, `jobs-vocab` | 1–2 | survival words of rank > 1,000 (bands 3–4) | Topic sets ordered by rank |
+| A1 | `clothing-vocab` | 1–2 | survival words of rank > 1,000 (bands 3–5) | Subtitles under-represent clothing [I] |
+| A2 | `confusable-verb-pairs` | 1–2 | none | The verbs named in the map [V-doc map] |
+| A2 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | 1–3 | survival words from bands 4–5 | Most new items from band 3; particle verbs ranked from running text |
+| B1 | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` | 1–4 | admin words from band 5 | Admin words in band 5 carry the formal-speech blend (rare in subtitles [I]); English loans in technology keep their Danish gender |
+| B1 | `false-friends` | 1–4 | items from band 5 | Keyed by native language; selection by contrast, order by rank |
+| B1 | `particle-verb-meanings` | 1–4 | particle verbs from band 5 | Particle verbs as lemmas from running-text counts (Build step 6) |
+| B2 | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab` | 4–5 | band 6 | The `ft`, `danske-taler`, `naat` blend applies in band 5 and above (Build step 7) |
+| B2 | `word-building` | 3–5 | band 6 | Affixes and compounds whose parts are known; compounds credited via the splitter |
+| C1 | `academic-lexicon`, `synonym-precision` | 5–6 | band 7 | |
+| C1 | `colloquial-lexicon` | 3–6 | band 7 | Source 1 is film speech, a good fit; `english-in-danish` items kept apart |
+| C1 | `proverbs-and-references` | not ranked | — | Multi-word units; rank of the rarest content word used only as a difficulty hint |
+| C2 | `connotation-and-nuance` | 5–7 | band 8 | |
+| C2 | `rare-and-literary-lexicon` | 7 | band 8 | |
 
 **Lessons.** New items are ordered by lemma rank inside each concept; a concept counts as covered
 when its band's items are proven, as `vocabulary-frequency-plan.md` §3.3 and §3.7 describe [V-doc].
-Rare survival words (below band 4 at A1) stay where the can-do needs them, as French does
+Rare survival words (rank > 1,000 at A1, the flagged exceptions above) stay where the can-do needs them, as French does
 [V-doc `vocabulary-frequency-plan.md` §2.5]. The spoken-form flags of Build step 4 feed the
 pronunciation concept `high-frequency-spoken-forms` (recognition first) [V-doc map A1].
 
 **Feed.** As `vocabulary-frequency-plan.md` §3.4 [V-doc]:
-- **Pre-teaching:** the most frequent unknown lemmas of a clip, up to the learner's band + 1.
+- **Pre-teaching:** the most frequent unknown lemmas of a clip, up to the learner's band + 1
+  (learner band as defined above: an A1 learner gets pre-teaching up to band 3, rank 2,000).
 - **Clip ranking** by known-word coverage of the clip's lemmas; a clip's spoken forms count as
   their lemma, so *ha* in a caption is known when *have* is.
 - **English spans** (`english-in-danish` items) are left out of both the numerator and the
@@ -344,13 +373,13 @@ the owner accepts its terms (written-register check); UD Danish-DDT lemma freque
 4. **Abbreviations**: *mr.*, *hr.*, *dr.*, *mrs.*, *st.* in the top 3,000.
 5. **ASCII spellings** with *aa*, *ae*, *oe* (*paa*, *ogsaa*, *vaere*, *faar*).
 6. **Genre bias** of dubbed and translated films (*majestæt* at rank 1,900).
-7. **Score-based tens under-counted** (*halvfems* rank 35,322), hence pinned.
+7. **Score-based tens under-counted** (*halvfems* rank 35,322, *halvfjerds* 45,282), hence pinned.
 8. **Subtitles are scripted and often translated from English** [I]; `spont` and pool captions are
    the fix.
 9. **Leipzig not checked**: bot wall today [V]; to be read in a browser before it is used.
 
 **Tests for the build** *(judgement)*: the sha256 pins match; no output lemma contains a digit;
-*jeg*, *ikke* and *det* are in band 1; every pinned word is present; *halvtreds*, *tres*, *firs* and
-*halvfems* are in band 1; *ha* maps to *have*; the English-artefact list above is absent from the
+*jeg*, *ikke* and *det* are in band 1; every pinned word is present; *halvtreds*, *tres*, *halvfjerds*, *firs*
+and *halvfems* are in band 1; *ha* maps to *have*; the English-artefact list above is absent from the
 Danish ranking; *æ*, *ø*, *å* are never folded; the band edges pass `bandEdgesProblems`
 (`backend/supabase/functions/_shared/lexicon.ts` [V-doc]).

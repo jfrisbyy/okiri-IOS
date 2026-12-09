@@ -184,10 +184,10 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row and contrast notes (pt-BR), `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 [I]; OLE on contraction before proper names [I].
 
 ### `everyday-vocab`
-- **Form:** Core nouns and words of daily life (*persona*, *hombre*, *mujer*, *niño*, *cosa*, *día*, *vez*, *tiempo*, *trabajo*, *casa*), from roughly the first 500 to 1,000 lemmas of a general frequency list [I]. Band and list per `docs/curriculum/frequency/es.md` when it exists.
+- **Form:** Core nouns and words of daily life (*persona*, *hombre*, *mujer*, *niño*, *cosa*, *día*, *vez*, *tiempo*, *trabajo*, *casa*), from bands 1–2 (ranks 1–1,000) of the Spanish frequency plan, the top-ranked nouns, pronouns and function words not owned by another concept [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** All A1 situations: identifying people, things and times. *Tiempo* covers time and weather; *vez* counts occasions.
 - **Pitfalls:** *la gente* is singular (it takes a singular verb), against en and fr plural "people" agreement [I]. en speakers confuse *tiempo*/*vez*/*hora*. Gender of high-frequency nouns (*el día*, *la mano*) for all; fr and pt-BR cognate gender clashes.
-- **Teach and prove:** Picture-word items, choose-the-word, typed recall with article, translate. One productive use = the word typed or said with the correct article in a new context.
+- **Teach and prove:** Picture-word items, choose-the-word, typed recall with article, translate. One productive use = the word typed or said with the correct article in a new context. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; Davies & Davies, *A Frequency Dictionary of Spanish* (2018), existence verified in the map's Sources [V-doc]; band estimate [I].
 
 ### `numbers-time`
@@ -198,94 +198,94 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A1 (cardinals up to the thousands, ordinals to 10.º) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; PCIC Nociones generales A1 [I]; OLE (numerals written as one word) [I].
 
 ### `family-vocab`
-- **Form:** *padre*, *madre*, *hijo*/*hija*, *hermano*/*hermana*, *abuelo*/*abuela*, *tío*/*tía*, *primo*/*prima*, *esposo*/*esposa*, *marido*/*mujer*, *novio*/*novia*, *suegro*, *cuñado*, *sobrino*, *nieto*; *mamá*, *papá*. First 1,000–2,000 lemmas [I].
+- **Form:** *padre*, *madre*, *hijo*/*hija*, *hermano*/*hermana*, *abuelo*/*abuela*, *tío*/*tía*, *primo*/*prima*, *esposo*/*esposa*, *marido*/*mujer*, *novio*/*novia*, *suegro*, *cuñado*, *sobrino*, *nieto*; *mamá*, *papá*. Frequency: bands 1–3, survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Introductions and describing one's family. Masculine plurals cover mixed groups: *padres* = parents, *hermanos* = siblings, *hijos* = children.
 - **Pitfalls:** *parientes* means relatives, not parents (en "parents" false friend). en speakers read *hermanos* as brothers only. *Mujer* means wife as well as woman. pt-BR speakers transfer *pais* (= parents) towards *países* confusion [I].
-- **Teach and prove:** Family tree items, choose-the-word, typed fill-blank, Say-it describing a family. One productive use = a family term with correct gender/number in context.
+- **Teach and prove:** Family tree items, choose-the-word, typed fill-blank, Say-it describing a family. One productive use = a family term with correct gender/number in context. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I].
 
 ### `food-drink-vocab`
-- **Form:** Common foods, drinks and meals: *pan*, *agua*, *leche*, *café*, *carne*, *pollo*, *pescado*, *fruta*, *verdura*, *huevo*, *arroz*; meals *desayuno*, *almuerzo*, *comida*, *cena*. Regional pairs: *papa* (Latin America, Canarias)/*patata* (Spain); *jugo*/*zumo*; beans *frijoles* (Mexico, Central America), *porotos* (Southern Cone), *judías* (Spain) [I]. Top 2,000 lemmas mostly [I].
+- **Form:** Common foods, drinks and meals: *pan*, *agua*, *leche*, *café*, *carne*, *pollo*, *pescado*, *fruta*, *verdura*, *huevo*, *arroz*; meals *desayuno*, *almuerzo*, *comida*, *cena*. Regional pairs: *papa* (Latin America, Canarias)/*patata* (Spain); *jugo*/*zumo*; beans *frijoles* (Mexico, Central America), *porotos* (Southern Cone), *judías* (Spain) [I]. Frequency: bands 1–3, survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Ordering, shopping, talking about meals. *Comida* means food and, in Spain and Mexico, the main midday meal [I].
-- **Pitfalls:** *pez* (live fish) against *pescado* (fish as food) for all. *agua* takes *el* but is feminine (`noun-gender`). en speakers use *dinner*-style mapping of *comida*. pt-BR speakers confuse *cena* with pt *cena* "scene" (not a food error, but a false-friend recall issue) [I].
-- **Teach and prove:** Picture items, typed recall with article, scene target ordering. One productive use = a food or drink word used with correct article in a transaction or description.
+- **Pitfalls:** *pez* (live fish) against *pescado* (fish as food) for all. *agua* takes *el* but is feminine (`noun-gender`). en speakers use *dinner*-style mapping of *comida*. pt-BR speakers confuse *cena* with pt *cena* "scene" (not a food error, but a false-friend recall issue) [I]. pt-BR: *exquisito* means delicious, while pt *esquisito* means odd [I].
+- **Teach and prove:** Picture items, typed recall with article, scene target ordering. One productive use = a food or drink word used with correct article in a transaction or description. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I]; ASALE *Diccionario de americanismos* for regional names [I].
 
 ### `home-vocab`
-- **Form:** Rooms and objects: *casa*, *cocina*, *baño*, *dormitorio*/*habitación*/*cuarto* (*recámara* in Mexico [I]), *sala*/*salón*, *mesa*, *silla*, *cama*, *puerta*, *ventana*; fridge *refrigerador*/*nevera*/*heladera* (Southern Cone) [I]. First 2,000 lemmas [I].
+- **Form:** Rooms and objects: *casa*, *cocina*, *baño*, *dormitorio*/*habitación*/*cuarto* (*recámara* in Mexico [I]), *sala*/*salón*, *mesa*, *silla*, *cama*, *puerta*, *ventana*; fridge *refrigerador*/*nevera*/*heladera* (Southern Cone) [I]. Frequency: bands 1–3, survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Describing where one lives, locating objects with *estar* and *hay*.
 - **Pitfalls:** Regional variants (accept all, produce the general form). *Habitación* is a bedroom or room, not "habitation". *Cuarto* also means "quarter".
-- **Teach and prove:** Room pictures with *hay*/*está*, typed recall, scene target. One productive use = a home word with correct article in a location statement.
+- **Teach and prove:** Room pictures with *hay*/*está*, typed recall, scene target. One productive use = a home word with correct article in a location statement. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I].
 
 ### `colors-vocab`
 - **Form:** *rojo*, *amarillo*, *blanco*, *negro*, *morado* (four forms); *azul*, *verde*, *gris* (number only); brown *marrón* (Spain) / *café* (Latin America, invariable) [I]; *rosa*, *naranja*, *violeta* often invariable [I]; colour + *claro*/*oscuro* invariable.
 - **Use:** Describing objects and clothes; after the noun.
 - **Pitfalls:** Agreement for those with no agreement in their language (en, zh-Hans). Over-agreement of invariable colour nouns (*rosas camisas* type) [I]. fr speakers transfer *marron* invariability to *marrón* [I].
-- **Teach and prove:** Choose-the-form for noun + colour, typed fill-blank. One productive use = a colour adjective correctly agreeing (or correctly invariable) after a noun.
+- **Teach and prove:** Choose-the-form for noun + colour, typed fill-blank. One productive use = a colour adjective correctly agreeing (or correctly invariable) after a noun. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones generales A1 [I].
 
 ### `body-vocab`
-- **Form:** *cabeza*, *pelo*, *cara*, *ojo*, *nariz*, *boca*, *diente*, *mano* (feminine), *brazo*, *pierna*, *pie*, *espalda*, *estómago*. First 2,000 lemmas [I].
+- **Form:** *cabeza*, *pelo*, *cara*, *ojo*, *nariz*, *boca*, *diente*, *mano* (feminine), *brazo*, *pierna*, *pie*, *espalda*, *estómago*. Frequency: bands 1–3, survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Describing people and, at A2, pain with *doler*. The definite article replaces the possessive when the owner is clear (reflexive or indirect object marks the owner).
 - **Pitfalls:** en, zh-Hans and hi speakers use possessives (*mi cabeza*) where Spanish uses the article. Gender of *la mano*. fr speakers' article use is similar (positive) [I].
-- **Teach and prove:** Picture labelling, typed recall, choose article vs possessive. One productive use = a body word with the article where a possessive would be wrong.
+- **Teach and prove:** Picture labelling, typed recall, choose article vs possessive. One productive use = a body word with the article where a possessive would be wrong. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I].
 
 ### `clothing-vocab`
 - **Form:** *camisa*, *pantalón*/*pantalones*, *falda* (*pollera* in the Southern Cone [I]), *vestido*, *zapatos*, *chaqueta* (*chamarra* Mexico, *campera* Argentina [I]), *abrigo*, *suéter*/*jersey* (Spain), *camiseta* (*playera* Mexico, *remera* Argentina [I]), *gorra*, *sombrero*. Verbs *llevar* (wear), *ponerse* (put on).
 - **Use:** Shopping, describing what someone is wearing; *llevar* in the simple present, not the progressive (`estar-gerund-progressive`).
 - **Pitfalls:** Regional variety (accept all). en "wear" calqued as *usar* (acceptable in parts of Latin America) [I]. *Vestido* means dress, not "dressed" only.
-- **Teach and prove:** Picture items, typed recall, Say-it what someone is wearing. One productive use = a clothing word with article and *llevar* in context.
+- **Teach and prove:** Picture items, typed recall, Say-it what someone is wearing. One productive use = a clothing word with article and *llevar* in context. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I]; regional names [I].
 
 ### `weather-vocab`
 - **Form:** *hace calor*/*frío*/*sol*/*viento*/*buen tiempo*/*mal tiempo*; *hay* + noun (*nubes*, *niebla*); *está nublado*; impersonal *llueve*, *nieva*; *la lluvia*, *la nieve*, *el sol*, *grados*. Seasons *primavera*, *verano*, *otoño*, *invierno* (reversed in the southern hemisphere).
 - **Use:** Small talk; weather verbs have no subject.
 - **Pitfalls:** en speakers add a subject "it" and use *es* (*es frío*); fr speakers transfer *il fait* to *hace* (positive). Confusing weather *hace frío* with person *tengo frío* and object *está frío* (all learners).
-- **Teach and prove:** Weather pictures, choose *hace*/*hay*/*está*, typed fill-blank, Say-it the weather. One productive use = a correct weather expression with the right verb.
+- **Teach and prove:** Weather pictures, choose *hace*/*hay*/*está*, typed fill-blank, Say-it the weather. One productive use = a correct weather expression with the right verb. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I].
 
 ### `places-town-vocab`
 - **Form:** *banco*, *farmacia*, *supermercado*, *mercado*, *panadería*, *estación*, *parada*, *hospital*, *escuela*, *iglesia*, *plaza*, *calle*, *cajero automático*; signs *abierto*, *cerrado*, *entrada*, *salida*, *empujar*, *tirar* (Spain) / *jalar* (much of Latin America) [I], *prohibido*, *baños*/*servicios*.
 - **Use:** Finding places, reading signs, asking where something is with *dónde está* / *hay*.
-- **Pitfalls:** *salida* is exit (not "salad"). *Librería* is a bookshop (en false friend); *biblioteca* is library. *Tirar* means pull on doors (en speakers read "throw") [I].
-- **Teach and prove:** Sign recognition items, map scenes, typed recall. One productive use = a place word used in a where-question or answer.
+- **Pitfalls:** *salida* is exit (not "salad"). *Librería* is a bookshop (en false friend); *biblioteca* is library. *Tirar* means pull on doors (en speakers read "throw") [I]. pt-BR: *oficina* is an office, while pt *oficina* is a workshop [I].
+- **Teach and prove:** Sign recognition items, map scenes, typed recall. One productive use = a place word used in a where-question or answer. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I].
 
 ### `directions-vocab`
 - **Form:** *a la derecha*, *a la izquierda*, *(todo) recto* (Spain) / *derecho* (Latin America) [I], *cerca de*, *lejos de*, *al lado de*, *enfrente de*, *delante de*, *detrás de*, *entre*, *encima de*, *debajo de*, *la esquina*, *la cuadra* (Latin America) / *la manzana* (Spain) [I], *girar*/*doblar*.
 - **Use:** Asking and giving directions; *de* in the compound prepositions contracts with *el* (*al lado del*).
 - **Pitfalls:** *derecho* (straight on) against *derecha* (right) for all. Omitting *de* in *cerca de*. hi speakers' postposition order [I].
-- **Teach and prove:** Map tasks (listen and choose the route), typed fill-blank, scene target giving directions. One productive use = a correct direction or position phrase in context.
+- **Teach and prove:** Map tasks (listen and choose the route), typed fill-blank, scene target giving directions. One productive use = a correct direction or position phrase in context. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones generales A1 [I].
 
 ### `jobs-vocab`
 - **Form:** *médico*/*médica*, *profesor*/*profesora*, *enfermero*/*enfermera*, *abogado*/*abogada*, *ingeniero*/*ingeniera*, *camarero*/*camarera* (Spain) / *mesero* (Mexico, Central America) / *mozo* (Southern Cone) [I]; one-form -ista and -nte nouns (*el*/*la dentista*, *periodista*, *estudiante*); *presidenta* and *jefa* in use [I].
 - **Use:** *ser* + job with no article (`indefinite-articles`).
 - **Pitfalls:** Adding *un*/*una* (en). Masculine form for women (zh-Hans, en). *Trabajo* (job) vs *trabajar*.
-- **Teach and prove:** Picture items, choose masculine/feminine form, Say-it what someone does. One productive use = a job noun in the right gender after *ser* without an article.
+- **Teach and prove:** Picture items, choose masculine/feminine form, Say-it what someone does. One productive use = a job noun in the right gender after *ser* without an article. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A1 [I].
 
 ### `days-months-seasons`
 - **Form:** *lunes*, *martes*, *miércoles*, *jueves*, *viernes*, *sábado*, *domingo* (masculine, week starts Monday); *enero* … *diciembre* (*septiembre* or *setiembre* [I]); all lower case. *El lunes* = on Monday; *los lunes* = on Mondays. Dates: *el* + cardinal + *de* + month (+ *de* + year).
 - **Use:** Plans, appointments, birthdays.
 - **Pitfalls:** en speakers capitalise and add *en* before days. Plural *los lunes* is unchanged (`plural-formation`). fr speakers write dates correctly (positive) but may omit *de* [I].
-- **Teach and prove:** Calendar items, typed date writing, listening for a date. One productive use = a correctly written or spoken date or day with *el*/*los*.
+- **Teach and prove:** Calendar items, typed date writing, listening for a date. One productive use = a correctly written or spoken date or day with *el*/*los*. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones generales A1 [I]; OLE (lower-case days and months) [I].
 
 ### `common-adjectives`
-- **Form:** High-frequency pairs: *bueno*/*malo*, *grande*/*pequeño* (*chico* in much of Latin America [I]), *alto*/*bajo*, *nuevo*/*viejo*, *caro*/*barato*, *fácil*/*difícil*, *bonito*/*feo*, *largo*/*corto*, *joven*/*mayor*, *rápido*/*lento*. Top 1,000–2,000 lemmas [I].
+- **Form:** High-frequency pairs: *bueno*/*malo*, *grande*/*pequeño* (*chico* in much of Latin America [I]), *alto*/*bajo*, *nuevo*/*viejo*, *caro*/*barato*, *fácil*/*difícil*, *bonito*/*feo*, *largo*/*corto*, *joven*/*mayor*, *rápido*/*lento*. Frequency: bands 1–2 [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Describing people and things with *ser*/*estar*; *mayor* is the polite word for elderly.
 - **Pitfalls:** *largo* means long (fr *large* and pt-BR *largo* mean wide). *Viejo* for a person can be rude; *mayor* is polite [I]. Agreement as in `adjective-agreement`.
-- **Teach and prove:** Opposite pairs, choose-the-form, typed fill-blank with agreement. One productive use = an adjective used with correct agreement and meaning.
+- **Teach and prove:** Opposite pairs, choose-the-form, typed fill-blank with agreement. One productive use = an adjective used with correct agreement and meaning. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; Davies & Davies (2018) via the map [V-doc]; bands [I].
 
 ### `common-verbs`
 - **Form:** The most frequent verbs as infinitives with present forms: *ser*, *estar*, *tener*, *haber*, *hacer*, *ir*, *poder*, *decir*, *querer*, *saber*, *ver*, *dar*, *llegar*, *pasar*, *poner*, *venir*, *hablar*, *comer*, *vivir*, *trabajar*, *llamar* [I for the exact ranking].
 - **Use:** All A1 functions; most are irregular, so each is learnt with its yo form.
-- **Pitfalls:** Regularising irregulars (all). en "to have" mapped to *haber* instead of *tener*. *Pasar* covers happen, pass and spend time.
-- **Teach and prove:** Typed present forms, choose-the-verb in context, Say-it. One productive use = a correctly conjugated present form of the verb in context.
+- **Pitfalls:** Regularising irregulars (all). en "to have" mapped to *haber* instead of *tener*. *Pasar* covers happen, pass and spend time. fr: *salir* means go out, while fr *salir* means to dirty [I].
+- **Teach and prove:** Typed present forms, choose-the-verb in context, Say-it. One productive use = a correctly conjugated present form of the verb in context. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; Davies & Davies (2018) via the map [V-doc]; ranking [I].
 
 ### `five-vowels`
@@ -361,7 +361,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `introducing-yourself`
 - **Form:** Chunks: *me llamo* + name (*llamarse* learnt as a chunk), *soy* + nationality (lower case) / *soy de* + place, *tengo* + number + *años*, *vivo en*, *hablo* + language (lower case), *mucho gusto*, *encantado*/*encantada*.
 - **Use:** First meetings and forms; *encantado* agrees with the speaker.
-- **Pitfalls:** en speakers say *soy veinte años* and *mi nombre es* (correct but less frequent) [I]; capitalise nationalities and languages. fr speakers transfer *je m'appelle* well (positive). pt-BR speakers' *tenho … anos* is positive. zh-Hans speakers omit the verb.
+- **Pitfalls:** en speakers say *soy veinte años* and *mi nombre es* (correct but less frequent) [I]; capitalise nationalities and languages. fr speakers transfer *je m'appelle* well (positive). pt-BR speakers' *tenho … anos* is positive. zh-Hans speakers omit the verb. pt-BR: *apellido* is the surname, while pt *apelido* is a nickname [I].
 - **Teach and prove:** Scene target (introduce yourself to someone), Say-it, typed short self-introduction with each chunk. One productive use = a correct self-introduction chunk produced in a scene (name, age or origin).
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; CEFR shared id via `can-do.md` [V-doc]; PCIC Funciones A1 [I].
 
@@ -599,59 +599,59 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática A2 [I] (added 2026-12-09, level [I]).
 
 ### `shopping-money-vocab`
-- **Form:** *tienda*, *precio*, *caja*, *efectivo*, *tarjeta*, *cambio*/*vuelto* (Latin America) [I], *descuento*, *oferta*, *rebajas*, *talla* (clothes), *número* (shoes), *kilo*, *medio*, *docena*, *recibo*/*ticket*; currencies *peso*, *euro*, *sol*, *dólar*, *boliviano*, *colón*, *quetzal* [I]. Bands 1,000–3,000 [I].
+- **Form:** *tienda*, *precio*, *caja*, *efectivo*, *tarjeta*, *cambio*/*vuelto* (Latin America) [I], *descuento*, *oferta*, *rebajas*, *talla* (clothes), *número* (shoes), *kilo*, *medio*, *docena*, *recibo*/*ticket*; currencies *peso*, *euro*, *sol*, *dólar*, *boliviano*, *colón*, *quetzal* [I]. Frequency: band 3 first, then bands 1–2 not yet known; survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Shopping, paying, asking sizes and prices.
 - **Pitfalls:** *plata* means money colloquially in much of Latin America [I]. en "size" for shoes is *número*. *Barato*/*caro* agreement.
-- **Teach and prove:** Shop scenes, listening for prices, typed recall. One productive use = a shopping word used correctly in a transaction scene.
+- **Teach and prove:** Shop scenes, listening for prices, typed recall. One productive use = a shopping word used correctly in a transaction scene. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I].
 
 ### `travel-transport-vocab`
-- **Form:** *billete* (Spain) / *boleto* (Latin America) [I], *estación*, *andén*, *vuelo*, *aeropuerto*, *hotel*, *reserva*, *maleta*, *ida y vuelta*; bus *autobús*, *camión* (Mexico), *colectivo* (Argentina), *guagua* (Caribbean, Canarias), *micro* (Chile) [I]; car *coche* (Spain), *carro* (Mexico, Central America, Caribbean, Colombia, Venezuela), *auto* (Southern Cone) [I]. Bands 1,000–3,000 [I].
+- **Form:** *billete* (Spain) / *boleto* (Latin America) [I], *estación*, *andén*, *vuelo*, *aeropuerto*, *hotel*, *reserva*, *maleta*, *ida y vuelta*; bus *autobús*, *camión* (Mexico), *colectivo* (Argentina), *guagua* (Caribbean, Canarias), *micro* (Chile) [I]; car *coche* (Spain), *carro* (Mexico, Central America, Caribbean, Colombia, Venezuela), *auto* (Southern Cone) [I]. Frequency: band 3 first, then bands 1–2 not yet known; survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Buying tickets, asking times and platforms, hotel check-in. *En* + vehicle; *a pie*.
 - **Pitfalls:** Regional variants (accept all, produce the general Latin American form). *Camión* means truck outside Mexico [I].
-- **Teach and prove:** Station and hotel scenes, typed recall, listening to announcements. One productive use = a travel word used in a scene.
+- **Teach and prove:** Station and hotel scenes, typed recall, listening to announcements. One productive use = a travel word used in a scene. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I]; regional names [I].
 
 ### `health-vocab`
-- **Form:** *doler* (ue) built like *gustar* (*me duele*/*duelen* + body part with article); *tener fiebre*, *tos*, *gripe*, *resfriado*; *médico*, *farmacia*, *receta*, *pastilla*, *cita*; *estar enfermo*. Bands 1,000–3,000 [I].
+- **Form:** *doler* (ue) built like *gustar* (*me duele*/*duelen* + body part with article); *tener fiebre*, *tos*, *gripe*, *resfriado*; *médico*, *farmacia*, *receta*, *pastilla*, *cita*; *estar enfermo*. Frequency: band 3 first, then bands 1–2 not yet known; survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Describing symptoms at a doctor or pharmacy.
 - **Pitfalls:** en speakers say *mi cabeza duele* (person-subject pattern) and use *constipado* for constipated (in Spain it means having a cold; constipated is *estreñido*) [I]. *Embarazada* means pregnant (en, fr). pt-BR speakers transfer *ter dor de* frames as *tener dolor de* (acceptable) [I].
-- **Teach and prove:** Doctor scenes, choose *duele*/*duelen*, Say-it symptoms. One productive use = a correct *doler* construction or symptom word in a scene.
+- **Teach and prove:** Doctor scenes, choose *duele*/*duelen*, Say-it symptoms. One productive use = a correct *doler* construction or symptom word in a scene. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row and contrast notes (en), `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I].
 
 ### `daily-routine-vocab`
 - **Form:** Reflexive routine verbs (`reflexive-verbs`), *desayunar*, *almorzar*, *cenar*, *trabajar*, *estudiar*; time words *temprano*, *tarde*, *por la mañana*, *luego*, *después*, *a las* + hour.
 - **Use:** Describing a typical day.
 - **Pitfalls:** Missing reflexive pronouns (en, zh-Hans, pt-BR). *Tarde* (late / afternoon). *Almorzar* is ue.
-- **Teach and prove:** Day-sequence items, Say-it about one's day. One productive use = a routine verb correctly conjugated with time expression.
+- **Teach and prove:** Day-sequence items, Say-it about one's day. One productive use = a routine verb correctly conjugated with time expression. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I].
 
 ### `leisure-sports-vocab`
 - **Form:** *jugar* (ue) *a* + game or sport (*al fútbol*; in much of Latin America *jugar fútbol* without *a* is common [I]); *tocar* + instrument; *ver la tele*, *salir*, *pasear*, *leer*, *nadar*, *correr*, *bailar*, *cine*, *música*, *deporte*.
 - **Use:** Talking about hobbies with *gustar*, frequency words.
 - **Pitfalls:** en speakers use *jugar* for instruments ("play the guitar"); fr speakers transfer *jouer de* as *jugar de* [I]; pt-BR speakers transfer *tocar* correctly (positive) but *jogar* + sport without *a* [I].
-- **Teach and prove:** Choose *jugar*/*tocar*, typed fill-blank, Say-it about hobbies. One productive use = correct *jugar a* or *tocar* with an activity.
+- **Teach and prove:** Choose *jugar*/*tocar*, typed fill-blank, Say-it about hobbies. One productive use = correct *jugar a* or *tocar* with an activity. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I].
 
 ### `describing-people`
 - **Form:** *ser* + build and character (*alto*, *simpático*, *tímido*); *tener* + hair and eyes (*el pelo largo*, *los ojos azules*); *llevar* + clothes, glasses (*gafas* in Spain, *lentes*/*anteojos* in Latin America [I]), beard.
 - **Use:** Describing appearance and personality.
 - **Pitfalls:** en speakers use *ser* for hair (*es pelo rubio*) and *estar* for character. *Simpático* means nice/friendly, not sympathetic (en false friend). Agreement of adjectives (en, zh-Hans).
-- **Teach and prove:** Picture description, choose *ser*/*tener*/*llevar*, Say-it. One productive use = a correct frame and agreeing adjective in a description.
+- **Teach and prove:** Picture description, choose *ser*/*tener*/*llevar*, Say-it. One productive use = a correct frame and agreeing adjective in a description. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I].
 
 ### `feelings-vocab`
 - **Form:** *estar* + *contento*, *triste*, *cansado*, *enojado* (Latin America) / *enfadado* (Spain) [I], *nervioso*, *preocupado*, *aburrido*, *sorprendido*; *ser feliz* and *estar feliz* both used [I]; *tener miedo*.
 - **Use:** Moods and reactions.
 - **Pitfalls:** *ser*/*estar* choice (en, fr, hi). *Aburrido* with *ser* means boring (B1 shift). *Molesto* means annoyed, not molested (en false friend).
-- **Teach and prove:** Face pictures, choose the verb, Say-it how you feel. One productive use = *estar* + agreeing feeling adjective in context.
+- **Teach and prove:** Face pictures, choose the verb, Say-it how you feel. One productive use = *estar* + agreeing feeling adjective in context. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I].
 
 ### `nature-and-animals-vocab`
-- **Form:** *perro*, *gato*, *pájaro*, *caballo*, *vaca*, *pez*, *árbol*, *flor* (feminine), *río*, *mar* (masculine in standard use), *montaña*, *playa*, *campo*, *bosque*, *lago*, *isla*. Bands 1,000–3,000 [I].
+- **Form:** *perro*, *gato*, *pájaro*, *caballo*, *vaca*, *pez*, *árbol*, *flor* (feminine), *río*, *mar* (masculine in standard use), *montaña*, *playa*, *campo*, *bosque*, *lago*, *isla*. Frequency: band 3 first, then bands 1–2 not yet known; survival words any rank [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Describing places, trips, pets (with personal *a*).
 - **Pitfalls:** fr and pt-BR gender clashes (*la flor* fine for pt-BR; *el mar* vs fr *la mer*). *pez*/*pescado* (all). *Campo* = countryside or field.
-- **Teach and prove:** Picture items, typed recall with article. One productive use = a nature word with correct article in context.
+- **Teach and prove:** Picture items, typed recall with article. One productive use = a nature word with correct article in context. Mastery of the field needs 8 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas A2 [I].
 
 ### `saber-vs-conocer`
@@ -923,31 +923,31 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Gramática B1 [I] (added 2026-12-09, level [I]).
 
 ### `work-and-study-vocab`
-- **Form:** *empresa*, *oficina*, *jefe*, *sueldo*/*salario*, *entrevista*, *currículum* (*hoja de vida* in Colombia and elsewhere [I]), *contrato*, *prácticas* (Spain) / *pasantía* (Latin America) [I]; *colegio* (school, not college), *universidad*, *facultad*, *carrera* (degree course), *asignatura*/*materia*, *nota*, *examen*, *título*; system names by country (*bachillerato*, *preparatoria*) [I]. Bands 2,000–4,000 [I].
+- **Form:** *empresa*, *oficina*, *jefe*, *sueldo*/*salario*, *entrevista*, *currículum* (*hoja de vida* in Colombia and elsewhere [I]), *contrato*, *prácticas* (Spain) / *pasantía* (Latin America) [I]; *colegio* (school, not college), *universidad*, *facultad*, *carrera* (degree course), *asignatura*/*materia*, *nota*, *examen*, *título*; system names by country (*bachillerato*, *preparatoria*) [I]. Frequency: band 4, then lower bands not yet known [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Applying for jobs, describing studies.
 - **Pitfalls:** *colegio* ≠ college; *carrera* ≠ career only; *oficina* is office but pt-BR *oficina* is workshop [I]. *Éxito* = success (en "exit").
-- **Teach and prove:** Scene targets (interview, enrolment), typed recall. One productive use = a work or study word used correctly in context.
+- **Teach and prove:** Scene targets (interview, enrolment), typed recall. One productive use = a work or study word used correctly in context. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas B1 [I].
 
 ### `technology-internet-vocab`
-- **Form:** *computadora* (Latin America) / *ordenador* (Spain), *celular* / *móvil*, *pantalla*, *teclado*, *archivo*, *contraseña*/*clave*, *descargar*/*bajar*, *subir*, *aplicación*, *red*, *correo electrónico*, *enlace*, *wifi* [I]. Bands 2,000–5,000 [I].
+- **Form:** *computadora* (Latin America) / *ordenador* (Spain), *celular* / *móvil*, *pantalla*, *teclado*, *archivo*, *contraseña*/*clave*, *descargar*/*bajar*, *subir*, *aplicación*, *red*, *correo electrónico*, *enlace*, *wifi* [I]. Frequency: band 4, then lower bands not yet known [V-doc `docs/curriculum/frequency/es.md` §Lessons and feed].
 - **Use:** Devices, apps and online life.
 - **Pitfalls:** Regional pairs (accept both, produce Latin American). Anglicisms are frequent and accepted in speech (*chatear*, *el link*) [I].
-- **Teach and prove:** Picture items, typed recall, scene target (tech problem). One productive use = a tech word used correctly in context.
+- **Teach and prove:** Picture items, typed recall, scene target (tech problem). One productive use = a tech word used correctly in context. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas B1 [I].
 
 ### `housing-vocab`
 - **Form:** *alquilar* (*rentar* in Mexico [I]), *alquiler*/*renta*, *departamento* (Latin America) / *piso* (Spain) / *apartamento*, *barrio*, *vecino*, *dueño*/*propietario*, *inquilino*, *depósito*/*fianza*, *plomero* (Latin America) / *fontanero* (Spain) [I], *gotera*, *calefacción*, *luz* (electricity).
 - **Use:** Renting, describing neighbourhoods, reporting household problems.
 - **Pitfalls:** *piso* = floor and flat in Spain. Regional variants (accept all). *Luz* for the electricity bill (en learners miss it) [I].
-- **Teach and prove:** Scene targets (renting, reporting a repair), typed recall. One productive use = a housing word in a problem or renting scene.
+- **Teach and prove:** Scene targets (renting, reporting a repair), typed recall. One productive use = a housing word in a problem or renting scene. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas B1 [I].
 
 ### `everyday-admin-vocab`
 - **Form:** *cuenta*, *transferencia*, *ventanilla*, *trámite*, *cita* (*turno* in the Southern Cone [I]), *formulario*, *rellenar*/*llenar*, *firmar*, *fotocopia*, *sello*; identity documents *DNI* (Spain, Argentina, Peru), *cédula* (many Latin American countries), *CURP* (Mexico), *RUT* (Chile) [I].
 - **Use:** Banks, offices, appointments.
 - **Pitfalls:** Country-specific names (accept all). *Firmar* (sign), not "confirm" (en).
-- **Teach and prove:** Form and office scenes, typed recall. One productive use = an admin word used correctly in a scene.
+- **Teach and prove:** Form and office scenes, typed recall. One productive use = an admin word used correctly in a scene. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** Map row, `docs/curriculum/es.md` [V-doc]; PCIC Nociones específicas B1 [I]; country document names [I].
 
 ### `false-friends`
@@ -1243,35 +1243,35 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** The word field of news and media: outlets, sections, headline verbs and nouns, reporting verbs, roles (journalist, correspondent, editor), formats (interview, report, column, editorial). Mostly within the 3,000-5,000 lemma band of the B2 target.
 - **Use:** Reading headlines and short articles, listening to news bulletins and discussing current events. Headlines use the present tense for past events, the infinitive for announcements and often drop articles.
 - **Pitfalls:** False friends: *editor* (publisher, also editor), *suceso* (event, crime item, not "success"), *actual* (current), *noticia* (one news item, countable). English and French speakers trust cognates; pt-BR speakers mix near-identical forms. Gender traps: *el tema*, *el problema*, *la radio*.
-- **Teach and prove:** Tap-to-learn on real headlines from the feed; match headline to topic; typed recall of reporting verbs. Productive use: one field word used correctly in a summary of a news item.
+- **Teach and prove:** Tap-to-learn on real headlines from the feed; match headline to topic; typed recall of reporting verbs. Productive use: one field word used correctly in a summary of a news item. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** PCIC Nociones específicas B2, información y medios de comunicación [I]; es.md vocabulary targets (B2 ~5,000 lemmas) [V-doc].
 
 ### `society-politics-vocab`
 - **Form:** Government and institutions, elections and parties, social issues, rights and justice, with country-specific names (parliament names, ministries, heads of state) shown per country. B2 band, ~3,000-5,000 lemmas.
 - **Use:** Following political news and debates, expressing opinions about social issues. Institution names differ by country and should be taught as labels with the country named.
 - **Pitfalls:** *política* is both "politics" and "policy" (English speakers); *gobierno* vs *administración*; *pueblo* (people, nation, village). Country-specific titles taught as if universal. pt-BR and French speakers transfer cognates with gender differences.
-- **Teach and prove:** Tap-to-learn on news items; category sorting; typed recall. Productive use: one field word used correctly when stating a view on a social issue.
+- **Teach and prove:** Tap-to-learn on news items; category sorting; typed recall. Productive use: one field word used correctly when stating a view on a social issue. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** PCIC Nociones específicas B2, política y sociedad [I].
 
 ### `business-and-economy-vocab`
 - **Form:** Companies and their parts, markets, prices, inflation, taxes, banking, employment and unemployment, trade. B2 band, ~3,000-5,000 lemmas.
 - **Use:** Reading economic news, talking about work and the cost of living, basic professional exchanges.
 - **Pitfalls:** *empresa* vs *compañía* vs *firma* (*firma* is also "signature"); *éxito* (not exit); *cobrar* (charge, be paid) vs *pagar*; *billón* is a million million, not the English short-scale billion (English speakers misread numbers by a factor of a thousand). Regional terms for money and jobs vary.
-- **Teach and prove:** Tap-to-learn on business news; numbers drill with *millón*, *mil millones* and *billón*; typed recall. Productive use: one field word used correctly in a typed answer about work or prices.
+- **Teach and prove:** Tap-to-learn on business news; numbers drill with *millón*, *mil millones* and *billón*; typed recall. Productive use: one field word used correctly in a typed answer about work or prices. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** PCIC Nociones específicas B2, economía e industria [I]; DPD *billón* [I].
 
 ### `science-environment-vocab`
 - **Form:** Climate and weather extremes, energy sources, pollution and recycling, health science, research and its methods. B2 band.
 - **Use:** Reading science and environment news, discussing climate and health.
 - **Pitfalls:** Many Greek and Latin cognates with Spanish stress and spelling (*-ción*, *-logía*, *-ismo*); gender of *-ma* nouns (*el clima*, *el sistema*, *el programa*: masculine) and *el agua* (feminine with *el*). English and French speakers misplace stress on cognates; zh-Hans speakers have no cognate support.
-- **Teach and prove:** Tap-to-learn on articles; gender choose-the-form for *-ma* nouns; typed recall. Productive use: one field word with correct gender and agreement.
+- **Teach and prove:** Tap-to-learn on articles; gender choose-the-form for *-ma* nouns; typed recall. Productive use: one field word with correct gender and agreement. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** PCIC Nociones específicas B2, ciencia y tecnología; geografía y naturaleza [I].
 
 ### `arts-culture-vocab`
 - **Form:** Film, literature, music, theatre and the visual arts: genres, roles, parts of a work, and evaluative adjectives for reviewing a work. B2 band.
 - **Use:** Talking about and recommending a work, reading reviews, describing plot and style.
 - **Pitfalls:** *película* vs *film*; *novela* (novel, also soap opera via *telenovela*); *argumento* (plot, also argument); *crítica* (review and critic); *estreno* (premiere). English and French speakers misuse cognates; gender of *el tema*, *el drama*, *el poema*.
-- **Teach and prove:** Tap-to-learn on reviews; scene target recommending a film; typed recall of evaluative adjectives. Productive use: one field word used correctly in talking about a work.
+- **Teach and prove:** Tap-to-learn on reviews; scene target recommending a film; typed recall of evaluative adjectives. Productive use: one field word used correctly in talking about a work. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** PCIC Nociones específicas B2, arte y literatura [I].
 
 ### `word-building`
@@ -1469,7 +1469,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Abstract nouns (*hipótesis*, *planteamiento*, *enfoque*, *ámbito*), reporting verbs (*plantear*, *sostener*, *matizar*, *cuestionar*), hedges (*cabe señalar*, *parece indicar*), and connectors of academic text. C1 band, ~5,000-8,000 lemmas.
 - **Use:** Reading and writing academic and specialised texts.
 - **Pitfalls:** Cognate traps (*eventual*, *actual*, *sensible*, *asumir* in the sense of "suppose", widely used but debated); *la hipótesis* (feminine, invariant plural *las hipótesis*). English and French speakers over-rely on cognates.
-- **Teach and prove:** Tap-to-learn on academic text; choose the reporting verb for a stance. Productive use: one academic field word used with the correct collocation in a written answer.
+- **Teach and prove:** Tap-to-learn on academic text; choose the reporting verb for a stance. Productive use: one academic field word used with the correct collocation in a written answer. Mastery of the field needs 10 distinct lemmas from the concept's band list (frequency/es.md §Lessons and feed), each produced once in a typed or spoken answer; the single use above counts as one of them [V-doc `frequency/es.md`].
 - **Sources:** PCIC Nociones generales C1 [I]; CEFR shared id [V-doc can-do.md §2]; es.md vocabulary targets (C1 ~8,000+) [V-doc].
 
 ### `proverbs-and-references`

@@ -8,6 +8,7 @@
 //  is set it is asked for next; with no PIN, the first entry offers to set one (optional).
 //
 
+import Foundation
 import SwiftUI
 
 struct ParentGateView: View {

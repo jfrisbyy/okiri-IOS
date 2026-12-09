@@ -8,6 +8,7 @@
 //  This is the only place the app asks for the microphone / speech permission.
 //
 
+import Foundation
 import SwiftUI
 import UIKit
 

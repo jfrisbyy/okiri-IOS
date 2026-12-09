@@ -9,6 +9,7 @@
 //  line and then move on without depending on a callback that a stop() could swallow.
 //
 
+import Foundation
 import SwiftUI
 
 extension KidsAppModel {

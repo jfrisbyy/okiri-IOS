@@ -6,6 +6,7 @@
 //  avatar from our set, an age band and a language. Nothing else: no full name, no birthday, no photo.
 //
 
+import Foundation
 import SwiftUI
 
 struct ChildEditorView: View {

@@ -9,6 +9,7 @@
 //  Finishing a song for the first time earns its sticker (the app model does that).
 //
 
+import Foundation
 import SwiftUI
 
 struct SingAlongView: View {

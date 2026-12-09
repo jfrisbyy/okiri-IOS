@@ -8,6 +8,7 @@
 //  Nothing about the grown-up is recorded: no name, no answers, no score; only a count of starts.
 //
 
+import Foundation
 import SwiftUI
 
 /// Per-child section in ChildDetailView.

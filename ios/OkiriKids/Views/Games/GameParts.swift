@@ -7,6 +7,7 @@
 //  Game logic itself lives in the engine (Engine/KidsGames.swift).
 //
 
+import Foundation
 import SwiftUI
 
 extension KidsAppModel {

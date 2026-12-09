@@ -106,7 +106,7 @@ nonisolated struct ReviewedSourceAnalysis: Codable, Sendable {
               let fields = (try? JSONSerialization.jsonObject(with: encoded)) as? [String: Any],
               let request = await ProxyClient.post("lessons", json: [
                   "v": 1, "op": "reviewedScript", "reference": fields,
-              ], timeout: 8),
+              ], timeout: Tuning.reviewedScriptRequestTimeout),
               let (data, response) = try? await session.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200,
               !Task.isCancelled,

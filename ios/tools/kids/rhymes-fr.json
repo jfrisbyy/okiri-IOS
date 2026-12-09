@@ -1,0 +1,97 @@
+{
+ "_doc": "Verbatim public-domain rhyme texts for the Okiri Kids French pack, fetched from fr.wikisource.org as raw wikitext (index.php?title=<Page>&action=raw). `raw.text` is the exact excerpt from the transcluded Page: wikitext; build_kids_content.py derives the lines from it (de-hyphenation only, rule named in `raw.derive`) and fails if they differ from `lines`. Never edit `lines` by hand or from memory: re-fetch and re-copy. English meaning lines stay null: no source gives a translation and we do not write our own. Only backlog items (marketing/ideas/data/rhymes/fr.json) with an empty `sensitivity` list are used.",
+ "fetchedOn": "2026-12-09",
+ "rhymes": [
+  {
+   "id": "fr.rhyme.frere-jacques",
+   "backlogId": "frere-jacques",
+   "title": "Frère Jacques",
+   "kind": "song",
+   "minBand": "4-6",
+   "source": {
+    "title": "Wikisource: Rondes populaires enfantines (Amand Girard)",
+    "url": "https://fr.wikisource.org/wiki/Rondes_populaires_enfantines/Fr%C3%A8re_Jacques",
+    "licence": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+    "credit": "Traditional round. Rondes populaires enfantines, Amand Girard, Paris, p. 35; transcribed by Wikisource contributors."
+   },
+   "rawPages": [
+    {
+     "page": "Rondes_populaires_enfantines/Frère_Jacques",
+     "rawUrl": "https://fr.wikisource.org/w/index.php?title=Rondes_populaires_enfantines/Fr%C3%A8re_Jacques&action=raw",
+     "note": "transcludes <pages index=\"Rondes populaires enfantines.djvu\" from=37 to=37 onlysection=s1>"
+    },
+    {
+     "page": "Page:Rondes populaires enfantines.djvu/37",
+     "rawUrl": "https://fr.wikisource.org/w/index.php?title=Page:Rondes_populaires_enfantines.djvu/37&action=raw",
+     "note": "section s1: the score; first \\addlyrics block, first verse. Section s2 on the same page prints the same words as a <poem> (used as the cross-check)."
+    }
+   ],
+   "fetchedOn": "2026-12-09",
+   "kept": "The whole song as printed: its one verse (4 lines). The repeat after the double bar in the score is the same verse again.",
+   "raw": {
+    "derive": "lilypond-keep-hyphen",
+    "text": "    Frè -- re Jac -- ques, frè -- re Jac -- ques,\n    Dor -- mez- vous_? dor -- mez- vous_?\n    Son -- nez les ma -- ti -- nes_; son -- nez les ma -- ti -- nes_;\n    Din din don. Din din don."
+   },
+   "crossCheck": {
+    "derive": "poem",
+    "text": "Frère Jacques, frère Jacques,\nDormez-vous ? dormez-vous ?\nSonnez les matines ; sonnez les matines ;\nDin din don. Din din don."
+   },
+   "lines": [
+    "Frère Jacques, frère Jacques,",
+    "Dormez-vous ? dormez-vous ?",
+    "Sonnez les matines ; sonnez les matines ;",
+    "Din din don. Din din don."
+   ]
+  },
+  {
+   "id": "fr.rhyme.sur-le-pont-d-avignon",
+   "backlogId": "pont-avignon",
+   "title": "Sur le pont d’Avignon",
+   "kind": "song",
+   "minBand": "4-6",
+   "source": {
+    "title": "Wikisource: Chansons et rondes enfantines (Weckerlin, 1870)",
+    "url": "https://fr.wikisource.org/wiki/Sur_le_pont_d%E2%80%99Avignon_(Weckerlin_1870)",
+    "licence": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+    "credit": "Traditional (chanson mimée). Chansons et rondes enfantines, ed. Jean-Baptiste Weckerlin, Garnier, Paris, 1870, p. 20; transcribed by Wikisource contributors."
+   },
+   "rawPages": [
+    {
+     "page": "Sur_le_pont_d’Avignon_(Weckerlin_1870)",
+     "rawUrl": "https://fr.wikisource.org/w/index.php?title=Sur_le_pont_d%E2%80%99Avignon_(Weckerlin_1870)&action=raw",
+     "note": "transcludes <pages index=\"Weckerlin - Chansons et rondes enfantines, Garnier, 1870.djvu\" from=34 to=35>"
+    },
+    {
+     "page": "Page:Weckerlin - Chansons et rondes enfantines, Garnier, 1870.djvu/34",
+     "rawUrl": "https://fr.wikisource.org/w/index.php?title=Page:Weckerlin_-_Chansons_et_rondes_enfantines,_Garnier,_1870.djvu/34&action=raw",
+     "note": "the score's \\addlyrics block (the words); footnote markers (1) and (2) are gesture notes (\"On salue du chapeau.\", \"On fait une révérence.\") and are dropped from the sung line."
+    },
+    {
+     "page": "Page:Weckerlin - Chansons et rondes enfantines, Garnier, 1870.djvu/35",
+     "rawUrl": "https://fr.wikisource.org/w/index.php?title=Page:Weckerlin_-_Chansons_et_rondes_enfantines,_Garnier,_1870.djvu/35&action=raw",
+     "note": "a page image only; no text"
+    }
+   ],
+   "fetchedOn": "2026-12-09",
+   "kept": "The refrain and the two printed gesture lines (the whole sung text in the score). Weckerlin's list of variant gesture lines below the score (abbés, soldats, buveurs, gamins) is not used.",
+   "raw": {
+    "derive": "lilypond-drop-hyphen",
+    "text": "Sur le pont d’A- vi- gnon,\nL’on y pas- se, l’on y dan- se,\nSur le pont d’A- vi- gnon,\nL’on y dan- se tout en rond.\nLes mes- sieurs font comm’ \\markup { \\concat { \"ça, \" { \\teeny \\raise #0.6 (1) }}}\nLes da- mes font comm’ \\markup { \\concat { \"ça \" { \\teeny \\raise #0.6 (2) } …}}"
+   },
+   "lines": [
+    "Sur le pont d’Avignon,",
+    "L’on y passe, l’on y danse,",
+    "Sur le pont d’Avignon,",
+    "L’on y danse tout en rond.",
+    "Les messieurs font comm’ ça,",
+    "Les dames font comm’ ça …"
+   ]
+  }
+ ],
+ "_dropped": [
+  {
+   "id": "fr.tale.le-corbeau-et-le-renard",
+   "why": "The fable's fox is a flatterer who tricks the crow; the Kids mascot is a fox. Held for the owner (K2) rather than shipped in v1."
+  }
+ ]
+}

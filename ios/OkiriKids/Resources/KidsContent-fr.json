@@ -1,0 +1,3607 @@
+{
+  "foxLines": [
+    {
+      "audio": null,
+      "id": "hello.1",
+      "text": "Hello, friend! Ready for today's adventure?"
+    },
+    {
+      "audio": null,
+      "id": "intro.homeHunt",
+      "text": "Let's go on a hunt around your home!"
+    },
+    {
+      "audio": null,
+      "id": "intro.listenAndRepeat",
+      "text": "Listen to me, then you say it too!"
+    },
+    {
+      "audio": null,
+      "id": "intro.listenAndTap",
+      "text": "Listen to the word, then tap its picture!"
+    },
+    {
+      "audio": null,
+      "id": "intro.memoryMatch",
+      "text": "Let's find the pairs. Flip two cards!"
+    },
+    {
+      "audio": null,
+      "id": "intro.sentenceBlocks",
+      "text": "Let's build a sentence, one block at a time."
+    },
+    {
+      "audio": null,
+      "id": "intro.singAlong",
+      "text": "Time to sing! Sing along with me."
+    },
+    {
+      "audio": null,
+      "id": "intro.story",
+      "text": "Get cosy. Here comes a story."
+    },
+    {
+      "audio": null,
+      "id": "intro.teachTheFox",
+      "text": "Oh no, I forgot a word! Can you teach me?"
+    },
+    {
+      "audio": null,
+      "id": "praise.1",
+      "text": "Great try! Listen again…"
+    },
+    {
+      "audio": null,
+      "id": "praise.2",
+      "text": "You did it!"
+    },
+    {
+      "audio": null,
+      "id": "praise.3",
+      "text": "Nice listening!"
+    },
+    {
+      "audio": null,
+      "id": "praise.4",
+      "text": "Ooh, good one!"
+    },
+    {
+      "audio": null,
+      "id": "praise.5",
+      "text": "Great try! Let's hear it once more."
+    },
+    {
+      "audio": null,
+      "id": "praise.6",
+      "text": "Thank you for teaching me!"
+    },
+    {
+      "audio": null,
+      "id": "praise.7",
+      "text": "You found it! Well done."
+    },
+    {
+      "audio": null,
+      "id": "sleep.done",
+      "text": "All done for today! See you tomorrow."
+    },
+    {
+      "audio": null,
+      "id": "sleep.limit",
+      "text": "That's our playtime for today. Time to rest. See you soon."
+    },
+    {
+      "audio": null,
+      "id": "stretch.1",
+      "text": "Time for a stretch! Reach up high like a tree."
+    },
+    {
+      "audio": null,
+      "id": "stretch.2",
+      "text": "Let's wiggle and take a big, slow breath."
+    }
+  ],
+  "language": "fr",
+  "languageName": "French",
+  "packVersion": "2026-12-09.1",
+  "rhymes": [
+    {
+      "audio": null,
+      "id": "fr.rhyme.frere-jacques",
+      "keyWords": [
+        "fr.family.frere"
+      ],
+      "kind": "song",
+      "lines": [
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Frère Jacques, frère Jacques,"
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Dormez-vous ? dormez-vous ?"
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Sonnez les matines ; sonnez les matines ;"
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Din din don. Din din don."
+        }
+      ],
+      "minBand": "4-6",
+      "source": {
+        "credit": "Traditional round. Rondes populaires enfantines, Amand Girard, Paris, p. 35; transcribed by Wikisource contributors.",
+        "licence": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+        "title": "Wikisource: Rondes populaires enfantines (Amand Girard)",
+        "url": "https://fr.wikisource.org/wiki/Rondes_populaires_enfantines/Fr%C3%A8re_Jacques"
+      },
+      "title": "Frère Jacques"
+    },
+    {
+      "audio": null,
+      "id": "fr.rhyme.sur-le-pont-d-avignon",
+      "keyWords": [
+        "fr.places.pont"
+      ],
+      "kind": "song",
+      "lines": [
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Sur le pont d’Avignon,"
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "L’on y passe, l’on y danse,"
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Sur le pont d’Avignon,"
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "L’on y danse tout en rond."
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Les messieurs font comm’ ça,"
+        },
+        {
+          "end": null,
+          "english": null,
+          "start": null,
+          "text": "Les dames font comm’ ça …"
+        }
+      ],
+      "minBand": "4-6",
+      "source": {
+        "credit": "Traditional (chanson mimée). Chansons et rondes enfantines, ed. Jean-Baptiste Weckerlin, Garnier, Paris, 1870, p. 20; transcribed by Wikisource contributors.",
+        "licence": "public domain (traditional text); Wikisource transcription CC BY-SA 4.0",
+        "title": "Wikisource: Chansons et rondes enfantines (Weckerlin, 1870)",
+        "url": "https://fr.wikisource.org/wiki/Sur_le_pont_d%E2%80%99Avignon_(Weckerlin_1870)"
+      },
+      "title": "Sur le pont d’Avignon"
+    }
+  ],
+  "schemaVersion": 1,
+  "sentences": [
+    {
+      "audio": null,
+      "blocks": [
+        "Au",
+        "printemps,",
+        "les",
+        "fleurs",
+        "poussent."
+      ],
+      "english": "In spring the flowers grow.",
+      "id": "fr.sentence.au-printemps-les-fleurs-poussent",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Au printemps, les fleurs poussent."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "C'est",
+        "une",
+        "fleur",
+        "rose."
+      ],
+      "english": "It's a pink flower.",
+      "id": "fr.sentence.c-est-une-fleur-rose",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "C'est une fleur rose."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Elle",
+        "a",
+        "les",
+        "yeux",
+        "bleus."
+      ],
+      "english": "She has blue eyes.",
+      "id": "fr.sentence.elle-a-les-yeux-bleus",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Elle a les yeux bleus."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Elle",
+        "boit",
+        "du",
+        "lait."
+      ],
+      "english": "She drinks milk.",
+      "id": "fr.sentence.elle-boit-du-lait",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Elle boit du lait."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Elle",
+        "porte",
+        "une",
+        "robe",
+        "rouge."
+      ],
+      "english": "She is wearing a red dress.",
+      "id": "fr.sentence.elle-porte-une-robe-rouge",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Elle porte une robe rouge."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "En",
+        "automne,",
+        "les",
+        "feuilles",
+        "tombent."
+      ],
+      "english": "In autumn the leaves fall.",
+      "id": "fr.sentence.en-automne-les-feuilles-tombent",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "En automne, les feuilles tombent."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Ferme",
+        "la",
+        "porte."
+      ],
+      "english": "Close the door.",
+      "id": "fr.sentence.ferme-la-porte",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Ferme la porte."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Il",
+        "a",
+        "un",
+        "chat",
+        "noir."
+      ],
+      "english": "He has a black cat.",
+      "id": "fr.sentence.il-a-un-chat-noir",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Il a un chat noir."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Il",
+        "pleut,",
+        "mets",
+        "ton",
+        "manteau."
+      ],
+      "english": "It's raining, put on your coat.",
+      "id": "fr.sentence.il-pleut-mets-ton-manteau",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Il pleut, mets ton manteau."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Il",
+        "porte",
+        "un",
+        "tee-shirt",
+        "bleu."
+      ],
+      "english": "He is wearing a blue T-shirt.",
+      "id": "fr.sentence.il-porte-un-tee-shirt-bleu",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Il porte un tee-shirt bleu."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Il",
+        "y",
+        "a",
+        "du",
+        "soleil",
+        "ce",
+        "matin."
+      ],
+      "english": "It's sunny this morning.",
+      "id": "fr.sentence.il-y-a-du-soleil-ce-matin",
+      "minBand": "10-12",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Il y a du soleil ce matin."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Il",
+        "y",
+        "a",
+        "un",
+        "gros",
+        "nuage",
+        "gris."
+      ],
+      "english": "There's a big grey cloud.",
+      "id": "fr.sentence.il-y-a-un-gros-nuage-gris",
+      "minBand": "10-12",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Il y a un gros nuage gris."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "J'adore",
+        "le",
+        "fromage."
+      ],
+      "english": "I love cheese.",
+      "id": "fr.sentence.j-adore-le-fromage",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "J'adore le fromage."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "J'ai",
+        "un",
+        "frère."
+      ],
+      "english": "I have a brother.",
+      "id": "fr.sentence.j-ai-un-frere",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "J'ai un frère."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "J'aime",
+        "ma",
+        "famille."
+      ],
+      "english": "I love my family.",
+      "id": "fr.sentence.j-aime-ma-famille",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "J'aime ma famille."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Je",
+        "bois",
+        "de",
+        "l'eau."
+      ],
+      "english": "I drink water.",
+      "id": "fr.sentence.je-bois-de-l-eau",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Je bois de l'eau."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Je",
+        "mange",
+        "une",
+        "pomme."
+      ],
+      "english": "I am eating an apple.",
+      "id": "fr.sentence.je-mange-une-pomme",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Je mange une pomme."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Je",
+        "mange",
+        "une",
+        "pomme",
+        "rouge."
+      ],
+      "english": "I am eating a red apple.",
+      "id": "fr.sentence.je-mange-une-pomme-rouge",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Je mange une pomme rouge."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Je",
+        "mets",
+        "des",
+        "chaussettes",
+        "rouges."
+      ],
+      "english": "I am putting on red socks.",
+      "id": "fr.sentence.je-mets-des-chaussettes-rouges",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Je mets des chaussettes rouges."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Je",
+        "suis",
+        "fier",
+        "de",
+        "toi !"
+      ],
+      "english": "I'm proud of you!",
+      "id": "fr.sentence.je-suis-fier-de-toi",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Je suis fier de toi !"
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Je",
+        "vais",
+        "au",
+        "lit."
+      ],
+      "english": "I'm going to bed.",
+      "id": "fr.sentence.je-vais-au-lit",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Je vais au lit."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Je",
+        "veux",
+        "voir",
+        "la",
+        "mer."
+      ],
+      "english": "I want to see the sea.",
+      "id": "fr.sentence.je-veux-voir-la-mer",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Je veux voir la mer."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "La",
+        "neige",
+        "est",
+        "blanche."
+      ],
+      "english": "The snow is white.",
+      "id": "fr.sentence.la-neige-est-blanche",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "La neige est blanche."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "La",
+        "pomme",
+        "est",
+        "verte."
+      ],
+      "english": "The apple is green.",
+      "id": "fr.sentence.la-pomme-est-verte",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "La pomme est verte."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Lave-toi",
+        "les",
+        "mains."
+      ],
+      "english": "Wash your hands.",
+      "id": "fr.sentence.lave-toi-les-mains",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Lave-toi les mains."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Le",
+        "chat",
+        "dort",
+        "dans",
+        "la",
+        "chambre."
+      ],
+      "english": "The cat is sleeping in the bedroom.",
+      "id": "fr.sentence.le-chat-dort-dans-la-chambre",
+      "minBand": "10-12",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Le chat dort dans la chambre."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Le",
+        "ciel",
+        "est",
+        "bleu",
+        "aujourd'hui."
+      ],
+      "english": "The sky is blue today.",
+      "id": "fr.sentence.le-ciel-est-bleu-aujourd-hui",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Le ciel est bleu aujourd'hui."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Le",
+        "fromage",
+        "est",
+        "sur",
+        "la",
+        "table."
+      ],
+      "english": "The cheese is on the table.",
+      "id": "fr.sentence.le-fromage-est-sur-la-table",
+      "minBand": "10-12",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Le fromage est sur la table."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Le",
+        "lit",
+        "est",
+        "dans",
+        "la",
+        "chambre."
+      ],
+      "english": "The bed is in the bedroom.",
+      "id": "fr.sentence.le-lit-est-dans-la-chambre",
+      "minBand": "10-12",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Le lit est dans la chambre."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Le",
+        "repas",
+        "est",
+        "prêt."
+      ],
+      "english": "The meal is ready.",
+      "id": "fr.sentence.le-repas-est-pret",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Le repas est prêt."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Le",
+        "soleil",
+        "est",
+        "jaune."
+      ],
+      "english": "The sun is yellow.",
+      "id": "fr.sentence.le-soleil-est-jaune",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Le soleil est jaune."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Les",
+        "enfants",
+        "jouent",
+        "au",
+        "parc."
+      ],
+      "english": "The children are playing in the park.",
+      "id": "fr.sentence.les-enfants-jouent-au-parc",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Les enfants jouent au parc."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Ma",
+        "maison",
+        "est",
+        "grande."
+      ],
+      "english": "My house is big.",
+      "id": "fr.sentence.ma-maison-est-grande",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Ma maison est grande."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Ma",
+        "mère",
+        "est",
+        "gentille."
+      ],
+      "english": "My mother is kind.",
+      "id": "fr.sentence.ma-mere-est-gentille",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Ma mère est gentille."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Mange",
+        "tes",
+        "légumes !"
+      ],
+      "english": "Eat your vegetables!",
+      "id": "fr.sentence.mange-tes-legumes",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Mange tes légumes !"
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Mon",
+        "manteau",
+        "est",
+        "chaud."
+      ],
+      "english": "My coat is warm.",
+      "id": "fr.sentence.mon-manteau-est-chaud",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Mon manteau est chaud."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Ouvre",
+        "la",
+        "bouche."
+      ],
+      "english": "Open your mouth.",
+      "id": "fr.sentence.ouvre-la-bouche",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Ouvre la bouche."
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Regarde,",
+        "il",
+        "neige !"
+      ],
+      "english": "Look, it's snowing!",
+      "id": "fr.sentence.regarde-il-neige",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Regarde, il neige !"
+    },
+    {
+      "audio": null,
+      "blocks": [
+        "Regarde",
+        "par",
+        "la",
+        "fenêtre."
+      ],
+      "english": "Look out of the window.",
+      "id": "fr.sentence.regarde-par-la-fenetre",
+      "minBand": "7-9",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Regarde par la fenêtre."
+    }
+  ],
+  "words": [
+    {
+      "accepted": [
+        "bois"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "to drink",
+      "id": "fr.actions.boire",
+      "minBand": "4-6",
+      "picture": "🥤",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "boire"
+    },
+    {
+      "accepted": [
+        "cours"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "to run",
+      "id": "fr.actions.courir",
+      "minBand": "4-6",
+      "picture": "🏃",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "courir"
+    },
+    {
+      "accepted": [
+        "Écoute"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "listen! (informal)",
+      "id": "fr.actions.ecoute",
+      "minBand": "7-9",
+      "picture": "👂",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "Écoute !"
+    },
+    {
+      "accepted": [
+        "gagné"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "to win",
+      "id": "fr.actions.gagner",
+      "minBand": "7-9",
+      "picture": "🏆",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "gagner"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "actions",
+      "english": "to read",
+      "id": "fr.actions.lire",
+      "minBand": "7-9",
+      "picture": "📖",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "lire"
+    },
+    {
+      "accepted": [
+        "mange"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "to eat",
+      "id": "fr.actions.manger",
+      "minBand": "4-6",
+      "picture": "🍴",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "manger"
+    },
+    {
+      "accepted": [
+        "m'endors"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "to fall asleep",
+      "id": "fr.actions.s-endormir",
+      "minBand": "7-9",
+      "picture": "😴",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "s'endormir"
+    },
+    {
+      "accepted": [
+        "me douche",
+        "prendre une douche"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "to shower",
+      "id": "fr.actions.se-doucher",
+      "minBand": "7-9",
+      "picture": "🚿",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "se doucher"
+    },
+    {
+      "accepted": [
+        "se balader",
+        "faire une promenade"
+      ],
+      "audio": null,
+      "category": "actions",
+      "english": "to go for a walk",
+      "id": "fr.actions.se-promener",
+      "minBand": "10-12",
+      "picture": "🚶",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "se promener"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "actions",
+      "english": "to see",
+      "id": "fr.actions.voir",
+      "minBand": "7-9",
+      "picture": "👁️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "voir"
+    },
+    {
+      "accepted": [
+        "animaux",
+        "les animaux"
+      ],
+      "audio": null,
+      "category": "animals",
+      "english": "animals",
+      "id": "fr.animals.animaux",
+      "minBand": "7-9",
+      "picture": "🐾",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "des animaux"
+    },
+    {
+      "accepted": [
+        "chat noir"
+      ],
+      "audio": null,
+      "category": "animals",
+      "english": "a black cat",
+      "id": "fr.animals.chat-noir",
+      "minBand": "7-9",
+      "picture": "🐈‍⬛",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "un chat noir"
+    },
+    {
+      "accepted": [
+        "chats",
+        "les chats"
+      ],
+      "audio": null,
+      "category": "animals",
+      "english": "cats",
+      "id": "fr.animals.chats",
+      "minBand": "4-6",
+      "picture": "🐱",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "des chats"
+    },
+    {
+      "accepted": [
+        "cheval"
+      ],
+      "audio": null,
+      "category": "animals",
+      "english": "the horse",
+      "id": "fr.animals.cheval",
+      "minBand": "4-6",
+      "picture": "🐴",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le cheval"
+    },
+    {
+      "accepted": [
+        "chien"
+      ],
+      "audio": null,
+      "category": "animals",
+      "english": "a dog",
+      "id": "fr.animals.chien",
+      "minBand": "4-6",
+      "picture": "🐶",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "un chien"
+    },
+    {
+      "accepted": [
+        "barbe"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "beard",
+      "id": "fr.body.barbe",
+      "minBand": "7-9",
+      "picture": "🧔",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la barbe"
+    },
+    {
+      "accepted": [
+        "bouche"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "mouth",
+      "id": "fr.body.bouche",
+      "minBand": "4-6",
+      "picture": "👄",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la bouche"
+    },
+    {
+      "accepted": [
+        "bras"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "arm",
+      "id": "fr.body.bras",
+      "minBand": "4-6",
+      "picture": "💪",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le bras"
+    },
+    {
+      "accepted": [
+        "cœur",
+        "coeur"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "heart",
+      "id": "fr.body.coeur",
+      "minBand": "7-9",
+      "picture": "❤️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le cœur"
+    },
+    {
+      "accepted": [
+        "jambe"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "leg",
+      "id": "fr.body.jambe",
+      "minBand": "4-6",
+      "picture": "🦵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la jambe"
+    },
+    {
+      "accepted": [
+        "mains",
+        "main"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "hand",
+      "id": "fr.body.main",
+      "minBand": "4-6",
+      "picture": "✋",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la main"
+    },
+    {
+      "accepted": [
+        "nez"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "nose",
+      "id": "fr.body.nez",
+      "minBand": "4-6",
+      "picture": "👃",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le nez"
+    },
+    {
+      "accepted": [
+        "pieds",
+        "pied"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "foot",
+      "id": "fr.body.pied",
+      "minBand": "4-6",
+      "picture": "🦶",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le pied"
+    },
+    {
+      "accepted": [
+        "yeux"
+      ],
+      "audio": null,
+      "category": "body",
+      "english": "eyes",
+      "id": "fr.body.yeux",
+      "minBand": "4-6",
+      "picture": "👀",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les yeux"
+    },
+    {
+      "accepted": [
+        "chapeau"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "hat",
+      "id": "fr.clothes.chapeau",
+      "minBand": "4-6",
+      "picture": "👒",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le chapeau"
+    },
+    {
+      "accepted": [
+        "chaussettes"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "socks",
+      "id": "fr.clothes.chaussettes",
+      "minBand": "4-6",
+      "picture": "🧦",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les chaussettes"
+    },
+    {
+      "accepted": [
+        "chaussures"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "shoes",
+      "id": "fr.clothes.chaussures",
+      "minBand": "4-6",
+      "picture": "👟",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les chaussures"
+    },
+    {
+      "accepted": [
+        "chemise"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "shirt",
+      "id": "fr.clothes.chemise",
+      "minBand": "7-9",
+      "picture": "👔",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la chemise"
+    },
+    {
+      "accepted": [
+        "lunettes"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "glasses (spectacles)",
+      "id": "fr.clothes.lunettes",
+      "minBand": "7-9",
+      "picture": "👓",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les lunettes"
+    },
+    {
+      "accepted": [
+        "manteau"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "coat",
+      "id": "fr.clothes.manteau",
+      "minBand": "4-6",
+      "picture": "🧥",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le manteau"
+    },
+    {
+      "accepted": [
+        "pantalon"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "trousers",
+      "id": "fr.clothes.pantalon",
+      "minBand": "4-6",
+      "picture": "👖",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le pantalon"
+    },
+    {
+      "accepted": [
+        "robe"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "dress",
+      "id": "fr.clothes.robe",
+      "minBand": "4-6",
+      "picture": "👗",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la robe"
+    },
+    {
+      "accepted": [
+        "tee-shirt",
+        "t-shirt"
+      ],
+      "audio": null,
+      "category": "clothes",
+      "english": "T-shirt",
+      "id": "fr.clothes.tee-shirt",
+      "minBand": "4-6",
+      "picture": "👕",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le tee-shirt"
+    },
+    {
+      "accepted": [
+        "blanche"
+      ],
+      "audio": null,
+      "category": "colors",
+      "english": "white",
+      "id": "fr.colors.blanc",
+      "minBand": "4-6",
+      "picture": "⚪",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "blanc"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "blue",
+      "id": "fr.colors.bleu",
+      "minBand": "4-6",
+      "picture": "🔵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "bleu"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "light blue",
+      "id": "fr.colors.bleu-clair",
+      "minBand": "7-9",
+      "picture": "🩵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "bleu clair"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "grey",
+      "id": "fr.colors.gris",
+      "minBand": "7-9",
+      "picture": "🩶",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "gris"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "yellow",
+      "id": "fr.colors.jaune",
+      "minBand": "4-6",
+      "picture": "🟡",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "jaune"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "brown",
+      "id": "fr.colors.marron",
+      "minBand": "4-6",
+      "picture": "🟤",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "marron"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "black",
+      "id": "fr.colors.noir",
+      "minBand": "4-6",
+      "picture": "⚫",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "noir"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "orange (colour)",
+      "id": "fr.colors.orange",
+      "minBand": "4-6",
+      "picture": "🟠",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "orange"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "pink",
+      "id": "fr.colors.rose",
+      "minBand": "4-6",
+      "picture": "🩷",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "rose"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "red",
+      "id": "fr.colors.rouge",
+      "minBand": "4-6",
+      "picture": "🔴",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "rouge"
+    },
+    {
+      "accepted": [
+        "verte"
+      ],
+      "audio": null,
+      "category": "colors",
+      "english": "green",
+      "id": "fr.colors.vert",
+      "minBand": "4-6",
+      "picture": "🟢",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "vert"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "colors",
+      "english": "purple",
+      "id": "fr.colors.violet",
+      "minBand": "4-6",
+      "picture": "🟣",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "violet"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "describing",
+      "english": "good",
+      "id": "fr.describing.bon",
+      "minBand": "7-9",
+      "picture": "👍",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "bon"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "describing",
+      "english": "bad",
+      "id": "fr.describing.mauvais",
+      "minBand": "7-9",
+      "picture": "👎",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "mauvais"
+    },
+    {
+      "accepted": [
+        "sur la droite"
+      ],
+      "audio": null,
+      "category": "directions",
+      "english": "to the right",
+      "id": "fr.directions.a-droite",
+      "minBand": "7-9",
+      "picture": "➡️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "à droite"
+    },
+    {
+      "accepted": [
+        "sur la gauche"
+      ],
+      "audio": null,
+      "category": "directions",
+      "english": "to the left",
+      "id": "fr.directions.a-gauche",
+      "minBand": "7-9",
+      "picture": "⬅️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "à gauche"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "directions",
+      "english": "straight ahead",
+      "id": "fr.directions.tout-droit",
+      "minBand": "7-9",
+      "picture": "⬆️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "tout droit"
+    },
+    {
+      "accepted": [
+        "bébé"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the baby",
+      "id": "fr.family.bebe",
+      "minBand": "4-6",
+      "picture": "👶",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le bébé"
+    },
+    {
+      "accepted": [
+        "enfant"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the child",
+      "id": "fr.family.enfant",
+      "minBand": "7-9",
+      "picture": "🧒",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'enfant"
+    },
+    {
+      "accepted": [
+        "famille"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the family",
+      "id": "fr.family.famille",
+      "minBand": "4-6",
+      "picture": "👨‍👩‍👧‍👦",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la famille"
+    },
+    {
+      "accepted": [
+        "frère",
+        "frere"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the brother",
+      "id": "fr.family.frere",
+      "minBand": "4-6",
+      "picture": "👦",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le frère"
+    },
+    {
+      "accepted": [
+        "grands-parents"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the grandparents",
+      "id": "fr.family.grands-parents",
+      "minBand": "7-9",
+      "picture": "👴👵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les grands-parents"
+    },
+    {
+      "accepted": [
+        "mère",
+        "mere"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the mother",
+      "id": "fr.family.mere",
+      "minBand": "4-6",
+      "picture": "👩",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la mère"
+    },
+    {
+      "accepted": [
+        "père",
+        "pere"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the father",
+      "id": "fr.family.pere",
+      "minBand": "4-6",
+      "picture": "👨",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le père"
+    },
+    {
+      "accepted": [
+        "sœur",
+        "la soeur",
+        "soeur"
+      ],
+      "audio": null,
+      "category": "family",
+      "english": "the sister",
+      "id": "fr.family.soeur",
+      "minBand": "4-6",
+      "picture": "👧",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la sœur"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "feelings",
+      "english": "to be hungry",
+      "id": "fr.feelings.avoir-faim",
+      "minBand": "7-9",
+      "picture": "😋",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "avoir faim"
+    },
+    {
+      "accepted": [
+        "peur"
+      ],
+      "audio": null,
+      "category": "feelings",
+      "english": "to be afraid",
+      "id": "fr.feelings.avoir-peur",
+      "minBand": "7-9",
+      "picture": "😨",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "avoir peur"
+    },
+    {
+      "accepted": [
+        "heureux"
+      ],
+      "audio": null,
+      "category": "feelings",
+      "english": "happy / pleased",
+      "id": "fr.feelings.content",
+      "minBand": "4-6",
+      "picture": "😊",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "content"
+    },
+    {
+      "accepted": [
+        "marrant"
+      ],
+      "audio": null,
+      "category": "feelings",
+      "english": "funny",
+      "id": "fr.feelings.drole",
+      "minBand": "7-9",
+      "picture": "😂",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "drôle"
+    },
+    {
+      "accepted": [
+        "agacé"
+      ],
+      "audio": null,
+      "category": "feelings",
+      "english": "annoyed / irritated",
+      "id": "fr.feelings.enerve",
+      "minBand": "7-9",
+      "picture": "😠",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "énervé"
+    },
+    {
+      "accepted": [
+        "inquiète"
+      ],
+      "audio": null,
+      "category": "feelings",
+      "english": "worried",
+      "id": "fr.feelings.inquiet",
+      "minBand": "10-12",
+      "picture": "😟",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "inquiet"
+    },
+    {
+      "accepted": [
+        "surprise"
+      ],
+      "audio": null,
+      "category": "feelings",
+      "english": "surprised",
+      "id": "fr.feelings.surpris",
+      "minBand": "7-9",
+      "picture": "😮",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "surpris"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "feelings",
+      "english": "sad",
+      "id": "fr.feelings.triste",
+      "minBand": "4-6",
+      "picture": "😢",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "triste"
+    },
+    {
+      "accepted": [
+        "banane"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "the banana",
+      "id": "fr.food.banane",
+      "minBand": "4-6",
+      "picture": "🍌",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la banane"
+    },
+    {
+      "accepted": [
+        "chocolat"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "chocolate",
+      "id": "fr.food.chocolat",
+      "minBand": "4-6",
+      "picture": "🍫",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le chocolat"
+    },
+    {
+      "accepted": [
+        "eau"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "the water",
+      "id": "fr.food.eau",
+      "minBand": "4-6",
+      "picture": "💧",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'eau"
+    },
+    {
+      "accepted": [
+        "fromage"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "cheese",
+      "id": "fr.food.fromage",
+      "minBand": "4-6",
+      "picture": "🧀",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le fromage"
+    },
+    {
+      "accepted": [
+        "gâteaux",
+        "gateaux",
+        "les gâteaux"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "cakes",
+      "id": "fr.food.gateaux",
+      "minBand": "7-9",
+      "picture": "🍰",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "des gâteaux"
+    },
+    {
+      "accepted": [
+        "haricots"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "the beans",
+      "id": "fr.food.haricots",
+      "minBand": "7-9",
+      "picture": "🫘",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les haricots"
+    },
+    {
+      "accepted": [
+        "d'orange",
+        "jus d'orange"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "orange juice",
+      "id": "fr.food.jus-d-orange",
+      "minBand": "7-9",
+      "picture": "🧃",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le jus d'orange"
+    },
+    {
+      "accepted": [
+        "lait"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "milk",
+      "id": "fr.food.lait",
+      "minBand": "4-6",
+      "picture": "🥛",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le lait"
+    },
+    {
+      "accepted": [
+        "légumes"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "vegetables",
+      "id": "fr.food.legumes",
+      "minBand": "7-9",
+      "picture": "🥕🥦",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les légumes"
+    },
+    {
+      "accepted": [
+        "pain"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "bread",
+      "id": "fr.food.pain",
+      "minBand": "4-6",
+      "picture": "🍞",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le pain"
+    },
+    {
+      "accepted": [
+        "poisson"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "fish",
+      "id": "fr.food.poisson",
+      "minBand": "4-6",
+      "picture": "🐟",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le poisson"
+    },
+    {
+      "accepted": [
+        "pomme"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "apple",
+      "id": "fr.food.pomme",
+      "minBand": "4-6",
+      "picture": "🍎",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la pomme"
+    },
+    {
+      "accepted": [
+        "repas"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "meal",
+      "id": "fr.food.repas",
+      "minBand": "7-9",
+      "picture": "🍽️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le repas"
+    },
+    {
+      "accepted": [
+        "riz"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "rice",
+      "id": "fr.food.riz",
+      "minBand": "4-6",
+      "picture": "🍚",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le riz"
+    },
+    {
+      "accepted": [
+        "soupe"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "some soup",
+      "id": "fr.food.soupe",
+      "minBand": "7-9",
+      "picture": "🍲",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "de la soupe"
+    },
+    {
+      "accepted": [
+        "thé"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "tea",
+      "id": "fr.food.the",
+      "minBand": "7-9",
+      "picture": "🍵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le thé"
+    },
+    {
+      "accepted": [
+        "viande"
+      ],
+      "audio": null,
+      "category": "food",
+      "english": "meat",
+      "id": "fr.food.viande",
+      "minBand": "7-9",
+      "picture": "🥩",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la viande"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "greetings",
+      "english": "hello / good morning",
+      "id": "fr.greetings.bonjour",
+      "minBand": "4-6",
+      "picture": "👋",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "bonjour"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "greetings",
+      "english": "thank you",
+      "id": "fr.greetings.merci",
+      "minBand": "4-6",
+      "picture": "🙏",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "merci"
+    },
+    {
+      "accepted": [
+        "appartement"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "apartment",
+      "id": "fr.home.appartement",
+      "minBand": "10-12",
+      "picture": "🏢",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'appartement"
+    },
+    {
+      "accepted": [
+        "chaise"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "chair",
+      "id": "fr.home.chaise",
+      "minBand": "4-6",
+      "picture": "🪑",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la chaise"
+    },
+    {
+      "accepted": [
+        "clé",
+        "la clef",
+        "clef"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "the key",
+      "id": "fr.home.cle",
+      "minBand": "4-6",
+      "picture": "🔑",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la clé"
+    },
+    {
+      "accepted": [
+        "fenêtre"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "window",
+      "id": "fr.home.fenetre",
+      "minBand": "4-6",
+      "picture": "🪟",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la fenêtre"
+    },
+    {
+      "accepted": [
+        "lit"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "bed",
+      "id": "fr.home.lit",
+      "minBand": "4-6",
+      "picture": "🛏️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le lit"
+    },
+    {
+      "accepted": [
+        "maison"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "house",
+      "id": "fr.home.maison",
+      "minBand": "4-6",
+      "picture": "🏠",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la maison"
+    },
+    {
+      "accepted": [
+        "ordinateur",
+        "ordi"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "computer",
+      "id": "fr.home.ordinateur",
+      "minBand": "10-12",
+      "picture": "💻",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'ordinateur"
+    },
+    {
+      "accepted": [
+        "porte"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "door",
+      "id": "fr.home.porte",
+      "minBand": "4-6",
+      "picture": "🚪",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la porte"
+    },
+    {
+      "accepted": [
+        "réveil"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "alarm clock",
+      "id": "fr.home.reveil",
+      "minBand": "7-9",
+      "picture": "⏰",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le réveil"
+    },
+    {
+      "accepted": [
+        "sac"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "the bag",
+      "id": "fr.home.sac",
+      "minBand": "7-9",
+      "picture": "👜",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le sac"
+    },
+    {
+      "accepted": [
+        "salle de bains",
+        "salle de bain"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "bathroom",
+      "id": "fr.home.salle-de-bains",
+      "minBand": "7-9",
+      "picture": "🛁",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la salle de bains"
+    },
+    {
+      "accepted": [
+        "salon"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "living room",
+      "id": "fr.home.salon",
+      "minBand": "7-9",
+      "picture": "🛋️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le salon"
+    },
+    {
+      "accepted": [
+        "téléphone",
+        "telephone"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "the phone",
+      "id": "fr.home.telephone",
+      "minBand": "7-9",
+      "picture": "☎️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le téléphone"
+    },
+    {
+      "accepted": [
+        "toilettes"
+      ],
+      "audio": null,
+      "category": "home",
+      "english": "toilet",
+      "id": "fr.home.toilettes",
+      "minBand": "7-9",
+      "picture": "🚽",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les toilettes"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "numbers",
+      "english": "a hundred",
+      "id": "fr.numbers.cent",
+      "minBand": "10-12",
+      "picture": "💯",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "cent"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "numbers",
+      "english": "five",
+      "id": "fr.numbers.cinq",
+      "minBand": "4-6",
+      "picture": "5️⃣",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "cinq"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "numbers",
+      "english": "two",
+      "id": "fr.numbers.deux",
+      "minBand": "4-6",
+      "picture": "2️⃣",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "deux"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "numbers",
+      "english": "ten",
+      "id": "fr.numbers.dix",
+      "minBand": "4-6",
+      "picture": "🔟",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "dix"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "numbers",
+      "english": "noon",
+      "id": "fr.numbers.midi",
+      "minBand": "7-9",
+      "picture": "🕛",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "midi"
+    },
+    {
+      "accepted": [],
+      "audio": null,
+      "category": "numbers",
+      "english": "three",
+      "id": "fr.numbers.trois",
+      "minBand": "4-6",
+      "picture": "3️⃣",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "trois"
+    },
+    {
+      "accepted": [
+        "école"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "school",
+      "id": "fr.places.ecole",
+      "minBand": "4-6",
+      "picture": "🏫",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'école"
+    },
+    {
+      "accepted": [
+        "forêt"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "the forest",
+      "id": "fr.places.foret",
+      "minBand": "4-6",
+      "picture": "🌲",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la forêt"
+    },
+    {
+      "accepted": [
+        "gare"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "train station",
+      "id": "fr.places.gare",
+      "minBand": "7-9",
+      "picture": "🚉",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la gare"
+    },
+    {
+      "accepted": [
+        "magasin"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "shop",
+      "id": "fr.places.magasin",
+      "minBand": "7-9",
+      "picture": "🏪",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le magasin"
+    },
+    {
+      "accepted": [
+        "mer"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "the sea",
+      "id": "fr.places.mer",
+      "minBand": "4-6",
+      "picture": "🌊",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la mer"
+    },
+    {
+      "accepted": [
+        "monde"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "the world",
+      "id": "fr.places.monde",
+      "minBand": "7-9",
+      "picture": "🌍",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le monde"
+    },
+    {
+      "accepted": [
+        "parc"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "park",
+      "id": "fr.places.parc",
+      "minBand": "7-9",
+      "picture": "🏞️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le parc"
+    },
+    {
+      "accepted": [
+        "piscine"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "swimming pool",
+      "id": "fr.places.piscine",
+      "minBand": "7-9",
+      "picture": "🏊",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la piscine"
+    },
+    {
+      "accepted": [
+        "plage"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "the beach",
+      "id": "fr.places.plage",
+      "minBand": "4-6",
+      "picture": "🏖️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la plage"
+    },
+    {
+      "accepted": [
+        "pont"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "the bridge",
+      "id": "fr.places.pont",
+      "minBand": "7-9",
+      "picture": "🌉",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le pont"
+    },
+    {
+      "accepted": [
+        "ville"
+      ],
+      "audio": null,
+      "category": "places",
+      "english": "the town / the city",
+      "id": "fr.places.ville",
+      "minBand": "7-9",
+      "picture": "🏙️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la ville"
+    },
+    {
+      "accepted": [
+        "anniversaire"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "the birthday",
+      "id": "fr.things.anniversaire",
+      "minBand": "7-9",
+      "picture": "🎂",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'anniversaire"
+    },
+    {
+      "accepted": [
+        "chanson"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "the song",
+      "id": "fr.things.chanson",
+      "minBand": "7-9",
+      "picture": "🎵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la chanson"
+    },
+    {
+      "accepted": [
+        "devoirs"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "homework",
+      "id": "fr.things.devoirs",
+      "minBand": "10-12",
+      "picture": "📝",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les devoirs"
+    },
+    {
+      "accepted": [
+        "élève"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "the pupil",
+      "id": "fr.things.eleve",
+      "minBand": "10-12",
+      "picture": "🧑‍🎓",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'élève"
+    },
+    {
+      "accepted": [
+        "fête",
+        "la soirée"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "the party",
+      "id": "fr.things.fete",
+      "minBand": "7-9",
+      "picture": "🎉",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la fête"
+    },
+    {
+      "accepted": [
+        "fleurs"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "some flowers",
+      "id": "fr.things.fleurs",
+      "minBand": "4-6",
+      "picture": "🌸",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "des fleurs"
+    },
+    {
+      "accepted": [
+        "idée"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "an idea",
+      "id": "fr.things.idee",
+      "minBand": "10-12",
+      "picture": "💡",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "une idée"
+    },
+    {
+      "accepted": [
+        "jeux vidéo"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "video games",
+      "id": "fr.things.jeux-video",
+      "minBand": "10-12",
+      "picture": "🎮",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "les jeux vidéo"
+    },
+    {
+      "accepted": [
+        "lecture"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "reading",
+      "id": "fr.things.lecture",
+      "minBand": "10-12",
+      "picture": "📚",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la lecture"
+    },
+    {
+      "accepted": [
+        "match"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "match / game (sport)",
+      "id": "fr.things.match",
+      "minBand": "10-12",
+      "picture": "⚽",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le match"
+    },
+    {
+      "accepted": [
+        "matin"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "the morning",
+      "id": "fr.things.matin",
+      "minBand": "7-9",
+      "picture": "🌅",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le matin"
+    },
+    {
+      "accepted": [
+        "professeur",
+        "prof"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "teacher",
+      "id": "fr.things.professeur",
+      "minBand": "7-9",
+      "picture": "🧑‍🏫",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le professeur"
+    },
+    {
+      "accepted": [
+        "soir"
+      ],
+      "audio": null,
+      "category": "things",
+      "english": "the evening",
+      "id": "fr.things.soir",
+      "minBand": "7-9",
+      "picture": "🌆",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le soir"
+    },
+    {
+      "accepted": [
+        "avion"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "the plane",
+      "id": "fr.transport.avion",
+      "minBand": "4-6",
+      "picture": "✈️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'avion"
+    },
+    {
+      "accepted": [
+        "bateau"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "the boat",
+      "id": "fr.transport.bateau",
+      "minBand": "4-6",
+      "picture": "⛵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le bateau"
+    },
+    {
+      "accepted": [
+        "bus",
+        "les bus"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "buses",
+      "id": "fr.transport.bus",
+      "minBand": "4-6",
+      "picture": "🚌",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "des bus"
+    },
+    {
+      "accepted": [
+        "métro"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "metro (underground)",
+      "id": "fr.transport.metro",
+      "minBand": "7-9",
+      "picture": "🚇",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le métro"
+    },
+    {
+      "accepted": [
+        "roues",
+        "roue"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "the wheel",
+      "id": "fr.transport.roue",
+      "minBand": "7-9",
+      "picture": "🛞",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la roue"
+    },
+    {
+      "accepted": [
+        "train"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "the train",
+      "id": "fr.transport.train",
+      "minBand": "4-6",
+      "picture": "🚆",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le train"
+    },
+    {
+      "accepted": [
+        "valise"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "suitcase",
+      "id": "fr.transport.valise",
+      "minBand": "7-9",
+      "picture": "🧳",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la valise"
+    },
+    {
+      "accepted": [
+        "vélo"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "a bike",
+      "id": "fr.transport.velo",
+      "minBand": "4-6",
+      "picture": "🚲",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "un vélo"
+    },
+    {
+      "accepted": [
+        "voiture"
+      ],
+      "audio": null,
+      "category": "transport",
+      "english": "a car",
+      "id": "fr.transport.voiture",
+      "minBand": "4-6",
+      "picture": "🚗",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "une voiture"
+    },
+    {
+      "accepted": [
+        "automne"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "autumn",
+      "id": "fr.weather.automne",
+      "minBand": "7-9",
+      "picture": "🍂",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'automne"
+    },
+    {
+      "accepted": [
+        "hiver"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "winter",
+      "id": "fr.weather.hiver",
+      "minBand": "7-9",
+      "picture": "⛄",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "l'hiver"
+    },
+    {
+      "accepted": [
+        "chaud"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "it's hot",
+      "id": "fr.weather.il-fait-chaud",
+      "minBand": "7-9",
+      "picture": "🥵",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "il fait chaud"
+    },
+    {
+      "accepted": [
+        "froid"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "it's cold",
+      "id": "fr.weather.il-fait-froid",
+      "minBand": "7-9",
+      "picture": "🥶",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "il fait froid"
+    },
+    {
+      "accepted": [
+        "neige"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "it's snowing",
+      "id": "fr.weather.il-neige",
+      "minBand": "7-9",
+      "picture": "🌨️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "il neige"
+    },
+    {
+      "accepted": [
+        "nuage"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "cloud",
+      "id": "fr.weather.nuage",
+      "minBand": "4-6",
+      "picture": "☁️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le nuage"
+    },
+    {
+      "accepted": [
+        "pluie"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "rain",
+      "id": "fr.weather.pluie",
+      "minBand": "4-6",
+      "picture": "🌧️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "la pluie"
+    },
+    {
+      "accepted": [
+        "printemps"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "spring",
+      "id": "fr.weather.printemps",
+      "minBand": "7-9",
+      "picture": "🌷",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le printemps"
+    },
+    {
+      "accepted": [
+        "soleil"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "sun",
+      "id": "fr.weather.soleil",
+      "minBand": "4-6",
+      "picture": "☀️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le soleil"
+    },
+    {
+      "accepted": [
+        "vent"
+      ],
+      "audio": null,
+      "category": "weather",
+      "english": "wind",
+      "id": "fr.weather.vent",
+      "minBand": "7-9",
+      "picture": "🌬️",
+      "source": {
+        "credit": null,
+        "licence": "Okiri",
+        "title": "Okiri Foundation content (checked)",
+        "url": null
+      },
+      "target": "le vent"
+    }
+  ]
+}

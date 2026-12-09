@@ -27,3 +27,14 @@ Expected JSON objects match on listed fields. Expected arrays also match length 
 Use two French classes with independent IDs and policies. Class A is `10000000-0000-4000-8000-0000000000a1` and blocks news. Class B is `10000000-0000-4000-8000-0000000000b1` and permits otherwise eligible news. Both use organization `10000000-0000-4000-8000-000000000010`. For a membership or service restart check, run the next case file after making that change in the disposable candidate and reuse the original operation ID.
 
 The runner verifies HTTP responses from the supplied service. Verify device playback, Back, and relaunch in the iOS app and verify CSV serialization in the export service.
+
+## Pinned lifecycle and roster check
+
+From an S10 candidate containing migration 0049 and its classroom fixture:
+
+```sh
+git fetch origin refs/heads/codex/okiri-20261208/s08
+bash backend/tools/classroom-check/run_roster_journey.sh fc2d1a166a35bbfbbfdc666be75d33053341e58b
+```
+
+The disposable database applies the base language schema, S08 organization identity (0048), S10 lifecycle (0049), and S08 grants (0050). It verifies a two-class adult student, a B-only student, the A teacher and co-teacher with MFA, an expired substitute, a parent without a school grant, and a teen in A. During and after A archive, the exact A route is refused by the roster resolver and B remains available.

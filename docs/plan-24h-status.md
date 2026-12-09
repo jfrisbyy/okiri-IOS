@@ -146,3 +146,30 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   fixes (`claude/p24-engine`, WIP), store phase B (`claude/p24-store`, in progress). **Session 9:** your branch has
   its own fix for `ContextualCaptureText` (`4c2fed7`, `ca9a426`); `main` now has `10129dd` and `9aef3a1` for the same
   two errors. Take the integrated version when you merge.
+
+## Codex integration session (`claude/p24-codex-integration`, from main `a23d9e8`)
+
+Lands the four Codex packages C1–C4 (`docs/codex-handoff-2026-12-09.md`) and wires them. Newest line last.
+
+- 9 Dec 21:50 · All four branches merged, one `--no-ff` merge each, no conflicts. Path check
+  (`git diff --name-only origin/main...origin/codex/p24-<x>` against the package's allowed paths): every branch
+  touches only its own paths. No Swift, no `backend/supabase`, no migration, no hot file in any of them.
+- HANDOVER claude/p24-codex-integration @ 35ec58af: C3 content-library tooling (`backend/tools/content-library/**`,
+  `docs/codex/C3-*`). Checks: `python3 -m unittest discover -s backend/tools/content-library/tests` 14/14.
+  Tooling only: the SQL is a draft under `sql-draft/`, nothing installs or connects.
+- HANDOVER claude/p24-codex-integration @ c0053978: C4 rhymes and tales (`content/rhymes/**`,
+  `marketing/ideas/data/rhymes/**`, `docs/codex/C4-*`). Checks: `python3 content/rhymes/validate.py` →
+  684 checked dossiers; 43 of 44 targets have files (pcm has none; ln has 1, id has 6).
+- HANDOVER claude/p24-codex-integration @ b36ea14e: C1 lexicon builders (`backend/tools/lexicon/languages/**`,
+  `build_lexicon.py`, `tests/**`, `docs/codex/C1-*`). Checks: `python3 -m unittest discover
+  backend/tools/lexicon/tests` 19/19. Builders and pinned manifests only; no word list is in git. Real-source
+  rebuild from this tree: see the next lines.
+- HANDOVER claude/p24-codex-integration @ 78239d18: C2 foundation content for es de it pt-BR nl sv pl tr id
+  (`content/foundation/**`, `ios/tools/validate_language_content.py`, `docs/codex/C2-*`). Checks:
+  `python3 -m unittest discover -s content/foundation/tests` 8/8; `validate_language_content.py … --full`
+  passes for all 18 language × level pairs (930 skills, 9,300 practice items, 2,790 probes). **Data only: nothing
+  in the app reads `content/foundation/` yet, and the vocabulary-level gate is open for 8 of the 9 languages**
+  (Spanish closed by Codex). Both follow on this branch.
+- Note for anyone rebuilding a lexicon here: `build_lexicon.py` downloads with `urllib`, which this
+  environment's proxy answers with 403. Fetch each manifest resource with `curl` into a directory named by
+  SHA-256 and pass `--source-cache`; the builder still verifies every digest.

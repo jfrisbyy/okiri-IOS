@@ -1,7 +1,9 @@
 # Japanese (ja): teaching notes, completeness check and frequency plan
 
-**Status:** author draft, session 8 (languages B) of the 24-hour push, 9 December 2026.
-Format: `docs/curriculum/notes/README.md`. AI only: written by Claude, to be checked by two
+**Status:** author draft, session 8 (languages B) of the 24-hour push, 9 December 2026, with
+the resolver pass applied the same day (every change and its reason: `docs/curriculum/reviews/ja.md`).
+Format: `docs/curriculum/notes/README.md`, the interim format; `notes/README.md` is now marked
+superseded by `docs/languages/STANDARD.md` (session 7), so this file is due for migration. AI only: written by Claude, to be checked by two
 independent AI reviewers in `docs/curriculum/reviews/ja.md`. No native speaker or
 Japanese-language teacher has reviewed it, and none is assumed.
 
@@ -12,8 +14,12 @@ kana, Jōyō kanji (2010) as the production ceiling, furigana fading per word, r
 inside the script track.
 
 **What was verified today (9 December 2026):**
-- The map validates after this session's revision: 259 concepts, "OK" from
-  `validate.py` [V computed, `docs/curriculum/ja.md`].
+- The map validates after this session's revision: 259 concepts after the author pass and
+  267 after the resolver pass, "OK" from `validate.py` both times [V computed,
+  `docs/curriculum/ja.md`].
+- Resolver, re-checked today at the source: the wordfreq README (licence and CSV sections),
+  LICENSE.txt and NOTICE.md; the FrequencyWords 2016 and 2018 Japanese paths (200 and 404);
+  wordfreq 3.1.1 coverage recomputed (§4.1); jlpt.jp (maintenance page only) [V].
 - The wordfreq README licence section and its Japanese source row, read at the source;
   wordfreq 3.1.1 installed and its Japanese list measured [V, V computed] (§4).
 - FrequencyWords README and LICENSE; its Japanese 50k file path returned 404 today [V].
@@ -47,39 +53,39 @@ Checklist from `notes/README.md` §5. "Added" means added to the map today.
 | G5 | Present / non-past | `masu-form-present`, `plain-forms`, `verb-groups-dictionary-form` | |
 | G6 | Past / perfective | `masu-past-and-negative`, `plain-forms` | |
 | G7 | Future / intention | `masu-form-present` (non-past for future), `volitional-and-invitations`, `hazu-tsumori-beki`, `to-omou-thinking` | |
-| G8 | Aspect | `te-iru`, `te-shimau`, `te-oku-te-aru`, `aspect-tokoro`; **added: `te-miru-try`, `te-iku-te-kuru`, `compound-verbs`** | |
-| G9 | Negation, negative pronouns, scope | `masu-past-and-negative`, `plain-forms`, `zu-ni-and-written-negatives`; **added: `indefinites-ka-mo`, `dake-shika-bakari`**; contrastive は under negation in **added `wa-ga-contrast-and-focus`** | |
+| G8 | Aspect | `te-iru`, `te-shimau`, `te-oku-te-aru`, `aspect-tokoro`; **added: `te-miru-try`, `te-iku-te-kuru`, `compound-verbs`**; **resolver added: `you-to-suru-attempt`**; `aspect-tokoro` re-levelled to B1 | |
+| G9 | Negation, negative pronouns, scope | `masu-past-and-negative`, `plain-forms`, `zu-ni-and-written-negatives`; **added: `indefinites-ka-mo`, `dake-shika-bakari`**; contrastive は under negation in **added `wa-ga-contrast-and-focus`**; **resolver added: `partial-negation-towa-kagiranai`** (partial negation) | |
 | G10 | Questions | `question-particle-ka`, `question-words-ja`, `embedded-questions`, `question-intonation`; tag-like ね and でしょう in `sentence-final-ne-yo`, `deshou-probability` | |
 | G11 | Imperatives, requests, prohibitions, hortatives | `kudasai-requests`, `te-requests-permission`, `volitional-and-invitations`, `polite-requests`; **added: `imperative-and-prohibitive-forms`** | |
-| G12 | Modality | `potential-form`, `obligation-nakereba`, `te-requests-permission` (permission), `tai-want-to`, `hazu-tsumori-beki`, `deshou-probability`, `evidentials-sou-rashii-mitai`; **added: `hou-ga-ii-advice`, `te-hoshii-and-tagaru`** | かもしれない is in `expressing-opinion` and `hedging-and-nuance` |
+| G12 | Modality | `potential-form`, `obligation-nakereba`, `te-requests-permission` (permission), `tai-want-to`, `hazu-tsumori-beki`, `deshou-probability`, `evidentials-sou-rashii-mitai`; **added: `hou-ga-ii-advice`, `te-hoshii-and-tagaru`**; **resolver added: `certainty-ni-chigainai`, `risk-kanenai-osore`** | かもしれない is in `expressing-opinion` and `hedging-and-nuance` |
 | G13 | Comparison, superlative, equality | `comparison-yori-hou` (**re-described**: adds 同じぐらい and ほど with a negative), `ba-hodo-and-degree` | |
-| G14 | Quantity | `native-and-sino-numbers`, `numbers-time`, `counters-and-numbers`, `compound-sound-changes`; **added: `dake-shika-bakari`** | Quantifier position (number after the noun and particle) is in `counters-and-numbers` |
-| G15 | Space, motion, direction | `particles-ni-e`, `particle-de`, `particles-kara-made`, `directions-vocab`, `purpose-ni-iku`; **added: `te-iku-te-kuru`** | |
-| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `time-clauses-toki-mae-ato`, `te-form` (sequence), `nagara-while`, `uchi-ni-while`, `counters-and-numbers` (〜回, 〜時間) | |
-| G17 | Coordination | `particles-to-mo`, `te-form`, `kedo-ga-but`, `everyday-connectors`, `shi-listing-reasons`, `tari-tari-lists`; **added: `noun-lists-ya-ka-toka`** | |
-| G18 | Adverbial subordination | `kara-node-reason`, `time-clauses-toki-mae-ato`, `tame-ni-purpose-cause`, `you-ni-naru-suru`, `noni-despite`, `te-mo-even-if`, `conditionals-tara-to`, `cause-and-consequence` | |
+| G14 | Quantity | `native-and-sino-numbers`, `numbers-time`, `counters-and-numbers`, `compound-sound-changes`; **added: `dake-shika-bakari`**; **resolver added: `counters-extended`** (冊, 台, 匹/頭/羽, 着, 足, 件, 〜目/〜番目, 〜ずつ); ぐらい/くらい in `counters-and-numbers` | Quantifier position (number after the noun and particle) is in `counters-and-numbers` |
+| G15 | Space, motion, direction | `particles-ni-e`, `particle-de`, `particles-kara-made`, `directions-vocab`, `purpose-ni-iku`; **added: `te-iku-te-kuru`**; route and departure を in `object-particle-o` (re-described by the resolver) | |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `time-clauses-toki-mae-ato`, `te-form` (sequence), `nagara-while`, `uchi-ni-while`, `counters-and-numbers` (〜回, 〜時間); -てから in `te-form`, 間/間に in `time-clauses-toki-mae-ato`, ごろ in `counters-and-numbers` (resolver); `uchi-ni-while` re-levelled to B1 | |
+| G17 | Coordination | `particles-to-mo`, `te-form`, `kedo-ga-but`, `everyday-connectors`, `shi-listing-reasons`, `tari-tari-lists`; **added: `noun-lists-ya-ka-toka`**; **resolver added: `additive-dake-de-naku`** | |
+| G18 | Adverbial subordination | `kara-node-reason`, `time-clauses-toki-mae-ato`, `tame-ni-purpose-cause`, `you-ni-naru-suru`, `noni-despite`, `te-mo-even-if`, `conditionals-tara-to`, `cause-and-consequence`; **resolver added: `okage-sei-cause`** (evaluative cause); わりに in `ba-hodo-and-degree` | |
 | G19 | Relative clauses | `noun-modifying-clauses` | No relative pronoun; prenominal clause |
-| G20 | Complement clauses, reported speech, indirect questions | `nominaliser-no-koto`, `quotation-to-iu-tte`, `to-omou-thinking`, `embedded-questions`, `koto-ni-naru-suru` | |
+| G20 | Complement clauses, reported speech, indirect questions | `nominaliser-no-koto`, `quotation-to-iu-tte`, `to-omou-thinking`, `embedded-questions`, `koto-ni-naru-suru`; `koto-ni-naru-suru` re-levelled to B1 | |
 | G21 | Conditionals | `conditionals-tara-to`, `conditionals-ba-nara`, `ba-hodo-and-degree`; **added: `counterfactual-and-regret`** | |
 | G22 | Voice and valency | `passive-form`, `causative-form`, `causative-passive`, `transitive-intransitive-pairs`, `te-giving-receiving` (benefactive); reciprocal -合う in **added `compound-verbs`** | No applicative; the benefactive auxiliaries do that work [I] |
 | G23 | Mood, evidentials | `evidentials-sou-rashii-mitai`, `deshou-probability`, `explanatory-wake-mono`, `n-desu-explanatory` | No subjunctive; evidentiality is grammaticalised as auxiliaries [I] |
-| G24 | Non-finite forms | `te-form`, `masu-form-present` (stem), `nagara-while`, `zu-ni-and-written-negatives`, `nominaliser-no-koto`, `purpose-ni-iku`; **added: `renyou-chuushi-written-linking`** | The te-form is the converb; serial verbs N/A, compound verbs cover verb-verb sequences |
+| G24 | Non-finite forms | `te-form`, `masu-form-present` (stem), `nagara-while`, `zu-ni-and-written-negatives`, `nominaliser-no-koto`, `purpose-ni-iku`; **added: `renyou-chuushi-written-linking`**; `zu-ni-and-written-negatives` re-levelled to B1 (spoken -ないで/-ずに) | The te-form is the converb; serial verbs N/A, compound verbs cover verb-verb sequences |
 | G25 | Information structure | `sov-predicate-final`, `topic-particle-wa`, `subject-particle-ga`, `omission-and-particle-dropping`; **added: `wa-ga-contrast-and-focus`** | Clefts (〜のは〜だ) and afterthought order are in the added concept |
 | G26 | Word formation | `kango-compounds`, `word-building` (**re-described**), `compound-sound-changes`, `onomatopoeia-everyday`, `loanwords-and-wasei-eigo`, `yojijukugo`, `common-verbs` (する verbs); **added: `compound-verbs`, `mimetics-extended`** | Reduplication: 々 in `plural-suffixes-tachi`, mimetic doubling in `mimetics-extended` |
 | G27 | Discourse and sentence-final particles | `sentence-final-ne-yo`, `casual-sentence-particles`, `aizuchi-backchannel`, `spoken-fillers`, `first-person-and-speech-styles` (ぞ, ぜ, わ recognised) | |
 | G28 | Ellipsis, cohesion, reference | `omission-and-particle-dropping`, `ellipsis-and-implicature`, `written-cohesion`; **added: `ko-so-a-in-discourse`** | |
 | G29 | Honorific morphology | `politeness-levels-overview`, `keigo-forms`, `business-keigo`, `uchi-soto`, `names-and-san`, `formal-register`; **added: `o-go-beautifying-prefix`** | |
-| G30 | Literary, archaic, formal-written (recognition) | `written-plain-style-dearu`, `zu-ni-and-written-negatives`, `advanced-formal-patterns`, `headline-grammar-recognition`, `classical-japanese-recognition`; **added: `renyou-chuushi-written-linking`, `script-historical-orthography`** | |
+| G30 | Literary, archaic, formal-written (recognition) | `written-plain-style-dearu`, `zu-ni-and-written-negatives`, `advanced-formal-patterns`, `headline-grammar-recognition`, `classical-japanese-recognition`; **added: `renyou-chuushi-written-linking`, `script-historical-orthography`**; written ず、 and ぬ now in `renyou-chuushi-written-linking`; N1-type inventory in `advanced-formal-patterns` (resolver) | |
 
 ### Pronunciation (P), vocabulary (V), register (R), script (S)
 
 | # | Area | Covered by | Note |
 |---|---|---|---|
-| P1 | Segments and hard contrasts | `japanese-five-vowels`, `japanese-r-flap`, `geminate-consonants`, `moraic-n`, `vowel-devoicing`; **added: `tsu-fu-and-palatal-consonants`** | Small against full-size kana (きゃ/きや) is in `script-small-kana-yoon` |
+| P1 | Segments and hard contrasts | `japanese-five-vowels`, `japanese-r-flap`, `geminate-consonants`, `moraic-n`, `vowel-devoicing`; **added: `tsu-fu-and-palatal-consonants`**; **resolver added: `voicing-contrast-ja`** (か/が, た/だ, ぱ/ば; affricated ざ and nasal が recognised) | Small against full-size kana (きゃ/きや) is in `script-small-kana-yoon` |
 | P2 | Length, pitch accent | `mora-timing`, `vowel-length-contrast`, `pitch-accent-awareness`, `pitch-accent-tokyo`, `pitch-in-compounds-and-phrases` | Pitch accent, not stress or tone |
 | P3 | Connected speech | `compound-sound-changes` (rendaku, counter changes), `fast-speech-reductions`, `spoken-contractions`, `vowel-devoicing` | |
 | P4 | Intonation | `question-intonation`, `phrase-intonation-ja`, `expressive-intonation`, `prosody-for-precision` | |
-| P5 | Script–sound mapping, reading aloud | the 16 A1 `script-` concepts, `script-vertical-text`, `reading-aloud-rhythm` | |
+| P5 | Script–sound mapping, reading aloud | the 16 A1 `script-` concepts, `script-vertical-text`, `reading-aloud-rhythm` | `script-historical-orthography` (C1) is reading material, not part of the A1 track, although its id has the `script-` prefix (§5) |
 | P6 | Regional accents (recognition) | `kansai-ben-recognition`, `regional-dialect-recognition`, `regional-accents` | |
 | V1 | Shared vocabulary ids of `can-do.md` §2 | All 39 shared vocabulary ids (and all 103 shared ids of every category) are present at their default levels [V computed: compared against the map today] | No shared id left out |
 | V2 | Cumulative lemma target per level | Map § Vocabulary targets: ~1,000 / 2,000 / 3,500 / 6,000 / 10,000 / 15,000+; rank bands in §4 below | Planning numbers |
@@ -88,8 +94,8 @@ Checklist from `notes/README.md` §5. "Added" means added to the map today.
 | R1 | Address and politeness | `greetings-politeness`, `politeness-levels-overview`, `names-and-san`, `uchi-soto`, `keigo-forms`, `business-keigo`, `polite-requests` | |
 | R2 | Spoken vs written, online | `informal-messages`, `online-comments-and-replies`, `online-tone-and-register`, `written-plain-style-dearu`, `headline-grammar-recognition`, `professional-writing-register` | |
 | R3 | Varieties, code-switching | `kansai-ben-recognition`, `regional-dialect-recognition`, `social-meaning-of-variation`, `loanwords-and-wasei-eigo`, `first-person-and-speech-styles` | English code-mixing is mostly through loanwords [I] |
-| R4 | Strong language and taboo | `strong-language-awareness`, `net-slang-recognition` | Rudeness is mostly register and pronouns [I] |
-| S1 | Script track | 16 A1 `script-` concepts, `alphabet-and-spelling-aloud`, `script-vertical-text`, the `kanji-set-*` series; **added: `script-historical-orthography`** | Reading gate: `script-kana-reading-fluency` |
+| R4 | Strong language and taboo | `strong-language-awareness`, `net-slang-recognition`; rudeness recognition from B1 in `first-person-and-speech-styles` (お前, てめえ) and `imperative-and-prohibitive-forms` (plain imperative addressed to the learner) (resolver) | Rudeness is mostly register and pronouns [I] |
+| S1 | Script track | 16 A1 `script-` concepts, `alphabet-and-spelling-aloud`, `script-vertical-text`, the `kanji-set-*` series; **added: `script-historical-orthography`** | Reading gate: `script-kana-reading-fluency`; `script-historical-orthography` is C1 recognition reading; the engine must not treat it as script-track material (§5) |
 | S2 | Typing and input | `script-japanese-input` | Romaji, flick and kanji conversion |
 | S3 | Reading aids and fading | `script-furigana-reading`; fade rules in the map's § Script track and `docs/non-latin-foundation.md` §4 [V-doc] | Romaji off after the gate; furigana per word |
 
@@ -2305,8 +2311,9 @@ appears over kanji, and `kanji-set-a1` waits for `script-furigana-reading`.
   learners: し [ɕi], ち [tɕi], つ [tsu], ふ [ɸu], ひ [çi], じ/ぢ and ず/づ merged, word-initial
   ざ-row often affricated; /g/ as [ŋ] word-internally in older Tokyo speech, rarer in younger
   speakers (both accepted).
-- **Moraic segments:** っ (geminate, one mora), ん (moraic nasal, assimilates), the second half
-  of a long vowel (one mora).
+- **Moraic segments:** っ (geminate, one mora), ん (moraic nasal: [m], [n], [ŋ], a nasalised
+  vowel or glide, and uvular [ɴ] at the end of an utterance; `moraic-n`), the second half of a
+  long vowel (one mora).
 - **Prosody:** Tokyo pitch accent: each word has a fixed high/low pattern, the first two morae
   differ in pitch, and the accent nucleus (the fall) is lexical; flat (平板) words have no fall.
   Not stress, not tone. Downstep through the phrase. Kansai has a different system (recognition
@@ -2318,9 +2325,9 @@ appears over kanji, and `kanji-set-a1` waits for `script-furigana-reading`.
 |---|---|---|
 | en | long vs short vowels, っ, mora timing, pure vowels (no diphthongs), r flap, つ word-initially, ふ, pitch not stress | — |
 | es | vowel length, っ, ん as a mora, つ, ず/す voicing | five vowels, the flap |
-| zh-Hans | vowel length, っ, pitch accent heard as tone, voicing (が/か: Mandarin contrasts aspiration, not voicing) [I], ん as a mora | syllable-sized units, kanji |
+| zh-Hans | vowel length, っ, pitch accent heard as tone, voicing (が/か: Mandarin contrasts aspiration, not voicing; `voicing-contrast-ja`) [I], ん as a mora | syllable-sized units, kanji |
 | hi | ず/つ, single liquid for r and l, pitch accent | vowel length, geminates, SOV prosody |
-| pt-BR | mora timing, nasalised vowels before ん, vowel reduction, つ and ち | open syllables |
+| pt-BR | mora timing, nasalised vowels before ん, unstressed final e raised to i, epenthetic i after consonants, ティ/ディ palatalised to チ/ヂ in loanwords, つ | open syllables; ち (Brazilian [tʃi] before i is close to [tɕi]) |
 | fr | rounded う, length, っ, ふ, final-syllable stress habit not needed | no lexical stress (pitch accent is new but does not fight stress) |
 
 **Connected speech:** rendaku and counter sound changes (learnt per word), ん assimilation,
@@ -2361,7 +2368,20 @@ track, audio from a reviewed Tokyo voice, and for minimal-pair items the pair fa
 
 ## §4 Frequency vocabulary plan
 
-### 4.1 Primary source: wordfreq `ja` (data CC BY-SA 4.0, code Apache-2.0)
+### 4.1 Sources in order, and the interim list: wordfreq `ja` (data CC BY-SA 4.0, code Apache-2.0), server-side only
+
+**Deviation from two Okiri documents, stated (resolver, review B5).** The readiness brief makes
+the Okiri caption pool the **primary** ranking source and wordfreq a "Cross-check of the top
+10,000" kept server-side [V-doc: `docs/languages/ja.md` §2.1, row 5], and
+`vocabulary-frequency-plan.md` §1.3 item 6 says "Do not use wordfreq (sunset, forms only)"
+[V-doc]. This file follows the brief: **the caption pool plus Scribe transcripts is the primary
+source** once it reaches ≥ 5M characters. Until then wordfreq is used as an **interim bootstrap
+ranking, server-side only (case A in 4.6)**, because no cleared Japanese word list without
+share-alike and with a spoken component exists today (below), and afterwards it stays as the
+brief's cross-check. The plan's "do not use" was written for French, where Lexique is a better
+lemmatised list; for Japanese the plan's reasons (sunset, forms only) are handled by the pool
+blend and by re-lemmatising (4.4). This is an owner decision (§5 item 10). Nothing derived from
+wordfreq is ever shipped in the app.
 
 - **What it is:** Robyn Speer's wordfreq, version 3.1.1 installed today; its Japanese list
   blends five sources: Wikipedia, subtitles (OPUS OpenSubtitles 2018), web, Twitter and Reddit
@@ -2379,19 +2399,33 @@ track, audio from a reviewed Tokyo voice, and for minimal-pair items the pair fa
   1. The data is frozen: "the data is unlikely to be updated again" (README, top). Words that
      appeared after about 2021 are missing or under-ranked; Okiri's caption pool fills the gap.
   2. The README answers "Can I convert wordfreq to a more convenient form … like a CSV file?"
-     with "No. The CSV format does not have any space for attribution or license information".
-     Okiri therefore never ships a bare CSV of wordfreq values; see 4.6.
-- **Size and coverage computed today** [V computed: wordfreq 3.1.1, `get_frequency_dict('ja')`
-  and `top_n_list('ja', …)`]: 214,960 forms in the large Japanese list; the top 1,000 forms carry
-  70.6% of the list's token frequency and the top 2,000 carry 77.0%. These are **forms** (MeCab
+     with, in full: "No. The CSV format does not have any space for attribution or license
+     information, and therefore does not follow the CC-By-SA license. Even if you tried to
+     include the proper attribution in a header or in another file, someone would likely just
+     strip it out." [V, re-read by the resolver today]. The author asks that the data not be
+     exported to a table at all, with or without a header; Okiri therefore ships no table
+     derived from wordfreq (4.6).
+  3. **Credit naming** (NOTICE.md, which LICENSE.txt points to for the data): "Robyn Speer must
+     be credited as Robyn Speer … Crediting Robyn Speer by a different name than one of the
+     above is a serious violation of the license" [V,
+     https://raw.githubusercontent.com/rspeer/wordfreq/master/NOTICE.md, read today]. Okiri's
+     Sources screen and internal build notes use that name.
+- **Size and coverage computed today** [V computed: wordfreq 3.1.1, `get_frequency_dict('ja')`,
+  values sorted in descending order, recomputed by the resolver after review B8]: 214,960 forms;
+  the frequencies sum to 0.990. The top 1,000 forms carry 72.0% and the top 2,000 carry 78.4%
+  of the raw frequency mass (72.7% and 79.2% when divided by the list total of 0.990). The
+  author's first figures (70.6% and 77.0%) could not be reproduced and are withdrawn. These are **forms** (MeCab
   short units with particles and endings), not lemmas: the top 40 include の, に, て, は, が, た,
   を, です, ます and inflection fragments such as なっ and まし [V computed]. Lemma coverage will
   be lower per rank once particles and endings are moved to grammar.
 - **Why wordfreq and not the others:** the large spoken and written Japanese lists are
   restricted (BCCWJ list free for research and education only; CSJ paid; ReazonSpeech limited to
   Article 30-4 purposes) [V-doc: `docs/languages/ja.md` §2 and map source S7]; FrequencyWords'
-  Japanese file path returned 404 today and OpenSubtitles Japanese text has no word spaces, so
-  space-split counts would be unusable [V for the 404; I for the spacing]; Leipzig could not be
+  2018 Japanese path returns 404, but its 2016 file
+  (https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2016/ja/ja_50k.txt)
+  loads, and its top entries are kana fragments (い, の, は, て, た, に, な, を, る) because
+  Japanese subtitles have no word spaces [V, read today by the resolver], so its counts are not
+  words and it is rejected; Leipzig could not be
   verified (below). wordfreq is the only checked, commercial-use, word-level Japanese list with
   a spoken-like component (subtitles, Twitter, Reddit). *(judgement)*
 
@@ -2460,23 +2494,23 @@ into an earlier level (konbini, station and admin words) with a note.
 
 ### 4.6 The share-alike consequence
 
-Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
-- **Server-side rank only** (Supabase `word_frequency`, hidden by RLS; clients get "teach these
-  next" or per-clip band shares): nothing is shared, so share-alike is not triggered; attribution
-  is still given in the app's Sources screen *(judgement)*.
-- **A derived lemma-rank table bundled in the app:** that file, and only that file, is released
-  under CC BY-SA 4.0 with attribution to wordfreq (Robyn Speer, with its Zenodo citation) and to
-  its sources (OpenSubtitles, Wikipedia, the web and social-media sources the README names), a
-  statement that it was modified (re-lemmatised, filtered, re-ranked), a licence link, and the
-  same file published at a public URL without DRM. Because the wordfreq README asks that its data
-  not be stripped of attribution, the shipped file carries the attribution and licence inside
-  the file header, not only in a side file.
-- **Tatoeba counts** (CC BY) may be combined into the same CC BY-SA table (CC BY material may be
-  adapted under CC BY-SA) [I].
+Following `vocabulary-frequency-plan.md` §1.2 [V-doc], rewritten by the resolver (review B5):
+- **wordfreq: server-side rank only (case A).** Ranks live in Supabase `word_frequency`, hidden by
+  RLS; clients get "teach these next" or per-clip band shares. Nothing derived from wordfreq is
+  shared, so share-alike is not triggered; attribution (Robyn Speer, by that name, per NOTICE.md,
+  and the sources the README names) is still given in the app's Sources screen *(judgement)*.
+- **No wordfreq-derived table in the app (case B is closed for wordfreq).** The wordfreq README
+  asks that its data not be turned into a table at all, because attribution in a header or a
+  side file tends to get stripped (4.1). Okiri honours that request even though CC BY-SA alone
+  would allow a licensed table.
+- **If an in-app lemma table is needed** (offline tap-to-learn, the plan's case B), it is built
+  only from Tatoeba counts (CC BY 2.0 FR and CC0 sentences; attribution to Tatoeba and its
+  contributors) and caption-pool counts (Okiri's own facts), and carries no wordfreq values. No
+  share-alike applies to it [I].
 - **Not affected:** app code, lesson content, glosses (JMdict glosses are themselves CC BY-SA and
   live in their own file [V-doc: `docs/languages/ja.md` §4]), the backend and learner data.
-- **For counsel** (`vocabulary-frequency-plan.md` §1.5): whether per-clip band shares add up to a
-  substantial portion; the same question as French.
+- **For counsel** (`vocabulary-frequency-plan.md` §1.5): whether per-clip band shares derived
+  from server-side wordfreq ranks add up to a substantial portion; the same question as French.
 
 ---
 
@@ -2484,13 +2518,16 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
 
 1. **Recognition-only exemption** for `headline-grammar-recognition` and
    `classical-japanese-recognition` (grammar) still needs confirming for Japanese (map grading
-   note 1). The added `imperative-and-prohibitive-forms` is kept productive through quoting; if
-   reviewers judge quoting too thin, it needs the exemption too.
-2. **A2 grew from 52 to 60** with seven grammar additions. If A2 is too heavy, the candidates to
+   note 1). `imperative-and-prohibitive-forms` stays productive through quoting (a quoted
+   imperative in reported speech, resolver criterion), so it needs no exemption.
+2. **A2 grew from 52 to 61** with eight grammar additions (one by the resolver). If A2 is too heavy, the candidates to
    move to B1 are `plural-suffixes-tachi`, `noun-lists-ya-ka-toka` and `o-go-beautifying-prefix`
    *(judgement)*.
 3. **`docs/curriculum/README.md`** still lists ja at 239 concepts; it is outside this session's
-   files and needs updating by whoever owns the index (259 now; level counts 76/60/49/34/24/16).
+   files and needs updating by whoever owns the index (267 after the resolver pass; level counts
+   77/61/56/33/24/16; 228 counted for level-up). `docs/non-latin-foundation.md` §2.1 also lists
+   ja as "18, pronunciation (17 at A1, 1 at A2)"; the map now has 19 `script-` ids plus
+   `alphabet-and-spelling-aloud`, one of them (`script-historical-orthography`) at C1.
 4. **wordfreq is frozen** (data to about 2021). When the caption pool reaches its size target,
    decide the blend weights (pool against wordfreq) and whether wordfreq stays as a check only.
 5. **Leipzig's Japanese corpora**: a person should open the terms page (blocked for automated
@@ -2503,7 +2540,27 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
 8. **No native-speaker review** is assumed. The AI reviewers should test every [I] form claim
    in §2, especially the keigo forms, the counter sound changes and the Kansai forms.
 9. **Gendered speech framing** in `first-person-and-speech-styles` and `casual-sentence-particles`
-   (map judgement call 10) remains open for the reviewers.
+   (map judgement call 10). Neither AI reviewer raised a problem with the "choices, not rules"
+   framing; it stays open because no Japanese speaker has read it.
+10. **Frequency-source deviation (resolver, review B5).** The owner confirms wordfreq as the
+    interim server-side bootstrap (4.1) against `vocabulary-frequency-plan.md` §1.3 item 6, and
+    that no wordfreq-derived table ships in the app (4.6).
+11. **`script-historical-orthography` and the engine's prefix rule (review B1).** The id keeps its
+    `script-` prefix (ids are never renamed in this pass). The engine identifies script concepts
+    by that prefix (`docs/non-latin-foundation.md` §2.1), so the foundation owner must limit the
+    rule to A1–A2 ids or list this id as an exception; otherwise it would get script cards.
+12. **Feed path gaps (review B2).** The feed cannot prove five concepts whose task is a long
+    written text: `written-cohesion`, `structuring-an-argument`, `professional-writing-register`,
+    `synthesis-of-sources`, `genre-conventions`; and only the phone half of `business-keigo`. A
+    feed-only learner cannot complete B2–C2 until a feed writing task exists or the owner
+    accepts lesson-only proof for these.
+13. **Recognition-only grammar.** Exemption still needed for `headline-grammar-recognition` and
+    `classical-japanese-recognition` (item 1). The seven grammar concepts review B3 found
+    recognition-only (`omission-and-particle-dropping`, `keigo-forms`, `compound-verbs`,
+    `jibun-reflexive`, `te-iru`, `spoken-contractions`, `deshou-probability`) and
+    `imperative-and-prohibitive-forms` now have a productive criterion, so they need no exemption.
+14. **JLPT and CEFR.** Whether the JLPT organisers publish CEFR reference levels for JLPT results
+    could not be checked (jlpt.jp in maintenance today). If they do, cite them as a cross-check.
 
 ---
 
@@ -2525,7 +2582,15 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
 - Tatoeba terms of use: https://tatoeba.org/en/terms_of_use [V]
 - Leipzig Corpora Collection: https://wortschatz.uni-leipzig.de/en/download/Japanese (anti-bot
   challenge) and https://downloads.wortschatz-leipzig.de/corpora/ (403) [V: failure only]
-- `python3 docs/curriculum/validate.py docs/curriculum/ja.md`: OK, 259 concepts [V computed]
+- `python3 docs/curriculum/validate.py docs/curriculum/ja.md`: OK, 259 concepts (author) and
+  267 (resolver) [V computed]
+- Resolver, read today: wordfreq LICENSE.txt
+  (https://raw.githubusercontent.com/rspeer/wordfreq/master/LICENSE.txt) and NOTICE.md
+  (https://raw.githubusercontent.com/rspeer/wordfreq/master/NOTICE.md); the README CSV section
+  again; FrequencyWords Japanese 2016 file (200) and 2018 path (404); wordfreq 3.1.1 coverage
+  recomputed; https://www.jlpt.jp/e/about/cefr_reference.html and
+  https://www.jlpt.jp/about/cefr_reference.html (maintenance page only) [V; V: failure only for
+  jlpt.jp]
 
 **Okiri documents [V-doc]:** `docs/curriculum/ja.md` (the map, its sources S1–S8, kanji plan
 and contrast notes); `docs/curriculum/can-do.md` §1–§4; `docs/curriculum/notes/README.md`;

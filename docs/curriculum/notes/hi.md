@@ -165,7 +165,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Teach and test:** tile ordering with chunks; recognition that the relation word follows; mastery = verb-final order and postposition after the noun in 10 free items.
 
 #### `noun-gender-hi` · A1 · grammar
-- **Form:** masculine and feminine; masculine -आ and feminine -ई as tendencies; many exceptions (consonant-final nouns of both genders, feminine nouns in -आ are rare but exist).
+- **Form:** masculine and feminine; masculine -आ and feminine -ई as tendencies; many exceptions (consonant-final nouns of both genders; feminine -आ nouns form a sizeable Sanskrit-derived class, including all -ता abstracts, as in भाषा, कविता, सभा, and others such as हवा, दवा).
 - **Meaning and use:** gender drives agreement on adjectives, possessives, participles and the future; every noun card carries it.
 - **Typical errors:** en and zh-Hans learners ignore gender; es, fr, pt-BR learners transfer their own gender for the translation (wrong for many nouns); English loans get an unpredictable gender.
 - **Teach and test:** gender shown by colour on every noun card; sorting drills; mastery = correct agreement with 50 frequent nouns, not gender recitation.
@@ -177,19 +177,19 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Teach and test:** four-cell table as a reveal card, then picture items; mastery = correct plural for unseen nouns of each class.
 
 #### `oblique-case` · A1 · grammar
-- **Form:** singular masculine -आ → -ए before a postposition; plural -ओं in all genders; consonant-final singulars unchanged.
+- **Form:** singular masculine -आ → -ए before a postposition; plural -ओं in all genders; consonant-final singulars unchanged; masculine -आ kinship and Sanskrit-derived nouns (पिता, चाचा, मामा, दादा, नाना, राजा, नेता) do not change in the singular (oblique plural still -ओं).
 - **Meaning and use:** every noun followed by a postposition is oblique; the most frequent hidden rule in Hindi; learnt first with घर, कमरा, लड़का, दिन.
-- **Typical errors:** leaving the direct form before a postposition (all learners, persistently); using -ओं in the direct plural.
+- **Typical errors:** leaving the direct form before a postposition (all learners, persistently); using -ओं in the direct plural; *चाचे for चाचा, *पिते for पिता (over-applying the rule).
 - **Teach and test:** contrast cards direct vs oblique; fill the noun before में and को; mastery = 85% correct oblique forms in tile and typed items, including plural -ओं.
 
 #### `pronouns-hi` · A1 · grammar
-- **Form:** मैं, हम, तू, तुम, आप, यह/ये, वह/वो; oblique मुझ, तुझ, उस, इस, उन, इन; fused objects मुझे, तुझे, उसे, इसे, हमें, तुम्हें, उन्हें; spoken हम for I and लोग as a plural (हम लोग, आप लोग).
+- **Form:** मैं, हम, तू, तुम, आप, यह/ये, वह/वो; oblique मुझ, तुझ, उस, इस, उन, इन; fused objects मुझे, तुझे, उसे, इसे, हमें, तुम्हें, उन्हें (म्ह and न्ह are breathy sonorants, read as one sound); हम for I in some regions and styles (recognised: it takes masculine plural agreement, also when the speaker is a woman); लोग as a plural (हम लोग, आप लोग).
 - **Meaning and use:** third-person pronouns are demonstratives (near and far), not gendered; subject pronouns may be dropped when clear.
 - **Typical errors:** looking for he/she (en, es, fr, pt-BR); writing मैं को for मुझे (all); zh-Hans learners leave pronouns uninflected.
 - **Teach and test:** pronoun + को → fused form as a chunk table; recognition of हम for I in clips; mastery = correct fused forms in 10 production items.
 
 #### `copula-hona-present` · A1 · grammar
-- **Form:** हूँ (मैं), है (तू, यह, वह), हो (तुम), हैं (हम, आप, ये, वो plural); casual drop of है after नहीं.
+- **Form:** हूँ (मैं), है (तू, यह, वह), हो (तुम), हैं (हम, आप, ये, वो plural). In negated present tenses the auxiliary है/हैं is often dropped after नहीं (taught in `present-habitual` and `negation-nahin-na-mat`); the copula itself drops only in fixed chunks (पता नहीं, कोई बात नहीं).
 - **Meaning and use:** identity, description, location and existence; the auxiliary of the present tenses.
 - **Typical errors:** है with तुम or आप (all); omitting the copula at A1 (zh-Hans); dropping it everywhere after hearing casual negatives.
 - **Teach and test:** subject–copula matching tiles; mastery = correct copula for all six pronouns in speaking and typing.
@@ -213,9 +213,9 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Teach and test:** near/far picture items; mastery = correct oblique before postpositions and reading both spellings.
 
 #### `present-habitual` · A1 · grammar
-- **Form:** stem + -ता/-ती/-ते + हूँ/है/हो/हैं; negative usually drops the auxiliary (नहीं + participle).
+- **Form:** stem + -ता/-ती/-ते + हूँ/है/हो/हैं; negative नहीं + participle, with or without the auxiliary (both correct; the auxiliary-less form is the common spoken one); frequency words हमेशा, अक्सर, कभी-कभी, रोज़ (G16).
 - **Meaning and use:** habits, general truths, the simple present of English; also scheduled future in speech.
-- **Typical errors:** participle agreeing with the object or not at all (en, zh-Hans); -ती with a male speaker (gender of the speaker matters); auxiliary kept in casual negatives.
+- **Typical errors:** participle agreeing with the object or not at all (en, zh-Hans); -ती with a male speaker (gender of the speaker matters); frequency word put at the end of the clause (en). Keeping or dropping the auxiliary after नहीं is never an error (map grading note 4).
 - **Teach and test:** speaker-gender setting in onboarding; both genders accepted when unknown; mastery = correct participle and auxiliary for self and others.
 
 #### `present-progressive` · A1 · grammar
@@ -225,16 +225,16 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Teach and test:** contrast pairs habitual vs progressive with pictures; mastery = correct choice in 80% of context items.
 
 #### `future-ga` · A1 · grammar
-- **Form:** subjunctive stem + -गा/-गी/-गे: -ऊँगा, -एगा, -ओगे, -एँगे with gender endings.
+- **Form:** subjunctive ending + -गा/-गे/-गी: -ऊँगा, -एगा, -ओगे, -एँगे; feminine -ऊँगी, -एगी, -ओगी, -एँगी; irregular होगा, लूँगा, दूँगा.
 - **Meaning and use:** future and predictions; casual speech also uses the progressive or -ना है for plans.
 - **Typical errors:** wrong person vowel (-एगा with मैं); forgetting gender in -गी.
-- **Teach and test:** weekend-plan items; mastery = correct future for all persons of three frequent verbs.
+- **Teach and test:** weekend-plan items; the कल check (tomorrow, with the future) sits here; mastery = correct future for all persons of three frequent verbs.
 
 #### `past-intransitive` · A1 · grammar
 - **Form:** perfective participle: -आ/-ए/-ई/-ईं; irregular गया, किया (A2), हुआ, लिया, दिया (A2 with ने).
 - **Meaning and use:** completed motion and change with जाना, आना, पहुँचना, उठना, बैठना; agrees with the subject; the gateway to ने at A2.
 - **Typical errors:** adding है (makes a perfect); regular *जाया for गया; feminine plural nasal missed.
-- **Teach and test:** "where I went" items with intransitive verbs only; mastery = correct agreement for both genders.
+- **Teach and test:** "where I went" items with intransitive verbs; the कल check (yesterday, with the past) sits here. **A1 chunk:** first-person मैंने + five to eight fixed perfectives (किया, खाया, देखा, लिया and the like) learnt whole and not analysed until A2 `ergative-ne`. Mastery = correct agreement for both genders, plus the chunks produced in a two-slot post (`simple-online-posts`).
 
 #### `negation-nahin-na-mat` · A1 · grammar
 - **Form:** नहीं before the verb; मत with imperatives; न in subjunctive, in न … न and in tags (A2 `tag-and-softener-na`).
@@ -264,7 +264,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Form:** owner + के पास (मेरे पास) + है/हैं for things; possessive का/के/की for relatives and body parts; को for illnesses and feelings.
 - **Meaning and use:** Hindi has no have verb; the choice of frame depends on what is possessed.
 - **Typical errors:** looking for a have verb (all); के पास for relatives (en, es).
-- **Teach and test:** three-frame sorting by possessed item; mastery = correct frame for things, family and illness.
+- **Teach and test:** three-frame sorting by possessed item. **A1 mastery is chunk-level** *(judgement, reviewer B7)*: recognition of the three frames plus formulaic first-person production (मेरे पास + thing); full control (other owners, negatives, past) is expected from A2 items that reuse it.
 
 #### `imperatives-three-levels` · A1 · grammar
 - **Form:** तू: bare stem; तुम: stem + -ओ; आप: stem + -इए (irregular दीजिए, लीजिए, कीजिए); -इएगा polite future (recognition); the infinitive -ना as a later or softer instruction (recognition).
@@ -276,13 +276,13 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Form:** stem + सकना, which carries the tense (सकता हूँ, सका, सकूँगा).
 - **Meaning and use:** can and may; permission questions; the past सका with no ने.
 - **Typical errors:** infinitive before सकना (*जाना सकता) (all); ने with सका.
-- **Teach and test:** stem extraction then tiles; mastery = correct form in present and future; contrast with `skills-with-aana`.
+- **Teach and test:** stem extraction then tiles; contrast with `skills-with-aana`. **A1 mastery is chunk-level** (B7): recognition in present and future plus formulaic first-person production (stem + सकता/सकती हूँ, question with सकते हैं); the past सका and full paradigm from A2 items.
 
 #### `infinitive-want-chahna` · A1 · grammar
 - **Form:** infinitive (-ना) + चाहना in the habitual; noun + चाहिए is the more common way to want a thing (`dative-subjects-mujhe`).
 - **Meaning and use:** wanting to do; with a noun, चाहना can sound like longing (register note).
 - **Typical errors:** stem instead of infinitive (*जा चाहता); using चाहना for things where चाहिए is natural.
-- **Teach and test:** contrast चाहिए (thing) vs -ना चाहना (action); mastery = correct frame choice in 8/10.
+- **Teach and test:** contrast चाहिए (thing) vs -ना चाहना (action). **A1 mastery is chunk-level** (B7): correct frame choice in 8/10 recognition items, and first-person -ना चाहता/चाहती हूँ produced; other persons from A2.
 
 #### `copula-past-tha` · A1 · grammar
 - **Form:** था (masc sg), थे (masc pl, respect), थी (fem sg), थीं (fem pl); negative नहीं था.
@@ -300,16 +300,16 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Form:** person + को (मुझे, आपको) + skill or language + आना agreeing with the skill (आता, आती, आते).
 - **Meaning and use:** knowing a language, cooking, driving; the natural answer to whether someone speaks Hindi; सकना is about ability on an occasion.
 - **Typical errors:** मैं + आता (all); using सकना or जानना for languages where natives use आना (en, es, fr).
-- **Teach and test:** chunk first, then swap skills of both genders (हिंदी is feminine); mastery = correct frame and agreement with feminine and masculine skills.
+- **Teach and test:** chunk first, then swap skills of both genders (हिंदी is feminine). **A1 mastery is chunk-level** (B7): recognition of the frame plus first-person production (मुझे + skill + आता/आती है) with feminine and masculine skills; other persons and the negative from A2.
 
 #### `everyday-vocab` · A1 · vocabulary
-- **Scope:** the core people, objects and daily-life words outside the topic sets; function words and pronouns are pinned by hand (brief §2.2).
+- **Scope:** the core people, objects and daily-life words outside the topic sets; function words and pronouns are pinned by hand (brief §2.2), including the A1 connectors और, लेकिन, या (G17).
 - **Size and band:** ~400 lemmas from ranks 1–1,000 of the §4 list, after the topic sets take theirs.
-- **Each entry carries:** Devanagari, learner romanisation, gender for nouns, plural class, register layer (everyday, Sanskrit-derived, Perso-Arabic, English), audio.
+- **Each entry carries:** Devanagari, learner romanisation, gender for nouns, plural class, oblique-invariant flag where it applies, register layer (everyday, Sanskrit-derived, Perso-Arabic, English), audio.
 - **Teach and test:** tap-to-learn plus spaced review; English loans natives use are accepted and labelled; mastery = recognition in audio and Devanagari, recall for the top 300.
 
 #### `numbers-1-to-100` · A1 · vocabulary
-- **Scope:** every number to 100, each irregular (the 9s are built on the next ten: उनतीस, उनतालीस pattern); English numbers accepted for prices, times and phone numbers.
+- **Scope:** every number to 100, each irregular (उन- for 19–79, built on the next ten: उनतीस, उनतालीस; 89 नवासी and 99 निन्यानवे are irregular); English numbers accepted for prices, times and phone numbers.
 - **Size and band:** 100 items, staged by tens, with 1–20, the tens and 25, 50, 75 first.
 - **Each entry carries:** Devanagari spelling, digit, audio, the English equivalent natives use.
 - **Teach and test:** listening first (prices, platforms); recall typed as digits; mastery = 90% listening accuracy on random numbers; production of the full set is not required at A1 *(judgement)*.
@@ -318,12 +318,12 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Scope:** rupees and paise, बजे for o'clock, साढ़े (half past), सवा (quarter past), पौने (quarter to), डेढ़ and ढाई for 1:30 and 2:30, dates, कल for both yesterday and tomorrow, परसों.
 - **Size and band:** ~40 items, all in the top 2,000.
 - **Each entry carries:** the clock value as a picture, audio, and the English time natives often use instead.
-- **Teach and test:** clock faces and price tags; mastery = correct time and price in listening; कल disambiguated by tense.
+- **Teach and test:** clock faces and price tags; mastery = correct time and price in listening. कल is taught here as one word; the yesterday/tomorrow check needs tense and sits in `past-intransitive` and `future-ga`.
 
 #### `family-vocab` · A1 · vocabulary
 - **Scope:** parents, siblings, children; father's side (दादा, दादी, चाचा, चाची, बुआ) and mother's side (नाना, नानी, मामा, मामी, मौसी); भाई and बहन also for cousins.
 - **Size and band:** ~30 lemmas; the side distinction is the point.
-- **Each entry carries:** a family-tree position, gender, the respectful plural use.
+- **Each entry carries:** a family-tree position, gender, the respectful plural use, and an oblique-invariant flag for -आ kin terms (चाचा, मामा, दादा, नाना, पिता do not take -ए).
 - **Teach and test:** family-tree items; mastery = correct term for each side; cousin usage recognised.
 
 #### `food-drink-vocab` · A1 · vocabulary
@@ -335,7 +335,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 #### `home-vocab` · A1 · vocabulary
 - **Scope:** rooms, furniture, kitchen items, घर and मकान (home vs building).
 - **Size and band:** ~40 lemmas.
-- **Each entry carries:** gender, oblique form for location (कमरे में).
+- **Each entry carries:** gender, oblique form for location (the -ए oblique before में).
 - **Teach and test:** room pictures with में and पर; mastery = location phrases with oblique nouns.
 
 #### `colors-vocab` · A1 · vocabulary
@@ -347,7 +347,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 #### `body-vocab` · A1 · vocabulary
 - **Scope:** head, stomach, hands, feet, eyes, teeth, back; pain with दर्द होना and को.
 - **Size and band:** ~30 lemmas.
-- **Each entry carries:** gender, the possessive frame (मेरा सिर).
+- **Each entry carries:** gender, the possessive frame (मेरा or मेरी agreeing with the body part).
 - **Teach and test:** pointing items and a pharmacy role play; mastery = saying where it hurts.
 
 #### `clothing-vocab` · A1 · vocabulary
@@ -369,7 +369,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Teach and test:** map items with में and पर; mastery = name and locate 20 places.
 
 #### `directions-vocab` · A1 · vocabulary
-- **Scope:** दाएँ, बाएँ, सीधे, आगे, पीछे, पास, दूर; compound postpositions के पास, के सामने, के पीछे.
+- **Scope:** दाएँ, बाएँ, सीधे, आगे, पीछे, पास, दूर; compound postpositions के पास, के सामने, के पीछे as A1 chunks (analysed in A2 `compound-postpositions`); route-giving uses the आप imperative (prerequisite `imperatives-three-levels`).
 - **Size and band:** ~20 items.
 - **Each entry carries:** whether it needs के.
 - **Teach and test:** route-following audio; mastery = give and follow a three-step route.
@@ -532,7 +532,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 
 #### `likes-and-dislikes` · A1 · phrasing
 - **Situation:** food, films, cricket, music.
-- **Frame by label:** पसंद होना and अच्छा लगना with को; भी for me too; नहीं for not.
+- **Frame by label:** पसंद होना with को; अच्छा लगना as an unanalysed A1 chunk (analysed in A2 `lagna-constructions`); भी for me too; नहीं for not.
 - **Register boundary:** neutral; English words natives use for hobbies accepted.
 - **Teach and test:** preference survey items; mastery = three likes and one dislike with the dative frame.
 
@@ -544,15 +544,15 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 
 #### `simple-online-posts` · A1 · phrasing
 - **Situation:** a short post or comment about what you did or liked.
-- **Frame by label:** past intransitive, पसंद, बहुत अच्छा; emoji; romanised Hindi accepted.
+- **Frame by label:** past intransitive, मैंने + a few fixed perfectives as chunks, पसंद, बहुत अच्छा; emoji; romanised Hindi accepted. Form filling: the field labels नाम, शहर, पता, फ़ोन नंबर.
 - **Register boundary:** informal; Devanagari or romanised both accepted.
-- **Teach and test:** guided post with two slots; mastery = a two-line post with correct agreement.
+- **Teach and test:** guided post with two slots; mastery = a two-line post with correct agreement, one line using a मैंने chunk (no analysis of ने required), and a simple form filled with the right field content in 4/4 fields, on two days.
 
 #### `relaying-simple-information` · A1 · phrasing
 - **Situation:** passing on a platform number, time, price or name from a sign or announcement.
-- **Frame by label:** numbers and times; बजे; प्लेटफ़ॉर्म नंबर as a chunk.
+- **Frame by label:** numbers and times; बजे; प्लेटफ़ॉर्म नंबर as a chunk; who has the ticket or key with के पास (the reason for the `having-ke-paas` prerequisite); inviting others to add something with आप + -इए imperative or a क्या question (labels).
 - **Register boundary:** neutral.
-- **Teach and test:** listen to a short announcement, type the fact; mastery = 9/10 facts correct.
+- **Teach and test:** listen to a short announcement, type the fact; mastery = 9/10 facts correct, plus one invitation frame chosen correctly in 2/2 group-chat items.
 
 #### `greetings-politeness` · A1 · register
 - **Situation:** greeting and leave-taking by community and setting: नमस्ते and नमस्कार, आदाब, सत श्री अकाल recognised; thanks and sorry (often English in cities; धन्यवाद and शुक्रिया).
@@ -575,7 +575,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 #### `hinglish-everyday-register` · A1 · register
 - **Situation:** everyday urban speech mixing English words into Hindi grammar.
 - **Frame by label:** English nouns and verbs inside the Hindi frame (English verb + करना at A2).
-- **Register boundary:** mixing is normal in cities and online; pure Hindi is never marked wrong; heavy English in formal tasks is flagged from B1.
+- **Register boundary:** mixing is normal in cities and online; pure Hindi is never marked wrong; heavy English in formal tasks is flagged from B1. Hindi and Urdu share one spoken base, so everyday Perso-Arabic words (ज़रूर, शायद, दिल) are ordinary Hindi, not Urdu insertions; formal Urdu is C2 `hindi-urdu-continuum`.
 - **Teach and test:** recognition of English spans in captions; mastery = accepting both a Hinglish and a Hindi answer as right.
 
 #### `kinship-address-terms` · A1 · register
@@ -588,7 +588,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 
 #### `ergative-ne` · A2 · grammar
 - **Form:** subject + ने with transitive perfective verbs; verb agrees with an unmarked object; masculine singular default when the object has को; pronoun forms मैंने, तुमने, उसने, उन्होंने.
-- **Meaning and use:** the core of the past in Hindi; intransitive verbs never take ने.
+- **Meaning and use:** the core of the past in Hindi; intransitive verbs do not take ने (a few bodily-action verbs are exceptions, B1 `ergative-edge-cases`); the मैंने chunks of A1 are analysed here.
 - **Typical errors:** ने with intransitives, missing ने with transitives, agreement with the subject (all; the most persistent error for en, es, fr, pt-BR, zh-Hans); heritage learners often drop ने.
 - **Teach and test:** transitivity sort first, then agreement tiles; mastery = 85% correct ने and agreement over 20 mixed past items.
 
@@ -692,7 +692,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Form:** कोई (someone, any), कुछ (something, some), कहीं (somewhere), कभी (sometime); with नहीं: nobody, nothing, nowhere, never; oblique किसी.
 - **Meaning and use:** negative pronouns are indefinite + नहीं; कोई with a number for about.
 - **Typical errors:** looking for a separate nobody word (en, es); कोई before postpositions instead of किसी.
-- **Teach and test:** question–negative answer pairs; mastery = correct indefinite + नहीं in 8/10.
+- **Teach and test:** कुछ and कोई are met at A1 as chunks (recognition; A1-frequency words); question–negative answer pairs; mastery = correct indefinite + नहीं in 8/10.
 
 #### `inceptive-ne-lagna` · A2 · grammar
 - **Form:** oblique infinitive (-ने) + लगना in any tense.
@@ -779,7 +779,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Teach and test:** price tags and headline numbers; mastery = convert lakh/crore figures in listening.
 
 #### `festivals-and-religion-vocab` · A2 · vocabulary
-- **Scope:** main festivals of every community (दिवाली, होली, ईद, क्रिसमस, गुरुपुरब and others), places of worship, पूजा, नमाज़, व्रत and रोज़ा, festival greetings.
+- **Scope:** main festivals of every community (दिवाली, होली, ईद, क्रिसमस, गुरुपर्व (गुरपुरब accepted) and others), places of worship, पूजा, नमाज़, व्रत and रोज़ा, festival greetings.
 - **Size and band:** ~40 lemmas.
 - **Each entry carries:** community, neutral gloss, greeting used.
 - **Teach and test:** calendar and greeting items; mastery = appropriate festival greeting; content passes the brief §6 sensitivity policy [V-doc].
@@ -830,7 +830,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Situation:** joining ideas in speech and short messages.
 - **Frame by label:** और, लेकिन/पर, इसलिए, तो, फिर, क्योंकि, या, न … न.
 - **Register boundary:** पर and मगर spoken; लेकिन neutral.
-- **Teach and test:** joining items; mastery = three connectors in a short spoken turn.
+- **Teach and test:** और, लेकिन, या are already A1 (pinned in `everyday-vocab`); this concept adds इसलिए, क्योंकि, तो, फिर and न … न. The `conjunctive-kar` prerequisite is kept because -के/-कर is the commonest spoken "and then" link and is contrasted with और फिर. Mastery = three connectors in a short spoken turn.
 
 #### `invitations-and-arrangements` · A2 · phrasing
 - **Situation:** inviting, suggesting a time, accepting, declining politely.
@@ -919,10 +919,10 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Teach and test:** contrast items; mastery = correct form in 8/10.
 
 #### `ergative-edge-cases` · B1 · grammar
-- **Form:** verbs with optional or unexpected ने (बोलना, समझना, लाना, भूलना); spoken variation.
+- **Form:** three groups by label: never ने (लाना); optional or variable (समझना, बोलना, भूलना; बोलना takes ने increasingly in colloquial speech); intransitive bodily-action verbs with ने (छींकना, खाँसना, थूकना; नहाना optional).
 - **Meaning and use:** fine-tuning the A2 rule.
-- **Typical errors:** ने with लाना (all, by transitivity logic).
-- **Teach and test:** list-based recognition; mastery = correct ने with the eight exceptions.
+- **Typical errors:** ने with लाना (all, by transitivity logic); no ने with छींकना or खाँसना (by intransitivity logic).
+- **Teach and test:** list-based recognition by group; mastery = correct ने choice for these eight verbs (variable ones accepted either way) in 8/10 items on two days.
 
 #### `indirect-questions-and-ki` · B1 · grammar
 - **Form:** पता होना कि, मालूम होना कि; question word in the embedded clause; कि after thinking verbs.
@@ -934,7 +934,7 @@ Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept ad
 - **Form:** oblique infinitive + वाला (agreeing): the one who, about to; noun + वाला (seller, from a place).
 - **Meaning and use:** very frequent; about to with है or था.
 - **Typical errors:** -ना वाला (all); agreement of वाला.
-- **Teach and test:** three uses sorted; mastery = correct form and agreement.
+- **Teach and test:** the about-to use is recognised from A2 in frequent chunks (it is very frequent and often taught in the first year, A14); three uses sorted; mastery = correct form and agreement.
 
 #### `vocative-case-hi` · B1 · grammar
 - **Form:** masculine singular -ए (as oblique), plural -ओ without the nasal.

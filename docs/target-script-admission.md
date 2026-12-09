@@ -265,3 +265,58 @@ device run.
   composition through Check and Done, reading aid reveal and return, directional
   trace feedback and Arabic visual drag, and French restoration. Replay the
   effective FE-19 switch and class denial with that selected reviewed scope.
+
+## Independent S05 acceptance
+
+Started at `fb7bb0e49e8530860fcff761adbfbaf69556218d` in the existing S05 checkout.
+The checks below use branch-local fixtures and the production S05 store, Library
+projection, lesson model, admission rules, and feed mini-lesson builder.
+
+| Action and fixture | Expected result | Local check |
+| --- | --- | --- |
+| Open both picker models with an incomplete or synthetic Korean profile | Missing core evidence disables selection and preserves the adult French B1 record. Missing optional Speak evidence denies Speak. A qualified synthetic profile needs explicit test opt-in. | `TargetAdmissionTests` |
+| Resolve `synthetic-item/cue-1/synthetic-r1` and mixed Arabic/Latin `synthetic-cue-rtl` | Korean UTF-16 [5,9) yields exact decomposed `한글`. Arabic UTF-16 [19,23) in `é😀 مرحبا 123 ABC عالم` yields `عالم`. Mid-grapheme, reversed, superseded, and byte-different opaque identities fail. | `SourceTextSpanTests` and Deno `source_text_span_test.ts` |
+| Save through a local reader supplying the currently displayed cue | Missing or replaced current cue rejects the old draft without a write. Exact retry returns the original card. The same visible selection from separately authorized `synthetic-r2` keeps its own revision and card identity. Library restores both card references and their original source after relaunch and keeps them scoped through a French round trip. | `ReadCaptureTests/revisionedScriptSelectionSavesAndGradesWithoutChangingSource` and `russianSelectionKeepsTheHardSignThroughCaptureAndGrading` |
+| Decode the mixed-script example for `item-é/cue-1` and repeat under a new edition | Requires the source's `sourceReference` and the aid's `reference` to agree on target, source language, item, cue and revision. Concept and displayed bytes must agree. Absent or changed metadata retains readable original source. Fresh matching revision recovers the aid. Existing French examples continue as plain text. | `LanguagePlumbingReadingAidTests/authoredExamplePassesItsExactReadingThroughTheFeedBuilder` |
+| Review the cue with one learner across targets and relaunch, then reveal, hide, and slip | Qualifying evidence fades the reading. Reveal and hide preserve source and evidence. A slip returns the aid for that target. The other target retains its own history. | Remaining `LanguagePlumbingReadingAidTests` |
+| Mark, cancel, and commit Korean typed input | Marked or cancelled input yields zero reviews. Committed `헌글` logs one wrong-vowel miss against `한글`, duplicate attempts receive no credit, and decomposed approved `냥이` recovers on the next question. Russian accepts stress variation but preserves the hard sign distinction. | `AnswerGraderTests/koreanCancellationAndWrongVowelRecoverOnTheNextAnswer`, Russian/alternate grader tests and `ReadCaptureTests` |
+| Trace `xx/strokes-synthetic/synthetic-1/U+E000` offline | Canonical and declared alternate order pass, reverse direction and stationary input on a directed stroke fail, explicit dot taps remain valid. Missing local or approved median data disables tracing. | `StrokeTracingTests` |
+| Select logical source through Swift and inspect a mixed RTL paragraph map in ICU | Logical Arabic, Indic, Ethiopic, and CJK fixture checks hold. ICU 76 recovered exact original `عالم` from visual RTL positions. | `LanguagePlumbingLayoutTests`, `python3 ios/tools/script_bidi_fixture.py` |
+
+### Native and reviewed-material checks
+
+- In the `Okiri` scheme run
+  `-only-testing:OkiriTests/AnswerGraderTests/lessonStageChecksUIKitMarkedTextBeforeRecordingAReview`.
+  With the Korean keyboard, begin composing the answer for `synthetic-item/cue-1/synthetic-r1`,
+  press Check and Done while marked, cancel the candidate, and confirm zero reviews. Commit
+  `헌글` through Check, confirm one miss against the original answer, then advance and
+  commit the next accepted answer through Done. Confirm a superseded field callback cannot
+  trigger the new review. Swift syntax parsing covers the hosted test on Linux. Runtime
+  verification requires an iPhone or simulator.
+- Enter a reviewed Read item with the Arabic fixture structure. At
+  `synthetic-cue-rtl/synthetic-r1` drag across the displayed `عالم` in both directions and
+  verify the highlight and saved UTF-16 [19,23) against the original cue. Repeat with an
+  intervening no-break space. The layout note records the shorter ICU oracle cue and its
+  separate [14,18) bounds.
+- In an iOS tracing surface with a reviewed asset, trace the canonical and declared
+  alternate order, reverse the first directed stroke, tap its midpoint, and remove the
+  asset before reopening offline. The synthetic glyph U+E000 uses asset `strokes-synthetic`
+  revision `synthetic-1`. A production exercise ID, audited licence, and reviewed glyph
+  inventory are needed for the native replay. Claude retains language-content approval.
+
+### Observed independent results
+
+S05 product revision `73b8b18775467ddc3ea916c4db73ff5cb229d321` passed
+202 Swift Testing cases in 11 suites and four layout XCTest cases on Linux Swift 6.2.4.
+Every local behavior in the table above passed its named check. The ICU 76 fixture
+separately passed its visual-to-logical map check. Deno 2.9.6 passed three frozen-lockfile
+source-span cases. Language, import, Foundation, and privacy manifest lints passed.
+The changed SwiftUI files and hosted IME test passed frontend syntax parsing with
+the iOS simulator target. Native runtime and editorial approval remain open.
+
+```sh
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh --scratch-path /tmp/okiri-s05-independent --jobs 4 --filter 'SourceTextSpanTests|LanguagePlumbingReadingAidTests|AnswerGraderTests|StrokeTracingTests|TargetAdmissionTests|ReadCaptureTests|LanguagePlumbingLayoutTests|LanguagePlumbingTests|FeedPassTwoTests|LibraryTests|MultiLanguageTests'
+python3 ios/tools/script_bidi_fixture.py
+cd backend/supabase/functions
+deno test --frozen-lockfile --allow-read tests/source_text_span_test.ts
+```

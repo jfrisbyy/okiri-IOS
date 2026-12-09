@@ -316,6 +316,38 @@ struct SourcePageTests {
         #expect(other.properties["itemId"] == nil)
     }
 
+    @Test func sourcePageTasteAndFollowStayInTheQualifiedActivation() async throws {
+        let store = AppStore(persistence: nil, languageRegistry: languages)
+        let card = clipCard(channelId: channel)
+        let model = FeedModel(store: store, sources: FeedSources(
+            fetch: { _ in FeedSourceBatch(items: [card]) }, transcript: { _ in .noCaptions }
+        ), seed: 6)
+        model.firstCardBudgetMs = 0
+        await model.load(now: now)
+        let composed = try #require(model.item(id: card.id))
+        model.cardDidAppear(composed, awaitingFrame: true, now: now)
+        model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: now)
+        #expect(store.feedTaste.affinity(for: .entertainment) == 0)
+        model.cardPlaybackBecameUseful(composed, now: now)
+        let qualifiedAt = now.addingTimeInterval(1)
+        model.cardVisibilityChanged(composed, visibleShare: 1, now: qualifiedAt)
+        model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: qualifiedAt)
+        #expect(store.feedTaste.affinity(for: .entertainment) > 0)
+
+        let page = try #require(SourcePageModel.build(ref: ref(), wire: decode(channelPageJSON(language: "fr")),
+                                                      language: .french, learnerLevel: .A2))
+        #expect(model.toggleFollowSource(page, opening: composed, now: qualifiedAt) == .followed)
+        try #require(store.switchTargetLanguage(to: "xx", now: qualifiedAt))
+        try #require(store.switchTargetLanguage(to: "fr", now: qualifiedAt))
+        let taste = store.feedTaste
+        #expect(!model.isFollowingSource(page))
+        #expect(model.toggleFollowSource(page, opening: composed, now: qualifiedAt) == nil)
+        model.openedSourcePage(ref(), from: composed, origin: .card, layout: .shows, resumed: false, now: qualifiedAt)
+        #expect(store.feedTaste == taste)
+        let newFeed = FeedModel(store: store, seed: 6)
+        #expect(newFeed.isFollowingSource(page))
+    }
+
     @Test func followFromThePageUsesTheFollowList() throws {
         let store = EngineFixtures.store()
         let model = FeedModel(store: store, seed: 6)

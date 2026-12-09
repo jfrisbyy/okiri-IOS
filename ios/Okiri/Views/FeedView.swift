@@ -265,9 +265,10 @@ private struct FeedScreen: View {
         return currentId
     }
 
-    private struct ImpressionTaskKey: Equatable {
+    private struct PlaybackTaskKey: Equatable {
+        let generation: UUID
         let itemID: String?
-        let returnID: UUID?
+        var returnID: UUID? = nil
     }
 
     private var visibleItemID: String? {
@@ -286,8 +287,12 @@ private struct FeedScreen: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .task { await initialLoad() }
-        .task(id: playbackDeadline) { await recoverMissingFrame() }
-        .task(id: ImpressionTaskKey(itemID: visibleItemID, returnID: soughtReturnID)) { await measureImpression() }
+        .task(id: PlaybackTaskKey(generation: model.playbackGeneration, itemID: playbackDeadline)) {
+            await recoverMissingFrame()
+        }
+        .task(id: PlaybackTaskKey(generation: model.playbackGeneration, itemID: visibleItemID, returnID: soughtReturnID)) {
+            await measureImpression()
+        }
         .onAppear {
             isVisible = true
             model.onQualifiedImpression = home?.onQualifiedImpression

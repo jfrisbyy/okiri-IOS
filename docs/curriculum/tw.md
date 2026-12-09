@@ -814,8 +814,10 @@ Contrast notes are notes on concepts, not new concepts. All [I].
     and perfect, *re-N-* as negative progressive, past-time *na* (and, added in the migration,
     *na* with the perfect as the past before the past), associative possession and its tone
     change, the question melody, *saa*, *ɛno*, causative *ma* + optative, the sentence-final
-    particles and the glosses of `confusable-verbs`. To be checked when an AI reviewer can open
-    Osam 2004, Dolphyne 1988, Kügler and the FSI course.
+    particles and the glosses of `confusable-verbs`; and whether Okiri describes tone as two
+    levels with downstep (this map) or as high, mid and low with terracing (the secondary source
+    read for `phonology/tw.md`). To be checked when an AI reviewer can open Osam 2004, Dolphyne
+    1988, Kügler and the FSI course.
 18. **Phonology can-dos B1–C2** (log 11): accept receptive evidence in tw, or commission a rated
     tone test set ("Proving content" 7).
 19. **FE-21 exemption** for `akuapem-variant-recognition` and

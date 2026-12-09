@@ -185,7 +185,7 @@ removed.
    left"; the page says high tones "tend to surface rightward", so `phonology/zu.md` (Prosody) and
    the `tone-pairs-recognition` entries now say "to the right" [V, secondary; antepenult detail
    still I]. Added from the same page: the attested tone pair *umfundisi* priest / teacher, the
-   syllabic-nasal contrast *umpetshisi* / *impoko*, ɠ as the medial value of ‹k*›*, slack-voiced
+   syllabic-nasal contrast *umpetshisi* / *impoko*, ɠ as the medial value of ‹k›, slack-voiced
    nasals and glides among the depressors. The **Common errors** line of each pronunciation entry
    and the **Speech technology notes** layout ("not measured" where so) are new.
 6. **M6. Map:** a migration paragraph in the header and judgement calls 13–28 for the owner rows.

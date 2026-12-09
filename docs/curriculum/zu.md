@@ -748,6 +748,37 @@ Notes on concepts, not new concepts, keyed by id.
 12. **`umuntu ngumuntu ngabantu`** (`proverbs-and-references`): widely cited, but find the cited
     source before using it in content.
 
+**Owner rows from the reviews (added in the STANDARD.md migration, 9 Dec 2026; each is an `owner`
+row of `docs/curriculum/reviews/zu.md`):**
+
+13. **O1, AI-memory forms:** read Poulos and Msimang or Doke at the page (or commission the one
+    paid linguist review of `docs/languages/zu.md` §7) for the demonstrative and augment rule,
+    ukube … ngabe, -zange and -kaze, the kin possessives, the imperative forms, high-tone shift
+    and the question contour.
+14. **O2, ZulMorph wrapper:** until captions are segmented, grammar concepts earn evidence on the
+    lesson path only.
+15. **O3, curriculum index:** `docs/curriculum/README.md` should read zu 53 | 48 | 45 | 30 | 23 |
+    17 | 216.
+16. **O4, FE-21 exemption** for `izibongo-and-poetic-language` and `archaic-and-literary-forms-zu`.
+17. **O5, licence follow-ups:** lawyer check on CC BY 2.5 ZA (NCHLT, PulaImvula content); the foma
+    licence; Leipzig and FrequencyWords read by a human; the 73 African Storybook books with no
+    licence string.
+18. **O6, domain weighting and band freeze** between NCHLT, African Storybook and speech.
+19. **O7, tone source for cards:** Doke and Vilakazi (consult only) or reference audio.
+20. **O8, prerequisite edges:** whether to add `subject-concords-zu` as a prerequisite of
+    `common-verbs` and drop the `present-tense-ya-long-form` gate (B1), and whether to remove or
+    annotate `time-clauses-uma-lapho` ← `subjunctive-zu` (B2).
+21. **O9, residual-lemma concepts** (`core-lemmas-*`) or an A1 reading concept.
+22. **O10, fuller C1–C2 notes entries** beyond the level-wide mastery rule.
+23. **O11, attestation lookup** of the remaining [I] single forms (with call 2).
+24. **O12, 'not yet' at A2:** productive or recognised (CAPS or caption counts of -ka- negatives).
+25. **O13, *yiza* against *woza*** in the caption corpus (FLEURS read prose: 0 and 2).
+26. **O14, productive use for grammar:** does a tile-order headline item count (FE-21 owner)?
+27. **O15, bh phonation** and the Hindi bh note, checked on learner-corpus audio.
+28. **M1, frequency primary:** NCHLT (CC BY 2.5 ZA) is commercial but outside the standard's
+    allowed set; FLEURS `zu_za` is the primary for the core. Add `cc-by-2.5` to the allowed set,
+    accept NCHLT as a companion, or wait for the pool (`docs/curriculum/frequency/zu.md`).
+
 ---
 
 ## Sources

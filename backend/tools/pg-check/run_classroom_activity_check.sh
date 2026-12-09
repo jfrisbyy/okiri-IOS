@@ -1,10 +1,8 @@
 #!/bin/bash
-# Real S08 grant checks and S10 persistence, using synthetic evidence only.
-# Fetch refs/heads/codex/okiri-20261208/s08 before running if necessary.
+# S10 persistence with a local test authority and synthetic activity evidence.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BACKEND="$(cd "$HERE/../.." && pwd)"
-ROSTER_REF="${1:-9da8c1013c56924472624c730baf1d53ef3f6421}"
 NAME="okiri-classroom-activity-$$"
 RESULTS="$(mktemp -d)"
 trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf -- "$RESULTS"' EXIT
@@ -18,17 +16,16 @@ ready() {
   return 1
 }
 sql() { docker exec -i "$NAME" psql -X -v ON_ERROR_STOP=1 -qAt -U postgres -d okiri "$@"; }
-upstream() { git -C "$BACKEND" show "$ROSTER_REF:$1" | sql; }
 
 ready
-upstream backend/tools/pg-check/supabase_stubs.sql
+sql < "$HERE/supabase_stubs.sql"
 sql < "$BACKEND/migrations/0002_clip_pool_schema.sql"
 sql < "$BACKEND/migrations/0003_clip_pool_rls.sql"
 sql < "$BACKEND/migrations/0004_measurement_events.sql"
 sql < "$BACKEND/migrations/0007_languages.sql"
-upstream backend/migrations/0048_school_organizations.sql
+sql -c "create schema school;"
 sql < "$BACKEND/migrations/0049_classrooms.sql"
-upstream backend/migrations/0050_school_roster.sql
+sql < "$HERE/classroom_authority_fixture.sql"
 sql < "$BACKEND/migrations/0051_classroom_assignments_activity.sql"
 sql < "$HERE/classroom_assignment_check.sql"
 

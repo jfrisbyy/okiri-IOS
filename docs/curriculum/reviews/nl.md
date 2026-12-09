@@ -15,6 +15,7 @@ evidence_sources_fetched: 21
 evidence_sources_unreachable: 0
 evidence_tags_upgraded: 5
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 This file holds two independent AI reviews of the four Dutch curriculum files and the resolution pass. The files are `docs/curriculum/nl.md`, `notes/nl.md`, `phonology/nl.md` and `frequency/nl.md`. The process follows `docs/languages/STANDARD.md` §2.6, and a resolver workflow agent did the resolution on 2026-12-09. Reviewer A read for linguistic accuracy and Reviewer B for pedagogy and completeness. Neither saw the other's findings. This is AI work only: no native speaker has checked any file.
@@ -136,3 +137,15 @@ Not retried or still open: Leipzig terms pages (bot check and 403 in the first p
 | 3 | `docs/curriculum/notes/nl.md` | `verb-cluster-variation` Form | Participle-first is "the most usual order in informal speech" [V Taaladvies] | Participle-first is "common in informal speech" | Taaladvies verb order page |
 
 Tags upgraded from [I] (5): `phonology/nl.md` voiceless stops unaspirated (JIPA); *ui* /œy/ and *eu* /øː/ (JIPA); *ei*, *ij* and *ou* transcriptions [V-att] (JIPA); loanwords keep source stress (Wikipedia); `nl.md` NT2Lex levels A1 to C1 (CEFRLex page). Also `frequency/nl.md`: the NT2Lex page status was updated from "did not answer" to read (not an upgrade).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (8 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-nl-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `nl.md:56` | [V e-ANS home page, e-ans.ivdnt.org, read 2026-12-09]… | hold | e-ans.ivdnt.org: Versie 3.1.7 (maart 2026); 1997 edition's 2002 web version still accessible |
+| 1 | `nl.md:70` | [V NT2Lex page, cental.uclouvain.be/cefrlex/nt2lex/, read 20… | hold | NT2Lex page: CEFR levels A1 A2 B1 B2 C1 |
+| 2 | `nl.md:768` | [V e-ANS home page, e-ans.ivdnt.org, read 2026-12-09]… | hold | as [0] |
+| 3 | `phonology/nl.md:149` | [V-att P1, cambridge.org, read 2026-12-09]… | hold | Gussenhoven 1992 PDF (rendered page 46): ɛi *ei*, ʌu *zout* |
+| 7 | `frequency/nl.md:61` | [V cental.uclouvain.be/cefrlex/nt2lex/, read 2026-12-09]… | hold | NT2Lex page: levels A1-C1, no licence stated |

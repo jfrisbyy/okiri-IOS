@@ -278,6 +278,7 @@ struct ArticleTitleBlock: View {
                     .foregroundStyle(Theme.readableOnTint(tint))
             }
             Text(title)
+                .accessibilityIdentifier("reader-headline")
                 .scaledSerifDisplay(textFirst ? MagazineType.headlineTextFirst : MagazineType.headline, weight: .bold)
                 .foregroundStyle(Theme.text)
                 .fixedSize(horizontal: false, vertical: true)
@@ -673,7 +674,7 @@ struct ArticleFooterView: View {
     @ViewBuilder
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
-            heading("About this article")
+            heading("About this article").accessibilityIdentifier("reader-about")
             if let line = meta.creditLine, !line.isEmpty { note(line) }
             if meta.simplifiedForLevel { note("Some details are simplified for your level.") }
             if meta.shareAlikeNotice {

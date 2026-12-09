@@ -21,23 +21,36 @@ struct OkiriApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(auth)
-                .environment(store)
-                // Task #41: the voice router reads the active language and plan from this store.
-                .task { VoiceRoutingState.bind(store) }
-                // Warm one YouTube player at launch (the IFrame API loads once), so the
-                // feed's first video is as fast as the rest (docs/unavailable-videos.md).
-                // FE-19: the cached remote config first (store mode decides the player's
-                // parameters), then the server's answer, which rebuilds the players only
-                // when store mode or the player identity changed.
-                .task { await RemoteConfigLaunch.start(language: store.activeLanguageCode) }
-                .onChange(of: store.activeLanguageCode) { _, code in
-                    RemoteConfigLaunch.languageChanged(code)
-                }
-                .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-                    Task { await RemoteConfigLaunch.foreground() }
-                }
+#if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-test-article-reader") {
+                NavigationStack { ArticleReaderView(article: ArticlePreviewData.news) }
+                    .environment(store)
+            } else {
+                root
+            }
+#else
+            root
+#endif
         }
+    }
+
+    private var root: some View {
+        ContentView()
+            .environment(auth)
+            .environment(store)
+            // Task #41: the voice router reads the active language and plan from this store.
+            .task { VoiceRoutingState.bind(store) }
+            // Warm one YouTube player at launch (the IFrame API loads once), so the
+            // feed's first video is as fast as the rest (docs/unavailable-videos.md).
+            // FE-19: the cached remote config first (store mode decides the player's
+            // parameters), then the server's answer, which rebuilds the players only
+            // when store mode or the player identity changed.
+            .task { await RemoteConfigLaunch.start(language: store.activeLanguageCode) }
+            .onChange(of: store.activeLanguageCode) { _, code in
+                RemoteConfigLaunch.languageChanged(code)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                Task { await RemoteConfigLaunch.foreground() }
+            }
     }
 }

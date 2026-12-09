@@ -32,6 +32,22 @@ final class OkiriUITests: XCTestCase {
     }
 
     @MainActor
+    func testArticleCanScrollBackToHeadlineFromFooter() throws {
+        let app = XCUIApplication()
+        app.launchArguments.append("-test-article-reader")
+        app.launch()
+        let headline = app.staticTexts["reader-headline"]
+        XCTAssertTrue(headline.waitForExistence(timeout: 10))
+        let reader = app.scrollViews.firstMatch
+        let footer = app.staticTexts["reader-about"]
+        for _ in 0..<10 where !footer.isHittable { reader.swipeUp() }
+        XCTAssertTrue(footer.isHittable)
+        XCTAssertFalse(headline.isHittable)
+        for _ in 0..<10 where !headline.isHittable { reader.swipeDown() }
+        XCTAssertTrue(headline.isHittable)
+    }
+
+    @MainActor
     func testLaunchPerformance() throws {
         // This measures how long it takes to launch your application.
         measure(metrics: [XCTApplicationLaunchMetric()]) {

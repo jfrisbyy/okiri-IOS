@@ -37,7 +37,7 @@ function setup(over: Partial<DiscoverDeps> = {}, script: ConstructorParameters<t
   const stub = new StubLlm({ piece: PIECE, story: STORY, ideate: (_r, n) => JSON.stringify({ subjects: [`Crêpes of Brittany ${n}`, `Galettes ${n}`] }), ...script });
   const research = new StubResearch();
   const stock = new StubStockProvider();
-  const d: DiscoverDeps = { store, research, llm: new MeteredLlm(stub, caps, () => "2026-12-07"), stock: [stock], caps, now: () => NOW, random: () => 0.1, ...over };
+  const d: DiscoverDeps = { store, research, llm: new MeteredLlm(stub, caps, () => "2026-12-07"), stock: [stock], resolveImages: (hints) => Promise.resolve(hints), caps, now: () => NOW, random: () => 0.1, ...over };
   return { d, store, caps, stub, research, stock };
 }
 

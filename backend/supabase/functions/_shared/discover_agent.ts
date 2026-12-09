@@ -38,6 +38,7 @@ export interface DiscoverDeps {
   /** Metered writer/judge client. */
   llm: LlmClient;
   stock: StockImageProvider[];
+  resolveImages?: (hints: OriginalImage[]) => Promise<OriginalImage[]>;
   caps: CapStore;
   now: () => Date;
   /** Deterministic randomness for genre choice (tests pass a fixed one). */
@@ -319,7 +320,7 @@ export async function runDiscover(deps: DiscoverDeps): Promise<DiscoverStats> {
           stats.droppedUnsupported++;
           continue;
         }
-        let images = licensedResearchImages(research);
+        let images = await deps.resolveImages?.(licensedResearchImages(research)) ?? [];
         const fromSearch = images.length === 0 ? searchResultImage(research) : null;
         if (fromSearch) images = [fromSearch];
         if (images.length === 0 && !deps.dry) {

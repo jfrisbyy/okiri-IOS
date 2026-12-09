@@ -12,6 +12,7 @@
 // Secrets: OPENROUTER_API_KEY, CLIP_POOL_CRON_SECRET; optional UNSPLASH_ACCESS_KEY / PEXELS_API_KEY.
 
 import { adminClient, finishRun, runScheduled, startRun } from "../_shared/runtime.ts";
+import { verifiedCommonsImages } from "../_shared/commons_images.ts";
 import { runDiscover } from "../_shared/discover_agent.ts";
 import { SupabaseJudgeLog, SupabaseOriginals } from "../_shared/originals_store.ts";
 import { meteredLlm, researchClient, stockProviders } from "../_shared/originals_runtime.ts";
@@ -28,7 +29,7 @@ Deno.serve((req) =>
     // Research calls are metered too (they are the dearest calls).
     const research: SearchModelResearch = researchClient(llm);
     const judgeLog = dry ? undefined : new SupabaseJudgeLog(db);
-    const stats = await runDiscover({ store, research, llm, stock: stockProviders(store, now), caps, now, random: Math.random, dry, judgeLog });
+    const stats = await runDiscover({ store, research, llm, stock: stockProviders(store, now), resolveImages: verifiedCommonsImages, caps, now, random: Math.random, dry, judgeLog });
     await finishRun(db, runId, stats.stopped ? "partial" : "ok", { ...stats });
     return { ...stats, dry };
   })

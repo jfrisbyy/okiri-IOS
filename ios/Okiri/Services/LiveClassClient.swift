@@ -157,6 +157,11 @@ nonisolated struct LiveClassCursor {
     private(set) var sequence: Int?
     private var serverTime: Date?
 
+    init(scope: LiveClassScope, sessionID: UUID) {
+        self.scope = scope
+        self.sessionID = sessionID
+    }
+
     /// Authoritative reads may bridge a missed event. An event alone may only
     /// advance the current session by one, and can never roll it back.
     mutating func receive(_ snapshot: LiveClassSnapshot, authoritative: Bool) -> Decision {

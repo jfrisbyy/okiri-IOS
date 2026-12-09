@@ -217,10 +217,14 @@ import Observation
             return
         }
         if update.step?.id != stepID {
-            options = update.step?.options.shuffled() ?? []
+            options = update.step?.options?.shuffled() ?? []
             stepID = update.step?.id
-            stepReceipt = update.phase == .open ? clock.now : nil
+            stepReceipt = nil
             if pending == nil { status = nil }
+        }
+        if update.phase == .open, stepReceipt == nil {
+            options = update.step?.options?.shuffled() ?? []
+            stepReceipt = clock.now
         }
         if let close = update.step?.closesAt, update.phase == .open {
             cutoff = clock.now.advanced(by: .seconds(close.timeIntervalSince(update.serverTime)))

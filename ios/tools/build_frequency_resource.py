@@ -88,9 +88,19 @@ class BuildError(Exception):
     pass
 
 
+APOSTROPHES = re.compile("[’ʼ‘`´]")
+UNICODE_HYPHENS = re.compile("[‐‑]")
+
+
 def norm(s: str) -> str:
-    s = s.replace("’", "'").replace("œ", "oe").replace("Œ", "oe").replace("æ", "ae")
-    return unicodedata.normalize("NFC", s).strip().lower()
+    """The stored form: the same key as the server's `normaliseForm` (backend _shared/lexicon.ts).
+
+    NFC, apostrophe variants to ', Unicode hyphens to -, lower case, then the ligatures folded
+    (œ → oe, æ → ae; after lower-casing, so Œ and Æ fold too).
+    """
+    s = unicodedata.normalize("NFC", s)
+    s = UNICODE_HYPHENS.sub("-", APOSTROPHES.sub("'", s)).strip().lower()
+    return s.replace("œ", "oe").replace("æ", "ae")
 
 
 def universal_pos(tag: str) -> str:

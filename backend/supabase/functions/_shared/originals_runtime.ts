@@ -72,6 +72,7 @@ export function lexProfiler(db: Db): LexProfiler {
     const cache = new LexiconCache(db, language, CONFIG.lexicon.lookupBatchSize);
     const rules = lexicalRules(plugin);
     await cache.ensure(lookupForms(textTokens(texts, rules), rules));
-    return { lex: toWireLex(lexicalProfile(texts, cache, { plugin, cfg: CONFIG.lexicon, spanSeconds: null })), lexiconVersion: lang.lexiconVersion };
+    const profile = lexicalProfile(texts, cache, { plugin, cfg: CONFIG.lexicon, spanSeconds: null });
+    return { lex: toWireLex(profile), lexiconVersion: lang.lexiconVersion, oov: profile.stats.oov };
   };
 }

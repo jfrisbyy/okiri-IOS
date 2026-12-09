@@ -1,75 +1,131 @@
-# Japanese (ja): reviews, resolution and verdict
+```gate
+language: ja
+reviewer_a: workflow reviewA:ja 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:ja 2026-12-09 (pedagogy and completeness)
+independent: yes
+resolver: workflow resolver:ja 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
+findings_a: 14
+findings_b: 11
+applied: 22
+rejected: 0
+owner: 3
+open: 0
+```
 
-**Status:** resolver pass, session 8 (languages B), 9 December 2026.
-**Files reviewed:** `docs/curriculum/ja.md` (the map) and `docs/curriculum/notes/ja.md` (the
-teaching notes), as written by the session 8 author (259 concepts, 20 added, 259 notes blocks).
-**Format:** `docs/curriculum/notes/README.md` §4. This is the interim format. `notes/README.md`
-says that `docs/languages/STANDARD.md` (session 7) now supersedes it. This review was checked
-against the interim format, and migrating to STANDARD.md is an open item.
+# Japanese (ja): reviews and disagreement log
 
-**Both reviewers were AI.** No native speaker of Japanese and no Japanese-language teacher
-checked the author's work, the reviews or the resolution, and none is promised. Reviewer A
-(linguistic accuracy) and Reviewer B (learning design and evidence) worked independently and did
-not see each other's findings. Every Japanese form in the two files is still [I] unless a [V] or
-[V computed] tag says otherwise. The resolver checked each finding on its merits. "Verified"
-below means checked against the resolver's own knowledge [I], against Okiri documents [V-doc],
-or at a source opened today [V]. No reference grammar (DBJG, Martin, Vance, the 2007 keigo
-guidelines) was opened in any of the three passes; Reviewer A's reference inventories are [I].
+**Status:** resolver's file, session 8 (languages B), 9 December 2026, migrated the same day to
+the shared standard (`docs/languages/STANDARD.md` §2.6). Files reviewed and resolved:
+`docs/curriculum/ja.md` (the map: 259 concepts as reviewed, 267 after the resolver) and the
+interim `docs/curriculum/notes/ja.md` (259 blocks, then 267), whose pronunciation and frequency
+sections are now `docs/curriculum/phonology/ja.md` and `docs/curriculum/frequency/ja.md`.
+Changes made after the reviews are listed at the end ("Post-review changes (migration)").
+
+**Who reviewed.** Both reviewers and the resolver were AI. Reviewer A (linguistic accuracy) and
+reviewer B (learning design and evidence) worked independently and did not see each other's
+findings. **No native speaker of Japanese and no Japanese-language teacher checked the author's
+work, the reviews or the resolution, and none is promised.** Every Japanese form in the files is
+still [I] unless a [V] or [V computed] tag says otherwise. Where the AI passes could not settle a
+point, it is logged below with status `owner` (an owner decision or a later check is needed) and
+added to the map's "Judgement calls to verify" (calls 10 and 13–24), not hidden.
+
+**What each pass opened.** Reviewer A's reference inventories (JLPT N5–N1 conventional grammar
+lists, JF Standard and *Marugoto* A1–B1, Makino and Tsutsui DBJG, the Agency for Cultural
+Affairs 敬語の指針 (2007), Vance 2008) are [I]; it opened the jlpt.jp CEFR page, which served a
+maintenance notice only [V: failure only]. Reviewer B re-opened the wordfreq README, LICENSE.txt
+and NOTICE.md, the FrequencyWords 2016 and 2018 Japanese paths, the Tatoeba, UniDic,
+SudachiDict and UD_Japanese-GSD pages [V], and recomputed the wordfreq coverage [V computed]. The
+resolver re-read the wordfreq README sections and jlpt.jp (maintenance again) and reproduced
+reviewer B's coverage figures [V computed]. No reference grammar was opened in any pass.
+
+**Severity and outcome mapping.** The interim review used `major` and `minor`; no finding was a
+`blocker`, and the interim verdict was PASS WITH OPEN ITEMS, so no blocker had to be resolved in
+the migration. Outcomes: `applied` (the interim "accepted", 22 findings); `owner` for the three
+interim "partly" decisions whose remaining part needs an owner decision or a later check (A14,
+B1, B4; each has a log row). No finding was rejected.
 
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
-Inventories used, all [I] unless marked: JLPT N5–N1 conventional grammar lists (unofficial),
-JF Standard and *Marugoto* A1–B1, Makino and Tsutsui DBJG Basic/Intermediate/Advanced, the
-Agency for Cultural Affairs 敬語の指針 (2007), Vance 2008. Opened: jlpt.jp CEFR page
-(maintenance notice only) [V: failure only].
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map | `koto-ni-naru-suru`, `aspect-tokoro`, `uchi-ni-while`, `zu-ni-and-written-negatives` (B2 rows) | major | These are N4–N3 patterns with DBJG Basic entries, placed at B2 with "DBJG Intermediate" sources; a learner reaches B1 unable to say "I decided to" or "I just did". | applied |
+| A2 | map, notes | A1–B1; notes `te-miru-try` | major | Missing high-frequency A1–A2 patterns: -てから, -ようとする (cited by the notes but no concept), ごろ and ぐらい/くらい, ずつ, 〜目/〜番目, counters beyond the A1 set (冊, 台, 匹, 頭, 羽, 着, 足, 件), まま. | applied |
+| A3 | map | B1–C1 grammar; `advanced-formal-patterns` | major | Grammar thin from B2 up (C1 has 2 grammar concepts, C2 has 1); missing N3–N2 evaluative and risk patterns (おかげで/せいで, に違いない/はずがない, とは限らない, わりに, 一方だ, かねない/おそれがある, ばかりか/だけでなく); `advanced-formal-patterns` names only four forms. | applied |
+| A4 | map, notes | `keigo-forms`, `business-keigo`, `o-go-beautifying-prefix`, `politeness-levels-overview` | minor | Keigo descriptions lump the 2007 five-way classes: 参る and 申す are 謙譲語II (丁重語), listener-directed; 伺う, 拝見する, お〜する are 謙譲語I. お名前 and ご住所 for the addressee's things are 尊敬語, not 美化語. Notes call 参ります simply "humble". | applied |
+| A5 | notes | `copula-desu`, `existence-aru-iru` | minor | "です for location" listed as an error, but X は [place] です is correct and common; the errors are です for existence and after a に phrase. | applied |
+| A6 | map, notes | contrast notes (en); `japanese-r-flap` | minor | The en note calls the flap "new"; North American English has the same tap for t/d between vowels (butter, ladder), the standard teaching hook. | applied |
+| A7 | notes | §3 (now `phonology/ja.md`); `tsu-fu-and-palatal-consonants` | minor | pt-BR lists ち as hard; Brazilian [tʃi] is close to [tɕi] (positive transfer). Real risks: ティ/ディ palatalised, final e raised to i, epenthetic i. | applied |
+| A8 | map, notes | `moraic-n` | minor | `moraic-n` omits [n] before t, d, n, r, z and the utterance-final uvular [ɴ]. | applied |
+| A9 | notes | §3, §1 P1 | minor | No concept for the voiced/voiceless contrast (か/が etc.), which §3 names as hardest for zh-Hans; affricated ざ and nasal が appear only in prose. | applied |
+| A10 | map, notes | `object-particle-o` | minor | を for the route and for the place left (出る, 降りる, 卒業する) is missing; a classic から/を error at A1–A2. | applied |
+| A11 | map, notes | `renyou-chuushi-written-linking` | minor | Omits the i-adjective -く、 suspended form. | applied |
+| A12 | map | `script-historical-orthography` source cell | minor | Dated pre-1946 but sourced to the 1986 notice; the 1946 現代かなづかい and the 1946/1949 当用漢字 notices did the change. | applied |
+| A13 | map | A1–B2 example cells | minor | Invented clauses remain in example cells (昨日買った本, 安いし近いし, 読むのが好き, 寒くなった, 寝る前に, 食べた後で, 環境について); fixed service phrases and the proverb are acceptable if tagged as citations. | applied |
+| A14 | map | Reference descriptions (JLPT) | minor | The claim that the JLPT "does not claim CEFR equivalence" may be out of date; JEES/the Japan Foundation may have published CEFR reference levels [I, uncertain]; jlpt.jp was in maintenance. | owner |
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| A1 | major | `koto-ni-naru-suru`, `aspect-tokoro`, `uchi-ni-while` and `zu-ni-and-written-negatives` are N4–N3 patterns with DBJG Basic entries, placed at B2 with "DBJG Intermediate" sources; a learner reaches B1 unable to say "I decided to" or "I just did". | map B2 rows |
-| A2 | major | Missing high-frequency A1–A2 patterns: -てから, -ようとする (cited by the notes but no concept), ごろ and ぐらい/くらい, ずつ, 〜目/〜番目, counters beyond the A1 set (冊, 台, 匹, 頭, 羽, 着, 足, 件), まま. | map A1–B1; notes `te-miru-try` |
-| A3 | major | Grammar thin from B2 up (C1 has 2 grammar concepts, C2 has 1); missing N3–N2 evaluative and risk patterns (おかげで/せいで, に違いない/はずがない, とは限らない, わりに, 一方だ, かねない/おそれがある, ばかりか/だけでなく); `advanced-formal-patterns` names only four forms. | map B1–C1 |
-| A4 | minor | Keigo descriptions lump the 2007 five-way classes: 参る and 申す are 謙譲語II (丁重語), listener-directed; 伺う, 拝見する, お〜する are 謙譲語I. お名前 and ご住所 for the addressee's things are 尊敬語, not 美化語. Notes call 参ります simply "humble". | `keigo-forms`, `business-keigo`, `o-go-beautifying-prefix`, `politeness-levels-overview` |
-| A5 | minor | "です for location" listed as an error, but X は [place] です is correct and common; the errors are です for existence and after a に phrase. | notes `copula-desu`, `existence-aru-iru` |
-| A6 | minor | The en note calls the flap "new"; North American English has the same tap for t/d between vowels (butter, ladder), the standard teaching hook. | map contrast notes, `japanese-r-flap` |
-| A7 | minor | pt-BR lists ち as hard; Brazilian [tʃi] is close to [tɕi] (positive transfer). Real risks: ティ/ディ palatalised, final e raised to i, epenthetic i. | notes §3, `tsu-fu-and-palatal-consonants` |
-| A8 | minor | `moraic-n` omits [n] before t, d, n, r, z and the utterance-final uvular [ɴ]. | `moraic-n` |
-| A9 | minor | No concept for the voiced/voiceless contrast (か/が etc.), which §3 names as hardest for zh-Hans; affricated ざ and nasal が appear only in prose. | notes §3, §1 P1 |
-| A10 | minor | を for the route and for the place left (出る, 降りる, 卒業する) is missing; a classic から/を error at A1–A2. | `object-particle-o` |
-| A11 | minor | `renyou-chuushi-written-linking` omits the i-adjective -く、 suspended form. | map, notes |
-| A12 | minor | `script-historical-orthography` is dated pre-1946 but sourced to the 1986 notice; the 1946 現代かなづかい and the 1946/1949 当用漢字 notices did the change. | map source cell |
-| A13 | minor | Invented clauses remain in example cells (昨日買った本, 安いし近いし, 読むのが好き, 寒くなった, 寝る前に, 食べた後で, 環境について); fixed service phrases and the proverb are acceptable if tagged as citations. | map A1–B2 rows |
-| A14 | minor | The claim that the JLPT "does not claim CEFR equivalence" may be out of date; JEES/the Japan Foundation may have published CEFR reference levels [I, uncertain]; jlpt.jp was in maintenance. | map Reference descriptions |
-
-Reviewer A's overall view: forms, conjugations, kana inventories, counter readings, pitch
-pattern names, orthographic norms and dialect markers are correct; no wrong form at blocker
+Reviewer A's overall view (interim): forms, conjugations, kana inventories, counter readings,
+pitch pattern names, orthographic norms and dialect markers are correct; no wrong form at blocker
 level. Verdict from accuracy: PASS WITH OPEN ITEMS once A1–A3 are resolved.
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| B1 | major | The new C1 id `script-historical-orthography` has the `script-` prefix, which the engine uses to identify script-track concepts (`non-latin-foundation.md` §2.1), so it would get script cards; the foundation's ja count (18, A1–A2 only) becomes wrong. Proposes renaming it (no content uses it yet) or logging an engine exclusion. | map C1; notes P5/S1 |
-| B2 | major | Mastery notes cover only the lesson path; D6 requires both paths to level a learner up, and no block says which feed items prove it or that the feed cannot (long writing tasks, recognition-only, pronunciation). | notes §2 |
-| B3 | major | Seven counted grammar concepts have recognition-only mastery but are not on the exemption list: `omission-and-particle-dropping`, `keigo-forms`, `compound-verbs`, `jibun-reflexive`, `te-iru`, `spoken-contractions`, `deshou-probability` (plus `imperative-and-prohibitive-forms`, already flagged). | notes blocks; map grading note 1 |
-| B4 | major | Many mastery statements cannot be scored ("natural flow", "fine shading", "smooth repair", "de-escalates", "correct choice" with no threshold, "natural phrasing in recording", which the transcript cannot judge); thresholds vary with no rationale; `everyday-vocab` has no mastery line. | notes §2 |
-| B5 | major | Licence quote correct, but making wordfreq primary contradicts `vocabulary-frequency-plan.md` §1.3 item 6 ("Do not use wordfreq") and `languages/ja.md` §2.1 (pool primary, wordfreq a server-side cross-check) without saying so; the planned in-app table goes against the README's CSV answer, which the notes misreport; NOTICE.md's naming rule is missing. | notes §4.1, §4.6, §6 |
-| B6 | major | `cando.c2.grammar` is served only by `classical-japanese-recognition`, which is recognition-only and still needs an exemption. | map implementation list |
-| B7 | major | No A1 grammar, vocabulary or register concept depends on any kana concept, although romaji is allowed only inside the script track; `kanji-set-a1` does not depend on `script-furigana-reading`. | map A1 prerequisites |
-| B8 | minor | The [V computed] coverage figures (70.6% and 77.0%) do not reproduce; Reviewer B got 72.0% and 78.4% of raw mass (72.7% and 79.2% normalised). | notes §4.1 |
-| B9 | minor | FrequencyWords' 2018 Japanese path is 404, but the 2016 file loads; its top entries are kana fragments, a better reason for rejecting it. | notes §4.1 |
-| B10 | minor | Composed utterances remain: 休ませてください, 九時から五時まで, 読むのが好き, 買いに行く (map); どう思われますか, いかがでしょうか, 〜って何ですか (notes). | map, notes |
-| B11 | minor | R4 is met only at C1, although B1 media (anime, dramas) are full of お前, てめえ and plain imperatives; §5.3 misses the stale count in `non-latin-foundation.md`. | notes §1 R4, §5 |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map, notes | `script-historical-orthography` (C1); notes P5/S1 | major | The new C1 id has the `script-` prefix, which the engine uses to identify script-track concepts (`non-latin-foundation.md` §2.1), so it would get script cards; the foundation's ja count (18, A1–A2 only) becomes wrong. Proposes renaming it (no content uses it yet) or logging an engine exclusion. | owner |
+| B2 | notes | §2, all blocks | major | Mastery notes cover only the lesson path; D6 requires both paths to level a learner up, and no block says which feed items prove it or that the feed cannot (long writing tasks, recognition-only, pronunciation). | applied |
+| B3 | notes, map | `omission-and-particle-dropping`, `keigo-forms`, `compound-verbs`, `jibun-reflexive`, `te-iru`, `spoken-contractions`, `deshou-probability`, `imperative-and-prohibitive-forms`; map grading note 1 | major | Seven counted grammar concepts have recognition-only mastery but are not on the exemption list (plus `imperative-and-prohibitive-forms`, already flagged). | applied |
+| B4 | notes | §2 mastery lines | major | Many mastery statements cannot be scored ("natural flow", "fine shading", "smooth repair", "de-escalates", "correct choice" with no threshold, "natural phrasing in recording", which the transcript cannot judge); thresholds vary with no rationale; `everyday-vocab` has no mastery line. | owner |
+| B5 | notes | §4.1, §4.6, §6 (now `frequency/ja.md`) | major | Licence quote correct, but making wordfreq primary contradicts `vocabulary-frequency-plan.md` §1.3 item 6 ("Do not use wordfreq") and `languages/ja.md` §2.1 (pool primary, wordfreq a server-side cross-check) without saying so; the planned in-app table goes against the README's CSV answer, which the notes misreport; NOTICE.md's naming rule is missing. | applied |
+| B6 | map | implementation list, `cando.c2.grammar` | major | `cando.c2.grammar` is served only by `classical-japanese-recognition`, which is recognition-only and still needs an exemption. | applied |
+| B7 | map | A1 prerequisites | major | No A1 grammar, vocabulary or register concept depends on any kana concept, although romaji is allowed only inside the script track; `kanji-set-a1` does not depend on `script-furigana-reading`. | applied |
+| B8 | notes | §4.1 coverage figures | minor | The [V computed] coverage figures (70.6% and 77.0%) do not reproduce; reviewer B got 72.0% and 78.4% of raw mass (72.7% and 79.2% normalised). | applied |
+| B9 | notes | §4.1 FrequencyWords | minor | FrequencyWords' 2018 Japanese path is 404, but the 2016 file loads; its top entries are kana fragments, a better reason for rejecting it. | applied |
+| B10 | map, notes | example cells; `facilitating-a-discussion`, `checking-understanding`, `time-clauses-toki-mae-ato` | minor | Composed utterances remain: 休ませてください, 九時から五時まで, 読むのが好き, 買いに行く (map); どう思われますか, いかがでしょうか, 〜って何ですか (notes). | applied |
+| B11 | notes | §1 R4, §5 | minor | R4 is met only at C1, although B1 media (anime, dramas) are full of お前, てめえ and plain imperatives; §5.3 misses the stale count in `non-latin-foundation.md`. | applied |
 
-Reviewer B confirmed as sound: `validate.py` passed (259; 76/60/49/34/24/16); the 239 earlier
-concepts unchanged; 259 blocks matching ids, levels and categories in map order; all 103 shared
-ids present at default levels; the wordfreq licence quote, Japanese source row and share-alike
-reasoning; the Tatoeba, UniDic, SudachiDict and UD_Japanese-GSD pages.
+Reviewer B confirmed as sound (interim): `validate.py` passed (259; 76/60/49/34/24/16); the 239
+earlier concepts unchanged; 259 blocks matching ids, levels and categories in map order; all 103
+shared ids present at default levels; the wordfreq licence quote, Japanese source row and
+share-alike reasoning; the Tatoeba, UniDic, SudachiDict and UD_Japanese-GSD pages.
+
+## Disagreement log
+
+Every point where the reviewers' findings overlapped or interacted, every finding the resolver
+did not take exactly as proposed, and every item the interim file left open. The two reviewers
+did not contradict each other. Status `owner` rows are also judgement calls in the map (the
+call number is given).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Invented clauses (A13, B10) | Keep attested service phrases and the proverb as tagged citations; replace composed clauses | The same service formulae are "defensible as citation forms"; replace composed utterances | Both lists applied; citations kept and marked "cited whole" | No conflict | resolved |
+| D2 | `script-historical-orthography` id (B1) | No finding | Rename now (no content uses it), or log an engine exclusion | Id kept (this pass forbids renaming); the exclusion is logged for the `non-latin-foundation.md` owner | Settled by the foundation owner limiting the prefix rule to A1–A2 ids or listing this id, or by the owner allowing a rename before content exists (map call 13) | owner |
+| D3 | Level of `additive-dake-de-naku` (A3) | B2 for the additive pattern | No finding | Placed at B1: spoken だけじゃなく is everyday and N3-level [I]; ばかりか stays recognition only inside the concept | Settled by the JF Standard or *Marugoto* B1 grammar inventory, which no pass opened (map call 14) | owner |
+| D4 | Where ごろ and まま go (A2) | ごろ in `time-clauses-toki-mae-ato` (A2); まま as a new B1 concept or folded into `te-oku-te-aru` | No finding | ごろ joins ぐらい in `counters-and-numbers` (A1: telling the time is an A1 can-do, ごろ is N5 [I]); まま folded into `te-oku-te-aru` | *(judgement)*; a separate まま concept can be added later if items show the need | resolved |
+| D5 | Splitting `zu-ni-and-written-negatives` (A1) | Split: spoken ないで/ずに to B1, written ず/ぬ kept at B2 for recognition | No finding | An id cannot be split: the id moved to B1 (spoken forms) and the written forms joined `renyou-chuushi-written-linking` (B2) | Same effect as the split without a new id; the display name is kept | resolved |
+| D6 | Bespoke mastery per block (B4) | No finding | Item type, count, threshold, day spread and scorer in every mastery line | Eight evidence profiles with defaults and scorers; about 30 vague lines rewritten; block-level counts where given | Every entry is scorable through its profile; whether the owner wants bespoke thresholds for every concept is open (map call 15) | owner |
+| D7 | wordfreq as the interim source (B5) | No finding | Follow the brief and the plan: pool primary, wordfreq a server-side check; the plan says do not use it | Pool primary as the brief says; wordfreq an interim server-side bootstrap until the pool reaches 5M characters, then a cross-check; no wordfreq-derived table ships | Still departs from the plan's "do not use"; owner accepts the bootstrap or chooses Tatoeba-only ranks until the pool is built (map call 16) | owner |
+| D8 | JLPT and CEFR (A14) | The claim may be outdated [I, uncertain] | No finding | Hedged: the JLPT line says the question could not be checked and no placement relies on a JLPT-to-CEFR mapping | The resolver could not open jlpt.jp either; settled by reading the JLPT CEFR reference page once the site is back (map call 17) | owner |
+| D9 | Level load (A1–A3 additions) | Additions at A2 and B1 | No finding | One concept added at A2; seven moved or added at B1 (49 to 56) | Settled by learner pacing data; candidates to move are in notes, Open questions item 2 (map call 18) | owner |
+| D10 | Kana gating against sound-first (B7) | No finding | Prerequisites or a rendering rule | Both: prerequisites for grammar, greetings and `kanji-set-a1`; the romaji-line rule for vocabulary roots | Sound-first words are not blocked; `validate.py` passes with the new edges | resolved |
+| D11 | Feed cannot prove long-writing concepts (B2 residue, interim O2) | No finding | Both paths must be able to prove a concept | Applied in the notes (each entry says so); the gap is outside the documents | The owner accepts lesson-only proof for `written-cohesion`, `structuring-an-argument`, `professional-writing-register`, `synthesis-of-sources`, `genre-conventions` and the email half of `business-keigo`, or a feed writing task is built (map call 19) | owner |
+| D12 | Index counts (interim O4) | No finding | No finding (resolver's own check) | `docs/curriculum/README.md` still lists ja at 239; outside this session's files | Owner of the index updates it to 267 (77/61/56/33/24/16), 228 for level-up (map call 20) | owner |
+| D13 | Recognition-only exemption (B3, B6; interim O5) | No finding | Exemption list should stay short | Seven concepts made productive; `headline-grammar-recognition` and `classical-japanese-recognition` remain recognition only | The owner confirms the exemption for these two (map call 21) | owner |
+| D14 | Sources never checked (interim O8) | Reference inventories [I] | Leipzig blocked; BCCWJ restricted | Not used; logged | A person opens Leipzig's terms page; NINJAL is asked about BCCWJ; pitch-accent data stay "predicted" (map call 22) | owner |
+| D15 | Gendered-speech framing (interim O9) | No objection | No objection | Kept as "choices, not rules" in `first-person-and-speech-styles` and `casual-sentence-particles` | No Japanese speaker has read it (map call 10) | owner |
+| D16 | No native review (interim O11) | Forms correct at blocker level, from knowledge [I] | Evidence tags honest | Every Japanese form stays [I] | The keigo classes, counter sound changes, re-levelled placements and the eight resolver additions need a reference check before content is authored (map call 23) | owner |
+| D17 | Migration to STANDARD.md (interim O10) | — | — | Done on 9 Dec 2026: five files, gate blocks, coverage block, standard tables | This pass; the suite reports C1–C6 | resolved |
+| D18 | Migration choices nobody reviewed | — | — | The coverage block's domain choices, the phonology file's IPA tables and minimal pairs, and the frequency version pin are new (post-review changes below) | A later AI review pass or the owner checks them (map call 24) | owner |
+
+**Counts:** 25 findings (A 14, B 11; 10 major, 15 minor, no blocker): 22 applied, 3 owner (A14,
+B1, B4), 0 rejected. Disagreement log: 18 rows, 5 resolved, 13 owner, 0 open.
 
 ---
 
-## 3. Resolution table
+## Resolution detail (resolver, 9 Dec 2026)
+
+The interim resolution table, unchanged. "accepted" is `applied` above; "partly" is `owner` with a log row.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -109,30 +165,56 @@ accepted, 3 partly (A14, B1, B4), 0 rejected.
 - The map has 267 table rows matching the 267 implementation rows.
 - No id was renamed or removed. Four were re-levelled (B2 → B1), each with a note. Eight were added.
 
----
+## Post-review changes (migration)
 
-## 4. Disagreement log
+Made at the migration to `docs/languages/STANDARD.md` on 9 December 2026 by the session 8
+migration agent. **Neither reviewer saw these.** The interim verdict was PASS WITH OPEN ITEMS
+with no blocker, so no blocker had to be resolved; nothing below reverses a reviewed decision.
+No concept was added, renamed, removed or re-levelled: every universal domain of STANDARD §3.3
+already had a concept or a true `n/a`.
 
-The two reviewers did not contradict each other. The entries below cover where their findings
-overlap or interact, and every point where the resolver did not take a finding exactly as
-proposed.
+1. **Map: `## Completeness checklist`** with the ```` ```coverage ```` block before the
+   implementation list: one row for each of the 65 domains; one `n/a` (`g-future-simple`: no
+   future tense distinct from the non-past); one `late:` row (`g-reflexive-middle`: 自分 and the
+   transitive/intransitive pairs at B1); domains Japanese realises differently are mapped to the
+   concepts that do the work, with the difference stated (articles, case by particles, no
+   subjunctive, no pluperfect, no future perfect, no tense agreement); no `shared:` rows (all 103
+   shared ids are in the map); seven `specific` rows for the 38 concepts no domain names. The
+   interim completeness tables (G1–G30, P/V/R/S, the Japanese-specific list) moved under it.
+   Judgement calls 13–24 added (the former open items and this migration). A migration paragraph
+   added to the map header; pointers to `phonology/ja.md` and `frequency/ja.md` added.
+2. **Notes reformatted to the five standard fields** (`notes/ja.md`). Existing text was moved,
+   not reworded: Form → Form; Meaning and use → Use; Typical errors → Pitfalls; Teach and test
+   plus the Evidence line → Teach and prove. New: every **Sources** line (the map row's source
+   cell with its tags, plus "[I]" for the entry itself); section references renamed (the old
+   "§2 preamble" is Conventions, §5 is Open questions). The open questions were kept with their
+   numbers.
+3. **Phonology file** (`phonology/ja.md`, from interim notes §3 and the 39 pronunciation blocks).
+   New: IPA vowel and consonant tables checked against Wikipedia, "Japanese phonology", read
+   today, which adapts them from Okada (1999) in the *Handbook of the IPA*, with Vance (2008) and
+   Labrune (2012) [V, secondary; the primaries were not opened]; the Varieties section; a
+   **Minimal pairs** line for every pronunciation concept (single words or labels; the length,
+   gemination and pitch pairs from the same page [V, secondary], the rest [I]); three new [I]
+   speech-technology lines (numbers and counters, loanwords and abbreviations, TTS accent), each
+   "not measured". **One correction of emphasis found:** the source says utterance-final ん is
+   only traditionally described as uvular [ɴ] and varies in instrumental studies; the inventory
+   now says so (the `moraic-n` entry keeps the reviewed wording).
+4. **Frequency file** (`frequency/ja.md`, from interim notes §4). The CC BY-SA 4.0 legal code,
+   the wordfreq README and NOTICE.md were read again today [V]. The interim primary for today's
+   build (wordfreq, data CC-BY-SA-4.0) passes the licence rule and stays the gate's primary; the
+   caption pool remains the long-term primary as the brief says. New: the version pin (wordfreq
+   3.1.1 `large_ja.msgpack.gz` sha256) and coverage at all six band ends [V computed]; band edges
+   1,000 / 2,000 / 3,500 / 6,000 / 10,000 / 15,000 (the map's targets, not the D5 defaults)
+   *(judgement)*; the per-level band mapping of the vocabulary concepts [I].
+5. **This file** rewritten to the standard tables: every finding kept with its severity;
+   outcomes mapped (accepted → applied; partly → owner with a log row); every former open item
+   (O1–O11) made an `owner` row or, for the migration itself, a `resolved` row.
 
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | Invented clauses (A13, B10) | Both found remaining composed clauses. A: keep attested service phrases and the proverb as tagged citations. B: the same service formulae are "defensible as citation forms". | No conflict: both lists applied, citations kept and marked "cited whole". **Settled.** |
-| D2 | `script-historical-orthography` id (B1, partly) | B prefers renaming now, since `notes/README.md` §2 makes ids permanent only once content uses them, with logging an engine exclusion as the alternative. Resolver: this pass's hard rule forbids renaming any id, so the exclusion route was taken. | **Open:** settled by either the `non-latin-foundation.md` owner limiting the prefix rule to A1–A2 ids (or listing this id as an exception), or the owner allowing a rename before content exists (for example to `historical-orthography-recognition`). Until then the engine would create script cards for it. |
-| D3 | Level of `additive-dake-de-naku` (A3) | A proposed B2 for the additive pattern. Resolver: B1, because spoken だけじゃなく is everyday speech and N3-level [I], while ばかりか stays recognition only inside the concept. | **Open** *(judgement)*: settled by the JF Standard or *Marugoto* B1 grammar inventory, which no pass opened. |
-| D4 | Where ごろ and まま go (A2) | A proposed ごろ in `time-clauses-toki-mae-ato` (A2), and offered either a new B1 concept or folding まま into `te-oku-te-aru`. Resolver: ごろ joins ぐらい in `counters-and-numbers` (A1), because telling the time is an A1 can-do and ごろ is N5 [I]; まま is folded into `te-oku-te-aru`. | **Settled** *(judgement)*. A separate まま concept can be added later if items show it needs one. |
-| D5 | Splitting `zu-ni-and-written-negatives` (A1) | A: split it, with spoken ないで/ずに to B1 and written ず/ぬ kept at B2 for recognition. Resolver: an id cannot be split, so the whole id moved to B1 (spoken forms) and the written forms joined `renyou-chuushi-written-linking` (B2), which already covered ず、. | **Settled.** The display name "Without doing: zu ni, naide, zu" is kept; only its description changed. |
-| D6 | Bespoke mastery per block (B4, partly) | B: item type, count, threshold, day spread and scorer in every mastery line. Resolver: eight profiles with defaults and scorers, about 30 vague lines rewritten, and block-level counts where given. | **Partly settled.** Every block is now scorable. **Open:** whether the owner wants bespoke thresholds for every concept at authoring time. |
-| D7 | wordfreq as interim source (B5) | B: follow the brief and the plan (pool primary, wordfreq a server-side check; the plan says do not use it). Resolver: pool primary as the brief says; wordfreq kept as an interim server-side bootstrap until the pool reaches 5M characters, which still departs from the plan's "do not use". | **Open:** owner decision (notes §5 item 10). Settled by the owner accepting the bootstrap or choosing Tatoeba-only ranks until the pool is built. |
-| D8 | JLPT and CEFR (A14, partly) | A: the claim may be outdated [I, uncertain]. The resolver could not open jlpt.jp either. | **Open:** settled by reading the JLPT CEFR reference page once the site is back, then citing the levels [V] as a cross-check or removing the hedge. |
-| D9 | Level load | The author's open question 2 says A2 may be too heavy. A1, A2 and A3 add one concept at A2 and move or add seven at B1 (49 to 56). | **Open:** settled by learner pacing data. Candidates to move first stay those in notes §5 item 2. |
-| D10 | Kana gating against sound-first (B7) | B offered prerequisites or a rendering rule. Resolver: both, with prerequisites for grammar, greetings and `kanji-set-a1`, and the romaji-line rule for vocabulary roots so sound-first words are not blocked. | **Settled.** `validate.py` passes with the new edges. |
+## Interim verdict (before the migration)
 
----
-
-## 5. Verdict
+Kept as written by the resolver. After the migration every open item below is an `owner` row in the
+disagreement log (O1 = D2, O2 = D11, O3 = D7, O4 = D12, O5 = D13, O6 = D3, D8 and D9, O7 = D6,
+O8 = D14, O9 = D15, O11 = D16) and O10 is done (D17); the gate counts `open: 0`.
 
 **PASS WITH OPEN ITEMS.**
 

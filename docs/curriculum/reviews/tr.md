@@ -1,59 +1,76 @@
-# Turkish (tr): reviews, resolution and verdict
+# Turkish (tr): reviews, resolution and the disagreement log
 
-**Status:** resolver pass, session 8 (languages B), 9 December 2026.
-**Files reviewed:** `docs/curriculum/tr.md` (the map) and `docs/curriculum/notes/tr.md` (the
-teaching notes), as written by the session 8 author (238 concepts, 14 added, 238 notes blocks).
-**Format:** `docs/curriculum/notes/README.md` §4. That is the interim format: `notes/README.md`
-says that `docs/languages/STANDARD.md` (session 7) now supersedes it. This review was checked
-against the interim format, and migrating to STANDARD.md is an open item.
+```gate
+language: tr
+reviewer_a: workflow reviewA:tr 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:tr 2026-12-09 (pedagogy and completeness)
+independent: yes
+findings_a: 13
+findings_b: 13
+applied: 26
+rejected: 0
+owner_rows: 19
+open: 0
+resolved_by: session 8 resolver, 2026-12-09; migrated to docs/languages/STANDARD.md §2.6 by the session 8 migration agent, 2026-12-09
+```
 
-**Both reviewers were AI.** No native speaker of Turkish checked the author's work, the reviews
-or the resolution, and none is promised. Reviewer A (linguistic accuracy) and Reviewer B
-(learning design and evidence) worked independently and did not see each other's findings.
-Every Turkish form in the two files is still [I], except where a [V] or [V computed] tag says
-otherwise. The resolver checked each finding on its merits. "Verified" below means checked
-against the resolver's own knowledge [I], against Okiri documents and code [V-doc], or at a
-source opened or a file computed today [V], [V computed]. No reference grammar (Göksel and
-Kerslake, Lewis, Kornfilt), curriculum (Maarif programme, *Yedi İklim*, Ortak Metin) or TDK text
-was opened in any of the three passes.
+**Both reviewers were AI.** No native speaker of Turkish checked the author's work, the reviews or
+the resolution, and none is promised. Reviewer A (linguistic accuracy) and Reviewer B (learning
+design and evidence) were separate agents in separate runs that did not see each other's
+findings. They reviewed the map (`tr.md`, then 238 concepts) and the interim notes
+(`notes/tr.md`, which then held the completeness table now in the map, the pronunciation notes now
+in `phonology/tr.md` and the frequency plan now in `frequency/tr.md`). The resolver checked each
+finding on its merits. "Verified" means checked against the resolver's own knowledge [I], Okiri
+documents and code [V-doc], or a source opened or a file computed that day [V], [V computed]. No
+reference grammar (Göksel and Kerslake, Lewis, Kornfilt), curriculum (Maarif programme, *Yedi
+İklim*, Ortak Metin) or TDK text was opened in any pass.
 
----
+**Migration note.** The reviews were written in the interim format (`notes/README.md` §4) and are
+restated here in the STANDARD §2.6 tables with every finding kept (the finding text is the
+interim summary; "concept or section" is the interim "Where"). Outcomes: the interim "accepted"
+and "partly" both map to **applied**; the part not taken of a "partly" finding is a log row. No
+finding was rejected. The only blocker (A1, apologies and attention formulas) was applied in the
+map and the notes by the resolver before the migration, so no blocker is outstanding and none ends
+as owner. Every open item of the interim verdict (O1–O12 and the open log rows D4, D5, D6, D7,
+D12) is now an **owner** row in the log and a judgement call in the map (items 13–24); O11, the
+migration itself, is resolved by this file. The interim verdict was **PASS WITH OPEN ITEMS**.
+The interim resolution table is kept below the log.
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| A1 | **blocker** | Apologies and attention-getting are missing, though `cando.a2.interaction` and `cando.a2.online` require apologies. No *özür dilerim*, *pardon*, *kusura bakma/bakmayın*, *affedersiniz*, and no multi-purpose *efendim*. The R1 and G11 rows pass the gap without comment. | map `greetings-politeness`, `polite-requests`, `situational-formulas`; notes §1 |
-| A2 | major | The notes give "*rağmen* with the wrong case (dative)" as the typical error, but *rağmen* governs the dative (*-masına rağmen*). Content written from it would mark the correct case as wrong. | notes `concessive-clauses` |
-| A3 | major | The map breaks the no-invented-sentences rule: full clauses in `accusative-specific-object`, `hic-and-negative-pronouns`, `passive-il-in`, `nominal-complements-dik-ma`, `post-verbal-elements`, `want-istemek-infinitive`, `weather-vocab`, `body-vocab`, and in this session's `olmak-as-be`. The header allows "two- and three-word chunks", wider than `can-do.md` §3, and the notes header wrongly says there are no example sentences. | map rows and implementation list; notes header |
-| A4 | major | Vowel elision (*isim*/*ismi*), consonant doubling in Arabic loans (*hak*/*hakkı*), loan disharmony from palatal consonants (*saat*/*saati*) and *nk* → *ng* have no concept in the map, and the harmony descriptions imply a rule with no exceptions. Learners would produce *isimim*, *haki*, *saatı*, *renki*. | map `consonant-softening`, both harmony concepts, `everyday-vocab` |
-| A5 | major | The apostrophe rule is too broad: no apostrophe before derivational suffixes (*İstanbullu*, taught in `introducing-yourself`), but one after digits and abbreviations (*5'te*, *PTT'ye*), and abbreviation endings follow the letter names (*TDK'ye*). | map `apostrophe-proper-nouns`, `introducing-yourself`, `numbers-time`, `orthography-and-norm-points` |
-| A6 | major | "Until" clauses (*-(y)ana kadar*, *-(y)ıncaya kadar*) and "instead of" clauses (*-acağına*, *-mak yerine*) have no home. | `temporal-clauses`, `advanced-converbs`, `postpositions-case-governed` |
-| A7 | minor | Missing: alternative questions with two *mi* and *yoksa*; the urging imperative *-sana/-sene*; *olarak*. | `question-particle-with-tenses`, `imperative-and-in`, `third-person-imperative-sin`, `adverbs-and-ca` |
-| A8 | minor | Imprecise allomorphs in the map: real conditionals are aorist + *-sa* (bare *-sa* is hypothetical or a wish); passive is *-ın* after *l*, not *-n*; aorist *-r* after vowel-final stems is missing. | `conditional-sa`, `passive-il-in`, `aorist-ir-ar` |
-| A9 | minor | "Six cases" in the map leaves out the nominative and counts *-(y)la* instead; the notes count differently. | map header, A1 placement; notes G2 |
-| A10 | minor | Level placement unchecked against the Turkish CEFR-linked inventories (Ortak Metin, TYS). Courses may put the future at A1 and *-sa*, *-ken*, *-(y)an* at A2. The A1 `spoken-turkish-reductions` teaches *gelcem* before the A2 future. | `future-acak`, `spoken-turkish-reductions`, `conditional-sa`, `subject-relative-an`, `temporal-clauses` |
-| A11 | minor | "*daha* without the ablative" is given as an error, but *daha* alone is fine when the standard is implicit. | notes `comparative-superlative` |
-| A12 | minor | §3 lacks the [β]/[w] allophone of *v* and first-member compound stress; the es note on *h* is inexact (Spanish *h* is silent, *j* is /x/). | notes §3, `word-stress-and-exceptions`, `noun-compounds-si` |
-| A13 | minor | The *gidiyom* rank is given as about 245,000 and about 248,000, without saying which is raw. | notes §2, §3, §4 |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | tr.md; notes/tr.md | map `greetings-politeness`, `polite-requests`, `situational-formulas`; notes §1 | blocker | Apologies and attention-getting are missing, though `cando.a2.interaction` and `cando.a2.online` require apologies. No *özür dilerim*, *pardon*, *kusura bakma/bakmayın*, *affedersiniz*, and no multi-purpose *efendim*. The R1 and G11 rows pass the gap without comment. | applied |
+| A2 | notes/tr.md | notes `concessive-clauses` | major | The notes give "*rağmen* with the wrong case (dative)" as the typical error, but *rağmen* governs the dative (*-masına rağmen*). Content written from it would mark the correct case as wrong. | applied |
+| A3 | tr.md; notes/tr.md | map rows and implementation list; notes header | major | The map breaks the no-invented-sentences rule: full clauses in `accusative-specific-object`, `hic-and-negative-pronouns`, `passive-il-in`, `nominal-complements-dik-ma`, `post-verbal-elements`, `want-istemek-infinitive`, `weather-vocab`, `body-vocab`, and in this session's `olmak-as-be`. The header allows "two- and three-word chunks", wider than `can-do.md` §3, and the notes header wrongly says there are no example sentences. | applied (see log D5) |
+| A4 | tr.md | map `consonant-softening`, both harmony concepts, `everyday-vocab` | major | Vowel elision (*isim*/*ismi*), consonant doubling in Arabic loans (*hak*/*hakkı*), loan disharmony from palatal consonants (*saat*/*saati*) and *nk* → *ng* have no concept in the map, and the harmony descriptions imply a rule with no exceptions. Learners would produce *isimim*, *haki*, *saatı*, *renki*. | applied (see log D3) |
+| A5 | tr.md | map `apostrophe-proper-nouns`, `introducing-yourself`, `numbers-time`, `orthography-and-norm-points` | major | The apostrophe rule is too broad: no apostrophe before derivational suffixes (*İstanbullu*, taught in `introducing-yourself`), but one after digits and abbreviations (*5'te*, *PTT'ye*), and abbreviation endings follow the letter names (*TDK'ye*). | applied |
+| A6 | tr.md | `temporal-clauses`, `advanced-converbs`, `postpositions-case-governed` | major | "Until" clauses (*-(y)ana kadar*, *-(y)ıncaya kadar*) and "instead of" clauses (*-acağına*, *-mak yerine*) have no home. | applied |
+| A7 | tr.md | `question-particle-with-tenses`, `imperative-and-in`, `third-person-imperative-sin`, `adverbs-and-ca` | minor | Missing: alternative questions with two *mi* and *yoksa*; the urging imperative *-sana/-sene*; *olarak*. | applied (see log D1) |
+| A8 | tr.md | `conditional-sa`, `passive-il-in`, `aorist-ir-ar` | minor | Imprecise allomorphs in the map: real conditionals are aorist + *-sa* (bare *-sa* is hypothetical or a wish); passive is *-ın* after *l*, not *-n*; aorist *-r* after vowel-final stems is missing. | applied |
+| A9 | tr.md; notes/tr.md | map header, A1 placement; notes G2 | minor | "Six cases" in the map leaves out the nominative and counts *-(y)la* instead; the notes count differently. | applied |
+| A10 | tr.md | `future-acak`, `spoken-turkish-reductions`, `conditional-sa`, `subject-relative-an`, `temporal-clauses` | minor | Level placement unchecked against the Turkish CEFR-linked inventories (Ortak Metin, TYS). Courses may put the future at A1 and *-sa*, *-ken*, *-(y)an* at A2. The A1 `spoken-turkish-reductions` teaches *gelcem* before the A2 future. | applied (partly: see log D4) |
+| A11 | notes/tr.md | notes `comparative-superlative` | minor | "*daha* without the ablative" is given as an error, but *daha* alone is fine when the standard is implicit. | applied |
+| A12 | notes/tr.md; notes §3 (now phonology/tr.md) | notes §3, `word-stress-and-exceptions`, `noun-compounds-si` | minor | §3 lacks the [β]/[w] allophone of *v* and first-member compound stress; the es note on *h* is inexact (Spanish *h* is silent, *j* is /x/). | applied |
+| A13 | notes/tr.md; notes §3 (now phonology/tr.md); notes §4 (now frequency/tr.md) | notes §2, §3, §4 | minor | The *gidiyom* rank is given as about 245,000 and about 248,000, without saying which is raw. | applied (see log D2) |
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| B1 | major | Mastery evidence covers the lesson path only. 224 of 238 blocks never mention the feed; no block names recall quick checks, Say-it lines or a scene target; many thresholds are bare percentages; pronunciation blocks give no Say-it isolation lines. | notes §2 |
-| B2 | major | Grammar concepts with recognition-only mastery but not declared recognition only: `post-verbal-elements` (the map says produced), `compound-verbs-iver-adur` (*-ıver* produced), `reduplication`, `diminutives-cik`, `marked-word-order`. | notes blocks; map rows |
-| B3 | major | `everyday-vocab` requires `consonant-softening`, whose notes say it is learnt from the word cards of `everyday-vocab`: the core A1 word set is locked behind a rule learnt from it (`AppStore.arePrerequisitesMet`). | map implementation list |
-| B4 | major | The map still calls FrequencyWords MIT; the content is CC BY-SA 4.0 (re-checked at the source). The same error is in `docs/languages/tr.md` §2.1 row 8. | map vocabulary table and Sources |
-| B5 | major | The map still assumes a native reviewer (header, judgement calls 1, 5, 10), against the AI-only rule. | map header and judgement calls |
-| B6 | major | 40 of 43 vocabulary blocks give no frequency band; only 3 give a size; few say what each entry carries. | notes vocabulary blocks |
-| B7 | major | R4: only a C1 concept; B2 feed media carry swearing with no stated filter; taboo and pejorative labels (*Almancı*, Law 5816) are not covered. | notes §1 R4; map feed row |
-| B8 | minor | Licence claim correct (re-checked). Missing: the "Medium" database-right caveat for server-only use, and an answer to the plan's §1.3 item 6 ("Do not use … raw FrequencyWords"). | notes §4 |
-| B9 | minor | The map tags search-result claims [V] (TDK edition, STC terms, YTP, Easy Turkish), and the notes inherit them as [V-doc]. Kenet and Penn licence files now answer HTTP 200. B reproduced the notes' [V computed] figures. | map Variety and Sources; notes §4 |
-| B10 | minor | A1 frames use A2 morphology (*severim*, *-lı* origin words, *bana*) without saying they are unanalysed chunks. | `likes-and-dislikes`, `introducing-yourself`, `need-lazim-gerek` |
-| B11 | minor | Prohibitions sit under the A2 third-person imperative; the A1 imperative has only positive commands. | `imperative-and-in`, `third-person-imperative-sin` |
-| B12 | minor | The G27 row claims *be* and *ki* under `discourse-particles`, which the concept rows do not list; *gidiyom* raw is 247,516, and neither rank states its fold status. | notes G27, `spoken-turkish-reductions`, §3 |
-| B13 | minor | A1 has 65 concepts (55 for level-up), the heaviest non-script A1; the session added to it without a load analysis. | map summary; README index |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes/tr.md | notes §2 | major | Mastery evidence covers the lesson path only. 224 of 238 blocks never mention the feed; no block names recall quick checks, Say-it lines or a scene target; many thresholds are bare percentages; pronunciation blocks give no Say-it isolation lines. | applied (partly: see log D6) |
+| B2 | tr.md; notes/tr.md | notes blocks; map rows | major | Grammar concepts with recognition-only mastery but not declared recognition only: `post-verbal-elements` (the map says produced), `compound-verbs-iver-adur` (*-ıver* produced), `reduplication`, `diminutives-cik`, `marked-word-order`. | applied |
+| B3 | tr.md | map implementation list | major | `everyday-vocab` requires `consonant-softening`, whose notes say it is learnt from the word cards of `everyday-vocab`: the core A1 word set is locked behind a rule learnt from it (`AppStore.arePrerequisitesMet`). | applied (see log D3) |
+| B4 | tr.md | map vocabulary table and Sources | major | The map still calls FrequencyWords MIT; the content is CC BY-SA 4.0 (re-checked at the source). The same error is in `docs/languages/tr.md` §2.1 row 8. | applied |
+| B5 | tr.md | map header and judgement calls | major | The map still assumes a native reviewer (header, judgement calls 1, 5, 10), against the AI-only rule. | applied |
+| B6 | notes/tr.md | notes vocabulary blocks | major | 40 of 43 vocabulary blocks give no frequency band; only 3 give a size; few say what each entry carries. | applied (partly: see log D8) |
+| B7 | tr.md; notes/tr.md | notes §1 R4; map feed row | major | R4: only a C1 concept; B2 feed media carry swearing with no stated filter; taboo and pejorative labels (*Almancı*, Law 5816) are not covered. | applied (partly: see log D7) |
+| B8 | notes/tr.md; notes §4 (now frequency/tr.md) | notes §4 | minor | Licence claim correct (re-checked). Missing: the "Medium" database-right caveat for server-only use, and an answer to the plan's §1.3 item 6 ("Do not use … raw FrequencyWords"). | applied |
+| B9 | tr.md; notes/tr.md; notes §4 (now frequency/tr.md) | map Variety and Sources; notes §4 | minor | The map tags search-result claims [V] (TDK edition, STC terms, YTP, Easy Turkish), and the notes inherit them as [V-doc]. Kenet and Penn licence files now answer HTTP 200. B reproduced the notes' [V computed] figures. | applied |
+| B10 | tr.md | `likes-and-dislikes`, `introducing-yourself`, `need-lazim-gerek` | minor | A1 frames use A2 morphology (*severim*, *-lı* origin words, *bana*) without saying they are unanalysed chunks. | applied |
+| B11 | tr.md | `imperative-and-in`, `third-person-imperative-sin` | minor | Prohibitions sit under the A2 third-person imperative; the A1 imperative has only positive commands. | applied (see log D1) |
+| B12 | notes/tr.md; notes §3 (now phonology/tr.md) | notes G27, `spoken-turkish-reductions`, §3 | minor | The G27 row claims *be* and *ki* under `discourse-particles`, which the concept rows do not list; *gidiyom* raw is 247,516, and neither rank states its fold status. | applied (partly: see log D9) |
+| B13 | tr.md | map summary; README index | minor | A1 has 65 concepts (55 for level-up), the heaviest non-script A1; the session added to it without a load analysis. | applied (partly: see log D12) |
 
 Reviewer B confirmed as sound: `validate.py` passes (238; 65/47/47/36/26/17); exactly one notes
 block per id, in map order, with matching level and category; all 60 can-dos served; all 103
@@ -61,9 +78,47 @@ shared ids present; no prerequisite points upward; the FrequencyWords licence re
 notes; every [V computed] figure B reproduced; the BOUN, IMST, Zemberek, TRmorph and CC BY-SA
 quotes.
 
----
+## Disagreement log
 
-## 3. Resolution table
+The reviewers did not contradict each other outright. The rows cover where their findings
+interact, every point where the resolver did not take a finding exactly as proposed (the part not
+taken of a "partly"), the open items of the interim verdict (now owner rows), and the migration
+changes the reviewers did not see. Owner rows are also in the map's "Judgement calls to verify"
+(item numbers given).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | `third-person-imperative-sin` (A7, B11) | Put *-sana/-sene* in `third-person-imperative-sin` or `imperative-and-in` | Keep the third-person id for *-sın*/*-(y)ınız* and move prohibitions to the A1 imperative | Both applied: prohibitions to A1 `imperative-and-in`; *-sana/-sene* in `third-person-imperative-sin` (A2 recognition, casual production from B1) | The two proposals do not conflict | resolved |
+| D2 | *gidiyom* rank (A13, B12) | One figure per state | Raw is 247,516, so 245,000 is presumably folded | Re-run: 247,516 raw, 245,142 folded; both states given | B's inference was right [V computed] | resolved |
+| D3 | `consonant-softening` (A4, B3) | Widen the concept with more lexical stem rules | Move it after `everyday-vocab` | Both applied | The added rules are word-card data, which fits abstracting the rule from known words | resolved |
+| D4 | A1 load and placement (A10 partly, B13) | Consider the future at A1 and *-sa*, *-ken*, *-(y)an* at A2 | A1 is already the heaviest non-script A1 | Neither moved; the *gelcem*-at-A1 inconsistency fixed; candidates recorded both ways | Settled only by reading the Ortak Metin, the TYS specification and *Yedi İklim* A1–A2, plus pilot completion times (map judgement call 16) | owner |
+| D5 | Formula labels (A3) | Keep lexicalised formulas tagged as such; replace invented clauses | — | Kept *kolay gelsin*, *hesap lütfen*, *sen ne dersin?*, *doğru mu anladım?*, *bence öyle değil*, *rica etsem*, *verir misiniz?* as formula labels; replaced everything else | Same basis as the Greek review; needs the `can-do.md` owner's ruling on question formulas (map judgement call 23) | owner |
+| D6 | Mastery evidence per block (B1 partly) | — | A fixed Evidence line in every block naming item types and counts on both paths | Six category profiles with both paths, referenced from every entry; block thresholds kept and made countable | Feed formats are engine work outside this session; bespoke per-concept counts are the owner's call (map judgement call 14) | owner |
+| D7 | Strong language before C1 (B7 partly) | — | A new B1/B2 recognition-only concept, or a stated B2 feed rule plus a wider C1 concept | The feed rule and the wider concept, made recognition only | An earlier concept stays an owner choice (map judgement call 17) | owner |
+| D8 | Per-entry vocabulary data (B6 partly) | — | An "Each entry carries" line in every vocabulary block | A default list in profile V, with topic fields in 11 blocks (three more had their own line) | Same information, less repetition *(judgement)* | resolved |
+| D9 | G27 claim (B12 partly) | — | The concept rows do not list *be* or *ki* | The notes block did; the map row did not; map row fixed | Half of the overclaim was real and is fixed | resolved |
+| D10 | Severity of A1 | Blocker | Not raised | Resolver agrees: blocker (a can-do untaught); fixed in map and notes | `can-do.md` A2 interaction and online rows name apologies [V-doc] | resolved |
+| D11 | A4 route | Widen `consonant-softening` or add a new concept | — | Widen, no new id | A new id would add to A1 load (B13) for content that is per-word card data | resolved |
+| D12 | B13 re-levelling (partly) | — | Justify the A1 load or list candidates | Both: a load note and the candidates `with-ile-la`, `apostrophe-proper-nouns`, `noun-compounds-si`, `demonstratives-bu-su-o`; nothing re-levelled | Re-levelling without pilot data or the reference inventories would be guesswork (map judgement call 16) | owner |
+| O1 | Recognition-only index (B7, B1 residue) | — | — | The index owner adds `strong-language-awareness` and `code-switching-recognition` to the tr recognition-only list in `docs/curriculum/README.md` | Outside the tr files (map judgement call 13) | owner |
+| O2 | Feed formats (B1 residue) | — | — | Recall quick checks, Say-it lines and scene targets are engine work; until built only the lesson path proves tr concepts | Outside this session (map judgement call 14) | owner |
+| O3 | FrequencyWords wording in the brief (B4 residue) | — | — | `docs/languages/tr.md` §2.1 row 8 and S15 need "content (word lists) CC BY-SA 4.0" | Outside the tr curriculum files (map judgement call 15) | owner |
+| O4 | Level placements against the Turkish inventories (A10, B13) | — | — | Read the Ortak Metin, the TYS specification, the Maarif programme and *Yedi İklim*; decide A1 load and the candidates | None of them was opened (map judgement call 16) | owner |
+| O5 | R4 feed rule (D7) | — | — | Owner confirms the feed rule or asks for an earlier recognition-only concept | Policy choice (map judgement call 17) | owner |
+| O6 | README index row | — | — | `docs/curriculum/README.md` still says 224 (64/41/43/34/25/17); the map now has 240 (65/47/49/36/26/17), 217 counted | This session may not edit the index (map judgement call 18) | owner |
+| O7 | Frequency primary and share-alike | — | — | Confirm FrequencyWords `tr_full` (processed) as primary until the pool is ready, and case A or case B | Owner decision (`frequency/tr.md`; map judgement call 19) | owner |
+| O8 | Spoken and companion sources | — | — | METU commercial terms for the STC; Leipzig terms read in a browser; BOUN `.conllu` files for the lemma split | Could not be read by script (map judgement call 20) | owner |
+| O9 | Unchecked [I] claims | — | — | Suspended-affixation constraints; register notes on the apology formulas; the closed lists of vowel-dropping nouns, doubled-consonant loans and front-ending loans | Need a reference or dictionary (map judgement call 21) | owner |
+| O10 | TTS acceptance list | — | — | Build and run the 50-item list against any commercial voice before launch | Not yet built (`phonology/tr.md`; map judgement call 22) | owner |
+| O11 | Migration to STANDARD.md | — | — | Done: the five files now follow `docs/languages/STANDARD.md` and the suite runs on them | This file and the migration of 9 December 2026 | resolved |
+| O12 | No native review | — | — | Every Turkish label stays [I]; no AI pass opened a reference grammar | AI-only rule of the push (map judgement call 21) | owner |
+| M1 | Added concepts (migration) | not seen | not seen | `pluperfect-misti` (B1 grammar, domain `g-anteriority-past`) and `confusable-verbs` (B1 vocabulary, domain `v-confusable-verbs`) added to the map with notes entries | STANDARD §3.3: a domain with no concept that is not n/a needs one; forms [I] (map judgement call 24) | owner |
+| M2 | Re-description (migration) | not seen | not seen | `epistemic-modality` widened with *-mış olacak* (will have done; must have done in speech) for domain `g-future-anteriority` | No concept named the future perfect; [I] (map judgement call 24) | owner |
+| M3 | New wording in notes and phonology (migration) | not seen | not seen | Generic or written **Pitfalls** lines for 108 phrasing, register and vocabulary entries, 16 pronunciation entries and 2 grammar entries; the minimal-pair lines and 16 common-error lines in `phonology/tr.md` | STANDARD §2.2 and §2.3 require every field; each such line is marked "written in the migration" and is [I] (map judgement call 24) | owner |
+
+## Resolution record (interim, kept)
+
+The interim resolution table, unchanged: finding, decision, what changed, why.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -94,57 +149,38 @@ quotes.
 | B12 | partly | The map `discourse-particles` description now names sentence-final *ya*, *be* and *ki*; G27 note updated. *gidiyom* fixed as under A13. | The notes block already listed *be* and *ki*; only the map row lacked them, so the overclaim was half true. |
 | B13 | partly | Notes §5 item 14: a load note (why 55 counted A1 concepts can stand: small regular rules met together in chunk lessons) and the re-levelling candidates (`with-ile-la`, `apostrophe-proper-nouns`, `noun-compounds-si`, `demonstratives-bu-su-o` beyond chunks) for the owner. Nothing re-levelled. | Re-levelling without pilot data or the reference inventories would be guesswork; the owner decides (D4). |
 
-**Totals:** 26 findings. 20 accepted, 6 partly (A10, B1, B6, B7, B12, B13), 0 rejected.
+**Totals (interim):** 26 findings. 20 accepted, 6 partly (A10, B1, B6, B7, B12, B13), 0 rejected.
 
-**Checks after the resolution** [V computed, today]:
-- `python3 docs/curriculum/validate.py docs/curriculum/tr.md` passes: 238 concepts (A1 65, A2 47, B1 47, B2 36, C1 26, C2 17), "ids unique, prerequisites resolve, none above its dependent, no cycles, can-dos covered, bullets match". 215 counted for level-up, unchanged.
-- The notes have 238 blocks, one per map id; no id missing or extra; every block's level and category match the map; every block ends with an evidence profile (G 98, V 43, P 23, F 33, O 37, R 4).
-- No id was added, renamed, removed or re-levelled in this pass. One display name changed (`consonant-softening`).
+**Checks after the interim resolution** [V computed, 9 Dec 2026]: `validate.py` passed with 238
+concepts (A1 65, A2 47, B1 47, B2 36, C1 26, C2 17), 215 counted for level-up; the notes had 238
+blocks, one per map id, each ending with an evidence profile (G 98, V 43, P 23, F 33, O 37, R 4).
 
----
+## Post-review changes (migration)
 
-## 4. Disagreement log
+Substantive changes made in the migration of 9 December 2026 that neither reviewer saw (log rows
+M1–M3; map judgement call 24):
+1. **Two concepts added** to the map, with full notes entries: `pluperfect-misti` (B1 grammar,
+   *-mıştı*, domain `g-anteriority-past`) and `confusable-verbs` (B1 vocabulary, *bilmek/tanımak*,
+   *getirmek/götürmek*, *ayrılmak/bırakmak*, domain `v-confusable-verbs`). Counts now 240
+   concepts (B1 49), 217 counted for level-up.
+2. **`epistemic-modality` re-described** to add *-mış olacak* (domain `g-future-anteriority`).
+3. **The coverage block** (`## Completeness checklist` in the map), with two `late:` rows
+   (`g-reflexive-middle`, `g-relative-basic`) and seven `specific` rows; the interim
+   completeness table kept beneath it.
+4. **Notes entries** restructured to the five STANDARD fields; new **Pitfalls** lines where a
+   block had no error field (generic for 108 phrasing, register and vocabulary entries; written
+   per concept for 16 pronunciation and 2 grammar entries); the map's contrast notes copied into
+   **Pitfalls**; a **Sources** line per entry.
+5. **`phonology/tr.md`**: IPA tables from a secondary source read today (Wikipedia, citing Zimmer
+   and Orgun and Göksel and Kerslake), minimal-pair lines for all 23 pronunciation concepts, and
+   common-error lines for the 16 that had none.
+6. **`frequency/tr.md`**: licence re-read and file re-downloaded today (counts identical,
+   checksum pinned); the hand-pinned list taken from `docs/languages/tr.md` §2.2 step 5; band edges
+   stated; a compound-counting rule and a feed-ranking paragraph marked as written in the
+   migration.
+7. **Map judgement calls 13–24** added for the owner rows; map pointers to the old notes §4 and §5
+   redirected to `frequency/tr.md` and this file.
 
-The reviewers did not contradict each other outright. The entries cover where their findings
-interact and every point where the resolver did not take a finding exactly as proposed.
-
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | `third-person-imperative-sin` (A7 vs B11) | A: put *-sana/-sene* in `third-person-imperative-sin` or `imperative-and-in`. B: keep the third-person id for *-sın*/*-(y)ınız* and move prohibitions to the A1 imperative. | Both applied: prohibitions to A1 `imperative-and-in`; *-sana/-sene* in `third-person-imperative-sin` (an A2 recognition item, casual production from B1). **Settled.** |
-| D2 | *gidiyom* rank (A13, B12) | A: one figure per state. B: raw is 247,516, so 245,000 is presumably folded. | Re-run: 247,516 raw, 245,142 folded; B's inference was right. **Settled.** |
-| D3 | `consonant-softening` (A4 vs B3) | A widens the concept with more lexical rules; B moves it after `everyday-vocab`. | Both applied. The added rules are card data, which fits abstracting the rule from known words. **Settled.** |
-| D4 | A1 load and placement (A10 vs B13) | A: consider moving the future to A1 and *-sa*, *-ken*, *-(y)an* to A2. B: A1 is already the heaviest non-script A1. | Neither moved; the inconsistency (*gelcem* at A1) fixed; candidates recorded both ways. **Open:** settled by reading the Ortak Metin level descriptors, the TYS specification and the *Yedi İklim* A1–A2 contents, plus pilot completion times for A1. |
-| D5 | Formula labels (A3) | A: keep lexicalised formulas tagged as such; replace invented clauses. Resolver: kept *kolay gelsin*, *hesap lütfen*, *sen ne dersin?*, *doğru mu anladım?*, *bence öyle değil*, *rica etsem*, *verir misiniz?* as formula labels; replaced everything else. | **Settled** *(judgement)*, on the same basis as the Greek review (D4 there). **Open** only if the `can-do.md` owner rules that question formulas also count as sentences. |
-| D6 | Mastery evidence per block (B1, partly) | B: a fixed Evidence line in every block naming item types and counts on both paths. Resolver: six category profiles with both paths, referenced from every block; block thresholds kept and made countable. | **Partly settled.** **Open:** whether the owner wants bespoke per-concept counts; and the feed formats (recall quick checks, Say-it lines, scene targets) are engine work outside this session, so the feed path cannot prove any tr concept until they exist. |
-| D7 | R4 route (B7, partly) | B: a new B1/B2 recognition-only concept, or a stated B2 feed rule plus a wider C1 concept. Resolver: the feed rule and the wider concept, made recognition only. | **Open (owner):** confirm the feed rule or add an earlier concept (notes §5 item 5). The recognition-only flag needs the index entry (O1). |
-| D8 | Per-entry vocabulary data (B6, partly) | B: an "Each entry carries" line in every vocabulary block. Resolver: a default list in profile V, with topic fields in 11 blocks (three more already had their own entry line). | **Settled** *(judgement)*: same information, less repetition. |
-| D9 | G27 claim (B12, partly) | B: the concept rows do not list *be* or *ki*. Resolver: the notes block did; the map row did not. | Map row fixed. **Settled.** |
-| D10 | Severity of A1 | A: blocker. B did not raise it. | Resolver agrees it is a blocker (a can-do untaught) and fixed it. **Settled.** |
-| D11 | A4 route | A: widen `consonant-softening` or add a new concept. Resolver: widen, no new id. | **Settled.** A new id would add to A1 load (B13) for content that is per-word card data. |
-| D12 | B13 re-levelling | B: justify or list candidates. Resolver: both, no change. | **Open (owner)**, settled by pilot data (see D4). |
-
----
-
-## 5. Verdict
-
-**PASS WITH OPEN ITEMS.**
-
-No blocker is open: A1 (apologies and attention formulas) is fixed in the map and the notes.
-Every major was fixed in the two tr files. Two majors leave residues outside this session's
-files, which is why the verdict is not a plain PASS: the engine honours "recognition only" only
-once the ids are on the index list (B7, B1), and the feed path cannot prove any concept until the
-new feed formats are built (B1).
-
-**Open items:**
-1. **O1 (B7, B1 residue).** The index owner adds `strong-language-awareness` and `code-switching-recognition` to the tr recognition-only list in `docs/curriculum/README.md` (beside `colloquial-grammar-recognition` and `archaic-and-ottoman-forms-recognition`).
-2. **O2 (B1 residue, D6).** Feed formats (concept-tagged recall quick checks, Say-it lines, Talk/Text scene targets) are engine work; until built, only the lesson path proves tr concepts. Whether to set bespoke per-concept counts is the owner's call.
-3. **O3 (B4 residue).** `docs/languages/tr.md` §2.1 row 8 and S15 still say "FrequencyWords code MIT" without "content CC BY-SA 4.0".
-4. **O4 (A10, B13, D4, D12).** Check the level placements (future, *-sa*, *-ken*, *-(y)an*, the session's new A2 concepts) against the Ortak Metin, the TYS specification, the Maarif programme and *Yedi İklim*, none of which was opened; decide on A1 load and the re-levelling candidates.
-5. **O5 (D7).** Owner confirms the R4 feed rule or asks for an earlier recognition-only strong-language concept.
-6. **O6.** The README index row for tr still says 224 concepts (64/41/43/34/25/17); the map has 238 (65/47/47/36/26/17), 215 counted.
-7. **O7.** Owner confirms FrequencyWords `tr_full` (processed) as the primary published source now, and case A or case B for share-alike (notes §5 items 1–2, §4 caveat).
-8. **O8.** Spoken sources: METU commercial terms for the Spoken Turkish Corpus; Leipzig terms read in a browser; BOUN `.conllu` files for the lemma-split table.
-9. **O9.** [I] claims still unchecked against a reference: suspended-affixation constraints; the register notes on the apology formulas; the closed lists of vowel-dropping nouns, doubled-consonant loans and front-ending loans (to be taken from a dictionary when word cards are built).
-10. **O10.** Build and run the 50-item TTS acceptance list (notes §5 item 11).
-11. **O11.** Migrate to `docs/languages/STANDARD.md` (session 7); this review used the interim format.
-12. **O12.** There is no native review. Every Turkish label is [I], and none of the three AI passes opened a reference grammar.
+No concept id was renamed, removed or re-levelled. `python3 docs/curriculum/validate.py
+docs/curriculum/tr.md` passes and `python3 ios/tools/languages/acceptance.py --lang tr` passes
+C1–C6 after the migration [V computed, 2026-12-09].

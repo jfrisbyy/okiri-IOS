@@ -17,7 +17,7 @@ readiness brief is `docs/languages/hi.md`.
 `## Completeness checklist` coverage block of the map. The pronunciation section (old §3) is
 `docs/curriculum/phonology/hi.md`. The frequency plan (old §4) is
 `docs/curriculum/frequency/hi.md`. The open questions (old §5) are owner rows in
-`docs/curriculum/reviews/hi.md` and items 11–21 of the map's "Judgement calls to verify". The old
+`docs/curriculum/reviews/hi.md` and items 11–23 of the map's "Judgement calls to verify". The old
 per-concept blocks are below, one entry per concept in map order, with their fields renamed to
 the five of the standard: **Form** (old Form; Scope with Size and band and Each entry carries;
 Contrast; Frame by label); **Use** (old Meaning and use; Situation); **Pitfalls** (old Typical

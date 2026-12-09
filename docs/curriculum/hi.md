@@ -64,7 +64,7 @@ because two universal domains had no concept: A2 grammar `manner-adverbs-hi`
 (`g-adverbs`) and B1 vocabulary `confusable-verbs-hi` (`v-confusable-verbs`). Both are [I],
 their levels *(judgement)*, and neither reviewer saw them (`reviews/hi.md`, "Post-review
 changes (migration)"). No id renamed, removed or re-levelled. The open items of the review are
-now owner rows, listed under "Judgement calls to verify" (items 11–21).
+now owner rows, listed under "Judgement calls to verify" (items 11–23).
 
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label; Hindi is in the second non-Latin group, with Greek
@@ -831,6 +831,11 @@ migration, 9 Dec 2026):
 21. **Migration additions not reviewed** (O11): `manner-adverbs-hi`, `confusable-verbs-hi`, the
     coverage block and the Use and Pitfalls text written for the vocabulary and pronunciation
     entries of `notes/hi.md`; a short third AI review pass should read them.
+22. **Index drift outside this pass** (O12): `docs/curriculum/README.md` still lists hi at 201
+    concepts; it should read 228 (A1 71, A2 48, B1 43, B2 29, C1 21, C2 16). Its owner updates it.
+23. **Editorial check of sensitive glosses** (O13): every gloss in `festivals-and-religion-vocab`
+    and `strong-language-awareness` passes the brief §6 editorial policy; only AI reviewers have
+    read the wording.
 
 ---
 

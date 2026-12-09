@@ -265,7 +265,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Sources:** MSJ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]
 
 ### `everyday-vocab`
-- **Form:** the top spoken lemmas not taught by a themed set; target about 300 within the A1 ~1,000. Frequency band: ranks 1–1,000 of the §4 list; function words pinned by hand. Entry data: lemma, gender and animacy for nouns, aspect partner for verbs, long-vowel marking, any frequent spoken form.
+- **Form:** the top spoken lemmas not taught by a themed set; target about 300 within the A1 ~1,000. Frequency band: ranks 1–1,000 of the frequency list (`docs/curriculum/frequency/sk.md`); function words pinned by hand. Entry data: lemma, gender and animacy for nouns, aspect partner for verbs, long-vowel marking, any frequent spoken form.
 - **Use:** naming people, things and everyday actions in the first conversations and clips; the core of every A1 scene.
 - **Pitfalls:** gender guessed from the meaning rather than the ending; masculine nouns in *-a* (*hrdina* type) treated as feminine; Czech forms from mixed subtitles taken as Slovak.
 - **Teach and prove:** tap-to-learn in clips and spaced recall. Mastery: recognition in audio and recall in typing.
@@ -408,7 +408,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Form:** *ď ť ň ľ* against *d t n l*; *de, te, ne, le, di, ti, ni, li* soft in native words, except a short native list (*ten*, *tento*, *jeden*, *teda*, *vtedy*) and the adjective endings *-é, -ého, -ému*, which are hard, and many loans [I; to verify in Kráľ]. Minimal-pair families: soft against hard before *e* and *i*; native rule against the native exception list and loans.
 - **Use:** reading *de, te, ne, le, di, ti, ni, li* in native words and the háček letters from the first lesson.
 - **Pitfalls:** en, es, fr: plain *d, t, n* before *e* and *i*; softness applied to the native exception list and to loans; hi: *ť, ď* said as the affricates of *č, dž*.
-- **Teach and prove:** reading rule with a native exception list plus loans; the softness reading aid never marks the exceptions (§3). Mastery: chooses soft or hard reading of native words and exceptions (recognition) and reads them with softness (feedback). Scoring: *ď ť ň* scored later by phoneme scorer; *ľ* against *l* never scored (western plain *l* accepted). Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
+- **Teach and prove:** reading rule with a native exception list plus loans; the softness reading aid never marks the exceptions (`docs/curriculum/phonology/sk.md`, Sound and spelling). Mastery: chooses soft or hard reading of native words and exceptions (recognition) and reads them with softness (feedback). Scoring: *ď ť ň* scored later by phoneme scorer; *ľ* against *l* never scored (western plain *l* accepted). Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
 - **Sources:** PSP [I]; Kráľ [I]; spoken-usage note [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `diphthongs-and-a-umlaut`
@@ -437,7 +437,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Use:** understanding real clips and conversation from day one.
 - **Pitfalls:** *no* heard as English no (it often means yes); *hej* and reduced forms missed.
 - **Teach and prove:** clip-based listening items. Mastery: understands the forms in real clips. Scoring: recognition only at A1; accepted in speech. Full target, errors and scoring: `docs/curriculum/phonology/sk.md`.
-- **Sources:** spoken-usage note [I]; spoken corpus check (§3) *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
+- **Sources:** spoken-usage note [I]; spoken corpus check (`docs/curriculum/frequency/sk.md`) *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use and Pitfalls lines added at the migration [I], Pitfalls drawn from the hard-contrast table (`docs/curriculum/phonology/sk.md`, Concept notes) [I]
 
 ### `alphabet-and-spelling-aloud`
 - **Form:** letter names incl. *dlhé á*, *mäkké ď* type naming [I]; *ch* as one letter; symbols *zavináč*, *bodka*. Minimal-pair families: letters with and without marks.
@@ -792,7 +792,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Sources:** cultural note [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use line and Pitfalls line added at the migration [I]
 
 ### `vediet-and-poznat`
-- **Form:** *vedieť* (know a fact; know how, with an infinitive), *poznať* (know a person, place or thing; be acquainted with), *môcť* (be able, be allowed); *vedieť* with a clause (*že*, *kde*, *kto*), *poznať* with a noun in the accusative. Frequency band: pinned; all three are among the most frequent verbs of the FrequencyWords list [I: not recounted for this entry]. Entry data: base fields plus the frame each verb takes.
+- **Form:** *vedieť* (know a fact; know how, with an infinitive), *poznať* (know a person, place or thing; be acquainted with), *môcť* (be able, be allowed); *vedieť* with a clause (*že*, *kde*, *kto*), *poznať* with a noun in the accusative. Frequency band: pinned; forms of all three are in the top 1,000 of FrequencyWords `sk_full` (*viem* 76, *môžem* 117, *poznám* 532) [V computed, 9 Dec 2026, `docs/curriculum/frequency/sk.md`]. Entry data: base fields plus the frame each verb takes.
 - **Use:** every conversation that says what someone knows or can do, and who or what someone knows.
 - **Pitfalls:** en, es, fr, pt-BR: one verb for every know (*vedieť* for people and places); *môcť* for a learnt skill where *vedieť* is used; *poznať* with a clause.
 - **Teach and prove:** contrast cards in clips (recognition: choose the verb for a frame), then typed fill-blank with an unseen person, place, fact or skill (recall), and a scene reply that says who one knows and what one can do. Mastery: per the evidence convention; vocabulary needs recognition and recall.
@@ -858,7 +858,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Form:** *no, však, teda, fakt, proste, veď, akože*.
 - **Use:** Conversation tone. Register: *akože* and *proste* colloquial; avoid in formal writing.
 - **Pitfalls:** particles overused in writing; *no* read as a negation; *akože* produced in formal speech.
-- **Teach and prove:** clip listening with function labels; *no*, *teda*, *proste* are frequent in the cleared list (FrequencyWords `sk_full` form ranks *no* 45, *teda* 204, *proste* 348 [V computed, §4; re-computed by Reviewer B]); the SNK spoken lemma ranks (*no* 10, *teda* 52, *proste* 89) are a reference note only, not a teaching source (review B7). Mastery: recognises functions; uses *no* and *však* in a scene reply.
+- **Teach and prove:** clip listening with function labels; *no*, *teda*, *proste* are frequent in the cleared list (FrequencyWords `sk_full` form ranks *no* 45, *teda* 204, *proste* 348 [V computed, `docs/curriculum/frequency/sk.md`; re-computed by Reviewer B]); the SNK spoken lemma ranks (*no* 10, *teda* 52, *proste* 89) are a reference note only, not a teaching source (review B7). Mastery: recognises functions; uses *no* and *však* in a scene reply.
 - **Sources:** spoken-usage note [I]; frequency-first *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Pitfalls line added at the migration [I]
 
 ### `polite-requests`
@@ -1203,7 +1203,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Form:** Czech-only letters *ř, ě, ů* and frequent Czech-only function words, as labels.
 - **Use:** Czech media and bohemisms in Slovak speech. Register: recognise; answer in Slovak; never "wrong", always "in Slovak we say".
 - **Pitfalls:** Czech words produced as Slovak; Czech media taken as Slovak.
-- **Teach and prove:** Czech-or-Slovak recognition items; Czech words in FrequencyWords `sk` are rare (Czech-letter types 0.005% of tokens) [V computed, §4]. Mastery: recognition only.
+- **Teach and prove:** Czech-or-Slovak recognition items; Czech words in FrequencyWords `sk` are rare (Czech-letter types 0.005% of tokens) [V computed, `docs/curriculum/frequency/sk.md`]. Mastery: recognition only.
 - **Sources:** sociolinguistic note [I]; *(judgement)*; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Pitfalls line added at the migration [I]
 
 ## B2
@@ -1258,7 +1258,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Sources:** MSJ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]
 
 ### `news-and-media-vocab`
-- **Form:** ~150 words of news and headlines. Frequency band: FrequencyWords bands 3,001–5,000 plus can-do pins from news headlines; no cleared written-register list exists today (SNK prim-11.0 is research-only, §4) (review B4). Entry data: base fields plus register tag and collocations.
+- **Form:** ~150 words of news and headlines. Frequency band: FrequencyWords bands 3,001–5,000 plus can-do pins from news headlines; no cleared written-register list exists today (SNK prim-11.0 is research-only, `docs/curriculum/frequency/sk.md`) (review B4). Entry data: base fields plus register tag and collocations.
 - **Use:** following news on TV, radio and news portals.
 - **Pitfalls:** headline nominal style read as a full sentence; international words assumed to mean the same as at home.
 - **Teach and prove:** headline reading. Mastery: follows a news item.
@@ -1435,7 +1435,7 @@ the same ids and apply to the entries below even where an entry names no native 
 - **Sources:** MSJ [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]
 
 ### `academic-lexicon`
-- **Form:** hedges, reporting verbs, abstract nouns. Frequency band: FrequencyWords bands 5,001–8,000 plus can-do pins (hedges, reporting verbs); no cleared written list exists today, and SNK prim-11.0 is research-only (§4, review B4). Entry data: base fields plus register and collocations.
+- **Form:** hedges, reporting verbs, abstract nouns. Frequency band: FrequencyWords bands 5,001–8,000 plus can-do pins (hedges, reporting verbs); no cleared written list exists today, and SNK prim-11.0 is research-only (`docs/curriculum/frequency/sk.md`, review B4). Entry data: base fields plus register and collocations.
 - **Use:** academic and specialised reading and writing.
 - **Pitfalls:** calqued hedges; register mixed within one text.
 - **Teach and prove:** academic reading. Mastery: uses them in writing.

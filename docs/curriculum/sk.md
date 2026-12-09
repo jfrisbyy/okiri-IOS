@@ -554,6 +554,10 @@ so that frequent bohemisms can be taught for recognition.
 
 ## 4. Pronunciation inventory notes (for the pronunciation card)
 
+The full notes are `docs/curriculum/phonology/sk.md`; at the migration (9 December 2026) the
+inventory, voicing, stress, rhythmic-law and regional points were checked there against the JIPA
+illustration of Slovak (Hanulíková and Hamann 2010) [V]. The summary below is kept as reviewed.
+
 **Vowels.** Five short vowels and their long counterparts, *ä*, and the diphthongs *ia, ie, iu, ô*
 (`vowel-length`, `diphthongs-and-a-umlaut`) [I]. Length is written and independent of stress; the
 rhythmic law limits long syllables in a row (`rhythmic-law`).
@@ -699,6 +703,9 @@ review left open is an `owner` row of the disagreement log in `docs/curriculum/r
   https://commonvoice.mozilla.org/api/v1/stats/languages [V, 8 December 2026]
 - Slovak Wikipedia statistics (262,801 articles).
   https://sk.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics [V, 8 December 2026]
+- Hanulíková, A. & Hamann, S. (2010). Slovak. *Journal of the International Phonetic Association*
+  40(3), 373–378, doi:10.1017/S0025100310000162 [V, read 9 December 2026 at the migration; see
+  `docs/curriculum/phonology/sk.md`]
 - Council of Europe (2020). *CEFR Companion Volume*. (Via `can-do.md`.)
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/es.md`, `de.md` (format); `ro.md`, `cs.md`
   (sibling maps of this round); `docs/launch-languages.md` §2–3; `docs/vocabulary-frequency-plan.md`

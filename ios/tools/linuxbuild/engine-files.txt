@@ -86,6 +86,7 @@ Services/TranslationService.swift
 Services/Tuning.swift
 Services/YouTubeService.swift
 State/AppStore.swift
+State/WorkspaceNavigation.swift
 Models/FeedWireV2.swift            # FE-0 feed contract (wire types)
 Models/TargetLanguageConfig.swift  # FE-21 language plumbing
 Models/LanguageKeyed.swift         # FE-21 language-keyed stores

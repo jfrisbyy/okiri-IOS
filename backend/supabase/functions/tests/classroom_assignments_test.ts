@@ -1,4 +1,6 @@
 import { deepStrictEqual, equal, notEqual, ok } from "node:assert/strict";
+import { saveRosterClassAssignment } from "../_shared/classroom_assignment_store.ts";
+import type { Db } from "../_shared/runtime.ts";
 import {
   classContentEligible,
   type ClassroomAssignment,
@@ -216,4 +218,51 @@ Deno.test("revoked grant or policy and steering revision change discards an in-f
     equal(plan, null);
     equal(calls, 2);
   }
+});
+
+Deno.test("roster adapter submits the exact preview only after bound eligibility passes", async () => {
+  const recipient = {
+    grantId: scopeA.grantRevision,
+    learnerId: scopeA.learnerId,
+    ageBand: "13_17",
+    validFrom: START,
+    validUntil: EXPIRY,
+  };
+  const preview = {
+    classId: A,
+    policyRevision: 1,
+    language: "fr",
+    newsEnabled: false,
+    recipients: [recipient],
+  };
+  const staff = { actorId: "synthetic-teacher", rosterGrantId: "staff-grant", mfa: true };
+  const record = assignment("group-assignment-id", "present");
+  const calls: { name: string; params: Record<string, unknown> }[] = [];
+  const db = {
+    rpc(name: string, params: Record<string, unknown>) {
+      calls.push({ name, params });
+      return Promise.resolve({ data: name === "classroom_assignment_preview" ? preview : true, error: null });
+    },
+  } as unknown as Pick<Db, "rpc">;
+
+  equal(
+    await saveRosterClassAssignment(db, staff, record, {
+      scope: () => Promise.resolve({ ...scopeA, grantRevision: "replacement" }),
+      inputs: () => Promise.resolve(inputs),
+    }),
+    "denied",
+  );
+  deepStrictEqual(calls.map((call) => call.name), ["classroom_assignment_preview"]);
+
+  calls.length = 0;
+  equal(
+    await saveRosterClassAssignment(db, staff, record, {
+      scope: () => Promise.resolve(scopeA),
+      inputs: () => Promise.resolve(inputs),
+    }),
+    "created",
+  );
+  deepStrictEqual(calls.map((call) => call.name), ["classroom_assignment_preview", "create_classroom_assignment"]);
+  equal(calls[1].params.p_preview, preview);
+  equal(calls[1].params.p_assignment, record);
 });

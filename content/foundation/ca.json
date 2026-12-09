@@ -109,10 +109,10 @@
         },
         {
           "id": "noun-gender.8",
-          "fr": "El dia és curt.",
-          "en": "The day is short.",
-          "ex": "El dia és curt.",
-          "exEn": "The day is short.",
+          "fr": "El dia acaba.",
+          "en": "The day ends.",
+          "ex": "El dia acaba.",
+          "exEn": "The day ends.",
           "blank": "El dia",
           "alts": [],
           "testable": true,
@@ -276,10 +276,10 @@
         },
         {
           "id": "plural-formation.7",
-          "fr": "Alço els braços.",
-          "en": "I raise my arms.",
-          "ex": "Alço els braços.",
-          "exEn": "I raise my arms.",
+          "fr": "Mira els braços.",
+          "en": "Look at the arms.",
+          "ex": "Mira els braços.",
+          "exEn": "Look at the arms.",
           "blank": "braços",
           "alts": [],
           "testable": true,
@@ -309,10 +309,10 @@
         },
         {
           "id": "plural-formation.10",
-          "fr": "Visitem dues platges.",
-          "en": "We visit two beaches.",
-          "ex": "Visitem dues platges.",
-          "exEn": "We visit two beaches.",
+          "fr": "Hi ha dues platges.",
+          "en": "There are two beaches.",
+          "ex": "Hi ha dues platges.",
+          "exEn": "There are two beaches.",
           "blank": "platges",
           "alts": [],
           "testable": true,
@@ -341,8 +341,8 @@
             "nases",
             "nass"
           ],
-          "ex": "Dibuixo dos nassos.",
-          "exEn": "I draw two noses."
+          "ex": "Veig dos nassos.",
+          "exEn": "I see two noses."
         },
         {
           "id": "plural-formation.p3",
@@ -367,9 +367,9 @@
         "commonMistake": "An initial vowel alone does not guarantee elision. Use la universitat when its initial u is unstressed.",
         "examples": [
           {
-            "fr": "On és el gat?",
-            "en": "Where is the cat?",
-            "note": "Gat is masculine singular."
+            "fr": "On és el cotxe?",
+            "en": "Where is the car?",
+            "note": "Cotxe is masculine singular."
           },
           {
             "fr": "Tanco la porta.",
@@ -388,14 +388,14 @@
       "items": [
         {
           "id": "definite-articles.1",
-          "fr": "On és el gat?",
-          "en": "Where is the cat?",
-          "ex": "On és el gat?",
-          "exEn": "Where is the cat?",
-          "blank": "el gat",
+          "fr": "On és el cotxe?",
+          "en": "Where is the car?",
+          "ex": "On és el cotxe?",
+          "exEn": "Where is the car?",
+          "blank": "el cotxe",
           "alts": [],
           "testable": true,
-          "note": "Gat is masculine singular."
+          "note": "Cotxe is masculine singular."
         },
         {
           "id": "definite-articles.2",
@@ -421,11 +421,11 @@
         },
         {
           "id": "definite-articles.4",
-          "fr": "Obro l’armari.",
-          "en": "I open the wardrobe.",
-          "ex": "Obro l’armari.",
-          "exEn": "I open the wardrobe.",
-          "blank": "l’armari",
+          "fr": "Obro l’escola.",
+          "en": "I open the school.",
+          "ex": "Obro l’escola.",
+          "exEn": "I open the school.",
+          "blank": "l’escola",
           "alts": [],
           "testable": true,
           "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
@@ -465,11 +465,11 @@
         },
         {
           "id": "definite-articles.8",
-          "fr": "M’agraden les pomes.",
-          "en": "I like apples.",
-          "ex": "M’agraden les pomes.",
-          "exEn": "I like apples.",
-          "blank": "les pomes",
+          "fr": "M’agraden les cartes.",
+          "en": "I like letters.",
+          "ex": "M’agraden les cartes.",
+          "exEn": "I like letters.",
+          "blank": "les cartes",
           "alts": [],
           "testable": true,
           "note": "El and la point to a particular singular noun. Both normally become l’ before a vowel or silent h. Keep la before an unstressed initial i or u, as in la idea. Els and les mark the plural."
@@ -504,7 +504,7 @@
           "en": "la",
           "options": [
             "el",
-            "els",
+            "l’",
             "les"
           ],
           "ex": "Conec la història.",
@@ -646,10 +646,10 @@
         },
         {
           "id": "personal-article.7",
-          "fr": "La Clara prepara el dinar.",
-          "en": "Clara makes lunch.",
-          "ex": "La Clara prepara el dinar.",
-          "exEn": "Clara makes lunch.",
+          "fr": "La Clara prepara el cafè.",
+          "en": "Clara makes coffee.",
+          "ex": "La Clara prepara el cafè.",
+          "exEn": "Clara makes coffee.",
           "blank": "La Clara",
           "alts": [
             "Clara",
@@ -834,11 +834,11 @@
         },
         {
           "id": "indefinite-articles.7",
-          "fr": "Necessito una cadira.",
-          "en": "I need a chair.",
-          "ex": "Necessito una cadira.",
-          "exEn": "I need a chair.",
-          "blank": "una cadira",
+          "fr": "Necessito una mà.",
+          "en": "I need a hand.",
+          "ex": "Necessito una mà.",
+          "exEn": "I need a hand.",
+          "blank": "una mà",
           "alts": [],
           "testable": true,
           "note": "Introduce one countable thing with un or una, and an indefinite group with uns or unes. When ser simply identifies an unqualified profession, its job noun normally stands alone."
@@ -880,15 +880,15 @@
       "probes": [
         {
           "id": "indefinite-articles.p1",
-          "fr": "Vull ___ poma. (one apple)",
+          "fr": "Vull ___ carta. (one letter)",
           "en": "una",
           "options": [
             "un",
             "unes",
             "uns"
           ],
-          "ex": "Compra una poma.",
-          "exEn": "Buy an apple."
+          "ex": "Escriu una carta.",
+          "exEn": "Write a letter."
         },
         {
           "id": "indefinite-articles.p2",
@@ -990,10 +990,10 @@
         },
         {
           "id": "subject-pronouns.5",
-          "fr": "Ell parla català.",
-          "en": "He speaks Catalan.",
-          "ex": "Ell parla català.",
-          "exEn": "He speaks Catalan.",
+          "fr": "Ell parla amb mi.",
+          "en": "He speaks with me.",
+          "ex": "Ell parla amb mi.",
+          "exEn": "He speaks with me.",
           "blank": "Ell",
           "alts": [],
           "testable": true,
@@ -1023,10 +1023,10 @@
         },
         {
           "id": "subject-pronouns.8",
-          "fr": "Elles fan el dinar.",
-          "en": "They make lunch, the women.",
-          "ex": "Elles fan el dinar.",
-          "exEn": "They make lunch, the women.",
+          "fr": "Elles fan música.",
+          "en": "The women make music.",
+          "ex": "Elles fan música.",
+          "exEn": "The women make music.",
           "blank": "Elles",
           "alts": [],
           "testable": true,
@@ -1207,10 +1207,10 @@
         },
         {
           "id": "present-regular.8",
-          "fr": "La Marta compra pa.",
-          "en": "Marta buys bread.",
-          "ex": "La Marta compra pa.",
-          "exEn": "Marta buys bread.",
+          "fr": "La Marta compra un llibre.",
+          "en": "Marta buys a book.",
+          "ex": "La Marta compra un llibre.",
+          "exEn": "Marta buys a book.",
           "blank": "compra",
           "alts": [],
           "testable": true,
@@ -1287,13 +1287,13 @@
         "commonMistake": "Keep the short stem before -im and -iu. The -eix- of serveix does not appear in servim.",
         "examples": [
           {
-            "fr": "Aquest got serveix per a l’aigua.",
-            "en": "This glass is for water.",
+            "fr": "Això serveix per obrir la porta.",
+            "en": "This is used to open the door.",
             "note": "Compare Central serveix and Valencian servix."
           },
           {
-            "fr": "Servim el dinar.",
-            "en": "We serve lunch.",
+            "fr": "Servim aigua.",
+            "en": "We serve water.",
             "note": "The first-person plural lacks -eix-."
           }
         ],
@@ -1308,10 +1308,10 @@
       "items": [
         {
           "id": "inchoative-ir-verbs.1",
-          "fr": "Aquest got serveix per a l’aigua.",
-          "en": "This glass is for water.",
-          "ex": "Aquest got serveix per a l’aigua.",
-          "exEn": "This glass is for water.",
+          "fr": "Això serveix per obrir la porta.",
+          "en": "This is used to open the door.",
+          "ex": "Això serveix per obrir la porta.",
+          "exEn": "This is used to open the door.",
           "blank": "serveix",
           "alts": [
             "servix"
@@ -1321,10 +1321,10 @@
         },
         {
           "id": "inchoative-ir-verbs.2",
-          "fr": "Servim el dinar.",
-          "en": "We serve lunch.",
-          "ex": "Servim el dinar.",
-          "exEn": "We serve lunch.",
+          "fr": "Servim aigua.",
+          "en": "We serve water.",
+          "ex": "Servim aigua.",
+          "exEn": "We serve water.",
           "blank": "Servim",
           "alts": [],
           "testable": true,
@@ -1396,10 +1396,10 @@
         },
         {
           "id": "inchoative-ir-verbs.8",
-          "fr": "Els plats serveixen per al sopar.",
-          "en": "The plates are useful for dinner.",
-          "ex": "Els plats serveixen per al sopar.",
-          "exEn": "The plates are useful for dinner.",
+          "fr": "Aquestes claus serveixen per obrir la porta.",
+          "en": "These keys are used to open the door.",
+          "ex": "Aquestes claus serveixen per obrir la porta.",
+          "exEn": "These keys are used to open the door.",
           "blank": "serveixen",
           "alts": [
             "servixen"
@@ -1420,10 +1420,10 @@
         },
         {
           "id": "inchoative-ir-verbs.10",
-          "fr": "Prefereixen el pa.",
-          "en": "They prefer bread.",
-          "ex": "Prefereixen el pa.",
-          "exEn": "They prefer bread.",
+          "fr": "Prefereixen l’aigua.",
+          "en": "They prefer water.",
+          "ex": "Prefereixen l’aigua.",
+          "exEn": "They prefer water.",
           "blank": "Prefereixen",
           "alts": [
             "Preferixen"
@@ -1480,8 +1480,8 @@
         "commonMistake": "Fill the gap with just the requested verb when practising an omitted subject. A pronoun can still be grammatical in another context.",
         "examples": [
           {
-            "fr": "Parlem català a casa.",
-            "en": "We speak Catalan at home.",
+            "fr": "Parlem de la família.",
+            "en": "We talk about the family.",
             "note": "-em points to the group that includes the speaker."
           },
           {
@@ -1492,8 +1492,8 @@
         ],
         "contrast": [
           {
-            "fr": "Jo vaig a casa i tu vas al parc.",
-            "en": "I go home and you go to the park.",
+            "fr": "Jo vaig a casa i tu vas a classe.",
+            "en": "I go home and you go to class.",
             "note": "These two pronouns contrast the speakers' plans."
           }
         ]
@@ -1501,10 +1501,10 @@
       "items": [
         {
           "id": "subject-pronoun-dropping.1",
-          "fr": "Parlem català a casa.",
-          "en": "We speak Catalan at home.",
-          "ex": "Parlem català a casa.",
-          "exEn": "We speak Catalan at home.",
+          "fr": "Parlem de la família.",
+          "en": "We talk about the family.",
+          "ex": "Parlem de la família.",
+          "exEn": "We talk about the family.",
           "blank": "Parlem",
           "alts": [],
           "testable": true,
@@ -1523,13 +1523,13 @@
         },
         {
           "id": "subject-pronoun-dropping.3",
-          "fr": "Jo vaig a casa i tu vas al parc.",
-          "en": "I go home and you go to the park.",
-          "ex": "Jo vaig a casa i tu vas al parc.",
-          "exEn": "I go home and you go to the park.",
+          "fr": "Jo vaig a casa i tu vas a classe.",
+          "en": "I go home and you go to class.",
+          "ex": "Jo vaig a casa i tu vas a classe.",
+          "exEn": "I go home and you go to class.",
           "blank": "Jo",
           "alts": [],
-          "testable": true,
+          "testable": false,
           "note": "These two pronouns contrast the speakers' plans."
         },
         {
@@ -1559,10 +1559,10 @@
         },
         {
           "id": "subject-pronoun-dropping.6",
-          "fr": "Compro fruita.",
-          "en": "I buy fruit.",
-          "ex": "Compro fruita.",
-          "exEn": "I buy fruit.",
+          "fr": "Compro menjar.",
+          "en": "I buy food.",
+          "ex": "Compro menjar.",
+          "exEn": "I buy food.",
           "blank": "Compro",
           "alts": [
             "Compre",
@@ -1606,13 +1606,13 @@
         },
         {
           "id": "subject-pronoun-dropping.10",
-          "fr": "Jo prenc aigua i ella pren llet.",
-          "en": "I have water and she has milk.",
-          "ex": "Jo prenc aigua i ella pren llet.",
-          "exEn": "I have water and she has milk.",
+          "fr": "Jo prenc aigua i ella pren vi.",
+          "en": "I have water and she has wine.",
+          "ex": "Jo prenc aigua i ella pren vi.",
+          "exEn": "I have water and she has wine.",
           "blank": "ella",
           "alts": [],
-          "testable": true,
+          "testable": false,
           "note": "The ending often shows who acts. A short answer to a question can start directly with the verb. Include a pronoun when contrasting two people, as in jo parlo i tu escoltes."
         }
       ],
@@ -1677,8 +1677,8 @@
         ],
         "contrast": [
           {
-            "fr": "Estic cansat avui.",
-            "en": "I am tired today.",
+            "fr": "Estic bé avui.",
+            "en": "I feel well today.",
             "note": "This is a present state."
           }
         ]
@@ -1710,10 +1710,10 @@
         },
         {
           "id": "ser-and-estar.3",
-          "fr": "Estic cansat avui.",
-          "en": "I am tired today.",
-          "ex": "Estic cansat avui.",
-          "exEn": "I am tired today.",
+          "fr": "Estic bé avui.",
+          "en": "I feel well today.",
+          "ex": "Estic bé avui.",
+          "exEn": "I feel well today.",
           "blank": "Estic",
           "alts": [],
           "testable": true,
@@ -2207,7 +2207,7 @@
         "commonMistake": "A familiar infinitive does not guarantee a regular first person. For “I do” use faig.",
         "examples": [
           {
-            "fr": "Vaig al treball.",
+            "fr": "Vaig a la feina.",
             "en": "I go to work.",
             "note": "Vaig is a form of anar."
           },
@@ -2228,9 +2228,9 @@
       "items": [
         {
           "id": "irregular-present-core.1",
-          "fr": "Vaig al treball.",
+          "fr": "Vaig a la feina.",
           "en": "I go to work.",
-          "ex": "Vaig al treball.",
+          "ex": "Vaig a la feina.",
           "exEn": "I go to work.",
           "blank": "Vaig",
           "alts": [],
@@ -2722,7 +2722,7 @@
         },
         {
           "id": "talking-about-plans.p3",
-          "fr": "Ahir o demà? Dissabte parlem amb la mestra.",
+          "fr": "Dissabte parlem amb la mestra.",
           "en": "The meeting is scheduled for Saturday.",
           "options": [
             "The speaker is describing last year's job.",
@@ -3252,8 +3252,8 @@
             "She does not know me.",
             "I have called her."
           ],
-          "ex": "No la conec gaire.",
-          "exEn": "I don't know her well."
+          "ex": "No la conec. És nova aquí.",
+          "exEn": "I do not know her. She is new here."
         },
         {
           "id": "negation-no-pas.p3",
@@ -3398,10 +3398,10 @@
         },
         {
           "id": "question-words-and-que.10",
-          "fr": "Quina sort!",
-          "en": "What luck!",
-          "ex": "Quina sort!",
-          "exEn": "What luck!",
+          "fr": "Quina bossa vols?",
+          "en": "Which bag do you want?",
+          "ex": "Quina bossa vols?",
+          "exEn": "Which bag do you want?",
           "blank": "Quina",
           "alts": [],
           "testable": true,
@@ -3622,6 +3622,1819 @@
           ],
           "ex": "Les portes de casa són blanques.",
           "exEn": "The doors at home are white."
+        }
+      ]
+    },
+    {
+      "id": "possessives-with-article",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard.",
+        "commonMistake": "La seva clau can be his key or her key. The a in seva matches the feminine noun clau, not the owner's gender.",
+        "examples": [
+          {
+            "fr": "El meu pare treballa.",
+            "en": "My father works.",
+            "note": "Pare is masculine singular."
+          },
+          {
+            "fr": "La meva mare llegeix.",
+            "en": "My mother reads.",
+            "note": "Mare is feminine singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "On són els teus amics?",
+            "en": "Where are your friends?",
+            "note": "The plural possessive agrees with amics."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "possessives-with-article.1",
+          "fr": "El meu pare treballa.",
+          "en": "My father works.",
+          "ex": "El meu pare treballa.",
+          "exEn": "My father works.",
+          "blank": "El meu",
+          "alts": [],
+          "testable": true,
+          "note": "Pare is masculine singular."
+        },
+        {
+          "id": "possessives-with-article.2",
+          "fr": "La meva mare llegeix.",
+          "en": "My mother reads.",
+          "ex": "La meva mare llegeix.",
+          "exEn": "My mother reads.",
+          "blank": "La meva",
+          "alts": [
+            "La meua"
+          ],
+          "testable": true,
+          "note": "Mare is feminine singular."
+        },
+        {
+          "id": "possessives-with-article.3",
+          "fr": "On són els teus amics?",
+          "en": "Where are your friends?",
+          "ex": "On són els teus amics?",
+          "exEn": "Where are your friends?",
+          "blank": "els teus",
+          "alts": [],
+          "testable": true,
+          "note": "The plural possessive agrees with amics."
+        },
+        {
+          "id": "possessives-with-article.4",
+          "fr": "Les meves sabates són aquí.",
+          "en": "My shoes are here.",
+          "ex": "Les meves sabates són aquí.",
+          "exEn": "My shoes are here.",
+          "blank": "Les meves",
+          "alts": [
+            "Les meues"
+          ],
+          "testable": true,
+          "note": "Both words are feminine plural."
+        },
+        {
+          "id": "possessives-with-article.5",
+          "fr": "La nostra casa és petita.",
+          "en": "Our house is small.",
+          "ex": "La nostra casa és petita.",
+          "exEn": "Our house is small.",
+          "blank": "La nostra",
+          "alts": [],
+          "testable": true,
+          "note": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
+        },
+        {
+          "id": "possessives-with-article.6",
+          "fr": "El vostre llibre és nou.",
+          "en": "Your group's book is new.",
+          "ex": "El vostre llibre és nou.",
+          "exEn": "Your group's book is new.",
+          "blank": "El vostre",
+          "alts": [],
+          "testable": true,
+          "note": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
+        },
+        {
+          "id": "possessives-with-article.7",
+          "fr": "La seva filla canta.",
+          "en": "Their daughter sings.",
+          "ex": "La seva filla canta.",
+          "exEn": "Their daughter sings.",
+          "blank": "La seva",
+          "alts": [
+            "La seua"
+          ],
+          "testable": true,
+          "note": "Seua is a standard alternative."
+        },
+        {
+          "id": "possessives-with-article.8",
+          "fr": "Els meus germans juguen.",
+          "en": "My brothers play.",
+          "ex": "Els meus germans juguen.",
+          "exEn": "My brothers play.",
+          "blank": "Els meus",
+          "alts": [],
+          "testable": true,
+          "note": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
+        },
+        {
+          "id": "possessives-with-article.9",
+          "fr": "Tinc la teva clau.",
+          "en": "I have your key.",
+          "ex": "Tinc la teva clau.",
+          "exEn": "I have your key.",
+          "blank": "la teva",
+          "alts": [
+            "la teua"
+          ],
+          "testable": true,
+          "note": "Teua is also used."
+        },
+        {
+          "id": "possessives-with-article.10",
+          "fr": "Mon pare viu aquí.",
+          "en": "My father lives here.",
+          "ex": "Mon pare viu aquí.",
+          "exEn": "My father lives here.",
+          "blank": "Mon",
+          "alts": [],
+          "testable": false,
+          "note": "Recognize this short family form."
+        }
+      ],
+      "probes": [
+        {
+          "id": "possessives-with-article.p1",
+          "fr": "___ nom és Biel. (my)",
+          "en": "El meu",
+          "options": [
+            "La meva",
+            "Els meus",
+            "Les meves"
+          ],
+          "ex": "El meu nom és Jordi.",
+          "exEn": "My name is Jordi."
+        },
+        {
+          "id": "possessives-with-article.p2",
+          "fr": "Aquestes són ___ cartes. (our)",
+          "en": "les nostres",
+          "options": [
+            "el nostre",
+            "la nostra",
+            "els nostres"
+          ],
+          "ex": "Llegeixo les nostres cartes.",
+          "exEn": "I read our letters."
+        },
+        {
+          "id": "possessives-with-article.p3",
+          "fr": "La seua mare",
+          "en": "his or her mother",
+          "options": [
+            "our mothers",
+            "your fathers",
+            "my sister"
+          ],
+          "ex": "La seua mare és aquí.",
+          "exEn": "His or her mother is here."
+        }
+      ]
+    },
+    {
+      "id": "demonstratives-aquest-aquell",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In the Central model, aquest identifies something near the speaker and aquell something farther away. Match the noun: aquesta mà, aquelles cases. Valencian also distinguishes este and eixe.",
+        "commonMistake": "Distance and agreement are separate choices. An object farther away may require aquella even if it is the only one.",
+        "examples": [
+          {
+            "fr": "Aquest llibre és meu.",
+            "en": "This book is mine.",
+            "note": "The speaker points to a nearby book."
+          },
+          {
+            "fr": "Aquell cotxe d’allà és del pare.",
+            "en": "That car over there is my father's.",
+            "note": "Allà places it at a distance."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Aquesta casa és gran.",
+            "en": "This house is large.",
+            "note": "Feminine singular."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "demonstratives-aquest-aquell.1",
+          "fr": "Aquest llibre és meu.",
+          "en": "This book is mine.",
+          "ex": "Aquest llibre és meu.",
+          "exEn": "This book is mine.",
+          "blank": "Aquest",
+          "alts": [
+            "Este"
+          ],
+          "testable": true,
+          "note": "The speaker points to a nearby book."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.2",
+          "fr": "Aquell cotxe d’allà és del pare.",
+          "en": "That car over there is my father's.",
+          "ex": "Aquell cotxe d’allà és del pare.",
+          "exEn": "That car over there is my father's.",
+          "blank": "Aquell",
+          "alts": [],
+          "testable": true,
+          "note": "Allà places it at a distance."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.3",
+          "fr": "Aquesta casa és gran.",
+          "en": "This house is large.",
+          "ex": "Aquesta casa és gran.",
+          "exEn": "This house is large.",
+          "blank": "Aquesta",
+          "alts": [
+            "Esta"
+          ],
+          "testable": true,
+          "note": "Feminine singular."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.4",
+          "fr": "Mira aquelles portes.",
+          "en": "Look at those doors over there.",
+          "ex": "Mira aquelles portes.",
+          "exEn": "Look at those doors over there.",
+          "blank": "aquelles",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central model, aquest identifies something near the speaker and aquell something farther away. Match the noun: aquesta mà, aquelles cases. Valencian also distinguishes este and eixe."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.5",
+          "fr": "Aquests nens van a classe.",
+          "en": "These boys go to class.",
+          "ex": "Aquests nens van a classe.",
+          "exEn": "These boys go to class.",
+          "blank": "Aquests",
+          "alts": [
+            "Estos"
+          ],
+          "testable": true,
+          "note": "These children are near."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.6",
+          "fr": "Vull aquelles dues claus.",
+          "en": "I want those two keys over there.",
+          "ex": "Vull aquelles dues claus.",
+          "exEn": "I want those two keys over there.",
+          "blank": "aquelles",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central model, aquest identifies something near the speaker and aquell something farther away. Match the noun: aquesta mà, aquelles cases. Valencian also distinguishes este and eixe."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.7",
+          "fr": "Aquella dona és mestra.",
+          "en": "That woman over there is a teacher.",
+          "ex": "Aquella dona és mestra.",
+          "exEn": "That woman over there is a teacher.",
+          "blank": "Aquella",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central model, aquest identifies something near the speaker and aquell something farther away. Match the noun: aquesta mà, aquelles cases. Valencian also distinguishes este and eixe."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.8",
+          "fr": "Tinc aquestes cartes.",
+          "en": "I have these letters.",
+          "ex": "Tinc aquestes cartes.",
+          "exEn": "I have these letters.",
+          "blank": "aquestes",
+          "alts": [
+            "estes"
+          ],
+          "testable": true,
+          "note": "Use a feminine plural."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.9",
+          "fr": "Deixo el got aquí.",
+          "en": "I leave the glass here.",
+          "ex": "Deixo el got aquí.",
+          "exEn": "I leave the glass here.",
+          "blank": "aquí",
+          "alts": [
+            "ací"
+          ],
+          "testable": true,
+          "note": "Ací is a standard form."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.10",
+          "fr": "Eixe paper és teu.",
+          "en": "That paper near you is yours.",
+          "ex": "Eixe paper és teu.",
+          "exEn": "That paper near you is yours.",
+          "blank": "Eixe",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, aquest identifies something near the speaker and aquell something farther away. Match the noun: aquesta mà, aquelles cases. Valencian also distinguishes este and eixe."
+        }
+      ],
+      "probes": [
+        {
+          "id": "demonstratives-aquest-aquell.p1",
+          "fr": "___ homes d’allà són els meus amics.",
+          "en": "Aquells",
+          "options": [
+            "Aquella",
+            "Aquell",
+            "Aquelles"
+          ],
+          "ex": "Parlo amb aquells homes d’allà.",
+          "exEn": "I speak to those men over there."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.p2",
+          "fr": "___ idea que tinc ara. (this, feminine singular)",
+          "en": "Aquesta",
+          "options": [
+            "Aquella",
+            "Aquests",
+            "Aquells"
+          ],
+          "ex": "Aquesta idea que tinc ara és bona.",
+          "exEn": "This idea I have now is good."
+        },
+        {
+          "id": "demonstratives-aquest-aquell.p3",
+          "fr": "Este llibre és nou.",
+          "en": "This book is new.",
+          "options": [
+            "That faraway book is old.",
+            "These books are new.",
+            "My books are old."
+          ],
+          "ex": "Este llibre nou és meu.",
+          "exEn": "This new book is mine."
+        }
+      ]
+    },
+    {
+      "id": "basic-prepositions",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use a for destinations such as Girona, de for origin, and amb for company or means. Des de marks a starting point and fins a an endpoint. A place introduced with un or aquest can take en.",
+        "commonMistake": "If someone accompanies you, say amb. De Girona gives an origin, while a Girona gives a destination.",
+        "examples": [
+          {
+            "fr": "Anem a Girona.",
+            "en": "We're going to Girona.",
+            "note": "A introduces the destination."
+          },
+          {
+            "fr": "Vinc de Barcelona.",
+            "en": "I come from Barcelona.",
+            "note": "De introduces the place of origin."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Va amb el seu germà.",
+            "en": "She goes with her brother.",
+            "note": "Amb marks company."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "basic-prepositions.1",
+          "fr": "Anem a Girona.",
+          "en": "We're going to Girona.",
+          "ex": "Anem a Girona.",
+          "exEn": "We're going to Girona.",
+          "blank": "a Girona",
+          "alts": [],
+          "testable": true,
+          "note": "A introduces the destination."
+        },
+        {
+          "id": "basic-prepositions.2",
+          "fr": "Vinc de Barcelona.",
+          "en": "I come from Barcelona.",
+          "ex": "Vinc de Barcelona.",
+          "exEn": "I come from Barcelona.",
+          "blank": "de Barcelona",
+          "alts": [],
+          "testable": true,
+          "note": "De introduces the place of origin."
+        },
+        {
+          "id": "basic-prepositions.3",
+          "fr": "Va amb el seu germà.",
+          "en": "She goes with her brother.",
+          "ex": "Va amb el seu germà.",
+          "exEn": "She goes with her brother.",
+          "blank": "amb",
+          "alts": [],
+          "testable": true,
+          "note": "Amb marks company."
+        },
+        {
+          "id": "basic-prepositions.4",
+          "fr": "Treballo en una escola.",
+          "en": "I work in a school.",
+          "ex": "Treballo en una escola.",
+          "exEn": "I work in a school.",
+          "blank": "en una escola",
+          "alts": [
+            "a una escola"
+          ],
+          "testable": true,
+          "note": "A una escola is also used."
+        },
+        {
+          "id": "basic-prepositions.5",
+          "fr": "Viatgem amb tren.",
+          "en": "We travel by train.",
+          "ex": "Viatgem amb tren.",
+          "exEn": "We travel by train.",
+          "blank": "amb tren",
+          "alts": [
+            "en tren"
+          ],
+          "testable": true,
+          "note": "En tren is also standard."
+        },
+        {
+          "id": "basic-prepositions.6",
+          "fr": "Camino fins a casa.",
+          "en": "I walk all the way home.",
+          "ex": "Camino fins a casa.",
+          "exEn": "I walk all the way home.",
+          "blank": "fins a casa",
+          "alts": [],
+          "testable": true,
+          "note": "Use a for destinations such as Girona, de for origin, and amb for company or means. Des de marks a starting point and fins a an endpoint. A place introduced with un or aquest can take en."
+        },
+        {
+          "id": "basic-prepositions.7",
+          "fr": "Des de la porta veig el mar.",
+          "en": "From the doorway I can see the sea.",
+          "ex": "Des de la porta veig el mar.",
+          "exEn": "From the doorway I can see the sea.",
+          "blank": "Des de",
+          "alts": [],
+          "testable": true,
+          "note": "Use a for destinations such as Girona, de for origin, and amb for company or means. Des de marks a starting point and fins a an endpoint. A place introduced with un or aquest can take en."
+        },
+        {
+          "id": "basic-prepositions.8",
+          "fr": "Poso el llibre en aquest lloc.",
+          "en": "I put the book in this spot.",
+          "ex": "Poso el llibre en aquest lloc.",
+          "exEn": "I put the book in this spot.",
+          "blank": "en aquest lloc",
+          "alts": [
+            "a aquest lloc"
+          ],
+          "testable": true,
+          "note": "A aquest lloc is also possible."
+        },
+        {
+          "id": "basic-prepositions.9",
+          "fr": "El paquet ve de Lleida.",
+          "en": "The parcel comes from Lleida.",
+          "ex": "El paquet ve de Lleida.",
+          "exEn": "The parcel comes from Lleida.",
+          "blank": "de Lleida",
+          "alts": [],
+          "testable": true,
+          "note": "Use a for destinations such as Girona, de for origin, and amb for company or means. Des de marks a starting point and fins a an endpoint. A place introduced with un or aquest can take en."
+        },
+        {
+          "id": "basic-prepositions.10",
+          "fr": "Demà vens amb mi?",
+          "en": "Are you coming with me tomorrow?",
+          "ex": "Demà vens amb mi?",
+          "exEn": "Are you coming with me tomorrow?",
+          "blank": "amb mi",
+          "alts": [],
+          "testable": true,
+          "note": "Use a for destinations such as Girona, de for origin, and amb for company or means. Des de marks a starting point and fins a an endpoint. A place introduced with un or aquest can take en."
+        }
+      ],
+      "probes": [
+        {
+          "id": "basic-prepositions.p1",
+          "fr": "___ on vens? De casa.",
+          "en": "D’",
+          "options": [
+            "Amb",
+            "Fins a",
+            "A"
+          ],
+          "ex": "D’on vens avui? De casa.",
+          "exEn": "Where are you coming from today? From home."
+        },
+        {
+          "id": "basic-prepositions.p2",
+          "fr": "Hi vaig ___ la Maria. (together with)",
+          "en": "amb",
+          "options": [
+            "des de",
+            "fins a",
+            "sense"
+          ],
+          "ex": "Hi vaig amb la Maria demà.",
+          "exEn": "I'm going there with Maria tomorrow."
+        },
+        {
+          "id": "basic-prepositions.p3",
+          "fr": "Des de casa fins a l’escola.",
+          "en": "From home as far as the school.",
+          "options": [
+            "From school to home.",
+            "With a teacher at school.",
+            "At home all day."
+          ],
+          "ex": "Camino des de casa fins a l’escola.",
+          "exEn": "I walk from home to the school."
+        }
+      ]
+    },
+    {
+      "id": "article-contractions",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria.",
+        "commonMistake": "Use de l’ before an elided article. Del is for de plus the full article el.",
+        "examples": [
+          {
+            "fr": "Vaig al mercat.",
+            "en": "I'm going to the market.",
+            "note": "A and el combine in al."
+          },
+          {
+            "fr": "Parlo dels nens.",
+            "en": "I'm talking about the children.",
+            "note": "De and els combine in dels."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Entro a l’hotel.",
+            "en": "I go into the hotel.",
+            "note": "The elided article stays separate from a."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "article-contractions.1",
+          "fr": "Vaig al mercat.",
+          "en": "I'm going to the market.",
+          "ex": "Vaig al mercat.",
+          "exEn": "I'm going to the market.",
+          "blank": "al",
+          "alts": [],
+          "testable": true,
+          "note": "A and el combine in al."
+        },
+        {
+          "id": "article-contractions.2",
+          "fr": "Parlo dels nens.",
+          "en": "I'm talking about the children.",
+          "ex": "Parlo dels nens.",
+          "exEn": "I'm talking about the children.",
+          "blank": "dels",
+          "alts": [],
+          "testable": true,
+          "note": "De and els combine in dels."
+        },
+        {
+          "id": "article-contractions.3",
+          "fr": "Entro a l’hotel.",
+          "en": "I go into the hotel.",
+          "ex": "Entro a l’hotel.",
+          "exEn": "I go into the hotel.",
+          "blank": "a l’hotel",
+          "alts": [],
+          "testable": true,
+          "note": "The elided article stays separate from a."
+        },
+        {
+          "id": "article-contractions.4",
+          "fr": "Passem pel carrer.",
+          "en": "We pass along the street.",
+          "ex": "Passem pel carrer.",
+          "exEn": "We pass along the street.",
+          "blank": "pel",
+          "alts": [],
+          "testable": true,
+          "note": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria."
+        },
+        {
+          "id": "article-contractions.5",
+          "fr": "Escric als meus avis.",
+          "en": "I write to my grandparents.",
+          "ex": "Escric als meus avis.",
+          "exEn": "I write to my grandparents.",
+          "blank": "als",
+          "alts": [],
+          "testable": true,
+          "note": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria."
+        },
+        {
+          "id": "article-contractions.6",
+          "fr": "La clau del cotxe és aquí.",
+          "en": "The car key is here.",
+          "ex": "La clau del cotxe és aquí.",
+          "exEn": "The car key is here.",
+          "blank": "del",
+          "alts": [],
+          "testable": true,
+          "note": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria."
+        },
+        {
+          "id": "article-contractions.7",
+          "fr": "Corren pels carrers.",
+          "en": "They run through the streets.",
+          "ex": "Corren pels carrers.",
+          "exEn": "They run through the streets.",
+          "blank": "pels",
+          "alts": [],
+          "testable": true,
+          "note": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria."
+        },
+        {
+          "id": "article-contractions.8",
+          "fr": "Anem a cal metge.",
+          "en": "We're going to the doctor's.",
+          "ex": "Anem a cal metge.",
+          "exEn": "We're going to the doctor's.",
+          "blank": "cal",
+          "alts": [],
+          "testable": true,
+          "note": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria."
+        },
+        {
+          "id": "article-contractions.9",
+          "fr": "Avui dino a can Pere.",
+          "en": "I'm having lunch at Pere's today.",
+          "ex": "Avui dino a can Pere.",
+          "exEn": "I'm having lunch at Pere's today.",
+          "blank": "can",
+          "alts": [],
+          "testable": true,
+          "note": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria."
+        },
+        {
+          "id": "article-contractions.10",
+          "fr": "A ca la Maria hi ha lloc.",
+          "en": "There is room at Maria's place.",
+          "ex": "A ca la Maria hi ha lloc.",
+          "exEn": "There is room at Maria's place.",
+          "blank": "ca la",
+          "alts": [],
+          "testable": true,
+          "note": "A plus el gives al and de plus els gives dels. Per plus el gives pel. Keep the parts separate before an elided article: a l’hotel. With house names compare cal metge, can Pere and ca la Maria."
+        }
+      ],
+      "probes": [
+        {
+          "id": "article-contractions.p1",
+          "fr": "Baixo ___ tren. (de + el)",
+          "en": "del",
+          "options": [
+            "dels",
+            "de la",
+            "de les"
+          ],
+          "ex": "Baixo del tren amb l’Anna.",
+          "exEn": "I get off the train with Anna."
+        },
+        {
+          "id": "article-contractions.p2",
+          "fr": "Passen ___ pont. (per + el)",
+          "en": "pel",
+          "options": [
+            "pels",
+            "per la",
+            "per les"
+          ],
+          "ex": "Passem pel pont de nit.",
+          "exEn": "We go across the bridge at night."
+        },
+        {
+          "id": "article-contractions.p3",
+          "fr": "A casa d’en Jordi.",
+          "en": "At Jordi's place.",
+          "options": [
+            "Inside the school.",
+            "From Girona.",
+            "With Jordi's teacher."
+          ],
+          "ex": "Avui som a can Jordi.",
+          "exEn": "We're at Jordi's place today.",
+          "ask": "What does «a can Jordi» mean?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object.",
+        "commonMistake": "A clau and a porta are connected, but they name two different objects. Look for the object the action actually needs.",
+        "examples": [
+          {
+            "fr": "On és la clau?",
+            "en": "Where is the key?",
+            "note": "A clau opens a lock."
+          },
+          {
+            "fr": "Obre la porta.",
+            "en": "Open the door.",
+            "note": "A porta opens to let someone in."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El telèfon sona.",
+            "en": "The phone rings.",
+            "note": "The sound can announce a call."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "On és la clau?",
+          "en": "Where is the key?",
+          "ex": "On és la clau?",
+          "exEn": "Where is the key?",
+          "blank": "la clau",
+          "alts": [],
+          "testable": true,
+          "note": "A clau opens a lock."
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "Obre la porta.",
+          "en": "Open the door.",
+          "ex": "Obre la porta.",
+          "exEn": "Open the door.",
+          "blank": "la porta",
+          "alts": [],
+          "testable": true,
+          "note": "A porta opens to let someone in."
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "El telèfon sona.",
+          "en": "The phone rings.",
+          "ex": "El telèfon sona.",
+          "exEn": "The phone rings.",
+          "blank": "El telèfon",
+          "alts": [],
+          "testable": true,
+          "note": "The sound can announce a call."
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "Tinc un llibre a la mà.",
+          "en": "I have a book in my hand.",
+          "ex": "Tinc un llibre a la mà.",
+          "exEn": "I have a book in my hand.",
+          "blank": "un llibre",
+          "alts": [],
+          "testable": true,
+          "note": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object."
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "El paper és blanc.",
+          "en": "The paper is white.",
+          "ex": "El paper és blanc.",
+          "exEn": "The paper is white.",
+          "blank": "El paper",
+          "alts": [],
+          "testable": true,
+          "note": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object."
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "Deixa la bossa aquí.",
+          "en": "Leave the bag here.",
+          "ex": "Deixa la bossa aquí.",
+          "exEn": "Leave the bag here.",
+          "blank": "la bossa",
+          "alts": [],
+          "testable": true,
+          "note": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object."
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Necessito diners.",
+          "en": "I need money.",
+          "ex": "Necessito diners.",
+          "exEn": "I need money.",
+          "blank": "diners",
+          "alts": [],
+          "testable": true,
+          "note": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object."
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "Mira el rellotge.",
+          "en": "Look at the clock.",
+          "ex": "Mira el rellotge.",
+          "exEn": "Look at the clock.",
+          "blank": "el rellotge",
+          "alts": [],
+          "testable": true,
+          "note": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object."
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "La carta és per a tu.",
+          "en": "The letter is for you.",
+          "ex": "La carta és per a tu.",
+          "exEn": "The letter is for you.",
+          "blank": "La carta",
+          "alts": [],
+          "testable": true,
+          "note": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object."
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "La taula és a prop.",
+          "en": "The table is nearby.",
+          "ex": "La taula és a prop.",
+          "exEn": "The table is nearby.",
+          "blank": "La taula",
+          "alts": [],
+          "testable": true,
+          "note": "Notice words you need to ask for everyday objects: a key opens a door, a phone makes a call, and paper carries a written message. Learn the article with each object."
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "Amb què obres una porta tancada amb clau?",
+          "en": "amb una clau",
+          "options": [
+            "amb un rellotge",
+            "amb una bossa",
+            "amb un llibre"
+          ],
+          "ex": "Busco la clau per entrar.",
+          "exEn": "I look for the key to get in.",
+          "ask": "Which item opens a locked door?"
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "un rellotge",
+          "en": "a clock or watch",
+          "options": [
+            "a letter",
+            "a bag",
+            "a key"
+          ],
+          "ex": "Porto un rellotge nou.",
+          "exEn": "I wear a new watch."
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "Què necessites per trucar a un amic?",
+          "en": "el telèfon",
+          "options": [
+            "la taula",
+            "el paper",
+            "la bossa"
+          ],
+          "ex": "Agafo el telèfon i truco al meu amic.",
+          "exEn": "I pick up the phone and call my friend.",
+          "ask": "Which item lets you make a phone call?"
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted.",
+        "commonMistake": "Set euros is an amount of money, while les set is a time. The surrounding words identify the interpretation.",
+        "examples": [
+          {
+            "fr": "Tinc dues claus.",
+            "en": "I have two keys.",
+            "note": "With the feminine noun, Central Catalan uses dues."
+          },
+          {
+            "fr": "Hi ha dos cotxes.",
+            "en": "There are two cars.",
+            "note": "Cotxes is masculine."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Són les vuit.",
+            "en": "It's eight o'clock.",
+            "note": "Les introduces this hour."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "Tinc dues claus.",
+          "en": "I have two keys.",
+          "ex": "Tinc dues claus.",
+          "exEn": "I have two keys.",
+          "blank": "dues",
+          "alts": [
+            "dos"
+          ],
+          "testable": true,
+          "note": "With the feminine noun, Central Catalan uses dues."
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "Hi ha dos cotxes.",
+          "en": "There are two cars.",
+          "ex": "Hi ha dos cotxes.",
+          "exEn": "There are two cars.",
+          "blank": "dos",
+          "alts": [],
+          "testable": true,
+          "note": "Cotxes is masculine."
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "Són les vuit.",
+          "en": "It's eight o'clock.",
+          "ex": "Són les vuit.",
+          "exEn": "It's eight o'clock.",
+          "blank": "vuit",
+          "alts": [],
+          "testable": true,
+          "note": "Les introduces this hour."
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "És la una.",
+          "en": "It's one o'clock.",
+          "ex": "És la una.",
+          "exEn": "It's one o'clock.",
+          "blank": "la una",
+          "alts": [],
+          "testable": true,
+          "note": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted."
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "Costa set euros.",
+          "en": "It costs seven euros.",
+          "ex": "Costa set euros.",
+          "exEn": "It costs seven euros.",
+          "blank": "set",
+          "alts": [],
+          "testable": true,
+          "note": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted."
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Avui és tres de maig.",
+          "en": "Today is the third of May.",
+          "ex": "Avui és tres de maig.",
+          "exEn": "Today is the third of May.",
+          "blank": "tres",
+          "alts": [],
+          "testable": true,
+          "note": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted."
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "Hi ha dos-cents llibres.",
+          "en": "There are two hundred books.",
+          "ex": "Hi ha dos-cents llibres.",
+          "exEn": "There are two hundred books.",
+          "blank": "dos-cents",
+          "alts": [],
+          "testable": true,
+          "note": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted."
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Veig dues-centes persones.",
+          "en": "I see two hundred people.",
+          "ex": "Veig dues-centes persones.",
+          "exEn": "I see two hundred people.",
+          "blank": "dues-centes",
+          "alts": [],
+          "testable": true,
+          "note": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted."
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "La primera porta és oberta.",
+          "en": "The first door is open.",
+          "ex": "La primera porta és oberta.",
+          "exEn": "The first door is open.",
+          "blank": "primera",
+          "alts": [],
+          "testable": true,
+          "note": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted."
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "El segon tren ja és aquí.",
+          "en": "The second train is already here.",
+          "ex": "El segon tren ja és aquí.",
+          "exEn": "The second train is already here.",
+          "blank": "segon",
+          "alts": [],
+          "testable": true,
+          "note": "Match two and two hundred to feminine or masculine nouns in the reference model. Read a digital clock with és la una and són les for other hours. Prices, dates and an ordinal's ending depend on what is being counted."
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "La primera persona de la llista.",
+          "en": "The first person on the list.",
+          "options": [
+            "The second person on the list.",
+            "One hundred people.",
+            "The last person on the list."
+          ],
+          "ex": "És la primera persona que veig.",
+          "exEn": "She's the first person I see."
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "2n",
+          "en": "segon",
+          "options": [
+            "primer",
+            "tercera",
+            "quart"
+          ],
+          "ex": "Visc al segon pis.",
+          "exEn": "I live on the second floor.",
+          "ask": "Which ordinal is abbreviated «2n»?"
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "09:00",
+          "en": "Són les nou.",
+          "options": [
+            "Són les deu.",
+            "És la una.",
+            "Són les sis."
+          ],
+          "ex": "La classe comença a les nou.",
+          "exEn": "Class starts at nine.",
+          "ask": "Which sentence gives the digital time «09:00»?"
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father.",
+        "commonMistake": "The English word relatives is broader than pares, which commonly refers to parents.",
+        "examples": [
+          {
+            "fr": "La meva mare canta.",
+            "en": "My mother sings.",
+            "note": "Mare is a mother."
+          },
+          {
+            "fr": "El pare obre la porta.",
+            "en": "My father opens the door.",
+            "note": "Pare is a father."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Els meus pares viuen aquí.",
+            "en": "My parents live here.",
+            "note": "Pares can refer to the mother and father together."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "La meva mare canta.",
+          "en": "My mother sings.",
+          "ex": "La meva mare canta.",
+          "exEn": "My mother sings.",
+          "blank": "mare",
+          "alts": [],
+          "testable": true,
+          "note": "Mare is a mother."
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "El pare obre la porta.",
+          "en": "My father opens the door.",
+          "ex": "El pare obre la porta.",
+          "exEn": "My father opens the door.",
+          "blank": "pare",
+          "alts": [],
+          "testable": true,
+          "note": "Pare is a father."
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Els meus pares viuen aquí.",
+          "en": "My parents live here.",
+          "ex": "Els meus pares viuen aquí.",
+          "exEn": "My parents live here.",
+          "blank": "pares",
+          "alts": [],
+          "testable": true,
+          "note": "Pares can refer to the mother and father together."
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "El meu germà juga amb mi.",
+          "en": "My brother plays with me.",
+          "ex": "El meu germà juga amb mi.",
+          "exEn": "My brother plays with me.",
+          "blank": "germà",
+          "alts": [],
+          "testable": true,
+          "note": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father."
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "La meva germana sap el camí.",
+          "en": "My sister knows the way.",
+          "ex": "La meva germana sap el camí.",
+          "exEn": "My sister knows the way.",
+          "blank": "germana",
+          "alts": [],
+          "testable": true,
+          "note": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father."
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "L’avi prepara el cafè.",
+          "en": "Grandpa makes coffee.",
+          "ex": "L’avi prepara el cafè.",
+          "exEn": "Grandpa makes coffee.",
+          "blank": "L’avi",
+          "alts": [],
+          "testable": true,
+          "note": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father."
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "L’àvia explica una cosa.",
+          "en": "Grandma explains something.",
+          "ex": "L’àvia explica una cosa.",
+          "exEn": "Grandma explains something.",
+          "blank": "L’àvia",
+          "alts": [],
+          "testable": true,
+          "note": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father."
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "El fill de la Marta és petit.",
+          "en": "Marta's son is little.",
+          "ex": "El fill de la Marta és petit.",
+          "exEn": "Marta's son is little.",
+          "blank": "fill",
+          "alts": [],
+          "testable": true,
+          "note": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father."
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "La seva filla ve demà.",
+          "en": "Her daughter is coming tomorrow.",
+          "ex": "La seva filla ve demà.",
+          "exEn": "Her daughter is coming tomorrow.",
+          "blank": "filla",
+          "alts": [],
+          "testable": true,
+          "note": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father."
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "La meva cosina té deu anys.",
+          "en": "My female cousin is ten years old.",
+          "ex": "La meva cosina té deu anys.",
+          "exEn": "My female cousin is ten years old.",
+          "blank": "cosina",
+          "alts": [],
+          "testable": true,
+          "note": "Mare and pare name parents. Germà and germana name siblings, while avi and àvia name grandparents. In a mixed group a masculine plural such as els pares can include a mother and a father."
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "La mare de la meva mare és la meva ___.",
+          "en": "àvia",
+          "options": [
+            "filla",
+            "germana",
+            "cosina"
+          ],
+          "ex": "Vaig a veure la meva àvia.",
+          "exEn": "I'm going to see my grandmother."
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "Som germans.",
+          "en": "We are siblings or brothers.",
+          "options": [
+            "We are parents.",
+            "We are uncles.",
+            "We are daughters."
+          ],
+          "ex": "Som germans i vivim junts.",
+          "exEn": "We are siblings and we live together."
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "El fill del meu oncle és el meu ___.",
+          "en": "cosí",
+          "options": [
+            "pare",
+            "avi",
+            "germà"
+          ],
+          "ex": "El meu cosí ve amb nosaltres.",
+          "exEn": "My cousin comes with us."
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal.",
+        "commonMistake": "A meal name describes the occasion. A food name says what will be on the plate.",
+        "examples": [
+          {
+            "fr": "Vull aigua, si us plau.",
+            "en": "I'd like water, please.",
+            "note": "Aigua is water."
+          },
+          {
+            "fr": "Prenc cafè amb llet.",
+            "en": "I have coffee with milk.",
+            "note": "The milk goes with the coffee."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Menjo pa amb tomàquet.",
+            "en": "I eat bread with tomato.",
+            "note": "Amb joins the bread and tomato."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Vull aigua, si us plau.",
+          "en": "I'd like water, please.",
+          "ex": "Vull aigua, si us plau.",
+          "exEn": "I'd like water, please.",
+          "blank": "aigua",
+          "alts": [],
+          "testable": true,
+          "note": "Aigua is water."
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "Prenc cafè amb llet.",
+          "en": "I have coffee with milk.",
+          "ex": "Prenc cafè amb llet.",
+          "exEn": "I have coffee with milk.",
+          "blank": "llet",
+          "alts": [],
+          "testable": true,
+          "note": "The milk goes with the coffee."
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "Menjo pa amb tomàquet.",
+          "en": "I eat bread with tomato.",
+          "ex": "Menjo pa amb tomàquet.",
+          "exEn": "I eat bread with tomato.",
+          "blank": "pa amb tomàquet",
+          "alts": [],
+          "testable": true,
+          "note": "Amb joins the bread and tomato."
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "Tinc una poma.",
+          "en": "I have an apple.",
+          "ex": "Tinc una poma.",
+          "exEn": "I have an apple.",
+          "blank": "poma",
+          "alts": [],
+          "testable": true,
+          "note": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal."
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Avui faig arròs.",
+          "en": "I'm making rice today.",
+          "ex": "Avui faig arròs.",
+          "exEn": "I'm making rice today.",
+          "blank": "arròs",
+          "alts": [],
+          "testable": true,
+          "note": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal."
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Comprem peix al mercat.",
+          "en": "We buy fish at the market.",
+          "ex": "Comprem peix al mercat.",
+          "exEn": "We buy fish at the market.",
+          "blank": "peix",
+          "alts": [],
+          "testable": true,
+          "note": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal."
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "La sopa és calenta.",
+          "en": "The soup is hot.",
+          "ex": "La sopa és calenta.",
+          "exEn": "The soup is hot.",
+          "blank": "sopa",
+          "alts": [],
+          "testable": true,
+          "note": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal."
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "M’agrada el formatge.",
+          "en": "I like cheese.",
+          "ex": "M’agrada el formatge.",
+          "exEn": "I like cheese.",
+          "blank": "formatge",
+          "alts": [],
+          "testable": true,
+          "note": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal."
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "El dinar és a taula.",
+          "en": "Lunch is on the table.",
+          "ex": "El dinar és a taula.",
+          "exEn": "Lunch is on the table.",
+          "blank": "dinar",
+          "alts": [],
+          "testable": true,
+          "note": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal."
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "Fem el sopar junts.",
+          "en": "We make dinner together.",
+          "ex": "Fem el sopar junts.",
+          "exEn": "We make dinner together.",
+          "blank": "sopar",
+          "alts": [],
+          "testable": true,
+          "note": "Order a drink with aigua or llet and name what you would like to eat. Pa amb tomàquet is bread rubbed with tomato. Dinar can name the midday meal and sopar the evening meal."
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "Què menges al migdia?",
+          "en": "el dinar",
+          "options": [
+            "el sopar",
+            "el got",
+            "la nit"
+          ],
+          "ex": "Fem el dinar a casa.",
+          "exEn": "We make lunch at home.",
+          "ask": "Which word names the midday meal?"
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "el pa",
+          "en": "bread",
+          "options": [
+            "fish",
+            "water",
+            "rice"
+          ],
+          "ex": "Necessito pa per al sopar.",
+          "exEn": "I need bread for dinner."
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "Què hi ha en un cafè amb llet?",
+          "en": "cafè i llet",
+          "options": [
+            "aigua i pa",
+            "peix i arròs",
+            "sopa i sal"
+          ],
+          "ex": "Demano un cafè amb llet.",
+          "exEn": "I order a coffee with milk."
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different.",
+        "commonMistake": "A learner can sleep in a dormitori or in a llit, but the first names the room and the second the bed.",
+        "examples": [
+          {
+            "fr": "Entro a la cuina.",
+            "en": "I go into the kitchen.",
+            "note": "The room is the cuina."
+          },
+          {
+            "fr": "El llit és gran.",
+            "en": "The bed is large.",
+            "note": "The piece of furniture is the llit."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tanco la porta del dormitori.",
+            "en": "I close the bedroom door.",
+            "note": "Dormitori names a whole room."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "Entro a la cuina.",
+          "en": "I go into the kitchen.",
+          "ex": "Entro a la cuina.",
+          "exEn": "I go into the kitchen.",
+          "blank": "cuina",
+          "alts": [],
+          "testable": true,
+          "note": "The room is the cuina."
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "El llit és gran.",
+          "en": "The bed is large.",
+          "ex": "El llit és gran.",
+          "exEn": "The bed is large.",
+          "blank": "llit",
+          "alts": [],
+          "testable": true,
+          "note": "The piece of furniture is the llit."
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "Tanco la porta del dormitori.",
+          "en": "I close the bedroom door.",
+          "ex": "Tanco la porta del dormitori.",
+          "exEn": "I close the bedroom door.",
+          "blank": "dormitori",
+          "alts": [],
+          "testable": true,
+          "note": "Dormitori names a whole room."
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "La cadira és aquí.",
+          "en": "The chair is here.",
+          "ex": "La cadira és aquí.",
+          "exEn": "The chair is here.",
+          "blank": "cadira",
+          "alts": [],
+          "testable": true,
+          "note": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different."
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "Poso la carta a la taula.",
+          "en": "I put the letter on the table.",
+          "ex": "Poso la carta a la taula.",
+          "exEn": "I put the letter on the table.",
+          "blank": "taula",
+          "alts": [],
+          "testable": true,
+          "note": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different."
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "Obro la finestra.",
+          "en": "I open the window.",
+          "ex": "Obro la finestra.",
+          "exEn": "I open the window.",
+          "blank": "finestra",
+          "alts": [],
+          "testable": true,
+          "note": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different."
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "Som al menjador.",
+          "en": "We're in the dining room.",
+          "ex": "Som al menjador.",
+          "exEn": "We're in the dining room.",
+          "blank": "menjador",
+          "alts": [],
+          "testable": true,
+          "note": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different."
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "La meva roba és a l’armari.",
+          "en": "My clothes are in the wardrobe.",
+          "ex": "La meva roba és a l’armari.",
+          "exEn": "My clothes are in the wardrobe.",
+          "blank": "l’armari",
+          "alts": [],
+          "testable": true,
+          "note": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different."
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "El sofà és nou.",
+          "en": "The sofa is new.",
+          "ex": "El sofà és nou.",
+          "exEn": "The sofa is new.",
+          "blank": "sofà",
+          "alts": [],
+          "testable": true,
+          "note": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different."
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "On és el bany?",
+          "en": "Where is the bathroom?",
+          "ex": "On és el bany?",
+          "exEn": "Where is the bathroom?",
+          "blank": "bany",
+          "alts": [],
+          "testable": true,
+          "note": "Name the room first, then what you see there. The cuina is for cooking, and the dormitori is a bedroom. A llit is a bed; a cadira is a chair. The name of a room and the name of its furniture are different."
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "el dormitori",
+          "en": "the bedroom",
+          "options": [
+            "the kitchen",
+            "the table",
+            "the bathroom"
+          ],
+          "ex": "El dormitori té una finestra.",
+          "exEn": "The bedroom has a window."
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "Què obres per mirar el carrer des de casa?",
+          "en": "la finestra",
+          "options": [
+            "la cadira",
+            "el sofà",
+            "la taula"
+          ],
+          "ex": "Miro el carrer per la finestra.",
+          "exEn": "I look at the street through the window.",
+          "ask": "Which of these can you open to look out into the street?"
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "On guardes la roba?",
+          "en": "a l’armari",
+          "options": [
+            "dins el llit",
+            "dins la finestra",
+            "a la porta del carrer"
+          ],
+          "ex": "Guardo la roba a l’armari.",
+          "exEn": "I keep my clothes in the wardrobe."
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga.",
+        "commonMistake": "Look at the noun as well as the color. A white feminine plural noun takes blanques.",
+        "examples": [
+          {
+            "fr": "El paper blanc és aquí.",
+            "en": "The white paper is here.",
+            "note": "Paper is masculine singular."
+          },
+          {
+            "fr": "Toco una paret blanca.",
+            "en": "I touch a white wall.",
+            "note": "Paret is feminine singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Les portes són blanques.",
+            "en": "The doors are white.",
+            "note": "Keep the hard c sound by writing qu in blanques."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "El paper blanc és aquí.",
+          "en": "The white paper is here.",
+          "ex": "El paper blanc és aquí.",
+          "exEn": "The white paper is here.",
+          "blank": "blanc",
+          "alts": [],
+          "testable": true,
+          "note": "Paper is masculine singular."
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "Toco una paret blanca.",
+          "en": "I touch a white wall.",
+          "ex": "Toco una paret blanca.",
+          "exEn": "I touch a white wall.",
+          "blank": "blanca",
+          "alts": [],
+          "testable": true,
+          "note": "Paret is feminine singular."
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "Les portes són blanques.",
+          "en": "The doors are white.",
+          "ex": "Les portes són blanques.",
+          "exEn": "The doors are white.",
+          "blank": "blanques",
+          "alts": [],
+          "testable": true,
+          "note": "Keep the hard c sound by writing qu in blanques."
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "Tinc una bossa blava.",
+          "en": "I have a blue bag.",
+          "ex": "Tinc una bossa blava.",
+          "exEn": "I have a blue bag.",
+          "blank": "blava",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga."
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "El cotxe és negre.",
+          "en": "The car is black.",
+          "ex": "El cotxe és negre.",
+          "exEn": "The car is black.",
+          "blank": "negre",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga."
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "La poma és vermella.",
+          "en": "The apple is red.",
+          "ex": "La poma és vermella.",
+          "exEn": "The apple is red.",
+          "blank": "vermella",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga."
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "Un llibre verd és meu.",
+          "en": "A green book is mine.",
+          "ex": "Un llibre verd és meu.",
+          "exEn": "A green book is mine.",
+          "blank": "verd",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga."
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "Porto una camisa groga.",
+          "en": "I am wearing a yellow shirt.",
+          "ex": "Porto una camisa groga.",
+          "exEn": "I am wearing a yellow shirt.",
+          "blank": "groga",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga."
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "Els ulls són blaus.",
+          "en": "The eyes are blue.",
+          "ex": "Els ulls són blaus.",
+          "exEn": "The eyes are blue.",
+          "blank": "blaus",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga."
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "Les pedres són grises.",
+          "en": "The stones are gray.",
+          "ex": "Les pedres són grises.",
+          "exEn": "The stones are gray.",
+          "blank": "grises",
+          "alts": [],
+          "testable": true,
+          "note": "Describe a color after a noun or after a form of ser. Follow the noun's gender and number: blanc, blanca, blancs, blanques. The feminine of blau is blava, and the feminine of groc is groga."
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "Un paper ___ com la nit. (black)",
+          "en": "negre",
+          "options": [
+            "blanc",
+            "verd",
+            "blau"
+          ],
+          "ex": "Veig un paper negre a la porta.",
+          "exEn": "I see a black piece of paper on the door."
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "Dues bosses ___. (blau)",
+          "en": "blaves",
+          "options": [
+            "blau",
+            "blava",
+            "blaus"
+          ],
+          "ex": "Tinc dues bosses blaves.",
+          "exEn": "I have two blue bags."
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "La neu és blanca.",
+          "en": "Snow is white.",
+          "options": [
+            "Snow is blue.",
+            "Snow is green.",
+            "Snow is red."
+          ],
+          "ex": "La neu del carrer és blanca.",
+          "exEn": "The snow in the street is white."
         }
       ]
     }

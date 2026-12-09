@@ -1,3 +1,7 @@
 # Catalan resolutions
 
 First ten, 936288b3. Added bare Valencian names as alternatives for all eight third-person personal-article exercises and the attested Central/Balearic alternatives appropriate in each case. Direct address keeps the bare name. The light question specifically asks about sunlight and the evidence now describes sunlight entering the house. The vós question asks about respectful singular address. Pending independent B and the frequency register before admission.
+
+First pedagogy pass, 936288b3. The dialectal alternatives were covered by the accuracy fix. Both contrast items with expressed subjects are now study-only. The història question now competes with an elided article. The gender examples avoid incidental curt and apagar. A further frequency pass simplified supporting words including restaurant or school, clothing and animal contexts without grading audio skills.
+
+Skills 11–20, linguistic A at ec8f9e14. The work destination uses la feina. Negative feedback says the same thing as the affirmative gloss for the negated clause. The calendar contains only the actual meeting, and quina now selects between bags in a genuine question.

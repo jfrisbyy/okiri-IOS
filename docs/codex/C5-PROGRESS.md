@@ -19,10 +19,11 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Write Catalan 21–30, resolve frequency and review findings for the first twenty, and collect both independent reviews.
+Resolve the Catalan lexical register for groups already submitted, take the first 30 for separate review, and write skills 31–40.
 
 ## Commit log
 
+- 2b179d2e Teach Catalan existential, modal, aspect and agreement patterns
 - ddab749a Pin nine curricula and draft ten Catalan Foundation skills
 - 5424c201 Open Wave 2 Foundation content acceptance ledger
 

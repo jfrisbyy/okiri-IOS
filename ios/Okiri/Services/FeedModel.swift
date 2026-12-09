@@ -203,6 +203,11 @@ final class FeedModel {
     @ObservationIgnored private(set) var lastFetchUsedPool = false
     /// FE-12: the comprehension-check service (none yet: the stub returns nothing).
     @ObservationIgnored var comprehensionChecks: FeedComprehensionCheckSource = .none
+    @ObservationIgnored private let adaptiveMaterial: AdaptiveMaterialProvider
+    @ObservationIgnored private var preparedClips: [String: AdaptiveMaterialChoice] = [:]
+    @ObservationIgnored private var pendingPreparedArticle: AdaptiveMaterialChoice?
+    @ObservationIgnored private var readPreparedArticles: [String: AdaptiveMaterialChoice] = [:]
+    @ObservationIgnored private var preparedChecks: [String: AdaptiveMaterialChoice] = [:]
     /// FE-13: micro packs ready for the feed (the core-words track's word packs); none by default.
     /// The app sets `MicroPackService.source()`; the simulation and tests set their own.
     @ObservationIgnored var microPacks: FeedMicroPackSource = .none
@@ -254,7 +259,7 @@ final class FeedModel {
 
     /// `language` nil = the store's current target language (FE-21); tests pass a config.
     init(store: AppStore, language: FeedLanguage? = nil, sources: FeedSources = .live, seed: UInt64? = nil,
-         sceneResponder: FeedSceneResponder = .live) {
+         sceneResponder: FeedSceneResponder = .live, adaptiveMaterial: AdaptiveMaterialProvider = .unavailable) {
         self.store = store
         self.scenes = FeedSceneController(store: store, responder: sceneResponder)
         let target = language ?? store.currentTargetLanguage
@@ -263,6 +268,7 @@ final class FeedModel {
         self.activationID = store.feedActivationID
         self.cacheOwnerID = store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
         self.sources = sources
+        self.adaptiveMaterial = adaptiveMaterial
         self.ranker = FeedRanker(seed: seed)
         self.insertRandom = LessonRandom(seed: seed.map { $0 &+ 1 })
         self.microRandom = LessonRandom(seed: seed.map { $0 &+ 2 })
@@ -412,6 +418,10 @@ final class FeedModel {
         page = 0
         preparation = [:]
         subtitles = [:]
+        preparedClips = [:]
+        pendingPreparedArticle = nil
+        readPreparedArticles = [:]
+        preparedChecks = [:]
         quickCheckChoices = [:]
         microLessonChoices = [:]
         microLessonTyped = [:]
@@ -892,7 +902,7 @@ final class FeedModel {
         var after = flowState
         after.record(outcome)
         let checked = offerComprehensionCheck(after: item, at: index, zone: zone, fastSkip: fastSkip,
-                                              watched: watched, state: after)
+                                              watched: watched, state: after, now: now)
         recordFlow(outcome, onScreen: index.map { $0 + 1 })
         if checked { flowState.checkShown() }
     }
@@ -901,12 +911,13 @@ final class FeedModel {
     /// comprehension check (rare, never after a fast skip or a hard moment,
     /// favouring stretch items). Returns whether one was placed.
     private func offerComprehensionCheck(after item: FeedItem, at index: Int?, zone: FeedSlotZone?, fastSkip: Bool,
-                                         watched: Double?, state: FeedFlowState) -> Bool {
+                                         watched: Double?, state: FeedFlowState, now: Date) -> Bool {
         guard readsActiveLearningTarget else { return false }
         let roll = Double.random(in: 0..<1, using: &flowRandom)
         guard FeedFlow.shouldOfferCheck(zone: zone, fastSkip: fastSkip, watchedFraction: watched,
-                                        state: state, roll: roll),
-              let check = comprehensionChecks.check(item, store.learnerLevel),
+                                        state: state, roll: roll) else { return false }
+        let prepared = preparedCheck(after: item, watched: watched, now: now)
+        guard let check = prepared?.card ?? comprehensionChecks.check(item, store.learnerLevel),
               FeedFlow.isLearning(check), !store.feedTaste.isHidden(check.kind),
               !items.contains(where: { $0.id == check.id }) else { return false }
         let position = max((index ?? currentIndex) + 1, currentIndex + 1)
@@ -914,6 +925,7 @@ final class FeedModel {
         guard position > lastShownIndex, position <= items.count,
               position == items.count || items[position].kind.isContent else { return false }
         items.insert(check, at: position)
+        if let prepared { preparedChecks[check.id] = prepared.choice }
         // The check counts toward the learning share: it takes the place of the next
         // learning card in the unlocked tail (a micro lesson goes back to the pool).
         let unlocked = position + 1 + max(0, Tuning.feedFlowLockedAhead)
@@ -991,7 +1003,19 @@ final class FeedModel {
     /// Keep the content cards from the one on screen onward for the next launch.
     private func saveCache(now: Date) {
         guard isCurrentActivation else { return }
-        store.feedCache.save(items, from: currentIndex, language: language, ownerID: cacheOwnerID, now: now)
+        if preparedClips.isEmpty {
+            store.feedCache.save(items, from: currentIndex, language: language, ownerID: cacheOwnerID, now: now)
+            return
+        }
+        let cacheable = items.map { item in
+            guard preparedClips[item.id] != nil else { return item }
+            var original = item
+            original.video?.clipStart = nil
+            original.video?.clipEnd = nil
+            original.video?.hasPreparedWindow = false
+            return original
+        }
+        store.feedCache.save(cacheable, from: currentIndex, language: language, ownerID: cacheOwnerID, now: now)
     }
 
     /// Save the cache now (the view calls this when the app leaves the foreground).
@@ -1005,6 +1029,11 @@ final class FeedModel {
     /// A window, a reverse video or an alternate-language clip must not play behind an unavailable notice.
     func canMountPlayer(for item: FeedItem) -> Bool {
         guard let video = item.video, preparation[item.id] != .unavailable else { return false }
+        if video.hasPreparedWindow || preparedClips[item.id] != nil {
+            guard let choice = preparedClips[item.id], readsActiveLearningTarget, !remoteConfig().storeMode,
+                  preparedClipMatches(choice, item: item),
+                  adaptiveMaterial.isCurrent(choice, scope: adaptiveScope, now: Date()) else { return false }
+        }
         if video.requiresTargetTranscript || ReverseVideo.isReverse(item) {
             return preparation[item.id] == .ready && subtitles[item.id]?.isEmpty == false
         }
@@ -1036,7 +1065,7 @@ final class FeedModel {
     /// as subtitles, and choose a clip's window with `ClipFinder`. A video that
     /// may only play with target-language captions is dropped when they are not
     /// there; any other clip falls back to `ClipFinder.fallbackWindow`.
-    func prepareClip(for item: FeedItem, generation: UUID? = nil) async {
+    func prepareClip(for item: FeedItem, generation: UUID? = nil, now: Date? = nil) async {
         // Prefetch is pinned to cards still held by this generation. Direct callers
         // may also prepare a standalone item (for example a caption preview).
         let needsMembership = generation != nil || self.item(id: item.id) != nil
@@ -1054,7 +1083,7 @@ final class FeedModel {
         case .fetchCaptions: break
         case .drop: drop(id); return
         case .youTubeCaptionsOnly:
-            if !video.isShort && video.clipWindow == nil {
+            if !video.isShort && video.clipWindow == nil && self.item(id: id)?.video?.clipWindow == nil {
                 setWindow(ClipFinder.fallbackWindow(durationSeconds: video.durationSeconds), for: id)
             }
             preparation[id] = .ready
@@ -1082,25 +1111,146 @@ final class FeedModel {
             }
             if inTarget { subtitles[id] = segments }
             // FE-8 (D4): a pool clip keeps the server's window; subtitles are still fetched.
-            if !video.isShort && video.clipWindow == nil {
-                setWindow(ClipFinder.bestWindow(segments: segments, durationSeconds: video.durationSeconds), for: id)
+            if !video.isShort && video.clipWindow == nil && self.item(id: id)?.video?.clipWindow == nil {
+                let at = now ?? Date()
+                if inTarget, item.source.platform == .youtube, readsActiveLearningTarget, !remoteConfig().storeMode,
+                   pendingReturn?.itemID != id, !isSaved(item),
+                   self.item(id: id) != nil,
+                   let choice = adaptiveMaterial.clip(source: .video(video.videoId), segments: segments,
+                                                      duration: video.durationSeconds, scope: adaptiveScope,
+                                                      needs: adaptiveNeeds(now: at), now: at),
+                   case .clip(let window) = choice.rendition.content {
+                    preparedClips[id] = choice
+                    setWindow(window, for: id, prepared: true)
+                } else {
+                    setWindow(ClipFinder.bestWindow(segments: segments, durationSeconds: video.durationSeconds), for: id)
+                }
             }
         case .noCaptions, .unavailable:
             if video.requiresTargetTranscript {
                 drop(id)
                 return
             }
-            if !video.isShort && video.clipWindow == nil {
+            if !video.isShort && video.clipWindow == nil && self.item(id: id)?.video?.clipWindow == nil {
                 setWindow(ClipFinder.fallbackWindow(durationSeconds: video.durationSeconds), for: id)
             }
         }
         preparation[id] = .ready
     }
 
-    private func setWindow(_ window: ClipWindow, for id: String) {
+    private var adaptiveScope: AdaptiveMaterialScope {
+        AdaptiveMaterialScope(target: language.code, native: store.currentLanguagePair.native.code,
+                              level: store.learnerLevel, region: Locale.current.region?.identifier.uppercased())
+    }
+
+    private func adaptiveNeeds(now: Date) -> Set<String> {
+        Set(store.feedConceptTargets(now: now).values.filter { !$0.isLevelImplied && $0.gapWeight >= 0.5 }.map(\.conceptId))
+    }
+
+    /// Opens a prepared rendition of this admitted article, preserving its credit and outer identity.
+    func prepareArticle(for item: FeedItem, now: Date = Date()) -> NewsArticle? {
+        pendingPreparedArticle = nil
+        readPreparedArticles[item.id] = nil
+        guard readsActiveLearningTarget, self.item(id: item.id) == item, item.kind == .news,
+              let article = item.article, let originalID = item.newsCredit?.storyId,
+              let original = UUID(uuidString: originalID),
+              let choice = adaptiveMaterial.article(source: .article(original.uuidString.lowercased()), article: article,
+                                                   scope: adaptiveScope, needs: adaptiveNeeds(now: now), now: now),
+              case .article(let body, _) = choice.rendition.content else { return nil }
+        pendingPreparedArticle = choice
+        var prepared = article
+        prepared.body = body
+        prepared.level = choice.scope.level
+        return prepared
+    }
+
+    func isPreparedArticle(_ article: NewsArticle) -> Bool {
+        guard let choice = pendingPreparedArticle, let original = item(id: article.id),
+              case .article(let id) = choice.edition.source, original.newsCredit?.storyId.lowercased() == id,
+              let base = original.article, AdaptiveMaterialProvider.articleDigest(base) == choice.edition.sourceDigest,
+              case .article(let body, _) = choice.rendition.content else { return false }
+        var expected = base
+        expected.body = body
+        expected.level = choice.scope.level
+        return AdaptiveMaterialProvider.articleDigest(article) == AdaptiveMaterialProvider.articleDigest(expected)
+    }
+
+    func preparedArticleIsCurrent(_ article: NewsArticle, now: Date = Date()) -> Bool {
+        guard readsActiveLearningTarget, isPreparedArticle(article), let choice = pendingPreparedArticle else { return false }
+        return adaptiveMaterial.isCurrent(choice, scope: adaptiveScope, now: now)
+    }
+
+    func notePreparedArticleRead(_ article: NewsArticle, since: Date, now: Date = Date()) {
+        guard preparedArticleIsCurrent(article, now: now), let choice = pendingPreparedArticle,
+              now.timeIntervalSince(since) >= Tuning.feedImpressionMinMs / 1_000 else { return }
+        readPreparedArticles[article.id] = choice
+    }
+
+    private func preparedClipMatches(_ choice: AdaptiveMaterialChoice, item: FeedItem) -> Bool {
+        guard let video = item.video, choice.edition.source == .video(video.videoId),
+              case .clip(let window) = choice.rendition.content else { return false }
+        return item.playWindow == window && window.end <= Double(video.durationSeconds)
+    }
+
+    private func preparedCheck(after item: FeedItem, watched: Double?, now: Date)
+        -> (card: FeedItem, choice: AdaptiveMaterialChoice)? {
+        let choice: AdaptiveMaterialChoice
+        if let clip = preparedClips[item.id], watched != nil, hasQualifiedImpression(item),
+           !remoteConfig().storeMode, preparedClipMatches(clip, item: item) {
+            choice = clip
+        } else if let article = readPreparedArticles.removeValue(forKey: item.id),
+                  let original = item.article, AdaptiveMaterialProvider.articleDigest(original) == article.edition.sourceDigest {
+            choice = article
+        } else {
+            return nil
+        }
+        guard let libraryItem = adaptiveMaterial.reviewedCheck(for: choice, scope: adaptiveScope, now: now),
+              let check = LessonLibraryCards.comprehensionCheck(from: libraryItem) else { return nil }
+        // This card id carries the library identity and never aliases the level-only check.
+        let id = AdaptiveMaterialProvider.checkKey(itemID: check.itemId, choice: choice)
+        let card = LessonLibraryCards.comprehensionCard(check, contentItemId: id, conceptId: nil, language: language)
+        return (card, choice)
+    }
+
+    private func answerPreparedCheck(_ item: FeedItem, choice: AdaptiveMaterialChoice, itemIndex: Int,
+                                     optionIndex: Int, now: Date) -> Bool? {
+        guard appearedAt[item.id] != nil, self.item(id: item.id) == item,
+              let library = currentPreparedCheck(choice, now: now),
+              library.questions.indices.contains(itemIndex), let lesson = item.microLesson,
+              lesson.items.indices.contains(itemIndex), microLessonChoices[item.id]?[itemIndex] == nil else { return nil }
+        let question = lesson.items[itemIndex]
+        guard question.options.indices.contains(optionIndex) else { return nil }
+        let correct = question.isCorrect(optionIndex)
+        let reviewed = library.questions[itemIndex]
+        let concept = reviewed.role == .word ? reviewed.conceptId : nil
+        microLessonChoices[item.id, default: [:]][itemIndex] = optionIndex
+        recordFlow(.answer(correct: correct), onScreen: items.firstIndex { $0.id == item.id })
+        recordLearningAnswer(item, correct: correct, format: question.kind.answerFormat, conceptId: concept, now: now)
+        if let concept {
+            store.recordConceptCheck(conceptId: concept, format: .multipleChoice, correct: correct, now: now)
+        } else {
+            store.recordLearningActivity(now: now)
+        }
+        return correct
+    }
+
+    func canShowComprehensionCheck(_ item: FeedItem, now: Date = Date()) -> Bool {
+        guard item.id.hasPrefix(AdaptiveMaterialProvider.checkPrefix) else { return true }
+        guard let choice = preparedChecks[item.id] else { return false }
+        return currentPreparedCheck(choice, now: now) != nil
+    }
+
+    private func currentPreparedCheck(_ choice: AdaptiveMaterialChoice, now: Date) -> LibraryItem? {
+        guard readsActiveLearningTarget else { return nil }
+        if case .video = choice.edition.source, remoteConfig().storeMode { return nil }
+        return adaptiveMaterial.reviewedCheck(for: choice, scope: adaptiveScope, now: now)
+    }
+
+    private func setWindow(_ window: ClipWindow, for id: String, prepared: Bool = false) {
         guard let index = items.firstIndex(where: { $0.id == id }), var video = items[index].video else { return }
         video.clipStart = window.start
         video.clipEnd = window.end
+        video.hasPreparedWindow = prepared
         items[index].video = video
     }
 
@@ -1191,6 +1341,7 @@ final class FeedModel {
         guard isCurrentActivation, let current = self.item(id: item.id),
               current.video?.videoId == item.video?.videoId,
               FeedReturnPlaybackTarget(item: current) == FeedReturnPlaybackTarget(item: item),
+              (preparedClips[item.id] == nil && item.video?.hasPreparedWindow != true) || canMountPlayer(for: item),
               awaitingFirstFrame.remove(item.id) != nil else { return }
         if let playback = FeedReturnPlaybackTarget(item: item) {
             returnFrame = (item.id, playback, now)
@@ -1354,9 +1505,15 @@ final class FeedModel {
 
     func isSaved(_ item: FeedItem) -> Bool { store.savedFeedItems.contains { $0.id == item.id } }
 
+    /// A prepared playback approval does not confer a Library save or exact-return grant.
+    func canSaveCurrentMaterial(_ item: FeedItem) -> Bool {
+        (item.video?.hasPreparedWindow != true && preparedClips[item.id] == nil) || isSaved(item)
+    }
+
     /// Save to (or remove from) the Profile grid, newest first, capped at `Tuning.feedSavedCap`.
     func toggleSave(_ item: FeedItem, now: Date = Date()) {
         let current = self.item(id: item.id) ?? item
+        guard canSaveCurrentMaterial(item), canSaveCurrentMaterial(current) else { return }
         if isSaved(current) {
             store.savedFeedItems.removeAll { $0.id == current.id }
             record(.unsaved, for: current, now: now)
@@ -1728,6 +1885,10 @@ final class FeedModel {
     /// an index is out of range.
     @discardableResult
     func answerMicroLesson(_ item: FeedItem, itemIndex: Int, optionIndex: Int, now: Date = Date()) -> Bool? {
+        if item.id.hasPrefix(AdaptiveMaterialProvider.checkPrefix) {
+            guard let choice = preparedChecks[item.id] else { return nil }
+            return answerPreparedCheck(item, choice: choice, itemIndex: itemIndex, optionIndex: optionIndex, now: now)
+        }
         guard let lesson = (self.item(id: item.id) ?? item).microLesson,
               lesson.items.indices.contains(itemIndex) else { return nil }
         let question = lesson.items[itemIndex]
@@ -1754,7 +1915,7 @@ final class FeedModel {
     @discardableResult
     func answerMicroLessonTyped(_ item: FeedItem, itemIndex: Int, typed text: String,
                                 now: Date = Date()) -> AnswerVerdict? {
-        guard let lesson = (self.item(id: item.id) ?? item).microLesson,
+        guard !item.id.hasPrefix(AdaptiveMaterialProvider.checkPrefix), let lesson = (self.item(id: item.id) ?? item).microLesson,
               lesson.items.indices.contains(itemIndex),
               let prompt = lesson.items[itemIndex].typed,
               microLessonTyped[item.id]?[itemIndex] == nil,

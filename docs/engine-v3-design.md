@@ -64,23 +64,23 @@ Everything personal is computed on the phone. The server sees up to 20 topic aff
 ```mermaid
 flowchart TD
   subgraph Server["Server: Supabase (Postgres + edge functions)"]
-    ING["Ingest and enrich\nYouTube metadata, captions where allowed,\nnews rewrite, level heuristic (difficulty v2),\ntopic tags from channel defaults and categories,\nlexical profile from the lexicon (lemma ids + bands)"]
-    POOL[("Pool tables\nvideos, news, discover,\nitem_topics, item_stats")]
-    FEED["feed v2\n9 sources on quotas,\nband window, blocks, seen,\nwithin-source order only"]
-    EV[("events\n180 days")]
-    ROLL["hourly rollup\nitem_stats, channel_stats\n(smoothed rates, k = 20)"]
+    ING["Ingest and enrich<br/>YouTube metadata, captions where allowed,<br/>news rewrite, level heuristic (difficulty v2),<br/>topic tags from channel defaults and categories,<br/>lexical profile from the lexicon (lemma ids + bands)"]
+    POOL[("Pool tables<br/>videos, news, discover,<br/>item_topics, item_stats")]
+    FEED["feed v2<br/>9 sources on quotas,<br/>band window, blocks, seen,<br/>within-source order only"]
+    EV[("events<br/>180 days")]
+    ROLL["hourly rollup<br/>item_stats, channel_stats<br/>(smoothed rates, k = 20)"]
     ING --> POOL --> FEED
     EV --> ROLL --> POOL
   end
   subgraph Phone["Phone: per learner, on device"]
-    REQ["Request hints\n<= 20 topic affinities, Thompson sample per domain,\nblocked topics and creators, <= 20 learning lemma ids, level"]
-    SCORE["FeedScorer: value model V\nengagement predictions + Learning(u,i)\n+ freshness + load (85% rule)"]
-    COMP["FeedComposer: one slot at a time\nbest V that keeps the rules;\nexploration slots; learning-card slots"]
+    REQ["Request hints<br/>up to 20 topic affinities, Thompson sample per domain,<br/>blocked topics and creators, up to 20 learning lemma ids, level"]
+    SCORE["FeedScorer: value model V<br/>engagement predictions + Learning(u,i)<br/>+ freshness + load (85% rule)"]
+    COMP["FeedComposer: one slot at a time<br/>best V that keeps the rules;<br/>exploration slots; learning-card slots"]
     SCREEN["Card on screen"]
-    SIG["Signals\nwatch, fast skip, like, save, share,\nnot interested, word taps, answers"]
-    TASTE["Taste\ntopic nodes, creators, formats,\nsession layer, domain bandit, tolerance"]
-    LEARN["Learner model\nlevel (theta), concept mastery,\nFSRS per item, vocabulary per word"]
-    FLOW["Flow controller\n85% session success"]
+    SIG["Signals<br/>watch, fast skip, like, save, share,<br/>not interested, word taps, answers"]
+    TASTE["Taste<br/>topic nodes, creators, formats,<br/>session layer, domain bandit, tolerance"]
+    LEARN["Learner model<br/>level (theta), concept mastery,<br/>FSRS per item, vocabulary per word"]
+    FLOW["Flow controller<br/>85% session success"]
     REQ --> FEED
     FEED -- "~150 candidates" --> SCORE --> COMP --> SCREEN --> SIG
     SIG --> TASTE --> SCORE
@@ -161,22 +161,22 @@ So state C puts its effort in four places:
 ```mermaid
 flowchart TD
   subgraph Before["Before any viewer (server, content only)"]
-    TAG["LLM tagger at ingest\ntopic nodes, level check, register"]
-    EMB["Content embedding per item\nmultilingual-e5-small, 384-d, pgvector"]
-    PRI["Content-derived prior per item\nYouTube stats within channel and age,\nLLM appeal score for Okiri's own items,\nas 12 pseudo-impressions"]
+    TAG["LLM tagger at ingest<br/>topic nodes, level check, register"]
+    EMB["Content embedding per item<br/>multilingual-e5-small, 384-d, pgvector"]
+    PRI["Content-derived prior per item<br/>YouTube stats within channel and age,<br/>LLM appeal score for Okiri's own items,<br/>as 12 pseudo-impressions"]
   end
   subgraph Server["Server"]
-    FEED["feed v2 + two changes\n(1) trending, fresh, interest order by the prior\nuntil real impressions outweigh it\n(2) new source `similar`: neighbours of liked items"]
-    LOG[("feed_serve_log\nitem_feature_snapshot")]
-    TRIAL["trial source for new originals\n(dormant until there are learners)"]
+    FEED["feed v2 + two changes<br/>(1) trending, fresh, interest order by the prior<br/>until real impressions outweigh it<br/>(2) new source similar: neighbours of liked items"]
+    LOG[("feed_serve_log<br/>item_feature_snapshot")]
+    TRIAL["trial source for new originals<br/>(dormant until there are learners)"]
   end
   subgraph Phone["Phone (per learner, nothing new leaves it except events)"]
-    SCORE["Value model, unchanged in form\n+ per-learner calibration of P(complete)\n+ prior from the server now carries information"]
-    COMP["Composer, unchanged rules\n+ exploration slot draws a domain from its posterior\n+ ordinary slot: sampled from the top five, probability logged"]
+    SCORE["Value model, unchanged in form<br/>+ per-learner calibration of P(complete)<br/>+ prior from the server now carries information"]
+    COMP["Composer, unchanged rules<br/>+ exploration slot draws a domain from its posterior<br/>+ ordinary slot: sampled from the top five, probability logged"]
     TASTE["Taste, F2's rules (unchanged)"]
-    LEVEL["Level belief\ncold probes: 5 a day in week one, then 2,\nthen 1 every 4 days once settled"]
-    KT["One prediction of answer success\nper-concept tracing + ability prior + forgetting"]
-    DLOG["Decision record per impression\nfeatures, value terms, predictions,\npropensity, alternatives"]
+    LEVEL["Level belief<br/>cold probes: 5 a day in week one, then 2,<br/>then 1 every 4 days once settled"]
+    KT["One prediction of answer success<br/>per-concept tracing + ability prior + forgetting"]
+    DLOG["Decision record per impression<br/>features, value terms, predictions,<br/>propensity, alternatives"]
   end
   TAG --> FEED
   EMB --> FEED
@@ -669,7 +669,7 @@ Ranked by measured gain per hour, with launch risk as the tie-breaker. Effort is
 | 5 | **Exploration by posterior** | `FeedComposer.nextChoice` (explore pass) | 2–3 | lands after F2's A5 fix, in the same lines | F2 changed this code this week; keep one owner | Swift `V-explore-lift`, `F3-hidden-interest`; lab | **F2** |
 | 6 | **Three-seed feed goldens and the launch goldens** | `ios/OkiriTests/EngineEval/EvalLaunchFeedTests.swift` (delivered on this branch), `EvalFeedTasteTests.swift` (read three seeds), `FeedSim/SimCandidateSource.swift` (the no-population and prior modes, delivered) | 1–2 | none | the suite adds about eight minutes to an eval run | itself | **Delivered here**; **F2** adopts |
 | 7 | **Wire the three dead signals** | the views that own the too-hard chip, the subtitle toggle and line replay call `FeedModel.difficultyAnswered`, `subtitlesToggled`, `replayedLine` (they exist) | 3–4 | none | UI space on the card | a telemetry contract test that the three events fire; the flow controller's "too hard" path gets its first real input (audit A7) | **F7** |
-| 8 | **LLM tagger at ingest** | backend `functions/enrich` and `_shared/llm.ts`; a hand-checked golden set of 100 items | 6–8 | D4 | LLM paths are down; in store mode only titles and descriptions of third-party video may be read | tagger accuracy on the golden set; lab tag-quality rows (§4.4) | **Backend or content session** |
+| 8 | **LLM tagger at ingest**, after measuring today's tags on 100 items (if fewer than a quarter are wrong, stop there: §4.5) | backend `functions/enrich` and `_shared/llm.ts`; a hand-checked golden set of 100 items | 1 to measure, then 6–8 | D4 | LLM paths are down; in store mode only titles and descriptions of third-party video may be read | tagger accuracy on the golden set; lab tag-quality rows (§4.4) | **Backend or content session** |
 | 9 | **Answer predictor (shadow)** | new `ios/Okiri/Services/KnowledgeTrace.swift`; reads `Concept` and FSRS state; logs `predicted` on `learning_card_answer` (item 1) | 8–10, then 4 to use it in the planner | item 1 for the log field | a second belief beside mastery can confuse; shadow mode keeps it out of decisions until scored | `ktlab.py`; a new EngineEval suite scoring log loss and calibration error against `EvalLearner` | **New engine-v3 session**; the lessons session uses it later |
 | 10 | **`similar` source from embeddings** | migration `0073_item_embedding.sql` (`create extension vector`, `vector(384)`); offline job `backend/tools/embed/` (Python, multilingual-e5-small); `functions/feed` source and quota; request field `likedItemIds` (≤ 8) in `PoolFeedService` | 10–12 | text to embed: Okiri's own items fully, third-party video by title and description | small gain while tags are good (§4.4); a new extension on the live database; item ids of liked items travel in the request (seen ids already do) | backend golden (neighbours of a liked item are served; blocked items are not); lab `V-match`, `V-taste-mean` | **Backend session** |
 | 11 | **Trial pool for originals** (dormant) | backend `functions/feed` (`trial` source), `item_stats` stop rule | 5–6 | item 2 (prior from siblings) | none at launch; it does nothing until there are learners | backend goldens | **Backend session**, after launch |
@@ -720,7 +720,7 @@ Existing events stay. Fields marked **new** are added; fields marked **fill** ex
 
 **`feed_card_exit`** (existing): add `decisionId`; **fill** `maxProgress` and `loops`; **new** `pauses`, `deliberateReplay` (a replay gesture, as opposed to an idle loop), `backgroundMs` (time the app was not frontmost, so news dwell stops counting it: audit A8).
 
-**`feed_card_action`**, **`word_tap`**, **`feed_difficulty`**, **`subtitle_toggle`**: add `decisionId`. The last two have no caller in any view today (gap G10); wiring them is backlog item 11.
+**`feed_card_action`**, **`word_tap`**, **`feed_difficulty`**, **`subtitle_toggle`**: add `decisionId`. The last two have no caller in any view today (gap G10); wiring them is backlog item 7.
 
 **`learning_card_answer`** (existing): add
 `predicted` (the engine's P(correct) before the answer, with `predictorVersion`), `independence` (cold, spaced, just taught, same sitting), `daysSinceLastPractice`, `itemBand`, `options` (for the guess rate), and a real `firstTry` (it is hard-coded `true` today).

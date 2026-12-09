@@ -176,7 +176,7 @@ struct FeedTalkSceneCard: View {
         } label: {
             FeedCallControl(title: "Decline", systemImage: "phone.down.fill", glyphSize: 18,
                             diameter: Layout.declineSize, fill: .white.opacity(0.16), glyph: .white,
-                            stroke: .white.opacity(0.35), ring: nil)
+                            stroke: Color.white.opacity(0.35), ring: nil)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Decline")

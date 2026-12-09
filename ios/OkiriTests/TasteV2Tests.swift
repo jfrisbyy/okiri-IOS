@@ -426,7 +426,7 @@ struct TasteV2Tests {
     @Test func theFeedModelTeachesTasteV2InEveryLanguage() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = EngineFixtures.store()
+            let store = EngineFixtures.store(selecting: language)
             let a = video("life-a", creator: "c1", channel: "UCaaaaaaaaaaaaaaaaaaaaaa", nodes: [rap], duration: 40)
             let b = video("life-b", creator: "c2", nodes: [tennis], duration: 40)
             let n = news("life-n", outlet: "o1", topic: .politics)
@@ -476,7 +476,7 @@ struct TasteV2Tests {
     @Test func theRequestCarriesTasteV2HintsOnceTheTreeIsLoaded() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = EngineFixtures.store()
+            let store = EngineFixtures.store(selecting: language)
             let a = video("hint-a", channel: "UCaaaaaaaaaaaaaaaaaaaaaa", nodes: [rap], duration: 40)
             let log = PoolRequestLog()
             let sources = FeedSources(fetch: { request in

@@ -39,6 +39,9 @@ declare
   foreign_grant constant uuid := '10000000-0000-4000-8000-000000000013';
   group_a constant uuid := '10000000-0000-4000-8000-000000000021';
   assignment_id constant uuid := '10000000-0000-4000-8000-000000000031';
+  foreign_learner constant uuid := '10000000-0000-4000-8000-000000000003';
+  other_a_grant constant uuid := '10000000-0000-4000-8000-000000000014';
+  snapshot jsonb;
   resolved_staff_grant uuid;
   preview jsonb;
   payload jsonb;
@@ -60,6 +63,7 @@ begin
 
   if has_function_privilege('authenticated', 'public.classroom_assignment_preview(uuid,uuid,boolean,uuid,text,uuid)', 'EXECUTE')
     or has_function_privilege('authenticated', 'public.create_classroom_assignment(uuid,uuid,boolean,jsonb,jsonb)', 'EXECUTE')
+    or has_function_privilege('authenticated', 'public.classroom_steering_snapshot(uuid,uuid,uuid)', 'EXECUTE')
     or has_table_privilege('service_role', 'public.classroom_assignments', 'INSERT') then
     raise exception 'Assignment privilege boundary can be bypassed';
   end if;
@@ -109,7 +113,35 @@ begin
     raise exception 'Presentation of current authority did not result in exactly one assignment';
   end if;
 
+  snapshot := public.classroom_steering_snapshot(learner, class_a, learner_grant);
+  if snapshot #>> '{assignments,0,id}' is distinct from assignment_id::text
+    or snapshot #>> '{scope,groupIds,0}' is distinct from group_a::text
+    or snapshot #>> '{policy,ageBand}' is distinct from '13_17'
+    or snapshot -> 'completedIds' is distinct from '[]'::jsonb
+    or public.classroom_steering_snapshot(foreign_learner, class_a, learner_grant) is not null
+    or public.classroom_steering_snapshot(learner, class_b, learner_grant) is not null
+    or public.classroom_steering_snapshot(teacher, class_a, teacher_grant) is not null then
+    raise exception 'Steering did not use exact current learner, class and group scope';
+  end if;
+
+  insert into school.class_memberships (id, class_id, actor_id, role, age_band, valid_from)
+    values (other_a_grant, class_a, foreign_learner, 'student', '18_plus', now() - interval '1 minute');
+  if public.classroom_steering_snapshot(foreign_learner, class_a, other_a_grant) -> 'assignments'
+    is distinct from '[]'::jsonb then
+    raise exception 'Student outside group received its assignment';
+  end if;
+
+  delete from public.classroom_assignment_group_members where class_id = class_a and group_id = group_a;
+  if public.classroom_steering_snapshot(learner, class_a, learner_grant) -> 'assignments' is distinct from '[]'::jsonb
+    or public.classroom_steering_snapshot(learner, class_a, learner_grant) #>> '{scope,steeringRevision}'
+      is not distinct from snapshot #>> '{scope,steeringRevision}' then
+    raise exception 'Group removal did not invalidate steering';
+  end if;
+
   update school.class_memberships set revoked_at = now() where id = learner_grant;
+  if public.classroom_steering_snapshot(learner, class_a, learner_grant) is not null then
+    raise exception 'Revoked student obtained a steering snapshot';
+  end if;
   if public.create_classroom_assignment(teacher, resolved_staff_grant, true, payload || jsonb_build_object(
     'id', '10000000-0000-4000-8000-000000000032'
   ), preview) then

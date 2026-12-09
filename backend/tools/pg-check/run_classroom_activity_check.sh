@@ -103,6 +103,15 @@ retry="$(request "$A" "$grant_a" "$operation" "$evidence" "'$assignment'" 1 acti
 [[ "$(request "$A" "$grant_b" "$operation" "$evidence" "'$assignment'" 1 status 0)" == denied ]]
 [[ "$(sql -c "select count(*) = 1 and sum(active_seconds) = 90 and bool_and(class_id = '$A') from public.classroom_activity_ledger")" == t ]]
 [[ "$(sql -c "select accuracy from public.classroom_assignment_first_attempts where assignment_id = '$assignment'")" == 0 ]]
+
+# Reapplying 0051 must preserve both the earned credit and the current steering snapshot.
+steering_snapshot() {
+  sql -c "set role service_role; select public.classroom_steering_snapshot('$student', '$A', '$grant_a')"
+}
+steering_before="$(steering_snapshot)"
+[[ -n "$steering_before" ]]
+sql < "$BACKEND/migrations/0051_classroom_assignments_activity.sql"
+[[ "$(steering_snapshot)" == "$steering_before" ]]
 [[ "$(sql -c "select not has_table_privilege('authenticated','public.classroom_activity_ledger','SELECT') and
   not has_function_privilege('authenticated','public.persist_classroom_activity(uuid,uuid,uuid,text,uuid,uuid,uuid,text,text,text,boolean,boolean,numeric,boolean,integer,timestamptz,bigint)','EXECUTE')")" == t ]]
 

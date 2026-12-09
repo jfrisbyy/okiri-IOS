@@ -622,4 +622,65 @@ revoke all on function public.confirm_classroom_progress_read(uuid, uuid, text, 
 grant execute on function public.confirm_classroom_progress_read(uuid, uuid, text, timestamptz, timestamptz, boolean, text)
   to authenticated;
 
+-- Recheck the signed-in learner's selected grant in the same snapshot as its
+-- assignment targets and completions. Keep raw references behind the service
+-- role until the caller applies the current learner and content policies.
+create or replace function public.classroom_steering_snapshot(p_actor_id uuid, p_class_id uuid, p_roster_grant_id uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with learner_grant as (
+    select g.*
+      from school.roster_grants(p_actor_id, false, statement_timestamp()) g
+     where g.class_id = p_class_id and g.grant_id = p_roster_grant_id
+       and g.role = 'student' and g.access = 'current'
+  ), group_scope as (
+    select gm.group_id from public.classroom_assignment_group_members gm
+    join learner_grant g on g.class_id = gm.class_id and g.grant_id = gm.roster_grant_id
+  ), targeted as (
+    select a.* from public.classroom_assignments a
+    join learner_grant g on g.class_id = a.class_id
+    where a.removed_at is null and statement_timestamp() < a.expires_at and (
+      a.target_kind = 'class'
+      or (a.target_kind = 'student' and a.target_id = p_actor_id)
+      or (a.target_kind = 'group' and a.target_id in (select group_id from group_scope))
+    )
+  ), completed as (
+    select distinct l.assignment_id from public.classroom_activity_ledger l
+    join targeted a on a.class_id = l.class_id and a.id = l.assignment_id
+    where l.student_id = p_actor_id and l.completed
+  ), snapshot as (
+    select
+      coalesce((select jsonb_agg(group_id order by group_id) from group_scope), '[]'::jsonb) as groups,
+      coalesce((select jsonb_agg(to_jsonb(a) order by a.id) from targeted a), '[]'::jsonb) as assignments,
+      coalesce((select jsonb_agg(assignment_id order by assignment_id) from completed), '[]'::jsonb) as completed_ids
+  )
+  select jsonb_build_object(
+    'scope', jsonb_build_object(
+      'classId', c.id, 'learnerId', p_actor_id, 'language', c.target_language,
+      'groupIds', s.groups, 'policyRevision', c.policy_revision::text,
+      'grantRevision', g.grant_id, 'accessEndsAt', g.valid_until, 'newsEnabled', c.news_enabled,
+      'steeringRevision', encode(sha256(convert_to(jsonb_build_array(
+        c.policy_revision, g.grant_id, g.age_band, g.valid_from, g.valid_until, s.groups, s.assignments, s.completed_ids
+      )::text, 'UTF8')), 'hex')
+    ),
+    'policy', jsonb_build_object(
+      'ageBand', g.age_band, 'grade', c.grade, 'targetLevel', c.target_level,
+      'maturityCeiling', c.maturity_ceiling, 'blockedFlags', c.blocked_flags
+    ),
+    'assignments', s.assignments,
+    'completedIds', s.completed_ids
+  )
+  from snapshot s
+  join learner_grant g on true
+  join public.classrooms c on c.id = g.class_id
+  where c.lifecycle_state = 'active';
+$$;
+
+revoke all on function public.classroom_steering_snapshot(uuid, uuid, uuid) from public, anon, authenticated, service_role;
+grant execute on function public.classroom_steering_snapshot(uuid, uuid, uuid) to service_role;
+
 commit;

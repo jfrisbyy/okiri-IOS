@@ -32,6 +32,7 @@ export interface ClassroomLearnerScope {
   policyRevision: string;
   grantRevision: string;
   steeringRevision: string;
+  accessEndsAt?: string;
   newsEnabled: boolean;
 }
 
@@ -66,6 +67,8 @@ export interface ClassroomSteeringPorts {
   /** Resolve current enrollment, active lifecycle and eligibility scope in one read. */
   learnerScope(actorId: string, classId: string): Promise<ClassroomLearnerScope | null>;
   inputs(scope: ClassroomLearnerScope): Promise<ClassroomSteeringInputs>;
+  /** Recheck the exact authority and input revisions once computation is done. */
+  confirm?(scope: ClassroomLearnerScope): Promise<boolean>;
 }
 
 export interface ClassroomAssignmentWritePorts {
@@ -210,7 +213,10 @@ export async function compileClassSteering(
 ): Promise<ClassroomSteeringPlan | null> {
   if (!Number.isFinite(now)) return null;
   const scope = await ports.learnerScope(actorId, classId);
-  if (!scope || scope.classId !== classId || scope.learnerId !== actorId) return null;
+  if (
+    !scope || scope.classId !== classId || scope.learnerId !== actorId ||
+    (scope.accessEndsAt !== undefined && !(now < time(scope.accessEndsAt)))
+  ) return null;
   const inputs = await ports.inputs(scope);
   const concepts = new Map<string, ClassroomConcept>(
     inputs.concepts.filter((concept) => concept.language === scope.language).map((concept) => [concept.id, concept]),
@@ -223,6 +229,7 @@ export async function compileClassSteering(
   const boundaries: number[] = inputs.focus
     .filter((entry) => entry.classId === classId && matchesTarget(scope, entry))
     .flatMap((entry) => [time(entry.startsAt), time(entry.endsAt)]);
+  if (scope.accessEndsAt !== undefined) boundaries.push(time(scope.accessEndsAt));
   for (const item of inputs.assignments) {
     if (
       !validAssignment(item) || item.class_id !== classId || item.removed_at !== null ||
@@ -270,13 +277,17 @@ export async function compileClassSteering(
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(fingerprint));
   const version = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
   // Recheck after loading content/profile inputs. The resolver returns authoritative revisions.
-  const current = await ports.learnerScope(actorId, classId);
-  if (
-    !current || current.classId !== scope.classId || current.learnerId !== scope.learnerId ||
-    current.language !== scope.language || current.policyRevision !== scope.policyRevision ||
-    current.grantRevision !== scope.grantRevision || current.steeringRevision !== scope.steeringRevision ||
-    current.newsEnabled !== scope.newsEnabled
-  ) return null;
+  if (ports.confirm) {
+    if (!await ports.confirm(scope)) return null;
+  } else {
+    const current = await ports.learnerScope(actorId, classId);
+    if (
+      !current || current.classId !== scope.classId || current.learnerId !== scope.learnerId ||
+      current.language !== scope.language || current.policyRevision !== scope.policyRevision ||
+      current.grantRevision !== scope.grantRevision || current.steeringRevision !== scope.steeringRevision ||
+      current.newsEnabled !== scope.newsEnabled || current.accessEndsAt !== scope.accessEndsAt
+    ) return null;
+  }
   return { scope, version, validUntil, focus, prerequisites, assignments };
 }
 

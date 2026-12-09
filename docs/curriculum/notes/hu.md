@@ -718,7 +718,7 @@ writer's knowledge and still needs checking.
 
 ### `informal-messages`
 - **Form:** Chat short forms (*asszem*, *nemtom*, *köszi*, *szal*), abbreviations such as *vki* (*valaki*) and *vmi* (*valami*) [I], accentless typing common in chat [I], emoji habits.
-- **Use:** Messaging friends; recognised from A2, produced in informal tasks [I].
+- **Use:** Messaging friends; the short forms recognised since A1 (`spoken-hungarian-reductions`) are produced here for the first time, in informal tasks, after their full forms (*mert* in `subordinators-basic`) [I].
 - **Pitfalls:** Learners of all groups use them in formal emails; reading accentless text [I]. en speakers carry English chat abbreviations over unchanged [I]; zh-Hans speakers carry number homophones that mean nothing in Hungarian [I].
 - **Teach and prove:** Chat-reply items, informal grading accepts short forms. One productive use = an informal message using register-appropriate forms.
 - **Sources:** CEFR via `can-do.md` [V-doc]; [I].

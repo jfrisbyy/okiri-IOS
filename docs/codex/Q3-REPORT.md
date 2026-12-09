@@ -2,7 +2,7 @@
 
 Session Q3, branch `claude/p24-codex-qa`. Inputs: `origin/codex/p24-content` (`content/foundation/<code>.json`, 9 languages) and `origin/codex/p24-rhymes` (`content/rhymes/<code>/*.md`, 43 targets). Method as the brief: per language, a seeded random sample of 10 % of skills, at least 8 per level; every sampled skill read in full by this session (target strings, teaching rule, probes, accepted answers, level fit against `content/foundation/_maps/<code>.md`). Gate: more than 5 % of sampled skills with a real error sends the whole language to a full read.
 
-**Status: in progress.** Sections are appended as each language finishes; the HANDOVER line in `docs/plan-24h-status.md` says where the run stopped.
+**Status: complete.** All 9 lesson languages and all 43 rhyme targets checked. Summary: lessons — 8 languages stand on the sample, nl failed the gate (6.25 %) and stands after a full read with 1 real error; rhymes — 41 targets stand on the sample, hi failed the gate and needs the listed word-level and nasal-mark restorations, ko failed on one piece and stands after that fix; pcm has no dossiers. Every fix is in `docs/codex/Q3-corrections.md` for F8 to apply; no content file was edited on this branch.
 
 ## 1. Lessons — sample results (seed `20261209`, `random.sample` over the A1 and A2 id lists in map order)
 
@@ -44,7 +44,87 @@ The single real error is the `er-is-er-zijn` teaching rule reported in section 1
 
 ## 3. Rhymes
 
-_pending_
+Method: 3 dossiers per target drawn with `random.sample` (seed 20261209) from `content/rhymes/<code>/` on
+`codex/p24-rhymes`; ln has only 1 dossier and pcm has none. For every sampled dossier I re-fetched the cited
+source (Gutenberg/Wikisource/runeberg/dbnl text, or the cited archive.org/Commons page image) and compared the
+`## Original text` character by character, checked the rights reasoning (published by 1930 / author dead by 1955 /
+open licence on the page), read the Okiri gloss against the original, and judged age fit. Gate: a language with more
+than 5% real errors in the sample (i.e. any failure in a 3-piece sample) gets every dossier checked.
+
+| code | dossiers | sampled | real errors | verdict |
+|---|---|---|---|---|
+| af | 18 | 3 | 0 | stands |
+| am | 16 | 3 | 0 | stands |
+| ar | 18 | 3 | 0 | stands |
+| ca | 17 | 3 | 0 | stands |
+| ceb | 15 | 3 | 0 | stands |
+| cs | 20 | 3 | 0 | stands |
+| da | 15 | 3 | 0 | stands |
+| de | 15 | 3 | 0 | stands |
+| el | 18 | 3 | 0 | stands |
+| en | 16 | 3 | 0 | stands |
+| es | 15 | 3 | 0 | stands |
+| fi | 15 | 3 | 0 | stands |
+| fr | 15 | 3 | 0 | stands |
+| gl | 17 | 3 | 0 | stands |
+| ha | 15 | 3 | 0 | stands |
+| hi | 16 | 3 → **16 (full read)** | 1 in sample; **4 word-level + 6 nasal-mark** in full read | **fails; stands only after the corrections below** |
+| hr | 15 | 3 | 0 | stands |
+| ht | 15 | 3 | 0 | stands |
+| hu | 16 | 3 | 0 | stands |
+| id | 6 | 3 | 0 | stands |
+| it | 15 | 3 | 0 | stands |
+| ja | 19 | 3 | 0 | stands |
+| jam | 15 | 3 | 0 | stands |
+| kea | 18 | 3 | 0 | stands |
+| ko | 16 | 3 → **16 (full read)** | 1 (early-herbs) | stands after correction |
+| ln | 1 | 1 | 0 | stands (only one dossier exists) |
+| ms | 18 | 3 | 0 | stands |
+| nb | 16 | 3 | 0 | stands |
+| nl | 15 | 3 | 0 | stands |
+| pcm | 0 | 0 | – | **nothing to check: no dossiers on the branch** |
+| pl | 15 | 3 | 0 | stands |
+| pt-BR | 16 | 3 | 0 | stands |
+| ro | 16 | 3 | 0 (1 minor) | stands |
+| ru | 20 | 3 | 0 | stands |
+| sk | 16 | 3 | 0 | stands |
+| so | 16 | 3 | 0 (1 unresolved glyph) | stands |
+| sv | 15 | 3 | 0 | stands |
+| sw | 16 | 3 | 0 | stands |
+| tl | 15 | 3 | 0 | stands |
+| tr | 18 | 3 | 0 | stands |
+| tw | 18 | 3 | 0 | stands |
+| vi | 21 | 3 | 0 | stands |
+| zh | 17 | 3 | 0 | stands |
+| zu | 19 | 3 | 0 | stands |
+
+Totals: 43 targets, 126 sampled dossiers plus 26 more read in the hi and ko full checks. Rights reasoning held for
+every sampled dossier (all sources are 1848–1924 prints, a 1963/1973 US-government text, or a Gutenberg
+public-domain dedication). Every gloss read was an accurate, child-appropriate rendering; no age-fit problems.
+
+### Findings
+
+- **hi (Kabir, 1912 print) — real transcription errors.** The sampled `choose-your-words` reads "बिचारि के"; the
+  page prints "बिचारि कै". That failed the gate, so I read all 16 against the page images. Three more pieces have
+  word-level deviations: `water-in-a-boat` ("सज्जन को काम" → print "सज्जन कौ काम"), `the-ant-and-the-elephant`
+  ("कीड़ी कुंजर दोय" → print "कीड़ी कुंजर सोय"), and the "में/मैँ" forms in `water-in-a-boat`,
+  `the-ant-and-the-elephant` and `sharing-a-piece-of-bread`. Separately, the transcriber silently replaced the
+  print's chandrabindu (ँ) with anusvara (ं) throughout (नाहीं/नाहीँ, क्यों/क्योँ, आँखों/आँखोँ, यों/योँ,
+  मनहीं/मनहीँ, रंग/रँग). The README rule is "never silently modernise an edition", so these are listed as
+  corrections too, but as one policy item rather than per-character errors. The other seven hi pieces match.
+- **ko (Korean Repository, 1896) — one real error.** `early-herbs` has "정월"; the print has the historical
+  spelling "졍월". The other 15 dossiers reproduce the 1896 spelling faithfully (including ᄆᆡ, ᄒᆞᆫ, ᄇᆡ forms), so
+  this one is an isolated slip.
+- **ro `snow-indoors` — minor.** Dossier "În casă"; the Gorovei print sets the capital without the circumflex
+  ("In casă"). Capitals without diacritics are a typographic convention of that press, so not counted as real.
+- **so `rain-and-tracks`, `the-book-with-wings` — unresolved.** The dossier writes "maḥæy"; at 4× zoom the Reinisch
+  print shows a vowel glyph I cannot distinguish between æ and a special a. Everything else on the lines,
+  including the accent stacking in "timā́do", matches exactly. Not counted; F8 may leave as is.
+- **pl `the-torrent-and-the-river`** — Wikisource rate-limited the first fetch (HTTP 429); the retried fetch of
+  revision 3247711 matches the dossier exactly.
+- **ht `hearn-115`, ceb/cs details pages** — the automatic text match flagged these only because the source has a
+  footnote marker or is an image page; manual comparison passes.
+- **Coverage gaps, not errors:** pcm has no dossiers at all and ln has one; both fall short of the 3-piece sample.
 
 ## Appendix A · sampled skill ids (seed 20261209)
 

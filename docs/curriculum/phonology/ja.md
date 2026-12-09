@@ -31,8 +31,8 @@ sentences.
 | Open | | ä (/a/) | |
 
 - Five vowels /a i u e o/, each short or long; length is phonemic (伯母さん/お祖母さん) [V, secondary].
-- /u/ is close back or near-back with unrounded or compressed lips, never protruded as in
-  French or Portuguese [V, secondary]. No vowel reduction in unaccented position [I].
+- /u/ is close back or near-back with unrounded or compressed lips and no salient
+  protrusion [V, secondary]; the rounded [u] of French or Portuguese is the transfer error [I]. No vowel reduction in unaccented position [I].
 - All vowels are more centralised in running speech than in careful single words [V, secondary,
   citing Vance 2008].
 

@@ -47,7 +47,7 @@ by *se* clefts and predicate doubling.
 https://en.wikipedia.org/wiki/Haitian_Creole, a secondary source [V]), the *va*/*pral* gloss,
 the elapsed-time frames, particles vs clause-initial markers, the orthography inventory, the
 *ka*/*kapab* and *konn* folding rules, the ODC-By reading of a bundled table (re-read today at
-https://opendatacommons.org/licenses/by/1-0/ [V]). Added: the mastery and feed-path rule (§2
+https://opendatacommons.org/licenses/by/1-0/ [V]). Added: the mastery and feed-path rule (notes
 header), answerable items for the sound concepts, rubric criteria, recognition-only flags,
 fallback item sources. No native speaker checked any of it.
 

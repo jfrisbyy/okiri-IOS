@@ -22,7 +22,7 @@ tag questions *ne?* and *viď?* (G10); `tykani-vs-vykani` names the singular *-l
 adjective with *vy* to one person (G29); `discourse-particles` names *přece*, *vždyť* and
 *snad* (G27). Totals move from 214 to 224 concepts (201 counted for level-up). The CNC data
 licence agreement was read today: it forbids commercial use of ORTOFON and ORAL data and of
-statistics derived from them, so judgement call 9 below is settled against them (notes §4).
+statistics derived from them, so judgement call 9 below is settled against them (notes §4 at the time; now `frequency/cs.md`).
 Still AI-drafted only; no native speaker has reviewed it, and none is promised.
 
 **Resolver revision (9 Dec 2026, session 8, after two AI reviews; `docs/curriculum/reviews/cs.md`).**
@@ -732,7 +732,7 @@ Notes on concepts, not new concepts. All are [I].
   `regional-accents`. They are proven by listening and reading items only (recognition on two
   days). Every other concept, including `diminutives`, `prefixed-verbs-meaning`,
   `word-formation`, `common-czech-endings`, `colloquial-syntax` and the colloquial vocabulary,
-  needs recall and, for grammar, a productive use (`notes/cs.md` §2, evidence convention).
+  needs recall and, for grammar, a productive use (`notes/cs.md`, "How entries are proven").
 
 ---
 
@@ -758,7 +758,7 @@ In rough order of impact:
    from the CNC licence agreement, which could not be read on 8 December. Read on 9 December
    2026 [V]: it limits use to research and forbids commercial use of the data "or any
    derivative work (including but not limited to statistics …)". ORTOFON and ORAL counts are
-   therefore out unless the CNC grants a separate commercial licence (`notes/cs.md` §4).
+   therefore out unless the CNC grants a separate commercial licence (`frequency/cs.md`, Sources).
 10. **Slovak clips** excluded from the Czech feed below C1.
 
 Added at the migration to `docs/languages/STANDARD.md` (9 December 2026): the review's former

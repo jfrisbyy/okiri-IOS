@@ -1,13 +1,39 @@
-# Haitian Creole (ht): reviews, resolution and verdict
+```gate
+language: ht
+reviewer_a: workflow reviewA:ht 2026-12-09 (AI, linguistic accuracy)
+reviewer_b: workflow reviewB:ht 2026-12-09 (AI, pedagogy and completeness)
+resolver: workflow resolver:ht 2026-12-09 (AI); migration to STANDARD.md 2026-12-09
+independent: yes
+findings_a: 12
+findings_b: 13
+applied: 25
+rejected: 0
+owner: 17
+open: 0
+```
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:**
-`docs/curriculum/ht.md` (the map) and `docs/curriculum/notes/ht.md` (the teaching notes), as
-the author left them: 197 concepts (183 before the author's pass; 14 added, one re-levelled),
-197 notes blocks, `validate.py` OK. Format: `docs/curriculum/notes/README.md` §4.
+# Haitian Creole (ht, Kreyòl ayisyen): reviews and disagreement log
+
+**Status:** resolved, session 8 (languages B), 9 December 2026; migrated the same day from the
+interim format (`docs/curriculum/notes/README.md` §4) to `docs/languages/STANDARD.md` §2.6. Every
+original finding is kept, with its severity and wording; the tables now carry the file, concept and
+outcome columns the standard asks for, and the interim open items are owner rows in the log.
+
+**Files reviewed:** `docs/curriculum/ht.md` (the map) and the interim `docs/curriculum/notes/ht.md`
+(the teaching notes), as the author left them: 197 concepts (183 before the author's pass; 14
+added, one re-levelled), 197 notes blocks plus §1 completeness, §3 pronunciation and §4 frequency,
+`validate.py` OK. At the migration those notes were split into `notes/ht.md`, `phonology/ht.md`
+and `frequency/ht.md`, and the §1 table became the map's coverage block; what changed that the
+reviewers did not see is listed under "Post-review changes (migration)". Section references below
+of the form "notes §n" are to the interim notes file.
+
+**Blockers.** Neither reviewer raised a blocker; the interim verdict was PASS WITH OPEN ITEMS, so
+no concept is marked pending. Outcomes: all 25 findings applied (22 in full, 3 in part: B1, B3,
+B7); 0 rejected; the parts not applied are owner rows in the log.
 
 **AI only.** Both reviewers and the resolver are AI. **No native speaker checked any of this
 work, and none is promised.** Claims about Kreyòl that nobody opened at a source today stay [I];
-the open items in §5 say which ones matter.
+the owner rows of the disagreement log say which ones matter.
 
 Each reviewer worked without seeing the other's findings. Reviewer A checked linguistic
 accuracy and opened the English Wikipedia article "Haitian Creole" today. Reviewer B checked
@@ -49,53 +75,51 @@ the §2 intro states the engine's proof rule and the feed path. `validate.py` re
 
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
-Reviewer A judged placement against the usual order of US university courses (*Ann pale
-kreyòl*, FSI, ACTFL) [I] and checked forms against the English Wikipedia article [V]. No files
-were edited. Overall: PASS WITH OPEN ITEMS; four majors, no blocker.
+Reviewer A judged placement against the usual order of US university courses (*Ann pale kreyòl*,
+FSI, ACTFL) [I] and checked forms against the English Wikipedia article "Haitian Creole" [V,
+secondary]. No files were edited. Overall: PASS WITH OPEN ITEMS; four majors, no blocker.
 
-| # | Severity | Finding (short) | Concepts |
-|---|---|---|---|
-| A1 | major | Determiner rule stated wrongly: *an* also after final *mi*, *mou*, *ni*, *nou* (the "family" type); *lan* is after an oral consonant that follows a nasal vowel, not "remaining nasal contexts"; *lan* is a free variant of *nan*; *a* after nasal consonant + most oral vowels. | `determiner-allomorphs`, `nasal-assimilation` |
-| A2 | major | Clause-final *ye* is A2, but the A1 how-are-you greeting and where-is question need it. | `ye-clause-final`, `greetings-politeness`, `directions-vocab` |
-| A3 | major | *va* glossed as "more certain" future: backwards; *pral* is the near or definite future, *va*/*a* the plain or indefinite one; *ava* missing. | `future-va` |
-| A4 | major | The native *gen* elapsed-time frame is listed as a French calque error; the grader would mark correct Kreyòl wrong. | `duration-and-frequency-ht` |
-| A5 | minor | The pointing demonstrative is needed at A1 for transactions; *sila* (*sila a*) missing. | `demonstrative-sa`, `everyday-transactions` |
-| A6 | minor | Clause-initial markers (*atò*, *enben*, *alò*) mixed into the sentence-final particle list. | `sentence-final-particles`, `spoken-fillers` |
-| A7 | minor | Orthography incomplete: 32 symbols, *ui*, *oun*, *ng*, *h* missing from the concept and the §3 table. | `official-1979-spelling`, `nasal-vowels-ht` |
-| A8 | minor | Folding rules 2 and 3 contradict each other on *ka*/*kapab*; rule 3 merges habitual *konn* with the verb *konnen*. | notes §4 |
-| A9 | minor | *gen tan* and inchoative *vin* missing; *toujou* glossed "keep on" instead of "still". | `completive-fin-sot`, `aspectual-verbs` |
-| A10 | minor | `tma-combinations` repeats *t ap*, omits *te va*/*t a*, and claims past habitual (which is in `habitual-konn`). | `tma-combinations` |
-| A11 | minor | "carnival (*rara*)" conflates two traditions. | `arts-culture-vocab` |
-| A12 | minor | *janm* ("ever") listed as a frequency adverb; *detanzantan*, *kèk fwa* missing. | `duration-and-frequency-ht` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `determiner-allomorphs`, `nasal-assimilation` | major | Determiner rule stated wrongly: *an* also after final *mi*, *mou*, *ni*, *nou* (the "family" type); *lan* is after an oral consonant that follows a nasal vowel, not "remaining nasal contexts"; *lan* is a free variant of *nan*; *a* after nasal consonant + most oral vowels. | applied; V15 confirmation owner (log L2) |
+| A2 | map, notes | `ye-clause-final`, `greetings-politeness`, `directions-vocab` | major | Clause-final *ye* is A2, but the A1 how-are-you greeting and where-is question need it. | applied (chunk option); owner may prefer the move (log L1) |
+| A3 | map, notes | `future-va` | major | *va* glossed as "more certain" future: backwards; *pral* is the near or definite future, *va*/*a* the plain or indefinite one; *ava* missing. | applied |
+| A4 | map, notes | `duration-and-frequency-ht` | major | The native *gen* elapsed-time frame is listed as a French calque error; the grader would mark correct Kreyòl wrong. | applied |
+| A5 | map, notes | `demonstrative-sa`, `everyday-transactions` | minor | The pointing demonstrative is needed at A1 for transactions; *sila* (*sila a*) missing. | applied (chunk option; log L9) |
+| A6 | map, notes | `sentence-final-particles`, `spoken-fillers` | minor | Clause-initial markers (*atò*, *enben*, *alò*) mixed into the sentence-final particle list. | applied |
+| A7 | map, notes (now phonology) | `official-1979-spelling`, `nasal-vowels-ht` | minor | Orthography incomplete: 32 symbols, *ui*, *oun*, *ng*, *h* missing from the concept and the §3 table. | applied |
+| A8 | notes §4 (now frequency) | folding rules | minor | Folding rules 2 and 3 contradict each other on *ka*/*kapab*; rule 3 merges habitual *konn* with the verb *konnen*. | applied |
+| A9 | map, notes | `completive-fin-sot`, `aspectual-verbs` | minor | *gen tan* and inchoative *vin* missing; *toujou* glossed "keep on" instead of "still". | applied; V15 check owner (log O2) |
+| A10 | notes | `tma-combinations` | minor | `tma-combinations` repeats *t ap*, omits *te va*/*t a*, and claims past habitual (which is in `habitual-konn`). | applied |
+| A11 | map, notes | `arts-culture-vocab` | minor | "carnival (*rara*)" conflates two traditions. | applied |
+| A12 | map, notes | `duration-and-frequency-ht` | minor | *janm* ("ever") listed as a frequency adverb; *detanzantan*, *kèk fwa* missing. | applied |
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
 Reviewer B checked structure (197 blocks, one per id; all 60 can-do ids and all 103 shared ids
 served; `validate.py` OK), evidence tags (spot-checks honest; FW2 test-split ranks consistent:
 *te* 13, *ap* 20, *pral* 29, *bezwen* 83) and the licence at the source. Overall: no blocker,
 seven majors.
 
-| # | Severity | Finding (short) | Where |
-|---|---|---|---|
-| B1 | major | A bundled FineWeb-2 rank table is plausibly a Derivative Database, not a Produced Work, so ODC-By §4.2a and §4.4 require conveying that file under ODC-By with no added restrictions; "does not require releasing that table under the same licence" is wrong. | notes §4 |
-| B2 | major | About a dozen concepts the notes treat as recognition-only are not flagged in the map, so the engine would ask for recall (of insults, in one case) or a productive use the notes defer. | map; notes |
-| B3 | major | Mastery evidence not in the engine's terms: 26 blocks with none or a bare "rubric", many bars below 0.85, no feed-path evidence anywhere. | notes §2 |
-| B4 | major | A1 grammar (`determiner-allomorphs`) and C2 register depend on pronunciation concepts with no proof path, so they can stall. | `nasal-vowels-ht`, `no-front-rounded-vowels` and dependents |
-| B5 | major | A1 question role-play needs clause-final *ye*, which is A2. | `questions-eske-and-question-words`, `greetings-politeness`, `ye-clause-final` |
-| B6 | major | An unverified, hard five-way rule gates A1; "*la* everywhere accepted with correction" contradicts an 80% A1 bar. | `determiner-allomorphs` |
-| B7 | major | A1–A2 blocks depend on captioned clips that do not exist yet, with no fallback source. | `bare-verb-reading`, `question-intonation`, `object-pronoun-position`, `short-forms-in-speech` |
-| B8 | minor | Bare [V-doc] tags with no document; MIT-Haiti CC BY-NC-SA tagged V-doc though the doc marks it [I, secondary]. | notes §2–§4 |
-| B9 | minor | Share-alike reasoning inconsistent between Wikipedia text and FineWeb-2; the `ht.` host rule silently drops ht.wikipedia.org; CMU condition 1 missing. | notes §4 |
-| B10 | minor | Rhymes & tales show pre-1979 spellings to learners at all levels while the concept is C1. | `literary-and-older-forms-recognition-ht` |
-| B11 | minor | Prerequisite and evidence gaps: age needs `numbers-time`; posts need the spelling concept; `typing-kreyol-accents` mastered only on A2 answers; accents in the A1 spelling score unclear. | `introducing-yourself`, `simple-online-posts`, `typing-kreyol-accents`, `official-1979-spelling` |
-| B12 | minor | §1 claims more than the map rows: verbs used as nouns not in `word-building`; the S3 fading policy in no concept. | `word-building`, `short-forms-in-speech` |
-| B13 | minor | The shared reading-gate base set includes `clothing-vocab` and `weather-vocab`, which ht places at A2. | map; `ConceptTaxonomy.baseConceptIds` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes §4 (now frequency) | ODC-By reading | major | A bundled FineWeb-2 rank table is plausibly a Derivative Database, not a Produced Work, so ODC-By §4.2a and §4.4 require conveying that file under ODC-By with no added restrictions; "does not require releasing that table under the same licence" is wrong. | applied in part; lawyer question owner (log L7); superseded for the shipped path at the migration (log O12) |
+| B2 | map, notes | recognition-only flags | major | About a dozen concepts the notes treat as recognition-only are not flagged in the map, so the engine would ask for recall (of insults, in one case) or a productive use the notes defer. | applied (two kept productive; log L4) |
+| B3 | notes §2 | mastery evidence in all blocks | major | Mastery evidence not in the engine's terms: 26 blocks with none or a bare "rubric", many bars below 0.85, no feed-path evidence anywhere. | applied in part; per-concept feed items owner (log L6) |
+| B4 | map, notes | `nasal-vowels-ht`, `no-front-rounded-vowels` and dependents | major | A1 grammar (`determiner-allomorphs`) and C2 register depend on pronunciation concepts with no proof path, so they can stall. | applied (first option; log L5) |
+| B5 | map, notes | `questions-eske-and-question-words`, `greetings-politeness`, `ye-clause-final` | major | A1 question role-play needs clause-final *ye*, which is A2. | applied (same change as A2; log L1) |
+| B6 | map, notes | `determiner-allomorphs` | major | An unverified, hard five-way rule gates A1; "*la* everywhere accepted with correction" contradicts an 80% A1 bar. | applied; content on nasal cases waits for V15 (log L2) |
+| B7 | notes | `bare-verb-reading`, `question-intonation`, `object-pronoun-position`, `short-forms-in-speech` | major | A1–A2 blocks depend on captioned clips that do not exist yet, with no fallback source. | applied in part; policy owner (log L10) |
+| B8 | notes §2–§4 | evidence tags | minor | Bare [V-doc] tags with no document; MIT-Haiti CC BY-NC-SA tagged V-doc though the doc marks it [I, secondary]. | applied |
+| B9 | notes §4 (now frequency) | share-alike reasoning; `ht.` host rule; CMU conditions | minor | Share-alike reasoning inconsistent between Wikipedia text and FineWeb-2; the `ht.` host rule silently drops ht.wikipedia.org; CMU condition 1 missing. | applied |
+| B10 | map, notes | `literary-and-older-forms-recognition-ht` | minor | Rhymes & tales show pre-1979 spellings to learners at all levels while the concept is C1. | applied |
+| B11 | map, notes | `introducing-yourself`, `simple-online-posts`, `typing-kreyol-accents`, `official-1979-spelling` | minor | Prerequisite and evidence gaps: age needs `numbers-time`; posts need the spelling concept; `typing-kreyol-accents` mastered only on A2 answers; accents in the A1 spelling score unclear. | applied |
+| B12 | map, notes §1 (now map coverage) | `word-building`, `short-forms-in-speech` | minor | §1 claims more than the map rows: verbs used as nouns not in `word-building`; the S3 fading policy in no concept. | applied |
+| B13 | map | `ConceptTaxonomy.baseConceptIds` | minor | The shared reading-gate base set includes `clothing-vocab` and `weather-vocab`, which ht places at A2. | applied; bundle owner (log O8) |
 
----
-
-## 3. Resolution table
+## Resolution (what changed for each finding)
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -127,89 +151,91 @@ seven majors.
 
 **Tally:** 25 findings. Accepted 22, partly 3 (B1, B3, B7), rejected 0.
 
----
-
-## 4. Disagreement log
-
-1. **Clause-final *ye* (A2 vs B5).** Both found the same gap; both offered the same two fixes
-   (move to A1, or chunk at A1). **Outcome:** chunk at A1, analysis at A2. Position for moving:
-   the frame is in lesson one. Position against: the analysis belongs with the other copula
-   contrasts, and A1 stays at 46. **Open** only if the owner prefers the move; a course-order
-   check of *Ann pale kreyòl* would settle it.
-2. **Determiner: correct and teach, or block (A1 vs B6).** A wanted the corrected table in the
-   files, tagged [V] secondary, with V15 confirming later. B wanted content blocked until V15 and
-   VD07 are checked, and the A1 gate narrowed. **Outcome:** both: the corrected table is in the
-   map and notes (the resolver confirmed it today), the A1 proof is narrowed to recognition plus
-   *la*/*a*, and content on the nasal cases waits for V15. **Open:** reading V15's determiner
-   section settles it.
-3. **Particles (A6 and B2).** A asked to split final particles from clause-initial markers; B
-   asked to flag `sentence-final-particles` recognition only or name where its productive use
-   lives. **Outcome:** both applied; the split leaves a clean set of final items, flagged
-   recognition only, with production modelled at C1 in `idiomatic-fluency`. No conflict.
-4. **Recognition-only list (B2).** B listed `reduplication-ht` and `formal-register` among the
-   receptive concepts. **Outcome:** kept productive with explicit criteria (B's own alternative):
-   an intensifying reduplication and a short formal turn are productions a B1 learner can give,
-   and the map row for `formal-register` already says "using the first politely".
-5. **Pronunciation prerequisites (B4).** B offered two fixes. **Outcome:** answerable items, not
-   removed prerequisites. Position for removal: fewer gates. Position against: the order "hear
-   nasal vowels, then choose the shape" is the pedagogy, and this pass adds rather than removes
-   links. No conflict with A, whose A1 fix depends on the nasal concepts.
-6. **Feed evidence granularity (B3, partly).** B asked for a feed line in every block. **Outcome:**
-   one default rule in the §2 intro, overridden per block where needed. **Open:** the
-   `MasteryRule` owner decides whether per-concept feed items are needed in data; if so they can
-   be generated from the rule.
-7. **Licence category (B1 vs the author).** The author read a bundled table as a Produced Work
-   (notice only); B read it as a Derivative Database (convey under ODC-By). **Outcome:** B's
-   reading adopted as the working plan because it is the safer one and fits the definitions
-   read today. **Open:** a lawyer's answer settles it; the question still has to be added to
-   `vocabulary-frequency-plan.md` §1.5 by that file's owner.
-8. **The *gen* frame (A4 vs the author).** The author listed *gen* + time as a French calque; A
-   says it is native. **Outcome:** A's position adopted on the resolver's own knowledge [I];
-   distribution against *fè* stays (verify) for V15.
-9. **Demonstrative placement (A5).** A offered a move to A1 or a prerequisite with a chunk note.
-   **Outcome:** chunk note only; a prerequisite from A1 on an A2 concept would fail validation.
-10. **Clips policy (B7, partly).** B noted that the can-do §3 rule governs maps, not lessons.
-   **Outcome:** sources named; the policy question is logged (notes §5 item 11). **Open:** the
-   owner says whether reviewed pipeline-written items may be used.
-
-No finding was rejected outright. A and B did not contradict each other elsewhere.
+**Tally:** 25 findings. Accepted 22, partly 3 (B1, B3, B7), rejected 0.
 
 ---
 
-## 5. Verdict
+## Disagreement log
 
-**PASS WITH OPEN ITEMS.**
+Every point where the reviewers disagreed with each other or with an earlier author judgement,
+every partly adopted finding, and every item the interim review left open. No finding was rejected
+outright. Rows L1–L10 are the interim log (four were "open"; they are owner rows here); rows
+O1–O11 are the interim open items and the author's open questions; O12 is the migration's frequency
+change. Every owner row is also a judgement call in the map (`docs/curriculum/ht.md`, calls 2–7,
+9, 11 and 12–24). 5 rows resolved, 17 owner, none open.
 
-No blocker was found. Every major that changes what is taught has been fixed in the map and the
-notes: the determiner table, the *va*/*pral* gloss, the *gen* frame, the A1 *ye* order, the
-recognition-only flags, the A1 determiner scope, the proof paths for the sound concepts and the
-mastery evidence. The map validates with 197 concepts and the notes have 197 blocks, one per id.
-The items below stay open; three come from majors resolved only in part (B1, B3, B7).
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| L1 | Clause-final *ye* at A1 (A2 vs B5) | Move to A1 or chunk at A1 | Same gap; same two options | Chunk at A1, analysis at A2 (`ye-clause-final` stays A2; A1 stays at 46) | The analysis belongs with the other copula contrasts; a course-order check of *Ann pale kreyòl* would settle a move (map judgement call 12) | owner |
+| L2 | Determiner: correct and teach, or block (A1 vs B6) | Put the corrected table in the files, tagged [V] secondary, V15 to confirm later | Block content until V15 and VD07 are checked; narrow the A1 gate | Both: corrected table in map and notes (confirmed by the resolver in the secondary source), A1 proof narrowed to recognition plus *la*/*a*, content on the nasal cases waits for V15 | Reading V15's determiner section settles it (map judgement calls 2 and 12) | owner |
+| L3 | Particles (A6 and B2) | Split final particles from clause-initial markers | Flag `sentence-final-particles` recognition only or name where its productive use lives | Both applied: clean set of final items, recognition only; production modelled at C1 in `idiomatic-fluency` | No conflict | resolved |
+| L4 | Recognition-only list (B2) | Not raised | Listed `reduplication-ht` and `formal-register` among the receptive concepts | Kept productive with explicit criteria (B's own alternative) | An intensifying reduplication and a short formal turn are productions a B1 learner can give; the map row for `formal-register` already says "using the first politely" | resolved |
+| L5 | Pronunciation prerequisites (B4) | Not raised (A's A1 fix depends on the nasal concepts) | Two fixes: remove prerequisites or add answerable items | Answerable items, prerequisites kept | "Hear nasal vowels, then choose the shape" is the pedagogy | resolved |
+| L6 | Feed evidence granularity (B3, partly) | Not raised | A feed line in every block | One default rule in the notes header, overridden per block where needed | The `MasteryRule` owner decides whether per-concept feed items are needed in data (map judgement call 14) | owner |
+| L7 | Licence category (B1 vs the author) | Not raised | Bundled table is a Derivative Database: convey under ODC-By | B's reading adopted as the working plan; since the migration FineWeb-2 is server-side only, so it no longer affects the shipped table | A lawyer's answer settles it; to be added to `vocabulary-frequency-plan.md` §1.5 by that file's owner (map judgement call 15) | owner |
+| L8 | The *gen* frame (A4 vs the author) | Native, not a calque | Not raised | A's position adopted on the resolver's own knowledge [I]; *gen*/*fè* distribution stays (verify) for V15 (log O2) | Marking native Kreyòl wrong would break the grader | resolved |
+| L9 | Demonstrative placement (A5) | Move to A1, or a prerequisite with a chunk note | Not raised | Chunk note only | A prerequisite from A1 on an A2 concept fails validation ("none above its dependent") | resolved |
+| L10 | Clips policy (B7, partly) | Not raised | Can-do §3 rule governs maps, not lessons; fallback sources needed | CMU and VOA fallback sources named in the four blocks | Whether reviewed pipeline-written lesson items may be used is the owner's policy call (map judgement call 16) | owner |
+| O1 | No native review (former open item 1) | Flags forms it cannot check in written sources | Flags unprovable items | Items stay [I] or (verify); AI reviewers check written sources only | None is promised (map judgement call 17) | owner |
+| O2 | V15/VD07 checks (former open item 2; A1, A3, A4, A9; interim notes §5 items 1 and 12) | Determiner table, *va*/*pral*, *gen*/*fè*, *sila*, *gen tan*, *vin*, *toujou*, *ava* | Forms in the 14 added concepts are [I] | No content on these forms or the nasal determiner cases until an AI reviewer pass checks V15 and VD07 | Written sources can settle them; none was opened in this session (map judgement call 13) | owner |
+| O3 | FE-21 exemption (former open item 6) | Not raised | Recognition-only grammar needs the exemption | Recorded for the FE-21 owner | Outside this session's files (map judgement call 18) | owner |
+| O4 | `docs/curriculum/README.md` index (former open item 7) | Not raised | Index still lists ht at 183 and no recognition-only ids | Hand-off recorded | Another owner edits that file (map judgement call 19) | owner |
+| O5 | Reading-gate base set (former open item 8; B13) | Not raised | Base set includes two concepts ht places at A2 | Proposal in the map summary | Needs the FE-21 bundle owner (map judgement call 20) | owner |
+| O6 | Owner confirmations (former open item 9) | A1 chunk decision (A2, A5) | A1 determiner scope (B6) | C1 → B1 move of `sentence-final-particles`; chunks for *ye* and *sa*; A1 scope of `determiner-allomorphs` all applied as resolver judgements | Owner confirms (map judgement calls 12 and 21) | owner |
+| O7 | Frequency build risks (former open item 10) | Folding contradictions (A8, applied) | MT-domain filter, Leipzig licence | Rules fixed; further MT domains, the Leipzig licence and the folding table remain | The folding table is AI-reviewed only, the biggest frequency risk (map judgement call 22) | owner |
+| O8 | Map (verify) items (former open item 11) | Not raised | Not raised | Bare-verb rule, accepted regional forms, *tèt*/*kò*, AKA adoption, greeting time switch, the "Haitian dollar" stay (verify) | Map judgement calls 3, 4, 5, 7, 11 | owner |
+| O9 | Heritage path and A1 accent leniency (interim notes §5 item 9) | Not raised | B11 (accent scoring at A1) | `typing-kreyol-accents` and `official-1979-spelling` assume call 6 as proposed | Owner decisions (map judgement calls 6 and 9) | owner |
+| O10 | Spoken inventories (interim notes §5 item 10) | Not raised | Not raised | Particles, fillers and idioms need inventories from corrected captions; none invented | No captions counted yet (map judgement call 23) | owner |
+| O11 | Feed-path evidence and items before the clip pool (former open items 4 and 5) | Not raised | B3, B7 | See L6 and L10 | Same owner decisions (map judgement calls 14 and 16) | owner |
+| O12 | Frequency primary (migration) | Not raised | B1 (ODC-By obligations of a bundled FineWeb-2 table) | Changed at the migration: VOA Kreyòl (public domain) is the primary, CMU a companion, FineWeb-2 a server-side cross-check | STANDARD §2.4 does not list ODC-By 1.0 among allowed primary licences; the VOA licence was read 2026-12-09; the owner may add ODC-By and restore the interim choice (map judgement call 24) | owner |
 
-**Open items**
-1. **No native review.** Every Kreyòl form, rule and placement is AI-written and checked only by
-   two AI reviewers and an AI resolver. No native-speaker check exists or is promised.
-2. **V15/VD07 checks (A1, A3, A4, A9, author's §5).** The determiner table (now from a
-   secondary source), the fine *va*/*pral* contrast, the *gen*/*fè* frames, *sila*, *gen tan*,
-   *vin*, *toujou*, *ava*, *detanzantan*, *kèk fwa*, and the forms in the author's 14 added
-   concepts. No content on the nasal determiner cases until checked.
-3. **Licence (B1, partly).** Produced Work or Derivative Database under ODC-By; Common Crawl's
-   commercial-use advice; whether the ODC-By and CMU notices suffice. Add to
-   `vocabulary-frequency-plan.md` §1.5 (outside this session's files).
-4. **Feed-path evidence (B3, partly).** The §2 default rule needs the `MasteryRule` owner's
-   sign-off; per-concept feed items, if needed, are generated from it.
-5. **Items before the clip pool (B7, partly).** CMU and VOA audio must be cut and aligned before
-   the four clip-dependent blocks and the sound concepts can be tested from real audio; the owner
-   decides whether reviewed pipeline-written lesson items are allowed.
-6. **FE-21 exemption** for the recognition-only grammar ids `sentence-final-particles` and
-   `literary-and-older-forms-recognition-ht`.
-7. **Index not updated.** `docs/curriculum/README.md` still lists ht at 183 concepts and lists
-   no ht recognition-only ids; its owner should update it (197; the twelve ids in notes §1).
-8. **Reading-gate base set (B13).** The proposal in the map needs the FE-21 bundle owner.
-9. **Owner confirmations:** the C1 → B1 move of `sentence-final-particles`; the A1 chunk
-   decision for *ye* and *sa*; the A1 scope of `determiner-allomorphs`.
-10. **Frequency source:** whether to drop more suspected machine-translated domains beyond the
-    `ht.` host rule (62% of documents removed); the Leipzig licence (unread, anti-bot check);
-    the spelling and short-form folding table (AI-reviewed only).
-11. **Map (verify) items still open:** bare-verb rule, accepted regional forms, *tèt*/*kò*, AKA
-    spelling adoption, greeting time switch, the "Haitian dollar".
+## Post-review changes (migration)
+
+Changes made on 9 December 2026 when the files were moved to `docs/languages/STANDARD.md`. The two
+reviewers did not see them; a later review pass should.
+
+1. **Frequency primary switched** (substantive; log O12, map judgement call 24). FineWeb-2
+   `hat_Latn` (ODC-By 1.0) can no longer be the primary because ODC-By is not in STANDARD §2.4's
+   allowed set. The primary is now **VOA Kreyòl** (www.voanouvel.com), public domain: VOA's
+   Copyright Statement was re-read with curl at https://www.voanews.com/p/5338.html on 2026-12-09
+   [V]; AFP, AP and Reuters material is excluded. A v0 preview was counted today from the
+   www.voanouvel.com documents of FineWeb-2 `hat_Latn` train (commit af9c133; 17,969 documents,
+   3,576,217 tokens, 56,035 forms; top 1,000 forms 79.4% of tokens) [V computed]. CMU text stays a
+   companion, FineWeb-2 becomes a server-side cross-check (case A), so the B1 Derivative Database
+   question no longer touches a shipped file. Band edges `[500, 1000, 2000, 3000, 5000, 7000,
+   10000]` were proposed and version pins recorded.
+2. **Completeness checklist** added to the map (coverage block, STANDARD §3.4), built from the
+   interim §1 table and language-specific list. The domain assignments are the migration's
+   judgement; `late:` is used for `g-relative-basic` (relatives at B1); `g-case-system` and
+   `g-mood-full` are `n/a`. Every other domain had a concept (including `v-confusable-verbs`,
+   mapped to `serial-verbs-motion`, `verb-short-and-long-forms` and `false-friends`), so **no
+   concept was added**; ids, levels and prerequisites are unchanged and `validate.py` reports 197
+   concepts, OK. The map also gained a migration note in its header, judgement calls 12–24 (this
+   log's owner rows) and a line naming the new frequency primary.
+3. **Notes converted to the five STANDARD fields.** Interim labels were mapped (Form, Scope,
+   Contrast, Entry data, Frame by label, Content, Families → Form; Meaning and use, Situation,
+   Register boundary → Use; Typical errors, Notes, Native notes → Pitfalls; Teach and test,
+   Scoring, Content rule, Grader → Teach and prove), keeping the sub-labels. Fills the reviewers
+   did not see: **Use** from the map row (description and can-do ids) in 93 entries; **Form** from
+   the map row in 12 phrasing and register entries; **Pitfalls** from the map's contrast notes per
+   native language added to 31 entries (the only pitfall source for 8) and a general note tagged
+   [I] in 111 entries (no concept-specific pitfall had been recorded); a frequency-band line in
+   every vocabulary entry; **Sources** in all 197 entries (the map row's source column plus the
+   tags the entry carries). Cross-references to the old §1, §3, §4, §5 now point to the map's
+   coverage block, `phonology/ht.md`, `frequency/ht.md` and this file.
+4. **Phonology file** (`phonology/ht.md`) assembled from the interim §3 and the 16 pronunciation
+   blocks. New: the IPA vowel, nasal-vowel and consonant tables re-read today from the Wikipedia
+   "Haitian Creole" orthography table [V, secondary], which gives *on* as [ɔ̃] (the interim notes
+   wrote [õ]) and *r* as [ɣ]; the northern *a*/*an* before possessive pronouns [V, secondary];
+   per-concept **Common errors** and **Minimal pairs** where the interim blocks had none (labels
+   only, tagged [I]); the speech-technology risk paragraph (French spellings and dropped short forms
+   in ASR transcripts) [I].
+5. **Review file** restructured to the STANDARD tables; the interim open items and the author's §5
+   questions became owner rows; the interim resolution table is kept unchanged below the reviewer
+   tables.
+
+## Verdict
+
+**PASS WITH OPEN ITEMS** (interim verdict, kept). Gate status after the migration: no open row,
+17 owner rows, no blocker, no pending concept. The map validates with 197 concepts; the
+notes have 197 entries, one per id, in map order.

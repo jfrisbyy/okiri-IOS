@@ -1,17 +1,39 @@
-# Twi (tw): teaching notes, completeness check and frequency plan
+```gate
+language: tw
+concepts: 206
+written_by: session 8 author agent (interim notes, 9 Dec 2026), resolver revision 9 Dec 2026, migrated to STANDARD §2.2 by the session 8 migration agent, 2026-12-09
+```
 
-**Status:** author draft for session 8 (languages B), 9 December 2026. Written by Claude to the
-standard in `docs/curriculum/notes/README.md`. **AI only:** no native speaker or Akan linguist
-has reviewed the map or these notes, and none is assumed or promised. Two independent AI
-reviewer passes follow in `docs/curriculum/reviews/tw.md`, with the resolver's decisions.
+# Twi (tw): grammar and usage notes
 
-**Resolver revision (9 Dec 2026, session 8).** The resolver applied the accepted findings of
-both AI reviewers (A1–A16, B1–B14; decisions in `docs/curriculum/reviews/tw.md`). Map: 2
-concepts added (`noun-possession-associative` A1, `past-state-na` A2), `grammatical-tone`
-re-levelled B1 → A2, several descriptions corrected; **205 concepts**, `validate.py` OK. Notes:
-one block per id (205), corrected [V] claims (MasakhaPOS, ranks), D6 mastery convention,
-vocabulary size targets, AI-only wording throughout. Every Twi analysis the resolver added is
-[I].
+**Status:** the teaching notes of the Twi map, one entry per concept id in map order, in the
+format of `docs/languages/STANDARD.md` §2.2. Written by the session 8 author agent on
+9 December 2026 in the interim format (`docs/curriculum/notes/README.md`), reviewed by two
+independent AI reviewers and a resolver (`docs/curriculum/reviews/tw.md`), and migrated to the
+standard the same day. **AI only:** no native speaker or Akan linguist has reviewed the map or
+these notes, and none is assumed or promised.
+
+**What moved in the migration (9 December 2026).** The completeness table (old §1) is now the
+map's `## Completeness checklist` (coverage block plus the interim tables); the pronunciation,
+tone and phoneme notes (old §3) are `docs/curriculum/phonology/tw.md`; the frequency plan (old
+§4) is `docs/curriculum/frequency/tw.md`; the open questions (old §5) are `owner` rows in the
+review file's disagreement log and judgement calls 13–24 of the map. Each old block was
+converted field by field:
+- grammar: Form / Meaning and use / Typical errors / Teach and test became Form / Use /
+  Pitfalls / Teach and prove;
+- vocabulary: Scope, Frequency band and Entry data became Form; the map row's situations
+  became Use; Pitfalls were written in the migration for the blocks that had none ([I]);
+- pronunciation: Contrast became Form; the map row became Use; Pitfalls come from the old
+  hard-contrasts table (old §3.5) and the block's typical errors; Scoring and minimal-pair
+  families moved into Teach and prove; the full entry is in the phonology file;
+- phrasing and register: Frame by label became Form, Situation became Use and Register
+  boundary became Pitfalls.
+
+The **Sources** field is new: it names the map's source codes for the concept (the reference
+works were **not opened** for this file, so they keep their [I] tags) and the map row and
+example cell, whose attested spellings carry [V-att] tags. One entry is new
+(`confusable-verbs`), and `past-state-na` gained one sentence (past before the past); both are
+listed in `reviews/tw.md`, "Post-review changes (migration)".
 
 **Variety taught (from the map):** Asante Twi as spoken in Kumasi and in Twi media, written in
 the 1978 Unified Akan Orthography with the Asante spellings native writers use today (final -ɛ
@@ -20,143 +42,28 @@ accepted and taught for recognition at B2; Fante and Bono are recognition only (
 with English words is taught as real usage: accepted, never required
 [V-doc: `docs/curriculum/tw.md`, "Dialect, orthography and the code-switching decision"].
 
-**What was verified today (9 December 2026):**
-- the WAXAL dataset card on Hugging Face (`google/WaxalNLP`, README "Current Version: 2.0.0,
-  Last Updated: 03/2026"), including its per-provider licence tables, read at the source [V];
-- the Creative Commons Attribution 4.0 legal code, read at the source (grant, §3(a)
-  attribution, §2(a)(5)(B) no downstream restrictions, §4 database rights) [V];
-- the WAXAL `aka_asr` test split (`data/ASR/aka/aka-test-00000.parquet`, 482 MB), downloaded
-  and counted: 1,522 utterances, 33 speakers, 51,815 tokens and 4,711 word-form types after
-  normalisation; coverage, look-alike characters, Fante markers and English words [V computed];
-- the WAXAL `aka_asr` train split (six parquet shards), downloaded and counted the same way for
-  the rank bands in §4.5 [V computed; figures in §4.5];
-- the MasakhaPOS README (POS data "CC-BY-4.0-NC", code Apache 2.0) [V]. *Correction by the
-  resolver:* the README has no language list, so it cannot show whether Twi is covered; the
-  repository does have a Twi split, `data/twi/train.txt` (HTTP 200, 24,242 lines of token/UPOS
-  pairs), opened by the resolver on 9 Dec 2026 [V];
-- the Common Voice 17.0 Hugging Face record: "Effective October 2025, Mozilla Common Voice
-  datasets are now exclusively available through Mozilla Data Collective" [V].
+**Evidence tags** as in the standard: [V] opened at the named source on the stated date;
+[V computed] counted from a named file; [V-doc] from another Okiri document (named); [I] the
+author's knowledge, unchecked; *(judgement)* a placement or policy choice. **[V-att X via map]**:
+the spelling is attested per the map's [V-att] tag (WAX = WAXAL `twi_tts` test transcripts, not
+the `aka_asr` corpus counted for the frequency plan; AKN = akannews.com; FW2 = FineWeb-2
+`twi_Latn`); the gloss is [I]. Source codes AGY (Agyekum 2006, 2010), OBENG (Obeng 2003),
+YANK95 (Yankah 1995), OSAM, DOL88, FSI63, BOA05, SAAH, CHR, FORSON79 are the map's reference
+codes; full references in the map's Sources. **Every grammar, usage, tone and error claim below
+is [I] unless tagged otherwise**: the reference grammars were not opened by the author, the
+reviewers, the resolver or the migration. Ranks quoted below refer to the WAXAL `aka_asr`
+**test** split unless an entry says otherwise (method in `docs/curriculum/frequency/tw.md`).
 
-**Evidence tags** as in the standard: [V] opened today (URL in §6); [V computed] counted today
-from a named file; [V-doc] from another Okiri document (named); [I] my own knowledge, unchecked;
-*(judgement)* a placement or policy choice. **[V-att X via map]**: the spelling is attested
-per the map's [V-att] tag (WAX = WAXAL `twi_tts` test transcripts, not the `aka_asr` corpus
-counted here; AKN = akannews.com; FW2 = FineWeb-2 `twi_Latn`); the gloss is [I]. Source codes
-AGY (Agyekum 2006, 2010), OBENG (Obeng 2003), YANK95 (Yankah 1995), OSAM, DOL88, FSI63 and
-the others are the map's reference codes; full references in §6 and the map's Sources.
-**Every grammar, usage, tone and error claim in §2
-and §3 is [I]** unless tagged otherwise: the reference grammars (Christaller, Dolphyne,
-Schachter and Fromkin, Osam, Boadi, Saah, Agyekum, Obeng, Yankah, the FSI *Twi Basic Course*)
-were not opened in this pass. Twi forms below are morphemes, particles, function words, single
-citation forms and fixed greeting formulas, used as labels; **there are no example sentences**
-(`can-do.md` §3).
+**Old section references.** "Old notes §3.x" inside an entry is now `docs/curriculum/phonology/tw.md`; §4.x is `docs/curriculum/frequency/tw.md`.
 
-**Map revision made in this pass:** 8 concepts added, 1 re-levelled, 5 re-described, invented
-example sentences removed from the map's example cells, none renamed or removed; the map now
-has **203 concepts** (was 195) and passes `validate.py`
-[V computed: `python3 docs/curriculum/validate.py docs/curriculum/tw.md`, 9 Dec 2026]. After
-the resolver pass: **205 concepts** (53/46/38/29/23/16), `validate.py` OK [V computed].
-
----
-
-## §1 Completeness check
-
-Checklist from `notes/README.md` §5. "Added" marks a concept added to the map in this pass.
-
-### Grammar
-
-| # | Area | Covered by | Notes |
-|---|---|---|---|
-| G1 | Identity, description, existence, location | `copula-ye`, `copula-wo-location-having`, `copula-de-names`, `equative-ne`, `locative-postpositions`, added: `posture-verbs-location` | Twi splits "be" four ways (*yɛ*, *wɔ*, *de*, *ne*) and often locates with a posture verb [I]. *gyina*, *si*, *te* and *hyɛ* are top-30 word forms in the WAXAL Akan test transcripts [V computed]; senses are not disambiguated (*te* is also "hear" and the *te sɛ* of comparison) and the corpus is picture description, which inflates location talk. Existence is *wɔ* with *hɔ*, inside `copula-wo-location-having`. |
-| G2 | Nominal marking | `noun-plural-prefixes`, `definite-no-indefinite-bi`, `adjectives-after-noun`, `adjective-plural-agreement`, `counting-people-forms`, added (resolver): `noun-possession-associative` | No grammatical gender, no case, no live noun-class agreement; the old Niger-Congo class prefixes survive only as plural prefix pairs [I]. No classifiers; people have their own counting forms. Definiteness by *no*, specificity by *bi*. |
-| G3 | Pronouns, pro-drop | `subject-pronoun-prefixes`, `independent-pronouns`, `object-pronouns`, `possessive-pronouns`, `possessive-dea`, `demonstratives-yi-saa`, `reflexive-ho` (re-described: reciprocal), `indefinite-pronouns-tw` (added), `noun-possession-associative` (added by the resolver: possession between two nouns) | Subject is a verb prefix, so a full pronoun is emphatic; inanimate third-person objects are usually dropped, and *ɛno* (not *ɔno*) stands for a thing [I]. |
-| G4 | Verb agreement, person marking | `subject-pronoun-prefixes`, `vowel-harmony-atr` | One prefix per person; no number agreement beyond it. |
-| G5 | Present / non-past | `habitual-present`, `progressive-re` | The bare verb is habitual or stative, not "now". |
-| G6 | Past / perfective | `past-completive`, `perfect-a`, `past-and-perfect-negation`, added (resolver): `past-state-na` | The past of states and of the progressive is clause-initial *na* [I]. |
-| G7 | Future, intention | `future-be`, `future-negative`, `immediate-future-rebe` | |
-| G8 | Aspect | `progressive-re`, `perfect-a`, `habitual-present`, `aspect-choice-in-narrative`, `consecutive-clauses`, `posture-verbs-location` (added; stative perfects), `past-state-na` (added by the resolver; past progressive and past habitual) | Twi is aspect-prominent; the map treats it as the core of A1–B2. |
-| G9 | Negation | `negation-nasal-prefix`, `past-and-perfect-negation`, `future-negative`, `negation-in-serial-verbs`, added: `indefinite-pronouns-tw` | Negative pronouns (nobody, nothing, never: *obiara*, *hwee*, *da* with a negated verb) had no concept. |
-| G10 | Questions | `yes-no-questions`, `question-words-tw`, `question-intonation`, `focus-na` (question word plus *na*), `sentence-final-particles-tw` (added; *anaa* as a tag) | |
-| G11 | Imperatives, requests, hortatives | `imperatives-tw`, `optative-subjunctive`, `polite-requests`, `causative-ma` (added) | Let's is *ma yɛn-*; third-person wishes are the optative. |
-| G12 | Modality | `modals-tumi-ese-se`, `pe-want-se`, `optative-subjunctive`, `hedging-and-nuance` (*ebia*), `counterfactual-anka` | Permission is *tumi* or a *ma* construction; desire is *pɛ*; need and necessity *hia*, *ɛhia sɛ*; learned ability *nim* (resolver, added to `modals-tumi-ese-se`) [I]. |
-| G13 | Comparison | `comparative-sen` (re-described: equality with *te sɛ*) | Equality had no home. |
-| G14 | Quantity | `numbers-time`, `big-numbers-and-years` (re-described: ordinals), `counting-people-forms`, `quantifiers-tw` (re-levelled B1 → A2), `indefinite-pronouns-tw` (added) | |
-| G15 | Space, motion, direction | `locative-postpositions`, `directions-vocab`, `itive-ventive-prefixes`, `serial-verbs-basic`, added: `posture-verbs-location`, `from-until-fi-kosi` | Source and limit (*fi*/*firi* … *kɔsi*) had no concept. |
-| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `adverbial-clauses`, `everyday-connectors`, added: `frequency-and-duration-tw`, `from-until-fi-kosi` | Frequency and duration had no concept. |
-| G17 | Coordination | `conjunctions-tw` (re-described: *nso*), `everyday-connectors` | *nso* is the fifth most frequent word form in the WAXAL Akan test transcripts [V computed]. |
-| G18 | Adverbial subordination | `adverbial-clauses`, `conditionals-se-a`, `cause-and-consequence`, `concession-and-opposition`, added: `purpose-clauses-tw` | Purpose was missing. |
-| G19 | Relative clauses | `relative-clauses-a-no` | |
-| G20 | Complements, reported speech, indirect questions | `complementiser-se`, `reported-speech-se` (includes *bisa sɛ*), `pe-want-se` | Indirect questions are inside `reported-speech-se`; no separate concept needed *(judgement)*. |
-| G21 | Conditionals | `conditionals-se-a`, `counterfactual-anka` | |
-| G22 | Voice and valency | `impersonal-wo-passive`, `benefactive-ma`, `instrumental-de`, `reflexive-ho` (reciprocal), added: `causative-ma` | No passive morphology; serial verbs add participants. |
-| G23 | Mood, evidentials | `optative-subjunctive`, `counterfactual-anka`, `sentence-final-particles-tw` (added; hearsay *wɔse*) | No grammatical evidential system [I]; *wɔse* is a reportative formula. |
-| G24 | Non-finite forms, serial verbs | `serial-verbs-basic`, `complex-serial-constructions`, `negation-in-serial-verbs`, `consecutive-clauses`, added: `verbal-nouns-tw` | Twi has no infinitive or participle; verbal nouns and serialisation do their work. |
-| G25 | Information structure | `focus-na`, `topic-dee`, `emphasis-particles`, `stylistic-order-and-ellipsis` | Clefts are the *na* focus construction. |
-| G26 | Word formation | `word-building`, `verb-reduplication`, `adjective-plural-agreement`, `ideophones-and-intensifiers`, `verbal-nouns-tw` (added), `verb-noun-collocations` | |
-| G27 | Discourse and sentence-final particles | `spoken-fillers`, `emphasis-particles`, added: `sentence-final-particles-tw` | |
-| G28 | Ellipsis, cohesion, reference | `object-pronouns` (dropped inanimate objects), `written-cohesion`, `stylistic-order-and-ellipsis`, `narrative-consecutive-chains` | |
-| G29 | Honorific morphology | N/A as morphology: respect is lexical and pragmatic (`respect-titles-and-elders`, `time-of-day-greetings`, `formal-register`, `indirectness-and-face`, `royal-and-ceremonial-oratory`) | No polite pronoun and no honorific affixes [I]. |
-| G30 | Literary, archaic grammar | `biblical-and-literary-forms-recognition`, `akuapem-variant-recognition`, `royal-and-ceremonial-oratory` | Recognition only. |
-
-### Pronunciation, vocabulary, register, script
-
-| # | Area | Covered by | Notes |
-|---|---|---|---|
-| P1 | Segments, hard contrasts | `open-vowels-e-o`, `digraph-consonants`, `syllabic-nasals`, `vowel-harmony-atr`, `palatalisation-and-labialisation`, `nasalised-vowels` | |
-| P2 | Tone | `two-level-tones`, `grammatical-tone`, `downstep-and-sentence-melody`, `prosody-for-precision` | Tone is never written; taught and tested by ear only. |
-| P3 | Connected speech | `contractions-in-fast-speech`, `syllabic-nasals` (nasal assimilation), `vowel-harmony-atr` | `vowel-harmony-atr` counts here only for prefix–root harmony across the morpheme boundary; it is not a between-word process. |
-| P4 | Intonation | `question-intonation`, `expressive-intonation`, `downstep-and-sentence-melody` | |
-| P5 | Script–sound mapping | `alphabet-and-spelling-aloud`, `open-vowels-e-o`, `digraph-consonants` | Spelling hides tone, ATR and some nasality. |
-| P6 | Regional accents | `regional-accents`, `fante-and-bono-recognition`, `akuapem-variant-recognition` | Recognition only. |
-| V1 | Shared vocabulary ids | All shared ids of `can-do.md` §2 except `false-friends` [V computed: ids compared with the map] | `false-friends` left out: Twi has no lexifier relationship with any of the six native languages (stated in the map). `weather-vocab` and `clothing-vocab` moved to A2 (stated in the map). |
-| V2 | Lemma targets | Map "Summary across levels": ~900 / 1,800 / 2,800 / 4,500 / 6,500+ / 9,000+ | Planning numbers; §4.5 gives rank bands and what the corpus can support. |
-| V3 | Word formation, collocation | `word-building`, `verb-noun-collocations`, `verbal-nouns-tw`, `verb-reduplication`, `ideophones-and-intensifiers` | Serial-verb combinations are counted as phrase entries (§4.4). |
-| V4 | Culture-bound vocabulary | `akan-day-names`, `counting-people-forms`, `abusua-and-kinship`, `life-events-vocab`, `chieftaincy-and-tradition-vocab`, `food-drink-vocab`, `arts-culture-vocab`, `religious-expressions-in-speech`, `proverbs-and-references` | |
-| R1 | Address and politeness | `greetings-politeness`, `time-of-day-greetings`, `respect-titles-and-elders`, `polite-requests`, `left-hand-etiquette`, `visiting-and-hospitality`, `formal-register`, `indirectness-and-face` | |
-| R2 | Spoken vs written, online | `informal-messages`, `simple-online-posts`, `online-comments-and-replies`, `online-tone-and-register`, `broadcast-twi-register`, `literary-and-journalistic-register`, `professional-writing-register` | |
-| R3 | Varieties, code-switching | `twi-english-everyday-mixing`, `code-switching-register`, `register-switching`, `akuapem-variant-recognition`, `fante-and-bono-recognition`, `youth-and-street-slang-recognition`, `social-meaning-of-variation` | |
-| R4 | Strong language, taboo | `strong-language-awareness`, `verbal-taboos-and-euphemism`, `left-hand-etiquette` | Recognition only for insults. |
-| S1 | Orthography | `alphabet-and-spelling-aloud`, `open-vowels-e-o`, the map's spelling policy (Asante -ɛ forms, Unicode normalisation) | Latin script; no `script-` track needed. |
-| S2 | Typing and input | `alphabet-and-spelling-aloud` (typing ɛ and ɔ), `informal-messages` (chat stand-ins *3*, plain e/o) | Typing is inside an existing concept; no separate id *(judgement)*. Grader normalises look-alikes (§3.6). |
-| S3 | Reading aids and fading | N/A as a concept: tone is never written; the pitch-line aid lives on the pronunciation card from A1 [V-doc: map, pronunciation inventory notes] | Fading of the pitch line is an owner decision (§5 item 6). |
-
-### Twi-specific concepts beyond the checklist
-
-- **Split copula and location:** `copula-ye`, `copula-wo-location-having`, `copula-de-names`,
-  `equative-ne`, `posture-verbs-location`, `locative-postpositions` (body-part place nouns),
-  `past-state-na` (past of states).
-- **Noun + noun possession:** `noun-possession-associative`.
-- **Prefix-built verb word:** `subject-pronoun-prefixes`, `progressive-re`, `future-be`,
-  `perfect-a`, `immediate-future-rebe`, `itive-ventive-prefixes`, `negation-nasal-prefix`,
-  `optative-subjunctive`, `vowel-harmony-atr`.
-- **Serial verbs instead of prepositions:** `serial-verbs-basic`, `benefactive-ma`,
-  `instrumental-de`, `from-until-fi-kosi`, `causative-ma`, `complex-serial-constructions`,
-  `negation-in-serial-verbs`, `consecutive-clauses`, `narrative-consecutive-chains`.
-- **Focus and topic:** `focus-na`, `topic-dee`, `emphasis-particles`.
-- **Tone:** `two-level-tones`, `grammatical-tone`, `syllabic-nasals`,
-  `downstep-and-sentence-melody`.
-- **Reduplication and ideophones:** `verb-reduplication`, `adjective-plural-agreement`,
-  `ideophones-and-intensifiers`, `expressive-intonation`.
-- **Culture:** `akan-day-names`, `counting-people-forms`, `abusua-and-kinship`,
-  `life-events-vocab`, `time-of-day-greetings`, `respect-titles-and-elders`,
-  `left-hand-etiquette`, `visiting-and-hospitality`, `condolence-and-congratulation`,
-  `religious-expressions-in-speech`, `market-bargaining`, `chieftaincy-and-tradition-vocab`,
-  `proverbs-recognition`, `proverbs-in-use`, `royal-and-ceremonial-oratory`.
-- **Not in the map, judged not needed:** noun-class agreement, case, grammatical gender,
-  classifiers, honorific morphology, evidential morphology [I]. Talking-drum language is a
-  note inside `royal-and-ceremonial-oratory`, not a concept.
-
----
-
-## §2 Grammar and usage notes, per concept
-
-Order: level, then category (grammar, vocabulary, pronunciation, phrasing, register), then map
-order. Recognition-only concepts say so. Tone is never tested by typing.
+**No invented Twi sentences.** Forms below are morphemes, particles, function words, single
+citation forms and fixed greeting formulas, used as labels (`can-do.md` §3; STANDARD ground
+rules). Recognition-only concepts say so. Tone is never tested by typing.
 
 **Mastery evidence (the D6 rule, `docs/curriculum-map.md` §8, applies to every block unless it
 says otherwise; resolver, 9 Dec 2026).** Recognition on day 1 and recall on a later day,
 without repeating the same item; for grammar, **two independent productive routes** (typed,
-Say it, scene). "Teach and test" lines name the item types; this convention says how they
+Say it, scene). "Teach and prove" lines name the item types; this convention says how they
 count, on both paths:
 - **Lesson path:** micro-lesson items (recognition); typed recall in a fill-blank or tile item
   on a later day (recall); for grammar a typed production item plus either a Say-it line or a
@@ -182,1635 +89,1481 @@ count, on both paths:
 the Akuapem variant where one exists, the plural, a pitch line (audio), and an English-loan
 flag; verbs add the past form and serial uses. **Size targets** *(judgement; planning numbers,
 resolver, 9 Dec 2026)* divide the map's cumulative lemma targets among the vocabulary
-concepts; the rest of each band comes from the frequency stream (§4.5, tap-to-learn and
+concepts; the rest of each band comes from the frequency stream (`docs/curriculum/frequency/tw.md`, Targets and bands; tap-to-learn and
 per-lemma review) and counts toward the receptive estimate, not toward level-up.
 
 | Level | Concept: lemma target (band: R = frequency-ranked from WAXAL, P = domain-pinned list) | Concepts | Stream | Cumulative |
 |---|---|---|---|---|
 | A1 | everyday 300 R; numbers-time 60 R; family 30 P; food-drink 50 P; home 40 R; colors 15 R; body 40 R; places-town 40 P; directions 20 P; jobs 30 P; days-months-seasons 25 P; common-adjectives 40 R; common-verbs 80 R; counting-people 10 P; akan-day-names 14 P | ~794 | ~100 pinned function words and formulas | ~900 |
 | A2 | shopping-money 60 P; big-numbers 30 P; travel-transport 60 P; health 60 P; daily-routine 50 R; leisure-sports 60 P; describing-people 50 R; feelings 30 P; nature-animals 80 R; clothing 40 R; weather 30 P | ~550 | ~350 (ranks 901–1,800) | ~1,800 |
-| B1 | work-study 150; technology 60; housing 60; everyday-admin 60; ideophones 60; abusua 40; life-events 60 (all P) | ~490 | ~510 | ~2,800 |
+| B1 | work-study 150; technology 60; housing 60; everyday-admin 60; ideophones 60; abusua 40; life-events 60; confusable-verbs 20 (all P) | ~510 | ~490 | ~2,800 |
 | B2 | news-media 200; society-politics 200; business 150; science-environment 150; arts-culture 150; word-building 150; chieftaincy 100 (all P) | ~1,100 | ~600 | ~4,500 |
 | C1 | academic 400; proverbs-and-references 150 phrase entries; synonym-precision 200; youth-slang 150 (recognition) (all P) | ~900 | ~1,100 | ~6,500 |
-| C2 | connotation-and-nuance 300; rare-and-literary 500 (all P) | ~800 | ~1,700 | ~9,000 | Native-language error notes
-use the codes en, es, zh-Hans, hi, pt-BR, fr; "heritage" means Ghanaian-heritage learners, the
+| C2 | connotation-and-nuance 300; rare-and-literary 500 (all P) | ~800 | ~1,700 | ~9,000 |
+
+Native-language error notes use the codes en, es, zh-Hans, hi, pt-BR, fr; "heritage" means Ghanaian-heritage learners, the
 core audience [V-doc: map].
 
-### A1
+## A1
 
-#### `svo-word-order` · A1 · grammar
-- **Form:** subject (noun or prefix) + verb + object; adjectives, numbers and determiners follow
-  the noun; place nouns follow their ground (`locative-postpositions`).
-- **Meaning and use:** the frame for every early clause; order is rigid, so it is the main way
-  to tell subject from object (no case).
-- **Typical errors:** en, es, fr, pt-BR: put adjectives or determiners before the noun; hi:
-  verb-final drift (Hindi is SOV); zh-Hans: little trouble with SVO.
-- **Teach and test:** taught through chunks with one slot changed; test by ordering tiles of
-  morpheme labels and by listening for who did what. Mastery: correct order in productive items.
+### `svo-word-order`
+- **Form:** subject (noun or prefix) + verb + object; adjectives, numbers and determiners follow the noun; place nouns follow their ground (`locative-postpositions`).
+- **Use:** the frame for every early clause; order is rigid, so it is the main way to tell subject from object (no case).
+- **Pitfalls:** en, es, fr, pt-BR: put adjectives or determiners before the noun; hi: verb-final drift (Hindi is SOV); zh-Hans: little trouble with SVO.
+- **Teach and prove:** taught through chunks with one slot changed; test by ordering tiles of morpheme labels and by listening for who did what. Mastery: correct order in productive items.
+- **Sources:** map source column: FSI63 [I]; OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *me-* + verb + object (labels); *nsuo* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `subject-pronoun-prefixes` · A1 · grammar
-- **Form:** *me-*, *wo-*, *ɔ-*/*o-*, *ɛ-*/*e-*, *yɛ-*/*ye-*, *mo-*, *wɔ-*/*wo-* on the verb; the
-  vowel of the prefix follows the root by `vowel-harmony-atr`.
-- **Meaning and use:** obligatory person marking; one third-person form for he and she, *ɛ-*
-  for inanimate it. Second singular *wo-* and third plural *wɔ-* differ by vowel quality
-  (and tone), a listening trap. Before advanced-root verbs, third plural *wɔ-* is written
-  *wo-*, the same as second singular; the two then differ by tone only (`grammatical-tone`).
-  Grading accepts either reading where context does not decide.
-- **Typical errors:** en, fr, es, pt-BR: look for a he/she split; everyone: confuses *wo-* and
-  *wɔ-* in listening; writing the prefix as a separate word is accepted (spelling tolerance).
-- **Teach and test:** prefix + one high-frequency verb grid; production by choosing the prefix
-  for a pictured person. At A1 the *wo-*/*wɔ-* split is tested by meaning (pictured referent),
-  not by ear; audio discrimination waits for `vowel-harmony-atr` and `grammatical-tone` (A2).
+### `subject-pronoun-prefixes`
+- **Form:** *me-*, *wo-*, *ɔ-*/*o-*, *ɛ-*/*e-*, *yɛ-*/*ye-*, *mo-*, *wɔ-*/*wo-* on the verb; the vowel of the prefix follows the root by `vowel-harmony-atr`.
+- **Use:** obligatory person marking; one third-person form for he and she, *ɛ-* for inanimate it. Second singular *wo-* and third plural *wɔ-* differ by vowel quality (and tone), a listening trap. Before advanced-root verbs, third plural *wɔ-* is written *wo-*, the same as second singular; the two then differ by tone only (`grammatical-tone`). Grading accepts either reading where context does not decide.
+- **Pitfalls:** en, fr, es, pt-BR: look for a he/she split; everyone: confuses *wo-* and *wɔ-* in listening; writing the prefix as a separate word is accepted (spelling tolerance).
+- **Teach and prove:** prefix + one high-frequency verb grid; production by choosing the prefix for a pictured person. At A1 the *wo-*/*wɔ-* split is tested by meaning (pictured referent), not by ear; audio discrimination waits for `vowel-harmony-atr` and `grammatical-tone` (A2).
+- **Sources:** map source column: FSI63 [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *mekɔ*, *wokɔ*, *ɔkɔ*, *yɛkɔ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `independent-pronouns` · A1 · grammar
-- **Form:** *me*, *wo*, *ɔno*, *yɛn*, *mo*, *wɔn* [V-doc: map]; *ɛno* (it, that one) for a
-  thing [I].
-- **Meaning and use:** standing alone (one-word answers), after *ne* (and, with), before
-  *deɛ* or *na* for contrast and focus; using one before a prefixed verb adds emphasis. *ɔno*
-  is for people (often animals); for things *ɛno*, or nothing [I].
-- **Typical errors:** en, es: add the free pronoun to every clause, which sounds insistent;
-  everyone: uses *ɔno* for things; heritage: fine.
-- **Teach and test:** "who? me" answers first, then contrast with *deɛ* at B1; test with
-  short answers and with the free-versus-prefix choice.
+### `independent-pronouns`
+- **Form:** *me*, *wo*, *ɔno*, *yɛn*, *mo*, *wɔn* [V-doc: map]; *ɛno* (it, that one) for a thing [I].
+- **Use:** standing alone (one-word answers), after *ne* (and, with), before *deɛ* or *na* for contrast and focus; using one before a prefixed verb adds emphasis. *ɔno* is for people (often animals); for things *ɛno*, or nothing [I].
+- **Pitfalls:** en, es: add the free pronoun to every clause, which sounds insistent; everyone: uses *ɔno* for things; heritage: fine.
+- **Teach and prove:** "who? me" answers first, then contrast with *deɛ* at B1; test with short answers and with the free-versus-prefix choice.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *me*, *ɔno*, *wɔn*, *ɛno* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `object-pronouns` · A1 · grammar
+### `object-pronouns`
 - **Form:** *me*, *wo*, *no*, *yɛn*, *mo*, *wɔn* after the verb; *no* for him or her.
-- **Meaning and use:** a known inanimate object is normally left out rather than said as *no*
-  [I]; *no* the pronoun and *no* the determiner are told apart by position.
-- **Typical errors:** en, fr, es: say *no* for "it" every time; fr, es, pt-BR: put the object
-  before the verb (clitic habit).
-- **Teach and test:** contrast human and thing objects; listening items where the object is
-  dropped; production with a pictured person as object.
+- **Use:** a known inanimate object is normally left out rather than said as *no* [I]; *no* the pronoun and *no* the determiner are told apart by position.
+- **Pitfalls:** en, fr, es: say *no* for "it" every time; fr, es, pt-BR: put the object before the verb (clitic habit).
+- **Teach and prove:** contrast human and thing objects; listening items where the object is dropped; production with a pictured person as object.
+- **Sources:** map source column: FSI63 [I]; OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *no* (him, her) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `possessive-pronouns` · A1 · grammar
-- **Form:** *me*, *wo*, *ne*, *yɛn*, *mo*, *wɔn* before the noun; contracted *m'*, *w'*, *n'*
-  before a vowel (*w'anim*, *n'ani* [V-att WAX via map]).
-- **Meaning and use:** possession and kinship; the same set builds place words (*ne so*,
-  *ne nkyɛn*) and the reflexive (*ne ho*).
-- **Typical errors:** everyone: hears *ne* (his/her) as *ne* (and); en: places the possessor
-  after the noun in copied English "of" structures.
-- **Teach and test:** family photos and "my/your" items; recognition of contracted forms in
-  audio; apostrophe forms ' and ’ both accepted.
+### `possessive-pronouns`
+- **Form:** *me*, *wo*, *ne*, *yɛn*, *mo*, *wɔn* before the noun; contracted *m'*, *w'*, *n'* before a vowel (*w'anim*, *n'ani* [V-att WAX via map]).
+- **Use:** possession and kinship; the same set builds place words (*ne so*, *ne nkyɛn*) and the reflexive (*ne ho*).
+- **Pitfalls:** everyone: hears *ne* (his/her) as *ne* (and); en: places the possessor after the noun in copied English "of" structures.
+- **Teach and prove:** family photos and "my/your" items; recognition of contracted forms in audio; apostrophe forms ' and ’ both accepted.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *me*, *ne* (labels); *w'anim* [V-att WAX], *n'ani* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `noun-possession-associative` · A1 · grammar
-- **Form:** possessor noun + possessed noun, no linker; the possessed noun's tone may change
-  [I] (added by the resolver, 9 Dec 2026). The same order builds compounds and the place
-  words (noun + *so*, *mu*, *anim*).
-- **Meaning and use:** "Kofi's house", "the teacher's child"; family, home and names from the
-  first lesson.
-- **Typical errors:** en: looks for *'s*; es, fr, pt-BR: put the possessed noun first with a
-  "de/of" word; hi: looks for a *kā*-type linker; zh-Hans: looks for 的.
-- **Teach and test:** whose-is-it pictures; order tiles of two nouns; the tone change is heard,
-  not graded. Mastery: correct order in typed recall and in one scene turn.
-#### `copula-ye` · A1 · grammar
+### `noun-possession-associative`
+- **Form:** possessor noun + possessed noun, no linker; the possessed noun's tone may change [I] (added by the resolver, 9 Dec 2026). The same order builds compounds and the place words (noun + *so*, *mu*, *anim*).
+- **Use:** "Kofi's house", "the teacher's child"; family, home and names from the first lesson.
+- **Pitfalls:** en: looks for *'s*; es, fr, pt-BR: put the possessed noun first with a "de/of" word; hi: looks for a *kā*-type linker; zh-Hans: looks for 的.
+- **Teach and prove:** whose-is-it pictures; order tiles of two nouns; the tone change is heard, not graded. Mastery: correct order in typed recall and in one scene turn.
+- **Sources:** map source column: FSI63 [I]; DOL88 [I]; added by the resolver, 9 Dec 2026 (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: possessor noun + possessed noun (labels) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
+
+### `copula-ye`
 - **Form:** *yɛ*, negative *nyɛ*; with a prefix (*ɛyɛ*).
-- **Meaning and use:** identity and class membership, and qualities with some adjectives;
-  impersonal *ɛyɛ* for "it is (good, sweet, how much)".
-- **Typical errors:** es, pt-BR: map ser/estar wrongly (location is not *yɛ*); en: uses *yɛ*
-  for location and names.
-- **Teach and test:** taught as one of four "be" verbs with a picture sort (who, where, name,
-  this-is); mastery: right copula in fresh items.
+- **Use:** identity and class membership, and qualities with some adjectives; impersonal *ɛyɛ* for "it is (good, sweet, how much)".
+- **Pitfalls:** es, pt-BR: map ser/estar wrongly (location is not *yɛ*); en: uses *yɛ* for location and names.
+- **Teach and prove:** taught as one of four "be" verbs with a picture sort (who, where, name, this-is); mastery: right copula in fresh items.
+- **Sources:** map source column: FSI63 [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *yɛ*, *nyɛ* [I]; *Ɛnyɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `copula-wo-location-having` · A1 · grammar
+### `copula-wo-location-having`
 - **Form:** *wɔ* (be at, have); negative *nni* for both; *wɔ hɔ* for existence.
-- **Meaning and use:** location, possession and existence; the negative is suppletive.
-- **Typical errors:** everyone: negates with *n-* + *wɔ* instead of *nni*; en: uses a "have"
-  verb other than *wɔ*.
-- **Teach and test:** positive/negative pairs by audio; picture questions about where and
-  who has what. Posture verbs (`posture-verbs-location`) extend it at A2.
+- **Use:** location, possession and existence; the negative is suppletive.
+- **Pitfalls:** everyone: negates with *n-* + *wɔ* instead of *nni*; en: uses a "have" verb other than *wɔ*.
+- **Teach and prove:** positive/negative pairs by audio; picture questions about where and who has what. Posture verbs (`posture-verbs-location`) extend it at A2.
+- **Sources:** map source column: FSI63 [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *wɔ*, *nni* [I]; *nni mu* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `copula-de-names` · A1 · grammar
+### `copula-de-names`
 - **Form:** *din* + *de*; the impersonal *wɔfrɛ* frame (they call) as an alternative.
-- **Meaning and use:** names only; tied to day names (`akan-day-names`).
-- **Typical errors:** en, es, fr: use *yɛ* for names; heritage: knows the chunk, not the
-  analysis.
-- **Teach and test:** chunk first; then name substitution; production in the
-  self-introduction task.
+- **Use:** names only; tied to day names (`akan-day-names`).
+- **Pitfalls:** en, es, fr: use *yɛ* for names; heritage: knows the chunk, not the analysis.
+- **Teach and prove:** chunk first; then name substitution; production in the self-introduction task.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *din* + *de* (frame label) [I]; *no de Ama* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `equative-ne` · A1 · grammar
+### `equative-ne`
 - **Form:** *ne* between two noun phrases [V-att WAX via map: *Ɛno ne sika*].
-- **Meaning and use:** identifying (this is X); distinct from *ne* "and, with" and from *ne*
-  "his/her" by position and tone.
-- **Typical errors:** everyone: confuses the three *ne* forms in listening.
-- **Teach and test:** a three-way *ne* sorting task from audio; production in "this is my …"
-  photo items.
+- **Use:** identifying (this is X); distinct from *ne* "and, with" and from *ne* "his/her" by position and tone.
+- **Pitfalls:** everyone: confuses the three *ne* forms in listening.
+- **Teach and prove:** a three-way *ne* sorting task from audio; production in "this is my …" photo items.
+- **Sources:** map source column: BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Ɛno ne sika* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `definite-no-indefinite-bi` · A1 · grammar
+### `definite-no-indefinite-bi`
 - **Form:** *no* after the whole noun phrase; *bi* (a certain, some).
-- **Meaning and use:** *no* marks known or mentioned referents; bare nouns are generic or
-  new; *bi* marks a specific unknown or "some". Both are among the three most frequent word
-  forms in the WAXAL Akan transcripts [V computed, §4.5].
-- **Typical errors:** fr, es, pt-BR, en: put the article first; zh-Hans, hi: omit *no* where a
-  known referent needs it.
-- **Teach and test:** first-mention/second-mention pairs; listening for *no* at the end of a
-  noun phrase; production in short descriptions.
+- **Use:** *no* marks known or mentioned referents; bare nouns are generic or new; *bi* marks a specific unknown or "some". Both are among the three most frequent word forms in the WAXAL Akan transcripts [V computed,  `frequency/tw.md` Targets and bands].
+- **Pitfalls:** fr, es, pt-BR, en: put the article first; zh-Hans, hi: omit *no* where a known referent needs it.
+- **Teach and prove:** first-mention/second-mention pairs; listening for *no* at the end of a noun phrase; production in short descriptions.
+- **Sources:** map source column: FSI63 [I]; OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Gyata no* [V-att WAX], *Berɛ bi* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `demonstratives-yi-saa` · A1 · grammar
-- **Form:** *yi*/*eyi* (this) after the noun; *no* after the noun also as "that" when
-  pointing; *ɛno* (that one) alone; *saa* (so, such, like that; *saa* … *no*, that very …);
-  *ha* (here), *hɔ* (there) [I].
-- **Meaning and use:** pointing in shops and directions; *hɔ* is extremely frequent as "there"
-  and in *wɔ hɔ*.
-- **Typical errors:** en, es, fr: put the demonstrative before the noun; everyone: uses noun
-  + *saa* for "that X" (resolver correction: *saa* is not the plain distal).
-- **Teach and test:** point-and-name items; *ha*/*hɔ* listening; production in buying tasks.
+### `demonstratives-yi-saa`
+- **Form:** *yi*/*eyi* (this) after the noun; *no* after the noun also as "that" when pointing; *ɛno* (that one) alone; *saa* (so, such, like that; *saa* … *no*, that very …); *ha* (here), *hɔ* (there) [I].
+- **Use:** pointing in shops and directions; *hɔ* is extremely frequent as "there" and in *wɔ hɔ*.
+- **Pitfalls:** en, es, fr: put the demonstrative before the noun; everyone: uses noun + *saa* for "that X" (resolver correction: *saa* is not the plain distal).
+- **Teach and prove:** point-and-name items; *ha*/*hɔ* listening; production in buying tasks.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nnawɔtwe yi* [V-att WAX], *wɔ hɔ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `noun-plural-prefixes` · A1 · grammar
-- **Form:** prefix changes (*o-*/*ɔ-* → *a-*, nasal *n-*/*m-*), *-foɔ* for people, many nouns
-  unchanged; pairs such as *onipa*/*nnipa* [V-att WAX via map].
-- **Meaning and use:** plural is optional after numbers and quantifiers [I]; learners need
-  recognition more than production at first.
-- **Typical errors:** en, es, fr, pt-BR: look for a suffix; zh-Hans: omits plural marking
-  (often acceptable).
-- **Teach and test:** learn the plural with each person noun on the card; recognition first;
-  production for the 20 commonest people nouns.
+### `noun-plural-prefixes`
+- **Form:** prefix changes (*o-*/*ɔ-* → *a-*, nasal *n-*/*m-*), *-foɔ* for people, many nouns unchanged; pairs such as *onipa*/*nnipa* [V-att WAX via map].
+- **Use:** plural is optional after numbers and quantifiers [I]; learners need recognition more than production at first.
+- **Pitfalls:** en, es, fr, pt-BR: look for a suffix; zh-Hans: omits plural marking (often acceptable).
+- **Teach and prove:** learn the plural with each person noun on the card; recognition first; production for the 20 commonest people nouns.
+- **Sources:** map source column: CHR [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *abofra/mmofra*, *onipa* / *nnipa* [V-att WAX], *Ghanafoɔ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `adjectives-after-noun` · A1 · grammar
+### `adjectives-after-noun`
 - **Form:** noun + adjective + number + determiner (*no*/*yi*).
-- **Meaning and use:** many property concepts are verbs instead (*ɛyɛ dɛ*, *ɔware*) [I];
-  colour words come after the noun.
-- **Typical errors:** en, zh-Hans, hi: adjective before noun; fr, es: determiner order.
-- **Teach and test:** order tiles; describing pictured objects (colour and size are the top
-  WAXAL content words [V computed]).
+- **Use:** many property concepts are verbs instead (*ɛyɛ dɛ*, *ɔware*) [I]; colour words come after the noun.
+- **Pitfalls:** en, zh-Hans, hi: adjective before noun; fr, es: determiner order.
+- **Teach and prove:** order tiles; describing pictured objects (colour and size are the top WAXAL content words [V computed]).
+- **Sources:** map source column: FSI63 [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *dua kɛseɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `habitual-present` · A1 · grammar
+### `habitual-present`
 - **Form:** subject prefix + bare verb.
-- **Meaning and use:** habits, states, general truths; with stative verbs (*nim*, *pɛ*, *te*)
-  it is the natural present.
-- **Typical errors:** en, es, fr, pt-BR: use it for "right now" (needs *re-*); hi: fine.
-- **Teach and test:** "every day" versus "now" picture pairs; mastery: choosing bare verb
-  versus *re-* correctly.
+- **Use:** habits, states, general truths; with stative verbs (*nim*, *pɛ*, *te*) it is the natural present.
+- **Pitfalls:** en, es, fr, pt-BR: use it for "right now" (needs *re-*); hi: fine.
+- **Teach and prove:** "every day" versus "now" picture pairs; mastery: choosing bare verb versus *re-* correctly.
+- **Sources:** map source column: OSAM [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *mekɔ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `progressive-re` · A1 · grammar
-- **Form:** subject + *re-* + verb (*ɛredi* [V-att WAX via map]); before some roots realised
-  differently in fast speech [I].
-- **Meaning and use:** action in progress; with motion verbs also near future [I].
-- **Typical errors:** en: overuses it for states; es, fr: underuses it.
-- **Teach and test:** contrast with `habitual-present`; audio identification of *re-*.
+### `progressive-re`
+- **Form:** subject + *re-* + verb (*ɛredi* [V-att WAX via map]); before some roots realised differently in fast speech [I].
+- **Use:** action in progress; with motion verbs also near future [I].
+- **Pitfalls:** en: overuses it for states; es, fr: underuses it.
+- **Teach and prove:** contrast with `habitual-present`; audio identification of *re-*.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *me-re-kɔ* [I]; *ɛredi* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `future-be` · A1 · grammar
+### `future-be`
 - **Form:** *bɛ-*; *me-* + *bɛ-* → *mɛ-*.
-- **Meaning and use:** future and prediction; plans.
-- **Typical errors:** everyone: writes or hears *mɛ-* as a different prefix; confuses with the
-  ventive *bɛ-* (come and) at A2.
-- **Teach and test:** time-word anchors (tomorrow); contraction listening; production in
-  plans.
+- **Use:** future and prediction; plans.
+- **Pitfalls:** everyone: writes or hears *mɛ-* as a different prefix; confuses with the ventive *bɛ-* (come and) at A2.
+- **Teach and prove:** time-word anchors (tomorrow); contraction listening; production in plans.
+- **Sources:** map source column: OSAM [I]; FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *mɛ-ba* [I]; *ɔbɛboa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `negation-nasal-prefix` · A1 · grammar
+### `negation-nasal-prefix`
 - **Form:** homorganic nasal *n-*/*m-* before the root, after the subject prefix.
-- **Meaning and use:** alone it negates the habitual and the imperative; with *re-* it negates
-  the progressive and the future (`future-negative`), with *a-* the past
-  (`past-and-perfect-negation`) [I].
-- **Typical errors:** everyone: drops the nasal in speech (it is a short syllabic nasal) and so
-  says the positive; en: adds a separate "not" word.
-- **Teach and test:** audio minimal pairs positive/negative; production with typed *m*/*n*
-  choice (assimilation rule: *m* before labials).
+- **Use:** alone it negates the habitual and the imperative; with *re-* it negates the progressive and the future (`future-negative`), with *a-* the past (`past-and-perfect-negation`) [I].
+- **Pitfalls:** everyone: drops the nasal in speech (it is a short syllabic nasal) and so says the positive; en: adds a separate "not" word.
+- **Teach and prove:** audio minimal pairs positive/negative; production with typed *m*/*n* choice (assimilation rule: *m* before labials).
+- **Sources:** map source column: DOL88 [I]; OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *me-m-pɛ* [I]; *nkɔ afuom* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `imperatives-tw` · A1 · grammar
-- **Form:** bare verb; negative *n-* + verb; *ma yɛn-* for let's, as an unanalysed chunk (its
-  analysis is `causative-ma`, B1); plural *mo-* [I].
-- **Meaning and use:** commands are softened with *mepa wo kyɛw* to elders
-  (`polite-requests`); bare commands to elders are rude.
-- **Typical errors:** en: assumes "please" alone is enough; heritage: fine.
-- **Teach and test:** positive commands first (bare verb, needs only `habitual-present`), then
-  negative commands as a second step once `negation-nasal-prefix` is in; role-play with an
-  elder flag.
+### `imperatives-tw`
+- **Form:** bare verb; negative *n-* + verb; *ma yɛn-* for let's, as an unanalysed chunk (its analysis is `causative-ma`, B1); plural *mo-* [I].
+- **Use:** commands are softened with *mepa wo kyɛw* to elders (`polite-requests`); bare commands to elders are rude.
+- **Pitfalls:** en: assumes "please" alone is enough; heritage: fine.
+- **Teach and prove:** positive commands first (bare verb, needs only `habitual-present`), then negative commands as a second step once `negation-nasal-prefix` is in; role-play with an elder flag.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *bra*, *kɔ*, *ma yɛn-* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `question-words-tw` · A1 · grammar
-- **Form:** *ɛdeɛn*/*dɛn*, *hwan*, *ɛhe*, *daben*, *adɛn nti*, *sɛn*, *ahe*, *bɛn*; often
-  fronted with *na*.
-- **Meaning and use:** in situ or fronted with *na* (`focus-na`); *ahe* for prices.
-- **Typical errors:** es, fr: expect inversion; everyone: mishears *ɛhe* and *ahe*.
-- **Teach and test:** question-word-to-picture matching; price questions; production in
-  information-gap tasks.
+### `question-words-tw`
+- **Form:** *ɛdeɛn*/*dɛn*, *hwan*, *ɛhe*, *daben*, *adɛn nti*, *sɛn*, *ahe*, *bɛn*; often fronted with *na*.
+- **Use:** in situ or fronted with *na* (`focus-na`); *ahe* for prices.
+- **Pitfalls:** es, fr: expect inversion; everyone: mishears *ɛhe* and *ahe*.
+- **Teach and prove:** question-word-to-picture matching; price questions; production in information-gap tasks.
+- **Sources:** map source column: FSI63 [I]; SAAH [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Adɛn nti* [V-att WAX], *hwan* [V-att WAX], *ahe* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `yes-no-questions` · A1 · grammar
-- **Form:** statement order with question intonation, optional final *anaa*; answers *aane*,
-  *daabi*.
-- **Meaning and use:** *anaa*: 8 tokens in 51,815 in the WAXAL Akan test transcripts
-  [V computed]; the corpus is monologue picture description with almost no questions, so this
-  does not measure question marking. How questions are marked is [I]: statement order, often
-  a lengthened final vowel on a low or falling pitch (`question-intonation`).
-- **Typical errors:** fr, es: inversion; en, es, fr, pt-BR: a final rise; zh-Hans: looks for a
-  吗-type particle and over-uses *anaa*.
-- **Teach and test:** statement versus question audio; answer with *aane*/*daabi*.
+### `yes-no-questions`
+- **Form:** statement order with question intonation, optional final *anaa*; answers *aane*, *daabi*.
+- **Use:** *anaa*: 8 tokens in 51,815 in the WAXAL Akan test transcripts [V computed]; the corpus is monologue picture description with almost no questions, so this does not measure question marking. How questions are marked is [I]: statement order, often a lengthened final vowel on a low or falling pitch (`question-intonation`).
+- **Pitfalls:** fr, es: inversion; en, es, fr, pt-BR: a final rise; zh-Hans: looks for a 吗-type particle and over-uses *anaa*.
+- **Teach and prove:** statement versus question audio; answer with *aane*/*daabi*.
+- **Sources:** map source column: FSI63 [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *aane*, *daabi* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `locative-postpositions` · A1 · grammar
-- **Form:** *wɔ* + noun + place noun: *so*, *mu*, *ase*, *akyi*, *anim*, *ho*, *nkyɛn*; in the
-  WAXAL Akan test split *so*, *mu*, *ho*, *hɔ*, *akyi*, *anim* and *nkyɛn* rank in the top 40,
-  *ase* 78 [V computed; ranks recomputed by the resolver].
-- **Meaning and use:** body-part nouns as relational nouns (front = face, back = back).
-- **Typical errors:** en, es, fr, pt-BR: put the place word before the noun; hi: easy
-  (postpositions).
-- **Teach and test:** scene descriptions (the WAXAL task type itself); recognition, then
-  production of where-items.
+### `locative-postpositions`
+- **Form:** *wɔ* + noun + place noun: *so*, *mu*, *ase*, *akyi*, *anim*, *ho*, *nkyɛn*; in the WAXAL Akan test split *so*, *mu*, *ho*, *hɔ*, *akyi*, *anim* and *nkyɛn* rank in the top 40, *ase* 78 [V computed; ranks recomputed by the resolver].
+- **Use:** body-part nouns as relational nouns (front = face, back = back).
+- **Pitfalls:** en, es, fr, pt-BR: put the place word before the noun; hi: easy (postpositions).
+- **Teach and prove:** scene descriptions (the WAXAL task type itself); recognition, then production of where-items.
+- **Sources:** map source column: BOA05 [I]; OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ne nkyɛn* [V-att WAX], *wɔ* … *so* (label) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `pe-want-se` · A1 · grammar
+### `pe-want-se`
 - **Form:** *pɛ* + noun; *pɛ sɛ* + clause with its own subject prefix.
-- **Meaning and use:** wants and likes; the gateway to `complementiser-se`.
-- **Typical errors:** en, es, fr: use a bare verb after *pɛ sɛ* without a subject prefix.
-- **Teach and test:** "I want X / I want to Y" pairs; mastery: subject prefix inside the *sɛ*
-  clause.
+- **Use:** wants and likes; the gateway to `complementiser-se`.
+- **Pitfalls:** en, es, fr: use a bare verb after *pɛ sɛ* without a subject prefix.
+- **Teach and prove:** "I want X / I want to Y" pairs; mastery: subject prefix inside the *sɛ* clause.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Sɛ wopɛ sɛ wokɔ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `everyday-vocab` · A1 · vocabulary
-- **Scope:** about 300 core lemmas: people, objects, places, time; the top of the spoken list
-  (§4.5), with pinned function words.
-- **Frequency band:** WAXAL rank 1–500 after filtering, minus picture-task artefacts (§4.4).
-- **Entry data:** citation form in Asante spelling, Akuapem variant, plural, tone pattern as a
-  pitch line (audio), English-loan flag.
-- **Teach and test:** picture cards with audio; recognition then recall; English loans used
-  inside Twi (*table*, *car*, *phone* are frequent in WAXAL [V computed]) are accepted but not
-  counted as Twi lemmas.
+### `everyday-vocab`
+- **Form:** about 300 core lemmas: people, objects, places, time; the top of the spoken list (`frequency/tw.md`, Targets and bands), with pinned function words. Frequency band: WAXAL rank 1–500 after filtering, minus picture-task artefacts (`frequency/tw.md`, Build). Entry data: citation form in Asante spelling, Akuapem variant, plural, tone pattern as a pitch line (audio), English-loan flag.
+- **Use:** Situations (map row): Core high-frequency words for people, objects and daily life from the spoken frequency list, including the English words Ghanaians use inside Twi.
+- **Pitfalls:** everyone: learning the English loan (*table*, *car*, *phone*) as if it were the Twi lemma; it is accepted in answers but not counted. en, es, fr, pt-BR: expecting a written tone or accent to tell homographs apart; tone is heard, not written. Akuapem variants in listening are accepted, never marked wrong [I].
+- **Teach and prove:** picture cards with audio; recognition then recall; English loans used inside Twi (*table*, *car*, *phone* are frequent in WAXAL [V computed]) are accepted but not counted as Twi lemmas. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list; CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `numbers-time` · A1 · vocabulary
-- **Scope:** 1–100, *nnɔn* + number for clock time, prices in cedis.
-- **Frequency band:** *baako* and *mmienu* are top-30 forms [V computed].
-- **Entry data:** Asante and Akuapem forms (*mmienu*/*abien*, both attested in WAXAL [V
-  computed]), the people-counting counterpart (`counting-people-forms`).
-- **Teach and test:** listening to prices and times; English numbers accepted in answers.
+### `numbers-time`
+- **Form:** 1–100, *nnɔn* + number for clock time, prices in cedis. Frequency band: *baako* and *mmienu* are top-30 forms [V computed]. Entry data: Asante and Akuapem forms (*mmienu*/*abien*, both attested in WAXAL [V computed]), the people-counting counterpart (`counting-people-forms`).
+- **Use:** Situations (map row): Numbers 1 to 100, telling the time with nnɔn, prices; English numbers are common in fast speech and are accepted.
+- **Pitfalls:** everyone: using the ordinary numbers for people (`counting-people-forms`); en: saying clock time with English word order instead of *nnɔn* + number; heritage: switching to English numbers in long prices (accepted). Asante *mmienu* and Akuapem *abien* are both right [I].
+- **Teach and prove:** listening to prices and times; English numbers accepted in answers. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: FSI63 [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *mmienu* [V-att WAX], *nnum* [V-att WAX], *nnɔn nnum* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `family-vocab` · A1 · vocabulary
-- **Scope:** *maame*, *papa*/*agya*, *nua*, *ba*, *nana*, spouse words.
-- **Frequency band:** *maame* rank 33 and *papa* rank 72 in the WAXAL Akan test split
-  [V computed; corrected by the resolver].
-- **Entry data:** note that *nua* covers sibling and cousin (`abusua-and-kinship`).
-- **Teach and test:** family-tree items; heritage learners usually know these passively.
+### `family-vocab`
+- **Form:** *maame*, *papa*/*agya*, *nua*, *ba*, *nana*, spouse words. Frequency band: *maame* rank 33 and *papa* rank 72 in the WAXAL Akan test split [V computed; corrected by the resolver]. Entry data: note that *nua* covers sibling and cousin (`abusua-and-kinship`).
+- **Use:** Situations (map row): Maame, papa or agya, nua (sibling, also cousin), ba, nana; the full matrilineal kin system comes at B1.
+- **Pitfalls:** en, es, fr, pt-BR: taking *nua* as "brother/sister" only, when it also covers cousins; everyone: using a bare kin noun without a possessive in address; heritage: knows the words passively, mixes *papa* and *agya* registers [I].
+- **Teach and prove:** family-tree items; heritage learners usually know these passively. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nua* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `food-drink-vocab` · A1 · vocabulary
-- **Scope:** staples (fufu, banku, kenkey, ampesi), *nkwan*, *nsuo*, fruit, drinks.
-- **Frequency band:** *nsuo* top 60 [V computed]; dish names are culture-pinned, not
-  frequency-ranked.
-- **Entry data:** dish names keep their Twi spelling in English too.
-- **Teach and test:** chop-bar ordering role-play; picture recognition.
+### `food-drink-vocab`
+- **Form:** staples (fufu, banku, kenkey, ampesi), *nkwan*, *nsuo*, fruit, drinks. Frequency band: *nsuo* top 60 [V computed]; dish names are culture-pinned, not frequency-ranked. Entry data: dish names keep their Twi spelling in English too.
+- **Use:** Situations (map row): Ghanaian staples and drinks: fufu, banku, kenkey, ampesi, nkwan (soup), nsuo; dishes are usually named in Twi even in English.
+- **Pitfalls:** en: translating dish names into English (*fufu*, *banku*, *kenkey* stay Twi in every language); everyone: confusing *nkwan* (soup) with a drink word; zh-Hans, hi: none specific [I].
+- **Teach and prove:** chop-bar ordering role-play; picture recognition. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nkwan* [V-att WAX], *nsuo* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `home-vocab` · A1 · vocabulary
-- **Scope:** *fie*, *dan*, compound-house words, kitchen, yard, furniture (often English).
-- **Entry data:** English loans (*table*, *chair*) flagged and accepted.
-- **Teach and test:** room-picture labelling; listening for location of objects.
+### `home-vocab`
+- **Form:** *fie*, *dan*, compound-house words, kitchen, yard, furniture (often English). Entry data: English loans (*table*, *chair*) flagged and accepted.
+- **Use:** Situations (map row): Fie (home), dan (room, house), compound house words, kitchen and yard.
+- **Pitfalls:** everyone: treating *dan* as only "room" (it is also "house, building"); en: avoiding the English furniture words natives actually use (accepted) [I].
+- **Teach and prove:** room-picture labelling; listening for location of objects. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *fie*, *dan* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `colors-vocab` · A1 · vocabulary
-- **Scope:** *tuntum*, *fitaa*, *kɔkɔɔ* (the three core terms), colours named after things,
-  English colour words.
-- **Frequency band:** all three core terms are top-30 forms in WAXAL [V computed] (picture
-  task bias).
-- **Teach and test:** colour sorting; accept English colour words for green, blue and others.
+### `colors-vocab`
+- **Form:** *tuntum*, *fitaa*, *kɔkɔɔ* (the three core terms), colours named after things, English colour words. Frequency band: all three core terms are top-30 forms in WAXAL [V computed] (picture task bias).
+- **Use:** Situations (map row): The three core colour words (tuntum, fitaa, kɔkɔɔ), colours named after things, and English colour words in everyday use.
+- **Pitfalls:** en, es, fr, pt-BR: expecting a Twi word for every English colour; only three core terms are native and the rest are English or named after things; everyone: over-using *kɔkɔɔ* for orange and brown shades [I].
+- **Teach and prove:** colour sorting; accept English colour words for green, blue and others. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: DOL88 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *fitaa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `body-vocab` · A1 · vocabulary
-- **Scope:** body parts, especially those that build place words and feelings (*ani*, *anim*,
-  *akyi*, *so*, *bo*, *tirim*, *nsa*, *ti*).
-- **Entry data:** each entry links to its grammatical uses.
-- **Teach and test:** picture labelling, then the place-word extension.
+### `body-vocab`
+- **Form:** body parts, especially those that build place words and feelings (*ani*, *anim*, *akyi*, *so*, *bo*, *tirim*, *nsa*, *ti*). Entry data: each entry links to its grammatical uses.
+- **Use:** Situations (map row): Body parts, which also build place words (anim, akyi, so) and feeling idioms (ani, bo).
+- **Pitfalls:** everyone: missing that *ani*, *anim*, *akyi*, *so* and *bo* also build place words and feeling idioms, so a body word heard in a location phrase is misread; en: reading *nsa* (hand, arm) as hand only [I].
+- **Teach and prove:** picture labelling, then the place-word extension. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nsa* [V-att WAX], *ani* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `places-town-vocab` · A1 · vocabulary
-- **Scope:** market (*dwam*, *gua*), lorry station, church, school, hospital, chop bar, *Nkran*.
-- **Teach and test:** map tasks; listening to where someone is going.
+### `places-town-vocab`
+- **Form:** market (*dwam*, *gua*), lorry station, church, school, hospital, chop bar, *Nkran*.
+- **Use:** Situations (map row): Market (dwam, gua), lorry station, church, school, hospital, chop bar, Kumasi and Accra (Nkran) place names.
+- **Pitfalls:** everyone: using one word for market where *dwam* and *gua* differ in use; en: saying Accra instead of *Nkran* in Twi speech (both are understood) [I].
+- **Teach and prove:** map tasks; listening to where someone is going. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Nkran* [V-att WAX], *sukuu* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `directions-vocab` · A1 · vocabulary
-- **Scope:** *benkum*, *nifa*, straight ahead, near, far, turn.
-- **Teach and test:** follow-the-route audio; production with pictured maps.
+### `directions-vocab`
+- **Form:** *benkum*, *nifa*, straight ahead, near, far, turn.
+- **Use:** Situations (map row): Left, right, straight ahead, near, far, turn; giving and following simple directions.
+- **Pitfalls:** en, es, fr: putting the direction word before the place noun; everyone: confusing *benkum* (left) and *nifa* (right) under time pressure; heritage: switches to English for directions (accepted) [I].
+- **Teach and prove:** follow-the-route audio; production with pictured maps. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX; FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *benkum* [V-att WAX], *nifa* [V-att WAX], *kɔ w'anim* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `jobs-vocab` · A1 · vocabulary
-- **Scope:** trader, farmer (*akuafoɔ*), teacher, driver, nurse; *-ni* (one) and *-foɔ*
-  (people); English job words accepted.
-- **Teach and test:** picture matching; self-introduction slot.
+### `jobs-vocab`
+- **Form:** trader, farmer (*akuafoɔ*), teacher, driver, nurse; *-ni* (one) and *-foɔ* (people); English job words accepted.
+- **Use:** Situations (map row): Common jobs, many built with -ni (one person) and -foɔ (people), plus English job words.
+- **Pitfalls:** everyone: adding *-foɔ* to a singular job noun or *-ni* to a plural; en: inventing a Twi word where natives use the English job word [I].
+- **Teach and prove:** picture matching; self-introduction slot. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *akuafoɔ* [V-att WAX], *ɔkyerɛkyerɛni* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `days-months-seasons` · A1 · vocabulary
-- **Scope:** the seven day names; Akan month names for recognition; English months in use;
-  rainy and dry seasons.
-- **Entry data:** day names link to `akan-day-names`.
-- **Teach and test:** calendar listening; production of days only.
+### `days-months-seasons`
+- **Form:** the seven day names; Akan month names for recognition; English months in use; rainy and dry seasons. Entry data: day names link to `akan-day-names`.
+- **Use:** Situations (map row): The seven days, the Akan month names (recognition) with English months in everyday use, and the rainy and dry seasons.
+- **Pitfalls:** everyone: producing the Akan month names, which are recognition only and rare in speech; en: assuming the weekday names are unrelated to the day names of people (`akan-day-names`) [I].
+- **Teach and prove:** calendar listening; production of days only. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Dwoada* [V-att WAX], *Wukuada* [V-att WAX], *Fiada* [V-att WAX], *Memeneda* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `common-adjectives` · A1 · vocabulary
-- **Scope:** big, small, good, bad, hot, sweet, long, new, old; several are verbs in Twi [I].
-- **Entry data:** whether the item is an adjective or a property verb; plural form where it
-  exists (`adjective-plural-agreement`).
-- **Teach and test:** opposites with pictures; production in descriptions.
+### `common-adjectives`
+- **Form:** big, small, good, bad, hot, sweet, long, new, old; several are verbs in Twi [I]. Entry data: whether the item is an adjective or a property verb; plural form where it exists (`adjective-plural-agreement`).
+- **Use:** Situations (map row): Big, small, good, bad, hot, sweet (dɛ), long, new, old.
+- **Pitfalls:** en, es, fr, pt-BR: putting the adjective before the noun; everyone: using an adjective where Twi uses a property verb (sweet, be big), so the prefix and aspect are missing [I].
+- **Teach and prove:** opposites with pictures; production in descriptions. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kɛseɛ* [V-att WAX], *hye* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `common-verbs` · A1 · vocabulary
-- **Scope:** *yɛ*, *wɔ*, *kɔ*, *ba*, *di*, *nom*, *hunu*, *pɛ*, *ka*, *te*, *tumi*, *nim*, plus
-  posture verbs from WAXAL's top 30 (*gyina*, *si*, *hyɛ*) [V computed].
-- **Entry data:** root, past form, ventive/itive combinations, serial uses.
-- **Teach and test:** action pictures; aspect prefixes added as they are taught.
+### `common-verbs`
+- **Form:** *yɛ*, *wɔ*, *kɔ*, *ba*, *di*, *nom*, *hunu*, *pɛ*, *ka*, *te*, *tumi*, *nim*, plus posture verbs from WAXAL's top 30 (*gyina*, *si*, *hyɛ*) [V computed]. Entry data: root, past form, ventive/itive combinations, serial uses.
+- **Use:** Situations (map row): The highest-frequency verbs: yɛ, wɔ, kɔ, ba, di, nom, hunu, pɛ, ka, te, tumi, nim.
+- **Pitfalls:** en: reading *te* only as "hear" (it also means live, sit and understand); everyone: forgetting that *kɔ* and *ba* change form in the past (lengthening) and in the imperative (*bra*); posture verbs counted in WAXAL are inflated by the picture task, so learners may over-use them [I].
+- **Teach and prove:** action pictures; aspect prefixes added as they are taught. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *hunuu* [V-att WAX], *kaa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `counting-people-forms` · A1 · vocabulary
-- **Scope:** *baako*, *baanu*, *baasa* … for people.
-- **Meaning and use:** ordinary numbers for things, these for people [I].
-- **Typical errors:** everyone: uses ordinary numbers for people; zh-Hans: may expect a
-  classifier.
-- **Teach and test:** "how many children" items; sorting people versus thing counts.
+### `counting-people-forms`
+- **Form:** *baako*, *baanu*, *baasa* … for people.
+- **Use:** ordinary numbers for things, these for people [I]. Situations (map row): People are counted with their own forms (baako, baanu, baasa …) instead of the ordinary numbers.
+- **Pitfalls:** everyone: uses ordinary numbers for people; zh-Hans: may expect a classifier.
+- **Teach and prove:** "how many children" items; sorting people versus thing counts. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: CHR [I]; FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *baanu* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `akan-day-names` · A1 · vocabulary
-- **Scope:** fourteen names (male and female per weekday) and their variants.
-- **Meaning and use:** identity, nicknames, first-meeting questions; culturally loaded, so
-  taught with respect (AGY [I]).
-- **Teach and test:** "born on which day" matching; production of one's own day name.
+### `akan-day-names`
+- **Form:** fourteen names (male and female per weekday) and their variants.
+- **Use:** identity, nicknames, first-meeting questions; culturally loaded, so taught with respect (AGY [I]). Situations (map row): Every Akan has a day name for the weekday of birth (male and female forms: Kwadwo/Adwoa, Kofi/Afua, Kwame/Ama …); a common first question and a source of identity.
+- **Pitfalls:** en, es, fr, pt-BR, hi, zh-Hans: treating day names as nicknames that can be used for anyone; everyone: mixing the male and female forms; heritage: may know only the English-spelled form of their own name [I].
+- **Teach and prove:** "born on which day" matching; production of one's own day name. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX; AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Ama* [V-att WAX] (Saturday, female), *Kofi*, *Afua* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `open-vowels-e-o` · A1 · pronunciation
-- **Contrast:** *e*/*ɛ* and *o*/*ɔ* as letters and sounds; the ATR system means each letter can
-  cover two spoken qualities (§3.2).
-- **Scoring:** transcript-only today (ASR output compared with the target spelling);
-  phoneme-level scoring later.
-- **Minimal-pair families:** mid-vowel pairs differing only in openness, by label (*kɔ*
-  versus *ko* type) [I].
-- **Teach and test:** audio discrimination, then typing ɛ/ɔ.
+### `open-vowels-e-o`
+- **Form:** *e*/*ɛ* and *o*/*ɔ* as letters and sounds; the ATR system means each letter can cover two spoken qualities (`phonology/tw.md`, Inventory).
+- **Use:** What the learner must hear and say (map row): a e ɛ i o ɔ u: ɛ and ɔ are separate letters with separate sounds, and swapping them changes words.
+- **Pitfalls:** en: hears *ɛ*/*e* and *ɔ*/*o* as one vowel each and types e and o; es: one e and one o, so both contrasts are new; hi: spelling of *ɛ*/*ɔ*; pt-BR, fr: little trouble (*é*/*ê*, *ó*/*ô*) (old notes §3.5).
+- **Teach and prove:** audio discrimination, then typing ɛ/ɔ. Scoring: transcript-only today (ASR output compared with the target spelling); phoneme-level scoring later. Minimal-pair families: mid-vowel pairs differing only in openness, by label (*kɔ* versus *ko* type) [I]. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: UAO78 [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kɔ* vs *ko* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `alphabet-and-spelling-aloud` · A1 · pronunciation
-- **Contrast:** the 22-letter Akan alphabet [I] with ɛ and ɔ, letter names, typing ɛ and ɔ.
-- **Scoring:** spelling tasks; look-alike characters and chat stand-ins normalised (§3.6).
-- **Teach and test:** dictation of names and places; keyboard setup screen for ɛ/ɔ.
+### `alphabet-and-spelling-aloud`
+- **Form:** the 22-letter Akan alphabet [I] with ɛ and ɔ, letter names, typing ɛ and ɔ.
+- **Use:** What the learner must hear and say (map row): The Akan alphabet with ɛ and ɔ, how letters are named, and typing ɛ and ɔ on a phone keyboard.
+- **Pitfalls:** everyone: typing look-alike characters (Greek ε, ↄ) or chat stand-ins (*3*) for ɛ and ɔ; en: expecting c, j, q, v, x, z outside loans; heritage: spells by English habit.
+- **Teach and prove:** dictation of names and places; keyboard setup screen for ɛ/ɔ. Scoring: spelling tasks; look-alike characters and chat stand-ins normalised (`phonology/tw.md`, Sound and spelling). Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: UAO78 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `two-level-tones` · A1 · pronunciation
-- **Contrast:** high versus low on each syllable, including syllabic nasals, and downstep (a
-  high stepped down after a low), which the A1 pitch line already draws; lexical minimal pairs
-  exist but tone is never written.
-- **Scoring:** listening only; spoken tone feedback advisory (no validated scorer).
-- **Teach and test:** pitch-line cards; same/different and odd-one-out audio items.
+### `two-level-tones`
+- **Form:** high versus low on each syllable, including syllabic nasals, and downstep (a high stepped down after a low), which the A1 pitch line already draws; lexical minimal pairs exist but tone is never written.
+- **Use:** What the learner must hear and say (map row): Twi has high and low tones, and a high can be stepped down (downstep); tone distinguishes words, is not written and is learnt by ear.
+- **Pitfalls:** en: stress habits flatten Twi tone; es, fr, pt-BR, hi: tone is new; zh-Hans: tone as a concept is familiar, but Twi has two level tones with downstep, not Mandarin contours (old notes §3.5).
+- **Teach and prove:** pitch-line cards; same/different and odd-one-out audio items. Scoring: listening only; spoken tone feedback advisory (no validated scorer). Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I]; SCHFR68 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `digraph-consonants` · A1 · pronunciation
-- **Contrast:** *ky*, *gy*, *hy*, *tw*, *dw*, *kw*, *hw*, *nw*, *ny* as single sounds;
-  *tw*/*dw*/*hw* are rounded affricate/fricative sounds close to English ch, j, sh with lip
-  rounding [I].
-- **Scoring:** transcript-only today.
-- **Teach and test:** read-aloud of names (*Kwadwo*, *Adwoa*); listening to *tw* versus *ky*.
+### `digraph-consonants`
+- **Form:** *ky*, *gy*, *hy*, *tw*, *dw*, *kw*, *hw*, *nw*, *ny* as single sounds; *tw*/*dw*/*hw* are rounded affricate/fricative sounds close to English ch, j, sh with lip rounding [I].
+- **Use:** What the learner must hear and say (map row): Two-letter spellings for single sounds; tw, dw and hw sound close to ch, j and sh said with rounded lips.
+- **Pitfalls:** en, es, fr, zh-Hans: say *tw*, *dw*, *hw* as two sounds or without lip rounding; everyone: reads *ky* and *gy* as k + y (old notes §3.1, §3.5).
+- **Teach and prove:** read-aloud of names (*Kwadwo*, *Adwoa*); listening to *tw* versus *ky*. Scoring: transcript-only today. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Twi*, *dwom* 'song' [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `syllabic-nasals` · A1 · pronunciation
-- **Contrast:** *m*, *n* as tone-bearing syllables (*mmienu*, *nnum*, negation, plurals);
-  homorganic with the next consonant.
-- **Scoring:** listening; production checked by transcript.
-- **Teach and test:** count the syllables; positive/negative pairs.
+### `syllabic-nasals`
+- **Form:** *m*, *n* as tone-bearing syllables (*mmienu*, *nnum*, negation, plurals); homorganic with the next consonant.
+- **Use:** What the learner must hear and say (map row): M and n can be whole syllables with their own tone (negation, plurals); they take the place of articulation of the following consonant (m before p/b, n before t/d, ŋ before k/g).
+- **Pitfalls:** en: inserts a vowel before *m*/*n* or drops the nasal, which flips negation or the plural; zh-Hans: syllabic nasals before consonants are new (old notes §3.1, §3.5).
+- **Teach and prove:** count the syllables; positive/negative pairs. Scoring: listening; production checked by transcript. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *mmienu*, *nnum* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `question-intonation` · A1 · pronunciation
-- **Contrast:** yes/no questions are typically marked by a sentence-final low or falling pitch
-  with lengthening of the final vowel (sometimes analysed as a low-toned question morpheme),
-  not a global or final rise [I; to check against DOL88 and Kügler's Akan intonation work].
-- **Typical errors:** en, es, fr, pt-BR: a final rise.
-- **Scoring:** listening only.
-- **Teach and test:** statement versus question audio; production advisory. The reference
-  voice's question audio is checked by the two AI reviewers against the description before any
-  question-intonation item ships.
+### `question-intonation`
+- **Form:** yes/no questions are typically marked by a sentence-final low or falling pitch with lengthening of the final vowel (sometimes analysed as a low-toned question morpheme), not a global or final rise [I; to check against DOL88 and Kügler's Akan intonation work].
+- **Use:** What the learner must hear and say (map row): Yes/no questions are often marked at the end by a lengthened final vowel on a low or falling pitch, not a rising one, layered over word tones; anaa is optional.
+- **Pitfalls:** en, es, fr, pt-BR: a final rise.; zh-Hans, hi: may expect a question particle or a rise and miss the final lengthening; heritage: perceives the melody, may use an English rise when code-switching (old notes §3.4).
+- **Teach and prove:** statement versus question audio; production advisory. The reference voice's question audio is checked by the two AI reviewers against the description before any question-intonation item ships. Scoring: listening only. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `introducing-yourself` · A1 · phrasing
-- **Situation:** meeting a relative, a classmate or an elder.
-- **Frame by label:** name with *din* + *de*, day name, origin with *firi* and residence with
-  *te* or *wɔ* as unanalysed chunks (analysed at A2 in `from-until-fi-kosi` and
-  `posture-verbs-location`), job with *yɛ*.
-- **Register boundary:** to elders, greet first and use a title; no bare first names.
-- **Teach and test:** guided self-introduction; mastery: all four slots correct.
+### `introducing-yourself`
+- **Form:** name with *din* + *de*, day name, origin with *firi* and residence with *te* or *wɔ* as unanalysed chunks (analysed at A2 in `from-until-fi-kosi` and `posture-verbs-location`), job with *yɛ*.
+- **Use:** meeting a relative, a classmate or an elder.
+- **Pitfalls:** to elders, greet first and use a title; no bare first names.
+- **Teach and prove:** guided self-introduction; mastery: all four slots correct.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *din* + *de* (frame label) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `likes-and-dislikes` · A1 · phrasing
-- **Situation:** food, music, football.
-- **Frame by label:** *pɛ*, *ɛyɛ me dɛ* (chunk; spelling [V-att WAX via map], gloss [I]),
-  negative with the nasal.
-- **Register boundary:** neutral.
-- **Teach and test:** picture preference items; free production.
+### `likes-and-dislikes`
+- **Form:** *pɛ*, *ɛyɛ me dɛ* (chunk; spelling [V-att WAX via map], gloss [I]), negative with the nasal.
+- **Use:** food, music, football.
+- **Pitfalls:** neutral.
+- **Teach and prove:** picture preference items; free production.
+- **Sources:** map source column: CEFR; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɛyɛ me dɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `everyday-transactions` · A1 · phrasing
-- **Situation:** buying at a stall, chop bar, trotro fare.
-- **Frame by label:** greet, ask the price with *ahe*, accept or say it is too much.
-- **Register boundary:** greet before asking; titles for older sellers (*maame*, *auntie*).
-- **Teach and test:** simulated stall with prices in cedis.
+### `everyday-transactions`
+- **Form:** greet, ask the price with *ahe*, accept or say it is too much.
+- **Use:** buying at a stall, chop bar, trotro fare.
+- **Pitfalls:** greet before asking; titles for older sellers (*maame*, *auntie*).
+- **Teach and prove:** simulated stall with prices in cedis.
+- **Sources:** map source column: CEFR; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ahe* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `simple-online-posts` · A1 · phrasing
-- **Situation:** greeting and commenting; saying what one did and liked.
-- **Frame by label:** greeting formulas, emoji norms; two or three high-frequency past forms
-  (root + the past length, e.g. the past of *kɔ*, *di*, *hunu*) as copied chunks for "what I
-  did", recognition and copy only, analysed at A2 in `past-completive`; *ɛyɛ me dɛ* for "I
-  liked" (resolver, 9 Dec 2026). *Ayekoo* (B1) appears only as a recognised chunk.
-- **Register boundary:** chat spellings accepted when reading and writing (`informal-messages`).
-- **Teach and test:** write a three-word comment; recognise chat spellings; copy a past chunk
-  into a "what I did" comment.
+### `simple-online-posts`
+- **Form:** greeting formulas, emoji norms; two or three high-frequency past forms (root + the past length, e.g. the past of *kɔ*, *di*, *hunu*) as copied chunks for "what I did", recognition and copy only, analysed at A2 in `past-completive`; *ɛyɛ me dɛ* for "I liked" (resolver, 9 Dec 2026). *Ayekoo* (B1) appears only as a recognised chunk.
+- **Use:** greeting and commenting; saying what one did and liked.
+- **Pitfalls:** chat spellings accepted when reading and writing (`informal-messages`).
+- **Teach and prove:** write a three-word comment; recognise chat spellings; copy a past chunk into a "what I did" comment.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `relaying-simple-information` · A1 · phrasing
-- **Situation:** passing on a name, price, time or place to someone else.
-- **Frame by label:** demonstrative + number, *ka* (say).
-- **Register boundary:** English relay to non-speakers is fine.
-- **Teach and test:** hear a price, tell it to a third person (two-step item).
+### `relaying-simple-information`
+- **Form:** demonstrative + number, *ka* (say).
+- **Use:** passing on a name, price, time or place to someone else.
+- **Pitfalls:** English relay to non-speakers is fine.
+- **Teach and prove:** hear a price, tell it to a third person (two-step item).
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `greetings-politeness` · A1 · register
-- **Situation:** every encounter; greeting precedes any request.
-- **Frame by label:** the *wo ho te sɛn* formula and answers, *medaase*, *mepa wo kyɛw*,
-  *akwaaba*, leave-taking.
-- **Register boundary:** greeting elders first and fully; the right hand.
-- **Teach and test:** greeting sequences in role-play; mastery: correct order and responses.
+### `greetings-politeness`
+- **Form:** the *wo ho te sɛn* formula and answers, *medaase*, *mepa wo kyɛw*, *akwaaba*, leave-taking.
+- **Use:** every encounter; greeting precedes any request.
+- **Pitfalls:** greeting elders first and fully; the right hand.
+- **Teach and prove:** greeting sequences in role-play; mastery: correct order and responses.
+- **Sources:** map source column: FSI63 [I]; AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Wo ho te sɛn? Me ho yɛ.* *Medaase.* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `time-of-day-greetings` · A1 · register
-- **Situation:** morning, afternoon, evening greetings.
-- **Frame by label:** *maakye*, *maaha*, *maadwo* answered with *yaa* + a word chosen by the
-  greeter's age and sex (*agya*, *ɛna*, *nua*).
-- **Register boundary:** the response choice is socially marked; current youth usage is an
-  open question (map judgement call 3).
-- **Teach and test:** picture of the greeter → choose the response.
+### `time-of-day-greetings`
+- **Form:** *maakye*, *maaha*, *maadwo* answered with *yaa* + a word chosen by the greeter's age and sex (*agya*, *ɛna*, *nua*).
+- **Use:** morning, afternoon, evening greetings.
+- **Pitfalls:** the response choice is socially marked; current youth usage is an open question (map judgement call 3).
+- **Teach and prove:** picture of the greeter → choose the response.
+- **Sources:** map source column: FSI63 [I]; AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Maakye!* *Yaa ɛna.* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `respect-titles-and-elders` · A1 · register
-- **Situation:** addressing elders and strangers.
-- **Frame by label:** *Nana*, *agya*, *maame*, *wofa*, *auntie*, *opanin*, *owura*, *awuraa*.
-- **Register boundary:** never a bare first name to an elder; heritage learners know this
-  passively and need production practice.
-- **Teach and test:** choose the title for a pictured person; role-play.
+### `respect-titles-and-elders`
+- **Form:** *Nana*, *agya*, *maame*, *wofa*, *auntie*, *opanin*, *owura*, *awuraa*.
+- **Use:** addressing elders and strangers.
+- **Pitfalls:** never a bare first name to an elder; heritage learners know this passively and need production practice.
+- **Teach and prove:** choose the title for a pictured person; role-play.
+- **Sources:** map source column: AGY [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Nana*, *Wofa* [I]; *Nana* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `twi-english-everyday-mixing` · A1 · register
-- **Situation:** everyday speech with English nouns, numbers, technology words.
-- **Frame by label:** English stems inside Twi frames (prefixes, determiners).
-- **Register boundary:** accepted, never required; pure Twi never marked wrong.
-- **Teach and test:** recognition of mixed captions; grading accepts both.
+### `twi-english-everyday-mixing`
+- **Form:** English stems inside Twi frames (prefixes, determiners).
+- **Use:** everyday speech with English nouns, numbers, technology words.
+- **Pitfalls:** accepted, never required; pure Twi never marked wrong.
+- **Teach and prove:** recognition of mixed captions; grading accepts both.
+- **Sources:** map source column: FORSON79 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-### A2
+## A2
 
-#### `past-completive` · A2 · grammar
-- **Form:** lengthened final vowel of the root; in Asante, clause-final *-ɛ*/*-eɛ*
-  (*kɔɔ*, *kɔeɛ*, *kaeɛ* [V-att WAX via map]); tone change on the subject prefix [I].
-- **Meaning and use:** completed past events; the clause-final form appears when nothing
-  follows the verb.
-- **Typical errors:** everyone: hears no difference from the habitual; Akuapem-influenced
-  input writes the final -e without -ɛ (accepted).
-- **Teach and test:** time-anchored pairs (yesterday/every day); listening for vowel length;
-  production with both clause-final and non-final forms.
+### `past-completive`
+- **Form:** lengthened final vowel of the root; in Asante, clause-final *-ɛ*/*-eɛ* (*kɔɔ*, *kɔeɛ*, *kaeɛ* [V-att WAX via map]); tone change on the subject prefix [I].
+- **Use:** completed past events; the clause-final form appears when nothing follows the verb.
+- **Pitfalls:** everyone: hears no difference from the habitual; Akuapem-influenced input writes the final -e without -ɛ (accepted).
+- **Teach and prove:** time-anchored pairs (yesterday/every day); listening for vowel length; production with both clause-final and non-final forms.
+- **Sources:** map source column: OSAM [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kɔɔ* [V-att WAX], *kaeɛ* [V-att WAX], *kɔeɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `perfect-a` · A2 · grammar
+### `perfect-a`
 - **Form:** *a-* before the root, third singular *wa-* (*wadi*, *agye din* [V-att WAX via map]).
-- **Meaning and use:** completed with present relevance; with stative and posture verbs it
-  gives a resulting state (has stood = is standing) (`posture-verbs-location`).
-- **Typical errors:** en: maps to English "have" only; es, fr, pt-BR: confuses with the past.
-- **Teach and test:** "already/just" contexts; state pictures; production contrasted with the
-  past.
+- **Use:** completed with present relevance; with stative and posture verbs it gives a resulting state (has stood = is standing) (`posture-verbs-location`).
+- **Pitfalls:** en: maps to English "have" only; es, fr, pt-BR: confuses with the past.
+- **Teach and prove:** "already/just" contexts; state pictures; production contrasted with the past.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *wadi* [V-att WAX], *agye din* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `past-state-na` · A2 · grammar
-- **Form:** clause-initial *na* + a present, stative or progressive clause (*na* + *wɔ*, *na*
-  + *re-* verb) [I] (added by the resolver, 9 Dec 2026).
-- **Meaning and use:** "was doing", "was at", "had", "used to"; the only productive past for
-  stative verbs like *wɔ* and *te*, and constant in narrative.
-- **Typical errors:** everyone: reads clause-initial *na* as "and"; en, es, fr: put the past
-  suffix on *wɔ*. Three *na* to tell apart: "and" between clauses (`conjunctions-tw`), focus
-  after a fronted word (`focus-na`), and past-time *na* at the start of a clause with no
-  fronted word.
-- **Teach and test:** then-and-now picture pairs; a three-way *na* sorting task from text.
-  Mastery: typed recall of *na* + progressive for "was doing" and one scene turn.
-#### `past-and-perfect-negation` · A2 · grammar
-- **Form:** negative past: subject + *a-* + nasal + root, no past suffix (*ma-n-kɔ* type);
-  negative perfect: subject + nasal + root + the completive vowel (Asante *-eɛ* when
-  clause-final). The *a-* and the suffix swap places relative to the positive forms (positive
-  past = suffix, positive perfect = *a-*) [I] (map judgement call 1; resolver, 9 Dec 2026).
-- **Meaning and use:** "didn't" and "haven't".
-- **Typical errors:** everyone: negates the positive past form directly (nasal + root + past
-  length); puts *a-* on the negative perfect by analogy with the positive perfect; listening
-  confusion between the two negatives.
-- **Teach and test:** audio-led; recognition before production; graded at prefix level
-  (map "Aspect grading").
+### `past-state-na`
+- **Form:** clause-initial *na* + a present, stative or progressive clause (*na* + *wɔ*, *na* + *re-* verb) [I] (added by the resolver, 9 Dec 2026).
+- **Use:** "was doing", "was at", "had", "used to"; the only productive past for stative verbs like *wɔ* and *te*, and constant in narrative. With the perfect *a-*, clause-initial *na* gives the past before the past (had done) [I] (added in the migration, 9 Dec 2026, for the universal domain `g-anteriority-past`; not seen by the reviewers; map judgement call 17).
+- **Pitfalls:** everyone: reads clause-initial *na* as "and"; en, es, fr: put the past suffix on *wɔ*. Three *na* to tell apart: "and" between clauses (`conjunctions-tw`), focus after a fronted word (`focus-na`), and past-time *na* at the start of a clause with no fronted word.
+- **Teach and prove:** then-and-now picture pairs; a three-way *na* sorting task from text. Mastery: typed recall of *na* + progressive for "was doing" and one scene turn.
+- **Sources:** map source column: OSAM [I]; BOA05 [I]; added by the resolver, 9 Dec 2026 (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *na* + clause (label) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `future-negative` · A2 · grammar
+### `past-and-perfect-negation`
+- **Form:** negative past: subject + *a-* + nasal + root, no past suffix (*ma-n-kɔ* type); negative perfect: subject + nasal + root + the completive vowel (Asante *-eɛ* when clause-final). The *a-* and the suffix swap places relative to the positive forms (positive past = suffix, positive perfect = *a-*) [I] (map judgement call 1; resolver, 9 Dec 2026).
+- **Use:** "didn't" and "haven't".
+- **Pitfalls:** everyone: negates the positive past form directly (nasal + root + past length); puts *a-* on the negative perfect by analogy with the positive perfect; listening confusion between the two negatives.
+- **Teach and prove:** audio-led; recognition before production; graded at prefix level (map "Aspect grading").
+- **Sources:** map source column: OSAM [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ma-n-kɔ* 'I didn't go' [I]; *a-*, *N-*, *-eɛ* (labels) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
+
+### `future-negative`
 - **Form:** *re-* + nasal + root (not *bɛ-* + nasal) [I].
-- **Meaning and use:** "will not" and also "is not doing": the same form is the negative of the
-  progressive; context and time words tell them apart [I].
-- **Typical errors:** everyone: builds *bɛ-* + negative by analogy; reads every *re-N-* form as
-  future and misses present-progressive negatives.
-- **Teach and test:** positive/negative future pairs; production in refusals.
+- **Use:** "will not" and also "is not doing": the same form is the negative of the progressive; context and time words tell them apart [I].
+- **Pitfalls:** everyone: builds *bɛ-* + negative by analogy; reads every *re-N-* form as future and misses present-progressive negatives.
+- **Teach and prove:** positive/negative future pairs; production in refusals.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *me-re-n-kɔ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `immediate-future-rebe` · A2 · grammar
+### `immediate-future-rebe`
 - **Form:** *rebɛ-* (*ɔrebɛkyere* [V-att WAX via map]).
-- **Meaning and use:** about to, on the way to doing, intention.
-- **Typical errors:** everyone: treats it as plain future.
-- **Teach and test:** timeline items; listening for the double prefix.
+- **Use:** about to, on the way to doing, intention.
+- **Pitfalls:** everyone: treats it as plain future.
+- **Teach and prove:** timeline items; listening for the double prefix.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɔrebɛkyere* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `serial-verbs-basic` · A2 · grammar
-- **Form:** verb + verb with one subject; *fa … bra* (bring) type. After a past first verb
-  every verb carries the past; after a future (*bɛ-*) or progressive (*re-*) first verb the
-  later verbs take the consecutive prefix *a-* [I]; negation by rule (`negation-in-serial-verbs`).
-- **Meaning and use:** does the work of prepositions and of many compound English verbs.
-- **Typical errors:** en, es, fr, pt-BR, hi: look for a preposition; everyone: puts *bɛ-* on
-  every verb, or drops *a-* on the second verb after *bɛ-*/*re-*; zh-Hans: transfers well.
-- **Teach and test:** serial chunks as vocabulary items first; then slot substitution;
-  mastery: producing *fa* + *bra*/*kɔ* serials in fresh contexts.
+### `serial-verbs-basic`
+- **Form:** verb + verb with one subject; *fa … bra* (bring) type. After a past first verb every verb carries the past; after a future (*bɛ-*) or progressive (*re-*) first verb the later verbs take the consecutive prefix *a-* [I]; negation by rule (`negation-in-serial-verbs`).
+- **Use:** does the work of prepositions and of many compound English verbs.
+- **Pitfalls:** en, es, fr, pt-BR, hi: look for a preposition; everyone: puts *bɛ-* on every verb, or drops *a-* on the second verb after *bɛ-*/*re-*; zh-Hans: transfers well.
+- **Teach and prove:** serial chunks as vocabulary items first; then slot substitution; mastery: producing *fa* + *bra*/*kɔ* serials in fresh contexts.
+- **Sources:** map source column: OSAM [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *fa … bra* [I]; *fa w'ani kyerɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `benefactive-ma` · A2 · grammar
+### `benefactive-ma`
 - **Form:** main verb + object + *ma* + beneficiary.
-- **Meaning and use:** doing for someone; polite requests (`polite-requests`).
-- **Typical errors:** everyone: puts *ma* first (that is the causative, `causative-ma`).
-- **Teach and test:** "do X for Y" pictures; contrast with causative at B1.
+- **Use:** doing for someone; polite requests (`polite-requests`).
+- **Pitfalls:** everyone: puts *ma* first (that is the causative, `causative-ma`).
+- **Teach and prove:** "do X for Y" pictures; contrast with causative at B1.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ma* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `instrumental-de` · A2 · grammar
+### `instrumental-de`
 - **Form:** *de* + instrument or moved thing + main verb.
-- **Meaning and use:** with, using, and the thing being moved or given.
-- **Typical errors:** en: expects "with" after the verb; confuses with copula *de* (names).
-- **Teach and test:** tool pictures; sorting *de* uses; production.
+- **Use:** with, using, and the thing being moved or given.
+- **Pitfalls:** en: expects "with" after the verb; confuses with copula *de* (names).
+- **Teach and prove:** tool pictures; sorting *de* uses; production.
+- **Sources:** map source column: OSAM [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *de ne nsa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `comparative-sen` · A2 · grammar
-- **Form:** property verb + *sen*/*kyɛn* + standard; superlative *sen biara*; equality with
-  *sɛ*/*te sɛ* (re-described 9 Dec 2026).
-- **Meaning and use:** comparing prices, sizes, people.
-- **Typical errors:** en, es, fr: look for a "more" word; zh-Hans: 比-order transfer.
-- **Teach and test:** pairs of pictured items; production in shopping comparisons.
+### `comparative-sen`
+- **Form:** property verb + *sen*/*kyɛn* + standard; superlative *sen biara*; equality with *sɛ*/*te sɛ* (re-described 9 Dec 2026).
+- **Use:** comparing prices, sizes, people.
+- **Pitfalls:** en, es, fr: look for a "more" word; zh-Hans: 比-order transfer.
+- **Teach and prove:** pairs of pictured items; production in shopping comparisons.
+- **Sources:** map source column: FSI63 [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɛkyɛn* [V-att WAX]; *sen biara*, *te sɛ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `conjunctions-tw` · A2 · grammar
-- **Form:** *ne* (nouns), *na* (clauses), *nso* (also; rank 5 in WAXAL Akan test [V computed]),
-  *nanso*, *anaa*, *enti*.
-- **Meaning and use:** noun and clause coordination are different words.
-- **Typical errors:** en, es, fr: join clauses with *ne*.
-- **Teach and test:** sorting noun versus clause joins; gap fills.
+### `conjunctions-tw`
+- **Form:** *ne* (nouns), *na* (clauses), *nso* (also; rank 5 in WAXAL Akan test [V computed]), *nanso*, *anaa*, *enti*.
+- **Use:** noun and clause coordination are different words.
+- **Pitfalls:** en, es, fr: join clauses with *ne*.
+- **Teach and prove:** sorting noun versus clause joins; gap fills.
+- **Sources:** map source column: FSI63 [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nso* [V computed: WAXAL, rank 5]; *nanso* [V-att WAX], *anaa* [V-att WAX], *enti* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `complementiser-se` · A2 · grammar
+### `complementiser-se`
 - **Form:** *sɛ* after say, know, think, want.
-- **Meaning and use:** also starts conditions (*sɛ … a*) and comparisons; context tells.
-- **Typical errors:** everyone: omits the subject prefix in the following clause.
-- **Teach and test:** say/think frames; production with a full clause.
+- **Use:** also starts conditions (*sɛ … a*) and comparisons; context tells.
+- **Pitfalls:** everyone: omits the subject prefix in the following clause.
+- **Teach and prove:** say/think frames; production with a full clause.
+- **Sources:** map source column: BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kaa sɛ* [V-att WAX], *kyerɛ sɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `modals-tumi-ese-se` · A2 · grammar
-- **Form:** *tumi* + verb; *nim* + verb (know how to); impersonal *ɛsɛ sɛ* + clause; *ɛnsɛ
-  sɛ*; *hia* (need) and *ɛhia sɛ* (it is necessary that) [I] (resolver, 9 Dec 2026).
-- **Meaning and use:** ability, possibility, permission (*tumi*); learned skill (*nim*);
-  obligation (*ɛsɛ sɛ*); need and necessity (*hia*, *ɛhia sɛ*).
-- **Typical errors:** en: uses *tumi* for "must"; es, fr: put the subject before *ɛsɛ*.
-- **Teach and test:** rules-and-ability items; production in advice.
+### `modals-tumi-ese-se`
+- **Form:** *tumi* + verb; *nim* + verb (know how to); impersonal *ɛsɛ sɛ* + clause; *ɛnsɛ sɛ*; *hia* (need) and *ɛhia sɛ* (it is necessary that) [I] (resolver, 9 Dec 2026).
+- **Use:** ability, possibility, permission (*tumi*); learned skill (*nim*); obligation (*ɛsɛ sɛ*); need and necessity (*hia*, *ɛhia sɛ*).
+- **Pitfalls:** en: uses *tumi* for "must"; es, fr: put the subject before *ɛsɛ*.
+- **Teach and prove:** rules-and-ability items; production in advice.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Ɛsɛ sɛ* [V-att WAX], *ɛbɛtumi* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `impersonal-wo-passive` · A2 · grammar
+### `impersonal-wo-passive`
 - **Form:** third plural *wɔ-* + verb with the patient as object.
-- **Meaning and use:** the standard passive equivalent; news uses it constantly.
-- **Typical errors:** en, es, fr: look for a passive auxiliary; misread *wɔ-* as a real "they".
-- **Teach and test:** news-headline recognition; translation-choice items.
+- **Use:** the standard passive equivalent; news uses it constantly.
+- **Pitfalls:** en, es, fr: look for a passive auxiliary; misread *wɔ-* as a real "they".
+- **Teach and prove:** news-headline recognition; translation-choice items.
+- **Sources:** map source column: BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Wɔwoo me Dwoada* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `itive-ventive-prefixes` · A2 · grammar
+### `itive-ventive-prefixes`
 - **Form:** *kɔ-* (go and) and *bɛ-* (come and) before the root (*kɔhwɛ*, *akɔto*).
-- **Meaning and use:** direction of an errand; *bɛ-* overlaps in form with the future [I].
-- **Typical errors:** everyone: reads ventive *bɛ-* as future.
-- **Teach and test:** errand pictures; contextual disambiguation items.
+- **Use:** direction of an errand; *bɛ-* overlaps in form with the future [I].
+- **Pitfalls:** everyone: reads ventive *bɛ-* as future.
+- **Teach and prove:** errand pictures; contextual disambiguation items.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kɔhwɛ* 'go and see' [I]; *akɔto* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `possessive-dea` · A2 · grammar
+### `possessive-dea`
 - **Form:** possessor + *dea*/*deɛ*.
-- **Meaning and use:** mine, yours, Kofi's; shares a form with topic *deɛ* (`topic-dee`).
-- **Typical errors:** everyone: confuses with topic *deɛ* later.
-- **Teach and test:** "whose is it" items.
+- **Use:** mine, yours, Kofi's; shares a form with topic *deɛ* (`topic-dee`).
+- **Pitfalls:** everyone: confuses with topic *deɛ* later.
+- **Teach and prove:** "whose is it" items.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *dea*, *deɛ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `reflexive-ho` · A2 · grammar
-- **Form:** possessive + *ho* (myself); reciprocal with plural possessive + *ho*, often repeated
-  (re-described 9 Dec 2026).
-- **Meaning and use:** reflexive, emphatic self, and the *ho* of the greeting formula.
-- **Typical errors:** en: drops the possessive; es, fr: look for a clitic *se*.
-- **Teach and test:** washing/dressing pictures; reciprocal picture pairs.
+### `reflexive-ho`
+- **Form:** possessive + *ho* (myself); reciprocal with plural possessive + *ho*, often repeated (re-described 9 Dec 2026).
+- **Use:** reflexive, emphatic self, and the *ho* of the greeting formula.
+- **Pitfalls:** en: drops the possessive; es, fr: look for a clitic *se*.
+- **Teach and prove:** washing/dressing pictures; reciprocal picture pairs.
+- **Sources:** map source column: CHR [I]; FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ne ho* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `quantifiers-tw` · A2 · grammar
+### `quantifiers-tw`
 - **Form:** *nyinaa*, *biara*, *pii*, *kakra*, *bi*, after the noun phrase.
-- **Meaning and use:** re-levelled B1 → A2 (9 Dec 2026): needed for shopping and description;
-  *nyinaa* is top 40 and *bebree* (many) top 20 in WAXAL [V computed].
-- **Typical errors:** en, es, fr: put the quantifier first.
-- **Teach and test:** quantity pictures; order tiles.
+- **Use:** re-levelled B1 → A2 (9 Dec 2026): needed for shopping and description; *nyinaa* is top 40 and *bebree* (many) top 20 in WAXAL [V computed].
+- **Pitfalls:** en, es, fr: put the quantifier first.
+- **Teach and prove:** quantity pictures; order tiles.
+- **Sources:** map source column: FSI63 [I]; WAX; re-levelled from B1, 9 Dec 2026 (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nyinaa* [V-att WAX], *biara* [V-att WAX], *pii* [V-att WAX], *kakra* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `posture-verbs-location` · A2 · grammar
-- **Form:** *gyina* (stand), *si* (be placed, stand of things), *te* (sit, live), *da* (lie),
-  *hyɛ* (be inside, wear) with aspect prefixes, plus a place noun; reduplicated *sisi*,
-  *gyinagyina* for many. Word-form counts: *gyina*, *si*, *te*, *hyɛ* are top-30 word forms
-  in the WAXAL Akan test transcripts [V computed]; senses are not disambiguated (*te* also
-  "hear" and *te sɛ*; *si* also "build"; *hyɛ* also "wear", "order", "start"), and the corpus
-  is picture description, which inflates location talk.
-- **Meaning and use:** added 9 Dec 2026. *wɔ* is the neutral form; a posture verb is the more
-  specific and often more natural choice for physical position [I].
-- **Typical errors:** everyone: uses *wɔ* only, which is correct but less specific.
-- **Teach and test:** scene descriptions; choose the posture verb for a pictured object.
+### `posture-verbs-location`
+- **Form:** *gyina* (stand), *si* (be placed, stand of things), *te* (sit, live), *da* (lie), *hyɛ* (be inside, wear) with aspect prefixes, plus a place noun; reduplicated *sisi*, *gyinagyina* for many. Word-form counts: *gyina*, *si*, *te*, *hyɛ* are top-30 word forms in the WAXAL Akan test transcripts [V computed]; senses are not disambiguated (*te* also "hear" and *te sɛ*; *si* also "build"; *hyɛ* also "wear", "order", "start"), and the corpus is picture description, which inflates location talk.
+- **Use:** added 9 Dec 2026. *wɔ* is the neutral form; a posture verb is the more specific and often more natural choice for physical position [I].
+- **Pitfalls:** everyone: uses *wɔ* only, which is correct but less specific.
+- **Teach and prove:** scene descriptions; choose the posture verb for a pictured object.
+- **Sources:** map source column: OSAM [I]; WAXAL (counted) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *gyina*, *si*, *te*, *hyɛ* [V computed: top-30 word forms in the WAXAL `aka_asr` test transcripts; senses not disambiguated, and the picture-description corpus inflates location talk]; *da* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `indefinite-pronouns-tw` · A2 · grammar
-- **Form:** *obi*, *biribi*, *baabi*; *-biara* forms; with negated verb = nobody, nothing,
-  nowhere; *hwee*, *da* with negation (added 9 Dec 2026).
-- **Meaning and use:** negative concord with the verb: the verb must be negative.
-- **Typical errors:** en: double negative feels wrong and is avoided; es, fr, pt-BR: transfer
-  well (negative concord).
-- **Teach and test:** "nobody came / nothing" items; production with negative verb.
+### `indefinite-pronouns-tw`
+- **Form:** *obi*, *biribi*, *baabi*; *-biara* forms; with negated verb = nobody, nothing, nowhere; *hwee*, *da* with negation (added 9 Dec 2026).
+- **Use:** negative concord with the verb: the verb must be negative.
+- **Pitfalls:** en: double negative feels wrong and is avoided; es, fr, pt-BR: transfer well (negative concord).
+- **Teach and prove:** "nobody came / nothing" items; production with negative verb.
+- **Sources:** map source column: FSI63 [I]; CHR [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *obi*, *biara* [V computed: WAXAL]; *biribi*, *baabi*, *hwee* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `from-until-fi-kosi` · A2 · grammar
+### `from-until-fi-kosi`
 - **Form:** *fi*/*firi* + source; *kɔsi* + limit; for place and time (added 9 Dec 2026).
-- **Meaning and use:** routes, opening hours, origin; *firi* is the Asante spelling the map
-  uses, *fi* Akuapem, both accepted.
-- **Typical errors:** everyone: looks for "from/to" prepositions.
-- **Teach and test:** timetable and route items.
+- **Use:** routes, opening hours, origin; *firi* is the Asante spelling the map uses, *fi* Akuapem, both accepted.
+- **Pitfalls:** everyone: looks for "from/to" prepositions.
+- **Teach and prove:** timetable and route items.
+- **Sources:** map source column: OSAM [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *firi*, *fi* [V computed: WAXAL]; *kɔsi* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `frequency-and-duration-tw` · A2 · grammar
-- **Form:** *da biara*, *ɛtɔ da*, *mprɛ* + number; number + time unit with *kyɛ*/*di*; *nnɛ*,
-  *ɛnnɛra*, *ɔkyena* (added 9 Dec 2026).
-- **Meaning and use:** routines and plans.
-- **Typical errors:** en: puts frequency words at the start mechanically (often fine).
-- **Teach and test:** routine diaries; listening for how often.
+### `frequency-and-duration-tw`
+- **Form:** *da biara*, *ɛtɔ da*, *mprɛ* + number; number + time unit with *kyɛ*/*di*; *nnɛ*, *ɛnnɛra*, *ɔkyena* (added 9 Dec 2026).
+- **Use:** routines and plans.
+- **Pitfalls:** en: puts frequency words at the start mechanically (often fine).
+- **Teach and prove:** routine diaries; listening for how often.
+- **Sources:** map source column: FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kyɛ* [V computed: WAXAL]; *mprɛ*, *nnɛ*, *ɔkyena* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `shopping-money-vocab` · A2 · vocabulary
-- **Scope:** cedis, pesewas (*sidi*, *mpɛsewa* [V-att WAX via map]), old-cedi counting in
-  thousands, change, discount.
-- **Frequency band:** domain pinned; price words from pool transcripts later.
-- **Teach and test:** decode old-cedi amounts; buying simulations.
+### `shopping-money-vocab`
+- **Form:** cedis, pesewas (*sidi*, *mpɛsewa* [V-att WAX via map]), old-cedi counting in thousands, change, discount. Frequency band: domain pinned; price words from pool transcripts later.
+- **Use:** Situations (map row): Cedis and pesewas, market words, and the habit of counting money in old cedis (thousands) that learners must decode.
+- **Pitfalls:** everyone: misreading old-cedi amounts (counted in thousands) as new-cedi prices; en: saying *pesewas* with the English plural instead of *mpɛsewa* in Twi [I].
+- **Teach and prove:** decode old-cedi amounts; buying simulations. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *sidi* [V-att WAX], *mpɛsewa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `big-numbers-and-years` · A2 · vocabulary
-- **Scope:** tens, *ɔha*, *apem*, years; ordinals with *di kan* and *ɛtɔ so* (re-described).
-- **Entry data:** Akuapem/Asante number variants; English accepted for long numbers.
-- **Teach and test:** listening to years and prices.
+### `big-numbers-and-years`
+- **Form:** tens, *ɔha*, *apem*, years; ordinals with *di kan* and *ɛtɔ so* (re-described). Entry data: Akuapem/Asante number variants; English accepted for long numbers.
+- **Use:** Situations (map row): Tens, ɔha (100), apem (1,000) and how years are read; ordinals (the first, the second) with di kan and ɛtɔ so; English is common for long numbers and is accepted.
+- **Pitfalls:** everyone: mixing Asante and Akuapem number forms in one number (both accepted alone); en: reading years in English pairs (accepted); ordinal *di kan* (first) confused with *ɛtɔ so* + number for the others [I].
+- **Teach and prove:** listening to years and prices. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX; FSI63 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *aduasa* [V-att WAX], *apem* [V-att WAX]; *ɛtɔ so* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `travel-transport-vocab` · A2 · vocabulary
-- **Scope:** trotro, taxi, lorry station, mate, fare, stop here (*car*, *lorry*, *motor* occur
-  as English loans in WAXAL [V computed]).
-- **Teach and test:** trotro role-play.
+### `travel-transport-vocab`
+- **Form:** trotro, taxi, lorry station, mate, fare, stop here (*car*, *lorry*, *motor* occur as English loans in WAXAL [V computed]).
+- **Use:** Situations (map row): Trotro, taxi, lorry station, mate, fare, stop here.
+- **Pitfalls:** en: expecting Twi words where natives use the English loans (*car*, *lorry*, *motor*); everyone: not knowing the trotro mate's routines, which are chunks, not vocabulary [I].
+- **Teach and prove:** trotro role-play. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *trotro* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `health-vocab` · A2 · vocabulary
-- **Scope:** illness (*yareɛ*), pain, hospital, pharmacy, body-part complaints.
-- **Teach and test:** symptom description with body-part frames.
+### `health-vocab`
+- **Form:** illness (*yareɛ*), pain, hospital, pharmacy, body-part complaints.
+- **Use:** Situations (map row): Common illnesses, pain, hospital and pharmacy words.
+- **Pitfalls:** everyone: translating English "I have pain in…" word by word instead of the body part + verb frame; en: missing that *yareɛ* is both illness and being ill [I].
+- **Teach and prove:** symptom description with body-part frames. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *yareɛ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `daily-routine-vocab` · A2 · vocabulary
-- **Scope:** waking, bathing, eating, work, school, sleep.
-- **Teach and test:** routine sequencing with `frequency-and-duration-tw`.
+### `daily-routine-vocab`
+- **Form:** waking, bathing, eating, work, school, sleep.
+- **Use:** Situations (map row): Waking, bathing, eating, work, school, going to bed.
+- **Pitfalls:** everyone: using the bare verb as "now" instead of the progressive (`progressive-re`) when describing today; en: adding English time adverbs where Twi uses a serial verb sequence [I].
+- **Teach and prove:** routine sequencing with `frequency-and-duration-tw`. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `leisure-sports-vocab` · A2 · vocabulary
-- **Scope:** football (Black Stars, Asante Kotoko), music, church and funeral social life.
-- **Teach and test:** match-commentary listening (slow).
+### `leisure-sports-vocab`
+- **Form:** football (Black Stars, Asante Kotoko), music, church and funeral social life.
+- **Use:** Situations (map row): Football (Black Stars, Asante Kotoko), music, church activities, funerals and festivals as social life.
+- **Pitfalls:** everyone: translating club and team names (*Asante Kotoko*, Black Stars stay as named); en: expecting a Twi word for every sport (English loans are normal) [I].
+- **Teach and prove:** match-commentary listening (slow). Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Asamoa Gyan* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `describing-people` · A2 · vocabulary
-- **Scope:** tall, short, fat, thin, character words; plural adjective forms recognised
-  (*atenten*).
-- **Teach and test:** describe a pictured person.
+### `describing-people`
+- **Form:** tall, short, fat, thin, character words; plural adjective forms recognised (*atenten*).
+- **Use:** Situations (map row): Appearance and character words; tenten (tall), tia (short), personality words.
+- **Pitfalls:** en, es, fr, pt-BR: putting the adjective before the noun; everyone: forgetting the reduplicated plural forms in listening (*atenten*); heritage: blunt physical descriptions that are rude to elders [I].
+- **Teach and prove:** describe a pictured person. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *tenten* [I]; *atenten* [V-att WAX] (plural); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `feelings-vocab` · A2 · vocabulary
-- **Scope:** body-part feeling expressions as fixed chunks: *ani agye* (spelling attested as
-  *n'ani agye* [V-att WAX via map]); *bo afu* and *werɛ ahow* [I], pending attestation in
-  Okiri's captions or a cited source before they ship.
-- **Teach and test:** emotion pictures → chunk; perfect aspect in the chunk noticed.
+### `feelings-vocab`
+- **Form:** body-part feeling expressions as fixed chunks: *ani agye* (spelling attested as *n'ani agye* [V-att WAX via map]); *bo afu* and *werɛ ahow* [I], pending attestation in Okiri's captions or a cited source before they ship.
+- **Use:** Situations (map row): Feelings are said with body parts: ani agye (eyes got: be happy), bo afu (chest swelled: be angry), werɛ ahow (be sad).
+- **Pitfalls:** en, es, fr, pt-BR: looking for a single feeling adjective where Twi uses a body-part chunk (*ani agye*), and changing the chunk's aspect; everyone: using chunks not yet attested in Okiri's sources (only attested chunks ship) [I].
+- **Teach and prove:** emotion pictures → chunk; perfect aspect in the chunk noticed. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: AGY [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *n'ani agye* [V-att WAX]; *bo* + *a-* + *fu* (chunk label) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `nature-and-animals-vocab` · A2 · vocabulary
-- **Scope:** folktale and farm animals, trees (*nnua* top 100 [V computed]), river, forest.
-- **Teach and test:** picture recognition; Ananse story characters.
+### `nature-and-animals-vocab`
+- **Form:** folktale and farm animals, trees (*nnua* top 100 [V computed]), river, forest.
+- **Use:** Situations (map row): Animals of the folktales and the farm, trees, rivers, forest.
+- **Pitfalls:** everyone: confusing *dua* (tree) with the plural *nnua* in listening; en: translating Ananse (the spider of the tales) as a common noun [I].
+- **Teach and prove:** picture recognition; Ananse story characters. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Gyata* [V-att WAX], *aboa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `clothing-vocab` · A2 · vocabulary
-- **Scope:** *ataade*, *ntoma* (both top 100 [V computed]), kente, wearing with *hyɛ*.
-- **Teach and test:** describe what people wear (the WAXAL picture task genre).
+### `clothing-vocab`
+- **Form:** *ataade*, *ntoma* (both top 100 [V computed]), kente, wearing with *hyɛ*.
+- **Use:** Situations (map row): Clothes, cloth (ntoma), kente, and the verbs for wearing.
+- **Pitfalls:** everyone: using *hyɛ* (put on, wear) for every garment where natives also use other verbs; en: reading *ntoma* as "cloth" only (it also means a wrapper) [I].
+- **Teach and prove:** describe what people wear (the WAXAL picture task genre). Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *atade* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `weather-vocab` · A2 · vocabulary
-- **Scope:** sun, rain, heat, cold, wind as radio and conversation say them.
-- **Teach and test:** weather-report listening.
+### `weather-vocab`
+- **Form:** sun, rain, heat, cold, wind as radio and conversation say them.
+- **Use:** Situations (map row): Sun, rain, heat, cold and wind as said on radio and in conversation.
+- **Pitfalls:** en, es, fr: expecting a Twi "it is cold/hot" with a weather subject; everyone: using European four-season words where Ghana has rainy and dry seasons [I].
+- **Teach and prove:** weather-report listening. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *nsuo bɛtotɔ* [V-att WAX], *ewiem* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `vowel-harmony-atr` · A2 · pronunciation
-- **Contrast:** advanced versus retracted tongue-root vowel sets; prefix vowels agree with the
-  root (*o-*/*ɔ-*, *e-*/*ɛ-*).
-- **Scoring:** recognition and spelling choice; transcript-only.
-- **Teach and test:** pick the prefix vowel for a root by ear.
+### `vowel-harmony-atr`
+- **Form:** advanced versus retracted tongue-root vowel sets; prefix vowels agree with the root (*o-*/*ɔ-*, *e-*/*ɛ-*).
+- **Use:** What the learner must hear and say (map row): Prefix vowels change with the root vowel (o-/ɔ-, e-/ɛ-, ye-/yɛ-); hearing it helps spelling and recognition.
+- **Pitfalls:** everyone: picks the prefix vowel by spelling, not by the root's vowel set; hi: ATR is new (old notes §3.5); es: has no open/close mid vowels to lean on.
+- **Teach and prove:** pick the prefix vowel for a root by ear. Scoring: recognition and spelling choice; transcript-only. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I]; SCHFR68 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɔkɔ* vs *odi* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `palatalisation-and-labialisation` · A2 · pronunciation
-- **Contrast:** *k*, *g*, *h* before front vowels; rounded *tw*, *dw*, *hw* in Asante.
-- **Scoring:** transcript-only.
-- **Teach and test:** listening drills with names and common words.
+### `palatalisation-and-labialisation`
+- **Form:** *k*, *g*, *h* before front vowels; rounded *tw*, *dw*, *hw* in Asante.
+- **Use:** What the learner must hear and say (map row): k, g, h before front vowels and the rounded tw, dw, hw; Asante pronunciation of them.
+- **Pitfalls:** en, es, fr: no lip rounding on *tw*, *dw*, *hw*; everyone: hears *ky* and *tw* as the same sound (old notes §3.1).
+- **Teach and prove:** listening drills with names and common words. Scoring: transcript-only. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `contractions-in-fast-speech` · A2 · pronunciation
-- **Contrast:** *mɛ-* from *me-bɛ-*; *m'*, *w'*, *n'*; vowel loss across word boundaries.
-- **Scoring:** listening; written contractions accepted with either apostrophe.
-- **Teach and test:** full-versus-fast audio pairs.
+### `contractions-in-fast-speech`
+- **Form:** *mɛ-* from *me-bɛ-*; *m'*, *w'*, *n'*; vowel loss across word boundaries.
+- **Use:** What the learner must hear and say (map row): mɛ- from me-bɛ-, m'/w'/n' before vowels, dropped vowels between words in fast speech.
+- **Pitfalls:** everyone: fails to recognise *mɛ-* as *me-bɛ-* and *w'*, *n'* as possessives in fast speech; en: writes full forms where Okiri accepts either.
+- **Teach and prove:** full-versus-fast audio pairs. Scoring: listening; written contractions accepted with either apostrophe. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *mɛkɔ* [I]; *w'anim* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `grammatical-tone` · A2 · pronunciation
-- **Contrast:** forms differing only in tone: some aspect and negative forms, the optative
-  against the negative, the third plural *wɔ-*/*wo-* against second singular *wo-* before
-  advanced-root verbs [I]. Re-levelled B1 → A2 by the resolver (9 Dec 2026): A2
-  `past-and-perfect-negation` now depends on it.
-- **Scoring:** listening only.
-- **Teach and test:** minimal-pair families by label (negative versus optative; habitual
-  versus past where length is short; *wo-* you versus *wo-* they).
+### `grammatical-tone`
+- **Form:** forms differing only in tone: some aspect and negative forms, the optative against the negative, the third plural *wɔ-*/*wo-* against second singular *wo-* before advanced-root verbs [I]. Re-levelled B1 → A2 by the resolver (9 Dec 2026): A2 `past-and-perfect-negation` now depends on it.
+- **Use:** What the learner must hear and say (map row): Forms that differ only by tone, such as some aspect and negative forms, the optative against the negative, and the 3rd person plural against the 2nd singular prefix; learnt from audio.
+- **Pitfalls:** everyone: hears the optative as a negative and *wo-* (they) as *wo-* (you); heritage: perceives the contrasts but may not produce them (old notes §3.3, §3.5).
+- **Teach and prove:** minimal-pair families by label (negative versus optative; habitual versus past where length is short; *wo-* you versus *wo-* they). Scoring: listening only. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I]; OSAM [I]; re-levelled from B1, 9 Dec 2026 (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `everyday-connectors` · A2 · phrasing
-- **Situation:** short narratives and messages.
-- **Frame by label:** *na*, *afei*, *enti*, *nanso*, *ɛfiri sɛ*.
-- **Register boundary:** neutral.
-- **Teach and test:** join two pictured events.
+### `everyday-connectors`
+- **Form:** *na*, *afei*, *enti*, *nanso*, *ɛfiri sɛ*.
+- **Use:** short narratives and messages.
+- **Pitfalls:** neutral.
+- **Teach and prove:** join two pictured events.
+- **Sources:** map source column: CEFR; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *afei* [V-att WAX], *ɛfiri sɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `invitations-and-arrangements` · A2 · phrasing
-- **Situation:** inviting to a party, church, funeral, football.
-- **Frame by label:** *ma yɛn-* (let's), future *bɛ-*, time and place words.
-- **Register boundary:** declining an elder's invitation needs indirectness.
-- **Teach and test:** arrange a meeting in role-play.
+### `invitations-and-arrangements`
+- **Form:** *ma yɛn-* (let's), future *bɛ-*, time and place words.
+- **Use:** inviting to a party, church, funeral, football.
+- **Pitfalls:** declining an elder's invitation needs indirectness.
+- **Teach and prove:** arrange a meeting in role-play.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ma yɛn-* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `online-transactions` · A2 · phrasing
-- **Situation:** mobile money (MoMo), ordering online.
-- **Frame by label:** mixed Twi-English money talk.
-- **Register boundary:** English terms are normal here.
-- **Teach and test:** read a MoMo-style message; reply.
+### `online-transactions`
+- **Form:** mixed Twi-English money talk.
+- **Use:** mobile money (MoMo), ordering online.
+- **Pitfalls:** English terms are normal here.
+- **Teach and prove:** read a MoMo-style message; reply.
+- **Sources:** map source column: CEFR; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *MoMo* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `relaying-the-main-point` · A2 · phrasing
-- **Situation:** passing on an announcement.
-- **Frame by label:** *ka sɛ* + clause.
-- **Register boundary:** neutral.
-- **Teach and test:** listen and relay in one line.
+### `relaying-the-main-point`
+- **Form:** *ka sɛ* + clause.
+- **Use:** passing on an announcement.
+- **Pitfalls:** neutral.
+- **Teach and prove:** listen and relay in one line.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kaa sɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `group-task-language` · A2 · phrasing
-- **Situation:** planning a family event or a class task.
-- **Frame by label:** suggestions with *ma yɛn-*, *ɛsɛ sɛ*, asking opinions.
-- **Register boundary:** elders speak first in family settings.
-- **Teach and test:** group-planning simulation.
+### `group-task-language`
+- **Form:** suggestions with *ma yɛn-*, *ɛsɛ sɛ*, asking opinions.
+- **Use:** planning a family event or a class task.
+- **Pitfalls:** elders speak first in family settings.
+- **Teach and prove:** group-planning simulation.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `polite-requests` · A2 · register
-- **Situation:** asking for help or goods.
-- **Frame by label:** *mepa wo kyɛw*, *mesrɛ wo*, benefactive *ma*.
-- **Register boundary:** asking through an intermediary for big requests.
-- **Teach and test:** request role-play with elder and peer variants.
+### `polite-requests`
+- **Form:** *mepa wo kyɛw*, *mesrɛ wo*, benefactive *ma*.
+- **Use:** asking for help or goods.
+- **Pitfalls:** asking through an intermediary for big requests.
+- **Teach and prove:** request role-play with elder and peer variants.
+- **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Mepa wo kyɛw.* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `informal-messages` · A2 · register
-- **Situation:** WhatsApp and comments.
-- **Frame by label:** chat spellings (*3* for ɛ; plain e/o), English mixing.
-- **Register boundary:** read and write either way; Okiri never writes chat spellings itself.
-- **Teach and test:** decode chat-spelled messages (*3*-spellings occur in WAXAL transcripts
-  too: 88 tokens in train [V computed, recount by reviewer B; counts drift by ±2 with the
-  tokeniser]).
+### `informal-messages`
+- **Form:** chat spellings (*3* for ɛ; plain e/o), English mixing.
+- **Use:** WhatsApp and comments.
+- **Pitfalls:** read and write either way; Okiri never writes chat spellings itself.
+- **Teach and prove:** decode chat-spelled messages (*3*-spellings occur in WAXAL transcripts too: 88 tokens in train [V computed, recount by reviewer B; counts drift by ±2 with the tokeniser]).
+- **Sources:** map source column: FW2 (measured); (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *y3* [V-att FW2] for *yɛ* (chat); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `left-hand-etiquette` · A2 · register
-- **Situation:** giving, receiving, pointing, waving.
-- **Frame by label:** the apology formula when the left hand cannot be avoided [I].
-- **Register boundary:** strong rule with elders.
-- **Teach and test:** culture-scenario choice items.
+### `left-hand-etiquette`
+- **Form:** the apology formula when the left hand cannot be avoided [I].
+- **Use:** giving, receiving, pointing, waving.
+- **Pitfalls:** strong rule with elders.
+- **Teach and prove:** culture-scenario choice items.
+- **Sources:** map source column: AGY [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *benkum* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `visiting-and-hospitality` · A2 · register
-- **Situation:** arriving at a house.
-- **Frame by label:** *agoo*/*amee*, *akwaaba*, water offered, stating the mission after
-  greetings.
-- **Register boundary:** mission before greetings is rude.
-- **Teach and test:** visit role-play sequence.
+### `visiting-and-hospitality`
+- **Form:** *agoo*/*amee*, *akwaaba*, water offered, stating the mission after greetings.
+- **Use:** arriving at a house.
+- **Pitfalls:** mission before greetings is rude.
+- **Teach and prove:** visit role-play sequence.
+- **Sources:** map source column: AGY [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Agoo! Amee.* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-### B1
+## B1
 
-#### `relative-clauses-a-no` · B1 · grammar
-- **Form:** head noun + *a* + clause + *no*; a resumptive pronoun where the relativised role
-  is not subject [I] (*asɛm a ɔkaeɛ no* [V-att WAX via map]).
-- **Meaning and use:** also the source of the clause-final *a* in conditions and "when"
-  clauses; *no* closes the relative.
-- **Typical errors:** en, es, fr: forget the closing *no*; hi: tries a correlative.
-- **Teach and test:** bracket-the-relative reading items; combine two clauses.
+### `relative-clauses-a-no`
+- **Form:** head noun + *a* + clause + *no*; a resumptive pronoun where the relativised role is not subject [I] (*asɛm a ɔkaeɛ no* [V-att WAX via map]).
+- **Use:** also the source of the clause-final *a* in conditions and "when" clauses; *no* closes the relative.
+- **Pitfalls:** en, es, fr: forget the closing *no*; hi: tries a correlative.
+- **Teach and prove:** bracket-the-relative reading items; combine two clauses.
+- **Sources:** map source column: SAAH [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *asɛm a ɔkaeɛ no* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `focus-na` · B1 · grammar
+### `focus-na`
 - **Form:** focused constituent + *na* + clause; question words fronted with *na*.
-- **Meaning and use:** contrast, correction, answers to wh-questions; very common on radio.
-- **Typical errors:** everyone: reads *na* as "and"; en: uses stress only.
-- **Teach and test:** question-answer pairs where the answer is focused; correction tasks.
+- **Use:** contrast, correction, answers to wh-questions; very common on radio.
+- **Pitfalls:** everyone: reads *na* as "and"; en: uses stress only.
+- **Teach and prove:** question-answer pairs where the answer is focused; correction tasks.
+- **Sources:** map source column: SAAH [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Nkran na Ɔmampanin te* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `topic-dee` · B1 · grammar
+### `topic-dee`
 - **Form:** constituent + *deɛ* at the start.
-- **Meaning and use:** "as for", contrastive topic; shares form with possessive *deɛ*.
-- **Typical errors:** everyone: over-uses it as a filler.
-- **Teach and test:** contrast two people's preferences.
+- **Use:** "as for", contrastive topic; shares form with possessive *deɛ*.
+- **Pitfalls:** everyone: over-uses it as a filler.
+- **Teach and prove:** contrast two people's preferences.
+- **Sources:** map source column: BOA05 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *deɛ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `conditionals-se-a` · B1 · grammar
+### `conditionals-se-a`
 - **Form:** *sɛ* + clause + *a*, then the main clause.
-- **Meaning and use:** real conditions and "whenever".
-- **Typical errors:** everyone: drops the closing *a*.
-- **Teach and test:** if-then picture chains.
+- **Use:** real conditions and "whenever".
+- **Pitfalls:** everyone: drops the closing *a*.
+- **Teach and prove:** if-then picture chains.
+- **Sources:** map source column: BOA05 [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Sɛ wopɛ sɛ wokɔ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `counterfactual-anka` · B1 · grammar
+### `counterfactual-anka`
 - **Form:** *anka* in the main clause, often with a *sɛ … a* condition.
-- **Meaning and use:** would, would have; also polite wishes [I].
-- **Typical errors:** en: tries to mark tense alone; es, fr: look for a conditional ending.
-- **Teach and test:** regret and hypothetical scenarios.
+- **Use:** would, would have; also polite wishes [I].
+- **Pitfalls:** en: tries to mark tense alone; es, fr: look for a conditional ending.
+- **Teach and prove:** regret and hypothetical scenarios.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *anka* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `reported-speech-se` · B1 · grammar
+### `reported-speech-se`
 - **Form:** *ka sɛ*, *bisa sɛ* + clause; pronoun shift; indirect questions inside.
-- **Meaning and use:** relaying talk, gossip, news.
-- **Typical errors:** everyone: forgets pronoun shift.
-- **Teach and test:** relay an elder's words to a relative.
+- **Use:** relaying talk, gossip, news.
+- **Pitfalls:** everyone: forgets pronoun shift.
+- **Teach and prove:** relay an elder's words to a relative.
+- **Sources:** map source column: BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kaa sɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `consecutive-clauses` · B1 · grammar
-- **Form:** in a series or chain whose first verb is future, progressive or another non-past
-  form, the following verbs take the consecutive prefix *a-* (the *bɛ-* … *a-* and *re-* …
-  *a-* patterns); after a past first verb each verb carries the past [I]; *na* links story
-  clauses (*na ɔyii ne nsa* [V-att WAX via map]). Corrected by the resolver (9 Dec 2026).
-- **Meaning and use:** narrative chaining and plans ("will go and eat").
-- **Typical errors:** everyone: drops *a-* on the second verb after *bɛ-*/*re-*; puts *bɛ-* on
-  every verb; drops the past on later verbs after a past first verb.
-- **Teach and test:** retell a four-picture story (past chain) and describe a plan (future
-  chain). Mastery: *a-* typed on the second verb of a future chain in recall, and one scene
-  turn.
+### `consecutive-clauses`
+- **Form:** in a series or chain whose first verb is future, progressive or another non-past form, the following verbs take the consecutive prefix *a-* (the *bɛ-* … *a-* and *re-* … *a-* patterns); after a past first verb each verb carries the past [I]; *na* links story clauses (*na ɔyii ne nsa* [V-att WAX via map]). Corrected by the resolver (9 Dec 2026).
+- **Use:** narrative chaining and plans ("will go and eat").
+- **Pitfalls:** everyone: drops *a-* on the second verb after *bɛ-*/*re-*; puts *bɛ-* on every verb; drops the past on later verbs after a past first verb.
+- **Teach and prove:** retell a four-picture story (past chain) and describe a plan (future chain). Mastery: *a-* typed on the second verb of a future chain in recall, and one scene turn.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *na ɔyii ne nsa* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `negation-in-serial-verbs` · B1 · grammar
+### `negation-in-serial-verbs`
 - **Form:** negation on each verb of the series, or on the first only, by construction [I].
-- **Meaning and use:** negative serial actions.
-- **Typical errors:** everyone: negates only the first verb.
-- **Teach and test:** audio recognition; production deferred to mastery probes.
+- **Use:** negative serial actions.
+- **Pitfalls:** everyone: negates only the first verb.
+- **Teach and prove:** audio recognition; production deferred to mastery probes.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `adverbial-clauses` · B1 · grammar
-- **Form:** *berɛ a* (when), *ɛfiri sɛ*, *ɛsiane sɛ* (because), *ansa na* (before), … *akyi*
-  (after).
-- **Meaning and use:** time and cause.
-- **Typical errors:** en, fr: look for a single conjunction for "after".
-- **Teach and test:** connect events on a timeline.
+### `adverbial-clauses`
+- **Form:** *berɛ a* (when), *ɛfiri sɛ*, *ɛsiane sɛ* (because), *ansa na* (before), … *akyi* (after).
+- **Use:** time and cause.
+- **Pitfalls:** en, fr: look for a single conjunction for "after".
+- **Teach and prove:** connect events on a timeline.
+- **Sources:** map source column: BOA05 [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɛsiane sɛ* [V-att WAX], *ɛfiri sɛ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `optative-subjunctive` · B1 · grammar
+### `optative-subjunctive`
 - **Form:** *n-* form of the verb after a subject (third-person command, wish).
-- **Meaning and use:** blessings, "let him", after *ma* in the causative.
-- **Typical errors:** everyone: hears it as a negative (same nasal) [I]; tone tells them
-  apart.
-- **Teach and test:** blessing formulas recognition; contrast with negative by audio.
-  Productive evidence does not depend on tone: the learner chooses or types the *n-* form in a
-  blessing or "let him" frame where only the optative reading fits (a Text scene or typed
-  context). If the owner rejects that, the concept joins the recognition-only exemption
-  request (§5).
+- **Use:** blessings, "let him", after *ma* in the causative.
+- **Pitfalls:** everyone: hears it as a negative (same nasal) [I]; tone tells them apart.
+- **Teach and prove:** blessing formulas recognition; contrast with negative by audio. Productive evidence does not depend on tone: the learner chooses or types the *n-* form in a blessing or "let him" frame where only the optative reading fits (a Text scene or typed context). If the owner rejects that, the concept joins the recognition-only exemption request (map judgement call 19).
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɔ-m-mra* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `causative-ma` · B1 · grammar
+### `causative-ma`
 - **Form:** *ma* + causee + optative verb (added 9 Dec 2026).
-- **Meaning and use:** make, let, cause; told apart from benefactive *ma* after a verb.
-- **Typical errors:** everyone: confuses the two *ma*; en: uses a bare verb after *ma*.
-- **Teach and test:** "make him go / let her eat" pictures; sorting the two *ma*. Productive
-  evidence: *ma* + causee + verb typed in a context where only the causative fits (word order
-  decides, not tone).
+- **Use:** make, let, cause; told apart from benefactive *ma* after a verb.
+- **Pitfalls:** everyone: confuses the two *ma*; en: uses a bare verb after *ma*.
+- **Teach and prove:** "make him go / let her eat" pictures; sorting the two *ma*. Productive evidence: *ma* + causee + verb typed in a context where only the causative fits (word order decides, not tone).
+- **Sources:** map source column: OSAM [I]; BOA05 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ma* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `purpose-clauses-tw` · B1 · grammar
+### `purpose-clauses-tw`
 - **Form:** *sɛdeɛ* + future/optative; *ama*; ventive/itive prefixes (added 9 Dec 2026).
-- **Meaning and use:** in order to, so that; result.
-- **Typical errors:** en: uses *sɛ* alone for purpose.
-- **Teach and test:** reasons for actions; production in plans.
+- **Use:** in order to, so that; result.
+- **Pitfalls:** en: uses *sɛ* alone for purpose.
+- **Teach and prove:** reasons for actions; production in plans.
+- **Sources:** map source column: BOA05 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *sɛdeɛ*, *ama* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `verbal-nouns-tw` · B1 · grammar
-- **Form:** *a-*/*n-* prefix + root, sometimes doubled or suffixed (*adesua* [V-att WAX via
-  map]; *adidi* [I]) (added 9 Dec 2026). *adwuma* is not a transparent derivation in current
-  use and is listed under `work-and-study-vocab` only (resolver).
-- **Meaning and use:** the act or result; fills the infinitive's role.
-- **Typical errors:** en, es, fr: look for an infinitive.
-- **Teach and test:** match verb to verbal noun; recognition first.
+### `verbal-nouns-tw`
+- **Form:** *a-*/*n-* prefix + root, sometimes doubled or suffixed (*adesua* [V-att WAX via map]; *adidi* [I]) (added 9 Dec 2026). *adwuma* is not a transparent derivation in current use and is listed under `work-and-study-vocab` only (resolver).
+- **Use:** the act or result; fills the infinitive's role.
+- **Pitfalls:** en, es, fr: look for an infinitive.
+- **Teach and prove:** match verb to verbal noun; recognition first.
+- **Sources:** map source column: CHR [I]; DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *adesua* [V-att WAX]; *adidi* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `sentence-final-particles-tw` · B1 · grammar
+### `sentence-final-particles-tw`
 - **Form:** *o*/*oo*, *ɛ*, tag *anaa*; hearsay *wɔse* (added 9 Dec 2026).
-- **Meaning and use:** softening, urging, attitude; tone and length carry meaning.
-- **Typical errors:** everyone: omits them (sounds curt) or over-uses *oo*.
-- **Teach and test:** listening to attitude; recognition before production.
+- **Use:** softening, urging, attitude; tone and length carry meaning.
+- **Pitfalls:** everyone: omits them (sounds curt) or over-uses *oo*.
+- **Teach and prove:** listening to attitude; recognition before production.
+- **Sources:** map source column: SAAH [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *anaa* [V-att WAX]; *o*, *oo*, *wɔse* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `work-and-study-vocab` · B1 · vocabulary
-- **Scope:** trade, farming, school words; English office words accepted.
-- **Teach and test:** job-interview listening.
+### `work-and-study-vocab`
+- **Form:** trade, farming, school words; English office words accepted.
+- **Use:** Situations (map row): Work, trading, farming and school words; much office vocabulary is English.
+- **Pitfalls:** everyone: reading *adwuma* as "job" only (it is also work and business); en: avoiding the English office words natives use (accepted) [I].
+- **Teach and prove:** job-interview listening. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: frequency list (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *adwuma* [V-att WAX], *adesua* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `technology-internet-vocab` · B1 · vocabulary
-- **Scope:** English loans inside Twi grammar (*phone*, *laptop*, *TV* frequent in WAXAL
-  [V computed]) and the few Twi terms (*intanɛt* [V-att AKN via map]).
-- **Teach and test:** mixed-caption recognition.
+### `technology-internet-vocab`
+- **Form:** English loans inside Twi grammar (*phone*, *laptop*, *TV* frequent in WAXAL [V computed]) and the few Twi terms (*intanɛt* [V-att AKN via map]).
+- **Use:** Situations (map row): Mostly English words inside Twi grammar (phone, data, WhatsApp), with the few Twi terms in use.
+- **Pitfalls:** everyone: inventing Twi coinages where natives use the English word; en: dropping the Twi prefix on an English verb inside a Twi clause [I].
+- **Teach and prove:** mixed-caption recognition. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: AKN; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *intanɛt* [V-att AKN]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `housing-vocab` · B1 · vocabulary
-- **Scope:** rent, compound house, landlord (*fie wura*), land.
-- **Teach and test:** landlord complaint scenario.
+### `housing-vocab`
+- **Form:** rent, compound house, landlord (*fie wura*), land.
+- **Use:** Situations (map row): Rent, compound house, landlord, building and land.
+- **Pitfalls:** everyone: missing that *fie wura* (landlord) is built as "house owner" with *wura* (owner); en: using "rent" verbs from English without the Twi frame [I].
+- **Teach and prove:** landlord complaint scenario. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *fie wura* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `everyday-admin-vocab` · B1 · vocabulary
-- **Scope:** Ghana Card, forms, bank, MoMo, assembly; mostly English.
-- **Teach and test:** form-filling with Twi instructions.
+### `everyday-admin-vocab`
+- **Form:** Ghana Card, forms, bank, MoMo, assembly; mostly English.
+- **Use:** Situations (map row): Ghana Card, forms, bank and MoMo, the assembly; mostly English terms.
+- **Pitfalls:** everyone: expecting Twi words for forms, IDs and banking; natives use the English terms inside Twi, and pure-English answers to Twi prompts are flagged, not failed [I].
+- **Teach and prove:** form-filling with Twi instructions. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `ideophones-and-intensifiers` · B1 · vocabulary
-- **Scope:** *paa*, *koraa*, *yie*, *dodo*; ideophones tied to one predicate each
-  (*dennennen* [V-att WAX via map]).
-- **Entry data:** which predicate each ideophone collocates with; tone and lengthening.
-- **Teach and test:** match ideophone to verb or adjective; never invent new ideophones.
+### `ideophones-and-intensifiers`
+- **Form:** *paa*, *koraa*, *yie*, *dodo*; ideophones tied to one predicate each (*dennennen* [V-att WAX via map]). Entry data: which predicate each ideophone collocates with; tone and lengthening.
+- **Use:** Situations (map row): Paa, koraa, yie, dodo and sound-symbolic words that intensify one adjective or verb each.
+- **Pitfalls:** everyone: attaching an ideophone to the wrong predicate (each collocates with one adjective or verb); en, es, fr: inventing new ideophones or over-using *paa* [I].
+- **Teach and prove:** match ideophone to verb or adjective; never invent new ideophones. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: DOL88 [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *koraa* [V-att WAX], *yie* [V-att WAX], *dennennen* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `abusua-and-kinship` · B1 · vocabulary
-- **Scope:** *abusua*, *wofa*, *nua* for siblings and cousins, matrilineal reckoning.
-- **Teach and test:** family-tree reasoning items.
+### `abusua-and-kinship`
+- **Form:** *abusua*, *wofa*, *nua* for siblings and cousins, matrilineal reckoning.
+- **Use:** Situations (map row): Abusua (matrilineal clan), wofa (mother's brother), nua for siblings and cousins, and why my sister may be a cousin.
+- **Pitfalls:** en, es, fr, pt-BR, hi, zh-Hans: assuming patrilineal descent, so the role of *wofa* (mother's brother) and the abusua is missed; everyone: translating *nua* as sibling when the speaker means a cousin [I].
+- **Teach and prove:** family-tree reasoning items. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: AGY [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *abusua* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `life-events-vocab` · B1 · vocabulary
-- **Scope:** *ayie*, *aware*, naming ceremony; what is said at each.
-- **Teach and test:** funeral-announcement listening.
+### `life-events-vocab`
+- **Form:** *ayie*, *aware*, naming ceremony; what is said at each.
+- **Use:** Situations (map row): Ayie (funeral), aware (marriage), abadinto (naming), and what is said at each.
+- **Pitfalls:** everyone: treating *ayie* (funeral) as a sad-only event, missing its social and celebratory side; en: using congratulation formulas at a funeral or the reverse (`condolence-and-congratulation`) [I].
+- **Teach and prove:** funeral-announcement listening. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ayie* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `nasalised-vowels` · B1 · pronunciation
-- **Contrast:** oral versus nasal vowels, often unwritten.
-- **Scoring:** transcript-only; perception items. Production route: Say-it lines with
-  word-level intelligibility feedback, advisory; `cando.b1.phonology` is evidenced receptively
-  in tw (map "Proving content" 7).
-- **Teach and test:** same/different audio.
+### `confusable-verbs`
+- **Form:** the pairs and sets *hunu* (see) and *hwɛ* (look, watch); *te* (hear; also live, understand) and *tie* (listen); *ka* (say), *kasa* (speak, talk) and *kyerɛ* (tell, show); *sua* (learn) and *kyerɛ* (teach); bring and take as the serials *de* … *ba* and *de* … *kɔ* (`instrumental-de`, `itive-ventive-prefixes`) [I]. Size: about 20 verbs, domain-pinned (P); single citation forms only.
+- **Use:** the everyday verb choices English, Spanish and French learners get wrong because their languages split or merge the meanings differently: perception, speaking, teaching and learning, and moving things towards or away from the speaker (map row) [I].
+- **Pitfalls:** en, es, fr, pt-BR: using *hunu* (see) for "look" and *te* (hear) for "listen", or *ka* (say) for "speak a language" (*kasa*); everyone: using *kyerɛ* only as "show" and missing "teach"; en: looking for single verbs for bring and take instead of the serials *de* … *ba* and *de* … *kɔ* [I].
+- **Teach and prove:** contrast pairs with pictures and short audio (who is looking, who only sees); choose-the-verb items; typed recall of the verb on a later day; bring and take by the direction of the serial (*ba* towards, *kɔ* away). Evidence: the D6 convention above (vocabulary: recognition on day 1, recall of the verb on a later day; sentence building belongs to `serial-verbs-basic`). New in the migration (9 Dec 2026), not seen by the two reviewers.
+- **Sources:** CHR [I]; *(judgement)*; added in the migration of 9 December 2026 because the universal domain `v-confusable-verbs` (`docs/languages/STANDARD.md` §3.3) had no concept [V-doc]; map row `docs/curriculum/tw.md` [V-doc]; glosses [I], judgement call 17.
 
-#### `spoken-fillers` · B1 · phrasing
-- **Situation:** conversation and radio.
-- **Frame by label:** *ɛhɛ*, *saa?*, *na …*, *wate?*.
-- **Register boundary:** informal; fewer with elders.
-- **Teach and test:** spot fillers in radio clips.
+### `nasalised-vowels`
+- **Form:** oral versus nasal vowels, often unwritten.
+- **Use:** What the learner must hear and say (map row): Vowels said through the nose, often not shown in spelling, which can change the word.
+- **Pitfalls:** en, zh-Hans: does not hear oral and nasal vowels apart; hi, pt-BR, fr: little trouble (nasal vowels exist) (old notes §3.5).
+- **Teach and prove:** same/different audio. Scoring: transcript-only; perception items. Production route: Say-it lines with word-level intelligibility feedback, advisory; `cando.b1.phonology` is evidenced receptively in tw (map "Proving content" 7). Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `idioms` · B1 · phrasing
-- **Situation:** feelings and character talk.
-- **Frame by label:** body-part idioms (*ani*, *bo*, *tirim*, *ano*), attested only.
-- **Register boundary:** neutral.
-- **Teach and test:** idiom-to-meaning matching from captions.
+### `spoken-fillers`
+- **Form:** *ɛhɛ*, *saa?*, *na …*, *wate?*.
+- **Use:** conversation and radio.
+- **Pitfalls:** informal; fewer with elders.
+- **Teach and prove:** spot fillers in radio clips.
+- **Sources:** map source column: frequency list; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *wate?* 'do you understand?' [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `sequencing-a-story` · B1 · phrasing
-- **Situation:** telling what happened.
-- **Frame by label:** *afei*, *na*, *ɛno akyi*, consecutive clauses.
-- **Register boundary:** neutral.
-- **Teach and test:** retell a short clip.
+### `idioms`
+- **Form:** body-part idioms (*ani*, *bo*, *tirim*, *ano*), attested only.
+- **Use:** feelings and character talk.
+- **Pitfalls:** neutral.
+- **Teach and prove:** idiom-to-meaning matching from captions.
+- **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *n'ani agye* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `expressing-opinion` · B1 · phrasing
-- **Situation:** discussion with peers.
-- **Frame by label:** *me deɛ*, *misusu sɛ*, *ɛyɛ me sɛ* + reason.
-- **Register boundary:** opinions to elders are softened (`indirectness-and-face`).
-- **Teach and test:** opinion with reason.
+### `sequencing-a-story`
+- **Form:** *afei*, *na*, *ɛno akyi*, consecutive clauses.
+- **Use:** telling what happened.
+- **Pitfalls:** neutral.
+- **Teach and prove:** retell a short clip.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *afei* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `cause-and-consequence` · B1 · phrasing
-- **Situation:** explaining reasons.
-- **Frame by label:** *ɛfiri sɛ*, *ɛsiane sɛ*, *enti*, *ɛno nti*.
-- **Register boundary:** neutral.
-- **Teach and test:** cause-effect pairs.
+### `expressing-opinion`
+- **Form:** *me deɛ*, *misusu sɛ*, *ɛyɛ me sɛ* + reason.
+- **Use:** discussion with peers.
+- **Pitfalls:** opinions to elders are softened (`indirectness-and-face`).
+- **Teach and prove:** opinion with reason.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *susu* + *sɛ* (frame label) [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `complaints-and-problems` · B1 · phrasing
-- **Situation:** trotro mate, seller, landlord.
-- **Frame by label:** greet, state the problem, request.
-- **Register boundary:** avoid direct blame with elders.
-- **Teach and test:** complaint role-play.
+### `cause-and-consequence`
+- **Form:** *ɛfiri sɛ*, *ɛsiane sɛ*, *enti*, *ɛno nti*.
+- **Use:** explaining reasons.
+- **Pitfalls:** neutral.
+- **Teach and prove:** cause-effect pairs.
+- **Sources:** map source column: CEFR; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɛno nti* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `hopes-plans-ambitions` · B1 · phrasing
-- **Situation:** future plans.
-- **Frame by label:** future *bɛ-*, *pɛ sɛ*, formula *Sɛ Nyame pɛ a*.
-- **Register boundary:** religious add-on is common, not required.
-- **Teach and test:** talk about plans.
+### `complaints-and-problems`
+- **Form:** greet, state the problem, request.
+- **Use:** trotro mate, seller, landlord.
+- **Pitfalls:** avoid direct blame with elders.
+- **Teach and prove:** complaint role-play.
+- **Sources:** map source column: CEFR; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `online-comments-and-replies` · B1 · phrasing
-- **Situation:** comments under Ghanaian videos.
-- **Frame by label:** praise, banter, mixed spelling.
-- **Register boundary:** banter is not for elders' posts.
-- **Teach and test:** reply to a comment thread.
+### `hopes-plans-ambitions`
+- **Form:** future *bɛ-*, *pɛ sɛ*, formula *Sɛ Nyame pɛ a*.
+- **Use:** future plans.
+- **Pitfalls:** religious add-on is common, not required.
+- **Teach and prove:** talk about plans.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Sɛ Nyame pɛ a* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `summarising-a-short-text` · B1 · phrasing
-- **Situation:** short news or radio item.
-- **Frame by label:** reported speech, main points.
-- **Register boundary:** neutral.
-- **Teach and test:** three-point summary in Twi or English.
+### `online-comments-and-replies`
+- **Form:** praise, banter, mixed spelling.
+- **Use:** comments under Ghanaian videos.
+- **Pitfalls:** banter is not for elders' posts.
+- **Teach and prove:** reply to a comment thread.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `checking-understanding` · B1 · phrasing
-- **Situation:** clarifying.
-- **Frame by label:** *wate?*, asking what a word means, asking for repetition (re-described
-  9 Dec 2026).
-- **Register boundary:** neutral.
-- **Teach and test:** clarification role-play.
+### `summarising-a-short-text`
+- **Form:** reported speech, main points.
+- **Use:** short news or radio item.
+- **Pitfalls:** neutral.
+- **Teach and prove:** three-point summary in Twi or English.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `informal-go-between` · B1 · phrasing
-- **Situation:** relaying between a Twi-speaking elder and an English-speaking relative.
-- **Frame by label:** reported speech with respect terms.
-- **Register boundary:** keep the elder's titles in the relay.
-- **Teach and test:** two-party mediation simulation.
+### `checking-understanding`
+- **Form:** *wate?*, asking what a word means, asking for repetition (re-described 9 Dec 2026).
+- **Use:** clarifying.
+- **Pitfalls:** neutral.
+- **Teach and prove:** clarification role-play.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Wate?* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `market-bargaining` · B1 · phrasing
-- **Situation:** haggling.
-- **Frame by label:** ask for reduction, seller routines, closing.
-- **Register boundary:** friendly; titles for older sellers.
-- **Teach and test:** bargaining simulation.
+### `informal-go-between`
+- **Form:** reported speech with respect terms.
+- **Use:** relaying between a Twi-speaking elder and an English-speaking relative.
+- **Pitfalls:** keep the elder's titles in the relay.
+- **Teach and prove:** two-party mediation simulation.
+- **Sources:** map source column: CEFR; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `formal-register` · B1 · register
-- **Situation:** elders, chiefs, officials.
-- **Frame by label:** fuller forms, titles, less English, indirect requests.
-- **Register boundary:** contrast with peer talk.
-- **Teach and test:** register-choice items.
+### `market-bargaining`
+- **Form:** ask for reduction, seller routines, closing.
+- **Use:** haggling.
+- **Pitfalls:** friendly; titles for older sellers.
+- **Teach and prove:** bargaining simulation.
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `code-switching-register` · B1 · register
-- **Situation:** Accra and youth speech versus ceremonies.
-- **Frame by label:** where English insertion is normal and where plain Twi is expected.
-- **Register boundary:** heavy English flagged in formal items, never failed.
-- **Teach and test:** appropriateness judgements.
+### `formal-register`
+- **Form:** fuller forms, titles, less English, indirect requests.
+- **Use:** elders, chiefs, officials.
+- **Pitfalls:** contrast with peer talk.
+- **Teach and prove:** register-choice items.
+- **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `condolence-and-congratulation` · B1 · register
-- **Situation:** funerals, achievements, holidays.
-- **Frame by label:** *ayekoo* and its answer, *damirifa due*, *afenhyia pa*.
-- **Register boundary:** condolence formulas are obligatory at funerals.
-- **Teach and test:** match formula to occasion.
+### `code-switching-register`
+- **Form:** where English insertion is normal and where plain Twi is expected.
+- **Use:** Accra and youth speech versus ceremonies.
+- **Pitfalls:** heavy English flagged in formal items, never failed.
+- **Teach and prove:** appropriateness judgements.
+- **Sources:** map source column: FORSON79 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `religious-expressions-in-speech` · B1 · register
-- **Situation:** everyday speech.
-- **Frame by label:** *Nyame adom*, *Nyame nhyira wo*, *Awurade* (*awurade*, *onyankopɔn*
-  [V-att FW2 via map]).
-- **Register boundary:** taught as culture, not devotion; productive use optional.
-- **Teach and test:** recognition in clips.
+### `condolence-and-congratulation`
+- **Form:** *ayekoo* and its answer, *damirifa due*, *afenhyia pa*.
+- **Use:** funerals, achievements, holidays.
+- **Pitfalls:** condolence formulas are obligatory at funerals.
+- **Teach and prove:** match formula to occasion.
+- **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Ayekoo! Yaa yie.* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-### B2
+### `religious-expressions-in-speech`
+- **Form:** *Nyame adom*, *Nyame nhyira wo*, *Awurade* (*awurade*, *onyankopɔn* [V-att FW2 via map]).
+- **Use:** everyday speech.
+- **Pitfalls:** taught as culture, not devotion; productive use optional.
+- **Teach and prove:** recognition in clips.
+- **Sources:** map source column: FW2 (measured); (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *awurade* [V-att FW2], *onyankopɔn* [V-att FW2]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `verb-reduplication` · B2 · grammar
-- **Form:** doubled root (*guguu*, *tiatiaa*, *gyinagyina* [V-att WAX via map]; *sisi*,
-  *gyinagyina* in WAXAL top 100 [V computed]).
-- **Meaning and use:** repeated, distributed or intense action; plural subjects or objects.
-- **Typical errors:** everyone: doubles any verb freely; only attested doublings are taught.
-- **Teach and test:** single versus many pictures; recognition first.
+## B2
 
-#### `adjective-plural-agreement` · B2 · grammar
-- **Form:** plural adjective forms or doubling (*akɛseɛ*, *atenten*, *nketenkete* [V-att WAX
-  via map]).
-- **Meaning and use:** optional agreement with plural nouns.
-- **Typical errors:** es, fr, pt-BR: over-apply agreement; en: never apply it.
-- **Teach and test:** recognition; production for the commonest five adjectives.
+### `verb-reduplication`
+- **Form:** doubled root (*guguu*, *tiatiaa*, *gyinagyina* [V-att WAX via map]; *sisi*, *gyinagyina* in WAXAL top 100 [V computed]).
+- **Use:** repeated, distributed or intense action; plural subjects or objects.
+- **Pitfalls:** everyone: doubles any verb freely; only attested doublings are taught.
+- **Teach and prove:** single versus many pictures; recognition first.
+- **Sources:** map source column: DOL88 [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *guguu* [V-att WAX], *tiatiaa* [V-att WAX], *gyinagyina* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `complex-serial-constructions` · B2 · grammar
+### `adjective-plural-agreement`
+- **Form:** plural adjective forms or doubling (*akɛseɛ*, *atenten*, *nketenkete* [V-att WAX via map]).
+- **Use:** optional agreement with plural nouns.
+- **Pitfalls:** es, fr, pt-BR: over-apply agreement; en: never apply it.
+- **Teach and prove:** recognition; production for the commonest five adjectives.
+- **Sources:** map source column: CHR [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *akɛseɛ* [V-att WAX], *atenten* [V-att WAX], *nketenkete* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
+
+### `complex-serial-constructions`
 - **Form:** three or more verbs (*de* … *kɔ* … *ma*) for purpose, direction and result.
-- **Meaning and use:** natural narration and instructions.
-- **Typical errors:** everyone: breaks the series into separate clauses (understandable).
-- **Teach and test:** describe a process; order-the-verbs tiles.
+- **Use:** natural narration and instructions.
+- **Pitfalls:** everyone: breaks the series into separate clauses (understandable).
+- **Teach and prove:** describe a process; order-the-verbs tiles.
+- **Sources:** map source column: OSAM [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *de rekɔ* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `emphasis-particles` · B2 · grammar
+### `emphasis-particles`
 - **Form:** *ara*, *mpo*, *deɛ*, *koraa*; *saa ara* [V-att WAX via map].
-- **Meaning and use:** exactly, even, as for, at all.
-- **Typical errors:** everyone: misplaces them.
-- **Teach and test:** meaning-shift listening items.
+- **Use:** exactly, even, as for, at all.
+- **Pitfalls:** everyone: misplaces them.
+- **Teach and prove:** meaning-shift listening items.
+- **Sources:** map source column: BOA05 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *saa ara* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `aspect-choice-in-narrative` · B2 · grammar
+### `aspect-choice-in-narrative`
 - **Form:** choosing past, perfect, progressive, consecutive.
-- **Meaning and use:** native narration mixes them where English uses one past.
-- **Typical errors:** en, es, fr: single past everywhere.
-- **Teach and test:** compare learner retelling with native transcript choices.
+- **Use:** native narration mixes them where English uses one past.
+- **Pitfalls:** en, es, fr: single past everywhere.
+- **Teach and prove:** compare learner retelling with native transcript choices.
+- **Sources:** map source column: OSAM [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `akuapem-variant-recognition` · B2 · grammar
-- **Form:** Akuapem spellings and forms (*abien*/*mmienu*, *fi*/*firi*, final -e without -ɛ);
-  *abien* (35) and *fi* (21) occur in the WAXAL Akan test transcripts [V computed].
-- **Meaning and use:** church, books, some media. **Recognition only.**
-- **Typical errors:** heritage learners with Akuapem families: marked wrong elsewhere; Okiri
-  always accepts.
-- **Teach and test:** match variant pairs; listening and reading only (exemption request,
-  map "Proving content" 1).
+### `akuapem-variant-recognition`
+- **Form:** Akuapem spellings and forms (*abien*/*mmienu*, *fi*/*firi*, final -e without -ɛ); *abien* (35) and *fi* (21) occur in the WAXAL Akan test transcripts [V computed].
+- **Use:** church, books, some media. **Recognition only.**
+- **Pitfalls:** heritage learners with Akuapem families: marked wrong elsewhere; Okiri always accepts.
+- **Teach and prove:** match variant pairs; listening and reading only (exemption request, map "Proving content" 1).
+- **Sources:** map source column: UAO78 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *abien* (Akuapem) vs *mmienu* [V-att WAX] [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `news-and-media-vocab` · B2 · vocabulary
-- **Scope:** report, government, police, court; *kaseɛbɔ* [V-att AKN via map].
-- **Teach and test:** radio-news listening.
+### `news-and-media-vocab`
+- **Form:** report, government, police, court; *kaseɛbɔ* [V-att AKN via map].
+- **Use:** Situations (map row): The words of radio and TV news in Twi: report, government, police, court.
+- **Pitfalls:** everyone: missing that much news vocabulary is English inside Twi grammar; en: reading *kaseɛbɔ* literally (it is "news") [I].
+- **Teach and prove:** radio-news listening. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: AKN; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kaseɛbɔ* [V-att AKN]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `society-politics-vocab` · B2 · vocabulary
-- **Scope:** parties, elections, parliament, *Ɔmampanin* [V-att WAX via map].
-- **Teach and test:** news summaries.
+### `society-politics-vocab`
+- **Form:** parties, elections, parliament, *Ɔmampanin* [V-att WAX via map].
+- **Use:** Situations (map row): Government, parties, elections, parliament, and the Twi words radio uses for them.
+- **Pitfalls:** everyone: translating party and office names that stay English or Twi as broadcast; en: missing the respect titles that come with offices (*Ɔmampanin*) [I].
+- **Teach and prove:** news summaries. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: WAX; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Ɔmampanin* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `business-and-economy-vocab` · B2 · vocabulary
-- **Scope:** trade, inflation, cocoa, the cedi.
-- **Teach and test:** market-report listening.
+### `business-and-economy-vocab`
+- **Form:** trade, inflation, cocoa, the cedi.
+- **Use:** Situations (map row): Trade, prices, inflation, cocoa, the cedi.
+- **Pitfalls:** everyone: confusing old and new cedi figures in economic reports; en: expecting Twi words where the English economic term is normal [I].
+- **Teach and prove:** market-report listening. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `science-environment-vocab` · B2 · vocabulary
-- **Scope:** climate, galamsey, water pollution, health science.
-- **Teach and test:** explainer clips.
+### `science-environment-vocab`
+- **Form:** climate, galamsey, water pollution, health science.
+- **Use:** Situations (map row): Weather and climate, galamsey (illegal mining) and water pollution, health science.
+- **Pitfalls:** everyone: missing *galamsey* (illegal mining) as the key local term; en: expecting Twi coinages for scientific terms that are English in Twi broadcasts [I].
+- **Teach and prove:** explainer clips. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *galamsey* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `arts-culture-vocab` · B2 · vocabulary
-- **Scope:** highlife, hiplife, drill, Kumawood, kente, adinkra, festivals.
-- **Teach and test:** culture-clip comprehension.
+### `arts-culture-vocab`
+- **Form:** highlife, hiplife, drill, Kumawood, kente, adinkra, festivals.
+- **Use:** Situations (map row): Highlife, hiplife, drill, Kumawood films, kente, adinkra symbols, festivals.
+- **Pitfalls:** everyone: translating genre and symbol names (*kente*, *adinkra*, highlife, hiplife, Kumawood) that stay as they are; en: treating adinkra symbols as decoration without their proverb meanings [I].
+- **Teach and prove:** culture-clip comprehension. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *kente*, *adinkra* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `word-building` · B2 · vocabulary
-- **Scope:** *-ni*/*-foɔ* agents, abstract nouns, compounds, *-ba* (member of).
-- **Entry data:** derivation links in the lexicon.
-- **Teach and test:** derive and recognise.
+### `word-building`
+- **Form:** *-ni*/*-foɔ* agents, abstract nouns, compounds, *-ba* (member of). Entry data: derivation links in the lexicon.
+- **Use:** Situations (map row): Agent nouns in -ni/-foɔ, abstract nouns, compounds and -ba (child of, member of).
+- **Pitfalls:** everyone: adding *-ni* or *-foɔ* to stems that take other agent forms; en: building compounds in English order (modifier first) instead of possessor + possessed [I].
+- **Teach and prove:** derive and recognise. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: CHR [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *adwumapɛfoɔ* [V-att WAX], *ɔman ba* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `chieftaincy-and-tradition-vocab` · B2 · vocabulary
-- **Scope:** *ɔhene*, *ɔhemmaa*, Asantehene, stool, *ɔkyeame*, festivals.
-- **Teach and test:** news about chiefs; respect framing.
+### `chieftaincy-and-tradition-vocab`
+- **Form:** *ɔhene*, *ɔhemmaa*, Asantehene, stool, *ɔkyeame*, festivals.
+- **Use:** Situations (map row): Ɔhene, ɔhemmaa, Asantehene, stool, linguist (ɔkyeame), festivals; part of everyday news.
+- **Pitfalls:** everyone: using plain verbs and pronouns about a chief where respect vocabulary is expected; en: translating *ɔhemmaa* as "queen" (she is the queen mother, a separate office) [I].
+- **Teach and prove:** news about chiefs; respect framing. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: AGY [I]; YANK95 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *hene* [V-att WAX], *ɔhemmaa* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `downstep-and-sentence-melody` · B2 · pronunciation
-- **Contrast:** successive highs step down after a low; sentence-level pitch lowering.
-- **Scoring:** listening; production advisory (Say-it with an AI-judged prosody note, not
-  evidence); `cando.b2.phonology` evidenced receptively (map "Proving content" 7).
-- **Teach and test:** pitch-line comparison of phrase pairs.
+### `downstep-and-sentence-melody`
+- **Form:** successive highs step down after a low; sentence-level pitch lowering.
+- **Use:** What the learner must hear and say (map row): How high tones step down across a sentence and how this shapes natural rhythm.
+- **Pitfalls:** en: resets each high to the same pitch; zh-Hans: hears downstep as a change of tone; everyone: imitates an English sentence melody.
+- **Teach and prove:** pitch-line comparison of phrase pairs. Scoring: listening; production advisory (Say-it with an AI-judged prosody note, not evidence); `cando.b2.phonology` evidenced receptively (map "Proving content" 7). Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I]; SCHFR68 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `argument-connectors` · B2 · phrasing
-- **Situation:** debate and opinion pieces.
-- **Frame by label:** listing, contrast, conclusion connectors.
-- **Register boundary:** broadcast versus conversational connectors.
-- **Teach and test:** structure a short argument.
+### `argument-connectors`
+- **Form:** listing, contrast, conclusion connectors.
+- **Use:** debate and opinion pieces.
+- **Pitfalls:** broadcast versus conversational connectors.
+- **Teach and prove:** structure a short argument.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `structuring-an-argument` · B2 · phrasing
-- **Situation:** radio panel style.
-- **Frame by label:** claim, reason, proverb-backed close (recognition at B2).
-- **Register boundary:** formal.
-- **Teach and test:** outline then speak.
+### `structuring-an-argument`
+- **Form:** claim, reason, proverb-backed close (recognition at B2).
+- **Use:** radio panel style.
+- **Pitfalls:** formal.
+- **Teach and prove:** outline then speak.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `hedging-and-nuance` · B2 · phrasing
-- **Situation:** softening claims.
-- **Frame by label:** *ebia*, *ɛte sɛ*.
-- **Register boundary:** expected with elders.
-- **Teach and test:** soften a blunt claim.
+### `hedging-and-nuance`
+- **Form:** *ebia*, *ɛte sɛ*.
+- **Use:** softening claims.
+- **Pitfalls:** expected with elders.
+- **Teach and prove:** soften a blunt claim.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ebia* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `polite-disagreement` · B2 · phrasing
-- **Situation:** disagreeing with an elder or peer.
-- **Frame by label:** acknowledge, soften, indirect contrary view.
-- **Register boundary:** direct contradiction of elders is avoided.
-- **Teach and test:** disagreement role-play.
+### `polite-disagreement`
+- **Form:** acknowledge, soften, indirect contrary view.
+- **Use:** disagreeing with an elder or peer.
+- **Pitfalls:** direct contradiction of elders is avoided.
+- **Teach and prove:** disagreement role-play.
+- **Sources:** map source column: CEFR; AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `concession-and-opposition` · B2 · phrasing
-- **Situation:** although, even if.
-- **Frame by label:** *nanso*, *mpo*, *sɛ … mpo a*.
-- **Register boundary:** neutral.
-- **Teach and test:** concessive joins.
+### `concession-and-opposition`
+- **Form:** *nanso*, *mpo*, *sɛ … mpo a*.
+- **Use:** although, even if.
+- **Pitfalls:** neutral.
+- **Teach and prove:** concessive joins.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `reformulating` · B2 · phrasing
-- **Situation:** clarifying one's own point.
-- **Frame by label:** "what I mean is" frame with *kyerɛ*.
-- **Register boundary:** neutral.
-- **Teach and test:** restate a point.
+### `reformulating`
+- **Form:** "what I mean is" frame with *kyerɛ*.
+- **Use:** clarifying one's own point.
+- **Pitfalls:** neutral.
+- **Teach and prove:** restate a point.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `relaying-detailed-arguments` · B2 · phrasing
-- **Situation:** radio discussion to English or the reverse.
-- **Frame by label:** reported speech plus connectors.
-- **Register boundary:** keep speakers' titles.
-- **Teach and test:** mediation item with a radio clip.
+### `relaying-detailed-arguments`
+- **Form:** reported speech plus connectors.
+- **Use:** radio discussion to English or the reverse.
+- **Pitfalls:** keep speakers' titles.
+- **Teach and prove:** mediation item with a radio clip.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `facilitating-a-discussion` · B2 · phrasing
-- **Situation:** family or group meeting.
-- **Frame by label:** inviting views, giving the floor.
-- **Register boundary:** seniority order.
-- **Teach and test:** chair a short discussion.
+### `facilitating-a-discussion`
+- **Form:** inviting views, giving the floor.
+- **Use:** family or group meeting.
+- **Pitfalls:** seniority order.
+- **Teach and prove:** chair a short discussion.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `online-collaboration` · B2 · phrasing
-- **Situation:** group chats, shared tasks.
-- **Frame by label:** mixed Twi-English coordination.
-- **Register boundary:** informal.
-- **Teach and test:** resolve a chat misunderstanding.
+### `online-collaboration`
+- **Form:** mixed Twi-English coordination.
+- **Use:** group chats, shared tasks.
+- **Pitfalls:** informal.
+- **Teach and prove:** resolve a chat misunderstanding.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `verb-noun-collocations` · B2 · phrasing
-- **Situation:** fixed pairs (*bɔ mmɔden*, *gye din*, *di dwuma*).
-- **Frame by label:** verb + noun units stored as phrases.
-- **Register boundary:** neutral.
-- **Teach and test:** collocation matching; production.
+### `verb-noun-collocations`
+- **Form:** verb + noun units stored as phrases.
+- **Use:** fixed pairs (*bɔ mmɔden*, *gye din*, *di dwuma*).
+- **Pitfalls:** neutral.
+- **Teach and prove:** collocation matching; production.
+- **Sources:** map source column: WAX; CHR [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *bɔ ne ho mmɔden* [V-att WAX], *agye din* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `proverbs-recognition` · B2 · phrasing
-- **Situation:** proverbs in speech and radio.
-- **Frame by label:** introducing formulas; gist; *ɛbɛ*.
-- **Register boundary:** **recognition only** at B2.
-- **Teach and test:** proverb-to-gist matching; proverbs from Rattray's *Ashanti Proverbs*
-  (1916) in modernised spelling after two independent AI reviewer passes, with unresolved
-  items logged [V-doc: content-sources african-creole §7].
+### `proverbs-recognition`
+- **Form:** introducing formulas; gist; *ɛbɛ*.
+- **Use:** proverbs in speech and radio.
+- **Pitfalls:** **recognition only** at B2.
+- **Teach and prove:** proverb-to-gist matching; proverbs from Rattray's *Ashanti Proverbs* (1916) in modernised spelling after two independent AI reviewer passes, with unresolved items logged [V-doc: content-sources african-creole §7].
+- **Sources:** map source column: YANK95 [I]; AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *ɛbɛ* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `following-radio-call-ins` · B2 · phrasing
-- **Situation:** Twi talk radio.
-- **Frame by label:** caller openings, host turns, fillers.
-- **Register boundary:** fast, mixed speech.
-- **Teach and test:** comprehension of real clips (own ASR captions).
+### `following-radio-call-ins`
+- **Form:** caller openings, host turns, fillers.
+- **Use:** Twi talk radio.
+- **Pitfalls:** fast, mixed speech.
+- **Teach and prove:** comprehension of real clips (own ASR captions).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `professional-writing-register` · B2 · register
-- **Situation:** notices, letters, announcements in Twi.
-- **Frame by label:** narrow genre; much formal writing is English.
-- **Register boundary:** formal.
-- **Teach and test:** write a short notice.
+### `professional-writing-register`
+- **Form:** narrow genre; much formal writing is English.
+- **Use:** notices, letters, announcements in Twi.
+- **Pitfalls:** formal.
+- **Teach and prove:** write a short notice.
+- **Sources:** map source column: CEFR; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `broadcast-twi-register` · B2 · register
-- **Situation:** news on radio, TV, akannews.com.
-- **Frame by label:** Twi terms where speech uses English.
-- **Register boundary:** formal.
-- **Teach and test:** match broadcast and everyday terms.
+### `broadcast-twi-register`
+- **Form:** Twi terms where speech uses English.
+- **Use:** news on radio, TV, akannews.com.
+- **Pitfalls:** formal.
+- **Teach and prove:** match broadcast and everyday terms.
+- **Sources:** map source column: AKN; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Akan kaseɛbɔ* [V-att AKN]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `indirectness-and-face` · B2 · register
-- **Situation:** refusals, requests, sensitive topics.
-- **Frame by label:** intermediaries, proverbs, hedges.
-- **Register boundary:** core Akan politeness (OBENG [I]).
-- **Teach and test:** choose the appropriate indirect response.
+### `indirectness-and-face`
+- **Form:** intermediaries, proverbs, hedges.
+- **Use:** refusals, requests, sensitive topics.
+- **Pitfalls:** core Akan politeness (OBENG [I]).
+- **Teach and prove:** choose the appropriate indirect response.
+- **Sources:** map source column: AGY [I]; OBENG [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-### C1
+## C1
 
-#### `narrative-consecutive-chains` · C1 · grammar
+### `narrative-consecutive-chains`
 - **Form:** long consecutive chains; opening and closing formulas of anansesɛm.
-- **Meaning and use:** storytelling.
-- **Typical errors:** everyone: drops the consecutive *a-* after a future or progressive
-  opener; breaks the chain into separate sentences (understandable).
-- **Teach and test:** retell an Ananse tale from Rattray (1930) in modernised spelling, after
-  two independent AI reviewer passes with unresolved items logged.
+- **Use:** storytelling.
+- **Pitfalls:** everyone: drops the consecutive *a-* after a future or progressive opener; breaks the chain into separate sentences (understandable).
+- **Teach and prove:** retell an Ananse tale from Rattray (1930) in modernised spelling, after two independent AI reviewer passes with unresolved items logged.
+- **Sources:** map source column: OSAM [I]; WAX (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Berɛ bi* [V-att WAX]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `biblical-and-literary-forms-recognition` · C1 · grammar
+### `biblical-and-literary-forms-recognition`
 - **Form:** Akuapem-based Bible and literary forms (*Onyankopɔn* [V-att FW2 via map]).
-- **Meaning and use:** most written Twi online is religious [V-doc: map, FineWeb-2 82%].
-  **Recognition only.**
-- **Typical errors:** learners copy Bible register into speech.
-- **Teach and test:** reading comprehension only.
+- **Use:** most written Twi online is religious [V-doc: map, FineWeb-2 82%]. **Recognition only.**
+- **Pitfalls:** learners copy Bible register into speech.
+- **Teach and prove:** reading comprehension only.
+- **Sources:** map source column: FW2 (measured); CHR [I] (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Onyankopɔn* [V-att FW2]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `academic-lexicon` · C1 · vocabulary
-- **Scope:** abstract nouns in broadcasting and education; many English.
-- **Teach and test:** explainer clips.
+### `academic-lexicon`
+- **Form:** abstract nouns in broadcasting and education; many English.
+- **Use:** Situations (map row): Abstract nouns used in Twi broadcasting and education; many borrowed from English.
+- **Pitfalls:** everyone: inventing Twi equivalents for abstract terms that broadcasters say in English; en: using the English term with no Twi grammar around it [I].
+- **Teach and prove:** explainer clips. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: CEFR; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `proverbs-and-references` · C1 · vocabulary
-- **Scope:** working stock of common proverbs, adinkra meanings, music and film references.
-- **Teach and test:** reference recognition in clips.
+### `proverbs-and-references`
+- **Form:** working stock of common proverbs, adinkra meanings, music and film references.
+- **Use:** Situations (map row): A working stock of common proverbs, adinkra meanings, highlife and Kumawood references.
+- **Pitfalls:** everyone: quoting a proverb in the wrong situation or completing a proverb that natives deliberately leave half-said; en: translating proverbs literally; only attested proverbs are taught [I].
+- **Teach and prove:** reference recognition in clips. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: YANK95 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `synonym-precision` · C1 · vocabulary
-- **Scope:** near-synonyms; Twi versus English word choice.
-- **Teach and test:** choose the precise word.
+### `synonym-precision`
+- **Form:** near-synonyms; Twi versus English word choice.
+- **Use:** Situations (map row): Near-synonyms and their uses; when the Twi or the English word is the precise one.
+- **Pitfalls:** everyone: treating near-synonyms as interchangeable across register; en: choosing the English word where the item asks for Twi precision [I].
+- **Teach and prove:** choose the precise word. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `youth-and-street-slang-recognition` · C1 · vocabulary
-- **Scope:** Kumasi/Accra slang, Pidgin words, drill vocabulary. **Recognition only.**
-- **Teach and test:** lyric and skit comprehension.
+### `youth-and-street-slang-recognition`
+- **Form:** Kumasi/Accra slang, Pidgin words, drill vocabulary. **Recognition only.**
+- **Use:** Situations (map row): Kumasi and Accra youth slang, Ghanaian Pidgin words (chale) and drill vocabulary in music. Recognition only.
+- **Pitfalls:** everyone: producing slang or Pidgin in formal or elder contexts (recognition only); en: reading Pidgin words as Twi [I].
+- **Teach and prove:** lyric and skit comprehension. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *chale* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `expressive-intonation` · C1 · pronunciation
-- **Contrast:** pitch range, lengthening, ideophone delivery.
-- **Scoring:** listening items are the evidence; Say-it delivery gets an advisory AI prosody
-  note; `cando.c1.phonology` evidenced receptively (map "Proving content" 7).
-- **Teach and test:** imitate storytelling delivery.
+### `expressive-intonation`
+- **Form:** pitch range, lengthening, ideophone delivery.
+- **Use:** What the learner must hear and say (map row): Pitch, lengthening and ideophones for emphasis, irony and storytelling.
+- **Pitfalls:** everyone: flat delivery of ideophones and storytelling; en: uses English emphatic stress instead of Twi pitch range and lengthening.
+- **Teach and prove:** imitate storytelling delivery. Scoring: listening items are the evidence; Say-it delivery gets an advisory AI prosody note; `cando.c1.phonology` evidenced receptively (map "Proving content" 7). Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `debate-and-persuasion` · C1 · phrasing
-- **Situation:** radio debate.
-- **Frame by label:** argument + proverb close.
-- **Register boundary:** proverb use with seniors needs care.
-- **Teach and test:** persuasive turn.
+### `debate-and-persuasion`
+- **Form:** argument + proverb close.
+- **Use:** radio debate.
+- **Pitfalls:** proverb use with seniors needs care.
+- **Teach and prove:** persuasive turn.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `explaining-cultural-references` · C1 · phrasing
-- **Situation:** explaining a proverb, day name, funeral custom.
-- **Frame by label:** explanation frames.
-- **Register boundary:** respectful.
-- **Teach and test:** explain to an outsider.
+### `explaining-cultural-references`
+- **Form:** explanation frames.
+- **Use:** explaining a proverb, day name, funeral custom.
+- **Pitfalls:** respectful.
+- **Teach and prove:** explain to an outsider.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `idiomatic-fluency` · C1 · phrasing
-- **Situation:** natural idiom use.
-- **Frame by label:** attested idioms only.
-- **Register boundary:** neutral.
-- **Teach and test:** spontaneous use in conversation tasks.
+### `idiomatic-fluency`
+- **Form:** attested idioms only.
+- **Use:** natural idiom use.
+- **Pitfalls:** neutral.
+- **Teach and prove:** spontaneous use in conversation tasks.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `irony-and-understatement` · C1 · phrasing
-- **Situation:** comedy and teasing.
-- **Frame by label:** understatement, teasing formulas.
-- **Register boundary:** not with elders.
-- **Teach and test:** interpret ironic clips.
+### `irony-and-understatement`
+- **Form:** understatement, teasing formulas.
+- **Use:** comedy and teasing.
+- **Pitfalls:** not with elders.
+- **Teach and prove:** interpret ironic clips.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `steering-a-discussion` · C1 · phrasing
-- **Situation:** guiding a group.
-- **Frame by label:** summarising, weighing views.
-- **Register boundary:** seniority.
-- **Teach and test:** steer a discussion.
+### `steering-a-discussion`
+- **Form:** summarising, weighing views.
+- **Use:** guiding a group.
+- **Pitfalls:** seniority.
+- **Teach and prove:** steer a discussion.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `storytelling-and-anecdote` · C1 · phrasing
-- **Situation:** anansesɛm and anecdotes.
-- **Frame by label:** formulas, audience interjections, songs.
-- **Register boundary:** performance genre.
-- **Teach and test:** tell a short tale.
+### `storytelling-and-anecdote`
+- **Form:** formulas, audience interjections, songs.
+- **Use:** anansesɛm and anecdotes.
+- **Pitfalls:** performance genre.
+- **Teach and prove:** tell a short tale.
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *anansesɛm* [I]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `synthesis-of-sources` · C1 · phrasing
-- **Situation:** Twi radio plus English print plus social media.
-- **Frame by label:** combining accounts.
-- **Register boundary:** neutral.
-- **Teach and test:** synthesis task.
+### `synthesis-of-sources`
+- **Form:** combining accounts.
+- **Use:** Twi radio plus English print plus social media.
+- **Pitfalls:** neutral.
+- **Teach and prove:** synthesis task.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `wordplay-and-humour` · C1 · phrasing
-- **Situation:** Kumawood comedy.
-- **Frame by label:** wordplay, tone play.
-- **Register boundary:** insults as jokes are recognition only.
-- **Teach and test:** explain a joke.
+### `wordplay-and-humour`
+- **Form:** wordplay, tone play.
+- **Use:** Kumawood comedy.
+- **Pitfalls:** insults as jokes are recognition only.
+- **Teach and prove:** explain a joke.
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `written-cohesion` · C1 · phrasing
-- **Situation:** long written text.
-- **Frame by label:** connectors, reference.
-- **Register boundary:** written.
-- **Teach and test:** link a paragraph.
+### `written-cohesion`
+- **Form:** connectors, reference.
+- **Use:** long written text.
+- **Pitfalls:** written.
+- **Teach and prove:** link a paragraph.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `proverbs-in-use` · C1 · phrasing
-- **Situation:** advising, closing an argument.
-- **Frame by label:** introducing formulas + attested proverb.
-- **Register boundary:** who may use which proverb with whom (YANK95, AGY [I]).
-- **Teach and test:** choose and use an attested proverb.
+### `proverbs-in-use`
+- **Form:** introducing formulas + attested proverb.
+- **Use:** advising, closing an argument.
+- **Pitfalls:** who may use which proverb with whom (YANK95, AGY [I]).
+- **Teach and prove:** choose and use an attested proverb.
+- **Sources:** map source column: YANK95 [I]; AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `register-switching` · C1 · register
-- **Situation:** street, everyday, formal, broadcast.
-- **Frame by label:** variety and English-insertion choices.
-- **Register boundary:** context-dependent.
-- **Teach and test:** switch-register tasks.
+### `register-switching`
+- **Form:** variety and English-insertion choices.
+- **Use:** street, everyday, formal, broadcast.
+- **Pitfalls:** context-dependent.
+- **Teach and prove:** switch-register tasks.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `online-tone-and-register` · C1 · register
-- **Situation:** Ghanaian online spaces.
-- **Frame by label:** banter versus formal posts.
-- **Register boundary:** platform norms.
-- **Teach and test:** tone-matching replies.
+### `online-tone-and-register`
+- **Form:** banter versus formal posts.
+- **Use:** Ghanaian online spaces.
+- **Pitfalls:** platform norms.
+- **Teach and prove:** tone-matching replies.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `strong-language-awareness` · C1 · register
-- **Situation:** insults in films and music. **Recognition only.**
-- **Frame by label:** strength ranking.
-- **Register boundary:** never produced in items.
-- **Teach and test:** strength rating of heard items.
+### `strong-language-awareness`
+- **Form:** strength ranking.
+- **Use:** insults in films and music. **Recognition only.**
+- **Pitfalls:** never produced in items.
+- **Teach and prove:** strength rating of heard items.
+- **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `literary-and-journalistic-register` · C1 · register
-- **Situation:** news and literature.
-- **Frame by label:** written Twi conventions.
-- **Register boundary:** formal.
-- **Teach and test:** read news text.
+### `literary-and-journalistic-register`
+- **Form:** written Twi conventions.
+- **Use:** news and literature.
+- **Pitfalls:** formal.
+- **Teach and prove:** read news text.
+- **Sources:** map source column: AKN; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map example cell: *Akan kaseɛbɔ* [V-att AKN]; map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `fante-and-bono-recognition` · C1 · register
-- **Situation:** Fante music and media, Bono speech. **Recognition only.**
-- **Frame by label:** Fante markers (*dz*-, *ts*- spellings, *nyimpa*), 18 of 101 WAXAL train
-  speakers lean Fante by a marker heuristic [V computed, §4.4].
-- **Register boundary:** never penalised in learner input.
-- **Teach and test:** identify variety by ear and spelling.
+### `fante-and-bono-recognition`
+- **Form:** Fante markers (*dz*-, *ts*- spellings, *nyimpa*), 18 of 101 WAXAL train speakers lean Fante by a marker heuristic [V computed,  `frequency/tw.md` Build].
+- **Use:** Fante music and media, Bono speech. **Recognition only.**
+- **Pitfalls:** never penalised in learner input.
+- **Teach and prove:** identify variety by ear and spelling.
+- **Sources:** map source column: DOL88 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `verbal-taboos-and-euphemism` · C1 · register
-- **Situation:** death, the body, the chief.
-- **Frame by label:** euphemistic formulas (AGY [I]).
-- **Register boundary:** strong.
-- **Teach and test:** choose the euphemism.
+### `verbal-taboos-and-euphemism`
+- **Form:** euphemistic formulas (AGY [I]).
+- **Use:** death, the body, the chief.
+- **Pitfalls:** strong.
+- **Teach and prove:** choose the euphemism.
+- **Sources:** map source column: AGY [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-### C2
+## C2
 
-#### `stylistic-order-and-ellipsis` · C2 · grammar
+### `stylistic-order-and-ellipsis`
 - **Form:** fronting, repetition, omission in long speech.
-- **Meaning and use:** rhetorical style.
-- **Typical errors:** over-explicit speech.
-- **Teach and test:** compare versions of a speech.
+- **Use:** rhetorical style.
+- **Pitfalls:** over-explicit speech.
+- **Teach and prove:** compare versions of a speech.
+- **Sources:** map source column: BOA05 [I]; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `connotation-and-nuance` · C2 · vocabulary
-- **Scope:** connotations of near-synonyms, euphemisms, loans.
-- **Teach and test:** nuance judgement items.
+### `connotation-and-nuance`
+- **Form:** connotations of near-synonyms, euphemisms, loans.
+- **Use:** Situations (map row): Connotations of near-synonyms, euphemisms and loans.
+- **Pitfalls:** everyone: using a word with the wrong connotation for an elder or a ceremony; en: missing euphemism where a direct word is taboo (`verbal-taboos-and-euphemism`) [I].
+- **Teach and prove:** nuance judgement items. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `rare-and-literary-lexicon` · C2 · vocabulary
-- **Scope:** old, literary, ceremonial words.
-- **Teach and test:** recognition in texts.
+### `rare-and-literary-lexicon`
+- **Form:** old, literary, ceremonial words.
+- **Use:** Situations (map row): Old, literary and ceremonial words.
+- **Pitfalls:** everyone: producing Bible-register or old ceremonial words in everyday speech, where they sound archaic; heritage: may know them from church and over-use them [I].
+- **Teach and prove:** recognition in texts. Evidence: the D6 convention above (vocabulary: recognition on day 1, recall on a later day, on either path).
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `prosody-for-precision` · C2 · pronunciation
-- **Contrast:** full tone and melody control.
-- **Scoring:** no attainable production evidence today; evidenced by listening items
-  (choose the reading a melody gives), with advisory Say-it feedback; owner decision in §5
-  (map "Proving content" 7).
-- **Teach and test:** precision delivery tasks.
+### `prosody-for-precision`
+- **Form:** full tone and melody control.
+- **Use:** What the learner must hear and say (map row): Full control of tone and melody so that fine meaning is clear.
+- **Pitfalls:** everyone: tone and melody slips that change a grammatical reading (optative and negative, you and they); no learner group is exempt.
+- **Teach and prove:** precision delivery tasks. Scoring: no attainable production evidence today; evidenced by listening items (choose the reading a melody gives), with advisory Say-it feedback; owner decision (reviews/tw.md, owner rows) (map "Proving content" 7). Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `regional-accents` · C2 · pronunciation
-- **Contrast:** Asante, Akuapem, Akyem, Kwahu, Bono, Fante accents. **Recognition only.**
-- **Scoring:** listening.
-- **Teach and test:** identify accent.
+### `regional-accents`
+- **Form:** Asante, Akuapem, Akyem, Kwahu, Bono, Fante accents. **Recognition only.**
+- **Use:** What the learner must hear and say (map row): Asante, Akuapem, Akyem, Kwahu, Bono and Fante accents, and Twi spoken by non-Akan Ghanaians. Recognition only.
+- **Pitfalls:** everyone: takes Fante or Akuapem pronunciation as an error; heritage: may know only the family's accent.
+- **Teach and prove:** identify accent. Scoring: listening. Full entry: `docs/curriculum/phonology/tw.md`, Concept notes.
+- **Sources:** map source column: DOL88 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `allusion-and-wordplay` · C2 · phrasing
-- **Situation:** half-quoted proverbs, song allusions.
-- **Frame by label:** proverb halves.
-- **Register boundary:** in-group.
-- **Teach and test:** complete or explain an allusion.
+### `allusion-and-wordplay`
+- **Form:** proverb halves.
+- **Use:** half-quoted proverbs, song allusions.
+- **Pitfalls:** in-group.
+- **Teach and prove:** complete or explain an allusion.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `building-consensus` · C2 · phrasing
-- **Situation:** family meeting.
-- **Frame by label:** elder-style consensus moves.
-- **Register boundary:** seniority.
-- **Teach and test:** consensus simulation.
+### `building-consensus`
+- **Form:** elder-style consensus moves.
+- **Use:** family meeting.
+- **Pitfalls:** seniority.
+- **Teach and prove:** consensus simulation.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `explaining-how-a-text-works` · C2 · phrasing
-- **Situation:** news slant, lyrics.
-- **Frame by label:** register and irony analysis.
-- **Register boundary:** neutral.
-- **Teach and test:** analysis task.
+### `explaining-how-a-text-works`
+- **Form:** register and irony analysis.
+- **Use:** news slant, lyrics.
+- **Pitfalls:** neutral.
+- **Teach and prove:** analysis task.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `fine-modification` · C2 · phrasing
-- **Situation:** precise certainty and degree.
-- **Frame by label:** hedges and intensifiers.
-- **Register boundary:** neutral.
-- **Teach and test:** modify claims finely.
+### `fine-modification`
+- **Form:** hedges and intensifiers.
+- **Use:** precise certainty and degree.
+- **Pitfalls:** neutral.
+- **Teach and prove:** modify claims finely.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `genre-conventions` · C2 · phrasing
-- **Situation:** obituary poster, funeral announcement, sermon, editorial.
-- **Frame by label:** genre structure.
-- **Register boundary:** formal.
-- **Teach and test:** identify and imitate structure.
+### `genre-conventions`
+- **Form:** genre structure.
+- **Use:** obituary poster, funeral announcement, sermon, editorial.
+- **Pitfalls:** formal.
+- **Teach and prove:** identify and imitate structure.
+- **Sources:** map source column: (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `managing-online-friction` · C2 · phrasing
-- **Situation:** heated threads.
-- **Frame by label:** de-escalation moves.
-- **Register boundary:** tactful.
-- **Teach and test:** calm a thread.
+### `managing-online-friction`
+- **Form:** de-escalation moves.
+- **Use:** heated threads.
+- **Pitfalls:** tactful.
+- **Teach and prove:** calm a thread.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `self-repair-and-restructuring` · C2 · phrasing
-- **Situation:** mid-sentence restructuring.
-- **Frame by label:** repair markers.
-- **Register boundary:** neutral.
-- **Teach and test:** spontaneous speech probes.
+### `self-repair-and-restructuring`
+- **Form:** repair markers.
+- **Use:** mid-sentence restructuring.
+- **Pitfalls:** neutral.
+- **Teach and prove:** spontaneous speech probes.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `social-meaning-of-variation` · C2 · register
-- **Situation:** Asante versus Akuapem, Kumasi versus Accra, mixing versus plain Twi.
-- **Frame by label:** sociolinguistic commentary.
-- **Register boundary:** sensitive; no ranking of varieties.
-- **Teach and test:** discuss variation.
+### `social-meaning-of-variation`
+- **Form:** sociolinguistic commentary.
+- **Use:** Asante versus Akuapem, Kumasi versus Accra, mixing versus plain Twi.
+- **Pitfalls:** sensitive; no ranking of varieties.
+- **Teach and prove:** discuss variation.
+- **Sources:** map source column: CEFR; (judgement) (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `institutional-and-diplomatic-register` · C2 · register
-- **Situation:** public statements.
-- **Frame by label:** formal Twi.
-- **Register boundary:** formal.
-- **Teach and test:** draft a statement.
+### `institutional-and-diplomatic-register`
+- **Form:** formal Twi.
+- **Use:** public statements.
+- **Pitfalls:** formal.
+- **Teach and prove:** draft a statement.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `cross-cultural-mediation` · C2 · register
-- **Situation:** Ghana, diaspora, outsiders.
-- **Frame by label:** explaining norms.
-- **Register boundary:** neutral.
-- **Teach and test:** mediation simulation.
+### `cross-cultural-mediation`
+- **Form:** explaining norms.
+- **Use:** Ghana, diaspora, outsiders.
+- **Pitfalls:** neutral.
+- **Teach and prove:** mediation simulation.
+- **Sources:** map source column: CEFR (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
-#### `royal-and-ceremonial-oratory` · C2 · register
-- **Situation:** the okyeame's speech, appellations, talking drum. **Recognition only.**
-- **Frame by label:** appellations, proverb density.
-- **Register boundary:** never produced.
-- **Teach and test:** comprehension of ceremony clips.
-
----
-
-## §3 Pronunciation, tone and phoneme notes
-
-All [I] unless tagged; sources DOL88 and SCHFR68 as named in the map, not opened in this pass.
-
-### 3.1 Consonants
-- Plain stops *p, b, t, d, k, g*; fricatives *f, s, h*; nasals *m, n*; *r* (tap), *w*, *y*.
-  Intervocalic *d* is often heard as a tap close to *r* in Asante.
-- Digraph series written as two letters but single sounds: palatals *ky, gy, hy, ny*;
-  labialised and labio-palatal *tw, dw, hw, kw, gw, nw*. *tw*, *dw*, *hw* are the hardest for
-  every native language in scope: they sound like rounded ch, j, sh (`digraph-consonants`,
-  `palatalisation-and-labialisation`).
-- Syllabic nasals carry their own tone and assimilate in place to the next consonant
-  (`syllabic-nasals`); they mark negation, the optative and many plurals, so mishearing them
-  flips meaning.
-- No *c, j, q, v, x, z* outside loans [V-doc: map].
-
-### 3.2 Vowels
-- Seven written vowels *a e ɛ i o ɔ u*; the spoken system has an advanced/retracted
-  tongue-root contrast with about nine or ten qualities, so *e* and *o* (and *i*, *u*) each
-  cover two sounds; prefix vowels harmonise with the root (`vowel-harmony-atr`).
-- Nasal vowels are frequent and mostly unwritten (`nasalised-vowels`).
-- Long vowels mark the past (`past-completive`); written as doubled letters.
-
-### 3.3 Tone
-- Two level tones, high and low, with downstep (`two-level-tones`,
-  `downstep-and-sentence-melody`). Tone distinguishes words and grammatical forms (negative
-  versus optative, some aspect forms, second versus third person prefixes)
-  (`grammatical-tone`). Tone is never written in Okiri's text.
-
-### 3.4 Connected speech and intonation
-- Contractions *mɛ-* (from *me-bɛ-*), *m'*, *w'*, *n'*; vowel elision across word boundaries;
-  nasal assimilation across morphemes (`contractions-in-fast-speech`).
-- Yes/no questions are typically marked by a sentence-final low or falling pitch with
-  lengthening of the final vowel, not a rise [I; check DOL88 and Kügler] (`question-intonation`).
-  *anaa* had 8 tokens in 51,815 in WAXAL Akan test [V computed], but that monologue corpus has
-  almost no questions, so the count says nothing about question marking.
-- Expressive lengthening and ideophone delivery (`expressive-intonation`).
-
-### 3.5 Hard contrasts per native language
-| Native | Hardest | Easier |
-|---|---|---|
-| en | tone; *ɛ/e*, *ɔ/o* as letters; syllabic nasals; *tw/dw/hw* | open vowels exist in English words |
-| es | *ɛ/ɔ* (one e, one o); tone; nasal vowels | syllable timing |
-| zh-Hans | two level tones underlyingly (falls and rises arise on long vowels and HL/LH sequences) with downstep, no lexical contours like Mandarin's; syllabic nasals before consonants; *tw/dw/hw* | tone as a concept |
-| hi | tone; *ɛ/ɔ* spelling; ATR | nasal vowels; postpositions |
-| pt-BR | tone | *é/ê*, *ó/ô* map onto *ɛ/e*, *ɔ/o*; nasal vowels |
-| fr | tone; *tw/dw/hw* | *ɛ/e*, *ɔ/o*; nasal vowels |
-| heritage | production of tone-only grammatical contrasts | perception is usually strong |
-
-### 3.6 Script–sound mapping and normalisation
-- Spelling hides tone, ATR quality and most nasality; it shows *ɛ/ɔ*, vowel length and the
-  digraphs.
-- Look-alike characters must be normalised before any matching or counting. Found today in
-  WAXAL Akan transcripts: ℇ U+2107 (11 in test, 67 in train) and Ↄ U+2183 (18 in test, 82 in
-  train) for Ɛ and Ɔ, ↄ U+2184 (1 in test), and ’ U+2019 in contractions (80 in test, 651 in
-  train) [V computed]; Greek ε, ᴐ and ɜ were measured in FineWeb-2 and akannews.com
-  [V-doc: map]. Chat *3* for ɛ: 88 tokens in WAXAL train [V computed; reviewer B's recount,
-  86 in the author's; tokeniser-dependent].
-
-### 3.7 What ASR and TTS can do today, and what the card shows
-- No commercial Twi TTS in ElevenLabs; Gemini lists Akan; WAXAL `twi_tts` (CC-BY-4.0) can train
-  an own voice; no vendor pronunciation scorer; open ASR via Omnilingual `aka_Latn` and MMS
-  [V-doc: `docs/languages/tw.md` §0, §4].
-- ASR transcripts carry no tone, so speaking items are scored on segments and words only;
-  tone feedback is permanently advisory unless the owner commissions a rated test set (§5)
-  *(judgement)*.
-- **The pronunciation card shows:** the word in Asante spelling, audio (a WAXAL
-  `twi_tts`-trained or vendor voice), a pitch line (high/low dots with downstep), the ɛ/ɔ highlight, the Akuapem
-  variant, and for prefixed forms the morpheme split. Never accent marks on letters.
+### `royal-and-ceremonial-oratory`
+- **Form:** appellations, proverb density.
+- **Use:** the okyeame's speech, appellations, talking drum. **Recognition only.**
+- **Pitfalls:** never produced.
+- **Teach and prove:** comprehension of ceremony clips.
+- **Sources:** map source column: YANK95 [I] (reference codes in the map's Sources; the reference works were not opened for this file); map row and placement notes, `docs/curriculum/tw.md` [V-doc]
 
 ---
 
-## §4 Frequency vocabulary plan
+## Sources
 
-### 4.1 Primary source: WAXAL Akan ASR transcripts (University of Ghana), CC BY 4.0
-- **What:** the `transcription` field of `google/WaxalNLP`, config `aka_asr` (Akan natural
-  speech, people describing pictures), 10,107 train and 1,522 test utterances read today
-  [V computed].
-- **Licence checked at the source today (9 December 2026):** the dataset card
-  https://huggingface.co/datasets/google/WaxalNLP (README, "Current Version: 2.0.0", "Last
-  Updated: 03/2026") lists, in its ASR table, "University of Ghana | Akan, Ewe, Dagbani,
-  Dagaare, Ikposo | `CC-BY-4.0`", and in its curation table "University of Ghana |
-  UGSpeechData | `CC BY 4.0`" [V]. It also says: "Please check the license for the specific
-  languages you are using, as they may differ between providers." The card's top-level
-  metadata lists both `cc-by-sa-4.0` and `cc-by-4.0` for the whole multi-language dataset
-  [V]; the per-provider table puts Akan under CC BY 4.0. Treat Akan as CC BY 4.0 and keep the
-  card's wording on file (open question 1).
-- **Licence wording (CC BY 4.0 legal code, read today at
-  https://creativecommons.org/licenses/by/4.0/legalcode.en):** "the Licensor hereby grants You
-  a worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license to exercise
-  the Licensed Rights in the Licensed Material to: reproduce and Share the Licensed Material,
-  in whole or in part; and produce, reproduce, and Share Adapted Material." Attribution (§3(a)):
-  "If You Share the Licensed Material (including in modified form), You must: retain …
-  identification of the creator(s) …; a notice that refers to this Public License; … indicate
-  if You modified the Licensed Material …". No share-alike clause; "If You Share Adapted
-  Material You produce, the Adapter's License You apply must not prevent recipients of the
-  Adapted Material from complying with this Public License." Database right (§4): "if You
-  include all or a substantial portion of the database contents in a database in which You
-  have Sui Generis Database Rights, then the database … (but not its individual contents) is
-  Adapted Material; and You must comply with the conditions in Section 3(a) if You Share all
-  or a substantial portion of the contents of the database." [V]
-- **Commercial use:** allowed; no NonCommercial term [V].
-- **Why it is the primary:** it is natural spoken Akan with English loans as spoken, it is
-  licence-clear for a paid app, and the written alternative (FineWeb-2) is 82% Bible and
-  Jehovah's Witness text [V-doc: map and `docs/languages/tw.md` §2].
-
-### 4.2 Fallbacks and companions
-1. **UGSpeechData** (University of Ghana, Science Data Bank, DOI 10.57760/sciencedb.22298):
-   its landing page's metadata gives `"license":"https://creativecommons.org/licenses/by/4.0/"`
-   [V, opened today]. The upstream of WAXAL Akan; use for de-duplicated extra transcripts.
-2. **WAXAL `twi_tts`** (CC-BY-4.0 per the same card [V]): read, Asante-spelled sentences; a
-   spelling reference, not a ranking source (scripted text).
-3. **Okiri pool transcripts** (own ASR on allowlisted Kumawood, comedy, radio; an
-   AI-reviewer-corrected sample): the long-term primary for B1 and up; counts only, never redistributed
-   [V-doc: `docs/languages/tw.md` §2.1].
-4. **Common Voice `tw`** (CC0 [V-doc]); its Hugging Face record says datasets moved to Mozilla
-   Data Collective from October 2025 [V]; the Collective's terms were not read today, so it is
-   **used only after the MDC terms are read**.
-6. **African Storybook, Asante Twi** (79 books; CC BY 4.0 per book for most of the
-   collection, per-book licence checked before use) [V-doc: `content-sources/by-language/african-creole.md`
-   §0]: a licence-clear written comparison source for A1–A2 coverage, never for ranking
-   alone (resolver, 9 Dec 2026).
-5. **FineWeb-2 `twi_Latn`** (ODC-By 1.0 plus Common Crawl terms [V-doc]): written comparison
-   and spelling variants only, never ranking.
-- **Excluded:** BibleTTS (CC BY-SA 4.0, Bible register) and Twi Wikipedia (CC BY-SA) from the
-  ranking table, so that share-alike never reaches it. **MasakhaPOS** has a Twi split
-  (`data/twi/`, opened by the resolver 9 Dec 2026 [V]), but the POS data is CC-BY-4.0-NC [V],
-  so it is excluded for a paid app; it may serve only as an internal evaluation set for the
-  prefix analyser if the owner accepts the NC risk, or after a commercial permission request
-  to Masakhane (§5 item 11).
-
-### 4.3 Lemmatiser and segmenter
-- **No open Twi lemmatiser or POS tagger was found that is licence-clear** [I]. MasakhaPOS
-  has Twi POS data but under CC-BY-4.0-NC [V, above]. Okiri builds its own rule-based prefix analyser
-  (`docs/languages/tw.md` §2.2): Okiri-owned code, no third-party licence. It strips subject
-  prefixes, aspect prefixes (*re-*, *bɛ-*/*mɛ-*, *a-*/*wa-*, *rebɛ-*, *kɔ-*), nasal negation
-  with assimilation, the past length and Asante *-ɛ*, and noun plural prefixes and *-foɔ* as a
-  separate pass; checked on 500 hand-analysed forms by an AI reviewer pair; no native
-  checker is assumed (open question 3).
-- **Segmenter:** whitespace and punctuation after normalisation; apostrophe contractions split
-  into possessive + noun (*w'* → *wo*); serial-verb combinations counted as phrase entries in
-  a second pass.
-
-### 4.4 Normalisation and filtering (as run today)
-- NFC; look-alikes mapped to canonical ɛ U+025B and ɔ U+0254 (ℇ, Ↄ, ↄ, ε, ᴐ, ɜ); ’ → ';
-  lower-case; tokens `[a-zɛɔ0-9']+` [V computed].
-- **Fante filter:** a speaker is "Fante-leaning" when Fante marker forms (*dze*, *nyimpa*,
-  *tsir*, *dzi*, *hɔn*, *kor*, *ɔmo*, *do*, *nkwadaa* …) exceed 30% of Asante marker forms
-  (*wɔn*, *baako*, *nnipa*, *so*, *mmofra*, *deɛ*). Today: 18 of 101 train speakers, leaving
-  280,097 of 348,601 tokens; 6 of 33 test speakers [V computed]. The heuristic is crude
-  (open question 4).
-- **Variants:** Akuapem↔Asante pairs (*abien*/*mmienu*, *fi*/*firi*) merged under the Asante
-  headword with the variant kept.
-- **English spans:** tagged and counted separately (*table* 316, *car* 194, *laptop* 118,
-  *phone* 103 in filtered train [V computed]); they feed the grader's acceptance list, not the
-  Twi lemma count.
-- **Domain correction:** the corpus is picture description, so colour words, posture verbs,
-  clothing and spatial nouns are inflated (filtered top 60 includes *fitaa*, *tuntum*,
-  *kɔkɔɔ*, *gyina*, *hyɛ*, *si* [V computed]) and conversational words are missing
-  (*medaase*, *aane*, *daabi*: 0 in test [V computed]). Pinned hand lists fill the gap
-  (greetings, kin terms, day names, function words) [V-doc: `docs/languages/tw.md` §2.2 item 7].
-
-### 4.5 Rank bands per level
-Counts today on the Fante-filtered WAXAL train transcripts (word forms, before prefix
-stripping) [V computed]: 280,097 tokens, 11,356 types, 3,757 types with frequency ≥ 3 and
-2,541 with frequency ≥ 5. Coverage of running tokens by the top N forms: 100 → 64.7%,
-500 → 84.6%, 900 → 89.5%, 1,800 → 93.7%, 2,800 → 95.7%, 4,500 → 97.3%. (Unfiltered: 348,601
-tokens, 14,905 types; top 1,000 → 88.2%. Test split alone: 51,815 tokens, top 1,000 → 89.7%.)
-Ranks quoted in §2 refer to the **test** split unless a block says otherwise. Type and token
-counts depend on the tokeniser and drift by ±2 between runs (reviewer B recounted 4,712 test
-types and 348,602 train tokens) [V computed].
-
-| Level | Cumulative lemma target (map) | Ranked from | Reliability |
-|---|---|---|---|
-| A1 | ~900 | WAXAL ranks 1–900 (after prefix stripping) + pinned hand lists | Good for function words and core nouns; domain-corrected |
-| A2 | ~1,800 | WAXAL ranks 901–1,800 + UGSpeechData; Common Voice text only after the MDC terms are read; African Storybook Asante Twi as a written check | Usable: ranks ≤ ~2,500 forms have frequency ≥ 5 |
-| B1 | ~2,800 | WAXAL tail + pool transcripts | Weak until pool transcripts reach ~1M tokens |
-| B2 | ~4,500 | Pool and radio transcripts | Not rankable from WAXAL; themed lists from concept domains meanwhile *(judgement)* |
-| C1 | ~6,500+ | Pool, radio, news text (akannews) | As B2 |
-| C2 | ~9,000+ | As C1 plus proverbs as phrase entries | As B2 |
-
-### 4.6 Share-alike consequence
-- **None from the primary.** CC BY 4.0 has no share-alike term. If a derived rank table is
-  bundled in the app (`vocabulary-frequency-plan.md` §1.2 case B), Okiri must credit the
-  University of Ghana and Google Research (WAXAL), name CC BY 4.0 with a link, say the data
-  was modified (normalised, filtered, lemmatised, re-ranked), and not apply terms or
-  technological measures that stop recipients exercising the licence on that file; publishing
-  the same file DRM-free at a public URL is the cheap safeguard the plan already recommends.
-  The table may carry any licence that does not prevent recipients from complying with
-  CC BY 4.0 (§3(a)(4), the Adapter's License clause quoted above; corrected by the resolver).
-- **Attribution line** for any shipped derivative: "Contains data derived from WAXAL v2.0.0
-  (Google Research; Akan ASR provided by the University of Ghana),
-  https://huggingface.co/datasets/google/WaxalNLP at revision
-  5f4d8ca24f2b9d168b2ee545f1febaaff4b40580, licensed CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). Modified by Okiri: normalised, filtered,
-  lemmatised and re-ranked." Cite the card's requested reference (bibtex `waxal2026`,
-  arXiv:2602.02734) in the credits [V: card read by reviewer B; revision hash from the
-  Hugging Face API, read by the resolver 9 Dec 2026, lastModified 2026-09-01].
-- **Server-only use** (case A) requires nothing beyond good-practice attribution.
-- **Keep the table free of share-alike inputs:** no BibleTTS, Wikipedia or CC BY-SA WAXAL
-  languages in the Twi ranking. If any is added, the bundled table falls under CC BY-SA 4.0
-  and §1.2 of the plan applies in full.
-- FineWeb-2 used for comparison only adds ODC-By attribution if any of its counts ship.
-
----
-
-## §5 Open questions and owner decisions
-
-1. **WAXAL licence ambiguity.** The card's metadata lists CC BY-SA 4.0 and CC BY 4.0 for the
-   whole dataset; the per-provider table puts Akan under CC BY 4.0. Ask Google Research or the
-   University of Ghana for a one-line confirmation, and a lawyer to note it (the plan's §1.5
-   list).
-2. **Counts in the index.** `docs/curriculum/README.md` still lists tw as 52/39/36/29/23/16
-   (195). This session may not touch that file; the index owner should update it to
-   53/46/38/29/23/16 (205) after the resolver pass.
-3. **Prefix analyser validation** without native speakers: two AI reviewers on 500 forms is the
-   stated substitute; disagreements logged, not hidden.
-4. **Fante filter quality:** the marker heuristic is crude (some markers, such as *do*, are
-   also Asante words) [I]; a small classifier trained on WAXAL `twi_tts` versus Fante TTS text
-   would be better.
-5. **Recognition-only grammar exemption** for `akuapem-variant-recognition` and
-   `biblical-and-literary-forms-recognition` (map "Proving content" 1), same request as ln and
-   tl; `optative-subjunctive` and `causative-ma` join it only if the owner rejects the
-   tone-free productive route (frame choice in context).
-6. **Pitch-line fading:** whether the card's pitch line fades at B1 or stays (S3).
-7. **Every [I] form and analysis**, above all the negative past, perfect and future, the
-   consecutive forms, posture-verb aspect choice, the causative *ma* + optative, and the
-   sentence-final particles. No native speaker will check them; the two AI reviewers should
-   test them against the FSI *Twi Basic Course* and Christaller if either can be opened.
-8. **Picture-task bias** in the primary list: how hard to down-weight colour and posture words
-   before the pool transcripts exist *(judgement)*.
-9. **Quantifiers re-levelled to A2**: confirm no A2 content assumes otherwise.
-10. **Mozilla Data Collective terms** for Common Voice `tw` were not read; Common Voice stays
-    out of the ranking until they are.
-11. **MasakhaPOS Twi split** (CC-BY-4.0-NC): owner decision on internal-evaluation use, or a
-    commercial permission request to Masakhane.
-12. **Phonology can-dos B1–C2** are evidenced receptively in tw (map "Proving content" 7). Owner
-    decision: accept, or commission a rated tone test set so a scorer can be validated. With no
-    native rater in this project, tone feedback is otherwise permanently advisory.
-13. **Resolver additions to verify** against Osam (2004), Dolphyne (1988), Kügler's Akan
-    intonation work and the FSI course when an AI reviewer can open them: the consecutive *a-*
-    rule, the negative past and perfect shapes, *re-N-* as negative progressive, past-time
-    *na*, the associative possessive and its tone change, the question melody, *saa*, *ɛno*.
-14. **Per-block mastery frames:** the D6 convention in §2 covers every block; concrete
-    per-block frames (which copula, which frame per scene) are written with the content.
-
----
-
-## §6 Sources
+The sources the interim notes opened or cited (old §6), kept as they were; the frequency and
+licence sources are also in `docs/curriculum/frequency/tw.md`, Sources.
 
 **Opened today (9 December 2026):**
 - WAXAL dataset card: https://huggingface.co/datasets/google/WaxalNLP (raw README

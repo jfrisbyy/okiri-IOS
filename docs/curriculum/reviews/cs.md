@@ -1,13 +1,30 @@
-# Czech (cs): reviews, resolution and verdict
+```gate
+language: cs
+reviewer_a: workflow reviewA:cs 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:cs 2026-12-09 (pedagogy and completeness)
+independent: yes
+resolver: workflow resolver:cs 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
+findings_a: 20
+findings_b: 14
+applied: 33
+rejected: 0
+owner: 1
+open: 0
+```
 
-**Status:** resolver's file, session 8 (languages B), 9 December 2026. Written to the standard
-in `docs/curriculum/notes/README.md` §4. Files reviewed and resolved:
-`docs/curriculum/cs.md` (the map) and `docs/curriculum/notes/cs.md` (the teaching notes).
+# Czech (cs): reviews and disagreement log
+
+**Status:** resolver's file, session 8 (languages B), 9 December 2026, migrated the same day to
+the shared standard (`docs/languages/STANDARD.md` §2.6). Files reviewed and resolved:
+`docs/curriculum/cs.md` (the map) and the interim `docs/curriculum/notes/cs.md`, whose
+pronunciation and frequency sections are now `docs/curriculum/phonology/cs.md` and
+`docs/curriculum/frequency/cs.md`. Changes made after the reviews are listed at the end
+("Post-review changes (migration)").
 
 **Who reviewed.** Both reviewers were AI, and so is the resolver. Each reviewer worked without
 seeing the other's findings. **No native speaker of Czech and no Czech linguist checked any of
 this work, and none is promised.** Where the AI reviewers could not settle a point, it is logged
-below as open, not hidden.
+below with status `owner` (an owner decision or later check is needed), not hidden.
 
 **What the resolver checked independently today** (so decisions do not rest on the reviewers'
 word alone):
@@ -32,38 +49,39 @@ word alone):
   reference grammar, RP-TP, MŠMT description or ÚJČ handbook page was opened by anyone in this
   pass.
 - After the edits: `python3 docs/curriculum/validate.py docs/curriculum/cs.md` reports OK
-  (224 concepts; 60/45/46/32/24/17; 201 for level-up). A script confirmed 224 notes blocks whose
-  ids, levels, categories and order match the implementation list exactly, with no duplicates.
+  (224 concepts; 60/45/46/32/24/17; 201 for level-up; 225, 60/46/46/32/24/17 and 202 after the
+  migration). A script confirmed 224 notes blocks whose ids, levels, categories and order match the
+  implementation list exactly, with no duplicates (225 entries after the migration).
 
 ---
 
-## Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reference inventory used: MŠMT reference level descriptions (A1–B2), RP-TP and Naughton/PMČ,
 all from memory [I]; none opened. `validate.py` run: OK.
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| A1 | blocker | notes `accusative-singular`; map row | Soft feminine *-e* nouns are given as unchanged in the accusative; they take *-i* (*ulice* → *ulici*). Only consonant-final feminines (*-ost*, *-eň* types) stay unchanged. The map row gives only "-a to -u for feminines". Ending tiles would teach a false A1 ending. |
-| A2 | major | map and notes `two-way-prepositions` | *v* listed as two-way with the accusative for "where to"; spatial motion into a place is *do* + genitive, *v* + accusative only in time and abstract uses. The map now contradicts `motion-to-places`. |
-| A3 | major | notes `reported-speech-pry` | *prý* called second-position and "*prý* at the start" listed as an error; *prý* is a sentence particle, not a clitic, and clause-initial *prý* is standard. |
-| A4 | major | map and notes `indefinite-and-negative-pronouns` | The *-si* series (*kdosi*) called spoken; it is bookish. *nějakej* is not a *-si* form but the Common Czech *-ej* of *nějaký*. |
-| A5 | major | notes `conditional-polite`, `conditional-full`, `past-conditional-and-concession` | *byl bych* treated as an error; it is the present conditional of *být*. The past conditional is *byl bych* + a second *-l* form. Correct Czech would be marked wrong. |
-| A6 | major | map and notes `consonant-and-vowel-alternations` | The fleeting *e* (*pes*/*psa*, *den*/*dne*, *dárek*/*dárku*; inserted *e* in *sester*, *oken*) is missing everywhere, though every *-ek*/*-ec* noun and the A2 diminutives depend on it. |
-| A7 | major | map and notes `nominative-plural` | Masculine animate *-ové* and *-é* (*synové*, *učitelé*, *občané*) left out; learners will overgeneralise *-i*. |
-| A8 | major | map `aby-clauses`, `relative-ktery-and-co`, `aspect-in-narrative-and-commands` | Full Czech sentences or clauses (*chci, abys přišel*; *ten kluk, co tam byl*; *nedělej to*) in descriptions that ship, against `can-do.md` §3; notes §0 claims there are none. |
-| A9 | minor | notes `instrumental-case-full` | Nominative after *být* for jobs listed as an error; it is the neutral form; the instrumental is formal or marks a role, and is required with *stát se*. |
-| A10 | minor | notes `comparative-superlative` | "*než* takes the nominative" is wrong (same case as the compared element); "fr, es: *jako* for than" is an implausible transfer. |
-| A11 | minor | map `body-vocab`; notes `noun-gender-and-animacy` | *nohy* is a regular plural (only the dual oblique forms are irregular); masculine animates in *-a* and *-e* are not mentioned. |
-| A12 | minor | notes `introducing-yourself` | Age frame "*je mi* + number + *let*" ignores *rok* (1) and *roky* (2–4). |
-| A13 | minor | map `modal-verbs`, `numbers-time`, `adverbs-from-adjectives` | Standard forms presented as spoken: *můžu* is codified standard (*mohu* more formal); *ve tři* is standard; *víc* and *dřív* are standard, *líp* colloquial. |
-| A14 | minor | map `first-syllable-stress`, notes §2 and §3 | Three different wordings of preposition stress; give one. |
-| A15 | minor | map and notes `present-conjugation-types` | The *-ne-* (*-nout*, *začít*) and *-je-* (*pít*) types are missing. |
-| A16 | minor | map and notes `past-tense-l-participle`, `clitic-cluster-order`, `motion-verbs-determinate`, `if-clauses-kdyby-jestli` | Missing: 2sg *-s* contractions (*byls*, *ses*, *sis*); the *po-* future of all one-way motion verbs; spoken *kdybysme*. |
-| A17 | minor | map placements | Check against RP-TP: dates needed at A1–A2 but `numerals-ordinal-and-dates` is B1; `reflexive-svuj` usually A2; `two-way-prepositions` taught as chunks at A1. |
-| A18 | minor | notes `transgressives-recognition`; map `passive-participles`, `days-months-seasons`, `letter-sound-correspondence` | Incomplete transgressive endings; *hotovo* is a short adjective, not a participle; garbled "with v and v or ve for days"; "ch, i and y said alike" reads as one sound. |
-| A19 | minor | map variety section, `spoken-vs-written-czech`, `common-czech-*` | *hovorová čeština* is contested as a variety (codified label; spoken continuum *běžně mluvená čeština*); Common Czech 3pl *-aj*/*-ej* and stem *ej* (*bejt*) missing. |
-| A20 | minor | map `titles-and-address`, `vocative`, `two-way-prepositions` | No home for *-ová* surnames and name declension; posture verbs of state and change (*sedět*/*sednout si*) missing. |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | notes `accusative-singular`; map row | blocker | Soft feminine *-e* nouns are given as unchanged in the accusative; they take *-i* (*ulice* → *ulici*). Only consonant-final feminines (*-ost*, *-eň* types) stay unchanged. The map row gives only "-a to -u for feminines". Ending tiles would teach a false A1 ending. | applied |
+| A2 | map, notes | map and notes `two-way-prepositions` | major | *v* listed as two-way with the accusative for "where to"; spatial motion into a place is *do* + genitive, *v* + accusative only in time and abstract uses. The map now contradicts `motion-to-places`. | applied |
+| A3 | notes | notes `reported-speech-pry` | major | *prý* called second-position and "*prý* at the start" listed as an error; *prý* is a sentence particle, not a clitic, and clause-initial *prý* is standard. | applied |
+| A4 | map, notes | map and notes `indefinite-and-negative-pronouns` | major | The *-si* series (*kdosi*) called spoken; it is bookish. *nějakej* is not a *-si* form but the Common Czech *-ej* of *nějaký*. | applied |
+| A5 | notes | notes `conditional-polite`, `conditional-full`, `past-conditional-and-concession` | major | *byl bych* treated as an error; it is the present conditional of *být*. The past conditional is *byl bych* + a second *-l* form. Correct Czech would be marked wrong. | applied |
+| A6 | map, notes | map and notes `consonant-and-vowel-alternations` | major | The fleeting *e* (*pes*/*psa*, *den*/*dne*, *dárek*/*dárku*; inserted *e* in *sester*, *oken*) is missing everywhere, though every *-ek*/*-ec* noun and the A2 diminutives depend on it. | applied |
+| A7 | map, notes | map and notes `nominative-plural` | major | Masculine animate *-ové* and *-é* (*synové*, *učitelé*, *občané*) left out; learners will overgeneralise *-i*. | applied |
+| A8 | map, notes | map `aby-clauses`, `relative-ktery-and-co`, `aspect-in-narrative-and-commands` | major | Full Czech sentences or clauses (*chci, abys přišel*; *ten kluk, co tam byl*; *nedělej to*) in descriptions that ship, against `can-do.md` §3; notes §0 claims there are none. | applied |
+| A9 | notes | notes `instrumental-case-full` | minor | Nominative after *být* for jobs listed as an error; it is the neutral form; the instrumental is formal or marks a role, and is required with *stát se*. | applied |
+| A10 | notes | notes `comparative-superlative` | minor | "*než* takes the nominative" is wrong (same case as the compared element); "fr, es: *jako* for than" is an implausible transfer. | applied |
+| A11 | map, notes | map `body-vocab`; notes `noun-gender-and-animacy` | minor | *nohy* is a regular plural (only the dual oblique forms are irregular); masculine animates in *-a* and *-e* are not mentioned. | applied |
+| A12 | notes | notes `introducing-yourself` | minor | Age frame "*je mi* + number + *let*" ignores *rok* (1) and *roky* (2–4). | applied |
+| A13 | map, notes | map `modal-verbs`, `numbers-time`, `adverbs-from-adjectives` | minor | Standard forms presented as spoken: *můžu* is codified standard (*mohu* more formal); *ve tři* is standard; *víc* and *dřív* are standard, *líp* colloquial. | applied |
+| A14 | map, notes (§3 now phonology) | map `first-syllable-stress`, notes §2 and §3 | minor | Three different wordings of preposition stress; give one. | applied |
+| A15 | map, notes | map and notes `present-conjugation-types` | minor | The *-ne-* (*-nout*, *začít*) and *-je-* (*pít*) types are missing. | applied |
+| A16 | map, notes | map and notes `past-tense-l-participle`, `clitic-cluster-order`, `motion-verbs-determinate`, `if-clauses-kdyby-jestli` | minor | Missing: 2sg *-s* contractions (*byls*, *ses*, *sis*); the *po-* future of all one-way motion verbs; spoken *kdybysme*. | applied |
+| A17 | map | map placements | minor | Check against RP-TP: dates needed at A1–A2 but `numerals-ordinal-and-dates` is B1; `reflexive-svuj` usually A2; `two-way-prepositions` taught as chunks at A1. | applied |
+| A18 | map, notes | notes `transgressives-recognition`; map `passive-participles`, `days-months-seasons`, `letter-sound-correspondence` | minor | Incomplete transgressive endings; *hotovo* is a short adjective, not a participle; garbled "with v and v or ve for days"; "ch, i and y said alike" reads as one sound. | applied |
+| A19 | map, notes | map variety section, `spoken-vs-written-czech`, `common-czech-*` | minor | *hovorová čeština* is contested as a variety (codified label; spoken continuum *běžně mluvená čeština*); Common Czech 3pl *-aj*/*-ej* and stem *ej* (*bejt*) missing. | applied |
+| A20 | map, notes | map `titles-and-address`, `vocative`, `two-way-prepositions` | minor | No home for *-ová* surnames and name declension; posture verbs of state and change (*sedět*/*sednout si*) missing. | applied |
 
 **Reviewer A overall:** linguistically sound map with the Czech-specific concepts all present;
 1 blocker, 7 majors, 12 minors. FAIL until A1–A8 are fixed; PASS WITH OPEN ITEMS expected after,
@@ -71,7 +89,7 @@ the open items being placement checks against RP-TP and MŠMT.
 
 ---
 
-## Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
 Independent checks: `validate.py` OK at 224; 224 `####` blocks, one per id, ids, levels and
 categories in map order; all 103 shared ids present; every can-do served; every id in the §1
@@ -81,29 +99,67 @@ figures reproduce), FrequencyWords README and `cs_full` (1,729,647 lines, 243,41
 the LINDAT CNC data agreement (research only; no commercial use of statistics), UD Czech-CAC (CC
 BY-SA 4.0) and Simplemma. The licence and share-alike reasoning is correct.
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| B1 | major | notes §2 | No mastery note covers the feed path; the two-day recognition/recall rule and the productive-use rule are never stated; some grammar has no productive route (`clitic-second-position` tiles only; `diminutives`, `prefixed-verbs-meaning`, `word-formation` by recognition only). |
-| B2 | major | notes, 38 blocks | Bare scores with no item type ("8 of 10", "80% correct in 20 items", "rubric", "recall in context"). |
-| B3 | major | notes; map grading notes | Recognition-only status inconsistent: five ids in the map, more in practice (`diminutives`, `prefixed-verbs-meaning`, `word-formation`, `colloquial-syntax`, `common-czech-endings` "production optional"), contradicting map rule 2 and the `literary-and-archaic-forms` row ("Productive transgressives"); cannot be loaded into the `productive` flag. |
-| B4 | major | notes A1 blocks; map answer formats | A1 mastery asks for free writing (`no-articles`, `simple-online-posts`, `typing-czech-diacritics`) while the map allows free typing only from A2. |
-| B5 | major | `i-y-spelling` (B1) | *i*/*y* graded from A1 (brief §2.3) and needed for past *-li*/*-ly* at A1, but taught at B1. |
-| B6 | major | notes §4 | SYN2015 (written) made primary, and raw FrequencyWords used, departing from the brief ("real speech first", pool captions primary, OpenSubtitles check only) and `vocabulary-frequency-plan.md` §1.3(6) without saying so; A1–A2 bands rest on written Czech. |
-| B7 | major | notes vocabulary blocks | 16 blocks without a size target; themed sizes do not add up to the level targets; the remainder's route is not stated. |
-| B8 | minor | map prerequisites; notes | `tykani-vs-vykani` (A1) tested on mixed agreement that needs the past tense and adjective agreement; `nominative-plural` and `vocative` need alternations taught at A2; `relative-ktery-and-co` lacks `adjective-declension-singular`. |
-| B9 | minor | `typing-czech-diacritics` | As pronunciation it would be proven by Say it on the feed (cannot test typing) and is excluded from level-up although it serves writing can-dos. |
-| B10 | minor | notes §1 S3, §3 | S3 marked N/A although three reading aids exist; two contradicting fade points. |
-| B11 | minor | notes header and blocks | Header claims chunks are referred to by id; clause-like frames appear, *nevadilo by vám* at the limit of `can-do.md` §3. |
-| B12 | minor | notes §4 | "Ranks" are TSV line positions, not the rank column; the promised CNC credit line is not written. |
-| B13 | minor | map legend; notes | Map legend dated 8 December only; STANDARD.md wants a Sources field per concept. |
-| B14 | minor | notes §1 G27 | Lowest particle concept is B1, but *no*, *tak*, *hele*, *teda* are in every A1–A2 clip with no concept to tag. |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes | notes §2 | major | No mastery note covers the feed path; the two-day recognition/recall rule and the productive-use rule are never stated; some grammar has no productive route (`clitic-second-position` tiles only; `diminutives`, `prefixed-verbs-meaning`, `word-formation` by recognition only). | applied |
+| B2 | notes | notes, 38 blocks | major | Bare scores with no item type ("8 of 10", "80% correct in 20 items", "rubric", "recall in context"). | applied |
+| B3 | map, notes | notes; map grading notes | major | Recognition-only status inconsistent: five ids in the map, more in practice (`diminutives`, `prefixed-verbs-meaning`, `word-formation`, `colloquial-syntax`, `common-czech-endings` "production optional"), contradicting map rule 2 and the `literary-and-archaic-forms` row ("Productive transgressives"); cannot be loaded into the `productive` flag. | applied |
+| B4 | map, notes | notes A1 blocks; map answer formats | major | A1 mastery asks for free writing (`no-articles`, `simple-online-posts`, `typing-czech-diacritics`) while the map allows free typing only from A2. | applied |
+| B5 | map, notes | `i-y-spelling` (B1) | major | *i*/*y* graded from A1 (brief §2.3) and needed for past *-li*/*-ly* at A1, but taught at B1. | applied |
+| B6 | notes §4 (now frequency) | notes §4 | major | SYN2015 (written) made primary, and raw FrequencyWords used, departing from the brief ("real speech first", pool captions primary, OpenSubtitles check only) and `vocabulary-frequency-plan.md` §1.3(6) without saying so; A1–A2 bands rest on written Czech. | applied |
+| B7 | notes | notes vocabulary blocks | major | 16 blocks without a size target; themed sizes do not add up to the level targets; the remainder's route is not stated. | applied |
+| B8 | map, notes | map prerequisites; notes | minor | `tykani-vs-vykani` (A1) tested on mixed agreement that needs the past tense and adjective agreement; `nominative-plural` and `vocative` need alternations taught at A2; `relative-ktery-and-co` lacks `adjective-declension-singular`. | applied |
+| B9 | map, notes | `typing-czech-diacritics` | minor | As pronunciation it would be proven by Say it on the feed (cannot test typing) and is excluded from level-up although it serves writing can-dos. | owner |
+| B10 | notes §1, §3 (now map checklist, phonology) | notes §1 S3, §3 | minor | S3 marked N/A although three reading aids exist; two contradicting fade points. | applied |
+| B11 | notes | notes header and blocks | minor | Header claims chunks are referred to by id; clause-like frames appear, *nevadilo by vám* at the limit of `can-do.md` §3. | applied |
+| B12 | notes §4 (now frequency) | notes §4 | minor | "Ranks" are TSV line positions, not the rank column; the promised CNC credit line is not written. | applied |
+| B13 | map, notes | map legend; notes | minor | Map legend dated 8 December only; STANDARD.md wants a Sources field per concept. | applied |
+| B14 | notes, map | notes §1 G27 | minor | Lowest particle concept is B1, but *no*, *tak*, *hele*, *teda* are in every A1–A2 clip with no concept to tag. | applied |
 
 **Reviewer B overall:** no blockers, 7 majors, 7 minors; PASS WITH OPEN ITEMS once B1–B7 are
 resolved or logged.
 
 ---
 
-## Resolution table
+## Disagreement log
+
+Every rejected finding (none outright; part of B1's suggested fix, row 4) and every point where
+the reviewers disagreed or the resolver left something unsettled. Status `resolved` or `owner`;
+an `owner` row is also an item in the map's "Judgement calls to verify" (numbers 11–23). The
+interim log had items marked open; at the migration each became an `owner` row, and the open
+items of the interim verdict were added as rows 12–19.
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | Level of `two-way-prepositions` (A17) | move to A2: the *na* + accusative/locative split is already taught as A1 chunks | not raised | kept at B1 (author), description corrected per A2 | its prerequisites are A1–A2, so a later move needs no other change; the RP-TP A2 and MŠMT B1 grammar lists decide, and nobody has read them | owner (map judgement call 11) |
+| 2 | Level of `reflexive-svuj` (A17) | usually A2 | not raised | kept at B1 | the same check settles it | owner (map judgement call 11) |
+| 3 | Where dates belong (A17) | dates are needed at A1–A2; `numerals-ordinal-and-dates` at B1 is late | not raised | re-levelled to A2, with an A1 chunk in `days-months-seasons` | RP-TP would confirm | owner (map judgement call 12) |
+| 4 | Say it as a productive route (B1) | not raised | example fix used Say-it lines | that part rejected; productive routes are typed answers and Talk or Text scenes only | `MasteryRule.swift` and `FeedProving.swift`: Say it proves nothing | resolved |
+| 5 | B8: prerequisites for `tykani-vs-vykani` or move its mixed-agreement test | not raised | either | the test moved to `titles-and-address` (A2) | adding the past tense as a prerequisite would delay `introducing-yourself` | resolved |
+| 6 | B9: category of `typing-czech-diacritics` | not raised | make it register or vocabulary so it counts | kept as pronunciation (as `pl`), with typed-only proof | one category for typing concepts across languages; `docs/languages/STANDARD.md` does not settle it | owner (map judgement call 14) |
+| 7 | Clause-level Czech in descriptions and notes (A8 against B11), and lexicalised formulae | major: three map clauses | minor: notes frames | severity treated as major for anything that ships; six map clauses and one notes frame replaced; short lexicalised formulae (*je mi zima*, *prší*, *bolí mě*) and two-word frames kept as labels | whether such formulae count as sentences under `can-do.md` §3 is a cross-language ruling | owner (map judgement call 15) |
+| 8 | Which frequency source is primary (author against B6) | not raised | the brief says speech first; `vocabulary-frequency-plan.md` §1.3(6) | SYN2015 interim primary with stated departures; roles swap at 2M pool-caption words | an owner decision against two Okiri documents (`docs/curriculum/frequency/cs.md`) | owner (map judgement call 16) |
+| 9 | B3: production of colloquial items against "production optional" | not raised | recognition-only status inconsistent | neutral colloquial vocabulary and Common Czech endings get typed recall and an informal-scene use; strong language, dialect and archaic forms stay recognition only | whether natives produce the form and whether a learner should | resolved |
+| 10 | A19: keep the three-layer model | *hovorová čeština* is contested | not raised | kept as a teaching simplification with a note | the current descriptive literature (Cvrček et al.) decides | owner (map judgement call 17) |
+| 11 | Standard status of forms (A13, A16, A18; interim notes §5 item 9) | *můžu*/*mohu*, *-uju*/*-uji*, *byls*/*ses*, short participle after *být*, *hotovo*, all [I] | not raised | applied as [I] | the ÚJČ *Internetová jazyková příručka* entries must be cited | owner (map judgement call 18) |
+| 12 | Other AI-only placements (interim verdict item 1) | not raised | not raised | `consonant-and-vowel-alternations` and `imperative-full-and-at` at A2, the cases-as-chunks plan, and `vedet-znat-umet` at A2 (added at the migration) kept | nobody has read RP-TP or the MŠMT descriptions | owner (map judgement call 13) |
+| 13 | Licence and product decisions (interim verdict item 2; interim notes §5 items 1–3, 5, 6) | not raised | B: licence reasoning correct | share-alike, lemma counting rule, OpenSubtitles provenance, ORTOFON/ORAL commercial licence, Simplemma data licences left to the owner | licence and product choices | owner (map judgement call 19) |
+| 14 | Bundle flags (interim verdict item 3) | not raised | B3: recognition-only concepts must be declared | one list in the map's grading notes; FE-21-style exemption requested for three grammar concepts | an owner rule (FE-21) | owner (map judgement call 20) |
+| 15 | Re-ranking pilot and the CNC credit line (interim verdict item 5) | not raised | B12 | credit line matched to the page's citation text at the migration [V]; the pilot on the top 3,000 lemmas still to run | the pilot needs the subtitle lemmatisation built | owner (map judgement call 21) |
+| 16 | Per-concept productive frames for grammar concepts (B1 remainder; interim verdict item 6) | not raised | per-block rewrite | one evidence convention maps every block onto `MasteryRule`; frames written with the content | session 6 owns lesson generation (STANDARD §4.3) | owner (map judgement call 22) |
+| 17 | Index `docs/curriculum/README.md` counts (interim verdict item 8) | not raised | not raised | left to the integrator; now 225 (60/46/46/32/24/17) | outside this session's files | owner (map judgement call 23) |
+| 18 | `docs/languages/cs.md` (interim verdict item 9) | A19 (normaliser list) | B6 (frequency principle) | left to its owner: §2.1 row 1, the normaliser list, the "native review of 400 forms" plan | outside this session's files | owner (map judgement call 23) |
+| 19 | STANDARD.md migration (B13; interim verdict item 10) | not raised | per-concept Sources field | done at this migration: five files, Sources on every entry | `docs/languages/STANDARD.md` | resolved |
+
+No finding was rejected outright. The only blocker (A1) was applied, so no concept is pending.
+
+---
+
+## Resolution detail (resolver, 9 Dec 2026)
+
+The resolver's table as written before the migration; "partly" there corresponds to `applied`
+with a logged remainder (A17, B1) or `owner` (B9) in the tables above, and B13 was completed by
+the migration.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -148,51 +204,62 @@ resolver finding (R1), fixed.
 
 ---
 
-## Disagreement log
+## Post-review changes (migration)
 
-1. **A17 (move `two-way-prepositions` to A2) against the author's placement (B1) and notes §5
-   item 7.** A: the *na* + accusative/locative split is already taught as A1 chunks. Author: B1
-   for the full set. **Outcome:** kept at B1, corrected per A2; its prerequisites are A1–A2, so
-   a later move needs no other change. **Open:** settled by the RP-TP A2 and MŠMT B1 grammar
-   lists.
-2. **A17 (move `reflexive-svuj` to A2) against the author (B1).** **Outcome:** kept at B1.
-   **Open:** the same check settles it.
-3. **A17 (dates at A1–A2) against the author (B1).** **Outcome:** re-levelled to A2 with an A1
-   chunk. **Open (minor):** RP-TP would confirm.
-4. **B1 (Say-it lines as a productive route) against `MasteryRule.swift`.** B's example fix
-   used Say-it lines. The engine says Say it proves nothing. **Outcome:** that part rejected;
-   productive routes are typed answers and Talk/Text scenes only. Not open.
-5. **B8: add prerequisites to `tykani-vs-vykani` or move its mixed-agreement test.** B offered
-   either. **Outcome (resolver):** the test moved to `titles-and-address`, because adding the
-   past tense as a prerequisite would delay `introducing-yourself`. Not open.
-6. **B9: recategorise `typing-czech-diacritics`.** B: make it register or vocabulary so it
-   counts. Author: pronunciation, as `pl`. **Outcome:** kept, with typed-only proof. **Open:**
-   one category for typing concepts across languages (STANDARD.md).
-7. **A8 (major) against B11 (minor): clause-level Czech in descriptions and notes.** A listed
-   three map clauses as major; B called the notes frames minor. **Outcome:** treated as major
-   for anything that ships; the resolver replaced six map clauses and the one notes frame.
-   Short lexicalised formulae (*je mi zima*, *prší*, *bolí mě*) and two-word frames are kept as
-   labels. **Open (minor):** whether *je mi zima*-type formulae count as sentences under
-   `can-do.md` §3 is a cross-language ruling.
-8. **Author against B6: which frequency source is primary.** Author: SYN2015 is the only
-   licence-clear lemmatised list, and ORTOFON is now ruled out. B: the brief says speech first.
-   **Outcome:** interim primary with stated departures and a swap at 2M caption words.
-   **Open:** owner decision (notes §5 item 12).
-9. **B3 (production for colloquial items) against the author ("production optional").**
-   **Outcome:** neutral colloquial vocabulary and Common Czech endings get typed recall and an
-   informal-scene use; strong language stays recognition-only. Not open.
-10. **A19: whether to keep the three-layer model.** A: *hovorová čeština* is contested.
-    **Outcome:** kept as a teaching simplification with a note. **Open (minor):** settled by
-    reading the current descriptive literature (Cvrček et al.).
-11. **A13, A16, A18 and notes §5 item 9: standard status of forms** (*můžu*/*mohu*, *-uju*/*-uji*,
-    *byls*/*ses*, short participle after *být*, *hotovo*). All are [I] from the AI reviewers and
-    resolver. **Open:** settled by the ÚJČ *Internetová jazyková příručka* entries, cited.
+Made at the migration to `docs/languages/STANDARD.md` on 9 December 2026 by the session 8
+migration agent. **Neither reviewer saw these.** The interim verdict was PASS WITH OPEN ITEMS; its
+only blocker (A1, the soft feminine accusative) had already been applied by the resolver, and the
+migration re-checked the map row and implementation line (*-e* → *-i*, consonant-final feminines
+unchanged). No blocker is outstanding and no concept is pending; nothing below reverses a reviewed
+decision.
 
-No finding was rejected outright; only part of B1's suggested fix (Say it) was not followed.
+1. **New concept `vedet-znat-umet`** (A2, vocabulary; prerequisites `modal-verbs`,
+   `accusative-singular`): *vědět*, *znát*, *umět* against *moct*. The universal domain
+   `v-confusable-verbs` names the know/know contrast, and Czech had no concept for it. Map row,
+   implementation list, level bullets, placement paragraph and totals updated (225 concepts, 202
+   for level-up; A2 46); notes entry written; `validate.py` OK. Placement is AI judgement (map
+   judgement call 13).
+2. **Map: `## Completeness checklist`** with the ```` ```coverage ```` block: a row for each of the
+   65 domains of STANDARD §3.3 (none `n/a`; where Czech lacks the French category, the row names
+   the concepts that teach how Czech does without it), six `specific` rows, no `shared:` rows (all
+   103 shared ids are in the map). The interim completeness table's language-specific needs and
+   the reading-aids note moved with it. Judgement calls 11–23 added (the former open items) and a
+   migration note in the header.
+3. **Notes reformatted to the five standard fields.** New text, all [I]: the Use line of every
+   vocabulary (42) and pronunciation (23) entry; the Pitfalls line of the 42 vocabulary, 23
+   pronunciation and 69 phrasing and register entries that had none; every Sources line (from the
+   map's Source column, with tags). Existing lines were moved, not rewritten; cross-references to
+   the old §3 and §4 now point to the phonology and frequency files.
+4. **Phonology file** (from interim notes §3 and the pronunciation blocks). New: the inventory
+   checked against Šimáčková, Podlipský and Chládková (2012), the JIPA illustration of Czech, read
+   today [V]: IPA tables, unaspirated *p t k*, non-retroflex post-alveolars, *ř* as a trilled
+   fricative that behaves as an obstruent, the Bohemian–Moravian differences (glottal stop against
+   voiced resyllabification, high front vowels by quality or by length, *í*/*ý* for *é*), fast-speech
+   simplifications, and the minimal pairs and single words quoted from it. **One correction:** the
+   interim notes said *v* "assimilates but does not trigger voicing" [I]; JIPA 2012 says it does
+   not trigger it inside a word but does across a word boundary (always in Moravia, about half the
+   time in Bohemia); the phonology file now says so. The TTS risk list in "Speech technology notes"
+   is new and [I] ("not measured").
+5. **Frequency file** (from interim notes §4). The CC BY 4.0 legal code, the CNC comparative-lists
+   page, the FrequencyWords README and the LINDAT CNC data agreement were re-read today [V]; the
+   SYN2015 lemma zip was re-downloaded, pinned by sha256 and recounted (126,973 lemmas, 98,386,634
+   tokens, coverage 63.5 / 72.0 / 76.8 / 82.5 / 87.0 / 90.3%, the same as the interim figures). The
+   primary is unchanged and passes the licence rule. The credit line now matches the page's
+   citation text (part of log row 15). New and *(judgement)*: the consolidated source table, the
+   hand-pinned lists, the clitic-splitting rule, band edges (as French) and the band-to-concept
+   plan.
+6. **This file**: the findings tables were put in the standard columns; outcomes A17 and B1
+   (formerly "partly") are `applied` with their remainders logged (rows 1–3, 4, 16), B13 is
+   `applied` (completed by this migration), B9 is `owner` (row 6); the log took the standard
+   columns and statuses, and the open items of the interim verdict became rows 12–19.
 
 ---
 
-## Verdict
+## Interim verdict (before the migration)
+
+Kept as written by the resolver. At the migration every open item below became an `owner` row of
+the disagreement log (rows 1–3 and 6–18) and a map judgement call (11–23), or was done (item 10,
+row 19); none is open.
 
 **PASS WITH OPEN ITEMS.**
 
